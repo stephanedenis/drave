@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 68.7 h |
-| Tours | 200 |
-| Messages | 1669 |
-| Appels d'outils | 1299 |
+| Durée | 68.9 h |
+| Tours | 201 |
+| Messages | 1682 |
+| Appels d'outils | 1310 |
 | Fichiers touchés | 15 |
-| Commandes | 1187 |
+| Commandes | 1198 |
 | Sous-agents | 0 |
-| Commits | 254 |
+| Commits | 255 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -437,6 +437,8 @@
 **Tour 199** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 200** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 201** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6532,7 +6534,43 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 
 **Synthèse produite :**
 
-⏵ **Piste trouvée** : l'interface **Avalon-ST du MAC n'est pas connectée** dans le QSys (aucun export). Je consigne ce vide de design
+⏵ Round 191 : **vide de design trouvé** — le client **Avalon-ST du MAC** n'est pas connecté
+
+**Ce que j'ai vérifié** : les interfaces exportées du QSys `e40` sont `clk_ref`, `rx_serial`, `tx_serial`, `clk_status`, `clk_rxmac`, `clk_txmac`, les 5 `arst`, `lanes_deskewed`, `tx_lanes_stable`, `local_fault_status`, `remote_fault_status`, `status`, `reconfig_to/from` — **aucune interface Avalon-ST** (`tx_data`/`rx_data`).
+
+**Ce que cela dit** :
+- le **client du MAC** (le flux applicatif TX/RX) **n'est pas connecté** ;
+- le PCS envoie ses **idles**, ce qui **devrait** suffire à verrouiller la NIC — ce n'est donc **probablement pas** la cause du lien ;
+- mais c'est un **vide réel** : pour le ring, **`ring_node` doit se connecter au MAC**.
+
+**Où on en est** :
+- **optique** : la lumière passe (4/4 sur `p6p2`), l'ordre des voies n'est pas en cause, le driver est propre ;
+- **la NIC voit la lumière mais ne verrouille pas** → il reste la **compatibilité des modules** (`No CDR in TX/RX`) ;
+- **le ring** : le data path du MAC reste à câbler (c'est la prochaine étape logicielle du plan).
+
+**Ce qu'il me faut de toi** (le plus décisif) : **un DAC 40G passif** entre la carte et la NIC, ou **un module SR4 avec CDR**. C'est le test qui distingue « optique » de « FPGA/NIC ».
+
+**En attendant**, je peux **câbler le client Avalon-ST du MAC** (connecter `ring_node` au MAC) — c'est du logiciel, ça ne dépend pas du lien. Dis-moi si j'y vais.
+
+### Tour 201 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Run the NIC self-test
+- bash — Look for the Avalon-ST ports in the generated module
+- bash — Inspect the IP wrapper for the Avalon-ST ports
+- bash — List the IP interfaces from the sopcinfo
+- bash — Export the MAC Avalon-ST interfaces and regenerate
+- bash — Fix the QSys script and export the l4 interfaces
+- bash — List all l4 ports
+- bash — Build the design with the l4 interfaces exported
+- bash — Program and measure with the l4 design
+- bash — Write the l4 export fiche and update the state
+- bash — Trim and commit the l4 export
+
+**Synthèse produite :**
+
+⏵ Le design avec `l4` donne le **même** statut et pas de lien — le client MAC n'était pas la cause. Je consigne
 
 ## 3. Travail accompli
 
@@ -6598,7 +6636,7 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1147 autres
+- … et 1158 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6726,7 +6764,7 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 
 ## 5. Erreurs rencontrées
 
-44 sorties en erreur ou divergentes. Les premières :
+45 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -7000,4 +7038,5 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

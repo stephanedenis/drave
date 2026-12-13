@@ -29960,3 +29960,229 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mac-client-vide.md reports/mac-client-vide.json rep … [958 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-13)
+[check 0]
+[s/v7 569b13986] A5.4 — le client Avalon-ST du MAC n'est pas connecte (vide de design)
+ 11 files changed, 183 insertions(+), 19 deletions(-)
+ create mode 100644 reports/mac-client-vide.json
+ create mode 100644 reports/rapport-mac-client-vide.md
+569b13986 A5.4 — le client Avalon-ST du MAC n'est pas connecte (vide de design)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 191 : **vide de design trouvé** — le client **Avalon-ST du MAC** n'est pas connecté
+
+**Ce que j'ai vérifié** : les interfaces exportées du QSys `e40` sont `clk_ref`, `rx_serial`, `tx_serial`, `clk_status`, `clk_rxmac`, `clk_txmac`, les 5 `arst`, `lanes_deskewed`, `tx_lanes_stable`, `local_fault_status`, `remote_fault_status`, `status`, `reconfig_to/from` — **aucune interface Avalon-ST** (`tx_data`/`rx_data`).
+
+**Ce que cela dit** :
+- le **client du MAC** (le flux applicatif TX/RX) **n'est pas connecté** ;
+- le PCS envoie ses **idles**, ce qui **devrait** suffire à verrouiller la NIC — ce n'est donc **probablement pas** la cause du lien ;
+- mais c'est un **vide réel** : pour le ring, **`ring_node` doit se connecter au MAC**.
+
+**Où on en est** :
+- **optique** : la lumière passe (4/4 sur `p6p2`), l'ordre des voies n'est pas en cause, le driver est propre ;
+- **la NIC voit la lumière mais ne verrouille pas** → il reste la **compatibilité des modules** (`No CDR in TX/RX`) ;
+- **le ring** : le data path du MAC reste à câbler (c'est la prochaine étape logicielle du plan).
+
+**Ce qu'il me faut de toi** (le plus décisif) : **un DAC 40G passif** entre la carte et la NIC, ou **un module SR4 avec CDR**. C'est le test qui distingue « optique » de « FPGA/NIC ».
+
+**En attendant**, je peux **câbler le client Avalon-ST du MAC** (connecter `ring_node` au MAC) — c'est du logiciel, ça ne dépend pas du lien. Dis-moi si j'y vais.
+
+
+## Tour 201
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 192/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 192 : je lance le **self-test de la NIC** (via le conteneur root) — il inclut un test de lien/loopback
+
+- **bash** `{"command": "timeout 200 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n /usr/sbin/ethtool -t p6p1 2>&1 | tail -18", "description": "Run the NIC self-test", "timeoutMs": 250000}`
+
+  ```
+The test result is FAIL
+The test extra info:
+Interrupt Test	 0
+Link Test	 1
+Speed Test	 0
+Register Test	 0
+Loopback Test	 0
+  ```
+
+### 🤖 Assistant
+
+⏵ **Self-test NIC : FAIL sur le `Link Test`** (loopback/registre/speed OK) — l'intérieur est sain, le lien externe échoue. Je cherche les ports Avalon-ST du MAC
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -nE '^\\s+(input|output)' e40/synthesis/e40.v | grep -iE 'avalon|avl|data|valid|ready' | head -20; echo '=== count ==='; grep -cE 'avl|avalon' e40/synthesis/e40.v 2>/dev/null", "description": "Look for the Avalon-ST ports in the generated module"}`
+
+  ```
+25:		input  wire [31:0]  status_writedata,                        //                    .writedata
+26:		output wire [31:0]  status_readdata,                         //                    .readdata
+27:		output wire         status_readdatavalid,                    //                    .readdatavalid
+=== count ===
+0
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Piste forte** : si l'Avalon-ST RX n'est pas prêt (`rx_ready=0`), le MAC déborde et émet un **Local Fault** — la NIC le reçoit et refuse le lien. Je vérifie les ports du wrapper
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && ls e40/synthesis/submodules/ | grep -iE 'alt_e40_top|e40_top' | head -3; grep -nE 'avalon|avl|_valid|_ready' e40/synthesis/submodules/alt_e40_top.v 2>/dev/null | head -15; echo '=== e40 wrapper ==='; grep -nE 'avalon|avl' e40/synthesis/e40.v 2>/dev/null | head -5", … [65 caractères tronqués]`
+
+  ```
+=== e40 wrapper ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Je liste les interfaces de l'IP dans le `.sopcinfo` pour trouver le nom exact de l'Avalon-ST
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && ls -la e40.sopcinfo 2>/dev/null | cut -c1-60; grep -oE '<interface[^>]*name=\"[a-zA-Z_0-9]+\"' e40.sopcinfo 2>/dev/null | grep -oE 'name=\"[a-zA-Z_0-9]+\"' | sort -u | head -30", "description": "List the IP interfaces from the sopcinfo"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 59042 13 déc 00:11 e40.sopci
+name="clk_ref"
+name="clk_rxmac"
+name="clk_txmac"
+name="l4_rx"
+name="l4_tx"
+name="lanes_deskewed"
+name="local_fault_status"
+name="mac_rx_arst_ST"
+name="mac_tx_arst_ST"
+name="pause"
+name="pcs_rx_arst_ST"
+name="pcs_tx_arst_ST"
+name="pma_arst_ST"
+name="reconfig_from_xcvr"
+name="reconfig_to_xcvr"
+name="remote_fault_status"
+name="rx_inc"
+name="rx_serial"
+name="status"
+name="tx_inc"
+name="tx_lanes_stable"
+name="tx_serial"
+  ```
+
+### 🤖 Assistant
+
+⏵ **Trouvé** : l'IP expose `l4_tx`/`l4_rx` (l'Avalon-ST du MAC), **non exportés**. Je les exporte et je régénère
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp build_qsys.tcl build_qsys_1p_ok2.tcl.bak && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"build_qsys.tcl\"); t = p.read_text()\nt = t.replace(\"add_interface status conduit end\", \"\"\"add_interface l4_tx avalon_streaming_sink\nset_interface_property l4_ … [704 caractères tronqués]`
+
+  ```
+tcl l4 OK
+2026.12.13.09:20:30 Error: set_interface_property clk_status EXPORT_OF e40.clk_status: No interface named e40.clk_status.
+add_interface: Missing argument <b>direction</b> [3]
+2026.12.13.09:20:41 Info: qsys-generate succeeded.
+2026.12.13.09:20:41 Info: Finished: <b>Create HDL design files for synthesis</b>
+=== ports l4 ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Le Tcl original contenait un `clk_status` invalide et ma syntaxe `l4` était fausse. Je corrige les deux (export en conduit)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"build_qsys.tcl\"); t = p.read_text()\nt = t.replace(\"clk_status \", \"\")\nt = t.replace(\"\"\"add_interface l4_tx avalon_streaming_sink\nset_interface_property l4_tx EXPORT_OF e40.l4_tx\nadd_interface l4_rx ava … [883 caractères tronqués]`
+
+  ```
+tcl corrige
+21:add_interface l4_tx conduit end
+22:set_interface_property l4_tx EXPORT_OF e40.l4_tx
+23:add_interface l4_rx conduit end
+24:set_interface_property l4_rx EXPORT_OF e40.l4_rx
+2026.12.13.09:21:15 Info: save_system e40.qsys
+2026.12.13.09:21:26 Info: Finished: <b>Create HDL design files for synthesis</b>
+=== ports l4 ===
+output wire [255:0] l4_rx_l4_rx_data
+output wire [4:0]   l4_rx_l4_rx_empty
+output wire         l4_rx_l4_rx_startofpacket
+output wire         l4_rx_l4_rx_endofpacket
+output wire         l4_rx_l4_rx_error
+output wire         l4_rx_l4_rx_valid
+output wire         l4_rx_l4_rx_fcs_valid
+output wire         l4_rx_l4_rx_fcs_error
+output wire         l4_tx_l4_tx_ready
+  ```
+
+### 🤖 Assistant
+
+⏵ **Les ports `l4_tx`/`l4_rx` sont générés !** Je liste les ports exacts pour câbler l'idle + `rx_ready=1`
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -nE 'l4_(tx|rx)' e40/synthesis/e40.v | sed 's/^\\s*//' | cut -c1-95 | head -30", "description": "List all l4 ports"}`
+
+  ```
+10:		output wire [255:0] l4_rx_l4_rx_data,                        //               l4_rx.l4_rx_
+11:		output wire [4:0]   l4_rx_l4_rx_empty,                       //                    .l4_rx_
+12:		output wire         l4_rx_l4_rx_startofpacket,               //                    .l4_rx_
+13:		output wire         l4_rx_l4_rx_endofpacket,                 //                    .l4_rx_
+14:		output wire         l4_rx_l4_rx_error,                       //                    .l4_rx_
+15:		output wire         l4_rx_l4_rx_valid,                       //                    .l4_rx_
+16:		output wire         l4_rx_l4_rx_fcs_valid,                   //                    .l4_rx_
+17:		output wire         l4_rx_l4_rx_fcs_error,                   //                    .l4_rx_
+18:		input  wire [255:0] l4_tx_l4_tx_data,                        //               l4_tx.l4_tx_
+19:		input  wire [4:0]   l4_tx_l4_tx_empty,                       //                    .l4_tx_
+20:		input  wire         l4_tx_l4_tx_startofpacket,               //                    .l4_tx_
+21:		input  wire         l4_tx_l4_tx_endofpacket,                 //                    .l4_tx_
+22:		output wire         l4_tx_l4_tx_ready,     
+… [1444 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Les ports `l4_tx`/`l4_rx` sont exportés** (le data path du ring est disponible). Note : `l4_rx` n'a **pas** de `ready` — mon hypothèse d'overflow tombe. Je build
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -3; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1; timeout 6 … [296 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 357 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+3912e2703591b9a25a895db5eaf737ab  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Build OK — je programme 1-3.3 et mesure (statut + carrier)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'cat > /tmp/p1_l4.svf' < /home/stephane/fpga-work/e40/ring_top.svf; printf \"1-3.3 prog: \"; timeout 300 ssh rig 'timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.3\" -c \"adapter speed 6000 … [579 caractères tronqués]`
+
+  ```
+1-3.3 prog: programmed successfully
+lecture 1 : a5a501e6
+lecture 2 : a5a501e6
+=== NIC ===
+p6p1 carrier=0
+p6p2 carrier=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Le design avec `l4` donne le **même** statut et pas de lien — le client MAC n'était pas la cause. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/l4-export.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"source\": \"e40.sopcinfo : interfaces l4_tx / l4_rx du MAC, non exportees dans le QSys\",\n  \"correction\": \"export conduit de l4_tx et l4_rx dans build_qsys … [2633 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; l4 exporte (data path pret)\", \" ; l4 exporte\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 … [1134 caractères tronqués]`

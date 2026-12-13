@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-13",
+  "source": "e40.sopcinfo : interfaces l4_tx / l4_rx du MAC, non exportees dans le QSys",
+  "correction": "export conduit de l4_tx et l4_rx dans build_qsys.tcl ; ports l4_tx_* (data/valid/sop/eop/empty, ready) et l4_rx_* (data/valid/sop/eop/empty/error/fcs) generes",
+  "constat_important": "l4_rx n'a PAS de port ready : le MAC ne met pas de backpressure sur la reception, donc l'hypothese d'overflow/local fault tombe",
+  "mesure": "design avec l4 exporte, 1-3.3 : statut 0xA5A501E6 identique (tx_stable=1, local_fault=1, deskewed=0) ; carrier NIC 0",
+  "interpretation": "le client MAC (l4) n'est pas la cause du lien : le TX reste a l'idle (valid=0) comme avant. Le design est maintenant pret pour le data path du ring",
+  "reserves": ["le flux TX n'est pas encore pilote par ring_node", "le lien echoue par ailleurs (modules)", "l4_rx sans ready simplifie l'integration"],
+  "suite": "connecter ring_node au l4_tx/l4_rx (data path), et resoudre le lien (DAC/module)"
+}
