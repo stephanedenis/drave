@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "chaine": "carte FPGA QSFP1 (module 0x06, fibre attachee) -> fibre -> NIC SR4 (module 0x0C, port MPO)",
+  "mesures": {
+    "fpga_vers_nic": {"p6p1": "2 voies/4 (ch3, ch4)", "p6p2": "3 voies/4 (ch1, ch3, ch4)"},
+    "nic_vers_fpga": "0 voie/4 (RX raw = 0)",
+    "nic_tx_bias": "6-8 mA (lasers alimentes)",
+    "nic_tx_power": "-inf (champ non rapporte)",
+    "fpga_ddm": "non expose (biais/TX power = 0)"
+  },
+  "constat": "la fibre transporte la lumiere dans un sens (2-3 voies) mais pas dans l'autre (0 voie) ; les deux modules sont de types differents",
+  "interpretation": "la fibre/l'adaptation optique est defectueuse ou de polarite inadaptee : quelques voies seulement passent d'un cote, aucune de l'autre",
+  "actions": ["nettoyer et rebrancher les connecteurs MPO des deux cotes", "remplacer la fibre par une MPO-12 Type B (croisee) connue bonne", "aligner les types de modules : AOC des deux cotes ou SR4 des deux cotes"],
+  "reserves": ["le DDM du module FPGA n'est pas lisible", "le port NIC reste Disabled (normal en mode Ethernet sans lien)", "les types de modules different (0x06 vs 0x0C)"],
+  "suite": "action physique : fibre MPO correcte ou AOC unique traversant"
+}

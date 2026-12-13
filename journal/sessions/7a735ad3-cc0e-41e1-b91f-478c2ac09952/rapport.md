@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 57.2 h |
-| Tours | 188 |
-| Messages | 1568 |
-| Appels d'outils | 1222 |
+| Durée | 57.4 h |
+| Tours | 189 |
+| Messages | 1573 |
+| Appels d'outils | 1225 |
 | Fichiers touchés | 15 |
-| Commandes | 1113 |
+| Commandes | 1116 |
 | Sous-agents | 0 |
-| Commits | 241 |
+| Commits | 242 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -409,6 +409,8 @@
 **Tour 187** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 188** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 189** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6054,7 +6056,42 @@ Dès que c'est fait, je relis les 4 voies et je te dis si le motif a bougé. **O
 
 **Synthèse produite :**
 
-⏵ **Le module FPGA ne reçoit RIEN** (`0x00000000`) — la direction NIC→FPGA est morte. Je consigne
+⏵ Round 180 : **les deux directions sont mesurées** — la fibre est partiellement défaillante
+
+**Ce que j'ai mesuré, sens par sens**, avec l'I2C que j'ai ajouté au design :
+
+| direction | résultat |
+|---|---|
+| **FPGA → NIC** | lumière reçue sur **2 voies / 4** (p6p1) et **3 / 4** (p6p2) |
+| **NIC → FPGA** | **0 voie / 4** — le module du FPGA ne reçoit **rien** (`0x00000000`) |
+
+**Ce que ça veut dire** : la fibre n'est **pas** morte (de la lumière passe dans un sens), mais elle est **partiellement défaillante** :
+- quelques voies n'arrivent pas d'un côté ;
+- **aucune** n'arrive dans l'autre sens.
+
+Le port de la NIC reste `phys_state: Disabled` et rapporte une puissance d'émission `-inf` — mais son biais laser est à 7 mA, donc **les lasers sont alimentés** : c'est bien le **transport** qui ne suit pas, pas l'électronique.
+
+**Ce qu'il faut faire, dans cet ordre** :
+
+1. **Nettoyer les connecteurs MPO** des deux fibres (côté NIC **et** côté FPGA) — poussière ou doigt gras donnent exactement ce symptôme : quelques voies qui s'éteignent. C'est le geste le plus probable.
+2. **Rebrancher à fond** (le MPO doit cliquer).
+3. Si ça ne suffit pas : **changer la fibre** par une **MPO droite** connue bonne.
+
+**Et une remarque de fond** : les deux bouts sont de **types différents** (module à fibre attachée côté FPGA `0x06`, module SR4 à port MPO côté NIC `0x0C`). Même avec une fibre parfaite, un câble de type **AOC** ne se branche pas dans un **port MPO** — il faut que les deux bouts soient **du même type**.
+
+Dès que tu as nettoyé/rebranché, je relis les **deux directions** et je te dis si les voies sont revenues.
+
+### Tour 189 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read the FPGA module TX bias per lane
+- bash — Write the physical diagnostic summary and update the state
+- bash — Commit the physical diagnostic
+
+**Synthèse produite :**
+
+⏵ Les lasers du module FPGA ne rapportent pas de biais (DDM non exposé) — je consolide le **diagnostic physique** en une fiche actionnable
 
 ## 3. Travail accompli
 
@@ -6120,7 +6157,7 @@ Dès que c'est fait, je relis les 4 voies et je te dis si le motif a bougé. **O
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1073 autres
+- … et 1076 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6507,6 +6544,7 @@ Dès que c'est fait, je relis les 4 voies et je te dis si le motif a bougé. **O
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

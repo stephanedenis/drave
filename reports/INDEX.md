@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1040 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1041 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -232,6 +232,7 @@
 | [rapport-dessin-B-poids-creux.md](rapport-dessin-B-poids-creux.md) | Dessin B (poids creux) — le levier reste à trouver : élaguer coûte toujours cher |
 | [rapport-dev-test-v10.md](rapport-dev-test-v10.md) | B13 — dev/test en v10 : dev 152/152, test 68/68, l'exact est saturé et le split ne bouge plus que par la couverture |
 | [rapport-dev-test-v7.md](rapport-dev-test-v7.md) | B13 — dev/test en v7 : dev 133/134, test 62/62, le split tient sur trois découpages |
+| [rapport-diagnostic-physique.md](rapport-diagnostic-physique.md) | Diagnostic physique : la fibre passe dans un sens, pas dans l'autre |
 | [rapport-dialogue-diabla.md](rapport-dialogue-diabla.md) | Le dialogue réel (DiaBLa) : +40,3 / +44,2 au 1,5 B — mais la référence est une **post-édition**, pas une traduction |
 | [rapport-diversite-sources.md](rapport-diversite-sources.md) | La diversité du corpus : les sources ne se laissent pas moissonner (503 Gutenberg, Wikisource à transclusions) |
 | [rapport-diversite-wikisource.md](rapport-diversite-wikisource.md) | D — La diversité n'est plus bloquée : Wikisource par les Pages, 4 livres, 3,48 Mo |

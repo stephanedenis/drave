@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**96 commits** · **1 session(s)** · **6 thème(s)**
+**97 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 22 | [distribue.md](distribue.md) |
 | docs | 12 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
-| mesures | 58 | [mesures.md](mesures.md) |
+| mesures | 59 | [mesures.md](mesures.md) |
 | outils | 1 | [outils.md](outils.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -22,7 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 57.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 57.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -124,6 +124,7 @@
 | 21:02 | `397f5b8b3` | A5.4 — cage QSFP1 du FPGA : un module present, mais pas un module 40G optique |
 | 21:16 | `fe10cda51` | A5.4 — connecteurs : FPGA 0x06 (fibre attachee) vs NIC 0x0C (MPO/SR4) |
 | 21:24 | `4f337da35` | A5.4 — la fibre est branchee : la NIC recoit de la lumiere sur 2-3 voies sur 4 |
+| 21:48 | `42994c5e7` | A5.4 — la direction NIC->FPGA est morte : le module du FPGA ne recoit rien |
 
 ## Le récit de la journée (écrit à la main)
 

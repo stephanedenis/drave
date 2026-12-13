@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (58)
+## Commits du jour (59)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -66,6 +66,7 @@
 | 21:02 | `397f5b8b3` | A5.4 — cage QSFP1 du FPGA : un module present, mais pas un module 40G optique | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 21:16 | `fe10cda51` | A5.4 — connecteurs : FPGA 0x06 (fibre attachee) vs NIC 0x0C (MPO/SR4) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 21:24 | `4f337da35` | A5.4 — la fibre est branchee : la NIC recoit de la lumiere sur 2-3 voies sur 4 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 21:48 | `42994c5e7` | A5.4 — la direction NIC->FPGA est morte : le module du FPGA ne recoit rien | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -75,7 +76,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 57.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 57.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -126,6 +127,7 @@
 - [reports/rapport-refclk-param.md](../../reports/rapport-refclk-param.md)
 - [reports/rapport-refclk-wiring.md](../../reports/rapport-refclk-wiring.md)
 - [reports/rapport-ring-node-dec.md](../../reports/rapport-ring-node-dec.md)
+- [reports/rapport-rx-fpga.md](../../reports/rapport-rx-fpga.md)
 - [reports/rapport-status-0xE01400.md](../../reports/rapport-status-0xE01400.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
 - [reports/rapport-status-timing.md](../../reports/rapport-status-timing.md)

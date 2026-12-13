@@ -28123,3 +28123,87 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-rx-fpga.md reports/rx-fpga.json reports/INDEX.md do … [772 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 42994c5e7] A5.4 — la direction NIC->FPGA est morte : le module du FPGA ne recoit rien
+ 16 files changed, 239 insertions(+), 24 deletions(-)
+ create mode 100644 reports/rapport-rx-fpga.md
+ create mode 100644 reports/rx-fpga.json
+42994c5e7 A5.4 — la direction NIC->FPGA est morte : le module du FPGA ne recoit rien
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 180 : **les deux directions sont mesurées** — la fibre est partiellement défaillante
+
+**Ce que j'ai mesuré, sens par sens**, avec l'I2C que j'ai ajouté au design :
+
+| direction | résultat |
+|---|---|
+| **FPGA → NIC** | lumière reçue sur **2 voies / 4** (p6p1) et **3 / 4** (p6p2) |
+| **NIC → FPGA** | **0 voie / 4** — le module du FPGA ne reçoit **rien** (`0x00000000`) |
+
+**Ce que ça veut dire** : la fibre n'est **pas** morte (de la lumière passe dans un sens), mais elle est **partiellement défaillante** :
+- quelques voies n'arrivent pas d'un côté ;
+- **aucune** n'arrive dans l'autre sens.
+
+Le port de la NIC reste `phys_state: Disabled` et rapporte une puissance d'émission `-inf` — mais son biais laser est à 7 mA, donc **les lasers sont alimentés** : c'est bien le **transport** qui ne suit pas, pas l'électronique.
+
+**Ce qu'il faut faire, dans cet ordre** :
+
+1. **Nettoyer les connecteurs MPO** des deux fibres (côté NIC **et** côté FPGA) — poussière ou doigt gras donnent exactement ce symptôme : quelques voies qui s'éteignent. C'est le geste le plus probable.
+2. **Rebrancher à fond** (le MPO doit cliquer).
+3. Si ça ne suffit pas : **changer la fibre** par une **MPO droite** connue bonne.
+
+**Et une remarque de fond** : les deux bouts sont de **types différents** (module à fibre attachée côté FPGA `0x06`, module SR4 à port MPO côté NIC `0x0C`). Même avec une fibre parfaite, un câble de type **AOC** ne se branche pas dans un **port MPO** — il faut que les deux bouts soient **du même type**.
+
+Dès que tu as nettoyé/rebranché, je relis les **deux directions** et je te dis si les voies sont revenues.
+
+
+## Tour 189
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 181/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 181 : je lis le **biais laser par voie du module FPGA** (offset 0x1A) — si des lasers sont éteints, ça explique les voies manquantes
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/sh<=8'h2A;/sh<=8'h1A;/\" i2c_qsfp.v && grep -n \"sh<=8'h1A\" i2c_qsfp.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeo … [991 caractères tronqués]`
+
+  ```
+61:                    if (widx==2'd0) begin widx<=2'd1; sh<=8'h1A; st<=S_TX; end
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+c1d767a20f748420d2bba3e79513a7df  ring_top.svf
+1-3.3 prog: programmed successfully
+lecture 1 : 00000000
+lecture 2 : 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Les lasers du module FPGA ne rapportent pas de biais (DDM non exposé) — je consolide le **diagnostic physique** en une fiche actionnable
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/diagnostic-physique.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"chaine\": \"carte FPGA QSFP1 (module 0x06, fibre attachee) -> fibre -> NIC SR4 (module 0x0C, port MPO)\",\n  \"mesures\": {\n    \"fpga_vers_nic\": { … [3135 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-diagnostic-physique.md reports/diagnostic-physique. … [975 caractères tronqués]`
