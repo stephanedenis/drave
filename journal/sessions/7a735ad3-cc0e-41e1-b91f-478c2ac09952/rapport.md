@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 68.2 h |
-| Tours | 198 |
-| Messages | 1654 |
-| Appels d'outils | 1288 |
+| Durée | 68.6 h |
+| Tours | 199 |
+| Messages | 1664 |
+| Appels d'outils | 1296 |
 | Fichiers touchés | 15 |
-| Commandes | 1176 |
+| Commandes | 1184 |
 | Sous-agents | 0 |
-| Commits | 252 |
+| Commits | 253 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -433,6 +433,8 @@
 **Tour 197** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 198** — les connecteurs optiques n'étaient pas branchés à l'endroit. c'est corrigé
+
+**Tour 199** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6455,7 +6457,46 @@ Le ring exige **2 ports par carte**. J'ai monté le **design 2 ports** (QSys à 
 
 **Synthèse produite :**
 
-⏵ **La correction du câblage se voit** : `p6p2` passe à **4/4 voies** (ch1 à −4,7 dBm). Je consigne ce progrès
+⏵ **La correction se voit** : `p6p2` reçoit maintenant **4 voies sur 4** (ch1 à −4,7 dBm)
+
+**Les mesures après ton geste** :
+
+| port NIC | voies allumées | détail |
+|---|---|---|
+| **p6p2** | **4 / 4** ✅ | ch1 **−4,7 dBm** (fort), ch2 −22,8, ch3 −22,6, ch4 −18,8 |
+| **p6p1** | 3 / 4 | ch2 **éteinte** (−40 dBm) |
+
+**Côté FPGA** (1-3.3, reprogrammée) : `tx_stable = 1`, `local_fault = 1`, **`deskewed = 0`**.
+**Côté NIC** : `carrier 0` sur les deux ports, `Link detected: no`.
+
+**Donc** : la lumière passe **dans les deux sens** sur au moins un port — c'est **un vrai pas en avant**. Mais le **PCS ne s'aligne pas** : les voies arrivent, mais pas dans l'ordre (ou pas avec un flux valide).
+
+**Ce qu'il me reste à tester** (logiciel) :
+1. **l'ordre des voies** (un *lane reversal* est fréquent sur ces câbles MPO) — je peux inverser l'assignation des 4 voies dans le design et rebuilder ;
+2. la **validité du flux TX** 40GBASE-R.
+
+**Ce que tu peux vérifier en 30 secondes** :
+- le connecteur de **`p6p1`** : sa **voie 2** est encore éteinte → il est peut-être **à moitié enfoncé** (ou le connecteur est sale) ;
+- **quel port NIC va sur quelle carte** ? Si `p6p2` (le bon, 4/4) va sur **1-3.3**, on a toutes les chances de faire le lien.
+
+Je tente l'inversion des voies au prochain round — sauf si tu me dis autre chose.
+
+### Tour 199 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Force 40G mode on the NIC ports
+- bash — Test the lane reversal in the design
+- bash — Apply the correct lane reversal and build
+- bash — Program the reversed design and measure
+- bash — Read the kernel log for the NIC link messages
+- bash — Restore the nominal lane order and rebuild
+- bash — Write the lane reversal fiche and update the state
+- bash — Trim and commit the lane reversal negative
+
+**Synthèse produite :**
+
+⏵ L'inversion des voies ne change rien et le driver est propre — je consigne ces deux négatifs
 
 ## 3. Travail accompli
 
@@ -6521,7 +6562,7 @@ Le ring exige **2 ports par carte**. J'ai monté le **design 2 ports** (QSys à 
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1136 autres
+- … et 1144 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6920,5 +6961,6 @@ Le ring exige **2 ports par carte**. J'ai monté le **design 2 ports** (QSys à 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-12' docs/pilotage/en-cours.md | head -3; sed -i 's/2026-12-12, 9 h 20 HNE/2026-12-13, 0 h
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

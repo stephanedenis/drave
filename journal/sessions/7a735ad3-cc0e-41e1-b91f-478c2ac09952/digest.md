@@ -29681,3 +29681,189 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; cablage corrige : p6p2 4/4 voies\", \" ; cablage OK (4/4)\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_co … [1108 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-13)
+[check 0]
+[s/v7 da7f5254c] A5.4 — cablage optique corrige : p6p2 recoit maintenant 4 voies sur 4
+ 11 files changed, 299 insertions(+), 19 deletions(-)
+ create mode 100644 reports/cablage-corrige.json
+ create mode 100644 reports/rapport-cablage-corrige.md
+da7f5254c A5.4 — cablage optique corrige : p6p2 recoit maintenant 4 voies sur 4
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ **La correction se voit** : `p6p2` reçoit maintenant **4 voies sur 4** (ch1 à −4,7 dBm)
+
+**Les mesures après ton geste** :
+
+| port NIC | voies allumées | détail |
+|---|---|---|
+| **p6p2** | **4 / 4** ✅ | ch1 **−4,7 dBm** (fort), ch2 −22,8, ch3 −22,6, ch4 −18,8 |
+| **p6p1** | 3 / 4 | ch2 **éteinte** (−40 dBm) |
+
+**Côté FPGA** (1-3.3, reprogrammée) : `tx_stable = 1`, `local_fault = 1`, **`deskewed = 0`**.
+**Côté NIC** : `carrier 0` sur les deux ports, `Link detected: no`.
+
+**Donc** : la lumière passe **dans les deux sens** sur au moins un port — c'est **un vrai pas en avant**. Mais le **PCS ne s'aligne pas** : les voies arrivent, mais pas dans l'ordre (ou pas avec un flux valide).
+
+**Ce qu'il me reste à tester** (logiciel) :
+1. **l'ordre des voies** (un *lane reversal* est fréquent sur ces câbles MPO) — je peux inverser l'assignation des 4 voies dans le design et rebuilder ;
+2. la **validité du flux TX** 40GBASE-R.
+
+**Ce que tu peux vérifier en 30 secondes** :
+- le connecteur de **`p6p1`** : sa **voie 2** est encore éteinte → il est peut-être **à moitié enfoncé** (ou le connecteur est sale) ;
+- **quel port NIC va sur quelle carte** ? Si `p6p2` (le bon, 4/4) va sur **1-3.3**, on a toutes les chances de faire le lien.
+
+Je tente l'inversion des voies au prochain round — sauf si tu me dis autre chose.
+
+
+## Tour 199
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 190/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 190 : je force le mode 40G côté NIC (speed/duplex/autoneg) et je relis le carrier
+
+- **bash** `{"command": "timeout 90 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c 'for d in p6p1 p6p2; do echo \"== $d\"; /usr/sbin/ethtool -s $d speed 40000 duplex full autoneg off 2>&1 | head -2; sleep 2; cat /sys/class/net/$d/carrier; /usr/sbin/ethtool $d 2>&1 | gre … [133 caractères tronqués]`
+
+  ```
+== p6p1
+0
+	Speed: Unknown!
+	Auto-negotiation: off
+	Link detected: no
+== p6p2
+0
+	Speed: Unknown!
+	Auto-negotiation: off
+	Link detected: no
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 190 : je teste l'**inversion de l'ordre des voies** (MPO) sur le design, puis je programme et mesure
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.qsf ring_top_qsf_before_rev.bak && python3 - <<'PY'\nimport pathlib, re\np = pathlib.Path(\"ring_top.qsf\"); t = p.read_text()\n# TX pairs: 0<->3, 1<->2 ; RX idem\npairs = [('PIN_J4','PIN_J3','PIN_C4','PIN_C3','\"TX[0]\"','\"TX[3]\"'),\n         ('PIN_G … [1322 caractères tronqués]`
+
+  ```
+reversal OK
+set_location_assignment PIN_C4 -to "TX[0]"
+set_location_assignment PIN_J3 -to "TX[0](n)"
+set_location_assignment PIN_J4 -to "TX[3]"
+set_location_assignment PIN_C3 -to "TX[3](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[0]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[3]"
+set_instance_assignment -name XCVR_TX_VOD 10 -to "TX[0]"
+set_instance_assignment -name XCVR_TX_VOD 10 -to "TX[3]"
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+    Error: Total CPU time (on all processors): 00:00:58
+    Error: Total CPU time (on all processors): 00:00:01
+b9aa8c188e3400182a67273904eb4843  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Mon swap a cassé les paires p/n (l'`(n)` est dans les guillemets). Je restaure et j'applique l'inversion **correctement**
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_qsf_before_rev.bak ring_top.qsf && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\"); t = p.read_text()\nswaps = [\n ('\"TX[0]\"', 'PIN_J4', 'PIN_J3', 'PIN_C4', 'PIN_C3'),\n ('\"TX[1]\"', 'PIN_G4', 'PIN_G3', 'PIN_E4', 'PIN_E3'),\n ('\ … [1296 caractères tronqués]`
+
+  ```
+swap OK
+set_location_assignment PIN_C4 -to "TX[0]"
+set_location_assignment PIN_C3 -to "TX[0](n)"
+set_location_assignment PIN_J4 -to "TX[3]"
+set_location_assignment PIN_J3 -to "TX[3](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[0]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "TX[3]"
+set_instance_assignment -name XCVR_TX_VOD 10 -to "TX[0]"
+set_instance_assignment -name XCVR_TX_VOD 10 -to "TX[3]"
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+a92b3a73b48a6cadd0a19d9a4f2d7edc  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Build OK avec l'inversion — je programme 1-3.3 et je mesure (FPGA + NIC)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'cat > /tmp/p1_rev.svf' < /home/stephane/fpga-work/e40/ring_top.svf; printf \"1-3.3 prog: \"; timeout 300 ssh rig 'timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.3\" -c \"adapter speed 600 … [591 caractères tronqués]`
+
+  ```
+1-3.3 prog: programmed successfully
+lecture 1 : a5a501e6
+lecture 2 : a5a501e6
+=== NIC ===
+p6p1 carrier=0
+p6p2 carrier=0
+  ```
+
+### 🤖 Assistant
+
+⏵ L'inversion ne change rien. Je lis le **dmesg** (via le conteneur root) pour voir ce que le driver dit du lien
+
+- **bash** `{"command": "timeout 90 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c 'dmesg 2>/dev/null | grep -iE \"mlx4|p6p|link\" | tail -20' 2>&1 | head -25", "description": "Read the kernel log for the NIC link messages", "timeoutMs": 150000}`
+
+  ```
+[   22.116287] [    T812] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+[40038.191522] [   T1098] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Down
+[40054.812668] [  T81522] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+[51694.204032] [ T161566] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Down
+[51753.652488] [ T161566] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[51797.101432] [ T161566] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Down
+[51867.027724] [ T161566] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+[51959.213927] [    T344] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Down
+[52017.762381] [   T1098] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[52061.681308] [ T161566] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Down
+[52130.926649] [ T204504] igb 0000:06:00.0 enp6s0: igb: enp6s0 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX/TX
+[253038.461575] [T2457883] mlx4_en: p6p1: Close port called
+[253039.499876] [T24
+… [505 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le dmesg ne montre **aucune erreur** du driver (le port passe en 40G, pas de lien). Je reviens au design nominal et je consigne
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_qsf_before_rev.bak ring_top.qsf && grep -E 'to \"TX\\[0\\]|to \"TX\\[3\\]' ring_top.qsf | head -2; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map ring_top 2>&1 | grep - … [401 caractères tronqués]`
+
+  ```
+set_location_assignment PIN_J4 -to "TX[0]"
+set_location_assignment PIN_J3 -to "TX[0](n)"
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+cc967c6bddc8ea25e82446ba9035a587  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ L'inversion des voies ne change rien et le driver est propre — je consigne ces deux négatifs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/inversion-voies.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"essai\": \"inversion de l'ordre des voies (TX0<->TX3, TX1<->TX2, RX0<->RX3, RX1<->RX2) dans le QSF\",\n  \"resultat\": {\"statut_fpga_1-3.3\": \"0xA5A501 … [2623 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; cablage OK ; inversion voies = rien\", \" ; cablage OK\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours … [1202 caractères tronqués]`

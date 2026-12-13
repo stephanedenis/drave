@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-13",
+  "essai": "inversion de l'ordre des voies (TX0<->TX3, TX1<->TX2, RX0<->RX3, RX1<->RX2) dans le QSF",
+  "resultat": {"statut_fpga_1-3.3": "0xA5A501E6 (identique : tx_stable=1, local_fault=1, deskewed=0)", "carrier_nic": "0 sur p6p1 et p6p2"},
+  "constat": "l'inversion des voies ne change ni le statut FPGA ni le carrier NIC : l'ordre des voies n'est pas la cause",
+  "dmesg": "aucune erreur mlx4 : le port passe en 40G (Setting Speed to 40000, Port link mode changed), pas de lien, pas d'erreur de module",
+  "interpretation": "la NIC voit la lumiere mais ne verrouille pas ; ni l'ordre des voies ni le driver ne sont en cause. Reste le flux TX du FPGA ou la compatibilite des modules (No CDR)",
+  "reserves": ["le module SR4 declare 'No CDR in TX/RX'", "le FPGA tx_stable=1 mais on ne sait pas si le flux 64b/66b est valide", "le desequilibre optique (ch1 -4,7 vs ch2 -22,8) peut saturer/atténuer une voie"],
+  "suite": "essayer un module SR4 avec CDR, ou verifier le flux TX (PRBS) cote FPGA"
+}
