@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "decouverte": "la machine locale EST Hauru (hostname = Hauru) : la NIC 2x40G est locale, plus besoin de SSH",
+  "nic": {
+    "p6p1": {"carrier": 0, "operstate": "down", "speed": -1, "ethtool": "Port FIBRE, Speed Unknown, Link detected: no, autoneg off", "phys_state": "3 Disabled", "state": "1 DOWN"},
+    "p6p2": {"carrier": 0, "operstate": "down", "phys_state": "3 Disabled", "state": "1 DOWN", "rate": "40 Gb/sec (4X QDR)"},
+    "stats": {"rx_bytes": 0, "tx_bytes": 0, "rx_packets": 0, "tx_packets": 0}
+  },
+  "acces": {"root": "non (sudo demande un mot de passe)", "ethtool_m": "non (root)", "dmesg": "non", "journalctl": "vide"},
+  "constat": "les deux ports NIC sont physiquement Disabled (pas en polling) et ne voient aucun carrier ; le FPGA 1-3.2/1-3.3 emet (tx stable)",
+  "interpretation": "le NIC ne detecte pas le module ou le port est desactive : sans module, il ne peut pas etablir le lien meme si la carte emet",
+  "reserves": ["pas d'acces root pour lire le module", "le module cote NIC n'est pas verifie", "phys_state Disabled peut aussi venir du firmware"],
+  "suite": "verifier physiquement les modules cote NIC (utilisateur) ou obtenir root pour ethtool -m"
+}

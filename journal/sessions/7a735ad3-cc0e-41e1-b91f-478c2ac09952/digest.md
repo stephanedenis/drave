@@ -26948,3 +26948,228 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-surveillance-cartes.md reports/surveillance-cartes. … [707 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 494772961] A5.4 — surveillance : 1-3.2 et 1-3.3 stables a 0xA5A50002 sur ~100 s
+ 16 files changed, 236 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-surveillance-cartes.md
+ create mode 100644 reports/surveillance-cartes.json
+494772961 A5.4 — surveillance : 1-3.2 et 1-3.3 stables a 0xA5A50002 sur ~100 s
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 174 : les **cartes sont prêtes à émettre** — le problème est maintenant côté NIC/câble
+
+**Le résultat** : sur **~100 s** et 5 échantillons, **1-3.2** et **1-3.3** restent à **`0xA5A50002`** :
+- `tx_lanes_stable = 1` → **elles émettent** ;
+- `local_fault = 0` → **aucun défaut** ;
+- `lanes_deskewed = 0` → **rien n'est reçu**.
+
+**Donc** : les deux cartes sont **saines et prêtes**. Ce qui manque est **en face** — la NIC, ou le câble. Je **ne peux pas joindre Hauru** depuis ici (pas d'accès SSH dans ma configuration), donc ce côté-là est pour toi.
+
+**Trois choses, par ordre d'utilité** :
+
+1. **Où est branché le câble 40G ?** Sur quelle carte et quel cage (QSFP0/QSFP1) ? Si tu me le dis, je sais immédiatement si c'est la bonne.
+2. **S'il n'est pas sur 1-3.2 ou 1-3.3** : débranche-le et mets-le sur l'une des deux, cage **QSFP1**. Puis **débranche/rebranche le module côté NIC**.
+3. **Sur Hauru**, sans root, quatre commandes me donneraient l'état exact de la NIC :
+   ```
+   cat /sys/class/net/p6p1/carrier
+   cat /sys/class/net/p6p1/operstate
+   cat /sys/class/net/p6p1/speed
+   cat /sys/class/net/p6p1/statistics/rx_bytes
+   ```
+   Colle-moi la sortie et je saurai si la NIC voit quelque chose.
+
+Dès que le câble est sur une carte saine, je relis le statut : si **`lanes_deskewed` passe à 1**, le lien est aligné.
+
+
+## Tour 183
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 175/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 175 : je cherche si Hauru est joignable (adresse, inventaire du rig)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && grep -rln 'hauru\\|Hauru' equipment-rig/ 2>/dev/null | head -5; echo '=== inventaire ==='; grep -rn '10\\.42\\.\\|HostName' equipment-rig/*.md equipment-rig/*/*.md equipment-rig/*.yaml equipment-rig/*.yml 2>/dev/null | head -12", "descriptio … [58 caractères tronqués]`
+
+  ```
+equipment-rig/config/rig.env
+equipment-rig/config/rig.local.env
+equipment-rig/docs/adr/0004-docker-export-image.md
+equipment-rig/docs/adr/0001-nfs-root-overlay.md
+equipment-rig/docs/adr/0002-dedicated-lab-nic.md
+=== inventaire ===
+equipment-rig/README.md:20:              │  dnsmasq : DHCP + TFTP (10.42.0.1)                            │
+equipment-rig/README.md:24:             enp6s0 │ 10.42.0.1/24  (segment isolé, pas de passerelle par défaut)
+equipment-rig/README.md:34:2. dnsmasq lui donne `10.42.0.21`, le chargeur iPXE puis le menu de boot.
+equipment-rig/README.md:95:l'adresse fixe `10.42.0.21` et le nom `gw-b856d.lab.rig` :
+equipment-rig/README.md:152:Le segment `10.42.0.0/24` est **physiquement isolé** : il ne relie que Hauru et
+equipment-rig/docs/architecture.md:16:│  dnsmasq ── DHCP 10.42.0.0/24 ─┐                                     │
+equipment-rig/docs/architecture.md:25:│  enp6s0 10.42.0.1/24 ─────────────────┼──────────────────────┐       │
+equipment-rig/docs/architecture.md:38:Le segment `10.42.0.0/24` ne transporte que le trafic du lab. Il n'y a **pas de
+equipment-rig/docs/architecture.md:106:  -> noyau: ip=dhcp, nfsroot=10.42.0.1:/srv/rig/images/trixie/rootfs
+equipment-
+… [292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 175 : Hauru est peut-être **la machine locale** (elle sert le rootfs du rig) — je vérifie
+
+- **bash** `{"command": "hostname; echo '--- interfaces ---'; ip -br link 2>/dev/null | head -10; echo '--- p6p1 ---'; cat /sys/class/net/p6p1/carrier 2>/dev/null; cat /sys/class/net/p6p1/operstate 2>/dev/null; cat /sys/class/net/p6p1/speed 2>/dev/null", "description": "Check if this machine is Hauru and read t … [14 caractères tronqués]`
+
+  ```
+Hauru
+--- interfaces ---
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp6s0           UP             64:00:6a:55:1b:97 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+enp0s25          UP             64:00:6a:55:1b:60 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+p6p1             DOWN           50:6b:4b:57:23:b0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+p6p2             DOWN           50:6b:4b:57:23:b1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+virbr0           DOWN           52:54:00:08:5d:e9 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+docker0          DOWN           0e:eb:10:4e:20:e8 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+--- p6p1 ---
+0
+down
+-1
+  ```
+
+### 🤖 Assistant
+
+⏵ **Je suis sur Hauru** — la NIC est locale ! Je lis son état et le module (avec sudo si possible)
+
+- **bash** `{"command": "echo '=== ethtool p6p1 ==='; ethtool p6p1 2>&1 | head -20; echo '=== sudo -n ? ==='; sudo -n true 2>&1 | head -2; echo '=== module (sudo) ==='; sudo -n /usr/sbin/ethtool -m p6p1 2>&1 | head -12", "description": "Read the NIC state and module EEPROM", "timeoutMs": 60000}`
+
+  ```
+=== ethtool p6p1 ===
+bash: line 1: ethtool: command not found
+=== sudo -n ? ===
+sudo: a password is required
+=== module (sudo) ===
+sudo: a password is required
+  ```
+
+### 🤖 Assistant
+
+⏵ `ethtool` n'est pas dans le PATH et sudo demande un mot de passe — j'utilise `/usr/sbin/ethtool` (lecture non privilégiée)
+
+- **bash** `{"command": "/usr/sbin/ethtool p6p1 2>&1 | head -22; echo '=== stats ==='; /usr/sbin/ethtool -S p6p1 2>&1 | head -12; echo '=== dmesg ==='; dmesg 2>&1 | tail -3", "description": "Read the NIC link details with the full path", "timeoutMs": 60000}`
+
+  ```
+netlink error: Operation not permitted
+Settings for p6p1:
+	Supported ports: [ FIBRE ]
+	Supported link modes:   10000baseKX4/Full
+	                        40000baseCR4/Full
+	                        40000baseSR4/Full
+	                        56000baseCR4/Full
+	                        56000baseSR4/Full
+	                        1000baseX/Full
+	                        10000baseCR/Full
+	                        10000baseSR/Full
+	Supported pause frame use: Symmetric Receive-only
+	Supports auto-negotiation: Yes
+	Supported FEC modes: Not reported
+	Advertised link modes:  10000baseKX4/Full
+	                        40000baseCR4/Full
+	                        40000baseSR4/Full
+	                        1000baseX/Full
+	                        10000baseCR/Full
+	                        10000baseSR/Full
+	Advertised pause frame use: Symmetric
+	Advertised auto-negotiation: Yes
+=== stats ===
+NIC statistics:
+     rx_packets: 0
+     tx_packets: 0
+     rx_bytes: 0
+     tx_bytes: 0
+     rx_errors: 0
+     tx_errors: 0
+     rx_dropped: 0
+     tx_dropped: 0
+     multicast: 0
+     collisions: 0
+     rx_length_errors: 0
+=== dmesg ===
+dmesg: read kernel buffer failed: Operation not permitted
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis l'état physique du port (POLLING vs DISABLED) — c'est le discriminateur clé
+
+- **bash** `{"command": "for p in 1 2; do echo \"=== port $p ===\"; for f in phys_state state rate; do printf \"$f: \"; cat /sys/class/infiniband/mlx4_0/ports/$p/$f 2>/dev/null || echo '-'; done; done; echo '=== ethtool fin ==='; /usr/sbin/ethtool p6p1 2>&1 | tail -12", "description": "Read the physical state o … [37 caractères tronqués]`
+
+  ```
+=== port 1 ===
+phys_state: 3: Disabled
+state: 1: DOWN
+rate: 10 Gb/sec (1X QDR)
+=== port 2 ===
+phys_state: 3: Disabled
+state: 1: DOWN
+rate: 40 Gb/sec (4X QDR)
+=== ethtool fin ===
+	Advertised pause frame use: Symmetric
+	Advertised auto-negotiation: Yes
+	Advertised FEC modes: Not reported
+	Speed: Unknown!
+	Duplex: Unknown! (255)
+	Auto-negotiation: off
+	Port: FIBRE
+	PHYAD: 0
+	Transceiver: internal
+        Current message level: 0x00000014 (20)
+                               link ifdown
+	Link detected: no
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux ports NIC sont **`phys_state: Disabled`** (pas même en polling) — je cherche la trace du driver
+
+- **bash** `{"command": "echo '=== rdma ==='; rdma link show 2>&1 | head -6; echo '=== ibstat ==='; /usr/sbin/ibstat -p 2>&1 | head -8; echo '=== journal mlx4 ==='; journalctl -k 2>&1 | grep -i 'mlx4\\|link' | tail -8; echo '=== ip -d ==='; ip -d link show p6p1 2>&1 | head -6", "description": "Look for driver t … [53 caractères tronqués]`
+
+  ```
+=== rdma ===
+bash: line 1: rdma: command not found
+=== ibstat ===
+0x526b4bfffe5723b0
+0x526b4bfffe5723b1
+=== journal mlx4 ===
+=== ip -d ===
+4: p6p1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN mode DEFAULT group default qlen 1000
+    link/ether 50:6b:4b:57:23:b0 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 9900 addrgenmode none numtxqueues 256 numrxqueues 128 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 portid 506b4b03005723b0 parentbus pci parentdev 0000:a1:00.0 
+    altname enp161s0
+    altname ens8191
+    altname enx506b4b5723b0
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte majeure : je suis sur Hauru** — je peux lire la NIC directement. `phys_state: Disabled` sur les 2 ports. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/hauru-local.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"decouverte\": \"la machine locale EST Hauru (hostname = Hauru) : la NIC 2x40G est locale, plus besoin de SSH\",\n  \"nic\": {\n    \"p6p1\": {\"carrier\": 0, … [3170 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; NIC locale (Hauru) : phys_state Disabled\", \" ; NIC locale : Disabled\")\np.write_text(t)\nEOF\npython3 tools/ … [1162 caractères tronqués]`

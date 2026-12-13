@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 55.7 h |
-| Tours | 182 |
-| Messages | 1509 |
-| Appels d'outils | 1175 |
+| Durée | 55.8 h |
+| Tours | 183 |
+| Messages | 1519 |
+| Appels d'outils | 1183 |
 | Fichiers touchés | 15 |
-| Commandes | 1066 |
+| Commandes | 1074 |
 | Sous-agents | 0 |
-| Commits | 235 |
+| Commits | 236 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -397,6 +397,8 @@
 **Tour 181** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 182** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 183** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5811,7 +5813,46 @@ Dès que c'est fait, je relis le statut : si **`lanes_deskewed` passe à 1**, le
 
 **Synthèse produite :**
 
-⏵ **Stable sur ~100 s** : 1-3.2 et 1-3.3 restent à `0xA5A50002` — TX sain, mais rien reçu. Je consigne
+⏵ Round 174 : les **cartes sont prêtes à émettre** — le problème est maintenant côté NIC/câble
+
+**Le résultat** : sur **~100 s** et 5 échantillons, **1-3.2** et **1-3.3** restent à **`0xA5A50002`** :
+- `tx_lanes_stable = 1` → **elles émettent** ;
+- `local_fault = 0` → **aucun défaut** ;
+- `lanes_deskewed = 0` → **rien n'est reçu**.
+
+**Donc** : les deux cartes sont **saines et prêtes**. Ce qui manque est **en face** — la NIC, ou le câble. Je **ne peux pas joindre Hauru** depuis ici (pas d'accès SSH dans ma configuration), donc ce côté-là est pour toi.
+
+**Trois choses, par ordre d'utilité** :
+
+1. **Où est branché le câble 40G ?** Sur quelle carte et quel cage (QSFP0/QSFP1) ? Si tu me le dis, je sais immédiatement si c'est la bonne.
+2. **S'il n'est pas sur 1-3.2 ou 1-3.3** : débranche-le et mets-le sur l'une des deux, cage **QSFP1**. Puis **débranche/rebranche le module côté NIC**.
+3. **Sur Hauru**, sans root, quatre commandes me donneraient l'état exact de la NIC :
+   ```
+   cat /sys/class/net/p6p1/carrier
+   cat /sys/class/net/p6p1/operstate
+   cat /sys/class/net/p6p1/speed
+   cat /sys/class/net/p6p1/statistics/rx_bytes
+   ```
+   Colle-moi la sortie et je saurai si la NIC voit quelque chose.
+
+Dès que le câble est sur une carte saine, je relis le statut : si **`lanes_deskewed` passe à 1**, le lien est aligné.
+
+### Tour 183 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Look for Hauru's address in the equipment inventory
+- bash — Check if this machine is Hauru and read the NIC state
+- bash — Read the NIC state and module EEPROM
+- bash — Read the NIC link details with the full path
+- bash — Read the physical state of the NIC ports
+- bash — Look for driver traces about the module and link
+- bash — Write the Hauru local fiche and update the state
+- bash — Commit the Hauru local discovery
+
+**Synthèse produite :**
+
+⏵ **Découverte majeure : je suis sur Hauru** — je peux lire la NIC directement. `phys_state: Disabled` sur les 2 ports. Je consigne
 
 ## 3. Travail accompli
 
@@ -5877,7 +5918,7 @@ Dès que c'est fait, je relis le statut : si **`lanes_deskewed` passe à 1**, le
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1026 autres
+- … et 1034 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6260,4 +6301,5 @@ Dès que c'est fait, je relis le statut : si **`lanes_deskewed` passe à 1**, le
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

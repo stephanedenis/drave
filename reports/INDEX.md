@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1034 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1035 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -313,6 +313,7 @@
 | [rapport-gros-modeles-spikes.md](rapport-gros-modeles-spikes.md) | Les plus gros modèles spike publics — le Nord 1,088B tourne (PPL 458), le 618M fait 266, le 140M 415 ; le SpikeGPT 216M reste le meilleur (201) et le 7B n'a pas de poids |
 | [rapport-habituation.md](rapport-habituation.md) | L'habituation (soustraire le passé) n'apporte RIEN — le réseau calcule déjà la différence |
 | [rapport-harnais.md](rapport-harnais.md) | Drave — harnais de test : qualité et débit variable |
+| [rapport-hauru-local.md](rapport-hauru-local.md) | Je suis sur Hauru : la NIC est locale, `phys_state: Disabled` sur les deux ports |
 | [rapport-hc-permutation.md](rapport-hc-permutation.md) | Hyper-connexions de V4-Flash : les 16 connexions sont une PERMUTATION |
 | [rapport-hebbien-produits.md](rapport-hebbien-produits.md) | A6.1 — les produits hebbiens n'ajoutent presque rien : +0,0045 de R² |
 | [rapport-horloge-125m.md](rapport-horloge-125m.md) | L'horloge 125 MHz est morte : la PCS/MAC est tenue en reset |
