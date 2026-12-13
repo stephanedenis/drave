@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1053 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1054 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -143,6 +143,7 @@
 | [rapport-c9-echange-experts.md](rapport-c9-echange-experts.md) | C9 sur un modèle routé : échanger les choix d'experts ne transfère RIEN d'utilisable |
 | [rapport-c9-lateralite.md](rapport-c9-lateralite.md) | C9 — latéralité : l'échange est exact, il ne crée pas de gain, et il récupère un jumeau dégradé à hauteur de sa moyenne |
 | [rapport-cablage-corrige.md](rapport-cablage-corrige.md) | Câblage corrigé : `p6p2` reçoit maintenant **4 voies sur 4** |
+| [rapport-cablage-v2.md](rapport-cablage-v2.md) | Câblage v2 : 3/4 voies des deux côtés, même voie 1 éteinte ; 2 JTAG débranchés |
 | [rapport-cache-chunker-applique.md](rapport-cache-chunker-applique.md) | B13 — le cache du chunker appliqué : ×139 en chunker, ×1 en défaut (S domine) |
 | [rapport-cache-chunker.md](rapport-cache-chunker.md) | Cache du chunker — validation indépendante : ×11,0 à 160 tokens, égalité 612/612 |
 | [rapport-cache-experts-vram.md](rapport-cache-experts-vram.md) | Rapport — un cache d'experts en VRAM pour Kimi-K3 : mesuré, et pourquoi c'est non |

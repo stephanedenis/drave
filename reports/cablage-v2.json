@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-13",
+  "action_utilisateur": "une paire de ports etait inversee ; corrige, desormais le port du haut va dans le port du bas de la suivante",
+  "oma_apres": {
+    "p6p1": {"ch1": "-40.00 (eteinte)", "ch2": "-22.84", "ch3": "-22.60", "ch4": "-16.60"},
+    "p6p2": {"ch1": "-40.00 (eteinte)", "ch2": "-22.52", "ch3": "-22.60", "ch4": "-18.36"}
+  },
+  "constat": "les deux ports NIC ont maintenant 3/4 voies, avec la MEME voie 1 eteinte ; la ch1 de p6p2 etait allumee (-4,74) avant la correction et ne l'est plus",
+  "nic": {"carrier_p6p1": 0, "carrier_p6p2": 0, "link_detected": "no"},
+  "ftdi": {"presents": ["1-3.1", "1-3.4"], "absents": ["1-3.2", "1-3.3"], "erreur": "no device found ... at bus location 1-3.2 / 1-3.3"},
+  "fpga_lus": {"1-3.1": "0xA5A501E0", "1-3.4": "0xA5A501E0"},
+  "interpretation": "le cablage est coherent (haut->bas) mais le lien ne monte pas ; la voie 1 est eteinte sur les deux ports NIC et les adaptateurs JTAG des cartes 1-3.2/1-3.3 sont debranches",
+  "reserves": ["seules 2 cartes sur 4 sont lisibles", "tx_stable=0 sur les 2 cartes lues (ancien design)", "la voie 1 pourrait etre le point commun cote FPGA ou cote module NIC"],
+  "suite": "rebrancher les 2 adaptateurs JTAG, relire les 4 cartes, puis tester la voie 1"
+}

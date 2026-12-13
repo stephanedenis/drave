@@ -5,13 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **1 session(s)** · **3 thème(s)**
+**7 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
+| docs | 1 | [docs.md](docs.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -19,7 +20,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 69.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 71.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -31,6 +32,7 @@
 | 09:11 | `07195d543` | A5.4 — inversion des voies : aucun changement ; le driver NIC est propre |
 | 09:15 | `569b13986` | A5.4 — le client Avalon-ST du MAC n'est pas connecte (vide de design) |
 | 09:32 | `73626718e` | A5.4 — les ports l4_tx/l4_rx du MAC sont exportes (data path du ring) |
+| 09:37 | `5be2aeb8d` | A5.4 — roadmap : optique OK, la NIC ne verrouille pas, ring 2 ports impossible |
 
 ## Le récit de la journée (écrit à la main)
 

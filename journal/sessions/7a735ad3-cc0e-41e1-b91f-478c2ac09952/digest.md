@@ -30534,3 +30534,274 @@ Approval prompts are disabled in this session: actions that require approval are
 ⏵ Je committe la mise à jour de la roadmap (avec l'état, requis par la porte)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git diff --cached --check; echo \"[check $?]\"; git commit -F - <<'EOF'\nA5.4 — roadmap : optique OK, la NIC ne verrouille pas, ring 2 ports impossible\n\nLe lien 40G n'es … [625 caractères tronqués]`
+
+  ```
+[check 0]
+[s/v7 5be2aeb8d] A5.4 — roadmap : optique OK, la NIC ne verrouille pas, ring 2 ports impossible
+ 11 files changed, 424 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-13/portes.md
+5be2aeb8d A5.4 — roadmap : optique OK, la NIC ne verrouille pas, ring 2 ports impossible
+  état · dernier fait 5be2aeb8d · dernier état 5be2aeb8d
+  ✅ aucun fait commité après le dernier état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 193 : **roadmap remise au réel** — optique OK, NIC sans verrou, ring 2 ports impossible
+
+**La roadmap dit maintenant l'état vrai** :
+- le lien n'est **plus** « bloqué par la PMA » — le câblage corrigé donne **4/4 voies** reçues par la NIC (ch1 à **−4,7 dBm**) ;
+- mais **la NIC ne verrouille pas** — modules **sans CDR**, `Link Test` du self-test en échec ;
+- **le ring à 2 ports par carte est impossible** sur cette carte — canaux QSFP0/QSFP1 dans le **même triplet**, refclk QSFP0 non HSSI.
+
+**Bilan de ce qui est acquis** :
+- **optique** : la lumière passe dans les deux sens, 4/4 sur un port ;
+- **design FPGA** : 1 port refit (0 erreur), **`l4_tx`/`l4_rx` exportés** (le data path du ring est prêt) ;
+- **ring 5 nœuds** : **7/7 en simulation**, reproductible ;
+- **documentation** : tout est mesuré, écrit, committé (fiches + JSON + état + roadmap).
+
+**Les deux verrous restants sont matériels** :
+1. **le lien** : il faut un **DAC 40G passif** ou un **module SR4 avec CDR** — c'est le test qui tranche entre optique et FPGA/NIC ;
+2. **le ring 2 ports** : la carte Storey Peak ne le permet pas (triplet partagé + pas de refclk QSFP0 utilisable).
+
+**Ce que j'attends de toi** :
+- **as-tu un DAC ou un autre module** à essayer ? (débloque le lien)
+- **ou on acte** que le ring 5 nœuds reste **simulation seulement** sur cette carte, et on passe à la suite ?
+
+Sans l'un des deux, je ne peux pas aller plus loin sur ce chantier.
+
+
+## Tour 203
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 194/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 194 : les deux verrous sont matériels et persistent — je relis le goal et je le marque bloqué
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":8,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":194,"maxGoalRounds":400},"activation":"armed"}
+  ```
+
+- **update_goal** `{"action": "blocked", "blocked_reason": "Deux conditions materielles persistent. (1) Le lien 40G : l'optique est desormais OK (4/4 voies recues par la NIC, ch1 -4,7 dBm apres la correction du cablage par l'utilisateur), le driver mlx4 est propre, mais la NIC ne verrouille pas ; son self-test echoue  … [816 caractères tronqués]`
+
+> **Objectif** (block) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":9,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"blocked","roundsStarted":194,"maxGoalRounds":400,"blockedReason":{"code":"model-reported","message":"Deux conditions materielles persistent. (1) Le lien 40G : l'optique est desormais OK (4/4 voies recues par la NIC, ch1 -4,7 dBm apres la correction du cablage par l'utilisateur), le driver mlx4 est propre, mais la NIC ne verrouille pas ; son self-test echoue uniquement sur le Link Test (loopback, registre, speed et interrupt passent). Les modules NIC declarent 'No CDR in TX/RX'. Il faut un DAC 40G passif ou un module SR4 avec CDR pour trancher entre optique et FPGA/NIC, materiel que je n'ai pas. (2) Le ring 5 noeuds : chaque noeud a besoin de 2 ports 40G, mais le design 2 ports est infaisable sur la carte S
+… [416 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+<goal_blocked>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Blocked: "Deux conditions materielles persistent. (1) Le lien 40G : l'optique est desormais OK (4/4 voies recues par la NIC, ch1 -4,7 dBm apres la correction du cablage par l'utilisateur), le driver mlx4 est propre, mais la NIC ne verrouille pas ; son self-test echoue uniquement sur le Link Test (loopback, registre, speed et interrupt passent). Les modules NIC declarent 'No CDR in TX/RX'. Il faut un DAC 40G passif ou un module SR4 avec CDR pour trancher entre optique et FPGA/NIC, materiel que je n'ai pas. (2) Le ring 5 noeuds : chaque noeud a besoin de 2 ports 40G, mais le design 2 ports est infaisable sur la carte Storey Peak avec l'IP alt_e40 : les canaux QSFP0 et QSFP1 partagent le meme triplet de transceiver (deux controleurs de reconfiguration interdits) et le refclk de QSFP0 n'est pas un refclk HSSI (R5/R6 non bonde, N7 une DIFFIO ordinaire). Le ring 5 noeuds reste valide en simulation (7/7). Le design 1 port est restaure et refit (0 erreur) et le data path du ring (l4_tx/l4_rx) est exporte."
+The goal is marked blocked and this autonomous run is ending. Write the closing message to the user now: state what has been completed so far, describe the concrete blocking condition and what you tried, and say exactly what you need from the user to continue. Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_blocked>
+
+### 🤖 Assistant
+
+## Le point
+
+**Deux verrous matériels**, tous deux documentés et committés. Tout ce qui pouvait être fait en logiciel l'a été ; le design 1 port est refit (0 erreur) et l'état est à jour.
+
+### Ce qui est acquis
+
+**Ring 5 nœuds — 7/7 en simulation** (banc `tb_ring_5b.sv`, reproductible) : forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1.
+
+**Design FPGA** : lecture de statut fiable (VIR 9), I2C des deux cages, et depuis ce cycle les ports **`l4_tx`/`l4_rx`** du MAC sont **exportés** — le **data path du ring est prêt** à recevoir `ring_node`.
+
+**Mesures** : les 4 cartes cartographiées, les voies optiques du NIC lues une par une, le self-test NIC, le `dmesg` du driver.
+
+**Documentation** : fiches + JSON + roadmap + état, tout committé (`5be2aeb8d`, `73626718e`, `569b13986`, `07195d543`, …).
+
+### Verrou 1 — le lien 40G
+
+**Ta correction du câblage a marché** : `p6p2` reçoit **4 voies sur 4** (ch1 à **−4,7 dBm**), `p6p1` 3/4 (voie 2 éteinte). Côté FPGA (1-3.3) : `tx_stable = 1`, `local_fault = 1`, `deskewed = 0`. Côté NIC : `carrier 0`, `Link detected: no`.
+
+**Ce que j'ai essayé sans succès** : inversion de l'ordre des voies, export du client Avalon-ST, `ethtool -s` (forçage 40G), bascule down/up.
+
+**Ce que les mesures disent** : le driver `mlx4` est **propre** (aucune erreur, port bien en 40G) et le **self-test échoue uniquement sur le `Link Test`** — loopback, registre, speed et interrupt **passent**. La NIC **voit la lumière mais ne verrouille pas**. Les modules déclarent **`No CDR in TX/RX`**.
+
+### Verrou 2 — le ring
+
+Un nœud de ring a besoin de **2 ports 40G par carte** ; le design n'en a qu'un. J'ai monté le **design 2 ports** : la génération QSys passe, mais le **fit échoue** sur deux points que je ne peux pas contourner :
+
+1. **les canaux QSFP0 et QSFP1 sont dans le même triplet de transceiver** → deux contrôleurs de reconfiguration sont **interdits** ;
+2. **le refclk de QSFP0 n'est pas un refclk HSSI** : `R5/R6` n'est pas bondé (illégal même en donnée), `N7` est une `DIFFIO` ordinaire, et `N7/N6` en différentiel est refusé.
+
+### Ce qu'il me faut de toi
+
+1. **Un DAC 40G passif** (ou un **module SR4 avec CDR**) à mettre entre une carte et la NIC. C'est le test qui **tranche** : si le lien monte, c'était l'optique ; sinon, c'est le FPGA ou la NIC. **C'est le seul geste qui débloque le lien.**
+2. **Une décision sur le ring** : soit on **acte le ring en simulation seulement** sur cette carte (le silicium ne permet pas 2 ports), soit tu me dis qu'une **autre carte** avec 2 ports indépendants est disponible.
+
+**Détail à vérifier** : la **voie 2 de `p6p1`** est encore éteinte — le connecteur est peut-être à moitié enfoncé.
+
+Dès que tu as le DAC/module ou une décision, je reprends : relance du lien, puis câblage de `ring_node` sur le `l4` déjà exporté.
+
+
+## Tour 204
+
+### 👤 Utilisateur
+
+si je comprends bien, le nic et les 4 cartes fpga ayant 2 ports QSFP+ chacun, le problème est que les cartes qui font le pont entre le nic et le reste de l'anneau fpga ont de fils de type différent, la liaison nic étant sur fibre optique et les autres liaisons étant en cables passifs. est-ce un simple problème du côté FPGA qui empèche d'avoir des liaisons différentes sur une même carte?
+
+### 🤖 Assistant
+
+## Réponse courte : non, ce n'est pas un problème de mélange fibre/cuivre
+
+**Le FPGA ne sait pas — et ne peut pas savoir — ce qu'il y a au bout de ses voies.** Un **DAC passif** et un **module SR4 + fibre** sont, du point de vue du transceiver, **exactement la même chose** : 4 voies série à 10,3125 Gbps, du 40GBASE-R. L'IP `alt_e40` est identique dans les deux cas. Une carte **peut** parfaitement avoir un port sur fibre et l'autre sur DAC — ça n'a jamais été le blocage.
+
+## Les deux vrais blocages, et ils sont indépendants
+
+### 1. Le ring (2 ports) — c'est la **carte**, pas le câble
+
+Le fit échoue sur deux contraintes de **silicium/câblage interne** :
+
+- **`Channel TX0[3](n) is assigned to PIN_L3, channel TX[0](n) is assigned to PIN_J3, however channels with different reconfiguration controllers cannot be placed in the same channel triplet`** — les canaux des **deux cages QSFP sont dans le même triplet de transceiver**. Deux instances de l'IP = deux contrôleurs de reconfiguration = **interdit**.
+- **`Reference clock: CLK_QSFP0 ... is not a legal HSSI reference clock pin location`** — le refclk de QSFP0 n'est pas utilisable : `R5/R6` **non bondé**, `N7` est une `DIFFIO` ordinaire, `N7/N6` en différentiel refusé.
+
+**Donc** : une carte à **2 ports 40G indépendants** aurait besoin de canaux dans des **triplets différents** et de **deux refclks**. Ce n'est pas ce que cette carte offre.
+
+### 2. Le lien (1 port) — c'est **autre chose**, et ce n'est pas le câble
+
+Le design actuel n'utilise **qu'un port** (QSFP1). Et **ce port ne verrouille pas** :
+- la NIC **reçoit les 4 voies** (ch1 à **−4,7 dBm**) — donc l'optique est bonne ;
+- le driver `mlx4` est **propre**, le port est bien en 40G ;
+- le **self-test échoue uniquement sur `Link Test`** (loopback, registre, speed, interrupt passent) ;
+- les modules déclarent **`No CDR in TX/RX`**.
+
+C'est **ce** problème qu'un **DAC** ou un **module avec CDR** trancherait — pas le mélange de médias.
+
+## Une précision importante sur les « cartes qui font le pont »
+
+Tu as raison sur le **câblage physique** : **1-3.1 et 1-3.2 ont un module dans les deux cages**, 1-3.3 et 1-3.4 seulement dans QSFP1. Mais **le design ne pilote que QSFP1 sur les quatre cartes** — la deuxième cage **n'a jamais été exercée**. Donc ce montage mixte **n'a pas encore été testé**, et il ne peut pas l'être avec le design actuel.
+
+## Ce que je n'ai pas vérifié
+
+J'ai lu l'octet `0x02` des modules et l'ai interprété comme `0x06` = « fibre attachée » (SFF-8636). **Je n'ai pas vérifié physiquement** ce que sont ces modules. Si ce sont des **DAC passifs**, l'octet serait plutôt `0x21` — donc soit mon interprétation est à revoir, soit ce ne sont pas des DAC. **C'est à confirmer par toi** (regarder les étiquettes des modules dans les cages).
+
+## Ce que ça change pour la suite
+
+- **Si tu veux le ring** : il faut une carte dont les **deux cages sont sur des triplets différents avec deux refclks** — cette carte-là ne le permet pas.
+- **Si tu veux le lien** : un **DAC 40G passif** (le plus simple) ou un **module SR4 avec CDR**, et on saura en 5 minutes si c'est l'optique ou le FPGA.
+
+Dis-moi ce que tu as sous la main, je reprends.
+
+
+## Tour 205
+
+### 👤 Utilisateur
+
+j'ai corrigé les ports d'une des cartes afin que la boucle soit propre car une des paires de port était inversée. maintenant le port du haut va toujours dans le port du bas de la suivante
+
+### 🤖 Assistant
+
+⏵ Je réarme le goal et je remesure tout de suite : NIC (carrier + voies) et les 4 cartes
+
+- **update_goal** `{"action": "resume", "goal_id": "goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5", "revision": 9}`
+
+> **Objectif** (resume) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":10,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":194,"maxGoalRounds":400},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "echo '=== NIC ==='; for d in p6p1 p6p2; do printf \"$d carrier=\"; cat /sys/class/net/$d/carrier 2>/dev/null; printf \"  \"; /usr/sbin/ethtool $d 2>&1 | grep -E 'Link detected' ; done; echo '--- OMA ---'; for d in p6p1 p6p2; do echo \"== $d\"; timeout 60 docker run --rm --privileged --p … [487 caractères tronqués]`
+
+  ```
+=== NIC ===
+p6p1 carrier=0
+  	Link detected: no
+p6p2 carrier=0
+  	Link detected: no
+--- OMA ---
+== p6p1
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0052 mW / -22.84 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0219 mW / -16.60 dBm
+== p6p2
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0056 mW / -22.52 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0146 mW / -18.36 dBm
+=== FPGA ===
+1-3.1: a5a501e0
+1-3.2: 1-3.3: 1-3.4: a5a501e0
+  ```
+
+### 🤖 Assistant
+
+⏵ Après ta correction : les deux ports NIC ont **3/4 voies** (la voie 1 éteinte sur les deux), et 1-3.2/1-3.3 n'ont **pas répondu** — je relis
+
+- **bash** `{"command": "timeout 400 ssh rig 'for loc in 1-3.2 1-3.3; do printf \"$loc: \"; timeout 180 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read3.cfg 2>&1 | grep -E \"lecture|Error|no device found\" | tail -3 | tr \"\\n\" \" \"; echo; done' 2>&1", "description": "Retry the two … [44 caractères tronqués]`
+
+  ```
+1-3.2: Error: no device found Error: unable to open ftdi device with vid 0403, pid 6014, description '*', serial '*' at bus location '1-3.2' 
+1-3.3: Error: no device found Error: unable to open ftdi device with vid 0403, pid 6014, description '*', serial '*' at bus location '1-3.3'
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux adaptateurs FTDI **1-3.2/1-3.3 ont disparu du bus USB** (probablement rebranchés). Je regarde la topologie USB du rig
+
+- **bash** `{"command": "timeout 120 ssh rig 'lsusb 2>/dev/null | grep -i \"0403:6014\" | head -8; echo \"--- arbre ---\"; lsusb -t 2>/dev/null | grep -iE \"6014|ftdi\" | head -12' 2>&1", "description": "Inspect the FTDI adapters on the rig USB bus", "timeoutMs": 200000}`
+
+  ```
+Bus 001 Device 033: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 039: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+--- arbre ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Seulement **2 adaptateurs FTDI** sur 4 sont présents. Je relève leurs emplacements exacts
+
+- **bash** `{"command": "timeout 120 ssh rig 'ls /sys/bus/usb/devices/ 2>/dev/null | grep -E \"^1-\" | head -20; echo \"--- chemins ---\"; for d in /sys/bus/usb/devices/1-*; do [ -f \"$d/idVendor\" ] && printf \"%s %s:%s %s\\n\" \"$(basename $d)\" \"$(cat $d/idVendor)\" \"$(cat $d/idProduct)\" \"$(cat $d/produc … [129 caractères tronqués]`
+
+  ```
+1-0:1.0
+1-3
+1-3.1
+1-3.1:1.0
+1-3.4
+1-3.4:1.0
+1-3:1.0
+1-4
+1-4:1.0
+1-4:1.1
+--- chemins ---
+1-3 1a40:0101 USB 2.0 Hub
+1-3.1 0403:6014 Single RS232-HS
+1-3.4 0403:6014 Single RS232-HS
+1-4 2222:0031 Macally SLIMKEYC USB KEYBOARD
+  ```
+
+### 🤖 Assistant
+
+⏵ **Deux adaptateurs JTAG ont disparu** (`1-3.2`, `1-3.3`) — les cartes 1-3.2/1-3.3 sont injoignables. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/cablage-v2.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"action_utilisateur\": \"une paire de ports etait inversee ; corrige, desormais le port du haut va dans le port du bas de la suivante\",\n  \"oma_apres\": {\n  … [3017 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; cablage v2 : 2 JTAG absents\", \" ; cablage v2\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 … [1065 caractères tronqués]`
