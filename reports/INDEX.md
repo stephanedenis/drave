@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1036 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1037 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -413,6 +413,7 @@
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |
 | [rapport-modele-reel.md](rapport-modele-reel.md) | Drave — le modèle réel expose-t-il ses grappes ? |
+| [rapport-module-fpga.md](rapport-module-fpga.md) | Cage QSFP1 du FPGA : un module présent, mais pas un module 40G optique |
 | [rapport-module-nic.md](rapport-module-nic.md) | Les modules NIC sont des **QSFP-40G-SR4** : ils émettent, mais ne reçoivent rien |
 | [rapport-modules-famille.md](rapport-modules-famille.md) | C3.2b — un module de restitution par famille : l'indo-européen recopie à 100 % |
 | [rapport-morcellement-experts.md](rapport-morcellement-experts.md) | Rapport — peut-on « morceler » un modèle ? L'élagage par fréquence, mesuré |

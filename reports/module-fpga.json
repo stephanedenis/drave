@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "dispositif": "I2C maitre ajoute au design (broches AB24/AC24/AA25/AB25, banque 3C, 2,5 V) ; lecture 0x50 offset 0",
+  "statut_decode": {"valeur": "0xA5A500E6", "deskewed": 0, "tx_stable": 1, "local_fault": 1, "q1_mod": 1, "q0_done": 1, "q1_done": 1, "q1_type": "0x00"},
+  "modules": {
+    "QSFP0": "absent (identifiant != 0x0D)",
+    "QSFP1": "present (identifiant 0x0D = QSFP+), octet de conformite 0x03 = 0x00"
+  },
+  "comparaison": "les modules NIC sont des QSFP-40G-SR4 avec l'octet 0x03 = 0x04 (40G Ethernet)",
+  "constat": "un module est present dans QSFP1 mais son octet de conformite 0x03 = 0x00, pas 0x04 (SR4) ni 0x08 (CR4)",
+  "interpretation": "le module du FPGA n'est pas un module 40G optique (DAC ou module non conforme) : il n'emet pas de lumiere, ce qui explique l'OMA -40 dBm du NIC",
+  "reserves": ["l'octet 0x03 = 0x00 peut aussi venir d'une lecture I2C partielle", "le local_fault est passe a 1 dans ce build", "le type exact (DAC vs autre) n'est pas confirme"],
+  "suite": "lire les 16 premiers octets du module FPGA (pour confirmer) ou verifier physiquement le module dans le cage"
+}

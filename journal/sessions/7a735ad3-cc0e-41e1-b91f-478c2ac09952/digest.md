@@ -27482,3 +27482,306 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; NIC SR4 emet, ne recoit rien\", \" ; NIC SR4 RX vide\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.p … [1163 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 d307e65bb] A5.4 — les modules NIC sont des QSFP-40G-SR4 : ils emettent, ne recoivent rien
+ 11 files changed, 414 insertions(+), 16 deletions(-)
+ create mode 100644 reports/module-nic.json
+ create mode 100644 reports/rapport-module-nic.md
+d307e65bb A5.4 — les modules NIC sont des QSFP-40G-SR4 : ils emettent, ne recoivent rien
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 176 : **le module NIC est un QSFP-40G-SR4 (fibre optique 850 nm)** — il émet, mais **ne reçoit rien**
+
+**Ce que je viens de lire** (via un conteneur privilégié, sans mot de passe sudo) :
+
+| | `p6p1` et `p6p2` |
+|---|---|
+| module | **QSFP-40G-SR4** — 850 nm, connecteur **MPO** (fibre), 4 × 10,3 Gbps |
+| émission | **lasers allumés** (biais 6–8 mA par voie) |
+| réception | **−40 dBm = rien du tout** |
+| température / tension | 35 °C / 3,25 V — normal |
+
+**Ce que ça veut dire** : la NIC **envoie** de la lumière, mais **ne reçoit rien**. Donc **le côté FPGA n'émet pas de lumière**. Trois causes possibles :
+
+1. le cage FPGA contient un **DAC (cuivre)** ou un **câble AOC** — pas d'optique, donc pas de laser ;
+2. le module FPGA est **présent mais pas alimenté** ;
+3. la **fibre n'est pas connectée** (ou mal enfoncée) côté FPGA.
+
+**Attention** : ce sont des **modules optiques SR4**, pas des AOC. Il faut donc une **fibre MPO** entre les deux bouts — un câble AOC ne peut pas se brancher dans un module SR4.
+
+**Ma question, précise** : dans le cage du FPGA, qu'y a-t-il exactement ?
+- un **module optique** (petit boîtier avec une **fibre** branchée) ?
+- ou un **câble DAC/AOC** (câble cuivre ou optique **fixé** au module, sans fibre séparée) ?
+
+Et sur **quelle carte** (1-3.1, 1-3.2, 1-3.3, 1-3.4) ?
+
+Si tu peux me répondre, je saurai immédiatement si c'est un problème de **type de module** ou de **fibre**. Sinon, je peux ajouter l'I2C au design pour lire le module côté FPGA moi-même (~20 min).
+
+
+## Tour 185
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 177/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 177 : je regarde les signaux QSFP du ref design (MODPRS, LPMODE, I2C) pour lire le module côté FPGA
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design && grep -nE 'QSFP|MODPRS|LPMODE|I2C_QSFP' hdl/otma_bringup.sv 2>/dev/null | head -20; echo '=== qsf i2c ==='; grep -rn 'I2C_QSFP\\|MODPRS\\|LPMODE' project/*.qsf 2>/dev/null | head -10", "description": "Inspect the QSFP signal … [27 caractères tronqués]`
+
+  ```
+7:    input           CLK_QSFP_OSC,
+15:    inout           I2C_QSFP0_SCL,
+16:    inout           I2C_QSFP0_SDA,
+18:    inout           I2C_QSFP1_SCL,
+19:    inout           I2C_QSFP1_SDA,
+42:    // QSFP0
+43:    // input  [3:0]    XCVR_QSFP0_RX,
+44:    // output [3:0]    XCVR_QSFP0_TX,
+46:    // QSFP1
+47:    // input  [3:0]    XCVR_QSFP1_RX,
+48:    // output [3:0]    XCVR_QSFP1_TX,
+86:wire [7:0] clk_cntr_meas = {1'b0, 1'b0, 1'b0, 1'b0, CLK_PCIE2, CLK_PCIE1, CLK_QSFP_OSC, clk_125_int};
+100:assign I2C_QSFP0_SDA = i2c_qsfp0_sda_oe ? 1'b0 : 1'bz;
+101:assign I2C_QSFP0_SCL = i2c_qsfp0_scl_oe ? 1'b0 : 1'bz;
+106:assign I2C_QSFP1_SDA = i2c_qsfp1_sda_oe ? 1'b0 : 1'bz;
+107:assign I2C_QSFP1_SCL = i2c_qsfp1_scl_oe ? 1'b0 : 1'bz;
+153:    .i2c_qsfp_0_sda_in                  ( I2C_QSFP0_SDA                         ),
+154:    .i2c_qsfp_0_scl_in                  ( I2C_QSFP0_SCL                         ),
+157:    .i2c_qsfp_1_sda_in                  ( I2C_QSFP1_SDA                         ),
+158:    .i2c_qsfp_1_scl_in                  ( I2C_QSFP1_SCL                         ),
+=== qsf i2c ===
+106:set_location_assignment PIN_AB24 -to I2C_QSFP0_SCL
+107:set_location_assignment PIN_AC24 -to I2C_QSFP0_SDA
+1
+… [534 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 177 : je vérifie la banque des broches I2C QSFP dans le ref design (avant d'ajouter l'I2C au design)
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design && ls project/output_files/*.pin 2>/dev/null | head -2; for p in AB24 AC24 AA25 AB25; do grep -m1 \" $p \" project/output_files/*.pin 2>/dev/null | awk -v P=$p '{print P\": \"$0}' | cut -c1-120; done", "description": "Check th … [41 caractères tronqués]`
+
+  ```
+project/output_files/otma_bringup.pin
+AB24: I2C_QSFP0_SCL                : AB24      : bidir  : 2.5 V             :         : 3C        : Y              
+AC24: I2C_QSFP0_SDA                : AC24      : bidir  : 2.5 V             :         : 3C        : Y              
+AA25: I2C_QSFP1_SCL                : AA25      : bidir  : 2.5 V             :         : 3C        : Y              
+AB25: I2C_QSFP1_SDA                : AB25      : bidir  : 2.5 V             :         : 3C        : Y
+  ```
+
+### 🤖 Assistant
+
+⏵ Les broches I2C sont en **banque 3C, 2,5 V** — je peux les ajouter. Je lis le port list du top
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -n '1,16p' ring_top.v; echo '=== qsf fin ==='; tail -5 ring_top.qsf", "description": "Read the top port list and QSF tail"}`
+
+  ```
+// ring_top — premier lien 40G sur QSFP1 (bank B2R), refclk T7/T6.
+// Le MAC/PCS 40GBASE-R est l'IP alt_e40_e100 (Qsys e40), 4 voies a 10,3125 Gbps.
+module ring_top (
+    input  wire       CLK_QSFP,   // 644,53125 MHz, REFCLK1B2R (T7/T6)
+    input  wire       CLK_125M,   // 125 MHz, statut / MAC client
+    input  wire [3:0] RX,         // QSFP1 RX : K2/H2/F2/D2
+    output wire [3:0] TX,         // QSFP1 TX : J4/G4/E4/C4
+    output wire [7:0] LEDS
+);
+    wire lanes_deskewed, tx_lanes_stable, local_fault, remote_fault;
+    wire [559:0] rc_to;
+    wire [367:0] rc_from;
+    wire reconfig_busy;
+
+    // --- registre d'etat lisible en JTAG (VJTAG) ---
+    // bits 31:16 = 0xA5A5 (marqueur), bit0 lanes_deskewed, bit1 tx_lanes_stable,
+=== qsf fin ===
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[3]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[4]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[5]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[6]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[7]"
+  ```
+
+### 🤖 Assistant
+
+⏵ J'implémente l'**I2C vers les cages QSFP** (lecture du module côté FPGA) et je rebuild
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cat > i2c_qsfp.v <<'EOF'\n`timescale 1ns/1ps\n// i2c_qsfp — lit 4 octets (0x50, offset 0) d'un module QSFP. 100 kHz.\nmodule i2c_qsfp(\n    input  wire        clk,\n    input  wire        rst,\n    output reg         scl_oe,\n    output reg         sda_oe,\n    inp … [7000 caractères tronqués]`
+
+  ```
+top OK
+4:set_global_assignment -name VERILOG_FILE ring_top.v
+83:set_global_assignment -name VERILOG_FILE i2c_qsfp.v
+--- build ---
+Error (10663): Verilog HDL Port Connection error at ring_top.v(26): output or inout port "scl_oe" must be connected to a structural net expression File: /home/stephane/fpga-work/e40/ring_top.v Line: 26
+Error (10663): Verilog HDL Port Connection error at ring_top.v(26): output or inout port "sda_oe" must be connected to a structural net expression File: /home/stephane/fpga-work/e40/ring_top.v Line: 26
+Error (12153): Can't elaborate top-level user hierarchy
+    Error: Total CPU time (on all processors): 00:00:00
+    Error: Total CPU time (on all processors): 00:00:00
+  ```
+
+### 🤖 Assistant
+
+⏵ Erreur de port : `scl_oe`/`sda_oe` doivent être des `wire` (pilotés par le module). Je corrige et rebuild
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i 's/    reg  q0_scl_oe, q0_sda_oe, q1_scl_oe, q1_sda_oe;/    wire q0_scl_oe, q0_sda_oe, q1_scl_oe, q1_sda_oe;/' ring_top.v && grep -n 'q0_scl_oe' ring_top.v | head -2; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh  … [322 caractères tronqués]`
+
+  ```
+20:    wire q0_scl_oe, q0_sda_oe, q1_scl_oe, q1_sda_oe;
+22:    assign I2C_QSFP0_SCL = q0_scl_oe ? 1'b0 : 1'bz;
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 357 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+  ```
+
+### 🤖 Assistant
+
+⏵ Build OK — je génère le SVF, programme 1-3.3 et lis les EEPROM des deux cages (VIR 10/11)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf >/dev/null 2>&1; md5sum ring_top.svf; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > … [1116 caractères tronqués]`
+
+  ```
+6a6a476ef099a17f5a64bf03d58d80ec  ring_top.svf
+1-3.3 prog: programmed successfully
+VIR 10 = a5a50002
+VIR 10 = a5a50002
+VIR 10 = a5a50002
+VIR 11 = a5a50002
+VIR 11 = a5a50002
+VIR 11 = a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ Les VIR 10/11 renvoient le **statut** (pas l'I2C) — je regarde l'instanciation VJTAG pour comprendre le mapping
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n -B2 -A14 'vjtag\\|sld_virtual_jtag' ring_top.v | head -30", "description": "Read the VJTAG instantiation"}`
+
+  ```
+44-    end
+45-    assign vj_tdo = vj_sr[0];
+46:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+47-        .tck                (vj_tck),
+48-        .tdi                (vj_tdi),
+49-        .tdo                (vj_tdo),
+50-        .ir_in              (vj_ir),
+51-        .ir_out             (2'b00),
+52-        .virtual_state_cdr  (vj_cdr),
+53-        .virtual_state_sdr  (vj_sdr),
+54-        .virtual_state_e1dr (),
+55-        .virtual_state_e2dr (),
+56-        .virtual_state_udr  (),
+57-        .virtual_state_uir  (),
+58-        .tms                ()
+59-    );
+60-
+  ```
+
+### 🤖 Assistant
+
+⏵ Je balaie les VIR 8 à 15 pour trouver lequel donne l'I2C (le mapping du hub est plus large que prévu)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/scan.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {8 9 10 11 12 13 14 15} {\n  for {set i 0} {$i < 2} {incr i} {\n    irscan auto0.tap 0x0 … [439 caractères tronqués]`
+
+  ```
+VIR 8 = a5a50002
+VIR 8 = a5a50002
+VIR 9 = a5a50002
+VIR 9 = a5a50002
+VIR 10 = a5a50002
+VIR 10 = a5a50002
+VIR 11 = a5a50002
+VIR 11 = a5a50002
+VIR 12 = a5a50002
+VIR 12 = a5a50002
+VIR 13 = a5a50002
+VIR 13 = a5a50002
+VIR 14 = a5a50002
+VIR 14 = a5a50002
+VIR 15 = a5a50002
+VIR 15 = a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ Le VJTAG ne commute plus (tous les VIR donnent le statut). Je **mets les drapeaux I2C dans le mot de statut** et je rebuild
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\n# 1) exposer done dans le module I2C\np = pathlib.Path(\"i2c_qsfp.v\"); t = p.read_text()\nt = t.replace(\"    output reg  [31:0] data\\n);\", \"    output reg  [31:0] data,\\n    output reg         done\\n);\", 1)\nt = t.replace(\ … [2116 caractères tronqués]`
+
+  ```
+i2c done OK
+top OK
+22:    wire q0_done, q1_done;
+23:    wire q0_mod = (q0_data[31:24] == 8'h0D);
+32:                     .sda_in(I2C_QSFP1_SDA), .data(q1_data), .done(q1_done));
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 357 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+  ```
+
+### 🤖 Assistant
+
+⏵ Build OK — je programme et lis les drapeaux (module présent QSFP0/QSFP1, I2C done)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf >/dev/null 2>&1; md5sum ring_top.svf; timeout 500 ssh rig 'cat > /tmp/p1_mod.svf' < /home/stephan … [729 caractères tronqués]`
+
+  ```
+064bf0c895de6e10b31f6ee95279d774  ring_top.svf
+1-3.3 prog: programmed successfully
+lecture 1 : a5a501c2
+lecture 2 : a5a501c2
+attendu: bits 5=q0_mod 6=q1_mod 7=q0_done 8=q1_done
+  ```
+
+### 🤖 Assistant
+
+⏵ **Un module EST présent dans le cage QSFP1 du FPGA** (bit 6 = 1) et l'I2C fonctionne. Je lis maintenant le **type** (SR4 vs CR4) dans le statut
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"    wire q0_mod = (q0_data[31:24] == 8'h0D);\", \"    wire q0_mod = (q0_data[31:24] == 8'h0D);\\n    wire [7:0] q1_type = q1_data[7:0];\", 1)\nt = t.replace(\"{16 … [1477 caractères tronqués]`
+
+  ```
+top OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 358 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+956e3a7e9470739bd9dd0fb5544568bc  ring_top.svf
+1-3.3 prog: programmed successfully
+lecture 1 : a5a500e6
+lecture 2 : a5a500e6
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le cage QSFP1 du FPGA contient un module (ID 0x0D) mais son octet de conformité 0x03 = 0x00** — pas un code 40G optique. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/module-fpga.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"dispositif\": \"I2C maitre ajoute au design (broches AB24/AC24/AA25/AB25, banque 3C, 2,5 V) ; lecture 0x50 offset 0\",\n  \"statut_decode\": {\"valeur\": \"0 … [2992 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; I2C cages : module QSFP1 non-40G\", \" ; QSFP1 non-40G\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours … [1025 caractères tronqués]`

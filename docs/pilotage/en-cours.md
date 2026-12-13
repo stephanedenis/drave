@@ -50,7 +50,7 @@
 
 ## Ce qui est en cours
 
-**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 7/7 ; 1-3.3/1-3.4 = 0x00E01400 ; NIC SR4 RX vide Reste : NIC.
+**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 7/7 ; 1-3.3/1-3.4 = 0x00E01400 ; QSFP1 non-40G Reste : NIC.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -89,7 +89,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1039** / **1523** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1040** / **1524** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
