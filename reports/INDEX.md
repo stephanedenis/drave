@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1055 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1056 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -941,6 +941,7 @@
 | [rapport-rig-acces-jtag.md](rapport-rig-acces-jtag.md) | Le rig est accessible — 4/4 cartes en JTAG après rebranchement du câble 2 |
 | [rapport-ring-40g-phy.md](rapport-ring-40g-phy.md) | Le 40G tient dans la Stratix V — 18 366 cellules, 4/4 cartes programmées, aucun lien |
 | [rapport-ring-chain-sim.md](rapport-ring-chain-sim.md) | Trois nœuds en chaîne : découverte, routage par destination et lien coupé — 4/4 |
+| [rapport-ring-chan-l4.md](rapport-ring-chan-l4.md) | Le `ring_chan` correspond **exactement** au `l4` du MAC — intégration directe |
 | [rapport-ring-forwarding-sim.md](rapport-ring-forwarding-sim.md) | Le nœud de ring passe 9/9 en simulation — forwarding, TTL, destination et congestion |
 | [rapport-ring-node-dec.md](rapport-ring-node-dec.md) | Logique de décision de `ring_node` : champs et priorités |
 | [rapport-ring5-bilan.md](rapport-ring5-bilan.md) | Bilan ring 5 nœuds : les 5 contrôles passent en simulation |

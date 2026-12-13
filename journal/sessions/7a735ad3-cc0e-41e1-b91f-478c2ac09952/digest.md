@@ -30902,3 +30902,276 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 1-3.4 saine, 1-3.1 TX arrete\", \" ; 1-3.4 saine\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2> … [1269 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-13)
+[check 0]
+[s/v7 ade63ab6f] A5.4 — reprogrammation des 2 cartes joignables : 1-3.4 saine, 1-3.1 TX arrete
+ 14 files changed, 199 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-reprogrammation-jtag.md
+ create mode 100644 reports/reprogrammation-jtag.json
+ade63ab6f A5.4 — reprogrammation des 2 cartes joignables : 1-3.4 saine, 1-3.1 TX arrete
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 195 : **1-3.4 est saine** (TX stable, 2 modules) ; **1-3.1 a le TX arrêté** ; les JTAG 1-3.2/1-3.3 sont toujours absents
+
+**Ce que j'ai fait** : les deux seules cartes joignables (1-3.1 et 1-3.4) ont été **reprogrammées** avec le design courant, puis relues.
+
+| carte | statut | TX stable | modules |
+|---|---|---|---|
+| **1-3.4** | `0xA5A501E6` | **oui** ✅ | 2 (QSFP0 + QSFP1) |
+| **1-3.1** | `0xA5A501E4` | **non** | 2 |
+
+**Découverte utile** : la lecture précédente `0xA5A501E0` sur ces cartes était celle de **l'ancien design** — les cartes n'avaient pas été reprogrammées. **Une lecture n'est valide qu'après programmation du design courant** — je le note pour ne plus me faire piéger.
+
+**Ce que ça donne** :
+- **1-3.4 est saine** → c'est **le bon candidat** pour le lien ;
+- **1-3.1 a le TX arrêté de façon reproductible** (déjà vu aux rounds précédents) ;
+- **1-3.2 et 1-3.3** restent **injoignables** — les deux adaptateurs JTAG sont toujours **débranchés** (`lsusb` ne montre que `1-3.1` et `1-3.4`).
+
+**Le lien NIC** : toujours `carrier 0` sur les deux ports.
+
+**Ce qu'il me faut** :
+
+1. **Rebrancher les deux JTAG** (cartes 1-3.2 et 1-3.3) — sans eux, la moitié du montage est aveugle.
+2. **Le DAC ou un module avec CDR** — pour trancher le verrouillage.
+3. **Ma question toujours ouverte** : le **port du haut** d'une carte, c'est `QSFP0` ou `QSFP1` ? Mon design ne pilote que **QSFP1** — si la boucle est câblée sur l'autre cage, on teste au mauvais endroit.
+
+Dès que les JTAG sont rebranchés, je relis les quatre cartes et je te donne la carte du montage.
+
+
+## Tour 207
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 196/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 196 : je vérifie l'état du matériel (JTAG + NIC) après les manipulations
+
+- **bash** `{"command": "timeout 120 ssh rig 'for d in /sys/bus/usb/devices/1-*; do [ -f \"$d/idVendor\" ] && [ \"$(cat $d/idVendor)\" = \"0403\" ] && echo \"$(basename $d)\"; done 2>/dev/null' 2>&1; echo '=== NIC ==='; for d in p6p1 p6p2; do printf \"$d carrier=\"; cat /sys/class/net/$d/carrier 2>/dev/null; do … [85 caractères tronqués]`
+
+  ```
+1-3.1
+1-3.4
+=== NIC ===
+p6p1 carrier=0
+p6p2 carrier=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 196 : état matériel inchangé — 2 JTAG sur 4, NIC sans carrier
+
+**Ce que je constate à l'instant** :
+- **JTAG** : toujours seulement `1-3.1` et `1-3.4` sur le bus USB — les cartes **1-3.2** et **1-3.3** restent **injoignables** ;
+- **NIC** : `carrier 0` sur `p6p1` et `p6p2`, aucun lien.
+
+**Rien n'a bougé depuis le dernier round**, et je n'ai plus de levier logiciel sur ce chantier : le design 1 port est refit, le data path (`l4_tx`/`l4_rx`) est exporté, le statut et l'I2C des cages sont fiables.
+
+**Ce qui reste bloqué, et pourquoi** :
+
+| verrou | cause mesurée | ce qu'il faut |
+|---|---|---|
+| **lien 40G** | la NIC reçoit 3/4 voies mais **ne verrouille pas** ; le self-test échoue **uniquement** sur `Link Test` ; modules **sans CDR** | un **DAC 40G passif** ou un **module SR4 avec CDR** |
+| **ring 2 ports** | canaux QSFP0/QSFP1 dans le **même triplet** + refclk QSFP0 **non HSSI** | une carte avec 2 ports **indépendants** |
+| **lecture des 4 cartes** | 2 **adaptateurs JTAG débranchés** | les **rebrancher** |
+
+**Ma question toujours ouverte** : le **port du haut** d'une carte, c'est `QSFP0` ou `QSFP1` ? Mon design ne pilote que **QSFP1** (bank B2R) — si la boucle est câblée sur l'autre cage, on teste au mauvais endroit depuis le début.
+
+**Je te propose** deux choses, au choix :
+
+1. **Tu rebranches les 2 JTAG et tu me dis pour le DAC/module** → je relis les 4 cartes et je relance le lien ;
+2. **Ou on acte** que ce chantier est **arrêté côté matériel** (le ring reste validé en **simulation 7/7**), et je passe à autre chose en attendant ton matériel.
+
+Dans les deux cas, tout est écrit et committé — rien ne se perd.
+
+
+## Tour 208
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 197/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 197 : je cherche le `ring_node` pour l'intégrer au `l4` du design (data path)
+
+- **glob** `{"pattern": "**/ring_node*"}`
+
+  ```
+No files found
+  ```
+
+- **glob** `{"pattern": "**/*ring*", "path": "/home/stephane/GitHub/FPGA-Stratix-V"}`
+
+  ```
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/hdl/otma_bringup.sv
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/otma_bringup.qpf
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/otma_bringup_assignment_defaults.qdf
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/db/otma_bringup.cbx.xml
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/incremental_db/compiled_partitions/otma_bringup.db_info
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/incremental_db/compiled_partitions/otma_bringup.autoh_e40e1.map.dpi
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/incremental_db/compiled_partitions/otma_bringup.autoh_e40e1.map.oln.cdb
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/db/otma_bringup.autoh_e40e1.map.reg_db.cdb
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/incremental_db/compiled_partitions/otma_bringup.autoh_e40e1.rrp.kpt
+/home/stephane/GitHub/FPGA-Stratix-V/references/pp-sp-reference-design/project/incremental_d
+… [10099 caractères tronqués]
+  ```
+
+- **grep** `{"pattern": "module ring_node|ring_node", "path": "/home/stephane/GitHub/FPGA-Stratix-V/tb", "include": "*.sv"}`
+
+  ```
+Found 17 matches
+
+/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_5b.sv
+Line 1: // tb_ring_5b — cinq nœuds en anneau, stimulation calquée sur tb_ring_node (9/9).
+Line 34:     ring_node #(.NODE_ID(4'd1), .MAXBEATS(64)) n1 (
+Line 46:     ring_node #(.NODE_ID(4'd2), .MAXBEATS(64)) n2 (
+Line 58:     ring_node #(.NODE_ID(4'd3), .MAXBEATS(64)) n3 (
+Line 70:     ring_node #(.NODE_ID(4'd4), .MAXBEATS(64)) n4 (
+Line 82:     ring_node #(.NODE_ID(4'd5), .MAXBEATS(64)) n5 (
+
+/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_5.sv
+Line 30:     ring_node #(.NODE_ID(4'd1), .MAXBEATS(64)) n1 (
+Line 43:     ring_node #(.NODE_ID(4'd2), .MAXBEATS(64)) n2 (
+Line 56:     ring_node #(.NODE_ID(4'd3), .MAXBEATS(64)) n3 (
+Line 69:     ring_node #(.NODE_ID(4'd4), .MAXBEATS(64)) n4 (
+Line 82:     ring_node #(.NODE_ID(4'd5), .MAXBEATS(64)) n5 (
+
+/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv
+Line 35:     ring_node #(.NODE_ID(4'd1), .MAXBEATS(64)) n1 (
+Line 48:     ring_node #(.NODE_ID(4'd2), .MAXBEATS(64)) n2 (
+Line 61:     ring_node #(.NODE_ID(4'd3), .MAXBEATS(64)) n3 (
+
+/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv
+Line 1: // tb_ring_node — forwarding, TTL, destination d'un nœud de ring 40G
+… [92 caractères tronqués]
+  ```
+
+- **glob** `{"path": "/home/stephane/GitHub/FPGA-Stratix-V", "pattern": "rtl/*.sv"}`
+
+  ```
+No files found
+  ```
+
+- **bash** `{"command": "cd /home/stephane/GitHub/FPGA-Stratix-V && grep -rln 'module ring_node' . 2>/dev/null | head -3; echo '--- iverilog 5b ---'; ls -la tb/*.sv 2>/dev/null | head -6", "description": "Locate the ring_node module source"}`
+
+  ```
+./rtl/ring_node.sv
+--- iverilog 5b ---
+-rw-r--r--. 1 stephane stephane  2437 26 sep 08:24 tb/ddr3_model.sv
+-rw-r--r--. 1 stephane stephane  3900 26 sep 08:10 tb/tb_event_engine.sv
+-rw-------. 1 stephane stephane  7466 26 sep 07:39 tb/tb_event_pe.sv
+-rw-r--r--. 1 stephane stephane  4390 26 sep 09:06 tb/tb_event_reader_dbg.sv
+-rw-r--r--. 1 stephane stephane  4116 26 sep 09:26 tb/tb_event_reader.sv
+-rw-------. 1 stephane stephane 10369 12 déc 17:54 tb/tb_ring_5b.sv
+  ```
+
+- **read** `{"file_path": "/home/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv", "limit": 55}`
+
+  ```
+<path>/home/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv</path>
+<type>file</type>
+<content>
+1: // ring_chan — un canal de nœud de ring : RX d'un port -> TX de l'autre.
+2: // Trame (côté client MAC, sans FCS) :
+3: //   octets 0..5   : MAC destination
+4: //   octets 6..11  : MAC source
+5: //   octets 12..13 : EtherType 0x88B5 (protocole du ring)
+6: //   octet 14      : version[7:4] | flags[3:0]
+7: //   octet 15      : src_node[3:0]
+8: //   octet 16      : dst_node[3:0]
+9: //   octet 17      : ttl
+10: //   octet 18      : hop
+11: //   octet 19      : reserve
+12: //   octets 20..21 : seq
+13: //   octets 22..   : charge utile
+14: //
+15: // Store-and-forward : une trame est bufferisee, la decision (destination, TTL)
+16: // est prise sur le premier beat, puis la trame est emise sur l'autre port avec
+17: // ttl-1 et hop+1 ; dst == NODE_ID -> consommee localement ; ttl == 0 -> jete.
+18: `timescale 1ns/1ps
+19: 
+20: module ring_chan #(
+21:     parameter [3:0] NODE_ID  = 4'd1,
+22:     parameter int   MAXBEATS = 64,
+23:     parameter int   MAXFRAME = 48
+24: ) (
+25:     input  wire         clk,
+26:     input  wire         rst,
+27:     input  wire [255:0] rx_data,
+28:     input  wire [4:0]   r
+… [1200 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 197 : **le `ring_chan` correspond exactement au `l4`** — l'intégration du ring est directe
+
+**Ce que j'ai trouvé** dans `rtl/ring_node.sv` (hors dépôt) : le module **`ring_chan`** a **exactement** l'interface du MAC :
+
+| `ring_chan` | `l4_rx` / `l4_tx` du MAC |
+|---|---|
+| `rx_data[255:0]`, `rx_empty[4:0]`, `rx_sop`, `rx_eop`, `rx_valid` | `l4_rx_*` (identiques) |
+| `tx_data[255:0]`, `tx_empty[4:0]`, `tx_sop`, `tx_eop`, `tx_valid`, `tx_ready` | `l4_tx_*` (identiques) |
+| `cnt_fwd`, `cnt_drop`, `cnt_local`, `cnt_bad` | compteurs à exposer |
+
+**Donc pas d'adaptateur à écrire** : le `l4_rx` du MAC se branche **directement** sur le `rx_*` du `ring_chan`, et le `tx_*` du `ring_chan` sur le `l4_tx`. C'est **la même largeur (256 bits), les mêmes signaux de trame**.
+
+Le format de trame est déjà défini : **EtherType `0x88B5`**, `version/flags`, `src_node`, `dst_node`, `ttl`, `hop`, `seq`, puis la charge utile — et le module fait déjà le **store-and-forward**, la **décision sur le premier beat** (`ttl-1`, `hop+1`), la **consommation locale** si `dst == NODE_ID`, et le **jet** si `ttl == 0`. C'est ce que les **7/7 de la simulation** exercent.
+
+**Ce que ça change** : la partie **la plus incertaine** de l'intégration matérielle — l'adaptation au MAC — **n'existe pas**. Il reste à instancier un `ring_chan` par port et à exposer les compteurs dans le statut.
+
+**Mais** : avec **un seul port** piloté, un `ring_chan` **boucle** le port sur lui-même (RX → TX). Ça permet de **tester le data path en local** — mais **pas** de faire un ring, qui exige **deux ports par carte** (verrou matériel déjà documenté).
+
+**Ce qu'il me faut, comme avant** :
+1. **Rebrancher les deux JTAG** (1-3.2, 1-3.3) ;
+2. **Un DAC ou un module avec CDR** pour le lien ;
+3. **La réponse sur haut/bas = QSFP0/QSFP1**.
+
+Sans le lien, l'intégration du `ring_chan` ne serait mesurable que en boucle locale — je peux le faire si tu veux, mais ça ne fait pas avancer le ring lui-même.
+
+
+## Tour 209
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 198/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 198 : je consigne l'interface `ring_chan` ↔ `l4` (intégration directe, sans adaptateur)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring-chan-l4.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"source\": \"~/GitHub/FPGA-Stratix-V/rtl/ring_node.sv (hors depôt)\",\n  \"module\": \"ring_chan : un canal de noeud de ring (RX d'un port -> TX de l'autre)\ … [3526 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-ring-chan-l4.md reports/ring-chan-l4.json reports/I … [1137 caractères tronqués]`

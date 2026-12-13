@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 71.5 h |
-| Tours | 206 |
-| Messages | 1712 |
-| Appels d'outils | 1326 |
+| Durée | 71.6 h |
+| Tours | 209 |
+| Messages | 1727 |
+| Appels d'outils | 1335 |
 | Fichiers touchés | 15 |
-| Commandes | 1211 |
+| Commandes | 1215 |
 | Sous-agents | 0 |
-| Commits | 258 |
+| Commits | 259 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -453,6 +453,12 @@
 **Tour 205** — j'ai corrigé les ports d'une des cartes afin que la boucle soit propre car une des paires de port était inversée. maintenant le port du haut va toujours dans le port du bas de la suivante
 
 **Tour 206** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 207** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 208** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 209** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6765,7 +6771,111 @@ Dès que les JTAG sont rebranchés, je relis les 4 cartes et je te dis où on en
 
 **Synthèse produite :**
 
-⏵ Après reprogrammation : **1-3.4 est saine** (tx=1, 2 modules), **1-3.1 a le TX arrêté** (tx=0). Je vérifie la NIC et je consigne
+⏵ Round 195 : **1-3.4 est saine** (TX stable, 2 modules) ; **1-3.1 a le TX arrêté** ; les JTAG 1-3.2/1-3.3 sont toujours absents
+
+**Ce que j'ai fait** : les deux seules cartes joignables (1-3.1 et 1-3.4) ont été **reprogrammées** avec le design courant, puis relues.
+
+| carte | statut | TX stable | modules |
+|---|---|---|---|
+| **1-3.4** | `0xA5A501E6` | **oui** ✅ | 2 (QSFP0 + QSFP1) |
+| **1-3.1** | `0xA5A501E4` | **non** | 2 |
+
+**Découverte utile** : la lecture précédente `0xA5A501E0` sur ces cartes était celle de **l'ancien design** — les cartes n'avaient pas été reprogrammées. **Une lecture n'est valide qu'après programmation du design courant** — je le note pour ne plus me faire piéger.
+
+**Ce que ça donne** :
+- **1-3.4 est saine** → c'est **le bon candidat** pour le lien ;
+- **1-3.1 a le TX arrêté de façon reproductible** (déjà vu aux rounds précédents) ;
+- **1-3.2 et 1-3.3** restent **injoignables** — les deux adaptateurs JTAG sont toujours **débranchés** (`lsusb` ne montre que `1-3.1` et `1-3.4`).
+
+**Le lien NIC** : toujours `carrier 0` sur les deux ports.
+
+**Ce qu'il me faut** :
+
+1. **Rebrancher les deux JTAG** (cartes 1-3.2 et 1-3.3) — sans eux, la moitié du montage est aveugle.
+2. **Le DAC ou un module avec CDR** — pour trancher le verrouillage.
+3. **Ma question toujours ouverte** : le **port du haut** d'une carte, c'est `QSFP0` ou `QSFP1` ? Mon design ne pilote que **QSFP1** — si la boucle est câblée sur l'autre cage, on teste au mauvais endroit.
+
+Dès que les JTAG sont rebranchés, je relis les quatre cartes et je te donne la carte du montage.
+
+### Tour 207 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check the JTAG adapters and the NIC state
+
+**Synthèse produite :**
+
+⏵ Round 196 : état matériel inchangé — 2 JTAG sur 4, NIC sans carrier
+
+**Ce que je constate à l'instant** :
+- **JTAG** : toujours seulement `1-3.1` et `1-3.4` sur le bus USB — les cartes **1-3.2** et **1-3.3** restent **injoignables** ;
+- **NIC** : `carrier 0` sur `p6p1` et `p6p2`, aucun lien.
+
+**Rien n'a bougé depuis le dernier round**, et je n'ai plus de levier logiciel sur ce chantier : le design 1 port est refit, le data path (`l4_tx`/`l4_rx`) est exporté, le statut et l'I2C des cages sont fiables.
+
+**Ce qui reste bloqué, et pourquoi** :
+
+| verrou | cause mesurée | ce qu'il faut |
+|---|---|---|
+| **lien 40G** | la NIC reçoit 3/4 voies mais **ne verrouille pas** ; le self-test échoue **uniquement** sur `Link Test` ; modules **sans CDR** | un **DAC 40G passif** ou un **module SR4 avec CDR** |
+| **ring 2 ports** | canaux QSFP0/QSFP1 dans le **même triplet** + refclk QSFP0 **non HSSI** | une carte avec 2 ports **indépendants** |
+| **lecture des 4 cartes** | 2 **adaptateurs JTAG débranchés** | les **rebrancher** |
+
+**Ma question toujours ouverte** : le **port du haut** d'une carte, c'est `QSFP0` ou `QSFP1` ? Mon design ne pilote que **QSFP1** (bank B2R) — si la boucle est câblée sur l'autre cage, on teste au mauvais endroit depuis le début.
+
+**Je te propose** deux choses, au choix :
+
+1. **Tu rebranches les 2 JTAG et tu me dis pour le DAC/module** → je relis les 4 cartes et je relance le lien ;
+2. **Ou on acte** que ce chantier est **arrêté côté matériel** (le ring reste validé en **simulation 7/7**), et je passe à autre chose en attendant ton matériel.
+
+Dans les deux cas, tout est écrit et committé — rien ne se perd.
+
+### Tour 208 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- glob
+- grep
+- bash — Locate the ring_node module source
+- read
+
+**Synthèse produite :**
+
+⏵ Round 197 : **le `ring_chan` correspond exactement au `l4`** — l'intégration du ring est directe
+
+**Ce que j'ai trouvé** dans `rtl/ring_node.sv` (hors dépôt) : le module **`ring_chan`** a **exactement** l'interface du MAC :
+
+| `ring_chan` | `l4_rx` / `l4_tx` du MAC |
+|---|---|
+| `rx_data[255:0]`, `rx_empty[4:0]`, `rx_sop`, `rx_eop`, `rx_valid` | `l4_rx_*` (identiques) |
+| `tx_data[255:0]`, `tx_empty[4:0]`, `tx_sop`, `tx_eop`, `tx_valid`, `tx_ready` | `l4_tx_*` (identiques) |
+| `cnt_fwd`, `cnt_drop`, `cnt_local`, `cnt_bad` | compteurs à exposer |
+
+**Donc pas d'adaptateur à écrire** : le `l4_rx` du MAC se branche **directement** sur le `rx_*` du `ring_chan`, et le `tx_*` du `ring_chan` sur le `l4_tx`. C'est **la même largeur (256 bits), les mêmes signaux de trame**.
+
+Le format de trame est déjà défini : **EtherType `0x88B5`**, `version/flags`, `src_node`, `dst_node`, `ttl`, `hop`, `seq`, puis la charge utile — et le module fait déjà le **store-and-forward**, la **décision sur le premier beat** (`ttl-1`, `hop+1`), la **consommation locale** si `dst == NODE_ID`, et le **jet** si `ttl == 0`. C'est ce que les **7/7 de la simulation** exercent.
+
+**Ce que ça change** : la partie **la plus incertaine** de l'intégration matérielle — l'adaptation au MAC — **n'existe pas**. Il reste à instancier un `ring_chan` par port et à exposer les compteurs dans le statut.
+
+**Mais** : avec **un seul port** piloté, un `ring_chan` **boucle** le port sur lui-même (RX → TX). Ça permet de **tester le data path en local** — mais **pas** de faire un ring, qui exige **deux ports par carte** (verrou matériel déjà documenté).
+
+**Ce qu'il me faut, comme avant** :
+1. **Rebrancher les deux JTAG** (1-3.2, 1-3.3) ;
+2. **Un DAC ou un module avec CDR** pour le lien ;
+3. **La réponse sur haut/bas = QSFP0/QSFP1**.
+
+Sans le lien, l'intégration du `ring_chan` ne serait mesurable que en boucle locale — je peux le faire si tu veux, mais ça ne fait pas avancer le ring lui-même.
+
+### Tour 209 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Write the ring_chan to l4 integration fiche
+- bash — Commit the ring_chan to l4 finding
+
+**Synthèse produite :**
+
+⏵ Round 198 : je consigne l'interface `ring_chan` ↔ `l4` (intégration directe, sans adaptateur)
 
 ## 3. Travail accompli
 
@@ -6831,7 +6941,7 @@ Dès que les JTAG sont rebranchés, je relis les 4 cartes et je te dis où on en
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1171 autres
+- … et 1175 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -7237,4 +7347,5 @@ Dès que les JTAG sont rebranchés, je relis les 4 cartes et je te dis où on en
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git diff --cached --check; echo "[check $?]"
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-13",
+  "source": "~/GitHub/FPGA-Stratix-V/rtl/ring_node.sv (hors depôt)",
+  "module": "ring_chan : un canal de noeud de ring (RX d'un port -> TX de l'autre)",
+  "ports": {
+    "rx": ["rx_data[255:0]", "rx_empty[4:0]", "rx_sop", "rx_eop", "rx_valid"],
+    "tx": ["tx_data[255:0]", "tx_empty[4:0]", "tx_sop", "tx_eop", "tx_valid", "tx_ready"],
+    "compteurs": ["cnt_fwd[15:0]", "cnt_drop[15:0]", "cnt_local[15:0]", "cnt_bad[15:0]"]
+  },
+  "correspondance_l4": "les signaux rx_* et tx_* sont IDENTIQUES aux ports l4_rx_* et l4_tx_* du MAC (meme largeur 256 bits, memes controles de trame)",
+  "trame": "EtherType 0x88B5 ; octet 14 version[7:4]|flags[3:0] ; 15 src_node[3:0] ; 16 dst_node[3:0] ; 17 ttl ; 18 hop ; 19 reserve ; 20-21 seq ; 22+ charge utile",
+  "comportement": "store-and-forward, decision sur le premier beat, ttl-1 et hop+1 en emission, dst==NODE_ID consomme localement, ttl==0 jete",
+  "conclusion": "aucun adaptateur a ecrire : l4_rx -> rx_*, tx_* -> l4_tx. Avec un seul port pilote, un ring_chan boucle le port sur lui-meme (test du data path en local) mais ne fait pas un ring",
+  "reserves": ["le ring exige 2 ports par carte (verrou materiel documente)", "le lien 40G est toujours down", "le module ring_node complet (2 canaux) n'est pas dans le depot du rig"],
+  "suite": "instancier un ring_chan sur le l4 et exposer les 4 compteurs dans le statut"
+}
