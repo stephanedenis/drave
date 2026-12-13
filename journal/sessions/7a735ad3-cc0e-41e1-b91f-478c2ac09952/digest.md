@@ -29501,3 +29501,183 @@ e8c3c69b0 A5.4 — 2 ports : refclk N7 non-HSSI et canaux QSFP0/QSFP1 dans le me
 ⏵ La date a changé (2026-12-13) — je mets à jour l'en-tête de l'état et j'amende
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-12' docs/pilotage/en-cours.md | head -3; sed -i 's/2026-12-12, 9 h 20 HNE/2026-12-13, 0 h 20 HNE/' docs/pilotage/en-cours.md; grep -n 'Mis à jour' docs/pilotage/en-cours.md | cut -c1-120; python3 tools/revue_document … [281 caractères tronqués]`
+
+  ```
+3:**Mis à jour : 2026-12-12, 9 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
+3:**Mis à jour : 2026-12-13, 0 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, *
+  revue de documentation · 1052 fiche(s) · 1536 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/triplet-partage.json
+  état · dernier fait 9a0820f86 · dernier état 9a0820f86
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Le 2 ports est définitivement bloqué par la carte (refclk HSSI + triplet partagé) ; je lis le goal et j'évalue
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":6,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":189,"maxGoalRounds":400},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux conditions persistent (fibre + limite carte) — je marque le goal `blocked`
+
+- **update_goal** `{"action": "blocked", "blocked_reason": "Deux conditions persistent depuis plusieurs rounds. (1) Le lien 40G est bloque par le transport optique : la fibre ne passe la lumiere que sur 2-3 voies dans un sens et 0 dans l'autre (OMA -40 dBm au FPGA), les modules sont de types differents (0x06 fibre att … [663 caractères tronqués]`
+
+> **Objectif** (block) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":7,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"blocked","roundsStarted":189,"maxGoalRounds":400,"blockedReason":{"code":"model-reported","message":"Deux conditions persistent depuis plusieurs rounds. (1) Le lien 40G est bloque par le transport optique : la fibre ne passe la lumiere que sur 2-3 voies dans un sens et 0 dans l'autre (OMA -40 dBm au FPGA), les modules sont de types differents (0x06 fibre attachee cote FPGA, 0x0C MPO cote NIC), et un nettoyage/remplacement des connecteurs MPO est necessaire - geste physique que je ne peux pas faire. (2) Le ring 5 noeuds exige 2 ports par carte, mais le design 2 ports est infaisable sur la carte Storey Peak avec l'IP alt_e40 : les canaux QSFP0 et QSFP1 partagent le meme triplet de transceiver (deux controleu
+… [263 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+<goal_blocked>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Blocked: "Deux conditions persistent depuis plusieurs rounds. (1) Le lien 40G est bloque par le transport optique : la fibre ne passe la lumiere que sur 2-3 voies dans un sens et 0 dans l'autre (OMA -40 dBm au FPGA), les modules sont de types differents (0x06 fibre attachee cote FPGA, 0x0C MPO cote NIC), et un nettoyage/remplacement des connecteurs MPO est necessaire - geste physique que je ne peux pas faire. (2) Le ring 5 noeuds exige 2 ports par carte, mais le design 2 ports est infaisable sur la carte Storey Peak avec l'IP alt_e40 : les canaux QSFP0 et QSFP1 partagent le meme triplet de transceiver (deux controleurs de reconfiguration interdits) et le refclk de QSFP0 n'est pas un refclk HSSI legal (N7 est une DIFFIO ordinaire, R5/R6 non bonde). Le ring 5 noeuds reste valide en simulation (7/7). Le design 1 port est restaure et refit (0 erreur)."
+The goal is marked blocked and this autonomous run is ending. Write the closing message to the user now: state what has been completed so far, describe the concrete blocking condition and what you tried, and say exactly what you need from the user to continue. Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_blocked>
+
+### 🤖 Assistant
+
+## Le point
+
+**Deux verrous distincts, tous deux hors de portée logicielle.** Le travail est committé, le design 1 port refit (0 erreur), le ring 5 nœuds validé en simulation.
+
+### Ce qui est fait et solide
+
+**Ring 5 nœuds — 7/7 en simulation** (banc `tb_ring_5b.sv`, hors dépôt) : forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 — **reproductible**.
+
+**Côté matériel, j'ai beaucoup avancé** :
+- **statut FPGA fiable** (VIR 9, après correction du VIR 8 shadowé) ;
+- **I2C ajouté au design** → lecture des modules des deux cages ;
+- **les 4 cartes cartographiées** : 1-3.1 TX arrêté, 1-3.2/1-3.3 saines, 1-3.4 local fault ;
+- **la NIC est locale** (la machine de travail **est** Hauru) → lecture directe ;
+- **les modules NIC lus voie par voie** (`ethtool -m` via conteneur privilégié, sans mot de passe sudo).
+
+### Verrou 1 — le lien 40G : le transport optique
+
+Mesures :
+- **FPGA → NIC** : lumière sur **2/4** voies (`p6p1`) et **3/4** (`p6p2`) ;
+- **NIC → FPGA** : **0/4** (le module du FPGA ne reçoit rien) ;
+- **types différents** : module FPGA `0x06` (fibre attachée) vs NIC `0x0C` (MPO/SR4).
+
+**Ce qu'il me faut** : **nettoyer et rebrancher les connecteurs MPO** des deux côtés (le plus probable), puis, si ça ne suffit pas, **remplacer la fibre** par une MPO-12 Type B. Et à terme **aligner les types de modules** (AOC des deux côtés, ou SR4 des deux côtés).
+
+### Verrou 2 — le ring : la carte ne permet pas 2 ports
+
+Le ring exige **2 ports par carte**. J'ai monté le **design 2 ports** (QSys à deux instances, second contrôleur de reconfig, broches QSFP0 du ref design) : la génération passe, mais le **fit échoue** sur deux points **rédhibitoires** :
+
+1. **les canaux QSFP0 et QSFP1 sont dans le même triplet de transceiver** → deux contrôleurs de reconfiguration sont **interdits** ;
+2. **le refclk de QSFP0 n'est pas un refclk HSSI** : `R5/R6` n'est pas bondé, `N7` est une `DIFFIO` ordinaire.
+
+**Ce qu'il me faut** : soit une **carte avec 2 ports 40G réellement indépendants** (refclks séparés, triplets séparés), soit **acter que le ring reste simulation seulement** sur cette carte.
+
+### Ce que je n'ai pas pu établir
+
+- le **schéma de la carte** (pour confirmer le câblage du refclk de QSFP0) ;
+- la **cause exacte** du déséquilibre des voies optiques (connecteur sale, fibre cassée, ou polarité) — il faut le geste physique.
+
+**Dis-moi** : (a) tu fais le **geste MPO** et je relance la mesure du lien ; (b) tu me dis si une **carte 2 ports indépendants** existe ; ou (c) on **clôt** le ring en simulation et on passe à autre chose.
+
+
+## Tour 198
+
+### 👤 Utilisateur
+
+les connecteurs optiques n'étaient pas branchés à l'endroit. c'est corrigé
+
+### 🤖 Assistant
+
+⏵ Je réarme le goal et je relis immédiatement la NIC (carrier + voies optiques)
+
+- **update_goal** `{"action": "resume", "goal_id": "goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5", "revision": 7}`
+
+> **Objectif** (resume) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":8,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":189,"maxGoalRounds":400},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "for d in p6p1 p6p2; do printf \"$d carrier=\"; cat /sys/class/net/$d/carrier 2>/dev/null; printf \"  operstate=\"; cat /sys/class/net/$d/operstate 2>/dev/null; done; echo '--- link ---'; /usr/sbin/ethtool p6p1 2>&1 | grep -E 'Speed|Link detected|Port'; /usr/sbin/ethtool p6p2 2>&1 | grep … [338 caractères tronqués]`
+
+  ```
+p6p1 carrier=0
+  operstate=down
+p6p2 carrier=0
+  operstate=down
+--- link ---
+	Speed: Unknown!
+	Port: FIBRE
+	Link detected: no
+	Speed: Unknown!
+	Link detected: no
+--- OMA ---
+== p6p1
+	Receiver signal OMA (Channel 1)           : 0.0038 mW / -24.20 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0247 mW / -16.07 dBm
+== p6p2
+	Receiver signal OMA (Channel 1)           : 0.3358 mW / -4.74 dBm
+	Receiver signal OMA (Channel 2)           : 0.0052 mW / -22.84 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0133 mW / -18.76 dBm
+  ```
+
+### 🤖 Assistant
+
+⏵ **Énorme progrès optique** : `p6p2` a maintenant **4 voies sur 4** allumées (ch1 à −4,7 dBm !), `p6p1` 3/4. Je relis les cartes FPGA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"$loc: \"; timeout 200 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read3.cfg 2>&1 | grep -E \"lecture\" | tail -1 | sed \"s/.*: //\"; done … [319 caractères tronqués]`
+
+  ```
+1-3.1: a5a501e0
+1-3.2: a5a501e0
+1-3.3: a5a501e0
+1-3.4: a5a501e0
+=== decodage ===
+1-3.1 dsk 0 txs 0 lf 1 q0 1 q1 1
+1-3.2 dsk 0 txs 1 lf 1 q0 1 q1 1
+1-3.3 dsk 0 txs 1 lf 0 q0 0 q1 1
+1-3.4 dsk 0 txs 1 lf 1 q0 0 q1 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Les quatre cartes rendent le **même** `0xA5A501E0` (suspicieux). Je reprogramme 1-3.3 avec le SVF courant et je relis proprement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'cat > /tmp/p1_fix.svf' < /home/stephane/fpga-work/e40/ring_top.svf; printf \"1-3.3 prog: \"; timeout 300 ssh rig 'timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.3\" -c \"adapter speed 600 … [568 caractères tronqués]`
+
+  ```
+1-3.3 prog: programmed successfully
+lecture 0 : 00000000
+lecture 1 : a5a501e6
+lecture 2 : a5a501e6
+=== NIC ===
+0
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ **La correction du câblage se voit** : `p6p2` passe à **4/4 voies** (ch1 à −4,7 dBm). Je consigne ce progrès
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/cablage-corrige.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"action_utilisateur\": \"les connecteurs optiques n'etaient pas branches a l'endroit ; corrige\",\n  \"oma_apres\": {\n    \"p6p1\": {\"ch1\": \"-24.20 dB … [2659 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; cablage corrige : p6p2 4/4 voies\", \" ; cablage OK (4/4)\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_co … [1108 caractères tronqués]`

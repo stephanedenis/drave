@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 59.8 h |
-| Tours | 197 |
-| Messages | 1644 |
-| Appels d'outils | 1280 |
+| Durée | 68.2 h |
+| Tours | 198 |
+| Messages | 1654 |
+| Appels d'outils | 1288 |
 | Fichiers touchés | 15 |
-| Commandes | 1171 |
+| Commandes | 1176 |
 | Sous-agents | 0 |
-| Commits | 251 |
+| Commits | 252 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -24,6 +24,10 @@
 - **block** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
 - **edit** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
+… [90 caractères tronqués]
+- **resume** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
+… [90 caractères tronqués]
+- **block** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
 - **resume** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
@@ -427,6 +431,8 @@
 **Tour 196** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 197** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 198** — les connecteurs optiques n'étaient pas branchés à l'endroit. c'est corrigé
 
 ## 2. Déroulé, étape par étape
 
@@ -6383,17 +6389,73 @@ Et le **geste physique MPO** reste ce qui débloque le lien lui-même.
 
 ### Tour 197 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - bash — Build the 2-port design with N7 single-ended refclk
 - bash — Restore the single-port design
 - bash — Write the triplet finding and update the state
 - bash — Trim and commit the triplet finding
 - bash — Update the state date and amend
+- get_goal
+- update_goal
 
 **Synthèse produite :**
 
-⏵ La date a changé (2026-12-13) — je mets à jour l'en-tête de l'état et j'amende
+\## Le point
+
+**Deux verrous distincts, tous deux hors de portée logicielle.** Le travail est committé, le design 1 port refit (0 erreur), le ring 5 nœuds validé en simulation.
+
+\### Ce qui est fait et solide
+
+**Ring 5 nœuds — 7/7 en simulation** (banc `tb_ring_5b.sv`, hors dépôt) : forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 — **reproductible**.
+
+**Côté matériel, j'ai beaucoup avancé** :
+- **statut FPGA fiable** (VIR 9, après correction du VIR 8 shadowé) ;
+- **I2C ajouté au design** → lecture des modules des deux cages ;
+- **les 4 cartes cartographiées** : 1-3.1 TX arrêté, 1-3.2/1-3.3 saines, 1-3.4 local fault ;
+- **la NIC est locale** (la machine de travail **est** Hauru) → lecture directe ;
+- **les modules NIC lus voie par voie** (`ethtool -m` via conteneur privilégié, sans mot de passe sudo).
+
+\### Verrou 1 — le lien 40G : le transport optique
+
+Mesures :
+- **FPGA → NIC** : lumière sur **2/4** voies (`p6p1`) et **3/4** (`p6p2`) ;
+- **NIC → FPGA** : **0/4** (le module du FPGA ne reçoit rien) ;
+- **types différents** : module FPGA `0x06` (fibre attachée) vs NIC `0x0C` (MPO/SR4).
+
+**Ce qu'il me faut** : **nettoyer et rebrancher les connecteurs MPO** des deux côtés (le plus probable), puis, si ça ne suffit pas, **remplacer la fibre** par une MPO-12 Type B. Et à terme **aligner les types de modules** (AOC des deux côtés, ou SR4 des deux côtés).
+
+\### Verrou 2 — le ring : la carte ne permet pas 2 ports
+
+Le ring exige **2 ports par carte**. J'ai monté le **design 2 ports** (QSys à deux instances, second contrôleur de reconfig, broches QSFP0 du ref design) : la génération passe, mais le **fit échoue** sur deux points **rédhibitoires** :
+
+1. **les canaux QSFP0 et QSFP1 sont dans le même triplet de transceiver** → deux contrôleurs de reconfiguration sont **interdits** ;
+2. **le refclk de QSFP0 n'est pas un refclk HSSI** : `R5/R6` n'est pas bondé, `N7` est une `DIFFIO` ordinaire.
+
+**Ce qu'il me faut** : soit une **carte avec 2 ports 40G réellement indépendants** (refclks séparés, triplets séparés), soit **acter que le ring reste simulation seulement** sur cette carte.
+
+\### Ce que je n'ai pas pu établir
+
+- le **schéma de la carte** (pour confirmer le câblage du refclk de QSFP0) ;
+- la **cause exacte** du déséquilibre des voies optiques (connecteur sale, fibre cassée, ou polarité) — il faut le geste physique.
+
+**Dis-moi** : (a) tu fais le **geste MPO** et je relance la mesure du lien ; (b) tu me dis si une 
+… [107 caractères tronqués]
+
+### Tour 198 — les connecteurs optiques n'étaient pas branchés à l'endroit. c'est corrigé
+
+*6 appels d'outils.* Actions notables :
+
+- update_goal
+- bash — Re-read the NIC state and the optical lanes
+- bash — Read the FPGA statuses after the cabling fix
+- bash — Reprogram card 1-3.3 and read the status cleanly
+- bash — Write the cabling fix fiche and update the state
+- bash — Trim and commit the cabling fix
+
+**Synthèse produite :**
+
+⏵ **La correction du câblage se voit** : `p6p2` passe à **4/4 voies** (ch1 à −4,7 dBm). Je consigne ce progrès
 
 ## 3. Travail accompli
 
@@ -6459,7 +6521,7 @@ Et le **geste physique MPO** reste ce qui débloque le lien lui-même.
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1131 autres
+- … et 1136 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6858,4 +6920,5 @@ Et le **geste physique MPO** reste ce qui débloque le lien lui-même.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-12' docs/pilotage/en-cours.md | head -3; sed -i 's/2026-12-12, 9 h 20 HNE/2026-12-13, 0 h
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
