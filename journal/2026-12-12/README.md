@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**100 commits** · **1 session(s)** · **6 thème(s)**
+**101 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 22 | [distribue.md](distribue.md) |
 | docs | 12 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
-| mesures | 61 | [mesures.md](mesures.md) |
+| mesures | 62 | [mesures.md](mesures.md) |
 | outils | 1 | [outils.md](outils.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -128,6 +128,7 @@
 | 22:01 | `c0b6d0f53` | A5.4 — diagnostic physique consolide : la fibre passe dans un sens, pas dans l'autre |
 | 22:17 | `b587e34f0` | A5.4 — base de mesure : statut + modules par cage sur les quatre cartes |
 | 22:21 | `8332bbb4b` | A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes |
+| 22:39 | `a45de0263` | A5.4 — design 2 ports : generation OK, fit echoue (refclk B1R + reconfig) |
 
 ## Le récit de la journée (écrit à la main)
 

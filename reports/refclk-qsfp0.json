@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "source": "references/storey-peak/otma-pin-re/resources/5sgsd5.txt (base de broches du 5SGSMD5)",
+  "refclk_dedies": {
+    "GXB_R0": ["REFCLK0R W5/W6", "REFCLK1R U6/U7"],
+    "GXB_R1": ["REFCLK2R R5/R6", "REFCLK3R N6/N7"],
+    "GXB_R2": ["REFCLK5R T7/T6"],
+    "GXB_L0": ["REFCLK0L W29/W30", "REFCLK1L U28/U29"],
+    "GXB_L1": ["REFCLK2L R29/R30", "REFCLK3L N28/N29"],
+    "GXB_L2": ["REFCLK4L V34/V35", "REFCLK5L T33/T34"]
+  },
+  "broches_qsfp": {
+    "QSFP1": {"bank": "GXB_R2", "TX": "J4", "RX": "K2", "refclk": "T7/T6 (REFCLK5R)"},
+    "QSFP0": {"bank": "GXB_R1", "TX": "U4/L4", "RX": "V2/M2", "refclk": "R5/R6 (REFCLK2R) ou N6/N7 (REFCLK3R)"}
+  },
+  "constat": "QSF0 est en GXB_R1, qui a ses propres refclk dedies (R5/R6, N6/N7) ; le board n'en documente qu'un (T7/T6, GXB_R2)",
+  "interpretation": "le second e40 doit prendre son refclk sur R5/R6 ; le fit precedent a place les canaux en R2 (la ou est T7/T6) alors que les broches sont en R1 : d'ou l'erreur PMA buffer",
+  "reserves": ["R5/R6 est-il cable a une horloge 644 MHz sur la carte ? non documente", "l'IDT8NxQ001 pourrait le fournir", "le second e40 a aussi besoin du bundle reconfig"],
+  "suite": "rebuild avec CLK_QSFP0 sur R5/R6 et un second controleur de reconfig"
+}

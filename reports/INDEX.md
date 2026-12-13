@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1044 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1045 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -912,6 +912,7 @@
 | [rapport-refclk-644.md](rapport-refclk-644.md) | Le refclk 644 MHz est vivant (LVDS) ; la 125 MHz meurt dans ce design (conflit VCCIO probable) |
 | [rapport-refclk-fitter.md](rapport-refclk-fitter.md) | `0x2840` hors statut documenté ; le refclk est bien routé ; `tx_lanes_stable` diffère |
 | [rapport-refclk-param.md](rapport-refclk-param.md) | `PHY_REFCLK` est fixé à `1` (644,53125 MHz) ; `fileset.tcl` introuvable |
+| [rapport-refclk-qsfp0.md](rapport-refclk-qsfp0.md) | Le refclk de QSFP0 existe : `REFCLK2R` sur **R5/R6** (bank GXB_R1) |
 | [rapport-refclk-standards.md](rapport-refclk-standards.md) | Trois standards IO, même résultat : `tls = 0` — le refclk n'est pas le problème de niveau |
 | [rapport-refclk-wiring.md](rapport-refclk-wiring.md) | Le refclk est correctement câblé et contraint : `clk_ref_clk` = `CLK_QSFP` (644,53125 MHz) |
 | [rapport-registres-reconfig.md](rapport-registres-reconfig.md) | La carte des registres 40G est retrouvée ; les lectures MIF rendent 0 |

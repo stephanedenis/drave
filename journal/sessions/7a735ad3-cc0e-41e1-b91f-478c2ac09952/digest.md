@@ -28754,3 +28754,138 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 2 ports : fit echoue (refclk B1R)\", \" ; 2 ports KO\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.p … [1106 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 a45de0263] A5.4 — design 2 ports : generation OK, fit echoue (refclk B1R + reconfig)
+ 16 files changed, 505 insertions(+), 25 deletions(-)
+ create mode 100644 reports/deux-ports.json
+ create mode 100644 reports/rapport-deux-ports.md
+a45de0263 A5.4 — design 2 ports : generation OK, fit echoue (refclk B1R + reconfig)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 184 : **le design 2 ports échoue au fit** — refclk B1R manquant + bundle reconfig requis ; le 1 port est restauré
+
+**Ce que j'ai essayé** : deux instances `alt_e40_e100` (QSFP1 + QSFP0, broches `U4/V2` du ref design). La **génération QSys passe** (23 ports `_b`), mais le **fit échoue** sur trois erreurs :
+
+1. **`HSSI PMA TX/RX Buffer not properly connected`** — le bundle `reconfig_to/from` est **requis par la PMA** : le second `e40` a besoin d'un **vrai contrôleur** `alt_e40_e_reco` (le mien était laissé non connecté) ;
+2. **`Input port REFIQCLK0 must be connected`** — la **bank B1R (QSFP0) n'a pas de refclk câblé** : le board ne documente que **T7/T6** (B2R), un seul 644 MHz.
+
+**Le design 1 port est restauré et refit** (0 erreur, SVF régénéré) — rien n'est cassé.
+
+**Deux voies pour le ring** :
+
+- **A. Trouver le refclk B1R** sur le schéma de la carte (peut-être une autre paire de broches, ou l'IDT8NxQ001 qui distribue deux horloges) → alors le 2 ports devient possible ;
+- **B. Utiliser 2 cartes par lien** : chaque carte garde **un** port, et la boucle se fait par paires de cartes (1-3.1 ↔ 1-3.2, 1-3.3 ↔ 1-3.4, et les extrémités vers la NIC). C'est **faisable avec le design actuel**.
+
+**Et toujours le geste physique** : nettoyer/rebrancher les **MPO** (la lumière ne passe que dans un sens). C'est ce qui débloque le lien.
+
+**Dis-moi** : (a) tu peux regarder le **schéma de la carte** pour le refclk de QSFP0 ? (b) ou on part sur l'**option B** (2 cartes par lien) ? (c) ou tu fais d'abord la fibre ?
+
+
+## Tour 193
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 185/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 185 : je cherche les **refclk des deux banks** dans les fichiers de la carte (Storey Peak / Pikes Peak)
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && grep -rniE 'refclk|REFCLK' references/storey-peak/ 2>/dev/null | grep -iE 'pin|T[0-9]|B1R|B2R' | head -12; echo '=== pikes peak ==='; grep -rniE 'refclk' references/storey-peak/catapult_v2_pikes_peak/ 2>/dev/null | head -8", "description": "Search the board … [28 caractères tronqués]`
+
+  ```
+references/storey-peak/otma-pin-re/base_projects/base_project_pcie/hdl/pcie_top.sv:12:    .pcie1_refclk_clk         (   PCIE_CLK ),
+references/storey-peak/otma-pin-re/base_projects/base_project_pcie/qsys/system_pcie.qsys:47: <interface name="pcie1_refclk" internal="pcie1.refclk" type="clock" dir="end" />
+references/storey-peak/otma-pin-re/base_projects/base_project_pcie/qsys/system_pcie.qsys:411:  <parameter name="pll_refclk_freq_hwtcl" value="100 MHz" />
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:5:GXB_L1		REFCLK3Lp					N28													
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:6:GXB_L1		REFCLK3Ln					N29													
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:9:GXB_L1		"GXB_RX_L11n,GXB_REFCLK_L11n"					J34													
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:10:GXB_L1		"GXB_RX_L11p,GXB_REFCLK_L11p"					J33													
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:13:GXB_L1		"GXB_RX_L10n,GXB_REFCLK_L10n"					L34													
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:14:GXB_L1		"GXB_RX_L10p,GXB_REFCLK_L10p"					L33													
+references/storey-peak/otma-pin-re/resources/5sgsd5.txt:17:GXB_L1		"G
+… [340 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La base de broches du 5SGSMD5 est là — je mappe les broches QSFP0 et cherche leur REFCLK
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V/references/storey-peak/otma-pin-re/resources && grep -nE '\\b(U4|V2|T7|T6|J4|K2|M2|L4)\\b' 5sgsd5.txt 2>/dev/null | head -20", "description": "Map the QSFP pins in the pin database"}`
+
+  ```
+788:		GND					J4													
+790:		GND					K2													
+792:		GND					L4													
+794:		GND					M2													
+805:		GND					T7													
+807:		GND					U4													
+810:		GND					V2													
+1102:		VCCR_GXBR1					T6													
+1666:GXB_R1		"GXB_RX_R10p,GXB_REFCLK_R10p"					V2													
+1668:GXB_R1		GXB_TX_R10p					U4													
+1682:GXB_R2		"GXB_RX_R13p,GXB_REFCLK_R13p"					M2													
+1684:GXB_R2		GXB_TX_R13p					L4													
+1686:GXB_R2		"GXB_RX_R14p,GXB_REFCLK_R14p"					K2													
+1688:GXB_R2		GXB_TX_R14p					J4													
+1702:GXB_R2		REFCLK5Rn					T6													
+1703:GXB_R2		REFCLK5Rp					T7
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte** : T7/T6 = `REFCLK5R` (bank GXB_R2, celle de QSFP1) ; QSFP0 est en **GXB_R1**. Je liste tous les refclk disponibles
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V/references/storey-peak/otma-pin-re/resources && grep -nE 'REFCLK[0-9]' 5sgsd5.txt 2>/dev/null | head -20", "description": "List the dedicated transceiver refclk pins"}`
+
+  ```
+5:GXB_L1		REFCLK3Lp					N28													
+6:GXB_L1		REFCLK3Ln					N29													
+31:GXB_L1		REFCLK2Lp					R29													
+32:GXB_L1		REFCLK2Ln					R30													
+33:GXB_L0		REFCLK1Lp					U28													
+34:GXB_L0		REFCLK1Ln					U29													
+59:GXB_L0		REFCLK0Lp					W29													
+60:GXB_L0		REFCLK0Ln					W30													
+383:GXB_R0		REFCLK0Rn					W5													
+384:GXB_R0		REFCLK0Rp					W6													
+409:GXB_R0		REFCLK1Rn					U6													
+410:GXB_R0		REFCLK1Rp					U7													
+411:GXB_R1		REFCLK2Rn					R5													
+412:GXB_R1		REFCLK2Rp					R6													
+437:GXB_R1		REFCLK3Rn					N6													
+438:GXB_R1		REFCLK3Rp					N7													
+1166:GXB_L2		REFCLK5Lp					T33													
+1167:GXB_L2		REFCLK5Ln					T34													
+1192:GXB_L2		REFCLK4Lp					V34													
+1193:GXB_L2		REFCLK4Ln					V35
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le refclk de QSFP0 existe** : `REFCLK2R` sur R5/R6 (bank GXB_R1). Je consigne et je tente le build
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/refclk-qsfp0.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"references/storey-peak/otma-pin-re/resources/5sgsd5.txt (base de broches du 5SGSMD5)\",\n  \"refclk_dedies\": {\n    \"GXB_R0\": [\"REFCLK0R W5/ … [2984 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-refclk-qsfp0.md reports/refclk-qsfp0.json reports/I … [831 caractères tronqués]`

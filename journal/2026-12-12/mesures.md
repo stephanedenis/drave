@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (61)
+## Commits du jour (62)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -69,6 +69,7 @@
 | 21:48 | `42994c5e7` | A5.4 — la direction NIC->FPGA est morte : le module du FPGA ne recoit rien | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 22:17 | `b587e34f0` | A5.4 — base de mesure : statut + modules par cage sur les quatre cartes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 22:21 | `8332bbb4b` | A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 22:39 | `a45de0263` | A5.4 — design 2 ports : generation OK, fit echoue (refclk B1R + reconfig) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -99,6 +100,7 @@
 - [reports/rapport-connecteur-fpga.md](../../reports/rapport-connecteur-fpga.md)
 - [reports/rapport-consommation-n1.md](../../reports/rapport-consommation-n1.md)
 - [reports/rapport-decouverte-liste.md](../../reports/rapport-decouverte-liste.md)
+- [reports/rapport-deux-ports.md](../../reports/rapport-deux-ports.md)
 - [reports/rapport-hauru-local.md](../../reports/rapport-hauru-local.md)
 - [reports/rapport-hub-vjtag.md](../../reports/rapport-hub-vjtag.md)
 - [reports/rapport-idcode-cartes.md](../../reports/rapport-idcode-cartes.md)

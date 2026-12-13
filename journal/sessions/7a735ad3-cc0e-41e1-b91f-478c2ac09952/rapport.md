@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 58.1 h |
-| Tours | 192 |
-| Messages | 1600 |
-| Appels d'outils | 1246 |
+| Tours | 193 |
+| Messages | 1607 |
+| Appels d'outils | 1251 |
 | Fichiers touchés | 15 |
-| Commandes | 1137 |
+| Commandes | 1142 |
 | Sous-agents | 0 |
-| Commits | 245 |
+| Commits | 246 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -417,6 +417,8 @@
 **Tour 191** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 192** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 193** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6213,7 +6215,37 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 
 **Synthèse produite :**
 
-⏵ Le design 1 port est **restauré et refit** (0 erreur). Je consigne l'échec du 2 ports et ses causes
+⏵ Round 184 : **le design 2 ports échoue au fit** — refclk B1R manquant + bundle reconfig requis ; le 1 port est restauré
+
+**Ce que j'ai essayé** : deux instances `alt_e40_e100` (QSFP1 + QSFP0, broches `U4/V2` du ref design). La **génération QSys passe** (23 ports `_b`), mais le **fit échoue** sur trois erreurs :
+
+1. **`HSSI PMA TX/RX Buffer not properly connected`** — le bundle `reconfig_to/from` est **requis par la PMA** : le second `e40` a besoin d'un **vrai contrôleur** `alt_e40_e_reco` (le mien était laissé non connecté) ;
+2. **`Input port REFIQCLK0 must be connected`** — la **bank B1R (QSFP0) n'a pas de refclk câblé** : le board ne documente que **T7/T6** (B2R), un seul 644 MHz.
+
+**Le design 1 port est restauré et refit** (0 erreur, SVF régénéré) — rien n'est cassé.
+
+**Deux voies pour le ring** :
+
+- **A. Trouver le refclk B1R** sur le schéma de la carte (peut-être une autre paire de broches, ou l'IDT8NxQ001 qui distribue deux horloges) → alors le 2 ports devient possible ;
+- **B. Utiliser 2 cartes par lien** : chaque carte garde **un** port, et la boucle se fait par paires de cartes (1-3.1 ↔ 1-3.2, 1-3.3 ↔ 1-3.4, et les extrémités vers la NIC). C'est **faisable avec le design actuel**.
+
+**Et toujours le geste physique** : nettoyer/rebrancher les **MPO** (la lumière ne passe que dans un sens). C'est ce qui débloque le lien.
+
+**Dis-moi** : (a) tu peux regarder le **schéma de la carte** pour le refclk de QSFP0 ? (b) ou on part sur l'**option B** (2 cartes par lien) ? (c) ou tu fais d'abord la fibre ?
+
+### Tour 193 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Search the board files for the refclk pins
+- bash — Map the QSFP pins in the pin database
+- bash — List the dedicated transceiver refclk pins
+- bash — Write the QSFP0 refclk finding and update the state
+- bash — Commit the QSFP0 refclk finding
+
+**Synthèse produite :**
+
+⏵ **Le refclk de QSFP0 existe** : `REFCLK2R` sur R5/R6 (bank GXB_R1). Je consigne et je tente le build
 
 ## 3. Travail accompli
 
@@ -6279,7 +6311,7 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1097 autres
+- … et 1102 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6672,4 +6704,5 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
