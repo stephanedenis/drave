@@ -29379,3 +29379,125 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-pin-n7.md reports/pin-n7.json reports/INDEX.md docs … [771 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 c17c9bc0a] A5.4 — N7 est bonde et utilisable en single-ended (refclk de QSFP0)
+ 10 files changed, 282 insertions(+), 14 deletions(-)
+ create mode 100644 journal/2026-12-13/README.md
+ create mode 100644 reports/pin-n7.json
+ create mode 100644 reports/rapport-pin-n7.md
+c17c9bc0a A5.4 — N7 est bonde et utilisable en single-ended (refclk de QSFP0)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 188 : **N7 est bondé et utilisable en single-ended** — le refclk de QSFP0 revit
+
+**Les trois tests** sur les refclk de la bank `GXB_R1` :
+
+| paire | résultat |
+|---|---|
+| **R6/R5** (`REFCLK2R`, différentiel) | **illégal** en horloge **et** en donnée → **non bondé** |
+| **N7/N6** (`REFCLK3R`, différentiel) | `N7 (PAD_622)` **ne supporte pas le différentiel** |
+| **N7 seul** (single-ended, `2.5 V`) | **fit OK** → **N7 est bondé et utilisable** |
+
+**Ce que cela dit** : le refclk de **QSFP0** pourrait passer par **N7 en single-ended** — c'est le **seul point d'entrée utilisable** trouvé pour cette bank. Reste à voir si l'IP `alt_e40` **accepte un refclk single-ended** (c'est ce que je testerai au prochain round avec le design 2 ports).
+
+**Le design 1 port est restauré et refit** (0 erreur) — rien n'est cassé.
+
+**Où on en est** :
+- **lien 40G** : bloqué par le **transport optique** (lumière dans un sens seulement) — geste **MPO** nécessaire ;
+- **ring 2 ports** : bloqué par le **refclk de QSFP0** — piste **N7 single-ended** à tester ;
+- **ring 5 nœuds** : **validé en simulation (7/7)**.
+
+**Prochain round** : tenter le 2 ports avec `CLK_QSFP0` sur **N7 single-ended**. Si ça passe, le ring redevient possible.
+
+Et le **geste physique MPO** reste ce qui débloque le lien lui-même.
+
+
+## Tour 197
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 189/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 189 : j'ajoute les deux ports avec le refclk du second sur **N7 single-ended** et je build
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.v ring_top_1p_v4.v.bak && cp ring_top.qsf ring_top_1p_v4.qsf.bak && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script=build_qsys2.tcl 2>&1 | tail -1; timeout 900 $QUAR … [4765 caractères tronqués]`
+
+  ```
+2026.12.13.00:05:43 Info: save_system e40.qsys
+2026.12.13.00:05:57 Info: Finished: <b>Create HDL design files for synthesis</b>
+2 ports + N7 OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 664 warnings
+Error (12344): Reference clock: CLK_QSFP0 are locked to pin DIFFIO_TX_T6n, DIFFOUT_T6n, DQ2T, which is not a legal HSSI reference clock pin location
+Error (11687): Channel TX0[3](n) is assigned to location PIN_L3, channel TX[0](n) is assigned to location PIN_J3, however channels with different reconfiguration controllers cannot be placed in the same channel triplet. Modify your design so the two channels share the same reconfigure controller.
+Error (12289): An error occurred while applying the periphery constraints. Review the offending constraints and rerun
+… [390 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Deux blocages **fondamentaux** : N7 n'est pas un refclk HSSI légal, et QSFP0/QSFP1 **partagent un triplet** (un seul contrôleur requis). Je reviens au 1 port
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_1p_v4.v.bak ring_top.v && cp ring_top_1p_v4.qsf.bak ring_top.qsf && cp build_qsys_1port2.tcl.bak build_qsys.tcl && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script=bu … [631 caractères tronqués]`
+
+  ```
+2026.12.13.00:11:03 Info: save_system e40.qsys
+2026.12.13.00:11:15 Info: Finished: <b>Create HDL design files for synthesis</b>
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+b9aa8c188e3400182a67273904eb4843  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Je consigne les deux blocages **fondamentaux** du 2 ports (refclk HSSI + triplet partagé)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/triplet-partage.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"essai\": \"2 ports avec refclk QSFP0 sur N7 single-ended (2.5 V)\",\n  \"erreurs\": [\n    \"Reference clock: CLK_QSFP0 are locked to pin DIFFIO_TX_T6n,  … [3517 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; triplet partage : 2 ports KO\", \" ; 2 ports KO\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>& … [1267 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · fraîcheur : en-cours.md dit 2026-12-12, le dernier commit date du 2026-12-13
+       que personne ne peut lire.
+[check 0]
+[s/v7 e8c3c69b0] A5.4 — 2 ports : refclk N7 non-HSSI et canaux QSFP0/QSFP1 dans le meme triplet
+ 12 files changed, 234 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-13/mesures.md
+ create mode 100644 reports/rapport-triplet-partage.md
+ create mode 100644 reports/triplet-partage.json
+e8c3c69b0 A5.4 — 2 ports : refclk N7 non-HSSI et canaux QSFP0/QSFP1 dans le meme triplet
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ La date a changé (2026-12-13) — je mets à jour l'en-tête de l'état et j'amende
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-12' docs/pilotage/en-cours.md | head -3; sed -i 's/2026-12-12, 9 h 20 HNE/2026-12-13, 0 h 20 HNE/' docs/pilotage/en-cours.md; grep -n 'Mis à jour' docs/pilotage/en-cours.md | cut -c1-120; python3 tools/revue_document … [281 caractères tronqués]`

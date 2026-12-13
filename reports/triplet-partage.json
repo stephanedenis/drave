@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-13",
+  "essai": "2 ports avec refclk QSFP0 sur N7 single-ended (2.5 V)",
+  "erreurs": [
+    "Reference clock: CLK_QSFP0 are locked to pin DIFFIO_TX_T6n, DIFFOUT_T6n, DQ2T, which is not a legal HSSI reference clock pin location",
+    "Channel TX0[3](n) is assigned to PIN_L3, channel TX[0](n) is assigned to PIN_J3, however channels with different reconfiguration controllers cannot be placed in the same channel triplet",
+    "Can't fit design in device (cascade)"
+  ],
+  "constat": "N7 est une DIFFIO ordinaire, pas un refclk HSSI ; et les canaux QSFP0 (L3...) et QSFP1 (J3...) sont dans le MEME triplet de canaux, donc deux controleurs de reconfig sont interdits",
+  "interpretation": "les deux ports 40G de la carte partagent un triplet de transceiver : l'IP alt_e40 (un controleur par instance) ne peut pas driver les deux. Il faudrait une IP unique a deux canaux, ou un partage de reconfig que l'IP ne propose pas",
+  "verdict": "le design 2 ports est infaisable sur cette carte avec l'IP alt_e40 : refclk QSFP0 absent + triplet partage",
+  "reserves": ["une IP 100G (10 voies, un seul controleur) pourrait couvrir 8 voies ? a etudier", "le ring 5 noeuds reste valide en simulation (7/7)", "le design 1 port est restaure et refit"],
+  "suite": "acter 1 port par carte (ring simulation seulement) ou etudier une IP unique multi-canaux"
+}

@@ -1,0 +1,26 @@
+# 2026-12-13 — Campagnes et mesures
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (2)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 00:02 | `c17c9bc0a` | A5.4 — N7 est bonde et utilisable en single-ended (refclk de QSFP0) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+7) |
+| 00:19 | `e8c3c69b0` | A5.4 — 2 ports : refclk N7 non-HSSI et canaux QSFP0/QSFP1 dans le meme triplet | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+
+## Sessions actives ce jour
+
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 59.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+
+## Mesures et rapports touchés
+
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-pin-n7.md](../../reports/rapport-pin-n7.md)
+- [reports/rapport-triplet-partage.md](../../reports/rapport-triplet-partage.md)
+
+<!-- notes -->
+
+<!-- /notes -->

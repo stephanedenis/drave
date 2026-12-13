@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 59.4 h |
-| Tours | 196 |
-| Messages | 1637 |
-| Appels d'outils | 1275 |
+| Durée | 59.8 h |
+| Tours | 197 |
+| Messages | 1644 |
+| Appels d'outils | 1280 |
 | Fichiers touchés | 15 |
-| Commandes | 1166 |
+| Commandes | 1171 |
 | Sous-agents | 0 |
-| Commits | 249 |
+| Commits | 251 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -425,6 +425,8 @@
 **Tour 195** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 196** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 197** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6356,7 +6358,42 @@ Dis-moi si tu peux regarder le **schéma** (horloge de QSFP0), ou si on acte l'*
 
 **Synthèse produite :**
 
-⏵ **N7 est utilisable en single-ended** (fit OK, `PAD_622`) — la piste QSFP0 refclk revit. Je restaure et consigne
+⏵ Round 188 : **N7 est bondé et utilisable en single-ended** — le refclk de QSFP0 revit
+
+**Les trois tests** sur les refclk de la bank `GXB_R1` :
+
+| paire | résultat |
+|---|---|
+| **R6/R5** (`REFCLK2R`, différentiel) | **illégal** en horloge **et** en donnée → **non bondé** |
+| **N7/N6** (`REFCLK3R`, différentiel) | `N7 (PAD_622)` **ne supporte pas le différentiel** |
+| **N7 seul** (single-ended, `2.5 V`) | **fit OK** → **N7 est bondé et utilisable** |
+
+**Ce que cela dit** : le refclk de **QSFP0** pourrait passer par **N7 en single-ended** — c'est le **seul point d'entrée utilisable** trouvé pour cette bank. Reste à voir si l'IP `alt_e40` **accepte un refclk single-ended** (c'est ce que je testerai au prochain round avec le design 2 ports).
+
+**Le design 1 port est restauré et refit** (0 erreur) — rien n'est cassé.
+
+**Où on en est** :
+- **lien 40G** : bloqué par le **transport optique** (lumière dans un sens seulement) — geste **MPO** nécessaire ;
+- **ring 2 ports** : bloqué par le **refclk de QSFP0** — piste **N7 single-ended** à tester ;
+- **ring 5 nœuds** : **validé en simulation (7/7)**.
+
+**Prochain round** : tenter le 2 ports avec `CLK_QSFP0` sur **N7 single-ended**. Si ça passe, le ring redevient possible.
+
+Et le **geste physique MPO** reste ce qui débloque le lien lui-même.
+
+### Tour 197 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Build the 2-port design with N7 single-ended refclk
+- bash — Restore the single-port design
+- bash — Write the triplet finding and update the state
+- bash — Trim and commit the triplet finding
+- bash — Update the state date and amend
+
+**Synthèse produite :**
+
+⏵ La date a changé (2026-12-13) — je mets à jour l'en-tête de l'état et j'amende
 
 ## 3. Travail accompli
 
@@ -6422,7 +6459,7 @@ Dis-moi si tu peux regarder le **schéma** (horloge de QSFP0), ou si on acte l'*
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1126 autres
+- … et 1131 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6550,7 +6587,7 @@ Dis-moi si tu peux regarder le **schéma** (horloge de QSFP0), ou si on acte l'*
 
 ## 5. Erreurs rencontrées
 
-43 sorties en erreur ou divergentes. Les premières :
+44 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -6819,4 +6856,6 @@ Dis-moi si tu peux regarder le **schéma** (horloge de QSFP0), ou si on acte l'*
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-12' docs/pilotage/en-cours.md | head -3; sed -i 's/2026-12-12, 9 h 20 HNE/2026-12-13, 0 h
 

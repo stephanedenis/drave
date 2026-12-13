@@ -5,17 +5,26 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**0 commits** · **0 session(s)** · **0 thème(s)**
+**2 commits** · **1 session(s)** · **1 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| mesures | 2 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
-Aucune session indexée pour ce jour ; voir
-[l'index des sessions](../README.md#sessions).
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 59.8 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+
+## Tous les commits (heure réelle)
+
+| heure | commit | fait |
+|---|---|---|
+| 00:02 | `c17c9bc0a` | A5.4 — N7 est bonde et utilisable en single-ended (refclk de QSFP0) |
+| 00:19 | `e8c3c69b0` | A5.4 — 2 ports : refclk N7 non-HSSI et canaux QSFP0/QSFP1 dans le meme triplet |
 
 ## Le récit de la journée (écrit à la main)
 
