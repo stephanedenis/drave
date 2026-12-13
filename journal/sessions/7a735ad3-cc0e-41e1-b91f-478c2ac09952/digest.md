@@ -28207,3 +28207,103 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-diagnostic-physique.md reports/diagnostic-physique. … [975 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 c0b6d0f53] A5.4 — diagnostic physique consolide : la fibre passe dans un sens, pas dans l'autre
+ 16 files changed, 193 insertions(+), 24 deletions(-)
+ create mode 100644 reports/diagnostic-physique.json
+ create mode 100644 reports/rapport-diagnostic-physique.md
+c0b6d0f53 A5.4 — diagnostic physique consolide : la fibre passe dans un sens, pas dans l'autre
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 181 : **diagnostic physique consolidé** — il ne reste que du geste physique
+
+**La chaîne mesurée, sens par sens** :
+
+| direction | résultat |
+|---|---|
+| **FPGA → NIC** | lumière sur **2/4** voies (`p6p1`) et **3/4** (`p6p2`) |
+| **NIC → FPGA** | **0/4** — le module du FPGA ne reçoit **rien** |
+| TX du NIC | biais laser **6–8 mA** (lasers alimentés) |
+| DDM du module FPGA | **non exposé** par le module |
+
+**Ce que ça veut dire** : la fibre **transporte de la lumière dans un sens** (mais pas toutes les voies) et **pas du tout dans l'autre**. Ce n'est ni l'électronique FPGA (TX stable), ni le pilote NIC (port up) : c'est le **transport optique**.
+
+**Les trois actions, par ordre de coût** :
+
+1. **Nettoyer et rebrancher** les connecteurs **MPO** des deux côtés (le plus probable — quelques voies qui s'éteignent = connecteur sale).
+2. **Remplacer la fibre** par une **MPO-12 Type B** (croisée) connue bonne.
+3. **Aligner les types de modules** : les deux bouts sont différents (`0x06` fibre attachée côté FPGA, `0x0C` port MPO côté NIC). Idéalement **AOC des deux côtés** ou **SR4 des deux côtés**.
+
+**Le reste est prêt** : les cartes **1-3.2** et **1-3.3** émettent (TX stable, pas de défaut), le design lit le statut de façon fiable, l'I2C lit les modules. Dès que la fibre passe dans les **deux** sens, je relance la mesure du lien.
+
+**Si tu préfères**, je peux aussi **passer à un autre chantier** pendant que tu fais le geste physique — dis-moi.
+
+
+## Tour 190
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 182/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 182 : le DDM du module FPGA n'est **pas implémenté** (biais/TX = 0). Je restaure le design « statut + modules » comme base de mesure propre
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"i2c_qsfp.v\"); t = p.read_text()\nt = t.replace(\"sh<=8'h1A;\", \"sh<=8'h00;\")\nt = t.replace(\"reg [63:0] acc;\", \"reg [31:0] acc;\")\nt = t.replace(\"output reg  [63:0] data,\", \"output reg  [31:0] data,\")\ … [1298 caractères tronqués]`
+
+  ```
+i2c 4 bytes OK
+top OK
+22:    wire q0_mod = (q0_data[31:24] == 8'h0D);
+26:    wire q1_mod = (q1_data[31:24] == 8'h0D);
+39:    wire [31:0] vj_status = (vj_ir == 2'd1) ? {16'hA5A5, 7'b0, q1_mod, q0_mod, q0_done, q1_done, reconfig_busy, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed} :
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+  ```
+
+### 🤖 Assistant
+
+⏵ Design restauré — je programme les quatre cartes et relève la **base de mesure** (statut + modules)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf >/dev/null 2>&1; md5sum ring_top.svf; timeout 500 ssh rig 'cat > /tmp/p1_base.svf' < /home/stepha … [758 caractères tronqués]`
+
+  ```
+279139ef0b5d1e41902ab033ea130be9  ring_top.svf
+1-3.1 prog: programmed successfully
+1-3.2 prog: programmed successfully
+1-3.3 prog: programmed successfully
+1-3.4 prog: programmed successfully
+1-3.1: a5a501e4
+1-3.2: a5a501e6
+1-3.3: a5a50162
+1-3.4: a5a50166
+  ```
+
+### 🤖 Assistant
+
+⏵ **Base de mesure** : les 4 cartes, statut + présence de modules par cage. **1-3.1 et 1-3.2 ont des modules dans les DEUX cages**
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/base-mesure.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"statut + presence module par cage (I2C 0x50, 4 octets, offset 0)\",\n  \"statuts\": {\n    \"1-3.1\": {\"brut\": \"0xA5A501E4\", \"tx_stable\": 0 … [2842 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-base-mesure.md reports/base-mesure.json reports/IND … [822 caractères tronqués]`

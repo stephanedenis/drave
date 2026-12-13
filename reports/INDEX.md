@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1041 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1042 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -110,6 +110,7 @@
 | [rapport-banc-rag.md](rapport-banc-rag.md) | Le banc RAG à gold — 50 questions, 3 répétitions, la citation contrôlée (Phase D) |
 | [rapport-banc-semantique.md](rapport-banc-semantique.md) | Le banc sémantique — les 14 atomes apparient les traductions (N6.8) |
 | [rapport-banc-trois-mondes.md](rapport-banc-trois-mondes.md) | Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée |
+| [rapport-base-mesure.md](rapport-base-mesure.md) | Base de mesure : statut + modules par cage sur les quatre cartes |
 | [rapport-base-reelle.md](rapport-base-reelle.md) | B13 — la base honnête : `evaluer --reel`, 452 phrases réelles, et ce que le synthétique cachait |
 | [rapport-basic-fsm.md](rapport-basic-fsm.md) | La machine d'états du basic_acq : 16 états (verrou → LCH → offset → data) |
 | [rapport-basic-map.md](rapport-basic-map.md) | Carte du basic : mutex, LCH, PCH, status/control, offset, data |

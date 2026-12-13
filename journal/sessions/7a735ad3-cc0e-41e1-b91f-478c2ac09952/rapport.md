@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 57.4 h |
-| Tours | 189 |
-| Messages | 1573 |
-| Appels d'outils | 1225 |
+| Durée | 57.7 h |
+| Tours | 190 |
+| Messages | 1579 |
+| Appels d'outils | 1229 |
 | Fichiers touchés | 15 |
-| Commandes | 1116 |
+| Commandes | 1120 |
 | Sous-agents | 0 |
-| Commits | 242 |
+| Commits | 243 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -411,6 +411,8 @@
 **Tour 188** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 189** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 190** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6091,7 +6093,41 @@ Dès que tu as nettoyé/rebranché, je relis les **deux directions** et je te di
 
 **Synthèse produite :**
 
-⏵ Les lasers du module FPGA ne rapportent pas de biais (DDM non exposé) — je consolide le **diagnostic physique** en une fiche actionnable
+⏵ Round 181 : **diagnostic physique consolidé** — il ne reste que du geste physique
+
+**La chaîne mesurée, sens par sens** :
+
+| direction | résultat |
+|---|---|
+| **FPGA → NIC** | lumière sur **2/4** voies (`p6p1`) et **3/4** (`p6p2`) |
+| **NIC → FPGA** | **0/4** — le module du FPGA ne reçoit **rien** |
+| TX du NIC | biais laser **6–8 mA** (lasers alimentés) |
+| DDM du module FPGA | **non exposé** par le module |
+
+**Ce que ça veut dire** : la fibre **transporte de la lumière dans un sens** (mais pas toutes les voies) et **pas du tout dans l'autre**. Ce n'est ni l'électronique FPGA (TX stable), ni le pilote NIC (port up) : c'est le **transport optique**.
+
+**Les trois actions, par ordre de coût** :
+
+1. **Nettoyer et rebrancher** les connecteurs **MPO** des deux côtés (le plus probable — quelques voies qui s'éteignent = connecteur sale).
+2. **Remplacer la fibre** par une **MPO-12 Type B** (croisée) connue bonne.
+3. **Aligner les types de modules** : les deux bouts sont différents (`0x06` fibre attachée côté FPGA, `0x0C` port MPO côté NIC). Idéalement **AOC des deux côtés** ou **SR4 des deux côtés**.
+
+**Le reste est prêt** : les cartes **1-3.2** et **1-3.3** émettent (TX stable, pas de défaut), le design lit le statut de façon fiable, l'I2C lit les modules. Dès que la fibre passe dans les **deux** sens, je relance la mesure du lien.
+
+**Si tu préfères**, je peux aussi **passer à un autre chantier** pendant que tu fais le geste physique — dis-moi.
+
+### Tour 190 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Restore the status plus module design
+- bash — Program all cards and read the baseline status
+- bash — Write the baseline fiche and update the state
+- bash — Commit the baseline measurement
+
+**Synthèse produite :**
+
+⏵ **Base de mesure** : les 4 cartes, statut + présence de modules par cage. **1-3.1 et 1-3.2 ont des modules dans les DEUX cages**
 
 ## 3. Travail accompli
 
@@ -6157,7 +6193,7 @@ Dès que tu as nettoyé/rebranché, je relis les **deux directions** et je te di
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1076 autres
+- … et 1080 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6544,6 +6580,7 @@ Dès que tu as nettoyé/rebranché, je relis les **deux directions** et je te di
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo

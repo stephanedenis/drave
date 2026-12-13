@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "design": "statut + presence module par cage (I2C 0x50, 4 octets, offset 0)",
+  "statuts": {
+    "1-3.1": {"brut": "0xA5A501E4", "tx_stable": 0, "local_fault": 1, "q0_mod": 1, "q1_mod": 1},
+    "1-3.2": {"brut": "0xA5A501E6", "tx_stable": 1, "local_fault": 1, "q0_mod": 1, "q1_mod": 1},
+    "1-3.3": {"brut": "0xA5A50162", "tx_stable": 1, "local_fault": 0, "q0_mod": 0, "q1_mod": 1},
+    "1-3.4": {"brut": "0xA5A50166", "tx_stable": 1, "local_fault": 1, "q0_mod": 0, "q1_mod": 1}
+  },
+  "constat": "1-3.1 et 1-3.2 ont un module dans les DEUX cages (QSFP0 et QSFP1) ; 1-3.3 et 1-3.4 seulement dans QSFP1. 1-3.1 a le TX arrete (tx_stable=0)",
+  "interpretation": "la topologie physique est asymetrique : deux cartes ont deux liens, deux n'en ont qu'un. Le design n'utilise que QSFP1",
+  "reserves": ["le type des modules n'est pas relu dans ce build", "1-3.1 tx_stable=0 est a expliquer", "la NIC n'est pas dans cette cartographie"],
+  "suite": "verifier la topologie physique (quels cages vont ou) avec l'utilisateur"
+}
