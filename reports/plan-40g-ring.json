@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "mesure": {
+    "fpga_tx": "1-3.2/1-3.3/1-3.4 tx_stable=1 ; 1-3.1 tx_stable=0",
+    "fpga_vers_nic": "lumiere sur 2/4 (p6p1) et 3/4 (p6p2) voies",
+    "nic_vers_fpga": "0/4 voie",
+    "modules": "FPGA 0x06 (fibre attachee) vs NIC 0x0C (MPO/SR4)",
+    "cages": "1-3.1 et 1-3.2 ont 2 modules ; 1-3.3 et 1-3.4 un seul (QSFP1)"
+  },
+  "verrous": [
+    "optique : la fibre ne passe que partiellement dans un sens, pas du tout dans l'autre",
+    "topologie : le ring exige 2 liens par carte, il en manque sur 1-3.3/1-3.4",
+    "design : un seul e40 (QSFP1) alors qu'un noeud de ring en demande deux"
+  ],
+  "plan": [
+    "1. reparer/nettoyer/remplacer la fibre MPO (lien 40G)",
+    "2. cabler la boucle : 2 liens par carte + les 2 ports de la NIC",
+    "3. ajouter un second e40 sur QSFP0 (bank B1R) au design",
+    "4. integrer ring_node entre les deux e40 (forwarding sur 2 ports)",
+    "5. mesurer : lien, forwarding, decouverte, TTL, mauvais dst, lien coupe"
+  ],
+  "reserves": ["la faisabilite du second e40 depend du refclk de la bank B1R (T7/T6 est B2R)", "le ring 5 noeuds en simulation est deja valide (7/7)"],
+  "suite": "action physique sur la fibre, puis design 2 ports"
+}
