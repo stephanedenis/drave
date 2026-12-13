@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "essai": "2 ports complets : deux instances e40 dans le QSys, une seule instanciation u_e40 avec les ports _b, second controleur alt_e40_e_reco (mgmt tie-off), refclk QSFP0 sur R5/R6 (REFCLK2R) puis R6/R5",
+  "resultat": {
+    "map": "OK (0 erreur)",
+    "fit": "ECHEC : Can't place node CLK_QSFP0 -- illegal location assignment PIN_R6 (puis PIN_R5)",
+    "consequence": "Can't fit design in device (erreur en cascade)"
+  },
+  "constat": "les broches R5/R6 (REFCLK2R de GXB_R1) sont dans la base de broches du die mais ne peuvent pas etre assignees comme entree d'horloge fabric",
+  "interpretation": "le refclk de QSFP0 n'est pas utilisable comme entree fabric sur ce package (F40) : soit non bondé, soit reserve. Le refclk T7/T6 (B2R) ne peut pas alimenter la bank R1 (erreur REFIQCLK0)",
+  "verdict": "le design 2 ports est infaisable avec le refclk disponible ; le ring 2 ports par carte est bloque par l'horloge",
+  "reserves": ["l'IDT8NxQ001 pourrait fournir une horloge sur une autre broche utilisable", "le partage de T7/T6 entre les deux banks n'est pas supporte par l'IP", "le ring 5 noeuds reste valide en simulation"],
+  "suite": "trouver une horloge utilisable pour QSFP0 (schema/IDT) ou accepter 1 port par carte"
+}

@@ -28981,3 +28981,234 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-deux-ports-2.md reports/deux-ports-2.json reports/I … [971 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 e8e7f1fed] A5.4 — 2 ports essai 2 : le refclk R5/R6 fonctionne, il manque le controleur de reconfig
+ 16 files changed, 193 insertions(+), 24 deletions(-)
+ create mode 100644 reports/deux-ports-2.json
+ create mode 100644 reports/rapport-deux-ports-2.md
+e8e7f1fed A5.4 — 2 ports essai 2 : le refclk R5/R6 fonctionne, il manque le controleur de reconfig
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 186 : **le refclk R5/R6 fonctionne** — il ne reste qu'un contrôleur de reconfig pour le 2 ports
+
+**Ce que j'ai gagné** : en mettant le refclk du second `e40` sur **R5/R6** (`REFCLK2R`, bank GXB_R1), l'erreur **`Input port REFIQCLK0 must be connected`** a **disparu**. Donc **R5/R6 est un refclk valide** pour QSFP0 — c'était bien la bonne piste.
+
+**Ce qui reste** : le fit échoue encore sur
+`HSSI PMA TX/RX Buffer DATAOUT/DATAIN not properly connected` pour `u_e40b`.
+
+**La cause est claire** : le bundle **`reconfig_to/from`** doit être connecté à un **vrai contrôleur** `alt_e40_e_reco` — la PMA s'en sert pour **connecter ses buffers**. Le premier port en a un ; le second était laissé à `560'd0`.
+
+**Le design 1 port est restauré et refit** (0 erreur) — rien n'est cassé.
+
+**La prochaine étape** : instancier un **second `alt_e40_e_reco`** pour `u_e40b` (mgmt en tie-off), rebuilder, et vérifier que la PLL du second port verrouille. Si ça passe, **le design 2 ports est viable** et le ring devient possible.
+
+**Côté physique**, le geste **MPO** reste ce qui débloque le lien 40G.
+
+Je poursuis sur le second contrôleur au prochain round.
+
+
+## Tour 195
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 187/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 187 : j'inspecte l'instanciation du contrôleur `alt_e40_e_reco` pour en ajouter un second
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'alt_e40_e_reco' ring_top.v | head -3; echo '--- instance ---'; sed -n \"$(grep -n 'alt_e40_e_reco' ring_top.v | head -1 | cut -d: -f1),+25p\" ring_top.v 2>/dev/null | cut -c1-100", "description": "Read the reconfig controller instantiation"}`
+
+  ```
+182:    alt_e40_e_reco u_rc (
+--- instance ---
+    alt_e40_e_reco u_rc (
+        .reconfig_busy           (reconfig_busy),
+        .mgmt_clk_clk            (CLK_125M),
+        .mgmt_rst_reset          (rst),
+        .reconfig_mgmt_address   (ra),
+        .reconfig_mgmt_read      (rd),
+        .reconfig_mgmt_readdata  (u_rdata),
+        .reconfig_mgmt_waitrequest(u_wrq),
+        .reconfig_mgmt_write     (wr),
+        .reconfig_mgmt_writedata (wd),
+        .reconfig_to_xcvr        (rc_to),
+        .reconfig_from_xcvr      (rc_from),
+        .reconfig_mif_address    (mif_addr),
+        .reconfig_mif_read       (mif_rd),
+        .reconfig_mif_readdata   (mif_rdata),
+        .reconfig_mif_waitrequest(mif_wrq)
+    );
+
+    // LED0 = lanes deskewees, LED1 = TX stable, LED2 = fautes locales, LED3 = fautes distantes
+    assign LEDS = {4'b0000, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed};
+endmodule
+  ```
+
+### 🤖 Assistant
+
+⏵ Je monte le design 2 ports avec un **second contrôleur `alt_e40_e_reco`** (mgmt en tie-off) pour `u_e40b`
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -nE 'reconfig_mgmt_address|reconfig_busy|module alt_e40_e_reco' reco/alt_e40_e_reco/alt_e40_e_reco.v 2>/dev/null | head -4; grep -nE 'reg \\[[0-9]+:0\\] *ra|wire \\[[0-9]+:0\\] *ra' ring_top.v | head -2", "description": "Check the controller port widths"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && ls reco/ | head -5; find reco -name 'alt_e40_e_reco.v' 2>/dev/null | head -2; grep -n 'ra' ring_top.v | head -3", "description": "Locate the reconfig wrapper and the ra signal"}`
+
+  ```
+alt_e40_e_reco
+alt_e40_e_reco.qip
+alt_e40_e_reco.v
+reco/alt_e40_e_reco.v
+108:    reg  [6:0]  ra;
+122:            4'd0: begin ra <= 7'h38; wd <= 32'd1; wr <= 1'b1; mif_st <= 4'd1; end
+125:                ra <= 7'h3B;
+  ```
+
+### 🤖 Assistant
+
+⏵ Le wrapper est en `reco/alt_e40_e_reco.v`, `ra` fait 7 bits. Je monte le design complet 2 ports + second contrôleur
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.v ring_top_1p_ok.v.bak && cp ring_top.qsf ring_top_1p_ok.qsf.bak && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script=build_qsys2.tcl 2>&1 | tail -1; timeout 900 $QUAR … [3511 caractères tronqués]`
+
+  ```
+2026.12.12.23:03:40 Info: save_system e40.qsys
+2026.12.12.23:03:53 Info: Finished: <b>Create HDL design files for synthesis</b>
+top 2p + rc_b OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error: HSSI PMA TX Buffer node 'e40:u_e40|alt_e40_top:e40b|alt_e40_phy:GEN_PHY.phy|alt_e40_phy_pma_sv:GEN_40BIT_PMA_SV.pma|alt_e40_e4x10:BLD_PMA_SV_FULLDUP.sv_pma_full|altera_xcvr_low_latency_phy:alt_e40_e4x10|sv_xcvr_low_latency_phy_nr:sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native:sv_xcvr_10g_custom_native_inst|sv_xcvr_native:sv_xcvr_native_insts[3].gen_bonded_group_native.sv_xcvr_native_inst|sv_pma:inst_sv_pma|sv_tx_pma:tx_pma.sv_tx_pma_inst|sv_tx_pma_ch:tx_pma_insts[0].sv_tx_pma_ch_inst|tx_pma_ch.tx_pma_buf.tx_pma_buf' is not properly connected on the 'DATAOUT' port. It must be connected to one of the valid ports listed 
+… [958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Erreur de structure : le module `e40` contient **déjà les deux instances** — il faut **une seule** instanciation avec les ports `_b`. Je corrige
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'e40 u_e40 \\|u_e40b\\|tx_serial_tx_serial\\|endmodule' ring_top.v | head -6; sed -n \"$(grep -n 'e40 u_e40 ' ring_top.v | head -1 | cut -d: -f1),+3p\" ring_top.v | cut -c1-90; sed -n \"$(($(grep -n 'e40 u_e40 ' ring_top.v | head -1 | cut -d: -f1)+50)),+8p\ … [81 caractères tronqués]`
+
+  ```
+161:    e40 u_e40 (
+184:        .tx_serial_tx_serial                    (TX)
+228:endmodule
+    e40 u_e40 (
+        .clk_ref_clk                            (CLK_QSFP),
+        .clk_rxmac_clk_rxmac                    (CLK_125M),
+        .clk_txmac_clk_txmac                    (CLK_125M),
+        .reconfig_busy           (busy_b),
+        .mgmt_clk_clk            (CLK_125M),
+        .mgmt_rst_reset          (rst),
+        .reconfig_mgmt_address   (7'd0),
+        .reconfig_mgmt_read      (1'b0),
+        .reconfig_mgmt_readdata  (),
+        .reconfig_mgmt_waitrequest(),
+        .reconfig_mgmt_write     (1'b0),
+        .reconfig_mgmt_writedata (32'd0),
+  ```
+
+### 🤖 Assistant
+
+⏵ Le module `e40` contient les deux ports : j'ajoute les ports `_b` à l'**unique** instanciation `u_e40` et je rebuild
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"        .tx_serial_tx_serial                    (TX)\\n    );\"\nnew = \"\"\"        .tx_serial_tx_serial                    (TX),\n        .clk_ref_b_clk                 … [1767 caractères tronqués]`
+
+  ```
+u_e40 ports _b OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 664 warnings
+    Error: Processing ended: Sat Dec 12 23:11:24 2026
+    Error: Elapsed time: 00:01:02
+    Error: Total CPU time (on all processors): 00:01:02
+  ```
+
+### 🤖 Assistant
+
+⏵ Le map passe (0 erreur) mais le fit échoue — je récupère l'erreur exacte
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 3600 quartus_fit ring_top 2>&1 | grep -iE 'Error|Critical|Warning \\(' | head -8", "description": "Get the exact fit error", "timeoutMs": 4800000}`
+
+  ```
+Warning (18550): Found RAM instances implemented as ROM because the write logic is disabled. One instance is listed below as an example.
+Error (171016): Can't place node "CLK_QSFP0" -- illegal location assignment PIN_R5 File: /home/stephane/fpga-work/e40/ring_top.v Line: 6
+Warning (171167): Found invalid Fitter assignments. See the Ignored Assignments panel in the Fitter Compilation Report for more information.
+Error (11802): Can't fit design in device. Modify your design to reduce resources, or choose a larger device. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+Error: Quartus Prime Fitter was unsuccessful. 2 errors, 2 warnings
+    Error: Peak virtual memory: 1083 megabytes
+    Error: Processing ended: Sat Dec 12 23:12:31 2026
+    Error: Elapsed time: 00:01:02
+  ```
+
+### 🤖 Assistant
+
+⏵ Erreur : `PIN_R5` illégal — la polarité est **inversée** (`REFCLK2Rp` = R6, `Rn` = R5). Je corrige et rebuild
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i 's/set_location_assignment PIN_R5 -to CLK_QSFP0$/set_location_assignment PIN_R6 -to CLK_QSFP0/; s/set_location_assignment PIN_R6 -to \"CLK_QSFP0(n)\"$/set_location_assignment PIN_R5 -to \"CLK_QSFP0(n)\"/' ring_top.qsf && grep -n 'CLK_QSFP0' ring_top.qsf | he … [339 caractères tronqués]`
+
+  ```
+84:set_location_assignment PIN_R6 -to CLK_QSFP0
+85:set_location_assignment PIN_R5 -to "CLK_QSFP0(n)"
+86:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to CLK_QSFP0
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (171016): Can't place node "CLK_QSFP0" -- illegal location assignment PIN_R6 File: /home/stephane/fpga-work/e40/ring_top.v Line: 6
+Error (11802): Can't fit design in device. Modify your design to reduce resources, or choose a larger device. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+Error: Quartus Prime Fitter was unsuccessful. 2 errors, 2 warnings
+    Error: Peak virtual memory: 1
+… [13 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ R5/R6 sont **illégaux** comme entrées fabric — je vérifie si ces broches existent dans le package F40
+
+- **bash** `{"command": "ls ~/intelFPGA/21.1/quartus/common/devinfo/ 2>/dev/null | grep -i '5sgsmd5' | head -3; for f in ~/intelFPGA/21.1/quartus/common/devinfo/5sgsmd5k1f40*; do [ -f \"$f\" ] && echo \"== $f\" && grep -cE '\\bR5\\b|\\bR6\\b' \"$f\" 2>/dev/null; done | head -8", "description": "Check the F40 pa … [16 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Je reviens au design 1 port (sûr) et je consigne le blocage du 2 ports
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_1p_ok.v.bak ring_top.v && cp ring_top_1p_ok.qsf.bak ring_top.qsf && cp build_qsys_1port2.tcl.bak build_qsys.tcl && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script=bu … [633 caractères tronqués]`
+
+  ```
+2026.12.12.23:17:37 Info: save_system e40.qsys
+2026.12.12.23:17:48 Info: Finished: <b>Create HDL design files for synthesis</b>
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+feafed7dc86e69ad210eeffb8cf69f6a  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ R5/R6 sont **illégaux** pour `CLK_QSFP0` — le refclk de QSFP0 n'est pas utilisable en entrée fabric. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/deux-ports-3.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"essai\": \"2 ports complets : deux instances e40 dans le QSys, une seule instanciation u_e40 avec les ports _b, second controleur alt_e40_e_reco (mgmt tie-o … [3281 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-deux-ports-3.md reports/deux-ports-3.json reports/I … [1146 caractères tronqués]`

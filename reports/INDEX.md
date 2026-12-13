@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1046 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1047 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -232,6 +232,7 @@
 | [rapport-design-H-sorties-precoces.md](rapport-design-H-sorties-precoces.md) | Dessin H — les sorties précoces (8 et 4) : la question ouverte est tranchée, et le verdict ne change pas |
 | [rapport-dessin-B-poids-creux.md](rapport-dessin-B-poids-creux.md) | Dessin B (poids creux) — le levier reste à trouver : élaguer coûte toujours cher |
 | [rapport-deux-ports-2.md](rapport-deux-ports-2.md) | 2 ports, essai 2 : le refclk R5/R6 **fonctionne** ; il manque le contrôleur de reconfig |
+| [rapport-deux-ports-3.md](rapport-deux-ports-3.md) | Design 2 ports : **bloqué par l'horloge** — R5/R6 illégaux comme entrée fabric |
 | [rapport-deux-ports.md](rapport-deux-ports.md) | Design 2 ports : la génération passe, le fit échoue (refclk B1R + reconfig) |
 | [rapport-dev-test-v10.md](rapport-dev-test-v10.md) | B13 — dev/test en v10 : dev 152/152, test 68/68, l'exact est saturé et le split ne bouge plus que par la couverture |
 | [rapport-dev-test-v7.md](rapport-dev-test-v7.md) | B13 — dev/test en v7 : dev 133/134, test 62/62, le split tient sur trois découpages |

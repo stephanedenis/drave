@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (63)
+## Commits du jour (64)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -71,6 +71,7 @@
 | 22:21 | `8332bbb4b` | A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 22:39 | `a45de0263` | A5.4 — design 2 ports : generation OK, fit echoue (refclk B1R + reconfig) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 22:43 | `1217b50f4` | A5.4 — le refclk de QSFP0 existe : REFCLK2R sur R5/R6 (bank GXB_R1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 22:59 | `e8e7f1fed` | A5.4 — 2 ports essai 2 : le refclk R5/R6 fonctionne, il manque le controleur de reconfig | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -80,7 +81,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 58.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 58.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -101,6 +102,7 @@
 - [reports/rapport-connecteur-fpga.md](../../reports/rapport-connecteur-fpga.md)
 - [reports/rapport-consommation-n1.md](../../reports/rapport-consommation-n1.md)
 - [reports/rapport-decouverte-liste.md](../../reports/rapport-decouverte-liste.md)
+- [reports/rapport-deux-ports-2.md](../../reports/rapport-deux-ports-2.md)
 - [reports/rapport-deux-ports.md](../../reports/rapport-deux-ports.md)
 - [reports/rapport-hauru-local.md](../../reports/rapport-hauru-local.md)
 - [reports/rapport-hub-vjtag.md](../../reports/rapport-hub-vjtag.md)

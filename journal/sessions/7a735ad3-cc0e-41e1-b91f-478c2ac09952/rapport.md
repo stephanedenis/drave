@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 58.4 h |
-| Tours | 194 |
-| Messages | 1613 |
-| Appels d'outils | 1255 |
+| Durée | 58.8 h |
+| Tours | 195 |
+| Messages | 1627 |
+| Appels d'outils | 1267 |
 | Fichiers touchés | 15 |
-| Commandes | 1146 |
+| Commandes | 1158 |
 | Sous-agents | 0 |
-| Commits | 247 |
+| Commits | 248 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -421,6 +421,8 @@
 **Tour 193** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 194** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 195** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6277,7 +6279,43 @@ Je continue sur le rebuild 2 ports au prochain round, sauf si tu préfères autr
 
 **Synthèse produite :**
 
-⏵ Le refclk R5/R6 **résout** l'erreur REFIQCLK ; il ne reste que le **bundle reconfig**. Je consigne
+⏵ Round 186 : **le refclk R5/R6 fonctionne** — il ne reste qu'un contrôleur de reconfig pour le 2 ports
+
+**Ce que j'ai gagné** : en mettant le refclk du second `e40` sur **R5/R6** (`REFCLK2R`, bank GXB_R1), l'erreur **`Input port REFIQCLK0 must be connected`** a **disparu**. Donc **R5/R6 est un refclk valide** pour QSFP0 — c'était bien la bonne piste.
+
+**Ce qui reste** : le fit échoue encore sur
+`HSSI PMA TX/RX Buffer DATAOUT/DATAIN not properly connected` pour `u_e40b`.
+
+**La cause est claire** : le bundle **`reconfig_to/from`** doit être connecté à un **vrai contrôleur** `alt_e40_e_reco` — la PMA s'en sert pour **connecter ses buffers**. Le premier port en a un ; le second était laissé à `560'd0`.
+
+**Le design 1 port est restauré et refit** (0 erreur) — rien n'est cassé.
+
+**La prochaine étape** : instancier un **second `alt_e40_e_reco`** pour `u_e40b` (mgmt en tie-off), rebuilder, et vérifier que la PLL du second port verrouille. Si ça passe, **le design 2 ports est viable** et le ring devient possible.
+
+**Côté physique**, le geste **MPO** reste ce qui débloque le lien 40G.
+
+Je poursuis sur le second contrôleur au prochain round.
+
+### Tour 195 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*12 appels d'outils.* Actions notables :
+
+- bash — Read the reconfig controller instantiation
+- bash — Check the controller port widths
+- bash — Locate the reconfig wrapper and the ra signal
+- bash — Build the 2-port design with the second reconfig controller
+- bash — Locate the e40 instantiation bounds
+- bash — Add the _b ports and rebuild
+- bash — Get the exact fit error
+- bash — Fix the refclk polarity and rebuild
+- bash — Check the F40 package pin list
+- bash — Revert to the single-port design
+- bash — Write the third two-port attempt fiche and update the state
+- bash — Commit the third two-port attempt
+
+**Synthèse produite :**
+
+⏵ R5/R6 sont **illégaux** pour `CLK_QSFP0` — le refclk de QSFP0 n'est pas utilisable en entrée fabric. Je consigne
 
 ## 3. Travail accompli
 
@@ -6343,7 +6381,7 @@ Je continue sur le rebuild 2 ports au prochain round, sauf si tu préfères autr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1106 autres
+- … et 1118 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6471,7 +6509,7 @@ Je continue sur le rebuild 2 ports au prochain round, sauf si tu préfères autr
 
 ## 5. Erreurs rencontrées
 
-36 sorties en erreur ou divergentes. Les premières :
+39 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -6736,6 +6774,7 @@ Je continue sur le rebuild 2 ports au prochain round, sauf si tu préfères autr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
