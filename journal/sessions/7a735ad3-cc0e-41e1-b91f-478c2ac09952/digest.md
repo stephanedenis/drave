@@ -27867,3 +27867,127 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; QSFP1 pigtail vs NIC MPO\", \" ; connecteurs incompatibles\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_c … [1130 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 fe10cda51] A5.4 — connecteurs : FPGA 0x06 (fibre attachee) vs NIC 0x0C (MPO/SR4)
+ 16 files changed, 176 insertions(+), 24 deletions(-)
+ create mode 100644 reports/connecteur-fpga.json
+ create mode 100644 reports/rapport-connecteur-fpga.md
+fe10cda51 A5.4 — connecteurs : FPGA 0x06 (fibre attachee) vs NIC 0x0C (MPO/SR4)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 178 : **les deux bouts ne sont pas du même type** — c'est probablement la cause racine
+
+**Ce que j'ai lu dans le module du FPGA** (octets 0x02/0x03 = `0x0600`) :
+
+| | module du FPGA | modules de la NIC |
+|---|---|---|
+| **connecteur** | **`0x06` = fibre/câble optique attaché** (pigtail/AOC) | **`0x0C` = MPO** (port pour une fibre séparée) |
+| **type 40G** | `0x00` (aucun code déclaré) | **`0x04` = 40GBASE-SR4** |
+
+**Ce que ça veut dire, concrètement** :
+- côté **NIC** : deux **modules optiques SR4** avec un **petit port MPO** — c'est là qu'on **branche une fibre** ;
+- côté **FPGA** : un module avec la **fibre attachée** (un **AOC**, câble optique actif avec un **connecteur QSFP** au bout).
+
+**Un AOC ne peut pas se brancher dans le port MPO d'un module SR4.** Ce sont deux façons différentes de connecter : un **connecteur QSFP** va dans un **cage**, un **port MPO** prend une **fibre**. Donc **la chaîne optique ne peut pas être établie** dans la configuration actuelle — ce qui explique le `−40 dBm` côté NIC.
+
+**Ce que je te demande** : **où va l'autre bout du câble** branché dans le cage du FPGA ?
+- s'il est branché dans **une autre carte FPGA** (la boucle) → il faut le **débrancher de là** et le **brancher dans le cage de la NIC** (après avoir **retiré le module SR4** de ce cage) ;
+- s'il **pend** → il suffit de le **brancher dans le cage de la NIC** (même chose : retirer le SR4 d'abord) ;
+- s'il est **déjà** dans la NIC → alors le module SR4 est **derrière** et ce n'est pas possible : dis-moi ce que tu vois.
+
+**En clair** : soit on met une **fibre MPO + module SR4** côté FPGA, soit on **branche l'AOC directement dans la NIC**. Le plus simple est la deuxième option si le câble est assez long.
+
+
+## Tour 187
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 179/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 179 : je lis les modules QSFP des **quatre cartes** avec l'I2C — ça cartographie les cages et le câblage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"$loc prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap au … [490 caractères tronqués]`
+
+  ```
+1-3.1 prog: programmed successfully
+1-3.2 prog: programmed successfully
+1-3.3 prog: programmed successfully
+1-3.4 prog: programmed successfully
+1-3.1: a5a50600
+1-3.2: a5a50600
+1-3.3: a5a50600
+1-3.4: a5a50600
+  ```
+
+### 🤖 Assistant
+
+⏵ Les **quatre cartes** ont le même module (0x06, pigtail/AOC) — je vérifie les 4 canaux RX du module NIC (LOS vs OMA)
+
+- **bash** `{"command": "timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n /usr/sbin/ethtool -m p6p1 2>&1 | grep -iE 'receiver signal|loss of signal|lane|channel' | head -24", "description": "Read all four RX channels of the NIC module", "timeoutMs": 120000}`
+
+  ```
+Rx loss of signal                         : None
+	Tx loss of signal                         : None
+	Laser tx bias current (Channel 1)         : 7.860 mA
+	Laser tx bias current (Channel 2)         : 7.670 mA
+	Laser tx bias current (Channel 3)         : 7.062 mA
+	Laser tx bias current (Channel 4)         : 6.656 mA
+	Transmit avg optical power (Channel 1)    : 0.0000 mW / -inf dBm
+	Transmit avg optical power (Channel 2)    : 0.0000 mW / -inf dBm
+	Transmit avg optical power (Channel 3)    : 0.0000 mW / -inf dBm
+	Transmit avg optical power (Channel 4)    : 0.0000 mW / -inf dBm
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0046 mW / -23.37 dBm
+	Receiver signal OMA (Channel 4)           : 0.0019 mW / -27.21 dBm
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte majeure** : les canaux 3 et 4 du module NIC **reçoivent de la lumière** (-23 et -27 dBm) — la fibre est branchée mais **2 voies sur 4 seulement**. Je vérifie l'autre port
+
+- **bash** `{"command": "timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n /usr/sbin/ethtool -m p6p2 2>&1 | grep -iE 'receiver signal|loss of signal|transmit avg' | head -12", "description": "Read the RX channels of the second NIC port", "timeoutMs": 120000}`
+
+  ```
+Rx loss of signal                         : None
+	Tx loss of signal                         : None
+	Transmit avg optical power (Channel 1)    : 0.0000 mW / -inf dBm
+	Transmit avg optical power (Channel 2)    : 0.0000 mW / -inf dBm
+	Transmit avg optical power (Channel 3)    : 0.0000 mW / -inf dBm
+	Transmit avg optical power (Channel 4)    : 0.0000 mW / -inf dBm
+	Receiver signal OMA (Channel 1)           : 0.0038 mW / -24.20 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0175 mW / -17.57 dBm
+  ```
+
+### 🤖 Assistant
+
+⏵ **La fibre est branchée !** La NIC reçoit de la lumière sur **2–3 voies sur 4** — le lien échoue par manque d'alignement des voies. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/lanes-nic.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"methode\": \"ethtool -m via conteneur privilegie, OMA par voie\",\n  \"p6p1_rx_oma_dBm\": {\"ch1\": -40.00, \"ch2\": -40.00, \"ch3\": -23.37, \"ch4\": -27.21}, … [2791 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-lanes-nic.md reports/lanes-nic.json reports/INDEX.m … [840 caractères tronqués]`

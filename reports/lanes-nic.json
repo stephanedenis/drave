@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "methode": "ethtool -m via conteneur privilegie, OMA par voie",
+  "p6p1_rx_oma_dBm": {"ch1": -40.00, "ch2": -40.00, "ch3": -23.37, "ch4": -27.21},
+  "p6p2_rx_oma_dBm": {"ch1": -24.20, "ch2": -40.00, "ch3": -22.60, "ch4": -17.57},
+  "constat": "les deux ports NIC recoivent de la lumiere, mais pas sur les 4 voies : p6p1 2/4 (ch3, ch4), p6p2 3/4 (ch1, ch3, ch4) ; la voie 2 est eteinte sur les deux",
+  "interpretation": "la fibre est bien branchee et le far end emet, mais le couplage des voies est partiel : polarite/offset MPO, voie 2 coupee, ou mapping de voies different entre les deux types de modules",
+  "reserves": ["les deux modules sont de types differents (0x06 pigtail vs 0x0C MPO)", "le TX power du NIC n'est pas rapporte (-inf) donc non concluant", "le FPGA deskewed=0 confirme qu'il ne recoit rien d'aligne"],
+  "suite": "verifier la polarite/le mapping du MPO et la voie 2 ; ou remplacer le cable par un MPO droit"
+}
