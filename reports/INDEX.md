@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1054 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1055 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -927,6 +927,7 @@
 | [rapport-regle-placement-perte.md](rapport-regle-placement-perte.md) | A8.3 — la règle place et perte choisit le KV comme la main |
 | [rapport-rejeu-des-fenetres.md](rapport-rejeu-des-fenetres.md) | Le rejeu des fenêtres : chaque tranche rejouait le même échantillon — 110 000 pas ne valent pas 900 Mo de données neuves |
 | [rapport-replis-cible.md](rapport-replis-cible.md) | B13 — les trois retouches A3 sur le live : +1, +2, +1, et 145/145 exact/top1 |
+| [rapport-reprogrammation-jtag.md](rapport-reprogrammation-jtag.md) | Reprogrammation des 2 cartes joignables : 1-3.4 saine, 1-3.1 TX arrêté |
 | [rapport-restitution-v0.md](rapport-restitution-v0.md) | B13 — la restitution v0 : 46/46 surfaces exactes, le miroir strict à 0,1087 |
 | [rapport-restitution-v1.md](rapport-restitution-v1.md) | B13 — la restitution v1 : la forme canonique à 46/46, le miroir strict reste à 0,1087 |
 | [rapport-restitution-v2.md](rapport-restitution-v2.md) | B13 — la restitution v2 : les rôles se lisent, leur fidélité ne suit pas |

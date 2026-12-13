@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 71.4 h |
-| Tours | 205 |
-| Messages | 1706 |
-| Appels d'outils | 1322 |
+| Durée | 71.5 h |
+| Tours | 206 |
+| Messages | 1712 |
+| Appels d'outils | 1326 |
 | Fichiers touchés | 15 |
-| Commandes | 1207 |
+| Commandes | 1211 |
 | Sous-agents | 0 |
-| Commits | 257 |
+| Commits | 258 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -451,6 +451,8 @@
 **Tour 204** — si je comprends bien, le nic et les 4 cartes fpga ayant 2 ports QSFP+ chacun, le problème est que les cartes qui font le pont entre le nic et le reste de l'anneau fpga ont de fils de type différent, la liaison nic étant sur fibre optique et les autres liaisons étant en cables passifs. est-ce un simple problème du côté FPGA qui empèche d'avoir des liaisons différentes sur une même carte?
 
 **Tour 205** — j'ai corrigé les ports d'une des cartes afin que la boucle soit propre car une des paires de port était inversée. maintenant le port du haut va toujours dans le port du bas de la suivante
+
+**Tour 206** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6729,7 +6731,41 @@ J'ai lu l'octet `0x02` des modules et l'ai interprété comme `0x06` = « fibre 
 
 **Synthèse produite :**
 
-⏵ **Deux adaptateurs JTAG ont disparu** (`1-3.2`, `1-3.3`) — les cartes 1-3.2/1-3.3 sont injoignables. Je consigne
+⏵ **Ta correction a changé le motif** : avant, `p6p2` avait 4/4 ; maintenant **la voie 1 est éteinte sur les deux ports**
+
+**Les mesures** :
+
+| port | ch1 | ch2 | ch3 | ch4 | avant |
+|---|---|---|---|---|---|
+| **p6p1** | **−40** | −22,8 | −22,6 | −16,6 | 3/4, ch2 éteinte |
+| **p6p2** | **−40** | −22,5 | −22,6 | −18,4 | **4/4**, ch1 à −4,7 dBm |
+
+**Donc** : la correction a **déplacé la voie manquante** — `p6p2` a **perdu** sa ch1 (qui était la plus forte à −4,7 dBm) et `p6p1` a aussi perdu sa ch1. Maintenant **c'est la voie 1 qui est éteinte des deux côtés**. La boucle est cohérente, mais **le lien ne verrouille toujours pas** (`carrier 0`).
+
+**Et un problème d'accès** : **deux adaptateurs JTAG ont disparu du bus USB** — il ne reste que `1-3.1` et `1-3.4`. Les cartes **1-3.2** et **1-3.3** répondent `no device found`. Je ne peux plus les lire ni les programmer.
+
+**Ce qu'il me faut** :
+
+1. **Rebrancher les deux adaptateurs JTAG** (les cartes 1-3.2 et 1-3.3) — sans eux je suis aveugle sur la moitié du montage.
+2. **Vérifier la voie 1** : c'est le **premier brin** du MPO. Sur `p6p2`, elle marchait parfaitement (−4,7 dBm) avant ta correction — donc c'est probablement un **connecteur** ou un **brin** qui a bougé.
+3. **Le DAC** reste le test qui tranche pour le verrouillage.
+
+**Une question** : le **port du haut** et le **port du bas** d'une carte, c'est lequel `QSFP0` et lequel `QSFP1` ? Mon design ne pilote que **QSFP1** (bank B2R) — si c'est le port du **bas**, la boucle est câblée sur le bon port ; si c'est le **haut**, on parle peut-être du mauvais cage.
+
+Dès que les JTAG sont rebranchés, je relis les 4 cartes et je te dis où on en est.
+
+### Tour 206 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Check whether the JTAG adapters are back
+- bash — Reprogram and read the two reachable cards
+- bash — Write the reprogramming fiche and update the state
+- bash — Trim and commit the reprogramming finding
+
+**Synthèse produite :**
+
+⏵ Après reprogrammation : **1-3.4 est saine** (tx=1, 2 modules), **1-3.1 a le TX arrêté** (tx=0). Je vérifie la NIC et je consigne
 
 ## 3. Travail accompli
 
@@ -6795,7 +6831,7 @@ J'ai lu l'octet `0x02` des modules et l'ai interprété comme `0x06` = « fibre 
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1167 autres
+- … et 1171 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6923,7 +6959,7 @@ J'ai lu l'octet `0x02` des modules et l'ai interprété comme `0x06` = « fibre 
 
 ## 5. Erreurs rencontrées
 
-45 sorties en erreur ou divergentes. Les premières :
+46 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -7199,5 +7235,6 @@ J'ai lu l'octet `0x02` des modules et l'ai interprété comme `0x06` = « fibre 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git diff --cached --check; echo "[check $?]"
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

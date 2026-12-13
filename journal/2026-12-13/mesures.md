@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,15 +12,17 @@
 | 00:19 | `9a0820f86` | A5.4 — 2 ports : refclk N7 non-HSSI et canaux QSFP0/QSFP1 dans le meme triplet | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 08:46 | `da7f5254c` | A5.4 — cablage optique corrige : p6p2 recoit maintenant 4 voies sur 4 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 09:11 | `07195d543` | A5.4 — inversion des voies : aucun changement ; le driver NIC est propre | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 12:00 | `0c1a8cf99` | A5.4 — cablage v2 : 3/4 voies des deux cotes, meme voie 1 eteinte, 2 JTAG debranches | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 71.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 71.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-cablage-corrige.md](../../reports/rapport-cablage-corrige.md)
+- [reports/rapport-cablage-v2.md](../../reports/rapport-cablage-v2.md)
 - [reports/rapport-inversion-voies.md](../../reports/rapport-inversion-voies.md)
 - [reports/rapport-pin-n7.md](../../reports/rapport-pin-n7.md)
 - [reports/rapport-triplet-partage.md](../../reports/rapport-triplet-partage.md)

@@ -30805,3 +30805,100 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; cablage v2 : 2 JTAG absents\", \" ; cablage v2\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 … [1065 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-13)
+[check 0]
+[s/v7 0c1a8cf99] A5.4 — cablage v2 : 3/4 voies des deux cotes, meme voie 1 eteinte, 2 JTAG debranches
+ 15 files changed, 486 insertions(+), 20 deletions(-)
+ create mode 100644 journal/2026-12-13/docs.md
+ create mode 100644 reports/cablage-v2.json
+ create mode 100644 reports/rapport-cablage-v2.md
+0c1a8cf99 A5.4 — cablage v2 : 3/4 voies des deux cotes, meme voie 1 eteinte, 2 JTAG debranches
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ **Ta correction a changé le motif** : avant, `p6p2` avait 4/4 ; maintenant **la voie 1 est éteinte sur les deux ports**
+
+**Les mesures** :
+
+| port | ch1 | ch2 | ch3 | ch4 | avant |
+|---|---|---|---|---|---|
+| **p6p1** | **−40** | −22,8 | −22,6 | −16,6 | 3/4, ch2 éteinte |
+| **p6p2** | **−40** | −22,5 | −22,6 | −18,4 | **4/4**, ch1 à −4,7 dBm |
+
+**Donc** : la correction a **déplacé la voie manquante** — `p6p2` a **perdu** sa ch1 (qui était la plus forte à −4,7 dBm) et `p6p1` a aussi perdu sa ch1. Maintenant **c'est la voie 1 qui est éteinte des deux côtés**. La boucle est cohérente, mais **le lien ne verrouille toujours pas** (`carrier 0`).
+
+**Et un problème d'accès** : **deux adaptateurs JTAG ont disparu du bus USB** — il ne reste que `1-3.1` et `1-3.4`. Les cartes **1-3.2** et **1-3.3** répondent `no device found`. Je ne peux plus les lire ni les programmer.
+
+**Ce qu'il me faut** :
+
+1. **Rebrancher les deux adaptateurs JTAG** (les cartes 1-3.2 et 1-3.3) — sans eux je suis aveugle sur la moitié du montage.
+2. **Vérifier la voie 1** : c'est le **premier brin** du MPO. Sur `p6p2`, elle marchait parfaitement (−4,7 dBm) avant ta correction — donc c'est probablement un **connecteur** ou un **brin** qui a bougé.
+3. **Le DAC** reste le test qui tranche pour le verrouillage.
+
+**Une question** : le **port du haut** et le **port du bas** d'une carte, c'est lequel `QSFP0` et lequel `QSFP1` ? Mon design ne pilote que **QSFP1** (bank B2R) — si c'est le port du **bas**, la boucle est câblée sur le bon port ; si c'est le **haut**, on parle peut-être du mauvais cage.
+
+Dès que les JTAG sont rebranchés, je relis les 4 cartes et je te dis où on en est.
+
+
+## Tour 206
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 195/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 195 : je vérifie si les deux adaptateurs JTAG sont revenus, puis je relis les cartes
+
+- **bash** `{"command": "timeout 120 ssh rig 'ls /sys/bus/usb/devices/ 2>/dev/null | grep -E \"^1-[0-9]+\\.[0-9]+$\" | head; echo \"---\"; for d in /sys/bus/usb/devices/1-*; do [ -f \"$d/idVendor\" ] && [ \"$(cat $d/idVendor)\" = \"0403\" ] && echo \"$(basename $d)\"; done 2>/dev/null' 2>&1", "description": "Ch … [61 caractères tronqués]`
+
+  ```
+1-3.1
+1-3.4
+---
+1-3.1
+1-3.4
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Toujours **2 JTAG** (1-3.1, 1-3.4). Je les reprogramme avec le design courant et je relis
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'cat > /tmp/p1_l4.svf' < /home/stephane/fpga-work/e40/ring_top.svf; timeout 700 ssh rig 'for loc in 1-3.1 1-3.4; do printf \"$loc prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\ … [557 caractères tronqués]`
+
+  ```
+1-3.1 prog: programmed successfully
+1-3.4 prog: programmed successfully
+1-3.1: lecture 1 : a5a501e4 lecture 2 : a5a501e4 
+1-3.4: lecture 1 : a5a501e6 lecture 2 : a5a501e6
+  ```
+
+### 🤖 Assistant
+
+⏵ Après reprogrammation : **1-3.4 est saine** (tx=1, 2 modules), **1-3.1 a le TX arrêté** (tx=0). Je vérifie la NIC et je consigne
+
+- **bash** `{"command": "for d in p6p1 p6p2; do printf \"$d carrier=\"; cat /sys/class/net/$d/carrier 2>/dev/null; done; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/reprogrammation-jtag.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"contexte\": \"seuls 2 adaptateurs JTAG sur 4 (1-3.1  … [3034 caractères tronqués]`
+
+  ```
+p6p1 carrier=0
+p6p2 carrier=0
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 1-3.4 saine, 1-3.1 TX arrete\", \" ; 1-3.4 saine\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2> … [1269 caractères tronqués]`
