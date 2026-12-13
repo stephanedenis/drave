@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**5 commits** · **1 session(s)** · **2 thème(s)**
+**6 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,12 +13,13 @@
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
+| portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 68.9 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 69.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -29,6 +30,7 @@
 | 08:46 | `da7f5254c` | A5.4 — cablage optique corrige : p6p2 recoit maintenant 4 voies sur 4 |
 | 09:11 | `07195d543` | A5.4 — inversion des voies : aucun changement ; le driver NIC est propre |
 | 09:15 | `569b13986` | A5.4 — le client Avalon-ST du MAC n'est pas connecte (vide de design) |
+| 09:32 | `73626718e` | A5.4 — les ports l4_tx/l4_rx du MAC sont exportes (data path du ring) |
 
 ## Le récit de la journée (écrit à la main)
 

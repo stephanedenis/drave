@@ -7,15 +7,15 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 68.9 h |
-| Tours | 201 |
-| Messages | 1682 |
-| Appels d'outils | 1310 |
+| Durée | 69.0 h |
+| Tours | 202 |
+| Messages | 1691 |
+| Appels d'outils | 1313 |
 | Fichiers touchés | 15 |
-| Commandes | 1198 |
+| Commandes | 1201 |
 | Sous-agents | 0 |
-| Commits | 255 |
-| Compactages de contexte | 3 |
+| Commits | 256 |
+| Compactages de contexte | 4 |
 
 ## Objectifs déclarés
 
@@ -439,6 +439,8 @@
 **Tour 200** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 201** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 202** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6570,7 +6572,35 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 
 **Synthèse produite :**
 
-⏵ Le design avec `l4` donne le **même** statut et pas de lien — le client MAC n'était pas la cause. Je consigne
+⏵ Round 192 : **les ports `l4_tx`/`l4_rx` du MAC sont exportés** — le data path du ring est prêt
+
+**Ce que j'ai trouvé et corrigé** :
+- l'IP expose **`l4_tx`/`l4_rx`** (l'**Avalon-ST** du MAC), **non exportés** dans le QSys → je les ai **exportés** ;
+- **point important** : `l4_rx` **n'a pas de `ready`** — le MAC ne met **pas** de backpressure sur la réception, donc **mon hypothèse d'overflow/local fault tombe**.
+
+**La mesure** : avec `l4` exporté, 1-3.3 donne **le même statut** (`0xA5A501E6`) et **pas de lien**. Donc **le client MAC n'est pas la cause**.
+
+**Ce qui est acquis** : le design a maintenant **le data path complet** pour le ring (`l4_tx`/`l4_rx`), et `l4_rx` sans `ready` **simplifie** l'intégration de `ring_node`.
+
+**Ce qui reste** (et que je ne peux pas faire) :
+- **le lien 40G** : la NIC voit la lumière (4/4 sur `p6p2`), le driver est propre, le self-test passe partout **sauf le `Link Test`** → le problème est **côté module/optique** ;
+- le test décisif reste **un DAC 40G passif** (ou un module **avec CDR**).
+
+**Si tu peux me dire** : (a) tu as un **DAC** ou un **autre module** ? (b) ou tu préfères que je **câble `ring_node` au `l4`** (le data path) en attendant ?
+
+Dans les deux cas, la suite est claire : **le lien d'abord**, puis le ring par-dessus.
+
+### Tour 202 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read the current roadmap A5.4 text
+- bash — Update the roadmap with the real state
+- bash — Commit the roadmap update
+
+**Synthèse produite :**
+
+⏵ Je committe la mise à jour de la roadmap (avec l'état, requis par la porte)
 
 ## 3. Travail accompli
 
@@ -6636,7 +6666,7 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1158 autres
+- … et 1161 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -7039,4 +7069,5 @@ Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git diff --cached --check; echo "[check $?]"
 
