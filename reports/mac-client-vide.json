@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-13",
+  "constat": "les interfaces exportees du QSys e40 sont : clk_ref, rx_serial, tx_serial, clk_status, clk_rxmac, clk_txmac, les 5 arst, lanes_deskewed, tx_lanes_stable, local_fault_status, remote_fault_status, status, reconfig_to/from. AUCUNE interface Avalon-ST (tx_data/rx_data du MAC)",
+  "consequence": "le client du MAC (les donnees TX/RX) n'est pas connecte : le MAC n'a pas de flux applicatif, le PCS envoie ses idles",
+  "interpretation": "les idles 40GBASE-R devraient suffire a verrouiller la NIC, donc ce n'est probablement pas la cause du lien ; mais c'est un VIDE de design a combler pour le ring (le ring_node doit se connecter au MAC)",
+  "reserves": ["le PCS envoie peut-etre un local fault au lieu des idles si le MAC est en erreur", "le lien echoue aussi pour d'autres raisons (modules)", "le ring 5 noeuds en simulation ne depend pas de ce cablage"],
+  "suite": "connecter le client Avalon-ST du MAC (etape 4 du plan ring) ; en attendant, tester le lien avec un DAC ou un autre module"
+}

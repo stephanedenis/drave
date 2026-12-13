@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 68.6 h |
-| Tours | 199 |
-| Messages | 1664 |
-| Appels d'outils | 1296 |
+| Durée | 68.7 h |
+| Tours | 200 |
+| Messages | 1669 |
+| Appels d'outils | 1299 |
 | Fichiers touchés | 15 |
-| Commandes | 1184 |
+| Commandes | 1187 |
 | Sous-agents | 0 |
-| Commits | 253 |
+| Commits | 254 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -435,6 +435,8 @@
 **Tour 198** — les connecteurs optiques n'étaient pas branchés à l'endroit. c'est corrigé
 
 **Tour 199** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 200** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6496,7 +6498,41 @@ Je tente l'inversion des voies au prochain round — sauf si tu me dis autre cho
 
 **Synthèse produite :**
 
-⏵ L'inversion des voies ne change rien et le driver est propre — je consigne ces deux négatifs
+⏵ Round 190 : **la correction du câblage se voit** (`p6p2` 4/4 voies) mais le lien ne verrouille toujours pas
+
+**Les mesures après ton geste** :
+- **`p6p2`** : **4/4 voies** allumées (ch1 à **−4,7 dBm**) ✅ ;
+- **`p6p1`** : 3/4 (voie 2 éteinte) ;
+- **FPGA 1-3.3** : `tx_stable = 1`, `local_fault = 1`, **`deskewed = 0`** ;
+- **NIC** : `carrier 0`, `Link detected: no`.
+
+**Ce que j'ai testé depuis** :
+1. **inversion de l'ordre des voies** (TX0↔TX3, RX0↔RX3…) → **aucun changement** ;
+2. **`dmesg`** (via le conteneur root) → **aucune erreur `mlx4`** : le port passe bien en **40G**, pas de lien, **pas d'erreur de module**.
+
+**Donc** : ni l'ordre des voies, ni le driver ne sont en cause. **La NIC voit la lumière mais ne verrouille pas.**
+
+**Il reste deux suspects** :
+1. **le flux TX du FPGA** — le PCS dit stable, mais je n'ai pas vérifié que les **64b/66b** partent vraiment (je peux ajouter un **PRBS** si tu veux) ;
+2. **la compatibilité des modules** — ils déclarent **`No CDR in TX/RX`**. Certains hôtes 40G exigent un module **avec CDR**.
+
+**Ce que tu peux essayer** (le plus décisif) : **un DAC 40G passif** à la place des optiques, entre la carte et la NIC. Si le lien monte → c'est l'optique ; s'il ne monte pas → c'est le FPGA ou la NIC. C'est le test qui **tranche**.
+
+Sinon : un **module SR4 avec CDR**, ou vérifier que **`p6p1`'s voie 2** est bien enfoncée.
+
+Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
+
+### Tour 200 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Check the MAC Avalon-ST interface connectivity
+- bash — Write the MAC client gap fiche and update the state
+- bash — Commit the MAC client gap finding
+
+**Synthèse produite :**
+
+⏵ **Piste trouvée** : l'interface **Avalon-ST du MAC n'est pas connectée** dans le QSys (aucun export). Je consigne ce vide de design
 
 ## 3. Travail accompli
 
@@ -6562,7 +6598,7 @@ Je tente l'inversion des voies au prochain round — sauf si tu me dis autre cho
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1144 autres
+- … et 1147 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6963,4 +6999,5 @@ Je tente l'inversion des voies au prochain round — sauf si tu me dis autre cho
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-12' docs/pilotage/en-cours.md | head -3; sed -i 's/2026-12-12, 9 h 20 HNE/2026-12-13, 0 h
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

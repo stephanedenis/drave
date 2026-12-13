@@ -29867,3 +29867,96 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; cablage OK ; inversion voies = rien\", \" ; cablage OK\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours … [1202 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-13)
+[check 0]
+[s/v7 07195d543] A5.4 — inversion des voies : aucun changement ; le driver NIC est propre
+ 11 files changed, 283 insertions(+), 18 deletions(-)
+ create mode 100644 reports/inversion-voies.json
+ create mode 100644 reports/rapport-inversion-voies.md
+07195d543 A5.4 — inversion des voies : aucun changement ; le driver NIC est propre
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 190 : **la correction du câblage se voit** (`p6p2` 4/4 voies) mais le lien ne verrouille toujours pas
+
+**Les mesures après ton geste** :
+- **`p6p2`** : **4/4 voies** allumées (ch1 à **−4,7 dBm**) ✅ ;
+- **`p6p1`** : 3/4 (voie 2 éteinte) ;
+- **FPGA 1-3.3** : `tx_stable = 1`, `local_fault = 1`, **`deskewed = 0`** ;
+- **NIC** : `carrier 0`, `Link detected: no`.
+
+**Ce que j'ai testé depuis** :
+1. **inversion de l'ordre des voies** (TX0↔TX3, RX0↔RX3…) → **aucun changement** ;
+2. **`dmesg`** (via le conteneur root) → **aucune erreur `mlx4`** : le port passe bien en **40G**, pas de lien, **pas d'erreur de module**.
+
+**Donc** : ni l'ordre des voies, ni le driver ne sont en cause. **La NIC voit la lumière mais ne verrouille pas.**
+
+**Il reste deux suspects** :
+1. **le flux TX du FPGA** — le PCS dit stable, mais je n'ai pas vérifié que les **64b/66b** partent vraiment (je peux ajouter un **PRBS** si tu veux) ;
+2. **la compatibilité des modules** — ils déclarent **`No CDR in TX/RX`**. Certains hôtes 40G exigent un module **avec CDR**.
+
+**Ce que tu peux essayer** (le plus décisif) : **un DAC 40G passif** à la place des optiques, entre la carte et la NIC. Si le lien monte → c'est l'optique ; s'il ne monte pas → c'est le FPGA ou la NIC. C'est le test qui **tranche**.
+
+Sinon : un **module SR4 avec CDR**, ou vérifier que **`p6p1`'s voie 2** est bien enfoncée.
+
+Dis-moi ce que tu as sous la main (DAC ? autre module ?) et je m'adapte.
+
+
+## Tour 200
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 191/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 191 : je vérifie si l'interface **Avalon-ST du MAC** est connectée (elle manque des exports QSys) — piste possible du flux TX
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -niE 'avalon|stream|_st_|tx_data|rx_data' build_qsys.tcl | head -8; echo '=== interfaces du IP ==='; grep -oE 'name=\"[a-z_0-9]+\"' e40.qsys | sort -u | head -25", "description": "Check the MAC Avalon-ST interface connectivity"}`
+
+  ```
+13:set_instance_parameter_value e40 INTERFACE {Avalon-ST Interface}
+=== interfaces du IP ===
+name="clk_ref"
+name="clk_rxmac"
+name="clk_txmac"
+name="device"
+name="e40"
+name="en_synce_support"
+name="lanes_deskewed"
+name="local_fault_status"
+name="reconfig_from"
+name="reconfig_to"
+name="remote_fault_status"
+name="rx_serial"
+name="status"
+name="tx_lanes_stable"
+name="tx_serial"
+  ```
+
+### 🤖 Assistant
+
+⏵ **Piste trouvée** : l'interface **Avalon-ST du MAC n'est pas connectée** dans le QSys (aucun export). Je consigne ce vide de design
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mac-client-vide.json <<'EOF'\n{\n  \"date\": \"2026-12-13\",\n  \"constat\": \"les interfaces exportees du QSys e40 sont : clk_ref, rx_serial, tx_serial, clk_status, clk_rxmac, clk_txmac, les 5 arst, lanes_deskewed, tx_ … [2735 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mac-client-vide.md reports/mac-client-vide.json rep … [958 caractères tronqués]`
