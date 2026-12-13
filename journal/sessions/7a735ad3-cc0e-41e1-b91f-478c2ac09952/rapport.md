@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 58.1 h |
-| Tours | 193 |
-| Messages | 1607 |
-| Appels d'outils | 1251 |
+| Durée | 58.4 h |
+| Tours | 194 |
+| Messages | 1613 |
+| Appels d'outils | 1255 |
 | Fichiers touchés | 15 |
-| Commandes | 1142 |
+| Commandes | 1146 |
 | Sous-agents | 0 |
-| Commits | 246 |
+| Commits | 247 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -419,6 +419,8 @@
 **Tour 192** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 193** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 194** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6245,7 +6247,37 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 
 **Synthèse produite :**
 
-⏵ **Le refclk de QSFP0 existe** : `REFCLK2R` sur R5/R6 (bank GXB_R1). Je consigne et je tente le build
+⏵ Round 185 : **le refclk de QSFP0 existe** — `REFCLK2R` sur **R5/R6** (bank GXB_R1)
+
+**Ce que j'ai trouvé** dans la base de broches du 5SGSMD5 (`resources/5sgsd5.txt`) :
+
+| bank | refclk dédiés |
+|---|---|
+| **GXB_R1** (QSFP0) | **`REFCLK2R` R5/R6**, `REFCLK3R` N6/N7 |
+| **GXB_R2** (QSFP1) | `REFCLK5R` **T7/T6** (celui du design actuel) |
+
+**Ce que ça explique** : le fit précédent a placé les canaux du second `e40` en **R2** (là où est T7/T6) alors que **les broches QSFP0 sont en R1** → l'erreur `PMA buffer`. **QSFP0 a bien son refclk dédié** — c'est `R5/R6`.
+
+**Ce qui reste à savoir** : **R5/R6 est-il câblé** à une horloge 644 MHz sur la carte ? Le board ne documente que T7/T6, mais l'**IDT8NxQ001** pourrait fournir les deux.
+
+**La prochaine étape** (je peux la faire) : rebuild avec `CLK_QSFP0` sur **R5/R6** + un **second contrôleur de reconfig**. Si le fit passe et que la PLL du second port verrouille, **le design 2 ports est viable** — et le ring devient possible.
+
+**Et toujours côté physique** : le nettoyage/rebranchement des **MPO** reste le geste qui débloque le lien 40G.
+
+Je continue sur le rebuild 2 ports au prochain round, sauf si tu préfères autre chose.
+
+### Tour 194 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Build the 2-port design with the QSFP0 refclk
+- bash — Revert to the single-port design
+- bash — Write the second two-port attempt fiche and update the state
+- bash — Commit the second two-port attempt
+
+**Synthèse produite :**
+
+⏵ Le refclk R5/R6 **résout** l'erreur REFIQCLK ; il ne reste que le **bundle reconfig**. Je consigne
 
 ## 3. Travail accompli
 
@@ -6311,7 +6343,7 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1102 autres
+- … et 1106 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6439,7 +6471,7 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 
 ## 5. Erreurs rencontrées
 
-35 sorties en erreur ou divergentes. Les premières :
+36 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -6704,5 +6736,6 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

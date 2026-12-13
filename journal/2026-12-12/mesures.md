@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (62)
+## Commits du jour (63)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -70,6 +70,7 @@
 | 22:17 | `b587e34f0` | A5.4 — base de mesure : statut + modules par cage sur les quatre cartes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 22:21 | `8332bbb4b` | A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 22:39 | `a45de0263` | A5.4 — design 2 ports : generation OK, fit echoue (refclk B1R + reconfig) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 22:43 | `1217b50f4` | A5.4 — le refclk de QSFP0 existe : REFCLK2R sur R5/R6 (bank GXB_R1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Chiffres du jour
 
@@ -79,7 +80,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 58.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 58.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -131,6 +132,7 @@
 - [reports/rapport-reco-count.md](../../reports/rapport-reco-count.md)
 - [reports/rapport-reco-full.md](../../reports/rapport-reco-full.md)
 - [reports/rapport-refclk-param.md](../../reports/rapport-refclk-param.md)
+- [reports/rapport-refclk-qsfp0.md](../../reports/rapport-refclk-qsfp0.md)
 - [reports/rapport-refclk-wiring.md](../../reports/rapport-refclk-wiring.md)
 - [reports/rapport-ring-node-dec.md](../../reports/rapport-ring-node-dec.md)
 - [reports/rapport-rx-fpga.md](../../reports/rapport-rx-fpga.md)

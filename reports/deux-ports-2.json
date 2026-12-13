@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "essai": "2 instances e40, refclk du second sur R5/R6 (REFCLK2R, bank GXB_R1), broches QSFP0 U4/V2",
+  "resultat": {
+    "refclk": "l'erreur 'Input port REFIQCLK0 must be connected' a DISPARU : R5/R6 est un refclk valide pour la bank R1",
+    "fit": "ECHEC restant : HSSI PMA TX/RX Buffer DATAOUT/DATAIN not properly connected pour u_e40b",
+    "cause": "le bundle reconfig_to/from doit etre connecte a un vrai controleur alt_e40_e_reco (la PMA l'utilise pour connecter ses buffers) ; le mien etait laisse a 560'd0"
+  },
+  "verdict": "le refclk de QSFP0 fonctionne (R5/R6) ; il manque un second controleur de reconfig",
+  "reserves": ["reste a verifier que R5/R6 est bien cable a une horloge 644 MHz sur la carte", "le design 1 port est restaure et refit (0 erreur)"],
+  "suite": "instancier un second alt_e40_e_reco pour u_e40b (mgmt tie-off) et rebuild"
+}

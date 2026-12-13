@@ -28889,3 +28889,95 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-refclk-qsfp0.md reports/refclk-qsfp0.json reports/I … [831 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 1217b50f4] A5.4 — le refclk de QSFP0 existe : REFCLK2R sur R5/R6 (bank GXB_R1)
+ 11 files changed, 230 insertions(+), 16 deletions(-)
+ create mode 100644 reports/rapport-refclk-qsfp0.md
+ create mode 100644 reports/refclk-qsfp0.json
+1217b50f4 A5.4 — le refclk de QSFP0 existe : REFCLK2R sur R5/R6 (bank GXB_R1)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 185 : **le refclk de QSFP0 existe** — `REFCLK2R` sur **R5/R6** (bank GXB_R1)
+
+**Ce que j'ai trouvé** dans la base de broches du 5SGSMD5 (`resources/5sgsd5.txt`) :
+
+| bank | refclk dédiés |
+|---|---|
+| **GXB_R1** (QSFP0) | **`REFCLK2R` R5/R6**, `REFCLK3R` N6/N7 |
+| **GXB_R2** (QSFP1) | `REFCLK5R` **T7/T6** (celui du design actuel) |
+
+**Ce que ça explique** : le fit précédent a placé les canaux du second `e40` en **R2** (là où est T7/T6) alors que **les broches QSFP0 sont en R1** → l'erreur `PMA buffer`. **QSFP0 a bien son refclk dédié** — c'est `R5/R6`.
+
+**Ce qui reste à savoir** : **R5/R6 est-il câblé** à une horloge 644 MHz sur la carte ? Le board ne documente que T7/T6, mais l'**IDT8NxQ001** pourrait fournir les deux.
+
+**La prochaine étape** (je peux la faire) : rebuild avec `CLK_QSFP0` sur **R5/R6** + un **second contrôleur de reconfig**. Si le fit passe et que la PLL du second port verrouille, **le design 2 ports est viable** — et le ring devient possible.
+
+**Et toujours côté physique** : le nettoyage/rebranchement des **MPO** reste le geste qui débloque le lien 40G.
+
+Je continue sur le rebuild 2 ports au prochain round, sauf si tu préfères autre chose.
+
+
+## Tour 194
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 186/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 186 : je reconstruis le design 2 ports avec le refclk QSFP0 sur **R5/R6** (bank GXB_R1)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.v ring_top_1port2.v.bak && cp ring_top.qsf ring_top_1port2.qsf.bak && cp build_qsys.tcl build_qsys_1port2.tcl.bak && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script= … [4254 caractères tronqués]`
+
+  ```
+2026.12.12.22:46:39 Info: save_system e40.qsys
+2026.12.12.22:46:53 Info: Finished: <b>Create HDL design files for synthesis</b>
+top 2 ports + CLK_QSFP0 OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error: HSSI PMA TX Buffer node 'e40:u_e40b|alt_e40_top:e40|alt_e40_phy:GEN_PHY.phy|alt_e40_phy_pma_sv:GEN_40BIT_PMA_SV.pma|alt_e40_e4x10:BLD_PMA_SV_FULLDUP.sv_pma_full|altera_xcvr_low_latency_phy:alt_e40_e4x10|sv_xcvr_low_latency_phy_nr:sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native:sv_xcvr_10g_custom_native_inst|sv_xcvr_native:sv_xcvr_native_insts[3].gen_bonded_group_native.sv_xcvr_native_inst|sv_pma:inst_sv_pma|sv_tx_pma:tx_pma.sv_tx_pma_inst|sv_tx_pma_ch:tx_pma_insts[0].sv_tx_pma_ch_inst|tx_pma_ch.tx_pma_buf.tx_pma_buf' is not properly connected on the 'DATAOUT' port. It must be connected to one of the valid por
+… [968 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le refclk R5/R6 fonctionne** (l'erreur REFIQCLK a disparu) ; reste le bundle reconfig (requis par la PMA). Je reviens au 1 port et je consigne
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_1port2.v.bak ring_top.v && cp ring_top_1port2.qsf.bak ring_top.qsf && cp build_qsys_1port2.tcl.bak build_qsys.tcl && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script= … [635 caractères tronqués]`
+
+  ```
+2026.12.12.22:51:24 Info: save_system e40.qsys
+2026.12.12.22:51:35 Info: Finished: <b>Create HDL design files for synthesis</b>
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+1b11600aebc8c9ca1debce966678ca48  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Le refclk R5/R6 **résout** l'erreur REFIQCLK ; il ne reste que le **bundle reconfig**. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/deux-ports-2.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"essai\": \"2 instances e40, refclk du second sur R5/R6 (REFCLK2R, bank GXB_R1), broches QSFP0 U4/V2\",\n  \"resultat\": {\n    \"refclk\": \"l'erreur 'Input … [2705 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-deux-ports-2.md reports/deux-ports-2.json reports/I … [971 caractères tronqués]`
