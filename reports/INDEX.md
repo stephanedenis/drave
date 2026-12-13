@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1039 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1040 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -943,6 +943,7 @@
 | [rapport-rsn-atomes.md](rapport-rsn-atomes.md) | Le corps RSN à deux identités — le sac exact et l'ordre exact |
 | [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
 | [rapport-rsn.md](rapport-rsn.md) | La RSN — la fondation est posée et mesurée |
+| [rapport-rx-fpga.md](rapport-rx-fpga.md) | La direction **NIC → FPGA** est morte : le module du FPGA ne reçoit rien |
 | [rapport-s-analyseur-roles.md](rapport-s-analyseur-roles.md) | S — Le contexte tranche les homographes : 54/55 types, 131/131 rôles, 55 structures au corpus |
 | [rapport-s-analyseur.md](rapport-s-analyseur.md) | S — L'analyseur contre les structures écrites à la main : 7/7 séquences, 93,9 % de couverture |
 | [rapport-s-arbre-referents.md](rapport-s-arbre-referents.md) | S — L'arbre a une profondeur et les référents sont proposés : 99 candidats à ≥3, 294/371 formes |

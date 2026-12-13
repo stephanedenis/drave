@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (57)
+## Commits du jour (58)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -65,6 +65,7 @@
 | 20:26 | `d307e65bb` | A5.4 — les modules NIC sont des QSFP-40G-SR4 : ils emettent, ne recoivent rien | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 21:02 | `397f5b8b3` | A5.4 — cage QSFP1 du FPGA : un module present, mais pas un module 40G optique | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 21:16 | `fe10cda51` | A5.4 — connecteurs : FPGA 0x06 (fibre attachee) vs NIC 0x0C (MPO/SR4) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 21:24 | `4f337da35` | A5.4 — la fibre est branchee : la NIC recoit de la lumiere sur 2-3 voies sur 4 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -74,7 +75,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 56.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 57.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -99,6 +100,7 @@
 - [reports/rapport-idcode-cartes.md](../../reports/rapport-idcode-cartes.md)
 - [reports/rapport-illegal.md](../../reports/rapport-illegal.md)
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
+- [reports/rapport-lanes-nic.md](../../reports/rapport-lanes-nic.md)
 - [reports/rapport-lch1.md](../../reports/rapport-lch1.md)
 - [reports/rapport-lock-bits.md](../../reports/rapport-lock-bits.md)
 - [reports/rapport-lock-confirm.md](../../reports/rapport-lock-confirm.md)

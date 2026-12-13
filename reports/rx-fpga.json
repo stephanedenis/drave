@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "methode": "I2C ajoute au design, lecture des 8 octets RX power (offset 0x2A) du module QSFP1 du FPGA",
+  "lecture": "0x00000000 (4 octets hauts des 4 voies RX)",
+  "constat": "le module du FPGA ne recoit aucune lumiere sur les 4 voies (RX raw = 0)",
+  "comparaison": "le module NIC recoit de la lumiere sur 2/4 (p6p1) et 3/4 (p6p2) des voies",
+  "interpretation": "la direction FPGA->NIC fonctionne partiellement (2-3 voies), la direction NIC->FPGA est morte : soit la NIC n'emet pas (port phys_state Disabled), soit la fibre est unidirectionnelle/cassee dans ce sens",
+  "reserves": ["l'offset I2C a ete corrige (0x00 -> 0x2A) dans ce build", "la NIC rapporte un TX power -inf malgre un biais de 7 mA", "le port NIC est Disabled"],
+  "suite": "debloquer le port NIC (phys_state Disabled) ou nettoyer/reconnecter la fibre dans le sens NIC->FPGA"
+}

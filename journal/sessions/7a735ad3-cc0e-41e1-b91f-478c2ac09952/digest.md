@@ -27991,3 +27991,135 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-lanes-nic.md reports/lanes-nic.json reports/INDEX.m … [840 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 4f337da35] A5.4 — la fibre est branchee : la NIC recoit de la lumiere sur 2-3 voies sur 4
+ 16 files changed, 228 insertions(+), 23 deletions(-)
+ create mode 100644 reports/lanes-nic.json
+ create mode 100644 reports/rapport-lanes-nic.md
+4f337da35 A5.4 — la fibre est branchee : la NIC recoit de la lumiere sur 2-3 voies sur 4
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 179 : **la fibre est branchée — la NIC reçoit de la lumière, mais seulement sur 2–3 voies sur 4**
+
+**Ce que je viens de mesurer** (OMA reçue, par voie optique) :
+
+| port NIC | voie 1 | voie 2 | voie 3 | voie 4 | allumées |
+|---|---|---|---|---|---|
+| **p6p1** | éteinte | éteinte | **−23,4 dBm** | **−27,2 dBm** | **2/4** |
+| **p6p2** | **−24,2 dBm** | éteinte | **−22,6 dBm** | **−17,6 dBm** | **3/4** |
+
+**C'est une très bonne nouvelle** : le câble **est** bien branché et l'autre bout **émet**. Le problème n'est plus « rien n'est connecté », c'est un problème **de voies** : un lien 40GBASE-SR4 exige **les 4 voies alignées**, et il en manque 1 ou 2.
+
+**La voie 2 est éteinte sur les deux ports** — c'est le point commun.
+
+**Les trois causes possibles** :
+1. **connecteur MPO sale ou mal enfoncé** (cause très fréquente : quelques voies s'éteignent) ;
+2. **voie 2 coupée** dans la fibre ;
+3. **polarité/ordre des voies** différent entre le module du FPGA (`0x06`, fibre attachée) et celui de la NIC (`0x0C`, MPO).
+
+**Deux gestes de 2 minutes, et je remesure** :
+
+1. **Nettoie et revisse les connecteurs MPO** des deux fibres (côté NIC **et** côté FPGA) — soufflette ou nettoyeur MPO. C'est le plus probable.
+2. **Échange les deux fibres** entre `p6p1` et `p6p2`.
+   - si le motif « voie 2 éteinte » **suit la fibre** → c'est la fibre ;
+   - s'il **reste sur le même port** → c'est la NIC ou le module.
+
+Dès que c'est fait, je relis les 4 voies et je te dis si le motif a bougé. **On est à un ou deux gestes du lien.**
+
+
+## Tour 188
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 180/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 180 : le port NIC est `phys_state: Disabled` (pas en polling) — je **bascule le lien** (down/up) pour le réveiller, puis je relis
+
+- **bash** `{"command": "echo '=== avant ==='; cat /sys/class/net/p6p1/carrier /sys/class/infiniband/mlx4_0/ports/1/phys_state 2>/dev/null; timeout 40 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c 'ip link set p6p1 down; sleep 1; ip link set p6p1 up; sleep 4; cat /sys/ … [295 caractères tronqués]`
+
+  ```
+=== avant ===
+0
+3: Disabled
+0
+3: Disabled
+=== apres ===
+0
+3: Disabled
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 180 : je lis la **puissance reçue par le module FPGA** (4 voies) pour savoir si la NIC émet — c'est la moitié manquante
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"i2c_qsfp.v\"); t = p.read_text()\n# 8 octets depuis l'offset 0x2A (RX power 4 voies)\nt = t.replace(\"wire [7:0] wdata = (widx==2'd0)?8'hA0:(widx==2'd1)?8'h00:8'hA1;\",\n              \"wire [7:0] wdata = (widx== … [1404 caractères tronqués]`
+
+  ```
+i2c 8 bytes OK
+top OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 359 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+  ```
+
+### 🤖 Assistant
+
+⏵ Build OK — je programme et lis la puissance reçue par le module FPGA (4 octets hauts)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf >/dev/null 2>&1; md5sum ring_top.svf; timeout 500 ssh rig 'cat > /tmp/p1_rx.svf' < /home/stephane … [628 caractères tronqués]`
+
+  ```
+1c82e5eeec28323c13a5f537c7f19af6  ring_top.svf
+1-3.3 prog: programmed successfully
+lecture 1 : 0d060000
+lecture 2 : 0d060000
+  ```
+
+### 🤖 Assistant
+
+⏵ L'offset est resté à 0x00 (bug : le FSM force `0x00`) — la lecture donne l'E²PROM `0x0D 0x06…`. Je corrige l'offset à `0x2A` et rebuild
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/begin widx<=2'd1; sh<=8'h00; st<=S_TX; end/begin widx<=2'd1; sh<=8'h2A; st<=S_TX; end/\" i2c_qsfp.v && grep -n \"sh<=8'h2A\" i2c_qsfp.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 3 … [1056 caractères tronqués]`
+
+  ```
+61:                    if (widx==2'd0) begin widx<=2'd1; sh<=8'h2A; st<=S_TX; end
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+f296d618748f88e0772af2d7da605769  ring_top.svf
+1-3.3 prog: programmed successfully
+lecture 1 : 00000000
+lecture 2 : 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le module FPGA ne reçoit RIEN** (`0x00000000`) — la direction NIC→FPGA est morte. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rx-fpga.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"methode\": \"I2C ajoute au design, lecture des 8 octets RX power (offset 0x2A) du module QSFP1 du FPGA\",\n  \"lecture\": \"0x00000000 (4 octets hauts des 4 voie … [2472 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-rx-fpga.md reports/rx-fpga.json reports/INDEX.md do … [772 caractères tronqués]`

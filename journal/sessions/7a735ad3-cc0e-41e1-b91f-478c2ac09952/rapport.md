@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 56.8 h |
-| Tours | 187 |
-| Messages | 1560 |
-| Appels d'outils | 1216 |
+| Durée | 57.2 h |
+| Tours | 188 |
+| Messages | 1568 |
+| Appels d'outils | 1222 |
 | Fichiers touchés | 15 |
-| Commandes | 1107 |
+| Commandes | 1113 |
 | Sous-agents | 0 |
-| Commits | 240 |
+| Commits | 241 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -407,6 +407,8 @@
 **Tour 186** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 187** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 188** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6012,7 +6014,47 @@ Dis-moi ce que tu vois dans le cage, et on saura s'il faut juste changer le modu
 
 **Synthèse produite :**
 
-⏵ **La fibre est branchée !** La NIC reçoit de la lumière sur **2–3 voies sur 4** — le lien échoue par manque d'alignement des voies. Je consigne
+⏵ Round 179 : **la fibre est branchée — la NIC reçoit de la lumière, mais seulement sur 2–3 voies sur 4**
+
+**Ce que je viens de mesurer** (OMA reçue, par voie optique) :
+
+| port NIC | voie 1 | voie 2 | voie 3 | voie 4 | allumées |
+|---|---|---|---|---|---|
+| **p6p1** | éteinte | éteinte | **−23,4 dBm** | **−27,2 dBm** | **2/4** |
+| **p6p2** | **−24,2 dBm** | éteinte | **−22,6 dBm** | **−17,6 dBm** | **3/4** |
+
+**C'est une très bonne nouvelle** : le câble **est** bien branché et l'autre bout **émet**. Le problème n'est plus « rien n'est connecté », c'est un problème **de voies** : un lien 40GBASE-SR4 exige **les 4 voies alignées**, et il en manque 1 ou 2.
+
+**La voie 2 est éteinte sur les deux ports** — c'est le point commun.
+
+**Les trois causes possibles** :
+1. **connecteur MPO sale ou mal enfoncé** (cause très fréquente : quelques voies s'éteignent) ;
+2. **voie 2 coupée** dans la fibre ;
+3. **polarité/ordre des voies** différent entre le module du FPGA (`0x06`, fibre attachée) et celui de la NIC (`0x0C`, MPO).
+
+**Deux gestes de 2 minutes, et je remesure** :
+
+1. **Nettoie et revisse les connecteurs MPO** des deux fibres (côté NIC **et** côté FPGA) — soufflette ou nettoyeur MPO. C'est le plus probable.
+2. **Échange les deux fibres** entre `p6p1` et `p6p2`.
+   - si le motif « voie 2 éteinte » **suit la fibre** → c'est la fibre ;
+   - s'il **reste sur le même port** → c'est la NIC ou le module.
+
+Dès que c'est fait, je relis les 4 voies et je te dis si le motif a bougé. **On est à un ou deux gestes du lien.**
+
+### Tour 188 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Toggle the NIC link and read the state
+- bash — Read the FPGA module RX power per lane
+- bash — Read the FPGA module RX power
+- bash — Fix the I2C offset and read the RX power
+- bash — Write the FPGA RX fiche and update the state
+- bash — Commit the FPGA RX finding
+
+**Synthèse produite :**
+
+⏵ **Le module FPGA ne reçoit RIEN** (`0x00000000`) — la direction NIC→FPGA est morte. Je consigne
 
 ## 3. Travail accompli
 
@@ -6078,7 +6120,7 @@ Dis-moi ce que tu vois dans le cage, et on saura s'il faut juste changer le modu
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1067 autres
+- … et 1073 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6465,5 +6507,6 @@ Dis-moi ce que tu vois dans le cage, et on saura s'il faut juste changer le modu
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
