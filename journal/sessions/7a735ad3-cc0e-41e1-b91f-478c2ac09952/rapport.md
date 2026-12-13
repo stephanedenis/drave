@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 56.5 h |
-| Tours | 185 |
-| Messages | 1548 |
-| Appels d'outils | 1208 |
+| Durée | 56.7 h |
+| Tours | 186 |
+| Messages | 1553 |
+| Appels d'outils | 1211 |
 | Fichiers touchés | 15 |
-| Commandes | 1099 |
+| Commandes | 1102 |
 | Sous-agents | 0 |
-| Commits | 238 |
+| Commits | 239 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -403,6 +403,8 @@
 **Tour 184** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 185** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 186** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5943,7 +5945,38 @@ Si tu peux me répondre, je saurai immédiatement si c'est un problème de **typ
 
 **Synthèse produite :**
 
-⏵ **Le cage QSFP1 du FPGA contient un module (ID 0x0D) mais son octet de conformité 0x03 = 0x00** — pas un code 40G optique. Je consigne
+⏵ Round 177 : **I2C ajouté au design — le cage QSFP1 du FPGA contient un module, mais pas un module 40G optique**
+
+**Ce que j'ai fait** : j'ai ajouté un **maître I2C** au design FPGA (broches `AB24/AC24/AA25/AB25`, banque 3C) pour lire les modules des deux cages. Ça marche : les deux lectures se terminent (`done = 1`).
+
+**Ce que j'ai lu** :
+
+| cage | résultat |
+|---|---|
+| **QSFP0** | **aucun module** |
+| **QSFP1** | **module présent** (identifiant `0x0D` = QSFP+) mais son **octet de conformité `0x03 = 0x00`** |
+
+**Pourquoi c'est décisif** : un module **optique 40G** porte `0x03 = 0x04` (SR4) ou `0x08` (CR4). Les modules de la NIC sont bien des **SR4** avec `0x04`. Celui du FPGA **ne porte aucun code 40G** — ce n'est **pas un module optique 40G**, donc il **n'émet pas de lumière**, ce qui explique exactement l'**OMA −40 dBm** mesurée côté NIC.
+
+**Ce que je te demande** : regarde le **cage QSFP1** de la carte FPGA — celui qui a une fibre ou un câble branché.
+- Si c'est un **câble cuivre (DAC)** épais, avec le connecteur moulé : **c'est le problème**. Il ne peut pas envoyer de lumière dans la fibre de la NIC. Il faut un **module optique 40GBASE-SR4** (le même que côté NIC) + une **fibre MPO**.
+- Si c'est un **petit module** avec une **fibre** branchée : alors il n'est pas 40G, et il faut le remplacer par un **SR4**.
+
+Autrement dit : **les deux bouts ne sont pas du même type**. Côté NIC = optique SR4 ; côté FPGA = autre chose.
+
+Dis-moi ce que tu vois dans le cage, et on saura s'il faut juste changer le module.
+
+### Tour 186 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read the module connector byte
+- bash — Write the connector mismatch fiche and update the state
+- bash — Trim and commit the connector mismatch
+
+**Synthèse produite :**
+
+⏵ Le module FPGA a le connecteur **0x06 = fibre attachée (pigtail/AOC)**, alors que la NIC a des **SR4 à port MPO** — je consigne l'incompatibilité probable
 
 ## 3. Travail accompli
 
@@ -6009,7 +6042,7 @@ Si tu peux me répondre, je saurai immédiatement si c'est un problème de **typ
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1059 autres
+- … et 1062 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6392,6 +6425,7 @@ Si tu peux me répondre, je saurai immédiatement si c'est un problème de **typ
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

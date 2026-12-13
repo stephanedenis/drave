@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "lecture": "0xA5A50600 : octets 0x02 et 0x03 du module QSFP1 du FPGA",
+  "module_fpga": {"byte_0x02_connector": "0x06 (fiber pigtail = fibre/cable optique attache)", "byte_0x03_spec": "0x00 (aucun code 40G declare)"},
+  "module_nic": {"byte_0x02_connector": "0x0C (MPO parallel optic)", "byte_0x03_spec": "0x04 (40G Ethernet SR4)"},
+  "constat": "le module du FPGA est de type fibre attachee (pigtail/AOC), celui de la NIC est un module SR4 a port MPO",
+  "interpretation": "un AOC a connecteur QSFP fixe ne peut pas se connecter au port MPO d'un module SR4 : les deux bouts ne sont pas du meme type, donc la chaine optique ne peut pas etre etablie telle quelle",
+  "reserves": ["le connecteur 0x06 est interprete selon SFF-8636 (fiber pigtail)", "le byte 0x03 = 0x00 peut aussi venir d'une lecture partielle", "la ou les cables sont reellement branches reste a verifier"],
+  "suite": "verifier physiquement ce qui est branche dans chaque cage (FPGA et NIC) : AOC vs module SR4 + fibre MPO"
+}

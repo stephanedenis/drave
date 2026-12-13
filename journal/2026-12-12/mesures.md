@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (55)
+## Commits du jour (56)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -63,6 +63,7 @@
 | 20:16 | `494772961` | A5.4 — surveillance : 1-3.2 et 1-3.3 stables a 0xA5A50002 sur ~100 s | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 20:20 | `9d6a9a4c5` | A5.4 — je suis sur Hauru : NIC locale, phys_state Disabled sur les 2 ports | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+14) |
 | 20:26 | `d307e65bb` | A5.4 — les modules NIC sont des QSFP-40G-SR4 : ils emettent, ne recoivent rien | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 21:02 | `397f5b8b3` | A5.4 — cage QSFP1 du FPGA : un module present, mais pas un module 40G optique | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -72,7 +73,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 56.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 56.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -101,6 +102,7 @@
 - [reports/rapport-lock-confirm.md](../../reports/rapport-lock-confirm.md)
 - [reports/rapport-lock.md](../../reports/rapport-lock.md)
 - [reports/rapport-mgmt-map.md](../../reports/rapport-mgmt-map.md)
+- [reports/rapport-module-fpga.md](../../reports/rapport-module-fpga.md)
 - [reports/rapport-module-nic.md](../../reports/rapport-module-nic.md)
 - [reports/rapport-native-readdata.md](../../reports/rapport-native-readdata.md)
 - [reports/rapport-offset-transmis.md](../../reports/rapport-offset-transmis.md)

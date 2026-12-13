@@ -27785,3 +27785,85 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; I2C cages : module QSFP1 non-40G\", \" ; QSFP1 non-40G\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours … [1025 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 397f5b8b3] A5.4 — cage QSFP1 du FPGA : un module present, mais pas un module 40G optique
+ 16 files changed, 423 insertions(+), 25 deletions(-)
+ create mode 100644 reports/module-fpga.json
+ create mode 100644 reports/rapport-module-fpga.md
+397f5b8b3 A5.4 — cage QSFP1 du FPGA : un module present, mais pas un module 40G optique
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 177 : **I2C ajouté au design — le cage QSFP1 du FPGA contient un module, mais pas un module 40G optique**
+
+**Ce que j'ai fait** : j'ai ajouté un **maître I2C** au design FPGA (broches `AB24/AC24/AA25/AB25`, banque 3C) pour lire les modules des deux cages. Ça marche : les deux lectures se terminent (`done = 1`).
+
+**Ce que j'ai lu** :
+
+| cage | résultat |
+|---|---|
+| **QSFP0** | **aucun module** |
+| **QSFP1** | **module présent** (identifiant `0x0D` = QSFP+) mais son **octet de conformité `0x03 = 0x00`** |
+
+**Pourquoi c'est décisif** : un module **optique 40G** porte `0x03 = 0x04` (SR4) ou `0x08` (CR4). Les modules de la NIC sont bien des **SR4** avec `0x04`. Celui du FPGA **ne porte aucun code 40G** — ce n'est **pas un module optique 40G**, donc il **n'émet pas de lumière**, ce qui explique exactement l'**OMA −40 dBm** mesurée côté NIC.
+
+**Ce que je te demande** : regarde le **cage QSFP1** de la carte FPGA — celui qui a une fibre ou un câble branché.
+- Si c'est un **câble cuivre (DAC)** épais, avec le connecteur moulé : **c'est le problème**. Il ne peut pas envoyer de lumière dans la fibre de la NIC. Il faut un **module optique 40GBASE-SR4** (le même que côté NIC) + une **fibre MPO**.
+- Si c'est un **petit module** avec une **fibre** branchée : alors il n'est pas 40G, et il faut le remplacer par un **SR4**.
+
+Autrement dit : **les deux bouts ne sont pas du même type**. Côté NIC = optique SR4 ; côté FPGA = autre chose.
+
+Dis-moi ce que tu vois dans le cage, et on saura s'il faut juste changer le module.
+
+
+## Tour 186
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 178/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 178 : je lis l'**octet connecteur (0x02)** du module FPGA — 0x0C = optique (MPO), 0x21 = cuivre (DAC). C'est le discriminant
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"{16'hA5A5, q1_type, q1_mod, q0_done, q1_done, reconfig_busy, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed}\",\n              \"{16'hA5A5, q1_data[15 … [1217 caractères tronqués]`
+
+  ```
+top OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+59839f5f18908307becf1ebc187dd704  ring_top.svf
+1-3.3 prog: programmed successfully
+lecture 1 : a5a50600
+lecture 2 : a5a50600
+  ```
+
+### 🤖 Assistant
+
+⏵ Le module FPGA a le connecteur **0x06 = fibre attachée (pigtail/AOC)**, alors que la NIC a des **SR4 à port MPO** — je consigne l'incompatibilité probable
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/connecteur-fpga.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"lecture\": \"0xA5A50600 : octets 0x02 et 0x03 du module QSFP1 du FPGA\",\n  \"module_fpga\": {\"byte_0x02_connector\": \"0x06 (fiber pigtail = fibre/cabl … [2776 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; QSFP1 pigtail vs NIC MPO\", \" ; connecteurs incompatibles\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_c … [1130 caractères tronqués]`
