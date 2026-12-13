@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1030 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1031 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -900,6 +900,7 @@
 | [rapport-reconfig-doc.md](rapport-reconfig-doc.md) | Le guide du contrôleur de reconfiguration reste inaccessible |
 | [rapport-reconfig-mif.md](rapport-reconfig-mif.md) | Les MIF de reconfiguration du Qsys : séquence d'opcodes, pas accès registre |
 | [rapport-refclk-644.md](rapport-refclk-644.md) | Le refclk 644 MHz est vivant (LVDS) ; la 125 MHz meurt dans ce design (conflit VCCIO probable) |
+| [rapport-refclk-fitter.md](rapport-refclk-fitter.md) | `0x2840` hors statut documenté ; le refclk est bien routé ; `tx_lanes_stable` diffère |
 | [rapport-refclk-param.md](rapport-refclk-param.md) | `PHY_REFCLK` est fixé à `1` (644,53125 MHz) ; `fileset.tcl` introuvable |
 | [rapport-refclk-standards.md](rapport-refclk-standards.md) | Trois standards IO, même résultat : `tls = 0` — le refclk n'est pas le problème de niveau |
 | [rapport-refclk-wiring.md](rapport-refclk-wiring.md) | Le refclk est correctement câblé et contraint : `clk_ref_clk` = `CLK_QSFP` (644,53125 MHz) |

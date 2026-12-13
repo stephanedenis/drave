@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-12",
+  "source": "sv_xcvr_h.sv (statuts) + output_files/ring_top.fit.rpt (refclk) + ring_top.v (reset)",
+  "statuts_documentes": {
+    "TX_DIGITAL_RESET": "bit 0", "RX_DIGITAL_RESET": "bit 1", "PLL_LOCKED": "bit 2", "PLL_LOCKED_FLAG": "bit 3",
+    "UNUSED": "bits 4-15 (LEN 12)"
+  },
+  "consequence": "0x2840 (bits 6/11/13) tombe dans les bits UNUSED : ce n'est pas un mot de statut documente",
+  "fitter_refclk": {
+    "warning_12283": "INPUT_TERMINATION sur CLK_QSFP non supporte -> la broche EST un refclk de transceiver",
+    "HSSI_PMA_CDR_REFCLK_Select_Mux": "4 / 36 (11 %)",
+    "HSSI_refclk_divider": "1 / 48 (2 %)",
+    "conclusion": "le refclk est reconnu et route aux 4 canaux"
+  },
+  "reset": "rst = ~rst_cnt[19] -> reset maintenu 524288 cycles a 125 MHz = 4,19 ms puis relache",
+  "decodage_statuts": {
+    "1-3.1": {"tx_lanes_stable": 0, "lanes_deskewed": 0, "local_fault": 1},
+    "1-3.2": {"tx_lanes_stable": 1, "lanes_deskewed": 0, "local_fault": 1}
+  },
+  "constat": "le refclk est route, le reset est relache, mais les lanes TX ne sont pas stables sur 1-3.1 (0) alors qu'elles le sont sur 1-3.2 (1)",
+  "interpretation": "le TX ne demarre pas sur 1-3.1 ; la difference avec 1-3.2 (stable) est le seul signe logiciel restant",
+  "reserves": ["0x2840 n'est pas un statut documente", "le refclk physique n'est pas mesure", "les deux cartes ont le meme bitstream"],
+  "suite": "re-tester 1-3.2 (tx_stable=1) avec le design courant, et verifier le cable/cage avec l'aide humaine"
+}

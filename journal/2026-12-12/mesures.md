@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (49)
+## Commits du jour (50)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -57,6 +57,7 @@
 | 18:16 | `19bd87d63` | A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 18:20 | `0829e3210` | A5.4 — les trois cartes repondent le meme IDCODE (0x029070dd) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 18:24 | `848fd8948` | A5.4 — le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 18:32 | `db07b0c90` | A5.4 — PHY_REFCLK fixe a 1 (644,53125 MHz), fileset.tcl introuvable | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -66,7 +67,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 54.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -108,6 +109,7 @@
 - [reports/rapport-reco-capture.md](../../reports/rapport-reco-capture.md)
 - [reports/rapport-reco-count.md](../../reports/rapport-reco-count.md)
 - [reports/rapport-reco-full.md](../../reports/rapport-reco-full.md)
+- [reports/rapport-refclk-param.md](../../reports/rapport-refclk-param.md)
 - [reports/rapport-refclk-wiring.md](../../reports/rapport-refclk-wiring.md)
 - [reports/rapport-ring-node-dec.md](../../reports/rapport-ring-node-dec.md)
 - [reports/rapport-status-0xE01400.md](../../reports/rapport-status-0xE01400.md)
