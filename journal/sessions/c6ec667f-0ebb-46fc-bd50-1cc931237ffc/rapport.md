@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 2.2 h |
+| Durée | 2.3 h |
 | Tours | 1 |
-| Messages | 126 |
-| Appels d'outils | 157 |
-| Fichiers touchés | 1 |
-| Commandes | 136 |
+| Messages | 132 |
+| Appels d'outils | 163 |
+| Fichiers touchés | 2 |
+| Commandes | 140 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*157 appels d'outils.* Actions notables :
+*163 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,7 +46,7 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 115 autres
+- … et 120 autres
 
 **Synthèse produite :**
 
@@ -59,6 +59,7 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1213-plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -102,7 +103,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 96 autres
+- … et 100 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -244,4 +245,5 @@
 - docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation" 2>&1 | tail -8
 - état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes" 2>&1 | tail -8
 - Sessions — clôture de Mémoire & pont (9a4f27c3) : passe 95/97 (2 rouges tolérées), N5-k + pont FR + sonde 3B closes" 2>&1 | tail -10
+- Sessions — rapport de clôture de Mémoire & pont (session sans trace DSH) : trois fiches, trois JSON, passe 95/97" 2>&1 | tail -8
 

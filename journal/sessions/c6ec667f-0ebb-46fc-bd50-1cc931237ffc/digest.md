@@ -3008,3 +3008,89 @@ started background job bash-136
   ```
 
 - **job_output** `{"job_id": "bash-136", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 5c4fe993f] Sessions — clôture de Mémoire & pont (9a4f27c3) : passe 95/97 (2 rouges tolérées), N5-k + pont FR + sonde 3B closes
+ 16 files changed, 1678 insertions(+), 44 deletions(-)
+ create mode 100644 journal/2026-12-13/memoire.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; echo ---; python3 tools/audit_sessions.py 2>&1 | tail -8; echo ---; git status --short | head; date +%H:%M", "description": "Verify closure and repo state"}`
+
+  ```
+revue de documentation · 1060 fiche(s) · 1544 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-14, le dernier commit date du 2026-12-13
+---
+  299 dossier(s) · 281 archive(s) · 17 mandat(s)
+  mandat terminé : 16
+  mandat ouvert : 1
+  session vivante : 1
+  sans trace DSH : 1 — N2-GPU
+  ⏵ a9775987-49a7-4c03 · en pause · 2026-11-24 08:55 EST
+      → **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**, **routeur**, **préemption**.
+  ❌ 9a4f27c3-962c-4b60-9791-7e76d8074ba6 : ni rapport ni mandat ouvert (session fantôme)
+---
+ m tools/structures
+23:56
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fantôme\\|fantome\" -B8 -A4 tools/audit_sessions.py", "description": "Read ghost session rule"}`
+
+  ```
+9-Trois sorties :
+10-
+11-  tableau              le compte, la liste des mandats ouverts et de leur prochaine
+12-                       action, et les écarts (mandat ouvert hors `en-cours`) ;
+13-  --json CHEMIN        l'inventaire complet, une entrée par session (id, archive,
+14-                       trace, début, tours, état du plan, heartbeat, reste) ;
+15-  --verifier           code 1 si un mandat ouvert n'est pas dans `en-cours`, si une
+16-                       session d'`en-cours` n'a pas de plan, ou si un dossier de
+17:                       session n'a ni rapport ni mandat ouvert (session fantôme).
+18-
+19-Usage :
+20-  python3 tools/audit_sessions.py
+21-  python3 tools/audit_sessions.py --json reports/cloture-sessions.json
+--
+115-            manquants = [c for c in CHAMPS if c not in p["champs"]]
+116-            if manquants:
+117-                erreurs.append(f"{e['id']} : champ(s) de plan manquant(s) — {', '.join(manquants)}")
+118-        if statut(e) == "état inconnu":
+119-            erreurs.append(f"{e['id']} : état de plan inconnu — {e['etat']!r}")
+120-        if est_ouvert(e) and e["id"] not in dans_etat:
+121-            erreurs.append(f"{e['id']} : mandat ouvert ({e['
+… [1322 caractères tronqués]
+  ```
+
+- **write** `{"content": "# Rapport de session — Mémoire & pont (`9a4f27c3-962c-4b60-9791-7e76d8074ba6`)\n\n> **Session sans trace DSH** (le mandat a été ouvert hors d'une session instrumentée) : ce\n> rapport est la **clôture écrite** du mandat. Il ne remplace pas les fiches — il dit ce qui\n> a été livré, où,  … [2999 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\n# plan\np = Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md'); t = p.read_text()\nt = t.replace('session close le 2026-12-14.', 'session close le 2026-12-13.')\nt = t.r … [911 caractères tronqués]`
+
+  ```
+ok
+  session vivante : 1
+  sans trace DSH : 2 — 9a4f27c3-962c-4b60-9791-7e76d8074ba6, N2-GPU
+  ⏵ a9775987-49a7-4c03 · en pause · 2026-11-24 08:55 EST
+      → **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**, **routeur**, **préemption**.
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  revue de documentation · 1060 fiche(s) · 1544 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/references-non-regression.md && g … [221 caractères tronqués]`
+
+  ```
+started background job bash-140
+  ```
+
+- **job_output** `{"job_id": "bash-140", "timeout_ms": 240000, "wait": true}`

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 0 h 10 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chronomètre par couche en cours ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 060 f. / 1 544 JSON**)**
+**Mis à jour : 2026-12-13, 23 h 58 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chronomètre par couche en cours ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 060 f. / 1 544 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -32,7 +32,7 @@
 - **Bloquants** : une machine Windows (le reste est écrit et committé).
 - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
-**Sessions closes le 13-14/12** : **Listes** (`1fb7c4cb` — Huffman ×2,10, préfixe −38/−45 %, DRVM
+**Sessions closes le 13/12** : **Listes** (`1fb7c4cb` — Huffman ×2,10, préfixe −38/−45 %, DRVM
 `liste-h`, parité 1,4e-4) et **Mémoire & pont** (`9a4f27c3` — N5-k, pont FR, sonde 3B : trois fiches et
 trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`indice`, `melange`).
 

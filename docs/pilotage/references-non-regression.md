@@ -4,7 +4,7 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
-> **Passe du 13-14/12 (nuit, 21 h 51 → 23 h 52) :** **97 portes, 95 vertes, 2 rouges**
+> **Passe du 13/12 (nuit, 21 h 51 → 23 h 52) :** **97 portes, 95 vertes, 2 rouges**
 > tolérées (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` et `document` **vertes**.
 > Journal `work/portes/nuit-1213/registre.txt`.
 >

@@ -11,11 +11,11 @@
   `reports/rapport-sonde-3b*.md`, `reports/memoire-*.json`, `reports/pont-*.json`, `reports/sonde-3b*.json`,
   `work/memoire/`
 - **Heartbeat** : 2026-12-13 23:48
-- **Prochaine action** : **aucune — session close le 2026-12-14.** Les trois mesures sont
+- **Prochaine action** : **aucune — session close le 2026-12-13.** Les trois mesures sont
   écrites et committées ; la passe complète est passée (**95/97**, 2 rouges tolérées).
   contrôle à cibles mélangées ; puis les couches du LoRA ; puis le pont français et la sonde 3B.
 - **État** : terminé
-- **Clôture** : 2026-12-14 — N5-k (`rapport-memoire-horizon/scala/contenu`), N6.7-fr
+- **Clôture** : 2026-12-13 23 h 56 — N5-k (`rapport-memoire-horizon/scala/contenu`), N6.7-fr
   (`rapport-pont-dhatu-v14-fr`), N6.2-3B (`rapport-sonde-atomes-3b`) : trois fiches, trois JSON ;
   `porte-sessions` **verte**, passe `work/portes/nuit-1213` (95/97).
 
