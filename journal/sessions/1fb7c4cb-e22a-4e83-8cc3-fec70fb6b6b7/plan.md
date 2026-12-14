@@ -1,7 +1,7 @@
 # Plan — Session 1fb7c4cb — Listes, l'adressage des poids
 
 - **Session** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7`
-- **Heartbeat** : 2026-11-25 06:57 EST
+- **Heartbeat** : 2026-12-13 22:10 EST
 - **Mandat** : préparer un tout petit modèle Drave natif et valider l'adressage **Huffman** des
   listes ; profiter du tarif remisé pour le modèle natif et le moteur.
 - **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
@@ -18,8 +18,9 @@
   [fiche](../../reports/rapport-listes-huffman.md), [JSON](../../reports/listes-huffman-rodage.json).
 - **Ce qu'elle fait** : le codec, le banc et la porte `porte-codec-listes`.
 - **Ce que font les autres** : N (le palier 1) ; A (A2.6) ; R0.7 (J4).
-- **Prochaine action** : **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"`
-  dans DRVM + parité de logits.
+- **Prochaine action** : **aucune — session close le 2026-12-13.** Campagne de nuit faite
+  (45 courses, `reports/listes-huffman.json`), `quant: "liste-h"` dans DRVM, décodeur Rust,
+  parité **1,4·10⁻⁴** ; portes `codec-listes` et `drvm-listes` **vertes** (rejouées le 13/12).
 - **Bloquants** : aucun.
-- **État** : en pause
+- **État** : terminé
 - **Journal** : [la session](.)

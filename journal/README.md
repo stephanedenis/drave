@@ -207,7 +207,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `778e50a5` | Tu es un sous-agent du | 2026-12-01 14:50 | 0.4 h | 1 | 86 | 5 | 0 | [rapport](sessions/778e50a5-7bcc-4195-99e0-a16ec3d59c2f/rapport.md) |
 | `77d26bc7` | Tu travailles dans /home/stephane/Data13 | 2026-11-07 00:49 | 1.4 h | 1 | 94 | 6 | 0 | [rapport](sessions/77d26bc7-1657-4c96-83c9-bba7c25dd828/rapport.md) |
 | `7a63b441` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 81 | 3 | 0 | [rapport](sessions/7a63b441-9131-42c8-9f21-da97ea1dbaaa/rapport.md) |
-| `7a735ad3` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 77.1 h | 212 | 1349 | 15 | 260 | [rapport](sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) |
+| `7a735ad3` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 77.2 h | 212 | 1349 | 15 | 260 | [rapport](sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) |
 | `7b1200d5` | Dépôt /home/stephane/Data13TB/stephane | 2026-11-26 18:13 | 0.3 h | 1 | 63 | 3 | 0 | [rapport](sessions/7b1200d5-7519-42c9-a1a5-e5280534055f/rapport.md) |
 | `7c876089` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 13:10 | 0.3 h | 1 | 62 | 2 | 0 | [rapport](sessions/7c876089-605c-4836-930e-925a66028509/rapport.md) |
 | `7d0c7158` | Dépôt /home/stephane/Data13TB/stephane | 2026-11-26 17:47 | 0.4 h | 2 | 48 | 1 | 0 | [rapport](sessions/7d0c7158-6468-4100-9f31-f93490837464/rapport.md) |
@@ -271,6 +271,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `c4796573` | Tu travailles dans le dépôt | 2026-11-05 13:16 | 1.0 h | 1 | 129 | 6 | 0 | [rapport](sessions/c4796573-e2dc-48c2-b832-96f8bfab22c3/rapport.md) |
 | `c51298dc` | Tu es un sous-agent du | 2026-12-01 15:03 | 0.5 h | 1 | 101 | 6 | 0 | [rapport](sessions/c51298dc-4a9a-4fe7-bdb3-a1a2cd7f5637/rapport.md) |
 | `c5910cba` | Tu travailles dans le dépôt | 2026-11-05 21:12 | 1.2 h | 1 | 105 | 1 | 0 | [rapport](sessions/c5910cba-e10a-4e08-8ac7-449ce150899c/rapport.md) |
+| `c6ec667f` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 0.1 h | 1 | 57 | 0 | 1 | [rapport](sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) |
 | `c776b71f` | Tu es relecteur ADVERSARIAL de | 2026-09-30 18:36 | 0.1 h | 1 | 54 | 0 | 0 | [rapport](sessions/c776b71f-525a-4bad-b83c-eff1c2d204ff/rapport.md) |
 | `c7e46dba` | Tu travailles dans le dépôt | 2026-11-18 08:58 | 0.4 h | 1 | 102 | 1 | 0 | [rapport](sessions/c7e46dba-11cb-456b-a3b6-715428927f99/rapport.md) |
 | `caaf3018` | Reprise du hub et passe de portes | 2026-11-02 16:16 | 26.5 h | 34 | 624 | 6 | 36 | [rapport](sessions/caaf3018-e3e2-4416-8446-11f0335910aa/rapport.md) |

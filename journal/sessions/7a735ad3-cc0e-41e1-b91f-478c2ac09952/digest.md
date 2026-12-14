@@ -31620,3 +31620,58 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-connecteurs-carte.md reports/connecteurs-carte.json … [1123 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-13)
+[check 0]
+[s/v7 682f02c58] A5.4 — connecteurs de la carte : J5=JTAG, J3/CN1=USB interne/externe, U75 aiguille
+ 14 files changed, 666 insertions(+), 22 deletions(-)
+ create mode 100644 reports/connecteurs-carte.json
+ create mode 100644 reports/rapport-connecteurs-carte.md
+682f02c58 A5.4 — connecteurs de la carte : J5=JTAG, J3/CN1=USB interne/externe, U75 aiguille
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ **Tu avais raison** — la carte a bien un **header JTAG (J5)** et un **second USB (CN1)**
+
+## Ce que j'ai trouvé
+
+Le [BOM communautaire](https://raw.githubusercontent.com/ruurdk/storey-peak/main/BOM.md) et la [fiche X930613 du projet ND-120](https://retrocorelabs.github.io/nd-120/Verilog/fpga/azure-x930613/index.html) confirment :
+
+| repère | fonction |
+|---|---|
+| **J5** | **JTAG** (header) ✅ |
+| **J3** | **USB interne** |
+| **CN1** | **USB externe** |
+| **J4** | PCIe x16 (2 × x8 bifurqués) |
+| **JP1** | jumpers (usage non documenté) |
+| **XCVR1 / XCVR2** | les deux cages QSFP+ 40G (I2C `0x50`) |
+
+## La découverte importante : l'aiguillage `U75`
+
+Le **FT232H (U3)** n'est **pas** directement sur le USB-B. Il passe par un **TI TS3USB221 (U75)** — un **mux/demux USB 2.0 1:2** qui **choisit entre `J3` (interne) et `CN1` (externe)**.
+
+**Conséquence directe** : si l'aiguillage est positionné sur **`CN1`**, le FT232H **n'apparaît pas** sur le `J3` interne → la carte est **invisible sur le bus USB du rig** → **aucun TAP JTAG**. C'est **exactement** le symptôme des cartes **1-3.2** et **1-3.3** — deux cartes muettes, pas de JTAG, alors que les deux autres répondent.
+
+Et le **`JP1`** (« jumpers - but for what? » dans le BOM) pourrait bien être **la sélection** de cet aiguillage — c'est une piste sérieuse.
+
+## Ce que ça change concrètement
+
+1. **Regarde `JP1` et la position de `U75`** sur les deux cartes muettes : si le jumper est dans l'autre position que sur les cartes qui marchent, tu as trouvé la panne — et ce n'est **pas** un câble.
+2. **Le header `J5`** permet de brancher un **programmateur JTAG externe** (USB-Blaster ou FTDI) **sans passer par l'USB** — l'échappatoire si le FT232H ou le USB-B est vraiment mort.
+3. **`CN1`** est un USB **externe** — si une carte est aiguillée dessus, il suffit d'y brancher le câble.
+
+## Ce que je ne sais pas
+
+- le **rôle exact de `JP1`** n'est pas documenté ;
+- le **sens de `SEL`** du TS3USB221 n'est pas documenté (`S=0` → J3 ou CN1 ?) ;
+- je n'ai **aucun accès physique** — je ne peux pas te dire ce que tu vois sur la carte.
+
+**Compare `JP1`/`U75` entre une carte qui marche (`1-3.1` ou `1-3.4`) et une carte muette (`1-3.2` ou `1-3.3`)** — si la position diffère, on a la cause, et elle est réparable sans matériel.
+
+C'est consigné et committé (`682f02c58`) dans [`reports/rapport-connecteurs-carte.md`](reports/rapport-connecteurs-carte.md).
+

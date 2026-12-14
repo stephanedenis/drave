@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-13, 0 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
+**Mis à jour : 2026-12-13, 22 h 00 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -33,18 +33,6 @@
 - **Prochaine action** : la courbe en k (1, 2, 4, 8, 16), gelé + entraîné, contrôle à cibles mélangées.
 - **Bloquants** : aucun (GPU libre, modèles locaux).
 - **Journal** : [la session](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/).
-
-### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(en pause ; en clôture)*
-
-- **Id** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — [`plan.md`](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md).
-- **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
-- **Ambition** : un codec mesuré en bits exacts. **Stratégie** : le codec, puis le banc, puis la nuit.
-- **Objectif final** : la liste la moins chère à qualité égale, et le code qui la lit.
-- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h` dans DRVM** (codec, décodeur **Rust** ; parité **1,4·10⁻⁴**) ; non-FFN quantifié **3,61 Mo** ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [fiches](../../reports/rapport-listes-huffman.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
-- **Ce qu'elle fait** : le codec, le banc, la porte.
-- **Ce que font les autres** : N (le palier 1) ; A (A2.6) ; R0.7 (J4).
-- **Prochaine action** : **clore la session** — la ligne est close (le pas décide, le format vit par le bus) ; le codec et la parité sont faits.
-- **Bloquants** : heartbeat à rafraîchir. **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
 
 **Coût** (`a9775987…`, en pause) : **1 005×**, 149,03 $ DSH contre 0,148 $ professeur ; prochaine : Windows, Inkling 2 Mini. [plan](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
 
@@ -122,7 +110,7 @@ OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la 
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
 **Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; **pousser** (décision humaine).
-**Sessions** : **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
+**Sessions** : **Listes close le 13/12** ; **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).
 **Agent local** : Windows (test, ufw, BYOK 4.1), Inkling 2 Mini, session longue, routeur, préemption.
 

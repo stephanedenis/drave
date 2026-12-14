@@ -1,0 +1,237 @@
+# Session c6ec667f — Compléter sessions régime de nuit
+
+> **Journaux :** [le jour](../../2026-12-13/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-13 21:40 |
+| Durée | 0.1 h |
+| Tours | 1 |
+| Messages | 37 |
+| Appels d'outils | 57 |
+| Fichiers touchés | 0 |
+| Commandes | 54 |
+| Sous-agents | 0 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Compléter les sessions compatibles avec le régime de nuit, en local d'abord, jusqu'à 08:00 HNE : (1) clore 1fb7c4cb (Listes) — livrables et portes vérifiés, plan à terminé, état/roadmap/journal, commit ; (2) clore 9a4f27c3 (Mémoire & pont) après la passe complète des portes — mêmes preuves ; (3) ava
+… [226 caractères tronqués]
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que possible
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
+
+*57 appels d'outils.* Actions notables :
+
+- bash — Show date, time, and git status
+- bash — List root and pilotage directory
+- bash — Find docs mentioning night
+- bash — List journal sessions and doc sizes
+- read
+- bash — Grep night mentions in pilotage docs
+- bash — Read sessions tool header
+- bash — Show session status
+- bash — Show recent git history
+- bash — Read tariff plan doc
+- bash — Read active and paused session plans
+- bash — Check night scripts, work dir, GPU status
+- bash — Inspect journal and session digest
+- bash — Show working tree diff
+- … et 43 autres
+
+**Synthèse produite :**
+
+⏵ Création du goal de nuit et rafraîchissement de l'état des sessions
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+
+### Commandes exécutées (échantillon)
+
+- **T1** Show date, time, and git status
+- **T1** List root and pilotage directory
+- **T1** Find docs mentioning night
+- **T1** List journal sessions and doc sizes
+- **T1** Grep night mentions in pilotage docs
+- **T1** Read sessions tool header
+- **T1** Show session status
+- **T1** Show recent git history
+- **T1** Read tariff plan doc
+- **T1** Read active and paused session plans
+- **T1** Check night scripts, work dir, GPU status
+- **T1** Inspect journal and session digest
+- **T1** Show working tree diff
+- **T1** Inspect last session folder and manifest
+- **T1** Grep regime mentions
+- **T1** Read last session digest
+- **T1** Read night list campaign script
+- **T1** Search liste-h implementation
+- **T1** Check sprints, today's journal, newest reports
+- **T1** Audit sessions
+- **T1** Check list campaign outputs
+- **T1** Inspect memoire session folder
+- **T1** Check running processes and resource claims
+- **T1** Find roadmap lines for local tasks
+- **T1** Read night roster and sessions doctrine
+- **T1** Read continuity doctrine
+- **T1** Locate porte propre tooling
+- **T1** Check last full gate run
+- **T1** Show remaining working tree diffs
+- **T1** Check reprise notes
+- **T1** Inspect Listes reports and gates
+- **T1** Inspect list campaign JSON
+- **T1** Read full gates script header
+- **T1** Check LoRA layer experiment traces and fiches
+- **T1** Inspect memory tools for layer experiment
+- **T1** Show memory tool options
+- **T1** Read memory tool docstring and args
+- **T1** Find previous experiment commands in reports
+- **T1** Read A6.2 flow report
+- **T1** Find A6.2 instrumentation tools
+- … et 14 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout le travail API** : l'agent DSH, le tagger, la distillation, les sorties |`
+- **T1** `- **Fait** : Huffman d'adresses **×2,10** le code d'ensemble (invariant par permutation) ;`
+- **T1** `**préfixe partagé imposé** **−38 %** (`hubs`) à **−45 %** (`hubs_zipf`), pour`
+- **T1** `0, Quadro RTX 5000, 1594 MiB, 16384 MiB, 8 %`
+- **T1** `1, Quadro RTX 5000, 2 MiB, 16384 MiB, 0 %`
+- **T1** `| `00221850` | 2026-10-27 11:34 | 2.6 Mo | 558 Ko | 6 | 469 | 529 | 7 | 0 |`
+- **T1** `| `0057eac2` | 2026-12-01 15:03 | 0.8 Mo | 100 Ko | 1 | 71 | 73 | 0 | 0 |`
+- **T1** `| `04ed1834` | 2026-10-08 09:18 | 0.3 Mo | 67 Ko | 1 | 27 | 42 | 0 | 0 |`
+- **T1** `| `0733c5bb` | 2026-11-02 16:14 | 3.2 Mo | 567 Ko | 10 | 861 | 794 | 2 | 0 |`
+- **T1** `| `082fe8ca` | 2026-11-06 11:17 | 1.0 Mo | 154 Ko | 1 | 118 | 144 | 1 | 0 |`
+- **T1** `| `0b0a6a0d` | 2026-10-31 17:17 | 6.4 Mo | 1148 Ko | 20 | 1709 | 1565 | 5 | 4 |`
+- **T1** `| `0b2c86eb` | 2026-10-27 10:29 | 0.9 Mo | 148 Ko | 1 | 123 | 128 | 0 | 0 |`
+- **T1** `| `0b69f616` | 2026-10-30 21:46 | 0.8 Mo | 197 Ko | 1 | 180 | 200 | 0 | 0 |`
+- **T1** `| `0c631fa9` | 2026-10-27 14:55 | 0.2 Mo | 33 Ko | 1 | 16 | 15 | 0 | 0 |`
+- **T1** `| `0f3b6070` | 2026-10-31 18:02 | 0.0 Mo | 12 Ko | 1 | 4 | 0 | 0 | 0 |`
+- **T1** `| `11b2d312` | 2026-10-01 02:50 | 0.5 Mo | 82 Ko | 1 | 42 | 60 | 0 | 0 |`
+- **T1** `| `12a9cd5a` | 2026-11-23 11:35 | 0.0 Mo | 12 Ko | 1 | 5 | 0 | 0 | 0 |`
+- **T1** `| `13446299` | 2026-10-01 00:54 | 0.5 Mo | 84 Ko | 1 | 50 | 68 | 0 | 0 |`
+- **T1** `| `14114f3d` | 2026-11-06 09:31 | 1.2 Mo | 168 Ko | 1 | 124 | 140 | 0 | 0 |`
+- **T1** `| `1555bdd3` | 2026-11-06 09:31 | 1.1 Mo | 197 Ko | 1 | 139 | 164 | 4 | 0 |`
+- **T1** `| `15d4e6f4` | 2026-10-22 08:28 | 0.1 Mo | 28 Ko | 1 | 23 | 18 | 0 | 0 |`
+- **T1** `| `15fd322f` | 2026-09-30 11:47 | 0.6 Mo | 66 Ko | 1 | 57 | 67 | 0 | 0 |`
+- **T1** `| `163d631a` | 2026-10-31 17:39 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |`
+- **T1** `| `174fd5ef` | 2026-11-18 09:15 | 0.7 Mo | 108 Ko | 1 | 68 | 84 | 0 | 0 |`
+- **T1** `| `17ad3e92` | 2026-12-01 15:49 | 0.5 Mo | 106 Ko | 1 | 57 | 90 | 0 | 0 |`
+- **T1** `| `1820cf6b` | 2026-10-02 19:29 | 0.3 Mo | 30 Ko | 1 | 23 | 21 | 0 | 0 |`
+- **T1** `| `18b8879c` | 2026-10-02 15:03 | 0.4 Mo | 78 Ko | 1 | 33 | 55 | 3 | 0 |`
+- **T1** `| `18c3f6d0` | 2026-10-01 05:20 | 0.3 Mo | 51 Ko | 1 | 26 | 38 | 0 | 0 |`
+- **T1** `| `18df3d65` | 2026-11-25 15:57 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |`
+- **T1** `| `1966e052` | 2026-10-08 09:18 | 0.3 Mo | 57 Ko | 1 | 22 | 33 | 0 | 0 |`
+- **T1** `| `1b0cf09a` | 2026-11-05 14:22 | 0.8 Mo | 102 Ko | 1 | 99 | 100 | 1 | 0 |`
+- **T1** `| `1e7ef596` | 2026-11-04 07:25 | 9.6 Mo | 2304 Ko | 276 | 1525 | 1512 | 12 | 6 |`
+- **T1** `| `1f9394fb` | 2026-10-29 14:10 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |`
+- **T1** `| `1fb7c4cb` | 2026-11-23 13:17 | 2.6 Mo | 418 Ko | 5 | 474 | 483 | 1 | 0 |`
+- **T1** `| `206a4022` | 2026-11-04 15:56 | 0.4 Mo | 73 Ko | 1 | 38 | 46 | 0 | 0 |`
+- **T1** `| `21961e36` | 2026-11-25 21:43 | 0.3 Mo | 85 Ko | 1 | 33 | 45 | 0 | 0 |`
+- **T1** `| `22bcae27` | 2026-09-25 11:56 | 14.8 Mo | 1398 Ko | 54 | 1250 | 1227 | 19 | 4 |`
+- **T1** `| `22e518ee` | 2026-10-31 11:13 | 0.6 Mo | 175 Ko | 1 | 129 | 171 | 5 | 0 |`
+- **T1** `| `235066f5` | 2026-10-27 11:38 | 0.3 Mo | 60 Ko | 1 | 31 | 39 | 0 | 0 |`
+- **T1** `| `24001907` | 2026-11-05 19:25 | 0.9 Mo | 163 Ko | 1 | 106 | 141 | 0 | 0 |`
+- **T1** `| `24529ced` | 2026-11-05 19:25 | 1.0 Mo | 131 Ko | 1 | 99 | 97 | 0 | 0 |`
+- **T1** `| `24e34ad3` | 2026-11-14 09:53 | 0.9 Mo | 170 Ko | 1 | 142 | 165 | 1 | 0 |`
+- **T1** `| `27b4637b` | 2026-12-04 12:36 | 1.7 Mo | 475 Ko | 3 | 637 | 623 | 4 | 0 |`
+- **T1** `| `27c99b10` | 2026-09-25 19:40 | 1.0 Mo | 61 Ko | 1 | 57 | 54 | 1 | 0 |`
+- **T1** `| `29ad180d` | 2026-11-02 16:14 | 4.0 Mo | 540 Ko | 18 | 449 | 430 | 4 | 2 |`
+- **T1** `| `2abacbb9` | 2026-11-24 07:38 | 1.7 Mo | 428 Ko | 6 | 475 | 483 | 1 | 1 |`
+- **T1** `| `2c2a6595` | 2026-10-02 15:03 | 0.4 Mo | 66 Ko | 1 | 29 | 44 | 0 | 0 |`
+- **T1** `| `2cc1ad4a` | 2026-11-05 19:25 | 0.7 Mo | 135 Ko | 1 | 79 | 96 | 2 | 0 |`
+- **T1** `| `2f51f17f` | 2026-10-22 08:14 | 0.1 Mo | 26 Ko | 1 | 18 | 17 | 0 | 0 |`
+- **T1** `| `2fd56aa5` | 2026-10-27 18:48 | 0.3 Mo | 57 Ko | 1 | 30 | 37 | 0 | 0 |`
+- **T1** `| `3133b0ff` | 2026-11-25 13:01 | 2.3 Mo | 520 Ko | 5 | 390 | 414 | 0 | 0 |`
+- **T1** `| `3144cf23` | 2026-11-05 14:47 | 0.9 Mo | 111 Ko | 1 | 82 | 83 | 0 | 0 |`
+- **T1** `| `31f26a6e` | 2026-10-02 19:26 | 0.9 Mo | 171 Ko | 1 | 85 | 111 | 0 | 0 |`
+- **T1** `| `33313e24` | 2026-12-03 22:33 | 2.6 Mo | 212 Ko | 7 | 151 | 159 | 4 | 2 |`
+- **T1** `| `338f8b55` | 2026-11-06 18:33 | 1.0 Mo | 136 Ko | 1 | 98 | 101 | 0 | 0 |`
+- **T1** `| `34e1d4be` | 2026-10-02 09:52 | 0.6 Mo | 105 Ko | 1 | 38 | 53 | 0 | 0 |`
+- **T1** `| `36134aff` | 2026-12-05 15:07 | 0.4 Mo | 96 Ko | 1 | 46 | 58 | 0 | 0 |`
+- **T1** `| `36f6c4ab` | 2026-11-29 09:15 | 0.1 Mo | 38 Ko | 1 | 48 | 43 | 0 | 0 |`
+- **T1** `docs/archive/biologie-pour-drave.md:120:| taux de décharge **0,1-1 Hz**, ~1 % actif | densité mesurée **71 %** sur un modèle dense — et le croisement listes/dense est à **22-25 %** | un modèle dense o`
+- **T1** `docs/archive/etat-cerveau.md:43:| **C2 (cycle 2 régions)** | la validation du plan | ✅ **FAIT le 14/10 — et le cycle non entraîné DIVERGE** | le validateur accepte un cycle **si et seulement si** un d`
+- **T1** `docs/archive/etat-cerveau.md:384:régime sûr, et il est robuste.** À N = 2 048, garder **la moitié** des clés coûte **+0,5 % à`
+- **T1** `docs/archive/modele-pour-drave.md:107:> vitesse ne suit qu'à **~10 % de poids gardés** — un régime où un modèle élagué est déjà détruit`
+- **T1** `docs/archive/plan-mode4-lot-listes.md:33:| quel encodage dans le lot ? | **listes à échelle par bloc de 32, valeurs i8 — le mode 2, tel quel** | c'est le mode qui gagne en régime creux (mesuré : ÷2,3 `
+- **T1** `docs/pilotage/manques.md:33:| **M9** | ~~aucun instrument ne mesure le coût de la SPARSITÉ DES POIDS~~ **LIVRÉ le 11/10, les deux moitiés** | (1) `tools/occupation_poids.py` lit l'occupation d'un GGUF`
+- **T1** `docs/pilotage/backlog/A8.0-portes-ppl.md:50:**A8.3a** — épingler le **régime 1 %** (les mêmes portes, budget en vigueur), puis **A8.3b**`
+- **T1** `docs/pilotage/backlog/A8.3-defaut.md:19:régimes sont reproductibles (f32, mélange tardif 1 %, int8 partout), et le **mélange** est un`
+- **T1** `47:| PCIe | Connecteur x16, **2 Hard IP PCIe Gen3 x8 distincts** (pièce custom) | **6,5 Go/s par interface**, **11–12 Go/s** avec les deux ([blog part 8](https://j-marjanovic.io/stratix-v-accelerator-`
+- **T1** `| DDR3 | **4 Go**, DIMM 240 broches, **72 bits avec ECC**, 1600 MT/s | **9 662 Mo/s lecture / 7 816 Mo/s écriture** (mesuré, [blog part 6](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-`
+- **T1** `| PCIe | Connecteur x16, **2 Hard IP PCIe Gen3 x8 distincts** (pièce custom) | **6,5 Go/s par interface**, **11–12 Go/s** avec les deux ([blog part 8](https://j-marjanovic.io/stratix-v-accelerator-car`
+- **T1** `| Réseau | **2 × QSFP+ 40GbE** (SFF-8436) | 40GBASE-CR4/SR4 = **4 voies × 10,3125 Gbps** par port, ≈ 5 Go/s brut, ≈ 4,8 Go/s utiles |`
+- **T1** `| `CLK_125M` | `PIN_M23` | 125 MHz | horloge générale |`
+- **T1** `./reports/rapport-drvm-listes.md:24:| `encoder_matrice` / `decoder_matrice` ([`codec_listes.py`](../tools/codec_listes.py)) | le tenseur `liste-h` v1 : magie, **version**, axe, mode de valeurs ; hubs `
+- **T1** `./reports/rapport-drvm-listes.md:41:| **entraîné 10 % (`hubs`) + `liste-h` int8** | **3,62369** | **+0,0054** | **0,618 Mo** |`
+- **T1** `./reports/rapport-drvm-listes.md:42:| entraîné 10 % + `liste-h` ternaire | 3,71614 | +0,0978 | 0,580 Mo |`
+- **T1** `./reports/rapport-drvm-listes.md:43:| dense int8 (`liste-h` à densité 1) | 3,61830 | +0,0000 | 1,027 Mo |`
+- **T1** `./reports/rapport-drvm-listes.md:47:| **après coup 10 % (`libre` élagué) + `liste-h` int8** | **4,29187** | **+0,6735** | 0,627 Mo |`
+- **T1** `./reports/rapport-drvm-listes.md:48:| après coup 10 % + `liste-h` ternaire | 4,29085 | +0,6725 | 0,589 Mo |`
+- **T1** `./reports/rapport-drvm-listes.md:73:Premier jet : le DRVM `liste-h` du 11,8 M se chargeait en **1 287 ms** contre **147 ms** en f32`
+- **T1** `./reports/rapport-drvm-listes.md:79:| 11,8 M `liste-h` 10 % | 1 287 ms | **679 ms** | 11,68 Mo |`
+- **T1** `./reports/rapport-natif-listes-12m.md:57:| **`hubs` 10 % + `liste-h` int8** | **2,3186** | **+0,2280** | **9,40 Mo** |`
+- **T1** `./reports/rapport-natif-listes-12m.md:58:| `hubs` 10 % + `liste-h` int4 | 2,3421 | +0,2515 | 8,93 Mo |`
+- **T1** `./reports/rapport-natif-listes-12m.md:59:| `hubs` 10 % + `liste-h` ternaire | 2,5246 | +0,4341 | 8,58 Mo |`
+- **T1** `./reports/rapport-natif-listes-12m.md:132:| `liste-h` (FFN sparse, reste f32) | 2,1304 | 9,40 Mo |`
+- **T1** `./reports/rapport-natif-listes-12m.md:133:| **`liste-h` + dense non-FFN 8 bits** | **2,1304** | **3,61 Mo (×12,51)** |`
+- **T1** `./reports/rapport-natif-listes-12m.md:143:| **`hubs` 10 % + `liste-h` + non-FFN int8** | **2,1304** | **3,61 Mo** |`
+- **T1** `50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL,`
+- **T1** `53:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024`
+- **T1** `96:[A8.3b/c] lasts 1 day and is 100% complete and is colored in #2e7d32`
+- **T1** `99:[A6.2] lasts 2 days and is 50% complete and is colored in #b26a00`
+- **T1** `112:[N4] lasts 2 days and is 50% complete and is colored in #b26a00`
+- **T1** `encore** (`kd2-mix512-30k`, les deux GPU à 100 %, fin vers 22 h 40). **S** a repris à 13 h 55 sur`
+- **T1** `6. **Les limites nommées de R4.4.** Fax 1 bit (56,7 % de parité), exposant fusionné, tableaux photo`
+- **T1** `16 Go** (libres), **2,0 To libres** sur `Data13TB`, **34 Go libres** sur `IA` (97 % plein), et`
+- **T1** `| 2 × 16 Go GPU | **1 à 2 chantiers GPU** (un entraînement par GPU ; le modèle 32 B et le professeur ne tiennent pas en 16 Go) | la VRAM, pas les cœurs |`
+- **T1** `| `778e50a5` | 2026-12-01 14:50 | 0.5 Mo | 112 Ko | 1 | 69 | 86 | 0 | 0 |`
+- **T1** `| `77d26bc7` | 2026-11-07 00:49 | 0.6 Mo | 120 Ko | 1 | 66 | 94 | 0 | 0 |`
+- **T1** `| `7a63b441` | 2026-10-27 12:03 | 0.6 Mo | 106 Ko | 1 | 71 | 81 | 0 | 0 |`
+- **T1** `-| `7a735ad3` | 2026-12-10 12:35 | 10.9 Mo | 1870 Ko | 212 | 1748 | 1349 | 6 | 8 |`
+- **T1** `+| `7a735ad3` | 2026-12-10 12:35 | 10.9 Mo | 1873 Ko | 212 | 1749 | 1349 | 6 | 8 |`
+- **T1** `| `7b1200d5` | 2026-11-26 18:13 | 0.4 Mo | 90 Ko | 1 | 50 | 63 | 0 | 0 |`
+- **T1** `| `7c876089` | 2026-09-30 13:10 | 0.6 Mo | 93 Ko | 1 | 45 | 62 | 0 | 0 |`
+- **T1** `| `7d0c7158` | 2026-11-26 17:47 | 0.3 Mo | 92 Ko | 2 | 43 | 48 | 0 | 0 |`
+- **T1** `# Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale)`
+- **T1** `> 1 024 adresses à 10 % de densité), le support coûte **480 bits/liste** au code d'ensemble`
+- **T1** `> (1,2 % au-dessus du plancher de 474), **1 008 bits** à un Huffman sur les adresses absolues`
+- **T1** `> (**×2,10** : il est aveugle à la structure), et **294 bits** — **−38,4 %** — à un code à deux`
+- **T1** `> queue tombe à **250 bits (−45,5 %)**. Le coût qualité de cette structure est **nul** :`
+- **T1** `le codage par écarts est au plancher d'entropie à 0,3 % près, et **l'ordre des adresses ne`
+- **T1** `gagne que 0 à 2,5 %** ([fiche](rapport-indices-semantiques-27b.md) § 2.8). L'idée qui restait`
+- **T1** `* **référence haute** : le **tampon** (`--entree-memoire`, canaux suivants) donne R² 1,000 pour`
+- **T1** `"`--entree-memoire`) — la référence haute, R² 1,000 pour 0 paire")`
+- **T1** `reports/rapport-memoire-horizon.md:103:Le tampon lit k=8 à **R² +0,841 ± 0,046** et **r +0,945 ± 0,023** (3 graines) : quand le passé est`
+- **T1** `# A6.2 — le flux : 16,6 Mo d'activations par passe de 128 jetons, 527 Mo de chargement — et le joint experts, 210 Go par passe, que `/proc/self/io` ne voit pas`
+- **T1** `> **écrit 16 592 092 o d'activations** (3,12 % du fichier) pendant qu'elle **lit 502,7 Mio**`
+- **T1** `97:| **flux d'activations** | 16,59 Mo / 128 jetons ; 691 337 o par couche ; 99,95 % dense | `TraceFlux::nouveau` `model.rs:2542`, `ecrire` `:2584`, compteur `:2664`, résumé `main.rs:8756` ; deux join`
+- **T1** `149:1. **Un chronomètre par couche** dans `forward` (4 postes × 48 couches) : le seul moyen de`
+- **T1** `0ea516c VEILLE DES DIAGRAMMES — DÉCOUVERTE TOUTES LES 60 S, SOURCES SUIVIES PAR STAT ; CPU 1,2 % → 0,12 %`
+- **T1** `[still running after 60000ms; moved to background job bash-54]`
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : `p6p2` reçoit **4 voies sur 4** (ch1 à **−4,7 dBm**), `p6p1` 3/4 (voie 2 éteinte). Côté FPGA (1-3.3) : `tx_stable = 1`, `local_fault = 1`, `deskewed = 0`. Côté NIC : `carrier 0`, `Link detected: no`. 
+- **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+
+## 6. Commits
+
+- Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes" 2>&1 | tail -15
+
