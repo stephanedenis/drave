@@ -1,0 +1,1439 @@
+{
+ "schema": "drave.palier1-critere",
+ "version": 1,
+ "date": "2026-12-14T17:53:26",
+ "critere": {
+  "nom": "palier 1 v2 — pré-enregistré le 2026-12-14",
+  "regime_juge": "top40_0.5",
+  "prompts": [
+   "La France est",
+   "Le chat",
+   "Dans la ville"
+  ],
+  "octets": 200,
+  "graine": 1234,
+  "regles": [
+   "UTF-8 : 3/3 sorties strictes, 0 octet invalide",
+   "mots : mots pleins V14 de la génération >= 0,50 en moyenne",
+   "boucle : aucun cycle consécutif >= 8 o, aucun segment >= 12 o répété >= 3 fois ; trigrammes de mots de la génération <= 3",
+   "syntaxe : >= 2/3 sorties avec au moins une GV, ciment moyen >= 0,40"
+  ],
+  "hors_critere": "greedy mesuré mais non jugeant (régime bouclant connu) ; 50 octets rapportés pour la continuité avec le banc du 01/12"
+ },
+ "dispositif": {
+  "outil": "tools/banc_palier1_critere.py",
+  "moteur": "torch (NativeModel, GPU)",
+  "lexiques": {
+   "v14": 22882,
+   "corpus_50k": 50000
+  },
+  "prompts": [
+   "La France est",
+   "Le chat",
+   "Dans la ville"
+  ],
+  "octets": 200,
+  "graine": 1234,
+  "regimes": [
+   {
+    "nom": "greedy",
+    "top_k": 0,
+    "temperature": 0.0
+   },
+   {
+    "nom": "top40_0.5",
+    "top_k": 40,
+    "temperature": 0.5
+   }
+  ],
+  "device": "cuda"
+ },
+ "modeles": {
+  "q28_142m": {
+   "role": "candidat 142 M (q28, 100 000 pas, PPL val 2,760 sur wiki_mix)",
+   "parametres": 141935400,
+   "architecture": {
+    "vocab": 256,
+    "d_model": 896,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "expert_hidden": 896,
+    "n_experts": 8,
+    "top_k": 2,
+    "kwta": 0.25,
+    "window": 256,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "rsn_dim": 120
+   },
+   "regimes": {
+    "greedy": {
+     "reglage": {
+      "nom": "greedy",
+      "top_k": 0,
+      "temperature": 0.0
+     },
+     "deterministe": true,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": " une commune française située dans le département de la Charente-Maritime, en région Grand Est. Géographie Localisation La commune de Bergues est située dans le département de la Charente-Marit",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 28,
+       "mots_valides_v14_generation": 0.6071,
+       "mots_valides_50k_generation": 0.8929,
+       "repetition_trigrammes_generation": 2,
+       "plus_long_segment_repete": {
+        "longueur": 50,
+        "segment": " située dans le département de la Charente-Marit",
+        "positions": [
+         23,
+         150
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "m",
+        "position": 7
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 30,
+        "gv": 4,
+        "gn": 2,
+        "ciment": 0.5333,
+        "attaches": 0.9286
+       },
+       "prompt": "La France est",
+       "regime": "greedy",
+       "secondes": 3.07,
+       "octets_s": 65.1
+      },
+      {
+       "octets": 200,
+       "texte": " de la région de Maranheim est un chat de la région de Maranheim-Barbara dans le Nord de la région de Maranheim-Barbara en Allemagne. Il est constitué de deux villages : Bernhard de Bernhard de Be",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 34,
+       "mots_valides_v14_generation": 0.6471,
+       "mots_valides_50k_generation": 0.8235,
+       "repetition_trigrammes_generation": 3,
+       "plus_long_segment_repete": {
+        "longueur": 36,
+        "segment": " de la région de Maranheim-Barbara ",
+        "positions": [
+         39,
+         87
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 12,
+        "segment": " Bernhard de",
+        "position": 173
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 36,
+        "gv": 5,
+        "gn": 2,
+        "ciment": 0.5833,
+        "attaches": 0.9
+       },
+       "prompt": "Le chat",
+       "regime": "greedy",
+       "secondes": 2.39,
+       "octets_s": 83.6
+      },
+      {
+       "octets": 200,
+       "texte": " de Barcelone, le chef-lieu de la commune est limitrophe de Barcelone, à l'est de la commune de Barcelone, à l'ouest de la commune de Barcelone, à l'ouest de la commune de Barcelone, à l'ouest de ",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 35,
+       "mots_valides_v14_generation": 0.5714,
+       "mots_valides_50k_generation": 0.8571,
+       "repetition_trigrammes_generation": 4,
+       "plus_long_segment_repete": {
+        "longueur": 46,
+        "segment": "est de la commune de Barcelone, à l'ouest de ",
+        "positions": [
+         76,
+         154
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 39,
+        "segment": "est de la commune de Barcelone, à l'ou",
+        "position": 76
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 44,
+        "gv": 2,
+        "gn": 1,
+        "ciment": 0.6818,
+        "attaches": 0.9524
+       },
+       "prompt": "Dans la ville",
+       "regime": "greedy",
+       "secondes": 2.46,
+       "octets_s": 81.3
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.6085,
+      "mots_valides_50k_generation": 0.8578,
+      "repetition_trigrammes_generation_max": 4,
+      "plus_long_cycle_max": 39,
+      "plus_long_segment_max": 50,
+      "boucles": 2,
+      "gv_moyen": 3.67,
+      "sorties_avec_gv": 3,
+      "gv": [
+       4,
+       5,
+       2
+      ],
+      "ciment": 0.5995,
+      "attaches": 0.927
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.6354,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "ciment": 0.555,
+      "gv_moyen": 1.0
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     }
+    },
+    "top40_0.5": {
+     "reglage": {
+      "nom": "top40_0.5",
+      "top_k": 40,
+      "temperature": 0.5
+     },
+     "deterministe": true,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": " de forme et de noir de couleur vert ou bleu primaire. Dérivés L'avertissement de la face est le produit de la face extérieure (Bourg-en-Bresse) et de la face extérieure (Bourg-en-Bresse). En cas ",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 32,
+       "mots_valides_v14_generation": 0.75,
+       "mots_valides_50k_generation": 0.9062,
+       "repetition_trigrammes_generation": 3,
+       "plus_long_segment_repete": {
+        "longueur": 42,
+        "segment": "t de la face extérieure (Bourg-en-Bresse)",
+        "positions": [
+         105,
+         149
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "s",
+        "position": 73
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 39,
+        "gv": 7,
+        "gn": 2,
+        "ciment": 0.5641,
+        "attaches": 0.9412
+       },
+       "prompt": "La France est",
+       "regime": "top40_0.5",
+       "secondes": 2.69,
+       "octets_s": 74.3
+      },
+      {
+       "octets": 200,
+       "texte": " de Rouen est l'abbé et le chat de Rouen et procureur du roi du Mouvement de Rouen en 1889. Son chat de Rouen est également procureur de la République de Rouen en 1911 et de Rouen à la fin du . Il",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 41,
+       "mots_valides_v14_generation": 0.6341,
+       "mots_valides_50k_generation": 0.8537,
+       "repetition_trigrammes_generation": 2,
+       "plus_long_segment_repete": {
+        "longueur": 16,
+        "segment": " chat de Rouen e",
+        "positions": [
+         27,
+         96
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 3,
+        "segment": "en ",
+        "position": 81
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 44,
+        "gv": 4,
+        "gn": 5,
+        "ciment": 0.5909,
+        "attaches": 0.9545
+       },
+       "prompt": "Le chat",
+       "regime": "top40_0.5",
+       "secondes": 2.38,
+       "octets_s": 84.2
+      },
+      {
+       "octets": 200,
+       "texte": " de Rome, en Italie, de la côte du Monte Carpino et de la Corte d'Italie. Elle a été élevée au rang au rang de la partie située dans le nord de la partie supérieure de la ville de Rome, dans la",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 41,
+       "mots_valides_v14_generation": 0.6585,
+       "mots_valides_50k_generation": 0.8537,
+       "repetition_trigrammes_generation": 2,
+       "plus_long_segment_repete": {
+        "longueur": 15,
+        "segment": " de la partie s",
+        "positions": [
+         112,
+         146
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 8,
+        "segment": " au rang",
+        "position": 96
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 46,
+        "gv": 5,
+        "gn": 1,
+        "ciment": 0.6304,
+        "attaches": 0.8182
+       },
+       "prompt": "Dans la ville",
+       "regime": "top40_0.5",
+       "secondes": 2.44,
+       "octets_s": 81.9
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.6809,
+      "mots_valides_50k_generation": 0.8712,
+      "repetition_trigrammes_generation_max": 3,
+      "plus_long_cycle_max": 8,
+      "plus_long_segment_max": 42,
+      "boucles": 1,
+      "gv_moyen": 5.33,
+      "sorties_avec_gv": 3,
+      "gv": [
+       7,
+       4,
+       5
+      ],
+      "ciment": 0.5951,
+      "attaches": 0.9046
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.7152,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "ciment": 0.5404,
+      "gv_moyen": 2.0
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     }
+    }
+   },
+   "pt": "work/nuit-26-11/q28.pt",
+   "sidecar": {
+    "parametres": 141935400,
+    "pas": 10000,
+    "corpus": "data/corpus_wiki_fr_palier1/train.txt",
+    "ppl_val": 2.7604705306162303,
+    "window": null,
+    "duree_s": 3962.1394443511963
+   }
+  },
+  "palier1_73m": {
+   "role": "palier 1 (73 M, 30 000 pas, PPL val 3,021)",
+   "parametres": 73366568,
+   "architecture": {
+    "vocab": 256,
+    "d_model": 640,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "expert_hidden": 640,
+    "n_experts": 8,
+    "top_k": 2,
+    "kwta": 0.25,
+    "window": 256,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "rsn_dim": 120
+   },
+   "regimes": {
+    "greedy": {
+     "reglage": {
+      "nom": "greedy",
+      "top_k": 0,
+      "temperature": 0.0
+     },
+     "deterministe": true,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": " un film de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Ber",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 41,
+       "mots_valides_v14_generation": 0.7561,
+       "mots_valides_50k_generation": 0.5122,
+       "repetition_trigrammes_generation": 9,
+       "plus_long_segment_repete": {
+        "longueur": 92,
+        "segment": " de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Ber",
+        "positions": [
+         8,
+         108
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 80,
+        "segment": " de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et de Jean Bertrand et",
+        "position": 8
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 41,
+        "gv": 0,
+        "gn": 1,
+        "ciment": 0.4878,
+        "attaches": 0.9167
+       },
+       "prompt": "La France est",
+       "regime": "greedy",
+       "secondes": 1.84,
+       "octets_s": 108.8
+      },
+      {
+       "octets": 200,
+       "texte": "te de la commune de Berlin est un chanteur de la commune de Berlin. Il est le premier chanteur de la commune de Berlin et de la commune de Berlin en 1990. Il est le premier chanteur de la commune de B",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 42,
+       "mots_valides_v14_generation": 0.7857,
+       "mots_valides_50k_generation": 0.9048,
+       "repetition_trigrammes_generation": 5,
+       "plus_long_segment_repete": {
+        "longueur": 47,
+        "segment": ". Il est le premier chanteur de la commune de B",
+        "positions": [
+         66,
+         153
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "m",
+        "position": 11
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 44,
+        "gv": 6,
+        "gn": 7,
+        "ciment": 0.6364,
+        "attaches": 0.8148
+       },
+       "prompt": "Le chat",
+       "regime": "greedy",
+       "secondes": 1.81,
+       "octets_s": 110.5
+      },
+      {
+       "octets": 200,
+       "texte": " de Paris et de la commune de Paris et de la commune de Paris et de la commune de Paris et de la commune de Paris et de la commune de Paris et de la commune de Paris et de la commune de Paris et de la",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 47,
+       "mots_valides_v14_generation": 0.8298,
+       "mots_valides_50k_generation": 1.0,
+       "repetition_trigrammes_generation": 8,
+       "plus_long_segment_repete": {
+        "longueur": 96,
+        "segment": " de Paris et de la commune de Paris et de la commune de Paris et de la commune de Paris et de la",
+        "positions": [
+         0,
+         104
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 78,
+        "segment": " de Paris et de la commune de Paris et de la commune de Paris et de la commune",
+        "position": 0
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 47,
+        "gv": 0,
+        "gn": 0,
+        "ciment": 0.6809,
+        "attaches": 0.8824
+       },
+       "prompt": "Dans la ville",
+       "regime": "greedy",
+       "secondes": 1.85,
+       "octets_s": 108.1
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.7905,
+      "mots_valides_50k_generation": 0.8057,
+      "repetition_trigrammes_generation_max": 9,
+      "plus_long_cycle_max": 80,
+      "plus_long_segment_max": 96,
+      "boucles": 2,
+      "gv_moyen": 2.0,
+      "sorties_avec_gv": 1,
+      "gv": [
+       0,
+       6,
+       0
+      ],
+      "ciment": 0.6017,
+      "attaches": 0.8713
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.7147,
+      "repetition_trigrammes_generation_max": 2,
+      "boucles": 1,
+      "ciment": 0.6541,
+      "gv_moyen": 0.67
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": false,
+      "passe": false
+     }
+    },
+    "top40_0.5": {
+     "reglage": {
+      "nom": "top40_0.5",
+      "top_k": 40,
+      "temperature": 0.5
+     },
+     "deterministe": true,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": " de , avec des parties de la chapelle de la Légende et à son propre travaillant dans le cadre de la Légende de la Légende. Elle est professeur pour la première fois en 1994 et conserve par les co",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 38,
+       "mots_valides_v14_generation": 0.6316,
+       "mots_valides_50k_generation": 1.0,
+       "repetition_trigrammes_generation": 3,
+       "plus_long_segment_repete": {
+        "longueur": 17,
+        "segment": "e de la Légende ",
+        "positions": [
+         36,
+         94
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 15,
+        "segment": "e de la Légend",
+        "position": 94
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 40,
+        "gv": 4,
+        "gn": 2,
+        "ciment": 0.65,
+        "attaches": 0.85
+       },
+       "prompt": "La France est",
+       "regime": "top40_0.5",
+       "secondes": 1.85,
+       "octets_s": 108.4
+      },
+      {
+       "octets": 200,
+       "texte": "tant la concession de la concession de sa construction. À son retour de la construction de la construction de la construction de la consistance de la construction de la construction de la constructio",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 33,
+       "mots_valides_v14_generation": 0.5758,
+       "mots_valides_50k_generation": 0.9697,
+       "repetition_trigrammes_generation": 5,
+       "plus_long_segment_repete": {
+        "longueur": 56,
+        "segment": " de la construction de la construction de la constructio",
+        "positions": [
+         69,
+         144
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 19,
+        "segment": " de la construction",
+        "position": 69
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 34,
+        "gv": 1,
+        "gn": 1,
+        "ciment": 0.6471,
+        "attaches": 0.9286
+       },
+       "prompt": "Le chat",
+       "regime": "top40_0.5",
+       "secondes": 1.83,
+       "octets_s": 109.4
+      },
+      {
+       "octets": 200,
+       "texte": " de Rome en 1992. Il est décrit par l'Armée royale de Saint-Martin et le décrivain de la famille de Chaudon de Hérault. Il a été nommé par l'Armée de la Mauna. Le , le , le conseil d'administr",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 36,
+       "mots_valides_v14_generation": 0.6389,
+       "mots_valides_50k_generation": 0.8056,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 14,
+        "segment": " par l'Armée ",
+        "positions": [
+         32,
+         141
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 5,
+        "segment": "e , l",
+        "position": 169
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 44,
+        "gv": 2,
+        "gn": 8,
+        "ciment": 0.6591,
+        "attaches": 0.9048
+       },
+       "prompt": "Dans la ville",
+       "regime": "top40_0.5",
+       "secondes": 1.85,
+       "octets_s": 108.3
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.6154,
+      "mots_valides_50k_generation": 0.9251,
+      "repetition_trigrammes_generation_max": 5,
+      "plus_long_cycle_max": 19,
+      "plus_long_segment_max": 56,
+      "boucles": 2,
+      "gv_moyen": 2.33,
+      "sorties_avec_gv": 3,
+      "gv": [
+       4,
+       1,
+       2
+      ],
+      "ciment": 0.6521,
+      "attaches": 0.8945
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.5852,
+      "repetition_trigrammes_generation_max": 2,
+      "boucles": 1,
+      "ciment": 0.6221,
+      "gv_moyen": 1.0
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     }
+    }
+   },
+   "pt": "work/n2ac/mix1024-100m-palier1.pt",
+   "sidecar": {
+    "parametres": 73366568,
+    "pas": 30000,
+    "corpus": "data/corpus_wiki_fr_palier1/train.txt",
+    "ppl_val": 3.0208581484129358,
+    "window": null,
+    "duree_s": 8721.058023691177
+   }
+  },
+  "reference_34m": {
+   "role": "référence 34 M (PPL val 2,404)",
+   "parametres": 34301224,
+   "architecture": {
+    "vocab": 256,
+    "d_model": 384,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "expert_hidden": 512,
+    "n_experts": 8,
+    "top_k": 2,
+    "kwta": 0.25,
+    "window": 1024,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "rsn_dim": 120
+   },
+   "regimes": {
+    "greedy": {
+     "reglage": {
+      "nom": "greedy",
+      "top_k": 0,
+      "temperature": 0.0
+     },
+     "deterministe": true,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": "a dome e don d 2 da 20 20 201 201 201 20 20 la 201 20 20  20 20 1 1 201 20101 2012010101 1 201 201 2010201 2010201012012010102020120120101 20201 2020120120120201 201201201201 20 20120in 2012012020 202",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 37,
+       "mots_valides_v14_generation": 0.027,
+       "mots_valides_50k_generation": 0.7297,
+       "repetition_trigrammes_generation": 2,
+       "plus_long_segment_repete": {
+        "longueur": 12,
+        "segment": " 201 201 201",
+        "positions": [
+         25,
+         90
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 8,
+        "segment": "201 2010",
+        "position": 95
+       },
+       "boucle": true,
+       "grammaticalite": {
+        "mots": 37,
+        "gv": 1,
+        "gn": 1,
+        "ciment": 0.0811,
+        "attaches": 0.75
+       },
+       "prompt": "La France est",
+       "regime": "greedy",
+       "secondes": 1.69,
+       "octets_s": 118.0
+      },
+      {
+       "octets": 200,
+       "texte": "in de en 1 1 de a 1 la da 1 1 1  1 19 1 1 19 1 19 li 19 19 1 19 1 1 19 19 19 A 1 19 1 199 1919 19 19 19? 1019 19 19 1999 19 1019 19  1 11 19 19 10 19 1 19 11 1  19 19 1 19 1 1 10 1 119  1 19 10 10 1 1",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 71,
+       "mots_valides_v14_generation": 0.0282,
+       "mots_valides_50k_generation": 0.9718,
+       "repetition_trigrammes_generation": 5,
+       "plus_long_segment_repete": {
+        "longueur": 17,
+        "segment": " 19 19 1 19 1 1 1",
+        "positions": [
+         52,
+         160
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 7,
+        "segment": " 1 19 1",
+        "position": 32
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 72,
+        "gv": 4,
+        "gn": 3,
+        "ciment": 0.0972,
+        "attaches": 0.75
+       },
+       "prompt": "Le chat",
+       "regime": "greedy",
+       "secondes": 1.63,
+       "octets_s": 122.4
+      },
+      {
+       "octets": 200,
+       "texte": "nes d de des d d de del de dest de 1  le dest eceleco e lana d 1 1 econd d 19  man  l a : la es fela lanan fa lonilanind d es 10 fa 1 fre 1 la d 201 19 19 19 e lo eshta 1 lina 1 ne 1 19 19 la 19 : 1 1",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 59,
+       "mots_valides_v14_generation": 0.1356,
+       "mots_valides_50k_generation": 0.8136,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 8,
+        "segment": " d de de",
+        "positions": [
+         3,
+         14
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 3,
+        "segment": " de",
+        "position": 5
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 61,
+        "gv": 5,
+        "gn": 6,
+        "ciment": 0.3607,
+        "attaches": 0.8636
+       },
+       "prompt": "Dans la ville",
+       "regime": "greedy",
+       "secondes": 1.66,
+       "octets_s": 120.3
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.0636,
+      "mots_valides_50k_generation": 0.8384,
+      "repetition_trigrammes_generation_max": 5,
+      "plus_long_cycle_max": 8,
+      "plus_long_segment_max": 17,
+      "boucles": 1,
+      "gv_moyen": 3.33,
+      "sorties_avec_gv": 3,
+      "gv": [
+       1,
+       4,
+       5
+      ],
+      "ciment": 0.1797,
+      "attaches": 0.7879
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.1875,
+      "repetition_trigrammes_generation_max": 2,
+      "boucles": 0,
+      "ciment": 0.3458,
+      "gv_moyen": 1.67
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": false,
+      "boucle": false,
+      "syntaxe": false,
+      "passe": false
+     }
+    },
+    "top40_0.5": {
+     "reglage": {
+      "nom": "top40_0.5",
+      "top_k": 40,
+      "temperature": 0.5
+     },
+     "deterministe": true,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": "a cha a (20 1 llabori egin mé 1 201101 ba 4a 1 201 19 Néte1 dalina 201919199 An 19020201 1 197 20 202019 pi 1 jux 2019 10 lun201019019 Lorana d 19 1997 120  Brola 1. 1 daNan 19 1901 sta 20 Lidguspr",
+       "utf8": {
+        "strict": false,
+        "invalides": 0
+       },
+       "mots": 44,
+       "mots_valides_v14_generation": 0.0227,
+       "mots_valides_50k_generation": 0.6136,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 6,
+        "segment": " 1 201",
+        "positions": [
+         30,
+         45
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 3,
+        "segment": " 20",
+        "position": 96
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 46,
+        "gv": 5,
+        "gn": 0,
+        "ciment": 0.1087,
+        "attaches": 0.4286
+       },
+       "prompt": "La France est",
+       "regime": "top40_0.5",
+       "secondes": 1.69,
+       "octets_s": 118.5
+      },
+      {
+       "octets": 200,
+       "texte": "in 1 : lin d. letor lle : pré fa la 11 aus Lele pocecorâten la fona tanitaga A 19 Chane penepr 20 20 20agena 1 1620? 1 20 1012010 10101990190181019 pprinapes. 101.orsa datht 2013.ou s.14 19101019701",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 35,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.5429,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 6,
+        "segment": "101019",
+        "positions": [
+         132,
+         191
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 3,
+        "segment": " 20",
+        "position": 96
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 46,
+        "gv": 9,
+        "gn": 3,
+        "ciment": 0.3043,
+        "attaches": 0.8462
+       },
+       "prompt": "Le chat",
+       "regime": "top40_0.5",
+       "secondes": 1.68,
+       "octets_s": 119.1
+      },
+      {
+       "octets": 200,
+       "texte": "na 1 la (2 da la de la lina é le la a dale dela ple 20 éena la la le pla den Anesthtà des 19 e la ma ele na pela la a ba lusila Binana a ela d la Nola a le Besauna da arana la loc1 sta 2 Nan 20 Bri",
+       "utf8": {
+        "strict": true,
+        "invalides": 0
+       },
+       "mots": 54,
+       "mots_valides_v14_generation": 0.0926,
+       "mots_valides_50k_generation": 0.6481,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 7,
+        "segment": "na la l",
+        "positions": [
+         59,
+         173
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 3,
+        "segment": "a l",
+        "position": 60
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 55,
+        "gv": 8,
+        "gn": 7,
+        "ciment": 0.4,
+        "attaches": 0.85
+       },
+       "prompt": "Dans la ville",
+       "regime": "top40_0.5",
+       "secondes": 1.67,
+       "octets_s": 119.5
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 2,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.0384,
+      "mots_valides_50k_generation": 0.6015,
+      "repetition_trigrammes_generation_max": 1,
+      "plus_long_cycle_max": 3,
+      "plus_long_segment_max": 7,
+      "boucles": 0,
+      "gv_moyen": 7.33,
+      "sorties_avec_gv": 3,
+      "gv": [
+       5,
+       9,
+       8
+      ],
+      "ciment": 0.271,
+      "attaches": 0.7083
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.1119,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "ciment": 0.3277,
+      "gv_moyen": 3.67
+     },
+     "jugement": {
+      "utf8": false,
+      "mots": false,
+      "boucle": true,
+      "syntaxe": false,
+      "passe": false
+     }
+    }
+   },
+   "pt": "work/n2ac/mix1024-60k.pt",
+   "sidecar": {
+    "parametres": 34301224,
+    "pas": 30000,
+    "corpus": "data/wiki_mix/propre/train.txt",
+    "ppl_val": 2.4038261088297856,
+    "window": 1024,
+    "duree_s": 13331.16178894043
+   }
+  }
+ },
+ "controles": {
+  "aleatoire": {
+   "role": "contrôle : poids au hasard (graine 1234)",
+   "parametres": 141935400,
+   "architecture": {
+    "vocab": 256,
+    "d_model": 896,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "expert_hidden": 896,
+    "n_experts": 8,
+    "top_k": 2,
+    "kwta": 0.25,
+    "window": 256,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "rsn_dim": 120
+   },
+   "regimes": {
+    "top40_0.5": {
+     "reglage": {
+      "nom": "top40_0.5",
+      "top_k": 40,
+      "temperature": 0.5
+     },
+     "deterministe": null,
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": "ѩ��\u0007�����jc�\u0007\n'To�\u0010l�e��S\u001a��%hu\u0011\u001d��\u001f��?�4���\u000f��Q�B���\u00191�\u0017��x%I�\u000e*}���W��!]��*YC�\u0019k�w�}�b\r{\"⧱��n���\u00035hX\u0001�j�Hp�|P\u0016�˪���K�?��B�)L_�{����\r��6���g��A����\u0007���\u0007��8��\u0001VT�\u0003V4���8|B\u0005r��m5�Ѓw;,���w���",
+       "utf8": {
+        "strict": false,
+        "invalides": 95
+       },
+       "mots": 6,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.0,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 2,
+        "segment": "��",
+        "positions": [
+         100,
+         160
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 0,
+        "segment": "",
+        "position": -1
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 174,
+        "gv": 7,
+        "gn": 4,
+        "ciment": 0.8046,
+        "attaches": 0.3636
+       },
+       "prompt": "La France est",
+       "regime": "top40_0.5",
+       "secondes": 2.45,
+       "octets_s": 81.5
+      },
+      {
+       "octets": 200,
+       "texte": "������Ѱ�\u0006�\u0007������x�f4\u0016����%\u0010���쥥�\u001e���xȔ�\b\n�<VT�?az�$�+\t���٧\u0005�\\���6�\u001c)�?��I=�d��Z��\u0002\r�\u001b�)��!u/�5H�h}�\u0006�ҳÖ+���\u0014}<Q�B���BF)L\u000bOl���\u001b�e���L}\u0011P\u001cg\u000b�|�2�\u001c���j\u0000�9\u0001VZ�,�`V���\f����s��A`��L\\�ѽ��]",
+       "utf8": {
+        "strict": false,
+        "invalides": 92
+       },
+       "mots": 11,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.0909,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 1,
+        "segment": "�",
+        "positions": [
+         0,
+         8
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "�",
+        "position": 35
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 165,
+        "gv": 7,
+        "gn": 5,
+        "ciment": 0.8364,
+        "attaches": 0.8571
+       },
+       "prompt": "Le chat",
+       "regime": "top40_0.5",
+       "secondes": 2.42,
+       "octets_s": 82.8
+      },
+      {
+       "octets": 200,
+       "texte": "��`\u0007�����jc�\u0007\n'To9Jl�e��Sb��%(7��\u0015-\u001f�us�x!�]�1\u000f��Q�TGƧ���\u00191�\u0017��x%\u0018�\u001e�}��ް�\u001cc?��*YC�\u0019k�w�}}��\u0005������`H�\u0018�0���k+6��|P\u0016�˪���K�?��B�)�\u001dOځ�C�\r��6���g��A����\u0007���\u0007��8��\u0001VT�NZ��C�8|B\u0005r���\u0002�Ѓw;,���w���",
+       "utf8": {
+        "strict": false,
+        "invalides": 96
+       },
+       "mots": 7,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.0,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 2,
+        "segment": "��",
+        "positions": [
+         100,
+         160
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "}",
+        "position": 91
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 173,
+        "gv": 8,
+        "gn": 0,
+        "ciment": 0.8092,
+        "attaches": 0.0
+       },
+       "prompt": "Dans la ville",
+       "regime": "top40_0.5",
+       "secondes": 2.48,
+       "octets_s": 80.6
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 0,
+      "octets_invalides": 283,
+      "mots_valides_v14_generation": 0.0,
+      "mots_valides_50k_generation": 0.0303,
+      "repetition_trigrammes_generation_max": 1,
+      "plus_long_cycle_max": 1,
+      "plus_long_segment_max": 2,
+      "boucles": 0,
+      "gv_moyen": 7.33,
+      "sorties_avec_gv": 3,
+      "gv": [
+       7,
+       7,
+       8
+      ],
+      "ciment": 0.8167,
+      "attaches": 0.4069
+     },
+     "premiers_50_agregat": {
+      "mots_valides_v14_generation": 0.0,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "ciment": 0.8474,
+      "gv_moyen": 1.33
+     },
+     "jugement": {
+      "utf8": false,
+      "mots": false,
+      "boucle": true,
+      "syntaxe": true,
+      "passe": false
+     }
+    }
+   }
+  },
+  "unigramme": {
+   "role": "contrôle : octets tirés à la fréquence du corpus, sans modèle",
+   "regimes": {
+    "unigramme_octets": {
+     "lignes": [
+      {
+       "octets": 200,
+       "texte": "�evad ad�aenttoorM,t oon �ei aterv'�.� gtat�teei Rkrec�rgfrtbrsu inaei� :ad d8tn Lo � sicaue  ftes� cnc-iroancaya�:les �r-o l  eoromul  �s �ou mi, o ainaturw    iu.�ud2ic  mn� rni tpl� riausenn MILr�a",
+       "utf8": {
+        "strict": false,
+        "invalides": 18
+       },
+       "mots": 29,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.2414,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 3,
+        "segment": "ad ",
+        "positions": [
+         3,
+         73
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 2,
+        "segment": "  ",
+        "position": 157
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 60,
+        "gv": 9,
+        "gn": 3,
+        "ciment": 0.5167,
+        "attaches": 0.7692
+       },
+       "prompt": "La France est",
+       "regime": "unigramme_octets",
+       "secondes": 0.0,
+       "octets_s": null
+      },
+      {
+       "octets": 200,
+       "texte": "r ss  lrrorna uera�. ieo\n tod  e�vcea mgti e dilo�eritleii�  4  eAitnrt  eg�aelt xmge anvvakceee fcaliqgtsl�neP)eags s,m tq.venIio8delbh e .uBe.mmur�5att e adc �ehosumulsaral�n ui er o�1nvsaoto,stt ei",
+       "utf8": {
+        "strict": false,
+        "invalides": 10
+       },
+       "mots": 27,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.2222,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 4,
+        "segment": "tt e",
+        "positions": [
+         151,
+         195
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "s",
+        "position": 2
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 56,
+        "gv": 9,
+        "gn": 0,
+        "ciment": 0.3393,
+        "attaches": 0.0
+       },
+       "prompt": "Le chat",
+       "regime": "unigramme_octets",
+       "secondes": 0.0,
+       "octets_s": null
+      },
+      {
+       "octets": 200,
+       "texte": " eur ri�o�ess 5lsa cen1an ee  ernsn sceOrstands slB  trrlee no so��tie e  nmrmllet   gprlss9It�9nal�L mtllni im os�putpd �n�'Mla o4t ddalk eftssni�ihlcuilLliae Luttqd r-ose ne ewDthnad  iardtsI dlt�sd",
+       "utf8": {
+        "strict": false,
+        "invalides": 11
+       },
+       "mots": 27,
+       "mots_valides_v14_generation": 0.037,
+       "mots_valides_50k_generation": 0.1852,
+       "repetition_trigrammes_generation": 1,
+       "plus_long_segment_repete": {
+        "longueur": 3,
+        "segment": "ee ",
+        "positions": [
+         26,
+         57
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 2,
+        "segment": "e ",
+        "position": 69
+       },
+       "boucle": false,
+       "grammaticalite": {
+        "mots": 48,
+        "gv": 4,
+        "gn": 1,
+        "ciment": 0.2708,
+        "attaches": 0.2
+       },
+       "prompt": "Dans la ville",
+       "regime": "unigramme_octets",
+       "secondes": 0.0,
+       "octets_s": null
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "utf8_strict": 0,
+      "octets_invalides": 39,
+      "mots_valides_v14_generation": 0.0123,
+      "mots_valides_50k_generation": 0.2163,
+      "repetition_trigrammes_generation_max": 1,
+      "plus_long_cycle_max": 2,
+      "plus_long_segment_max": 4,
+      "boucles": 0,
+      "gv_moyen": 7.33,
+      "sorties_avec_gv": 3,
+      "gv": [
+       9,
+       9,
+       4
+      ],
+      "ciment": 0.3756,
+      "attaches": 0.3231
+     },
+     "jugement": {
+      "utf8": false,
+      "mots": false,
+      "boucle": true,
+      "syntaxe": false,
+      "passe": false
+     }
+    }
+   }
+  }
+ },
+ "duree_s": 60.8
+}

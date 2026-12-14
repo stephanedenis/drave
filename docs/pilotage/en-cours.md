@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 17 h 36 HNE (A6.2 **clos** ; **N6.6f** : le moteur exécute les blocs `identite`/`flou`, 11/11 ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 067 f. / 1 551 JSON**)**
+**Mis à jour : 2026-12-14, 17 h 56 HNE (A6.2 **clos** ; **N6.6f** : 11/11 ; **critère palier 1 v2** : q28 refusé d'une règle ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 068 f. / 1 552 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -48,6 +48,8 @@
 
 ## Ce qui est en cours
 
+**N — critère palier 1 v2 (14/12).** Pré-enregistré ; **q28 142 M refusé d'une règle** (boucle 8 o, 1/3), **73 M de deux**, **34 M de trois** ; contrôles refusés ; q28 V14 **0,681**, ciment **0,595**, 3/3 GV ([fiche](../../reports/rapport-palier1-critere.md)).
+
 **N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-blocs identite,flou` rend un document **valide**, **identique au codec** (`4cfe5c19…`) ; mélange : produit conservé, hash changé ; **11/11 contrôles** (`RSN_BLOC`, `RSN_HASH`, code 3) ; `porte-rsn` **8 cas** ([fiche](../../reports/rapport-rsn-blocs.md)).
 
 **A5.4 — 3/4 JTAG, 3 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« câble ? »). Les **3 cartes joignables sont saines** : `1-3.1`, `1-3.3`, `1-3.4` = **0xA5A501E6** (TX stable ; `1-3.1` débloquée). NIC **carrier 0** (down/up, forçage 40G : rien) ; optique `p6p1` **2/4**, `p6p2` **3/4**. Reste : câble `1-3.2`, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
@@ -78,7 +80,7 @@
 
 **N6.8 — le banc sémantique (30/11).** Les 14 atomes apparient les traductions des 31 articles de la DUDH : **MRR 0,3475**, **p 0,0001**, **sans mots communs** ; le lexical tombe de 0,842 à 0,235. [Fiche](../../reports/rapport-banc-semantique.md).
 
-**N6.7 — le pont dhātu × V14 (29/11).** La table 14 → 7 tient en anglais (0,403 contre 0,143, p 0,0008) et sur 7 textes OCR (0,511 contre 0,150, p 0,0005) ; la table est **gelée** (sha256 `737a72d6…`). [Fiche](../../reports/rapport-pont-dhatu-v14.md).
+**N6.7 (29/11).** Table 14 → 7 : anglais **0,403** (p 0,0008), 7 textes OCR **0,511** (p 0,0005), **gelée** (`737a72d6…`) ([fiche](../../reports/rapport-pont-dhatu-v14.md)).
 
 ## Les chiffres de l'état
 
@@ -88,7 +90,7 @@
 |---|---|---|
 | portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1067** / **1551** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1068** / **1552** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -103,7 +105,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11 ; reste `rsn`, Rust, v14) ; **le palier 1** (corpus épinglé) ; la porte propre (0,29) ; **N4** |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (11/11 ; reste `rsn`, Rust, v14) ; **critère v2** mesuré (q28 refusé d'une règle) ; **le palier 1** ; la porte propre (0,29) ; **N4** |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |

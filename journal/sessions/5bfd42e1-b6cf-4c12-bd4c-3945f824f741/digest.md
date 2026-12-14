@@ -4375,3 +4375,549 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/natif-pla
 ⏵ Commit du critère v2 pré-enregistré dans le plan natif
 
 - **bash** `{"command": "git add tools/banc_palier1_critere.py docs/pilotage/natif-plan.md && git commit -m \"N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé\" 2>&1 | tail -3", "description": "Commit criterion v2 pre-registration"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-148]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du contrôle 73 M aléatoire et de la courbe de longueur à la chaîne de nuit
+
+- **bash** `{"command": "cat > work/n2-clean-nuit/chaine.sh <<'EOF'\n#!/bin/bash\n# chaine.sh — la porte propre de N2 : un modèle RoPE plus grand, initialisé sur le palier 1 / q28.\n#   bash work/n2-clean-nuit/chaine.sh <gpu> <73m|73m_random|142m>\n# 73m        : 73 366 568 params, init work/n2ac/mix1024-100m-p … [3151 caractères tronqués]`
+
+  ```
+bash ok
+nuit ok
+  ```
+
+- **bash** `{"command": "cat > work/n2-clean-nuit/nuit.sh <<'EOF'\n#!/bin/bash\n# nuit.sh — les travaux non-FPGA de la nuit (après 19 h 30) :\n#   GPU0 : banc critère palier 1 (q28/73m/34m + contrôles), puis 142m RoPE sur corpus propre\n#   GPU1 : 73m RoPE sur corpus propre (init palier 1), puis 73m aléatoire ( … [841 caractères tronqués]`
+
+  ```
+ok
+2026-12-14 17:49:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'une petite tâche non-FPGA supplémentaire pour la remisée
+
+- **bash** `{"command": "grep -rn \"T132\\|T133\" docs/ reports/*.md | head -20", "description": "Locate T132 and T133 tasks"}`
+
+  ```
+docs/archive/roadmap-chronique-2026-11-16.md:132:**Prochaine mesure** : **B13 — trancher `g017`**, T132/T133 et le
+docs/pilotage/chantiers.md:93:| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta + **DRVF `thought`** + **banc anytime** + **opérateurs hétérogènes** + **nécessaire** + **labyrinthe** + **porte** + **apprise** + **courbe** + **seule** + **stochastique** + **sto seule** + **ferme** + **minute** + **minute apprise** + **minute seule** + **minute entraînée** + **shaping** + **réseau** + **MLP** + **professeur** + **sans None** + **correction** + **audit** + **ouverte** + **graines** + **mobile** + **mobile graines** + **bruit** + **bouge** + **bouge graines** + **période** + **phase** + **phase graines** + **aléatoire** + **hasard** + **partielle** + **croyance** + **curiosité** + **observatrice** + **bruitée** + **votante** + **trois looks** + **bayésien** + **bayésien 2** + **vraisemblance** + **dérive** + **adaptative** + **glisse** + **rupture** + **alternance** + **chaotique** + **fréquent** + **rapide** + **limite** + **hasard 2** + **intra** + **asym** + **rare** + **très rare** + **ult
+… [7643 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"r353\\|référents\\|retro-traduction\\|rétro-traduction\" reports/rapport-etat-s.md reports/rapport-s-retro-traduction.md docs/pilotage/roadmap.md 2>/dev/null | head -20; echo \"---\"; ls reports/ | grep -iE \"j4|role\" | head", "description": "Check S and L remaining tasks de … [7 caractères tronqués]`
+
+  ```
+reports/rapport-etat-s.md:1:# S — 9/9 paragraphes jugés (19/19), 150 verdicts de banque ; la page `/` sert encore l'ancien arbre plat et la rétro-traduction n'existe pas
+reports/rapport-etat-s.md:10:> Les référents des 19 verdicts **ne sont pas un gold** : **12 des 28 mappings contredisent la
+reports/rapport-etat-s.md:12:> résultat **côté traduction**, pas une validation humaine. La **rétro-traduction n'existe pas** :
+reports/rapport-etat-s.md:15:> corpus de référents** : **0/71** testée par S.
+reports/rapport-etat-s.md:23:| référents des 19 verdicts | **28** mappings, **16** justes, **12** faux, **2** manquants | audit source anglaise (§ 2) |
+reports/rapport-etat-s.md:28:| rétro-traduction | **0/9**, 0 script, 0 mesure, clé absente | `grep`, environnement |
+reports/rapport-etat-s.md:94:de référents. Une lecture de l'UDHR à 71 langues serait possible, mais ce serait un **nouveau
+reports/rapport-etat-s.md:95:protocole d'annotation**, pas le test de référents promis par la fiche.
+reports/rapport-etat-s.md:97:**Contrôle négatif.** Si les 71 langues étaient un corpus de référents, elles porteraient des
+reports/rapport-etat-s.md:119:| id | candidats | verdicts | acceptés | exclus | réfé
+… [1310 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/; tail -5 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; git log --oneline -2", "description": "Check commit completed and session files"}`
+
+  ```
+digest.md
+plan.md
+rapport.md
+session.v4.jsonl.zstd
+- **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre écrivain.
+- **Heartbeat** : 2026-12-14 17:50 EST
+- **Prochaine action** : N6.6f **fait** (commit 4b6242b09) ; nuit préparée (banc critère palier 1 v2 pré-enregistré ; chaîne porte propre 73M/142M prête) — lancer à 19 h 30.
+- **État** : actif
+8667cc6c3 N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête
+4b6242b09 N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du commit de pré-enregistrement du critère
+
+- **job_output** `{"job_id": "bash-148", "timeout_ms": 120000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 3dd10e161] N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé
+ 13 files changed, 327 insertions(+), 41 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Examen des petites tâches ouvertes T132/T133 et r353
+
+- **bash** `{"command": "sed -n '1,140p' reports/rapport-b13-porte-140.md; echo \"=== T132/T133 in autotest ===\"; grep -n \"T132\\|T133\\|fidelite_lien_auto\" tools/pensee/autotest.py | head -20", "description": "Read B13 T132/T133 status and tests"}`
+
+  ```
+# B13 — la porte est à 140/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 alignés sur 2/5 (distracteurs r428–r432)
+
+> **Ligne de roadmap** : **B13** (le moteur de pensée) · **Date** : 2026-11-02 ·
+> **Verdict** : ✅ **les six attendus du sous-module S sont fixés** — T110, T111, T112, T113, T114 et T115
+> comparent des valeurs **exactes** à celles de l'ancien sous-module `3b68143` ; le sous-module
+> S `00d2a01` (l'analyseur rôles/subordonnées) a changé la segmentation, et les six valeurs
+> sont passées à **0,4183 / 0,2833-0,5027 / 0,3135-0,4809 / 0,4548**. La porte passe de
+> **132/140** à **140/140** ; les **deux** derniers rouges **T132/T133** (l'anaphore) sont
+> **alignés sur le 2/5 mesuré** : les distracteurs r428–r432 partagent le sujet et sont plus
+> proches que la réponse attendue ; le `fidelite_lien_auto` rend 2/5, la `fidelite_contextuelle`
+> 5/5 — c'est la fonction « précédente la plus proche », pas une régression du modèle.
+>
+> **Dispositif** : [`autotest.py`](../tools/pensee/autotest.py) (les six attendus) ; JSON
+> [`b13-porte-138.json`](b13-porte-138.json) ; le contrôle du sous-module est la fiche
+> [`b13-porte-134`](rapport-b13-porte-134.md).
+
+##
+… [4821 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"r353\" reports/*.md docs/ | head -20; echo \"---\"; grep -rn \"r353\\|refus\" docs/implantation/moteur-de-pensee.md | head -20", "description": "Locate r353 pragmatics task"}`
+
+  ```
+reports/rapport-file-taches.md:39:| T04 | L | Refus r353 : la fusion par niveau refuse 1 phrase ; reproduire par l'API et corriger | tools/bloc_linguistique.py (_fusion) ; tools/tests/linguistique/qualifier_quatre_modes.py | clé API présente (36 o) | API non déterministe | DEEPSEEK_KEY_FILE=$HOME/.config/drave/deepseek.key python3 tools/tests/linguistique/qualifier_quatre_modes.py --sortie /tmp/qm.json | P2 |
+reports/rapport-file-taches.md:150:| V2 | r353 | Reproduire le refus r353 par l'API (T04) ; qualifier la cause | note pour rapport-vague-2 | Pas de code ; documenter le coût de l'appel |
+reports/rapport-file-taches.md:163:| **2** | 11 h 00–11 h 35 | 17 spans tranchés (4 GP corrigés ou actés), r353 qualifié, validations S inventoriées, INDEX planifié | `reports/rapport-vague-2.md` + JSON | `autotest`, `evaluer_gold`, `revue`, `liens` | 1 commit : décision spans + fiche + état + références 84 |
+reports/rapport-pensee-defaut-niveau.md:49:2. **Le refus `r353`** : non reproductible sans l'API ; il reste ouvert.
+reports/rapport-pensee-elision.md:4:> **Verdict** : ✅ **144/144 portes** : la cause du refus `r353` est corrigée. Le tokeniseur du
+reports/rapport-pensee-elision.md:29:- **L
+… [4785 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/porte-backlog* 2>/dev/null; grep -n \"Statut\" docs/pilotage/backlog/A5.4-fpga.md | head -3; sed -n '1,15p' docs/pilotage/backlog/A5.4-fpga.md", "description": "Check A5.4 fiche status formatting"}`
+
+  ```
+3:> **Statut** : en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **accès rig opérationnel**, 4/4 cartes en JTAG) · **Priorité** : P3 · **Programme** : A · **Dépend de** : A5 · **Bloqué par** : le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel
+213:  Statut e40 : `0xA5A50004` (lf=1, tls=0) — à investiguer
+221:- **Statut e40 lu** : 1-3.1 `0xA5A50004` (tls=0, lf=1), 1-3.2 `0xA5A50000` (tls=0) — les deux
+# A5.4 — Opérateur FPGA complet
+
+> **Statut** : en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **accès rig opérationnel**, 4/4 cartes en JTAG) · **Priorité** : P3 · **Programme** : A · **Dépend de** : A5 · **Bloqué par** : le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel
+> **Ligne de roadmap** : A5.4 · **Fiche de résultat attendue** : rapport-a54-fpga.md (à créer dans `reports/`)
+> **Résumé** : Exécuter un opérateur complet sur FPGA, alimenté par le même format de flux.
+> **Glossaire** : [FPGA](../../theorie/glossaire/entrees/fpga.md) · [PE](../../theorie/glossaire/entrees/pe.md) · [événement](../../theorie/glossaire/entrees/evenement.md).
+
+## Le besoin
+
+Le PE événementi
+… [292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du témoin 34 M à lr égale à la nuit N2
+
+- **bash** `{"command": "ls -lh work/n2j/base-wiki-45m.pt work/n2ac/propre512-8k.pt; python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/n2-clean-nuit/chaine.sh')\nt=p.read_text()\nt=t.replace(\"\"\"# 142m       : 141 935 400 params, init work/nuit-26-11/q28.pt (PPL 2,760)\n# Recette : RoPE, seq 512, windo … [1625 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 131M  3 nov 02:01 work/n2ac/propre512-8k.pt
+-rw-r--r--. 1 stephane stephane 131M  1 nov 22:51 work/n2j/base-wiki-45m.pt
+scripts ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Examen des livres parallèles (D) pour une éventuelle tâche de remisée
+
+- **bash** `{"command": "ls reports/ | grep -iE \"livre|parall|gutenberg|wikisource\" | head -20; echo \"---\"; grep -rln \"5 paires\\|paires sur 11\\|4 traductions\" reports/*.md docs/ | head", "description": "Locate parallel books reports"}`
+
+  ```
+corpus-epingle-wikisource.json
+corpus-wikisource.json
+livres-paralleles.json
+livres-traductions.json
+pensee-autotest-parallele.json
+pensee-seuil-parallele.json
+rapport-autotest-parallele.md
+rapport-diversite-wikisource.md
+rapport-livres-paralleles.md
+rapport-livres-traductions.md
+rapport-matvec-f32-parallele.md
+rapport-pensee-seuil-parallele.md
+---
+reports/note-panini-334.md
+reports/rapport-bilan-chantier.md
+reports/rapport-genealogie-deux-faces.md
+reports/rapport-inventaire-panini.md
+reports/rapport-livres-paralleles.md
+reports/rapport-livres-traductions.md
+reports/rapport-multilingue.md
+reports/rapport-panini-334.md
+reports/rapport-panini-manifeste.md
+reports/rapport-pensee-bonne-reponse-voisin.md
+  ```
+
+- **bash** `{"command": "sed -n '1,140p' reports/rapport-livres-traductions.md; echo \"=== json keys ===\"; python3 - <<'PY'\nimport json\nd=json.load(open('reports/livres-traductions.json'))\nprint(type(d), list(d)[:10] if isinstance(d,dict) else len(d))\nprint(json.dumps(d, ensure_ascii=False)[:1200])\nPY", " … [64 caractères tronqués]`
+
+  ```
+# Les traductions anglaises retrouvées — 13 paires de livres parallèles (D)
+
+> **Statut** : ✅ **mesuré le 2026-12-01 à 16 h 15** : les **8 traductions anglaises** qui manquaient
+> aux 11 fichiers français Wikisource ont été **retrouvées dans les bases locales** de Panini
+> (`backlog_gutenberg_en.db`) — pas sur Gutenberg.org (503, `retry-after: 21600`). Avec les **5
+> paires** du matin, le corpus compte **13 paires** (Monte-Cristo, Roméo, Crime et Châtiment, Alice,
+> Tour du monde + les 8 ci-dessous), **26 volumes**, et **0 texte faux** parmi les nouveaux.
+> **Verdict** : ✅ **les 8/8 sont trouvées**, la langue est **vérifiée** (mots-outils), l'UTF-8 est
+> valide, les sha256 sont calculés ; les ratios FR/EN sont **plausibles (0,86–1,05)** sauf
+> **Bovary (1,50)** et la **Mare au Diable (1,46)**, expliqués par l'édition (l'appareil critique
+> de Bovary est exclu ; la Mare est une nouvelle, la préface et les notes pèsent).
+> **Dispositif** : `work/livres_paralleles/collecter_traductions.py` ; les bases
+> `Panini/research/data/mass_ingestion/backlog_gutenberg_{en,fr,es}.db` (SQLite, `raw_text`) ; le
+> contrôle de langue par mots-outils ; l'UTF-8 strict ; le sha256 ; le ratio **mots FR /
+… [5064 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de l'agrégateur des mesures de la nuit (N2 + critère)
+
+- **bash** `{"command": "sed -n '360,430p' tools/porte_n2.py; echo \"---\"; ls work/porte-n2/ 2>/dev/null | head; ls reports/ | grep -i \"porte-n2\"", "description": "Inspect porte-n2 JSON schema"}`
+
+  ```
+"commande": " ".join(["tools/porte-n2.sh"] + sys.argv[1:]),
+            "checkpoint": json_ck,
+            "corpus": {
+                "repertoire": CORPUS,
+                "val": {"fichier": f"{CORPUS}/val.txt", "octets": OCTETS_VAL,
+                        "sha256": sha_val, "sha256_attendu": SHA_VAL, "conforme": True},
+                "test": {"fichier": f"{CORPUS}/test.txt", "octets": test_pt.stat().st_size,
+                         "sha256": sha_test, "sha256_attendu": SHA_TEST, "conforme": True},
+                "manifeste": "reports/corpus-propre.json",
+                "contamination_val": 0.0,
+            },
+            "metre": {"script": METER, "positions": "rope", "longueur": a.longueur,
+                      "n_lots": N_LOTS, "fenetres": FENETRES, "canal": "fourni"},
+            "mesures": mesures,
+            "durees_s": {k: round(v, 1) for k, v in durees.items()},
+            "controles": {
+                "determinisme": (mesures["val"] == mesures["val_bis"]
+                                 if not a.sans_controle else None),
+                "permutation": ({"graine": PERM_GRAINE, "ppl": mesures["permute"],
+                                 "seuil": PERM_SEUIL,
+       
+… [1754 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor p in ('work/porte-n2/essai-nominal.json','work/porte-n2/palier1-mesure.json'):\n    d=json.load(open(p))\n    print(p, d.get('mesures'), d.get('checkpoint',{}).get('sidecar',{}).get('parametres'), d.get('verdict',{}).get('code'))\nPY", "description": " … [40 caractères tronqués]`
+
+  ```
+work/porte-n2/essai-nominal.json {'val': 2.7856, 'val_bis': 2.7856, 'test': 2.8566, 'permute': 1636.1104} 34301224 0
+work/porte-n2/palier1-mesure.json {'val': 34.4472, 'val_bis': 34.4472, 'test': 33.0432, 'permute': 194.9952} 73366568 0
+  ```
+
+- **bash** `{"command": "cat > work/n2-clean-nuit/agrege.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"agrege.py — la synthèse des mesures N2 de la nuit (porte propre, 73M/142M/34M).\"\"\"\nfrom __future__ import annotations\nimport json, pathlib, sys\n\nD = pathlib.Path(__file__).resolve().parent\nCAS = [\"34m_lr1 … [3665 caractères tronqués]`
+
+  ```
+| cas | params | init | lr | pas | durée (s) | val 1024 | test 1024 | permuté | courbe 128/256/512/1024 | manque à 2,5 | val = val_bis |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---|---:|---|
+| reference propre512-8k (34 M, lr 3e-4, init base-wiki) | 34301224 | aléatoire | 0.0003 | 8000 | — | — | — | — | 2.9726/2.8988/2.8443/2.7856 | — | — |
+| 34m_lr1e4 | — | aléatoire | — | — | — | 2.7856 | 2.8566 | 1636.11 | — | 0.2856 | oui |
+| 73m | — | aléatoire | — | — | — | — | — | — | — | — | — |
+| 73m_random | — | aléatoire | — | — | — | — | — | — | — | — | — |
+| 142m | — | aléatoire | — | — | — | — | — | — | — | — | — |
+
+JSON : /tmp/tmp.yxPxRWOMN3/synthese.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du job N4 : SFT consignes sur le 142 M q28 + évaluation tenue à l'écart
+
+- **bash** `{"command": "mkdir -p work/n4-sft-142m && cat > work/n4-sft-142m/eval_consignes.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"eval_consignes.py — N4.9 : les consignes courtes sur le 142 M (q28), avant/après SFT.\n\nÉvalue `data/consignes_val.jsonl` (40 paires, 10 mots tenus à l'écart) et un sous-échanti … [5332 caractères tronqués]`
+
+  ```
+scripts ok
+[eval] tenus : 0/1
+[eval] vus_echantillon : 0/0
+  tenus: 0/1
+  vus_echantillon: 0/0
+code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des prochaines actions L/B13 (docs possiblement périmées)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/n4-sft-142m/chaine.sh')\nt=p.read_text().splitlines()\nt=[l for l in t if 'evaluer_consignes.py' not in l]\np.write_text('\\n'.join(t)+'\\n')\nPY\ngrep -n \"evaluer_consignes\" work/n4-sft-142m/chaine.sh || echo \"ligne retirée\"; … [326 caractères tronqués]`
+
+  ```
+ligne retirée
+ok
+# B13 — la pragmatique neuronale : 1,0 / 1,0 / 0,98 / 0,98 sur 130 phrases
+
+> **Ligne de roadmap** : **B13** (moteur de pensée, règles 6 et 11) · **Date** : 2026-11-04 ·
+> **Verdict** : ✅ **151/151 portes** : la **pragmatique neuronale** est branchée sur le composite
+> (`NeuronalLLMPragmatique` → `NeuronalLLMCompose`) et mesurée sur les **130 premières phrases**
+> du gold 432 : **acte 1,0**, **négation 1,0**, **modalité 0,9846**, **double sens 0,9769**. La
+> sortie que le composite ne rendait pas (acte 0,0) est maintenant **la meilleure**.
+>
+> **Dispositif** : [`bloc_linguistique.py`](../tools/bloc_linguistique.py),
+> [`qualifier_quatre_modes.py`](../tools/tests/linguistique/qualifier_quatre_modes.py),
+> [`autotest.py`](../tools/pensee/autotest.py), JSON [`pensee-pragmatique-130.json`](pensee-pragmatique-130.json).
+
+## 1. Les 130 phrases
+
+| mesure | valeur |
+|---|---:|
+| POS | 0,9677 |
+| syntagmes F1 | 0,8795 |
+| tête F1 | 0,9202 |
+| **acte** | **1,0000** |
+| **négation** | **1,0000** |
+| **modalité** | 0,9846 |
+| **double sens** | 0,9769 |
+
+**Ce que ça dit** :
+=== run2 ===
+# B13 — la confirmation (run 2) : refus 0, le niveau gagne encore
+
+> **Ligne de roadmap** : 
+… [3217 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rln \"rsn_atomes\\|compose_sens\\|rsn_codec\\|rsn_blocs\" tools/porte-*.sh tools/toutes-les-portes.sh 2>/dev/null; echo \"---\"; date '+%F %T %Z'", "description": "Verify no other gates touch RSN modules"}`
+
+  ```
+tools/porte-rsn.sh
+---
+2026-12-14 17:53:06 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relecture de la règle 12 (deux files, fenêtres) avant de décider du lancement
+
+- **bash** `{"command": "grep -n \"Remisée\\|remisée\\|pleine\\|19:30\\|19 h 30\\|GPU\" docs/pilotage/plans-tarif.md | head -40; echo \"---\"; sed -n '1,120p' docs/pilotage/plans-tarif.md | head -100", "description": "Read tariff windows rule details"}`
+
+  ```
+5:> la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
+6:> fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
+8:> **Quatre usages, quatre coûts.** L'**agent local** (`llama.cpp` sur un GPU dédié) ne paie pas de
+9:> tokens : il consomme le GPU et le kWh — c'est le mode de la nuit. L'**agent DSH**
+16:> **La règle.** Le **travail API lourd** va dans la fenêtre remisée ; la fenêtre pleine garde
+17:> **le local** (GPU, tests, docs, agent local) **et l'agent DSH au minimum** (scripts, décisions
+22:> | **agent local** | `llama.cpp`, GPU0 | **kWh** | les deux, priorité basse |
+23:> | **agent DSH** | `deepseek-flash` | tokens | remisée de préférence |
+24:> | **professeur** | `tools/llm/` | tokens | remisée |
+25:| **Copilot** | BYOK DeepSeek | tokens | remisée |
+31:| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout le travail API** : l'agent DSH, le tagger, la distillation, les sorties |
+32:| **pleine** | **19:30 → 11:30** | 08:30 → 00:30 | plein | **le local** : GPU/CPU, **agent local**, bancs, tests, docs ; l'agent DSH au minimum |
+36:le dimanche, la fenêtre remisée couvre **toute la jou
+… [9447 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la nuit non-FPGA (critère palier 1, N4.9 q28, porte propre N2)
+
+- **bash** `{"command": "bash work/n2-clean-nuit/nuit.sh", "description": "Run night non-FPGA jobs (criterion, N4, N2)", "run_in_background": true}`
+
+  ```
+started background job bash-167
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du démarrage des jobs de nuit
+
+- **bash** `{"command": "sleep 25; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader 2>/dev/null; echo \"--- nuit.log ---\"; cat work/n2-clean-nuit/nuit.log; echo \"--- critere ---\"; tail -5 work/n2-clean-nuit/critere.log 2>/dev/null; echo \"--- 73m ---\"; tail -5 work/n2-clean-nuit/73m.log … [136 caractères tronqués]`
+
+  ```
+1435213, 504 MiB
+1435217, 4374 MiB
+--- nuit.log ---
+=== nuit lancee 2026-12-14 17:53:25 ===
+--- critere ---
+[q28_142m/greedy] 'Dans la ville' → " de Barcelone, le chef-lieu de la commune est limitrophe de Barcelone, à l'est d" (2.5 s, boucle=True)
+[q28_142m/top40_0.5] 'La France est' → " de forme et de noir de couleur vert ou bleu primaire. Dérivés L'avertissement d" (2.7 s, boucle=False)
+[q28_142m/top40_0.5] 'Le chat' → " de Rouen est l'abbé et le chat de Rouen et procureur du roi du Mouvement de Rou" (2.4 s, boucle=False)
+[q28_142m/top40_0.5] 'Dans la ville' → " de Rome, en Italie, de la côte du Monte Carpino et de la Corte d'Italie. Elle a" (2.4 s, boucle=True)
+[palier1_73m] chargement work/n2ac/mix1024-100m-palier1.pt …
+--- 73m ---
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2ac/entrainer_rope.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  pertes.append(float(perte))
+pas      1 · perte 19.5552 · PPL val 34.101 · 1 s
+pas     50 · perte 3.2122 · PPL val 15.125 · 17 s
+--- n4
+… [4 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du banc critère et du démarrage N4
+
+- **bash** `{"command": "sleep 45; echo \"--- critere tail ---\"; tail -12 work/n2-clean-nuit/critere.log; echo \"--- nuit.log ---\"; cat work/n2-clean-nuit/nuit.log; echo \"--- n4 ---\"; ls -l work/n4-sft-142m/ 2>/dev/null; tail -3 work/n4-sft-142m/*.log 2>/dev/null; echo \"--- gpumem ---\"; nvidia-smi --query … [125 caractères tronqués]`
+
+  ```
+--- critere tail ---
+
+écrit reports/palier1-critere.json en 60.8 s
+| modèle | régime | V14 gén. (200 o) | V14 gén. (50 o) | boucles | trigr. max | ciment | >= GV | critère v2 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| q28_142m | greedy | 0.609 | 0.635 | 2 | 4 | 0.600 | 3/3 | — |
+| q28_142m | top40_0.5 | 0.681 | 0.715 | 1 | 3 | 0.595 | 3/3 | refusé |
+| palier1_73m | greedy | 0.790 | 0.715 | 2 | 9 | 0.602 | 1/3 | — |
+| palier1_73m | top40_0.5 | 0.615 | 0.585 | 2 | 5 | 0.652 | 3/3 | refusé |
+| reference_34m | greedy | 0.064 | 0.188 | 1 | 5 | 0.180 | 3/3 | — |
+| reference_34m | top40_0.5 | 0.038 | 0.112 | 0 | 1 | 0.271 | 3/3 | refusé |
+| aleatoire | top40_0.5 | 0.000 | 0.000 | 0 | 1 | 0.817 | 3/3 | refusé |
+| unigramme | unigramme_octets | 0.012 | — | 0 | 1 | 0.376 | 3/3 | refusé |
+--- nuit.log ---
+=== nuit lancee 2026-12-14 17:53:25 ===
+critere code 0 2026-12-14 17:54:28
+--- n4 ---
+total 8
+-rwxr-xr-x. 1 stephane stephane 1176 14 déc 17:53 chaine.sh
+-rw-r--r--. 1 stephane stephane    0 14 déc 17:54 eval-base.log
+-rw-r--r--. 1 stephane stephane 2991 14 déc 17:52 eval_consignes.py
+--- gpumem ---
+1435778, 754 MiB
+1435217, 4374 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse du résultat du critère v2 (boucles détectées sur q28 et 73 M)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere.json'))\nfor nom in ('q28_142m','palier1_73m','reference_34m'):\n    print('='*20, nom)\n    r=d['modeles'][nom]\n    for reg in ('greedy','top40_0.5'):\n        rr=r['regimes'][reg]\n        print('---',reg,'jugem … [743 caractères tronqués]`
+
+  ```
+==================== q28_142m
+--- greedy jugement {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False} agregat {'mots_valides_v14_generation': 0.6085, 'boucles': 2, 'repetition_trigrammes_generation_max': 4, 'ciment': 0.5995, 'sorties_avec_gv': 3, 'utf8_strict': 3, 'octets_invalides': 0}
+ prompt 'La France est' boucle False cycle 1 'm' seg 50 ' située dans le département de la Charente-Marit' occ 2 GV 4 ciment 0.5333
+   TEXTE: ' une commune française située dans le département de la Charente-Maritime, en région Grand Est. Géographie Localisation La commune de Bergues est située dans le département de la Charente-Marit'
+ prompt 'Le chat' boucle True cycle 12 ' Bernhard de' seg 36 ' de la région de Maranheim-Barbara ' occ 2 GV 5 ciment 0.5833
+   TEXTE: ' de la région de Maranheim est un chat de la région de Maranheim-Barbara dans le Nord de la région de Maranheim-Barbara en Allemagne. Il est constitué de deux villages : Bernhard de Bernhard de Be'
+ prompt 'Dans la ville' boucle True cycle 39 "est de la commune de Barcelone, à l'ou" seg 46 "est de la commune de Barcelone, à l'ouest de " occ 2 GV 2 ciment 0.6818
+   TEXTE: " de Barcelone, le chef-lieu de la com
+… [6712 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche critère v2 et contrôle N4
+
+- **bash** `{"command": "echo \"--- n4 logs ---\"; ls -l work/n4-sft-142m/; for f in work/n4-sft-142m/*.log; do echo \"== $f\"; tail -5 \"$f\"; done; echo \"--- nuit.log ---\"; cat work/n2-clean-nuit/nuit.log; echo \"--- 73m tail ---\"; tail -2 work/n2-clean-nuit/73m.log", "description": "Check N4 progress and  … [15 caractères tronqués]`
+
+  ```
+--- n4 logs ---
+total 28
+-rw-r--r--. 1 stephane stephane    32 14 déc 17:54 chaine.log
+-rwxr-xr-x. 1 stephane stephane  1176 14 déc 17:53 chaine.sh
+-rw-r--r--. 1 stephane stephane 11739 14 déc 17:54 eval-base.json
+-rw-r--r--. 1 stephane stephane   129 14 déc 17:54 eval-base.log
+-rw-r--r--. 1 stephane stephane  2991 14 déc 17:52 eval_consignes.py
+-rw-r--r--. 1 stephane stephane     0 14 déc 17:54 sft.log
+== work/n4-sft-142m/chaine.log
+base code 0 2026-12-14 17:54:54
+== work/n4-sft-142m/eval-base.log
+[eval] tenus : 0/40
+[eval] vus_echantillon : 0/40
+écrit : work/n4-sft-142m/eval-base.json
+  tenus: 0/40
+  vus_echantillon: 0/40
+== work/n4-sft-142m/sft.log
+--- nuit.log ---
+=== nuit lancee 2026-12-14 17:53:25 ===
+critere code 0 2026-12-14 17:54:28
+--- 73m tail ---
+pas    200 · perte 2.2100 · PPL val 9.032 · 67 s
+pas    250 · perte 2.1801 · PPL val 8.399 · 84 s
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere.json'))\nfor nom, r in d['controles'].items():\n    for reg, rr in r['regimes'].items():\n        print(nom, reg, rr['jugement'], {k:rr['agregat'][k] for k in ('utf8_strict','octets_invalides','mots_valides_v14_gen … [331 caractères tronqués]`
+
+  ```
+aleatoire top40_0.5 {'utf8': False, 'mots': False, 'boucle': True, 'syntaxe': True, 'passe': False} {'utf8_strict': 0, 'octets_invalides': 283, 'mots_valides_v14_generation': 0.0, 'boucles': 0, 'repetition_trigrammes_generation_max': 1, 'ciment': 0.8167, 'sorties_avec_gv': 3, 'textes': 3}
+unigramme unigramme_octets {'utf8': False, 'mots': False, 'boucle': True, 'syntaxe': False, 'passe': False} {'utf8_strict': 0, 'octets_invalides': 39, 'mots_valides_v14_generation': 0.0123, 'boucles': 0, 'repetition_trigrammes_generation_max': 1, 'ciment': 0.3756, 'sorties_avec_gv': 3, 'textes': 3}
+q28_142m greedy deterministe True jugement {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False}
+q28_142m top40_0.5 deterministe True jugement {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False}
+palier1_73m greedy deterministe True jugement {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': False, 'passe': False}
+palier1_73m top40_0.5 deterministe True jugement {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False}
+reference_34m greedy deterministe True jugement {'utf8': True, 'mots': False, 'boucle': False, 'syntaxe': Fal
+… [151 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche du critère palier 1 v2
+
+- **write** `{"file_path": "reports/rapport-palier1-critere.md", "content": "# N — le critère du palier 1 réécrit (v2) : le 142 M q28 échoue d'une seule règle (une boucle de 8 octets), le 73 M de deux, la référence 34 M sur les mots\n\n> **Ligne de roadmap** : **N** (le palier 1, le 142 M q28 candidat) · **Date* … [12309 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-palier1-critere.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des runs et préparation de l'état critère v2
+
+- **bash** `{"command": "date '+%F %T %Z'; echo \"--- n4 ---\"; cat work/n4-sft-142m/chaine.log; tail -3 work/n4-sft-142m/sft.log; echo \"--- 73m ---\"; tail -2 work/n2-clean-nuit/73m.log; echo \"--- gpumem ---\"; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader", "description": "Check nigh … [16 caractères tronqués]`
+
+  ```
+2026-12-14 17:55:35 EST
+--- n4 ---
+base code 0 2026-12-14 17:54:54
+pas 300 · perte 0.0005
+pas 400 · perte 0.0007
+pas 500 · perte 0.0013
+--- 73m ---
+pas    300 · perte 2.0512 · PPL val 7.859 · 101 s
+pas    350 · perte 2.0095 · PPL val 7.366 · 118 s
+--- gpumem ---
+1436045, 3124 MiB
+1435217, 4374 MiB
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py >/dev/null && python3 tools/revue_documentation.py 2>&1 | tail -5", "description": "Regenerate report index and run doc review"}`
+
+  ```
+revue de documentation · 1068 fiche(s) · 1552 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1067 fichiers, le disque en a 1068
+     · compteurs : en-cours.md dit 1551 JSON, le disque en a 1552
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état avec le critère v2 et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"**Mis à jour : 2026-12-14, 17 h 36 HNE (A6.2 **clos** ; **N6.6f** : le moteur exécute les blocs `identite`/`flou`, 11/11 ;\",\n            \"**Mis à jour : 2026-12-14, 17 h 56 … [1129 caractères tronqués]`
+
+  ```
+en-cours · 2011 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2011 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nold=\"**N6.7 — le pont dhātu × V14 (29/11).** La table 14 → 7 tient en anglais (0,403 contre 0,143, p 0,0008) et sur 7 textes OCR (0,511 contre 0,150, p 0,0005) ; la table est **gelée** (sh … [1409 caractères tronqués]`
+
+  ```
+en-cours · 1991 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1068 fiche(s) · 1552 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat critère palier 1 v2
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nold=\" ; **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11) ; reste la section `rsn` du manifeste, le moteur Rust, le chef `v14` ; le 142 M q28 candidat |\"\nnew=\" ; **N6.6f fait** … [561 caractères tronqués]`

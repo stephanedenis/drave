@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 0.4 h |
+| Durée | 0.5 h |
 | Tours | 1 |
-| Messages | 103 |
-| Appels d'outils | 195 |
-| Fichiers touchés | 10 |
-| Commandes | 153 |
+| Messages | 126 |
+| Appels d'outils | 223 |
+| Fichiers touchés | 11 |
+| Commandes | 179 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*195 appels d'outils.* Actions notables :
+*223 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 168 autres
+- … et 194 autres
 
 **Synthèse produite :**
 
-⏵ Vérification du commit de pré-enregistrement du critère
+⏵ Analyse du résultat N4.9 (35/40 sur mots tenus) et contrôle d'absence de fuite
 
 ## 3. Travail accompli
 
@@ -67,6 +67,7 @@
 | `reports/README.md` | 0 | 1 |
 | `tools/banc_palier1_critere.py` | 1 | 0 |
 | `docs/pilotage/natif-plan.md` | 0 | 3 |
+| `reports/rapport-palier1-critere.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -110,7 +111,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 113 autres
+- … et 139 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -248,4 +249,5 @@
 - N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas" 2>&1 | tail -15
 - N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête" 2>&1 | tail -4
 - N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé" 2>&1 | tail -3
+- N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés" 2>&1 | tail -4
 
