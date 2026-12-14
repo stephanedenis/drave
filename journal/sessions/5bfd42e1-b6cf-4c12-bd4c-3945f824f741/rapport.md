@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 70 |
-| Appels d'outils | 142 |
-| Fichiers touchés | 8 |
-| Commandes | 109 |
+| Messages | 89 |
+| Appels d'outils | 175 |
+| Fichiers touchés | 9 |
+| Commandes | 140 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*142 appels d'outils.* Actions notables :
+*175 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 120 autres
+- … et 152 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit N6.6f
+⏵ Commit de pré-enregistrement du banc palier 1, puis portes liées au moteur
 
 ## 3. Travail accompli
 
@@ -65,6 +65,7 @@
 | `docs/implantation/format-rsn.md` | 0 | 4 |
 | `reports/rapport-rsn-blocs.md` | 1 | 0 |
 | `reports/README.md` | 0 | 1 |
+| `tools/banc_palier1_critere.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -108,7 +109,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 69 autres
+- … et 100 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -244,4 +245,5 @@
 ## 6. Commits
 
 - N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas" 2>&1 | tail -15
+- N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête" 2>&1 | tail -4
 

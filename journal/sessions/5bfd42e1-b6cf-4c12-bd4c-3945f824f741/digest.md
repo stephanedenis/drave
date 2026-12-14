@@ -3299,3 +3299,821 @@ index d002a42de..5ae099fd4 100644
 ⏵ Commit du résultat N6.6f
 
 - **bash** `{"command": "git add docs/implantation/format-rsn.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/theorie/trois-mondes.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md reports/INDEX.md reports/README.md reports/rapport-rsn-blocs.md reports/rsn-blocs.json tools/compose_sens … [343 caractères tronqués]`
+
+  ```
+docs/implantation/format-rsn.md                    |  47 ++-
+ docs/pilotage/en-cours.md                          |  57 +--
+ docs/pilotage/roadmap.md                           |   4 +-
+ docs/theorie/trois-mondes.md                       |   1 +
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md   |  13 +
+ reports/INDEX.md                                   |   3 +-
+ reports/README.md                                  |   1 +
+ reports/rapport-rsn-blocs.md                       | 160 ++++++++
+ reports/rsn-blocs.json                             | 213 +++++++++++
+ tools/compose_sens.py                              |  42 +--
+ tools/drvm_infere.py                               |  46 +++
+ tools/porte-rsn.sh                                 |  69 +++-
+ tools/rsn_atomes.py                                |  39 +-
+ tools/rsn_blocs.py                                 | 416 +++++++++++++++++++++
+ 14 files changed, 1027 insertions(+), 84 deletions(-)
+[still running after 60000ms; moved to background job bash-109]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit N6.6f
+
+- **job_output** `{"job_id": "bash-109", "timeout_ms": 120000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 4b6242b09] N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas
+ 28 files changed, 4697 insertions(+), 89 deletions(-)
+ create mode 100644 journal/2026-12-14/docs.md
+ create mode 100644 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ create mode 100644 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ create mode 100644 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ create mode 100644 reports/rapport-rsn-blocs.md
+ create mode 100644 reports/rsn-blocs.json
+ create mode 100644 tools/rsn_blocs.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du commit et des fichiers journal générés
+
+- **bash** `{"command": "git show --stat --oneline 4b6242b09 | head -40; echo \"---\"; git status --short | head -20; echo \"---\"; git log --oneline -3", "description": "Inspect commit contents and working tree"}`
+
+  ```
+4b6242b09 N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas
+ docs/implantation/format-rsn.md                    |   47 +-
+ docs/pilotage/en-cours.md                          |   57 +-
+ docs/pilotage/roadmap.md                           |    4 +-
+ docs/theorie/trois-mondes.md                       |    1 +
+ journal/2026-12-14/README.md                       |    5 +-
+ journal/2026-12-14/distribue.md                    |    1 +
+ journal/2026-12-14/docs.md                         |   20 +
+ journal/2026-12-14/mesures.md                      |    1 +
+ journal/2026-12-14/modele.md                       |    1 +
+ journal/2026-12-14/moteur.md                       |    1 +
+ journal/2026-12-14/portes.md                       |    1 +
+ journal/README.md                                  |    1 +
+ journal/THEMES.md                                  |    1 +
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 3301 ++++++++++++++++++++
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md   |   13 +
+ .../rapport.md                                     |  247 ++
+ journal/sessions/MANIFEST.md                       |  
+… [1088 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du run de nuit : analyse N2 porte propre et palier 1 q28
+
+- **bash** `{"command": "sed -n '1,120p' reports/rapport-n2-propre.md; echo \"=== 1go ===\"; sed -n '1,100p' reports/rapport-n2-corpus-1go.md 2>/dev/null", "description": "Read clean corpus definition and 1GB corpus report"}`
+
+  ```
+# N2.h1 — Le corpus propre : la validation n'était pas tenue à l'écart, et la porte honnête vaut 3,09
+
+> **Ligne de roadmap** : N2 · **Date** : 2026-11-01 · **Verdict** : le corpus de N2 se recopiait
+> (**32,8 %** des fenêtres de validation étaient verbatim dans l'entraînement) ; dédupliqué, il
+> perd **22,2 %** de son texte et la contamination tombe à **zéro**. La chaîne refaite vaut
+> **3,0904** en domaine — pas 2,85 — et **16,70** sur de la littérature jamais vue : la
+> porte < 2,5 est **redéfinie**, et elle est à **0,59**.
+
+## La question
+
+N2.d a montré que la PPL de N2 se mesurait sur un jeu où un tiers des fenêtres étaient
+mémorisables (2,5862 sur les fenêtres contaminées contre 2,9795 sur les propres). La question
+n'est plus « quel levier fait baisser la PPL » mais « **quel chiffre dit la vérité** ». Ce travail
+construit le mètre, refait la chaîne dessus, et mesure ce que le mètre change.
+
+## Le corpus propre — la méthode
+
+`tools/corpus_propre.py` retire les passages répétés par **shingles de 96 octets** (hachage
+roulant de Rabin-Karp, première occurrence gardée, runs ≥ 64 octets joints par `\n`), puis découpe
+le texte nettoyé en **chunks contigus de 8 192 octets** dont un s
+… [9040 caractères tronqués]
+  ```
+
+- **bash** `{"command": "tail -70 reports/rapport-palier1-banc.md; echo \"=== q28 sidecar ===\"; cat work/nuit-26-11/q28.pt.json 2>/dev/null; echo; ls -lh work/nuit-26-11/q28.* 2>/dev/null; echo \"=== palier1 sidecar ===\"; cat work/n2ac/mix1024-100m-palier1.pt.json 2>/dev/null | head -40", "description": "Read … [43 caractères tronqués]`
+
+  ```
+3. **Le lexique V14 n'est pas un dictionnaire général** : il ignore les mots-outils de 1–2
+   lettres et beaucoup de formes fléchies (« chatte », « commune »). Le taux V14 sous-estime donc
+   le français réel ; il ne vaut que pour comparer les bras.
+4. **Le 50 k du corpus est contaminé** par les nombres et les fragments du wiki : il gonfle le
+   34 M à 0,85 de « mots valides » alors que son texte est du bruit. La métrique historique du
+   banc (`mots_valides`) ne doit plus être lue seule.
+5. **Le greedy est un régime connu pour boucler** (voir [`rapport-decodage-r1.md`](rapport-decodage-r1.md)) :
+   `tools/drvm_infere.py` n'implémente que lui. L'échantillonnage top-40/0,5 a été ajouté ici
+   (une graine, 1 234) ; il n'est pas dans l'outil.
+6. **La fenêtre du DRVM du palier 1 est 256 octets**, pas 1 024 : le sidecar dit `seq: 1024` mais
+   le manifeste dit `window: 256`. À 50 octets, la fenêtre n'est pas sollicitée ; la ligne
+   « fenêtre 1 024 » de la fiche du checkpoint est fausse pour ce DRVM.
+7. **Le run palier 1 n'a peut-être pas vu le corpus en entier** : le sidecar (30 000 pas × lot 8 ×
+   1 024) donne 245,8 M jetons, soit **0,067 époque** des 3,69 Go ; le rapport du 22/11 an
+… [4758 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def main\\|add_argument\" tools/entrainer_native.py | head -50; echo \"---\"; grep -n \"compteur-suite\\|pas_cumules\\|--init\\|--decalage\" tools/entrainer_native.py | head -30; echo \"---\"; sed -n '1,80p' bench/chaine_nuit.sh 2>/dev/null", "description": "Inspect native tra … [28 caractères tronqués]`
+
+  ```
+59:def main() -> None:
+61:    ap.add_argument("--corpus", default="data/corpus_fr.txt")
+62:    ap.add_argument("--pas", type=int, default=200)
+63:    ap.add_argument("--seq", type=int, default=128)
+64:    ap.add_argument("--lot", type=int, default=8)
+65:    ap.add_argument("--lr", type=float, default=3e-4)
+66:    ap.add_argument("--device", default="cuda")
+67:    ap.add_argument("--sortie", default="/tmp/drave-n0.pt")
+68:    ap.add_argument("--drvm", default="/tmp/drave-n0.drvm")
+69:    ap.add_argument("--graine", type=int, default=1)
+70:    ap.add_argument("--dim", type=int, default=224, help="d_model (224 = 11,47 M ; 296 = 21,65 M)")
+71:    ap.add_argument("--expert-hidden", type=int, default=288,
+73:    ap.add_argument("--positions-aleatoires", type=int, default=0,
+75:    ap.add_argument("--canal", default=None, help="fichier de classes de structure (1 par octet)")
+76:    ap.add_argument("--val", default=None,
+78:    ap.add_argument("--epingle", default="reports/corpus-epingle.json",
+80:    ap.add_argument("--compteur-suite", action="store_true",
+83:    ap.add_argument("--decalage", type=int, default=0,
+85:    ap.add_argument("--init", default=None,
+87:    ap.add_argument("--tet
+… [2069 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'origine du corpus propre et du banc palier 1
+
+- **bash** `{"command": "cat reports/corpus-propre.json 2>/dev/null | head -60; echo \"--- head corpus_propre ---\"; head -c 400 data/corpus_propre/train.txt; echo; echo \"--- head wiki_mix val ---\"; head -c 400 data/wiki_mix/propre/val.txt; echo; echo \"--- wiki_fr propre ---\"; ls -lh data/wiki_fr/propre/ 2> … [131 caractères tronqués]`
+
+  ```
+{
+ "source": "data/corpus_fr.txt",
+ "source_octets": 4633889,
+ "source_sha256": "1e39f1a8aeac403d7b7ff5adc598fd8dd14233287707d5849a37c3e667f145d4",
+ "methode": {
+  "deduplication": "shingles de Rabin-Karp (base 257, mod 2^61−1), première occurrence gardée, runs gardés ≥ 64 octets, joints par \\n",
+  "fenetre_shingle": 96,
+  "chunk_octets": 8192,
+  "split": "un chunk sur 20 en validation, le suivant sur 20 en test"
+ },
+ "propre_octets": 3605306,
+ "deduplication": {
+  "retires": 1029993,
+  "runs": 1411,
+  "plus_long_run": 540086,
+  "retires_pct": 22.23
+ },
+ "train_octets": 3244858,
+ "val_octets": 180224,
+ "test_octets": 180224,
+ "chunks": {
+  "train": 397,
+  "val": 22,
+  "test": 22
+ },
+ "sha256": {
+  "train": "8a1856022ed5eb58e773652fb2fcba827cb9d30958a39c3f2cf05c69efb73a71",
+  "val": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+  "test": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531"
+ },
+ "contamination": {
+  "validation": {
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  },
+  "test": {
+   "fenetres": 2814,
+   "contaminees": 0,
+   "taux": 0.0
+  }
+ },
+ "plus_longue_repetition_val_train": 0,
+ "licence": "corpus local, licence à vér
+… [2055 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' work/palier1-banc/banc.py; echo \"---\"; grep -n \"def \\|prompts\\|PROMPT\\|200\\|50\" work/palier1-banc/banc.py | head -40", "description": "Inspect palier 1 bank script"}`
+
+  ```
+#!/usr/bin/env python3
+"""banc.py — le banc du palier 1 : 50 octets sur 3 prompts, greedy et échantillonnage.
+
+POURQUOI. Le critère du palier 1 (docs/pilotage/natif-plan.md § 2) est
+« 50 octets cohérents sur 3 prompts ; répétition ≤ 3 ». Ce script le mesure sur
+le DRVM du palier 1 (73,37 M) et sur le 34 M de référence (`drave-n0-rope`,
+`mix1024-60k`), avec deux contrôles négatifs : mêmes architectures à poids
+aléatoires, et un échantillonneur unigramme d'octets du corpus (aucune structure).
+
+MOTEUR. `tools/drvm_infere.py` (numpy seul) : on réutilise `charger` et `logits`
+tels quels ; le greedy est identique à `greedy()` du module. L'échantillonnage
+top-k/température est ajouté ici (le module ne fait que le greedy) pour mesurer
+le régime que le rapport r1 dit meilleur.
+
+MESURES. UTF-8 (strict et octets invalides hors troncature finale), mots valides
+(lexique V14 23 k et 50 k formes du corpus), répétition (trigrammes de mots,
+comme tools/banc_generation.py ; plus long segment répété ; plus long cycle
+consécutif ; n-grammes de mots), grammaticalité (GV, GN, ciment, attaches via
+tools/banc_grammaticalite.py).
+
+Usage :
+  python3 work/palier1-banc/banc.py --sortie work/palier1-banc/mesur
+… [4910 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,90p' tools/banc_generation.py; echo \"=== grammaticalite ===\"; sed -n '1,60p' tools/banc_grammaticalite.py", "description": "Inspect generation and grammaticality bench tools"}`
+
+  ```
+#!/usr/bin/env python3
+"""banc_generation.py — le banc de génération du modèle natif (diagnostic, pas un produit).
+
+POURQUOI. Le modèle natif (`drave-n0`, 34 M) a une PPL de 2,40 mais l'archive dit
+« cohérent 12 octets puis dérive ». Ce banc mesure ce que la PPL ne dit pas : sur
+20 prompts fixes et trois réglages, la **qualité du texte produit** (mots réels,
+diversité, répétition), la **vitesse** et la **mémoire**, avec un **contrôle
+aléatoire** (la même architecture, poids au hasard) — sans lui, aucun chiffre ne
+se lit.
+
+CE QU'IL MESURE, PAR RÉGLAGE.
+  - `octets` / `secondes` / `octets_s` : le débit de génération (byte-level) ;
+  - `mots` : les mots décodés (UTF-8 avec remplacement) ;
+  - `mots_valides` : la fraction des mots présents dans le vocabulaire du corpus
+    (`data/wiki_mix/propre/train.txt`, les 50 000 formes les plus fréquentes) —
+    le proxy de « ce sont des mots français » ;
+  - `distinct_2` : la diversité (les bigrammes de mots distincts / total) ;
+  - `repetition` : le plus grand nombre d'occurrences d'un trigramme (la dérive) ;
+  - `echo` : la fraction du prompt recopiée telle quelle (greedy la produit souvent).
+
+LE CONTRÔLE NÉGATIF. `--aleatoire` : la même archi
+… [4550 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des générateurs torch et du JSON palier 1
+
+- **bash** `{"command": "sed -n '90,200p' tools/banc_generation.py; echo \"=== generer_natif ===\"; sed -n '1,160p' tools/generer_natif.py", "description": "Inspect torch generation loop and caching"}`
+
+  ```
+return m
+
+
+def vocabulaires(limite: int = 50_000) -> set[str]:
+    """Les `limite` formes les plus fréquentes du corpus (le vocabulaire de référence)."""
+    if not CORPUS.exists():
+        return set()
+    c = collections.Counter()
+    with CORPUS.open("r", encoding="utf-8", errors="replace") as f:
+        for ligne in f:
+            c.update(ligne.split())
+    return {m for m, _ in c.most_common(limite)}
+
+
+def normaliser(mot: str) -> str:
+    return mot.strip(".,;:!?«»\"'()[]{}…").lower()
+
+
+def mesurer(texte: str, prompt: str, vocab: set[str]) -> dict:
+    """Le texte **entier** (prompt + génération) ; l'echo se mesure sur la partie générée."""
+    mots = [normaliser(m) for m in texte.split() if m.strip()]
+    mots = [m for m in mots if m]
+    valides = sum(1 for m in mots if m in vocab) / max(1, len(mots))
+    bigrammes = list(zip(mots, mots[1:]))
+    distinct_2 = len(set(bigrammes)) / max(1, len(bigrammes))
+    trigrammes = collections.Counter(zip(mots, mots[1:], mots[2:]))
+    repetition = max(trigrammes.values()) if trigrammes else 0
+    # l'écho : la fraction des mots **générés** qui recopient le prompt
+    generes = texte[len(prompt):] if texte.startswith(prompt) else texte
+… [6870 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-banc.json'))\nprint(list(d.keys()))\nprint(json.dumps(d.get('critere'),ensure_ascii=False))\nfor k,v in d.get('modeles',{}).items():\n    print(k, list(v.keys())[:20])\n    print(' agregat', json.dumps(v.get('agregat'),ens … [84 caractères tronqués]`
+
+  ```
+['schema', 'version', 'date', 'critere', 'dispositif', 'modeles', 'controle_moteur', 'restes_session', 'verdict']
+"50 octets cohérents sur 3 prompts ; répétition ≤ 3"
+palier1_73m ['drvm', 'role', 'chargement_s', 'parametres', 'ppl_val', 'architecture', 'impls', 'regimes']
+ agregat null
+reference_34m ['drvm', 'role', 'chargement_s', 'parametres', 'ppl_val', 'architecture', 'impls', 'regimes']
+ agregat null
+controle_aleatoire ['drvm', 'role', 'architecture', 'regimes']
+ agregat null
+controle_unigramme ['role', 'regimes']
+ agregat null
+  ```
+
+- **bash** `{"command": "ls -lh data/corpus_repo.txt data/corpus_repo_propre/* data/corpus_fr_train.txt data/corpus_fr_val.txt 2>/dev/null | head -20; echo \"---\"; grep -rn \"corpus_repo\" reports/*.md | head -10; echo \"---\"; cat tools/porte-n2.sh | head -60", "description": "Check larger clean corpora and N … [15 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 4,2M 28 oct 12:45 data/corpus_fr_train.txt
+-rw-r--r--. 1 stephane stephane 227K 28 oct 12:45 data/corpus_fr_val.txt
+-rw-r--r--. 1 stephane stephane 472K  1 nov 07:11 data/corpus_repo_propre/dev.txt
+-rw-r--r--. 1 stephane stephane 256K  1 nov 07:11 data/corpus_repo_propre/test.txt
+-rw-r--r--. 1 stephane stephane 4,7M  1 nov 07:11 data/corpus_repo_propre/train.txt
+-rw-r--r--. 1 stephane stephane 256K  1 nov 07:11 data/corpus_repo_propre/val.txt
+-rw-r--r--. 1 stephane stephane 6,1M  1 nov 07:11 data/corpus_repo.txt
+---
+reports/inventaire-donnees-entrainement.md:33:| `data/` (corpus du dépôt) | 6,6 Go | `corpus_en.txt` 15,5 M mots ; `corpus_multi` 18,7 M ; `corpus_fr_litterature` 2,76 M ; `corpus_fr` 0,79 M ; `corpus_repo` 1,01 M | **prêt** |
+reports/inventaire-donnees-entrainement.md:34:| `data/corpus_propre/`, `corpus_litt_propre/`, `corpus_repo_propre/` | 3,8 + 17 + 5,6 Mo | prose dédupliquée, splits train/val/test, **contamination 0/2 814** | **prêt** (fiches `corpus-*.json`) |
+reports/inventaire-donnees-entrainement.md:63:- les splits **val/test** de `corpus_propre`, `corpus_litt_propre`, `corpus_repo_propre` ;
+reports/rapport-donnees-inventaire.md:
+… [5087 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse du corpus élargi N2 et des leviers restants pour la porte propre
+
+- **bash** `{"command": "sed -n '1,140p' reports/rapport-n2-corpus-elargi.md; echo \"=== tail porte propre ===\"; tail -60 reports/rapport-n2-porte-propre.md", "description": "Read expanded clean corpus report"}`
+
+  ```
+# N2.i — Le corpus élargi : 4,84 Mo uniques au lieu de 3,24
+
+> **Ligne de roadmap** : N2 · **Date** : 2026-11-01 · **Verdict** : élargir le corpus au dépôt
+> courant (**+49 %** de texte unique, autres registres) ne fait pas baisser la PPL en domaine
+> (**3,1278** sur son propre jeu ; **3,6996** sur l'ancien, contre **3,0904**) mais
+> **améliore nettement la généralité** : littérature **12,93** contre **16,70**, anglais
+> **33,83** contre **57,58**.
+
+## La question
+
+N2.h a laissé une question chiffrée : le corpus propre fait **3,24 Mo** d'entraînement, alors que
+le dépôt courant en contient bien plus (recensement du 01/11 : 27,7 Mo avec les transcripts, mais
+ceux-ci sont du méta-texte). La question testable sans changer de recette : **le corpus de prose
+du dépôt, dédupliqué, est-il plus grand que celui du snapshot ?** Oui — 6,39 Mo bruts pour
+docs+journal+rapports, 5,36 Mo uniques. Est-ce que cela fait baisser la PPL honnête ?
+
+## Le dispositif
+
+- **corpus** : `docs/` + `journal/` (hors `sessions/`) + `reports/`, 1 308 documents, 6,39 Mo
+  bruts ; dédupliqué par les mêmes shingles de 96 octets (−16,2 %, 2 008 runs), split par chunks
+  de 8 Ko → **4 836 314** octets d'entraînement, 2
+… [6831 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work/n2ac/*.sh work/n2ac/entrainer_rope.py work/n2ac/chaine_porte.sh work/n2j/*.sh 2>/dev/null | head -30; echo \"---\"; cat work/n2ac/chaine_porte.sh 2>/dev/null; echo \"---\"; head -80 work/n2ac/entrainer_rope.py 2>/dev/null", "description": "Inspect clean gate training scripts … [2 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 1,5K  2 nov 19:56 work/n2ac/chaine_1024.sh
+-rwxr-xr-x. 1 stephane stephane  661  3 nov 14:41 work/n2ac/chaine_2048_10k.sh
+-rwxr-xr-x. 1 stephane stephane  669  3 nov 18:32 work/n2ac/chaine_2048_20k.sh
+-rwxr-xr-x. 1 stephane stephane 1,2K  4 nov 15:26 work/n2ac/chaine_2048_2x10k.sh
+-rwxr-xr-x. 1 stephane stephane  663  2 nov 21:26 work/n2ac/chaine_2048_mix.sh
+-rw-------. 1 stephane stephane 1,7K  2 nov 20:30 work/n2ac/chaine_2048.sh
+-rwxr-xr-x. 1 stephane stephane  944  2 nov 21:26 work/n2ac/chaine_2048_wiki.sh
+-rwxr-xr-x. 1 stephane stephane  858  3 nov 13:36 work/n2ac/chaine_capacite_propre.sh
+-rwxr-xr-x. 1 stephane stephane 1,3K  3 nov 03:04 work/n2ac/chaine_capacite.sh
+-rwxr-xr-x. 1 stephane stephane  889  3 nov 18:22 work/n2ac/chaine_kd_60k.sh
+-rwxr-xr-x. 1 stephane stephane  997  4 nov 09:44 work/n2ac/chaine_kd_controle.sh
+-rwxr-xr-x. 1 stephane stephane 1,2K  4 nov 11:08 work/n2ac/chaine_kd_production_propre.sh
+-rwxr-xr-x. 1 stephane stephane  865  3 nov 16:21 work/n2ac/chaine_kd_production.sh
+-rwxr-xr-x. 1 stephane stephane  876  3 nov 14:45 work/n2ac/chaine_kd.sh
+-rwxr-xr-x. 1 stephane stephane  656  2 nov 23:08 work/n2ac/chaine_mix2048_long.
+… [6074 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls reports/ | grep -E \"n2-(propre|corpus|capacite|fenetre|h)\" | head -30; echo \"---\"; grep -rln \"corpus_repo_propre\\|corpus_litt_propre\" reports/rapport-n2-*.md | head", "description": "List N2 corpus/capacity reports"}`
+
+  ```
+n2-capacite-fenetre.json
+n2-fenetre.json
+n2-hierarchie.json
+n2-propre.json
+rapport-n2-capacite-34m.md
+rapport-n2-capacite.md
+rapport-n2-capacite-reelle.md
+rapport-n2-corpus-1go.md
+rapport-n2-corpus-elargi.md
+rapport-n2-corpus-reel.md
+rapport-n2-fenetre.md
+rapport-n2-fenetre-r1.md
+rapport-n2-hierarchie.md
+rapport-n2-propre.md
+---
+reports/rapport-n2-corpus-elargi.md
+reports/rapport-n2-diversite.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du banc palier 1 (critère v2 + q28) et du test capacité N2
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-banc.json'))\nfor k in ('palier1_73m','reference_34m','controle_aleatoire'):\n    print(k, json.dumps(d['modeles'][k].get('architecture'), ensure_ascii=False))\nprint('dispositif', json.dumps(d.get('dispositif'), ensure_as … [187 caractères tronqués]`
+
+  ```
+palier1_73m {"d_model": 640, "early_blocks": [1, 3, 5], "expert_hidden": 640, "kind": "drave-n0", "kwta": 0.25, "n_blocks": 6, "n_experts": 8, "n_heads": 4, "thought_steps": 2, "top_k": 2, "vocab": 256, "window": 256}
+reference_34m {"d_model": 384, "early_blocks": [1, 3, 5], "expert_hidden": 512, "kind": "drave-n0", "kwta": 0.25, "n_blocks": 6, "n_experts": 8, "n_heads": 4, "thought_steps": 2, "top_k": 2, "vocab": 256, "window": 1024}
+controle_aleatoire {"d_model": 640, "early_blocks": [1, 3, 5], "expert_hidden": 640, "kind": "drave-n0", "kwta": 0.25, "n_blocks": 6, "n_experts": 8, "n_heads": 4, "thought_steps": 2, "top_k": 2, "vocab": 256, "window": 256}
+dispositif {"moteur": "tools/drvm_infere.py (numpy, greedy) + top-k/température ajouté ici", "prompts": ["La France est", "Le chat", "Dans la ville"], "octets": 50, "graine_echantillonnage": 1234, "lexiques": {"v14": 22882, "corpus_50k": 50000}, "fenetre_max": 1024, "repetition": "trigrammes de mots (banc_generation) + plus long segment/cycle"}
+--- NativeConfig ---
+25:class NativeConfig:
+26-    vocab: int = 256
+27-    d_model: int = 224
+28-    n_blocks: int = 6
+29-    n_heads: int = 4
+30-    expert_hidden: int = 288
+31-    n_exper
+… [1535 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '100,240p' work/palier1-banc/banc.py", "description": "Read palier 1 bench metric functions"}`
+
+  ```
+def plus_long_segment_repete(b: bytes) -> dict:
+    """Le plus long segment (octets) qui reparaît au moins deux fois, sans chevauchement."""
+    n = len(b)
+    for L in range(n // 2, 0, -1):
+        for i in range(n - L + 1):
+            j = b.find(b[i:i + L], i + L)
+            if j != -1:
+                return {"longueur": L, "segment": b[i:i + L].decode("utf-8", "replace"),
+                        "positions": [i, j]}
+    return {"longueur": 0, "segment": "", "positions": []}
+
+
+def plus_long_cycle_consecutif(b: bytes) -> dict:
+    """Le plus long x tel que xx apparaisse (le cycle immédiat, la boucle du greedy)."""
+    n = len(b)
+    for L in range(n // 2, 0, -1):
+        for i in range(n - 2 * L + 1):
+            if b[i:i + L] == b[i + L:i + 2 * L]:
+                return {"longueur": L, "segment": b[i:i + L].decode("utf-8", "replace"),
+                        "position": i}
+    return {"longueur": 0, "segment": "", "position": -1}
+
+
+def occurrences_non_chevauchantes(b: bytes, seg: bytes) -> int:
+    if not seg:
+        return 0
+    n, i = 0, 0
+    while True:
+        j = b.find(seg, i)
+        if j < 0:
+            return n
+        n += 1
+        i = j + len(seg)
+
+
+def repetit
+… [4736 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '80,200p' work/n2ac/entrainer_rope.py; echo \"--- q28 logs ---\"; ls work/nuit-26-11/*.log 2>/dev/null | head; ls work/n2ac/*palier1* 2>/dev/null", "description": "Read RoPE trainer tail and palier1 files"}`
+
+  ```
+pertes = [F.cross_entropy(sortie["logits"].reshape(-1, 256), y.reshape(-1))]
+        if a.tetes:
+            for e in sortie["early"]:
+                pertes.append(F.cross_entropy(e.reshape(-1, 256), y.reshape(-1)))
+        perte = sum(pertes) / len(pertes)
+        opt.zero_grad()
+        perte.backward()
+        torch.nn.utils.clip_grad_norm_(modele.parameters(), 1.0)
+        opt.step()
+        pertes.append(float(perte))
+        if pas % 50 == 0 or pas == 1:
+            p, n = ppl(modele, val, a.seq, a.lot, a.device, n_lots=2, canal=canal_val)
+            print(f"pas {pas:6d} · perte {float(perte):.4f} · PPL val {p:.3f} · "
+                  f"{time.time() - t0:.0f} s", flush=True)
+    p_val, n_tok = ppl(modele, val, a.seq, a.lot, a.device, n_lots=8, canal=canal_val)
+    modele.eval()
+    torch.save({"config": cfg.__dict__, "state": modele.state_dict()}, a.sortie)
+    h = exporter_drvm(modele, a.drvm)
+    res = {"modele": "drave-n0-rope", "parametres": modele.nb_parametres(),
+           "corpus": a.corpus, "octets": len(data), "pas": a.pas, "seq": a.seq,
+           "lot": a.lot, "lr": a.lr, "graine": a.graine, "window": a.window,
+           "positions": "rope", "init": a.init,
+ 
+… [721 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la compatibilité des poids palier 1/q28 avec RoPE et du mètre N2
+
+- **bash** `{"command": "sed -n '1,120p' work/n2ac/rope_model.py; echo \"=== eval_longueurs.py ===\"; cat work/n2ac/eval_longueurs.py", "description": "Read RoPE model and eval script"}`
+
+  ```
+#!/usr/bin/env python3
+"""rope_model.py — la variante **positions relatives** du modèle natif (R1.1/R1.2).
+
+Le modèle de `tools/native_model.py` ajoute une **position apprise absolue** (`self.pos`) et
+compte sur les positions aléatoires à l'entraînement (N2.j2) : le gain à 512 octets est réel
+(÷2,1 à ÷2,4) mais c'est une **astuce d'entraînement**, pas une propriété de l'architecture.
+Ce module remplace la position absolue par un **RoPE** (rotation des q/k, aucune position
+apprise) : le score d'attention ne dépend plus que de l'**écart** entre positions, donc
+l'extrapolation en longueur est acquise par construction.
+
+Rien n'est modifié dans `tools/` : les blocs réutilisent les **mêmes noms de paramètres**
+(`ln1`, `qkv`, `out`, `ln2`, `ffn`), ce qui permet de charger un point de contrôle absolu
+comme initialisation (`strict=False`, `pos` reste inutilisé).
+
+Usage :
+  PYTHONPATH=. python3 -c "from work.n2ac.rope_model import charge_rope; ..."
+"""
+from __future__ import annotations
+
+import math
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from tools.native_model import Block, NativeConfig, NativeModel, exporter_drvm
+
+
+def rope(x: torch.Tensor, base: float = 10_00
+… [5684 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"add_argument\\|mode\\|checkpoint\\|rope\" tools/porte_n2.py 2>/dev/null | head -60; echo \"---\"; ls tools/porte_n2.py; sed -n '1,80p' tools/porte-n2.sh | tail -20; grep -n \"eval_longueurs\\|--rope\\|mode\" tools/porte-n2.sh | head -30", "description": "Inspect N2 gate measur … [12 caractères tronqués]`
+
+  ```
+6:`work/n2ac/eval_longueurs.py --rope` — jamais `tools/eval_n2_propre.py`, qui charge l'architecture
+7:à positions absolues et rend 8,02 sur le checkpoint de la porte (2,7856 au mètre RoPE).
+30:# — la référence épinglée (le checkpoint de la porte publiée, 03/11 02:01) —
+36:REF_POSITIONS = "rope"
+40:TOL_REF = 0.01                 # dérive tolérée du chiffre publié (mètre ou checkpoint)
+93:    cmd = [py, METER, point, "--longueurs", str(longueur), "--rope",
+140:    ap.add_argument("point", nargs="?", default=REF_PT)
+141:    ap.add_argument("--mode", choices=("non-regression", "chantier", "mesure"),
+143:    ap.add_argument("--json", default=None)
+144:    ap.add_argument("--longueur", type=int, default=1024)
+145:    ap.add_argument("--seuil", type=float, default=SEUIL_CHANTIER)
+146:    ap.add_argument("--non-regression", type=float, default=SEUIL_NR)
+147:    ap.add_argument("--sans-controle", action="store_true")
+156:        echec(f"checkpoint absent : {a.point}")
+157:    if a.longueur != 1024 and a.mode != "mesure":
+158:        echec(f"les seuils sont calibrés à 1 024 octets, pas à {a.longueur} : utiliser --mode mesure", 2)
+181:    # — ce que la porte vérifie du checkpoint —
+204:     
+… [2952 caractères tronqués]
+  ```
+
+- **bash** `{"command": "~/gpu-env/bin/python - <<'PY'\nimport sys, torch\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom work.n2ac.rope_model import NativeModelRoPE\nfor nom, p in [('palier1','work/n2ac/mix1024-100m-palier1.pt'), ('q28','work/nuit-26-11/q28.pt'), ('ref', … [804 caractères tronqués]`
+
+  ```
+palier1 NativeConfig(vocab=256, d_model=640, n_blocks=6, n_heads=4, expert_hidden=640, n_experts=8, top_k=2, kwta=0.25, window=256, max_pos=2048, thought_steps=2, early_blocks=(1, 3, 5), rsn_dim=120)
+  missing 0 [] unexpected 0 [] params 73366568
+q28 NativeConfig(vocab=256, d_model=896, n_blocks=6, n_heads=4, expert_hidden=896, n_experts=8, top_k=2, kwta=0.25, window=256, max_pos=2048, thought_steps=2, early_blocks=(1, 3, 5), rsn_dim=120)
+  missing 0 [] unexpected 0 [] params 141935400
+ref NativeConfig(vocab=256, d_model=384, n_blocks=6, n_heads=4, expert_hidden=512, n_experts=8, top_k=2, kwta=0.25, window=1024, max_pos=2048, thought_steps=2, early_blocks=(1, 3, 5), rsn_dim=120)
+  missing 0 [] unexpected 0 [] params 34301224
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des deux scripts de nuit et vérification du mode mesure de porte-n2
+
+- **bash** `{"command": "sed -n '120,230p' tools/porte_n2.py; echo \"---\"; sed -n '230,360p' tools/porte_n2.py", "description": "Read porte-n2 measure mode internals"}`
+
+  ```
+Un mètre qui ne baisse pas sous cette entrée ne mesure pas l'ordre : c'est le contrôle
+    négatif. On vérifie que c'est bien une permutation (histogramme identique) avant de mesurer.
+    """
+    d = tmp / "permute"
+    d.mkdir()
+    src = (RACINE / CORPUS / "val.txt").read_bytes()
+    b = bytearray(src)
+    if os.environ.get("N2_PERMUTATION") == "identite":   # auto-test du contrôle, jamais en passe
+        pass
+    else:
+        random.Random(PERM_GRAINE).shuffle(b)
+    assert sorted(b) == sorted(src), "la permutation a changé le multiensemble des octets"
+    assert len(b) == len(src)
+    (d / "val.txt").write_bytes(bytes(b))
+    (d / "val.canal").write_bytes((RACINE / CORPUS / "val.canal").read_bytes())
+    return d
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(add_help=False)
+    ap.add_argument("point", nargs="?", default=REF_PT)
+    ap.add_argument("--mode", choices=("non-regression", "chantier", "mesure"),
+                    default="non-regression")
+    ap.add_argument("--json", default=None)
+    ap.add_argument("--longueur", type=int, default=1024)
+    ap.add_argument("--seuil", type=float, default=SEUIL_CHANTIER)
+    ap.add_argument("--non-regression", type=floa
+… [10831 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"analyseur\\|charger\" work/palier1-banc/banc.py | head -20; sed -n '260,420p' work/palier1-banc/banc.py", "description": "Read rest of palier 1 bench for analyser and controls"}`
+
+  ```
+10:MOTEUR. `tools/drvm_infere.py` (numpy seul) : on réutilise `charger` et `logits`
+40:from tools.drvm_infere import charger, logits  # noqa: E402
+69:def charger_vocab_50k(cache: pathlib.Path) -> set[str]:
+83:def charger_vocab_v14() -> set[str]:
+157:            vocab_50k: set[str], analyseur) -> dict:
+179:    gram = mesurer_gram(complet, analyseur)
+260:def run_modele(nom: str, spec: dict, vocab_v14, vocab_50k, analyseur,
+264:    t, cfg, impls = charger(spec["drvm"])
+280:            m = mesurer(prompt, prompt, gen, vocab_v14, vocab_50k, analyseur)
+321:    vocab_50k = charger_vocab_50k(RACINE / "work/palier1-banc/vocab50k.json")
+322:    vocab_v14 = charger_vocab_v14()
+323:    analyseur = bl.Heuristique()
+341:        sortie["modeles"][nom] = run_modele(nom, MODELES[nom], vocab_v14, vocab_50k, analyseur)
+344:        t, cfg, impls = charger(MODELES["palier1_73m"]["drvm"])
+351:                m = mesurer(prompt, prompt, gen, vocab_v14, vocab_50k, analyseur)
+378:            m = mesurer(prompt, prompt, gen, vocab_v14, vocab_50k, analyseur)
+def run_modele(nom: str, spec: dict, vocab_v14, vocab_50k, analyseur,
+               regimes=("greedy", "top40_0.5")) -> dict:
+    print(f"[{nom}] charg
+… [7673 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '229,260p' work/palier1-banc/banc.py; echo \"---\"; python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-banc.json'))\nfor nom in ('palier1_73m','reference_34m'):\n    for reg in ('greedy','top40_0.5'):\n        ag=d['modeles'][nom]['regimes'][reg]['agregat']\n        … [318 caractères tronqués]`
+
+  ```
+def randomiser(t: dict, graine: int = 1234) -> dict:
+    """Même architecture, poids au hasard (init non entraînée) : le contrôle négatif."""
+    rng = np.random.default_rng(graine)
+    tr = {}
+    for nom, arr in t.items():
+        if nom.endswith("ln1.weight") or nom.endswith("ln2.weight"):
+            tr[nom] = np.ones_like(arr)
+        elif nom.endswith(".bias"):
+            tr[nom] = np.zeros_like(arr)
+        else:
+            tr[nom] = rng.normal(0.0, 0.02, arr.shape).astype(np.float32)
+    return tr
+
+
+def generer_unigramme(prompt: str, n: int, graine: int = GRAINE) -> bytes:
+    """Contrôle sans structure : octets tirés à la fréquence du corpus (unigramme)."""
+    if not hasattr(generer_unigramme, "_p"):
+        freq = np.zeros(256, dtype=np.float64)
+        corpus = RACINE / "data/corpus_wiki_fr_palier1/train.txt"
+        with corpus.open("rb") as f:
+            bloc = f.read(4 * 1024 * 1024)
+        for b in range(256):
+            freq[b] = bloc.count(bytes([b]))
+        generer_unigramme._p = freq / freq.sum()
+        generer_unigramme._rng = np.random.default_rng(graine)
+    # `.astype(np.uint8).tobytes()` : `bytes(ndarray)` lirait le tampon int64
+    # (8 octets par v
+… [1446 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-banc.json'))\nfor nom in ('palier1_73m','reference_34m'):\n    for reg in ('greedy','top40_0.5'):\n        print('===',nom,reg)\n        for l in d['modeles'][nom]['regimes'][reg]['lignes']:\n            seg=l['plus_long_s … [312 caractères tronqués]`
+
+  ```
+=== palier1_73m greedy
+' un film de Jean Bertrand et de Jean Bertrand et d'
+   seg 20 ' de Jean Bertrand et' occs 2 cycle 20 ' de Jean Bertrand et'
+'te de la commune de Berlin est un chanteur de la c'
+   seg 8 ' de la c' occs 2 cycle 1 'm'
+' de Paris et de la commune de Paris et de la commu'
+   seg 24 ' de Paris et de la commu' occs 2 cycle 1 'm'
+=== palier1_73m top40_0.5
+" créée en 1938 par le portrait de l'architecte C"
+   seg 2 'é' occs 2 cycle 2 'é'
+"ine de l'année 1969 est élu à l'année 1960 et "
+   seg 13 " l'année 196" occs 2 cycle 1 'n'
+', comme précisément à Marseille Pays et réalis'
+   seg 3 'ré' occs 2 cycle 1 'm'
+=== reference_34m greedy
+'a dome e don d 2 da 20 20 201 201 201 20 20 la 201'
+   seg 7 ' 20 20 ' occs 2 cycle 4 ' 201'
+'in de en 1 1 de a 1 la da 1 1 1  1 19 1 1 19 1 19 '
+   seg 7 ' 1 19 1' occs 2 cycle 7 ' 1 19 1'
+'nes d de des d d de del de dest de 1  le dest ecel'
+   seg 8 ' d de de' occs 2 cycle 3 ' de'
+=== reference_34m top40_0.5
+'i que dé a Fin pr B fa 2  1 adere Elesest é e e '
+   seg 3 'é ' occs 2 cycle 2 'es'
+'oit d  done ma a e 201 a Fre e 201 himen 102 1 20 '
+   seg 7 ' e 201 ' occs 2 cycle 2 'a '
+'la da 1 A desie la bud. dra dailetarie dat ba ena '
+… [34 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du banc « critère palier 1 v2 » (q28 vs 73M vs 34M)
+
+- **bash** `{"command": "ls work/palier1-banc/ | head; ls reports/lexique-v14-30k.npz 2>/dev/null; head -c 100 work/palier1-banc/vocab50k.json 2>/dev/null; echo; ls -lh work/nuit-26-11/q28.pt work/n2ac/mix1024-100m-palier1.pt work/n2ac/mix1024-60k.pt", "description": "Check vocab caches and model files for benc … [3 caractères tronqués]`
+
+  ```
+banc.log
+banc.py
+banc-reference.log
+fix_unigramme.py
+merge.py
+mesures.json
+mesures-reference.json
+parite.py
+__pycache__
+rejeu.py
+reports/lexique-v14-30k.npz
+["!", "!!", "!)", "!,", "!.", "\"", "\"\"", "\",", "\".", "\"A", "\"El", "\"ExternalData\",", "\"I",
+-rw-r--r--. 1 stephane stephane 280M 22 nov 04:40 work/n2ac/mix1024-100m-palier1.pt
+-rw-r--r--. 1 stephane stephane 131M  3 nov 17:22 work/n2ac/mix1024-60k.pt
+-rw-r--r--. 1 stephane stephane 542M 27 nov 06:39 work/nuit-26-11/q28.pt
+  ```
+
+- **write** `{"file_path": "tools/banc_palier1_critere.py", "content": "#!/usr/bin/env python3\n\"\"\"banc_palier1_critere.py — le critère du palier 1 réécrit (v2) et mesuré sur le 142 M q28.\n\nPOURQUOI. Le critère du palier 1 disait « 50 octets cohérents sur 3 prompts ; répétition\n≤ 3 » ([docs/pilotage/natif- … [20319 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/banc_palier1_critere.py')\nt=p.read_text()\nt=t.replace(\"\"\"PONCT = string.punctuation + \"«»…—–’‘“”\"\n\"\"\", \"\"\"PONCT = string.punctuation + \"«»…—–’‘“”\"\nVOCAB_V14: set[str] = set()\nVOCAB_50K: set[str] = set()\n\"\"\") … [6491 caractères tronqués]`
+
+  ```
+syntax ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Test à blanc du banc sur CPU (8 octets, 34 M)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. ~/gpu-env/bin/python tools/banc_palier1_critere.py --modeles reference_34m --n 8 --device cpu --sortie /tmp/test-critere.json 2>&1 | tail -25; echo \"code=${PIPESTATUS[0]}\"", "description": "Smoke test palier1 criterion … [15 caractères tronqués]`
+
+  ```
+File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere.py", line 326
+    global N
+    ^^^^^^^^
+SyntaxError: name 'N' is used prior to global declaration
+code=1
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/banc_palier1_critere.py')\nt=p.read_text()\nt=t.replace(\"\"\"def mesurer_modele(nom: str, m, cfg: NativeConfig, role: str, reglages, analyseur,\n                   avec_controle_determinisme: bool = True) -> dict:\n\"\"\", \"\"\ … [3562 caractères tronqués]`
+
+  ```
+syntax ok
+[reference_34m] chargement work/n2ac/mix1024-60k.pt …
+[reference_34m/greedy] 'La France est' → 'a dome e' (0.1 s, boucle=False)
+[reference_34m/greedy] 'Le chat' → 'in de en' (0.1 s, boucle=False)
+[reference_34m/greedy] 'Dans la ville' → 'nes d de' (0.1 s, boucle=False)
+[reference_34m/top40_0.5] 'La France est' → 'e en 20 ' (0.4 s, boucle=False)
+[reference_34m/top40_0.5] 'Le chat' → 'in a : d' (0.1 s, boucle=False)
+[reference_34m/top40_0.5] 'Dans la ville' → 'nes fé ' (0.1 s, boucle=False)
+
+écrit /tmp/test-critere.json en 1.8 s
+| modèle | régime | V14 gén. (200 o) | V14 gén. (50 o) | boucles | trigr. max | ciment | >= GV | critère v2 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| reference_34m | greedy | 0.222 | 0.222 | 0 | 1 | 0.556 | 3/3 | — |
+| reference_34m | top40_0.5 | 0.000 | 0.000 | 0 | 1 | 0.361 | 3/3 | refusé |
+code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la chaîne N2 (73M/142M RoPE sur corpus propre) et finalisation du banc
+
+- **bash** `{"command": "mkdir -p work/n2-clean-nuit && cat > work/n2-clean-nuit/chaine.sh <<'EOF'\n#!/bin/bash\n# chaine.sh — la porte propre de N2 : un modèle RoPE plus grand, initialisé sur le palier 1 / q28.\n#   bash work/n2-clean-nuit/chaine.sh <gpu> <73m|142m>\n# 73m  : 73 366 568 params, init work/n2ac/ … [2148 caractères tronqués]`
+
+  ```
+bash ok
+py ok
+2026-12-14 17:44:00 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du hook d'état avant le commit de préparation
+
+- **bash** `{"command": "sed -n '1,140p' tools/verifie_etat_a_jour.py", "description": "Read state hook logic"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [4239 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de pré-enregistrement du banc palier 1, puis portes liées au moteur
+
+- **bash** `{"command": "date '+%F %T %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')\nt=p.read_text()\nimport re, datetime\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-14 17:50 EST\", t)\nt=t.replace(\"- **Proc … [643 caractères tronqués]`
