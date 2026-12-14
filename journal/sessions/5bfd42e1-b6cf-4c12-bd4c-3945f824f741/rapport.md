@@ -1,0 +1,247 @@
+# Session 5bfd42e1 — Avancement des travaux sans FPGA
+
+> **Journaux :** [le jour](../../2026-12-14/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-14 17:27 |
+| Durée | 0.2 h |
+| Tours | 1 |
+| Messages | 70 |
+| Appels d'outils | 142 |
+| Fichiers touchés | 8 |
+| Commandes | 109 |
+| Sous-agents | 0 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — avance sur les travaux ne nécessitant pas de FPGA
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
+
+*142 appels d'outils.* Actions notables :
+
+- bash — Check git status and recent commits
+- read
+- bash — Check active sessions and recent journal
+- bash — Inspect working tree and branch state
+- bash — Inspect modified session files
+- bash — Read session plan and manifest diff
+- bash — Read today's journal entries
+- bash — Check time, GPU and running jobs
+- bash — Read dependency graph
+- bash — Read backlog index
+- bash — Check active sessions and continuity rules
+- bash — Read N2 and N4 backlog fiches
+- bash — List recent reports and search porte propre
+- bash — List gates and read REPRISE
+- … et 120 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la fin du commit N6.6f
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `tools/rsn_atomes.py` | 0 | 2 |
+| `tools/rsn_blocs.py` | 1 | 9 |
+| `tools/compose_sens.py` | 0 | 1 |
+| `tools/drvm_infere.py` | 0 | 1 |
+| `tools/porte-rsn.sh` | 0 | 1 |
+| `docs/implantation/format-rsn.md` | 0 | 4 |
+| `reports/rapport-rsn-blocs.md` | 1 | 0 |
+| `reports/README.md` | 0 | 1 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** Check git status and recent commits
+- **T1** Check active sessions and recent journal
+- **T1** Inspect working tree and branch state
+- **T1** Inspect modified session files
+- **T1** Read session plan and manifest diff
+- **T1** Read today's journal entries
+- **T1** Check time, GPU and running jobs
+- **T1** Read dependency graph
+- **T1** Read backlog index
+- **T1** Check active sessions and continuity rules
+- **T1** Read N2 and N4 backlog fiches
+- **T1** List recent reports and search porte propre
+- **T1** List gates and read REPRISE
+- **T1** Read native plan
+- **T1** Read N2 gate and state reports
+- **T1** Read pinned corpus report and palier 1 references
+- **T1** Search N6.6f references
+- **T1** Read palier 1 bench and night reports
+- **T1** Read 150m night report and locate q28
+- **T1** Locate native training tools and window replay report
+- **T1** Review mission and next actions
+- **T1** Read Rust parity and RSN gate reports
+- **T1** Read composition report and RSN gate script
+- **T1** Inspect drave-core crate
+- **T1** Inspect corpora and N2 checkpoints
+- **T1** Read N2 clean gate report
+- **T1** Read three-worlds theory doc
+- **T1** Extract roadmap rows for N6, B13, L, S, D
+- **T1** Search N6.6f and read three-worlds bench report
+- **T1** Check session status and plan
+- **T1** Locate B13 documentation
+- **T1** Read end of previous session digest
+- **T1** Search git history for N6.6f commits
+- **T1** Search RSN block specs in docs
+- **T1** Read RSN format spec
+- **T1** Inspect composition tool and sizes
+- **T1** Read DRVM inference engine
+- **T1** Read RSN atoms block
+- **T1** Read RSN codec and fuzzy calibration
+- **T1** Inspect N4 SFT artefacts and script
+- … et 69 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `2384166c6 A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %`
+- **T1** `[still running after 60000ms; moved to background job bash-382]`
+- **T1** `- **T1** `# A6.2 — le flux : 16,6 Mo d'activations par passe de 128 jetons, 527 Mo de chargement — et le joint experts, 210 Go par passe, que `/proc/self/io` ne voit pas``
+- **T1** `- **T1** `> **écrit 16 592 092 o d'activations** (3,12 % du fichier) pendant qu'elle **lit 502,7 Mio**``
+- **T1** `- **T1** `97:| **flux d'activations** | 16,59 Mo / 128 jetons ; 691 337 o par couche ; 99,95 % dense | `TraceFlux::nouveau` `model.rs:2542`, `ecrire` `:2584`, compteur `:2664`, résumé `main.rs:8756` ;`
+- **T1** `- **T1** `149:1. **Un chronomètre par couche** dans `forward` (4 postes × 48 couches) : le seul moyen de``
+- **T1** `- **T1** `0ea516c VEILLE DES DIAGRAMMES — DÉCOUVERTE TOUTES LES 60 S, SOURCES SUIVIES PAR STAT ; CPU 1,2 % → 0,12 %``
+- **T1** `- **T1** `[still running after 60000ms; moved to background job bash-54]``
+- **T1** `- **T1** `c09aca423 Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes``
+- **T1** `- **T1** `- **Fait** : le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) et la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — fiches en `
+- **T1** `- Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes" 2>&1 | tail -15`
+- **T1** `- A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton)" 2>&1 | tail -8`
+- **T1** `- A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache" 2>&1 | tail -8`
+- **T1** `- A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids" 2>&1 | tail -6`
+- **T1** `- A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)" 2>&1 | tail -6`
+- **T1** `- A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu" 2>&1 | tail -6`
+- **T1** `- A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL" 2>&1 | tail -6`
+- **T1** `- A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6`
+- **T1** `- A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)" 2>&1 | tail -6`
+- **T1** `- A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %" 2>&1 | tail -6`
+- **T1** `| `session-` | 2026-11-16 03:01 | 0.7 Mo | 162 Ko | 1 | 128 | 173 | 6 | 0 |`
+- **T1** `| `session-` | 2026-11-07 10:46 | 0.0 Mo | 12 Ko | 1 | 4 | 0 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-16 01:31 | 1.0 Mo | 229 Ko | 1 | 189 | 214 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-16 05:21 | 0.7 Mo | 145 Ko | 1 | 149 | 162 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-16 03:27 | 0.9 Mo | 201 Ko | 1 | 190 | 244 | 5 | 0 |`
+- **T1** `| `session-` | 2026-11-15 09:44 | 0.7 Mo | 140 Ko | 1 | 141 | 156 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-14 00:41 | 0.6 Mo | 138 Ko | 1 | 99 | 126 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-15 11:05 | 1.1 Mo | 226 Ko | 1 | 186 | 230 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-14 05:43 | 0.7 Mo | 147 Ko | 1 | 121 | 138 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-15 12:40 | 0.7 Mo | 113 Ko | 1 | 97 | 102 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-15 22:35 | 1.0 Mo | 179 Ko | 1 | 148 | 177 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-15 23:43 | 1.0 Mo | 248 Ko | 1 | 257 | 287 | 2 | 0 |`
+- **T1** `| `session-` | 2026-11-23 11:34 | 0.0 Mo | 13 Ko | 1 | 6 | 1 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-14 03:46 | 0.7 Mo | 134 Ko | 1 | 81 | 114 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-14 03:18 | 0.7 Mo | 162 Ko | 1 | 131 | 155 | 2 | 0 |`
+- **T1** `| `session-` | 2026-11-15 02:15 | 0.7 Mo | 160 Ko | 1 | 92 | 156 | 3 | 0 |`
+- **T1** `| `session-` | 2026-11-07 12:41 | 1.0 Mo | 250 Ko | 1 | 214 | 245 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-15 12:27 | 0.7 Mo | 132 Ko | 1 | 111 | 120 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-16 04:11 | 0.2 Mo | 53 Ko | 1 | 35 | 44 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-15 04:35 | 0.7 Mo | 138 Ko | 1 | 136 | 155 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-15 07:43 | 0.3 Mo | 70 Ko | 1 | 44 | 57 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-13 22:59 | 0.7 Mo | 116 Ko | 1 | 98 | 115 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-14 00:58 | 0.7 Mo | 191 Ko | 1 | 153 | 192 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-15 14:13 | 0.6 Mo | 117 Ko | 1 | 111 | 123 | 2 | 0 |`
+- **T1** `| `session-` | 2026-11-14 01:48 | 0.7 Mo | 148 Ko | 1 | 128 | 154 | 3 | 0 |`
+- **T1** `| `session-` | 2026-11-07 10:48 | 0.0 Mo | 12 Ko | 1 | 5 | 0 | 0 | 0 |`
+- **T1** `| `session-` | 2026-11-15 12:05 | 0.7 Mo | 153 Ko | 1 | 115 | 136 | 1 | 0 |`
+- **T1** `| `session-` | 2026-11-15 23:16 | 0.5 Mo | 129 Ko | 1 | 103 | 121 | 0 | 0 |`
+- **T1** `Total : 477.1 Mo de traces brutes.`
+- **T1** `| `c4796573` | 2026-11-05 13:16 | 0.9 Mo | 139 Ko | 1 | 106 | 129 | 1 | 0 |`
+- **T1** `| `c51298dc` | 2026-12-01 15:03 | 0.6 Mo | 115 Ko | 1 | 75 | 101 | 1 | 0 |`
+- **T1** `| `c5910cba` | 2026-11-05 21:12 | 0.8 Mo | 132 Ko | 1 | 97 | 105 | 0 | 0 |`
+- **T1** `-| `c6ec667f` | 2026-12-13 21:40 | 2.2 Mo | 436 Ko | 6 | 443 | 487 | 1 | 0 |`
+- **T1** `+| `c6ec667f` | 2026-12-13 21:40 | 2.3 Mo | 439 Ko | 6 | 445 | 488 | 1 | 0 |`
+- **T1** `| `c776b71f` | 2026-09-30 18:36 | 0.7 Mo | 82 Ko | 1 | 35 | 54 | 0 | 0 |`
+- **T1** `| `c7e46dba` | 2026-11-18 08:58 | 0.6 Mo | 136 Ko | 1 | 73 | 102 | 0 | 0 |`
+- **T1** `| `caaf3018` | 2026-11-02 16:16 | 3.0 Mo | 599 Ko | 34 | 635 | 624 | 4 | 0 |`
+- **T1** `| 00:22 | `4fddf1822` | A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids | `en-cours.md`, `roadmap.md`, `README.md` (+9) |`
+- **T1** `| 02:30 | `27ccfb438` | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu | `en-cours.md`, `roadmap.md`, `README.md` (+9) |`
+- **T1** `| 02:43 | `b648a89da` | A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL | `en-cours.md`, `roadmap.md`, `README.md` (+8) |`
+- **T1** ``−0,03 %` · `×1,64` · `÷4,4` · `0,247 Go` · `0,247` · `2,12 %` · `3,12 %` · `−32,0 %` · `+0,12 %` · `+0,4 %` · `× 4``
+- **T1** `| 10:34 | `2384166c6` | A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 % | `en-cours.md`, `README.md`, `distribue.md` (+9) |`
+- **T1** ``1,90 %` · `0,01 %``
+- **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`, `distribue.md` (+9) |`
+- **T1** `| 02:49 | `591b0816e` | A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4) | `en-cours.md`, `README.md`, `distribue.md` (+10) |`
+- **T1** ``+2,45 %` · `× 4` · `2 %` · `84,6 %` · `61,4 %``
+- **T1** `| 00:10 | `b9897a50e` | A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton) | `en-cours.md`, `roadmap.md`, `main.rs` (+11) |`
+- **T1** `| 00:17 | `3c9f1c845` | A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache | `en-cours.md`, `roadmap.md`, `main.rs` (+11) |`
+- **T1** `| 10:31 | `8ccd0643a` | A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton) | `en-cours.md`, `README.md`, `distribue.md` (+9) |`
+- **T1** ``85,1 %` · `20 %` · `26,5 ms` · `32 jetons` · `4 jetons` · `−29,5 %` · `1,097 Go` · `1,097` · `0,773` · `2 %` · `84,6 %` · `232 ms``
+- **T1** `| 00:10 | `b9897a50e` | A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton) |`
+- **T1** `| 00:17 | `3c9f1c845` | A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache |`
+- **T1** `| 00:22 | `4fddf1822` | A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids |`
+- **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) |`
+- **T1** `| 02:30 | `27ccfb438` | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu |`
+- **T1** `| 02:43 | `b648a89da` | A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL |`
+- **T1** `| 02:49 | `591b0816e` | A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4) |`
+- **T1** `0, Quadro RTX 5000, 1434 MiB, 16384 MiB, 10 %`
+- **T1** `1, Quadro RTX 5000, 2 MiB, 16384 MiB, 0 %`
+- **T1** `fragment répété (`**the` : **90 %** puis **98 %** des mots), un **délai inter-token** qui monte`
+- **T1** `(11 ms → 81 s).`
+- **T1** `Le budget est mesuré (N2.d) : 2,9355 → 2,8527, mais **sur un jeu contaminé à 32,8 %**. N2.h a`
+- **T1** `refait le mètre : corpus dédupliqué (−22,2 % de texte), split par chunks, **0 % de fuite** ; la`
+- **T1** `Le service tourne (69 octets, 611 ms) mais le SFT mémorise : 24/24 vus, 0/4 tenus. Sans tenue à l'écart, il n'y a pas d'assistant.`
+- **T1** `≥ 80 % des instructions tenues sur des **consignes courtes non vues, sans document** ; refus explicite ; pas de fuite.`
+- **T1** `| 1 | **le FFN des vrais natifs en listes** | le codec + les checkpoints | 1 min | **0,571 b/poids** à 10 % (×3,5 le ternaire dense), **0 hub** | ✅ [mesuré](../../reports/rapport-listes-modele-natif.m`
+- **T1** `| 2 | **le 11,3 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | 67 min GPU | bpb contre dense à pas égaux | ✅ [fait](../../reports/rapport-natif-listes-12m.md) : **+10,8 %** à 10 %, le préfix`
+- **T1** `| 4 | **quantifier le dense non-FFN** | un quantificateur 8 bits + la PPL | 1 nuit CPU | le fichier : ×4,4 → ×15 | ⏳ |`
+- **T1** `| 6 | **le noyau creux** (2:4, tuilage) | un banc GEMV contre BLAS | 1 jour | le temps : aujourd'hui **×0,5** (les listes perdent) | ⏳ |`
+- **T1** `- **le gain des listes est un gain d'octets, pas de temps** : à 10 % de densité, un GEMV`
+- **T1** `qu'un noyau dédié pourrait gagner ×3 — c'est un chantier de **noyau**, pas de format ;`
+- **T1** `- **le fichier ne gagne que ×4,4** tant que le reste est en f32 : sans la ligne 4, on`
+- **T1** `| **`propre512-8k.pt`** | **34 301 224** | **rope** | `data/corpus_propre/train.txt` (3,24 Mo) | **2,7856** | **le checkpoint de la porte** |`
+- **T1** `| recette | 8 000 pas × 8 × 512, lr 3e-4, graine 1, init `work/n2j/base-wiki-45m.pt` |`
+- **T1** `| val, exécution 1 | **2,7856** | 8 lots × 16 fenêtres, canal fourni |`
+- **T1** `| permuté, graine 0, **même canal** | **1 636,1104** | contrôle négatif : la PPL monte de ×587 |`
+- **T1** `| `work/n2d/`, `work/n2i/` | 633 Mo, 316 Mo | les premières bases et le corpus élargi |`
+- **T1** `| N2.ac, production 1 Go | `work/n2ac/mix-60k.pt` | 02/11 13:23 | 130,89 | 34,30 M | 60 k × 128 | 3,3556 |`
+- **T1** `| 200 000 pas | `work/n2ac/mix-200k.pt` | 02/11 19:33 | 130,89 | 34,30 M | 200 k × 128 | 2,9801 |`
+- **T1** `| fenêtre 512 (61,4 Mo) | `work/n2ac/mix512-15k.pt` | 02/11 20:54 | 130,89 | 34,30 M | 15 k × 512 | 2,7312 |`
+- **T1** `| fenêtre 1 024 (61,4 Mo) | `work/n2ac/mix1024-7.5k.pt` | 02/11 21:50 | 130,89 | 34,30 M | 7,5 k × 1 024 | 2,6579 |`
+- **T1** `| production 1 024, 30 k | `work/n2ac/mix1024-30k.pt` | 03/11 02:45 | 130,89 | 34,30 M | 30 k × 1 024 | 2,4828 |`
+- **T1** `| production 1 024, 60 k | `work/n2ac/mix1024-60k.pt` | 03/11 17:22 | 130,89 | 34,30 M | 60 k × 1 024 | 2,4038 |`
+- **T1** `| **porte propre — val** | **`work/n2ac/propre512-8k.pt`** | **03/11 02:01** | **130,89** | **34,30 M** | **8 k × 512, init wiki** | **3,3639** |`
+- **T1** `| porte — bras court | `work/n2ac/propre128-32k.pt` | 03/11 02:33 | 130,89 | 34,30 M | 32 k × 128, init wiki | 3,4500 |`
+- **T1** `| capacité 11,47 M | `work/n2ac/propre-1147m-512z.pt` | 03/11 13:49 | 45,12 | 11,82 M | 8 k × 512, aléatoire | 3,3650 |`
+- **T1** `| capacité 21,65 M | `work/n2ac/propre-2165m-512z.pt` | 03/11 14:10 | 82,62 | 21,65 M | 8 k × 512, aléatoire | 3,4394 |`
+- **T1** `| capacité 34,30 M | `work/n2ac/propre-3430m-512z.pt` | 03/11 14:35 | 130,89 | 34,30 M | 8 k × 512, aléatoire | 3,4682 |`
+- **T1** `| **le plus récent** | **`work/n2ac/rope2048-20k.pt`** | **04/11 21:09** | **130,89** | **34,30 M** | **20 k × 2 048, init 10 k** | **2,4953** |`
+- **T1** `8 000 pas × 8 × 512, lr 3e-4, graine 1, perte finale 0,8525, **26 min** de GPU. Le plus récent`
+- **T1** `(`rope2048-20k.pt`) est un modèle du **grand corpus** (`data/wiki_fr/propre/train.txt`, 186 Mo),`
+- **T1** `(831 Mo, pas vs texte, mélange, 200 k), `r11`, `fenetre`, `fenetre-r1`, `r12-2048`,`
+- **T1** `reports/README.md:52:| [`rapport-banc-trois-mondes.md`](rapport-banc-trois-mondes.md) | **N6.6** — le banc à trois colonnes : N (PPL 2,40, `mots` 0,0190), F (τ 0,01, couverture 90,4 %), M (sac 8/8, or`
+- **T1** `(90 000). Le palier 1 reste **derrière de ~2-3 %** — dans la bande de variance (4,7 %), mais sans`
+- **T1** `zéro** : les onze tranches rejouent le **même échantillon de 80 000 fenêtres** (~82 Mo), pas 900 Mo`
+- **T1** `train du palier 1 (~20 %) : les deux corpus viennent de la même base, avec des découpages`
+- **T1** `4. **Le val littérature** (11 livres Wikisource, 8,76 Mo, `work/vals/litterature_val_1m.txt`) donne`
+- **T1** `| nb11 | `wiki_big` (831 Mo) | 110k | **6,8349** | 4,0443 | **2,7227** (`wiki_big`) |`
+- **T1** `résumés tenu à l'écart — `wiki_big` (831 Mo) comme le palier 1 (3,69 Go). **4,4 fois plus de`
+- **T1** `> **3,038** : **v1 est 6,4 % meilleur sur la PPL**, mais **v2 gagne le top-20 final** (0,948 contre`
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
+- **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
+
+## 6. Commits
+
+- N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas" 2>&1 | tail -15
+

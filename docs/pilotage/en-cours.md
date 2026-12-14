@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 066 f. / 1 550 JSON**)**
+**Mis à jour : 2026-12-14, 17 h 36 HNE (A6.2 **clos** ; **N6.6f** : le moteur exécute les blocs `identite`/`flou`, 11/11 ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 067 f. / 1 551 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -18,35 +18,45 @@
 >
 > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
 
+### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)*
+
+- **Id** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — [`plan.md`](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md).
+- **Rôle** : **N6.6f + nuit non-FPGA** — blocs RSN par le moteur, puis N2/N4.
+- **Plan** : N6.6f (fait) ; préparer la nuit non-FPGA.
+- **Ambition** : que le moteur exécute le contrat RSN, pas un script à côté.
+- **Objectif final** : un run de nuit non-FPGA lancé.
+- **Stratégie** : une seule implémentation (`rsn_blocs`), porte, fiche.
+- **Ce qu'elle fait** : N6.6f livré (11/11, porte 8 cas) ; prépare la nuit.
+- **Ce que font les autres** : rien (session unique).
+- **Prochaine action** : préparer N2/N4 pour 19 h 30.
+- **Bloquants** : aucun.
+- **Journal** : [la session](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/).
+
 ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*
 
 - **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
-- **Rôle** : **Coût** — les deux usages de DeepSeek, la règle de la fenêtre, l'agent local.
-- **Plan** : la règle 12 et les deux compteurs ; l'agent local (Windows, session longue, routeur, préemption).
-- **Ambition** : que le prix d'une tâche se lise en deux lignes, et que la nuit ne soit plus « gratuite » par convention.
-- **Stratégie** : mesurer les fenêtres, corriger la règle, puis porter l'agent local sur Windows.
-- **Objectif final** : deux compteurs séparés, une règle de nuit explicite, une fiche avec le chiffre et le contrôle.
-- **Ce qu'elle fait** : rien — **en pause** (le reste demande une machine Windows).
-- **Ce que font les autres** : A6.2 (le flux) ; N (le palier 1) ; R (J4).
-- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**, **routeur**, **préemption**.
-- **Bloquants** : une machine Windows (le reste est écrit et committé).
+- **Rôle** : **Coût** — les deux usages de DeepSeek, la fenêtre, l'agent local.
+- **Plan** : règle 12, deux compteurs, agent local (Windows, session longue, routeur, préemption).
+- **Ambition** : le prix d'une tâche en deux lignes ; la nuit n'est plus « gratuite » par convention.
+- **Stratégie** : mesurer, corriger la règle, porter l'agent local sur Windows.
+- **Objectif final** : deux compteurs, une règle de nuit explicite, une fiche chiffrée avec contrôle.
+- **Ce qu'elle fait** : rien — **en pause** (Windows manque).
+- **Ce que font les autres** : N (le palier 1) ; R (J4).
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1) ; session longue, routeur, préemption.
+- **Bloquants** : une machine Windows.
 - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
-
-**Sessions closes le 13/12** : **Listes** (`1fb7c4cb` — Huffman ×2,10, préfixe −38/−45 %, DRVM
-`liste-h`, parité 1,4e-4) et **Mémoire & pont** (`9a4f27c3` — N5-k, pont FR, sonde 3B : trois fiches et
-trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`indice`, `melange`).
 
 ## Ce qui est en cours
 
+**N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-blocs identite,flou` rend un document **valide**, **identique au codec** (`4cfe5c19…`) ; mélange : produit conservé, hash changé ; **11/11 contrôles** (`RSN_BLOC`, `RSN_HASH`, code 3) ; `porte-rsn` **8 cas** ([fiche](../../reports/rapport-rsn-blocs.md)).
+
 **A5.4 — 3/4 JTAG, 3 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« câble ? »). Les **3 cartes joignables sont saines** : `1-3.1`, `1-3.3`, `1-3.4` = **0xA5A501E6** (TX stable ; `1-3.1` débloquée). NIC **carrier 0** (down/up, forçage 40G : rien) ; optique `p6p1` **2/4**, `p6p2` **3/4**. Reste : câble `1-3.2`, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
-[40G](../../reports/rapport-ring-40g-phy.md).
-[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
 
-**N5-contenu — la mémoire d'un jeton (04/12).** 16 classes : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à 0,5B ; tampon **0,392** ; 3B **0,977** / **0,281** ; mots réels **0,818** / **0,193** ([fiche](../../reports/rapport-memoire-contenu.md)).
+**N5-contenu (04/12).** 16 classes : **0,725/0,156/0,075** (k=1/2/4) à 0,5B ; tampon **0,392** ; 3B **0,977/0,281** ; mots réels **0,818/0,193** ([fiche](../../reports/rapport-memoire-contenu.md)).
 
-**N5-k — l'écho de la mémoire (04/12).** **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; LoRA k=2 **0,791** ; tampon **0,945** ; le R² publié était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
+**N5-k (04/12).** **r 0,891/0,593/0,125/0,084** (k=1/2/4/8) ; LoRA k=2 **0,791** ; tampon **0,945** ; le R² publié était l'**échelle** ; **la taille n'achète pas la mémoire** (3B **0,663** comme 0,5B 0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
 
 **R2.1 — la désambiguïsation se joue sur la séparation des concurrents (04/12).** Concurrents **adjacents** **100 %**, **absents** **94,4 %**, **séparés** **4,4 %** (proche) / **83,4 %** (loin) ; un **filtre d'entités** classique fait **88,3 %** à **118 jetons** sans oracle (deux graines ; **1,000** au 0,5B) contre **10,0 %** au document entier ([fiche](../../reports/rapport-r21-gist.md)).
 
@@ -61,7 +71,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 **OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé**. [Fiche](../../reports/rapport-ocr-seuil.md).
 
-**Phase D — le RAG (30/11).** 50 questions « qui a écrit X ? » (3 répétitions, 0 °C, le 3 B) : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; sur 25 questions de contenu : retrieval **100 %**, réponses **84 %**, fidélité **96 %** ; le maillon faible est le **passage** (22/25). Le lexique **FR/DE** n'est pas acquis (MRR 0,1199, p 0,63) ; le **14 B** est instable. [Fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de.md).
+**Phase D — le RAG (30/11).** 50 questions : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; contenu : **100/84/96 %**, maillon faible le **passage** (22/25) ; FR/DE non acquis, 14 B instable ([fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de.md)).
 
 
 **Le modèle local 3–7 B (30/11).** Qwen2.5-3B : **23/24** et **10/10** au dur, 126 tok/s ; le 7B : mêmes scores ; le 3B est recommandé (2,1 Go, 0 $). [Fiche](../../reports/rapport-modele-local.md).
@@ -78,7 +88,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 |---|---|---|
 | portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1066** / **1550** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1067** / **1551** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -93,7 +103,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; la porte propre (0,29) |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11 ; reste `rsn`, Rust, v14) ; **le palier 1** (corpus épinglé) ; la porte propre (0,29) ; **N4** |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
@@ -103,9 +113,8 @@ externes** et la **prochaine action**.
 
 **N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
 mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
-OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
-**Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
-**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
+OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
+**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4 ; N6.6f **fait** (reste section `rsn`, moteur Rust, chef `v14`).
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.

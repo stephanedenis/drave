@@ -5,13 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **1 session(s)** · **5 thème(s)**
+**17 commits** · **2 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 6 | [distribue.md](distribue.md) |
+| docs | 1 | [docs.md](docs.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 4 | [moteur.md](moteur.md) |
@@ -21,6 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 0.2 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 17.5 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -43,6 +45,7 @@
 | 13:39 | `f69481f31` | A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down |
 | 14:51 | `2e36b2469` | A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage |
 | 15:04 | `b44dce54e` | A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0) |
+| 15:08 | `14749a2a4` | journal — régénération après les essais A5.4 |
 
 ## Le récit de la journée (écrit à la main)
 

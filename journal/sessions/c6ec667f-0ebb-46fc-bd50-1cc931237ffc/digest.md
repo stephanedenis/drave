@@ -8133,3 +8133,58 @@ b44dce54e A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignable
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -m \"journal — régénération après les essais A5.4\" 2>&1 | tail -4; echo ---; git status --short | head; git log --oneline -3", "description": "Commit regenerated journal files"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-382]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-382", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 14749a2a4] journal — régénération après les essais A5.4
+ 10 files changed, 91 insertions(+), 19 deletions(-)
+---
+ m tools/structures
+14749a2a4 journal — régénération après les essais A5.4
+b44dce54e A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+2e36b2469 A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Essai refait : les 3 cartes joignables sont saines, 1-3.2 toujours absente, lien down
+
+## Essai refait (14 h 59 → 15 h 05)
+
+**USB — toujours 3/4 :**
+- **1-3.1** ✅ (ré-énumérée, stable) — **débloquée** : elle lit maintenant **`0xA5A501E6`** (`tx_stable = 1`) au lieu de `0xA5A501E4`.
+- **1-3.2** ❌ **toujours absente** : le port 2 du hub échoue (`Cannot enable. Maybe the USB cable is bad?` → `unable to enumerate USB device`).
+- **1-3.3** ✅ **stable** cette fois (reprogrammée sans coupure).
+- **1-3.4** ✅ stable.
+
+**Les 3 cartes joignables sont reprogrammées avec succès** (20 commandes, 0 erreur) et sont **toutes saines** :
+
+| carte | statut |
+|---|---|
+| 1-3.1 | **`0xA5A501E6`** (TX stable) |
+| 1-3.3 | **`0xA5A501E6`** (TX stable) |
+| 1-3.4 | **`0xA5A501E6`** (TX stable) |
+
+**Optique et lien :**
+- `p6p1` : **2/4** (voies 1 et 2 à −40 dBm ; voies 3 et 4 à −22,6 / −17,0) ;
+- `p6p2` : **3/4** (voie 1 à −40 ; voies 2–4 à −22,8 / −22,6 / −18,2) ;
+- `carrier 0` sur les deux ports ; `down`/`up` puis **forçage 40G** (`ethtool -s speed 40000 autoneg off`) : aucun changement ; `dmesg` mlx4 propre.
+- Un 40GBASE-R a besoin des **4 voies** : avec 2/4 et 3/4, le verrouillage est impossible. À noter : à 14 h 50, `p6p2` avait vu **4/4** (cartes encore sur l'ancien design `0xA5A501E0`) — le câblage peut donc porter 4 voies ; c'est la **voie 1** qui manque avec le design courant (et la voie 2 de `p6p1`).
+
+**Consigné et committé** : `reports/rapport-usb-4-liens.md` (§ 7), `reports/usb-4-liens.json`, `docs/pilotage/en-cours.md` — commits `b44dce54e` et `14749a2a4`. Revue de documentation et état **verts** (1 986 mots).
+
+**Ce qu'il reste à faire côté matériel :**
+1. **Le câble/port de `1-3.2`** (port 2 du hub) — seul JTAG encore manquant.
+2. **Les voies optiques manquantes** : voie 1 (les deux ports) et voie 2 de `p6p1` — nettoyer/réchanger le MPO ou vérifier le brin ; le **DAC 40G passif** ou un **module SR4 avec CDR** reste le test qui tranche pour le verrouillage.
+3. Le sens **NIC → FPGA** (dernier I2C : 0/4) n'a pas été re-mesuré depuis tes changements.
+
+Je peux enchaîner sur le **re-mesure du sens NIC → FPGA** (il faut recompiler le design I2C avec l'offset 0x2A) ou attendre que tu aies stabilisé les câbles — dis-moi.
+

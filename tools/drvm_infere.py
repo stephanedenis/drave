@@ -187,6 +187,12 @@ def main() -> None:
     ap.add_argument("--prompt", default="La France est un pays")
     ap.add_argument("--n", type=int, default=16)
     ap.add_argument("--rsn", default=None, help="un document RSN à vérifier AVANT de calculer")
+    ap.add_argument("--rsn-texte", default=None,
+                    help="N6.6f : un texte dont le moteur EXÉCUTE les blocs RSN (identite, flou)")
+    ap.add_argument("--rsn-fichier", default=None,
+                    help="N6.6f : un fichier texte dont le moteur EXÉCUTE les blocs RSN")
+    ap.add_argument("--rsn-blocs", default="identite,flou",
+                    help="les blocs RSN à exécuter, séparés par des virgules (defaut : identite,flou)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     # LA PORTE DU SENS (N6.6c). Si le moteur doit émettre un RSN, il le VÉRIFIE d'abord :
@@ -206,6 +212,46 @@ def main() -> None:
             print("REFUS RSN : " + ",".join(refus), file=sys.stderr)
             sys.exit(3)
         rsn_info = {"valide": True, "sha256": doc.get("sha256"), "produit": doc.get("identites", {}).get("produit")}
+    # N6.6f — LE MOTEUR EXÉCUTE LES BLOCS `identite` ET `flou`. L'entrée est la surface lue
+    # par l'instrument ; M (corps exact, produit, hash) et F (degrés, inconnu, statut Ł3)
+    # sont exécutés dans l'ordre demandé, le document est vérifié par le codec et l'identité
+    # (hash) est tracée. Un kind inconnu ou une composition incomplète est refusé, jamais ignoré.
+    if a.rsn_texte is not None or a.rsn_fichier is not None:
+        import json as _json
+        from tools.rsn_blocs import RefusBloc, executer_blocs
+        if a.rsn_texte is not None and a.rsn_fichier is not None:
+            print("REFUS RSN : RSN_BLOC (donner --rsn-texte ou --rsn-fichier, pas les deux)",
+                  file=sys.stderr)
+            sys.exit(3)
+        if a.rsn_fichier is not None:
+            try:
+                texte_rsn = pathlib.Path(a.rsn_fichier).read_text(encoding="utf-8")
+            except Exception as exc:
+                print(f"REFUS RSN : RSN_LISIBLE ({exc})", file=sys.stderr)
+                sys.exit(3)
+        else:
+            texte_rsn = a.rsn_texte
+        try:
+            r = executer_blocs(texte_rsn, a.rsn_blocs)
+        except RefusBloc as exc:
+            print(f"REFUS RSN : {exc.code} ({exc.message})", file=sys.stderr)
+            sys.exit(3)
+        doc = r["doc"]
+        sortie = {"schema": "drave.rsn-execution", "version": 1, "moteur": "numpy",
+                  "blocs": r["config"],
+                  "rsn": {"valide": True, "sha256": doc["sha256"],
+                          "produit": doc["identites"]["produit"],
+                          "statut_l3": doc["annotation"]["statut_l3"],
+                          "inconnu": doc["annotation"]["inconnu"],
+                          "couverture": doc["annotation"]["couverture"]},
+                  "trace": r["trace"], "durees_ms": r["durees_ms"], "document": doc}
+        if rsn_info:
+            sortie["rsn_entree"] = rsn_info
+        if a.json:
+            print(_json.dumps(sortie, ensure_ascii=False))
+        else:
+            print(_json.dumps(doc, ensure_ascii=False, indent=1))
+        return
     t, cfg, impls = charger(a.drvm)
     texte = greedy(t, cfg, a.prompt, a.n, min(cfg["window"], 1024), impls)
     if a.json:

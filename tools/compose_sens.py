@@ -35,41 +35,13 @@ TAU_HAUT = 0.01   # mesuré (flou-calibration) : 0/2 922 basculements au-dessus 
 
 
 def composer(decomp, texte: str) -> dict:
-    """Le pipeline N → F → M sur un texte ; rend le document, la validation et la cohérence."""
-    c = construire(decomp, texte)
-    doc = encoder(c["body"], c["annotation"])
-    refus = verifier(doc)
-    # la cohérence : le corps est un résumé des degrés ; les deux viennent du même instrument.
-    atomes_corps = set(doc["corps"]["atomes"])
-    atomes_degres = {a for a, v in doc["annotation"]["degres"].items() if v > 0}
-    # le statut Ł3 : vrai si le degré atteint τ, inconnu si le degré est faible ou la couverture
-    # est trouée, faux si le degré est nul ET la couverture est complète.
-    inconnu = doc["annotation"]["inconnu"]
-    statuts = {}
-    for a, v in doc["annotation"]["degres"].items():
-        if v >= TAU_HAUT:
-            statuts[a] = "vrai"
-        elif v > 0 or inconnu > 0:
-            statuts[a] = "inconnu"
-        else:
-            statuts[a] = "faux"
-    n_vrai = sum(1 for s in statuts.values() if s == "vrai")
-    n_inconnu = sum(1 for s in statuts.values() if s == "inconnu")
-    n_faux = sum(1 for s in statuts.values() if s == "faux")
-    coherence = {
-        "atomes_corps_inclus_degres": atomes_corps <= atomes_degres,
-        "produit_recalcule": str(recalculer_produit(doc["corps"]["atomes"])) == doc["identites"]["produit"],
-        "hash_recalcule": sha(canonique(doc["corps"])) == doc["identites"]["hash"] == doc["sha256"],
-        "statuts_coherents": all(statuts[a] == "vrai" for a in atomes_corps if doc["annotation"]["degres"][a] >= TAU_HAUT),
-        "doc_valide": refus == [],
-    }
-    return {"texte": texte, "jetons": c["jetons"], "contenus": c["contenus"],
-            "atomes_corps": sorted(atomes_corps), "produit": doc["identites"]["produit"],
-            "produit_chiffres": len(doc["identites"]["produit"]), "hash": doc["identites"]["hash"],
-            "degres": doc["annotation"]["degres"], "inconnu": inconnu,
-            "statuts": statuts, "statuts_compte": {"vrai": n_vrai, "inconnu": n_inconnu, "faux": n_faux},
-            "refus": refus, "coherence": coherence, "coherent": all(coherence.values()),
-            "doc": doc}
+    """Le pipeline M → F → N sur un texte, exécuté par les blocs du moteur (N6.6f).
+
+    Le corps (M), l'annotation floue (F) et la validation (N) sont ceux de
+    `tools/rsn_blocs.py` : la composition outillée et le moteur exécutent les mêmes blocs.
+    """
+    from tools.rsn_blocs import composer as _composer
+    return _composer(decomp, texte)
 
 
 def main():

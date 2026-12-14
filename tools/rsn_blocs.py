@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""rsn_blocs.py — N6.6f : le moteur exécute les blocs `identite` et `flou` sur un texte.
+
+POURQUOI. La composition des trois mondes (N6.6e) était **outillée** par `compose_sens.py`,
+pas **exécutée par le moteur** : un script lisait la surface, calculait le corps et les
+degrés, et le moteur ne connaissait que le refus d'un `rsn` invalide (`--rsn`, N6.6c).
+Ce module porte les deux blocs classiques du contrat (`docs/implantation/format-rsn.md` § 7) :
+
+  - **`identite`** (M, mathématique, déterministe) : `atomes`, `ordre`, `niveaux` → le corps
+    exact, le produit de premiers (`produit`) et le hash (`SHA-256` du corps canonique) ;
+  - **`flou`** (F, degrés, déterministe) : les degrés V14 et la couverture du lexique →
+    `statut_l3` (τ_haut mesuré, 0,01), `inconnu`, `couverture` — l'absence n'est certifiée
+    que si la couverture est complète.
+
+L'entrée des deux blocs est **la même** : ce que l'instrument rend de la surface
+(`rsn_atomes.surface`). Le moteur (`tools/drvm_infere.py --rsn-texte/--rsn-fichier`)
+exécute la configuration de blocs demandée, assemble le document RSN, le **vérifie** avec le
+codec et **trace** l'identité dans le rejeu. Un `kind` inconnu, un bloc dupliqué ou une
+composition incomplète sont **refusés** (`RSN_BLOC`, code 3) — jamais ignorés.
+
+LE CONTRÔLE NÉGATIF. Un kind inconnu est refusé ; un document corrompu reste refusé ; le
+mélange de mots garde le produit et change le hash ; deux exécutions rendent le même
+document et la même trace.
+
+USAGE.
+  python3 tools/rsn_blocs.py --texte "La France est un pays"
+  python3 tools/rsn_blocs.py --mesure --articles 3 --json reports/rsn-blocs.json
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import datetime
+import io
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import time
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.rsn_codec import canonique, encoder, produit as produit_codec, sha, verifier  # noqa: E402
+from tools.rsn_atomes import charger_decomposeur, melange_mots, surface  # noqa: E402
+
+TAU_HAUT = 0.01          # seuil Ł3 mesuré (flou-calibration, N6.2c)
+BLOCS_CONNUS = ("identite", "flou")
+BLOCS_REQUIS = ("identite", "flou")
+
+
+class RefusBloc(ValueError):
+    """Un refus nommé du moteur de blocs — `code` suit la table de `format-rsn.md` § 6."""
+
+    def __init__(self, code: str, message: str = ""):
+        self.code = code
+        self.message = message
+        super().__init__(f"{code}{(' : ' + message) if message else ''}")
+
+
+def charger_instrument():
+    """Charge le décomposeur sans polluer la sortie du moteur (il imprime son chargement)."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        return charger_decomposeur()
+
+
+def instrumenter(decomp, texte: str) -> dict:
+    """L'instrument : ce que la surface rend, avant les mondes M et F.
+
+    Une seule lecture du texte pour les deux blocs — identite ne relit pas les degrés,
+    flou ne relit pas l'ordre.
+    """
+    with contextlib.redirect_stdout(io.StringIO()):
+        s = surface(decomp, texte)
+    return {
+        "texte": texte,
+        "jetons": s["jetons"], "contenus": s["contenus"],
+        "comptes": dict(s["comptes"]), "sequence": "".join(s["sequence"]),
+        "roles": list(s["roles"]), "degres": dict(s["degres"]),
+        "inconnus": s["inconnus"], "confiances": list(s["confiances"]),
+    }
+
+
+def normaliser_blocs(blocs=None) -> list[dict]:
+    """Accepte `"identite,flou"`, `["identite", "flou"]` ou `[{"id","kind"}, ...]`."""
+    if blocs is None:
+        blocs = list(BLOCS_REQUIS)
+    if isinstance(blocs, str):
+        blocs = [x.strip() for x in blocs.split(",") if x.strip()]
+    if not isinstance(blocs, list) or not blocs:
+        raise RefusBloc("RSN_BLOC", "aucun bloc à exécuter")
+    config = []
+    for b in blocs:
+        if isinstance(b, str):
+            id_, kind = b, b
+        elif isinstance(b, dict):
+            id_, kind = b.get("id"), b.get("kind")
+            if not isinstance(id_, str) or not id_ or not isinstance(kind, str):
+                raise RefusBloc("RSN_BLOC", f"bloc mal formé : {b!r}")
+        else:
+            raise RefusBloc("RSN_BLOC", f"bloc mal formé : {b!r}")
+        if not isinstance(id_, str) or not id_:
+            raise RefusBloc("RSN_BLOC", f"identifiant de bloc invalide : {id_!r}")
+        if kind not in BLOCS_CONNUS:
+            raise RefusBloc("RSN_BLOC", f"kind de bloc inconnu : {kind}")
+        config.append({"id": id_, "kind": kind})
+    ids = [b["id"] for b in config]
+    if len(set(ids)) != len(ids):
+        raise RefusBloc("RSN_BLOC", "bloc dupliqué : " + ", ".join(sorted({x for x in ids if ids.count(x) > 1})))
+    kinds = [b["kind"] for b in config]
+    if len(set(kinds)) != len(kinds):
+        raise RefusBloc("RSN_BLOC", "kind dupliqué : " + ", ".join(sorted({x for x in kinds if kinds.count(x) > 1})))
+    manque = [k for k in BLOCS_REQUIS if k not in kinds]
+    if manque:
+        raise RefusBloc("RSN_BLOC", "composition incomplète, blocs manquants : " + ", ".join(manque))
+    return config
+
+
+def bloc_identite(entree: dict) -> dict:
+    """M — le corps exact, le produit de premiers, le hash du corps canonique."""
+    corps = {
+        "atomes": {a: int(n) for a, n in entree["comptes"].items() if int(n) > 0},
+        "ordre": str(entree["sequence"]),
+        "niveaux": list(entree["roles"]),
+    }
+    p = produit_codec(corps["atomes"])
+    h = sha(canonique(corps))
+    return {"corps": corps, "identites": {"produit": str(p), "hash": h}, "sha256": h}
+
+
+def bloc_flou(entree: dict, tau: float = TAU_HAUT) -> dict:
+    """F — les degrés, l'inconnu, la couverture et le statut Ł3 (règle mesurée, N6.2c)."""
+    inconnus, contenus = int(entree["inconnus"]), int(entree["contenus"])
+    inconnu = round(inconnus / max(contenus, 1), 4)
+    couverture = round(1.0 - inconnus / max(contenus, 1), 4)
+    # le seuil compare le degré de l'instrument (non arrondi) ; l'annotation est arrondie à 6.
+    statut_l3 = {
+        a: ("vrai" if v >= tau else ("inconnu" if v > 0 or inconnus else "faux"))
+        for a, v in entree["degres"].items()
+    }
+    confiance = round(sum(entree["confiances"]) / len(entree["confiances"]), 4) if entree["confiances"] else None
+    fonction = round((entree["jetons"] - contenus) / max(entree["jetons"], 1), 4)
+    return {
+        "degres": {a: round(v, 6) for a, v in entree["degres"].items()},
+        "statut_l3": statut_l3, "inconnu": inconnu, "couverture": couverture,
+        "tau_haut": tau, "confiance": confiance, "fonction": fonction, "langue": "eng",
+    }
+
+
+def executer_sur_entree(entree: dict, blocs=None, tau: float = TAU_HAUT) -> dict:
+    """Exécute les blocs sur une entrée déjà lue, assemble et vérifie le document RSN."""
+    config = normaliser_blocs(blocs)
+    sorties, trace, durees = {}, [], {}
+    for b in config:
+        t0 = time.perf_counter()
+        if b["kind"] == "identite":
+            out = bloc_identite(entree)
+            synthese = {"hash": out["sha256"], "produit_chiffres": len(out["identites"]["produit"])}
+        else:
+            out = bloc_flou(entree, tau)
+            synthese = {
+                "statut_l3": {k: sum(1 for v in out["statut_l3"].values() if v == k)
+                              for k in ("vrai", "inconnu", "faux")},
+                "inconnu": out["inconnu"], "couverture": out["couverture"],
+            }
+        durees[b["kind"]] = round((time.perf_counter() - t0) * 1000.0, 3)
+        sorties[b["kind"]] = out
+        trace.append({"id": b["id"], "kind": b["kind"], "sortie": synthese})
+    ident, flou = sorties["identite"], sorties["flou"]
+    annotation = {
+        "degres": flou["degres"], "confiance": flou["confiance"],
+        "inconnu": flou["inconnu"], "couverture": flou["couverture"],
+        "fonction": flou["fonction"], "langue": flou["langue"],
+        "statut_l3": flou["statut_l3"],
+    }
+    doc = encoder(ident["corps"], annotation)
+    if doc["identites"] != ident["identites"] or doc["sha256"] != ident["sha256"]:
+        raise RefusBloc("RSN_HASH", "l'identité du bloc identite diffère du codec")
+    refus = verifier(doc)
+    if refus:
+        raise RefusBloc(",".join(refus), "le document composé est refusé")
+    return {
+        "doc": doc,
+        "trace": {"blocs": trace, "hash": doc["sha256"], "produit": doc["identites"]["produit"]},
+        "sorties": sorties, "durees_ms": durees, "config": config,
+        "entree": {k: v for k, v in entree.items() if k != "texte"},
+    }
+
+
+def executer_blocs(texte: str, blocs=None, decomp=None, entree: dict | None = None) -> dict:
+    """Le point d'entrée du moteur : un texte (ou une entrée) → un document RSN exécuté."""
+    if entree is None:
+        if decomp is None:
+            decomp, _ = charger_instrument()
+        entree = instrumenter(decomp, texte)
+    res = executer_sur_entree(entree, blocs)
+    res["texte"] = texte
+    return res
+
+
+def composer(decomp, texte: str) -> dict:
+    """La composition M → F → N (N6.6e) par les mêmes blocs que le moteur (N6.6f).
+
+    Rend la forme attendue par `compose_sens.py` et `drave_quotidien.py compose` : les
+    identités, les degrés, les statuts, la cohérence et le document.
+    """
+    r = executer_blocs(texte, ["identite", "flou"], decomp=decomp)
+    doc = r["doc"]
+    atomes_corps = set(doc["corps"]["atomes"])
+    atomes_degres = {a for a, v in doc["annotation"]["degres"].items() if v > 0}
+    statuts = doc["annotation"]["statut_l3"]
+    n_vrai = sum(1 for s in statuts.values() if s == "vrai")
+    n_inconnu = sum(1 for s in statuts.values() if s == "inconnu")
+    n_faux = sum(1 for s in statuts.values() if s == "faux")
+    refus = verifier(doc)
+    coherence = {
+        "atomes_corps_inclus_degres": atomes_corps <= atomes_degres,
+        "produit_recalcule": str(produit_codec(doc["corps"]["atomes"])) == doc["identites"]["produit"],
+        "hash_recalcule": sha(canonique(doc["corps"])) == doc["identites"]["hash"] == doc["sha256"],
+        "statuts_coherents": all(statuts[a] == "vrai" for a in atomes_corps
+                                 if doc["annotation"]["degres"][a] >= TAU_HAUT),
+        "doc_valide": refus == [],
+    }
+    e = r["entree"]
+    return {
+        "texte": texte, "jetons": e["jetons"], "contenus": e["contenus"],
+        "atomes_corps": sorted(atomes_corps), "produit": doc["identites"]["produit"],
+        "produit_chiffres": len(doc["identites"]["produit"]), "hash": doc["identites"]["hash"],
+        "degres": doc["annotation"]["degres"], "inconnu": doc["annotation"]["inconnu"],
+        "statuts": statuts,
+        "statuts_compte": {"vrai": n_vrai, "inconnu": n_inconnu, "faux": n_faux},
+        "refus": refus, "coherence": coherence, "coherent": all(coherence.values()),
+        "doc": doc, "trace": r["trace"], "durees_ms": r["durees_ms"],
+    }
+
+
+# ───────────────────────────────────────────────────────────── mesures N6.6f
+def _lancer_engine(texte_fichier: str, blocs: str = "identite,flou",
+                   rsn: str | None = None,
+                   drvm: str = "work/n2ac/mix1024-60k.drvm") -> tuple[int, dict | None, str, float]:
+    cmd = [sys.executable, str(RACINE / "tools/drvm_infere.py"),
+           "--drvm", str(RACINE / drvm)]
+    if rsn is not None:
+        cmd += ["--rsn", rsn]
+    else:
+        cmd += ["--rsn-fichier", texte_fichier, "--rsn-blocs", blocs]
+    cmd += ["--json"]
+    t0 = time.perf_counter()
+    p = subprocess.run(cmd, capture_output=True, text=True, cwd=str(RACINE))
+    ms = (time.perf_counter() - t0) * 1000.0
+    out = None
+    if p.returncode == 0 and p.stdout.strip():
+        try:
+            out = json.loads(p.stdout)
+        except json.JSONDecodeError:
+            out = None
+    return p.returncode, out, p.stderr, ms
+
+
+def mesurer(json_path: pathlib.Path, articles: int = 3) -> dict:
+    """Exécute le moteur (CLI) sur des articles de la DUDH, mesure et contrôle."""
+    decomp, _ = charger_instrument()
+    textes = {}
+    for ligne in open(RACINE / "data/udhr/articles.jsonl", encoding="utf-8"):
+        d = json.loads(ligne)
+        if d.get("iso3") == "eng" and isinstance(d.get("art"), int) and 1 <= d["art"] <= articles:
+            textes[d["art"]] = d["texte"]
+    frm = json.loads((RACINE / "reports/format-rsn.json").read_text(encoding="utf-8"))
+    comp = json.loads((RACINE / "reports/composition-sens.json").read_text(encoding="utf-8"))
+    comp_par_art = {x["article"]: x for x in comp.get("textes", [])}
+    lignes = []
+    refus = {}
+    cout_engine_ms = None
+    with tempfile.TemporaryDirectory(prefix="rsn-blocs-") as tmp:
+        tmp = pathlib.Path(tmp)
+        for art, texte in sorted(textes.items()):
+            f_txt = tmp / f"art{art}.txt"
+            f_txt.write_text(texte, encoding="utf-8")
+            code1, out1, err1, ms1 = _lancer_engine(str(f_txt))
+            code2, out2, err2, _ = _lancer_engine(str(f_txt))
+            if code1 != 0 or code2 != 0 or out1 is None or out2 is None:
+                raise RuntimeError(f"article {art} : le moteur a échoué ({code1}/{code2}) : {err1} {err2}")
+            doc1, doc2 = out1["document"], out2["document"]
+            deterministe = (doc1 == doc2 and out1["trace"] == out2["trace"])
+            # l'entrée de référence : les blocs exécutés en processus (coût des blocs seul)
+            r_in = executer_blocs(texte, ["identite", "flou"], decomp=decomp)
+            # croisement avec le codec/format RSN déjà committé (27/11)
+            ref = frm["documents"].get(str(art))
+            egale_format = bool(ref and ref["corps"] == doc1["corps"]
+                                and ref["identites"] == doc1["identites"] and ref["sha256"] == doc1["sha256"])
+            # croisement avec la composition N6.6e committée
+            c = comp_par_art.get(art)
+            egale_comp = bool(c and c["hash"][:16] == doc1["sha256"][:16]
+                              and c["produit_chiffres"] == len(doc1["identites"]["produit"])
+                              and c["atomes"] == len(doc1["corps"]["atomes"]))
+            # contrôle : le mélange de mots (le sac tient, l'ordre change)
+            f_mel = tmp / f"art{art}-melange.txt"
+            f_mel.write_text(melange_mots(texte, 0), encoding="utf-8")
+            cm, outm, errm, _ = _lancer_engine(str(f_mel))
+            if cm != 0 or outm is None:
+                raise RuntimeError(f"article {art} mélangé : le moteur a échoué ({cm}) : {errm}")
+            docm = outm["document"]
+            melange_meme_produit = docm["identites"]["produit"] == doc1["identites"]["produit"]
+            melange_hash_different = docm["sha256"] != doc1["sha256"]
+            melange_memes_degres = docm["annotation"]["degres"] == doc1["annotation"]["degres"]
+            statuts = {k: sum(1 for v in doc1["annotation"]["statut_l3"].values() if v == k)
+                       for k in ("vrai", "inconnu", "faux")}
+            lignes.append({
+                "article": art, "jetons": r_in["entree"]["jetons"],
+                "contenus": r_in["entree"]["contenus"],
+                "atomes": len(doc1["corps"]["atomes"]),
+                "produit_chiffres": len(doc1["identites"]["produit"]),
+                "hash": doc1["sha256"], "statuts": statuts,
+                "inconnu": doc1["annotation"]["inconnu"],
+                "couverture": doc1["annotation"]["couverture"],
+                "valide": out1["rsn"]["valide"], "trace": out1["trace"],
+                "deterministe": deterministe, "egale_format_rsn": egale_format,
+                "egale_composition_sens": egale_comp,
+                "melange_meme_produit": melange_meme_produit,
+                "melange_hash_different": melange_hash_different,
+                "melange_memes_degres": melange_memes_degres,
+                "ms_blocs": r_in["durees_ms"],
+                "ms_engine": round(ms1, 1),
+            })
+            doc1_corrompu = json.loads(json.dumps(doc1))
+            doc1_corrompu["sha256"] = "0" * 64
+            doc1_corrompu["identites"]["hash"] = "0" * 64
+            f_cor = tmp / f"art{art}-corrompu.json"
+            f_cor.write_text(json.dumps(doc1_corrompu, ensure_ascii=False), encoding="utf-8")
+            if art == 1:
+                # contrôles de refus sur l'article 1
+                c_inconnu, _, e_inconnu, _ = _lancer_engine(str(f_txt), blocs="identite,inconnu")
+                c_manque, _, e_manque, _ = _lancer_engine(str(f_txt), blocs="identite")
+                c_cor, _, e_cor, _ = _lancer_engine(str(f_txt), rsn=str(f_cor))
+                refus = {
+                    "kind_inconnu": {"code": c_inconnu, "nomme": "RSN_BLOC" in e_inconnu,
+                                     "stderr": e_inconnu.strip()},
+                    "bloc_manquant": {"code": c_manque, "nomme": "RSN_BLOC" in e_manque,
+                                      "stderr": e_manque.strip()},
+                    "doc_corrompu": {"code": c_cor, "nomme": "RSN_HASH" in e_cor,
+                                     "stderr": e_cor.strip()},
+                }
+                cout_engine_ms = round(ms1, 1)
+    controles = {
+        "deterministe": all(l["deterministe"] for l in lignes),
+        "egale_format_rsn": all(l["egale_format_rsn"] for l in lignes),
+        "egale_composition_sens": all(l["egale_composition_sens"] for l in lignes),
+        "document_valide": all(l["valide"] for l in lignes),
+        "trace_identite": all(l["trace"]["hash"] == l["hash"] for l in lignes),
+        "melange_meme_produit": all(l["melange_meme_produit"] for l in lignes),
+        "melange_hash_different": all(l["melange_hash_different"] for l in lignes),
+        "melange_memes_degres": all(l["melange_memes_degres"] for l in lignes),
+        "kind_inconnu_refuse": refus["kind_inconnu"]["code"] == 3 and refus["kind_inconnu"]["nomme"],
+        "bloc_manquant_refuse": refus["bloc_manquant"]["code"] == 3 and refus["bloc_manquant"]["nomme"],
+        "doc_corrompu_refuse": refus["doc_corrompu"]["code"] == 3 and refus["doc_corrompu"]["nomme"],
+    }
+    res = {
+        "schema": "drave.rsn-blocs", "version": 1,
+        "date": datetime.date.today().isoformat(),
+        "ligne": "N6.6f",
+        "dispositif": {
+            "outil": "tools/rsn_blocs.py",
+            "moteur": "tools/drvm_infere.py --rsn-texte/--rsn-fichier --rsn-blocs",
+            "blocs": list(BLOCS_CONNUS), "tau_haut": TAU_HAUT,
+            "instrument": "décomposeur Panini à graphe (7 542 mots EN, anglais)",
+            "corpus": "data/udhr/articles.jsonl (eng, articles 1..%d)" % articles,
+        },
+        "articles": lignes,
+        "refus": refus,
+        "cout_moteur_ms": cout_engine_ms,
+        "controles": controles,
+        "controles_vrais": "%d/%d" % (sum(1 for v in controles.values() if v), len(controles)),
+    }
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    json_path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    return res
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--texte", default=None, help="un texte à composer par le moteur de blocs")
+    ap.add_argument("--blocs", default="identite,flou")
+    ap.add_argument("--mesure", action="store_true", help="mesure N6.6f sur la DUDH")
+    ap.add_argument("--articles", type=int, default=3)
+    ap.add_argument("--json", default=str(RACINE / "reports/rsn-blocs.json"))
+    a = ap.parse_args()
+    if a.mesure:
+        res = mesurer(pathlib.Path(a.json), a.articles)
+        print("\n| article | jetons | atomes | produit (ch.) | hash | statuts (v/i/f) | valide | déterm. | = format-rsn | mélange : sac = / hash ≠ |")
+        print("|---:|---:|---:|---:|---|---|:---:|:---:|:---:|:---:|")
+        for l in res["articles"]:
+            s = l["statuts"]
+            print(f"| {l['article']} | {l['jetons']} | {l['atomes']} | {l['produit_chiffres']} | `{l['hash'][:16]}` | "
+                  f"{s['vrai']}/{s['inconnu']}/{s['faux']} | {'oui' if l['valide'] else 'NON'} | "
+                  f"{'oui' if l['deterministe'] else 'NON'} | {'oui' if l['egale_format_rsn'] else 'NON'} | "
+                  f"{'oui' if l['melange_meme_produit'] else 'NON'} / {'oui' if l['melange_hash_different'] else 'NON'} |")
+        print(f"\ncontrôles : {res['controles_vrais']} · refus : {json.dumps(res['refus'], ensure_ascii=False)}")
+        print(f"JSON : {a.json}")
+        sys.exit(0 if all(res["controles"].values()) else 1)
+    try:
+        if a.texte is not None:
+            r = executer_blocs(a.texte, a.blocs)
+            sortie = {"schema": "drave.rsn-execution", "version": 1,
+                      "blocs": r["config"], "rsn": {"valide": True, "sha256": r["doc"]["sha256"],
+                                                     "produit": r["doc"]["identites"]["produit"]},
+                      "trace": r["trace"], "durees_ms": r["durees_ms"], "document": r["doc"]}
+            print(json.dumps(sortie, ensure_ascii=False, indent=1))
+        else:
+            ap.print_help()
+    except RefusBloc as exc:
+        print(f"REFUS RSN : {exc.code} ({exc.message})", file=sys.stderr)
+        sys.exit(3)
+
+
+if __name__ == "__main__":
+    main()

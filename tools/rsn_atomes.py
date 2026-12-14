@@ -73,8 +73,14 @@ def charger_decomposeur():
     return d, graphe
 
 
-def corps(decomp, texte: str) -> dict:
-    """Le corps exact + l'annotation floue d'un texte."""
+def surface(decomp, texte: str) -> dict:
+    """L'INSTRUMENT : ce que la surface rend, avant les mondes M et F (N6.6f).
+
+    Séparer la lecture de la surface de ses deux lectures garanties permet aux blocs
+    `identite` (M : le corps exact, le produit, le hash) et `flou` (F : les degrés,
+    l'inconnu, le statut Ł3) de consommer la **même** entrée — celle que le moteur
+    exécute — au lieu de relire le texte chacun de son côté.
+    """
     r = decomp.decompose(texte)
     sequence, roles = [], []
     comptes = {s: 0 for s, _ in ATOMES}
@@ -110,25 +116,38 @@ def corps(decomp, texte: str) -> dict:
             comptes[dominant] += 1
     total = sum(degres.values())
     degres = {s: (v / total if total else 0.0) for s, v in degres.items()}
+    return {
+        "jetons": len(r.tokens), "contenus": contenus,
+        "comptes": comptes, "sequence": sequence, "roles": roles,
+        "degres": degres, "inconnus": inconnus, "confiances": confiances,
+    }
+
+
+def corps(decomp, texte: str) -> dict:
+    """Le corps exact + l'annotation floue d'un texte."""
+    s = surface(decomp, texte)
+    comptes, sequence, roles = s["comptes"], s["sequence"], s["roles"]
+    inconnus, contenus, confiances = s["inconnus"], s["contenus"], s["confiances"]
+    degres = s["degres"]
     produit = 1
-    for s, n in comptes.items():
+    for a, n in comptes.items():
         if n:
-            produit *= PREMIER[s] ** n
-    body = {"version": 0, "atomes": {s: n for s, n in comptes.items() if n},
+            produit *= PREMIER[a] ** n
+    body = {"version": 0, "atomes": {a: n for a, n in comptes.items() if n},
             "ordre": "".join(sequence), "niveaux": roles}
     annotation = {
-        "degres": {s: round(v, 6) for s, v in degres.items()},
+        "degres": {a: round(v, 6) for a, v in degres.items()},
         "confiance": round(sum(confiances) / len(confiances), 4) if confiances else None,
         "inconnu": round(inconnus / max(contenus, 1), 4),
         "couverture": round(1.0 - inconnus / max(contenus, 1), 4),
-        "fonction": round((len(r.tokens) - contenus) / max(len(r.tokens), 1), 4),
+        "fonction": round((s["jetons"] - contenus) / max(s["jetons"], 1), 4),
         "langue": "eng",
-        "statut_l3": {s: ("vrai" if v >= TAU_VRAI else
+        "statut_l3": {a: ("vrai" if v >= TAU_VRAI else
                                ("inconnu" if inconnus else "faux"))
-                      for s, v in degres.items()},
+                      for a, v in degres.items()},
     }
     return {
-        "jetons": len(r.tokens), "contenus": contenus,
+        "jetons": s["jetons"], "contenus": contenus,
         "atomes_distincts": sum(1 for n in comptes.values() if n),
         "produit": str(produit),
         "produit_chiffres": len(str(produit)),

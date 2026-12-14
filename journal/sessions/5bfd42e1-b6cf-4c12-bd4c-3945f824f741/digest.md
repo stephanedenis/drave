@@ -1,0 +1,3301 @@
+# Session DSH — relecture
+
+- identifiant : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-12-14 17:27:34
+- agent : standard
+
+
+## Tour 1
+
+### 👤 Utilisateur
+
+avance sur les travaux ne nécessitant pas de FPGA
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 👤 Utilisateur
+
+<system-reminder>
+A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Lecture de l'état courant et de la roadmap
+
+- **bash** `{"command": "git status --short | head -50; echo \"---\"; git log --oneline -5", "description": "Check git status and recent commits"}`
+
+  ```
+M journal/sessions/MANIFEST.md
+ M journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md
+ M journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md
+ m tools/structures
+---
+14749a2a4 journal — régénération après les essais A5.4
+b44dce54e A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+2e36b2469 A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage
+f69481f31 A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down
+2384166c6 A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %
+  ```
+
+- **read** `{"file_path": "docs/pilotage/en-cours.md"}`
+- **read** `{"file_path": "docs/pilotage/roadmap.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 066 f. / 1 550 JSON**)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17: > le ho
+… [12717 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+1: # La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+2: 
+3: > **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
+4: > lignes **S** (structures), **L** (bloc langue), **D** (données).
+5: > L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+6: > contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+7: >
+8: > **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+9: > [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+10: > [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+11: > dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+12: > [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-
+… [46376 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des sessions actives et du contexte récent
+
+- **bash** `{"command": "python3 tools/sessions.py --status 2>&1 | head -80; echo \"---\"; ls journal/ | tail -10; echo \"---\"; ls journal/2026-12-14/ 2>/dev/null | head -30", "description": "Check active sessions and recent journal"}`
+
+  ```
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 56586 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 62453 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 64527 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 57093 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb-e22a-
+… [3825 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short; echo \"---\"; git diff --stat | tail -20; echo \"---\"; git branch -vv | head -5", "description": "Inspect working tree and branch state"}`
+
+  ```
+M journal/sessions/MANIFEST.md
+ M journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md
+ M journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md
+ m tools/structures
+---
+ journal/sessions/MANIFEST.md                       |  2 +-
+ .../c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md | 55 ++++++++++++++++++++++
+ .../rapport.md                                     | 35 +++++++++++++-
+ tools/structures                                   |  0
+ 4 files changed, 89 insertions(+), 3 deletions(-)
+---
+  backup/pre-scrub-20261101-133055 5d5c1ee93 DONNÉES — LES DIX LANGUES SONT LÀ : 21,6 M ARTICLES, 31,4 G CARACTÈRES, 38,8 GO, 0 FUITE
+  master                           f80a173b4 [origin/master] Dernier lot du 01/12 — les 9 grammaticalité du banc de nuit et la courbe PPL wikitext2 (16), les sessions des sous-agents (palier 1, porte, OCR) ; état à 899 fiches / 1 370 JSON
+  s/close                          1d2cd6af4 ÉTAT — HEURE 16 H 33 ; B13 165/165 (CANDIDATS VERBES), D RESTAURÉ 62, 2 048 À 3 950 PAS
+* s/v7                             14749a2a4 [origin/s/v7: ahead 236] journal — régénération après les essais A5.4
+  ```
+
+### 🤖 Assistant
+
+⏵ Examen de la session récente et du journal du jour
+
+- **bash** `{"command": "ls journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/; echo \"---\"; cat journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md | tail -70; echo \"---RAPPORT---\"; tail -50 journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md", "description": "Inspect modified s … [14 caractères tronqués]`
+
+  ```
+digest.md
+rapport.md
+session.v4.jsonl.zstd
+---
+ journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-
+ tools/structures                                                 | 0
+ 9 files changed, 13 insertions(+), 11 deletions(-)
+---
+ journal/2026-12-14/README.md                                     | 7 ++++---
+ journal/2026-12-14/distribue.md                                  | 5 +++--
+ journal/2026-12-14/mesures.md                                    | 2 +-
+ journal/2026-12-14/modele.md                                     | 2 +-
+ journal/2026-12-14/moteur.md                                     | 2 +-
+ journal/2026-12-14/portes.md                                     | 2 +-
+ journal/README.md          
+… [169 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -m \"journal — régénération après les essais A5.4\" 2>&1 | tail -4; echo ---; git status --short | head; git log --oneline -3", "description": "Commit regenerated journal files"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-382]
+The command keeps running in the background. You will be notified when it finishes; read newer output w
+… [8976 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/plan.md 2>/dev/null | head -60; echo \"---\"; tail -30 journal/sessions/MANIFEST.md; echo \"---\"; git diff journal/sessions/MANIFEST.md", "description": "Read session plan and manifest diff"}`
+
+  ```
+---
+| `session-` | 2026-11-16 03:01 | 0.7 Mo | 162 Ko | 1 | 128 | 173 | 6 | 0 |
+| `session-` | 2026-11-07 10:46 | 0.0 Mo | 12 Ko | 1 | 4 | 0 | 0 | 0 |
+| `session-` | 2026-11-16 01:31 | 1.0 Mo | 229 Ko | 1 | 189 | 214 | 0 | 0 |
+| `session-` | 2026-11-16 05:21 | 0.7 Mo | 145 Ko | 1 | 149 | 162 | 1 | 0 |
+| `session-` | 2026-11-16 03:27 | 0.9 Mo | 201 Ko | 1 | 190 | 244 | 5 | 0 |
+| `session-` | 2026-11-15 09:44 | 0.7 Mo | 140 Ko | 1 | 141 | 156 | 1 | 0 |
+| `session-` | 2026-11-14 00:41 | 0.6 Mo | 138 Ko | 1 | 99 | 126 | 0 | 0 |
+| `session-` | 2026-11-15 11:05 | 1.1 Mo | 226 Ko | 1 | 186 | 230 | 1 | 0 |
+| `session-` | 2026-11-14 05:43 | 0.7 Mo | 147 Ko | 1 | 121 | 138 | 1 | 0 |
+| `session-` | 2026-11-15 12:40 | 0.7 Mo | 113 Ko | 1 | 97 | 102 | 0 | 0 |
+| `session-` | 2026-11-15 22:35 | 1.0 Mo | 179 Ko | 1 | 148 | 177 | 1 | 0 |
+| `session-` | 2026-11-15 23:43 | 1.0 Mo | 248 Ko | 1 | 257 | 287 | 2 | 0 |
+| `session-` | 2026-11-23 11:34 | 0.0 Mo | 13 Ko | 1 | 6 | 1 | 0 | 0 |
+| `session-` | 2026-11-14 03:46 | 0.7 Mo | 134 Ko | 1 | 81 | 114 | 1 | 0 |
+| `session-` | 2026-11-14 03:18 | 0.7 Mo | 162 Ko | 1 | 131 | 155 | 2 | 0 |
+| `session-` | 2026-11-15 02:15 | 0.7 Mo | 160 Ko | 1 | 92 | 156 | 3 
+… [1834 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for f in journal/2026-12-14/*.md; do echo \"=== $f ===\"; head -40 \"$f\"; done", "description": "Read today's journal entries"}`
+
+  ```
+=== journal/2026-12-14/distribue.md ===
+# 2026-12-14 — Régions, flux, protocoles, budgets, pannes
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (6)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 00:22 | `4fddf1822` | A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
+| 02:30 | `27ccfb438` | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
+| 02:38 | `53e548c25` | Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
+| 02:43 | `b648a89da` | A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL | `en-cours.md`, `roadmap.md`, `README.md` (+8) |
+| 13:39 | `f69481f31
+… [10471 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Choix du chantier non-FPGA et vérification des ressources
+
+- **bash** `{"command": "date; echo \"---\"; nvidia-smi --query-gpu=index,name,memory.used,memory.total,utilization.gpu --format=csv 2>&1 | head; echo \"---\"; ps aux | grep -E \"drave|llama|python3.*train|kd2|rope\" | grep -v grep | head -20", "description": "Check time, GPU and running jobs"}`
+
+  ```
+lun 14 déc 2026 17:28:12 EST
+---
+index, name, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, Quadro RTX 5000, 1434 MiB, 16384 MiB, 10 %
+1, Quadro RTX 5000, 2 MiB, 16384 MiB, 0 %
+---
+stephane 1408621  0.2  0.0   7692  4148 ?        Ss   17:27   0:00 bash -c set -euo pipefail umask 077 STAGE=/home/stephane/Data13TB/stephane/backup-staging/dsh-home-2026-12-14 if [ -e "$STAGE" ]; then echo "STAGE already exists: $STAGE"; exit 1; fi mkdir -p "$STAGE" echo "=== rsync ~/.dsh -> $STAGE (exclude backups) ===" rsync -a --exclude='/backups/' /home/stephane/.dsh/ "$STAGE/" du -sh "$STAGE" echo "=== sauve-drave.sh ===" /home/stephane/Data13TB/stephane/backups/sauve-drave.sh "$STAGE" dsh-home 2026-12-14 echo "=== done ==="
+stephane 1408769  0.0  0.0   7692  4152 ?        S    17:27   0:00 /bin/bash /home/stephane/Data13TB/stephane/backups/sauve-drave.sh /home/stephane/Data13TB/stephane/backup-staging/dsh-home-2026-12-14 dsh-home 2026-12-14
+  ```
+
+- **bash** `{"command": "sed -n '1,200p' docs/pilotage/backlog/dependances.md", "description": "Read dependency graph"}`
+
+  ```
+# Le graphe des dépendances du backlog
+
+> **Ce que ce document est.** Le **graphe** que l'index ne peut pas porter : pour chaque item des
+> quatre chantiers (A, B, N, R), ce qu'il attend, ce qu'il débloque, et de **quel type** est
+> l'arête. Il est **vérifié** par `tools/verifie_backlog.py` (arêtes mortes, cycles, priorités
+> inversées, frontière) et **dessiné** dans
+> [`backlog-dependances.svg`](../../schemas/backlog-dependances.svg).
+>
+> **Relevé du 2026-11-25.** 37 fiches, 1 ligne ouverte **sans fiche**, 43 arêtes dures,
+> 3 plafonds. La roadmap donne l'ordre, l'index donne le statut, ce document donne le graphe ;
+> les trois se contredisent s'ils sont écrits trois fois — d'où l'outil.
+
+## 1. Trois types d'arête, et pourquoi un seul ne suffit pas
+
+| type | clé de la fiche | ce que ça veut dire | effet |
+|---|---|---|---|
+| **dure** | `Dépend de` | l'artefact d'entrée n'existe pas encore | la fiche est bloquée, elle ne peut pas être mesurée |
+| **douce** | `Plafonné par` | le travail peut avancer, le résultat est borné par autre chose | la fiche avance, son chiffre est plafonné |
+| **fait** | `Contraint par` | un résultat déjà mesuré fixe le contrat | rien à attendre : la contrai
+… [13136 caractères tronqués]
+  ```
+
+- **bash** `{"command": "head -120 docs/pilotage/backlog/index.md", "description": "Read backlog index"}`
+
+  ```
+# Le backlog des fonctionnalités — index
+
+> **Ce que ce dossier est.** Une **fiche par fonctionnalité** à documenter et à implémenter : le programme
+> **R (le lecteur)** et les lignes ouvertes des programmes A, B et N. Une fiche n'est **pas** un résultat :
+> elle porte le besoin, le contrat, la porte, les contrôles négatifs et ce qui pourrait la rendre fausse. Le
+> résultat, quand il existe, vit dans `reports/`.
+>
+> **La roadmap** est [`../roadmap.md`](../roadmap.md) ; l'**analyse** qui a ouvert le programme R est
+> [`../../theorie/lecture-rapide.md`](../../theorie/lecture-rapide.md) ; l'**état courant** est
+> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **37 fiches** : 20 pour R, 17 pour les lignes
+> ouvertes A/B/N ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
+
+## Comment utiliser une fiche
+
+1. **Lire le besoin et le contrat** — c'est ce qui dit si la fonctionnalité est prête à être codée.
+2. **Vérifier la porte et les contrôles négatifs** — sans eux, la fonctionnalité n'est pas mesurable.
+3. **Écrire la fiche de résultat dans `reports/`** quand la mesure existe, puis mettre à jour la fiche et la
+… [6729 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/sessions.py --status 2>&1 | grep -E \"en cours|en pause|actif\" | head -10; echo \"---\"; cat docs/methode/continuite.md | head -120", "description": "Check active sessions and continuity rules"}`
+
+  ```
+→ **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    a9775987-49a7-4c03 · en pause · 29313 min · tools/cout_api.py, reports/rapport-cout-deux-usages.md, reports/cout-api.json, docs/pilotage/plans-tarif.md, AGENTS.md` (règle 12), docs/methode/ressources.md, docs/pilotage/en-cours.md`.
+---
+# Continuité — cycles longs, sous-agents, état unique
+
+> **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md). Ni planning ni
+> résultats : **qui écrit l'état, quand, et avec quoi on reprend**.
+>
+> **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+> porte sa **prochaine action**, et que la roadmap est à jour — jamais « le temps est écoulé ».
+
+## 1. Les cycles DSH
+
+| réglage | valeur | pourquoi |
+|---|---|---|
+| `max_goal_rounds` | **1 000** (ou le maximum du harnais) | la limite est un **filet**, pas un objectif |
+| goal | **un par programme** (N, B, docs) | recréer un goal à chaque tâche casse la continuité et l'historique |
+| reprise | `update_goal resume` | on reprend le **
+… [5203 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la fiche N2 et de la porte propre
+
+- **bash** `{"command": "cat docs/pilotage/backlog/N2-distillation.md; echo \"=== N4 ===\"; cat docs/pilotage/backlog/N4-usage-sft.md", "description": "Read N2 and N4 backlog fiches"}`
+
+  ```
+# N2 — Distillation native (50 000 séquences)
+
+> **Statut** : en cours · **Priorité** : P1 · **Programme** : N · **Dépend de** : N1
+> **Ligne de roadmap** : N2 · **Fiches de résultat** : `rapport-n2-200k`, `rapport-n2-r11`, `rapport-n2-fenetre`, `rapport-n2-production-fenetre`, `rapport-n2-distillation-native`
+> **Résumé** : Faire tenir le natif sans professeur, sur 50 000 séquences, avec la porte < 2,5 de PPL.
+> **Glossaire** : [distillation](../../theorie/glossaire/entrees/distillation.md) · [professeur / élève](../../theorie/glossaire/entrees/professeur-eleve.md) · [perplexité](../../theorie/glossaire/entrees/perplexite.md) · [BPE](../../theorie/glossaire/entrees/bpe.md).
+
+## Le besoin
+
+Le student plafonne à 2,708 et la porte < 2,5 n'est pas atteinte. Les 130–256 de contexte sont négatifs ; il faut décider si le levier est la donnée, la capacité ou la hiérarchie.
+
+La **hiérarchie** (l'état de section) a été **écartée** : R11 ne la retient pas. Le levier mesuré le **03/11** est la **fenêtre entraînée** (RoPE) — 1 024 est la recette de production.
+
+## L'état
+
+Le budget est mesuré (N2.d) : 2,9355 → 2,8527, mais **sur un jeu contaminé à 32,8 %**. N2.h a
+refait le mètre : corpus dédu
+… [3724 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lt reports/ | head -40; echo \"---\"; grep -rl \"porte propre\" reports/*.md docs | head -20", "description": "List recent reports and search porte propre"}`
+
+  ```
+total 43100
+-rw-r--r--. 1 stephane stephane  148400 14 déc 15:05 INDEX.md
+-rw-------. 1 stephane stephane    7181 14 déc 15:05 rapport-usb-4-liens.md
+-rw-r--r--. 1 stephane stephane    6761 14 déc 15:05 usb-4-liens.json
+-rw-------. 1 stephane stephane   15337 14 déc 10:30 rapport-chrono-couches.md
+-rw-r--r--. 1 stephane stephane   77447 14 déc 10:30 chrono-couches.json
+-rw-r--r--. 1 stephane stephane    4577 14 déc 04:47 placement-lot.json
+-rw-------. 1 stephane stephane    8307 14 déc 02:48 rapport-frontiere-coupe.md
+-rw-r--r--. 1 stephane stephane    6960 14 déc 02:48 frontiere-coupe.json
+-rw-------. 1 stephane stephane    7554 14 déc 02:47 rapport-placement-lot.md
+-rw-------. 1 stephane stephane    6070 14 déc 02:29 rapport-trace-v3.md
+-rw-r--r--. 1 stephane stephane    3351 14 déc 02:29 trace-v3.json
+-rw-------. 1 stephane stephane    7036 14 déc 00:17 rapport-compteur-experts.md
+-rw-r--r--. 1 stephane stephane    4282 14 déc 00:16 compteur-experts.json
+-rw-r--r--. 1 stephane stephane    1613 13 déc 17:42 rapport-connecteurs-carte.md
+-rw-r--r--. 1 stephane stephane    1258 13 déc 17:42 connecteurs-carte.json
+-rw-r--r--. 1 stephane stephane    1401 13 déc 12:13 rapport-ring-chan
+… [2341 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/porte-*.sh | head -60; echo \"---\"; cat REPRISE.md 2>/dev/null | head -80", "description": "List gates and read REPRISE"}`
+
+  ```
+tools/porte-a2.6-experts.sh
+tools/porte-adaptateur-sortie.sh
+tools/porte-audit-drapeaux.sh
+tools/porte-b1110-hybride.sh
+tools/porte-balayage.sh
+tools/porte-banc-performance.sh
+tools/porte-bloc-code.sh
+tools/porte-bloc-linguistique.sh
+tools/porte-bloc-maths.sh
+tools/porte-bloc-tableaux.sh
+tools/porte-budget.sh
+tools/porte-bus.sh
+tools/porte-bus-socket.sh
+tools/porte-c4-retard.sh
+tools/porte-cerveau.sh
+tools/porte-chrono-couches.sh
+tools/porte-cic.sh
+tools/porte-coalescence.sh
+tools/porte-codec-listes.sh
+tools/porte-consolidation.sh
+tools/porte-coupe.sh
+tools/porte-cycle-c2.sh
+tools/porte-deepseek.sh
+tools/porte-delais.sh
+tools/porte-diff-couche.sh
+tools/porte-document.sh
+tools/porte-drvm-listes.sh
+tools/porte-echange-experts.sh
+tools/porte-episodique.sh
+tools/porte-etat.sh
+tools/porte-flux.sh
+tools/porte-fusion.sh
+tools/porte-gain.sh
+tools/porte-greffe.sh
+tools/porte-harnais-invariants.sh
+tools/porte-homeostasie.sh
+tools/porte-horloge.sh
+tools/porte-indice.sh
+tools/porte-jeux.sh
+tools/porte-jumeaux.sh
+tools/porte-lecteur.sh
+tools/porte-lecture.sh
+tools/porte-lexique.sh
+tools/porte-m5-brouillon.sh
+tools/porte-melange.sh
+tools/porte-memoire.sh
+tools/porte-miroir-blocs.sh
+tools/porte-m
+… [5967 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du plan natif et des rapports N2/palier 1
+
+- **bash** `{"command": "cat docs/pilotage/natif-plan.md | head -160", "description": "Read native plan"}`
+
+  ```
+# Le plan du natif — de 34 M (collages) à un modèle qui écrit
+
+> **Ce que ce document est.** Le **plan de travail** du modèle natif : les paliers, leur coût, leur
+> critère de sortie, l'ordre des chantiers. Il part du diagnostic du 16/11
+> ([`rapport-natif-exploitable.md`](../../reports/rapport-natif-exploitable.md)) : le 34 M
+> **modélise** (PPL 2,40) mais **ne compose pas** (le banc de génération). Il ne promet pas de
+> dates : il nomme les **critères** et les **dépendances**.
+
+## 1. Le diagnostic, en une ligne
+
+**La plomberie est faite** (entraînement, génération, service HTTP/Rust, DRVM, distillation, SFT) ;
+**la qualité manque** — et elle se paie en **échelle + données + alignement**, pas en jours.
+
+## 2. Les paliers
+
+| palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
+|---|---|---|---|---|---|
+| **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |
+| **2 — le produit** | **300–600 M** | **10–20 Go** |
+… [5469 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-porte-n2.md | head -140; echo \"=== ETAT ===\"; cat reports/rapport-etat-n2.md | head -100", "description": "Read N2 gate and state reports"}`
+
+  ```
+# N2 — la porte propre outillée : 2,7856 reproduit, `tools/porte-n2.sh` verte en non-régression, seuil 2,5 manqué de 0,2856
+
+> **Ligne de roadmap** : N2 (la porte de perplexité) · **Date** : 2026-12-01 · **Verdict** : le
+> chiffre publié **2,7856** (PPL RoPE à 1 024 octets sur `data/corpus_propre`) est **reproduit à
+> l'identique** (2,7856 deux fois, test **2,8566**, contrôle permuté **1 636,11**), et il tient
+> maintenant dans une porte : **`tools/porte-n2.sh`**, 27 s de GPU, code **0** en non-régression
+> (≤ 2,80), code **1** en mode chantier (seuil 2,5). Le seuil scientifique **n'est pas atteint** :
+> il manque **0,2856** en validation et **0,3566** en test. Le **palier 1** (`mix1024-100m-palier1.pt`,
+> 73,4 M, positions absolues, corpus wiki de 3,7 Go) donne **13,4683** au mètre absolu et
+> **34,4472** au mètre RoPE sur le corpus propre : **aucun** de ces chiffres n'est comparable à
+> son **3,02** (autre corpus, autre architecture) ni au seuil **2,5**.
+
+## La question
+
+`reports/rapport-etat-n2.md` laisse trois choses à faire : retrouver et **reproduire** le
+checkpoint qui donne 2,7856, **écrire** la porte qui n'existait pas, et **mesurer** le palier 1
+sans confondre son 3,02 av
+… [14568 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-corpus-epingle.md | head -140; echo \"===\"; grep -rn \"palier 1\" reports/*.md docs/pilotage/*.md | head -30", "description": "Read pinned corpus report and palier 1 references"}`
+
+  ```
+# N — le corpus d'entraînement est épinglé
+
+> **Ligne de roadmap** : N (le palier 1, « la donnée d'abord ») · **Date** : 2026-11-18 ·
+> **Verdict** : ✅ le corpus de `data/wiki_mix/propre` est **épinglé** — sha256 du train, du val et
+> de leurs canaux, tailles, lignes, dates, empreinte du manifeste (`fae5bb73…`). Sans cette
+> épingle, chaque perplexité est une rumeur : l'alerte du 16/11 a montré que le `ppl_val` 2,40
+> annoncé **ne se reproduit pas** avec le `val.txt` actuel (17,3 à 22,6 selon le morceau lu).
+>
+> **Dispositif** : [`tools/epingle_corpus.py`](../tools/epingle_corpus.py) · le manifeste
+> [`corpus-epingle.json`](corpus-epingle.json) · vérification `--verifie` (recalcule et compare).
+
+## L'épingle
+
+| fichier | sha256 | octets | lignes |
+|---|---|---:|---:|
+| `train.txt` | `0876b6089aaebb5d…` | 1 017 487 092 | 2 480 766 |
+| `val.txt` | `fbddef918166f1d6…` | 10 330 112 | 24 498 |
+| `train.canal` | `04efed3039f8398e…` | 1 017 487 092 | — (classes par octet) |
+| `val.canal` | `f1abc5d1d63c3207…` | 10 330 112 | — |
+| **manifeste** | `fae5bb7389c6c0a9…` | — | — |
+
+Date des fichiers : **2026-11-02 12:25:22**. L'empreinte du manifeste est le sha256 du JSON
+canonique des fichiers
+… [5563 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des prochaines actions non-FPGA (N6.6f, 142 M, B13)
+
+- **bash** `{"command": "grep -rn \"N6.6f\\|N6.6d\\|N6.6\" docs/ journal/2026-12-1* reports/ --include=\"*.md\" | tail -30", "description": "Search N6.6f references"}`
+
+  ```
+reports/rapport-bloc-preuve.md:77:   avec les autres mondes n'est pas testée ici — elle est l'objet du banc N6.6.
+reports/rapport-bloc-preuve.md:110:- **Ce qui reste** : le banc N6.6 (les trois colonnes ensemble), et un fragment plus large pour dire
+reports/rapport-chef-v14.md:94:| **N6.6 — le banc à trois colonnes** | la colonne N n'a pas de chef `v14` | la composition, avec ce qui existe |
+reports/rapport-chef-v14-lectures.md:138:| **N6.6 — le banc à trois colonnes** | la colonne N a maintenant une lecture candidate | la composition |
+reports/rapport-banc-trois-mondes.md:3:> **Ligne de roadmap** : **N6.6** (les trois mondes) · **Date** : 2026-11-27
+reports/rapport-banc-trois-mondes.md:11:> manquante est **N6.6c : la porte du moteur**.
+reports/rapport-banc-trois-mondes.md:45:| **le banc N6.6** | ✅ ce document | `banc_trois_mondes.py` |
+reports/rapport-banc-trois-mondes.md:49:est invalide, et un banc qui compare la composition aux mondes seuls. C'est **N6.6c**, et c'est une
+reports/rapport-banc-trois-mondes.md:117:- **Elle n'est pas exécutée** : la porte du moteur (N6.6c) manque. La règle de Pareto n'est pas
+reports/rapport-porte-rsn.md:3:> **Ligne de roadmap** : **N6.6c** (les tro
+… [2989 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-palier1-banc.md | head -120; echo \"=== 110k ===\"; head -80 reports/rapport-nuit-palier1-110k.md", "description": "Read palier 1 bench and night reports"}`
+
+  ```
+# Le banc du palier 1 — 50 octets sur trois prompts
+
+> **Ligne de roadmap** : N2 (le natif) · **Date** : 2026-12-01 · **Verdict** : ⚠️ **le critère
+> n'est pas atteint au sens strict, il est approché.** Le 73 M du palier 1
+> (`work/n2ac/mix1024-100m-palier1.drvm`, PPL val 3,0209) écrit du **français local** sur les
+> trois prompts ; 2 des 3 sorties **greedy bouclent** avant 50 octets et les 3 échantillonnées
+> contiennent une faute (mot inventé, sémantique). Le 34 M de référence
+> (`work/n2ac/mix1024-60k.drvm`, PPL val 2,4038) produit du **bruit numérique** sur les 3 : le
+> palier 1 le bat nettement, malgré une PPL **pire** — mots pleins V14 sur la génération
+> **0,715 / 0,539** contre **0,188 / 0,067**, et **0,000** pour les deux contrôles. La clause
+> « répétition ≤ 3 » est satisfaite par **les deux** modèles (max 2) : à 50 octets, elle ne sépare
+> pas le français du bruit.
+
+## 1. Ce que les restes de session contenaient — et ne contenaient pas
+
+Les fichiers non committés `reports/banc-generation-q11…q28.json` et
+`reports/banc-grammaticalite-q11…q28.json` (32 fichiers, 26–27/11) sont des **checkpoints d'une
+autre série** :
+
+| fait | valeur |
+|---|---|
+| modèle | `work/nuit-26-11/
+… [10712 caractères tronqués]
+  ```
+
+- **bash** `{"command": "head -100 reports/rapport-150m-nuit.md; echo \"=== q28 ===\"; grep -rln \"q28\" reports/*.md | head; echo \"---\"; ls -lt reports/ | grep -E \"150m|palier|q28|gold|j4\" | head -20", "description": "Read 150m night report and locate q28"}`
+
+  ```
+# Le palier 1 : deux 142 M, deux corpus, 110 000 pas — v1 garde la PPL, v2 gagne l'échantillonnage
+
+> **Ligne de roadmap** : N (le palier 1) · **Date** : 18-19/11 · **Verdict** : ✅ mesuré — à **pas
+> égal** (110 000 pas, 11 tranches de 10 000, lr 1e-4, même architecture, même val épinglé), le
+> corpus **v1** (1,017 Go) converge à **PPL 2,844** et le corpus **v2** (6,90 Go dédupliqué) à
+> **3,038** : **v1 est 6,4 % meilleur sur la PPL**, mais **v2 gagne le top-20 final** (0,948 contre
+> 0,900) et les deux courbes **plafonnent** après ~60 000 pas.
+>
+> **Dispositif** : deux chaînes `entrainer_native.py` (GPU 0 = v2, GPU 1 = v1), 11 × 10 000 pas
+> chacune (~0,42 s/pas), `--dim 896 --expert-hidden 896` (**141 935 400 paramètres**), AMP, graine 1,
+> val **`data/wiki_mix/propre/val.txt`** (épinglé `fbddef91…`) · banc complet
+> ([`checkpoint_bench.sh`](../bench/checkpoint_bench.sh), 20 prompts, 128 octets) après chaque
+> tranche · données [`courbe-150m.json`](courbe-150m.json) · lr choisie par
+> [la sonde](rapport-150m-lr.md).
+
+## La courbe
+
+| tranche | pas | PPL v1 | PPL v2 | top-40 v1 / v2 | top-20 v1 / v2 | précision v1 / v2 |
+|---:|---:|---:|---:|---|---|---|
+| 1 | 10 000 | 3,5088 | 3,
+… [5849 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du goal actif et des scripts N2/N4 disponibles
+
+- **get_goal** `{}`
+
+  ```
+{"goal":null}
+  ```
+
+- **bash** `{"command": "ls tools/ | grep -E \"natif|n2|n4|sft|rsn|compteur|entrain\" | head -40; echo \"---\"; ls work/ 2>/dev/null | head -40; echo \"---\"; cat reports/rapport-rejeu-des-fenetres.md | head -100", "description": "Locate native training tools and window replay report"}`
+
+  ```
+bpb_natif.py
+c8_entrainer_tete.py
+corpus_natif.py
+cycle_entraine.py
+distiller_natif.py
+ecart_natif_nipada.py
+entrainer_moteur.py
+entrainer_native.py
+entrainer_native_tokens.py
+entrainer_section.py
+eval_n2_budget.py
+eval_n2_propre.py
+eval_n2.py
+evaluer_sft.py
+generer_natif.py
+n4_dessin_b.py
+nuit-natif-listes.sh
+plan_entrainement_bilingue.py
+plan_entrainement.py
+porte_n2.py
+porte-n2.sh
+porte-rsn.sh
+raisonnement_entrainement.py
+rsn_atomes.py
+rsn_codec.py
+rsn_interface.py
+rsn.py
+serveur_natif.py
+sft_natif.py
+xnli_entrainement.py
+---
+agent-local
+atomes_cohortes.py
+attente_portes.sh
+banc-contenu-run1.log
+banc-contenu-run3b.log
+banc-contenu-run3c.log
+banc-contenu-run3.log
+banc-contenu-verif.json
+banc-performance
+bge-m3-build.log
+bge-m3.log
+bge-test.log
+bilan-nuit-1213.md
+chantier
+chrono-couches
+clean
+coalescence
+corpus-commun
+corpus-wiki-langues.log
+corpus-wiki.log
+corpus-wiki-reste.log
+cout_fpga.py
+dedup
+dossier-vivant
+dr
+echantillon-seuil.log
+echantillon_seuil.py
+entete-references.txt
+essai-banc-contenu.json
+essai-banc-contenu-llm2.json
+essai-banc-contenu-llm.json
+etat-final.err
+etat-final.json
+finaliser_ocr.py
+flux-a6.2
+fpga-couts.png
+fpga-strategies.png
+frontiere
+gen_svg_fpga.py
+hub-n
+… [3624 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"prochaine action\\|Prochaine action\" docs/pilotage/en-cours.md docs/pilotage/roadmap.md | head -20; echo \"---\"; sed -n '1,120p' docs/methode/mission.md", "description": "Review mission and next actions"}`
+
+  ```
+docs/pilotage/en-cours.md:31:- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**, **routeur**, **préemption**.
+docs/pilotage/en-cours.md:90:externes** et la **prochaine action**.
+docs/pilotage/en-cours.md:92:| chantier | ligne ouverte | bloquant (ressource) | prochaine action |
+docs/pilotage/roadmap.md:6:> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+docs/pilotage/roadmap.md:19:- **DSH ne reste jamais en attente** : chaque ligne a une **prochaine action** ; si elle est bloquée, on prend la
+docs/pilotage/roadmap.md:48:| chantier | ce qu'il couvre | état | prochaine action |
+docs/pilotage/roadmap.md:60:[le journal](../../journal/). Ici : l'**état** et la **prochaine action**.
+docs/pilotage/roadmap.md:142:| # | chantier | état | prochaine action |
+docs/pilotage/roadmap.md:164:| # | chantier | état | prochaine action |
+docs/pilotage/roadmap.md:193:| # | chantier | état | prochaine action |
+---
+# La mission, la stratégie et l'ordre des priorités
+
+> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). Il développe **la mission** ; les règles
+>
+… [4667 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des rapports RSN (N6.6d/e/f) et de la porte-rsn
+
+- **bash** `{"command": "cat reports/rapport-parite-rust.md | head -140; echo \"=== PORTE RSN ===\"; cat reports/rapport-porte-rsn.md | head -140", "description": "Read Rust parity and RSN gate reports"}`
+
+  ```
+# La parité Rust de la porte RSN — les trois briques sont bit-exactes
+
+> **Ligne de roadmap** : **N6.6d** (les trois mondes) · **Date** : 2026-11-28
+> **Verdict** : ✅ **le codec Rust est à parité avec le codec Python : 12/12 cas identiques.** `drave-core`
+> est **std-seul** (aucune crate) ; il porte désormais un **SHA-256** (FIPS 180-4, **4/4** vecteurs
+> NIST), un **JSON canonique** du corps RSN (clés triées, échappement standard, **identique** à
+> `json.dumps` sur un vrai document), et un **grand entier** (le produit de premiers, base 10⁹,
+> **identique** à Python sur 11 et **32** chiffres). Le CLI gagne `--sha256` et `--rsn-corps`.
+> **Le codec Rust a ses refus de document** : le parseur JSON pur std, les six clés, le format, la
+> version, la fuite d'annotation, et le hash/produit recalculés. Sur les **12 cas** de l'autotest du
+> codec Python, `drave --rsn-doc` rend **les mêmes codes, 12/12**, code 3. **Il reste l'intégration
+> au chemin du moteur** (l'option `--rsn` sur l'inférence, comme `drvm_infere.py`) et la porte
+> `porte-rsn` couvrant le Rust.
+> **Dispositif** : `cargo build --release` (**~54 s**) ; `cargo test --release rsn` (**4/4**) ;
+> `drave --rsn-corps FICHIER [--ca
+… [11986 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-composition-sens.md | head -140; echo \"=== PORTE ===\"; cat tools/porte-rsn.sh", "description": "Read composition report and RSN gate script"}`
+
+  ```
+# La composition exécutée — un texte traverse les trois mondes
+
+> **Ligne de roadmap** : **N6.6e** (les trois mondes) · **Date** : 2026-11-28
+> **Verdict** : ✅ **la composition n'est plus seulement spécifiée : elle s'exécute.** Sur 3 articles
+> de la DUDH, le pipeline **M → F → N** produit le corps exact (produit de premiers, hash), les
+> degrés et le statut Ł3 (τ_haut = 0,01), et la **porte** valide le document : **8/8 contrôles** —
+> tous les documents sont **valides** et **cohérents**, le mélange donne le **même produit** et un
+> **hash différent**, la **corruption est refusée** (`RSN_HASH`), et le non-sens a un `inconnu` ≥ 0,9
+> et un produit différent.
+> **Dispositif** : `tools/compose_sens.py` ; le décomposeur à graphe de Panini (7 542 mots) comme
+> instrument de surface ; le corps/annotation de `rsn_atomes.py` ; le codec `rsn_codec.py` (encodeur +
+> vérificateur) ; τ_haut **0,01** (calibré, [fiche](rapport-flou-calibration.md)).
+> **Contrôles** : mélange (sac/hash/degrés), corruption du document, non-sens, et la cohérence
+> interne (atomes du corps ⊆ degrés, produit et hash recalculés, statuts conformes).
+> **Ce qui pourrait le rendre faux** : l'instrument est le **décompose
+… [9448 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls drave-core/ 2>/dev/null; echo \"---\"; ls drave-core/src 2>/dev/null; echo \"---\"; cat drave-core/Cargo.toml 2>/dev/null; echo \"---\"; git -C drave-core status --short 2>/dev/null | head", "description": "Inspect drave-core crate"}`
+
+  ```
+Cargo.lock
+Cargo.toml
+gpu
+README.md
+src
+target
+tests
+---
+bus.rs
+clusters.rs
+drvm.rs
+engine.rs
+engram.rs
+episodique.rs
+formats.rs
+gguf.rs
+gpu.rs
+kimi_k3.rs
+liste_h.rs
+list.rs
+main.rs
+materiel.rs
+model.rs
+mrope.rs
+native.rs
+placement.rs
+rsn.rs
+sha256.rs
+tokenizer.rs
+topologie.rs
+trace_globale.rs
+---
+[package]
+name = "drave-core"
+version = "0.1.0"
+edition = "2021"
+description = "Drave — moteur d'exécution par listes d'activation (stream of logs) pour modèles quantifiés"
+
+[[bin]]
+name = "drave"
+path = "src/main.rs"
+
+[dependencies]
+# aucune : std seul, pour rester sans dépendance réseau
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+---
+ M ../journal/sessions/MANIFEST.md
+ M ../journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md
+ M ../journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md
+ m ../tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des corpus N2 et des checkpoints disponibles
+
+- **bash** `{"command": "ls -lh data/corpus_propre/ 2>/dev/null; echo \"---\"; ls -lh data/wiki_mix/propre/ 2>/dev/null; echo \"---\"; ls -lh data/corpus_wiki_fr_palier1/ 2>/dev/null; echo \"--- work/n2ac ---\"; ls -lh work/n2ac/ 2>/dev/null | head -40; echo \"--- work/nuit-26-11 ---\"; ls -lh work/nuit-26-11/  … [77 caractères tronqués]`
+
+  ```
+total 7,2M
+-rw-r--r--. 1 stephane stephane 313K 31 oct 22:21 dev.txt
+-rw-r--r--. 1 stephane stephane 176K  3 nov 02:03 test.canal
+-rw-r--r--. 1 stephane stephane 176K 31 oct 22:20 test.txt
+-rw-r--r--. 1 stephane stephane 3,1M  2 nov 23:07 train.canal
+-rw-r--r--. 1 stephane stephane 3,1M 31 oct 22:20 train.txt
+-rw-r--r--. 1 stephane stephane 176K  2 nov 23:07 val.canal
+-rw-r--r--. 1 stephane stephane 176K 31 oct 22:20 val.txt
+---
+total 2,0G
+-rw-r--r--. 1 stephane stephane 971M  2 nov 12:25 train.canal
+-rw-r--r--. 1 stephane stephane 971M  2 nov 12:25 train.txt
+-rw-r--r--. 1 stephane stephane 9,9M  2 nov 12:25 val.canal
+-rw-r--r--. 1 stephane stephane 9,9M  2 nov 12:25 val.txt
+---
+total 3,6G
+-rw-r--r--. 1 stephane stephane  37M 20 nov 09:40 test.txt
+-rw-r--r--. 1 stephane stephane 3,5G 20 nov 09:40 train.txt
+-rw-r--r--. 1 stephane stephane  73M 20 nov 09:40 val.txt
+--- work/n2ac ---
+total 11G
+-rw-r--r--. 1 stephane stephane 131M  2 nov 17:31 absolu-pos1152.drvm
+-rw-r--r--. 1 stephane stephane  22K  2 nov 17:31 absolu-pos1152.log
+-rw-r--r--. 1 stephane stephane 131M  2 nov 17:30 absolu-pos1152.pt
+-rw-r--r--. 1 stephane stephane  561  2 nov 17:31 absolu-pos1152.pt.json
+-rw-------. 1 st
+… [3613 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,160p' reports/rapport-n2-porte-propre.md 2>/dev/null || ls reports/ | grep -i \"porte-propre\"", "description": "Read N2 clean gate report"}`
+
+  ```
+# N2 — La porte < 2,5 sur le corpus propre, attaquée avec la fenêtre
+
+> **Ligne de roadmap** : N2 (la porte de perplexité) · **Date** : 2026-11-03 · **Verdict** :
+> la porte **< 2,5 n'est pas atteinte** : le meilleur point est **2,7856** en
+> validation et **2,8566** en test (fenêtre 512, contexte 1 024) — il manque **0,29**. Mais la
+> fenêtre est le **seul bras dont la courbe descend avec la longueur** : à octets égaux (33 Mo),
+> la fenêtre 512 fait **2,9726 → 2,8443 → 2,7856** de 128 à 1 024 octets, quand la fenêtre 128
+> fait **2,9027 → 3,0464 → 3,1107** : elle gagne à courte longueur, puis elle est **0,33
+> derrière** à 1 024.
+> Les deux bras battent la chaîne honnête de N2.h (val **3,0904**, test **3,1960**). Et la
+> **capacité ne ferme pas la porte** : à fenêtre 512, init aléatoire et 33 Mo vus, 11,47 M donne
+> 2,8960 à 1 024 octets, 21,65 M 2,8688, 34,3 M **2,8662** — elle **sature** à 21,65 M et laisse
+> encore **0,37**.
+
+## La question
+
+La porte de N2 est **PPL < 2,5 sur le corpus propre**, tenu à l'écart par construction (N2.h :
+corpus dédupliqué, split par chunks, **0 % de fuite**). La chaîne honnête y valait **3,0904** avec
+la recette à fenêtre 128 ; la porte était à **
+… [5489 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"N6.6f\\|N6.6e\\|N6.6d\" -r docs/theorie docs/implantation | head -20; echo \"---\"; sed -n '1,140p' docs/theorie/trois-mondes.md", "description": "Read three-worlds theory doc"}`
+
+  ```
+---
+# Les trois mondes — neuronal, flou, mathématique — et le contrat qui les compose
+
+> **Ce que cette page est.** La **théorie** du programme qui fait de Drave le **meilleur des trois
+> mondes** : le **neuronal** (apprendre, prédire, couvrir l'ouvert), le **flou** (les degrés,
+> l'ambiguïté, l'inconnu) et le **mathématique** (l'identité exacte, la preuve, le rejeu). Elle dit
+> **ce que chaque monde garantit**, **où il échoue**, et **comment le contrat RSN les compose** sans
+> les confondre. Les **mesures** sont dans [`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md)
+> (l'écart mesuré), [`reports/rapport-rsn-atomes.md`](../../reports/rapport-rsn-atomes.md) (le corps
+> exact à deux identités) et [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md)
+> (la sonde cross-lingue des atomes). La **ligne de roadmap** est **N6**.
+
+## 1. La demande, et ce qu'elle exige
+
+La demande est : *Drave doit pouvoir devenir le meilleur des trois mondes, et le modèle natif doit
+intégrer les notions de Nipada et les aspects linguistiques et généalogiques de Panini.* Elle a une
+conséquence précise : **« le meilleur » ne peut pas être un score uniqu
+… [8714 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration des chantiers non-FPGA restants (N6.6f, B13, S/L/D)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re\ntxt = open('docs/pilotage/roadmap.md').read()\nfor line in txt.splitlines():\n    if line.startswith('| **N6**') or line.startswith('| **B13**') or line.startswith('| **L —') or line.startswith('| **S —') or line.startswith('| **D —'):\n        print(line[:3 … [93 caractères tronqués]`
+
+  ```
+| **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types, 56 tests ; **19/19 verdicts `/paragraphes`** (11 acceptés, 8 exclus) ; **migration `/` faite** (324/369 à profondeur) ; **rétro-traduction** 9/9 | les **référents** ; l'alignement de la rétro-traduction |
+---
+| **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309/0,8226/0,8784**, fusion réparée **0,9954** ; **UDHR 418/438** ; **J3.2** Panini 5/21 langues, Glottolog 21/21 ; **J7.1** famille 66,1 %, sœurs 0,619 vs 0,0445 ([fiche](../../reports/rapport-retrieval-familles.md)) | la **pragmatique neuronale** ; le **refus r353** ; la **signature V14** des 21 langues |
+---
+| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81,2 Go, **8 Ko 0**) ; **PDF** (1 927 doc., 322 Mo) ; **documents** (3 384 doc., 8 Ko 2,07 %) ; **OCR** (20 livres, 8 Ko 0 ; [CEGEP](../theorie/glossaire/entrees/cegep.md) 91 scans, 60 doc.) ;
+… [3791 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"N6.6f\" . --include=\"*.md\" --include=\"*.py\" --include=\"*.rs\" --include=\"*.sh\" 2>/dev/null | head -20; echo \"---\"; sed -n '1,160p' reports/rapport-banc-trois-mondes.md", "description": "Search N6.6f and read three-worlds bench report"}`
+
+  ```
+./reports/rapport-composition-sens.md:65:**moteur DRVM** qui exécute les blocs (N6.6f), mais c'est la chaîne complète **exécutée** et
+./reports/rapport-composition-sens.md:78:   n'exécute pas les blocs `identite`/`flou` (N6.6f). La porte `porte-rsn` est dans le moteur ; les
+./reports/rapport-composition-sens.md:109:- **Ce qui reste** : le moteur exécute les blocs (N6.6f), et le chef `v14` remplace l'instrument
+./journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md:34364:- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\ngrep -rn \"N6.6f\\|porte propre\" docs/pilotage/natif-plan.md docs/theorie/trois-mondes.md reports/*.md 2>/dev/null | head -12\necho \"=== natif-plan ===\"; ls docs/pilotage/natif-plan.md 2>/dev/null && grep -n \"palier 1\\|0,29\\|port … [103 caractères tronqués]`
+./journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md:34372:reports/rapport-composition-sens.md:65:**moteur DRVM** qui exécute les blocs (N6.6f), mais c'est la chaîne complète **exécutée** et
+./journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md:34373:reports/rapport-composition-sens.md:78:   n'exécute pas les blocs `identite`/`flou` (N6.6f). La 
+… [4453 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/sessions.py --status 2>&1 | grep -B1 -A2 \"c6ec667f\\|en cours\\|en pause\"; echo \"---\"; ls journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/; cat journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/plan.md 2>/dev/null | head -80", "description": "Check session st … [15 caractères tronqués]`
+
+  ```
+0733c5bb-f90b-4f58 · terminé  · 56588 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 62455 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+--
+      → N2 — la **hiérarchie** (état de section), porte **< 2,5** (meilleur **2,6998**, plateau **2,708**) ; **N5 gelé**.
+    a9775987-49a7-4c03 · en pause · 29315 min · tools/cout_api.py, reports/rapport-cout-deux-usages.md, reports/cout-api.json, docs/pilotage/plans-tarif.md, AGENTS.md` (règle 12), docs/methode/ressources.md, docs/pilotage/en-cours.md`.
+      → **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**, **routeur**, **préemption**.
+    aeafe951-9c3d-4bb5 · terminé  · 57675 min · OCR des 8 `.PDF` du fonds CEGEP, qualification au texte natif, déduplication, manifeste et fiche de résultat.
+---
+digest.md
+rapport.md
+se
+… [19 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls docs/pilotage/backlog/ | head -50; echo \"---\"; find . -path ./target -prune -o -name \"*B13*\" -print 2>/dev/null | head; find docs -name \"*pensee*\" -o -name \"*pensée*\" | head", "description": "Locate B13 documentation"}`
+
+  ```
+A2.6-ordonnanceur.md
+A3.2-granularite.md
+A3.3-seuil.md
+A3.4-colab.md
+A5.4-fpga.md
+A6.2-moe-local.md
+A8.0-portes-ppl.md
+A8.3-defaut.md
+B10.2bis-decodeur-attention-croisee.md
+B10.3-raisonnement-z.md
+B11.10-cartes-ambiguites.md
+B12.10-pipeline-m1-m4-m8.md
+B1.5-prose-scientifique.md
+dependances.md
+index.md
+_modele.md
+N0.3b-parite-ppl.md
+N2-distillation.md
+N3-operations-natives.md
+N4-usage-sft.md
+R01-graphe-document.md
+R02-controleur-lecture.md
+R03-banc-lecture-rapide.md
+R04-tete-survol.md
+R05-tete-balayage.md
+R06-tete-relecture.md
+R07-routeur-extractif-generatif.md
+R11-contexte-hierarchique.md
+R12-curriculum-contexte.md
+R13-tokenisation-bpe.md
+R21-memoire-travail-gist.md
+R22-memoire-episodique.md
+R31-restitution-sft.md
+R32-citations-provenance.md
+R41-bloc-tableaux.md
+R42-bloc-code.md
+R43-bloc-maths.md
+R44-encodeur-visuel.md
+R51-lecture-croisee.md
+R52-multilingue-decodeur.md
+---
+docs/schemas/pensee-rsn-plurielle.svg
+docs/schemas/pensee-arbre.svg
+docs/schemas/pensee-cycle.svg
+docs/schemas/pensee-portefeuille.svg
+docs/schemas/pensee-contrat.svg
+docs/schemas/pensee-anytime.svg
+docs/schemas/pensee-meta.svg
+docs/schemas/pensee-memoire.svg
+docs/schemas/pensee-mesure.svg
+docs/theorie/synthese/
+… [31 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-29 (bash: grep -rn "N6.6f" . --include="*.md" --include="*.py" --include="*.rs" --include="*.sh" 2>/dev/null | head -20; echo "---"; sed -n '1,160p' reports/rapport-banc-trois-mondes.md) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture du résultat du rapport banc-trois-mondes et de l'historique N6.6f
+
+- **job_output** `{"job_id": "bash-29"}`
+
+  ```
+---
+# Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée
+
+> **Ligne de roadmap** : **N6.6** (les trois mondes) · **Date** : 2026-11-27
+> **Verdict** : ✅ **les trois colonnes existent, et chacune a sa meilleure pièce mesurée** : le
+> **neuronal** (PPL **2,40**, **0,87** mot valide, la lecture `mots` **0,0190**), le **flou** (degré
+> calibré τ_haut **0,01**, lexique 30 k : couverture **90,4 %**, **p 0,010**), le **mathématique**
+> (sac **8/8**, ordre **8/8**, format **12/12** refus, preuve **42/42**). ⚠️ **La composition n'est pas
+> encore exécutée** : elle a un **contrat** (RSN v0) et **trois blocs** (identité, flou, preuve), mais
+> le moteur ne les exécute pas — le format est un **sidecar**. La règle de Pareto (« aucune régression
+> sur N/F/M, un gain là où la composition apporte ») n'est donc **pas encore évaluable**. La pièce
+> manquante est **N6.6c : la porte du moteur**.
+> **Dispositif** : `tools/banc_trois_mondes.py` lit **11** JSON de résultats déjà committés (génération,
+> sonde, lectures, flou, lexique 30 k, RSN, format, preuve, modèle) et les assemble ; il ne mesure rien
+> de neuf. Le JSON est [`banc-trois-mondes.json`](banc-trois-mondes.json).
+>
+… [7129 caractères tronqués]
+  ```
+
+- **bash** `{"command": "tail -80 journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md | head -80; echo \"=== plan? ===\"; ls journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/", "description": "Read end of previous session digest"}`
+
+  ```
+en-tête ajouté
+commit: b25d4f8 tools — FTDI_LOCATION dans les scripts JTAG, patch 2e HIP versionné (preload_me.c, attribution amont), work/ ignoré
+=== publication ===
+To github.com:stephanedenis/FPGA-Stratix-V.git
+ * [new branch]      HEAD -> main
+branch 'main' set up to track 'origin/main'.
+origin	git@github.com:stephanedenis/FPGA-Stratix-V.git (fetch)
+origin	git@github.com:stephanedenis/FPGA-Stratix-V.git (push)
+lien rig → URL
+rig: 675c529 docs — lien vers FPGA-Stratix-V désormais public
+  ```
+
+### 🤖 Assistant
+
+## `FPGA-Stratix-V` est public — et les deux points en attente sont faits
+
+**Nouveau dépôt public :** **https://github.com/stephanedenis/FPGA-Stratix-V** (branche `main`, commit `b25d4f8`).
+
+**Ce qui a été fait avant publication :**
+- **`work/` retiré du suivi** et ajouté au `.gitignore` — les logs de compilation (chemins personnels, bruit) ne partent pas. Les `references/`, `output_files/`, `db/`, `*.sof`, `*.jic` restent ignorés ; seuls les `backups/SHA256SUMS` (empreintes des images d'usine) sont publiés.
+- **`FTDI_LOCATION` ajouté** à `tools/jtag_scan.sh` et `tools/jtag_program_svf.sh` :
+  ```bash
+  FTDI_LOCATION=1-3.2 bash tools/jtag_program_svf.sh otma_bringup.svf
+  
+… [3886 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git log --oneline --all --grep=\"N6.6f\" | head; echo \"---\"; git log --oneline -30 | cat", "description": "Search git history for N6.6f commits"}`
+
+  ```
+6697b9063 roadmap + en-cours — N6.3a/b sont faits (lexique consolidé, chef v14 négatif) : la suite est le palier 1, la porte propre et N6.6f
+---
+14749a2a4 journal — régénération après les essais A5.4
+b44dce54e A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+2e36b2469 A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage
+f69481f31 A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down
+2384166c6 A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %
+8ccd0643a A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)
+6b8ad913a Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON
+591b0816e A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)
+b648a89da A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03
+… [2274 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la spécification RSN et du moteur pour cadrer N6.6f
+
+- **bash** `{"command": "grep -rn \"identite\\|flou\" docs/implantation/*.md docs/theorie/trois-mondes.md | head -50; echo \"---\"; ls docs/implantation/ | head -40", "description": "Search RSN block specs in docs"}`
+
+  ```
+docs/implantation/encodeur-visuel.md:89:| **page dégradée** | une **photo simulée** (définition réduite, flou, JPEG de mauvaise qualité, rotation légère) : le WER doit **monter** et la parité **baisser**. Une dégradation qui ne change rien ne prouve rien |
+docs/implantation/encodeur-visuel.md:100:gradient, flou). Ils sont mesurés dans la fiche, pas certifiés par la porte.
+docs/implantation/encodeur-visuel.md:189:- **Pas de déconvolution** : un flou σ=4 n'est pas réparé (49,6 % brut → 53,2 % après
+docs/implantation/encodeur-visuel.md:190:  prétraitement) — une photo floue ne se répare pas ici, et le prétraitement l'aggrave un peu.
+docs/implantation/format-rsn.md:1:# Le format RSN v0 — le corps exact, l'annotation floue, deux identités
+docs/implantation/format-rsn.md:4:> blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue**
+docs/implantation/format-rsn.md:12:> blocs `identite` et `flou` (§ 7) ; le codec, lui, existe et refuse ce qu'il ne comprend pas.
+docs/implantation/format-rsn.md:37:  "identites": {"produit": "6", "hash": "…"},
+docs/implantation/format-rsn.md:43:recalculées et vérifiées ; **sha256** est le hash du corps canonique (le même
+… [2987 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,200p' docs/implantation/format-rsn.md", "description": "Read RSN format spec"}`
+
+  ```
+# Le format RSN v0 — le corps exact, l'annotation floue, deux identités
+
+> **Ce que ce document est.** La **spécification** du format qui fait voyager le « sens » entre les
+> blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue**
+> (degrés, confiance, inconnu, langue), et **deux identités** (le produit de premiers du sac, le hash
+> du corps). C'est le contrat de [`trois-mondes.md`](../theorie/trois-mondes.md) § 4–5, rendu
+> **sérialisable, versionné, refusable et rejouable**. L'implémentation de référence est
+> [`tools/rsn_codec.py`](../../tools/rsn_codec.py) ; la mesure est dans
+> [`reports/rapport-format-rsn.md`](../../reports/rapport-format-rsn.md).
+>
+> **Statut** : **v0, proposition implémentée en sidecar.** Le moteur DRVM ne connaît pas encore les
+> blocs `identite` et `flou` (§ 7) ; le codec, lui, existe et refuse ce qu'il ne comprend pas.
+
+## 1. Pourquoi un format, et pas une structure en mémoire
+
+Une structure en mémoire ne se **rejoue** pas, ne se **refuse** pas, ne se **compare** pas entre deux
+machines. Le format RSN existe pour trois raisons :
+
+1. **l'identité est calculable** : le produit et le hash sont des fonctions du corps,
+… [7594 caractères tronqués]
+  ```
+
+- **bash** `{"command": "wc -l tools/compose_sens.py tools/drvm_infere.py tools/rsn_codec.py tools/rsn_atomes.py tools/flou_calibration.py tools/bloc_preuve.py 2>/dev/null; echo \"---\"; sed -n '1,120p' tools/compose_sens.py", "description": "Inspect composition tool and sizes"}`
+
+  ```
+141 tools/compose_sens.py
+  222 tools/drvm_infere.py
+  206 tools/rsn_codec.py
+  245 tools/rsn_atomes.py
+  188 tools/flou_calibration.py
+  138 tools/bloc_preuve.py
+ 1140 total
+---
+#!/usr/bin/env python3
+"""compose_sens.py — N6.6e : la composition des trois mondes EXÉCUTÉE sur un texte.
+
+POURQUOI. Le banc à trois colonnes (N6.6) a dit la pièce manquante : les trois mondes sont mesurés,
+la composition a un contrat et trois blocs, mais rien ne les **exécute ensemble sur un texte**. Ce
+pipeline le fait, dans l'ordre des guaranties :
+
+  M (le mathématique) : le corps exact (comptes, ordre, niveaux) → le produit de premiers, le hash ;
+  F (le flou)         : les degrés V14 (annotation), l'inconnu, le statut Ł3 (τ_haut mesuré) ;
+  N (le neuronal)     : l'instrument qui lit la surface (le décomposeur à graphe) et la porte RSN
+                        (le codec) qui VÉRIFIE le document avant de le rendre.
+
+CE QUI EST MESURÉ. Par texte : les identités (produit, hash), les degrés, les statuts, l'inconnu, la
+validation du codec, et la **cohérence** entre les trois (les atomes du corps ⊆ les degrés ; le
+produit et le hash recalculés ; les statuts conformes à la règle τ/coverage).
+
+CONTRÔLES. Le m
+… [5661 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du moteur DRVM et des outils SFT N4
+
+- **bash** `{"command": "sed -n '1,240p' tools/drvm_infere.py", "description": "Read DRVM inference engine"}`
+
+  ```
+#!/usr/bin/env python3
+"""drvm_infere.py — l'inférence numpy du modèle natif, sans torch.
+
+POURQUOI. Le modèle natif vit dans un DRVM (un conteneur lisible sans torch), mais
+son **calcul** était torch. Ce module fait la passe avant en **numpy seul** : le
+DRVM fournit les tenseurs, numpy les multiplie — le produit reste « 0 dépendance
+lourde ». La parité se juge sur le **greedy** : les mêmes octets que torch.
+
+LE CONTRAT. `charger(drvm)` rend un dict de tenseurs numpy (`f32`) ; `logits(t,
+ids)` rend les logits de la **dernière** position ; `greedy(t, prompt, n)` rend le
+texte généré (et les ids). `--parite` compare à torch (si torch est là).
+
+Usage :
+  python3 tools/drvm_infere.py --drvm work/n2ac/mix1024-60k.drvm \
+      --prompt "La France est un pays" --n 16
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from tools.drvm import IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402
+
+F32 = np.float32
+
+
+def charger(chemin: str) -> tuple[dict[str, np.ndarray], dict]:
+    """Les tenseurs du DRVM en numpy (f32, les formes du manifeste) + la config.
+
+    REFUS
+… [8447 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,260p' tools/rsn_atomes.py", "description": "Read RSN atoms block"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_atomes.py — le corps RSN à deux identités : le sac exact et l'ordre exact.
+
+POURQUOI. La confrontation du natif et de Nipada a montré que les deux « sens » déclarés
+manquent chacun la moitié de l'objet : la signature V14 est un **sac** (0,000 sur l'ordre),
+et `z` ne sépare pas l'ordre du contenu. Ce banc construit le corps qui les réunit, et il
+le teste :
+
+  - **le sac** : les comptes d'atomes (entiers) → le **produit de premiers**
+    `∏ p_a^{compte_a}` — exact, unique (théorème fondamental de l'arithmétique) ;
+  - **l'ordre** : un atome (ou `·` pour un mot fonction) par token → le **hash** du corps —
+    exact, et sensible à l'ordre ;
+  - **l'annotation** : les degrés (14 flottants), la confiance, l'inconnu, la langue, la
+    généalogie — **hors du hash** : c'est le chemin, pas l'invariant.
+
+LES TESTS (contrôles négatifs compris).
+  1. même texte **mélangé** : le produit est **identique** (le sac), le hash est
+     **différent** (l'ordre), l'annotation est **identique** (les degrés sont un sac) ;
+  2. **texte différent** : produit et hash différents ;
+  3. **non-sens** (caractères mélangés) : taux d'`inconnu` élevé, produit vide ;
+  4. **annotation h
+… [10534 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,220p' tools/rsn_codec.py; echo \"=== flou ===\"; sed -n '1,200p' tools/flou_calibration.py", "description": "Read RSN codec and fuzzy calibration"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_codec.py — le format RSN v0 : encoder, refuser, rejouer.
+
+POURQUOI. Le corps à deux identités existait en mémoire (`tools/rsn_atomes.py`) ; un format
+existe quand il se **sérialise**, se **vérifie** et se **refuse**. Ce codec est la référence
+de [`docs/implantation/format-rsn.md`](../docs/implantation/format-rsn.md) :
+
+  - `encoder(corps, annotation)` → un document à six clés, canonicalisé, avec `produit`,
+    `hash` et `sha256` ;
+  - `verifier(doc)` → la liste des refus (format, version, clé, atome, compte, flottant,
+    ordre, niveaux, hash, produit, fuite d'annotation) ;
+  - `autotest()` → les 11 refus nommés + un aller-retour valide (le contrôle négatif) ;
+  - `--articles N` → construit N documents depuis la DUDH, mesure le coût, écrit le JSON.
+
+SORTIE. `reports/format-rsn.json` et un tableau markdown.
+
+USAGE.
+  python3 tools/rsn_codec.py --autotest
+  python3 tools/rsn_codec.py --articles 8
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import sys
+
+# les produits de premiers des livres dépassent la limite de 4 300 chiffres de Python 3.11+
+sys.set_int_max_str_digits(0)
+import time
+
+RACINE = pathlib.
+… [16901 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work/n4 2>/dev/null | head -20; find . -maxdepth 3 -iname \"*n4*\" -o -iname \"*sft*\" | grep -v target | head -30; echo \"=== sft_natif ===\"; sed -n '1,160p' tools/sft_natif.py", "description": "Inspect N4 SFT artefacts and script"}`
+
+  ```
+total 91G
+-rw-r--r--. 1 stephane stephane 1,9K 21 nov 01:38 bilan-notes.md
+-rwxr-xr-x. 1 stephane stephane 1,4K 18 nov 17:23 chaine.sh
+-rw-r--r--. 1 stephane stephane 542M 19 nov 09:04 cl1.drvm
+-rw-r--r--. 1 stephane stephane 542M 19 nov 09:04 cl1.pt
+-rw-r--r--. 1 stephane stephane  729 19 nov 09:04 cl1.pt.json
+-rw-r--r--. 1 stephane stephane 542M 19 nov 10:16 cl2.drvm
+-rw-r--r--. 1 stephane stephane 542M 19 nov 10:16 cl2.pt
+-rw-r--r--. 1 stephane stephane  728 19 nov 10:16 cl2.pt.json
+-rw-r--r--. 1 stephane stephane 542M 19 nov 11:30 cl3.drvm
+-rw-r--r--. 1 stephane stephane 542M 19 nov 11:30 cl3.pt
+-rw-r--r--. 1 stephane stephane  726 19 nov 11:30 cl3.pt.json
+-rw-r--r--. 1 stephane stephane  48K 19 nov 11:32 cl.chaine.log
+-rw-r--r--. 1 stephane stephane  277 20 nov 23:14 epoques.md
+-rw-r--r--. 1 stephane stephane 542M 20 nov 10:27 g21.drvm
+-rw-r--r--. 1 stephane stephane 542M 20 nov 10:27 g21.pt
+-rw-r--r--. 1 stephane stephane  734 20 nov 10:27 g21.pt.json
+-rw-r--r--. 1 stephane stephane 542M 20 nov 11:40 g22.drvm
+-rw-r--r--. 1 stephane stephane 542M 20 nov 11:40 g22.pt
+-rw-r--r--. 1 stephane stephane  735 20 nov 11:40 g22.pt.json
+./reports/rapport-n4-dessin-b.md
+./reports/rapport
+… [3413 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du manifeste DRVM et recherche des portes RSN/composition
+
+- **bash** `{"command": "ls tools/porte-*.sh | grep -iE \"rsn|composition|preuve|bloc|sens\"; echo \"---\"; grep -rn \"rsn\" tools/porte-*.sh tools/toutes-les-portes.sh | head -20; echo \"---\"; sed -n '1,120p' tools/drvm.py", "description": "Locate RSN gates and read DRVM reader"}`
+
+  ```
+tools/porte-bloc-code.sh
+tools/porte-bloc-linguistique.sh
+tools/porte-bloc-maths.sh
+tools/porte-bloc-tableaux.sh
+tools/porte-miroir-blocs.sh
+tools/porte-n3-composition.sh
+tools/porte-rsn.sh
+---
+tools/porte-b1110-hybride.sh:24:    print(f"  ✅ {texte!r} → {l.jeu} · lu={l.ok} · {l.erreurs[:1] or l.rsn.corps}")
+tools/porte-n3-cache.sh:28:                   thought_steps=1, early_blocks=(3,), rsn_dim=8)
+tools/porte-n3-composition.sh:25:            early_blocks=(0,), rsn_dim=8)
+tools/porte-n3-court.sh:43:            thought_steps=1, early_blocks=(0,), rsn_dim=8)
+tools/porte-n3-deux-processus.sh:25:                   thought_steps=1, early_blocks=(1,), rsn_dim=8)
+tools/porte-n3-deux-regions.sh:24:                   thought_steps=1, early_blocks=(1,), rsn_dim=8)
+tools/porte-n3-generation.sh:22:                   thought_steps=1, early_blocks=(1,), rsn_dim=8)
+tools/porte-n3-moteurs.sh:37:            thought_steps=1, early_blocks=(0,), rsn_dim=8)
+tools/porte-n3-placement.sh:24:            thought_steps=1, early_blocks=(1,), rsn_dim=8)
+tools/porte-n3-pont.sh:23:            thought_steps=1, early_blocks=(1,), rsn_dim=8)
+tools/porte-n3-positions.sh:20:                   thought_steps=1, early_b
+… [5034 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '110,160p' tools/compose_sens.py; echo \"=== manifest sample ===\"; python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.drvm import read_drvm\nimport json\nwith read_drvm('work/n2ac/mix1024-60k.drvm') as d:\n    m = d.manifest\n    print(json.dumps({k:v for k,v in m. … [130 caractères tronqués]`
+
+  ```
+f"statuts {r['statuts_compte']} · valide {not r['refus']} · cohérent {r['coherent']}", file=sys.stderr, flush=True)
+    controles = {
+        "tous_coherents": all(l["coherent"] for l in lignes),
+        "tous_valides": all(l["valide"] for l in lignes),
+        "melange_meme_produit": all(l["melange_meme_produit"] for l in lignes),
+        "melange_hash_different": all(l["melange_hash_different"] for l in lignes),
+        "melange_memes_degres": all(l["melange_memes_degres"] for l in lignes),
+        "corruption_refusee": all(l["corruption_refusee"] for l in lignes),
+        "non_sens_inconnu_eleve": all(l["non_sens_inconnu"] >= 0.9 for l in lignes),
+        "non_sens_produit_different": all(l["non_sens_produit_different"] for l in lignes),
+    }
+    res = {"schema": "drave.composition-sens", "version": 1,
+           "date": __import__("datetime").date.today().isoformat(),
+           "pipeline": ["M — le corps exact, le produit, le hash", "F — les degrés, l'inconnu, le statut Ł3",
+                         "N — l'instrument qui lit la surface, la porte qui vérifie"],
+           "tau_haut": TAU_HAUT, "corpus": {"source": "data/udhr/articles.jsonl", "langue": "eng"},
+           "texte
+… [4052 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-n4-porte-execution.md | head -100; echo \"=== native-sft ===\"; head -80 reports/rapport-native-sft.md; echo \"=== data ===\"; ls -lh data/instructions_fr.jsonl data/ | grep -iE \"instruction|n4\" | head; wc -l data/instructions_fr.jsonl 2>/dev/null", "description":  … [41 caractères tronqués]`
+
+  ```
+# N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24)
+
+> Campagne : **cerveau** · expérience : rendre le dessin B **exécutable** par `drave` — écriture
+> d'un GGUF dense (Qwen2), pose du lecteur appris sur un chemin tronqué, et mesure par le moteur.
+> Question : les chiffres du dessin B, mesurés en torch le 14/10 (`reports/rapport-n4-dessin-b.md`),
+> sont-ils ceux du **moteur** ? Un chiffre que le moteur ne reproduit pas n'est pas encore un
+> chiffre du dépôt.
+> Verdict : **oui, à 2 % près, et le verdict du moteur est plus net que celui de torch.**
+> À profondeur 8, sur les deux morceaux de test jamais vus : l'adaptateur seul rend **272,45**
+> (m32) et **168,85** (m20) ; le même adaptateur sur un modèle dont les **8 premières couches ont
+> été entraînées** rend **185,67** et **136,33** — soit **÷1,47** et **÷1,24**, mesurés par
+> `drave` sur un fichier écrit ici. Sur trois entraînements à graine fixée, le rapport vaut
+> ÷1,32 · ÷1,46 · ÷1,43 (m32) et ÷1,01 · ÷1,25 · ÷1,22 (m20) : **le signe est stable, la taille
+> varie de ±10 %** (§ 4 — la graine ne suffit pas dès qu'on rétropropage à travers les couches).
+> La tête **empruntée** du modèl
+… [7606 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des blocs DRVM côté Rust et des portes existantes
+
+- **bash** `{"command": "sed -n '1,120p' tools/porte-n3-composition.sh; echo \"=== drvm root keys rust ===\"; grep -n \"blocks\\|kinds\\|kind\\|rsn\\|manifest\" drave-core/src/drvm.rs | head -60; echo \"=== main.rs rsn ===\"; grep -n \"rsn\\|--rsn\" drave-core/src/main.rs | head -40", "description": "Inspect bl … [30 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# porte-n3-composition.sh — N3.4a : les briques natives composent-elles sur UN modèle ?
+#
+# N3.2a (service), N3.2b0 (profondeur), N3.3a (routage) et N3.3c (comptage) ont
+# chacun leur porte. Ici tout tourne sur les MÊMES deux modèles (A/B, mêmes poids,
+# top_k différent) : le service, la profondeur 1, la génération et les compteurs.
+# Ce n'est pas encore la composition avec seuil de confiance (N3.2b) ni avec le
+# pont/placement ; c'est N3.4a, la composition des briques déjà branchées.
+set -u
+cd "$(dirname "$0")/.."
+D=${D:-./drave-core/target/release/drave}
+PY=${PY:-/home/stephane/gpu-env/bin/python}
+T=$(mktemp -d "${TMPDIR:-/tmp}/porte-n3-composition-XXXXXX")
+trap 'kill ${SRV:-} 2>/dev/null; wait ${SRV:-} 2>/dev/null; rm -rf "$T"' EXIT
+[ -x "$D" ] || { echo "  ❌ $D absent"; exit 2; }
+"$PY" -c "import torch" 2>/dev/null || { echo "  ❌ $PY n'a pas torch"; exit 2; }
+
+echo "=== 1. deux modèles à 2 blocs, mêmes poids ==="
+"$PY" - "$T" <<'PY' || exit 2
+import sys, torch
+sys.path.insert(0, ".")
+from tools.native_model import NativeConfig, NativeModel, exporter_drvm
+base = dict(vocab=256, d_model=32, n_blocks=2, n_heads=2, expert_hidden=16,
+            n_experts=4, window=16, m
+… [8809 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"rsn\\|RSN\" drave-core/src/drvm.rs drave-core/src/engine.rs drave-core/src/bus.rs | head -40; echo \"---\"; grep -rn \"CLES_RACINE\\|rsn\" tools/drvm.py tools/*.py | grep -v \"rsn_atomes\\|rsn_codec\" | head -30", "description": "Search RSN integration points in engines"}`
+
+  ```
+---
+tools/drvm.py:45:CLES_RACINE = frozenset({"format", "version", *SECTIONS})
+tools/drvm.py:149:    _cles_fermees("le manifeste", manifest, CLES_RACINE)
+tools/banc_trois_mondes.py:37:    rsn = lit("rsn-atomes.json")
+tools/banc_trois_mondes.py:38:    fmt = lit("format-rsn.json")
+tools/banc_trois_mondes.py:49:    ctrl_rsn = (rsn or {}).get("controles", {})
+tools/banc_trois_mondes.py:76:            "identites": {"sac": ctrl_rsn.get("tous_sacs_identiques"), "ordre": ctrl_rsn.get("tous_hash_changent"),
+tools/banc_trois_mondes.py:77:                           "annotation_hors_hash": ctrl_rsn.get("toutes_annotations_identiques")},
+tools/banc_trois_mondes.py:86:        "contrat": "RSN v0 (docs/implantation/format-rsn.md)",
+tools/banc_trois_mondes.py:98:                        "flou-calibration.json", "v14-francais-30k.json", "rsn-atomes.json",
+tools/banc_trois_mondes.py:99:                        "format-rsn.json", "bloc-preuve.json", "work/n2ac/mix1024-60k.pt.json"]}
+tools/drave_lot.py:9:SORTIE. `work/lot-100/docs/*.rsn.json` et `reports/lot-100.json`.
+tools/drave_lot.py:63:        chemin = out / "docs" / (d["id"] + ".rsn.json")
+tools/drave_lot.py:67:            r = subprocess.run([str(r
+… [1615 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"rsn\" tools/porte-*.sh | grep -v \"porte-n3\\|jsons\\|json\" | head; echo \"---\"; sed -n '1,140p' tools/toutes-les-portes.sh | grep -n \"PORTES\\|porte\" | head -30; echo \"---\"; grep -n \"n2\\|rsn\\|chrono\" docs/pilotage/references-non-regression.md | head -20", "descript … [43 caractères tronqués]`
+
+  ```
+tools/porte-b1110-hybride.sh:24:    print(f"  ✅ {texte!r} → {l.jeu} · lu={l.ok} · {l.erreurs[:1] or l.rsn.corps}")
+tools/porte-rsn.sh:2:# porte-rsn.sh — N6.6c : le MOTEUR refuse un RSN invalide, avant de calculer.
+tools/porte-rsn.sh:10:#   5. le codec RUST (`--rsn-doc`) : le valide passe (code 0) et le hash faux est refusé
+tools/porte-rsn.sh:15:T=$(mktemp -d "${TMPDIR:-/tmp}/porte-rsn-XXXXXX")
+tools/porte-rsn.sh:59:echo "=== 6. le moteur Rust : --rsn refuse AVANT le chargement ==="
+---
+2:# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+4:# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+6:# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+7:# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+8:# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+13:#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+15:#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+16:#      est une porte ROUGE, pas une porte qu'on attend ;
+17:#   4. il garde le journa
+… [1552 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ État exact de la « porte propre » N2 et du palier 1
+
+- **bash** `{"command": "grep -rn \"0,29\\|0.29\\|porte propre\\|palier 1\" docs/pilotage/*.md | head -40; echo \"---\"; ls reports/ | grep -iE \"n2-|palier|q28|142\" | head -40", "description": "Find clean gate plans in pilotage docs"}`
+
+  ```
+docs/pilotage/en-cours.md:30:- **Ce que font les autres** : A6.2 (le flux) ; N (le palier 1) ; R (J4).
+docs/pilotage/en-cours.md:60:**Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres.
+docs/pilotage/en-cours.md:96:| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; la porte propre (0,29) |
+docs/pilotage/en-cours.md:108:**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
+docs/pilotage/en-cours.md:121:- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; N6.3a **fait** (lexique consolidé), N6.3b4 **négatif** ; la suite : le **palier 1**, la **porte propre**.
+docs/pilotage/natif-plan.md:23:**Le critère du palier 1 est le premier vrai test** : le banc de génération
+docs/pilotage/natif-plan.md:38:2. **Le modèle** : le palier 1 (100–150 M) sur la donnée nouvelle, avec **le banc
+… [9750 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' docs/pilotage/plan-travail.md; echo \"=== semaine 2 ===\"; sed -n '1,120p' docs/pilotage/semaine-2.md", "description": "Read plan-travail and semaine-2"}`
+
+  ```
+# Le plan de travail — plusieurs sessions sur une même machine
+
+> **Ce que ce document est.** Le **pont** entre l'état ([`en-cours.md`](en-cours.md), ce qui se
+> passe maintenant) et l'ordre ([`roadmap.md`](roadmap.md), ce qu'il faut faire et dans quel
+> ordre) : **qui fait quoi, dans quel territoire, à quelle cadence, et comment on surveille les
+> fichiers qui bougent**. Il ne remplace ni l'un ni l'autre : l'état reste la source du présent,
+> la roadmap la source de l'ordre.
+>
+> **Document daté — dernière vérification : 2026-11-02. Résumé —** le plan multi-sessions au 02/11 :
+> territoires, cadence, surveillance ; les mandats ont changé depuis. **Ne pas charger par défaut** — les
+> sessions actives sont dans [`en-cours.md`](en-cours.md).
+>
+> **Machine** : une seule — 40 cœurs, 125 Go de RAM, 2 GPU de 16 Go, 2,0 To libres sur `Data13TB`, 34 Go sur
+> `IA`. **Capacité** : voir [`chantiers.md`](chantiers.md) § 8 (4 sessions, 4 à 6 chantiers, 2 à 4 sous-agents).
+>
+> **Chargement** : pour l'histoire des mandats et des territoires, pas pour l'état du jour.
+
+## 1. Où ce plan se situe
+
+```
+en-cours.md          ce qui se passe maintenant (état court, une section par session active)
+plan-tra
+… [23398 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-n2-production-fenetre.md | head -120; echo \"=== rejeu suite in scripts ===\"; grep -rn \"compteur-suite\" tools/*.py tools/*.sh bench/*.sh work/**/*.sh 2>/dev/null | head -20", "description": "Read N2 production window report and compteur-suite usage"}`
+
+  ```
+# N2 — La production à fenêtre entraînée (512 / 1 024 / 2 048) et le compute qui va avec
+
+> **Ligne de roadmap** : N2 (le modèle de production) · **Date** : 2026-11-03 · **Verdict** :
+> à **octets ajoutés constants** (61,4 Mo, le budget de N2.ac), les trois fenêtres écrasent N2.ac
+> et le run de 200 000 pas ; **1 024 est la meilleure au long** (2,7342 à 2 000 octets) et **512 la
+> meilleure hors domaine** (anglais 7,05, wikitext2 7,90), **2 048 ne paie pas** (3 750 pas
+> seulement). En poussant la fenêtre 1 024 à **30 000 pas (307 Mo)**, le modèle de production
+> atteint **2,9121** en domaine à 128 octets (60 000 pas, 552 Mo), **2,5276** à 1 000, **2,4761** à
+> 2 000, et il passe
+> **sous 2,5 sur la validation du grand corpus** (2,3911 à 1 000, 2,3522 à 2 000) — une première
+> pour un modèle natif, **obtenue par la fenêtre et non en rabotant la longueur**. Le même compute
+> à fenêtre 128 (200 k pas, 205 Mo) donne 3,1591 à 128 et **8,2262** à 1 000 : la fenêtre n'est pas
+> un raffinement, c'est la condition pour que le compute serve au-delà de 128 octets.
+
+## La question
+
+La fiche [`rapport-n2-fenetre`](rapport-n2-fenetre.md) a montré qu'à **octets ajoutés constants**
+(61,4 Mo, le b
+… [7239 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'outillage sessions et des options A8.3/B13
+
+- **bash** `{"command": "python3 tools/sessions.py --help 2>&1 | head -60; echo \"---\"; env | grep -i \"DSH\\|SESSION\" | head -20; echo \"---\"; whoami; hostname", "description": "Inspect session tooling and environment"}`
+
+  ```
+usage: sessions.py [-h] [--racine RACINE] [--status] [--check] [--strict]
+                   [--modele] [--autotest] [--depuis-en-cours]
+
+sessions.py — plans de session : qui fait quoi, avant d'écrire `en-cours`.
+Chaque session active expose son mandat dans `journal/sessions/<id>/plan.md` :
+périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+sessions consultent `--status` avant de claim, et `--check --strict` refuse
+les mandats incomplets, les identifiants dupliqués, les périmètres qui se
+recouvrent et les heartbeats périmés (le `--check` seul les signale). Les
+**fichiers proches** (une réservation imbriquée dans une autre, `data/` ⊃
+`data/structures/`) restent des **avertissements**, même en strict :
+l'imbrication est le régime normal d'un territoire partagé, et une porte qui
+échoue sur toute imbrication est rouge dès qu'une session réserve un sous-
+dossier — mesuré le 02/11, le strict sortait en 1 avec **0 erreur et 4
+avertissements**. `en-cours` reste la seule source de l'état : ce plan est le
+**contrat de travail** qui le précède. Une session arrêtée (reboot, panne)
+passe à `État : en pause` : elle reste dans l'état, son heartbeat n'est plus
+exigé, et la
+… [1246 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat docs/pilotage/backlog/A8.3-defaut.md; echo \"=== gold B13 ===\"; grep -rln \"gold B13\\|gold de pensée\\|B13\" reports/*.md | head -20", "description": "Read A8.3 fiche and locate B13 gold reports"}`
+
+  ```
+# A8.3 — Passer la règle place+perte par défaut
+
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : A · **Dépend de** : A8.0
+> **Ligne de roadmap** : A8.3 · **Fiches de résultat** :
+> [`a83-defaut`](../../../reports/rapport-a83-defaut.md) et
+> [`a83b-regimes`](../../../reports/rapport-a83b-regimes.md).
+> **Résumé** : décider si `DRAVE_PERTE_MAX` devient le défaut ; la mesure dit **non**, pas
+> encore.
+
+## Le besoin
+
+La règle choisit la précision du KV par couche selon la perte mesurée. Elle payait (+0,03 %
+sur les dernières couches) et rendait le choix de la main. La passer par défaut ferait
+bénéficier tout le monde de l'int8 tardif — à condition de ne pas déplacer les chiffres.
+
+## L'état
+
+**Mesurée négative** — le défaut déplace les portes épinglées de **−5,9 % à +19,5 %** ; trois
+régimes sont reproductibles (f32, mélange tardif 1 %, int8 partout), et le **mélange** est un
+troisième point : il **améliore deux mesures sur trois** et dégrade le mode de lot. La cause du
+signe (le lot) n'est pas isolée. **A8.3 reste opt-in.**
+
+## Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | un budget de perte en %, la profondeur du modèle |
+| **sortie** | une précision de KV p
+… [1859 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls work/n4/ | tail -30; echo \"---\"; cat work/n4/nuit.sh 2>/dev/null; echo \"---\"; tail -50 work/n4/bilan-notes.md 2>/dev/null", "description": "Inspect N4 night script and notes"}`
+
+  ```
+v27.drvm
+v27.pt
+v27.pt.json
+v28.drvm
+v28.pt
+v28.pt.json
+v29.drvm
+v29.pt
+v29.pt.json
+v2.chaine.log
+wb1.drvm
+wb1.pt
+wb1.pt.json
+wb2.drvm
+wb2.pt
+wb2.pt.json
+wb3.drvm
+wb3.pt
+wb3.pt.json
+wb.chaine.log
+wf1.drvm
+wf1.pt
+wf1.pt.json
+wf2.drvm
+wf2.pt
+wf2.pt.json
+wf3.drvm
+wf3.pt
+wf3.pt.json
+wf.chaine.log
+---
+#!/bin/bash
+# nuit.sh — la chaîne de la nuit : 10 000 pas, banc, grammaticalité, PPL wikitext2.
+#   bash work/n4/nuit.sh <gpu> <corpus> <prefixe> <n_tranches>
+set -u
+GPU=$1; CORPUS=$2; PREFIX=$3; N=${4:-11}
+PY=/home/stephane/gpu-env/bin/python
+CK=""
+for i in $(seq 1 "$N"); do
+  INIT=""
+  [ -n "$CK" ] && INIT="--init $CK"
+  echo "=== tranche $i/$N $(date +%H:%M) ===" >> "work/n4/${PREFIX}.chaine.log"
+  PYTHONPATH=. $PY -m tools.entrainer_native --corpus "$CORPUS" \
+     --val data/wiki_mix/propre/val.txt --pas 10000 --seq 1024 --lot 8 --lr 1e-4 \
+     --dim 896 --expert-hidden 896 --no-tetes --amp --device "cuda:$GPU" --graine 1 --compteur-suite $INIT \
+     --sortie "work/n4/${PREFIX}${i}.pt" --drvm "work/n4/${PREFIX}${i}.drvm" \
+     >> "work/n4/${PREFIX}.chaine.log" 2>&1 || break
+  CK="work/n4/${PREFIX}${i}.pt"
+  PYTHONPATH=. $PY tools/banc_generation.py --modele "$CK" --n 128 --device "
+… [2550 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du modèle de plan de session et d'un exemple
+
+- **bash** `{"command": "ls journal/sessions/_modele/ 2>/dev/null; echo \"---\"; cat journal/sessions/_modele/plan.md 2>/dev/null; echo \"=== example ===\"; cat journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md | head -120", "description": "Read session plan template and example"}`
+
+  ```
+plan.md
+---
+# Plan de session — <id>
+
+> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+> et passe `État : terminé` quand la session se retire.
+
+- **Session** : `<id>`
+- **Rôle** : <chantier / programme>
+- **Périmètre** : <A8.0, R13, ...>
+- **Fichiers réservés** : `tools/...`, `reports/...`
+- **Heartbeat** : <AAAA-MM-JJ HH:MM HAE>
+- **Prochaine action** : <une action nommée>
+- **État** : actif
+=== example ===
+# Plan de session — le coût des deux usages de DeepSeek
+
+> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :
+> l'humain demande d'optimiser la consommation de **nuit à plein tarif** et de séparer deux
+> usages confondus — **DeepSeek dans DSH** (l'agent) et **DeepSeek comme professeur** (les
+> scripts de `tools/llm/`).
+
+- **Session** : `a9775987-49a7-4c03-82b1-375e8f0c5e03`
+- **Rôle** : **Coût** — mesurer les deux usages de l'API, nommer la confusion, poser la règle
+  de la fenêtre pleine et les leviers chiffrés.
+- **Périmètre** : `tools/cout_api.py`, `reports/rapport-cout-deux-usages.md`,
+  `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
+  `docs/methode/ressour
+… [1952 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/sessions.py --status 2>&1 | tail -25; echo \"---\"; grep -n \"plan.md\\|heartbeat\\|reserve\\|périmètre\\|Perimetre\" tools/sessions.py | head -40", "description": "Understand session discovery format"}`
+
+  ```
+→ **aucune — session close le 2026-12-13.** Campagne de nuit faite (45 courses, `reports/listes-huffman.json`), `quant: "liste-h"` dans DRVM, décodeur Rust, parité **1,4·10⁻⁴** ; portes `codec-listes` et `drvm-listes` **vertes** (rejouées le 13/12).
+    22e518ee-81b8-4081 · terminé  · 63701 min · archives de sessions, journal, en-cours, roadmap, backlog, outillage d'archivage
+      → clôture committée (`eff8d8e4`) — session close ; la suite est **N2** (la hiérarchie), portée par la session à ouvrir
+    29ad180d-38a5-4481 · terminé  · 32681 min · S (structures) — S-analyseur rôles/subordonnées · S-banque · S-export au corpus.
+      → aucune — session close ; le « 8 restants » était faux (9/9 paragraphes, 19/19 verdicts) et la migration `/` est faite.
+    536cd5d6-94ac-4057 · terminé  · 59269 min · pilotage (en-cours, roadmap, chantiers, plan-travail, références), backlog, journal (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, outillage de pilotage.
+      → aucune — relais pris par `1e7ef596` (hub du 04/11), puis par les sessions N2 ; session close.
+    71d57f53-8b41-4220 · terminé  · 65034 min · docs/pilotage/en-cours.md, docs/methode/continuite.md, tools/sessions.py,
+… [4979 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche du contexte N6.6f dans la session précédente
+
+- **bash** `{"command": "grep -n \"N6.6f\" journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md | head; echo \"---\"; sed -n '34350,34520p' journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md", "description": "Read prior session N6.6f planning context"}`
+
+  ```
+34364:- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\ngrep -rn \"N6.6f\\|porte propre\" docs/pilotage/natif-plan.md docs/theorie/trois-mondes.md reports/*.md 2>/dev/null | head -12\necho \"=== natif-plan ===\"; ls docs/pilotage/natif-plan.md 2>/dev/null && grep -n \"palier 1\\|0,29\\|port … [103 caractères tronqués]`
+34372:reports/rapport-composition-sens.md:65:**moteur DRVM** qui exécute les blocs (N6.6f), mais c'est la chaîne complète **exécutée** et
+34373:reports/rapport-composition-sens.md:78:   n'exécute pas les blocs `identite`/`flou` (N6.6f). La porte `porte-rsn
+34379:⏵ La file suivante : **N6.6f — le moteur exécute les blocs de composition** ; je lis l'état de la composition
+34755:**Reste dans la file** : palier 1 / porte propre (autre session), A6.2 le flux, N6.6f (le moteur exécute les blocs), les 11 livres D, et un serveur d'embeddings stable pour rouvrir le FR/DE.
+35063:c4ecbdfef roadmap + en-cours — N6.3a/b sont faits (lexique consolidé, chef v14 négatif) : la suite est le palier 1, la porte propre et N6.6f
+35071:8072aa637 roadmap + en-cours — N6.3a/b sont faits (lexique consolidé, chef v14 négatif) : la suite est le palier 1, la porte prop
+… [10030 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/flou-calibration.json'))\nprint(json.dumps(d.get('calibration_degre',{}).get('tau_haut')), json.dumps(d.get('calibration_degre',{}).get('tau_bas')))\nprint(json.dumps(d.get('calibration_degre',{}).get('courbe',[]), indent=1)[:1200 … [338 caractères tronqués]`
+
+  ```
+0.01 null
+[
+ {
+  "tranche": [
+   0.0,
+   0.005
+  ],
+  "bascule": 51,
+  "total": 886,
+  "taux": 0.0576
+ },
+ {
+  "tranche": [
+   0.005,
+   0.01
+  ],
+  "bascule": 1,
+  "total": 109,
+  "taux": 0.0092
+ },
+ {
+  "tranche": [
+   0.01,
+   0.02
+  ],
+  "bascule": 4,
+  "total": 269,
+  "taux": 0.0149
+ },
+ {
+  "tranche": [
+   0.02,
+   0.05
+  ],
+  "bascule": 0,
+  "total": 889,
+  "taux": 0.0
+ },
+ {
+  "tranche": [
+   0.05,
+   0.1
+  ],
+  "bascule": 0,
+  "total": 1277,
+  "taux": 0.0
+ },
+ {
+  "tranche": [
+   0.1,
+   0.2
+  ],
+  "bascule": 0,
+  "total": 467,
+  "taux": 0.0
+ },
+ {
+  "tranche": [
+   0.2,
+   1.01
+  ],
+  "bascule": 0,
+  "total": 289,
+  "taux": 0.0
+ }
+]
+--- format-rsn sample annotation ---
+{
+ "degres": {
+  "∃": 0.187228,
+  "∆": 0.087631,
+  "∼": 0.091798,
+  "↗": 0.080691,
+  "⊙": 0.149976,
+  "⧖": 0.046505,
+  "◇": 0.099331,
+  "№": 0.054232,
+  "⊕": 0.035379,
+  "⊗": 0.058665,
+  "λ": 0.036426,
+  "⊞": 0.070958,
+  "≍": 0.0,
+  "≡": 0.00118
+ },
+ "confiance": 0.95,
+ "inconnu": 0.0,
+ "couverture": 1.0,
+ "fonction": 0.5,
+ "langue": "eng",
+ "statut_l3": {
+  "∃": "vrai",
+  "∆": "vrai",
+  "∼": "vrai",
+  "↗": "vrai",
+  "⊙": "vrai",
+  "⧖": "faux",
+  "◇": "vrai",
+  "№": "vrai",
+  "⊕": "faux",
+  "⊗": "vrai",
+  "
+… [102 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '120,190p' tools/drvm.py; echo \"---\"; grep -n \"def verifier\\|def lire\\|refus\\|CLES\" tools/drvm.py | head -40", "description": "Read DRVM manifest validation"}`
+
+  ```
+def _objet(ou: str, valeur: Any) -> dict[str, Any]:
+    if not isinstance(valeur, dict):
+        raise DRVMError(f"{ou} n'est pas un objet")
+    return valeur
+
+
+def _cles_fermees(ou: str, obj: dict[str, Any], connues: frozenset[str]) -> None:
+    inconnues = sorted(set(obj) - connues)
+    if inconnues:
+        raise DRVMError(f"clé inconnue dans {ou} : {', '.join(inconnues)}")
+
+
+def _cle_absente(ou: str, obj: dict[str, Any], cle: str) -> Any:
+    if cle not in obj:
+        raise DRVMError(f"clé absente : {ou}.{cle}")
+    return obj[cle]
+
+
+def _chaines(ou: str, valeur: Any) -> list[str]:
+    if not isinstance(valeur, list) or not all(isinstance(x, str) for x in valeur):
+        raise DRVMError(f"{ou} doit être une liste de chaînes")
+    return valeur
+
+
+def _valide(manifest: dict[str, Any]) -> None:
+    """Refuse ce que le lecteur ne sait pas exécuter — il ne l'ignore jamais."""
+    _objet("le manifeste", manifest)
+    _cles_fermees("le manifeste", manifest, CLES_RACINE)
+    for section in SECTIONS:
+        if section not in manifest:
+            raise DRVMError(f"section absente : {section}")
+    if manifest.get("format") != "DRVM":
+        raise DRVMError("format != DRVM")
+    if m
+… [3094 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de drave_quotidien et du bloc preuve pour éviter les doublons
+
+- **bash** `{"command": "sed -n '1,120p' tools/drave_quotidien.py; echo \"=== bloc_preuve ===\"; sed -n '1,80p' tools/bloc_preuve.py", "description": "Read daily driver and proof block"}`
+
+  ```
+#!/usr/bin/env python3
+"""drave_quotidien.py — LE CLI DU QUOTIDIEN : signer, vérifier, composer, chercher, parler, servir.
+
+L'assemblage de l'existant (la phase 0 du plan d'usage, `docs/pilotage/utilisation.md`) : ce script
+ne fait rien de neuf, il **relie** ce qui est mesuré — la RSN (le codec, les deux identités, les
+12 refus), les trois mondes (la composition M→F→N), le lexique français consolidé (l'artefact,
+0,86 Mo), la parité Rust, le chat, le serveur DRVM.
+
+USAGE.
+  python3 tools/drave_quotidien.py sign TEXTE.txt [--langue fr|en] [-o SORTIE.rsn.json]
+  python3 tools/drave_quotidien.py verify FICHIER.rsn.json [--sans-rust]
+  python3 tools/drave_quotidien.py compose TEXTE.txt [--json]
+  python3 tools/drave_quotidien.py search DOSSIER "requête" [--top 5] [--langue fr|en]
+  python3 tools/drave_quotidien.py index-livre            # l'index BM25 des 16 300 signés
+  python3 tools/drave_quotidien.py search-livre "requête" [--top 5] [--json]
+  python3 tools/drave_quotidien.py etat-biblio            # l'état du dossier vivant
+  python3 tools/drave_quotidien.py serve-recherche [--port 8770]   # la bibliothèque par HTTP
+  python3 tools/drave_quotidien.py chat-local ["question"] [--bibli
+… [7835 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"rsn\\|bloc\" docs/implantation/moteur-de-pensee.md 2>/dev/null | head -30; echo \"---\"; ls reports/ | grep -E \"quotidien|lot-100|dossier-vivant|trois-mondes\" | head; echo \"---\"; tail -40 reports/rapport-lot-100.md 2>/dev/null", "description": "Check daily lot reports and … [14 caractères tronqués]`
+
+  ```
+6:> dans [`docs/schemas/`](../schemas/) ; le bloc impulsionnel dans [`diehl-cook.md`](diehl-cook.md).
+10:> Le moteur est un bloc N3 `state → state` ou `state → decision` ; il ne lit jamais la surface.
+60:Le store est un **bloc** `state ↔ store` : il persiste, indexe, compacte, rejoue et partage.
+126:  classique ou matériel. C'est le seul point d'entrée d'un bloc dans le moteur.
+297:| **T125** | le bloc répond-il juste ? | 0/19 (bloc et extraction) | la première mesure de correction |
+369:| **4 quater** | `tools/pensee/` (`operateurs.py`, `courbe.py`, `audit.py`, `graines.py`) | genres, politiques, DRVM, cadenas, labyrinthe, porte, Q-learning, courbe, politique seule, bruit, portes, transfert, minute, shaping, réseau, MLP, professeur, sans None, correction, audit, curriculum, graines, mobile, bruit variable, porte qui bouge, période, phase, aléatoire, hasard, partielle, croyance, curiosité, observatrice, bruitée, votante, trois looks, bayésien, dérive, adaptative, glisse, rupture, alternance, chaotique, fréquent, rapide, limite, hasard2, intra, asym, rare, très rare, ultra-rare, un look, look tardif, oubli, oubli fort, oubli total, seuil, seuil fin, seuil graines, bord, seuil bas, c
+… [3441 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def cmd_\\|compose\" tools/drave_quotidien.py | head -30; echo \"---\"; sed -n '150,260p' tools/drave_quotidien.py", "description": "Inspect compose command in daily CLI"}`
+
+  ```
+2:"""drave_quotidien.py — LE CLI DU QUOTIDIEN : signer, vérifier, composer, chercher, parler, servir.
+12:  python3 tools/drave_quotidien.py compose TEXTE.txt [--json]
+23:LES LANGUES. `en` : le décomposeur Panini (les atomes, l'ordre, **les rôles**) — le corps complet.
+48:    from tools.rsn_atomes import charger_decomposeur, corps
+50:        decomp, _ = charger_decomposeur()
+110:def cmd_sign(a) -> int:
+125:def cmd_verify(a) -> int:
+144:def cmd_compose(a) -> int:
+145:    from tools.compose_sens import composer
+146:    from tools.rsn_atomes import charger_decomposeur
+147:    decomp, _ = charger_decomposeur()
+148:    r = composer(decomp, lire(a.fichier))
+173:def cmd_search(a) -> int:
+207:def cmd_chat_local(a) -> int:
+217:def cmd_chat(a) -> int:
+222:def cmd_serve(a) -> int:
+231:def cmd_index_livre(a) -> int:
+236:def cmd_search_livre(a) -> int:
+244:def cmd_serve_recherche(a) -> int:
+250:def cmd_etat_biblio(a) -> int:
+275:def cmd_aide(a) -> int:
+280:def cmd_version(a) -> int:
+286:    ap = argparse.ArgumentParser(prog="drave", description="Le CLI du quotidien : signer, vérifier, composer, chercher, parler, servir.")
+290:    p = sub.add_parser("compose", help="composer un texte (M→F→N)"); p
+… [4272 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"compose_sens\\|composer(\" tools/*.py | head -20; echo \"---\"; grep -n \"rsn_blocs\\|executer_bloc\" -r . --include=\"*.py\" | head", "description": "Find composition call sites"}`
+
+  ```
+tools/compose_sens.py:2:"""compose_sens.py — N6.6e : la composition des trois mondes EXÉCUTÉE sur un texte.
+tools/compose_sens.py:23:  python3 tools/compose_sens.py --articles 3
+tools/compose_sens.py:37:def composer(decomp, texte: str) -> dict:
+tools/compose_sens.py:88:        r = composer(decomp, texte)
+tools/compose_sens.py:90:        m = composer(decomp, melange_mots(texte, 0))
+tools/compose_sens.py:97:        ns = composer(decomp, melange_caracteres(texte, 0))
+tools/drave_quotidien.py:145:    from tools.compose_sens import composer
+tools/drave_quotidien.py:148:    r = composer(decomp, lire(a.fichier))
+tools/ecart_natif_nipada.py:191:        self.d = MultiLevelDecomposer(str(graphe))
+tools/rsn_atomes.py:69:    d = MultiLevelDecomposer(str(graphe))
+tools/sonde_atomes.py:57:    d = MultiLevelDecomposer(str(graphe))
+---
+./tools/bloc_code.py:472:                signal = executer_bloc(fonction.corps, local)
+./tools/bloc_code.py:539:    def executer_bloc(corps: list, env: dict):
+./tools/bloc_code.py:575:            return executer_bloc(instruction.body if ev(instruction.test, env)
+./tools/bloc_code.py:585:                signal = executer_bloc(instruction.body, env)
+./tools/bloc_code.
+… [535 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'outillage consignes N4 pour préparer la nuit
+
+- **bash** `{"command": "sed -n '1,160p' tools/evaluer_consignes.py 2>/dev/null; echo \"===\"; grep -rln \"consigne\" reports/*.md tools/*.py | head -20; echo \"---\"; ls -lh data/ | grep -i \"consigne\\|instruction\"", "description": "Inspect short-instruction evaluation tooling"}`
+
+  ```
+#!/usr/bin/env python3
+import json, pathlib, sys
+from tools.generer_natif import charger, generer
+
+def main():
+    m,_=charger(sys.argv[1] if len(sys.argv)>1 else '/tmp/drave-n0-consignes.pt','cpu')
+    ps=[json.loads(l) for l in pathlib.Path('data/consignes_val.jsonl').read_text().splitlines() if l.strip()]
+    bons=[]; det=[]
+    for p in ps:
+        prompt=f"Q: {p['q']}\nR:"
+        b=generer(m,prompt,32)
+        txt=b[len(prompt.encode()):].decode('utf-8','replace').strip()
+        ok=txt.startswith(p['r'])
+        bons.append(ok); det.append({"q":p['q'],"attendu":p['r'],"obtenu":txt,"ok":ok})
+    out={"tenus":f"{sum(bons)}/{len(ps)}","details":det}
+    pathlib.Path('reports/native-consignes.json').write_text(json.dumps(out,ensure_ascii=False,indent=1)+"\n")
+    print(json.dumps({"tenus":out["tenus"]},indent=1))
+if __name__=='__main__': main()
+===
+reports/campagne-benefices.md
+reports/fiche-modele-natif.md
+reports/INDEX.md
+reports/inventaire-donnees-entrainement.md
+reports/rapport-a2.6-tete-q8.md
+reports/rapport-audit-attachement.md
+reports/rapport-c8-peripherie.md
+reports/rapport-coherence-docs-2.md
+reports/rapport-coherence-docs.md
+reports/rapport-coherence-fiches.md
+reports/
+… [539 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git show --stat b44dce54e | head -30; echo \"---\"; git show --stat 53e548c25 | head -25; echo \"---\"; python3 tools/taille_documents.py 2>&1 | tail -5", "description": "Inspect recent commit file patterns and doc budgets"}`
+
+  ```
+commit b44dce54e3535bf0d68d4bddb8c50d5d8e920c07
+Author: Stéphane <stephane@localhost>
+Date:   Mon Dec 14 15:04:16 2026 -0500
+
+    A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+
+ docs/pilotage/en-cours.md                          |   4 +-
+ journal/2026-12-14/README.md                       |   7 +-
+ journal/2026-12-14/distribue.md                    |   2 +-
+ journal/2026-12-14/mesures.md                      |   6 +-
+ journal/2026-12-14/modele.md                       |   2 +-
+ journal/2026-12-14/moteur.md                       |   2 +-
+ journal/2026-12-14/portes.md                       |   2 +-
+ journal/README.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   4 +-
+ .../c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md | 326 +++++++++++++++++++++
+ .../rapport.md                                     |  69 ++++-
+ reports/rapport-usb-4-liens.md                     |  19 ++
+ reports/usb-4-liens.json                           |  41 +++
+ 13 files changed, 464 insertions(+), 22 deletions(-)
+---
+commit 53e548c2505115a585dcf53c11b370cabf3298ab
+Author: Stéphane <stephane@localhost>
+… [1244 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh drave-core/target/release/drave work/n2ac/mix1024-60k.drvm 2>/dev/null; python3 -c \"import sys; sys.path.insert(0,'.'); from tools.cs import *\" 2>/dev/null; echo \"---\"; grep -n \"class Refus\\|REFUS\\|sortie\" tools/drvm_infere.py | head", "description": "Check binaries neede … [12 caractères tronqués]`
+
+  ```
+-rwxr-xr-x. 2 stephane stephane 3,3M 14 déc 00:15 drave-core/target/release/drave
+-rw-r--r--. 1 stephane stephane 131M  3 nov 17:22 work/n2ac/mix1024-60k.drvm
+---
+35:    REFUS EXPLICITE. Ce moteur n'implémente qu'un profil (`defaut`). Un manifeste
+36:    qui demande `bloque` ou `flou` est REFUSÉ, pas exécuté autrement : un moteur
+166:    # la pensée : `tanh(thought(x) + thought_in(h0))`, h0 = la sortie des blocs
+202:            print(f"REFUS RSN : RSN_LISIBLE ({exc})", file=sys.stderr)
+206:            print("REFUS RSN : " + ",".join(refus), file=sys.stderr)
+212:        sortie = {"schema": "drave.generation", "version": 1, "moteur": "numpy",
+215:            sortie["rsn"] = rsn_info
+216:        print(json.dumps(sortie, ensure_ascii=False))
+  ```
+
+- **bash** `{"command": "ls reports/ | grep -iE \"n4|consigne|instruction|sft\"; echo \"---\"; for f in reports/rapport-n4*.md reports/rapport-consigne*.md reports/rapport-native-sft.md; do [ -f \"$f\" ] && echo \"=== $f ===\" && head -40 \"$f\"; done | head -200; echo \"---\"; grep -rn \"consignes_train\\|cons … [102 caractères tronqués]`
+
+  ```
+native-consignes.json
+native-sft-eval.json
+rapport-n4-dessin-b.md
+rapport-n4-porte-execution.md
+rapport-native-consignes.md
+rapport-native-sft.md
+---
+=== reports/rapport-n4-dessin-b.md ===
+# N4 — le chemin court entraîné (dessin B) : ÷1,2 à ÷1,9 selon la profondeur, et deux corrections de mesure
+
+> Campagne : **cerveau** · expérience : dessin **B** de N4 (« les couches basses apprennent »), et
+> vérification de la chaîne torch contre le moteur qui l'a rendue lisible.
+> Question : (1) entraîner les **couches basses** (LoRA sur q/k/v/o) fait-il mieux lire leur état
+> qu'un adaptateur de sortie posé sur des couches **gelées** — le dessin B vaut-il mieux que le
+> dessin A ? (2) — questions nées en installant le banc — les chiffres publiés sur le morceau
+> **m20** étaient-ils mesurés sur un morceau « jamais vu », et le repère « modèle complet »
+> (14,2342) est-il comparable à un chiffre **par morceau** ?
+> Verdict : **le dessin B paie, et d'autant plus qu'on sort tôt.** À profondeur 8, sur les deux
+> morceaux réellement jamais vus et **deux graines** : `lora+adaptateur` rend **203,32 / 210,44**
+> contre **268,13 / 249,79** pour l'adaptateur seul sur m32 (**÷1,19 à ÷1,32**) — et **rien**
+… [7590 caractères tronqués]
+  ```
+
+- **bash** `{"command": "head -3 data/consignes_train.jsonl; wc -l data/consignes_train.jsonl data/consignes_val.jsonl; cat data/consignes_val.jsonl; echo \"---\"; python3 - <<'PY'\nimport json,collections\nrows=[json.loads(l) for l in open('data/consignes_train.jsonl')]\nprint(len(rows), rows[0].keys())\nprint … [151 caractères tronqués]`
+
+  ```
+{"q": "Répète : canard", "r": "canard"}
+{"q": "Mets en majuscules : lait", "r": "LAIT"}
+{"q": "Écris deux fois : mouton", "r": "mouton mouton"}
+ 2000 data/consignes_train.jsonl
+   40 data/consignes_val.jsonl
+ 2040 total
+{"q": "Écris deux fois : tour", "r": "tour tour"}
+{"q": "Mets en majuscules : désert", "r": "DÉSERT"}
+{"q": "Répète : forêt", "r": "forêt"}
+{"q": "Écris deux fois : neige", "r": "neige neige"}
+{"q": "Écris deux fois : nuage", "r": "nuage nuage"}
+{"q": "Mets en minuscules : DÉSERT", "r": "désert"}
+{"q": "Écris deux fois : vent", "r": "vent vent"}
+{"q": "Mets en minuscules : ÎLE", "r": "île"}
+{"q": "Écris deux fois : pont", "r": "pont pont"}
+{"q": "Mets en minuscules : NUAGE", "r": "nuage"}
+{"q": "Répète : plage", "r": "plage"}
+{"q": "Mets en minuscules : FORÊT", "r": "forêt"}
+{"q": "Mets en minuscules : NEIGE", "r": "neige"}
+{"q": "Écris deux fois : orage", "r": "orage orage"}
+{"q": "Répète : nuage", "r": "nuage"}
+{"q": "Répète : tour", "r": "tour"}
+{"q": "Mets en majuscules : pont", "r": "PONT"}
+{"q": "Répète : île", "r": "île"}
+{"q": "Mets en majuscules : neige", "r": "NEIGE"}
+{"q": "Mets en majuscules : vent", "r": "VENT"}
+{"q": "Répète : pont", "r": "pont"}
+{"q":
+… [939 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat reports/rapport-native-consignes.md; echo \"===\"; head -c 1500 reports/native-consignes.json; echo; echo \"--- jeu_consignes ---\"; cat tools/jeu_consignes.py", "description": "Read short-instruction N4 result and dataset generator"}`
+
+  ```
+# N4.8 — consignes courtes : 0/40 sur des mots tenus
+
+> **Objet.** Sortir du SFT à 24 paires : 2 000 consignes procédurales (majuscules, minuscules,
+> répétition, doublement) sur **50 mots**, et 40 consignes sur **10 mots tenus à l'écart**.
+
+## Dispositif
+
+- Modèle : `/tmp/drave-n0-prof20k-5.pt`, PPL **2,708**, converti en SFT.
+- 2 000 paires d'entraînement, **800 pas**, lr 2e-4, perte sur la réponse.
+- 40 paires de validation sur des **mots jamais vus**.
+- Génération greedy de 32 octets.
+
+## Résultat
+
+| ensemble | exactitude |
+|---|---:|
+| entraînement (2 000) | **mémorisé** (perte 0) |
+| **mots tenus (40)** | **0/40** |
+
+## Lecture
+
+- Le modèle **n'apprend pas la règle** « majuscules », « minuscules », « répète » : il apprend les
+  **40 mots** et leurs transformations.
+- Sur un mot nouveau, **0/40**.
+- Ce n'est pas un problème de format : le format `Q: … / R:` est appris.
+- C'est un problème de **généralisation symbolique** : le natif ne factorise pas la consigne et le mot.
+
+## Verdict
+
+**N4.8 — négatif** : consignes courtes, **0/40** sur mots tenus. Le SFT mémorise, il ne généralise
+pas.
+
+## Limites
+
+- **40** paires tenues, **10** mots.
+- **800 pas**, un seul lr.
+- **Pas de curr
+… [3320 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git log --oneline -- tools/jeu_consignes.py data/consignes_train.jsonl reports/rapport-native-consignes.md | head; echo \"---\"; git log --oneline -- tools/sft_natif.py | head; echo \"--- tracked? ---\"; git ls-files data/consignes_train.jsonl data/consignes_val.jsonl data/instructions_ … [75 caractères tronqués]`
+
+  ```
+1853a65b7 N4.8 — CONSIGNES COURTES : 0/40 SUR MOTS TENUS, MÉMORISATION
+---
+c43781362 N4.6 — SFT MINIMAL : 24/24 VUS, 0/4 TENUS, MÉMORISATION
+--- tracked? ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche du « gold B13 » et de l'état de la ligne B
+
+- **bash** `{"command": "grep -rn \"gold B13\\|gold de pensée\\|gold pensée\\|politique DRVM\" reports/*.md docs/pilotage/*.md docs/implantation/*.md 2>/dev/null | head -20; echo \"---\"; ls reports/ | grep -iE \"gold|b13|pensee\" | tail -30", "description": "Locate B13 gold and policy references"}`
+
+  ```
+reports/INDEX.md:761:| [rapport-pensee-politique-llm.md](rapport-pensee-politique-llm.md) | B13 — la politique DRVM/native : le 7B ouvre le cadenas avec la règle, pas sans |
+reports/rapport-atomes-prediction.md:312:   été évalués sur le gold B13 (POS **86–89 %**, F1 syntagmes **0,79**, attachement **238/239**), mais
+reports/rapport-bilan-exploitable-2.md:139:| **B13** | **`g017`**, T132/T133, le gold de pensée | le span sans label et les deux tests restent | convention tranchée, gold 200+ |
+reports/rapport-cloture-sessions.md:64:| **le gold de pensée** | annotable ou non — question ouverte | [`en-cours`](../docs/pilotage/en-cours.md) « Les questions ouvertes » |
+reports/rapport-file-taches.md:57:| T15 | B13 | gold 200+ : définir l'objet (gold linguistique 432 ou gold de pensée) avant d'exécuter | tools/tests/linguistique/gold_reel.* ; docs/pilotage/roadmap.md | v12 | libellé ambigu, 13 occurrences, aucune définition | grep -rn 'gold 200+' docs/pilotage | P1 |
+reports/rapport-gold-452.md:274:| gold de pensée de B13 | **gold de pensée (B13)** (noté `gold B13` dans la roadmap) | 12 |
+reports/rapport-gold-452.md:281:| `docs/pilotage/chantiers.md` | 3 | 0 | gold réel 452 (L) ; gold de p
+… [2421 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"v14.*21\\|signature V14\\|pragmatique neuronale\\|r353\" docs/pilotage/*.md reports/*.md 2>/dev/null | head -20; echo \"---\"; grep -rn \"référents\\|rétro-traduction\" docs/pilotage/roadmap.md reports/*.md 2>/dev/null | head -20", "description": "Locate L and S remaining act … [6 caractères tronqués]`
+
+  ```
+docs/pilotage/chantiers.md:91:| **L — le bloc langue** (nouveau) | le CPU peut-il étiqueter la surface et le réseau ne traiter que le résidu ? | ✅ **contrat + bloc v0** : 9 niveaux, **398 langues à 0,9687**, **gold 432 réels + 160 synthétiques** (POS 0,7544 à 320 phrases, réel 0,7657, exact 0,194, tête 0,510), **attachement tête 1,0/0,966/0,932** ; **coréférence 116 liens, CV 0,847 ± 0,051** ; cascade **0,9415 / 0,7539 / 1,0** ; **pragmatique neuronale 130 : 1,0 / 1,0 / 0,9846 / 0,9769** — elle qualifie ; **gold 432 : acte 0,9954** ; **variance du sous-type : 0,9838** ; **tirages : 0,9838 ×3 (déterministe sur ces invites)** ; **attachement v2 : exact 0,9448, top-k strict 0,9724 (137 et 141 sur 145)** ; **cibles : 1863 segments, 1624 sans cible (87,2 %)** ; **cibles 500 : 294 GN / 206 GV** ; **relation GN → GV : 221/637** ; **rôles par position : 301/322, relation 0,8195 (522/637) surévaluée** ; **correctif `par` → agent (partiel)** ; **sans `par` : chunker 3/3, S ignore** ; **cible par proximité : exact ×13** ; **candidats verbes : top-k 0,4686** ; **échecs : 94 spans (48 REL/33 SUB/13 GP), 8 cibles** | **gold réel 452** ; **porte B13** (183/183) ; la cascade mesurée | D (corpus), 
+… [14072 caractères tronqués]
+  ```
+
+- **bash** `{"command": "head -80 reports/rapport-150m-lr.md 2>/dev/null | tail -50; echo \"=== porte propre recent? ===\"; grep -rn \"2,7856\\|2.7856\" reports/*.md | grep -v \"rapport-n2-porte-propre\\|rapport-etat-n2\\|rapport-porte-n2\\|rapport-n2-production\" | head -20", "description": "Check latest menti … [19 caractères tronqués]`
+
+  ```
+| 1 | 185,50 | **185,50** | 129,89 |
+| 500 | 12,18 | 12,09 | 12,14 |
+| 1 000 | 12,07 | 11,88 | 11,88 |
+| 1 500 | 12,15 | 11,56 | 11,69 |
+| 1 600 | 12,20 | **11,18** | 10,72 |
+| 1 800 | 12,23 | **9,05** | 8,88 |
+| 2 000 | 12,21 | **7,60** | 7,98 |
+| 4 000 | 12,66 | — | — |
+
+## Lecture
+
+1. **C'est une transition de phase, pas une pente** : entre 1 500 et 2 000 pas, la PPL du 1e-4
+   tombe de 11,56 à 7,60 (facteur 1,5) — le modèle trouve la structure des octets d'un coup.
+2. **Le lr décide de la transition** : à 3e-4 la même transition n'a pas lieu sur 4 000 pas ; le
+   lr plus élevé maintient le modèle hors du bassin (la PPL dérive même à la hausse). Le 2e-4
+   casse, mais plus tard et plus haut.
+3. **Le 3e-4 ne se transpose pas du 73 M** : c'était la recette du 73 M (PPL 4,01 à 3 000 pas) ;
+   à 142 M elle ne marche pas. La taille change le lr stable — c'est la leçon à porter au plan.
+4. **La comparaison 1e-4 / 3e-4 est appariée** : la PPL au pas 1 est identique au chiffre près
+   (185,496), donc même initialisation ; la 2e-4 a une autre initialisation (129,888) — elle
+   confirme la transition, pas la comparaison exacte.
+
+## Les contrôles
+
+- **Même corpus, même val épinglé, mêmes f
+… [4199 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du goal et du plan de session
+
+- **create_goal** `{"objective": "Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).", "max_goal … [15 caractères tronqués]`
+
+> **Objectif** (create) : Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
+
+
+  ```
+{"goal":{"id":"goal-cbe00923-2bf2-4740-808d-e98017e16cdd","revision":1,"objective":"Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "mkdir -p journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741 && cat > journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md <<'EOF'\n# Plan de session — travaux non-FPGA (N6.6f, puis la nuit N2/N4)\n\n> **Mandat demandé par l'humain le 2026-12-14** : « avance sur les travaux n … [1041 caractères tronqués]`
+
+  ```
+2026-12-14 17:32 EST
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 56590 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 62457 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 64531 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 57097 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+  ```
+
+### 🤖 Assistant
+
+⏵ Instantané de référence et préparation de l'implémentation N6.6f
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, sys\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur, corps\ndecomp,_ = charger_decomposeur()\narts={}\nfor l in open('data/udhr/articles.jsonl',encoding='utf-8'):\n    d=json.loads(l)\n    if d.get('iso3')=='eng' and isinstance(d. … [432 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+1 30 f22fc9c6cd4dfce3 11 0.0
+2 77 17263a6a60f1c3fd 32 0.2143
+3 12 67005f695e7dbee1 4 0.5
+  ```
+
+- **bash** `{"command": "sed -n '160,230p' docs/theorie/trois-mondes.md; echo \"--- index tool ---\"; python3 tools/index_reports.py --help 2>&1 | head -20; echo \"---\"; grep -n \"rapport-usb-4-liens\\|rapport-composition-sens\" reports/README.md reports/INDEX.md | head", "description": "Check theory doc tail  … [26 caractères tronqués]`
+
+  ```
+« Le meilleur des trois mondes » se mesure sur un **banc à trois colonnes**, et la composition doit
+battre (ou égaler) chaque monde seul **sur sa colonne**, sans reculer sur les autres :
+
+| colonne | tâche | référence (le monde seul) | seuil de la composition |
+|---|---|---|---|
+| **N** | prédire le prochain octet ; robustesse au bruit ; ouverture | le natif seul (PPL, génération) | ≤ la PPL du natif + ε ; ≥ la robustesse |
+| **F** | degrés d'atomes ; taux d'`inconnu` ; calibration | le projecteur lexical seul | l'`inconnu` doit **prédire l'erreur** (courbe de fiabilité) |
+| **M** | identité du sac (produit) ; identité ordonnée (hash) ; preuve (CIC) | le codec seul | **exact** : même sac → même produit ; ordre différent → hash différent ; 42/42 |
+
+**Le critère de victoire** n'est pas « un score plus haut » : c'est **aucune régression sur les trois
+colonnes, et un gain là où la composition apporte**. Si la composition ne gagne nulle part, les trois
+mondes sont un vocabulaire, pas une architecture.
+
+## 10. Ce que cela impose à la roadmap (N6)
+
+| # | étape | mesure | contrôle |
+|---|---|---|---|
+| **N6.1** | **le corps exact à deux identités** : comptes + ordre + niveaux, produit prem
+… [5201 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/ | grep -E \"journal|index|revue|verifie\" | head -20; python3 tools/journal_auto.py --help 2>&1 | head -20", "description": "Inspect journal and verification tools"}`
+
+  ```
+index_reports.py
+index_spans.py
+index_texte.py
+index_wiki_en.py
+journal_auto.py
+revue_documentation.py
+verifie_backlog.py
+verifie_contamination.py
+verifie_en_cours.py
+verifie_etat_a_jour.py
+verifie_exemples.py
+verifie_journal.py
+verifier_bilan.py
+verifier_chaine_etat.py
+verifier_ci.py
+verifier_faq.py
+verifier_formats.py
+verifier_liens_faq.py
+verifier_liens.py
+verifier_ocr.py
+usage: journal_auto.py [-h] [--jour JOUR] [--depuis DEPUIS] [--lister]
+                       [--dry-run] [--quiet]
+
+options:
+  -h, --help       show this help message and exit
+  --jour JOUR      AAAA-MM-JJ (défaut : aujourd'hui)
+  --depuis DEPUIS  générer chaque jour depuis cette date
+  --lister         montrer les thèmes et leurs mots-clés
+  --dry-run
+  --quiet
+  ```
+
+### 🤖 Assistant
+
+⏵ Refactorisation de rsn_atomes (surface) et création des blocs RSN
+
+- **edit** `{"file_path": "tools/rsn_atomes.py", "old_string": "def corps(decomp, texte: str) -> dict:\n    \"\"\"Le corps exact + l'annotation floue d'un texte.\"\"\"\n    r = decomp.decompose(texte)\n    sequence, roles = [], []\n    comptes = {s: 0 for s, _ in ATOMES}\n    degres = {s: 0.0 for s, _ in ATOMES … [6621 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_atomes.py": file has not been read — read the file, then retry
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du fichier rsn_atomes avant édition
+
+- **read** `{"file_path": "tools/rsn_atomes.py", "offset": 70, "limit": 100}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_atomes.py</path>
+<type>file</type>
+<content>
+70:     # Même contournement que dans `sonde_atomes.py` : la boucle MWE n'avance pas quand elle
+71:     # trouve une expression (DUDH art. 26) — on désactive les 57 MWE, et on le déclare.
+72:     d.v14_projector.mwe_lexicon = {}
+73:     return d, graphe
+74: 
+75: 
+76: def corps(decomp, texte: str) -> dict:
+77:     """Le corps exact + l'annotation floue d'un texte."""
+78:     r = decomp.decompose(texte)
+79:     sequence, roles = [], []
+80:     comptes = {s: 0 for s, _ in ATOMES}
+81:     degres = {s: 0.0 for s, _ in ATOMES}
+82:     inconnus = 0
+83:     contenus = 0
+84:     confiances = []
+85:     for i, tok in enumerate(r.tokens):
+86:         l1 = r.l1_morphology[i] if i < len(r.l1_morphology) else {}
+87:         l2 = r.l2_syntax[i] if i < len(r.l2_syntax) else {}
+88:         l3 = r.l3_v14[i] if i < len(r.l3_v14) else {}
+89:         v14 = l3.get("v14") or {}
+90:         fonction = bool(l1.get("is_function"))
+91:         roles.append(l2.get("role") or "?")
+92:         if fonction or not v14:
+93:             sequence.append(GLU)
+94:             if not fonction:
+95:               
+… [3468 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "tools/rsn_atomes.py", "old_string": "def corps(decomp, texte: str) -> dict:\n    \"\"\"Le corps exact + l'annotation floue d'un texte.\"\"\"\n    r = decomp.decompose(texte)\n    sequence, roles = [], []\n    comptes = {s: 0 for s, _ in ATOMES}\n    degres = {s: 0.0 for s, _ in ATOMES … [6571 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_atomes.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "tools/rsn_blocs.py", "content": "#!/usr/bin/env python3\n\"\"\"rsn_blocs.py — N6.6f : le moteur exécute les blocs `identite` et `flou` sur un texte.\n\nPOURQUOI. La composition des trois mondes (N6.6e) était **outillée** par `compose_sens.py`,\npas **exécutée par le moteur** : un scri … [22372 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "def _lancer_engine(texte_fichier: str, blocs: str = \"identite,flou\",\n                   rsn: str | None = None, drvm: str = \"work/n2ac/mix1024-60k.drvm\") -> tuple[int, dict | None, str]:\n    cmd = [sys.executable, str(RACINE / \"tools/drvm_inf … [1838 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "    lignes = []\n    controles_lignes = []\n    with tempfile.TemporaryDirectory(prefix=\"rsn-blocs-\") as tmp:\n        tmp = pathlib.Path(tmp)\n        for art, texte in sorted(textes.items()):\n            f_txt = tmp / f\"art{art}.txt\"\n        … [629 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "            f_mel.write_text(melange_mots(texte, 0), encoding=\"utf-8\")\n            cm, outm, errm = _lancer_engine(str(f_mel))", "new_string": "            f_mel.write_text(melange_mots(texte, 0), encoding=\"utf-8\")\n            cm, outm, errm,  … [32 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "                \"melange_memes_degres\": melange_memes_degres,\n                \"ms_blocs\": r_in[\"durees_ms\"],\n                \"ms_engine\": round((time.perf_counter() - 0.0) * 0, 3),  # rempli plus bas\n            })\n            controles_ … [3250 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des fichiers à modifier (compose_sens, drvm_infere)
+
+- **read** `{"file_path": "tools/compose_sens.py", "offset": 25, "limit": 55}`
+- **read** `{"file_path": "tools/drvm_infere.py", "offset": 180, "limit": 45}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/compose_sens.py</path>
+<type>file</type>
+<content>
+25: from __future__ import annotations
+26: 
+27: import argparse, json, pathlib, random, sys
+28: 
+29: RACINE = pathlib.Path(__file__).resolve().parent.parent
+30: sys.path.insert(0, str(RACINE))
+31: from tools.rsn_atomes import ATOMES, charger_decomposeur, corps as construire, melange_mots, melange_caracteres
+32: from tools.rsn_codec import encoder, verifier, canonique, sha, produit as recalculer_produit
+33: 
+34: TAU_HAUT = 0.01   # mesuré (flou-calibration) : 0/2 922 basculements au-dessus de 0,02, seuil 0,01
+35: 
+36: 
+37: def composer(decomp, texte: str) -> dict:
+38:     """Le pipeline N → F → M sur un texte ; rend le document, la validation et la cohérence."""
+39:     c = construire(decomp, texte)
+40:     doc = encoder(c["body"], c["annotation"])
+41:     refus = verifier(doc)
+42:     # la cohérence : le corps est un résumé des degrés ; les deux viennent du même instrument.
+43:     atomes_corps = set(doc["corps"]["atomes"])
+44:     atomes_degres = {a for a, v in doc["annotation"]["degres"].items() if v > 0}
+45:     # le statut Ł3 : vrai si le degré atteint τ, inconnu si le
+… [2022 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py</path>
+<type>file</type>
+<content>
+180:         ids.append(int(np.argmax(lg[-1])))
+181:     return bytes(ids).decode("utf-8", "replace")
+182: 
+183: 
+184: def main() -> None:
+185:     ap = argparse.ArgumentParser()
+186:     ap.add_argument("--drvm", default="work/n2ac/mix1024-60k.drvm")
+187:     ap.add_argument("--prompt", default="La France est un pays")
+188:     ap.add_argument("--n", type=int, default=16)
+189:     ap.add_argument("--rsn", default=None, help="un document RSN à vérifier AVANT de calculer")
+190:     ap.add_argument("--json", action="store_true")
+191:     a = ap.parse_args()
+192:     # LA PORTE DU SENS (N6.6c). Si le moteur doit émettre un RSN, il le VÉRIFIE d'abord :
+193:     # un document invalide est refusé, nommé, et rien n'est calculé. L'inconnu est une
+194:     # erreur, pas une extension — la règle du format, appliquée par le moteur.
+195:     rsn_info = None
+196:     if a.rsn:
+197:         import json as _json
+198:         from tools.rsn_codec import verifier as _verifier_rsn
+199:         try:
+200:             doc = _json.load(open(a.rsn, encoding="utf-8"))
+201:         except Exception
+… [985 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "tools/compose_sens.py", "old_string": "def composer(decomp, texte: str) -> dict:\n    \"\"\"Le pipeline N → F → M sur un texte ; rend le document, la validation et la cohérence.\"\"\"\n    c = construire(decomp, texte)\n    doc = encoder(c[\"body\"], c[\"annotation\"])\n    refus = ve … [2471 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/compose_sens.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/drvm_infere.py", "old_string": "    ap.add_argument(\"--rsn\", default=None, help=\"un document RSN à vérifier AVANT de calculer\")\n    ap.add_argument(\"--json\", action=\"store_true\")\n    a = ap.parse_args()\n    # LA PORTE DU SENS (N6.6c). Si le moteur doit émettre un RSN, … [4643 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la refonte (identité rsn_atomes, composition, moteur)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, sys\nsys.path.insert(0,'.')\nfrom tools.rsn_atomes import charger_decomposeur, corps\ndecomp,_ = charger_decomposeur()\narts={}\nfor l in open('data/udhr/articles.jsonl',encoding='utf-8'):\n    d=json.loads(l)\n    if d.get('iso3')=='eng' and isinstance(d. … [378 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+identique: True
+  ```
+
+- **bash** `{"command": "python3 tools/rsn_blocs.py --texte \"La France est un pays souverain.\" --json 2>&1 | head -40; echo \"exit: $?\"", "description": "Test block execution on a short sentence"}`
+
+  ```
+usage: rsn_blocs.py [-h] [--texte TEXTE] [--blocs BLOCS] [--mesure]
+                    [--articles ARTICLES] [--json JSON]
+rsn_blocs.py: error: argument --json: expected one argument
+exit: 0
+  ```
+
+- **bash** `{"command": "python3 tools/drvm_infere.py --rsn-texte \"La France est un pays souverain.\" --rsn-blocs identite,flou --json > /tmp/e1.json 2>/tmp/e1.err; echo \"code=$?\"; head -c 500 /tmp/e1.json; echo; cat /tmp/e1.err; echo \"--- inconnu ---\"; python3 tools/drvm_infere.py --rsn-texte \"x\" --rsn- … [311 caractères tronqués]`
+
+  ```
+code=0
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+{"schema": "drave.rsn-execution", "version": 1, "moteur": "numpy", "blocs": [{"id": "identite", "kind": "identite"}, {"id": "flou", "kind": "flou"}], "rsn": {"valide": true, "sha256": "43291ff6cf5b403ec2ee816216669456c07ef98f6f8114436de55f37b8adb868", "produit": "736", "statut_l3": {"∃": "vrai", "∆": "inconnu", "∼": "vrai", "↗": "inconnu", "⊙": "vrai", "⧖": "vrai", "◇": "inconnu", "№": "inconnu", "⊕": "vrai", "⊗": "vrai", "λ": "in
+--- inconnu ---
+code=3
+REFUS RSN : RSN_BLOC (kind de bloc inconnu : inconnu)
+--- manque ---
+code=3
+REFUS RSN : RSN_BLOC (composition incomplète, blocs manquants : flou)
+  ```
+
+- **bash** `{"command": "python3 tools/compose_sens.py --articles 3 --json /tmp/composition-test.json 2>&1 | tail -15; echo \"--- diff vs committed (hors date) ---\"; python3 - <<'PY'\nimport json\na=json.load(open('reports/composition-sens.json'))\nb=json.load(open('/tmp/composition-test.json'))\nprint('textes … [402 caractères tronqués]`
+
+  ```
+[compose] art 1 : 30 jetons · 7 atomes · statuts {'vrai': 12, 'inconnu': 1, 'faux': 1} · valide True · cohérent True
+[compose] art 2 : 77 jetons · 8 atomes · statuts {'vrai': 11, 'inconnu': 3, 'faux': 0} · valide True · cohérent True
+[compose] art 3 : 12 jetons · 3 atomes · statuts {'vrai': 9, 'inconnu': 5, 'faux': 0} · valide True · cohérent True
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| art | jetons | atomes | vrai | inconnu | faux | inconnu (couverture) | produit (ch.) | cohérent | mélange : sac = / hash ≠ | corruption refusée |
+|---:|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|:---:|
+| 1 | 30 | 7 | 12 | 1 | 1 | 0.000 | 11 | oui | oui / oui | oui |
+| 2 | 77 | 8 | 11 | 3 | 0 | 0.214 | 32 | oui | oui / oui | oui |
+| 3 | 12 | 3 | 9 | 5 | 0 | 0.500 | 4 | oui | oui / oui | oui |
+
+contrôles : 8/8
+JSON : /tmp/composition-test.json
+--- diff vs committed (hors date) ---
+textes identiques: True
+controles identiques: True
+a date 2026-11-28 b date 2026-12-14
+  ```
+
+- **bash** `{"command": "python3 tools/rsn_blocs.py --mesure --articles 3 --json /tmp/rsn-blocs-test.json 2>&1 | tail -25; echo \"exit=$?\"", "description": "Run N6.6f measurement in test mode"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py", line 407, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py", line 379, in main
+    res = mesurer(pathlib.Path(a.json), a.articles)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py", line 273, in mesurer
+    raise RuntimeError(f"article {art} : le moteur a échoué ({code1}/{code2}) : {err1} {err2}")
+RuntimeError: article 1 : le moteur a échoué (0/0) :  
+exit=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du bruit stdout du décomposeur et relance de la mesure
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "import argparse\nimport datetime\nimport json\nimport pathlib\nimport subprocess\nimport sys\nimport tempfile\nimport time", "new_string": "import argparse\nimport contextlib\nimport datetime\nimport io\nimport json\nimport pathlib\nimport subproces … [45 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "class RefusBloc(ValueError):\n    \"\"\"Un refus nommé du moteur de blocs — `code` suit la table de `format-rsn.md` § 6.\"\"\"\n\n    def __init__(self, code: str, message: str = \"\"):\n        self.code = code\n        self.message = message\n     … [1275 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "    if entree is None:\n        if decomp is None:\n            decomp, _ = charger_decomposeur()\n        entree = instrumenter(decomp, texte)", "new_string": "    if entree is None:\n        if decomp is None:\n            decomp, _ = charger_inst … [56 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "    \"\"\"Exécute le moteur (CLI) sur des articles de la DUDH, mesure et contrôle.\"\"\"\n    decomp, _ = charger_decomposeur()", "new_string": "    \"\"\"Exécute le moteur (CLI) sur des articles de la DUDH, mesure et contrôle.\"\"\"\n    decomp, _  … [24 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "tools/rsn_blocs.py", "old_string": "USAGE.\n  python3 tools/rsn_blocs.py --texte \"La France est un pays\" --json\n  python3 tools/rsn_blocs.py --mesure --articles 3 --json reports/rsn-blocs.json\n\"\"\"", "new_string": "USAGE.\n  python3 tools/rsn_blocs.py --texte \"La France est un  … [98 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/rsn_blocs.py --mesure --articles 3 --json /tmp/rsn-blocs-test.json 2>&1 | tail -25; echo \"exit=${PIPESTATUS[0]}\"", "description": "Run N6.6f measurement again"}`
+
+  ```
+| article | jetons | atomes | produit (ch.) | hash | statuts (v/i/f) | valide | déterm. | = format-rsn | mélange : sac = / hash ≠ |
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|:---:|
+| 1 | 30 | 7 | 11 | `4cfe5c1924e9406d` | 12/1/1 | oui | oui | oui | oui / oui |
+| 2 | 77 | 8 | 32 | `47651c6ee79ca626` | 11/3/0 | oui | oui | oui | oui / oui |
+| 3 | 12 | 3 | 4 | `c3b414545fb15a22` | 9/5/0 | oui | oui | oui | oui / oui |
+
+contrôles : 11/11 · refus : {"kind_inconnu": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_BLOC (kind de bloc inconnu : inconnu)"}, "bloc_manquant": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_BLOC (composition incomplète, blocs manquants : flou)"}, "doc_corrompu": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_HASH"}}
+JSON : /tmp/rsn-blocs-test.json
+exit=0
+  ```
+
+- **bash** `{"command": "python3 tools/drvm_infere.py --rsn-texte \"La France est un pays souverain.\" --json > /tmp/e1.json 2>/tmp/e1.err; echo \"code=$?\"; python3 -c \"import json;d=json.load(open('/tmp/e1.json'));print(d['schema'],d['rsn']['valide'],d['rsn']['sha256'][:16],d['trace']['hash'][:16])\"; echo \ … [82 caractères tronqués]`
+
+  ```
+code=0
+drave.rsn-execution True 43291ff6cf5b403e 43291ff6cf5b403e
+stderr:
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension de la porte-rsn avec l'exécution des blocs (N6.6f)
+
+- **read** `{"file_path": "tools/porte-rsn.sh", "offset": 50, "limit": 35}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh</path>
+<type>file</type>
+<content>
+50: if [ -x "$RUST_BIN" ]; then
+51:   "$RUST_BIN" --rsn-doc "$T/valide.json" > /dev/null 2>&1 || { echo "  ❌ le codec Rust refuse un document valide"; exit 1; }
+52:   "$RUST_BIN" --rsn-doc "$T/faux.json" > /dev/null 2> "$T/rust.err"; code=$?
+53:   [ "$code" -eq 3 ] && grep -q "RSN_HASH" "$T/rust.err" || { echo "  ❌ le codec Rust n'a pas refusé (code $code)"; cat "$T/rust.err"; exit 1; }
+54:   echo "  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)"
+55: else
+56:   echo "  ⚠️ binaire Rust absent : le cas Rust est sauté (construire drave-core)"
+57: fi
+58: 
+59: echo "=== 6. le moteur Rust : --rsn refuse AVANT le chargement ==="
+60: if [ -x "$RUST_BIN" ]; then
+61:   "$RUST_BIN" /nonexistent.gguf --rsn "$T/faux.json" > /dev/null 2> "$T/rust2.err"; code=$?
+62:   [ "$code" -eq 3 ] && grep -q "RSN_HASH" "$T/rust2.err" || { echo "  ❌ le moteur Rust n'a pas refusé avant le chargement (code $code)"; cat "$T/rust2.err"; exit 1; }
+63:   "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err" || true
+64:   grep -q "RSN VALIDE" "$T/rust3.err" || { echo "  
+… [344 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "tools/porte-rsn.sh", "old_string": "echo \"PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN invalide (code 3), rendent l'identité d'un valide\"", "new_string": "echo \"=== 7. le moteur EXÉCUTE les blocs identite et flou (N6.6f) ===\"\npython3 - \"$T\" <<'PY' || … [3950 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh has been updated successfully.
+  ```
+
+- **bash** `{"command": "time bash tools/porte-rsn.sh 2>&1 | tail -40; echo \"exit=${PIPESTATUS[0]}\"", "description": "Run extended RSN gate"}`
+
+  ```
+=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ===
+=== 1. document valide ===
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+=== 6. le moteur Rust : --rsn refuse AVANT le chargement ===
+tools/porte-rsn.sh: line 66: 1414785 Aborted                    (core dumped) "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err"
+  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide
+=== 7. le moteur EXÉCUTE les blocs identite et flou (N6.6f) ===
+  ❌ le moteur ne compose pas
+tools/porte-rsn.sh: line 82: python3 tools/drvm_infere.py: No such file or directory
+exit=1
+[stderr]
+
+real	0m1,751s
+user	0m1,246s
+sys	0m0,257s
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'appel du moteur dans la porte
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/porte-rsn.sh')\nt=p.read_text()\nt=t.replace('ENGINE=\"python3 tools/drvm_infere.py\"\\n', 'engine() { python3 tools/drvm_infere.py \"$@\"; }\\n')\nt=t.replace('\"$ENGINE\" ', 'engine ')\np.write_text(t)\nPY\ngrep -n \"ENGINE\\|eng … [167 caractères tronqués]`
+
+  ```
+82:engine --rsn-fichier "$T/art1.txt" --rsn-blocs identite,flou --json > "$T/exec1.json" 2> "$T/exec1.err" \
+84:engine --rsn-fichier "$T/art1.txt" --rsn-blocs identite,flou --json > "$T/exec2.json" 2> "$T/exec2.err" \
+104:engine --rsn-fichier "$T/art1-melange.txt" --rsn-blocs identite,flou --json > "$T/melange.json" 2> "$T/melange.err" \
+120:  engine --rsn-fichier "$T/art1.txt" --rsn-blocs "$blocs" --json > /dev/null 2> "$T/bloc.err"; code=$?
+130:engine --rsn "$T/corrompu.json" > /dev/null 2> "$T/cor.err"; code=$?
+=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ===
+=== 1. document valide ===
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+=== 6. le moteur Rust : --rsn refuse AVANT le chargement ===
+tools/porte-rsn.sh: line 66: 1414861 Aborted                    (core dumped) "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err"
+  ✅ Rust : refus RSN_HASH (code 3) av
+… [598 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération de la mesure officielle N6.6f et inspection du JSON
+
+- **bash** `{"command": "python3 tools/rsn_blocs.py --mesure --articles 3 --json reports/rsn-blocs.json 2>&1 | tail -12; echo \"exit=${PIPESTATUS[0]}\"; echo \"--- json ---\"; cat reports/rsn-blocs.json", "description": "Generate official N6.6f measurement JSON"}`
+
+  ```
+| article | jetons | atomes | produit (ch.) | hash | statuts (v/i/f) | valide | déterm. | = format-rsn | mélange : sac = / hash ≠ |
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|:---:|
+| 1 | 30 | 7 | 11 | `4cfe5c1924e9406d` | 12/1/1 | oui | oui | oui | oui / oui |
+| 2 | 77 | 8 | 32 | `47651c6ee79ca626` | 11/3/0 | oui | oui | oui | oui / oui |
+| 3 | 12 | 3 | 4 | `c3b414545fb15a22` | 9/5/0 | oui | oui | oui | oui / oui |
+
+contrôles : 11/11 · refus : {"kind_inconnu": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_BLOC (kind de bloc inconnu : inconnu)"}, "bloc_manquant": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_BLOC (composition incomplète, blocs manquants : flou)"}, "doc_corrompu": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_HASH"}}
+JSON : reports/rsn-blocs.json
+exit=0
+--- json ---
+{
+ "schema": "drave.rsn-blocs",
+ "version": 1,
+ "date": "2026-12-14",
+ "ligne": "N6.6f",
+ "dispositif": {
+  "outil": "tools/rsn_blocs.py",
+  "moteur": "tools/drvm_infere.py --rsn-texte/--rsn-fichier --rsn-blocs",
+  "blocs": [
+   "identite",
+   "flou"
+  ],
+  "tau_haut": 0.01,
+  "instrument": "décomposeur Panini à graphe (7 542 mots EN, anglais)",
+  "corpus": "data/udhr/articles
+… [4359 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rln \"compose_sens\\|rsn_atomes\\|rsn_codec\\|drvm_infere\\|rsn_blocs\" tools/porte-*.sh batch/*.sh bench/*.sh 2>/dev/null | head; echo \"---\"; grep -rln \"compose_sens\\|rsn_codec\" tools/porte-*.sh 2>/dev/null", "description": "Find gates touching RSN/composition"}`
+
+  ```
+tools/porte-drvm-listes.sh
+tools/porte-n3-court.sh
+tools/porte-n3-moteurs.sh
+tools/porte-n3-route.sh
+tools/porte-n3-variante.sh
+tools/porte-rsn.sh
+---
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de format-rsn.md avant mise à jour
+
+- **read** `{"file_path": "docs/implantation/format-rsn.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md</path>
+<type>file</type>
+<content>
+1: # Le format RSN v0 — le corps exact, l'annotation floue, deux identités
+2: 
+3: > **Ce que ce document est.** La **spécification** du format qui fait voyager le « sens » entre les
+4: > blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue**
+5: > (degrés, confiance, inconnu, langue), et **deux identités** (le produit de premiers du sac, le hash
+6: > du corps). C'est le contrat de [`trois-mondes.md`](../theorie/trois-mondes.md) § 4–5, rendu
+7: > **sérialisable, versionné, refusable et rejouable**. L'implémentation de référence est
+8: > [`tools/rsn_codec.py`](../../tools/rsn_codec.py) ; la mesure est dans
+9: > [`reports/rapport-format-rsn.md`](../../reports/rapport-format-rsn.md).
+10: >
+11: > **Statut** : **v0, proposition implémentée en sidecar.** Le moteur DRVM ne connaît pas encore les
+12: > blocs `identite` et `flou` (§ 7) ; le codec, lui, existe et refuse ce qu'il ne comprend pas.
+13: 
+14: ## 1. Pourquoi un format, et pas une structure en mémoire
+15: 
+16: Une structure en mémoire ne se **rejoue** pas, ne se **refuse** 
+… [8466 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la spécification format-rsn.md (N6.6f)
+
+- **edit** `{"file_path": "docs/implantation/format-rsn.md", "old_string": "> **Statut** : **v0, proposition implémentée en sidecar.** Le moteur DRVM ne connaît pas encore les\n> blocs `identite` et `flou` (§ 7) ; le codec, lui, existe et refuse ce qu'il ne comprend pas.", "new_string": "> **Statut** : **v0, im … [514 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/implantation/format-rsn.md", "old_string": "| annotation dans le corps | une clé d'annotation dans `corps` | `RSN_FUITE` |\n\nC'est la règle déjà écrite pour DRVM : **l'inconnu est une erreur, pas une extension**.", "new_string": "| annotation dans le corps | une clé d'annotation … [340 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/implantation/format-rsn.md", "old_string": "Les nouveaux **types de blocs** (proposition, non exécutés par le moteur actuel) :\n\n| kind | rôle | entrées | sorties | nature |\n|---|---|---|---|---|\n| `identite` | calcule le corps, le produit, le hash | `v14` (degrés), `ordre`, ` … [2960 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/implantation/format-rsn.md", "old_string": "4. **Le sidecar n'est pas le manifeste** : tant que le moteur ne refuse pas un `rsn` invalide, le\n   format est un outil, pas une porte. La porte est N6.6.", "new_string": "4. **Le sidecar n'est pas le manifeste** : le moteur refuse un … [225 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de résultat N6.6f
+
+- **write** `{"file_path": "reports/rapport-rsn-blocs.md", "content": "# N6.6f — le moteur DRVM exécute les blocs `identite` et `flou` : document RSN valide, trace déterministe, 11/11 contrôles\n\n> **Ligne de roadmap** : **N6.6f** (les trois mondes) · **Date** : 2026-12-14\n> **Verdict** : ✅ **le moteur exécute … [10080 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-blocs.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des index et vérifications de documentation
+
+- **read** `{"file_path": "reports/README.md", "offset": 45, "limit": 30}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md</path>
+<type>file</type>
+<content>
+45: | [`rapport-sonde-atomes.md`](rapport-sonde-atomes.md) | **N6.2** — la sonde des atomes est **négative** (p **0,067 / 0,334**) : `z` ne décode pas les atomes ; il faut une cible V14 **française** |
+46: | [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — le format RSN v0 : **12/12** refus, 8/8 documents, corps **2,5×** le texte, encodeur **0,036 ms** ; le sidecar, pas encore la porte |
+47: | [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — le degré est une confiance de **présence** (τ_haut **0,01**, 0/2 922 au-dessus de 0,02) ; l'absence ne se certifie pas ; l'`inconnu` n'est pas la stabilité (ρ **0,19**) |
+48: | [`rapport-v14-francais.md`](rapport-v14-francais.md) | **N6.3a** — la cible V14 **française** : **2 265** mots par projection parallèle, corr. **0,21**, MRR **0,044** contre 0,029, **p 0,013** ; ⧖ a appris le temps |
+49: | [`rapport-v14-francais-30k.md`](rapport-v14-francais-30k.md) | **N6.3c** — le lexique élargi : **22 999** mots, couverture **90,4 %** (contre 57,4 %), corr. **0,346** (contre 0,209), MRR **2,3×** le hasard, 
+… [6634 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/index_reports.py && git diff --stat reports/INDEX.md | cat; echo \"---\"; python3 tools/revue_documentation.py 2>&1 | tail -30", "description": "Regenerate report index and run doc review"}`
+
+  ```
+1064 fiches → reports/INDEX.md
+ reports/INDEX.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+---
+  revue de documentation · 1067 fiche(s) · 1551 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1066 fichiers, le disque en a 1067
+     · compteurs : en-cours.md dit 1550 JSON, le disque en a 1551
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des mises à jour d'état et de roadmap
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\ntxt=open('docs/pilotage/roadmap.md').read().splitlines()\nfor i,l in enumerate(txt):\n    if l.startswith('| **N6**'):\n        print('LINE',i+1,'LEN',len(l))\n        print('TAIL:', l[-900:])\n    if l.startswith('| **N — le natif**'):\n     … [130 caractères tronqués]`
+
+  ```
+2026-12-14 17:36 EST
+LINE N 52 LEN 771
+TAIL: les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 est gelé** ; **session Mémoire & pont close le 13/12** (`9a4f27c3` : N5-k, pont FR, sonde 3B — trois fiches, trois JSON) | **le critère du palier 1 à réécrire** (banc mesuré : 0,715/0,539 contre 0,188/0,067 ; 0/3 de cohérence) ; la **porte propre est outillée** (`porte-n2.sh`, 2,7856) ; **N6.6f** ; le 142 M q28 candidat |
+LINE 201 LEN 3640
+TAIL: s/rapport-chef-v14-mots.md)) : le plafond est l'information, pas la lecture ; **N6.5** le port `langue` + généalogie ; **N6.6** le banc à trois colonnes est **assemblé** ([fiche](../../reports/rapport-banc-trois-mondes.md)) ; **N6.6c** : la **porte RSN** est **tenue** (4/4, code 3) ([fiche](../../reports/rapport-porte-rsn.md)) ; **N6.6e** : la **composition est exécutée** (M → F → N, **8/8** contrôles) ([fiche](../../reports/r
+… [1016 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py 2>&1 | tail -10; echo \"---\"; grep -n \"N6.6d\\|N6.6f\\|1066\\|1550\" docs/pilotage/en-cours.md", "description": "Check state verification and lines to update"}`
+
+  ```
+en-cours · 1986 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+---
+81:| fichiers / JSON de résultats | **1066** / **1550** | `reports/*.md` / `reports/*.json` |
+106:OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du résultat N6.6f dans les index, l'état et la roadmap
+
+- **edit** `{"file_path": "reports/README.md", "old_string": "| [`rapport-composition-sens.md`](rapport-composition-sens.md) | **N6.6e** — la composition **exécutée** : un texte → M (produit, hash) → F (degrés, statut Ł3, inconnu) → N (la porte) ; **8/8** contrôles (mélange, corruption, non-sens) |", "new_strin … [523 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"**Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 carte … [2306 caractères tronqués]`
+
+  ```
+en-cours · 2051 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2051 mots > budget 2 000
+---
+3:**Mis à jour : 2026-12-14, 17 h 36 HNE (A6.2 **clos** ; **N6.6f** : le moteur exécute les blocs `identite`/`flou`, 11/11 ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 067 f. / 1 551 JSON**)**
+41:**N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-fichier/--rsn-texte --rsn-blocs identite,flou` produit un document RSN **valide**, **identique au codec** (`4cfe5c19…` sur l'article 1) et à la composition N6.6e ; le mélange garde le produit et change le hash ; **11/11 contrôles** (`RSN_BLOC` pour kind inconnu ou bloc manquant, `RSN_HASH` pour un document corrompu, code 3) ; porte `porte-rsn` **8 cas** (8 s) ([fiche](../../reports/rapport-rsn-blocs.md)).
+98:| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11 ; reste la section `rsn` du manifeste, le moteur Rust, le chef `v14`) ; **le palier 1** (corpus épinglé) ; la porte propre (0,29) ; **N4** |
+108:OCR **français** (d
+… [223 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nold=\" ; **N6.6f** ; le 142 M q28 candidat |\"\nnew=\" ; **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11) ; reste la section `rsn` du manifeste, le moteur Rust, le chef `v14` ; le … [1384 caractères tronqués]`
+
+  ```
+revue de documentation · 1067 fiche(s) · 1551 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "sed -n '39,47p' docs/pilotage/en-cours.md", "description": "Inspect en-cours lines to trim"}`
+
+  ```
+## Ce qui est en cours
+
+**N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-fichier/--rsn-texte --rsn-blocs identite,flou` produit un document RSN **valide**, **identique au codec** (`4cfe5c19…` sur l'article 1) et à la composition N6.6e ; le mélange garde le produit et change le hash ; **11/11 contrôles** (`RSN_BLOC` pour kind inconnu ou bloc manquant, `RSN_HASH` pour un document corrompu, code 3) ; porte `porte-rsn` **8 cas** (8 s) ([fiche](../../reports/rapport-rsn-blocs.md)).
+
+**A5.4 — 3/4 JTAG, 3 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« câble ? »). Les **3 cartes joignables sont saines** : `1-3.1`, `1-3.3`, `1-3.4` = **0xA5A501E6** (TX stable ; `1-3.1` débloquée). NIC **carrier 0** (down/up, forçage 40G : rien) ; optique `p6p1` **2/4**, `p6p2` **3/4**. Reste : câble `1-3.2`, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jta
+… [379 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nold=\"**N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-fichier/--rsn-texte --rsn-blocs identite,flou` produit un document RSN **valide**, **identique au codec** (` … [1098 caractères tronqués]`
+
+  ```
+en-cours · 2023 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2023 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "sed -n '96,120p' docs/pilotage/en-cours.md", "description": "Inspect en-cours tail for trimming"}`
+
+  ```
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11 ; reste la section `rsn` du manifeste, le moteur Rust, le chef `v14`) ; **le palier 1** (corpus épinglé) ; la porte propre (0,29) ; **N4** |
+| **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
+| **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
+| **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
+
+
+## Ce qui reste
+
+**N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
+mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
+OCR **français** (décomposeur anglais). **N6.6d** close (parité Rust 12/12, porte 6/6).
+**Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
+**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4 ; N6.6f **fait** (reste la section `rsn` du
+… [972 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"**N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-fichier/--rsn-texte --rsn-blocs identite,flou` rend un document **valide**, **identique au codec** ( … [1281 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2002 mots > budget 2 000
+  revue de documentation · 1067 fiche(s) · 1551 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · AGENTS.md : 1212 mots > budget 1200 (T0)
+     · docs/pilotage/en-cours.md : 2002 mots > budget 2000 (T0)
+     · docs/README.md : 1093 mots > budget 1000 (T1)
+     · docs/theorie/carte.md : 1117 mots > budget 1100 (T1)
+     · reports/README.md : 4236 mots > budget 2800 (T1)
+     · T0 : 4410 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"(le moteur exécute `identite`/`flou`, 11/11 ; reste section `rsn`, moteur Rust, chef `v14`)\", \"(le moteur exécute `identite`/`flou`, 11/11 ; reste `rsn`, Rust, v14)\")\np.wr … [161 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1067 fiche(s) · 1551 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des portes et tests liés (RSN, docs, état, sessions)
+
+- **bash** `{"command": "for g in porte-rsn porte-etat porte-sessions; do echo \"=== $g ===\"; timeout 300 bash tools/$g.sh 2>&1 | tail -5; echo \"code=${PIPESTATUS[0]}\"; done", "description": "Run RSN, state and sessions gates"}`
+
+  ```
+=== porte-rsn ===
+  ✅ identite et flou exécutés : document valide, déterministe, identique au codec (N6.1a)
+  ✅ mélange : même produit, hash différent, mêmes degrés
+=== 8. les refus des blocs (N6.6f) ===
+  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)
+PORTE TENUE : 8 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte et trace l'identité
+code=0
+=== porte-etat ===
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait b44dce54e · dernier état b44dce54e
+  ✅ aucun fait commité après le dernier état
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+code=0
+=== porte-sessions ===
+autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md : heartbeat illisible
+  ❌ plan actif non listé dans en-cours : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+code=1
+  ```
+
+- **bash** `{"command": "python3 tools/rsn_codec.py --autotest 2>&1 | tail -4; echo \"code=${PIPESTATUS[0]}\"; python3 tools/verifie_backlog.py 2>&1 | tail -3; echo \"code=${PIPESTATUS[0]}\"; python3 tools/verifier_schemas.py 2>&1 | tail -3; echo \"code=${PIPESTATUS[0]}\"; python3 tools/verifie_journal.py 2>&1  … [96 caractères tronqués]`
+
+  ```
+✅ fuite              attendu ['RSN_CLE', 'RSN_FUITE'] · obtenu ['RSN_CLE', 'RSN_FUITE']
+  ✅ aller-retour canonique
+
+autotest · 12/12 refus conformes · aller-retour ok
+code=0
+  ❌ A5.4 : l'index dit « bloquée », la fiche dit « en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **accès rig opérationnel**, 4/4 cartes en JTAG) »
+
+❌ 2 erreur(s) — le graphe ment.
+code=1
+  schémas · 479 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+code=0
+  journal · 72 jour(s) · 299 session(s) · 3707 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+code=0
+  ```
+
+- **bash** `{"command": "grep -n \"drvm_infere\" tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh | head -20", "description": "Check how other gates use the engine"}`
+
+  ```
+tools/porte-drvm-listes.sh:53:from tools.drvm_infere import charger, logits as logits_np
+tools/porte-drvm-listes.sh:123:from tools.drvm_infere import charger, logits
+tools/porte-n3-court.sh:107:from tools.drvm_infere import charger, logits
+tools/porte-n3-moteurs.sh:5:# service, avec cache KV) et le numpy (`drvm_infere.py`, le « 0 dépendance
+tools/porte-n3-moteurs.sh:57:from tools.drvm_infere import charger, logits
+tools/porte-n3-route.sh:133:from tools.drvm_infere import charger
+tools/porte-n3-variante.sh:103:from tools.drvm_infere import charger, logits
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du heartbeat et du lien session↔en-cours
+
+- **bash** `{"command": "sed -n '65,90p' tools/sessions.py; echo \"---\"; sed -n '205,240p' tools/sessions.py; echo \"=== porte-sessions ===\"; cat tools/porte-sessions.sh | head -40", "description": "Inspect session heartbeat parsing and en-cours requirement"}`
+
+  ```
+("prochaine", "prochaine action"), ("etat", "état")):
+        if cible not in champs and alias in champs:
+            champs[cible] = champs[alias]
+    sid = champs.get("session") or chemin.parent.name
+    per = [x.strip().strip("`") for x in re.split(r"[,;]", champs.get("périmètre", "")) if x.strip()]
+    fic = [x.strip().strip("`") for x in re.split(r"[,;]", champs.get("fichiers réservés", "")) if x.strip()]
+    hb = champs.get("heartbeat", "")
+    heartbeat = None
+    age = None
+    try:
+        brut = re.sub(r"\s*(HAE|EDT|EST|UTC[−-]?[0-9]+)\s*$", "", hb).strip()
+        if "T" in brut:
+            heartbeat = datetime.fromisoformat(brut)
+        else:
+            heartbeat = datetime.strptime(brut, "%Y-%m-%d %H:%M")
+        age = (datetime.now() - heartbeat).total_seconds() / 60.0
+    except Exception:
+        pass
+    return {"id": sid, "chemin": chemin, "champs": champs, "perimetre": per,
+            "fichiers": fic, "heartbeat": heartbeat, "age": age,
+            "etat": _cle(champs.get("état", ""))}
+
+
+def decouvrir(racine: Path) -> list[dict]:
+    base = racine / SESSIONS
+    plans = []
+---
+                    if fa == fb:
+                        erreurs.append(f"fichier r
+… [1896 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | head -30", "description": "See full backlog validation output"}`
+
+  ```
+=== GRAPHE DU BACKLOG ===
+  fiches 37 · lignes sans fiche 1 · arêtes dures 43 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (3) : A6.2, N2, N4
+  ❌ A5.4 : statut « en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **accès rig opérationnel**, 4/4 cartes en JTAG) » hors vocabulaire
+  ❌ A5.4 : l'index dit « bloquée », la fiche dit « en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **accès rig opérationnel**, 4/4 cartes en JTAG) »
+
+❌ 2 erreur(s) — le graphe ment.
+  ```
+
+- **bash** `{"command": "grep -n \"def ids_en_cours\" -A25 tools/sessions.py; sed -i 's/2026-12-14 17:40 HNE/2026-12-14 17:36 EST/' journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; grep Heartbeat journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md", "description": "Inspect en-cours sessi … [33 caractères tronqués]`
+
+  ```
+99:def ids_en_cours(racine: Path) -> list[str]:
+100-    p = racine / ETAT
+101-    if not p.exists():
+102-        return []
+103-    texte = p.read_text(encoding="utf-8")
+104-    return re.findall(r"^###\s+Session\s+`?([A-Za-z0-9_.-]+)`?", texte, re.M)
+105-
+106-
+107-def sections_en_cours(racine: Path) -> list[dict]:
+108-    p = racine / ETAT
+109-    if not p.exists():
+110-        return []
+111-    texte = p.read_text(encoding="utf-8")
+112-    m = re.search(r"Mis à jour\s*:\s*(\d{4}-\d{2}-\d{2}),\s*(\d{1,2})\s*h\s*(\d{2})", texte)
+113-    heartbeat = f"{m.group(1)} {int(m.group(2)):02d}:{m.group(3)} HAE" if m else ""
+114-    morceaux = re.split(r"^###\s+Session\s+`?([A-Za-z0-9_.-]+)`?\s*—\s*(.*)$", texte, flags=re.M)
+115-    out = []
+116-    for i in range(1, len(morceaux), 3):
+117-        sid, role, bloc = morceaux[i], morceaux[i + 1].strip(), morceaux[i + 2]
+118-        champs = {}
+119-        for mm in re.finditer(r"^-\s+\*\*(.+?)\*\*\s*:\s*(.*(?:\n(?![ \t]*(?:-\s+\*\*|#)).*)*)", bloc, re.M):
+120-            champs[_cle(mm.group(1))] = " ".join(x.strip() for x in mm.group(2).splitlines()).strip()
+121-        out.append({"id": sid, "role": role, "champs": champs,
+122-               
+… [214 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la session active dans en-cours et allègement de l'historique
+
+- **bash** `{"command": "sed -n '12,40p' docs/pilotage/en-cours.md", "description": "View sessions block in en-cours"}`
+
+  ```
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*
+
+- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+- **Rôle** : **Coût** — les deux usages de DeepSeek, la règle de la fenêtre, l'agent local.
+- **Plan** : la règle 12 et les deux compteurs ; l'agent local (Windows, session longue, routeur, préemption).
+- **Ambition** : que le prix d'une tâche se lise en deux lignes, et que la nuit ne soit plus « gratuite » par convention.
+- **Stratégie** : mesurer les fenêtres, corriger la règle, puis porter l'agent local sur Windows.
+- **Objectif final** : deux compteurs séparés, une règle de nuit explicite
+… [802 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '45,72p' docs/pilotage/en-cours.md", "description": "View old result lines in en-cours"}`
+
+  ```
+**N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
+
+**N5-contenu — la mémoire d'un jeton (04/12).** 16 classes : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à 0,5B ; tampon **0,392** ; 3B **0,977** / **0,281** ; mots réels **0,818** / **0,193** ([fiche](../../reports/rapport-memoire-contenu.md)).
+
+**N5-k — l'écho de la mémoire (04/12).** **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; LoRA k=2 **0,791** ; tampon **0,945** ; le R² publié était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
+
+**R2.1 — la désambiguïsation se joue sur la séparation des concurrents (04/12).** Concurrents **adjacents** **100 %**, **absents** **94,4 %**, **séparés** **4,4 %** (proche) / **83,4 %** (loin) ; un **filtre d'entités*
+… [3614 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nold_block = \"\"\"### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*\n\n- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessi … [5641 caractères tronqués]`
+
+  ```
+❌ 2 anomalie(s) :
+     · session « Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)* » ne dit pas « **Ambition** »
+     · session « Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)* » ne dit pas « **Objectif final** »
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+code=0
+  revue de documentation · 1067 fiche(s) · 1551 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"- **Ambition / objectif final** : le moteur exécute le contrat RSN, pas un script à côté ; un run de nuit lancé.\",\n \"- **Ambition** : que le moteur exécute le contrat RSN,  … [214 caractères tronqués]`
+
+  ```
+en-cours · 1965 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du diff et préparation du commit N6.6f
+
+- **bash** `{"command": "git status --short; echo \"---\"; git diff --stat | tail -25", "description": "Review working tree before commit"}`
+
+  ```
+M docs/implantation/format-rsn.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/trois-mondes.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md
+ M journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/compose_sens.py
+ M tools/drvm_infere.py
+ M tools/porte-rsn.sh
+ M tools/rsn_atomes.py
+ m tools/structures
+?? journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/
+?? reports/rapport-rsn-blocs.md
+?? reports/rsn-blocs.json
+?? tools/rsn_blocs.py
+---
+ docs/implantation/format-rsn.md                    | 47 +++++++++++----
+ docs/pilotage/en-cours.md                          | 57 ++++++++++--------
+ docs/pilotage/roadmap.md                           |  4 +-
+ docs/theorie/trois-mondes.md                       |  1 +
+ journal/sessions/MANIFEST.md                       |  2 +-
+ .../c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md | 55 +++++++++++++++++
+ .../rapport.md                                     | 35 ++++++++++-
+ reports/INDEX.md                                   |  3 +-
+ reports/README.md                                  |  1 +
+ tools/compose_sens.py
+… [382 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git diff docs/pilotage/en-cours.md docs/pilotage/roadmap.md | head -120", "description": "Review state and roadmap diffs"}`
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index d002a42de..5ae099fd4 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 066 f. / 1 550 JSON**)**
++**Mis à jour : 2026-12-14, 17 h 36 HNE (A6.2 **clos** ; **N6.6f** : le moteur exécute les blocs `identite`/`flou`, 11/11 ; matériel : **3/4 JTAG** (`1-3.2` câble), **3 cartes saines** (`1-3.1`, `1-3.3`, `1-3.4` en 0xA5A501E6), **0/2 liens** ; NIC x8, 2 ports 40G ; **1 067 f. / 1 551 JSON**)**
+ 
+ > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+ >
+@@ -18,35 +18,45 @@
+ >
+ > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+ 
++### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)*
++
++- **Id** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — [`plan.md`](../../journal/session
+… [10876 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat N6.6f
+
+- **bash** `{"command": "git add docs/implantation/format-rsn.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/theorie/trois-mondes.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md reports/INDEX.md reports/README.md reports/rapport-rsn-blocs.md reports/rsn-blocs.json tools/compose_sens … [343 caractères tronqués]`

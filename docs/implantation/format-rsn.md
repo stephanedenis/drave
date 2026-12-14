@@ -8,8 +8,12 @@
 > [`tools/rsn_codec.py`](../../tools/rsn_codec.py) ; la mesure est dans
 > [`reports/rapport-format-rsn.md`](../../reports/rapport-format-rsn.md).
 >
-> **Statut** : **v0, proposition implémentée en sidecar.** Le moteur DRVM ne connaît pas encore les
-> blocs `identite` et `flou` (§ 7) ; le codec, lui, existe et refuse ce qu'il ne comprend pas.
+> **Statut** : **v0, implémenté en sidecar — et exécuté par le moteur.** Le moteur DRVM refuse un
+> `rsn` invalide (`--rsn`, N6.6c) et **exécute les blocs `identite` et `flou`** sur un texte
+> (`--rsn-texte`/`--rsn-fichier`, `--rsn-blocs`, N6.6f) ; le codec refuse ce qu'il ne comprend pas
+> (11 codes + `RSN_BLOC`). La section `rsn` du manifeste (§ 7) reste une **proposition** : le RSN
+> est encore un **sidecar** passé en argument. Mesure de l'exécution :
+> [`reports/rapport-rsn-blocs.md`](../../reports/rapport-rsn-blocs.md).
 
 ## 1. Pourquoi un format, et pas une structure en mémoire
 
@@ -101,8 +105,10 @@ Le lecteur **refuse** (il ne devine pas) :
 | hash faux | `sha256(corps) != identites.hash` | `RSN_HASH` |
 | produit faux | le produit recalculé diffère | `RSN_PRODUIT` |
 | annotation dans le corps | une clé d'annotation dans `corps` | `RSN_FUITE` |
+| bloc invalide | `kind` de bloc inconnu, bloc dupliqué, ou composition incomplète (`identite`/`flou` manquant) | `RSN_BLOC` |
 
-C'est la règle déjà écrite pour DRVM : **l'inconnu est une erreur, pas une extension**.
+C'est la règle déjà écrite pour DRVM : **l'inconnu est une erreur, pas une extension**. Le refus
+`RSN_BLOC` est rendu par le moteur avec le **code de sortie 3**, jamais ignoré.
 
 ## 7. L'intégration DRVM (proposition v0)
 
@@ -119,7 +125,8 @@ DRVM. Le manifeste gagne une section `rsn` :
 }
 ```
 
-Les nouveaux **types de blocs** (proposition, non exécutés par le moteur actuel) :
+Les nouveaux **types de blocs** (`identite` et `flou` sont **exécutés par le moteur numpy** depuis
+N6.6f ; `preuve` reste le bloc séparé de `tools/bloc_preuve.py`) :
 
 | kind | rôle | entrées | sorties | nature |
 |---|---|---|---|---|
@@ -127,12 +134,29 @@ Les nouveaux **types de blocs** (proposition, non exécutés par le moteur actue
 | `flou` | calcule le statut Ł3, l'`inconnu`, la couverture | `v14`, la couverture du lexique | `statut` | classique, déterministe |
 | `preuve` | vérifie une preuve (CIC) | `rsn`, une preuve | `verdict` | classique, exact |
 
-**Ce que le moteur doit faire** : refuser un `kind` inconnu (la règle existante), refuser un `rsn`
-qui ne passe pas `verifier()`, et **tracer** l'identité (hash) dans le rejeu. Le coût est
-`O(tokens)` pour le corps, `O(1)` pour le produit (14 facteurs), `O(tokens)` pour le hash.
+**L'exécution (N6.6f, mesurée).** L'entrée des deux blocs est la **même** : ce que l'instrument
+rend de la surface (`tools/rsn_atomes.py:surface` — comptes, ordre, niveaux, degrés bruts,
+couverture). Le moteur (`tools/drvm_infere.py`) les exécute dans l'ordre demandé :
 
-**Ce que le moteur ne fait pas encore** : exécuter ces blocs (le moteur numpy est un forward de
-`drave-n0`, pas un exécuteur de graphe général). C'est la ligne **N6.4/N6.6** de la roadmap.
+```bash
+python3 tools/drvm_infere.py --rsn-fichier TEXTE.txt --rsn-blocs identite,flou --json
+python3 tools/drvm_infere.py --rsn-texte "La France est un pays" --rsn-blocs identite,flou --json
+```
+
+- le document RSN est assemblé et **vérifié** par `rsn_codec.verifier` ;
+- la **trace** est déterministe : `{blocs: [{id, kind, sortie}], hash, produit}` ;
+- un `kind` inconnu, un bloc dupliqué ou une composition incomplète est **refusé** (`RSN_BLOC`,
+  code 3) ; un document corrompu reste refusé (`RSN_HASH`, code 3) ;
+- sur 3 articles de la DUDH, le document est **identique bit à bit** au codec de référence
+  (`reports/format-rsn.json`) et à la composition `N6.6e`, le mélange de mots garde le produit et
+  change le hash : **11/11 contrôles** ([fiche](../../reports/rapport-rsn-blocs.md)).
+- Le coût des blocs est négligeable (0,1–0,2 ms par bloc sur 12–77 jetons) ; le coût du moteur
+  (≈ 1,2 s par article) est le chargement du décomposeur, pas les blocs.
+
+**Ce que le moteur ne fait pas encore** : lire la section `rsn` du manifeste (le RSN reste un
+sidecar passé en argument), exécuter les blocs dans le moteur **Rust** (`drave-core`, qui valide
+`--rsn` sans exécuter), ou brancher le bloc `preuve` (outil séparé). L'instrument est le
+**décomposeur** anglais, pas le chef `v14` du natif (N6.3b3).
 
 ## 8. Le coût, et pourquoi il est optimisable
 
@@ -157,7 +181,8 @@ pas un recalcul.
    le hash, donc un rôle instable change l'identité ordonnée. À refaire avec le gold J4.
 3. **Le produit grandit** : à 10⁶ tokens, les exposants sont grands (des centaines de chiffres) ;
    exact, mais il faut un codec d'entiers et un test à l'échelle.
-4. **Le sidecar n'est pas le manifeste** : tant que le moteur ne refuse pas un `rsn` invalide, le
-   format est un outil, pas une porte. La porte est N6.6.
+4. **Le sidecar n'est pas le manifeste** : le moteur refuse un `rsn` invalide (N6.6c) et exécute
+   `identite` et `flou` (N6.6f), mais le RSN reste un **sidecar passé en argument** ; un DRVM sans
+   `--rsn` n'est pas vérifié. La section `rsn` du manifeste (§ 7) n'est pas encore lue.
 5. **La canonicalisation est une convention** : un changement de sérialisation change tous les hash.
    C'est une version de format (`version: 0`), pas une erreur — mais elle doit être déclarée.

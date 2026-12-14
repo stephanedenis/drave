@@ -65,4 +65,71 @@ if [ -x "$RUST_BIN" ]; then
   echo "  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide"
 fi
 
-echo "PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN invalide (code 3), rendent l'identité d'un valide"
+echo "=== 7. le moteur EXÉCUTE les blocs identite et flou (N6.6f) ==="
+python3 - "$T" <<'PY' || exit 2
+import json, sys
+T = sys.argv[1]
+arts = {}
+for l in open('data/udhr/articles.jsonl', encoding='utf-8'):
+    d = json.loads(l)
+    if d.get('iso3') == 'eng' and isinstance(d.get('art'), int) and 1 <= d['art'] <= 3:
+        arts[d['art']] = d['texte']
+open(T + '/art1.txt', 'w', encoding='utf-8').write(arts[1])
+from tools.rsn_atomes import melange_mots
+open(T + '/art1-melange.txt', 'w', encoding='utf-8').write(melange_mots(arts[1], 0))
+PY
+engine() { python3 tools/drvm_infere.py "$@"; }
+engine --rsn-fichier "$T/art1.txt" --rsn-blocs identite,flou --json > "$T/exec1.json" 2> "$T/exec1.err" \
+  || { echo "  ❌ le moteur ne compose pas"; cat "$T/exec1.err"; exit 1; }
+engine --rsn-fichier "$T/art1.txt" --rsn-blocs identite,flou --json > "$T/exec2.json" 2> "$T/exec2.err" \
+  || { echo "  ❌ le moteur ne compose pas (2e exécution)"; cat "$T/exec2.err"; exit 1; }
+python3 - "$T" <<'PY' || exit 1
+import json, sys
+T = sys.argv[1]
+a = json.load(open(T + '/exec1.json')); b = json.load(open(T + '/exec2.json'))
+doc = a['document']
+if sorted(doc) != sorted(['format', 'version', 'corps', 'annotation', 'identites', 'sha256']) or doc['format'] != 'RSN':
+    sys.exit('  ❌ document non conforme au format RSN')
+if a['rsn']['valide'] is not True or a['trace']['hash'] != doc['sha256'] or doc['identites']['hash'] != doc['sha256']:
+    sys.exit('  ❌ identité non tracée ou non valide')
+if a['document'] != b['document'] or a['trace'] != b['trace']:
+    sys.exit('  ❌ non déterministe (document ou trace)')
+if [x['kind'] for x in a['blocs']] != ['identite', 'flou']:
+    sys.exit('  ❌ blocs exécutés différents')
+ref = json.load(open('reports/format-rsn.json'))['documents']['1']
+if ref['corps'] != doc['corps'] or ref['identites'] != doc['identites'] or ref['sha256'] != doc['sha256']:
+    sys.exit('  ❌ corps ou identités différents du codec (format-rsn.json)')
+print('  ✅ identite et flou exécutés : document valide, déterministe, identique au codec (N6.1a)')
+PY
+engine --rsn-fichier "$T/art1-melange.txt" --rsn-blocs identite,flou --json > "$T/melange.json" 2> "$T/melange.err" \
+  || { echo "  ❌ échec sur le mélange"; cat "$T/melange.err"; exit 1; }
+python3 - "$T" <<'PY' || exit 1
+import json, sys
+T = sys.argv[1]
+a = json.load(open(T + '/exec1.json'))['document']; m = json.load(open(T + '/melange.json'))['document']
+if m['identites']['produit'] != a['identites']['produit'] or m['sha256'] == a['sha256']:
+    sys.exit('  ❌ le mélange ne sépare pas le sac et l\'ordre')
+if m['annotation']['degres'] != a['annotation']['degres']:
+    sys.exit('  ❌ le mélange change les degrés')
+print('  ✅ mélange : même produit, hash différent, mêmes degrés')
+PY
+
+echo "=== 8. les refus des blocs (N6.6f) ==="
+for cas in "identite,inconnu:RSN_BLOC" "identite:RSN_BLOC"; do
+  blocs=${cas%%:*}; attendu=${cas##*:}
+  engine --rsn-fichier "$T/art1.txt" --rsn-blocs "$blocs" --json > /dev/null 2> "$T/bloc.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "REFUS RSN : $attendu" "$T/bloc.err" \
+    || { echo "  ❌ blocs=$blocs : code $code au lieu de 3 ($attendu)"; cat "$T/bloc.err"; exit 1; }
+done
+python3 - "$T" <<'PY'
+import json, sys
+T = sys.argv[1]; d = json.load(open(T + '/exec1.json'))['document']
+d['sha256'] = '0' * 64; d['identites']['hash'] = '0' * 64
+json.dump(d, open(T + '/corrompu.json', 'w'), ensure_ascii=False)
+PY
+engine --rsn "$T/corrompu.json" > /dev/null 2> "$T/cor.err"; code=$?
+[ "$code" -eq 3 ] && grep -q "RSN_HASH" "$T/cor.err" \
+  || { echo "  ❌ document corrompu non refusé (code $code)"; cat "$T/cor.err"; exit 1; }
+echo "  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)"
+
+echo "PORTE TENUE : 8 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte et trace l'identité"

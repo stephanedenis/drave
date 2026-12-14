@@ -185,6 +185,7 @@ mondes sont un vocabulaire, pas une architecture.
 | **N6.4** | **le bloc `preuve`** : le corpus d'or CIC rejoué dans un bloc Drave | 42/42 | un octet altéré → rejet |
 | **N6.5** | **le port `langue` + généalogie** : langue, famille, split | famille > hasard à écriture contrôlée | split de langue |
 | **N6.6** | **le banc à trois colonnes** : la composition contre chaque monde seul | aucune régression | le meilleur des trois |
+| **N6.6f** | **l'exécution par le moteur** : `drvm_infere` exécute `identite` et `flou` sur un texte | document RSN valide, identique au codec, trace déterministe — 11/11 | kind inconnu → `RSN_BLOC` ; corrompu → `RSN_HASH` (code 3) |
 
 **La première action** est **N6.1** (le contrat), puis **N6.2** (la sonde) : ils ne demandent ni
 entraînement ni GPU, et ils disent si le reste vaut la dépense.
