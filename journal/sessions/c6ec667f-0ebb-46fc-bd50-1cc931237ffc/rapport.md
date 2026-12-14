@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 4.8 h |
+| Durée | 4.9 h |
 | Tours | 1 |
-| Messages | 268 |
-| Appels d'outils | 312 |
+| Messages | 278 |
+| Appels d'outils | 322 |
 | Fichiers touchés | 9 |
-| Commandes | 242 |
+| Commandes | 250 |
 | Sous-agents | 0 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*312 appels d'outils.* Actions notables :
+*322 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 220 autres
+- … et 228 autres
 
 **Synthèse produite :**
 
-⏵ Passe 98 portes terminée ; je lis le verdict puis j'enchaîne la suite A6.2
+⏵ Je teste le profil MoE à 32 jetons : le négatif du chrono tient-il à l'échantillon ?
 
 ## 3. Travail accompli
 
@@ -110,7 +110,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 202 autres
+- … et 210 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -261,4 +261,5 @@
 - Portes — passe complète 98 portes : 96 vertes, 2 rouges tolérées ; porte-chrono-couches verte (11 s)" 2>&1 | tail -6
 - A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)" 2>&1 | tail -6
 - A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu" 2>&1 | tail -6
+- A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon" 2>&1 | tail
 

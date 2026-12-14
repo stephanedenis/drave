@@ -162,7 +162,7 @@
 | [rapport-chef-v14-mlp.md](rapport-chef-v14-mlp.md) | Le chef non linéaire — le MLP n'ajoute rien, et sa corrélation est nulle |
 | [rapport-chef-v14-mots.md](rapport-chef-v14-mots.md) | Le chef par token — la lecture locale n'ajoute pas, et le MRR ment |
 | [rapport-chef-v14.md](rapport-chef-v14.md) | Le chef `v14` — l'état du natif ne bat pas le lexique |
-| [rapport-chrono-couches.md](rapport-chrono-couches.md) | A6.2 — le chronomètre par couche : le profil dense est reproductible et plat, le profil MoE est dominé par le cache |
+| [rapport-chrono-couches.md](rapport-chrono-couches.md) | A6.2 — le chronomètre par couche : le profil dense est reproductible et plat ; le MoE, le cache d'abord, puis les experts |
 | [rapport-ci.md](rapport-ci.md) | Z1 — L'intégration continue : le workflow, la matrice et le contrôle négatif |
 | [rapport-cic-v2.md](rapport-cic-v2.md) | B3 — Corpus d'or CIC v2 : le type de Bruijn vérifié, le sha256 rejoué deux fois |
 | [rapport-cic-verificateur.md](rapport-cic-verificateur.md) | J12.2 — Le corpus d'or CIC : 42/42 verdicts rejoués par un vérificateur indépendant |

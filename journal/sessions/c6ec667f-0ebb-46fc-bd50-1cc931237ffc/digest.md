@@ -5253,3 +5253,122 @@ started background job bash-242
   ```
 
 - **job_output** `{"job_id": "bash-242", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 27ccfb438] A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu
+ 12 files changed, 392 insertions(+), 17 deletions(-)
+ create mode 100644 journal/2026-12-14/modele.md
+ create mode 100644 reports/rapport-trace-v3.md
+ create mode 100644 reports/trace-v3.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste le profil MoE à 32 jetons : le négatif du chrono tient-il à l'échantillon ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf; for i in 1 2 3; do timeout 900 $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 --chrono-couches > work/chrono-couches/30 … [194 caractères tronqués]`
+
+  ```
+started background job bash-243
+  ```
+
+- **job_output** `{"job_id": "bash-243", "timeout_ms": 300000, "wait": true}`
+
+  ```
+run 1 EXIT=0
+run 2 EXIT=0
+run 3 EXIT=0
+  somme des couches : 9.258 s pour 32 jetons · total par jeton 289.321 ms · couche la plus lente 6.777 ms · la plus rapide 5.298 ms
+  (temps de la passe : 9.687 s — la somme des couches en est une partie)
+  somme des couches : 6.403 s pour 32 jetons · total par jeton 200.109 ms · couche la plus lente 4.456 ms · la plus rapide 4.033 ms
+  (temps de la passe : 6.795 s — la somme des couches en est une partie)
+  somme des couches : 6.514 s pour 32 jetons · total par jeton 203.565 ms · couche la plus lente 4.565 ms · la plus rapide 4.106 ms
+  (temps de la passe : 6.927 s — la somme des couches en est une partie)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m = re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([ … [1844 caractères tronqués]`
+
+  ```
+run1: somme 289.3 ms/jeton · min 5.298 (L9) · max 6.777 (L46) · passe 9.687
+run2: somme 200.1 ms/jeton · min 4.033 (L7) · max 4.456 (L0) · passe 6.795
+run3: somme 203.6 ms/jeton · min 4.106 (L39) · max 4.565 (L0) · passe 6.927
+r total run2/run3 = 0.838 · r MLP/total (run2) = 0.963 · r profondeur/total (run2) = -0.192
+MLP part run2 76.9% · run3 78.1%
+médiane couche 4.215 · L0 4.511 (+7.0%) · L47 4.240 (+0.6%)
+rangs L0: [32, 48, 48]
+r profil 4 jetons / profil 32 jetons (runs 2-3) = 0.634
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics, math\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m = re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+) … [3654 caractères tronqués]`
+
+  ```
+{'somme_couches_ms_par_jeton': 201.8365, 'mediane_couche_ms': 4.2153, 'couche_0_sur_mediane_pct': 7.0, 'couche_n_sur_mediane_pct': 0.6, 'mlp_part_pct': 77.54, 'r_mlp_total': 0.9654, 'r_profondeur_total': -0.2511, 'r_entre_passes': 0.8383, 'part_couches_dans_passe_pct': 94.14, 'rangs_couche_0': [48, 48], 'premier_passage_ms': 289.324}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"232 ms/jeton\\|r entre passes\\|La conclusion honnête\\|Le 30B n'a que 4 jetons\\|30B \\*\\*chaud\\*\\*\" reports/rapport-chrono-couches.md", "description": "Locate chrono fiche lines to update"}`
+
+  ```
+8:> dispersion de **×1,56** qui ressemble à du routage ; à chaud, **232 ms/jeton**, **×1,15**, et
+124:| r entre passes | 0,97 | **0,86–0,94** |
+139:| régime | somme des couches | passe | part des couches | MLP | dispersion par couche | r entre passes |
+142:| 30B **chaud** (3 passes) | **232,4 ms/jeton** | 241,8 | 96,1 % | **76,5 %** | ×1,15 (4,41–5,74) | **0,36–0,60** |
+150:  intra-passe suit bien les experts. Mais **r entre passes = 0,36–0,60** : le profil n'est
+153:- **La conclusion honnête** : le chronomètre **mesure le cache et les fils autant que le
+187:- **Le 30B n'a que 4 jetons et 3 passes chaudes** : son profil n'est pas une mesure de
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,16p reports/rapport-chrono-couches.md; echo ====; sed -n 136,160p reports/rapport-chrono-couches.md; echo ====; sed -n 183,192p reports/rapport-chrono-couches.md", "description": "Read fiche sections to edit"}`
+
+  ```
+# A6.2 — le chronomètre par couche : le profil dense est reproductible et plat, le profil MoE est dominé par le cache
+
+> **En une ligne** : le moteur a maintenant un **chronomètre par couche** (`--chrono-couches`,
+> 4 postes + total) ; sur Qwen2.5-0.5B il rend un profil **reproductible** (r **0,97** entre
+> passes) et **plat** — 23 des 24 couches sont à ±2 % de la médiane (**1,096 ms/jeton**), la
+> couche 0 paie **+15,5 %** — et le **MLP fait 84,6 %** du corps d'une couche. Sur le 30B-A3B
+> MoE, le même instrument montre d'abord le **cache** : à froid, **1 117 ms/jeton** et une
+> dispersion de **×1,56** qui ressemble à du routage ; à chaud, **232 ms/jeton**, **×1,15**, et
+> un profil **non reproductible** (r **0,36–0,60**). Le temps par couche du MoE ne peut donc pas
+> être attribué aux experts sans le **compteur d'octets** — c'est la prochaine action, nommée.
+> **Qwen3-0.6B** (28 couches) reproduit le profil plat (**27/28** à ±2 %, couche 0 **+10,5 %**),
+> mais sa part de MLP tombe à **61,4 %** : elle suit la **largeur de la FFN** (3×hidden contre
+> 5,4×), pas une constante du moteur.
+>
+> **Ligne de roadmap** : **A6.2** (le flux, le temps par couche) · **Date** : 2026-12-14 ·
+> **
+… [2404 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('reports/rapport-chrono-couches.md'); t = p.read_text()\ndef rep(old, new, n=1):\n    global t\n    c = t.count(old); assert c == n, f\"attendu {n}, trouvé {c} : {old[:70]!r}\"\n  … [4640 caractères tronqués]`
+
+  ```
+ok
+9:> un profil **non reproductible à 4 jetons** (r **0,36–0,60**). **À 32 jetons, le profil devient
+145:| 30B **chaud, 32 jetons** (2 passes) | **201,8 ms/jeton** | 214,4 | 94,1 % | **77,5 %** | ×1,13 (4,03–4,57) | **0,84** |
+149:  **rapide** (rang **41–47/48**), à **32 jetons** elle redevient la plus **lente** (**+7,0 %**,
+155:- **À chaud, 32 jetons** : **r entre passes = 0,84**, **r(MLP, total) = 0,96**, MLP **77,5 %**,
+158:  **effet d'échantillon**, pas une propriété du moteur.
+161:  (32 jetons), le profil du MoE est stable et **attribuable aux experts** (r 0,96). Le
+194:- **Le 30B a été mesuré à 4 et à 32 jetons** : le profil **stable** est celui de 32 (r 0,84) ;
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nold = \"sur le 30B, **le cache d'abord** (1 117 ms/jeton à froid contre 232 à chaud, profil chaud non reproductible à r 0,36–0,60) … [857 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1962 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1064 fiche(s) · 1548 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-chrono-couches.md reports/chrono-couches.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP  … [169 caractères tronqués]`
+
+  ```
+started background job bash-250
+  ```
+
+- **job_output** `{"job_id": "bash-250", "timeout_ms": 240000, "wait": true}`

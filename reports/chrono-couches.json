@@ -1976,6 +1976,517 @@
       ],
       "part_couches_dans_passe_pct": 81.3,
       "passe_ms_par_jeton": 43.266
+    },
+    "30b_chaud_32": {
+      "description": "30B chaud, 32 jetons (2 passes chaudes ; la 1re passe de la série est un passage à froid partiel, 289,3 ms/jeton)",
+      "couches": [
+        {
+          "couche": 0,
+          "matvec_ms": 0.956,
+          "rope_ms": 0.08,
+          "attention_bloc_ms": 1.0855,
+          "mlp_ms": 3.418,
+          "total_ms": 4.5105,
+          "total_min_ms": 4.456,
+          "total_max_ms": 4.565
+        },
+        {
+          "couche": 1,
+          "matvec_ms": 0.822,
+          "rope_ms": 0.0735,
+          "attention_bloc_ms": 0.945,
+          "mlp_ms": 3.329,
+          "total_ms": 4.28,
+          "total_min_ms": 4.231,
+          "total_max_ms": 4.329
+        },
+        {
+          "couche": 2,
+          "matvec_ms": 0.8215,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.94,
+          "mlp_ms": 3.31,
+          "total_ms": 4.2555,
+          "total_min_ms": 4.217,
+          "total_max_ms": 4.294
+        },
+        {
+          "couche": 3,
+          "matvec_ms": 0.811,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.929,
+          "mlp_ms": 3.364,
+          "total_ms": 4.299,
+          "total_min_ms": 4.254,
+          "total_max_ms": 4.344
+        },
+        {
+          "couche": 4,
+          "matvec_ms": 0.838,
+          "rope_ms": 0.0735,
+          "attention_bloc_ms": 0.958,
+          "mlp_ms": 3.365,
+          "total_ms": 4.3285,
+          "total_min_ms": 4.259,
+          "total_max_ms": 4.398
+        },
+        {
+          "couche": 5,
+          "matvec_ms": 0.8335,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.955,
+          "mlp_ms": 3.327,
+          "total_ms": 4.2875,
+          "total_min_ms": 4.231,
+          "total_max_ms": 4.344
+        },
+        {
+          "couche": 6,
+          "matvec_ms": 0.828,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.951,
+          "mlp_ms": 3.1655,
+          "total_ms": 4.122,
+          "total_min_ms": 4.055,
+          "total_max_ms": 4.189
+        },
+        {
+          "couche": 7,
+          "matvec_ms": 0.817,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.939,
+          "mlp_ms": 3.196,
+          "total_ms": 4.1405,
+          "total_min_ms": 4.033,
+          "total_max_ms": 4.248
+        },
+        {
+          "couche": 8,
+          "matvec_ms": 0.833,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9545,
+          "mlp_ms": 3.402,
+          "total_ms": 4.3625,
+          "total_min_ms": 4.334,
+          "total_max_ms": 4.391
+        },
+        {
+          "couche": 9,
+          "matvec_ms": 0.8375,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.956,
+          "mlp_ms": 3.233,
+          "total_ms": 4.1945,
+          "total_min_ms": 4.189,
+          "total_max_ms": 4.2
+        },
+        {
+          "couche": 10,
+          "matvec_ms": 0.8215,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.938,
+          "mlp_ms": 3.178,
+          "total_ms": 4.1215,
+          "total_min_ms": 4.061,
+          "total_max_ms": 4.182
+        },
+        {
+          "couche": 11,
+          "matvec_ms": 0.8185,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.938,
+          "mlp_ms": 3.3355,
+          "total_ms": 4.2795,
+          "total_min_ms": 4.235,
+          "total_max_ms": 4.324
+        },
+        {
+          "couche": 12,
+          "matvec_ms": 0.845,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9665,
+          "mlp_ms": 3.2305,
+          "total_ms": 4.2025,
+          "total_min_ms": 4.142,
+          "total_max_ms": 4.263
+        },
+        {
+          "couche": 13,
+          "matvec_ms": 0.818,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.938,
+          "mlp_ms": 3.1825,
+          "total_ms": 4.1255,
+          "total_min_ms": 4.105,
+          "total_max_ms": 4.146
+        },
+        {
+          "couche": 14,
+          "matvec_ms": 0.8085,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.929,
+          "mlp_ms": 3.32,
+          "total_ms": 4.254,
+          "total_min_ms": 4.227,
+          "total_max_ms": 4.281
+        },
+        {
+          "couche": 15,
+          "matvec_ms": 0.8035,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.925,
+          "mlp_ms": 3.1875,
+          "total_ms": 4.118,
+          "total_min_ms": 4.073,
+          "total_max_ms": 4.163
+        },
+        {
+          "couche": 16,
+          "matvec_ms": 0.8215,
+          "rope_ms": 0.0735,
+          "attention_bloc_ms": 0.9405,
+          "mlp_ms": 3.2355,
+          "total_ms": 4.1815,
+          "total_min_ms": 4.083,
+          "total_max_ms": 4.28
+        },
+        {
+          "couche": 17,
+          "matvec_ms": 0.8185,
+          "rope_ms": 0.0715,
+          "attention_bloc_ms": 0.9345,
+          "mlp_ms": 3.3295,
+          "total_ms": 4.2685,
+          "total_min_ms": 4.235,
+          "total_max_ms": 4.302
+        },
+        {
+          "couche": 18,
+          "matvec_ms": 0.819,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.9375,
+          "mlp_ms": 3.166,
+          "total_ms": 4.108,
+          "total_min_ms": 4.082,
+          "total_max_ms": 4.134
+        },
+        {
+          "couche": 19,
+          "matvec_ms": 0.7965,
+          "rope_ms": 0.071,
+          "attention_bloc_ms": 0.916,
+          "mlp_ms": 3.163,
+          "total_ms": 4.0835,
+          "total_min_ms": 4.05,
+          "total_max_ms": 4.117
+        },
+        {
+          "couche": 20,
+          "matvec_ms": 0.8185,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.939,
+          "mlp_ms": 3.354,
+          "total_ms": 4.298,
+          "total_min_ms": 4.268,
+          "total_max_ms": 4.328
+        },
+        {
+          "couche": 21,
+          "matvec_ms": 0.8175,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.9395,
+          "mlp_ms": 3.2265,
+          "total_ms": 4.1715,
+          "total_min_ms": 4.118,
+          "total_max_ms": 4.225
+        },
+        {
+          "couche": 22,
+          "matvec_ms": 0.8025,
+          "rope_ms": 0.0715,
+          "attention_bloc_ms": 0.924,
+          "mlp_ms": 3.2045,
+          "total_ms": 4.134,
+          "total_min_ms": 4.108,
+          "total_max_ms": 4.16
+        },
+        {
+          "couche": 23,
+          "matvec_ms": 0.8155,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.933,
+          "mlp_ms": 3.34,
+          "total_ms": 4.2785,
+          "total_min_ms": 4.272,
+          "total_max_ms": 4.285
+        },
+        {
+          "couche": 24,
+          "matvec_ms": 0.823,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.941,
+          "mlp_ms": 3.174,
+          "total_ms": 4.121,
+          "total_min_ms": 4.117,
+          "total_max_ms": 4.125
+        },
+        {
+          "couche": 25,
+          "matvec_ms": 0.812,
+          "rope_ms": 0.0715,
+          "attention_bloc_ms": 0.93,
+          "mlp_ms": 3.1815,
+          "total_ms": 4.1165,
+          "total_min_ms": 4.092,
+          "total_max_ms": 4.141
+        },
+        {
+          "couche": 26,
+          "matvec_ms": 0.8165,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.9375,
+          "mlp_ms": 3.338,
+          "total_ms": 4.2805,
+          "total_min_ms": 4.263,
+          "total_max_ms": 4.298
+        },
+        {
+          "couche": 27,
+          "matvec_ms": 0.8305,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.951,
+          "mlp_ms": 3.1655,
+          "total_ms": 4.1215,
+          "total_min_ms": 4.118,
+          "total_max_ms": 4.125
+        },
+        {
+          "couche": 28,
+          "matvec_ms": 0.81,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9305,
+          "mlp_ms": 3.228,
+          "total_ms": 4.1635,
+          "total_min_ms": 4.129,
+          "total_max_ms": 4.198
+        },
+        {
+          "couche": 29,
+          "matvec_ms": 0.8125,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.934,
+          "mlp_ms": 3.308,
+          "total_ms": 4.247,
+          "total_min_ms": 4.245,
+          "total_max_ms": 4.249
+        },
+        {
+          "couche": 30,
+          "matvec_ms": 0.8225,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.9405,
+          "mlp_ms": 3.168,
+          "total_ms": 4.1135,
+          "total_min_ms": 4.099,
+          "total_max_ms": 4.128
+        },
+        {
+          "couche": 31,
+          "matvec_ms": 0.7965,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.9125,
+          "mlp_ms": 3.163,
+          "total_ms": 4.0805,
+          "total_min_ms": 4.049,
+          "total_max_ms": 4.112
+        },
+        {
+          "couche": 32,
+          "matvec_ms": 0.817,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9365,
+          "mlp_ms": 3.3495,
+          "total_ms": 4.2905,
+          "total_min_ms": 4.25,
+          "total_max_ms": 4.331
+        },
+        {
+          "couche": 33,
+          "matvec_ms": 0.8165,
+          "rope_ms": 0.0715,
+          "attention_bloc_ms": 0.9355,
+          "mlp_ms": 3.184,
+          "total_ms": 4.125,
+          "total_min_ms": 4.104,
+          "total_max_ms": 4.146
+        },
+        {
+          "couche": 34,
+          "matvec_ms": 0.815,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9335,
+          "mlp_ms": 3.154,
+          "total_ms": 4.093,
+          "total_min_ms": 4.059,
+          "total_max_ms": 4.127
+        },
+        {
+          "couche": 35,
+          "matvec_ms": 0.807,
+          "rope_ms": 0.076,
+          "attention_bloc_ms": 0.9305,
+          "mlp_ms": 3.3015,
+          "total_ms": 4.237,
+          "total_min_ms": 4.193,
+          "total_max_ms": 4.281
+        },
+        {
+          "couche": 36,
+          "matvec_ms": 0.8185,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.9375,
+          "mlp_ms": 3.167,
+          "total_ms": 4.11,
+          "total_min_ms": 4.067,
+          "total_max_ms": 4.153
+        },
+        {
+          "couche": 37,
+          "matvec_ms": 0.818,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.935,
+          "mlp_ms": 3.2,
+          "total_ms": 4.1395,
+          "total_min_ms": 4.117,
+          "total_max_ms": 4.162
+        },
+        {
+          "couche": 38,
+          "matvec_ms": 0.8165,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9335,
+          "mlp_ms": 3.3095,
+          "total_ms": 4.2485,
+          "total_min_ms": 4.211,
+          "total_max_ms": 4.286
+        },
+        {
+          "couche": 39,
+          "matvec_ms": 0.805,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.922,
+          "mlp_ms": 3.162,
+          "total_ms": 4.0895,
+          "total_min_ms": 4.073,
+          "total_max_ms": 4.106
+        },
+        {
+          "couche": 40,
+          "matvec_ms": 0.8205,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.9385,
+          "mlp_ms": 3.1895,
+          "total_ms": 4.1335,
+          "total_min_ms": 4.092,
+          "total_max_ms": 4.175
+        },
+        {
+          "couche": 41,
+          "matvec_ms": 0.8025,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.9215,
+          "mlp_ms": 3.305,
+          "total_ms": 4.232,
+          "total_min_ms": 4.194,
+          "total_max_ms": 4.27
+        },
+        {
+          "couche": 42,
+          "matvec_ms": 0.8115,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.93,
+          "mlp_ms": 3.352,
+          "total_ms": 4.287,
+          "total_min_ms": 4.192,
+          "total_max_ms": 4.382
+        },
+        {
+          "couche": 43,
+          "matvec_ms": 0.8,
+          "rope_ms": 0.071,
+          "attention_bloc_ms": 0.9185,
+          "mlp_ms": 3.304,
+          "total_ms": 4.228,
+          "total_min_ms": 4.208,
+          "total_max_ms": 4.248
+        },
+        {
+          "couche": 44,
+          "matvec_ms": 0.8075,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.9235,
+          "mlp_ms": 3.328,
+          "total_ms": 4.2565,
+          "total_min_ms": 4.226,
+          "total_max_ms": 4.287
+        },
+        {
+          "couche": 45,
+          "matvec_ms": 0.81,
+          "rope_ms": 0.073,
+          "attention_bloc_ms": 0.9265,
+          "mlp_ms": 3.297,
+          "total_ms": 4.2285,
+          "total_min_ms": 4.176,
+          "total_max_ms": 4.281
+        },
+        {
+          "couche": 46,
+          "matvec_ms": 0.817,
+          "rope_ms": 0.072,
+          "attention_bloc_ms": 0.9355,
+          "mlp_ms": 3.308,
+          "total_ms": 4.2485,
+          "total_min_ms": 4.203,
+          "total_max_ms": 4.294
+        },
+        {
+          "couche": 47,
+          "matvec_ms": 0.808,
+          "rope_ms": 0.0725,
+          "attention_bloc_ms": 0.927,
+          "mlp_ms": 3.308,
+          "total_ms": 4.2405,
+          "total_min_ms": 4.194,
+          "total_max_ms": 4.287
+        }
+      ],
+      "jets": 32,
+      "passe_s": [
+        6.795,
+        6.927
+      ],
+      "somme_couches_ms_par_jeton": 201.8365,
+      "mediane_couche_ms": 4.2153,
+      "couche_0_ms": 4.5105,
+      "couche_n_ms": 4.2405,
+      "couche_0_sur_mediane_pct": 7.0,
+      "couche_n_sur_mediane_pct": 0.6,
+      "min_ms": 4.0805,
+      "min_couche": 31,
+      "max_ms": 4.5105,
+      "max_couche": 0,
+      "mlp_moyen_ms": 3.2606,
+      "mlp_part_pct": 77.54,
+      "r_mlp_total": 0.9654,
+      "r_profondeur_total": -0.2511,
+      "r_entre_passes": 0.8383,
+      "part_couches_dans_passe_pct": 94.14,
+      "rangs_couche_0": [
+        48,
+        48
+      ],
+      "premier_passage_ms": 289.324
     }
   },
   "controles": {
@@ -2025,12 +2536,15 @@
       ]
     },
     "reproductibilite_moe": {
-      "r": [
+      "a_4_jetons": [
         0.4825,
         0.3574,
         0.6024
       ],
-      "verdict": "le profil par couche du 30B chaud n'est PAS reproductible (r 0,36-0,60) : le temps suit l'état du cache et des fils, pas une propriété stable de la couche"
+      "a_32_jetons": [
+        0.8383
+      ],
+      "verdict": "à 4 jetons le profil n'est pas reproductible (r 0,36-0,60) ; à 32 jetons il l'est (r 0,84) et le MLP le porte (r 0,96) — la taille de l'échantillon décide, pas le moteur"
     },
     "cache_froid_chaud": {
       "somme_froid_ms_par_jeton": 1117.195,
@@ -2048,6 +2562,11 @@
         "mlp_part_pct": 61.4
       },
       "verdict": "la part du MLP suit la LARGEUR de la FFN (5,4×hidden → 84,6 % ; 3×hidden → 61,4 %) : ce n'est pas une constante du moteur, c'est l'architecture"
+    },
+    "moe_le_temps_suit_les_experts": {
+      "r_mlp_total_32": 0.9654,
+      "r_profondeur_total_32": -0.2511,
+      "verdict": "à 32 jetons, la variation par couche suit le MLP/experts (r 0,96), pas la profondeur (r −0,19) ; la couche 0 est la plus lente (+7,0 %, rang 48/48)"
     }
   },
   "limites": [
@@ -2056,7 +2575,8 @@
     "Dense : 128 jetons, un seul modèle (Qwen2.5-0.5B Q8_0), 3 répétitions par régime.",
     "MoE : 4 jetons, 3 passes chaudes et 1 froide ; la PPL du 30B (6289,64 sur 3 jetons notés) n'est pas un contrôle de qualité.",
     "Le chemin jeton (lot 1) a des postes qui se recouvrent ; le total et le MLP sont les colonnes propres.",
-    "Le profil par couche du 30B chaud n'étant pas reproductible, il ne permet PAS d'attribuer le temps au routage des experts : il faut le compteur d'octets (prochaine action 2)."
+    "Le profil par couche du 30B chaud n'étant pas reproductible, il ne permet PAS d'attribuer le temps au routage des experts : il faut le compteur d'octets (prochaine action 2).",
+    "30B : les 4 jetons ne suffisent pas à un profil stable ; à 32 jetons il l'est (r 0,84), mais la première passe de la série reste un passage à froid partiel (289,3 ms/jeton)."
   ],
   "prochaine_action": [
     "A6.2 #2 : un compteur d'octets dans Vue4 et CacheExpertsRam (le 1,097 Go/jeton dérivé devient un compteur de run).",

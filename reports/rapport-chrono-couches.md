@@ -1,4 +1,4 @@
-# A6.2 — le chronomètre par couche : le profil dense est reproductible et plat, le profil MoE est dominé par le cache
+# A6.2 — le chronomètre par couche : le profil dense est reproductible et plat ; le MoE, le cache d'abord, puis les experts
 
 > **En une ligne** : le moteur a maintenant un **chronomètre par couche** (`--chrono-couches`,
 > 4 postes + total) ; sur Qwen2.5-0.5B il rend un profil **reproductible** (r **0,97** entre
@@ -6,8 +6,10 @@
 > couche 0 paie **+15,5 %** — et le **MLP fait 84,6 %** du corps d'une couche. Sur le 30B-A3B
 > MoE, le même instrument montre d'abord le **cache** : à froid, **1 117 ms/jeton** et une
 > dispersion de **×1,56** qui ressemble à du routage ; à chaud, **232 ms/jeton**, **×1,15**, et
-> un profil **non reproductible** (r **0,36–0,60**). Le temps par couche du MoE ne peut donc pas
-> être attribué aux experts sans le **compteur d'octets** — c'est la prochaine action, nommée.
+> un profil **non reproductible à 4 jetons** (r **0,36–0,60**). **À 32 jetons, le profil devient
+> reproductible (r 0,84)** et le **MLP le porte (r 0,96)** : le temps par couche du MoE suit le
+> routage des experts, pas la profondeur — mais la première passe reste froide, et le
+> **compteur d'octets** reste la mesure du **flux**.
 > **Qwen3-0.6B** (28 couches) reproduit le profil plat (**27/28** à ±2 %, couche 0 **+10,5 %**),
 > mais sa part de MLP tombe à **61,4 %** : elle suit la **largeur de la FFN** (3×hidden contre
 > 5,4×), pas une constante du moteur.
@@ -139,21 +141,26 @@ Qwen2.5-0.5B, pas pour tout modèle dense.
 | régime | somme des couches | passe | part des couches | MLP | dispersion par couche | r entre passes |
 |---|---:|---:|---:|---:|---:|---:|
 | 30B **froid** (1 passe) | **1 117,2 ms/jeton** | 1 147,0 | 97,4 % | **94,9 %** (lectures comprises) | **×1,56** (18,6–29,2) | — |
-| 30B **chaud** (3 passes) | **232,4 ms/jeton** | 241,8 | 96,1 % | **76,5 %** | ×1,15 (4,41–5,74) | **0,36–0,60** |
+| 30B **chaud** (3 passes, 4 jetons) | **232,4 ms/jeton** | 241,8 | 96,1 % | **76,5 %** | ×1,15 (4,41–5,74) | **0,36–0,60** |
+| 30B **chaud, 32 jetons** (2 passes) | **201,8 ms/jeton** | 214,4 | 94,1 % | **77,5 %** | ×1,13 (4,03–4,57) | **0,84** |
 
 - **Le froid coûte 4,81× le chaud**, et sa dispersion par couche (**×1,56**) est un effet de
-  **lecture** : la couche 0 paie **25,8 ms** à froid et se retrouve la plus **rapide** à chaud
-  (rang **41–47/48** selon la passe). Le même instrument, sur le même modèle, donne deux
-  profils opposés selon l'état du cache — c'est le contrôle qui interdit de lire le froid
-  comme du routage.
-- **À chaud**, le MLP fait **76,5 %** du corps et **r(MLP, total) = 0,93** : la variation
-  intra-passe suit bien les experts. Mais **r entre passes = 0,36–0,60** : le profil n'est
-  **pas reproductible** à cette taille (4 jetons, 3 passes). Une couche « lente » dans une
-  passe ne l'est pas dans la suivante.
+  **lecture** : la couche 0 paie **25,8 ms** à froid ; à 4 jetons chauds elle est la plus
+  **rapide** (rang **41–47/48**), à **32 jetons** elle redevient la plus **lente** (**+7,0 %**,
+  rang **48/48**). Le même instrument donne deux profils opposés selon l'état du cache — c'est
+  le contrôle qui interdit de lire le froid comme du routage.
+- **À chaud, 4 jetons** : le MLP fait **76,5 %** du corps et **r(MLP, total) = 0,93**, mais
+  **r entre passes = 0,36–0,60** — à cette taille le profil n'est **pas reproductible**. Une
+  couche « lente » dans une passe ne l'est pas dans la suivante.
+- **À chaud, 32 jetons** : **r entre passes = 0,84**, **r(MLP, total) = 0,96**, MLP **77,5 %**,
+  et **r(profondeur, total) = −0,25**. Le profil **devient reproductible**, et la variation par
+  couche suit le **MLP** (les experts), pas la profondeur. Le négatif de 4 jetons était un
+  **effet d'échantillon**, pas une propriété du moteur.
 - **La conclusion honnête** : le chronomètre **mesure le cache et les fils autant que le
-  calcul** dès que le modèle ne tient pas dans les pages. Sur le MoE, il ne permet pas
-  d'attribuer le temps au routage ; il faut compter les **octets lus** (A6.2 § 7, action 2),
-  pas les millisecondes.
+  calcul** dès que le modèle ne tient pas dans les pages ; mais à **échantillon suffisant**
+  (32 jetons), le profil du MoE est stable et **attribuable aux experts** (r 0,96). Le
+  **compteur d'octets** reste la mesure du **flux** (1,097 Go/jeton au lot 1) ; le chrono mesure
+  le **temps**, avec le cache comme limite nommée.
 
 ## 5. Le contrôle négatif, et ce qui pourrait rendre cela faux
 
@@ -184,9 +191,9 @@ Qwen2.5-0.5B, pas pour tout modèle dense.
 - **Deux modèles denses, une quantification** (Q8_0), 128 jetons : le profil plat se reproduit
   (23/24 et 27/28 à ±2 %), mais la part du MLP dépend de la **largeur de la FFN** (84,6 % contre
   61,4 %) ; un autre modèle peut déplacer le péage d'entrée.
-- **Le 30B n'a que 4 jetons et 3 passes chaudes** : son profil n'est pas une mesure de
-  routage, et sa PPL (6 289,64 sur 3 jetons notés) n'est pas un contrôle de qualité — c'est
-  une sonde de temps.
+- **Le 30B a été mesuré à 4 et à 32 jetons** : le profil **stable** est celui de 32 (r 0,84) ;
+  la **première** passe de la série à 32 est un passage à froid partiel (**289,3 ms/jeton**), et
+  la PPL du 30B n'est pas un contrôle de qualité — c'est une sonde de temps.
 - **Le chemin jeton (lot 1) a des postes qui se recouvrent** ; le total et le MLP sont les
   seules colonnes comparables entre les deux chemins.
 - **Le chrono coûte lui-même du temps** : quatre `Instant::now()` par couche ; l'écart mural
