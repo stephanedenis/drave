@@ -6135,3 +6135,113 @@ started background job bash-295
   ```
 
 - **job_output** `{"job_id": "bash-295", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 6b8ad913a] Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON
+ 14 files changed, 384 insertions(+), 31 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ La quantification Q4_0 : le profil du chrono tient-il à une autre précision ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q4_0.gguf; for i in 1 2 3; do $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --chrono-couches > work/chrono-couches/q4_0-$i.log 2>&1; done; $D \"$M\" --ppl … [298 caractères tronqués]`
+
+  ```
+127 tokens notés — perplexité cumulée 23.901 (22.4 tok/s)
+=== perplexité 23.9006 sur 127 tokens (0 événements, 5.7 s) ===
+ 127 tokens notés — perplexité cumulée 23.901 (25.7 tok/s)
+=== perplexité 23.9006 sur 127 tokens (0 événements, 4.9 s) ===
+ 127 tokens notés — perplexité cumulée 23.901 (25.4 tok/s)
+=== perplexité 23.9006 sur 127 tokens (0 événements, 5.0 s) ===
+ 127 tokens notés — perplexité cumulée 23.901 (26.0 tok/s)
+=== perplexité 23.9006 sur 127 tokens (0 événements, 4.9 s) ===
+  somme des couches : 4.122 s pour 128 jetons · total par jeton 32.201 ms · couche la plus lente 1.510 ms · la plus rapide 1.319 ms
+  (temps de la passe : 5.657 s — la somme des couches en est une partie)
+  somme des couches : 4.044 s pour 128 jetons · total par jeton 31.594 ms · couche la plus lente 1.520 ms · la plus rapide 1.294 ms
+  (temps de la passe : 4.938 s — la somme des couches en est une partie)
+  somme des couches : 4.074 s pour 128 jetons · total par jeton 31.826 ms · couche la plus lente 1.482 ms · la plus rapide 1.308 ms
+  (temps de la passe : 5.000 s — la somme des couches en est une partie)
+  ```
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+où en est-on?
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+où en est-on?
+
+### 🤖 Assistant
+
+⏵ Point de situation à ~05 h et poursuite : intégration du chrono Q4_0 puis bilan
+
+**Où on en est — tout est committé, la nuit continue jusqu'à 8 h.**
+
+**Sessions (la demande) — closes toutes les deux :**
+- **Listes** (`1fb7c4cb`) close à 22 h 10 : Huffman ×2,10, préfixe −38/−45 %, DRVM `liste-h`, parité 1,4·10⁻⁴, portes `codec-listes` et `drvm-listes` vertes.
+- **Mémoire & pont** (`9a4f27c3`) close à 23 h 56 : N5-k, pont FR (0,4671 contre 0,1557), sonde 3B (R² +0,239) — trois fiches, trois JSON ; rapport de clôture écrit (R2.1 corrigé : il **a** été mesuré le 04/12). La session « Coût/agent local » reste en pause (Windows).
+
+**A6.2 (file locale) — 6 résultats mesurés et committés :**
+1. **Chronomètre par couche** : dense plat et reproductible (23/24 à ±2 %, MLP 84,6 % ; Qwen3-0.6B 27/28, MLP 61,4 % — la FFN décide) ; 30B MoE : le cache d'abord (1 117 → 232 ms/jeton), profil reproductible à 32 jetons (r 0,84).
+2. **Compteur d'octets des experts** : 1,097 Go/jeton **mesuré** (le dérivé était exact), 0,773 au lot 4, indépendant du cache.
+3. **Frontière** : 12+12 = 24 à +0,36 % ; 3 584 o/jeton ; Qwen3-0.6B 14+14 à +2,45 %, 4 096 o.
+4. **Trace v3** : 2,12 % du fichier au lieu de 3,12 % (−32 %), pour +0,12 % de PPL au rejeu.
+5. **Lot 32 sur le 30B** : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL.
+6. **Non-équivalence du lot** : 0,01 % sur le 0,5B plein, 1,90 % sur la coupe 0:12.
+
+**Portes** : passe finale **98 portes, 96 vertes, 2 rouges tolérées** (`indice`, `melange`) ; nouvelle porte `porte-chrono-couches` verte ; `sessions`, `vision`, `document`, `etat` vertes. État (1 988 mots) et revue de documentation verts.
+
+**En cours** : le chrono sur **Q4_0** vient de finir (PPL 23,9006 identique avec/sans le drapeau ; 31,8 ms/jeton contre 26,5 en Q8_0) ; je l'intègre à la fiche puis je fais le bilan final avant 8 h. Rien de bloqué.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M && python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p, rows=True):\n    t=pathlib.Path(p).read_text()\n    ppl=float(re.search(r'perplexité ([0-9.]+) sur',t).group(1))\n    rr=[]\n    if rows:\n        f … [1601 caractères tronqués]`
+
+  ```
+10:30
+PPL [23.9006, 23.9006, 23.9006] sans 23.9006
+somme 31.840 · médiane 1.319 · L0 +14.5% · L23 -0.6% · ±2%: 23/24
+MLP 85.1% · r(MLP,total) 0.997 · r(depth,total) -0.461
+r entre runs [0.94, 0.93, 0.964]
+passe [5.657, 4.938, 5.0] sans None · part couches 81.5%
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics, math\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    ppl=float(re.search(r'perplexité ([0-9.]+) sur',t).group(1))\n    p2=float(re.search(r'temps de la passe : ([0-9.]+) … [3761 caractères tronqués]`
+
+  ```
+{'somme_couches_ms_par_jeton': 31.84, 'mediane_couche_ms': 1.3185, 'couche_0_sur_mediane_pct': 14.52, 'couches_dans_2pct': 23, 'mlp_part_pct': 85.12, 'r_mlp_total': 0.9966, 'r_profondeur_total': -0.4608, 'r_entre_runs_total': [0.9403, 0.9304, 0.9637], 'part_couches_dans_passe_pct': 81.51, 'passe_ms_par_jeton': 39.062}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('reports/rapport-chrono-couches.md'); t = p.read_text()\nancre = \"est un résultat de plus — et un avertissement : « le MLP fait 84 % » est vrai pour\\nQwen2.5-0.5B, pas pour tout … [2332 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 anomalie(s) :
+     · 2002 mots > budget 2 000
+  revue de documentation · 1065 fiche(s) · 1549 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nt = t.replace(\"MLP **61,4 %** — la FFN est 3×hidden\", \"MLP **61,4 %**, FFN 3×hidden\")\np.write_text(t)\nEOF\npython3 tools/ver … [134 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1065 fiche(s) · 1549 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-chrono-couches.md reports/chrono-couches.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -m \"A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 2 … [103 caractères tronqués]`
+
+  ```
+started background job bash-301
+  ```
+
+- **job_output** `{"job_id": "bash-301", "timeout_ms": 240000, "wait": true}`

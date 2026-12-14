@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**10 commits** · **1 session(s)** · **4 thème(s)**
+**11 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,13 +14,13 @@
 | distribue | 4 | [distribue.md](distribue.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 3 | [moteur.md](moteur.md) |
-| portes | 1 | [portes.md](portes.md) |
+| portes | 2 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 7.1 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
+| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 12.8 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -36,6 +36,7 @@
 | 02:38 | `53e548c25` | Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé |
 | 02:43 | `b648a89da` | A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL |
 | 02:49 | `591b0816e` | A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4) |
+| 04:47 | `6b8ad913a` | Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON |
 
 ## Le récit de la journée (écrit à la main)
 

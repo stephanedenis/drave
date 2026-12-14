@@ -2487,6 +2487,282 @@
         48
       ],
       "premier_passage_ms": 289.324
+    },
+    "qwen2_5_0_5b_q4": {
+      "description": "même famille, autre quantification (Qwen2.5-0.5B Q4_0) — le profil plat tient-il à Q4_0 ?",
+      "ppl_avec": [
+        23.9006,
+        23.9006,
+        23.9006
+      ],
+      "ppl_sans": 23.9006,
+      "passe_s_avec": [
+        5.657,
+        4.938,
+        5.0
+      ],
+      "jetons": 128,
+      "couches": [
+        {
+          "couche": 0,
+          "matvec_ms": 0.152,
+          "rope_ms": 0.03,
+          "attention_bloc_ms": 0.224,
+          "mlp_ms": 1.282,
+          "total_ms": 1.51,
+          "total_min_ms": 1.482,
+          "total_max_ms": 1.52
+        },
+        {
+          "couche": 1,
+          "matvec_ms": 0.128,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.195,
+          "mlp_ms": 1.123,
+          "total_ms": 1.321,
+          "total_min_ms": 1.312,
+          "total_max_ms": 1.333
+        },
+        {
+          "couche": 2,
+          "matvec_ms": 0.132,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.195,
+          "mlp_ms": 1.131,
+          "total_ms": 1.333,
+          "total_min_ms": 1.317,
+          "total_max_ms": 1.353
+        },
+        {
+          "couche": 3,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.027,
+          "attention_bloc_ms": 0.194,
+          "mlp_ms": 1.134,
+          "total_ms": 1.33,
+          "total_min_ms": 1.3,
+          "total_max_ms": 1.337
+        },
+        {
+          "couche": 4,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.193,
+          "mlp_ms": 1.125,
+          "total_ms": 1.32,
+          "total_min_ms": 1.317,
+          "total_max_ms": 1.334
+        },
+        {
+          "couche": 5,
+          "matvec_ms": 0.13,
+          "rope_ms": 0.027,
+          "attention_bloc_ms": 0.197,
+          "mlp_ms": 1.124,
+          "total_ms": 1.327,
+          "total_min_ms": 1.305,
+          "total_max_ms": 1.339
+        },
+        {
+          "couche": 6,
+          "matvec_ms": 0.131,
+          "rope_ms": 0.027,
+          "attention_bloc_ms": 0.196,
+          "mlp_ms": 1.129,
+          "total_ms": 1.324,
+          "total_min_ms": 1.299,
+          "total_max_ms": 1.331
+        },
+        {
+          "couche": 7,
+          "matvec_ms": 0.132,
+          "rope_ms": 0.027,
+          "attention_bloc_ms": 0.194,
+          "mlp_ms": 1.126,
+          "total_ms": 1.325,
+          "total_min_ms": 1.318,
+          "total_max_ms": 1.335
+        },
+        {
+          "couche": 8,
+          "matvec_ms": 0.128,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.191,
+          "mlp_ms": 1.123,
+          "total_ms": 1.317,
+          "total_min_ms": 1.312,
+          "total_max_ms": 1.323
+        },
+        {
+          "couche": 9,
+          "matvec_ms": 0.131,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.196,
+          "mlp_ms": 1.122,
+          "total_ms": 1.32,
+          "total_min_ms": 1.319,
+          "total_max_ms": 1.321
+        },
+        {
+          "couche": 10,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.198,
+          "mlp_ms": 1.115,
+          "total_ms": 1.317,
+          "total_min_ms": 1.294,
+          "total_max_ms": 1.362
+        },
+        {
+          "couche": 11,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.192,
+          "mlp_ms": 1.127,
+          "total_ms": 1.321,
+          "total_min_ms": 1.317,
+          "total_max_ms": 1.344
+        },
+        {
+          "couche": 12,
+          "matvec_ms": 0.131,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.194,
+          "mlp_ms": 1.121,
+          "total_ms": 1.318,
+          "total_min_ms": 1.313,
+          "total_max_ms": 1.35
+        },
+        {
+          "couche": 13,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.192,
+          "mlp_ms": 1.122,
+          "total_ms": 1.316,
+          "total_min_ms": 1.303,
+          "total_max_ms": 1.326
+        },
+        {
+          "couche": 14,
+          "matvec_ms": 0.13,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.193,
+          "mlp_ms": 1.12,
+          "total_ms": 1.315,
+          "total_min_ms": 1.299,
+          "total_max_ms": 1.352
+        },
+        {
+          "couche": 15,
+          "matvec_ms": 0.13,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.192,
+          "mlp_ms": 1.13,
+          "total_ms": 1.323,
+          "total_min_ms": 1.312,
+          "total_max_ms": 1.33
+        },
+        {
+          "couche": 16,
+          "matvec_ms": 0.13,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.196,
+          "mlp_ms": 1.122,
+          "total_ms": 1.312,
+          "total_min_ms": 1.312,
+          "total_max_ms": 1.33
+        },
+        {
+          "couche": 17,
+          "matvec_ms": 0.13,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.194,
+          "mlp_ms": 1.118,
+          "total_ms": 1.316,
+          "total_min_ms": 1.297,
+          "total_max_ms": 1.32
+        },
+        {
+          "couche": 18,
+          "matvec_ms": 0.128,
+          "rope_ms": 0.027,
+          "attention_bloc_ms": 0.191,
+          "mlp_ms": 1.121,
+          "total_ms": 1.314,
+          "total_min_ms": 1.309,
+          "total_max_ms": 1.338
+        },
+        {
+          "couche": 19,
+          "matvec_ms": 0.128,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.192,
+          "mlp_ms": 1.12,
+          "total_ms": 1.315,
+          "total_min_ms": 1.3,
+          "total_max_ms": 1.331
+        },
+        {
+          "couche": 20,
+          "matvec_ms": 0.128,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.191,
+          "mlp_ms": 1.115,
+          "total_ms": 1.308,
+          "total_min_ms": 1.304,
+          "total_max_ms": 1.33
+        },
+        {
+          "couche": 21,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.192,
+          "mlp_ms": 1.124,
+          "total_ms": 1.319,
+          "total_min_ms": 1.31,
+          "total_max_ms": 1.332
+        },
+        {
+          "couche": 22,
+          "matvec_ms": 0.129,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.192,
+          "mlp_ms": 1.114,
+          "total_ms": 1.308,
+          "total_min_ms": 1.297,
+          "total_max_ms": 1.332
+        },
+        {
+          "couche": 23,
+          "matvec_ms": 0.13,
+          "rope_ms": 0.028,
+          "attention_bloc_ms": 0.193,
+          "mlp_ms": 1.115,
+          "total_ms": 1.311,
+          "total_min_ms": 1.301,
+          "total_max_ms": 1.329
+        }
+      ],
+      "somme_couches_ms_par_jeton": 31.84,
+      "mediane_couche_ms": 1.3185,
+      "couche_0_ms": 1.51,
+      "couche_n_ms": 1.311,
+      "couche_0_sur_mediane_pct": 14.52,
+      "couche_n_sur_mediane_pct": -0.57,
+      "couches_dans_2pct": 23,
+      "mlp_moyen_ms": 1.1293,
+      "mlp_part_pct": 85.12,
+      "postes_sur_total_pct": 11.75,
+      "r_mlp_total": 0.9966,
+      "r_profondeur_total": -0.4608,
+      "r_entre_runs_total": [
+        0.9403,
+        0.9304,
+        0.9637
+      ],
+      "part_couches_dans_passe_pct": 81.51,
+      "passe_ms_par_jeton": 39.062
     }
   },
   "controles": {
@@ -2567,6 +2843,29 @@
       "r_mlp_total_32": 0.9654,
       "r_profondeur_total_32": -0.2511,
       "verdict": "à 32 jetons, la variation par couche suit le MLP/experts (r 0,96), pas la profondeur (r −0,19) ; la couche 0 est la plus lente (+7,0 %, rang 48/48)"
+    },
+    "quantification": {
+      "q8_0": {
+        "somme_ms": 26.471,
+        "mlp_part_pct": 84.59,
+        "couches_dans_2pct": 23,
+        "r_entre_runs": [
+          0.9794,
+          0.9675,
+          0.9762
+        ]
+      },
+      "q4_0": {
+        "somme_ms": 31.84,
+        "mlp_part_pct": 85.12,
+        "couches_dans_2pct": 23,
+        "r_entre_runs": [
+          0.9403,
+          0.9304,
+          0.9637
+        ]
+      },
+      "verdict": "le profil plat et reproductible tient à Q4_0 (23/24 à ±2 %, MLP 85,1 %, r 0,93-0,96) ; Q4_0 est ~20 % plus LENT que Q8_0 (31,8 contre 26,5 ms/jeton) : le fichier plus petit ne fait pas un calcul plus rapide sur CPU"
     }
   },
   "limites": [
@@ -2596,5 +2895,13 @@
     "hidden": 1024,
     "ffn": 3072,
     "quantification": "Q8_0"
+  },
+  "modele_dense_q4": {
+    "nom": "Qwen2.5-0.5B-Q4_0.gguf",
+    "chemin": "models/Qwen2.5-0.5B-Q4_0.gguf",
+    "octets": 352972352,
+    "couches": 24,
+    "hidden": 896,
+    "quantification": "Q4_0"
   }
 }

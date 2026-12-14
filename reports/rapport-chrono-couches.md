@@ -134,6 +134,27 @@ reproductibilité reste haute (r 0,86–0,94). **Mais la part du MLP n'est pas u
 C'est un résultat de plus — et un avertissement : « le MLP fait 84 % » est vrai pour
 Qwen2.5-0.5B, pas pour tout modèle dense.
 
+### 3 ter. La quantification : Q4_0 tient le profil — et n'est pas plus rapide
+
+**Qwen2.5-0.5B-Q4_0** (mêmes 24 couches, hidden 896, fichier **353 Mo**), même dispositif :
+
+| | Q8_0 | **Q4_0** |
+|---|---:|---:|
+| somme des couches (ms/jeton) | **26,47** | **31,84** |
+| couches à ±2 % de la médiane | 23/24 | **23/24** |
+| couche 0 | +15,5 % | **+14,5 %** |
+| dernière couche | +0,2 % | −0,6 % |
+| **part du MLP** | 84,6 % | **85,1 %** |
+| r entre passes | 0,97 | **0,93–0,96** |
+| couches / passe | 78,2 % | **81,5 %** |
+| PPL (avec/sans le drapeau) | 22,7321 | **23,9006** |
+
+**Le profil plat et reproductible tient à une autre quantification** : 23/24 à ±2 %, couche 0 à
++14,5 %, MLP à 85,1 %, r 0,93–0,96. **Mais Q4_0 est ~20 % plus LENT que Q8_0** (31,84 contre
+26,47 ms/jeton) : le fichier plus petit (353 Mo contre 531) ne fait pas un calcul plus rapide sur
+CPU — la déquantification Q4_0 coûte plus que ce que la taille économise. Un modèle plus léger
+n'est pas un modèle plus rapide : c'est le noyau, pas le fichier, qui paie.
+
 ## 4. Le MoE : le cache d'abord, le routage ensuite
 
 **Le contraste froid → chaud est le fait principal** :
@@ -188,9 +209,9 @@ Qwen2.5-0.5B, pas pour tout modèle dense.
 - **Le temps n'est pas une propriété du modèle** : il dépend de la fréquence, des fils, du
   cache de pages et de l'ordre des lectures. Les 3 répétitions et les corrélations entre
   passes bornent la confiance ; elles ne la remplacent pas.
-- **Deux modèles denses, une quantification** (Q8_0), 128 jetons : le profil plat se reproduit
-  (23/24 et 27/28 à ±2 %), mais la part du MLP dépend de la **largeur de la FFN** (84,6 % contre
-  61,4 %) ; un autre modèle peut déplacer le péage d'entrée.
+- **Trois modèles denses, deux quantifications** (Q8_0, Q4_0), 128 jetons : le profil plat se
+  reproduit (23/24, 27/28, 23/24 à ±2 %) ; la part du MLP dépend de la **largeur de la FFN**
+  (84,6 % contre 61,4 %) ; Q4_0 est ~20 % plus lent que Q8_0.
 - **Le 30B a été mesuré à 4 et à 32 jetons** : le profil **stable** est celui de 32 (r 0,84) ;
   la **première** passe de la série à 32 est un passage à froid partiel (**289,3 ms/jeton**), et
   la PPL du 30B n'est pas un contrôle de qualité — c'est une sonde de temps.
