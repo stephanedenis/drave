@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-13, 22 h 00 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
+**Mis à jour : 2026-12-13, 22 h 15 HNE (nuit locale : **Listes close**, **Mémoire & pont** à la passe complète ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -27,10 +27,10 @@
   de travail, et le pont sur une langue que le décomposeur ne couvre pas.
 - **Stratégie** : N5-k (GPU0) ; le pont français (CPU) ; la sonde des atomes sur un 3B (GPU1) ; R2.1 si le temps.
 - **Objectif final** : trois fiches, trois JSON, une ligne d'état par résultat, portes vertes, un commit par résultat.
-- **Fait** : le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) et la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — fiches en cours.
-- **Ce qu'elle fait** : la courbe en k, puis les couches du LoRA.
+- **Fait** : **N5-k** (r 0,891 à k=1, 0,593 à k=2, 0,125 à k=4 ; LoRA k=2 0,791 ; tampon 0,945 ; les couches : 0,634 sur les 4 dernières contre 0,791 sur les 24) ; le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) ; la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — trois fiches, trois JSON.
+- **Ce qu'elle fait** : la **passe complète des portes** (nuit du 13/12), puis la clôture.
 - **Ce que font les autres** : A6.2 (le flux) ; N (le palier 1) ; R (J4).
-- **Prochaine action** : la courbe en k (1, 2, 4, 8, 16), gelé + entraîné, contrôle à cibles mélangées.
+- **Prochaine action** : la **passe complète des portes** (lancée le 13/12 à 22 h 20, `work/portes/nuit-1213`), puis la **clôture**.
 - **Bloquants** : aucun (GPU libre, modèles locaux).
 - **Journal** : [la session](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/).
 

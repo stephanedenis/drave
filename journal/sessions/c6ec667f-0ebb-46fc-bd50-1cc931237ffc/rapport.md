@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 42 |
-| Appels d'outils | 62 |
+| Messages | 44 |
+| Appels d'outils | 64 |
 | Fichiers touchés | 0 |
-| Commandes | 58 |
+| Commandes | 59 |
 | Sous-agents | 0 |
-| Commits | 2 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*62 appels d'outils.* Actions notables :
+*64 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,7 +46,7 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 47 autres
+- … et 48 autres
 
 **Synthèse produite :**
 
@@ -101,7 +101,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 18 autres
+- … et 19 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -238,4 +238,5 @@
 
 - Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes" 2>&1 | tail -15
 - docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation" 2>&1 | tail -8
+- état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes" 2>&1 | tail -8
 

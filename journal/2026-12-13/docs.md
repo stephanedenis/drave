@@ -13,7 +13,7 @@
 ## Sessions actives ce jour
 
 - `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 77.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
-- `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` — Compléter sessions régime de nuit (début 2026-12-13 21:40, 0.1 h) → [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md)
+- `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` — Compléter sessions régime de nuit (début 2026-12-13 21:40, 0.2 h) → [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md)
 
 <!-- notes -->
 

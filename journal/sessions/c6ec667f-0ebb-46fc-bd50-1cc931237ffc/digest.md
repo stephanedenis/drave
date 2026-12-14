@@ -1393,3 +1393,20 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add AGENTS.md docs/methode/panini-nipada.md tools/docwatch && git commit -m \"docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation\" 2>&1 | tail -8", "description": "Commit pendi … [17 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-58]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-58", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 7c911fd30] docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation
+ 10 files changed, 124 insertions(+), 12 deletions(-)
+ create mode 100644 journal/2026-12-13/moteur.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -m \"état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes\" 2>&1 | tail -8", "description": "Commit night state update"}`
