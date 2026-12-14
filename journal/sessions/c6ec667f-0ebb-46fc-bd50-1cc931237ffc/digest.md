@@ -8064,3 +8064,72 @@ started background job bash-379
   ```
 
 - **job_output** `{"job_id": "bash-379", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+fatal: cannot lock ref 'HEAD': is at b44dce54e3535bf0d68d4bddb8c50d5d8e920c07 but expected 2e36b24695ee0ee7650091536edeacdb87dd385a
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-372 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-usb-4-liens.md reports/usb-4-liens.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -m "A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)" 2>&1 | tail -5) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -4; echo ---; git status --short | head; echo ---; git log -1 --format='%h %s'", "description": "Check git state after commit collision"}`
+
+  ```
+b44dce54e A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+2e36b2469 A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage
+f69481f31 A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down
+2384166c6 A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %
+---
+M  journal/2026-12-14/README.md
+M  journal/2026-12-14/distribue.md
+M  journal/2026-12-14/mesures.md
+M  journal/2026-12-14/modele.md
+M  journal/2026-12-14/moteur.md
+M  journal/2026-12-14/portes.md
+M  journal/README.md
+M  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md
+ m tools/structures
+---
+b44dce54e A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+  ```
+
+- **job_output** `{"job_id": "bash-372", "timeout_ms": 60000, "wait": false}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 b44dce54e] A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)
+ 13 files changed, 464 insertions(+), 22 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show HEAD:reports/rapport-usb-4-liens.md | grep -c \"forçage 40G\"; git show HEAD:docs/pilotage/en-cours.md | grep -c \"forçage 40G\"; echo ---; git diff HEAD --stat | head; echo ---; git diff --cached --stat | head", "descriptio … [53 caractères tronqués]`
+
+  ```
+1
+1
+---
+ journal/2026-12-14/README.md                                     | 7 ++++---
+ journal/2026-12-14/distribue.md                                  | 5 +++--
+ journal/2026-12-14/mesures.md                                    | 2 +-
+ journal/2026-12-14/modele.md                                     | 2 +-
+ journal/2026-12-14/moteur.md                                     | 2 +-
+ journal/2026-12-14/portes.md                                     | 2 +-
+ journal/README.md                                                | 2 +-
+ journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-
+ tools/structures                                                 | 0
+ 9 files changed, 13 insertions(+), 11 deletions(-)
+---
+ journal/2026-12-14/README.md                                     | 7 ++++---
+ journal/2026-12-14/distribue.md                                  | 5 +++--
+ journal/2026-12-14/mesures.md                                    | 2 +-
+ journal/2026-12-14/modele.md                                     | 2 +-
+ journal/2026-12-14/moteur.md                                     | 2 +-
+ journal/2026-12-14/portes.md                                     | 2 +-
+ journal/README.md          
+… [169 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -m \"journal — régénération après les essais A5.4\" 2>&1 | tail -4; echo ---; git status --short | head; git log --oneline -3", "description": "Commit regenerated journal files"}`

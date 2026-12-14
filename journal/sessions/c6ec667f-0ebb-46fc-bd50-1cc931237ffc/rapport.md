@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 17.4 h |
+| Durée | 17.5 h |
 | Tours | 6 |
-| Messages | 439 |
-| Appels d'outils | 483 |
+| Messages | 444 |
+| Appels d'outils | 488 |
 | Fichiers touchés | 11 |
-| Commandes | 379 |
+| Commandes | 382 |
 | Sous-agents | 0 |
-| Commits | 23 |
+| Commits | 24 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -216,7 +216,7 @@ Là, je ne peux pas programmer `1-3.3` de façon fiable tant que sa liaison USB 
 
 ### Tour 6 — essai encore
 
-*17 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - bash — Retest the four USB links on the rig
 - bash — Check NIC link and optics
@@ -232,7 +232,7 @@ Là, je ne peux pas programmer `1-3.3` de façon fiable tant que sa liaison USB 
 - bash — Inspect e40 top wrapper for I2C design
 - bash — Inspect l4 top VJTAG layout
 - bash — Force 40G on NIC ports and check link
-- … et 2 autres
+- … et 5 autres
 
 **Synthèse produite :**
 
@@ -298,7 +298,7 @@ Là, je ne peux pas programmer `1-3.3` de façon fiable tant que sa liaison USB 
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 339 autres
+- … et 342 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -462,4 +462,5 @@ Là, je ne peux pas programmer `1-3.3` de façon fiable tant que sa liaison USB 
 - A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage" 2>&1 | tail -5
 - A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)" 2>&1 | tail -5
 - A5.4 — troisième essai : 3 cartes saines (0xA5A501E6), 1-3.2 toujours absente, forçage 40G sans lien" 2>&1 | tail -5
+- journal — régénération après les essais A5.4" 2>&1 | tail -4; echo ---; git status --short | head; git log --oneline -3
 
