@@ -402,6 +402,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-11](2026-12-11/mesures.md) | — |
 | [2026-12-12](2026-12-12/mesures.md) | `100 s` · `1,551 ns` · `1,551` |
 | [2026-12-13](2026-12-13/mesures.md) | — |
+| [2026-12-14](2026-12-14/mesures.md) | `1,90 %` · `0,01 %` |
 
 ### `portes` — Portes et vérifications
 

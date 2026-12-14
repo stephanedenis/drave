@@ -5,13 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**12 commits** · **1 session(s)** · **4 thème(s)**
+**13 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 4 | [distribue.md](distribue.md) |
+| mesures | 1 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 4 | [moteur.md](moteur.md) |
 | portes | 2 | [portes.md](portes.md) |
@@ -20,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 12.9 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
+| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 16.0 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -38,6 +39,7 @@
 | 02:49 | `591b0816e` | A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4) |
 | 04:47 | `6b8ad913a` | Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON |
 | 10:31 | `8ccd0643a` | A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton) |
+| 10:34 | `2384166c6` | A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 % |
 
 ## Le récit de la journée (écrit à la main)
 

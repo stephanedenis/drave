@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 4 h 50 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **96/98** ; **A6.2** chrono + compteur + coupe **faits** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 065 f. / 1 549 JSON**)**
+**Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG**, **3/4** cartes programmées, **1-3.3/1-3.4 saines**, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 066 f. / 1 550 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -38,7 +38,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 ## Ce qui est en cours
 
-**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 7/7 ; 1-3.3/1-3.4 = 0x00E01400 ; J5=JTAG, U75 aiguille USB Reste : NIC.
+**A5.4 — 3/4 JTAG, 2 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« Maybe the USB cable is bad? »). Cartes reprogrammées (`ring_top.svf`) : `1-3.3`/`1-3.4` = **0xA5A501E6** (TX stable), `1-3.1` = **0xA5A501E4** (TX arrêté). NIC **carrier 0** ; optique **4/4** avant (ancien design `0xA5A501E0`), **2/4** (`p6p1`) et **3/4** (`p6p2`) après (design courant, voie 1 éteinte). Reste : câble de `1-3.2`, **voie 1** du design, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -56,7 +56,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
-**A6.2 — le temps, les octets, la coupe (14/12).** `--chrono-couches` : sur le 0,5B, profil **plat** (r **0,97** ; 23/24 à ±2 % de **1,096 ms/jeton** ; couche 0 **+15,5 %** ; MLP **84,6 %**) ; **Qwen3-0.6B** le reproduit (**27/28**, MLP **61,4 %**, FFN 3×hidden) ; **Q4_0** aussi (**23/24**, MLP **85,1 %**, 20 % plus lent que Q8_0) ; sur le 30B, **le cache d'abord** (1 117 ms/jeton à froid contre 232 à 4 jetons) ; **à 32 jetons, profil reproductible (r 0,84), porté par le MLP (r 0,96)**. `--compte-experts` : **1,097 Go/jeton** mesuré (1 536 lectures × 2,857 Mo), **0,773 au lot 4** (−29,5 %), indépendant du cache. La coupe **12+12 = 24 à +0,4 %** (**14+14 sur Qwen3 à +2,45 %**), frontière **3 584 / 4 096 o/jeton** ; **trace v3** : **2,12 %** du fichier (3,12 % avant), **+0,12 %** de PPL ; le **lot 32** : **×1,64** de temps, **÷4,4** de flux (**0,247 Go/jeton**), **−0,03 %** de PPL ; la non-équivalence de **1,90 %** vient de la **coupe 0:12**. [chrono](../../reports/rapport-chrono-couches.md) · [experts](../../reports/rapport-compteur-experts.md) · [coupe](../../reports/rapport-frontiere-coupe.md) · [trace](../../reports/rapport-trace-v3.md) · [placement](../../reports/rapport-placement-lot.md).
+**A6.2 — le temps, les octets, la coupe (14/12, clos).** `--chrono-couches` : dense **plat et reproductible** (0,5B r **0,97**, 23/24 à ±2 % de **1,096 ms/jeton**, L0 **+15,5 %**, MLP **84,6 %** ; Qwen3-0.6B 27/28, MLP **61,4 %** ; Q4_0 23/24, **20 % plus lent**) ; 30B : **le cache d'abord** (1 117 → 232 ms/jeton), profil **reproductible à 32 jetons** (r **0,84**, MLP r **0,96**). `--compte-experts` : **1,097 Go/jeton** mesuré, **0,773 au lot 4**, indépendant du cache. La coupe **12+12 = 24 à +0,4 %** (14+14 sur Qwen3 **+2,45 %**), frontière **3 584 / 4 096 o/jeton** ; **trace v3** : **2,12 %** du fichier (3,12 % avant), **+0,12 %** de PPL ; **lot 32** : **×1,64** de temps, **÷4,4** de flux (**0,247 Go/jeton**), **−0,03 %** de PPL ; non-équivalence **1,90 %** sur la **coupe 0:12**. [chrono](../../reports/rapport-chrono-couches.md) · [experts](../../reports/rapport-compteur-experts.md) · [coupe](../../reports/rapport-frontiere-coupe.md) · [trace](../../reports/rapport-trace-v3.md) · [placement](../../reports/rapport-placement-lot.md).
 **Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres.
 
 **OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé**. [Fiche](../../reports/rapport-ocr-seuil.md).
@@ -78,7 +78,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 |---|---|---|
 | portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1065** / **1549** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1066** / **1550** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -91,7 +91,7 @@ externes** et la **prochaine action**.
 
 | chantier | ligne ouverte | bloquant (ressource) | prochaine action |
 |---|---|---|---|
-| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **NIC installée (10/12, x8, 2×40G, câblée B)**, **G3 la PHY 40G** (`ring_phy`), le **ring**, le **bus matériel** |
+| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; la porte propre (0,29) |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
@@ -106,7 +106,7 @@ mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration
 OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
 **N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
-**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
+**A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
@@ -119,7 +119,7 @@ OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la 
 
 - **R1** : **1 024 octets** ? → **R1.2** (3,0107 à octets constants).
 - **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; N6.3a **fait** (lexique consolidé), N6.3b4 **négatif** ; la suite : le **palier 1**, la **porte propre**.
-- **A5.4** : **NIC installée** (x8, 2 × 40G, 2/2 down) ; **la PHY 40G tient ?** → `ring_phy` sur 2 cartes + DAC ; le **sens A/B** des AOC et **Slot2_CPU2** pour la labo.
+- **A5.4** : **3/4 JTAG** ; la **voie 1** du design et le **sens NIC→FPGA** tiennent-ils ? → le **DAC/CDR** tranche ; le **sens A/B** des AOC et **Slot2_CPU2** pour la labo.
 - **Coût** : la **remise du week-end** est-elle réelle ? → sans elle, la borne est **169,41 $** au lieu de **149,03 $**.
 - **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; la v3 sépare les cinq rôles (**18/18**) mais le gold v2 reste à **20/46** ; J4 suit.
 

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1062 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1063 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1047,6 +1047,7 @@
 | [rapport-uif-sequence.md](rapport-uif-sequence.md) | La séquence UIF est implémentée (build OK) — la lecture DATA rend 0 |
 | [rapport-universaux.md](rapport-universaux.md) | Rapport — base d'universaux typés |
 | [rapport-ura.md](rapport-ura.md) | Même le module de l'exemple donne 0 : le chemin MIF est mort au niveau du contrôleur |
+| [rapport-usb-4-liens.md](rapport-usb-4-liens.md) | Retest des 4 USB et reprogrammation : 3/4 JTAG, 1-3.3 et 1-3.4 saines, lien toujours down |
 | [rapport-v14-filtre.md](rapport-v14-filtre.md) | Le filtre de noms du lexique — il retire du signal, pas du bruit |
 | [rapport-v14-francais-30k.md](rapport-v14-francais-30k.md) | Le lexique V14 français élargi — 30 000 paires, la couverture passe à 90 % |
 | [rapport-v14-francais.md](rapport-v14-francais.md) | Une cible V14 française — le lexique par projection parallèle |

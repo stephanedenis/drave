@@ -7,19 +7,21 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 12.9 h |
-| Tours | 3 |
-| Messages | 359 |
-| Appels d'outils | 401 |
-| Fichiers touchés | 10 |
-| Commandes | 306 |
+| Durée | 16.0 h |
+| Tours | 4 |
+| Messages | 399 |
+| Appels d'outils | 443 |
+| Fichiers touchés | 11 |
+| Commandes | 344 |
 | Sous-agents | 0 |
-| Commits | 19 |
+| Commits | 20 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
 
 - **create** — Compléter les sessions compatibles avec le régime de nuit, en local d'abord, jusqu'à 08:00 HNE : (1) clore 1fb7c4cb (Listes) — livrables et portes vérifiés, plan à terminé, état/roadmap/journal, commit ; (2) clore 9a4f27c3 (Mémoire & pont) après la passe complète des portes — mêmes preuves ; (3) ava
+… [226 caractères tronqués]
+- **complete** — Compléter les sessions compatibles avec le régime de nuit, en local d'abord, jusqu'à 08:00 HNE : (1) clore 1fb7c4cb (Listes) — livrables et portes vérifiés, plan à terminé, état/roadmap/journal, commit ; (2) clore 9a4f27c3 (Mémoire & pont) après la passe complète des portes — mêmes preuves ; (3) ava
 … [226 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -29,6 +31,8 @@
 **Tour 2** — où en est-on?
 
 **Tour 3** — où en est-on?
+
+**Tour 4** — reteste les 4 connexions usb et continue
 
 ## 2. Déroulé, étape par étape
 
@@ -60,7 +64,7 @@
 
 ### Tour 3 — où en est-on?
 
-*13 appels d'outils.* Actions notables :
+*15 appels d'outils.* Actions notables :
 
 - bash — Analyze Q4_0 chrono results
 - bash — Add Q4_0 regime to chrono JSON
@@ -74,28 +78,57 @@
 - bash — Read state-line hook rule
 - bash — Add non-equivalence clause within state budget
 - bash — Commit placement fiche correction
+- bash — Final checks and night commit list
+- update_goal
 
 **Synthèse produite :**
 
-⏵ Point de situation à ~05 h et poursuite : intégration du chrono Q4_0 puis bilan
+⏵ Bilan final de la nuit
 
-**Où on en est — tout est committé, la nuit continue jusqu'à 8 h.**
+\## Bilan — nuit du 13 → 14/12
 
-**Sessions (la demande) — closes toutes les deux :**
-- **Listes** (`1fb7c4cb`) close à 22 h 10 : Huffman ×2,10, préfixe −38/−45 %, DRVM `liste-h`, parité 1,4·10⁻⁴, portes `codec-listes` et `drvm-listes` vertes.
-- **Mémoire & pont** (`9a4f27c3`) close à 23 h 56 : N5-k, pont FR (0,4671 contre 0,1557), sonde 3B (R² +0,239) — trois fiches, trois JSON ; rapport de clôture écrit (R2.1 corrigé : il **a** été mesuré le 04/12). La session « Coût/agent local » reste en pause (Windows).
+**Les deux sessions compatibles avec le régime de nuit sont closes, et la file locale (A6.2) a été menée à son terme.** Le gros du travail est daté de 21 h 40 à 4 h 46 (passe finale terminée à 4 h 46) ; la mesure Q4_0 lancée à ~4 h 55 a été intégrée à la reprise après votre point à 10 h 30. Tout est committé, l'arbre est propre (hors le sous-module `tools/structures` déjà modifié avant la nuit).
 
-**A6.2 (file locale) — 6 résultats mesurés et committés :**
-1. **Chronomètre par couche** : dense plat et reproductible (23/24 à ±2 %, MLP 84,6 % ; Qwen3-0.6B 27/28, MLP 61,4 % — la FFN décide) ; 30B MoE : le cache d'abord (1 117 → 232 ms/jeton), profil reproductible à 32 jetons (r 0,84).
-2. **Compteur d'octets des experts** : 1,097 Go/jeton **mesuré** (le dérivé était exact), 0,773 au lot 4, indépendant du cache.
-3. **Frontière** : 12+12 = 24 à +0,36 % ; 3 584 o/jeton ; Qwen3-0.6B 14+14 à +2,45 %, 4 096 o.
-4. **Trace v3** : 2,12 % du fichier au lieu de 3,12 % (−32 %), pour +0,12 % de PPL au rejeu.
-5. **Lot 32 sur le 30B** : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL.
-6. **Non-équivalence du lot** : 0,01 % sur le 0,5B plein, 1,90 % sur la coupe 0:12.
+\### 1. Les sessions (la demande)
 
-**Portes** : passe finale **98 portes, 96 vertes, 2 rouges tolérées** (`indice`, `melange`) ; nouvelle porte `porte-chrono-couches` verte ; `sessions`, `vision`, `document`, `etat` vertes. État (1 988 mots) et revue de documentation verts.
+| session | clôture | preuve |
+|---|---|---|
+| **Listes** `1fb7c4cb` | 13/12 22 h 10 | Huffman **×2,10**, préfixe **−38/−45 %**, DRVM `liste-h` + décodeur Rust, parité **1,4·10⁻⁴** ; portes `codec-listes` et `drvm-listes` vertes |
+| **Mémoire & pont** `9a4f27c3` | 13/12 23 h 56 | **N5-k** (0,891 → 0,593 → 0,125), **pont FR** (0,4671 contre 0,1557, p 0,0012), **sonde 3B** (R² +0,239, p 0,001) — trois fiches, trois JSON ; rapport de clôture écrit et R2.1 corrigé (il **a** été mesuré le 04/12) |
+| **Coût & agent local** `a9775987` | en pause, déclarée dans l'état | 1 005×, 149,03 $ DSH contre 0,148 $ professeur ; prochaine : Windows |
 
-**En cours** : le chrono sur **Q4_0** vient de finir (PPL 23,9006 identique avec/sans le drapeau ; 31,8 ms/jeton contre 26,5 en Q8_0) ; je l'intègre à la fiche puis je fais le bilan final avant 8 h. Rien de bloqué.
+\### 2. A6.2 — six résultats mesurés (tous locaux, aucun batch API)
+
+1. **Chronomètre par couche** (`--chrono-couches`) : dense **plat et reproductible** — 0,5B : r 0,97, 23/24 à ±2 % de **1,096 ms/jeton**, L0 +15,5 %, **MLP 84,6 %** ; Qwen3-0.6B : 27/28, MLP **61,4 %** (la FFN décide : 5,4× vs 3×hidden) ; Q4_0 : 23/24, MLP 85,1 %, mais **20 % plus lent que Q8_0**. 30B MoE : le **cache d'abord** (1 117 ms/jeton à froid contre 232 à chaud) ; à **32 jetons** le profil devient reproductible (r 0,84) et le MLP le porte (r 0,96). → `reports/rapport-chrono-couches.md`, `chrono-couches.json`, **porte `porte-chrono-couches`**.
+2. **Compteur d'octets des experts** (`--compte-experts`) : **1,097 Go/jeton mesuré** (1 536 lectures × 2,857 Mo) — le dérivé était exact ; 0,895 au lot 2, **0,773 au lot 4** (−29,5 %) ; **indépendant du cache** (4,388 Go à froid comme à chaud, 4,5 s contre 1,0 s). → `rapport-compteur-experts.md`.
+3. **La frontière** : 12+12 = 24 à **+0,36 %**, moitiés à 2,4 %, frontière **3 584 o/jeton** (mesurée), 6,75·10⁻⁶ du flux de poids ; Qwen3-0.6B : 14+14 = 28 à **+2,45 %**, frontière **4 096 o**. → `rapport-frontiere-coupe.md`.
+4. **Trace v3** : **2,12 %** du fichier au lieu de **3,12 %** (**−32,0 %**), pour **+0,12 %** de PPL au rejeu (22,7586 contre 22,7321 ; v2 rejoue au chiffre près). → `rapport-trace-v3.md`.
+5. **Lot 32 sur le 30B** : 
+… [1404 caractères tronqués]
+
+### Tour 4 — reteste les 4 connexions usb et continue
+
+*40 appels d'outils.* Actions notables :
+
+- bash — List FT232H USB devices on the rig
+- bash — Check FPGA work dir and current A5.4 state
+- bash — Check rig read config, NIC carrier, local SVF
+- bash — Check local NIC carrier and optics
+- bash — Read status of the 3 reachable cards
+- bash — Find previous programming command for the cards
+- bash — Read reprogramming report and JSON for commands
+- bash — Locate programming command in digest
+- bash — Extract full programming command from digest
+- bash — Find programming config on the rig
+- bash — List rig config files and l4 SVF
+- bash — Compare local and rig SVF hashes
+- bash — Program the 3 reachable FPGA cards
+- bash — Find OMA measurement command in digest
+- … et 25 autres
+
+**Synthèse produite :**
+
+⏵ Résultat : 3 JTAG sur 4 (1-3.2 : « câble USB peut-être mauvais »), 2 cartes saines, lien down — je consigne
 
 ## 3. Travail accompli
 
@@ -113,6 +146,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-trace-v3.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-placement-lot.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-usb-4-liens.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -156,7 +190,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 266 autres
+- … et 304 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -316,4 +350,5 @@
 - Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON" 2>&1 | tail -6
 - A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)" 2>&1 | tail -6
 - A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %" 2>&1 | tail -6
+- A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down" 2>&1 | tail -6
 

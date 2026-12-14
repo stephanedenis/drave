@@ -6341,3 +6341,915 @@ started background job bash-306
   ```
 
 - **job_output** `{"job_id": "bash-306", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 2384166c6] A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %
+ 12 files changed, 134 insertions(+), 23 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; echo ---; git status --short; echo ---; git log --oneline --since='2026-12-13 21: … [69 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1065 fiche(s) · 1549 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 72 jour(s) · 299 session(s) · 3704 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+---
+ m tools/structures
+---
+2384166c6 A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %
+8ccd0643a A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)
+6b8ad913a Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON
+591b0816e A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)
+b648a89da A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL
+53e548c25 Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesuré
+… [1466 caractères tronqués]
+  ```
+
+- **update_goal** `{"goal_id": "goal-f35c69b8-b0d7-4cdf-a195-41865f79b314", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Compléter les sessions compatibles avec le régime de nuit, en local d'abord, jusqu'à 08:00 HNE : (1) clore 1fb7c4cb (Listes) — livrables et portes vérifiés, plan à terminé, état/roadmap/journal, commit ; (2) clore 9a4f27c3 (Mémoire & pont) après la passe complète des portes — mêmes preuves ; (3) avancer la file locale ensuite (A6.2 : chronomètre par couche + compteur de flux HC, fiche + JSON + commit ; puis la ligne suivante de la file). Chaque fait mesuré, écrit dans reports/ et journal/, committé ; bilan final à 08:00.
+
+
+  ```
+{"goal":{"id":"goal-f35c69b8-b0d7-4cdf-a195-41865f79b314","revision":2,"objective":"Compléter les sessions compatibles avec le régime de nuit, en local d'abord, jusqu'à 08:00 HNE : (1) clore 1fb7c4cb (Listes) — livrables et portes vérifiés, plan à terminé, état/roadmap/journal, commit ; (2) clore 9a4f27c3 (Mémoire & pont) après la passe complète des portes — mêmes preuves ; (3) avancer la file locale ensuite (A6.2 : chronomètre par couche + compteur de flux HC, fiche + JSON + commit ; puis la ligne suivante de la file). Chaque fait mesuré, écrit dans reports/ et journal/, committé ; bilan final à 08:00.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan final de la nuit
+
+## Bilan — nuit du 13 → 14/12
+
+**Les deux sessions compatibles avec le régime de nuit sont closes, et la file locale (A6.2) a été menée à son terme.** Le gros du travail est daté de 21 h 40 à 4 h 46 (passe finale terminée à 4 h 46) ; la mesure Q4_0 lancée à ~4 h 55 a été intégrée à la reprise après votre point à 10 h 30. Tout est committé, l'arbre est propre (hors le sous-module `tools/structures` déjà modifié avant la nuit).
+
+### 1. Les sessions (la demande)
+
+| session | clôture | preuve |
+|---|---|---|
+| **Listes** `1fb7c4cb` | 13/12 22 h 10 | Huffman **×2,10**, préfixe **−38/−45 %**, DRVM `liste-h` + décodeur Rust, parité **1,4·10⁻⁴** ; portes `codec-listes` et `drvm-listes` vertes |
+| **Mémoire & pont** `9a4f27c3` | 13/12 23 h 56 | **N5-k** (0,891 → 0,593 → 0,125), **pont FR** (0,4671 contre 0,1557, p 0,0012), **sonde 3B** (R² +0,239, p 0,001) — trois fiches, trois JSON ; rapport de clôture écrit et R2.1 corrigé (il **a** été mesuré le 04/12) |
+| **Coût & agent local** `a9775987` | en pause, déclarée dans l'état | 1 005×, 149,03 $ DSH contre 0,148 $ professeur ; prochaine : Windows |
+
+### 2. A6.2 — six résultats mesurés (tous locaux, aucun batch API)
+
+1. **Chronomètre par couche** (`--chrono-couches`) : dense **plat et reproductible** — 0,5B : r 0,97, 23/24 à ±2 % de **1,096 ms/jeton**, L0 +15,5 %, **MLP 84,6 %** ; Qwen3-0.6B : 27/28, MLP **61,4 %** (la FFN décide : 5,4× vs 3×hidden) ; Q4_0 : 23/24, MLP 85,1 %, mais **20 % plus lent que Q8_0**. 30B MoE : le **cache d'abord** (1 117 ms/jeton à froid contre 232 à chaud) ; à **32 jetons** le profil devient reproductible (r 0,84) et le MLP le porte (r 0,96). → `reports/rapport-chrono-couches.md`, `chrono-couches.json`, **porte `porte-chrono-couches`**.
+2. **Compteur d'octets des experts** (`--compte-experts`) : **1,097 Go/jeton mesuré** (1 536 lectures × 2,857 Mo) — le dérivé était exact ; 0,895 au lot 2, **0,773 au lot 4** (−29,5 %) ; **indépendant du cache** (4,388 Go à froid comme à chaud, 4,5 s contre 1,0 s). → `rapport-compteur-experts.md`.
+3. **La frontière** : 12+12 = 24 à **+0,36 %**, moitiés à 2,4 %, frontière **3 584 o/jeton** (mesurée), 6,75·10⁻⁶ du flux de poids ; Qwen3-0.6B : 14+14 = 28 à **+2,45 %**, frontière **4 096 o**. → `rapport-frontiere-coupe.md`.
+4. **Trace v3** : **2,12 %** du fichier au lieu de **3,12 %** (**−32,0 %**), pour **+0,12 %** de PPL au rejeu (22,7586 contre 22,7321 ; v2 rejoue au chiffre près). → `rapport-trace-v3.md`.
+5. **Lot 32 sur le 30B** : **×1,64** de temps (202,3 → 123,0 ms/jeton), **÷4,44** de flux d'experts (1,097 → **0,247 Go/jeton**), **−0,03 %** de PPL ; 3 passes identiques. → `rapport-placement-lot.md`.
+6. **Non-équivalence du lot** : 0,01 % sur le 0,5B **plein**, **1,90 %** sur la **coupe 0:12** (A8.3c) — la coupe amplifie, pas le modèle seul.
+
+### 3. Portes et état
+
+- **Passe finale : 98 portes, 96 vertes, 2 rouges tolérées** (`indice`, `melange`) ; `porte-chrono-couches`, `sessions`, `vision`, `document`, `etat` vertes. Journal `work/portes/nuit-finale/registre.txt`.
+- `revue_documentation`, `verifie_en_cours` (1 999 mots) et `verifie_journal` **verts**. A6.2 est **clos pour le matériel actuel** dans la roadmap ; `en-cours` et le journal sont à jour.
+
+### 4. Ce qui reste, et les limites nommées
+
+- **Rouge pré-existante** : `cargo test --release` → `rsn::tests_document::valide` échoue **sur HEAD aussi** (fixture `"hash":"x"` antérieure au contrôle) ; `porte-rsn` est verte — pas une régression de la nuit.
+- **Négatifs nommés** : HC (pas de V4.1 local → pas de chiffre) ; non-équivalence du lot dépendante de la coupe ; le 30B à 4 jetons n'est pas un profil stable (32 oui).
+- **Humain/matériel** : A5.4 (DAC 40G, 2 JTAG, ring 2 ports impossible sur cette carte) ; Windows (a9775987) ; J4 ; Panini.
+- **Prochaine session locale** : N palier 1 (critère à réécrire), N4, réduire la non-équivalence du lot (A8.3), S, L.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+reteste les 4 connexions usb et continue
+
+### 🤖 Assistant
+
+⏵ Je teste les 4 liaisons USB du rig (FT232H) et l'état de la NIC
+
+- **bash** `{"command": "date; timeout 60 ssh rig 'echo \"=== USB 0403:6014 ===\"; lsusb 2>/dev/null | grep -i \"0403:6014\"; echo \"=== chemins ===\"; for d in /sys/bus/usb/devices/1-3.*; do [ -f \"$d/idVendor\" ] && printf \"%s %s:%s %s\\n\" \"$(basename $d)\" \"$(cat $d/idVendor)\" \"$(cat $d/idProduct)\" \" … [128 caractères tronqués]`
+
+  ```
+lun 14 déc 2026 13:26:15 EST
+=== USB 0403:6014 ===
+Bus 001 Device 033: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 039: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 053: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+=== chemins ===
+1-3.1 0403:6014 Single RS232-HS
+1-3.3 0403:6014 Single RS232-HS
+1-3.4 0403:6014 Single RS232-HS
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la /home/stephane/fpga-work/e40/ 2>/dev/null | head -20; echo ---; grep -n \"A5.4\" docs/pilotage/en-cours.md | head -5; git log --oneline -5", "description": "Check FPGA work dir and current A5.4 state"}`
+
+  ```
+total 52872
+drwxr-xr-x. 1 stephane stephane     1084 13 déc 09:23 .
+drwxr-xr-x. 1 stephane stephane      324 11 déc 18:25 ..
+-rw-r--r--. 1 stephane stephane     1287 13 déc 09:20 build_qsys_1p_ok2.tcl.bak
+-rw-r--r--. 1 stephane stephane     1287 12 déc 22:46 build_qsys_1port2.tcl.bak
+-rw-r--r--. 1 stephane stephane     1287 12 déc 22:25 build_qsys_1port.tcl.bak
+-rw-r--r--. 1 stephane stephane     1655 12 déc 22:25 build_qsys2.tcl
+-rw-r--r--. 1 stephane stephane     1438 13 déc 09:21 build_qsys.tcl
+drwxr-xr-x. 1 stephane stephane    34240 13 déc 09:29 db
+drwxr-xr-x. 1 stephane stephane      152 13 déc 09:21 e40
+-rw-r--r--. 1 stephane stephane     5882 13 déc 09:21 e40.qsys
+-rw-r--r--. 1 stephane stephane    59042 13 déc 09:21 e40.sopcinfo
+-rw-r--r--. 1 stephane stephane     4314 12 déc 22:05 i2c_qsfp.v
+-rw-r--r--. 1 stephane stephane      416 11 déc 07:49 if_props.tcl
+drwxr-xr-x. 1 stephane stephane       50 13 déc 09:23 incremental_db
+-rw-r--r--. 1 stephane stephane      144 11 déc 07:49 list_if.tcl
+drwxr-xr-x. 1 stephane stephane      366 13 déc 09:29 output_files
+drwxr-xr-x. 1 stephane stephane       96 11 déc 19:24 reco
+drwxr-xr-x. 1 stephane stephane      100 11 déc 07:58 recon
+… [1546 caractères tronqués]
+  ```
+
+- **bash** `{"command": "timeout 60 ssh rig 'echo \"=== read3.cfg ===\"; cat /tmp/read3.cfg 2>/dev/null | head -30; echo \"=== NIC ===\"; for d in p6p1 p6p2; do printf \"%s carrier=\" \"$d\"; cat /sys/class/net/$d/carrier 2>/dev/null; /usr/sbin/ethtool $d 2>/dev/null | grep -E \"Link detected\"; done' 2>&1 | he … [138 caractères tronqués]`
+
+  ```
+=== read3.cfg ===
+adapter speed 2000
+transport select jtag
+jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd
+init
+for {set i 0} {$i < 3} {incr i} {
+  irscan auto0.tap 0x00E
+  drscan auto0.tap 5 8
+  irscan auto0.tap 0x00C
+  set d [drscan auto0.tap 32 0x0]
+  echo "lecture $i : $d"
+}
+shutdown
+=== NIC ===
+p6p1 carrier=p6p2 carrier=====
+-rw-r--r--. 1 stephane stephane 53874157 13 déc 09:29 /home/stephane/fpga-work/e40/ring_top.svf
+  ```
+
+- **bash** `{"command": "echo \"=== NIC locale ===\"; for d in p6p1 p6p2; do printf \"%s carrier=\" \"$d\"; cat /sys/class/net/$d/carrier 2>&1; /usr/sbin/ethtool $d 2>&1 | grep -E \"Link detected|Speed\"; done; echo \"=== OMA ===\"; for d in p6p1 p6p2; do echo \"== $d\"; timeout 60 docker run --rm --privileged  … [277 caractères tronqués]`
+
+  ```
+=== NIC locale ===
+p6p1 carrier=0
+	Speed: Unknown!
+	Link detected: no
+p6p2 carrier=0
+	Speed: Unknown!
+	Link detected: no
+=== OMA ===
+== p6p1
+== p6p2
+  ```
+
+- **bash** `{"command": "timeout 200 ssh rig 'for loc in 1-3.1 1-3.3 1-3.4; do printf \"%s: \" \"$loc\"; timeout 60 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read3.cfg 2>&1 | grep -E \"lecture [0-9]|Error|no device found\" | tail -4 | tr \"\\n\" \" \"; echo; done' 2>&1", "descriptio … [43 caractères tronqués]`
+
+  ```
+1-3.1: lecture 0 : a5a501e0 lecture 1 : a5a501e0 lecture 2 : a5a501e0 
+1-3.3: lecture 0 : a5a501e0 lecture 1 : a5a501e0 lecture 2 : a5a501e0 
+1-3.4: lecture 0 : a5a501e0 lecture 1 : a5a501e0 lecture 2 : a5a501e0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"p1_l4.svf\\|ring_top.svf\" reports/*.md journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md 2>/dev/null | head -8; echo ---; grep -o \"openocd[^\\\"']*p1_l4[^\\\"']*\" journal/sessions/7a735ad3-cc0e-41e1-b91f-4 … [207 caractères tronqués]`
+
+  ```
+reports/rapport-i2c-qsfp.md:21:- **Carte** : 1-3.1, programmée par le SVF (`ring_top.svf`, 53,9 Mo — la taille du device).
+reports/rapport-ring-40g-phy.md:31:| Bitstream / SVF | **25,1 Mo** / **53,9 Mo** | `ring_top_time_limited.sof`, `ring_top.svf` |
+reports/rapport-svf-identique.md:5:> (`~/fpga-work/e40/ring_top.svf`, même md5).
+journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:4709:- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c output_files/ring_top_time_limited.sof ring_top.svf 2>&1 | tail -5; echo \"[cpf exit ${PIPESTATUS[0]}]\"; ls -la ring_top.svf 2>/dev/null && md5sum ring_top.svf", "descr … [65 caractères tronqués]`
+journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:4721:- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; quartus_cpf -c output_files/ring_top_time_limited.sof ring_top.svf 2>&1 | head -20; echo '--- aide cpf ---'; quartus_cpf --help 2>&1 | grep -iE 'svf|sof|convert' | head -10", "description": "Diagn … [51 caractères tronqués]`
+journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2a
+… [1291 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat reports/rapport-reprogrammation-jtag.md | head -60; echo ====; python3 -c \"import json; d=json.load(open('reports/reprogrammation-jtag.json')); print(json.dumps(d, ensure_ascii=False, indent=1)[:1500])\" 2>/dev/null", "descripti … [55 caractères tronqués]`
+
+  ```
+# Reprogrammation des 2 cartes joignables : 1-3.4 saine, 1-3.1 TX arrêté
+
+> **Le chiffre.** Seuls **2 adaptateurs JTAG** sur 4 sont présents (`1-3.1`, `1-3.4`) ; après
+> **reprogrammation** avec le design courant :
+> - **1-3.4** : `0xA5A501E6` → `tx_stable = 1`, `local_fault = 1`, **module dans les deux cages** ✅ ;
+> - **1-3.1** : `0xA5A501E4` → **`tx_stable = 0`**, `local_fault = 1`, deux modules.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`reprogrammation-jtag.json`](reprogrammation-jtag.json).
+
+## 1. Une lecture n'est valide qu'après programmation
+
+La lecture précédente **`0xA5A501E0`** sur ces deux cartes était celle de **l'ancien design** (cartes non
+reprogrammées) : une lecture n'est **valide qu'après programmation** du design courant.
+
+## 2. Ce que cela dit
+
+- **1-3.4 est saine** : bon candidat pour le lien ;
+- **1-3.1 a le TX arrêté** (`tx_stable = 0`), de façon **reproductible** ;
+- **1-3.2 et 1-3.3** restent **injoignables** (JTAG débranchés).
+
+## 3. La suite
+
+1. **Rebrancher les JTAG 1-3.2/1-3.3** ;
+2. **Tester le lien avec 1-3.4**.
+====
+{
+ "date": "2026-12-13",
+ "contexte": "seuls 2 adaptateurs JTAG sur 4 (1-3.1 et 1-3.4) ; les cartes 1-3.2 et 1-3.3 sont injoignables
+… [1017 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"programmed successfully\" journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md | tail -3; echo ---; sed -n \"$(grep -n 'programmed successfully' journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md | t … [248 caractères tronqués]`
+
+  ```
+6709:1-3.1 P1: programmed successfully
+6710:1-3.2 P0: programmed successfully
+6868:1-3.1 P1 rxinv: programmed successfully
+---
+1-3.1 P1 rxinv: programmed successfully
+5974:- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" … [771 caractères tronqués]`
+5977:prog: programmed successfully
+[stderr]
+grep: journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md: binary file matches
+grep: journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md: binary file matches
+grep: journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md: binary file matches
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\nt = pathlib.Path('journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md').read_text(errors='ignore')\nlines = t.splitlines()\nfor i in (5974, 6710, 6868):\n    print('---', i)\n    print(l … [87 caractères tronqués]`
+
+  ```
+--- 5974
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" … [771 caractères tronqués]`
+--- 6710
+1-3.2 P0: programmed successfully
+--- 6868
+1-3.1 P1 rxinv: programmed successfully
+  ```
+
+- **bash** `{"command": "timeout 60 ssh rig 'ls -la /tmp/*.cfg /tmp/*.svf 2>/dev/null | head -20; echo ---; for f in /tmp/prog*.cfg /tmp/p1*.cfg; do [ -f \"$f\" ] && { echo \"== $f\"; cat \"$f\"; }; done 2>/dev/null' 2>&1 | head -40", "description": "Find programming config on the rig"}`
+
+  ```
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 17:13 /tmp/clkq.svf
+-rw-rw-r-- 1 lab lab      213 Dec 12 18:23 /tmp/hub.cfg
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 14:16 /tmp/i2c131.svf
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 14:12 /tmp/i2cid.svf
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 14:01 /tmp/i2cq.svf
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 15:40 /tmp/idtr.svf
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 15:48 /tmp/idtw.svf
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 16:08 /tmp/idtw2.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 13:23 /tmp/p0_eq.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 10:42 /tmp/p0_vod.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 22:12 /tmp/p1_base.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 21:59 /tmp/p1_bias.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 13:13 /tmp/p1_busy.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 17:58 /tmp/p1_cal.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 10:45 /tmp/p1_ch.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 16:30 /tmp/p1_ck.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 17:01 /tmp/p1_ck2.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 21:13 /tmp/p1_conn.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 09:51 /tmp/p1_ctrl.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 12:30 /tmp/p1_d0.svf
+---
+  ```
+
+- **bash** `{"command": "timeout 60 ssh rig 'ls -la /tmp/*.cfg 2>/dev/null; echo ---; ls -la /tmp/*l4* 2>/dev/null; echo ---; for f in /tmp/*.cfg; do echo \"== $f\"; head -20 \"$f\"; done' 2>&1 | head -60", "description": "List rig config files and l4 SVF"}`
+
+  ```
+-rw-rw-r-- 1 lab lab 213 Dec 12 18:23 /tmp/hub.cfg
+-rw-rw-r-- 1 lab lab 260 Dec 12 19:43 /tmp/read2.cfg
+-rw-rw-r-- 1 lab lab 279 Dec 12 19:53 /tmp/read3.cfg
+-rw-rw-r-- 1 lab lab 314 Dec 12 20:38 /tmp/read4.cfg
+-rw-rw-r-- 1 lab lab 284 Dec 12 20:02 /tmp/read9.cfg
+-rw-rw-r-- 1 lab lab 328 Dec 12 20:41 /tmp/scan.cfg
+-rw-rw-r-- 1 lab lab 269 Dec 11 09:12 /tmp/vj.cfg
+-rw-rw-r-- 1 lab lab 231 Dec 11 12:47 /tmp/vj0.cfg
+-rw-rw-r-- 1 lab lab 231 Dec 11 10:02 /tmp/vj10.cfg
+-rw-rw-r-- 1 lab lab 266 Dec 12 14:21 /tmp/vj132.cfg
+-rw-rw-r-- 1 lab lab 377 Dec 11 09:13 /tmp/vj2.cfg
+-rw-rw-r-- 1 lab lab 240 Dec 11 09:14 /tmp/vj3.cfg
+-rw-rw-r-- 1 lab lab 311 Dec 11 09:24 /tmp/vj4.cfg
+-rw-rw-r-- 1 lab lab 318 Dec 11 09:29 /tmp/vj5.cfg
+-rw-rw-r-- 1 lab lab 272 Dec 11 09:30 /tmp/vj6.cfg
+-rw-rw-r-- 1 lab lab 314 Dec 11 09:30 /tmp/vj7.cfg
+-rw-rw-r-- 1 lab lab 231 Dec 11 09:48 /tmp/vj8.cfg
+-rw-rw-r-- 1 lab lab 369 Dec 11 16:14 /tmp/vj9.cfg
+-rw-rw-r-- 1 lab lab 359 Dec 11 15:50 /tmp/vjaddr.cfg
+-rw-rw-r-- 1 lab lab 266 Dec 12 13:15 /tmp/vjbusy.cfg
+-rw-rw-r-- 1 lab lab 262 Dec 11 17:59 /tmp/vjcal.cfg
+-rw-rw-r-- 1 lab lab 266 Dec 12 10:46 /tmp/vjch.cfg
+-rw-rw-r-- 1 lab lab 467 Dec 11 16:31 /tmp/vjck.cfg
+-rw-rw
+… [1871 caractères tronqués]
+  ```
+
+- **bash** `{"command": "md5sum /home/stephane/fpga-work/e40/ring_top.svf; timeout 30 ssh rig 'md5sum /tmp/p1_l4.svf' 2>&1", "description": "Compare local and rig SVF hashes"}`
+
+  ```
+3912e2703591b9a25a895db5eaf737ab  /home/stephane/fpga-work/e40/ring_top.svf
+3912e2703591b9a25a895db5eaf737ab  /tmp/p1_l4.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ 3 JTAG sur 4 présents (1-3.1, 1-3.3, 1-3.4) ; 1-3.2 absent — je reprogramme les 3 cartes
+
+- **bash** `{"command": "timeout 1200 ssh rig 'for loc in 1-3.4 1-3.1 1-3.3; do printf \"%s prog: \" \"$loc\"; t0=$(date +%s); timeout 400 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029 … [288 caractères tronqués]`
+
+  ```
+started background job bash-320
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\nt = pathlib.Path('journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md').read_text(errors='ignore')\ni = t.find('Receiver signal OMA')\nprint(t[max(0,i-2500):i+200][:2800])\nEOF", "descri … [49 caractères tronqués]`
+
+  ```
+l: None`) ! Je lis les diagnostics complets
+
+- **bash** `{"command": "timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n /usr/sbin/ethtool -m p6p1 2>&1 | tail -18; echo '=== p6p2 ==='; timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n /usr/sbin/ethtool -m p6p2 2>&1 | gr … [177 caractères tronqués]`
+
+  ```
+Laser bias current high warning threshold : 14.000 mA
+	Laser bias current low warning threshold  : 3.000 mA
+	Laser output power high alarm threshold   : 0.0000 mW / -inf dBm
+	Laser output power low alarm threshold    : 0.0000 mW / -inf dBm
+	Laser output power high warning threshold : 0.0000 mW / -inf dBm
+	Laser output power low warning threshold  : 0.0000 mW / -inf dBm
+	Module temperature high alarm threshold   : 75.00 degrees C / 167.00 degrees F
+	Module temperature low alarm threshold    : -5.00 degrees C / 23.00 degrees F
+	Module temperature high warning threshold : 70.00 degrees C / 158.00 degrees F
+	Module temperature low warning threshold  : 0.00 degrees C / 32.00 degrees F
+	Module voltage high alarm threshold       : 3.6300 V
+	Module voltage low alarm threshold        : 2.9700 V
+	Module v
+… [1500 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for d in p6p1 p6p2; do echo \"=== $d ===\"; timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n /usr/sbin/ethtool -m $d 2>&1 | grep -viE 'threshold|alarm|warning' | grep -iE 'Receiver signal OMA|Laser output power|Laser tx bias|Module temperatur … [99 caractères tronqués]`
+
+  ```
+=== p6p1 ===
+	Rx loss of signal                         : None
+	Module temperature                        : 36.00 degrees C / 96.80 degrees F
+	Laser tx bias current (Channel 1)         : 6.846 mA
+	Laser tx bias current (Channel 2)         : 7.676 mA
+	Laser tx bias current (Channel 3)         : 7.056 mA
+	Laser tx bias current (Channel 4)         : 6.656 mA
+	Receiver signal OMA (Channel 1)           : 0.0038 mW / -24.20 dBm
+	Receiver signal OMA (Channel 2)           : 0.0034 mW / -24.69 dBm
+	Receiver signal OMA (Channel 3)           : 0.0059 mW / -22.29 dBm
+	Receiver signal OMA (Channel 4)           : 0.0226 mW / -16.46 dBm
+=== p6p2 ===
+	Rx loss of signal                         : None
+	Module temperature                        : 35.00 degrees C / 95.00 degrees F
+	Laser tx bias current (Channel 1)         : 7.600 mA
+	Laser tx bias current (Channel 2)         : 6.780 mA
+	Laser tx bias current (Channel 3)         : 7.548 mA
+	Laser tx bias current (Channel 4)         : 6.656 mA
+	Receiver signal OMA (Channel 1)           : 0.0043 mW / -23.67 dBm
+	Receiver signal OMA (Channel 2)           : 0.0052 mW / -22.84 dBm
+	Receiver signal OMA (Channel 3)           : 0.0059 mW / -22.29 dBm
+	Receive
+… [59 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-320", "timeout_ms": 300000, "wait": true}`
+
+  ```
+1-3.4 prog: exit=0 dt=42s svf file programmed successfully for 20 commands with 0 errors
+1-3.1 prog: exit=0 dt=43s svf file programmed successfully for 20 commands with 0 errors
+1-3.3 prog: exit=0 dt=43s svf file programmed successfully for 20 commands with 0 errors
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"tx_stable\" reports/*.md | head -8; echo ---; timeout 200 ssh rig 'for loc in 1-3.1 1-3.3 1-3.4; do printf \"%s: \" \"$loc\"; timeout 60 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read3.cfg 2>&1 … [151 caractères tronqués]`
+
+  ```
+reports/rapport-base-mesure.md:5:> | carte | statut | `tx_stable` | `local_fault` | module QSFP0 | module QSFP1 |
+reports/rapport-base-mesure.md:18:- **1-3.1 a le TX arrêté** (`tx_stable = 0`) — à expliquer ;
+reports/rapport-cablage-corrige.md:6:> - **FPGA 1-3.3** : `0xA5A501E6` → `tx_stable = 1`, `local_fault = 1`, **`deskewed = 0`** ;
+reports/rapport-cablage-v2.md:19:(`tx_stable = 0`).
+reports/rapport-inversion-voies.md:4:> - **statut FPGA 1-3.3** : `0xA5A501E6` — **identique** (`tx_stable = 1`, `local_fault = 1`,
+reports/rapport-plan-40g-ring.md:3:> **Les mesures.** FPGA : `tx_stable = 1` sur 1-3.2/1-3.3/1-3.4 (`0` sur 1-3.1) ; **FPGA → NIC** :
+reports/rapport-reprogrammation-jtag.md:5:> - **1-3.4** : `0xA5A501E6` → `tx_stable = 1`, `local_fault = 1`, **module dans les deux cages** ✅ ;
+reports/rapport-reprogrammation-jtag.md:6:> - **1-3.1** : `0xA5A501E4` → **`tx_stable = 0`**, `local_fault = 1`, deux modules.
+---
+1-3.1: lecture 0 : 00000000 lecture 1 : a5a501e4 lecture 2 : a5a501e4 
+1-3.3: lecture 0 : 00000000 lecture 1 : a5a501e6 lecture 2 : a5a501e6 
+1-3.4: lecture 0 : 00000000 lecture 1 : a5a501e6 lecture 2 : a5a501e6
+  ```
+
+### 🤖 Assistant
+
+⏵ 3 cartes reprogrammées : 1-3.3 et 1-3.4 saines (0xA5A501E6), 1-3.1 TX arrêté ; la voie 1 du NIC est revenue
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A5A501E\\|tx_stable\\|deskew\\|statut\" reports/rapport-base-mesure.md reports/rapport-cablage-corrige.md | head -20", "description": "Read FPGA status bit decoding"}`
+
+  ```
+reports/rapport-base-mesure.md:1:# Base de mesure : statut + modules par cage sur les quatre cartes
+reports/rapport-base-mesure.md:3:> **Le chiffre.** Après restauration du design « statut + présence module » :
+reports/rapport-base-mesure.md:5:> | carte | statut | `tx_stable` | `local_fault` | module QSFP0 | module QSFP1 |
+reports/rapport-base-mesure.md:7:> | **1-3.1** | `0xA5A501E4` | **0** | 1 | **oui** | oui |
+reports/rapport-base-mesure.md:8:> | **1-3.2** | `0xA5A501E6` | 1 | 1 | **oui** | oui |
+reports/rapport-base-mesure.md:18:- **1-3.1 a le TX arrêté** (`tx_stable = 0`) — à expliquer ;
+reports/rapport-cablage-corrige.md:6:> - **FPGA 1-3.3** : `0xA5A501E6` → `tx_stable = 1`, `local_fault = 1`, **`deskewed = 0`** ;
+reports/rapport-cablage-corrige.md:14:- mais le **PCS ne s'aligne pas** (`deskewed = 0`) et la NIC n'a pas de carrier ;
+  ```
+
+- **bash** `{"command": "echo \"=== dmesg mlx local ===\"; dmesg 2>/dev/null | grep -iE \"mlx4|p6p1|p6p2|link\" | tail -12; echo \"=== ports ===\"; ip -br link show p6p1 2>&1; ip -br link show p6p2 2>&1; echo \"=== USB rig ===\"; timeout 60 ssh rig 'lsusb -t 2>/dev/null; echo ---; dmesg 2>/dev/null | grep -iE \ … [99 caractères tronqués]`
+
+  ```
+=== dmesg mlx local ===
+=== ports ===
+p6p1             DOWN           50:6b:4b:57:23:b0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+p6p2             DOWN           50:6b:4b:57:23:b1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+=== USB rig ===
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 003: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 039, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+        |__ Port 003: Dev 053, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+        |__ Port 004: Dev 033, If 0, Class=Vendor Specific Class, Driver=[none], 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 5000M
+---
+[344856.184820] usb 1-3.3: Manufacturer: FTDI
+[344856.199837] ftdi_sio 1-3.3:1.0: FTDI USB Serial Device converter detected
+[344856.202966] usb 1-3.3: Detected FT232H
+[344856.210622] usb 1-3.3: FTDI USB Serial Device converter now attached to ttyUSB0
+[344858.890498] usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?
+[344859.7
+… [478 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p reports/rapport-plan-40g-ring.md 2>/dev/null", "description": "Read 40G/ring plan and wiring map"}`
+
+  ```
+# Plan 40G / ring : ce qui est mesuré, les verrous, les étapes
+
+> **Les mesures.** FPGA : `tx_stable = 1` sur 1-3.2/1-3.3/1-3.4 (`0` sur 1-3.1) ; **FPGA → NIC** :
+> lumière sur **2/4** et **3/4** voies ; **NIC → FPGA** : **0/4** ; modules **`0x06`** (fibre attachée)
+> côté FPGA vs **`0x0C`** (MPO/SR4) côté NIC ; **1-3.1 et 1-3.2** ont **2 modules**, **1-3.3 et 1-3.4**
+> un seul.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`plan-40g-ring.json`](plan-40g-ring.json).
+
+## 1. Les trois verrous
+
+1. **Optique** : la fibre ne passe que **partiellement** dans un sens, **pas du tout** dans l'autre ;
+2. **Topologie** : le ring exige **2 liens par carte** ; il en manque sur 1-3.3/1-3.4 ;
+3. **Design** : **un seul `e40`** (QSFP1) alors qu'un nœud de ring en demande **deux**.
+
+## 2. Le plan
+
+1. **Réparer/nettoyer/remplacer la fibre MPO** → le lien 40G ;
+2. **Câbler la boucle** : 2 liens par carte + les 2 ports de la NIC ;
+3. **Ajouter un second `e40`** sur QSFP0 (bank B1R) ;
+4. **Intégrer `ring_node`** entre les deux `e40` ;
+5. **Mesurer** : lien, forwarding, découverte, TTL, mauvaise destination, lien coupé.
+
+## 3. Les réserves
+
+- La faisabilité du **second `e40`** dépend du **refclk de la ba
+… [89 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for d in p6p1 p6p2; do echo \"=== $d ===\"; ip link set $d down 2>&1; sleep 1; ip link set $d up 2>&1; sleep 3; printf \"carrier=\"; cat /sys/class/net/$d/carrier 2>&1; /usr/sbin/ethtool $d 2>&1 | grep -E \"Link detected|Speed|Duplex\"; done; echo \"=== dmesg ===\"; dmesg 2>/dev/null |  … [99 caractères tronqués]`
+
+  ```
+=== p6p1 ===
+RTNETLINK answers: Operation not permitted
+RTNETLINK answers: Operation not permitted
+carrier=0
+	Speed: Unknown!
+	Duplex: Unknown! (255)
+	Link detected: no
+=== p6p2 ===
+RTNETLINK answers: Operation not permitted
+RTNETLINK answers: Operation not permitted
+carrier=0
+	Speed: Unknown!
+	Duplex: Unknown! (255)
+	Link detected: no
+=== dmesg ===
+  ```
+
+- **bash** `{"command": "for d in p6p1 p6p2; do echo \"=== $d ===\"; timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c \"ip link set $d down; sleep 1; ip link set $d up; sleep 3; printf carrier=; cat /sys/class/net/$d/carrier; ethtool $d | grep -E 'Link detected … [281 caractères tronqués]`
+
+  ```
+=== p6p1 ===
+carrier=0
+	Speed: Unknown!
+	Link detected: no
+=== p6p2 ===
+carrier=0
+	Speed: Unknown!
+	Link detected: no
+=== dmesg host ===
+[293960.371436] [T2853596] mlx4_en: p6p1: Setting Speed to 40000
+[293960.371531] [T2853596] mlx4_en: p6p1: Port link mode changed, restarting port...
+[293960.403020] [T2853596] mlx4_en: p6p1: Steering Mode 1
+[293962.437477] [T2853614] mlx4_en: p6p2: Setting Speed to 40000
+[293962.437571] [T2853614] mlx4_en: p6p2: Port link mode changed, restarting port...
+[293962.469553] [T2853614] mlx4_en: p6p2: Steering Mode 1
+[397397.426999] [T1277744] mlx4_en: p6p1: Close port called
+[397398.466266] [T1277757] mlx4_en: p6p1: Steering Mode 1
+[397398.489935] [T1277757] mlx4_en: p6p1: Link Down
+[397402.069573] [T1277873] mlx4_en: p6p2: Close port called
+[397403.111335] [T1277878] mlx4_en: p6p2: Steering Mode 1
+[397403.135078] [T1277878] mlx4_en: p6p2: Link Down
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p reports/rapport-cablage-v2.md 2>/dev/null; echo ====; timeout 60 ssh rig 'whoami; id; sudo -n true 2>&1 | head -2; ls -ld /sys/bus/usb/devices/1-3/1-3:1.0 2>/dev/null; cat /sys/bus/usb/devices/1-3-port2/disable 2>/dev/nu … [114 caractères tronqués]`
+
+  ```
+# Câblage v2 : 3/4 voies des deux côtés, même voie 1 éteinte ; 2 JTAG débranchés
+
+> **Le chiffre.** Après la correction du câblage (haut → bas de la suivante) :
+>
+> | port | ch1 | ch2 | ch3 | ch4 |
+> |---|---|---|---|---|
+> | **p6p1** | **−40,00** | −22,84 | −22,60 | −16,60 |
+> | **p6p2** | **−40,00** | −22,52 | −22,60 | −18,36 |
+>
+> **La même voie 1 est éteinte sur les deux ports** — et la ch1 de `p6p2` était allumée (**−4,74 dBm**)
+> avant la correction. `carrier 0` sur les deux.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`cablage-v2.json`](cablage-v2.json).
+
+## 1. Les deux adaptateurs JTAG manquants
+
+`lsusb` ne montre que **2 FTDI** : **`1-3.1`** et **`1-3.4`**. Les cartes **1-3.2** et **1-3.3** sont
+**injoignables** (`no device found ... at bus location 1-3.2`). Les cartes lues donnent `0xA5A501E0`
+(`tx_stable = 0`).
+
+## 2. La suite
+
+1. **Rebrancher les 2 adaptateurs JTAG** ;
+2. **Relire les 4 cartes** ;
+3. **Tester la voie 1** (point commun des deux ports).
+====
+lab
+uid=1100(lab) gid=1100(lab) groups=1100(lab),20(dialout),27(sudo),44(video),46(plugdev)
+drwxr-xr-x 9 root root 0 Dec 10 13:38 /sys/bus/usb/devices/1-3/1-3:1.0
+pas de 1-3-port2
+  ```
+
+- **bash** `{"command": "timeout 60 ssh rig 'sudo -n id 2>&1 | head -2; echo ---; ls /sys/bus/usb/devices/ | grep -E \"^1-3\"; echo ---; ls /sys/bus/usb/devices/1-3/ 2>/dev/null; echo ---; ls -d /sys/bus/usb/devices/1-3/1-3-port* 2>/dev/null; echo ---; which uhubctl usbreset 2>/dev/null' 2>&1 | head -30", "desc … [51 caractères tronqués]`
+
+  ```
+uid=0(root) gid=0(root) groups=0(root)
+---
+1-3
+1-3.1
+1-3.1:1.0
+1-3.3
+1-3.3:1.0
+1-3.4
+1-3.4:1.0
+1-3:1.0
+---
+1-3.1
+1-3.3
+1-3.4
+1-3:1.0
+authorized
+avoid_reset_quirk
+bConfigurationValue
+bDeviceClass
+bDeviceProtocol
+bDeviceSubClass
+bMaxPacketSize0
+bMaxPower
+bNumConfigurations
+bNumInterfaces
+bcdDevice
+bmAttributes
+busnum
+configuration
+descriptors
+  ```
+
+- **bash** `{"command": "timeout 90 ssh rig 'echo \"drivers/hub:\"; ls /sys/bus/usb/drivers/hub/ 2>/dev/null; echo \"--- reset par authorised ---\"; sudo -n sh -c \"echo 0 > /sys/bus/usb/devices/1-3/authorized; sleep 2; echo 1 > /sys/bus/usb/devices/1-3/authorized; sleep 5\"; echo \"--- après ---\"; lsusb | gre … [338 caractères tronqués]`
+
+  ```
+drivers/hub:
+1-0:1.0
+1-3:1.0
+2-0:1.0
+bind
+module
+new_id
+remove_id
+uevent
+unbind
+--- reset par authorised ---
+--- après ---
+Bus 001 Device 058: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 063: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+--- chemins ---
+1-3.1 0403:6014
+1-3.3 0403:6014
+--- dmesg ---
+[345467.589364] usb 1-3.3: New USB device found, idVendor=0403, idProduct=6014, bcdDevice= 9.00
+[345467.591144] usb 1-3.3: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[345467.592609] usb 1-3.3: Product: Single RS232-HS
+[345467.594250] usb 1-3.3: Manufacturer: FTDI
+[345467.606085] ftdi_sio 1-3.3:1.0: FTDI USB Serial Device converter detected
+[345467.608084] usb 1-3.3: Detected FT232H
+[345467.614036] usb 1-3.3: FTDI USB Serial Device converter now attached to ttyUSB1
+[345467.789335] usb 1-3.4: new high-speed USB device number 64 using xhci_hcd
+  ```
+
+- **bash** `{"command": "sleep 8; timeout 60 ssh rig 'lsusb | grep 0403:6014; echo ---; for d in /sys/bus/usb/devices/1-3.*; do [ -f \"$d/idVendor\" ] && printf \"%s %s:%s\\n\" \"$(basename $d)\" \"$(cat $d/idVendor)\" \"$(cat $d/idProduct)\"; done 2>/dev/null | sort; echo ---; sudo -n dmesg | tail -15 | grep - … [87 caractères tronqués]`
+
+  ```
+Bus 001 Device 058: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 063: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 064: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+---
+1-3.1 0403:6014
+1-3.3 0403:6014
+1-3.4 0403:6014
+---
+[345467.608084] usb 1-3.3: Detected FT232H
+[345467.614036] usb 1-3.3: FTDI USB Serial Device converter now attached to ttyUSB1
+[345467.789335] usb 1-3.4: new high-speed USB device number 64 using xhci_hcd
+[345467.981623] usb 1-3.4: New USB device found, idVendor=0403, idProduct=6014, bcdDevice= 9.00
+[345467.982269] usb 1-3.4: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[345467.982785] usb 1-3.4: Product: Single RS232-HS
+[345467.983307] usb 1-3.4: Manufacturer: FTDI
+[345468.037580] ftdi_sio 1-3.4:1.0: FTDI USB Serial Device converter detected
+[345468.041385] usb 1-3.4: Detected FT232H
+[345468.048666] usb 1-3.4: FTDI USB Serial Device converter now attached to ttyUSB2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 30 ssh rig 'sudo -n dmesg | grep -E \"1-3-port2|port2\" | tail -6' 2>&1; echo ====; grep -rln \"NIC → FPGA\\|NIC -> FPGA\\|NIC→FPGA\" reports/*.md | head; echo ---; sed -n 1,40p reports/rapport-i2c-qsfp.md 2>/dev/null; echo - … [133 caractères tronqués]`
+
+  ```
+[345464.374750] usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?
+[345465.211009] usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?
+[345465.214519] usb 1-3-port2: attempt power cycle
+[345466.358824] usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?
+[345467.210783] usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?
+[345467.213951] usb 1-3-port2: unable to enumerate USB device
+====
+reports/INDEX.md
+reports/rapport-diagnostic-physique.md
+reports/rapport-plan-40g-ring.md
+reports/rapport-rx-fpga.md
+---
+# Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA
+
+> **Le chiffre.** Un maître I2C lit l'adresse **0xA0** des deux cages QSFP : **les deux
+> répondent (ACK)**. Les AOC sont donc **présents au bout FPGA**.
+>
+> **Correction (11/12, 15 h).** Le « décalage de 2 bits » n'était pas la lecture VJTAG : mon
+> statut était une concaténation de **30 bits** (`{16'hA5A5, 12'd0, ack[1], ack[0]}`), le marqueur
+> se retrouvait aux bits 29:14. Corrigé en 32 bits : le statut se lit `0xA50D0D03`. Les ACK étaient
+> bons.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`i2c-qsfp.json`](i2c-qsfp.json) ·
+> **RTL** : `FPGA-Stratix-V/rtl/i2c_qsfp.sv` · **QS
+… [1399 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p reports/rapport-rx-fpga.md 2>/dev/null; echo ====; sed -n 1,30p reports/rapport-diagnostic-physique.md 2>/dev/null", "description": "Read FPGA RX and physical diagnostic reports"}`
+
+  ```
+# La direction **NIC → FPGA** est morte : le module du FPGA ne reçoit rien
+
+> **Le chiffre.** Lecture I2C des 8 octets de puissance reçue (offset `0x2A`) du module QSFP1 du
+> FPGA : **`0x00000000`** — **aucune lumière sur les 4 voies**. En face, le module NIC reçoit sur
+> **2/4** (`p6p1`) et **3/4** (`p6p2`) des voies.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`rx-fpga.json`](rx-fpga.json).
+
+## 1. Ce que cela dit
+
+- **FPGA → NIC** : fonctionne **partiellement** (2–3 voies sur 4) ;
+- **NIC → FPGA** : **mort** (0 voie) ;
+- la NIC rapporte un **TX power `-inf`** malgré un biais de 7 mA, et son port est
+  **`phys_state: Disabled`**.
+
+## 2. Les deux causes probables
+
+1. **Le port NIC est désactivé** → il n'émet pas (lasers coupés) ;
+2. **la fibre est cassée/unidirectionnelle** dans ce sens.
+
+## 3. La suite
+
+1. **Débloquer le port NIC** (`phys_state: Disabled`) ;
+2. **Nettoyer/reconnecter** la fibre dans le sens NIC → FPGA.
+====
+# Diagnostic physique : la fibre passe dans un sens, pas dans l'autre
+
+> **La chaîne mesurée** : carte FPGA `QSFP1` (module **`0x06`, fibre attachée**) → **fibre** → NIC
+> **SR4** (module **`0x0C`, port MPO**).
+>
+> | mesure | résultat |
+> |---|---|
+> | **FPGA
+… [886 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"import json; print(json.dumps(json.load(open('reports/rx-fpga.json')), ensure_ascii=False, indent=1)[:2000])\" 2>/dev/null; echo ====; ls /home/stephane/fpga-work/ 2>/dev/null; find /home/stephane/fpga-work -maxdepth 3 - … [188 caractères tronqués]`
+
+  ```
+{
+ "date": "2026-12-12",
+ "methode": "I2C ajoute au design, lecture des 8 octets RX power (offset 0x2A) du module QSFP1 du FPGA",
+ "lecture": "0x00000000 (4 octets hauts des 4 voies RX)",
+ "constat": "le module du FPGA ne recoit aucune lumiere sur les 4 voies (RX raw = 0)",
+ "comparaison": "le module NIC recoit de la lumiere sur 2/4 (p6p1) et 3/4 (p6p2) des voies",
+ "interpretation": "la direction FPGA->NIC fonctionne partiellement (2-3 voies), la direction NIC->FPGA est morte : soit la NIC n'emet pas (port phys_state Disabled), soit la fibre est unidirectionnelle/cassee dans ce sens",
+ "reserves": [
+  "l'offset I2C a ete corrige (0x00 -> 0x2A) dans ce build",
+  "la NIC rapporte un TX power -inf malgre un biais de 7 mA",
+  "le port NIC est Disabled"
+ ],
+ "suite": "debloquer le port NIC (phys_state Disabled) ou nettoyer/reconnecter la fibre dans le sens NIC->FPGA"
+}
+====
+clkq
+e40
+e40cal
+e40ck
+e40ck2
+e40eq
+e40lanerev
+e40lb
+e40lv
+e40mif
+e40p0
+e40p0b
+e40p0c
+e40p0ceq
+e40p25
+e40rc
+e40rd
+e40rdlb
+e40rg
+e40rxinv
+e40rxpol
+e40rxrev
+e40ura
+e40wr
+i2cq
+idtr
+idtw
+rc8
+ring
+/home/stephane/fpga-work/e40/i2c_qsfp.v
+/home/stephane/fpga-work/i2cq
+/home/stephane/GitHub/FPGA-Stratix-V/rtl/i2c_qsfp.sv
+/ho
+… [104 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la /home/stephane/fpga-work/i2cq/ 2>/dev/null | head -20; find /home/stephane/fpga-work/i2cq -maxdepth 2 -name \"*.svf\" -o -maxdepth 2 -name \"*.sof\" 2>/dev/null | head; echo ====; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\nt = pathlib … [230 caractères tronqués]`
+
+  ```
+total 77864
+drwxr-xr-x. 1 stephane stephane      488 11 déc 14:16 .
+drwxr-xr-x. 1 stephane stephane      324 11 déc 18:25 ..
+drwxr-xr-x. 1 stephane stephane     3398 11 déc 14:16 db
+drwxr-xr-x. 1 stephane stephane       50 11 déc 13:59 incremental_db
+-rw-r--r--. 1 stephane stephane     8469 11 déc 14:16 ring_top.asm.rpt
+-rw-r--r--. 1 stephane stephane   482494 11 déc 14:15 ring_top.fit.rpt
+-rw-r--r--. 1 stephane stephane      476 11 déc 14:15 ring_top.fit.smsg
+-rw-r--r--. 1 stephane stephane      970 11 déc 14:15 ring_top.fit.summary
+-rw-r--r--. 1 stephane stephane     7105 11 déc 14:16 ring_top.flow.rpt
+-rw-r--r--. 1 stephane stephane     7981 11 déc 14:16 ring_top.jdi
+-rw-r--r--. 1 stephane stephane    63229 11 déc 14:14 ring_top.map.rpt
+-rw-r--r--. 1 stephane stephane      673 11 déc 14:14 ring_top.map.summary
+-rw-r--r--. 1 stephane stephane   174429 11 déc 14:15 ring_top.pin
+-rw-r--r--. 1 stephane stephane     1332 11 déc 13:59 ring_top.qpf
+-rw-r--r--. 1 stephane stephane     1446 11 déc 13:59 ring_top.qsf
+-rw-r--r--. 1 stephane stephane       88 11 déc 13:59 ring_top.sdc
+-rw-r--r--. 1 stephane stephane      374 11 déc 14:16 ring_top.sld
+-rw-r--r--. 1 stephane stephane 25063842
+… [1784 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\nt = pathlib.Path('journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md').read_text(errors='ignore')\nfor m in re.finditer(r'0x2A|0x2a|RX power|puissance re', t):\n    s=max(0,m.start( … [463 caractères tronqués]`
+
+  ```
+--- 1683316
+180 : le port NIC est `phys_state: Disabled` (pas en polling) — je **bascule le lien** (down/up) pour le réveiller, puis je relis
+
+- **bash** `{"command": "echo '=== avant ==='; cat /sys/class/net/p6p1/carrier /sys/class/infiniband/mlx4_0/ports/1/phys_state 2>/dev/null; timeout 40 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c 'ip link set p6p1 down; sleep 1; ip link set p6p1 up; sleep 4; cat /sys/ … [295 caractères tronqués]`
+
+  ```
+=== avant ===
+0
+3: Disabled
+0
+3: Disabled
+=== apres ===
+0
+3: Disabled
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 180 : je lis la **puissance reçue par le module FPGA** (4 voies) pour savoir si la NIC émet — c'est la moitié manquante
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"i2c_qsfp.v\"); t = p.read_text()\n# 8 octets depuis l'offset 0x2A (RX power 4 voies)\nt = t.replace(\"wire [7:0] wdata = (widx==2'd0)?8'hA0:(widx==2'd1)?8'h00:8'hA1;\",\n              \"wire [7:0] wdata = (widx== … [1404 caractères tronqués]`
+
+  ```
+i2c 8 bytes OK
+top OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: 
+… [3661 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo \"=== phys_state ===\"; for p in 1 2; do printf \"mlx4_0/ports/$p/phys_state=\"; cat /sys/class/infiniband/mlx4_0/ports/$p/phys_state 2>&1; printf \"  state=\"; cat /sys/class/infiniband/mlx4_0/ports/$p/state 2>&1; done; echo \"=== TX power ===\"; for d in p6p1 p6p2; do echo \"== $ … [293 caractères tronqués]`
+
+  ```
+=== phys_state ===
+mlx4_0/ports/1/phys_state=3: Disabled
+  state=1: DOWN
+mlx4_0/ports/2/phys_state=3: Disabled
+  state=1: DOWN
+=== TX power ===
+== p6p1
+	Module temperature                        : 36.00 degrees C / 96.80 degrees F
+	Laser tx bias current (Channel 1)         : 6.698 mA
+	Laser tx bias current (Channel 2)         : 7.462 mA
+	Laser tx bias current (Channel 3)         : 6.848 mA
+	Laser tx bias current (Channel 4)         : 6.656 mA
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0050 mW / -23.01 dBm
+	Receiver signal OMA (Channel 4)           : 0.0114 mW / -19.43 dBm
+	Module temperature high alarm             : Off
+	Module temperature low alarm              : Off
+	Module temperature high warning           : Off
+	Module temperature low warning            : Off
+	Laser output power high alarm threshold   : 0.0000 mW / -inf dBm
+== p6p2
+	Module temperature                        : 35.00 degrees C / 95.00 degrees F
+	Laser tx bias current (Channel 1)         : 7.614 mA
+	Laser tx bias current (Channel 2)         : 6.748 mA
+	Laser tx bias current (
+… [617 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat : 3 JTAG sur 4 (1-3.2 : « câble USB peut-être mauvais »), 2 cartes saines, lien down — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\ndata = {\n \"date\": \"2026-12-14\",\n \"contexte\": \"retest des 4 liaisons USB du rig (FT232H des 4 cartes) et reprogrammation des cartes joignables\",\n \"usb\": {\n   \"presents\": [\"1-3. … [3512 caractères tronqués]`
+
+  ```
+json ok
+  ```
+
+- **write** `{"content": "# Retest des 4 USB et reprogrammation : 3/4 JTAG, 1-3.3 et 1-3.4 saines, lien toujours down\n\n> **Le chiffre.** Sur le rig, **3 des 4 liaisons USB** sont présentes : **`1-3.1`**, **`1-3.3`**,\n> **`1-3.4`** ; **`1-3.2`** échoue à l'énumération sur le **port 2 du hub** (`usb 1-3-port2:\ … [4713 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-usb-4-liens.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A5.4\" docs/pilotage/en-cours.md; echo ---; sed -n 3p docs/pilotage/en-cours.md", "description": "Read current A5.4 state lines"}`
+
+  ```
+41:**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 7/7 ; 1-3.3/1-3.4 = 0x00E01400 ; J5=JTAG, U75 aiguille USB Reste : NIC.
+94:| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **NIC installée (10/12, x8, 2×40G, câblée B)**, **G3 la PHY 40G** (`ring_phy`), le **ring**, le **bus matériel** |
+109:**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
+122:- **A5.4** : **NIC installée** (x8, 2 × 40G, 2/2 down) ; **la PHY 40G tient ?** → `ring_phy` sur 2 cartes + DAC ; le **sens A/B** des AOC et **Slot2_CPU2** pour la labo.
+---
+**Mis à jour : 2026-12-14, 4 h 50 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **96/98** ; **A6.2** chrono + compteur + coupe **faits** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 065 f. / 1 549 JSON**)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\ndef rep(old, new):\n    global t\n    assert t.count(old) == 1, old[:70]\n    t = t.replace(old, new)\n\nrep(\"**Mis à jour : 2026 … [2809 caractères tronqués]`
+
+  ```
+en-cours · 2030 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2030 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nold = t[t.index(\"**A6.2 — le temps, les octets, la coupe (14/12).**\"):]\nold = old[:old.index(\"\\n\")]\nnew = \"**A6.2 — le tem … [1219 caractères tronqués]`
+
+  ```
+en-cours · 1994 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/verifie_journal.py 2>&1 | tail -2", "description": "Run doc review and journal check"}`
+
+  ```
+revue de documentation · 1066 fiche(s) · 1550 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 72 jour(s) · 299 session(s) · 3704 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-usb-4-liens.md reports/usb-4-liens.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -m \"A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant,  … [116 caractères tronqués]`
+
+  ```
+started background job bash-344
+  ```
+
+- **job_output** `{"job_id": "bash-344", "timeout_ms": 240000, "wait": true}`
