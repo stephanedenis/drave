@@ -175,5 +175,46 @@
       "constat": "la voie eteinte SUIT le cablage (ch1 puis ch2) ; l'optique bouge pendant les manipulations physiques ; p6p2 est passe a 4/4"
     },
     "constat": "3/4 USB : 1-3.2 absent (port 2 du hub), 1-3.3 oscillante (cable/connecteur ?), 1-3.1 et 1-3.4 stables ; la configuration 1-3.3 a ete perdue (0xFFFFFFFF) ; le lien reste down (carrier 0)"
+  },
+  "troisieme_retest_15h": {
+    "usb": {
+      "presents": [
+        "1-3.1",
+        "1-3.3",
+        "1-3.4"
+      ],
+      "absents": [
+        "1-3.2"
+      ],
+      "total": "3/4",
+      "note": "1-3.3 stable cette fois (programmee sans coupure) ; 1-3.1 re-enumeree (Device 103) mais stable ; 1-3.2 toujours absente (port 2 du hub : Cannot enable. Maybe the USB cable is bad?)"
+    },
+    "statuts": {
+      "1-3.1": "0xA5A501E6 (TX stable — etait E4 avant)",
+      "1-3.3": "0xA5A501E6 (TX stable)",
+      "1-3.4": "0xA5A501E6 (TX stable)"
+    },
+    "constat": "les 3 cartes joignables sont maintenant SAINES (tx_stable=1, 0xA5A501E6) — 1-3.1 a ete debloquee ; la reprogrammation des 3 a reussi (20 commandes, 0 erreur)",
+    "optique": {
+      "p6p1_dbm": [
+        -40.0,
+        -40.0,
+        -22.6,
+        -16.99
+      ],
+      "p6p2_dbm": [
+        -40.0,
+        -22.84,
+        -22.6,
+        -18.15
+      ],
+      "carrier": {
+        "p6p1": 0,
+        "p6p2": 0
+      },
+      "constat": "p6p1 2/4 (ch1/ch2 eteintes), p6p2 3/4 (ch1 eteinte) ; apres down/up des deux ports, carrier 0 ; dmesg mlx4 propre"
+    },
+    "suite": "le lien ne verrouille toujours pas : reste le sens NIC->FPGA (a re-mesurer en I2C) et le DAC/CDR ; 1-3.2 (cable) manque",
+    "force_40G": "ethtool -s speed 40000 autoneg off sur les deux ports : carrier 0, Link detected: no ; dmesg mlx4 propre"
   }
 }

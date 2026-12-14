@@ -90,6 +90,25 @@ donc pas une voie fixe du design, c'est le brin/connecteur. `carrier 0` sur les 
 **À faire** : échanger/refixer le **câble de `1-3.2`** (port 2 du hub) et vérifier celui de
 **`1-3.3`** (oscillante) ; puis reprogrammer `1-3.3` et relancer le lien.
 
+## 7. Troisième retest (15 h 00) : 1-3.1 débloquée, les 3 cartes joignables sont saines
+
+**USB** : toujours **3/4** (`1-3.1`, `1-3.3`, `1-3.4`) ; **`1-3.2` reste absente** (port 2 du hub,
+`Cannot enable. Maybe the USB cable is bad?`). Cette fois **`1-3.3` est stable** et se
+programme sans coupure ; `1-3.1` s'est ré-énumérée (Device 103) puis est restée stable.
+
+**Statuts** : les **trois cartes joignables sont saines** — `1-3.1`, `1-3.3`, `1-3.4` =
+**`0xA5A501E6`** (`tx_stable = 1`). **`1-3.1` a été débloquée** (elle lisait `0xA5A501E4`,
+TX arrêté, aux passages précédents). Les trois reprogrammations ont réussi (20 commandes,
+0 erreur, ~43 s).
+
+**Optique et lien** : `p6p1` **2/4** (voies 1 et 2 à −40), `p6p2` **3/4** (voie 1 à −40) ;
+après `down`/`up` des deux ports, **`carrier 0`**, `Link detected: no`, `dmesg` mlx4 propre ;
+le **forçage 40G** (`ethtool -s speed 40000 autoneg off`) ne change rien non plus. La voie 1
+reste éteinte des deux côtés (et la voie 2 de `p6p1`) — un 40GBASE-R a besoin des **4 voies**.
+
+**Suite** : le lien ne verrouille toujours pas — reste le **sens NIC → FPGA** (dernier I2C :
+0/4) et le **DAC/CDR** ; `1-3.2` manque toujours (câble/port 2 du hub).
+
 ## 5. Fichiers
 
 - **Fiche** : `reports/rapport-usb-4-liens.md` · **JSON** : `reports/usb-4-liens.json`

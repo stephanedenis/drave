@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 17.2 h |
-| Tours | 5 |
-| Messages | 422 |
-| Appels d'outils | 466 |
+| Durée | 17.4 h |
+| Tours | 6 |
+| Messages | 439 |
+| Appels d'outils | 483 |
 | Fichiers touchés | 11 |
-| Commandes | 364 |
+| Commandes | 379 |
 | Sous-agents | 0 |
-| Commits | 21 |
+| Commits | 23 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -35,6 +35,8 @@
 **Tour 4** — reteste les 4 connexions usb et continue
 
 **Tour 5** — reteste les 4 connexions usb et continue
+
+**Tour 6** — essai encore
 
 ## 2. Déroulé, étape par étape
 
@@ -185,7 +187,56 @@ Donc le trajet **FPGA → NIC peut porter 4/4** (mesuré sur l'ancien design) : 
 
 **Synthèse produite :**
 
-⏵ Toujours 3/4 USB (1-3.2 échoue) ; les cartes sont retombées sur l'ancien design — je les reprogramme
+⏵ Deuxième retest fait et consigné : 3/4 USB, 1-3.3 devenue oscillante, optique mouvante
+
+\## Retest des 4 USB (14 h 44 → 14 h 50) — toujours 3/4, et **1-3.3 est devenue instable**
+
+| carte | état au retest | preuve |
+|---|---|---|
+| **1-3.1** | ✅ stable, **programmée** | `0xA5A501E4` (TX arrêté) |
+| **1-3.2** | ❌ **absente** | port 2 du hub : `Cannot enable. Maybe the USB cable is bad?` → `unable to enumerate USB device` (inchangé) |
+| **1-3.3** | ⚠️ **oscillante** | déconnectée/ré-énumérée **2 fois en 10 min** (Device 087 → 092) ; la programmation a échoué sur `LIBUSB_ERROR_NO_DEVICE` → **FPGA non configuré (`0xFFFFFFFF`)** |
+| **1-3.4** | ✅ stable, **programmée** | `0xA5A501E6` (TX stable) |
+
+À noter : les cartes étaient **retombées sur l'ancien design** (`0xA5A501E0`) entre mes deux passages — signe qu'elles ont été réalimentées/débranchées (l'image de flash se recharge au power-on). J'ai reprogrammé `1-3.1` et `1-3.4` ; `1-3.3` a lâché pendant sa programmation, son FPGA est resté non configuré.
+
+**L'optique bouge pendant les manipulations** :
+- 14 h 44 : `p6p1` 3/4 (voie 2 éteinte), `p6p2` 3/4 (voie 2 éteinte, voie 1 à **−5,12 dBm**) ;
+- 14 h 50 : `p6p1` 2/4 (voies 1 et 2 éteintes), `p6p2` **4/4** ;
+- **la voie éteinte suit le câblage** (`ch1` puis `ch2`) : c'est le **brin/connecteur**, pas une voie fixe du design ;
+- `carrier 0` sur les deux ports NIC.
+
+**Consigné et committé** : `reports/rapport-usb-4-liens.md` (§ 6), `reports/usb-4-liens.json`, `docs/pilotage/en-cours.md` — commit `2e36b2469` ; revue de documentation et état verts (1 987 mots).
+
+**Ce qu'il me faut pour continuer :**
+1. **Refixer/échanger le câble de `1-3.2`** (port 2 du hub — toujours le même message noyau) et **celui de `1-3.3`** (il se déconnecte tout seul, c'est pour ça que sa programmation échoue).
+2. Une fois les 4 USB stables : je reprogramme `1-3.3` et je relance le test de lien ; le **DAC 40G / module avec CDR** reste ce qui tranche pour le verrouillage, et la voie optique éteinte est à présent sur la voie 2 du câblage.
+
+Là, je ne peux pas programmer `1-3.3` de façon fiable tant que sa liaison USB tombe ; dis-moi quand les câbles sont fixés et je relance immédiatement le test des 4 + reprogrammation + mesure du lien.
+
+### Tour 6 — essai encore
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Retest the four USB links on the rig
+- bash — Check NIC link and optics
+- bash — Read statuses of the 3 reachable cards
+- bash — Reprogram the 3 cards with current design
+- job_output
+- bash — Read statuses, carrier and optics after programming
+- bash — Retrain NIC ports with all cards TX stable
+- bash — Record third retest in report, JSON and state
+- bash — Commit third USB retest and 1-3.1 fix
+- bash — Inspect i2cq project and i2c source
+- bash — Compare I2C RX source versions
+- bash — Inspect e40 top wrapper for I2C design
+- bash — Inspect l4 top VJTAG layout
+- bash — Force 40G on NIC ports and check link
+- … et 2 autres
+
+**Synthèse produite :**
+
+⏵ 1-3.1 est passée saine (0xA5A501E6) ; les 3 cartes TX stable, lien toujours down — je consigne
 
 ## 3. Travail accompli
 
@@ -247,7 +298,7 @@ Donc le trajet **FPGA → NIC peut porter 4/4** (mesuré sur l'ancien design) : 
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 324 autres
+- … et 339 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -409,4 +460,6 @@ Donc le trajet **FPGA → NIC peut porter 4/4** (mesuré sur l'ancien design) : 
 - A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %" 2>&1 | tail -6
 - A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down" 2>&1 | tail -6
 - A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage" 2>&1 | tail -5
+- A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0)" 2>&1 | tail -5
+- A5.4 — troisième essai : 3 cartes saines (0xA5A501E6), 1-3.2 toujours absente, forçage 40G sans lien" 2>&1 | tail -5
 

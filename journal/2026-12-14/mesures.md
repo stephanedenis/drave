@@ -4,11 +4,12 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 10:34 | `2384166c6` | A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 % | `en-cours.md`, `README.md`, `distribue.md` (+9) |
+| 14:51 | `2e36b2469` | A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 
 ## Chiffres du jour
 
@@ -18,11 +19,12 @@
 
 ## Sessions actives ce jour
 
-- `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` — Compléter sessions régime de nuit (début 2026-12-13 21:40, 17.2 h) → [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md)
+- `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` — Compléter sessions régime de nuit (début 2026-12-13 21:40, 17.4 h) → [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/rapport-placement-lot.md](../../reports/rapport-placement-lot.md)
+- [reports/rapport-usb-4-liens.md](../../reports/rapport-usb-4-liens.md)
 
 <!-- notes -->
 

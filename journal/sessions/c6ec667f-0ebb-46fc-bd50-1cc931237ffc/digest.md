@@ -7738,3 +7738,329 @@ started background job bash-364
   ```
 
 - **job_output** `{"job_id": "bash-364", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 2e36b2469] A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage
+ 13 files changed, 642 insertions(+), 25 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Deuxième retest fait et consigné : 3/4 USB, 1-3.3 devenue oscillante, optique mouvante
+
+## Retest des 4 USB (14 h 44 → 14 h 50) — toujours 3/4, et **1-3.3 est devenue instable**
+
+| carte | état au retest | preuve |
+|---|---|---|
+| **1-3.1** | ✅ stable, **programmée** | `0xA5A501E4` (TX arrêté) |
+| **1-3.2** | ❌ **absente** | port 2 du hub : `Cannot enable. Maybe the USB cable is bad?` → `unable to enumerate USB device` (inchangé) |
+| **1-3.3** | ⚠️ **oscillante** | déconnectée/ré-énumérée **2 fois en 10 min** (Device 087 → 092) ; la programmation a échoué sur `LIBUSB_ERROR_NO_DEVICE` → **FPGA non configuré (`0xFFFFFFFF`)** |
+| **1-3.4** | ✅ stable, **programmée** | `0xA5A501E6` (TX stable) |
+
+À noter : les cartes étaient **retombées sur l'ancien design** (`0xA5A501E0`) entre mes deux passages — signe qu'elles ont été réalimentées/débranchées (l'image de flash se recharge au power-on). J'ai reprogrammé `1-3.1` et `1-3.4` ; `1-3.3` a lâché pendant sa programmation, son FPGA est resté non configuré.
+
+**L'optique bouge pendant les manipulations** :
+- 14 h 44 : `p6p1` 3/4 (voie 2 éteinte), `p6p2` 3/4 (voie 2 éteinte, voie 1 à **−5,12 dBm**) ;
+- 14 h 50 : `p6p1` 2/4 (voies 1 et 2 éteintes), `p6p2` **4/4** ;
+- **la voie éteinte suit le câblage** (`ch1` puis `ch2`) : c'est le **brin/connecteur**, pas une voie fixe du design ;
+- `carrier 0` sur les deux ports NIC.
+
+**Consigné et committé** : `reports/rapport-usb-4-liens.md` (§ 6), `reports/usb-4-liens.json`, `docs/pilotage/en-cours.md` — commit `2e36b2469` ; revue de documentation et état verts (1 987 mots).
+
+**Ce qu'il me faut pour continuer :**
+1. **Refixer/échanger le câble de `1-3.2`** (port 2 du hub — toujours le même message noyau) et **celui de `1-3.3`** (il se déconnecte tout seul, c'est pour ça que sa programmation échoue).
+2. Une fois les 4 USB stables : je reprogramme `1-3.3` et je relance le test de lien ; le **DAC 40G / module avec CDR** reste ce qui tranche pour le verrouillage, et la voie optique éteinte est à présent sur la voie 2 du câblage.
+
+Là, je ne peux pas programmer `1-3.3` de façon fiable tant que sa liaison USB tombe ; dis-moi quand les câbles sont fixés et je relance immédiatement le test des 4 + reprogrammation + mesure du lien.
+
+
+## Tour 6
+
+### 👤 Utilisateur
+
+essai encore
+
+### 🤖 Assistant
+
+⏵ Nouvel essai des 4 USB et de l'état du lien
+
+- **bash** `{"command": "date; timeout 60 ssh rig 'echo \"=== USB 0403:6014 ===\"; lsusb 2>/dev/null | grep -i \"0403:6014\"; echo \"=== chemins ===\"; for d in /sys/bus/usb/devices/1-3.*; do [ -f \"$d/idVendor\" ] && printf \"%s %s:%s\\n\" \"$(basename $d)\" \"$(cat $d/idVendor)\" \"$(cat $d/idProduct)\"; done … [183 caractères tronqués]`
+
+  ```
+lun 14 déc 2026 14:59:29 EST
+=== USB 0403:6014 ===
+Bus 001 Device 069: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 098: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 103: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+=== chemins ===
+1-3.1 0403:6014
+1-3.3 0403:6014
+1-3.4 0403:6014
+=== dmesg recent ===
+[350464.857541] usb 1-3.1: new high-speed USB device number 103 using xhci_hcd
+[350465.093871] usb 1-3.1: New USB device found, idVendor=0403, idProduct=6014, bcdDevice= 9.00
+[350465.134510] usb 1-3.1: New USB device strings: Mfr=1, Product=2, SerialNumber=0
+[350465.149613] usb 1-3.1: Product: Single RS232-HS
+[350465.154177] usb 1-3.1: Manufacturer: FTDI
+[350465.168845] ftdi_sio 1-3.1:1.0: FTDI USB Serial Device converter detected
+[350465.184570] usb 1-3.1: Detected FT232H
+[350465.196751] usb 1-3.1: FTDI USB Serial Device converter now attached to ttyUSB1
+  ```
+
+- **bash** `{"command": "echo \"=== NIC ===\"; for d in p6p1 p6p2; do printf \"%s carrier=\" \"$d\"; cat /sys/class/net/$d/carrier 2>&1; /usr/sbin/ethtool $d 2>&1 | grep -E \"Link detected\"; done; for d in p6p1 p6p2; do echo \"== OMA $d\"; timeout 60 docker run --rm --privileged --pid=host --net=host alpine ns … [148 caractères tronqués]`
+
+  ```
+=== NIC ===
+p6p1 carrier=0
+	Link detected: no
+p6p2 carrier=0
+	Link detected: no
+== OMA p6p1
+	Receiver signal OMA (Channel 1)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 2)           : 0.0001 mW / -40.00 dBm
+	Receiver signal OMA (Channel 3)           : 0.0055 mW / -22.60 dBm
+	Receiver signal OMA (Channel 4)           : 0.0209 mW / -16.80 dBm
+== OMA p6p2
+	Receiver signal OMA (Channel 1)           : 0.0038 mW / -24.20 dBm
+	Receiver signal OMA (Channel 2)           : 0.0043 mW / -23.67 dBm
+	Receiver signal OMA (Channel 3)           : 0.0024 mW / -26.20 dBm
+	Receiver signal OMA (Channel 4)           : 0.0180 mW / -17.45 dBm
+  ```
+
+- **bash** `{"command": "timeout 200 ssh rig 'for loc in 1-3.1 1-3.3 1-3.4; do printf \"%s: \" \"$loc\"; timeout 60 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read3.cfg 2>&1 | grep -E \"lecture [0-9]|Error|no device\" | tail -3 | tr \"\\n\" \" \"; echo; done' 2>&1", "description": "R … [39 caractères tronqués]`
+
+  ```
+1-3.1: lecture 0 : a5a501e0 lecture 1 : a5a501e0 lecture 2 : a5a501e0 
+1-3.3: lecture 0 : ffffffff lecture 1 : ffffffff lecture 2 : ffffffff 
+1-3.4: lecture 0 : a5a501e6 lecture 1 : a5a501e6 lecture 2 : a5a501e6
+  ```
+
+### 🤖 Assistant
+
+⏵ Toujours 3/4 (1-3.2 absent) ; 1-3.3 non configurée, 1-3.1 en ancien design — je reprogramme les 3
+
+- **bash** `{"command": "timeout 1200 ssh rig 'for loc in 1-3.3 1-3.1 1-3.4; do printf \"%s prog: \" \"$loc\"; t0=$(date +%s); timeout 400 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029 … [297 caractères tronqués]`
+
+  ```
+started background job bash-368
+  ```
+
+- **job_output** `{"job_id": "bash-368", "timeout_ms": 300000, "wait": true}`
+
+  ```
+1-3.3 prog: exit=0 dt=43s svf file programmed successfully for 20 commands with 0 errors
+1-3.1 prog: exit=0 dt=43s svf file programmed successfully for 20 commands with 0 errors
+1-3.4 prog: exit=0 dt=42s svf file programmed successfully for 20 commands with 0 errors
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "timeout 200 ssh rig 'for loc in 1-3.3 1-3.1 1-3.4; do printf \"%s: \" \"$loc\"; timeout 60 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read3.cfg 2>&1 | grep -E \"lecture [0-9]|Error|no device\" | tail -3 | tr \"\\n\" \" \"; echo; done' 2>&1; echo \"=== lien/op … [385 caractères tronqués]`
+
+  ```
+1-3.3: lecture 0 : 00000000 lecture 1 : a5a501e6 lecture 2 : a5a501e6 
+1-3.1: lecture 0 : 00000000 lecture 1 : a5a501e6 lecture 2 : a5a501e6 
+1-3.4: lecture 0 : 00000000 lecture 1 : a5a501e6 lecture 2 : a5a501e6 
+=== lien/optique ===
+p6p1 carrier=0
+  ch 1)           : 0.0001 mW / -40.00 dBm   ch 2)           : 0.0001 mW / -40.00 dBm   ch 3)           : 0.0055 mW / -22.60 dBm   ch 4)           : 0.0200 mW / -16.99 dBm 
+p6p2 carrier=0
+  ch 1)           : 0.0001 mW / -40.00 dBm   ch 2)           : 0.0052 mW / -22.84 dBm   ch 3)           : 0.0055 mW / -22.60 dBm   ch 4)           : 0.0153 mW / -18.15 dBm
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 3 cartes joignables sont maintenant saines (0xA5A501E6) — je relance le lien NIC
+
+- **bash** `{"command": "for d in p6p1 p6p2; do echo \"=== $d ===\"; timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c \"ip link set $d down; sleep 1; ip link set $d up; sleep 4; printf carrier=; cat /sys/class/net/$d/carrier; ethtool $d | grep -E 'Link detected … [267 caractères tronqués]`
+
+  ```
+=== p6p1 ===
+carrier=0
+	Speed: Unknown!
+	Link detected: no
+=== p6p2 ===
+carrier=0
+	Speed: Unknown!
+	Link detected: no
+=== dmesg ===
+[397398.489935] [T1277757] mlx4_en: p6p1: Link Down
+[397402.069573] [T1277873] mlx4_en: p6p2: Close port called
+[397403.111335] [T1277878] mlx4_en: p6p2: Steering Mode 1
+[397403.135078] [T1277878] mlx4_en: p6p2: Link Down
+[402785.000638] [T1323748] mlx4_en: p6p1: Close port called
+[402786.042770] [T1323754] mlx4_en: p6p1: Steering Mode 1
+[402786.066696] [T1323754] mlx4_en: p6p1: Link Down
+[402790.655611] [T1323877] mlx4_en: p6p2: Close port called
+[402791.696664] [T1323886] mlx4_en: p6p2: Steering Mode 1
+[402791.719636] [T1323886] mlx4_en: p6p2: Link Down
+  ```
+
+### 🤖 Assistant
+
+⏵ 1-3.1 est passée saine (0xA5A501E6) ; les 3 cartes TX stable, lien toujours down — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path('reports/usb-4-liens.json'); j = json.load(open(p))\nj['troisieme_retest_15h'] = {\n  \"usb\": {\"presents\": [\"1-3.1\", \"1-3.3\", \"1-3.4\"], \"absents\": [\"1-3.2\"], \"to … [3647 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1984 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1066 fiche(s) · 1550 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-usb-4-liens.md reports/usb-4-liens.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -m \"A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier  … [104 caractères tronqués]`
+
+  ```
+started background job bash-372
+  ```
+
+- **bash** `{"command": "ls -la /home/stephane/fpga-work/i2cq/*.v /home/stephane/fpga-work/i2cq/ring_top.qsf 2>/dev/null; echo ---; cat /home/stephane/fpga-work/i2cq/ring_top.qsf 2>/dev/null | head -20; echo ---; grep -n \"8'h2A\\|sh<=8'h00\\|VERILOG_FILE\\|TOP_LEVEL\" /home/stephane/fpga-work/i2cq/i2c_qsfp.v / … [117 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 1446 11 déc 13:59 /home/stephane/fpga-work/i2cq/ring_top.qsf
+-rw-r--r--. 1 stephane stephane 4648 11 déc 14:14 /home/stephane/fpga-work/i2cq/ring_top.v
+---
+set_global_assignment -name FAMILY "Stratix V"
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name TOP_LEVEL_ENTITY i2c_qsfp
+set_global_assignment -name VERILOG_FILE ring_top.v
+set_global_assignment -name SDC_FILE ring_top.sdc
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS "AS INPUT TRI-STATED"
+set_location_assignment PIN_M23 -to CLK_125M
+set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+set_location_assignment PIN_AB24 -to I2C_QSFP0_SCL
+set_location_assignment PIN_AC24 -to I2C_QSFP0_SDA
+set_location_assignment PIN_AA25 -to I2C_QSFP1_SCL
+set_location_assignment PIN_AB25 -to I2C_QSFP1_SDA
+set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SCL
+set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SDA
+set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP1_SCL
+set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP1_SDA
+set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SDA
+set_instance_assignment -name SLEW_RAT
+… [378 caractères tronqués]
+  ```
+
+- **bash** `{"command": "wc -l /home/stephane/fpga-work/i2cq/ring_top.v /home/stephane/fpga-work/e40/i2c_qsfp.v; echo ---; grep -n \"vjtag\\|VIR\\|rbidx\\|acc\\|8'h2A\\|8'hA0\\|S_RX\\|data\" /home/stephane/fpga-work/e40/i2c_qsfp.v | head -30; echo ---; diff <(head -30 /home/stephane/fpga-work/i2cq/ring_top.v) < … [112 caractères tronqués]`
+
+  ```
+118 /home/stephane/fpga-work/i2cq/ring_top.v
+ 108 /home/stephane/fpga-work/e40/i2c_qsfp.v
+ 226 total
+---
+9:    output reg  [31:0] data,
+21:      S_IDLE=0, S_START=1, S_TX=2, S_TXACK=3, S_RSTART=4, S_RX=5, S_RXACK=6, S_STOP=7, S_DONE=8;
+24:    reg [7:0] sh; reg [1:0] widx; reg [2:0] rbidx;
+25:    reg [31:0] acc; reg [26:0] wait_cnt;
+27:    wire [7:0] wdata = (widx==2'd0)?8'hA0:(widx==2'd1)?8'h2A:8'hA1;
+32:            sh<=8'd0; widx<=2'd0; rbidx<=3'd0; acc<=32'd0; data<=32'd0; wait_cnt<=27'd0; done<=1'b0;
+37:                widx<=2'd0; rbidx<=3'd0; acc<=32'd0; wait_cnt<=27'd0; done<=1'b0;
+44:                default: begin sda_oe<=1'b1; ph<=2'd0; sh<=wdata; bitn<=3'd0; st<=S_TX; end
+63:                    else st<=S_RX;
+74:            S_RX: begin
+79:                    acc<={acc[30:0], sda_in}; scl_oe<=1'b1; ph<=2'd0;
+80:                    if (bitn==3'd7) st<=S_RXACK; else bitn<=bitn+3'd1;
+84:            S_RXACK: begin
+86:                2'd0: begin scl_oe<=1'b1; sda_oe<=(rbidx==3'd3)?1'b0:1'b1; ph<=2'd1; end
+89:                               if (rbidx==3'd3) st<=S_STOP;
+90:                               else begin rbidx<=rbidx+3'd1; st<=S_RX; end end
+101:                data<=acc; d
+… [998 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la /home/stephane/fpga-work/e40/*.v /home/stephane/fpga-work/e40/*.sv 2>/dev/null; echo ---; grep -n \"i2c_qsfp\\|vjtag\\|VIR\\|altera_virtual\\|data\\[\" /home/stephane/fpga-work/e40/ring_top.v 2>/dev/null | head -20; echo ---; grep -n \"i2c_qsfp\\|vjtag\\|altera_virtual\\|VIR\" /h … [117 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 4314 12 déc 22:05 /home/stephane/fpga-work/e40/i2c_qsfp.v
+-rw-r--r--. 1 stephane stephane 8271 13 déc 00:10 /home/stephane/fpga-work/e40/ring_top.v
+---
+22:    wire q0_mod = (q0_data[31:24] == 8'h0D);
+26:    wire q1_mod = (q1_data[31:24] == 8'h0D);
+31:    i2c_qsfp u_i2c0 (.clk(CLK_125M), .rst(rst), .scl_oe(q0_scl_oe), .sda_oe(q0_sda_oe),
+33:    i2c_qsfp u_i2c1 (.clk(CLK_125M), .rst(rst), .scl_oe(q1_scl_oe), .sda_oe(q1_sda_oe),
+138:                    if (u_rdata[8]) mif_st <= 4'd6;
+---
+83:set_global_assignment -name VERILOG_FILE i2c_qsfp.v
+  ```
+
+- **bash** `{"command": "cd /home/stephane/fpga-work/e40 && grep -n \"vjtag\\|VIR\\|sld_virtual\\|ir_in\\|dr_in\\|dr_out\\|user\" ring_top.v | head -20; echo ---; sed -n 1,60p ring_top.v", "description": "Inspect l4 top VJTAG layout"}`
+
+  ```
+51:    sld_virtual_jtag #(.sld_ir_width(2)) u_vj (
+55:        .ir_in              (vj_ir),
+---
+// ring_top — premier lien 40G sur QSFP1 (bank B2R), refclk T7/T6.
+// Le MAC/PCS 40GBASE-R est l'IP alt_e40_e100 (Qsys e40), 4 voies a 10,3125 Gbps.
+module ring_top (
+    input  wire       CLK_QSFP,   // 644,53125 MHz, REFCLK1B2R (T7/T6)
+    input  wire       CLK_125M,   // 125 MHz, statut / MAC client
+    input  wire [3:0] RX,         // QSFP1 RX : K2/H2/F2/D2
+    output wire [3:0] TX,         // QSFP1 TX : J4/G4/E4/C4
+    output wire [7:0] LEDS,
+    inout  wire       I2C_QSFP0_SCL,
+    inout  wire       I2C_QSFP0_SDA,
+    inout  wire       I2C_QSFP1_SCL,
+    inout  wire       I2C_QSFP1_SDA
+);
+    wire lanes_deskewed, tx_lanes_stable, local_fault, remote_fault;
+    wire [559:0] rc_to;
+    wire [367:0] rc_from;
+    wire reconfig_busy;
+
+    // --- I2C vers les cages QSFP (lecture du module) ---
+    wire q0_scl_oe, q0_sda_oe, q1_scl_oe, q1_sda_oe;
+    wire [31:0] q0_data, q1_data;
+    wire q0_mod = (q0_data[31:24] == 8'h0D);
+    wire q0_done, q1_done;
+    
+    
+    wire q1_mod = (q1_data[31:24] == 8'h0D);
+    assign I2C_QSFP0_SCL = q0_scl_oe ? 1'b0 : 1'bz;
+    assign I2C_QSFP0_SDA = q0_sda_
+… [1625 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for d in p6p1 p6p2; do echo \"=== $d ===\"; timeout 60 docker run --rm --privileged --pid=host --net=host alpine nsenter -t 1 -m -u -i -n sh -c \"ethtool -s $d speed 40000 autoneg off 2>&1; sleep 3; printf carrier=; cat /sys/class/net/$d/carrier; ethtool $d | grep -E 'Link detected|Spee … [273 caractères tronqués]`
+
+  ```
+=== p6p1 ===
+carrier=0
+	Speed: Unknown!
+	Auto-negotiation: off
+	Link detected: no
+=== p6p2 ===
+carrier=0
+	Speed: Unknown!
+	Auto-negotiation: off
+	Link detected: no
+=== dmesg ===
+[402791.696664] [T1323886] mlx4_en: p6p2: Steering Mode 1
+[402791.719636] [T1323886] mlx4_en: p6p2: Link Down
+[402863.826242] [T1325537] mlx4_en: p6p1: Setting Speed to 40000
+[402863.826340] [T1325537] mlx4_en: p6p1: Port link mode changed, restarting port...
+[402863.859056] [T1325537] mlx4_en: p6p1: Steering Mode 1
+[402867.454219] [T1325732] mlx4_en: p6p2: Setting Speed to 40000
+[402867.454325] [T1325732] mlx4_en: p6p2: Port link mode changed, restarting port...
+[402867.487582] [T1325732] mlx4_en: p6p2: Steering Mode 1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path('reports/usb-4-liens.json'); j = json.load(open(p))\nj['troisieme_retest_15h']['force_40G'] = \"ethtool -s speed 40000 autoneg off sur les deux ports : carrier 0, Link detecte … [1227 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1986 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1066 fiche(s) · 1550 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-usb-4-liens.md reports/usb-4-liens.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -m \"A5.4 — troisième essai : 3 cartes saines (0xA5A501E6), 1-3.2 toujours absente, forçage 40G sans lien\" 2>&1 … [94 caractères tronqués]`
+
+  ```
+started background job bash-379
+  ```
+
+- **job_output** `{"job_id": "bash-379", "timeout_ms": 240000, "wait": true}`
