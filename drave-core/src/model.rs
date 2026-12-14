@@ -2920,6 +2920,11 @@ pub struct Model {
     pub stop_id2: Option<u32>,
     /// Postes de temps cumulés, en secondes (diagnostic).
     pub prof: [f64; 6],
+    /// **Chronomètre PAR COUCHE (A6.2)** : quatre postes + le total du corps de la
+    /// couche, en secondes cumulées. `None` = éteint ; activé par `--chrono-couches`.
+    /// Le total est la seule colonne comparable entre le chemin par lots et le chemin
+    /// jeton par jeton — les postes n'ont pas la même définition dans les deux.
+    pub chrono_couches: Option<Vec<[f64; 5]>>,
     /// Nom du tenseur de la tête de sortie : `output.weight` s'il existe,
     /// sinon `token_embd.weight` (poids liés). Les modèles non liés — le
     /// Qwen2.5-1.5B en fait partie — ont une matrice de sortie **différente**
@@ -5105,7 +5110,7 @@ la règle de placement ne tranche pas, les drapeaux restent maîtres");
             swa_pattern,
             attn_sinks: if fenetre > 0 { 0 } else { 4 },
             seuil_push: 0.22,
-            stop_id: None, stop_id2: None, prof: [0.0; 6],
+            stop_id: None, stop_id2: None, prof: [0.0; 6], chrono_couches: None,
             tete,
             tete_gpu, tete_gpu_q6k, head4, tete_restreinte: None,
             normes_tete: None, ordre_normes: None, tete_garantie: None,
@@ -5474,6 +5479,43 @@ PLUS LENT que le cache de pages du noyau (ctx 32 : +4 % à 4 Go, +21 % à 32 Go 
             self.profil_experts = Some(vec![0u64; self.cfg.n_layer * self.cfg.n_expert]);
         }
         self.profil_jetons = 0;
+    }
+
+    /// Active le chronomètre PAR COUCHE (A6.2) : quatre postes + le total de chaque couche.
+    pub fn activer_chrono_couches(&mut self) {
+        self.chrono_couches = Some(vec![[0.0; 5]; self.cfg.n_layer]);
+    }
+
+    /// Rapport du chronomètre par couche (A6.2) : ms par jeton, quatre postes + total.
+    /// `None` si le chronomètre n'est pas activé. Le total est le corps de la couche
+    /// (norme d'entrée comprise) ; la somme des couches est une PARTIE de la passe —
+    /// ce qui reste (embedding, tête, notation) est le contrôle de borne.
+    pub fn rapport_chrono_couches(&self, n_tok: f64) -> Option<String> {
+        let c = self.chrono_couches.as_ref()?;
+        if !(n_tok > 0.0) { return None; }
+        let mut out = String::from("chronomètre par couche (ms/jeton ; total = corps de la couche)\n");
+        out.push_str(&format!("  {:>6} {:>9} {:>7} {:>10} {:>7} {:>9}\n",
+                              "couche", "matvec", "rope", "attention", "mlp", "total"));
+        let mut somme = 0.0;
+        let mut somme_postes = 0.0;
+        let (mut mini, mut maxi) = (f64::MAX, 0.0f64);
+        for (l, v) in c.iter().enumerate() {
+            let ms = |x: f64| x / n_tok * 1e3;
+            somme += v[4];
+            somme_postes += v[0] + v[1] + v[2] + v[3];
+            if v[4] > 0.0 { mini = mini.min(v[4]); maxi = maxi.max(v[4]); }
+            out.push_str(&format!("  {:>6} {:>9.3} {:>7.3} {:>10.3} {:>7.3} {:>9.3}\n",
+                                  l, ms(v[0]), ms(v[1]), ms(v[2]), ms(v[3]), ms(v[4])));
+        }
+        if somme_postes > somme * 1.02 {
+            out.push_str("  ⚠ postes NON additifs : le poste `attention` du chemin jeton commence avant\n\
+                            la projection qkv (il la contient avec `rope`) — lire le total et le mlp.\n");
+        }
+        out.push_str(&format!("  somme des couches : {:.3} s pour {:.0} jetons · total par jeton {:.3} ms · couche la plus lente {:.3} ms · la plus rapide {:.3} ms\n",
+                              somme, n_tok, somme / n_tok * 1e3,
+                              maxi / n_tok * 1e3,
+                              if mini.is_finite() { mini / n_tok * 1e3 } else { 0.0 }));
+        Some(out)
     }
 
     /// Compte les neurones actifs d'une couche FFN pour le jeton courant.
@@ -6170,6 +6212,7 @@ l'attention par lots est DENSE. Utiliser --lot 1 pour l'attention creuse.", self
             }
         };
         for l in self.couche_debut..self.couche_fin {
+            let t_couche = Instant::now();
             let lay = &self.layers[l];
             // 1. norme d'entrée du lot
             for i in 0..t {
@@ -6236,7 +6279,9 @@ l'attention par lots est DENSE. Utiliser --lot 1 pour l'attention creuse.", self
             q.copy_from_slice(&qa);
             k.copy_from_slice(&ka);
             v.copy_from_slice(&va);
-            self.prof[0] += t_proj.elapsed().as_secs_f64();
+            let d_proj = t_proj.elapsed().as_secs_f64();
+            self.prof[0] += d_proj;
+            if let Some(c) = self.chrono_couches.as_mut() { c[l][0] += d_proj; }
             let t_att = Instant::now();
             // 3. normes de tête, rotation, écriture du cache, attention
             for i in 0..t {
@@ -6383,7 +6428,9 @@ l'attention par lots est DENSE. Utiliser --lot 1 pour l'attention creuse.", self
                 }
                 self.attn_events += (nh * (n - lo)) as u64;
             }
-            self.prof[2] += t_att.elapsed().as_secs_f64();
+            let d_att = t_att.elapsed().as_secs_f64();
+            self.prof[2] += d_att;
+            if let Some(c) = self.chrono_couches.as_mut() { c[l][2] += d_att; }
             let t_ffn = Instant::now();
             // 4. projection de sortie du lot, résidu, norme du FFN
             {
@@ -6601,7 +6648,12 @@ Utilisez `--lot 1`, ou implémentez les experts partagés ici");
                     }
                 }
             }
-            self.prof[3] += t_ffn.elapsed().as_secs_f64();
+            let d_ffn = t_ffn.elapsed().as_secs_f64();
+            self.prof[3] += d_ffn;
+            if let Some(c) = self.chrono_couches.as_mut() {
+                c[l][3] += d_ffn;
+                c[l][4] += t_couche.elapsed().as_secs_f64();
+            }
         }
         // La tete partielle est une SONDE : elle ne rend pas le flux brut.
         if self.flux_brut || (self.couche_fin < self.cfg.n_layer && !self.tete_partielle) {
@@ -7824,6 +7876,7 @@ change (vivacité). Ce chiffre ne vaut pas comme référence.");
                     }
                 }
             }
+            let t_couche = Instant::now();
             let lay = &layers[l];
             // **Engram (V4.1)** : l'injection se fait AVANT les mélanges du
             // raccord d'entrée — la référence écrit `residual = self.engram(
@@ -8009,7 +8062,9 @@ dynamique de {dyn_:.3e} (relatif {:.2e})", mx / dyn_.max(1e-9));
                 Self::matvec(pool, g, &lay.wq, &hn, &mut q, events, &mut paires[0], self.act_levels, self.act_thresh, tk(0), self.act_renorm, &mut scratch, self.seuil_push);
                 Self::matvec(pool, g, &lay.wk, &hn, &mut k, events, &mut paires[0], self.act_levels, self.act_thresh, tk(1), self.act_renorm, &mut scratch, self.seuil_push);
                 Self::matvec(pool, g, &lay.wv, &hn, &mut v, events, &mut paires[0], self.act_levels, self.act_thresh, tk(2), self.act_renorm, &mut scratch, self.seuil_push);
-                self.prof[0] += tm.elapsed().as_secs_f64();
+                let d_matvec = tm.elapsed().as_secs_f64();
+                self.prof[0] += d_matvec;
+                if let Some(c) = self.chrono_couches.as_mut() { c[l][0] += d_matvec; }
                 // Qwen3 normalise chaque tête de Q et K avant la rotation.
                 if lay.q_norm.is_some() || lay.k_norm.is_some() {
                     let mut tmp = vec![0f32; hd];
@@ -8043,7 +8098,9 @@ dynamique de {dyn_:.3e} (relatif {:.2e})", mx / dyn_.max(1e-9));
                     Self::creuse_tetes(&mut q, nh, hd, self.qk_topk);
                     Self::creuse_tetes(&mut k, nkv, hd, self.qk_topk);
                 }
-                self.prof[1] += tr.elapsed().as_secs_f64();
+                let d_rope = tr.elapsed().as_secs_f64();
+                self.prof[1] += d_rope;
+                if let Some(c) = self.chrono_couches.as_mut() { c[l][1] += d_rope; }
                 // écriture du cache KV à la position courante
                 {
                     let kvc = &mut kv[l];
@@ -8361,7 +8418,9 @@ dynamique de {dyn_:.3e} (relatif {:.2e})", mx / dyn_.max(1e-9));
             // Chronométré APRÈS la branche : les deux chemins d'attention
             // doivent apparaître dans le même poste, sinon la comparaison des
             // profils entre un modèle MLA et un modèle dense serait fausse.
-            self.prof[2] += ta.elapsed().as_secs_f64();
+            let d_att = ta.elapsed().as_secs_f64();
+            self.prof[2] += d_att;
+            if let Some(c) = self.chrono_couches.as_mut() { c[l][2] += d_att; }
             let tf = Instant::now();
             // `att` est dimensionné en `nh × head_dim`, mais un chemin MLA n'en
             // remplit que `nh × vd` : passer le tampon entier quantifiait des
@@ -8673,7 +8732,12 @@ dynamique de {dyn_:.3e} (relatif {:.2e})", mx / dyn_.max(1e-9));
                     eprintln!("[etat] couche {l:3} pos {pos} : |x| {:.4e} · |att| {:.4e} · \
 |ffn| {:.4e}", n2.sqrt(), na.sqrt(), nd.sqrt());
                 }
-                self.prof[3] += tf.elapsed().as_secs_f64();
+                let d_ffn = tf.elapsed().as_secs_f64();
+                self.prof[3] += d_ffn;
+                if let Some(c) = self.chrono_couches.as_mut() {
+                    c[l][3] += d_ffn;
+                    c[l][4] += t_couche.elapsed().as_secs_f64();
+                }
                 continue;
             }
             Self::matvec(pool, g, &lay.wgate, &hn, &mut gate, events, &mut paires[2], self.act_levels, self.act_thresh, tk(4), self.act_renorm, &mut scratch, self.seuil_push);
@@ -8742,7 +8806,12 @@ dynamique de {dyn_:.3e} (relatif {:.2e})", mx / dyn_.max(1e-9));
                 eprintln!("[etat] couche {l:3} pos {pos} : |x| {:.4e} · |att| {:.4e} · \
 |ffn| {:.4e} (dense)", n2.sqrt(), na.sqrt(), nd.sqrt());
             }
-            self.prof[3] += tf.elapsed().as_secs_f64();
+            let d_ffn = tf.elapsed().as_secs_f64();
+            self.prof[3] += d_ffn;
+            if let Some(c) = self.chrono_couches.as_mut() {
+                c[l][3] += d_ffn;
+                c[l][4] += t_couche.elapsed().as_secs_f64();
+            }
         }
         // **Coupure de grappe** : on rend le flux résiduel BRUT, tel qu'il est —
         // et pour un modèle à hyper-connexions, cela veut dire les `hc` copies,

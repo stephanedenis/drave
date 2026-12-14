@@ -3094,3 +3094,1139 @@ started background job bash-140
   ```
 
 - **job_output** `{"job_id": "bash-140", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 606d46c3f] Sessions — rapport de clôture de Mémoire & pont (session sans trace DSH) : trois fiches, trois JSON, passe 95/97
+ 16 files changed, 161 insertions(+), 28 deletions(-)
+ create mode 100644 journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sessions closes ; je démarre A6.2 — chronomètre par couche dans le moteur
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "old_string": "    /// Postes de temps cumulés, en secondes (diagnostic).\n    pub prof: [f64; 6],", "new_string": "    /// Postes de temps cumulés, en secondes (diagnostic).\n    pub prof: [f64; 6],\n    /// ** … [381 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs": file has not been read — read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "offset": 2915, "limit": 12}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "offset": 5102, "limit": 12}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "offset": 5464, "limit": 16}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "offset": 6168, "limit": 12}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+2915:     pub seuil_push: f32,
+2916:     /// Token d'arrêt (EOS / <|im_end|>) : la génération s'interrompt dessus.
+2917:     pub stop_id: Option<u32>,
+2918:     /// Second jeton d'arrêt : gpt-oss termine par `<|return|>` **ou**
+2919:     /// `<|end|>` selon le canal.
+2920:     pub stop_id2: Option<u32>,
+2921:     /// Postes de temps cumulés, en secondes (diagnostic).
+2922:     pub prof: [f64; 6],
+2923:     /// Nom du tenseur de la tête de sortie : `output.weight` s'il existe,
+2924:     /// sinon `token_embd.weight` (poids liés). Les modèles non liés — le
+2925:     /// Qwen2.5-1.5B en fait partie — ont une matrice de sortie **différente**
+2926:     /// de la table d'embedding ; lire la mauvaise donne une perplexité de
+
+(Showing lines 2915-2926 of 10415. Use offset=2927 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+5102:             }),
+5103:             profil_jetons: 0,
+5104:             attn_window: fenetre,
+5105:             swa_pattern,
+5106:             attn_sinks: if fenetre > 0 { 0 } else { 4 },
+5107:             seuil_push: 0.22,
+5108:             stop_id: None, stop_id2: None, prof: [0.0; 6],
+5109:             tete,
+5110:             tete_gpu, tete_gpu_q6k, head4, tete_restreinte: None,
+5111:             normes_tete: None, ordre_normes: None, tete_garantie: None,
+5112:             tete_calculees: 0, tete_appels_g: 0,
+5113:             sinks_vus, kv_gpu, attn_gpu_part: Vec::new(),
+
+(Showing lines 5102-5113 of 10415. Use offset=5114 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+5464:             for m in v.iter_mut() { m.yarn_compresse = None; }
+5465:         }
+5466:     }
+5467: 
+5468:     /// Active le profilage des neurones et alloue les compteurs.
+5469:     pub fn activer_profil_neurones(&mut self) {
+5470:         let largeur = self.cfg.ffn.max(self.cfg.ffn_exp);
+5471:         self.profil_neurones = Some((vec![0u64; self.cfg.n_layer * largeur],
+5472:                                      vec![0f64; self.cfg.n_layer * largeur]));
+5473:         if self.cfg.n_expert > 0 {
+5474:             self.profil_experts = Some(vec![0u64; self.cfg.n_layer * self.cfg.n_expert]);
+5475:         }
+5476:         self.profil_jetons = 0;
+5477:     }
+5478: 
+5479:     /// Compte les neurones actifs d'une couche FFN pour le jeton courant.
+
+(Showing lines 5464-5479 of 10415. Use offset=5480 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+6168:                     dst[i * n + j] = if r.abs() > se { r } else { 0 };
+6169:                 }
+6170:             }
+6171:         };
+6172:         for l in self.couche_debut..self.couche_fin {
+6173:             let lay = &self.layers[l];
+6174:             // 1. norme d'entrée du lot
+6175:             for i in 0..t {
+6176:                 let r = &x[i * h..(i + 1) * h];
+6177:                 Self::rmsnorm(r, &lay.attn_norm, self.cfg.eps, &mut hn[i * h..(i + 1) * h]);
+6178:             }
+6179:             quantifier(&hn, &mut xi, &mut sx, self.act_levels, self.act_thresh);
+
+(Showing lines 6168-6179 of 10415. Use offset=6180 to continue.)
+</content>
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 14, "offset": 7818}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 10, "offset": 8670}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 8, "offset": 8008}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 8, "offset": 8360}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+7818:             // sait rien avant d'avoir calculé la couche.
+7819:             if prelecture_on && prelecture_dense && fils_prelecture > 0 {
+7820:                 if let Some(suivante) = layers.get(l + 1) {
+7821:                     let plages = suivante.plages_denses();
+7822:                     if !plages.is_empty() {
+7823:                         crate::gguf::prelecture_parallele(&plages, fils_prelecture);
+7824:                     }
+7825:                 }
+7826:             }
+7827:             let lay = &layers[l];
+7828:             // **Engram (V4.1)** : l'injection se fait AVANT les mélanges du
+7829:             // raccord d'entrée — la référence écrit `residual = self.engram(
+7830:             // previous_post, …)` PUIS `mhc_pre(residual, …)` — et sur le flux
+7831:             // ENTIER (`hc` copies), chaque copie ayant sa porte. Les 24 rangées
+
+(Showing lines 7818-7831 of 10415. Use offset=7832 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+8670:                     let n2: f32 = x.iter().map(|v| v * v).sum();
+8671:                     let na: f32 = att.iter().map(|v| v * v).sum();
+8672:                     let nd: f32 = down.iter().map(|v| v * v).sum();
+8673:                     eprintln!("[etat] couche {l:3} pos {pos} : |x| {:.4e} · |att| {:.4e} · \
+8674: |ffn| {:.4e}", n2.sqrt(), na.sqrt(), nd.sqrt());
+8675:                 }
+8676:                 self.prof[3] += tf.elapsed().as_secs_f64();
+8677:                 continue;
+8678:             }
+8679:             Self::matvec(pool, g, &lay.wgate, &hn, &mut gate, events, &mut paires[2], self.act_levels, self.act_thresh, tk(4), self.act_renorm, &mut scratch, self.seuil_push);
+
+(Showing lines 8670-8679 of 10415. Use offset=8680 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+8008:             } else {
+8009:                 Self::matvec(pool, g, &lay.wq, &hn, &mut q, events, &mut paires[0], self.act_levels, self.act_thresh, tk(0), self.act_renorm, &mut scratch, self.seuil_push);
+8010:                 Self::matvec(pool, g, &lay.wk, &hn, &mut k, events, &mut paires[0], self.act_levels, self.act_thresh, tk(1), self.act_renorm, &mut scratch, self.seuil_push);
+8011:                 Self::matvec(pool, g, &lay.wv, &hn, &mut v, events, &mut paires[0], self.act_levels, self.act_thresh, tk(2), self.act_renorm, &mut scratch, self.seuil_push);
+8012:                 self.prof[0] += tm.elapsed().as_secs_f64();
+8013:                 // Qwen3 normalise chaque tête de Q et K avant la rotation.
+8014:                 if lay.q_norm.is_some() || lay.k_norm.is_some() {
+8015:                     let mut tmp = vec![0f32; hd];
+
+(Showing lines 8008-8015 of 10415. Use offset=8016 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+8360:             }
+8361:             // Chronométré APRÈS la branche : les deux chemins d'attention
+8362:             // doivent apparaître dans le même poste, sinon la comparaison des
+8363:             // profils entre un modèle MLA et un modèle dense serait fausse.
+8364:             self.prof[2] += ta.elapsed().as_secs_f64();
+8365:             let tf = Instant::now();
+8366:             // `att` est dimensionné en `nh × head_dim`, mais un chemin MLA n'en
+8367:             // remplit que `nh × vd` : passer le tampon entier quantifiait des
+
+(Showing lines 8360-8367 of 10415. Use offset=8368 to continue.)
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('drave-core/src/model.rs')\nt = p.read_text()\n\ndef rep(old, new, n=1):\n    global t\n    c = t.count(old)\n    assert c == n, f\"attendu {n}, trouvé {c} : {old[:70]!r}\"\n    t … [6749 caractères tronqués]`
+
+  ```
+model.rs : 14 remplacements appliqués
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 10, "offset": 1459}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 10, "offset": 1860}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 12, "offset": 8372}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 10, "offset": 2228}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+1459:     /// **C2 — récurrence** : poids de la sortie du pas précédent réinjectée dans l'entrée du pas
+1460:     /// courant (`0.0` = pas de récurrence, et c'est la valeur par défaut).
+1461:     recurrence: f32,
+1462:     config: bool,
+1463:     /// Profilage des neurones « chauds » (idée de PowerInfer) et fichier de
+1464:     /// sortie du classement.
+1465:     profil_neurones: bool, neurones_sortie: Option<String>,
+1466:     /// Détection du matériel et plan de configuration, sans charger de modèle.
+1467:     materiel: bool,
+1468:     /// Sonde d'accès mmappé à la table d'engram : combien d'entrées lire, à des
+
+(Showing lines 1459-1468 of 9276. Use offset=1469 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+1860:         flux, session, chat, ctx: ctx_opt, threads: threads_opt, abits: abits_opt,
+1861:         ctx_impose, threads_impose, abits_impose, dense, auto, q4, b6, attn_sinks_impose,
+1862:         keep, attn_window, swa_pattern, sans_fenetre, attn_sinks, attn_topk, qk_topk,
+1863:         act_thresh, act_topk, act_renorm, topk_proj, moe_topk, patch: patch_file,
+1864:         hebb_layer, hebb_q, hebb_out, hebb_diff, hebb_eta, hebb_clamp, sans_yarn, lot, ffn_gain,
+1865:         trace_flux, trace_couches, flux_forcer, ..
+1866:     } = opt;
+1867:     let path = &modele_chemin();
+1868:     // Défauts du mode INFÉRENCE : 512 jetons, la moitié des cœurs (l'attente
+1869:     // active de la barrière ne tolère pas la sursouscription), 8 bits. On prend
+
+(Showing lines 1860-1869 of 9276. Use offset=1870 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+8372:          opt.etat_sortie.clone(), opt.etat_pos);
+8373:     let (tete_partielle_opt, adaptateur_opt) = (opt.tete_partielle, opt.adaptateur_sortie.clone());
+8374:     let Options {
+8375:         ids_file: idfile, texte_file, ppl_texte: _, limit, depuis,
+8376:         ctx: ctx_opt, threads: threads_opt, abits: abits_opt,
+8377:         ctx_impose, threads_impose, abits_impose,
+8378:         dense, auto, q4, b6, attn_window, swa_pattern,
+8379:         sans_fenetre, attn_sinks, attn_sinks_impose, attn_topk, qk_topk, act_thresh, act_topk, act_renorm,
+8380:         topk_proj, moe_topk, patch: patch_file, hebb_layer, hebb_q, hebb_out, hebb_diff, hebb_eta, hebb_clamp,
+8381:         ffn_gain, logits_bin, keep,
+8382:         ppl_profil, lot, profil_neurones, neurones_sortie, trace_flux, trace_couches, flux_forcer,
+8383:         harmony, harmony_contexte, sans_yarn, ..
+
+(Showing lines 8372-8383 of 9276. Use offset=8384 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+2228:         println!("capteur hebbien : {} activations sur {} tokens, trace écrite dans {} ({:.1} Mo)",
+2229:                  hb.n_fire, hb.n_token,
+2230:                  hebb_out, (hb.h.len() * 4) as f64 / 1e6);
+2231:     }
+2232:     let n_tok = (st.n_prompt + st.n_gen) as f64;
+2233:     let p = mdl.prof;
+2234:     println!("postes (ms/token) : matvec-attn {:.1} | rope {:.1} | attention {:.1} | matvec+mlp {:.1} | total mesuré {:.1}",
+2235:              p[0] / n_tok * 1e3, p[1] / n_tok * 1e3, p[2] / n_tok * 1e3, p[3] / n_tok * 1e3,
+2236:              (p[0] + p[1] + p[2] + p[3]) / n_tok * 1e3);
+2237: 
+
+(Showing lines 2228-2237 of 9276. Use offset=2238 to continue.)
+</content>
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 10, "offset": 8758}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 8, "offset": 1874}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "limit": 8, "offset": 8424}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+8758:                  t.enregistrements, t.actifs, t.octets as f64 / 1e6);
+8759:     }
+8760:     stats_experts(&mdl);
+8761:     stats_tampons();
+8762:     println!("\n=== perplexité {:.4} sur {} tokens ({} événements, {:.1} s) ===",
+8763:              ppl, n, mdl.events_total(), t0.elapsed().as_secs_f64());
+8764:     println!("    {:.1} tok/s effectifs (avant + tête)", n as f64 / t0.elapsed().as_secs_f64());
+8765:     let ae = mdl.attn_events as f64 / n.max(1) as f64;
+8766:     let fe = mdl.events_total() as f64 / n.max(1) as f64;
+8767:     println!("    attention : {:.2} M paires (requête, clé) par token", ae / 1e6);
+
+(Showing lines 8758-8767 of 9276. Use offset=8768 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+1874:     let n_threads = if threads_impose { threads_opt } else { cpu.max(1) };
+1875:     let abits = if abits_impose { abits_opt } else { 8 };
+1876:     let mut mdl = model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
+1877:                                              opt.couches);
+1878:     poser_plage(&mut mdl, tete_partielle_opt, adaptateur_opt.as_deref());
+1879:     if let Some(f) = &opt.tete_restreinte {
+1880:         poser_tete_restreinte(&mut mdl, f);
+1881:     }
+
+(Showing lines 1874-1881 of 9276. Use offset=1882 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+8424:     let mut mdl = match g_drvm {
+8425:         Some(g) => model::Model::load_partiel_g(g, ctx, n_threads, dense, keep, auto, q4, b6,
+8426:                                                 opt.couches),
+8427:         None => model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
+8428:                                            opt.couches),
+8429:     };
+8430:     poser_plage(&mut mdl, tete_partielle_opt, adaptateur_opt.as_deref());
+8431:     appliquer_fusion(&mut mdl, f_etat, f_alpha, f_pos, e_sortie, e_pos);
+
+(Showing lines 8424-8431 of 9276. Use offset=8432 to continue.)
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"let ids\\|ids.len()\" drave-core/src/main.rs | awk -F: '$1>8380 && $1<8770'", "description": "Check ids scope in PPL function"}`
+
+  ```
+8421:        println!("{idfile} : {} tokens, fenêtres de {ctx}", ids.len());
+8457:        if ids.len() > voulu { ids.truncate(voulu); }
+8458:        println!("{f} : {} jetons (tokenizer du modèle), fenêtres de {ctx}", ids.len());
+8551:                let mut base = deb.min(ids.len());
+8553:                    let fin = (base + ctx).min(ids.len());
+8556:                    let dernier = fin == ids.len();
+8576:                     f.len(), ids.len());
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('drave-core/src/main.rs')\nt = p.read_text()\n\ndef rep(old, new, n=1):\n    global t\n    c = t.count(old)\n    assert c == n, f\"attendu {n}, trouvé {c} : {old[:80]!r}\"\n    t  … [3642 caractères tronqués]`
+
+  ```
+main.rs : 8 remplacements appliqués
+    |     |
+    |     field in this variant
+    |
+    = note: `Json` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+help: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field
+    |
+276 -     Bool(bool),
+276 +     Bool(()),
+    |
+
+warning: the `ids:` in this pattern is redundant
+    --> src/main.rs:1863:9
+     |
+1863 |         ids: mut ids, ids_file, prompt, n: n_new, temp, top_p, topk, rep_pen, hist,
+     |         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 51.30s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 > /tmp/chrono-sans.log 2>&1; echo \"sans exit=$?\"; $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx … [259 caractères tronqués]`
+
+  ```
+sans exit=0
+avec exit=0
+/tmp/chrono-sans.log:      31 tokens notés — perplexité cumulée 26.597  (28.7 tok/s)
+/tmp/chrono-sans.log:=== perplexité 26.5973 sur 31 tokens (0 événements, 1.1 s) ===
+/tmp/chrono-avec.log:      31 tokens notés — perplexité cumulée 26.597  (29.5 tok/s)
+/tmp/chrono-avec.log:chronomètre par couche (ms/jeton ; total = corps de la couche)
+/tmp/chrono-avec.log:  somme des couches : 0.828 s pour 32 jetons · total par jeton 25.878 ms · couche la plus lente 1.253 ms · la plus rapide 1.057 ms
+/tmp/chrono-avec.log:  (temps de la passe : 1.050 s — la somme des couches en est une partie)
+/tmp/chrono-avec.log:=== perplexité 26.5973 sur 31 tokens (0 événements, 1.1 s) ===
+  ```
+
+- **bash** `{"command": "sed -n '/chronomètre par couche/,/temps de la passe/p' /tmp/chrono-avec.log", "description": "Show per-layer chronometer table"}`
+
+  ```
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  couche    matvec    rope  attention     mlp     total
+       0     0.138   0.028      0.178   1.070     1.253
+       1     0.117   0.024      0.151   0.930     1.084
+       2     0.113   0.015      0.137   0.933     1.072
+       3     0.114   0.014      0.139   0.928     1.070
+       4     0.116   0.016      0.142   0.926     1.070
+       5     0.119   0.014      0.145   0.921     1.068
+       6     0.114   0.015      0.139   0.926     1.068
+       7     0.116   0.015      0.141   0.922     1.065
+       8     0.116   0.014      0.140   0.919     1.061
+       9     0.113   0.014      0.137   0.998     1.137
+      10     0.123   0.014      0.147   0.967     1.117
+      11     0.116   0.015      0.142   0.919     1.063
+      12     0.113   0.015      0.138   0.922     1.062
+      13     0.113   0.014      0.136   0.921     1.059
+      14     0.113   0.014      0.137   0.935     1.074
+      15     0.112   0.015      0.137   0.928     1.067
+      16     0.113   0.015      0.138   0.921     1.061
+      17     0.112   0.014      0.135   0.920     1.058
+      18     0.112   0.013      0.136   0.922     1.060
+      19     0.11
+… [467 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; time $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --lot 128 > /tmp/lot-sans.log 2>&1; grep -E \"perplexité|somme des couches\" /tmp/lot-sans.l … [258 caractères tronqués]`
+
+  ```
+127 tokens notés — perplexité cumulée 22.730  (38.7 tok/s)
+=== perplexité 22.7297 sur 127 tokens (0 événements, 3.3 s) ===
+     127 tokens notés — perplexité cumulée 22.730  (38.0 tok/s)
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  somme des couches : 2.505 s pour 128 jetons · total par jeton 19.572 ms · couche la plus lente 0.908 ms · la plus rapide 0.746 ms
+  (temps de la passe : 3.342 s — la somme des couches en est une partie)
+=== perplexité 22.7297 sur 127 tokens (0 événements, 3.3 s) ===
+[stderr]
+
+real	0m4,772s
+user	1m19,670s
+sys	0m0,821s
+  ```
+
+- **bash** `{"command": "sed -n '/chronomètre par couche/,/somme des couches/p' /tmp/lot-avec.log | head -30; echo ---; python3 - <<'EOF'\nimport re\nt = open('/tmp/lot-avec.log').read()\nm = re.search(r'chronomètre par couche.*?\\n(.*?)\\n  somme', t, re.S)\nrows=[]\nfor line in m.group(1).splitlines()[1:]:\n  … [399 caractères tronqués]`
+
+  ```
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  couche    matvec    rope  attention     mlp     total
+       0     0.077   0.000      0.077   0.741     0.908
+       1     0.052   0.000      0.073   0.697     0.830
+       2     0.052   0.000      0.074   0.688     0.822
+       3     0.051   0.000      0.073   0.689     0.819
+       4     0.051   0.000      0.074   0.686     0.818
+       5     0.051   0.000      0.073   0.687     0.818
+       6     0.051   0.000      0.074   0.686     0.818
+       7     0.051   0.000      0.073   0.688     0.819
+       8     0.051   0.000      0.073   0.689     0.820
+       9     0.051   0.000      0.073   0.686     0.818
+      10     0.051   0.000      0.073   0.687     0.818
+      11     0.051   0.000      0.073   0.687     0.818
+      12     0.051   0.000      0.074   0.688     0.819
+      13     0.051   0.000      0.073   0.686     0.818
+      14     0.051   0.000      0.073   0.689     0.821
+      15     0.051   0.000      0.074   0.689     0.821
+      16     0.051   0.000      0.074   0.685     0.817
+      17     0.051   0.000      0.077   0.683     0.818
+      18     0.050   0.000      0.071   0.683     0.813
+      19     0.05
+… [516 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('drave-core/src/model.rs'); t = p.read_text()\nold = \"\"\"        let mut somme = 0.0;\n        let (mut mini, mut maxi) = (f64::MAX, 0.0f64);\n        for (l, v) in c.iter().enu … [1336 caractères tronqués]`
+
+  ```
+ok
+
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 54.36s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/chrono-couches && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; for i in 1 2 3; do $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --chrono-couches > work/chrono-couches/lot1-$i … [569 caractères tronqués]`
+
+  ```
+127 tokens notés — perplexité cumulée 22.732 (29.4 tok/s)
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.3 s) ===
+ 127 tokens notés — perplexité cumulée 22.732 (29.3 tok/s)
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.3 s) ===
+ 127 tokens notés — perplexité cumulée 22.732 (29.0 tok/s)
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.4 s) ===
+ 127 tokens notés — perplexité cumulée 22.732 (30.2 tok/s)
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.2 s) ===
+ 127 tokens notés — perplexité cumulée 22.730 (38.2 tok/s)
+=== perplexité 22.7297 sur 127 tokens (0 événements, 3.3 s) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --chrono-couches > work/chrono-couches/30b-4.log 2>&1; echo \"EXIT=$?\"; grep  … [170 caractères tronqués]`
+
+  ```
+started background job bash-150
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, statistics, pathlib\ndef parse(path):\n    t = pathlib.Path(path).read_text()\n    ppl = float(re.search(r'perplexité ([0-9.]+) sur', t).group(1))\n    passe = float(re.search(r'\\(\\d+ événements, ([0-9 … [1478 caractères tronqués]`
+
+  ```
+lot1 PPL avec [22.7321, 22.7321, 22.7321] sans 22.7321
+  passe avec [4.3, 4.3, 4.4] sans 4.2
+  somme couches médiane 26.471 s · 206.805 ms/jeton
+  moyenne postes [0.115, 0.019, 0.167, 0.933, 1.103]
+  couche 0 total 1.267 · médiane 1.097 · 23 1.099 · min 1.087 (L16) · max 1.267 (L0)
+  postes cumulés [2.764, 0.458, 4.015, 22.393] vs total 26.471
+lot128 PPL avec [22.7297, 22.7297, 22.7297] sans 22.7297
+  passe avec [3.3, 3.3, 3.3] sans 3.3
+  somme couches médiane 19.615 s · 153.242 ms/jeton
+  moyenne postes [0.051, 0.0, 0.072, 0.686, 0.817]
+  couche 0 total 0.839 · médiane 0.815 · 23 0.814 · min 0.811 (L20) · max 0.839 (L0)
+  postes cumulés [1.214, 0.0, 1.731, 16.468] vs total 19.615
+  ```
+
+- **job_output** `{"job_id": "bash-150", "timeout_ms": 60000, "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/chrono-couches/30b-4.log; tail -5 work/chrono-couches/30b-4.log; ps -o pid,etime,pcpu,rss,cmd -C drave 2>/dev/null | head", "description": "Check 30B run progress"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 531 14 déc 00:04 work/chrono-couches/30b-4.log
+[config] 48 couches, hidden 2048 · softmaxmoe 
+[config] mélanges d'experts chargés : 48/48 couches · mapping absent (experts en clair dans le fichier)
+[config] puits appris sur 0/48 couches · n_rot 128 · ffn 6144 · experts 128
+[config] rotation : RoPE simple (le modèle ne déclare pas YaRN)
+[tête 4 bits] 151936 × 2048 → 6.56 b/poids, 0 Mo, 0.0 s
+    PID     ELAPSED %CPU   RSS CMD
+3907684       00:12  774 4755448 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --chrono-couches
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/chrono-couches/30b-4.log; ps -o pid,etime,pcpu,rss -C drave 2>/dev/null | head -3", "description": "Check 30B progress"}`
+
+  ```
+postes (ms/token) : projets-attn 69.26 | rope 4.71 | attention 75.36 | proj+mlp 1413.54 | somme 1562.87 | reste (tête + échantillonnage) -31.35
+    dont tête de sortie 36.30 | notation log-sum-exp 2.05 (le reste du « reste » n'est pas chronométré)
+    dont attention : scores 0.23 | softmax 0.11 | somme pondérée + écriture KV 75.01
+    PID     ELAPSED %CPU   RSS
+  ```
+
+### 👤 Utilisateur
+
+background job bash-150 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --chrono-couches > work/chrono-couches/30b-4.log 2>&1; echo "EXIT=$?"; grep -E "perplexité|somme des couches|temps de la passe" work/chrono-couches/30b-4.log | head) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"perplexité|somme des couches|temps de la passe|chronomètre\" work/chrono-couches/30b-4.log | head; echo ---; sed -n '/chronomètre par couche/,/somme des couches/p' work/chrono-couches/30b-4.log", "description": "Read 30B ch … [12 caractères tronqués]`
+
+  ```
+3 tokens notés — perplexité cumulée 6289.640  (0.7 tok/s)
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  somme des couches : 4.469 s pour 4 jetons · total par jeton 1117.194 ms · couche la plus lente 29.167 ms · la plus rapide 18.645 ms
+  (temps de la passe : 4.588 s — la somme des couches en est une partie)
+=== perplexité 6289.6405 sur 3 tokens (0 événements, 4.6 s) ===
+---
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  couche    matvec    rope  attention     mlp     total
+       0     1.341   0.085      1.448  24.355    25.824
+       1     1.131   0.075      1.229  24.248    25.497
+       2     1.159   0.077      1.261  20.652    21.935
+       3     1.256   0.074      1.351  22.836    24.206
+       4     1.280   0.072      1.345  22.844    24.225
+       5     1.141   0.075      1.238  27.920    29.167
+       6     1.173   0.069      1.263  21.080    22.352
+       7     1.082   0.069      1.171  17.880    19.060
+       8     1.198   0.072      1.292  25.484    26.786
+       9     1.068   0.069      1.159  23.153    24.322
+      10     1.197   0.073      1.293  19.792    21.095
+      11     1.018   0.074      1.115  24.629    25.754
+      12     
+… [2288 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/chrono-couches/30b-4.log | head -40", "description": "Read full 30B log"}`
+
+  ```
+/tmp/ids30.txt : 4 tokens, fenêtres de 8
+[config] cache KV : 32 bits, 0.00 Go pour 8 jetons
+[modele] 48 couches chargées en 8.188630889s — listes 0.91 Go , 20 threads
+[config] 48 couches, hidden 2048 · softmaxmoe 
+[config] mélanges d'experts chargés : 48/48 couches · mapping absent (experts en clair dans le fichier)
+[config] puits appris sur 0/48 couches · n_rot 128 · ffn 6144 · experts 128
+[config] rotation : RoPE simple (le modèle ne déclare pas YaRN)
+[tête 4 bits] 151936 × 2048 → 6.56 b/poids, 0 Mo, 0.0 s
+       3 tokens notés — perplexité cumulée 6289.640  (0.7 tok/s)
+
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  couche    matvec    rope  attention     mlp     total
+       0     1.341   0.085      1.448  24.355    25.824
+       1     1.131   0.075      1.229  24.248    25.497
+       2     1.159   0.077      1.261  20.652    21.935
+       3     1.256   0.074      1.351  22.836    24.206
+       4     1.280   0.072      1.345  22.844    24.225
+       5     1.141   0.075      1.238  27.920    29.167
+       6     1.173   0.069      1.263  21.080    22.352
+       7     1.082   0.069      1.171  17.880    19.060
+       8     1.198   0.072      1.292  25.484    26.7
+… [1066 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -15 work/chrono-couches/30b-4.log", "description": "Read 30B log tail"}`
+
+  ```
+(temps de la passe : 4.588 s — la somme des couches en est une partie)
+
+=== perplexité 6289.6405 sur 3 tokens (0 événements, 4.6 s) ===
+    0.7 tok/s effectifs (avant + tête)
+    attention : 0.01 M paires (requête, clé) par token
+    projections : 0.0 M événements par token
+    paires (poids × activation) par token : attention 1208.0 M · experts 2415.9 M · partagé 311.2 M · scores 5 K · total 3935.0 M
+    occupation des poids : 100.0 % de non-nuls (12582912 sur 12582912) — attention 0.0 % · experts 0.0 %
+    ⇒ si la représentation était CREUSE (non-nuls × activations vivantes, hypothèse) : 3935.0 M paires par token au lieu de 3935.0 M (÷1.00)
+    ⚠ 28991029248 poids d'experts NON comptés (format 4 bits sans décodeur d'occupation) : le chiffre est PARTIEL
+    dont en listes (une paire y est un événement) : 0.0 M — le reste est dense (déquantifié ou f32)
+    part de l'attention dans le flux total : 30.7 %
+    postes (ms/token) : projets-attn 69.26 | rope 4.71 | attention 75.36 | proj+mlp 1413.54 | somme 1562.87 | reste (tête + échantillonnage) -31.35
+    dont tête de sortie 36.30 | notation log-sum-exp 2.05 (le reste du « reste » n'est pas chronométré)
+    dont attention : scores 0.2
+… [53 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --chrono-couches > work/chrono-couches/30b-5.log 2>&1; echo \"EXIT=$?\"", "des … [62 caractères tronqués]`
+
+  ```
+started background job bash-157
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, statistics, pathlib, json, math\n\ndef parse(path):\n    t = pathlib.Path(path).read_text()\n    ppl = float(re.search(r'perplexité ([0-9.]+) sur', t).group(1))\n    passe = float(re.search(r'\\(\\d+ évé … [7394 caractères tronqués]`
+
+  ```
+{
+ "lot1": {
+  "ppl_avec": [
+   22.7321,
+   22.7321,
+   22.7321
+  ],
+  "ppl_sans": 22.7321,
+  "passe_avec_s": [
+   4.3,
+   4.3,
+   4.4
+  ],
+  "passe_sans_s": 4.2,
+  "couches": [
+   {
+    "couche": 0,
+    "matvec_ms": 0.137,
+    "rope_ms": 0.029,
+    "attention_bloc_ms": 0.204,
+    "mlp_ms": 1.059,
+    "total_ms": 1.267,
+    "total_min_ms": 1.257,
+    "total_max_ms": 1.287
+   },
+   {
+    "couche": 1,
+    "matvec_ms": 0.118,
+    "rope_ms": 0.026,
+    "attention_bloc_ms": 0.179,
+    "mlp_ms": 0.931,
+    "total_ms": 1.114,
+    "total_min_ms": 1.099,
+    "total_max_ms": 1.115
+   },
+   {
+    "couche": 2,
+    "matvec_ms": 0.116,
+    "rope_ms": 0.019,
+    "attention_bloc_ms": 0.169,
+    "mlp_ms": 0.927,
+    "total_ms": 1.097,
+    "total_min_ms": 1.092,
+    "total_max_ms": 1.102
+   },
+   {
+    "couche": 3,
+    "matvec_ms": 0.115,
+    "rope_ms": 0.017,
+    "attention_bloc_ms": 0.166,
+    "mlp_ms": 0.928,
+    "total_ms": 1.098,
+    "total_min_ms": 1.088,
+    "total_max_ms": 1.101
+   },
+   {
+    "couche": 4,
+    "matvec_ms": 0.114,
+    "rope_ms": 0.018,
+    "attention_bloc_ms": 0.166,
+    "mlp_ms": 0.928,
+    "total_ms": 1.098,
+    "total_min_ms": 1.091,
+    "total_max_ms": 1.101
+   },
+   {
+  
+… [1693 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-157 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --chrono-couches > work/chrono-couches/30b-5.log 2>&1; echo "EXIT=$?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"somme des couches|temps de la passe|perplexité\" work/chrono-couches/30b-5.log | head; python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    rows=[]\n    for line i … [1134 caractères tronqués]`
+
+  ```
+3 tokens notés — perplexité cumulée 6289.640  (3.1 tok/s)
+  somme des couches : 0.922 s pour 4 jetons · total par jeton 230.405 ms · couche la plus lente 5.243 ms · la plus rapide 4.414 ms
+  (temps de la passe : 0.963 s — la somme des couches en est une partie)
+=== perplexité 6289.6405 sur 3 tokens (0 événements, 1.0 s) ===
+runs: 48 48 passe 4.6 1.0
+totaux: run1 min 18.645 max 29.167 · run2 min 4.414 max 5.243
+r entre les deux runs (total par couche) = 0.4242
+r entre les deux runs (mlp par couche) = 0.4986
+rapport run2/run1 médian = 0.2083
+somme run1 1117.2 ms/jeton · run2 230.4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in 6 7; do timeout 900 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --chrono-couches > work/chrono-couches/30b-$i.log 2>&1; done; … [169 caractères tronqués]`
+
+  ```
+somme des couches : 0.922 s pour 4 jetons · total par jeton 230.405 ms · couche la plus lente 5.243 ms · la plus rapide 4.414 ms
+  (temps de la passe : 0.963 s — la somme des couches en est une partie)
+  somme des couches : 0.925 s pour 4 jetons · total par jeton 231.372 ms · couche la plus lente 5.269 ms · la plus rapide 4.483 ms
+  (temps de la passe : 0.967 s — la somme des couches en est une partie)
+  somme des couches : 0.953 s pour 4 jetons · total par jeton 238.140 ms · couche la plus lente 5.740 ms · la plus rapide 4.432 ms
+  (temps de la passe : 0.992 s — la somme des couches en est une partie)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib, statistics, math, json\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m = re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+) … [1683 caractères tronqués]`
+
+  ```
+warm: somme 232.4 ms/jeton · min 4.544 (L39) · max 5.228 (L0) · ratio 1.151
+warm: mlp moyenne 3.706 · part 76.5%
+warm: attention-bloc moyenne 1.132 (dont qkv ~1.043)
+r profondeur/total -0.622 · r mlp/total 0.926
+r entre runs warm (total): [0.483, 0.357, 0.483]
+r cold vs warm median (total): 0.421
+cold/warm ratio (somme): 4.81
+couches warm dans ±5%% de la médiane: 38
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m = re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([ … [1262 caractères tronqués]`
+
+  ```
+lot1 r runs totaux: [0.979, 0.968, 0.976]
+  min/max par run: [(1.079, 1.257), (1.087, 1.267), (1.089, 1.287)]
+lot128 r runs totaux: [0.178, 0.112, 0.235]
+  min/max par run: [(0.81, 0.909), (0.811, 0.87), (0.81, 0.869)]
+30b warm min/max par run: [(4.414, 5.243, 39, 27), (4.483, 5.269, 40, 8), (4.432, 5.74, 47, 6)]
+30b warm r: [0.483, 0.357, 0.602]
+30b warm rang de la couche 0 par run: [47, 46, 41] sur 48
+30b warm rang de la couche 39 par run: [1, 3, 45]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sha256sum /tmp/ids30.txt models/Qwen2.5-0.5B-Q8_0.gguf | sed 's#/home/stephane/Data13TB/stephane/GitHub/Qtrinet/##'; stat -c '%s' /tmp/ids30.txt", "description": "Get ids and model hashes"}`
+
+  ```
+ef47f6a65460cf43a0baaf55ed9de9b961ba1b9191e0aaac51516937e8404600  /tmp/ids30.txt
+25130a98aa782284a7dabea0c23245b2fd371ed47244e79d78b8ec23245fdf96  models/Qwen2.5-0.5B-Q8_0.gguf
+4167
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, statistics, pathlib, json, math\n\ndef parse(path):\n    t = pathlib.Path(path).read_text()\n    ppl = float(re.search(r'perplexité ([0-9.]+) sur', t).group(1))\n    passe = float(re.search(r'\\(\\d+ évé … [9818 caractères tronqués]`
+
+  ```
+lot1 {'somme_couches_ms_par_jeton': 26.471, 'mediane_couche_ms': 1.0965, 'couche_0_ms': 1.267, 'couche_n_ms': 1.099, 'mlp_part_pct': 84.59, 'part_couches_dans_passe_pct': 78.8, 'r_entre_runs_total': [0.9794, 0.9675, 0.9762], 'postes_sur_total_pct': 11.93}
+lot128 {'somme_couches_ms_par_jeton': 19.615, 'mediane_couche_ms': 0.815, 'couche_0_ms': 0.839, 'couche_n_ms': 0.814, 'mlp_part_pct': 83.96, 'part_couches_dans_passe_pct': 76.08, 'r_entre_runs_total': [0.1783, 0.1124, 0.2349], 'postes_sur_total_pct': -1.03}
+30b chaud {'somme_couches_ms_par_jeton': 232.377, 'mediane_couche_ms': 4.8165, 'couche_0_ms': 5.228, 'couche_n_ms': 4.571, 'mlp_part_pct': 76.54, 'part_couches_dans_passe_pct': 92.95, 'r_entre_runs_total': [0.4825, 0.3574, 0.6024], 'rangs_couche_0': [47, 46, 41], 'ratio_froid_chaud_somme': 4.808, 'min_max_par_run': [[4.414, 5.243], [4.483, 5.269], [4.432, 5.74]]}
+30b froid {'somme_couches_ms_par_jeton': 1117.195, 'mlp_part_pct': 94.89, 'part_couches_dans_passe_pct': 97.15}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, re, pathlib, statistics\nj = json.load(open('reports/chrono-couches.json'))\n\ndef passe_precise(path):\n    t = pathlib.Path(path).read_text()\n    m = re.search(r'temps de la passe : ([0-9.]+) s', t) … [1733 caractères tronqués]`
+
+  ```
+lot1 passe [4.325, 4.335, 4.384] ms/jeton 33.867 part couches 78.16
+lot128 passe [3.322, 3.298, 3.293] ms/jeton 25.766 part couches 76.13
+30b_froid passe [4.588] ms/jeton 1147.0 part couches 97.4
+30b_chaud passe [0.963, 0.967, 0.992] ms/jeton 241.75 part couches 96.12
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '\"--texte\"\\|texte_file' drave-core/src/main.rs | head", "description": "Check text input flag"}`
+
+  ```
+196:        let (data, nom) = if args.get(2).map(|s| s.as_str()) == Some("--texte") {
+1426:    ids: Vec<u32>, ids_file: Option<String>, texte_file: Option<String>,
+1555:                               o.texte_file = Some(suivant(i).clone()); 2 }
+1658:            "--texte" => { o.texte = Some(suivant(i).clone()); 2 }
+8381:        ids_file: idfile, texte_file, ppl_texte: _, limit, depuis,
+8460:    if let Some(f) = &texte_file {
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1545,1560p drave-core/src/main.rs; grep -n \"ppl_texte\" drave-core/src/main.rs | head", "description": "Understand text flags"}`
+
+  ```
+// drapeau booléen, 2 pour un drapeau à valeur). Un `i += 2` global
+        // sautait le drapeau suivant après un booléen : `--dense --threads 8
+        // --ctx 128` perdait `--threads` ET `--ctx`, donc on mesurait 30 fils
+        // sur un contexte de 256 en croyant mesurer 8 fils sur 128 — et la
+        // barrière tournante partait en livelock. C'est la même classe de bug
+        // que les boucles triplées, en pire : silencieuse.
+        let pas = match args[i].as_str() {
+            "--infer" => { o.infer = true; 1 }
+            "--ppl" => { o.ppl = true; o.ids_file = Some(suivant(i).clone()); 2 }
+            "--ppl-texte" => { o.ppl = true; o.ppl_texte = true;
+                               o.texte_file = Some(suivant(i).clone()); 2 }
+            "--plan" => { o.plan = true; 1 }
+            "--topologie" => { o.topologie = Some(suivant(i).clone()); 2 }
+            // C1b : le nœud RELAIS dit QUI il est dans la topologie ; c'est la
+            // topologie, et elle seule, qui dit à qui il transmet ensuite.
+            "--region" => { o.region = Some(suivant(i).clone()); 2 }
+1427:    ppl_texte: bool, prompt: Option<String>, limit: usize, depuis: usize,
+1554:            "--ppl
+… [118 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; $D \"$M\" --ppl-texte /tmp/txt30.txt --limit 32 --ctx 64 --threads 8 > /tmp/pt-sans.log 2>&1; echo \"sans $?\"; $D \"$M\" --ppl-texte /tmp/txt30.txt --limit 32 --c … [205 caractères tronqués]`
+
+  ```
+sans 0
+avec 0
+/tmp/pt-sans.log:      31 tokens notés — perplexité cumulée 26.597  (25.5 tok/s)
+/tmp/pt-sans.log:=== perplexité 26.5973 sur 31 tokens (0 événements, 1.2 s) ===
+/tmp/pt-avec.log:      31 tokens notés — perplexité cumulée 26.597  (25.1 tok/s)
+/tmp/pt-avec.log:  somme des couches : 0.937 s pour 32 jetons · total par jeton 29.276 ms · couche la plus lente 1.295 ms · la plus rapide 1.195 ms
+/tmp/pt-avec.log:  (temps de la passe : 1.236 s — la somme des couches en est une partie)
+/tmp/pt-avec.log:=== perplexité 26.5973 sur 31 tokens (0 événements, 1.2 s) ===
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# porte-chrono-couches.sh — A6.2 : le chronomètre par couche mesure le corps de CHAQUE couche.\n#\n# POURQUOI CETTE PORTE EXISTE. La fiche A6.2 (reports/rapport-flux-a6.2.md § 7) nommait le\n# manque : « aucun chronomètre par couche — la couche 0 ne se distingue pas de la 2 … [5304 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-chrono-couches.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && chmod +x tools/porte-chrono-couches.sh && bash tools/porte-chrono-couches.sh; echo \"[EXIT=$?]\"", "description": "Run the new chrono gate"}`
+
+  ```
+=== 1. le drapeau ne change pas la perplexité ===
+  perplexité 26.5973 sur · identique avec et sans le drapeau
+=== 2. une ligne par couche, une somme qui reste sous la passe ===
+  24 couches · somme 27.33 ms/jeton · passe 37.31 ms/jeton (73.2%)
+=== 3. les quatre postes du chemin par lots sont additifs ===
+  postes 26.39 vs total 26.53 ms/jeton (écart -0.5%) · additifs
+=== 4. sans le drapeau, aucune table ===
+  aucune table sans le drapeau
+✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+[EXIT=0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json\nj=json.load(open('reports/chrono-couches.json'))\nfor reg in ('lot1','lot128'):\n    d=j['regimes'][reg]\n    print('==', reg)\n    for k in ('somme_couches_ms_par_jeton','mediane_couche_ms','couche_0_ … [1293 caractères tronqués]`
+
+  ```
+== lot1
+  somme_couches_ms_par_jeton 26.471
+  mediane_couche_ms 1.0965
+  couche_0_ms 1.267
+  couche_0_sur_mediane_pct 15.55
+  couche_n_ms 1.099
+  couche_n_sur_mediane_pct 0.23
+  min_ms 1.087
+  min_couche 16
+  max_ms 1.267
+  max_couche 0
+  couches_dans_2pct 23
+  mlp_moyen_ms 0.933
+  mlp_part_pct 84.59
+  r_profondeur_total -0.3894
+  r_mlp_total 0.9944
+  postes_sur_total_pct 11.93
+  part_couches_dans_passe_pct 78.16
+  passe_ms_par_jeton 33.867
+ r [0.9794, 0.9675, 0.9762]
+== lot128
+  somme_couches_ms_par_jeton 19.615
+  mediane_couche_ms 0.815
+  couche_0_ms 0.839
+  couche_0_sur_mediane_pct 2.94
+  couche_n_ms 0.814
+  couche_n_sur_mediane_pct -0.12
+  min_ms 0.811
+  min_couche 20
+  max_ms 0.839
+  max_couche 0
+  couches_dans_2pct 21
+  mlp_moyen_ms 0.6862
+  mlp_part_pct 83.96
+  r_profondeur_total -0.5814
+  r_mlp_total 0.9185
+  postes_sur_total_pct -1.03
+  part_couches_dans_passe_pct 76.13
+  passe_ms_par_jeton 25.766
+ r [0.1783, 0.1124, 0.2349]
+== 30b chaud
+  somme_couches_ms_par_jeton 232.377
+  mediane_couche_ms 4.8165
+  min_ms 4.544
+  min_couche 39
+  max_ms 5.228
+  max_couche 0
+  mlp_moyen_ms 3.7056
+  mlp_part_pct 76.54
+  r_mlp_total 0.9265
+  r_profondeur_total -0.6221
+  part_couches_dans_p
+… [1519 caractères tronqués]
+  ```
+
+- **write** `{"content": "# A6.2 — le chronomètre par couche : le profil dense est reproductible et plat, le profil MoE est dominé par le cache\n\n> **En une ligne** : le moteur a maintenant un **chronomètre par couche** (`--chrono-couches`,\n> 4 postes + total) ; sur Qwen2.5-0.5B il rend un profil **reproductib … [11565 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chrono-couches.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('reports/rapport-chrono-couches.md'); t = p.read_text()\nt = t.replace(\"| 30B **froid** (1 passe) | **1 117,2 ms/jeton** | 1 147,0 | 97,4 % | **94,9 %** | **×1,56** (18,6–29,2) | … [514 caractères tronqués]`
+
+  ```
+ok
+112:| 30B **froid** (1 passe) | **1 117,2 ms/jeton** | 1 147,0 | 97,4 % | **94,9 %** (lectures comprises) | **×1,56** (18,6–29,2) | — |
+116:  **lecture** : la couche 0 paie **25,8 ms** à froid et se retrouve la plus **rapide** à chaud
+  ```
+
+- **bash** `{"command": "date +'%Y-%m-%d %H:%M'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 67,72p docs/pilotage/en-cours.md; grep -n \"portes | \\*\\*97\\*\\*\\|fichiers / JSON\\|dernière passe\" docs/pilotage/en-cours.md", "description": "Check time and state lines to update"}`
+
+  ```
+2026-12-14 00:07
+
+**N6.8 — le banc sémantique (30/11).** Les 14 atomes apparient les traductions des 31 articles de la DUDH : **MRR 0,3475**, **p 0,0001**, **sans mots communs** ; le lexical tombe de 0,842 à 0,235. [Fiche](../../reports/rapport-banc-semantique.md).
+
+**N6.7 — le pont dhātu × V14 (29/11).** La table 14 → 7 tient en anglais (0,403 contre 0,143, p 0,0008) et sur 7 textes OCR (0,511 contre 0,150, p 0,0005) ; la table est **gelée** (sha256 `737a72d6…`). [Fiche](../../reports/rapport-pont-dhatu-v14.md).
+
+## Les chiffres de l'état
+78:| portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
+80:| fichiers / JSON de résultats | **1060** / **1544** | `reports/*.md` / `reports/*.json` |
+84:| dernière passe | **14/12 23 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` **vertes** | `work/portes/nuit-1213/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A6.2 — le flux\" docs/pilotage/en-cours.md; grep -n \"^\\*\\*A\\*\\* :\" docs/pilotage/en-cours.md; grep -n \"Mis à jour\" docs/pilotage/en-cours.md", "description": "Locate A6.2 paragraph and A line"}`
+
+  ```
+57:**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
+108:**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2.
+3:**Mis à jour : 2026-12-13, 23 h 58 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chronomètre par couche en cours ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 060 f. / 1 544 JSON**)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\n\n# en-tête\nt = t.replace(\"**Mis à jour : 2026-12-13, 23 h 58 HNE (nuit loca … [3337 caractères tronqués]`
+
+  ```
+1061
+1545
+ok
+  en-cours · 1913 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -5; echo ---; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -3; echo ---; python3 tools/verifie_journal.py 2>&1 | tail -3", "desc … [48 caractères tronqués]`
+
+  ```
+revue de documentation · 1061 fiche(s) · 1545 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-14, le dernier commit date du 2026-12-13
+---
+     → mettre à jour docs/pilotage/en-cours.md (l'état du travail, les questions ouvertes, ce qui est
+       nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+       que personne ne peut lire.
+---
+  ❌ 2 anomalie(s) :
+     · bloc « Journaux » absent : journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md
+     · lien vers en-cours absent : journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Journaux\\|en-cours\" tools/verifie_journal.py | head -20; echo ---; grep -n \"Journaux\\|en-cours\" journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md | head", "description": "Read journal report requirements … [2 caractères tronqués]`
+
+  ```
+9:  4. chaque `journal/sessions/<id>/rapport.md` porte le bloc « Journaux » avec un lien vers
+10:     son jour (ou le journal), vers `en-cours.md` et vers l'index des sessions ;
+75:        if "**Journaux :**" not in t:
+76:            alertes.append(f"bloc « Journaux » absent : {r.relative_to(RACINE)}")
+77:        if "docs/pilotage/en-cours.md" not in t:
+78:            alertes.append(f"lien vers en-cours absent : {r.relative_to(RACINE)}")
+85:    # Les rapports de session sont des transcriptions : on ne vérifie que le bloc « Journaux »,
+89:        m = re.search(r"\*\*Journaux :\*\*(.+)", t)
+---
+3:> **Journaux :** [le jour](../../2026-11-23/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+335:| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 4 |
+529:- **T2** : 1609 docs/pilotage/en-cours.md [stderr] Traceback (most recent call last):   File "<stdin>", line 2, in <module> ImportError: cannot import name 'specifiques' from 'tools.taille_documents' (/home/step
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md')\nt = p.read_text()\nancre = \"- **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dh … [398 caractères tronqués]`
+
+  ```
+ok
+  journal · 71 jour(s) · 299 session(s) · 3686 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 bash tools/porte-flux.sh > /tmp/porte-flux-a62.log 2>&1; echo \"flux EXIT=$?\"; tail -2 /tmp/porte-flux-a62.log", "description": "Run flux gate after engine change"}`
+
+  ```
+flux EXIT=0
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 60.8135 / deux nœuds 60.8135)
+  mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && timeout 900 cargo test --release 2>&1 | tail -12", "description": "Run engine unit tests"}`
+
+  ```
+---- rsn::tests_document::valide stdout ----
+
+thread 'rsn::tests_document::valide' (3919676) panicked at src/rsn.rs:550:9:
+assertion failed: valider_document(&doc()).is_ok()
+
+
+failures:
+    rsn::tests_document::valide
+
+test result: FAILED. 161 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `--bin drave`
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 515,555p drave-core/src/rsn.rs; echo ---; git diff --stat HEAD -- drave-core/src/rsn.rs; git log --oneline -3 -- drave-core/src/rsn.rs", "description": "Inspect failing RSN test"}`
+
+  ```
+if e.is_empty() {
+        let c = canonique(&atomes, &ordre, &niveaux);
+        let h = crate::sha256::hex_digest(c.as_bytes());
+        let sha_doc = match champ(&doc, "sha256") { Some(Json::Str(s)) => Some(s.clone()), _ => None };
+        if sha_doc.as_deref() != Some(h.as_str()) { e.push("RSN_HASH".into()); }
+        if let Some(Json::Obj(id)) = champ(&doc, "identites") {
+            if let Some(Json::Str(hh)) = champ(id, "hash") { if hh != &h { e.push("RSN_HASH".into()); } }
+            else { e.push("RSN_HASH".into()); }
+            match (champ(id, "produit"), produit(&atomes)) {
+                (Some(Json::Str(pp)), Some(rp)) if pp == &rp => {}
+                _ => e.push("RSN_PRODUIT".into()),
+            }
+        } else {
+            e.push("RSN_PRODUIT".into());
+        }
+    }
+    if e.is_empty() {
+        Ok((atomes, ordre, niveaux))
+    } else {
+        e.sort();
+        e.dedup();
+        Err(e)
+    }
+}
+
+#[cfg(test)]
+mod tests_document {
+    use super::*;
+
+    fn doc() -> String {
+        "{\"format\":\"RSN\",\"version\":0,\"corps\":{\"atomes\":{\"∃\":1,\"∆\":1},\"niveaux\":[\"a\",\"b\",\"c\",\"d\"],\"ordre\":\"·∃·∆\"},\"annotation\":{},\"identites\":{\"produit\":\"6
+… [757 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git stash push -- drave-core/src/model.rs drave-core/src/main.rs >/dev/null 2>&1 && echo \"stash ok\"; cd drave-core && timeout 600 cargo test --release rsn::tests_document::valide 2>&1 | tail -6; cd .. && git stash pop >/dev/null 2> … [124 caractères tronqués]`
+
+  ```
+stash ok
+failures:
+    rsn::tests_document::valide
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 161 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin drave`
+pop ok
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && cargo build --release 2>&1 | tail -2; cd .. && bash tools/porte-chrono-couches.sh 2>&1 | tail -4", "description": "Rebuild and re-run chrono gate"}`
+
+  ```
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 50.94s
+[still running after 60000ms; moved to background job bash-182]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-182", "timeout_ms": 120000, "wait": true}`
+
+  ```
+postes 24.32 vs total 24.47 ms/jeton (écart -0.6%) · additifs
+=== 4. sans le drapeau, aucune table ===
+  aucune table sans le drapeau
+✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -8; echo ---; git status --short", "description": "Check docs review and git status"}`
+
+  ```
+revue de documentation · 1061 fiche(s) · 1545 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-14, le dernier commit date du 2026-12-13
+---
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md
+ M reports/INDEX.md
+ m tools/structures
+?? reports/chrono-couches.json
+?? reports/rapport-chrono-couches.md
+?? tools/porte-chrono-couches.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/model.rs drave-core/src/main.rs tools/porte-chrono-couches.sh reports/rapport-chrono-couches.md reports/chrono-couches.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/sessions/9 … [276 caractères tronqués]`
+
+  ```
+started background job bash-184
+  ```
+
+- **job_output** `{"job_id": "bash-184", "timeout_ms": 300000, "wait": true}`

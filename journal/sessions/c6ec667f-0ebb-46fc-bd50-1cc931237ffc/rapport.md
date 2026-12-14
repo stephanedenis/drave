@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 2.3 h |
+| Durée | 2.5 h |
 | Tours | 1 |
-| Messages | 132 |
-| Appels d'outils | 163 |
-| Fichiers touchés | 2 |
-| Commandes | 140 |
+| Messages | 187 |
+| Appels d'outils | 228 |
+| Fichiers touchés | 5 |
+| Commandes | 184 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*163 appels d'outils.* Actions notables :
+*228 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 120 autres
+- … et 167 autres
 
 **Synthèse produite :**
 
-⏵ Passe complète terminée : je lis le verdict et je clôture Mémoire & pont
+⏵ Sessions closes ; je démarre A6.2 — chronomètre par couche dans le moteur
 
 ## 3. Travail accompli
 
@@ -60,6 +60,9 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1213-plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-chrono-couches.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chrono-couches.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -103,7 +106,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 100 autres
+- … et 144 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -231,13 +234,14 @@
 
 ## 5. Erreurs rencontrées
 
-5 sorties en erreur ou divergentes. Les premières :
+6 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : `p6p2` reçoit **4 voies sur 4** (ch1 à **−4,7 dBm**), `p6p1` 3/4 (voie 2 éteinte). Côté FPGA (1-3.3) : `tx_stable = 1`, `local_fault = 1`, `deskewed = 0`. Côté NIC : `carrier 0`, `Link detected: no`. 
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T1** : memoire n3-pont pont --- == memoire coûter une seule paire, et elle refuse ce qu'elle ne peut pas faire. C'est la structure dont la mesure de C8 avait montré l'absence (l'état : R² −0,68 ; un tampon :
 - **T1** : #!/bin/bash # porte-audit-drapeaux.sh — chaque drapeau du harnais laisse-t-il dans le FICHIER sa trace ? # # POURQUOI CETTE PORTE. Le dépôt a un audit des drapeaux du MOTEUR (« huit drapeaux analysés 
 - **T1** : 32:IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt} 47:"$D" "$M" --tokenize --fichier "$TEXTE" --sortie "$T/jetons.txt" 2>&1 \ 96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1
+- **T1** : ---- rsn::tests_document::valide stdout ----  thread 'rsn::tests_document::valide' (3919676) panicked at src/rsn.rs:550:9: assertion failed: valider_document(&doc()).is_ok()   failures:     rsn::tests
 
 ## 6. Commits
 
@@ -246,4 +250,5 @@
 - état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes" 2>&1 | tail -8
 - Sessions — clôture de Mémoire & pont (9a4f27c3) : passe 95/97 (2 rouges tolérées), N5-k + pont FR + sonde 3B closes" 2>&1 | tail -10
 - Sessions — rapport de clôture de Mémoire & pont (session sans trace DSH) : trois fiches, trois JSON, passe 95/97" 2>&1 | tail -8
+- A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton)" 2>&1 | tail -8
 

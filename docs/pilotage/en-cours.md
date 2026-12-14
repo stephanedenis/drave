@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-13, 23 h 58 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chronomètre par couche en cours ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 060 f. / 1 544 JSON**)**
+**Mis à jour : 2026-12-14, 0 h 10 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chronomètre par couche **fait** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 061 f. / 1 545 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -56,6 +56,8 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
+**A6.2 — le chronomètre par couche (14/12).** Le moteur expose `--chrono-couches` (4 postes + total par couche). Sur le 0,5B, le profil est **plat et reproductible** (r **0,97**) : **23/24** couches à ±2 % de **1,096 ms/jeton**, la couche 0 à **+15,5 %** (le péage d'entrée), et le **MLP fait 84,6 %** du corps. Sur le 30B-A3B, **le cache passe avant le routage** : **1 117 ms/jeton à froid** (×1,56, lectures comprises) contre **232 ms/jeton à chaud** (×1,15) — et le profil chaud **n'est pas reproductible** (r 0,36–0,60), donc le chrono seul n'attribue pas le temps aux experts : il faut le compteur d'octets. [Fiche](../../reports/rapport-chrono-couches.md) · [porte](../../tools/porte-chrono-couches.sh).
+
 **Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres.
 
 **OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé**. [Fiche](../../reports/rapport-ocr-seuil.md).
@@ -75,13 +77,13 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 | invariant | valeur | contrôle |
 |---|---|---|
-| portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
+| portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1060** / **1544** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1061** / **1545** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **14/12 23 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` **vertes** | `work/portes/nuit-1213/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **13/12 23 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` **vertes** | `work/portes/nuit-1213/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
@@ -105,7 +107,7 @@ mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration
 OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
 **N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
-**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2.
+**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2 (le **compteur d'octets**).
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.

@@ -4,6 +4,8 @@
 > rapport est la **clôture écrite** du mandat. Il ne remplace pas les fiches — il dit ce qui
 > a été livré, où, et devant quelles portes.
 
+> **Journaux :** [le jour](../../2026-12-13/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
 - **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dhātu (N6.7, N6.2).
 - **Ouverture** : 2026-12-04. **Clôture** : 2026-12-13 23 h 56 HNE.
 - **Objectif final** : trois fiches, trois JSON, une ligne d'état par résultat, portes vertes,

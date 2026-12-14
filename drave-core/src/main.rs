@@ -1463,6 +1463,9 @@ struct Options {
     /// Profilage des neurones « chauds » (idée de PowerInfer) et fichier de
     /// sortie du classement.
     profil_neurones: bool, neurones_sortie: Option<String>,
+    /// **Chronomètre PAR COUCHE (A6.2)** : imprime les quatre postes et le total de
+    /// chaque couche. Additif — ne change aucun calcul, seulement le temps mesuré.
+    chrono_couches: bool,
     /// Détection du matériel et plan de configuration, sans charger de modèle.
     materiel: bool,
     /// Sonde d'accès mmappé à la table d'engram : combien d'entrées lire, à des
@@ -1628,6 +1631,7 @@ fn analyser(args: &[String]) -> Options {
             "--banc-topk" => { o.banc_topk = suivant(i).parse().unwrap(); 2 }
             "--banc-mla" => { o.banc_mla = Some(suivant(i).clone()); 2 }
             "--tensors" => { o.tensors = true; 1 }
+            "--chrono-couches" => { o.chrono_couches = true; 1 }
             "--trace-flux" => { o.trace_flux = Some(suivant(i).clone()); 2 }
             "--flux-forcer" => { o.flux_forcer = Some(suivant(i).clone()); 2 }
             "--flux-serveur" => { o.flux_serveur = Some(suivant(i).clone()); 2 }
@@ -1862,7 +1866,7 @@ fn run_infer(opt: Options) {
         keep, attn_window, swa_pattern, sans_fenetre, attn_sinks, attn_topk, qk_topk,
         act_thresh, act_topk, act_renorm, topk_proj, moe_topk, patch: patch_file,
         hebb_layer, hebb_q, hebb_out, hebb_diff, hebb_eta, hebb_clamp, sans_yarn, lot, ffn_gain,
-        trace_flux, trace_couches, flux_forcer, ..
+        trace_flux, trace_couches, flux_forcer, chrono_couches, ..
     } = opt;
     let path = &modele_chemin();
     // Défauts du mode INFÉRENCE : 512 jetons, la moitié des cœurs (l'attente
@@ -1876,6 +1880,7 @@ fn run_infer(opt: Options) {
     let mut mdl = model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
                                              opt.couches);
     poser_plage(&mut mdl, tete_partielle_opt, adaptateur_opt.as_deref());
+    if chrono_couches { mdl.activer_chrono_couches(); }
     if let Some(f) = &opt.tete_restreinte {
         poser_tete_restreinte(&mut mdl, f);
     }
@@ -2234,6 +2239,7 @@ jetons, comptée ici et non devinée)", mdl.fusion_pos, ids.len());
     println!("postes (ms/token) : matvec-attn {:.1} | rope {:.1} | attention {:.1} | matvec+mlp {:.1} | total mesuré {:.1}",
              p[0] / n_tok * 1e3, p[1] / n_tok * 1e3, p[2] / n_tok * 1e3, p[3] / n_tok * 1e3,
              (p[0] + p[1] + p[2] + p[3]) / n_tok * 1e3);
+    if let Some(r) = mdl.rapport_chrono_couches(n_tok) { println!("\n{r}"); }
 
     {
         use std::sync::atomic::Ordering;
@@ -8380,6 +8386,7 @@ calculee sur un vocabulaire restreint n'est comparable a rien. Utilisez --infer.
         topk_proj, moe_topk, patch: patch_file, hebb_layer, hebb_q, hebb_out, hebb_diff, hebb_eta, hebb_clamp,
         ffn_gain, logits_bin, keep,
         ppl_profil, lot, profil_neurones, neurones_sortie, trace_flux, trace_couches, flux_forcer,
+        chrono_couches,
         harmony, harmony_contexte, sans_yarn, ..
     } = opt;
     let lot = lot.max(1);
@@ -8428,6 +8435,7 @@ calculee sur un vocabulaire restreint n'est comparable a rien. Utilisez --infer.
                                            opt.couches),
     };
     poser_plage(&mut mdl, tete_partielle_opt, adaptateur_opt.as_deref());
+    if chrono_couches { mdl.activer_chrono_couches(); }
     appliquer_fusion(&mut mdl, f_etat, f_alpha, f_pos, e_sortie, e_pos);
     if let Some(chemin) = flux_forcer.as_deref() {
         match model::FluxRelecteur::lire(chemin) {
@@ -8759,6 +8767,11 @@ prédit rien) — la perplexité cumulée n'a pas de sens ici");
     }
     stats_experts(&mdl);
     stats_tampons();
+    if let Some(r) = mdl.rapport_chrono_couches(ids.len() as f64) {
+        println!("\n{r}");
+        println!("  (temps de la passe : {:.3} s — la somme des couches en est une partie)",
+                 t0.elapsed().as_secs_f64());
+    }
     println!("\n=== perplexité {:.4} sur {} tokens ({} événements, {:.1} s) ===",
              ppl, n, mdl.events_total(), t0.elapsed().as_secs_f64());
     println!("    {:.1} tok/s effectifs (avant + tête)", n as f64 / t0.elapsed().as_secs_f64());
