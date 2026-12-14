@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 2 h 25 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **96/98** ; **A6.2** chrono + compteur + coupe **faits** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 063 f. / 1 547 JSON**)**
+**Mis à jour : 2026-12-14, 2 h 25 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **96/98** ; **A6.2** chrono + compteur + coupe **faits** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 064 f. / 1 548 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -56,7 +56,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
-**A6.2 — le temps, les octets, la coupe (14/12).** `--chrono-couches` : sur le 0,5B, profil **plat et reproductible** (r **0,97** ; 23/24 à ±2 % de **1,096 ms/jeton** ; couche 0 **+15,5 %** ; MLP **84,6 %**) ; **Qwen3-0.6B** le reproduit (**27/28**, MLP **61,4 %** — la FFN est 3×hidden) ; sur le 30B, **le cache d'abord** (1 117 ms/jeton à froid contre 232 à chaud, profil chaud non reproductible à r 0,36–0,60). `--compte-experts` : **1,097 Go/jeton** mesuré (1 536 lectures × 2,857 Mo), **0,773 au lot 4** (−29,5 %), indépendant du cache. La coupe **12+12 = 24 à +0,4 %**, frontière **3 584 o/jeton**. [chrono](../../reports/rapport-chrono-couches.md) · [experts](../../reports/rapport-compteur-experts.md) · [coupe](../../reports/rapport-frontiere-coupe.md).
+**A6.2 — le temps, les octets, la coupe (14/12).** `--chrono-couches` : sur le 0,5B, profil **plat et reproductible** (r **0,97** ; 23/24 à ±2 % de **1,096 ms/jeton** ; couche 0 **+15,5 %** ; MLP **84,6 %**) ; **Qwen3-0.6B** le reproduit (**27/28**, MLP **61,4 %** — la FFN est 3×hidden) ; sur le 30B, **le cache d'abord** (1 117 ms/jeton à froid contre 232 à chaud, profil chaud non reproductible à r 0,36–0,60). `--compte-experts` : **1,097 Go/jeton** mesuré (1 536 lectures × 2,857 Mo), **0,773 au lot 4** (−29,5 %), indépendant du cache. La coupe **12+12 = 24 à +0,4 %**, frontière **3 584 o/jeton** ; la **trace v3** passe le flux d'activations de **3,12 %** à **2,12 %** du fichier pour **+0,12 %** de PPL au rejeu. [chrono](../../reports/rapport-chrono-couches.md) · [experts](../../reports/rapport-compteur-experts.md) · [coupe](../../reports/rapport-frontiere-coupe.md) · [trace](../../reports/rapport-trace-v3.md).
 **Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres.
 
 **OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé**. [Fiche](../../reports/rapport-ocr-seuil.md).
@@ -78,7 +78,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 |---|---|---|
 | portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1063** / **1547** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1064** / **1548** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

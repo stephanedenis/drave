@@ -9,12 +9,12 @@
 | Début | 2026-12-13 21:40 |
 | Durée | 4.8 h |
 | Tours | 1 |
-| Messages | 260 |
-| Appels d'outils | 304 |
-| Fichiers touchés | 8 |
-| Commandes | 236 |
+| Messages | 268 |
+| Appels d'outils | 312 |
+| Fichiers touchés | 9 |
+| Commandes | 242 |
 | Sous-agents | 0 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*304 appels d'outils.* Actions notables :
+*312 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,7 +46,7 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 213 autres
+- … et 220 autres
 
 **Synthèse produite :**
 
@@ -66,6 +66,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-compteur-experts.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-frontiere-coupe.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-trace-v3.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -109,7 +110,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 196 autres
+- … et 202 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -259,4 +260,5 @@
 - A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids" 2>&1 | tail -6
 - Portes — passe complète 98 portes : 96 vertes, 2 rouges tolérées ; porte-chrono-couches verte (11 s)" 2>&1 | tail -6
 - A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)" 2>&1 | tail -6
+- A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu" 2>&1 | tail -6
 

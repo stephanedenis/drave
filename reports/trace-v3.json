@@ -1,0 +1,91 @@
+{
+  "schema": "drave.a6.2-trace-v3",
+  "version": 1,
+  "date": "2026-12-14",
+  "ligne": "A6.2",
+  "titre": "la trace v3 : 2,12 % du fichier au lieu de 3,12 %, pour +0,12 % de PPL au rejeu",
+  "modele": {
+    "nom": "Qwen2.5-0.5B-Q8_0.gguf",
+    "octets": 531068480,
+    "couches": 24,
+    "hidden": 896,
+    "sha256": "25130a98aa782284a7dabea0c23245b2fd371ed47244e79d78b8ec23245fdf96"
+  },
+  "dispositif": {
+    "jetons": 128,
+    "contexte": 256,
+    "threads": 20,
+    "ids": "/tmp/ids30.txt",
+    "ids_sha256": "ef47f6a65460cf43a0baaf55ed9de9b961ba1b9191e0aaac51516937e8404600",
+    "v2": "--trace-flux (indices par écarts, valeurs i16)",
+    "v3": "DRAVE_TRACE_BLOCS=1 --trace-flux (i8 + échelle f16 par bloc de 32)",
+    "rejeu": "--flux-forcer (les activations enregistrées remplacent celles calculées)"
+  },
+  "mesure": {
+    "v2": {
+      "octets": 16592092,
+      "actifs": 5502020,
+      "listes": 6144,
+      "octets_par_actif": 3.0156,
+      "part_du_fichier_pct": 3.1243,
+      "ppl_calcul": 22.7321,
+      "ppl_rejeu": 22.7321
+    },
+    "v3": {
+      "octets": 11276190,
+      "actifs": 5410759,
+      "listes": 6144,
+      "octets_par_actif": 2.084,
+      "part_du_fichier_pct": 2.1233,
+      "ppl_calcul": 22.7321,
+      "ppl_rejeu": 22.7586
+    }
+  },
+  "controles": {
+    "taille": {
+      "ratio_v3_v2": 0.6796,
+      "gain_pct": 32.04,
+      "verdict": "v3 est 32,0 % plus petite que v2 (11,28 Mo contre 16,59 Mo)"
+    },
+    "fidelite": {
+      "v2_rejeu": 22.7321,
+      "v3_rejeu": 22.7586,
+      "delta": 0.0265,
+      "delta_pct": 0.1166,
+      "verdict": "v2 rejoue au chiffre près (22,7321) ; v3 coûte +0,0265 de PPL (+0,12 %)"
+    },
+    "pas_de_changement_de_calcul": {
+      "v2_calcul": 22.7321,
+      "v3_calcul": 22.7321,
+      "verdict": "la trace ne change pas le calcul : 22,7321 avec et sans, dans les deux versions"
+    },
+    "actifs_perdus": {
+      "v2": 5502020,
+      "v3": 5410759,
+      "perte_pct": 1.659,
+      "verdict": "1,66 % des activations tombent à zéro dans la quantification i8 — c'est le coût de la fidélité"
+    },
+    "listes": {
+      "v2": 6144,
+      "v3": 6144,
+      "manquantes_rejeu": 0,
+      "verdict": "mêmes 6 144 listes, 0 manquante au rejeu des deux versions"
+    }
+  },
+  "limites": [
+    "128 jetons, un seul modèle (Qwen2.5-0.5B Q8_0) : le 0,12 % de PPL est celui de ce texte, pas une borne.",
+    "Le rejeu mesure la RECONSTRUCTION des activations, pas la qualité du modèle : une PPL de rejeu plus haute ne dit pas que le modèle est moins bon, elle dit que le codec perd de l'information.",
+    "La v3 n'est pas un format de transport validé : la lecture par un nœud distant (REFD) n'est pas testée ici.",
+    "Le commentaire du code annonçait ~22 % plus petit ; la mesure dit 32,0 % — c'est la mesure qui fait foi."
+  ],
+  "prochaine_action": [
+    "Le transport : relire une trace v3 par le chemin de rejeu d'un nœud distant (REFD) et vérifier que la perte de PPL ne dépend pas du lien.",
+    "Le placement : la trace v3 fait passer le flux sous 2,12 % du fichier — à confronter au flux d'experts (1,097 Go/jeton)."
+  ],
+  "fichiers": {
+    "rapport": "reports/rapport-trace-v3.md",
+    "json": "reports/trace-v3.json",
+    "bruts": "work/chrono-couches/{trace,replay}-v{2,3}.log",
+    "traces": "work/chrono-couches/trace-v{2,3}.drvf"
+  }
+}

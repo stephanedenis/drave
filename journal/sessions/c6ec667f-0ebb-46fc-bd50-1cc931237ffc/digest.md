@@ -5108,3 +5108,148 @@ started background job bash-236
   ```
 
 - **job_output** `{"job_id": "bash-236", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 d26cfbf56] A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)
+ 12 files changed, 530 insertions(+), 23 deletions(-)
+ create mode 100644 journal/2026-12-14/portes.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; DRAVE_TRACE_BLOCS= $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --trace-flux work/chrono-couches/trace-v2.drvf > work/chrono-couches/trace-v2. … [837 caractères tronqués]`
+
+  ```
+v2 trace EXIT=0
+v3 trace EXIT=0
+v2 replay EXIT=0
+v3 replay EXIT=0
+-rw-r--r--. 1 stephane stephane 11276190 14 déc 02:28 work/chrono-couches/trace-v2.drvf
+-rw-r--r--. 1 stephane stephane 11276190 14 déc 02:28 work/chrono-couches/trace-v3.drvf
+== trace-v2
+[trace] 6144 listes · 5410759 neurones actifs · 11 Mo
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.6 s) ===
+== trace-v3
+[trace] 6144 listes · 5410759 neurones actifs · 11 Mo
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.7 s) ===
+== replay-v2
+     127 tokens notés — perplexité cumulée 22.759  (27.9 tok/s)
+=== perplexité 22.7586 sur 127 tokens (0 événements, 4.6 s) ===
+== replay-v3
+     127 tokens notés — perplexité cumulée 22.759  (28.3 tok/s)
+=== perplexité 22.7586 sur 127 tokens (0 événements, 4.5 s) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --trace-flux work/chrono-couches/trace-v2.drvf > work/chrono-couches/trace-v2.log 2>&1; echo \"v2 … [556 caractères tronqués]`
+
+  ```
+v2 EXIT=0
+v3 EXIT=0
+-rw-r--r--. 1 stephane stephane 16592092 14 déc 02:29 work/chrono-couches/trace-v2.drvf
+-rw-r--r--. 1 stephane stephane 11276190 14 déc 02:29 work/chrono-couches/trace-v3.drvf
+versions:
+work/chrono-couches/trace-v2.drvf : 00000004:     0002                             ..
+work/chrono-couches/trace-v3.drvf : 00000004:     0003                             ..
+[trace] flux enregistré dans work/chrono-couches/trace-v2.drvf
+[trace] 6144 listes · 5502020 neurones actifs · 17 Mo
+[trace] flux enregistré dans work/chrono-couches/trace-v3.drvf
+[trace] 6144 listes · 5410759 neurones actifs · 11 Mo
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --flux-forcer work/chrono-couches/trace-v2.drvf > work/chrono-couches/replay-v2.log 2>&1; echo \" … [375 caractères tronqués]`
+
+  ```
+v2 replay EXIT=0
+v3 replay EXIT=0
+== replay-v2
+     127 tokens notés — perplexité cumulée 22.732  (28.6 tok/s)
+  rejeu             : 6144 listes servies, 0 manquantes
+=== perplexité 22.7321 sur 127 tokens (0 événements, 4.4 s) ===
+== replay-v3
+     127 tokens notés — perplexité cumulée 22.759  (28.2 tok/s)
+  rejeu             : 6144 listes servies, 0 manquantes
+=== perplexité 22.7586 sur 127 tokens (0 événements, 4.5 s) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, re, pathlib\ndef ppl(p):\n    return float(re.search(r'perplexité ([0-9.]+) sur', pathlib.Path(p).read_text()).group(1))\ndef trace(p):\n    t = pathlib.Path(p).read_text()\n    m = re.search(r'\\[trac … [4493 caractères tronqués]`
+
+  ```
+{
+ "v2": {
+  "octets": 16592092,
+  "actifs": 5502020,
+  "listes": 6144,
+  "octets_par_actif": 3.0156,
+  "part_du_fichier_pct": 3.1243,
+  "ppl_calcul": 22.7321,
+  "ppl_rejeu": 22.7321
+ },
+ "v3": {
+  "octets": 11276190,
+  "actifs": 5410759,
+  "listes": 6144,
+  "octets_par_actif": 2.084,
+  "part_du_fichier_pct": 2.1233,
+  "ppl_calcul": 22.7321,
+  "ppl_rejeu": 22.7586
+ }
+}
+{
+ "taille": {
+  "ratio_v3_v2": 0.6796,
+  "gain_pct": 32.04,
+  "verdict": "v3 est 32,0 % plus petite que v2 (11,28 Mo contre 16,59 Mo)"
+ },
+ "fidelite": {
+  "v2_rejeu": 22.7321,
+  "v3_rejeu": 22.7586,
+  "delta": 0.0265,
+  "delta_pct": 0.1166,
+  "verdict": "v2 rejoue au chiffre près (22,7321) ; v3 coûte +0,0265 de PPL (+0,12 %)"
+ },
+ "pas_de_changement_de_calcul": {
+  "v2_calcul": 22.7321,
+  "v3_calcul": 22.7321,
+  "verdict": "la trace ne change pas le calcul : 22,7321 avec et sans, dans les deux versions"
+ },
+ "actifs_perdus": {
+  "v2": 5502020,
+  "v3": 5410759,
+  "perte_pct": 1.659,
+  "verdict": "1,66 % des activations tombent à zéro dans la quantification i8 — c'est le coût de la fidélité"
+ },
+ "listes": {
+  "v2": 6144,
+  "v3": 6144,
+  "manquantes_rejeu": 0,
+  "verdict": "mêmes 6 144 listes, 0 manquante au rejeu de
+… [21 caractères tronqués]
+  ```
+
+- **write** `{"content": "# A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 %, pour +0,12 % de PPL au rejeu\n\n> **En une ligne** : la trace v2 (indices par écarts, valeurs i16) pèse **16 592 092 o** — **3,12 %**\n> du fichier du modèle — et se rejoue **au chiffre près** (PPL **22,7321**). La trace v3\n>  … [5872 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-trace-v3.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nold = \"La coupe **12+12 = 24 à +0,4 %**, frontière **3 584 o/jeton**. [chrono](../../reports/rapport-chrono-couches.md) · [expert … [1891 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1949 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1064 fiche(s) · 1548 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-trace-v3.md reports/trace-v3.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL  … [95 caractères tronqués]`
+
+  ```
+started background job bash-242
+  ```
+
+- **job_output** `{"job_id": "bash-242", "timeout_ms": 240000, "wait": true}`

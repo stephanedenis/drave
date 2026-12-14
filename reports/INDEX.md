@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1060 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1061 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -1027,6 +1027,7 @@
 | [rapport-topk-diagnostic.md](rapport-topk-diagnostic.md) | B13 — le top-k strict de l'attachement : 57 échecs, dont 45 d'emballage |
 | [rapport-topk-v8.md](rapport-topk-v8.md) | B13 — le top-k de l'attachement : 0,7406 → 0,8870, et le plafond de couverture |
 | [rapport-topologie-64-couches.md](rapport-topologie-64-couches.md) | Topologie de connectivité des 64 couches — la structure se concentre à la fin |
+| [rapport-trace-v3.md](rapport-trace-v3.md) | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 %, pour +0,12 % de PPL au rejeu |
 | [rapport-translation.md](rapport-translation.md) | Traduction mgmt → UIF confirmée : `ADDR_XR_MIF_BASE = 0x38` |
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |

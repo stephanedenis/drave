@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
-| **2026-12-14** | [2026-12-14/README.md](2026-12-14/README.md) | [distribue](2026-12-14/distribue.md) · [moteur](2026-12-14/moteur.md) |
+| **2026-12-14** | [2026-12-14/README.md](2026-12-14/README.md) | [distribue](2026-12-14/distribue.md) · [moteur](2026-12-14/moteur.md) · [portes](2026-12-14/portes.md) |
 | **2026-12-13** | [2026-12-13/README.md](2026-12-13/README.md) | [distribue](2026-12-13/distribue.md) · [docs](2026-12-13/docs.md) · [memoire](2026-12-13/memoire.md) · [mesures](2026-12-13/mesures.md) · [moteur](2026-12-13/moteur.md) · [portes](2026-12-13/portes.md) |
 | **2026-12-12** | [2026-12-12/README.md](2026-12-12/README.md) | [distribue](2026-12-12/distribue.md) · [docs](2026-12-12/docs.md) · [memoire](2026-12-12/memoire.md) · [mesures](2026-12-12/mesures.md) · [outils](2026-12-12/outils.md) · [portes](2026-12-12/portes.md) |
 | **2026-12-11** | [2026-12-11/README.md](2026-12-11/README.md) | [distribue](2026-12-11/distribue.md) · [docs](2026-12-11/docs.md) · [mesures](2026-12-11/mesures.md) · [modele](2026-12-11/modele.md) · [portes](2026-12-11/portes.md) |
@@ -272,7 +272,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `c4796573` | Tu travailles dans le dépôt | 2026-11-05 13:16 | 1.0 h | 1 | 129 | 6 | 0 | [rapport](sessions/c4796573-e2dc-48c2-b832-96f8bfab22c3/rapport.md) |
 | `c51298dc` | Tu es un sous-agent du | 2026-12-01 15:03 | 0.5 h | 1 | 101 | 6 | 0 | [rapport](sessions/c51298dc-4a9a-4fe7-bdb3-a1a2cd7f5637/rapport.md) |
 | `c5910cba` | Tu travailles dans le dépôt | 2026-11-05 21:12 | 1.2 h | 1 | 105 | 1 | 0 | [rapport](sessions/c5910cba-e10a-4e08-8ac7-449ce150899c/rapport.md) |
-| `c6ec667f` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 4.8 h | 1 | 304 | 8 | 10 | [rapport](sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) |
+| `c6ec667f` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 4.8 h | 1 | 312 | 9 | 11 | [rapport](sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) |
 | `c776b71f` | Tu es relecteur ADVERSARIAL de | 2026-09-30 18:36 | 0.1 h | 1 | 54 | 0 | 0 | [rapport](sessions/c776b71f-525a-4bad-b83c-eff1c2d204ff/rapport.md) |
 | `c7e46dba` | Tu travailles dans le dépôt | 2026-11-18 08:58 | 0.4 h | 1 | 102 | 1 | 0 | [rapport](sessions/c7e46dba-11cb-456b-a3b6-715428927f99/rapport.md) |
 | `caaf3018` | Reprise du hub et passe de portes | 2026-11-02 16:16 | 26.5 h | 34 | 624 | 6 | 36 | [rapport](sessions/caaf3018-e3e2-4416-8446-11f0335910aa/rapport.md) |
