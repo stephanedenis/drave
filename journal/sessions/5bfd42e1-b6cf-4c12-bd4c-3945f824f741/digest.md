@@ -4921,3 +4921,196 @@ ok
 ⏵ Commit du résultat critère palier 1 v2
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nold=\" ; **N6.6f fait** (le moteur exécute `identite`/`flou`, 11/11) ; reste la section `rsn` du manifeste, le moteur Rust, le chef `v14` ; le 142 M q28 candidat |\"\nnew=\" ; **N6.6f fait** … [561 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-177]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi N4 et 73 M pendant le commit
+
+- **bash** `{"command": "echo \"--- n4 ---\"; cat work/n4-sft-142m/chaine.log; tail -4 work/n4-sft-142m/sft.log; tail -4 work/n4-sft-142m/eval-sft.log 2>/dev/null; echo \"--- 73m ---\"; tail -2 work/n2-clean-nuit/73m.log; echo \"--- 142m ---\"; ls work/n2-clean-nuit/; tail -2 work/n2-clean-nuit/142m.log 2>/dev/ … [81 caractères tronqués]`
+
+  ```
+--- n4 ---
+base code 0 2026-12-14 17:54:54
+sft code 0 2026-12-14 17:55:58
+eval code 0 2026-12-14 17:56:24
+ "sortie": "work/n4-sft-142m/q28-sft.pt",
+ "pas": 800,
+ "paires": 2000
+}
+[eval] vus_echantillon : 40/40
+écrit : work/n4-sft-142m/eval-sft.json
+  tenus: 35/40
+  vus_echantillon: 40/40
+--- 73m ---
+pas    550 · perte 1.9217 · PPL val 6.310 · 186 s
+pas    600 · perte 1.6899 · PPL val 6.012 · 203 s
+--- 142m ---
+142m.log
+73m.log
+agrege.py
+chaine.sh
+critere.log
+nuit.log
+nuit.sh
+  pertes.append(float(perte))
+pas      1 · perte 7.1882 · PPL val 31.587 · 1 s
+2026-12-14 17:56:55
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse du résultat N4.9 (35/40 sur mots tenus) et contrôle d'absence de fuite
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nbase=json.load(open('work/n4-sft-142m/eval-base.json'))\nsft=json.load(open('work/n4-sft-142m/eval-sft.json'))\ntrain=[json.loads(l) for l in open('data/consignes_train.jsonl') if l.strip()]\nval=[json.loads(l) for l in open('data/consignes_val.jsonl') … [1403 caractères tronqués]`
+
+  ```
+train 2000 val 40
+overlap q 0 overlap qr 0
+mots train 49 mots val 10 intersection set()
+base 0/40 0/40
+sft 35/40 40/40
+--- échecs SFT (tenus) ---
+'Mets en minuscules : DÉSERT' attendu 'désert' obtenu 'femin Désert Désert Désert D'
+'Mets en minuscules : ÎLE' attendu 'île' obtenu 'émine Île Île émine Île é'
+'Écris deux fois : île' attendu 'île île' obtenu 'île éle éle éle éle éle �'
+'Mets en majuscules : forêt' attendu 'FORÊT' obtenu 'FORÈTRENORENORENORENORENORENOR'
+'Mets en majuscules : île' attendu 'ÎLE' obtenu 'ÈLERERERERERERERERERERERERERER'
+--- aperçu réussites ---
+True 'Écris deux fois : tour' -> 'tour tour tour tour tour tour t'
+True 'Mets en majuscules : désert' -> 'DÉSERTRERERERERERERERERERERERE'
+True 'Répète : forêt' -> 'forêt forêt forêt forêt for'
+True 'Écris deux fois : neige' -> 'neige neige neige neige neige n'
+True 'Écris deux fois : nuage' -> 'nuage nuage nuage nuage nuage n'
+False 'Mets en minuscules : DÉSERT' -> 'femin Désert Désert Désert D'
+True 'Écris deux fois : vent' -> 'vent vent vent vent vent vent v'
+False 'Mets en minuscules : ÎLE' -> 'émine Île Île émine Île é'
+  ```
+
+- **job_output** `{"job_id": "bash-177", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 ae2998116] N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés
+ 17 files changed, 2199 insertions(+), 29 deletions(-)
+ create mode 100644 reports/palier1-critere.json
+ create mode 100644 reports/rapport-palier1-critere.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse fine du résultat N4.9 (préfixe vs exact, arrêt)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nsft=json.load(open('work/n4-sft-142m/eval-sft.json'))\nfor nom in ('tenus','vus_echantillon'):\n    det=sft['resultats'][nom]['details']\n    prefix=sum(1 for d in det if d['obtenu'].startswith(d['attendu']))\n    exact=sum(1 for d in det if d['obtenu'].st … [516 caractères tronqués]`
+
+  ```
+tenus prefix 35/40 exact 0/40
+vus_echantillon prefix 40/40 exact 0/40
+--- 40 tenus ---
+OK  'Écris deux fois : tour' | attendu 'tour tour' | obtenu 'tour tour tour tour tour tour t'
+OK  'Mets en majuscules : désert' | attendu 'DÉSERT' | obtenu 'DÉSERTRERERERERERERERERERERERE'
+OK  'Répète : forêt' | attendu 'forêt' | obtenu 'forêt forêt forêt forêt for'
+OK  'Écris deux fois : neige' | attendu 'neige neige' | obtenu 'neige neige neige neige neige n'
+OK  'Écris deux fois : nuage' | attendu 'nuage nuage' | obtenu 'nuage nuage nuage nuage nuage n'
+KO  'Mets en minuscules : DÉSERT' | attendu 'désert' | obtenu 'femin Désert Désert Désert D'
+OK  'Écris deux fois : vent' | attendu 'vent vent' | obtenu 'vent vent vent vent vent vent v'
+KO  'Mets en minuscules : ÎLE' | attendu 'île' | obtenu 'émine Île Île émine Île é'
+OK  'Écris deux fois : pont' | attendu 'pont pont' | obtenu 'pont pont pont pont pont pont p'
+OK  'Mets en minuscules : NUAGE' | attendu 'nuage' | obtenu 'nuage au nuage au nuage au nuag'
+OK  'Répète : plage' | attendu 'plage' | obtenu 'plage plage plage plage plage p'
+OK  'Mets en minuscules : FORÊT' | attendu 'forêt' | obtenu 'forêt FORêtre FORêtre FORêt'
+OK  'Mets en minuscul
+… [2477 caractères tronqués]
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python work/n4-sft-142m/eval_consignes.py --modele work/n4-sft-142m/q28-sft.pt --device cuda --sortie work/n4-sft-142m/eval-sft-bis.json > work/n4-sft-142m/eval-sft-bis.log 2>&1; echo \"code=$?\"; tail -4 work/n4-sft-142m/eval-sft-bis.lo … [263 caractères tronqués]`
+
+  ```
+code=0
+[eval] vus_echantillon : 40/40
+écrit : work/n4-sft-142m/eval-sft-bis.json
+  tenus: 35/40
+  vus_echantillon: 40/40
+déterminisme: True
+  ```
+
+### 🤖 Assistant
+
+⏵ Statistiques N4.9 par règle/mot et JSON de résultat
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, collections, pathlib, datetime\nbase=json.load(open('work/n4-sft-142m/eval-base.json'))\nsft=json.load(open('work/n4-sft-142m/eval-sft.json'))\nbis=json.load(open('work/n4-sft-142m/eval-sft-bis.json'))\ntrain=[json.loads(l) for l in open('data/consignes_tr … [3867 caractères tronqués]`
+
+  ```
+par règle {'Écris deux fois': '9/10', 'Mets en majuscules': '8/10', 'Répète': '10/10', 'Mets en minuscules': '8/10'}
+par mot {'tour': '4/4', 'désert': '3/4', 'forêt': '3/4', 'neige': '4/4', 'nuage': '4/4', 'vent': '4/4', 'île': '1/4', 'pont': '4/4', 'plage': '4/4', 'orage': '4/4'}
+écrit reports/n4-consignes-142m.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche N4.9 (consignes courtes sur 142 M)
+
+- **write** `{"file_path": "reports/rapport-n4-consignes-142m.md", "content": "# N4.9 — consignes courtes sur le 142 M q28 : 35/40 sur mots tenus (contre 0/40 au 34 M), mais l'arrêt n'est pas appris (exact 0/40)\n\n> **Ligne de roadmap** : **N4** (l'usage : consigne courte) · **Date** : 2026-12-14\n> **Verdict** … [8886 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-consignes-142m.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour état/roadmap/backlog N4.9 et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"**Mis à jour : 2026-12-14, 17 h 56 HNE (A6.2 **clos** ; **N6.6f** : 11/11 ; **critère palier 1 v2** : q28 refusé d'une règle ;\",\n            \"**Mis à jour : 2026-12-14, 18  … [4388 caractères tronqués]`
+
+  ```
+en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2005 mots > budget 2 000
+  revue de documentation · 1069 fiche(s) · 1553 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"**N4.9 — consignes courtes sur 142 M (14/12).** Mots tenus : **35/40** préfixe (34 M : 0/40 ; base q28 : 0/40), **40/40** vus ; **exact 0/40** (pas de jeton de fin) ; échecs a … [956 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1069 fiche(s) · 1553 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat N4.9 et suivi des entraînements N2
+
+- **bash** `{"command": "git add reports/rapport-n4-consignes-142m.md reports/n4-consignes-142m.json reports/INDEX.md reports/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/backlog/N4-usage-sft.md && git commit -m \"N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfi … [140 caractères tronqués]`
+
+  ```
+started background job bash-185
+  ```
+
+- **bash** `{"command": "echo \"--- 73m ---\"; tail -3 work/n2-clean-nuit/73m.log; echo \"--- 142m ---\"; tail -3 work/n2-clean-nuit/142m.log 2>/dev/null; echo \"--- gpumem ---\"; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; date '+%F %T'", "description": "Check N2 training progress"}`
+
+  ```
+--- 73m ---
+pas   1050 · perte 1.5796 · PPL val 5.085 · 373 s
+pas   1100 · perte 1.4499 · PPL val 5.066 · 393 s
+pas   1150 · perte 1.5259 · PPL val 4.903 · 410 s
+--- 142m ---
+pas    200 · perte 1.7051 · PPL val 4.895 · 145 s
+pas    250 · perte 1.6791 · PPL val 4.577 · 181 s
+pas    300 · perte 1.5750 · PPL val 4.443 · 217 s
+--- gpumem ---
+1437581, 6662 MiB
+1435217, 4374 MiB
+2026-12-14 18:00:36
+  ```
+

@@ -15,6 +15,8 @@ Le service tourne (69 octets, 611 ms) mais le SFT mémorise : 24/24 vus, 0/4 ten
 
 Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/200, pas d'alignement SFT.
 
+**N4.9 (14/12)** : sur le **142 M q28**, les consignes courtes généralisent aux **mots tenus** — **35/40** en préfixe (34 M : 0/40 ; base q28 : 0/40), **40/40** sur l'échantillon vu, **0 overlap** ; **exact 0/40** : l'arrêt n'est pas appris (pas de jeton de fin dans la cible). Les 5 échecs sont accentués (`île` 1/4) ([fiche](../../../reports/rapport-n4-consignes-142m.md)).
+
 ## La porte
 
 ≥ 80 % des instructions tenues sur des **consignes courtes non vues, sans document** ; refus explicite ; pas de fuite.
@@ -26,7 +28,7 @@ Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/2
 
 ## Prochaine action
 
-Construire un jeu de consignes courtes avec partage par document, entraîner, évaluer tenu à l'écart ; écrire la fiche. Le protocole de partage est commun avec R31.
+Ajouter un **jeton de fin** (newline/EOS) à la réponse, mesurer l'**exact** ; puis une consigne **inédite** (template tenu à l'écart). Le protocole de partage est commun avec R31.
 
 ## Voir aussi
 

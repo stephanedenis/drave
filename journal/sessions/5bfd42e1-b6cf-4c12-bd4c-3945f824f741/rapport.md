@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 0.5 h |
+| Durée | 0.6 h |
 | Tours | 1 |
-| Messages | 126 |
-| Appels d'outils | 223 |
-| Fichiers touchés | 11 |
-| Commandes | 179 |
+| Messages | 135 |
+| Appels d'outils | 234 |
+| Fichiers touchés | 12 |
+| Commandes | 189 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*223 appels d'outils.* Actions notables :
+*234 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 194 autres
+- … et 205 autres
 
 **Synthèse produite :**
 
-⏵ Analyse du résultat N4.9 (35/40 sur mots tenus) et contrôle d'absence de fuite
+⏵ Contrôles complémentaires N4.9 : base 34 M et SFT lr 2e-4
 
 ## 3. Travail accompli
 
@@ -68,6 +68,7 @@
 | `tools/banc_palier1_critere.py` | 1 | 0 |
 | `docs/pilotage/natif-plan.md` | 0 | 3 |
 | `reports/rapport-palier1-critere.md` | 1 | 0 |
+| `reports/rapport-n4-consignes-142m.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -111,7 +112,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 139 autres
+- … et 149 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -250,4 +251,5 @@
 - N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête" 2>&1 | tail -4
 - N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé" 2>&1 | tail -3
 - N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés" 2>&1 | tail -4
+- N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)" 2>&1 | tail -3
 

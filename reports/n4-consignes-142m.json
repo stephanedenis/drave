@@ -1,0 +1,96 @@
+{
+ "schema": "drave.n4-consignes-142m",
+ "version": 1,
+ "date": "2026-12-14",
+ "ligne": "N4.9",
+ "question": "le 142 M q28 apprend-il les consignes courtes sur des mots tenus à l'écart ?",
+ "dispositif": {
+  "donnees": "data/consignes_train.jsonl (2000) / data/consignes_val.jsonl (40)",
+  "mots_train": 49,
+  "mots_val": 10,
+  "overlap_mots": [],
+  "overlap_paires": 0,
+  "init": "work/nuit-26-11/q28.pt (141 935 400 paramètres, PPL val 2,760)",
+  "recette": "tools/sft_natif.py : 800 pas, lot 4, lr 1e-4, graine 1, perte sur la réponse",
+  "evaluation": "work/n4-sft-142m/eval_consignes.py : greedy 32 octets, préfixe Q: …\\nR:, startswith (protocole N4.8)",
+  "tenus": "40 paires = 10 mots tenus × 4 règles",
+  "vus_echantillon": "40 paires de train (une sur 50)"
+ },
+ "resultats": {
+  "base_q28": {
+   "tenus": "0/40",
+   "vus_echantillon": "0/40"
+  },
+  "sft_q28": {
+   "tenus": "35/40",
+   "vus_echantillon": "40/40",
+   "tenus_exact": "0/40",
+   "vus_exact": "0/40",
+   "par_regle": {
+    "Écris deux fois": "9/10",
+    "Mets en majuscules": "8/10",
+    "Répète": "10/10",
+    "Mets en minuscules": "8/10"
+   },
+   "par_mot": {
+    "tour": "4/4",
+    "désert": "3/4",
+    "forêt": "3/4",
+    "neige": "4/4",
+    "nuage": "4/4",
+    "vent": "4/4",
+    "île": "1/4",
+    "pont": "4/4",
+    "plage": "4/4",
+    "orage": "4/4"
+   }
+  },
+  "reference_n4_8_34m": {
+   "tenus": "0/40"
+  },
+  "determinisme": {
+   "eval_sft_2": "identique",
+   "detail": "eval-sft.json == eval-sft-bis.json"
+  }
+ },
+ "echecs": [
+  {
+   "q": "Mets en minuscules : DÉSERT",
+   "attendu": "désert",
+   "obtenu": "femin Désert Désert Désert D"
+  },
+  {
+   "q": "Mets en minuscules : ÎLE",
+   "attendu": "île",
+   "obtenu": "émine Île Île émine Île é"
+  },
+  {
+   "q": "Écris deux fois : île",
+   "attendu": "île île",
+   "obtenu": "île éle éle éle éle éle �"
+  },
+  {
+   "q": "Mets en majuscules : forêt",
+   "attendu": "FORÊT",
+   "obtenu": "FORÈTRENORENORENORENORENORENOR"
+  },
+  {
+   "q": "Mets en majuscules : île",
+   "attendu": "ÎLE",
+   "obtenu": "ÈLERERERERERERERERERERERERERER"
+  }
+ ],
+ "controles": {
+  "overlap_zero": true,
+  "base_0_sur_40": true,
+  "vus_40_sur_40": true,
+  "deterministe": true
+ },
+ "limites": [
+  "préfixe (protocole N4.8) et non exact : exact 0/40, l'arrêt n'est pas appris (pas de jeton de fin dans la cible)",
+  "une graine, un lr (1e-4 ; N4.8 était à 2e-4 sur 34 M)",
+  "toutes les règles sont vues à l'entraînement : on tient les mots, pas les consignes inédites",
+  "échantillon vu = 40 des 2000 paires",
+  "taille et pré-entraînement confondus (q28 142 M pré-entraîné vs 34 M prof20k)"
+ ]
+}

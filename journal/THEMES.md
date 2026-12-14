@@ -128,6 +128,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-10](2026-12-10/memoire.md) | `×40` |
 | [2026-12-12](2026-12-12/memoire.md) | — |
 | [2026-12-13](2026-12-13/memoire.md) | — |
+| [2026-12-14](2026-12-14/memoire.md) | — |
 
 ### `apprentissage` — Règles locales, hebbien, modulateurs, distillation
 
