@@ -106,7 +106,7 @@ mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration
 OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
 **N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
-**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2 (le **HC**, négatif nommé).
+**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.

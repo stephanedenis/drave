@@ -5372,3 +5372,51 @@ started background job bash-250
   ```
 
 - **job_output** `{"job_id": "bash-250", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 00c9d131d] A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon
+ 15 files changed, 697 insertions(+), 47 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 64,82p docs/pilotage/roadmap.md", "description": "Read roadmap priorities for A6.2 closure"}`
+
+  ```
+[`plan-travail.md`](plan-travail.md).
+
+## L'ordre du jour (25/11)
+
+L'ordre est **la valeur / le coût**, pas la date. L'**état courant** est dans [`en-cours.md`](en-cours.md) ;
+la file « jamais en attente » est plus bas.
+
+1. **A — A6.2** : le flux est **mesuré** ; la suite : chronomètre par couche, compteur HC, frontières pesées ; **A5.4** :
+   M0/M1 faits, **NIC installée (10/12, x8, 2 × 40G)** ; **G3 (PHY 40G)** puis le ring. **Listes** : clos — le pas décide, le format vit par le bus.
+2. **N — le palier 1** : le **banc est mesuré** (0,715/0,539 contre 0,188/0,067 ; **critère non atteint**) ; la **porte propre** est **outillée** ; le 142 M q28.
+3. **B — B13** : le **gold B13** et la **politique DRVM/native** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or
+   de rôles).
+4. **R — J4** : l'**or de rôles** (second annotateur 0,71, adjudication) ; **Panini** si les 26 signatures arrivent ;
+   R2/R3 attendent N5/N4.
+5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; la **pragmatique neuronale** et
+   r353 ; les **livres parallèles** (5 paires ; 4 traductions à corriger).
+6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (PHY 40G), B1.5 (corpus), **B10.3** (encodeur
+… [80 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/roadmap.md'); t = p.read_text()\nold = \"1. **A — A6.2** : le flux est **mesuré** ; la suite : chronomètre par couche, compteur HC, frontières pesées ; **A5.4** :\\ … [1204 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1968 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1064 fiche(s) · 1548 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé\" 2>&1 | tail -5", "description": "Commit A6.2 cl … [34 caractères tronqués]`
+
+  ```
+started background job bash-253
+  ```
+
+- **job_output** `{"job_id": "bash-253", "timeout_ms": 240000, "wait": true}`

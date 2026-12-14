@@ -68,7 +68,7 @@ dans [`reports/README.md`](../../reports/README.md).
 L'ordre est **la valeur / le coût**, pas la date. L'**état courant** est dans [`en-cours.md`](en-cours.md) ;
 la file « jamais en attente » est plus bas.
 
-1. **A — A6.2** : le flux est **mesuré** ; la suite : chronomètre par couche, compteur HC, frontières pesées ; **A5.4** :
+1. **A — A6.2 : clos pour le matériel actuel** — le flux (**16,6 Mo**), le **chronomètre par couche**, le **compteur d'octets** (**1,097 Go/jeton**), les **frontières** (**3 584 o/jeton**) et la **trace v3** (**2,12 %**, +0,12 % de PPL) sont mesurés ; reste le **HC** (négatif nommé : pas de V4.1 local) ; **A5.4** :
    M0/M1 faits, **NIC installée (10/12, x8, 2 × 40G)** ; **G3 (PHY 40G)** puis le ring. **Listes** : clos — le pas décide, le format vit par le bus.
 2. **N — le palier 1** : le **banc est mesuré** (0,715/0,539 contre 0,188/0,067 ; **critère non atteint**) ; la **porte propre** est **outillée** ; le 142 M q28.
 3. **B — B13** : le **gold B13** et la **politique DRVM/native** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or
