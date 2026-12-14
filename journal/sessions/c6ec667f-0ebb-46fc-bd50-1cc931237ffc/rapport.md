@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 5.2 h |
+| Durée | 7.1 h |
 | Tours | 1 |
-| Messages | 310 |
-| Appels d'outils | 353 |
+| Messages | 344 |
+| Appels d'outils | 387 |
 | Fichiers touchés | 10 |
-| Commandes | 275 |
+| Commandes | 295 |
 | Sous-agents | 0 |
-| Commits | 16 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*353 appels d'outils.* Actions notables :
+*387 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 254 autres
+- … et 267 autres
 
 **Synthèse produite :**
 
-⏵ La frontière sur un second modèle : coupe 14+14 sur Qwen3-0.6B
+⏵ Passe finale terminée ; je consigne le verdict puis je mesure la quantification Q4_0
 
 ## 3. Travail accompli
 
@@ -65,7 +65,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chrono-couches.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-compteur-experts.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-frontiere-coupe.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-trace-v3.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-placement-lot.md` | 1 | 0 |
 
@@ -111,7 +111,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 235 autres
+- … et 255 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -268,4 +268,5 @@
 - A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL" 2>&1 | tail -6
 - A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6
 - A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6
+- Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON" 2>&1 | tail -6
 

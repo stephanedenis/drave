@@ -32,8 +32,9 @@ couverture déclarée pour le pont, même texte en anglais pour la sonde.
   (A6.2, N palier 1, R J4).
 - **Roadmap** : les lignes **A** (Listes close le 13/12) et **N** (Mémoire & pont close)
   portent le fait.
-- **Ce qui reste ouvert et n'appartenait pas au mandat** : **R2.1** (le gist) n'a pas été
-  mesuré ; il reste dans la file R, avec **J4** (décision humaine).
+- **R2.1 (le gist)** a été **mesuré** le 04/12 ([fiche](../../../reports/rapport-r21-gist.md)) : le
+  filtre d'entités fait **88,3 %** à **118 jetons** contre **10,0 %** au document entier ; le
+  filtre ne sait pas où est le fait, et la citation reste dans la file R, avec **J4**.
 
 ## Les limites
 

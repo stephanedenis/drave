@@ -51,7 +51,9 @@
       "lectures": 12288,
       "go": 35.106,
       "mo": 2.857,
-      "go_par_jeton": 1.097
+      "go_par_jeton": 1.097,
+      "r_mlp_total": 0.963,
+      "r_profondeur_total": -0.192
     },
     "lot32": {
       "somme_ms_par_jeton": [
@@ -84,7 +86,9 @@
         7.919,
         7.919,
         7.919
-      ]
+      ],
+      "r_mlp_total": 0.963,
+      "r_profondeur_total": -0.61
     }
   },
   "gains": {
@@ -128,7 +132,7 @@
       "lot1": 19.7003,
       "lot32": 19.6937,
       "ecart_pct": -0.0335,
-      "verdict": "la non-equivalence du lot vaut −0,03 % ici (elle valait 1,90 % sur un autre modèle dans A8.3c : elle dépend du modèle)"
+      "verdict": "la non-equivalence du lot vaut −0,03 % sur le 30B plein ; elle valait 1,90 % sur le 0,5B coupé à 12 couches (A8.3c/d), et 0,01 % sur le 0,5B plein — la coupe amplifie, le modèle seul n'explique pas"
     },
     "premier_passage_froid": {
       "lot1_premier": 289.324,
@@ -140,7 +144,8 @@
     "32 jetons, un seul modèle MoE (Qwen3-30B-A3B Q4_K_M) : le gain du lot dépend du routage de ces 32 jetons.",
     "La PPL du 30B (19,70 sur 31 jetons notés, contexte 64) n'est pas un contrôle de qualité ; l'écart de 0,03 % est celui du chemin, pas une preuve de qualité.",
     "Le temps inclut l'état du cache : la 1re passe lot 1 de la série était à froid partiel (289,3 au lieu de 200-203 ms/jeton).",
-    "Le lot 32 n'est pas bit-identique au lot 1 (PPL 19,6937 contre 19,7003) : la non-equivalence est petite ici mais elle existe."
+    "Le lot 32 n'est pas bit-identique au lot 1 (PPL 19,6937 contre 19,7003) : la non-equivalence est petite ici mais elle existe.",
+    "Le 0,5B plein ne bouge que de 0,01 % entre lot 1 et lot 8/32/128 (22,7321 → 22,7297) ; la coupe 0:12 atteint 1,90 % (A8.3c) — la coupe est le facteur."
   ],
   "prochaine_action": [
     "Le placement à contexte plus long : la réutilisation des experts doit croître avec le lot, mais la mémoire du cache de pages et le temps d'attention aussi.",

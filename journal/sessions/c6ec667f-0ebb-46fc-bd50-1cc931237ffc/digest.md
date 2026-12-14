@@ -5796,3 +5796,342 @@ started background job bash-275
   ```
 
 - **job_output** `{"job_id": "bash-275", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 591b0816e] A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)
+ 13 files changed, 413 insertions(+), 27 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relance la passe complète finale (98 portes) sur l'arbre de clôture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head; mkdir -p work/portes/nuit-finale && JOURNAUX=$PWD/work/portes/nuit-finale bash tools/toutes-les-portes.sh > work/portes/nuit-finale/passe.log 2>&1; echo \"EXIT=$?\"", "description": "Launch final 98-gate pa … [31 caractères tronqués]`
+
+  ```
+started background job bash-276
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -12 reports/rapport-r21-gist.md; echo ---; git log -1 --format='%h %ad %s' --date=short -- reports/rapport-r21-gist.md; echo ---; grep -n \"R2.1\" journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md", "description": … [31 caractères tronqués]`
+
+  ```
+# R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait
+
+> **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **98,3 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **10,0 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** (60 documents), contre **10,0 %** pour le document entier (4 823). Le gist oracle
+> (93,3 %, citation 90,0 %) fait un peu mieux ; le filtre, lui, ne sait pas où est le fait.
+> Closed-book **0 %** (100 % de refus) ; wrong-gist **0 %**.
+---
+a5d94df3f 2026-12-04 R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le retrouve 30/30 (première mention 0/30, bm25
+… [238 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log", "description": "Check final pass progress"}`
+
+  ```
+02:52
+1
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 30,42p journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md", "description": "Read session report R2.1 paragraph"}`
+
+  ```
+`pont` **vertes**.
+- **État** : `en-cours` porte la clôture et la prochaine action des lignes ouvertes
+  (A6.2, N palier 1, R J4).
+- **Roadmap** : les lignes **A** (Listes close le 13/12) et **N** (Mémoire & pont close)
+  portent le fait.
+- **Ce qui reste ouvert et n'appartenait pas au mandat** : **R2.1** (le gist) n'a pas été
+  mesuré ; il reste dans la file R, avec **J4** (décision humaine).
+
+## Les limites
+
+- La courbe N5-k est mesurée sur **une famille** (Qwen2.5) et **3 à 5 graines** ; les écarts-types
+  des bras entraînés sont grands (0,26 à 0,31).
+- Le pont FR utilise l'artefact **V14 français** comme décomposeur ; la déclaration par un
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 journal/2026-12-14/README.md 2>/dev/null; echo ---; ls journal/2026-12-14/", "description": "Read today's journal index"}`
+
+  ```
+# 2026-12-14
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-12-14/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**9 commits** · **1 session(s)** · **4 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+| distribue | 4 | [distribue.md](distribue.md) |
+| modele | 1 | [modele.md](modele.md) |
+| moteur | 3 | [moteur.md](moteur.md) |
+| portes | 1 | [portes.md](portes.md) |
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 5.2 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
+
+## Tous les commits (heure réelle)
+
+| heure | commit | fait |
+|---|---|---|
+| 00:10 | `b9897a50e` | A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton) |
+| 00:17 | `3c9f1c845` | A6.2 — compteur d'oct
+… [1150 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+M reports/placement-lot.json
+ M reports/rapport-placement-lot.md
+ m tools/structures
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log", "description": "Check final pass progress"}`
+
+  ```
+03:02
+19
+  porte-codec-listes     ✅                           1 s    ✅ porte-codec-listes : verte
+  ```
+
+- **write** `{"content": "# Bilan de la nuit du 13 → 14/12/2026 (21 h 40 → 08 h 00 HNE)\n\n> Brouillon de travail (gitignoré) ; le bilan final est la réponse à l'humain + l'état.\n\n## 1. La demande\n\n« Complète les sessions compatibles avec le régime de nuit ; ne t'arrête pas jusqu'à 8 h ;\ntravaille localemen … [3922 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log", "description": "Check final pass progress"}`
+
+  ```
+03:13
+32
+  porte-fusion           ✅                           7 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt 2>/dev/null", "description": "Check final pass progress  … [10 caractères tronqués]`
+
+  ```
+03:23
+33
+  porte-gain             ✅                         212 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log", "description": "Check final pass progress"}`
+
+  ```
+03:33
+35
+  porte-harnais-invariants ✅                         111 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log", "description": "Check final pass progress"}`
+
+  ```
+03:43
+37
+  porte-horloge          ✅                          25 s    ✅ borne atteinte : arrêt EXPLICITE (code 5) et AUCUNE perplexité rendue
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"porte-(etat|document|sessions) \" work/portes/nuit-finale/passe.log; echo ---; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt 2>/dev/null", "description": "Check state/docs gates in final pass"}`
+
+  ```
+porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+---
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log", "description": "Check final pass progress"}`
+
+  ```
+03:53
+44
+  porte-m5-brouillon     ✅                           0 s    ✅ brouillon déclaré (cibles [37,38,39]) et porté : 75 tenseurs, 41 263 M poids
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt 2>/dev/null", "description": "Check final pass progress  … [10 caractères tronqués]`
+
+  ```
+04:03
+73
+  porte-occupation-moteur ✅                          54 s  ✅ porte occupation du moteur : la ligne « occupation des poids » est annoncée, elle COLLE à
+porte-indice 1 845
+porte-melange 1 105
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt 2>/dev/null", "description": "Check final pass near end" … [1 caractères tronqués]`
+
+  ```
+04:13
+78
+  porte-poids-creux      ✅                         326 s  ✅ porte poids creux : le noyau creux est EXACT et il paie la sparsité — paires divisées sur
+porte-indice 1 845
+porte-melange 1 105
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt 2>/dev/null", "description": "Check final pass near end" … [1 caractères tronqués]`
+
+  ```
+04:24
+81
+  porte-produit          ✅                         158 s  ✅ porte produit verte
+porte-indice 1 845
+porte-melange 1 105
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt 2>/dev/null", "description": "Check final pass near end" … [1 caractères tronqués]`
+
+  ```
+04:34
+90
+  porte-rsn              ✅                           1 s  PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN invalide (code 3), rend
+porte-indice 1 845
+porte-melange 1 105
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-finale/passe.log; tail -1 work/portes/nuit-finale/passe.log; grep -E \"porte-sessions|porte-vision\" work/portes/nuit-finale/passe.log", "description": "Check final pass last gates" … [1 caractères tronqués]`
+
+  ```
+04:44
+97
+  porte-trace            ✅                          26 s    ✅ la trace fausse est détectée et nommée
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  ```
+
+- **job_output** `{"job_id": "bash-276", "timeout_ms": 900000, "wait": true}`
+
+  ```
+EXIT=1
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale terminée ; je consigne le verdict puis je mesure la quantification Q4_0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -2 work/portes/nuit-finale/passe.log; echo ---; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-finale/registre.txt; echo ---; grep \"porte-chrono-couches\\|porte-sessions\\|porte-vision\" work/portes/nuit-finale/passe.log; date +%H … [47 caractères tronqués]`
+
+  ```
+invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-finale
+---
+porte-indice 1 845
+porte-melange 1 105
+---
+  porte-chrono-couches   ✅                          11 s  ✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-vision           ✅                         547 s    ✅ porte tenue (refus dit · embedding NON comparé · formes · couches isolées NON vérifiées · pr
+04:46
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\nimport json\n# 1. références\np = Path('docs/pilotage/references-non-regression.md'); t = p.read_text()\nancre = \"> **Passe du 14/12 (nuit, 0 h 25 → 2 h 20) :**\"\najout = (\"> **Passe fi … [2482 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1988 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1065 fiche(s) · 1549 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 72 jour(s) · 299 session(s) · 3704 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/references-non-regression.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/rapport.md reports/placement-lot.json && git commit -m \"Portes — passe finale 98 portes : 96 vertes,  … [181 caractères tronqués]`
+
+  ```
+started background job bash-295
+  ```
+
+- **job_output** `{"job_id": "bash-295", "timeout_ms": 240000, "wait": true}`
