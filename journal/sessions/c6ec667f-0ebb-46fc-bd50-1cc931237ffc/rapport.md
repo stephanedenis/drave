@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 4.7 h |
+| Durée | 4.8 h |
 | Tours | 1 |
-| Messages | 251 |
-| Appels d'outils | 295 |
+| Messages | 260 |
+| Appels d'outils | 304 |
 | Fichiers touchés | 8 |
-| Commandes | 228 |
+| Commandes | 236 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*295 appels d'outils.* Actions notables :
+*304 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,7 +46,7 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 205 autres
+- … et 213 autres
 
 **Synthèse produite :**
 
@@ -109,7 +109,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 188 autres
+- … et 196 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -237,7 +237,7 @@
 
 ## 5. Erreurs rencontrées
 
-6 sorties en erreur ou divergentes. Les premières :
+7 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : `p6p2` reçoit **4 voies sur 4** (ch1 à **−4,7 dBm**), `p6p1` 3/4 (voie 2 éteinte). Côté FPGA (1-3.3) : `tx_stable = 1`, `local_fault = 1`, `deskewed = 0`. Côté NIC : `carrier 0`, `Link detected: no`. 
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
@@ -245,6 +245,7 @@
 - **T1** : #!/bin/bash # porte-audit-drapeaux.sh — chaque drapeau du harnais laisse-t-il dans le FICHIER sa trace ? # # POURQUOI CETTE PORTE. Le dépôt a un audit des drapeaux du MOTEUR (« huit drapeaux analysés 
 - **T1** : 32:IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt} 47:"$D" "$M" --tokenize --fichier "$TEXTE" --sortie "$T/jetons.txt" 2>&1 \ 96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1
 - **T1** : ---- rsn::tests_document::valide stdout ----  thread 'rsn::tests_document::valide' (3919676) panicked at src/rsn.rs:550:9: assertion failed: valider_document(&doc()).is_ok()   failures:     rsn::tests
+- **T1** : [stderr] Traceback (most recent call last):   File "<stdin>", line 12, in <module>   File "<stdin>", line 5, in parse AttributeError: 'NoneType' object has no attribute 'group' [exit code: 1]
 
 ## 6. Commits
 
@@ -257,4 +258,5 @@
 - A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache" 2>&1 | tail -8
 - A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids" 2>&1 | tail -6
 - Portes — passe complète 98 portes : 96 vertes, 2 rouges tolérées ; porte-chrono-couches verte (11 s)" 2>&1 | tail -6
+- A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)" 2>&1 | tail -6
 

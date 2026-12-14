@@ -8,6 +8,9 @@
 > dispersion de **×1,56** qui ressemble à du routage ; à chaud, **232 ms/jeton**, **×1,15**, et
 > un profil **non reproductible** (r **0,36–0,60**). Le temps par couche du MoE ne peut donc pas
 > être attribué aux experts sans le **compteur d'octets** — c'est la prochaine action, nommée.
+> **Qwen3-0.6B** (28 couches) reproduit le profil plat (**27/28** à ±2 %, couche 0 **+10,5 %**),
+> mais sa part de MLP tombe à **61,4 %** : elle suit la **largeur de la FFN** (3×hidden contre
+> 5,4×), pas une constante du moteur.
 >
 > **Ligne de roadmap** : **A6.2** (le flux, le temps par couche) · **Date** : 2026-12-14 ·
 > **Données** : [`chrono-couches.json`](chrono-couches.json) · **Porte** :
@@ -103,6 +106,32 @@ recouvrent pas). Mais son **profil par couche n'est pas reproductible** : r = **
 entre passes. Seuls les agrégats (MLP, part, somme) tiennent ; le détail par couche du lot 128
 est du bruit de mesure à cette taille.
 
+### 3 bis. La généralité : un second modèle dense, et la part du MLP qui suit la FFN
+
+**Qwen3-0.6B-Q8_0** (28 couches, hidden 1024, **ffn 3072 = 3×hidden**), même dispositif
+(`--ppl-texte` sur les 3 000 caractères, 128 jetons, 20 fils, 3 passes) :
+
+| | Qwen2.5-0.5B | Qwen3-0.6B |
+|---|---:|---:|
+| couches | 24 | **28** |
+| somme des couches (ms/jeton) | 26,47 | **35,18** |
+| couche médiane (ms) | 1,096 | **1,252** |
+| couches à ±2 % de la médiane | **23/24** | **27/28** |
+| couche 0 | **+15,5 %** | **+10,5 %** |
+| dernière couche | +0,2 % | +0,1 % |
+| **part du MLP** | **84,6 %** | **61,4 %** |
+| FFN / hidden | 5,43× | **3,00×** |
+| r entre passes | 0,97 | **0,86–0,94** |
+| couches / passe | 78,2 % | **81,3 %** |
+
+**Le profil plat se reproduit** : 27 des 28 couches sont à ±2 % de la médiane, le péage
+d'entrée est là (**+10,5 %**), la dernière couche est au niveau de la médiane (+0,1 %), et la
+reproductibilité reste haute (r 0,86–0,94). **Mais la part du MLP n'est pas une constante** :
+**61,4 %** ici contre **84,6 %** sur Qwen2.5-0.5B. La différence suit la **largeur de la FFN**
+(3×hidden contre 5,4×) : le chrono mesure l'**architecture**, pas seulement la profondeur.
+C'est un résultat de plus — et un avertissement : « le MLP fait 84 % » est vrai pour
+Qwen2.5-0.5B, pas pour tout modèle dense.
+
 ## 4. Le MoE : le cache d'abord, le routage ensuite
 
 **Le contraste froid → chaud est le fait principal** :
@@ -152,9 +181,9 @@ est du bruit de mesure à cette taille.
 - **Le temps n'est pas une propriété du modèle** : il dépend de la fréquence, des fils, du
   cache de pages et de l'ordre des lectures. Les 3 répétitions et les corrélations entre
   passes bornent la confiance ; elles ne la remplacent pas.
-- **Un seul modèle dense, une seule quantification** (Q8_0), 128 jetons : le profil plat est
-  celui de ce modèle à cette longueur ; un autre modèle ou une autre quantification peut
-  déplacer le péage d'entrée.
+- **Deux modèles denses, une quantification** (Q8_0), 128 jetons : le profil plat se reproduit
+  (23/24 et 27/28 à ±2 %), mais la part du MLP dépend de la **largeur de la FFN** (84,6 % contre
+  61,4 %) ; un autre modèle peut déplacer le péage d'entrée.
 - **Le 30B n'a que 4 jetons et 3 passes chaudes** : son profil n'est pas une mesure de
   routage, et sa PPL (6 289,64 sur 3 jetons notés) n'est pas un contrôle de qualité — c'est
   une sonde de temps.

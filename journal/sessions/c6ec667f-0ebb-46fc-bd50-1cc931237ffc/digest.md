@@ -5007,3 +5007,104 @@ started background job bash-228
   ```
 
 - **job_output** `{"job_id": "bash-228", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 46593b626] Portes — passe complète 98 portes : 96 vertes, 2 rouges tolérées ; porte-chrono-couches verte (11 s)
+ 10 files changed, 391 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-14/distribue.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf; timeout 300 $D \"$M\" --ppl-texte /tmp/txt30.txt --limit 8 --ctx 32 --threads 8 --chrono-couches > /tmp/q3-test.log 2>&1; echo \"E … [147 caractères tronqués]`
+
+  ```
+EXIT=0
+[config] cache KV : 32 bits, 0.01 Go pour 32 jetons
+[config] 28 couches, hidden 1024 · 
+[config] puits appris sur 0/28 couches · n_rot 128 · ffn 3072 · experts 0
+[config] rotation : RoPE simple (le modèle ne déclare pas YaRN)
+       7 tokens notés — perplexité cumulée 91.338  (14.2 tok/s)
+chronomètre par couche (ms/jeton ; total = corps de la couche)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf; for i in 1 2 3; do $D \"$M\" --ppl-texte /tmp/txt30.txt --limit 128 --ctx 256 --threads 20 --chrono-couches > work/chrono-couches/ … [373 caractères tronqués]`
+
+  ```
+127 tokens notés — perplexité cumulée 27.045 (22.8 tok/s)
+=== perplexité 27.0455 sur 127 tokens (0 événements, 5.6 s) ===
+ 127 tokens notés — perplexité cumulée 27.045 (23.5 tok/s)
+=== perplexité 27.0455 sur 127 tokens (0 événements, 5.4 s) ===
+ 127 tokens notés — perplexité cumulée 27.045 (22.9 tok/s)
+=== perplexité 27.0455 sur 127 tokens (0 événements, 5.5 s) ===
+ 127 tokens notés — perplexité cumulée 27.045 (23.2 tok/s)
+=== perplexité 27.0455 sur 127 tokens (0 événements, 5.5 s) ===
+  somme des couches : 4.527 s pour 128 jetons · total par jeton 35.366 ms · couche la plus lente 1.383 ms · la plus rapide 1.247 ms
+  (temps de la passe : 5.582 s — la somme des couches en est une partie)
+  somme des couches : 4.454 s pour 128 jetons · total par jeton 34.795 ms · couche la plus lente 1.357 ms · la plus rapide 1.222 ms
+  (temps de la passe : 5.393 s — la somme des couches en est une partie)
+  somme des couches : 4.508 s pour 128 jetons · total par jeton 35.222 ms · couche la plus lente 1.387 ms · la plus rapide 1.242 ms
+  (temps de la passe : 5.538 s — la somme des couches en est une partie)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    ppl = float(re.search(r'perplexité ([0-9.]+) sur', t).group(1))\n    passe = float(re.search(r'temps de la passe : ([0-9 … [1882 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 5, in parse
+AttributeError: 'NoneType' object has no attribute 'group'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p, with_rows=True):\n    t = pathlib.Path(p).read_text()\n    ppl = float(re.search(r'perplexité ([0-9.]+) sur', t).group(1))\n    m = re.search(r'temps de la passe : … [1975 caractères tronqués]`
+
+  ```
+couches 28 PPL [27.0455, 27.0455, 27.0455] sans 27.0455
+somme 35.177 ms/jeton · médiane 1.252 · L0 1.383 (+10.5%) · L27 1.253 (+0.1%)
+min 1.242 (L5) · max 1.383 (L0) · ±2%: 27/28
+MLP 0.771 ms · part 61.4% · r(MLP,total) 0.975 · r(profondeur,total) -0.380
+r entre runs [0.889, 0.936, 0.86]
+passe [5.582, 5.393, 5.538] sans None · part couches 81.3%
+postes cumulés [9.24, 1.49, 13.48, 21.6] vs total 35.18
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics, math\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    ppl = float(re.search(r'perplexité ([0-9.]+) sur', t).group(1))\n    passe = float(re.search(r'temps de la passe : … [4195 caractères tronqués]`
+
+  ```
+{'somme_couches_ms_par_jeton': 35.177, 'mediane_couche_ms': 1.2515, 'couche_0_sur_mediane_pct': 10.51, 'couche_n_sur_mediane_pct': 0.12, 'couches_dans_2pct': 27, 'mlp_part_pct': 61.4, 'r_entre_runs_total': [0.889, 0.9364, 0.8597], 'part_couches_dans_passe_pct': 81.3}
+{'qwen2_5_0_5b': {'ffn_sur_hidden': 5.43, 'mlp_part_pct': 84.59}, 'qwen3_0_6b': {'ffn_sur_hidden': 3.0, 'mlp_part_pct': 61.4}, 'verdict': "la part du MLP suit la LARGEUR de la FFN (5,4×hidden → 84,6 % ; 3×hidden → 61,4 %) : ce n'est pas une constante du moteur, c'est l'architecture"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('reports/rapport-chrono-couches.md'); t = p.read_text()\n\n# 1. une ligne : ajouter le second modèle\nt = t.replace(\"un profil **non reproductible** (r **0,36–0,60**). Le temps p … [2749 caractères tronqués]`
+
+  ```
+ok
+11:> **Qwen3-0.6B** (28 couches) reproduit le profil plat (**27/28** à ±2 %, couche 0 **+10,5 %**),
+12:> mais sa part de MLP tombe à **61,4 %** : elle suit la **largeur de la FFN** (3×hidden contre
+109:### 3 bis. La généralité : un second modèle dense, et la part du MLP qui suit la FFN
+119:| couches à ±2 % de la médiane | **23/24** | **27/28** |
+122:| **part du MLP** | **84,6 %** | **61,4 %** |
+130:**61,4 %** ici contre **84,6 %** sur Qwen2.5-0.5B. La différence suit la **largeur de la FFN**
+185:  (23/24 et 27/28 à ±2 %), mais la part du MLP dépend de la **largeur de la FFN** (84,6 % contre
+186:  61,4 %) ; un autre modèle peut déplacer le péage d'entrée.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nold = \"couche 0 **+15,5 %** ; MLP **84,6 %**) ; sur le 30B, **le cache d'abord**\"\nnew = \"couche 0 **+15,5 %** ; MLP **84,6 %** … [405 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1924 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1063 fiche(s) · 1547 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-chrono-couches.md reports/chrono-couches.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -m \"A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61, … [102 caractères tronqués]`
+
+  ```
+started background job bash-236
+  ```
+
+- **job_output** `{"job_id": "bash-236", "timeout_ms": 240000, "wait": true}`

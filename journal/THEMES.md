@@ -454,6 +454,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-11](2026-12-11/portes.md) | — |
 | [2026-12-12](2026-12-12/portes.md) | — |
 | [2026-12-13](2026-12-13/portes.md) | — |
+| [2026-12-14](2026-12-14/portes.md) | `11 s` |
 
 ### `docs` — Documentation, état, conventions
 
