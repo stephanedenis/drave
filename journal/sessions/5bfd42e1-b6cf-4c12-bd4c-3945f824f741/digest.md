@@ -4117,3 +4117,261 @@ Usage :
 ⏵ Commit de pré-enregistrement du banc palier 1, puis portes liées au moteur
 
 - **bash** `{"command": "date '+%F %T %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')\nt=p.read_text()\nimport re, datetime\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-14 17:50 EST\", t)\nt=t.replace(\"- **Proc … [643 caractères tronqués]`
+
+  ```
+2026-12-14 17:44:15 EST
+[still running after 60000ms; moved to background job bash-139]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "for g in porte-drvm-listes porte-n3-court porte-n3-moteurs porte-n3-route porte-n3-variante; do echo \"=== $g ===\"; grep -c \"cuda\" tools/$g.sh; done; echo \"---\"; head -20 tools/porte-drvm-listes.sh", "description": "Check GPU usage of related gates"}`
+
+  ```
+=== porte-drvm-listes ===
+0
+=== porte-n3-court ===
+0
+=== porte-n3-moteurs ===
+0
+=== porte-n3-route ===
+0
+=== porte-n3-variante ===
+0
+---
+#!/bin/bash
+# porte-drvm-listes.sh — le payload `liste-h` est décodable par le moteur numpy, REFUSÉ par le Rust.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 23/11, le format `liste-h` entre dans DRVM : les trois
+# matrices FFN sont rangées en préfixe partagé + écarts entropiques + valeurs int8, le reste
+# en f32. Un conteneur dont le payload n'est compris que par un moteur sur deux est exactement
+# le défaut que le dépôt traque depuis le 17/11 : « un manifeste à moitié compris qui s'exécute
+# est un manifeste qui ment ». La porte vérifie les DEUX côtés :
+#   1. le codec : support exact, valeurs à un demi-LSB, Kraft respecté ;
+#   2. le moteur numpy : support == top-k, logits == la référence quantifiée (≤ 1e-3),
+#      et le f32 reste intact (≤ 1e-4) ;
+#   3. le moteur Rust : REFUS explicite (code 3) qui NOMME le format, pas une lecture f32 ;
+#   4. le manifeste : format et sparsité déclarés, pour que la trace et l'inspection les voient.
+set -u
+cd "$(dirname "$0")/.."
+PY=${PY:-/home/stephane/gpu-env/bin/python}
+D=${D:-./drave-core/target/release/drave}
+"$P
+… [117 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-139", "timeout_ms": 120000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du commit de préparation en arrière-plan
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"git|journal|python3 tools\" | grep -v grep | head -20", "description": "Inspect running commit hook processes"}`
+
+  ```
+1386       1  4-18:36:35 /usr/lib/systemd/systemd-journald
+  ```
+
+### 👤 Utilisateur
+
+background job bash-139 (bash: date '+%F %T %Z'; python3 - <<'PY'
+from pathlib import Path
+p=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')
+t=p.read_text()
+import re, datetime
+t=re.sub(r"- \*\*Heartbeat\*\* : .*", "- **Heartbeat** : 2026-12-14 17:50 EST", t)
+t=t.replace("- **Prochaine action** : N6.6f — implémenter les blocs `identite`/`flou` dans le moteur, la porte et la fiche ; puis préparer le run de nuit.",
+ "- **Prochaine action** : N6.6f **fait** (commit 4b6242b09) ; nuit préparée (banc critère palier 1 v2 pré-enregistré ; chaîne porte propre 73M/142M prête) — lancer à 19 h 30.")
+p.write_text(t)
+PY
+git add tools/banc_palier1_critere.py journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md && git commit -m "N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête" 2>&1 | tail -4) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-139"}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 8667cc6c3] N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête
+ 13 files changed, 1259 insertions(+), 26 deletions(-)
+ create mode 100644 tools/banc_palier1_critere.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log --oneline -3; git status --short | head -10", "description": "Verify preparation commit"}`
+
+  ```
+8667cc6c3 N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête
+4b6242b09 N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas
+14749a2a4 journal — régénération après les essais A5.4
+ m tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des portes liées au moteur et test à blanc q28 sur CPU
+
+- **bash** `{"command": "for g in porte-drvm-listes porte-n3-court porte-n3-moteurs porte-n3-route porte-n3-variante; do echo \"=== $g ===\"; timeout 600 bash tools/$g.sh 2>&1 | tail -3; echo \"code=${PIPESTATUS[0]}\"; done", "description": "Run related engine gates", "run_in_background": true}`
+
+  ```
+started background job bash-143
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. timeout 600 ~/gpu-env/bin/python tools/banc_palier1_critere.py --modeles q28_142m --controles --n 3 --device cpu --sortie /tmp/test-critere-q28.json 2>&1 | tail -25; echo \"code=${PIPESTATUS[0]}\"", "description": "Smoke … [31 caractères tronqués]`
+
+  ```
+[q28_142m] chargement work/nuit-26-11/q28.pt …
+[q28_142m/greedy] 'La France est' → ' un' (0.1 s, boucle=False)
+[q28_142m/greedy] 'Le chat' → ' de' (0.1 s, boucle=False)
+[q28_142m/greedy] 'Dans la ville' → ' de' (0.1 s, boucle=False)
+[q28_142m/top40_0.5] 'La France est' → ' co' (0.1 s, boucle=False)
+[q28_142m/top40_0.5] 'Le chat' → ' de' (0.1 s, boucle=False)
+[q28_142m/top40_0.5] 'Dans la ville' → ' de' (0.1 s, boucle=False)
+[controle_aleatoire/top40_0.5] 'La France est' → '��v' (0.2 s, boucle=False)
+[controle_aleatoire/top40_0.5] 'Le chat' → '��v' (0.1 s, boucle=False)
+[controle_aleatoire/top40_0.5] 'Dans la ville' → '��\x1d' (0.1 s, boucle=False)
+
+écrit /tmp/test-critere-q28.json en 4.7 s
+| modèle | régime | V14 gén. (3 o) | V14 gén. (50 o) | boucles | trigr. max | ciment | >= GV | critère v2 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere.py", line 408, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere.py", line 390, in main
+    (n, cr["regimes"][CRITERE["regime_juge"]]) for n, cr in sortie["controles
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du tableau de lecture du banc et retest q28
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/banc_palier1_critere.py')\nt=p.read_text()\nold = \"\"\"    # le tableau de lecture\n    print(f\"| modèle | régime | V14 gén. ({a.n} o) | V14 gén. (50 o) | boucles | trigr. max | ciment | >= GV | critère v2 |\")\n    print(\"|-- … [2847 caractères tronqués]`
+
+  ```
+[controle_aleatoire/top40_0.5] 'Le chat' → '��v' (0.1 s, boucle=False)
+[controle_aleatoire/top40_0.5] 'Dans la ville' → '��\x1d' (0.1 s, boucle=False)
+
+écrit /tmp/test-critere-q28.json en 4.6 s
+| modèle | régime | V14 gén. (3 o) | V14 gén. (50 o) | boucles | trigr. max | ciment | >= GV | critère v2 |
+|---|---|---:|---:|---:|---:|---:|---|---|
+| q28_142m | greedy | 1.000 | 1.000 | 0 | 0 | 1.000 | 0/3 | — |
+| q28_142m | top40_0.5 | 0.667 | 0.667 | 0 | 0 | 0.667 | 1/3 | refusé |
+| aleatoire | top40_0.5 | 0.000 | 0.000 | 0 | 0 | 0.445 | 2/3 | refusé |
+| unigramme | unigramme_octets | 0.000 | — | 0 | 0 | 0.333 | 3/3 | refusé |
+code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des portes liées au moteur
+
+- **job_output** `{"job_id": "bash-143", "timeout_ms": 180000, "wait": true}`
+
+  ```
+=== porte-drvm-listes ===
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+code=0
+=== porte-n3-court ===
+  numpy defaut vs court (128 o) : max|Δ| = 1.937e-02 > 0
+  ✅ inspecteur : impl=court · numpy : court exécuté et différent au-delà de 64 o
+PORTE TENUE : en deçà de la fenêtre bit-exact · au-delà non substituable · 0,69× le temps sur une charge d'attention · numpy exécute court
+code=0
+=== porte-n3-moteurs ===
+  contrôle : Rust defaut vs flou = 3.730e-03 > 0.0001
+  ✅ deux moteurs d'accord (defaut, bloque, court) · déterminisme des deux côtés · comparateur non vide · numpy refuse flou
+PORTE TENUE : Rust et numpy rendent le même corps dans la tolérance (defaut, bloque, court) · le comparateur voit une différence réelle · les deux moteurs sont déterministes · numpy refuse ce qu'il n'exécute pas
+code=0
+=== porte-n3-route ===
+=== 5. une route mal formée ne s'écrit pas ===
+  ✅ 4 routes mal formées refusées, chacune nommée
+PORTE TENUE : seuil 0 = flou bit-exact · seuil 10^9 = defaut bit-exact · mixte déterministe et différent · provenance lue · numpy refuse · routes invalides refusées
+code=0
+=== po
+… [327 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Pré-enregistrement du critère v2 dans le plan natif
+
+- **bash** `{"command": "grep -n \"50 octets\\|critère du palier 1\\|§ 2\\|La règle du jeu\\|## 6\" docs/pilotage/natif-plan.md | head -20; sed -n '14,35p' docs/pilotage/natif-plan.md; sed -n '60,70p' docs/pilotage/natif-plan.md", "description": "Locate criterion text in natif-plan"}`
+
+  ```
+19:| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |
+23:**Le critère du palier 1 est le premier vrai test** : le banc de génération
+62:## 6. La règle du jeu
+64:**Chaque palier est jugé par le banc, pas par l'impression.** Le critère du palier 1
+65:(50 octets cohérents, la répétition ≤ 3) est **falsifiable** ; s'il n'est pas atteint, on ne passe
+69:## 6. La file de travail, par coût (2026-11-23)
+73:celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
+## 2. Les paliers
+
+| palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
+|---|---|---|---|---|---|
+| **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |
+| **2 — le produit** | **300–600 M** | **10–20 Go** | **~2–4 semaines GPU** | **une phrase sur deux sans faute** (le juge : notre analyseur) | de la prose courte |
+|
+… [1497 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date '+%F %T %Z'; git status --short | head -10", "description": "Check time and working tree"}`
+
+  ```
+2026-12-14 17:48:08 EST
+ M tools/banc_palier1_critere.py
+ m tools/structures
+  ```
+
+- **read** `{"file_path": "docs/pilotage/natif-plan.md", "offset": 14, "limit": 60}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/natif-plan.md</path>
+<type>file</type>
+<content>
+14: ## 2. Les paliers
+15: 
+16: | palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
+17: |---|---|---|---|---|---|
+18: | **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
+19: | **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |
+20: | **2 — le produit** | **300–600 M** | **10–20 Go** | **~2–4 semaines GPU** | **une phrase sur deux sans faute** (le juge : notre analyseur) | de la prose courte |
+21: | **3 — le service** | 1–3 Md | 20–60 Go | des mois GPU | un discours + le SFT (le refus, la consigne) | un assistant |
+22: 
+23: **Le critère du palier 1 est le premier vrai test** : le banc de génération
+24: ([`tools/banc_generation.py`](../../tools/banc_generation.py)) le mesure déjà (la répétition, les
+25: mots valides), le banc de grammaticalité
+26: ([`tools/banc_grammaticalite.py`](../../tools/banc_grammaticalite.py)) le juge avec notre
+27: anal
+… [3111 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/natif-plan.md", "old_string": "| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |", "new_string": "| **1 — le pas suivant** | **100–150 M** | **3–6 G … [200 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/natif-plan.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/natif-plan.md", "old_string": "**Le critère du palier 1 est le premier vrai test** : le banc de génération\n([`tools/banc_generation.py`](../../tools/banc_generation.py)) le mesure déjà (la répétition, les\nmots valides), le banc de grammaticalité\n([`tools/banc_grammati … [2288 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/natif-plan.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/natif-plan.md", "old_string": "**Chaque palier est jugé par le banc, pas par l'impression.** Le critère du palier 1\n(50 octets cohérents, la répétition ≤ 3) est **falsifiable** ; s'il n'est pas atteint, on ne passe", "new_string": "**Chaque palier est jugé par le banc,  … [121 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/natif-plan.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du critère v2 pré-enregistré dans le plan natif
+
+- **bash** `{"command": "git add tools/banc_palier1_critere.py docs/pilotage/natif-plan.md && git commit -m \"N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé\" 2>&1 | tail -3", "description": "Commit criterion v2 pre-registration"}`

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (6)
+## Commits du jour (7)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -14,6 +14,7 @@
 | 02:43 | `b648a89da` | A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL | `en-cours.md`, `roadmap.md`, `README.md` (+8) |
 | 13:39 | `f69481f31` | A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 | 15:04 | `b44dce54e` | A5.4 — troisième retest : 1-3.1 débloquée, les 3 cartes joignables saines (0xA5A501E6), lien down (carrier 0) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
+| 17:44 | `8667cc6c3` | N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête | `README.md`, `distribue.md`, `docs.md` (+10) |
 
 ## Chiffres du jour
 
@@ -23,7 +24,7 @@
 
 ## Sessions actives ce jour
 
-- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 0.3 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
+- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 0.4 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
 - `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` — Compléter sessions régime de nuit (début 2026-12-13 21:40, 17.5 h) → [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md)
 
 ## Mesures et rapports touchés

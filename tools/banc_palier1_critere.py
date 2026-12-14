@@ -386,22 +386,21 @@ def main() -> None:
     # le tableau de lecture
     print(f"| modèle | régime | V14 gén. ({a.n} o) | V14 gén. (50 o) | boucles | trigr. max | ciment | >= GV | critère v2 |")
     print("|---|---|---:|---:|---:|---:|---:|---|---|")
-    for nom, r in list(sortie["modeles"].items()) + [
-        (n, cr["regimes"][CRITERE["regime_juge"]]) for n, cr in sortie["controles"].items()
-        if "regimes" in cr]:
-        if nom in sortie["modeles"]:
-            for reg, rr in r["regimes"].items():
-                ag = rr["agregat"]; j = rr["jugement"]; p50 = rr["premiers_50_agregat"]
-                verdict = "—" if reg != CRITERE["regime_juge"] else ("PASSE" if j["passe"] else "refusé")
-                print(f"| {nom} | {reg} | {ag['mots_valides_v14_generation']:.3f} | "
-                      f"{p50['mots_valides_v14_generation']:.3f} | {ag['boucles']} | "
-                      f"{ag['repetition_trigrammes_generation_max']} | {ag['ciment']:.3f} | "
-                      f"{ag['sorties_avec_gv']}/{ag['textes']} | {verdict} |")
-        else:
-            ag = r["agregat"]; j = r["jugement"]
-            print(f"| {nom} | {CRITERE['regime_juge']} | {ag['mots_valides_v14_generation']:.3f} | — | "
-                  f"{ag['boucles']} | {ag['repetition_trigrammes_generation_max']} | {ag['ciment']:.3f} | "
-                  f"{ag['sorties_avec_gv']}/{ag['textes']} | {'PASSE' if j['passe'] else 'refusé'} |")
+    rangees = []
+    for nom, r in sortie["modeles"].items():
+        for reg, rr in r["regimes"].items():
+            rangees.append((nom, reg, rr, reg == critere["regime_juge"]))
+    for nom, cr in sortie["controles"].items():
+        for reg, rr in cr.get("regimes", {}).items():
+            rangees.append((nom, reg, rr, True))
+    for nom, reg, rr, juge in rangees:
+        ag, j = rr["agregat"], rr["jugement"]
+        p50 = rr.get("premiers_50_agregat", {}).get("mots_valides_v14_generation")
+        v50 = "—" if p50 is None else f"{p50:.3f}"
+        verdict = ("PASSE" if j["passe"] else "refusé") if juge else "—"
+        print(f"| {nom} | {reg} | {ag['mots_valides_v14_generation']:.3f} | {v50} | {ag['boucles']} | "
+              f"{ag['repetition_trigrammes_generation_max']} | {ag['ciment']:.3f} | "
+              f"{ag['sorties_avec_gv']}/{ag['textes']} | {verdict} |")
 
 
 if __name__ == "__main__":

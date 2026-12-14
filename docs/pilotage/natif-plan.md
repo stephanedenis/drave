@@ -16,7 +16,7 @@
 | palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
 |---|---|---|---|---|---|
 | **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
-| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **critère v2** (§ 6 bis) : UTF-8 strict, mots pleins V14 ≥ 0,50, aucune boucle, ≥ 2/3 GV et ciment ≥ 0,40 sur 3 × 200 octets en top-40/T=0,5 | des phrases |
 | **2 — le produit** | **300–600 M** | **10–20 Go** | **~2–4 semaines GPU** | **une phrase sur deux sans faute** (le juge : notre analyseur) | de la prose courte |
 | **3 — le service** | 1–3 Md | 20–60 Go | des mois GPU | un discours + le SFT (le refus, la consigne) | un assistant |
 
@@ -25,6 +25,31 @@
 mots valides), le banc de grammaticalité
 ([`tools/banc_grammaticalite.py`](../../tools/banc_grammaticalite.py)) le juge avec notre
 analyseur (les GV, le ciment).
+
+## 6 bis. Le critère du palier 1, réécrit (v2, pré-enregistré le 14/12)
+
+**Pourquoi le réécrire.** Le critère v1 — « 50 octets cohérents sur 3 prompts ; répétition ≤ 3 » —
+ne mesurait pas ce qu'on croyait ([`rapport-palier1-banc.md`](../../reports/rapport-palier1-banc.md)) :
+à 50 octets, « répétition ≤ 3 » est satisfait par du **bruit** (le 34 M l'obtient), 50 octets ne
+contiennent qu'un **cycle**, le **décodage** n'est pas nommé (le greedy boucle), et « cohérent »
+n'a pas de juge. Le critère v2 nomme les trois : **décodage**, **longueur**, **juge**.
+
+**Le critère v2, mesuré par [`tools/banc_palier1_critere.py`](../../tools/banc_palier1_critere.py)**
+(décodage **top-40 / T = 0,5**, graine 1 234, 3 prompts fixes — « La France est », « Le chat »,
+« Dans la ville » —, **200 octets** générés par prompt). Un modèle franchit le palier ssi :
+
+1. **UTF-8** : 3/3 sorties strictes, 0 octet invalide ;
+2. **mots** : mots pleins V14 de la génération ≥ **0,50** en moyenne ;
+3. **boucle** : aucun **cycle consécutif ≥ 8 octets**, aucun **segment ≥ 12 octets répété ≥ 3
+   fois** (non chevauchant), et trigrammes de mots générés ≤ **3** ;
+4. **syntaxe** : ≥ **2/3** sorties avec au moins une **GV**, et **ciment** moyen ≥ **0,40**.
+
+**Ce qui ne juge pas.** Le **greedy** est mesuré mais non jugeant (régime bouclant connu) ; les
+métriques à **50 octets** (préfixe des mêmes générations) sont rapportées pour la continuité avec
+le banc du 01/12. **Contrôles négatifs** : poids au hasard (même architecture que le 142 M) et
+unigramme d'octets du corpus — tous deux doivent échouer par la règle 1 ou 2. **Seuils ancrés**
+sur le banc du 01/12 : le 73 M en top-40/0,5 valait V14 **0,5455**, ciment **0,5665**, 1,33 GV
+moyenne, 0 boucle consécutive ; la référence 34 M valait V14 **0,1005**, ciment **0,2741**.
 
 ## 3. L'ordre des chantiers
 
@@ -62,7 +87,7 @@ analyseur (les GV, le ciment).
 ## 6. La règle du jeu
 
 **Chaque palier est jugé par le banc, pas par l'impression.** Le critère du palier 1
-(50 octets cohérents, la répétition ≤ 3) est **falsifiable** ; s'il n'est pas atteint, on ne passe
+(v2, § 6 bis) est **falsifiable** ; s'il n'est pas atteint, on ne passe
 pas au palier 2. Le produit `drave` (le bloc linguistique) reste la référence : le natif ne
 devient un produit que quand il **bat** le banc, pas quand il a une PPL.
 
