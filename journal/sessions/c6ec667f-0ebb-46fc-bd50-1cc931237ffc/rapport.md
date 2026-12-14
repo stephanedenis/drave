@@ -9,12 +9,12 @@
 | Début | 2026-12-13 21:40 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 37 |
-| Appels d'outils | 57 |
+| Messages | 42 |
+| Appels d'outils | 62 |
 | Fichiers touchés | 0 |
-| Commandes | 54 |
+| Commandes | 58 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*57 appels d'outils.* Actions notables :
+*62 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,7 +46,7 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 43 autres
+- … et 47 autres
 
 **Synthèse produite :**
 
@@ -101,7 +101,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 14 autres
+- … et 18 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -223,6 +223,9 @@
 - **T1** `149:1. **Un chronomètre par couche** dans `forward` (4 postes × 48 couches) : le seul moyen de`
 - **T1** `0ea516c VEILLE DES DIAGRAMMES — DÉCOUVERTE TOUTES LES 60 S, SOURCES SUIVIES PAR STAT ; CPU 1,2 % → 0,12 %`
 - **T1** `[still running after 60000ms; moved to background job bash-54]`
+- **T1** `c09aca423 Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes`
+- **T1** `- **Fait** : le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) et la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — fiches en cours.`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
@@ -234,4 +237,5 @@
 ## 6. Commits
 
 - Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes" 2>&1 | tail -15
+- docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation" 2>&1 | tail -8
 

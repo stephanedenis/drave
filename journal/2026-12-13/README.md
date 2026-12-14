@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**11 commits** · **2 session(s)** · **4 thème(s)**
+**12 commits** · **2 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,6 +14,7 @@
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 8 | [mesures.md](mesures.md) |
+| moteur | 1 | [moteur.md](moteur.md) |
 | portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -38,6 +39,7 @@
 | 12:07 | `ade63ab6f` | A5.4 — reprogrammation des 2 cartes joignables : 1-3.4 saine, 1-3.1 TX arrete |
 | 12:13 | `ffc30b864` | A5.4 — le ring_chan correspond exactement au l4 du MAC (integration directe) |
 | 17:42 | `682f02c58` | A5.4 — connecteurs de la carte : J5=JTAG, J3/CN1=USB interne/externe, U75 aiguille |
+| 21:44 | `c09aca423` | Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes |
 
 ## Le récit de la journée (écrit à la main)
 

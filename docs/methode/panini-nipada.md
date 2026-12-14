@@ -2,10 +2,13 @@
 
 > Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **à chaque cycle**, avant de conclure sur
 > la généalogie, les styles ou les familles de langues.
+>
+> **Carte à jour des projets et de leurs statuts** : [`../../../Panini/ECOSYSTEME.md`](../../../Panini/ECOSYSTEME.md).
+> Ce document-ci ne décrit que la **règle de confrontation** ; en cas d'écart, la carte prime.
 
 ## Pourquoi
 
-Les projets **`../Panini/`** et **`../Panini-Research/`** poursuivent le **même objectif par une approche
+Les projets **`../Panini/`** et **`../Panini/research/`** poursuivent le **même objectif par une approche
 complémentaire** : Panini décompose le texte en **14 atomes sémantiques**, Nipada le fait tourner comme un tissu
 computationnel — *algébrique, là où Drave est statistique*. Ils tiennent le **système linguistique** et généralisent
 une **généalogie des langues, dialectes et styles**.

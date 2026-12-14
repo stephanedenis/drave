@@ -1318,3 +1318,78 @@ b70fd2a S — LES DEUX FORMES MANQUÉES SONT RETROUVÉES : « LES » ET « L' »
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md && git commit -m \"Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm  … [74 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-54]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-54", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 c09aca423] Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes
+ 14 files changed, 1681 insertions(+), 33 deletions(-)
+ create mode 100644 journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md
+ create mode 100644 journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -20; echo ---; git show --stat --oneline HEAD | head -25", "description": "Inspect commit contents and remaining changes"}`
+
+  ```
+M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+---
+c09aca423 Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes
+ docs/pilotage/en-cours.md                          |   16 +-
+ journal/2026-12-13/README.md                       |    8 +-
+ journal/2026-12-13/distribue.md                    |    3 +-
+ journal/2026-12-13/docs.md                         |    3 +-
+ journal/2026-12-13/mesures.md                      |    7 +-
+ journal/2026-12-13/portes.md                       |    3 +-
+ journal/README.md                                  |    3 +-
+ .../1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md   |    9 +-
+ .../7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md |   55 +
+ .../rapport.md                                     |   43 +-
+ .../9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md   |    2 +-
+ journal/sessions/MANIFEST.md                       |    5 +-
+ .../c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md | 1320 ++++++++++++++++++++
+ .../rapport.md                                     |  237 ++++
+ 14 files changed, 1681 insertions(+), 33 deletions(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 12,40p docs/pilotage/en-cours.md", "description": "Read active session section"}`
+
+  ```
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — Mémoire & pont *(actif)*
+
+- **Id** : `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — [`plan.md`](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md).
+- **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dhātu (N6.7, N6.2).
+- **Plan** : N5-k (la courbe en k), N6.7-fr (le pont français), N6.2-3B (la sonde des atomes), R2.1 (le gist).
+- **Ambition** : relier **ce que le réseau peut lire** et **ce qu'il utilise** : la courbe en k de la mémoire
+  de travail, et le pont sur une langue que le décomposeur ne couvre pas.
+- **Stratégie** : N5-k (GPU0) ; le pont français (CPU) ; la sonde des atomes sur un 3B (GPU1) ; R2.1 si le tem
+… [935 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md')\nt = p.read_text()\nt = t.replace(\"**Mis à jour : 2026-12-13, 22 h 00 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams … [1592 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1865 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add AGENTS.md docs/methode/panini-nipada.md tools/docwatch && git commit -m \"docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation\" 2>&1 | tail -8", "description": "Commit pendi … [17 caractères tronqués]`
