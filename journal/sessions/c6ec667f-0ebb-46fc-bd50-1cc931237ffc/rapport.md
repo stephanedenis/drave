@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 2.5 h |
+| Durée | 2.6 h |
 | Tours | 1 |
-| Messages | 187 |
-| Appels d'outils | 228 |
-| Fichiers touchés | 5 |
-| Commandes | 184 |
+| Messages | 205 |
+| Appels d'outils | 248 |
+| Fichiers touchés | 6 |
+| Commandes | 198 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*228 appels d'outils.* Actions notables :
+*248 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 167 autres
+- … et 182 autres
 
 **Synthèse produite :**
 
-⏵ Sessions closes ; je démarre A6.2 — chronomètre par couche dans le moteur
+⏵ A6.2 #2 : je branche le compteur d'octets des experts pour mesurer le 1,097 Go/jeton
 
 ## 3. Travail accompli
 
@@ -63,6 +63,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-chrono-couches.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chrono-couches.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-compteur-experts.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -106,7 +107,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 144 autres
+- … et 158 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -251,4 +252,5 @@
 - Sessions — clôture de Mémoire & pont (9a4f27c3) : passe 95/97 (2 rouges tolérées), N5-k + pont FR + sonde 3B closes" 2>&1 | tail -10
 - Sessions — rapport de clôture de Mémoire & pont (session sans trace DSH) : trois fiches, trois JSON, passe 95/97" 2>&1 | tail -8
 - A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton)" 2>&1 | tail -8
+- A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache" 2>&1 | tail -8
 

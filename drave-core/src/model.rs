@@ -3843,6 +3843,12 @@ static TOPK_GPU_ECHEC: std::sync::atomic::AtomicBool = std::sync::atomic::Atomic
 pub static TETE_ACTIFS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 pub static TETE_TOTAL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 pub static TETE_APPELS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+/// **Compteur d'octets des experts (A6.2)** : octets d'experts routés traversés par
+/// le calcul, et nombre de lectures (expert × couche × jeton ou groupe). Activé par
+/// `--compte-experts` ; le rapport divise par les jetons de la passe.
+pub static EXPERTS_OCTETS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static EXPERTS_LECTURES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static COMPTE_EXPERTS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 // NOTE — la tête à restriction *garantie* a été essayée et RETIRÉE.
 //
@@ -6538,6 +6544,15 @@ Utilisez `--lot 1`, ou implémentez les experts partagés ici");
                     if g == 0 { continue; }
                     // L'expert global `e` peut ne pas être dans ce nœud.
                     let Some((k, loc)) = moe.ou(e) else { continue; };
+                    // A6.2 #2 : une lecture d'expert sert TOUT le groupe `groupes[e]` —
+                    // le compteur compte donc les octets lus une fois, pas par jeton.
+                    if COMPTE_EXPERTS.load(std::sync::atomic::Ordering::Relaxed) {
+                        let o = moe.gate[k].octets_expert()
+                              + moe.up[k].octets_expert()
+                              + moe.down[k].octets_expert();
+                        EXPERTS_OCTETS.fetch_add(o as u64, std::sync::atomic::Ordering::Relaxed);
+                        EXPERTS_LECTURES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    }
                     for (j, &(i, _)) in groupes[e].iter().enumerate() {
                         xg[j * h..(j + 1) * h].copy_from_slice(&x16[i * h..(i + 1) * h]);
                     }
@@ -8604,6 +8619,15 @@ dynamique de {dyn_:.3e} (relatif {:.2e})", mx / dyn_.max(1e-9));
                     // Traduction pour les modèles en clusters : l'expert global
                     // `e` n'est pas forcément dans ce nœud.
                     let Some((kexp, loc)) = moe.ou(e) else { continue; };
+                    // A6.2 #2 : le flux d'experts que le CALCUL traverse (pas le disque :
+                    // les pages peuvent être en cache). Un expert = gate + up + down.
+                    if COMPTE_EXPERTS.load(std::sync::atomic::Ordering::Relaxed) {
+                        let o = moe.gate[kexp].octets_expert()
+                              + moe.up[kexp].octets_expert()
+                              + moe.down[kexp].octets_expert();
+                        EXPERTS_OCTETS.fetch_add(o as u64, std::sync::atomic::Ordering::Relaxed);
+                        EXPERTS_LECTURES.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    }
                     // ---- experts MXFP4 sur le GPU ----
                     // Le noyau MXFP4 est BIT À BIT identique au chemin CPU
                     // (écart mesuré 0,00e0 sur un expert) : seule la vitesse

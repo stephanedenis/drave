@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1058 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1059 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -183,6 +183,7 @@
 | [rapport-comparaison.md](rapport-comparaison.md) | Comparaison `0x2840` (reconfig) vs `0x00E01400` (status) : ni ID ni verrou |
 | [rapport-composition-sans-perte.md](rapport-composition-sans-perte.md) | B13 — les compositions ne perdent plus : cascade = heuristique (0,8383, 235/236) |
 | [rapport-composition-sens.md](rapport-composition-sens.md) | La composition exécutée — un texte traverse les trois mondes |
+| [rapport-compteur-experts.md](rapport-compteur-experts.md) | A6.2 — le compteur d'octets des experts : 1,097 Go/jeton **mesuré** (et 0,773 au lot 4) |
 | [rapport-connecteur-fpga.md](rapport-connecteur-fpga.md) | Le module du FPGA est de type **fibre attachée** (0x06) ; la NIC a des **SR4 à port MPO** |
 | [rapport-connecteurs-carte.md](rapport-connecteurs-carte.md) | Les connecteurs de la carte : **J5 = JTAG**, **J3/CN1 = USB interne/externe**, **U75 = aiguillage** |
 | [rapport-consolidation-balayage.md](rapport-consolidation-balayage.md) | Le balayage de la consolidation — un optimum INTÉRIEUR de capacité (rang 4) et de pas (3e-4), qui ne composent PAS |

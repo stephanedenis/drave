@@ -1466,6 +1466,9 @@ struct Options {
     /// **Chronomètre PAR COUCHE (A6.2)** : imprime les quatre postes et le total de
     /// chaque couche. Additif — ne change aucun calcul, seulement le temps mesuré.
     chrono_couches: bool,
+    /// **Compteur d'octets des experts (A6.2)** : somme des tailles des experts
+    /// routés que le calcul traverse. Additif (deux atomiques par expert).
+    compte_experts: bool,
     /// Détection du matériel et plan de configuration, sans charger de modèle.
     materiel: bool,
     /// Sonde d'accès mmappé à la table d'engram : combien d'entrées lire, à des
@@ -1632,6 +1635,7 @@ fn analyser(args: &[String]) -> Options {
             "--banc-mla" => { o.banc_mla = Some(suivant(i).clone()); 2 }
             "--tensors" => { o.tensors = true; 1 }
             "--chrono-couches" => { o.chrono_couches = true; 1 }
+            "--compte-experts" => { o.compte_experts = true; 1 }
             "--trace-flux" => { o.trace_flux = Some(suivant(i).clone()); 2 }
             "--flux-forcer" => { o.flux_forcer = Some(suivant(i).clone()); 2 }
             "--flux-serveur" => { o.flux_serveur = Some(suivant(i).clone()); 2 }
@@ -1866,7 +1870,7 @@ fn run_infer(opt: Options) {
         keep, attn_window, swa_pattern, sans_fenetre, attn_sinks, attn_topk, qk_topk,
         act_thresh, act_topk, act_renorm, topk_proj, moe_topk, patch: patch_file,
         hebb_layer, hebb_q, hebb_out, hebb_diff, hebb_eta, hebb_clamp, sans_yarn, lot, ffn_gain,
-        trace_flux, trace_couches, flux_forcer, chrono_couches, ..
+        trace_flux, trace_couches, flux_forcer, chrono_couches, compte_experts, ..
     } = opt;
     let path = &modele_chemin();
     // Défauts du mode INFÉRENCE : 512 jetons, la moitié des cœurs (l'attente
@@ -1879,6 +1883,7 @@ fn run_infer(opt: Options) {
     let abits = if abits_impose { abits_opt } else { 8 };
     let mut mdl = model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
                                              opt.couches);
+    model::COMPTE_EXPERTS.store(compte_experts, std::sync::atomic::Ordering::Relaxed);
     poser_plage(&mut mdl, tete_partielle_opt, adaptateur_opt.as_deref());
     if chrono_couches { mdl.activer_chrono_couches(); }
     if let Some(f) = &opt.tete_restreinte {
@@ -2240,6 +2245,15 @@ jetons, comptée ici et non devinée)", mdl.fusion_pos, ids.len());
              p[0] / n_tok * 1e3, p[1] / n_tok * 1e3, p[2] / n_tok * 1e3, p[3] / n_tok * 1e3,
              (p[0] + p[1] + p[2] + p[3]) / n_tok * 1e3);
     if let Some(r) = mdl.rapport_chrono_couches(n_tok) { println!("\n{r}"); }
+    if compte_experts {
+        let oct = model::EXPERTS_OCTETS.load(std::sync::atomic::Ordering::Relaxed);
+        let lec = model::EXPERTS_LECTURES.load(std::sync::atomic::Ordering::Relaxed);
+        if lec > 0 {
+            println!("experts : {lec} lectures, {:.3} Go, {:.3} Mo/lecture, {:.3} Go/jeton",
+                     oct as f64 / 1e9, oct as f64 / lec as f64 / 1e6,
+                     oct as f64 / n_tok / 1e9);
+        }
+    }
 
     {
         use std::sync::atomic::Ordering;
@@ -8386,7 +8400,7 @@ calculee sur un vocabulaire restreint n'est comparable a rien. Utilisez --infer.
         topk_proj, moe_topk, patch: patch_file, hebb_layer, hebb_q, hebb_out, hebb_diff, hebb_eta, hebb_clamp,
         ffn_gain, logits_bin, keep,
         ppl_profil, lot, profil_neurones, neurones_sortie, trace_flux, trace_couches, flux_forcer,
-        chrono_couches,
+        chrono_couches, compte_experts,
         harmony, harmony_contexte, sans_yarn, ..
     } = opt;
     let lot = lot.max(1);
@@ -8434,6 +8448,7 @@ calculee sur un vocabulaire restreint n'est comparable a rien. Utilisez --infer.
         None => model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
                                            opt.couches),
     };
+    model::COMPTE_EXPERTS.store(compte_experts, std::sync::atomic::Ordering::Relaxed);
     poser_plage(&mut mdl, tete_partielle_opt, adaptateur_opt.as_deref());
     if chrono_couches { mdl.activer_chrono_couches(); }
     appliquer_fusion(&mut mdl, f_etat, f_alpha, f_pos, e_sortie, e_pos);
@@ -8771,6 +8786,15 @@ prédit rien) — la perplexité cumulée n'a pas de sens ici");
         println!("\n{r}");
         println!("  (temps de la passe : {:.3} s — la somme des couches en est une partie)",
                  t0.elapsed().as_secs_f64());
+    }
+    if compte_experts {
+        let oct = model::EXPERTS_OCTETS.load(std::sync::atomic::Ordering::Relaxed);
+        let lec = model::EXPERTS_LECTURES.load(std::sync::atomic::Ordering::Relaxed);
+        if lec > 0 {
+            println!("experts : {lec} lectures, {:.3} Go, {:.3} Mo/lecture, {:.3} Go/jeton",
+                     oct as f64 / 1e9, oct as f64 / lec as f64 / 1e6,
+                     oct as f64 / ids.len().max(1) as f64 / 1e9);
+        }
     }
     println!("\n=== perplexité {:.4} sur {} tokens ({} événements, {:.1} s) ===",
              ppl, n, mdl.events_total(), t0.elapsed().as_secs_f64());

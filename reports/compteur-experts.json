@@ -1,0 +1,130 @@
+{
+  "schema": "drave.a6.2-compteur-experts",
+  "version": 1,
+  "date": "2026-12-14",
+  "ligne": "A6.2",
+  "titre": "le flux d'experts mesuré : 1,097 Go/jeton au lot 1, 0,773 au lot 4 — le lot réutilise les experts",
+  "modele": {
+    "nom": "qwen3-30b-a3b-Q4_K_M.gguf",
+    "octets": 18556686752,
+    "couches": 48,
+    "hidden": 2048,
+    "experts": 128,
+    "top_k": 8,
+    "quantification": "Q4_K_M",
+    "chemin": "/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf"
+  },
+  "dispositif": {
+    "jetons": 4,
+    "contexte": 8,
+    "threads": 20,
+    "ids": "/tmp/ids30.txt",
+    "ids_sha256": "ef47f6a65460cf43a0baaf55ed9de9b961ba1b9191e0aaac51516937e8404600",
+    "drapeau": "--compte-experts",
+    "compteur": "au site de routage : un expert = gate + up + down",
+    "regimes": [
+      "lot 1 (4 forwards)",
+      "lot 2 (2 forwards)",
+      "lot 4 (1 forward)"
+    ]
+  },
+  "mesure": {
+    "lot1": {
+      "lectures": 1536,
+      "go": 4.388,
+      "mo_par_lecture": 2.857,
+      "go_par_jeton": 1.097,
+      "passe_s": null
+    },
+    "lot1_repetition": {
+      "lectures": 1536,
+      "go": 4.388,
+      "mo_par_lecture": 2.857,
+      "go_par_jeton": 1.097,
+      "passe_s": null
+    },
+    "lot2": {
+      "lectures": 1252,
+      "go": 3.578,
+      "mo_par_lecture": 2.858,
+      "go_par_jeton": 0.895,
+      "passe_s": null
+    },
+    "lot4": {
+      "lectures": 1082,
+      "go": 3.093,
+      "mo_par_lecture": 2.858,
+      "go_par_jeton": 0.773,
+      "passe_s": null
+    },
+    "lot1_froid": {
+      "lectures": 1536,
+      "go": 4.388,
+      "mo_par_lecture": 2.857,
+      "go_par_jeton": 1.097,
+      "passe_s": 4.5
+    }
+  },
+  "identites": {
+    "lectures_lot1": 1536,
+    "verifie": true,
+    "octets_par_lecture_attendus_Go": 0.002857,
+    "derive_rapport_flux": {
+      "expert_moyen_octets": 2857000,
+      "experts_par_jeton_octets": 1097000000,
+      "lectures_par_jeton": 384
+    }
+  },
+  "controles": {
+    "exactitude_du_derive": {
+      "mesure_go_par_jeton": 1.097,
+      "derive_go_par_jeton": 1.097,
+      "verdict": "le compteur retrouve le 1,097 Go/jeton dérivé de la fiche A6.2, au chiffre près"
+    },
+    "repetition": {
+      "lot1_a": 4.388,
+      "lot1_b": 4.388,
+      "verdict": "deux passes lot 1 donnent 4,388 Go (identique)"
+    },
+    "aucun_expert": {
+      "modele": "Qwen2.5-0.5B (experts 0)",
+      "sortie": "aucune ligne « experts » — le compteur est muet sans experts"
+    },
+    "reutilisation_par_lot": {
+      "lot1_lectures": 1536,
+      "lot2_lectures": 1252,
+      "lot4_lectures": 1082,
+      "lot1_go_par_jeton": 1.097,
+      "lot2_go_par_jeton": 0.895,
+      "lot4_go_par_jeton": 0.773,
+      "verdict": "le lot 4 lit 1 082 experts au lieu de 1 536 (×1,42 moins) et 0,773 Go/jeton au lieu de 1,097 (−29,5 %)"
+    },
+    "cache_froid_chaud": {
+      "froid": {
+        "go": 4.388,
+        "passe_s": 4.5
+      },
+      "chaud": {
+        "go": 4.388,
+        "passe_s": 1.0
+      },
+      "verdict": "le compteur donne 4,388 Go à froid comme à chaud ; le temps, lui, passe de 4,5 s à 1,0 s — le compteur mesure le calcul, le chrono mesure le cache"
+    }
+  },
+  "limites": [
+    "Le compteur mesure les octets d'experts que le CALCUL traverse (un expert = gate + up + down), pas les octets lus du disque : le cache de pages peut servir les mêmes octets sans lecture NVMe.",
+    "4 jetons, un seul modèle MoE, une quantification (Q4_K_M) : le taux de réutilisation du lot dépend du routage de ces 4 jetons.",
+    "Le chemin par lots compte une lecture par (couche, expert) et par groupe, pas par jeton ; c'est le débit réel du lot, pas une propriété du modèle.",
+    "La PPL du 30B (6289,64 sur 3 jetons notés) n'est pas un contrôle de qualité — c'est une sonde de temps et de flux."
+  ],
+  "prochaine_action": [
+    "A6.2 #3 : le flux HC — négatif nommé tant qu'un V4.1 n'est pas local.",
+    "A6.2 #4 : peser pas_aval(frontière) sur le petit modèle (coupe 0:12 contre 12:24).",
+    "Placement : le lot ≥ 2 réutilise les experts (0,895 / 0,773 Go/jeton) — à confronter au coût du cache RAM."
+  ],
+  "fichiers": {
+    "rapport": "reports/rapport-compteur-experts.md",
+    "json": "reports/compteur-experts.json",
+    "bruts": "work/chrono-couches/30b-compte-*.log"
+  }
+}

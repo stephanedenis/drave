@@ -4230,3 +4230,264 @@ started background job bash-184
   ```
 
 - **job_output** `{"job_id": "bash-184", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 b9897a50e] A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton)
+ 14 files changed, 3311 insertions(+), 31 deletions(-)
+ create mode 100644 journal/2026-12-14/README.md
+ create mode 100644 reports/chrono-couches.json
+ create mode 100644 reports/rapport-chrono-couches.md
+ create mode 100755 tools/porte-chrono-couches.sh
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; echo ---; grep -n \"moe.ou\\|\\.ou(e)\\|struct Moe\\|fn ou\" drave-core/src/model.rs | head -20", "description": "Verify review and locate MoE routing"}`
+
+  ```
+revue de documentation · 1061 fiche(s) · 1545 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+---
+1504:pub struct Moe {
+1559:    pub fn ou(&self, e: usize) -> Option<(usize, usize)> {
+6540:                    let Some((k, loc)) = moe.ou(e) else { continue; };
+8565:                        if let Some((kexp, loc)) = moe.ou(e) {
+8585:                        if let Some((k, loc)) = moe.ou(e) {
+8594:                        if let Some((k, loc)) = moe.ou(e) {
+8606:                    let Some((kexp, loc)) = moe.ou(e) else { continue; };
+9772:        assert_eq!(moe.ou(3), Some((0, 1)), "expert 3 = cluster 1, ligne locale 1");
+9773:        assert_eq!(moe.ou(2), Some((0, 0)), "expert 2 = cluster 1, ligne locale 0");
+9775:        assert_eq!(moe.ou(0), None, "un expert absent du nœud n'est pas une erreur");
+9776:        assert_eq!(moe.ou(1), None);
+9779:        assert_eq!(moe.ou(99), None);
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 90, "offset": 8540}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 40, "offset": 6525}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+8540:                 }
+8541:                 for v in down.iter_mut() { *v = 0.0; }
+8542:                 // Prélecture : on connaît les experts du jeton AVANT de les calculer.
+8543:                 //
+8544:                 // **Parallèle, et pas par `madvise`.** Mesuré le 12/10
+8545:                 // (`tools/banc-experts.py`, puis `tools/porte-prechargement.sh` dans le
+8546:                 // moteur) : une demande `madvise` sur la plage entière rend ×1,06 — rien —
+8547:                 // et découper la demande ne change rien dans une passe réelle (31 s dans
+8548:                 // les trois cas). Ce qui paie, ce sont des **fils qui entrent les pages
+8549:                 // eux-mêmes** : ×3,5 sur le mécanisme, 4 Go/s contre 1,1. Sans cela, la
+8550:                 // passe paie un défaut de page synchrone par page — un million pour un
+8551:                 // jeton de Qwen3-30B — soit ~30 s pour 4 Go.
+8552:                 // ---- lecture SÉQUENTIELLE dans nos tampons (direction du 12/10) ----
+8553:                 // « Favoriser une granularité fine de MoE en lec
+… [5371 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+6525:                 // toutes ses colonnes, donc la réutiliser ne change aucun
+6526:                 // résultat — seule l'allocation disparaît.
+6527:                 let mut yd = vec![0f32; t * nff.max(h)];
+6528:                 // Les paires du chemin par LOTS : `gemm_dense_q4` ne tient pas
+6529:                 // de compteur (le pool ne connaît pas le modèle), et le chemin
+6530:                 // jeton, lui, passe par `matvec4_ou_iq` qui en tient un. Sans
+6531:                 // cette ligne, « paires experts » tombait à ~1 % de sa valeur
+6532:                 // dès `--lot 2` : le compteur ne voyait plus que les jetons de
+6533:                 // génération, et un chiffre qui chute de 97 % sans raison
+6534:                 // visible fait croire à une optimisation qui n'existe pas.
+6535:                 let mut paires_lot = 0u64;
+6536:                 for e in 0..ne {
+6537:                     let g = groupes[e].len();
+6538:                     if g == 0 { continue; }
+6539:                     // L'expert global `e` peut ne pas être dans ce nœud.
+6540:           
+… [1772 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fn octets_expert\\|fn plage_expert\\|fn expert(\" drave-core/src/model.rs; sed -n \"$(grep -n 'fn octets_expert' drave-core/src/model.rs | head -1 | cut -d: -f1),+12p\" drave-core/src/model.rs", "description": "Read expert  … [18 caractères tronqués]`
+
+  ```
+1345:    fn octets_expert(&self) -> usize {
+1456:    fn plage_expert(&self, e: usize) -> (usize, usize) {
+1484:    fn expert(&self, e: usize) -> crate::list::DenseQ4 {
+3905:pub(crate) fn octets_experts_par_jeton(g: &Gguf, couches: usize, n_expert: usize,
+    fn octets_expert(&self) -> usize {
+        use crate::list::Source::*;
+        match self.src {
+            Propre => 0,
+            // Super-blocs de 256 poids : `DenseQ4` pour Q4_K/Q6_K, et
+            // `matvec_dequant` (`nb = n_in / 256`) pour les grilles.
+            Q4_K | Q6_K | Dequant(_) => self.n_out * (self.n_in / 256) * self.pas(),
+            // Blocs de 32 poids (4,25 et 4,5 bits par poids).
+            Mxfp4 | Q4_0 => self.n_out * (self.n_in / 32) * self.pas(),
+        }
+    }
+
+    fn pas(&self) -> usize {
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"pub static TETE_ACTIFS\\|pub static .*Atomic\" drave-core/src/model.rs | head; sed -n 9040,9070p drave-core/src/model.rs", "description": "Locate global counters"}`
+
+  ```
+2471:pub static PROF_V4: [std::sync::atomic::AtomicU64; 5] =
+3843:pub static TETE_ACTIFS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+3844:pub static TETE_TOTAL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+3845:pub static TETE_APPELS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+    /// **Encode un flux pour le réseau** : la même quantification que la trace
+    /// (mêmes `act_levels`, `act_thresh`, `act_topk`, `act_renorm`), donc les
+    /// mêmes octets que sur le disque — indice `u16`, valeur `i16`, une échelle
+    /// par liste. Transporter la LISTE au lieu du vecteur dense est le sujet de
+    /// la phase 3 : « des listes, pas des matrices » vaut aussi sur le câble.
+    pub fn flux_en_liste(&self, x: &[f32]) -> (Vec<u16>, Vec<i16>, f32) {
+        assert!(x.len() <= u16::MAX as usize,
+                "flux de {} canaux : l'indice u16 ne suffit pas", x.len());
+        let mut scratch = Vec::with_capacity(x.len());
+        // Le champ de valeur du fil fait 16 bits : on quantifie donc sur 32 767
+        // niveaux, PAS sur `act_levels`. C'est gratuit — deux octets par valeur
+        // dans les deux cas — e
+… [1111 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6.2 #2 : je branche le compteur d'octets des experts pour mesurer le 1,097 Go/jeton
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('drave-core/src/model.rs'); t = p.read_text()\ndef rep(old, new, n=1):\n    global t\n    c = t.count(old); assert c == n, f\"attendu {n}, trouvé {c} : {old[:70]!r}\"\n    t = t.r … [3424 caractères tronqués]`
+
+  ```
+model.rs : compteur branché
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('drave-core/src/main.rs'); t = p.read_text()\ndef rep(old, new, n=1):\n    global t\n    c = t.count(old); assert c == n, f\"attendu {n}, trouvé {c} : {old[:80]!r}\"\n    t = t.re … [4675 caractères tronqués]`
+
+  ```
+main.rs : drapeau et impression branchés
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 50.87s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; $D \"$M\" --ppl /tmp/ids30.txt --limit 8 --ctx 16 --threads 8 --compte-experts 2>&1 | grep -E \"experts|perplexité\" | head -3; echo \"--- 30B ---\"; timeout 900 $ … [368 caractères tronqués]`
+
+  ```
+started background job bash-190
+  ```
+
+- **job_output** `{"job_id": "bash-190", "timeout_ms": 300000, "wait": true}`
+
+  ```
+[config] puits appris sur 0/24 couches · n_rot 64 · ffn 4864 · experts 0
+       7 tokens notés — perplexité cumulée 178.757  (21.3 tok/s)
+=== perplexité 178.7569 sur 7 tokens (0 événements, 0.3 s) ===
+--- 30B ---
+EXIT=0
+       3 tokens notés — perplexité cumulée 6289.640  (3.0 tok/s)
+experts : 1536 lectures, 4.388 Go, 2.857 Mo/lecture, 1.097 Go/jeton
+=== perplexité 6289.6405 sur 3 tokens (0 événements, 1.0 s) ===
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf; for lot in 2 4; do timeout 900 $D \"$M\" --ppl /tmp/ids30.txt --limit 4 --ctx 8 --threads 20 --compte-experts --lot $lot > work/chrono-c … [379 caractères tronqués]`
+
+  ```
+lot 2 EXIT=0
+experts : 1252 lectures, 3.578 Go, 2.858 Mo/lecture, 0.895 Go/jeton
+lot 4 EXIT=0
+experts : 1082 lectures, 3.093 Go, 2.858 Mo/lecture, 0.773 Go/jeton
+experts : 1536 lectures, 4.388 Go, 2.857 Mo/lecture, 1.097 Go/jeton
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib\ndef get(path):\n    t = pathlib.Path(path).read_text()\n    m = re.search(r'experts : (\\d+) lectures, ([\\d.]+) Go, ([\\d.]+) Mo/lecture, ([\\d.]+) Go/jeton', t)\n    p = re.search(r'temp … [4353 caractères tronqués]`
+
+  ```
+lot1 {'lectures': 1536, 'go': 4.388, 'mo_par_lecture': 2.857, 'go_par_jeton': 1.097, 'passe_s': None}
+lot1_repetition {'lectures': 1536, 'go': 4.388, 'mo_par_lecture': 2.857, 'go_par_jeton': 1.097, 'passe_s': None}
+lot2 {'lectures': 1252, 'go': 3.578, 'mo_par_lecture': 2.858, 'go_par_jeton': 0.895, 'passe_s': None}
+lot4 {'lectures': 1082, 'go': 3.093, 'mo_par_lecture': 2.858, 'go_par_jeton': 0.773, 'passe_s': None}
+identité lectures: {'lectures_lot1': 1536, 'verifie': True, 'octets_par_lecture_attendus_Go': 0.002857, 'derive_rapport_flux': {'expert_moyen_octets': 2857000, 'experts_par_jeton_octets': 1097000000, 'lectures_par_jeton': 384}}
+  ```
+
+- **write** `{"content": "# A6.2 — le compteur d'octets des experts : 1,097 Go/jeton **mesuré** (et 0,773 au lot 4)\n\n> **En une ligne** : au lieu du **1,097 Go/jeton dérivé** de la table des tenseurs, le moteur\n> **compte** maintenant les octets d'experts que le calcul traverse. Sur le 30B-A3B, 4 jetons :\n>  … [6595 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-compteur-experts.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf; python3 - \"$M\" <<'PY'\nimport os, sys\nf = os.open(sys.argv[1], os.O_RDONLY)\nos.posix_fadvise(f, 0, os.fstat(f).st_size, os.POSIX_FADV_DONTNEED)\nos.close(f)\nprint(\"cac … [381 caractères tronqués]`
+
+  ```
+started background job bash-193
+  ```
+
+- **job_output** `{"job_id": "bash-193", "timeout_ms": 300000, "wait": true}`
+
+  ```
+cache évincé
+EXIT=0
+       3 tokens notés — perplexité cumulée 6289.640  (0.7 tok/s)
+experts : 1536 lectures, 4.388 Go, 2.857 Mo/lecture, 1.097 Go/jeton
+=== perplexité 6289.6405 sur 3 tokens (0 événements, 4.5 s) ===
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, re, pathlib\nj = json.load(open('reports/compteur-experts.json'))\nt = pathlib.Path('work/chrono-couches/30b-compte-froid.log').read_text()\nm = re.search(r'experts : (\\d+) lectures, ([\\d.]+) Go, ([\ … [2833 caractères tronqués]`
+
+  ```
+{'lectures': 1536, 'go': 4.388, 'mo_par_lecture': 2.857, 'go_par_jeton': 1.097, 'passe_s': 4.5} le compteur donne 4,388 Go à froid comme à chaud ; le temps, lui, passe de 4,5 s à 1,0 s — le compteur mesure le calcul, le chrono mesure le cache
+fiche mise à jour
+64:  **0,773 Go/jeton au lieu de 1,097** — c'est la première mesure du **gain de placement**
+72:   près ; une passe **froide** (cache évincé) donne **4,388 Go** aussi — le compteur ne dépend
+84:  la passe **froide** (cache évincé) donne **4,388 Go** et **1,097 Go/jeton**, exactement comme
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\n# typo fiche\np = Path('reports/rapport-compteur-experts.md'); t = p.read_text()\nt = t.replace('Le compteur est independent du cache', 'Le compteur est indépendant du cache')\np.write_tex … [2067 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1994 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+1062
+1546
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -4; echo ---; python3 tools/verifie_journal.py 2>&1 | tail -2; echo ---; bash tools/porte-chrono-couches.sh 2>&1 | tail -3", "description": "Run docs, journal and chrono gate"}`
+
+  ```
+revue de documentation · 1062 fiche(s) · 1546 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+---
+  journal · 72 jour(s) · 299 session(s) · 3691 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+---
+=== 4. sans le drapeau, aucune table ===
+  aucune table sans le drapeau
+✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 bash tools/porte-flux.sh > /tmp/porte-flux-compteur.log 2>&1; echo \"flux EXIT=$?\"; tail -2 /tmp/porte-flux-compteur.log", "description": "Re-run flux gate after counter change"}`
+
+  ```
+flux EXIT=0
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 60.8135 / deux nœuds 60.8135)
+  mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/model.rs drave-core/src/main.rs reports/rapport-compteur-experts.md reports/compteur-experts.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"A6.2 — compteur d'octets  … [196 caractères tronqués]`
+
+  ```
+started background job bash-198
+  ```
+
+- **job_output** `{"job_id": "bash-198", "timeout_ms": 300000, "wait": true}`
