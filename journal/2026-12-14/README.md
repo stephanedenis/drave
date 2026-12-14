@@ -5,19 +5,20 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**2 commits** · **1 session(s)** · **1 thème(s)**
+**3 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| distribue | 1 | [distribue.md](distribue.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 2.7 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
+| `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` | Compléter sessions régime de nuit | 2026-12-13 21:40 | 4.7 h | [rapport](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md) · [digest](../sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -25,6 +26,7 @@
 |---|---|---|
 | 00:10 | `b9897a50e` | A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton) |
 | 00:17 | `3c9f1c845` | A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache |
+| 00:22 | `4fddf1822` | A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids |
 
 ## Le récit de la journée (écrit à la main)
 

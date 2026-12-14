@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 0 h 10 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chrono + compteur + coupe **faits** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 063 f. / 1 547 JSON**)**
+**Mis à jour : 2026-12-14, 2 h 25 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **96/98** ; **A6.2** chrono + compteur + coupe **faits** ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 063 f. / 1 547 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -82,7 +82,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **13/12 23 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` **vertes** | `work/portes/nuit-1213/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **14/12 2 h 20** : passe **complète** — **96/98**, 2 rouges **tolérées** (`indice` 839 s, `melange` 105 s) ; `porte-chrono-couches` **verte** (la 98e), `sessions` et `vision` **vertes** | `work/portes/nuit-1213b/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 

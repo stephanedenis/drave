@@ -4673,3 +4673,337 @@ signe (le lot) n'est pas isolée. **A8.3 reste opt-in.**
   ```
 
 - **job_output** `{"job_id": "bash-208", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 4fddf1822] A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids
+ 12 files changed, 472 insertions(+), 29 deletions(-)
+ create mode 100644 reports/frontiere-coupe.json
+ create mode 100644 reports/rapport-frontiere-coupe.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6.2 livré (3 résultats) ; je lance la passe complète des 98 portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M && mkdir -p work/portes/nuit-1213b && JOURNAUX=$PWD/work/portes/nuit-1213b bash tools/toutes-les-portes.sh > work/portes/nuit-1213b/passe.log 2>&1; echo \"EXIT=$?\"", "description": "Launch full 98-gate validation pass",  … [26 caractères tronqués]`
+
+  ```
+started background job bash-210
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+00:25
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+00:35
+19
+  porte-codec-listes     ✅                           1 s    ✅ porte-codec-listes : verte
+  ```
+
+- **write** `{"content": "# Bilan de la nuit du 13 → 14/12/2026 (00 h 20 → 08 h 00 HNE)\n\n> Brouillon de travail (gitignoré). Le bilan final va dans la réponse à l'humain et dans\n> l'état (`en-cours`) ; ce fichier sert à ne rien perdre.\n\n## 1. Les sessions (la demande)\n\n| session | état | preuve |\n|---|-- … [3274 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "ls -lah /home/stephane/IA/modeles/*.gguf 2>/dev/null | head -20; echo ---; ls -lah /home/stephane/FastNVMe/models/*.gguf 2>/dev/null | head -20; echo ---; find /home/stephane/IA /home/stephane/FastNVMe -maxdepth 3 -iname \"*qwen*gguf\" 2>/dev/null | head", "description": "Inventory loca … [15 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 18G  3 oct 13:17 /home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+---
+-rw-r--r--. 1 stephane stephane 810M 23 nov 08:54 /home/stephane/FastNVMe/models/eagle3-gpt-oss-120b-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane  60G 23 nov 09:03 /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf
+-rw-r--r--. 1 stephane stephane  18G 23 nov 08:53 /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+-rw-r--r--. 1 stephane stephane 7,2G 23 nov 08:53 /home/stephane/FastNVMe/models/Ternary-Bonsai-2-27B-Q2_0.gguf
+---
+/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+/home/stephane/FastNVMe/qwen3-30b-a3b-Q4_K_M.gguf
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+00:46
+32
+  porte-fusion           ✅                           7 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"DRAVE_TRACE_BLOCS\\|trace_blocs\\|TRACE_BLOCS\" drave-core/src/ tools/ | head -10", "description": "Check trace v3 implementation"}`
+
+  ```
+drave-core/src/main.rs:55:    "TRACE_BLOCS", "TUILE_LOT", "K3_COUCHES", "K3_SANS_ETAT", "K3_PASSE", "K3_TETE", "K3_LOGITS", "K3_GEN", "K3_MXFP4", "K3_TRACE_EXPERTS", "K3_IDS", "K3_DENSE_FIGE", "K3_STATS_EXPERTS", "K3_RELAIS_ENTREE", "K3_RELAIS_SORTIE", "HEBB_SEUIL", "HEBB_SIGNE", "HEBB_DECROI", "HEBB_SAUVER", "HEBB_CHARGER",
+drave-core/src/model.rs:2544:    /// 3 (`DRAVE_TRACE_BLOCS=1` : valeurs i8 et une échelle f16 par bloc de 32
+drave-core/src/model.rs:2564:        // Version 3 sur `DRAVE_TRACE_BLOCS=1` : en plus, valeurs i8 et une échelle
+drave-core/src/model.rs:2567:        let version: u16 = if std::env::var("DRAVE_TRACE_BLOCS").is_ok() { 3 } else { 2 };
+drave-core/src/model.rs:6731:s'applique pas — utilisez --lot 1, ou réenregistrez sans DRAVE_TRACE_BLOCS");
+tools/tests/documents/bench-complet.json:398:     "indice": "version      u16          = 2 (défaut) ou 3 (`DRAVE_TRACE_BLOCS=1`)",
+tools/tests/documents/bench-complet.json:400:     "passage": "version      u16          = 2 (défaut) ou 3 (`DRAVE_TRACE_BLOCS=1`)",
+tools/tests/documents/bench-durci.json:44:     "indice": "version      u16          = 2 (défaut) ou 3 (`DRAVE_TRACE_BLOCS=1`)",
+tools/tests/documents/corpus/tech
+… [233 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs", "limit": 80, "offset": 2538}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs</path>
+<type>file</type>
+<content>
+2538: /// Trace du **flux d'activation** : par (couche, position), la liste des
+2539: /// neurones actifs — indice, valeur — avec son échelle. C'est le cœur de la
+2540: /// vision mis sur disque : on peut rejouer, comparer, et c'est aussi le format
+2541: /// qu'un nœud distant devrait recevoir pour continuer le calcul.
+2542: pub struct TraceFlux {
+2543:     /// Version écrite : 2 (indices par écarts, valeurs i16 — SANS PERTE) ou
+2544:     /// 3 (`DRAVE_TRACE_BLOCS=1` : valeurs i8 et une échelle f16 par bloc de 32
+2545:     /// canaux, ~22 % plus petit, avec perte).
+2546:     pub version: u16,
+2547:     /// Nombre de canaux par bloc d'échelle en v3.
+2548:     pub bloc: usize,
+2549:     pub fichier: std::io::BufWriter<std::fs::File>,
+2550:     /// Couches à tracer (toutes si vide).
+2551:     pub couches: Vec<usize>,
+2552:     pub octets: u64,
+2553:     pub enregistrements: u64,
+2554:     pub actifs: u64,
+2555: }
+2556: 
+2557: impl TraceFlux {
+2558:     pub fn nouveau(chemin: &str, couches: Vec<usize>, hidden: usize, n_layer: usize)
+2559:         -> std::io::Result<Self> {
+2
+… [3660 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+00:56
+33
+  porte-gain             ✅                         209 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+01:06
+35
+  porte-harnais-invariants ✅                         111 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+01:16
+37
+  porte-horloge          ✅                          25 s    ✅ borne atteinte : arrêt EXPLICITE (code 5) et AUCUNE perplexité rendue
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls docs/implantation/ 2>/dev/null | grep -i flux; grep -n \"Version 3\\|octets\\|22 %\" docs/implantation/format-flux.md 2>/dev/null | head -12", "description": "Read trace format doc summary"}`
+
+  ```
+format-flux.md
+4:> transport et une analyse dans les mêmes octets. **Chargement :** T1 — lire ce résumé, puis la
+15:4. l'**analyse** : les mêmes octets, relus par `tools/profil_flux.py`,
+20:Un seul format pour les quatre, parce que ce sont les mêmes octets : une liste
+27:en-tête   "DRVF"                    4 octets
+38:                l'écart de 255 annonce l'indice ABSOLU sur les deux octets suivants
+43:trace **dense** : **6,02 octets par [neurone](../theorie/glossaire/entrees/neurone.md) actif** en v1, **3,01** en v2 ; sur une
+45:l'en-tête de liste de 14 octets pèse alors sur trois fois moins de neurones.
+50:99,9997 % des [cas](../theorie/glossaire/entrees/cas.md) (22 échappements sur 8 790 000 mesurés). Trois octets par
+59:### Version 3 : valeurs [i8](../theorie/glossaire/entrees/i8-i32.md) et échelle f16 par bloc (`DRAVE_TRACE_BLOCS=1`)
+105:octets. Mesuré ([relecture](../theorie/glossaire/entrees/relecture.md) adverse, trame d'avant correctif rejouée contre un vrai
+107:attendait des octets qui ne venaient pas et **restait bloqué dans `read_exact`** —
+127:de la même façon), ou en **1 seul lot de 917 583 octets** — un aller-retour pour
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 1200000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+01:26
+39
+  porte-jeux             ✅                         104 s    ✅ la porte des jeux tient : 100 % au niveau 4, 33/33 paires invariantes, 0 collision,
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+01:36
+73
+  porte-occupation-moteur ✅                          54 s  ✅ porte occupation du moteur : la ligne « occupation des poids » est annoncée, elle COLLE à
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+01:47
+77
+  porte-peripherie       ✅                          14 s  PORTE TENUE : l'entrée est injectée, la sortie est écrite, le délai est exact, les refus sont
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-1213b/registre.txt 2>/dev/null", "description": "Check pass progress and reds" … [1 caractères tronqués]`
+
+  ```
+01:57
+81
+  porte-produit          ✅                         162 s  ✅ porte produit verte
+porte-indice 1 839
+porte-melange 1 105
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log", "description": "Check pass progress"}`
+
+  ```
+02:07
+85
+  porte-recurrence       ✅                          13 s  PORTE TENUE : la boucle existe, elle est déterministe, elle ne coûte aucune paire, son zéro
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213b/passe.log; tail -1 work/portes/nuit-1213b/passe.log; tail -2 work/portes/nuit-1213b/registre.txt 2>/dev/null", "description": "Check pass near end"}`
+
+  ```
+02:17
+97
+  porte-trace            ✅                          26 s    ✅ la trace fausse est détectée et nommée
+porte-topologie 0 95
+porte-trace 0 26
+  ```
+
+- **job_output** `{"job_id": "bash-210", "timeout_ms": 600000, "wait": true}`
+
+  ```
+EXIT=1
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe 98 portes terminée ; je lis le verdict puis j'enchaîne la suite A6.2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/portes/nuit-1213b/passe.log; echo ---; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-1213b/registre.txt; echo ---; grep \"porte-chrono-couches\\|porte-sessions\" work/portes/nuit-1213b/passe.log; date +%H:%M", "description … [37 caractères tronqués]`
+
+  ```
+❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1213b
+---
+porte-indice 1 839
+porte-melange 1 105
+---
+  porte-chrono-couches   ✅                          11 s  ✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+02:20
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"vertes|rouges\" work/portes/nuit-1213b/passe.log | tail -2; tail -4 work/portes/nuit-1213b/registre.txt; grep \"porte-vision\" work/portes/nuit-1213b/passe.log", "description": "Read pass summary counts"}`
+
+  ```
+--- 96 vertes, 2 rouges ---
+porte-topologie 0 95
+porte-trace 0 26
+porte-vision 0 548
+--- 96 vertes, 2 rouges ---
+  porte-vision           ✅                         548 s    ✅ porte tenue (refus dit · embedding NON comparé · formes · couches isolées NON vérifiées · pr
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nt = t.replace(\"**Mis à jour : 2026-12-14, 0 h 10 HNE\", \"**Mis à jour : 2026-12-14, 2 h 25 HNE\")\nt = t.replace(\"passe complèt … [1369 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1911 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1063 fiche(s) · 1547 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md && git commit -m \"Portes — passe complète 98 portes : 96 vertes, 2 rouges tolérées ; porte-chrono-couches verte (11 s)\" 2>&1 | tail -6", "description": "C … [58 caractères tronqués]`
+
+  ```
+started background job bash-228
+  ```
+
+- **job_output** `{"job_id": "bash-228", "timeout_ms": 240000, "wait": true}`

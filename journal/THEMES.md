@@ -217,6 +217,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-11](2026-12-11/distribue.md) | — |
 | [2026-12-12](2026-12-12/distribue.md) | — |
 | [2026-12-13](2026-12-13/distribue.md) | — |
+| [2026-12-14](2026-12-14/distribue.md) | `+0,4 %` · `× 4` |
 
 ### `modele` — Modèles, entraînement, parcimonie, biologie
 
