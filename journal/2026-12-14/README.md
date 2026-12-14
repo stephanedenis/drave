@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**7 commits** · **1 session(s)** · **4 thème(s)**
+**8 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 2 | [distribue.md](distribue.md) |
+| distribue | 3 | [distribue.md](distribue.md) |
 | modele | 1 | [modele.md](modele.md) |
 | moteur | 3 | [moteur.md](moteur.md) |
 | portes | 1 | [portes.md](portes.md) |
@@ -33,6 +33,7 @@
 | 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) |
 | 02:30 | `27ccfb438` | A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu |
 | 02:34 | `00c9d131d` | A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon |
+| 02:38 | `53e548c25` | Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé |
 
 ## Le récit de la journée (écrit à la main)
 

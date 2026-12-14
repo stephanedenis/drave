@@ -9,12 +9,12 @@
 | Début | 2026-12-13 21:40 |
 | Durée | 5.0 h |
 | Tours | 1 |
-| Messages | 282 |
-| Appels d'outils | 326 |
-| Fichiers touchés | 9 |
-| Commandes | 253 |
+| Messages | 293 |
+| Appels d'outils | 337 |
+| Fichiers touchés | 10 |
+| Commandes | 261 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*326 appels d'outils.* Actions notables :
+*337 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 231 autres
+- … et 240 autres
 
 **Synthèse produite :**
 
-⏵ Je teste le profil MoE à 32 jetons : le négatif du chrono tient-il à l'échantillon ?
+⏵ Le lot 32 sur le 30B : temps par jeton et octets d'experts réutilisés
 
 ## 3. Travail accompli
 
@@ -67,6 +67,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-frontiere-coupe.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/bilan-nuit-1213.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-trace-v3.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-placement-lot.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -110,7 +111,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 213 autres
+- … et 221 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -238,7 +239,7 @@
 
 ## 5. Erreurs rencontrées
 
-7 sorties en erreur ou divergentes. Les premières :
+8 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : `p6p2` reçoit **4 voies sur 4** (ch1 à **−4,7 dBm**), `p6p1` 3/4 (voie 2 éteinte). Côté FPGA (1-3.3) : `tx_stable = 1`, `local_fault = 1`, `deskewed = 0`. Côté NIC : `carrier 0`, `Link detected: no`. 
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
@@ -247,6 +248,7 @@
 - **T1** : 32:IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt} 47:"$D" "$M" --tokenize --fichier "$TEXTE" --sortie "$T/jetons.txt" 2>&1 \ 96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1
 - **T1** : ---- rsn::tests_document::valide stdout ----  thread 'rsn::tests_document::valide' (3919676) panicked at src/rsn.rs:550:9: assertion failed: valider_document(&doc()).is_ok()   failures:     rsn::tests
 - **T1** : [stderr] Traceback (most recent call last):   File "<stdin>", line 12, in <module>   File "<stdin>", line 5, in parse AttributeError: 'NoneType' object has no attribute 'group' [exit code: 1]
+- **T1** : [stderr] Traceback (most recent call last):   File "<stdin>", line 43, in <module>   File "<stdin>", line 28, in <lambda>   File "/usr/lib64/python3.13/statistics.py", line 634, in median     data = s
 
 ## 6. Commits
 
@@ -263,4 +265,5 @@
 - A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu" 2>&1 | tail -6
 - A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon" 2>&1 | tail
 - Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé" 2>&1 | tail -5
+- A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL" 2>&1 | tail -6
 

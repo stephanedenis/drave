@@ -1,0 +1,154 @@
+{
+  "schema": "drave.a6.2-placement-lot",
+  "version": 1,
+  "date": "2026-12-14",
+  "ligne": "A6.2",
+  "titre": "le lot 32 sur le 30B : ×1,64 de temps et ÷4,4 de flux d'experts, pour −0,03 % de PPL",
+  "modele": {
+    "nom": "qwen3-30b-a3b-Q4_K_M.gguf",
+    "couches": 48,
+    "hidden": 2048,
+    "experts": 128,
+    "top_k": 8,
+    "quantification": "Q4_K_M",
+    "octets": 18556686752
+  },
+  "dispositif": {
+    "jetons": 32,
+    "contexte": 64,
+    "threads": 20,
+    "regimes": [
+      "lot 1 (32 forwards)",
+      "lot 32 (1 forward)"
+    ],
+    "drapeaux": "--chrono-couches --compte-experts",
+    "repetitions": {
+      "lot1": "3 (dont 1 avec --compte-experts)",
+      "lot32": 3
+    },
+    "ids": "/tmp/ids30.txt",
+    "ids_sha256": "ef47f6a65460cf43a0baaf55ed9de9b961ba1b9191e0aaac51516937e8404600"
+  },
+  "mesure": {
+    "lot1": {
+      "somme_ms_par_jeton": [
+        200.11,
+        203.563,
+        202.313
+      ],
+      "passe_s": [
+        6.795,
+        6.927,
+        6.865
+      ],
+      "ppl": [
+        19.7003,
+        19.7003,
+        19.7003
+      ],
+      "mlp_part_pct": 78.13,
+      "couche_0_sur_mediane_pct": 7.26,
+      "lectures": 12288,
+      "go": 35.106,
+      "mo": 2.857,
+      "go_par_jeton": 1.097
+    },
+    "lot32": {
+      "somme_ms_par_jeton": [
+        123.434,
+        122.977,
+        122.322
+      ],
+      "passe_s": [
+        4.248,
+        4.25,
+        4.214
+      ],
+      "ppl": [
+        19.6937,
+        19.6937,
+        19.6937
+      ],
+      "mlp_part_pct": 69.42,
+      "couche_0_sur_mediane_pct": 16.65,
+      "lectures": 2766,
+      "go": 7.919,
+      "mo": 2.863,
+      "go_par_jeton": 0.247,
+      "lectures_3_passes": [
+        2766,
+        2766,
+        2766
+      ],
+      "go_3_passes": [
+        7.919,
+        7.919,
+        7.919
+      ]
+    }
+  },
+  "gains": {
+    "temps_somme": 1.645,
+    "temps_passe": 1.616,
+    "lectures": 4.443,
+    "octets": 4.433,
+    "go_par_jeton": 4.441,
+    "ppl_ecart_pct": -0.0335
+  },
+  "controles": {
+    "determinisme_lot32": {
+      "ppl": [
+        19.6937,
+        19.6937,
+        19.6937
+      ],
+      "lectures": [
+        2766,
+        2766,
+        2766
+      ],
+      "go": [
+        7.919,
+        7.919,
+        7.919
+      ],
+      "sommes_ms": [
+        123.434,
+        122.977,
+        122.322
+      ],
+      "verdict": "les 3 passes lot 32 donnent la même PPL, le même compteur et la même somme à 0,5 %"
+    },
+    "identite_du_compteur": {
+      "lot1_lectures": 12288,
+      "attendu": 12288,
+      "verdict": "lot 1 : 12 288 lectures = 48 couches × 8 experts × 32 jetons ; lot 32 : 2 766 groupes (couche, expert) — ÷4,44"
+    },
+    "ppl_quasi_identique": {
+      "lot1": 19.7003,
+      "lot32": 19.6937,
+      "ecart_pct": -0.0335,
+      "verdict": "la non-equivalence du lot vaut −0,03 % ici (elle valait 1,90 % sur un autre modèle dans A8.3c : elle dépend du modèle)"
+    },
+    "premier_passage_froid": {
+      "lot1_premier": 289.324,
+      "lot1_chaud": 202.313,
+      "verdict": "la 1re passe lot 1 de la série (289,3 ms/jeton) est un passage à froid partiel ; le régime chaud est 200-203"
+    }
+  },
+  "limites": [
+    "32 jetons, un seul modèle MoE (Qwen3-30B-A3B Q4_K_M) : le gain du lot dépend du routage de ces 32 jetons.",
+    "La PPL du 30B (19,70 sur 31 jetons notés, contexte 64) n'est pas un contrôle de qualité ; l'écart de 0,03 % est celui du chemin, pas une preuve de qualité.",
+    "Le temps inclut l'état du cache : la 1re passe lot 1 de la série était à froid partiel (289,3 au lieu de 200-203 ms/jeton).",
+    "Le lot 32 n'est pas bit-identique au lot 1 (PPL 19,6937 contre 19,7003) : la non-equivalence est petite ici mais elle existe."
+  ],
+  "prochaine_action": [
+    "Le placement à contexte plus long : la réutilisation des experts doit croître avec le lot, mais la mémoire du cache de pages et le temps d'attention aussi.",
+    "Confronter le ÷4,4 du flux d'experts (0,247 Go/jeton) au débit du support et au coût du cache RAM (A6.2 § 7)."
+  ],
+  "fichiers": {
+    "rapport": "reports/rapport-placement-lot.md",
+    "json": "reports/placement-lot.json",
+    "bruts": "work/chrono-couches/30b-lot32-*.log"
+  }
+}

@@ -5420,3 +5420,134 @@ started background job bash-253
   ```
 
 - **job_output** `{"job_id": "bash-253", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 53e548c25] Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé
+ 12 files changed, 73 insertions(+), 22 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le lot 32 sur le 30B : temps par jeton et octets d'experts réutilisés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf; for i in 1 2 3; do timeout 900 $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 --lot 32 --chrono-couches --compte-expert … [327 caractères tronqués]`
+
+  ```
+started background job bash-254
+  ```
+
+- **job_output** `{"job_id": "bash-254", "timeout_ms": 600000, "wait": true}`
+
+  ```
+run 1 EXIT=0
+run 2 EXIT=0
+run 3 EXIT=0
+== run 1
+      31 tokens notés — perplexité cumulée 19.694  (7.3 tok/s)
+  somme des couches : 3.950 s pour 32 jetons · total par jeton 123.436 ms · couche la plus lente 2.996 ms · la plus rapide 2.429 ms
+  (temps de la passe : 4.248 s — la somme des couches en est une partie)
+experts : 2766 lectures, 7.919 Go, 2.863 Mo/lecture, 0.247 Go/jeton
+== run 2
+      31 tokens notés — perplexité cumulée 19.694  (7.3 tok/s)
+  somme des couches : 3.935 s pour 32 jetons · total par jeton 122.976 ms · couche la plus lente 2.964 ms · la plus rapide 2.402 ms
+  (temps de la passe : 4.250 s — la somme des couches en est une partie)
+experts : 2766 lectures, 7.919 Go, 2.863 Mo/lecture, 0.247 Go/jeton
+== run 3
+      31 tokens notés — perplexité cumulée 19.694  (7.4 tok/s)
+  somme des couches : 3.914 s pour 32 jetons · total par jeton 122.320 ms · couche la plus lente 2.965 ms · la plus rapide 2.402 ms
+  (temps de la passe : 4.214 s — la somme des couches en est une partie)
+experts : 2766 lectures, 7.919 Go, 2.863 Mo/lecture, 0.247 Go/jeton
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -h \"perplexité \" work/chrono-couches/30b-32-2.log work/chrono-couches/30b-lot32-2.log | head; python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    rows=[]\n    for line … [1705 caractères tronqués]`
+
+  ```
+31 tokens notés — perplexité cumulée 19.700  (4.6 tok/s)
+=== perplexité 19.7003 sur 31 tokens (0 événements, 6.8 s) ===
+      31 tokens notés — perplexité cumulée 19.694  (7.3 tok/s)
+=== perplexité 19.6937 sur 31 tokens (0 événements, 4.2 s) ===
+lot32 PPL [19.6937, 19.6937, 19.6937] passe [4.248, 4.25, 4.214]
+somme 122.977 ms/jeton · médiane 2.541 · min 2.402 (L18) · max 2.964 (L0)
+MLP 1.779 · part 69.4% · r(MLP,total) 0.963 · r(profondeur,total) -0.610
+postes cumulés [29.9, 0.0, 6.93, 85.37] vs total 122.98
+lot1: somme 201.8 ms/jeton · passe 6.861 s (214.4 ms/jeton) · PPL [19.7003, 19.7003]
+gain temps: ×1.64 (somme) · ×1.62 (passe)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf; timeout 900 $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 --compte-experts --chrono-couches > work/chrono-couches/30b- … [198 caractères tronqués]`
+
+  ```
+EXIT=0
+      31 tokens notés — perplexité cumulée 19.700  (4.5 tok/s)
+  somme des couches : 6.474 s pour 32 jetons · total par jeton 202.314 ms · couche la plus lente 4.463 ms · la plus rapide 4.070 ms
+  (temps de la passe : 6.865 s — la somme des couches en est une partie)
+experts : 12288 lectures, 35.106 Go, 2.857 Mo/lecture, 1.097 Go/jeton
+=== perplexité 19.7003 sur 31 tokens (0 événements, 6.9 s) ===
+02:42
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib, statistics, math\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m=re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d. … [825 caractères tronqués]`
+
+  ```
+lot1_32 somme 200.11 · médiane 4.191 · L0 +6.3% · MLP 76.9% · r(MLP,total) 0.963 · r(depth,total) -0.192
+lot32 somme 122.98 · médiane 2.541 · L0 +16.6% · MLP 69.4% · r(MLP,total) 0.963 · r(depth,total) -0.610
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m=re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d. … [5471 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 43, in <module>
+  File "<stdin>", line 28, in <lambda>
+  File "/usr/lib64/python3.13/statistics.py", line 634, in median
+    data = sorted(data)
+TypeError: '<' not supported between instances of 'NoneType' and 'NoneType'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    rows=[]\n    for line in t.splitlines():\n        m=re.match(r'\\s+(\\d+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\s+([\\d. … [5776 caractères tronqués]`
+
+  ```
+gains {
+ "temps_somme": 1.645,
+ "temps_passe": 1.616,
+ "lectures": 4.443,
+ "octets": 4.433,
+ "go_par_jeton": 4.441,
+ "ppl_ecart_pct": -0.0335
+}
+lot1 {'somme_ms_par_jeton': [200.11, 203.563, 202.313], 'passe_s': [6.795, 6.927, 6.865], 'ppl': [19.7003, 19.7003, 19.7003], 'lectures': 12288, 'go': 35.106, 'go_par_jeton': 1.097, 'mlp_part_pct': 78.13, 'couche_0_sur_mediane_pct': 7.26}
+lot32 {'somme_ms_par_jeton': [123.434, 122.977, 122.322], 'passe_s': [4.248, 4.25, 4.214], 'ppl': [19.6937, 19.6937, 19.6937], 'lectures': 2766, 'go': 7.919, 'go_par_jeton': 0.247, 'mlp_part_pct': 69.42, 'couche_0_sur_mediane_pct': 16.65}
+  ```
+
+- **write** `{"content": "# A6.2 — le lot 32 sur le 30B : ×1,64 de temps et ÷4,4 de flux d'experts, pour −0,03 % de PPL\n\n> **En une ligne** : sur Qwen3-30B-A3B, 32 jetons, le **lot 32** fait **123,0 ms/jeton** contre\n> **202,3** au lot 1 (**×1,64**), lit **2 766** groupes (couche, expert) au lieu de **12 288* … [6784 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-placement-lot.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\nold = \"La coupe **12+12 = 24 à +0,4 %**, frontière **3 584 o/jeton** ; la **trace v3** passe le flux d'activations de **3,12 %**  … [2476 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1990 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1065 fiche(s) · 1549 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-placement-lot.md reports/placement-lot.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go … [115 caractères tronqués]`
+
+  ```
+started background job bash-261
+  ```
+
+- **job_output** `{"job_id": "bash-261", "timeout_ms": 240000, "wait": true}`
