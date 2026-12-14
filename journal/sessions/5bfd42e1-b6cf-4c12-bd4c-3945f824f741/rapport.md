@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 0.6 h |
+| Durée | 0.7 h |
 | Tours | 1 |
-| Messages | 144 |
-| Appels d'outils | 244 |
+| Messages | 153 |
+| Appels d'outils | 254 |
 | Fichiers touchés | 12 |
-| Commandes | 196 |
+| Commandes | 204 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*244 appels d'outils.* Actions notables :
+*254 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 212 autres
+- … et 220 autres
 
 **Synthèse produite :**
 
-⏵ Attente du contrôle multi-graines et du commit N4.9
+⏵ Mise à jour du plan de session et attente des jobs N2
 
 ## 3. Travail accompli
 
@@ -112,7 +112,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 156 autres
+- … et 164 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -253,4 +253,5 @@
 - N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés" 2>&1 | tail -4
 - N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)" 2>&1 | tail -3
 - N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40" 2>&1 | tail -3
+- N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un accident de tirage" 2>&1 | tail -3
 

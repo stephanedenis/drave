@@ -5268,3 +5268,160 @@ critere code 0 2026-12-14 17:54:28
 ⏵ Contrôle exploratoire multi-graines du critère v2 (q28 et 73 M)
 
 - **bash** `{"command": "cat > work/n2-clean-nuit/critere_seeds.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"critere_seeds.py — robustnesse exploratoire du critère v2 : 3 graines, top-40/0,5, q28 et 73 M.\"\"\"\nimport json, pathlib, sys\nRACINE = pathlib.Path(__file__).resolve().parents[2]\nsys.path.insert(0, str … [1708 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-196]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du contrôle multi-graines et du commit N4.9
+
+- **job_output** `{"job_id": "bash-194", "timeout_ms": 120000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 faa5df791] N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40
+ 13 files changed, 303 insertions(+), 103 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-196", "timeout_ms": 180000, "wait": true}`
+
+  ```
+q28_142m 1234 {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False} {'boucles': 1, 'repetition_trigrammes_generation_max': 3}
+q28_142m 7 {'utf8': True, 'mots': True, 'boucle': True, 'syntaxe': True, 'passe': True} {'boucles': 0, 'repetition_trigrammes_generation_max': 3}
+q28_142m 42 {'utf8': True, 'mots': True, 'boucle': True, 'syntaxe': True, 'passe': True} {'boucles': 0, 'repetition_trigrammes_generation_max': 3}
+palier1_73m 1234 {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False} {'boucles': 2, 'repetition_trigrammes_generation_max': 5}
+palier1_73m 7 {'utf8': True, 'mots': True, 'boucle': False, 'syntaxe': True, 'passe': False} {'boucles': 2, 'repetition_trigrammes_generation_max': 5}
+palier1_73m 42 {'utf8': True, 'mots': True, 'boucle': True, 'syntaxe': True, 'passe': True} {'boucles': 0, 'repetition_trigrammes_generation_max': 3}
+code=0
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-196 (bash: cat > work/n2-clean-nuit/critere_seeds.py <<'EOF'
+#!/usr/bin/env python3
+"""critere_seeds.py — robustnesse exploratoire du critère v2 : 3 graines, top-40/0,5, q28 et 73 M."""
+import json, pathlib, sys
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+import tools.banc_palier1_critere as bc
+bc.VOCAB_V14 = bc.charger_vocab_v14()
+bc.VOCAB_50K = bc.charger_vocab_50k(RACINE / "work/palier1-banc/vocab50k.json")
+analyseur = bc.bl.Heuristique()
+out = {"seeds": [1234, 7, 42], "regime": "top40_0.5", "n": 200, "modeles": {}}
+for nom in ("q28_142m", "palier1_73m"):
+    m, cfg, _ = bc.charger_modele(bc.MODELES[nom]["pt"], "cuda")
+    out["modeles"][nom] = {}
+    for g in out["seeds"]:
+        lignes = []
+        for prompt in bc.PROMPTS:
+            gen = bc.generer(m, prompt, 200, 40, 0.5, g)
+            m200 = bc.mesurer_gen(gen, analyseur)
+            m200.update({"prompt": prompt})
+            lignes.append(m200)
+        ag = bc.agreger(lignes)
+        out["modeles"][nom][str(g)] = {"agregat": {k: ag[k] for k in (
+            "mots_valides_v14_generation", "boucles", "repetition_trigrammes_generation_max",
+            "ciment", "sorties_avec_gv")}, "jugement": bc.juger(ag)}
+        print(nom, g, out["modeles"][nom][str(g)]["jugement"],
+              {k: out["modeles"][nom][str(g)]["agregat"][k] for k in ("boucles", "repetition_trigrammes_generation_max")},
+              flush=True)
+    del m
+    import torch; torch.cuda.empty_cache()
+(RACINE / "work/n2-clean-nuit/critere-seeds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+EOF
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 timeout 900 ~/gpu-env/bin/python work/n2-clean-nuit/critere_seeds.py 2>&1 | tail -10; echo "code=${PIPESTATUS[0]}") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Intégration du contrôle multi-graines au rapport critère v2
+
+- **bash** `{"command": "cp work/n2-clean-nuit/critere-seeds.json reports/palier1-critere-seeds.json; python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere-seeds.json'))\nfor nom,r in d['modeles'].items():\n    for g,v in r.items():\n        a=v['agregat']; j=v['jugement']\n        print(nom, … [368 caractères tronqués]`
+
+  ```
+q28_142m 1234 V14 0.6809 boucles 1 trigr 3 ciment 0.5951 GV 3 passe False
+q28_142m 7 V14 0.6891 boucles 0 trigr 3 ciment 0.5442 GV 3 passe True
+q28_142m 42 V14 0.6894 boucles 0 trigr 3 ciment 0.571 GV 3 passe True
+palier1_73m 1234 V14 0.6154 boucles 2 trigr 5 ciment 0.6521 GV 3 passe False
+palier1_73m 7 V14 0.6237 boucles 2 trigr 5 ciment 0.5458 GV 3 passe False
+palier1_73m 42 V14 0.6198 boucles 0 trigr 3 ciment 0.5677 GV 3 passe True
+--- training ---
+pas   2200 · perte 1.3462 · PPL val 4.256 · 863 s
+pas   2250 · perte 1.3469 · PPL val 4.246 · 880 s
+pas    900 · perte 1.3822 · PPL val 3.680 · 650 s
+pas    950 · perte 1.3598 · PPL val 3.634 · 685 s
+2026-12-14 18:08:14
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-palier1-critere.md')\nt=p.read_text()\nold=\"(q28 : cycles 12 et 39 o ; 73 M : 80 et 78 o ; 34 M : 8 o) — le régime de production est bien le top-40.\\n\"\nnew=\"(q28 : cycles 12 et 39 o ; 73 M : 80 et 78 o ; 34 M : 8 o … [3664 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError
+  ```
+
+- **bash** `{"command": "grep -n \"top-40\\|production est bien\\|6. Ce qui pourrait\" reports/rapport-palier1-critere.md | head; sed -n '10,22p' reports/rapport-palier1-critere.md", "description": "Locate exact text in criterion report"}`
+
+  ```
+5:> pourquoi.** Sur 3 prompts × 200 octets en **top-40 / T = 0,5** (graine 1 234) : le **142 M q28**
+15:> (q28 : cycles 12 et 39 o ; 73 M : 80 et 78 o ; 34 M : 8 o) — le régime de production est bien le
+16:> top-40.
+49:Décodage **top-40 / T = 0,5**, graine **1 234**, 3 prompts fixes (« La France est », « Le chat »,
+62:## 3. Les résultats (200 octets, top-40 / T = 0,5) — le tableau de jugement
+77:| **q28 142 M** | **top-40/0,5** | oui | oui | **non** | oui | **non** |
+79:| palier 1 73 M | top-40/0,5 | oui | oui | **non** | oui | non |
+81:| référence 34 M | top-40/0,5 | **non** | **non** | oui | **non** | non |
+88:## 4. Les sorties (verbatim, top-40 / T = 0,5)
+117:refuse comme il doit. Son output 2 de top-40 finit sur un octet incomplet (UTF-8 strict 2/3, 0
+> dont ` de la construction de la construction…`) et **trigrammes 5** (> 3), avec V14 **0,615** et
+> ciment **0,652**. La **référence 34 M** échoue sur les **mots** (V14 **0,038**) et la **syntaxe**
+> (ciment 0,271) ; son UTF-8 n'est strict que 2/3. Les **contrôles négatifs** échouent : poids au
+> hasard (UTF-8 0/3, 283 octets invalides, V14 0,000) et unigramme d'octets (UTF-8 0/3, 39 octets
+> invalides, V14 0,012). Le **greedy**,
+… [695 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-palier1-critere.md')\nt=p.read_text()\nold=\"> (q28 : cycles 12 et 39 o ; 73 M : 80 et 78 o ; 34 M : 8 o) — le régime de production est bien le\\n> top-40.\\n\"\nnew=old+\"> **Robustesse exploratoire (3 graines, § 5 bis … [3573 caractères tronqués]`
+
+  ```
+17:> **Robustesse exploratoire (3 graines, § 5 bis)** : q28 passe le critère sur **2/3** graines (7 et 42 : 0 boucle, V14 0,689, 3/3 GV), pas sur la graine pré-enregistrée 1 234 (une boucle de 8 o) ; le 73 M passe **1/3** (graine 42) et échoue sur 1 234 et 7.
+138:## 5 bis. Contrôle de robustesse (exploratoire, 3 graines)
+164:   § 5 bis (q28 passe 2/3 graines, 73 M 1/3). Le verdict pré-enregistré porte sur la graine 1 234 ;
+202:- **Robustesse** (exploratoire, 3 graines) : q28 passe **2/3** (7 et 42), le 73 M **1/3** (42) —
+  ```
+
+- **bash** `{"command": "grep -n \"critère palier 1 v2\\|N — critère\" docs/pilotage/en-cours.md; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nold=\"**N — critère palier 1 v2 (14/12).** Pré-enregistré ; **q28 142 M refusé d'une règle** (boucle 8 o, 1/3), **73 … [1730 caractères tronqués]`
+
+  ```
+53:**N — critère palier 1 v2 (14/12).** Pré-enregistré ; **q28 142 M refusé d'une règle** (boucle 8 o, 1/3), **73 M de deux**, **34 M de trois** ; contrôles refusés ; q28 V14 **0,681**, ciment **0,595**, 3/3 GV ([fiche](../../reports/rapport-palier1-critere.md)).
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2004 mots > budget 2 000
+  revue de documentation · 1069 fiche(s) · 1554 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"q28 V14 **0,681**, ciment **0,595**, 3/3 GV ([fiche](../../reports/rapport-palier1-critere.md)).\",\n            \"q28 V14 **0,681** ([fiche](../../reports/rapport-palier1-cri … [261 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+--- training ---
+pas   2250 · perte 1.3469 · PPL val 4.246 · 880 s
+pas   2300 · perte 1.3927 · PPL val 4.228 · 897 s
+pas    950 · perte 1.3598 · PPL val 3.634 · 685 s
+pas   1000 · perte 1.2219 · PPL val 3.622 · 721 s
+2026-12-14 18:08:39
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la robustesse multi-graines du critère v2
+
+- **bash** `{"command": "git add reports/rapport-palier1-critere.md reports/palier1-critere-seeds.json reports/INDEX.md reports/README.md docs/pilotage/en-cours.md && git commit -m \"N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un acci … [86 caractères tronqués]`

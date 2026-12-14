@@ -1,0 +1,111 @@
+{
+ "seeds": [
+  1234,
+  7,
+  42
+ ],
+ "regime": "top40_0.5",
+ "n": 200,
+ "modeles": {
+  "q28_142m": {
+   "1234": {
+    "agregat": {
+     "mots_valides_v14_generation": 0.6809,
+     "boucles": 1,
+     "repetition_trigrammes_generation_max": 3,
+     "ciment": 0.5951,
+     "sorties_avec_gv": 3
+    },
+    "jugement": {
+     "utf8": true,
+     "mots": true,
+     "boucle": false,
+     "syntaxe": true,
+     "passe": false
+    }
+   },
+   "7": {
+    "agregat": {
+     "mots_valides_v14_generation": 0.6891,
+     "boucles": 0,
+     "repetition_trigrammes_generation_max": 3,
+     "ciment": 0.5442,
+     "sorties_avec_gv": 3
+    },
+    "jugement": {
+     "utf8": true,
+     "mots": true,
+     "boucle": true,
+     "syntaxe": true,
+     "passe": true
+    }
+   },
+   "42": {
+    "agregat": {
+     "mots_valides_v14_generation": 0.6894,
+     "boucles": 0,
+     "repetition_trigrammes_generation_max": 3,
+     "ciment": 0.571,
+     "sorties_avec_gv": 3
+    },
+    "jugement": {
+     "utf8": true,
+     "mots": true,
+     "boucle": true,
+     "syntaxe": true,
+     "passe": true
+    }
+   }
+  },
+  "palier1_73m": {
+   "1234": {
+    "agregat": {
+     "mots_valides_v14_generation": 0.6154,
+     "boucles": 2,
+     "repetition_trigrammes_generation_max": 5,
+     "ciment": 0.6521,
+     "sorties_avec_gv": 3
+    },
+    "jugement": {
+     "utf8": true,
+     "mots": true,
+     "boucle": false,
+     "syntaxe": true,
+     "passe": false
+    }
+   },
+   "7": {
+    "agregat": {
+     "mots_valides_v14_generation": 0.6237,
+     "boucles": 2,
+     "repetition_trigrammes_generation_max": 5,
+     "ciment": 0.5458,
+     "sorties_avec_gv": 3
+    },
+    "jugement": {
+     "utf8": true,
+     "mots": true,
+     "boucle": false,
+     "syntaxe": true,
+     "passe": false
+    }
+   },
+   "42": {
+    "agregat": {
+     "mots_valides_v14_generation": 0.6198,
+     "boucles": 0,
+     "repetition_trigrammes_generation_max": 3,
+     "ciment": 0.5677,
+     "sorties_avec_gv": 3
+    },
+    "jugement": {
+     "utf8": true,
+     "mots": true,
+     "boucle": true,
+     "syntaxe": true,
+     "passe": true
+    }
+   }
+  }
+ }
+}

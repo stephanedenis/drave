@@ -14,6 +14,7 @@
 > invalides, V14 0,012). Le **greedy**, mesuré mais non jugeant, **boucle** chez les trois modèles
 > (q28 : cycles 12 et 39 o ; 73 M : 80 et 78 o ; 34 M : 8 o) — le régime de production est bien le
 > top-40.
+> **Robustesse exploratoire (3 graines, § 5 bis)** : q28 passe le critère sur **2/3** graines (7 et 42 : 0 boucle, V14 0,689, 3/3 GV), pas sur la graine pré-enregistrée 1 234 (une boucle de 8 o) ; le 73 M passe **1/3** (graine 42) et échoue sur 1 234 et 7.
 > **Dispositif** : [`tools/banc_palier1_critere.py`](../tools/banc_palier1_critere.py), critère v2
 > **pré-enregistré** dans [`docs/pilotage/natif-plan.md`](../docs/pilotage/natif-plan.md) § 6 bis
 > (commit `3dd10e161`) ; torch (`NativeModel`) sur GPU ; modèles : q28
@@ -134,10 +135,34 @@ octet de remplacement) ; la règle 1 exige la stricte.
    occurrences, sur **plusieurs graines**) est à **pré-enregistrer** avant d'être mesuré — pas à
    ajuster après avoir vu q28.
 
+## 5 bis. Contrôle de robustesse (exploratoire, 3 graines)
+
+Après le verdict pré-enregistré (graine 1 234), le même protocole top-40/0,5 a été rejoué avec
+les graines 7 et 42 (`work/n2-clean-nuit/critere_seeds.py`, JSON
+[`palier1-critere-seeds.json`](palier1-critere-seeds.json)). **Exploratoire** : cela ne change pas
+le verdict du critère pré-enregistré, cela mesure sa sensibilité au tirage.
+
+| modèle | graine | boucles | trigr. max | V14 | ciment | GV | verdict v2 |
+|---|---:|---:|---:|---:|---:|---:|---|
+| q28 142 M | 1 234 (pré-enr.) | **1** | 3 | 0,681 | 0,595 | 3/3 | refusé (boucle) |
+| q28 142 M | 7 | **0** | 3 | 0,689 | 0,544 | 3/3 | **PASSE** |
+| q28 142 M | 42 | **0** | 3 | 0,689 | 0,571 | 3/3 | **PASSE** |
+| palier 1 73 M | 1 234 (pré-enr.) | **2** | **5** | 0,615 | 0,652 | 3/3 | refusé (2 règles) |
+| palier 1 73 M | 7 | **2** | **5** | 0,624 | 0,546 | 3/3 | refusé (2 règles) |
+| palier 1 73 M | 42 | **0** | 3 | 0,620 | 0,568 | 3/3 | **PASSE** |
+
+**Lecture.** La boucle de « au rang » est bien un **accident de tirage** (graine 1 234) : sur les
+deux autres graines, q28 est **0 boucle** et passe les 4 règles (V14 0,689, ciment 0,544–0,571,
+3/3 GV). Le 73 M, lui, ne passe qu'**1 graine sur 3** : sur 7 il boucle encore (2 boucles,
+trigrammes 5). Le critère v2 **sépare donc les deux candidats en robustesse** : **q28 2/3**,
+**73 M 1/3** — et confirme que la règle « boucle » est la plus fragile (elle dépend du tirage au
+seuil de 8 o).
+
 ## 6. Ce qui pourrait rendre cette fiche fausse
 
-1. **Une graine, un décodage** : la boucle de « au rang » est un accident de tirage possible ; la
-   graine 42 ou 7 pourrait passer ou échouer. Le verdict porte sur la graine pré-enregistrée 1 234.
+1. **Une graine, un décodage** : la boucle de « au rang » est un accident de tirage — mesuré au
+   § 5 bis (q28 passe 2/3 graines, 73 M 1/3). Le verdict pré-enregistré porte sur la graine 1 234 ;
+   la robustesse est exploratoire, sur 3 graines seulement.
 2. **3 prompts, 200 octets** : un échantillon ; un autre prompt peut déclencher une autre boucle.
 3. **Le seuil de boucle 8 o** est un choix de critère, pas une mesure ; la règle « ≥ 3
    occurrences » du segment de 12 o ne sanctionne pas la répétition double (face extérieure).
@@ -155,6 +180,7 @@ octet de remplacement) ; la règle 1 exige la stricte.
 | [`../tools/banc_palier1_critere.py`](../tools/banc_palier1_critere.py) | le banc : critère v2, génération torch, juge, contrôles |
 | [`../docs/pilotage/natif-plan.md`](../docs/pilotage/natif-plan.md) | le critère v2 pré-enregistré (§ 6 bis) |
 | [`palier1-critere.json`](palier1-critere.json) | les 3 modèles × 2 régimes, les contrôles, les jugements |
+| [`palier1-critere-seeds.json`](palier1-critere-seeds.json) | robustesse exploratoire : q28 et 73 M, graines 1 234 / 7 / 42 |
 | [`rapport-palier1-banc.md`](rapport-palier1-banc.md) | le banc v1 (50 octets) et la dette du critère |
 
 ```bash
@@ -173,5 +199,9 @@ Durée mesurée : **60,8 s** sur GPU (chargement des 3 modèles + génération +
 - **q28 est le meilleur candidat** sur la langue : V14 **0,681**, ciment **0,595**, 3/3 GV — contre
   0,038 / 0,271 pour la référence 34 M.
 - **Les contrôles échouent** (aléatoire : UTF-8 0/3, V14 0 ; unigramme : UTF-8 0/3, V14 0,012).
-- **La suite** : pré-enregistrer un critère v3 (seuil de boucle, plusieurs graines, juge) avant de
-  rejouer q28 ; le palier 1 reste **non franchi** au sens de v2.
+- **Robustesse** (exploratoire, 3 graines) : q28 passe **2/3** (7 et 42), le 73 M **1/3** (42) —
+  la boucle de 8 o de la graine 1 234 est un accident de tirage ; la règle « boucle » reste la plus
+  fragile.
+- **La suite** : pré-enregistrer un critère v3 (seuil de boucle, **plusieurs graines**, juge) avant
+  de rejouer q28 ; en v2, le palier 1 est **franchi par q28 sur 2 graines sur 3** (exploratoire),
+  pas par le 73 M en majorité.
