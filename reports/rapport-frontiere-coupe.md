@@ -6,7 +6,9 @@
 > elle-même vaut **3 584 octets par jeton** (`hidden × 4`, mesuré par `--etat-sortie`), soit
 > **6,75·10⁻⁶** du flux de poids (531 Mo) : la coupe déplace le calcul, son prix est le
 > **passage**, pas la frontière. Le **temps de passe**, lui, n'est pas additif — chaque moitié
-> calcule sa propre tête, et c'est un défaut du banc, pas de la coupe.
+> calcule sa propre tête, et c'est un défaut du banc, pas de la coupe. Et sur **Qwen3-0.6B**
+> (28 couches), la coupe **14 + 14 = 28** tient à **+2,45 %**, les deux moitiés sont symétriques
+> à **0,07 %**, et la frontière vaut **4 096 o** (`1024 × 4`) — la même loi, à l'octet.
 >
 > **Ligne de roadmap** : **A6.2** (les frontières, le placement) · **Date** : 2026-12-14 ·
 > **Données** : [`frontiere-coupe.json`](frontiere-coupe.json) · **Bruts** : `work/frontiere/`.
@@ -68,6 +70,26 @@ $D "$M" --infer --prompt "Bonjour" --n 1 --ctx 16 --threads 8 --couches 0:12 \
   (les logits sur 151 936 jetons), alors qu'une vraie coupe n'en calcule qu'**une**. Le banc
   paie deux têtes pour mesurer des couches ; ce n'est pas un coût de la coupe.
 
+### 3 bis. La généralité : Qwen3-0.6B, coupe 14+14
+
+**Qwen3-0.6B-Q8_0** (28 couches, hidden 1024, ffn 3072, 639 446 688 o), même dispositif
+(32 jetons, 20 fils, 3 passes) :
+
+| régime | somme des couches (ms/jeton) | passe (s) |
+|---|---:|---:|
+| **0:28** (complet) | **33,125** | 1,261 |
+| **0:14** (haut) | **16,962** | 0,726 |
+| **14:28** (bas) | **16,973** | 0,734 |
+| **0:14 + 14:28** | **33,935** | 1,460 |
+
+- **Additif à +2,45 %** (33,935 contre 33,125) — un peu plus que les +0,36 % du 0,5B, mais du
+  même ordre : le calcul est **déplacé**, pas dupliqué.
+- **Symétrique à 0,07 %** : 16,962 contre 16,973. La position de la coupe ne change pas le
+  prix.
+- **Frontière mesurée : 4 096 o/jeton** = `1024 × 4` ; rapportée aux **639 Mo** du modèle,
+  **6,4·10⁻⁶** — la même conclusion que sur le 0,5B.
+- **Le temps de passe n'est pas additif** (+15,8 %) : chaque moitié calcule sa tête, encore.
+
 ## 4. Le contrôle négatif
 
 1. **L'additivité est le contrôle principal** : si la somme des moitiés dépassait le complet,
@@ -91,8 +113,8 @@ $D "$M" --infer --prompt "Bonjour" --n 1 --ctx 16 --threads 8 --couches 0:12 \
   (état transporté, REFD) ajoute l'en-tête de transport et la latence du lien — non mesurés ici.
 - **Le temps de passe des moitiés paie une tête chacune** : la comparaison des passes (1,54 s
   contre 1,28 s) n'est **pas** le coût d'une vraie coupe ; seule la somme des couches l'est.
-- **32 jetons, un seul modèle dense** : le profil plat et la frontière `hidden × 4` sont ceux de
-  ce modèle ; un modèle à hyper-connexions transporterait `hc` copies (**×4** pour V4.1), et un
+- **32 jetons, deux modèles denses** : la frontière `hidden × 4` est confirmée sur Qwen3-0.6B
+  (4 096 o) ; un modèle à hyper-connexions transporterait `hc` copies (**×4** pour V4.1), et un
   modèle à experts ajouterait le routage (A6.2 #2).
 - **La frontière est mesurée à une position** puis multipliée par les jetons : le format de
   transport (REFD) peut ajouter un en-tête par trame — quelques octets, pas un facteur.

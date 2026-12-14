@@ -5551,3 +5551,248 @@ started background job bash-261
   ```
 
 - **job_output** `{"job_id": "bash-261", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 b648a89da] A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL
+ 11 files changed, 429 insertions(+), 21 deletions(-)
+ create mode 100644 reports/placement-lot.json
+ create mode 100644 reports/rapport-placement-lot.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p reports/rapport-a83b-regimes.md 2>/dev/null; echo ====; grep -n \"lot\\|1,90\\|non-équivalence\\|non-equivalence\" reports/rapport-a83b-regimes.md | head -20", "description": "Read A8.3c lot non-equivalence report"}`
+
+  ```
+# A8.3b — les trois régimes de KV : le mélange tardif est meilleur que le f32, l'int8 partout est pire
+
+> **Ligne de roadmap** : A8.3 (suite d'A8.3 et d'A8.0) · **Date** : 2026-10-29 · **Verdict** :
+> ✅ **la non-monotonie est réelle et reproductible** — trois régimes, trois chiffres :
+> f32 (**61,9920 / 60,8135 / 113,0068**), mélange tardif 1 % (**58,3200 / 62,7357 / 111,8003**),
+> int8 partout (**66,6195 / 72,6501 / 120,0813**). Le mélange améliore **deux mesures sur
+> trois** ; l'int8 partout dégrade **partout**. Ce n'est pas un artefact de la règle : le
+> chemin explicite (`DRAVE_KV_BITS=8`) redonne exactement les chiffres du budget 10 %.
+>
+> **Dispositif** : Qwen2.5-0.5B-Q8_0, portes `porte-flux` et `porte-pont`, GPU ; trois régimes
+> par variable d'environnement (`DRAVE_KV_BITS`, `DRAVE_PERTE_MAX`) ; JSON
+> [`a83b-regimes.json`](a83b-regimes.json) ; suite d'[A8.3](rapport-a83-defaut.md).
+
+## La question
+
+A8.3 a montré que le défaut place+perte déplace les portes de −5,9 % à +19,5 %. Le signe
+positif (un mode *s'améliore*) est suspect : une quantification ne devrait que dégrader.
+D'où vient-il — de la règle, du nombre de couches, ou du chemin de calcul ?
+
+## Ce qui est mesuré
+
+
+… [2851 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je mesure la non-équivalence du lot sur le 0,5B pour relier A8.3c au placement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; for lot in 1 8 32 128; do $D \"$M\" --ppl /tmp/ids30.txt --limit 128 --ctx 256 --threads 20 --lot $lot > work/chrono-couches/noneq-lot$lot.log 2>&1; printf \"lot % … [452 caractères tronqués]`
+
+  ```
+lot 1   perplexité 22.7321 sur
+lot 8   perplexité 22.7297 sur
+lot 32  perplexité 22.7297 sur
+lot 128 perplexité 22.7297 sur
+kv8 lot 1   perplexité 23.1764 sur
+kv8 lot 8   perplexité 23.1265 sur
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/ | grep -i \"a83\"; echo ---; grep -rn \"1,90\\|1.90\" reports/rapport-a83*.md docs/pilotage/backlog/A8.3-defaut.md 2>/dev/null | head", "description": "Locate A8.3c 1.90% statement"}`
+
+  ```
+a83a-coupe.json
+a83a-flux.json
+a83a-pont.json
+a83b-decision.json
+a83b-lot.json
+a83b-regimes.json
+a83c-ctx.json
+a83c-lot.json
+a83-defaut.json
+a83d-lot-threads.json
+rapport-a83a-coupe.md
+rapport-a83a-flux.md
+rapport-a83a-pont.md
+rapport-a83b-decision.md
+rapport-a83b-lot.md
+rapport-a83b-regimes.md
+rapport-a83c-ctx.md
+rapport-a83c-lot.md
+rapport-a83-defaut.md
+rapport-a83d-lot-threads.md
+---
+reports/rapport-a83c-lot.md:7:> PPL de **1,90 %** (61,9920 à lot 1 contre 60,8135 à lot ≥ 2, en f32).
+reports/rapport-a83c-lot.md:31:   (**−1,90 %**), sans changer ni le modèle, ni les jetons, ni le régime du KV ;
+reports/rapport-a83c-lot.md:43:Ici, sur un modèle **0,5 B** coupé à 12 couches, l'écart est de **1,90 %** : même cause
+reports/rapport-a83c-lot.md:60:- **Un seul modèle, une seule coupe** (0,5 B, 12 couches) : l'écart de 1,90 % dépend de la
+reports/rapport-a83c-lot.md:78:L'écart de **1,90 %** survit à **1 thread** (61,9920 / 60,8135 aux deux nombres de threads) : ce
+reports/rapport-a83d-lot-threads.md:1:# A8.3d — le lot n'est pas les threads : l'écart de 1,90 % survit à 1 thread
+reports/rapport-a83d-lot-threads.md:4:> **condition affinée** — l'écart de PPL entre lot 1 et lot 4 (**1,90 %**)
+… [340 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path('reports/rapport-placement-lot.md'); t = p.read_text()\nold = \"- **La PPL ne bouge pas** : 19,6937 contre 19,7003 (**−0,03 %**). Le lot n'est pas une\\n  approximation grossi … [2126 caractères tronqués]`
+
+  ```
+ok
+64:  **1,90 %** sur le **même 0,5B coupé à 12 couches** (A8.3c/d) ; sur le 0,5B **plein**, le lot
+65:  8/32/128 donne **22,7297** contre **22,7321** (0,01 %). La non-equivalence est donc
+66:  **amplifiée par la coupe**, pas par le modèle seul.
+103:  coupe 0:12 du 0,5B (A8.3c), alors que le 0,5B **plein** ne bouge que de **0,01 %**.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --format='%h %ad %s' --date=format:'%d/%m %H:%M' -12 | head -12; echo ---; date +%H:%M", "description": "Check commit times vs pass timeline"}`
+
+  ```
+b648a89da 14/12 02:43 A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL
+53e548c25 14/12 02:38 Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé
+00c9d131d 14/12 02:34 A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon
+27ccfb438 14/12 02:30 A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu
+d26cfbf56 14/12 02:25 A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)
+46593b626 14/12 02:21 Portes — passe complète 98 portes : 96 vertes, 2 rouges tolérées ; porte-chrono-couches verte (11 s)
+4fddf1822 14/12 00:22 A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids
+3c9f1c845 14/12 00:17 A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache
+b9897a50e 14/12 00:10 A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton)
+6
+… [386 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && rm -rf work/portes/final-subset && PORTES=\"document etat tableaux sessions registre chrono-couches\" JOURNAUX=$PWD/work/portes/final-subset bash tools/toutes-les-portes.sh 2>&1 | tail -12", "description": "Run final doc/state gate s … [7 caractères tronqués]`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (7 portes, borne 1800 s) ===
+    journaux : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/final-subset
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-chrono-couches   ✅                          12 s  ✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ✅                           1 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-registre         ✅                          15 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-12-14)
+--- 7 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/final-subset
+  ```
+
+### 🤖 Assistant
+
+⏵ La frontière sur un second modèle : coupe 14+14 sur Qwen3-0.6B
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf; for i in 1 2 3; do $D \"$M\" --ppl-texte /tmp/txt30.txt --limit 32 --ctx 64 --threads 20 --chrono-couches > work/frontiere/q3-full … [672 caractères tronqués]`
+
+  ```
+== full
+  somme des couches : 1.060 s pour 32 jetons · total par jeton 33.125 ms · couche la plus lente 1.310 ms · la plus rapide 1.159 ms
+  (temps de la passe : 1.268 s — la somme des couches en est une partie)
+  somme des couches : 1.069 s pour 32 jetons · total par jeton 33.402 ms · couche la plus lente 1.331 ms · la plus rapide 1.166 ms
+  (temps de la passe : 1.261 s — la somme des couches en est une partie)
+  somme des couches : 1.051 s pour 32 jetons · total par jeton 32.834 ms · couche la plus lente 1.317 ms · la plus rapide 1.149 ms
+  (temps de la passe : 1.239 s — la somme des couches en est une partie)
+== haut
+  somme des couches : 0.528 s pour 32 jetons · total par jeton 16.510 ms · couche la plus lente 1.318 ms · la plus rapide 1.156 ms
+  (temps de la passe : 0.724 s — la somme des couches en est une partie)
+  somme des couches : 0.549 s pour 32 jetons · total par jeton 17.144 ms · couche la plus lente 1.351 ms · la plus rapide 1.188 ms
+  (temps de la passe : 0.748 s — la somme des couches en est une partie)
+  somme des couches : 0.543 s pour 32 jetons · total par jeton 16.962 ms · couche la plus lente 1.481 ms · la plus rapide 1.177 ms
+  (temps de la passe : 0.726 s — 
+… [742 caractères tronqués]
+  ```
+
+- **bash** `{"command": "stat -c '%s' /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    m=re.search(r'somme des couches : ([\\d.]+) s … [686 caractères tronqués]`
+
+  ```
+639446688
+---
+[stderr]
+  File "<stdin>", line 13
+    model=640? 
+             ^
+SyntaxError: invalid syntax
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics\ndef parse(p):\n    t=pathlib.Path(p).read_text()\n    m=re.search(r'somme des couches : ([\\d.]+) s pour (\\d+) jetons · total par jeton ([\\d.]+) ms',t)\n    p2=re.search(r'te … [2952 caractères tronqués]`
+
+  ```
+medianes 33.125 16.962 16.973 somme 33.935 +2.45%
+symetrie -0.065% · passe 1.261 vs 1.460 (+15.8%)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,16p reports/rapport-frontiere-coupe.md; echo ====; grep -n \"Un seul modèle dense\\|un seul modèle dense\\|32 jetons, un seul\" reports/rapport-frontiere-coupe.md", "description": "Read frontier fiche one-liner and limits"}`
+
+  ```
+# A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton
+
+> **En une ligne** : couper le modèle en deux à la couche 12 ne duplique pas le calcul — les
+> deux moitiés s'additionnent au modèle complet à **+0,4 %** (15,77 + 15,40 = **31,17 ms/jeton**
+> contre **31,05**), et les deux moitiés coûtent la même chose à **2,4 %**. La **frontière**
+> elle-même vaut **3 584 octets par jeton** (`hidden × 4`, mesuré par `--etat-sortie`), soit
+> **6,75·10⁻⁶** du flux de poids (531 Mo) : la coupe déplace le calcul, son prix est le
+> **passage**, pas la frontière. Le **temps de passe**, lui, n'est pas additif — chaque moitié
+> calcule sa propre tête, et c'est un défaut du banc, pas de la coupe.
+>
+> **Ligne de roadmap** : **A6.2** (les frontières, le placement) · **Date** : 2026-12-14 ·
+> **Données** : [`frontiere-coupe.json`](frontiere-coupe.json) · **Bruts** : `work/frontiere/`.
+
+## 1. La question
+
+La fiche A6.2 ([`rapport-flux-a6.2.md`](rapport-flux-a6.2.md) § 7, action 4) demandait de
+====
+94:- **32 jetons, un seul modèle dense** : le profil plat et la frontière `hidden × 4` sont ceux de
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('reports/rapport-frontiere-coupe.md'); t = p.read_text()\ndef rep(old, new, n=1):\n    global t\n    c=t.count(old); assert c==n, f\"{c} != {n}: {old[:60]!r}\"\n    t=t.replace(ol … [2093 caractères tronqués]`
+
+  ```
+ok
+10:> (28 couches), la coupe **14 + 14 = 28** tient à **+2,45 %**, les deux moitiés sont symétriques
+11:> à **0,07 %**, et la frontière vaut **4 096 o** (`1024 × 4`) — la même loi, à l'octet.
+73:### 3 bis. La généralité : Qwen3-0.6B, coupe 14+14
+85:- **Additif à +2,45 %** (33,935 contre 33,125) — un peu plus que les +0,36 % du 0,5B, mais du
+89:- **Frontière mesurée : 4 096 o/jeton** = `1024 × 4` ; rapportée aux **639 Mo** du modèle,
+117:  (4 096 o) ; un modèle à hyper-connexions transporterait `hc` copies (**×4** pour V4.1), et un
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-frontiere-coupe.md reports/frontiere-coupe.json reports/INDEX.md && git commit -m \"A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)\" 2>&1 | tail -6", " … [79 caractères tronqués]`
+
+  ```
+started background job bash-273
+  ```
+
+- **job_output** `{"job_id": "bash-273", "timeout_ms": 240000, "wait": true}`
+
+  ```
+· reports/frontiere-coupe.json
+     · reports/rapport-frontiere-coupe.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-273 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-frontiere-coupe.md reports/frontiere-coupe.json reports/INDEX.md && git commit -m "A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\ndef rep(old, new):\n    global t\n    assert t.count(old) == 1, old[:60]\n    t = t.replace(old, new)\nrep(\"sur le 30B, **le cach … [1095 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1991 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -m \"A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)\" 2>&1 | tail -6", "description": "Commit second-model frontier with state" … [28 caractères tronqués]`
+
+  ```
+started background job bash-275
+  ```
+
+- **job_output** `{"job_id": "bash-275", "timeout_ms": 240000, "wait": true}`

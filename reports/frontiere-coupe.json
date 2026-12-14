@@ -130,8 +130,8 @@
     }
   },
   "limites": [
-    "32 jetons, un seul modèle dense ; les moitiés 0:12 et 12:24 ne forment PAS le modèle complet (la seconde ne reçoit pas l'état de la première) — c'est un banc de coût, pas une inférence coupée.",
     "Le temps de passe des moitiés paie une tête chacun : la comparaison des passes n'est pas celle d'une vraie coupe.",
+    "Deux modèles denses : Qwen2.5-0.5B (coupe 12+12, +0,4 %) et Qwen3-0.6B (14+14, +2,45 %) — l'additivité tient à quelques pour cent, la symétrie à 0,07 %.",
     "La frontière est mesurée à une position (3 584 o) et multipliée par les jetons ; le format de transport (REFD) peut ajouter un en-tête."
   ],
   "prochaine_action": [
@@ -142,5 +142,119 @@
     "rapport": "reports/rapport-frontiere-coupe.md",
     "json": "reports/frontiere-coupe.json",
     "bruts": "work/frontiere/"
+  },
+  "generalite": {
+    "modele": {
+      "nom": "Qwen3-0.6B-Q8_0.gguf",
+      "chemin": "/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf",
+      "couches": 28,
+      "hidden": 1024,
+      "ffn": 3072,
+      "octets": 639446688,
+      "quantification": "Q8_0"
+    },
+    "dispositif": {
+      "jetons": 32,
+      "contexte": 64,
+      "threads": 20,
+      "repetitions": 3,
+      "regimes": [
+        "0:28 (complet)",
+        "0:14 (haut)",
+        "14:28 (bas)"
+      ],
+      "drapeau": "--chrono-couches"
+    },
+    "mesure": {
+      "complet": [
+        {
+          "ms": 33.125,
+          "passe": 1.268,
+          "jetons": 32
+        },
+        {
+          "ms": 33.402,
+          "passe": 1.261,
+          "jetons": 32
+        },
+        {
+          "ms": 32.834,
+          "passe": 1.239,
+          "jetons": 32
+        }
+      ],
+      "haut": [
+        {
+          "ms": 16.51,
+          "passe": 0.724,
+          "jetons": 32
+        },
+        {
+          "ms": 17.144,
+          "passe": 0.748,
+          "jetons": 32
+        },
+        {
+          "ms": 16.962,
+          "passe": 0.726,
+          "jetons": 32
+        }
+      ],
+      "bas": [
+        {
+          "ms": 16.79,
+          "passe": 0.721,
+          "jetons": 32
+        },
+        {
+          "ms": 17.711,
+          "passe": 0.766,
+          "jetons": 32
+        },
+        {
+          "ms": 16.973,
+          "passe": 0.734,
+          "jetons": 32
+        }
+      ],
+      "medianes": {
+        "complet_ms": 33.125,
+        "haut_ms": 16.962,
+        "bas_ms": 16.973,
+        "somme_ms": 33.935
+      }
+    },
+    "frontiere": {
+      "hidden": 1024,
+      "octets_par_jeton": 4096,
+      "fichier_capture_octets": 4096,
+      "poids_du_modele_octets": 639446688,
+      "frontiere_sur_poids": 6.406e-06,
+      "note": "4 096 o = 1024 canaux × 4 o, mesuré par --etat-sortie"
+    },
+    "controles": {
+      "additivite": {
+        "somme_ms": 33.935,
+        "complet_ms": 33.125,
+        "ecart_pct": 2.45,
+        "verdict": "14+14 = 28 à +2,45 % — la coupe est additive à 2,5 % près sur ce second modèle"
+      },
+      "symetrie": {
+        "haut_ms": 16.962,
+        "bas_ms": 16.973,
+        "ecart_pct": -0.065,
+        "verdict": "les deux moitiés sont symétriques à 0,07 %"
+      },
+      "passe_non_additive": {
+        "complet_s": 1.261,
+        "somme_moitie_s": 1.46,
+        "verdict": "le temps de passe n'est pas additif (+15,8 %) : chaque moitié calcule sa tête"
+      },
+      "frontiere": {
+        "mesure_octets": 4096,
+        "derive_octets": 4096,
+        "verdict": "la frontière mesurée vaut exactement hidden × 4 (4 096 o), 6,4e-6 du flux de poids"
+      }
+    }
   }
 }

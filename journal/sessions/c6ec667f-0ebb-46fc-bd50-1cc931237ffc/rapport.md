@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 5.0 h |
+| Durée | 5.2 h |
 | Tours | 1 |
-| Messages | 293 |
-| Appels d'outils | 337 |
+| Messages | 310 |
+| Appels d'outils | 353 |
 | Fichiers touchés | 10 |
-| Commandes | 261 |
+| Commandes | 275 |
 | Sous-agents | 0 |
-| Commits | 14 |
+| Commits | 16 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*337 appels d'outils.* Actions notables :
+*353 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 240 autres
+- … et 254 autres
 
 **Synthèse produite :**
 
-⏵ Le lot 32 sur le 30B : temps par jeton et octets d'experts réutilisés
+⏵ La frontière sur un second modèle : coupe 14+14 sur Qwen3-0.6B
 
 ## 3. Travail accompli
 
@@ -111,7 +111,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 221 autres
+- … et 235 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -266,4 +266,6 @@
 - A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon" 2>&1 | tail
 - Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé" 2>&1 | tail -5
 - A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL" 2>&1 | tail -6
+- A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6
+- A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6
 
