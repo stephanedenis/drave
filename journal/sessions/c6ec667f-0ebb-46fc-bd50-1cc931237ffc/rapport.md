@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 2.6 h |
+| Durée | 2.7 h |
 | Tours | 1 |
-| Messages | 205 |
-| Appels d'outils | 248 |
-| Fichiers touchés | 6 |
-| Commandes | 198 |
+| Messages | 217 |
+| Appels d'outils | 261 |
+| Fichiers touchés | 7 |
+| Commandes | 209 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*248 appels d'outils.* Actions notables :
+*261 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,7 +46,7 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 182 autres
+- … et 194 autres
 
 **Synthèse produite :**
 
@@ -64,6 +64,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-chrono-couches.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chrono-couches.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-compteur-experts.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-frontiere-coupe.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -107,7 +108,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 158 autres
+- … et 169 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -253,4 +254,5 @@
 - Sessions — rapport de clôture de Mémoire & pont (session sans trace DSH) : trois fiches, trois JSON, passe 95/97" 2>&1 | tail -8
 - A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton)" 2>&1 | tail -8
 - A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache" 2>&1 | tail -8
+- A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids" 2>&1 | tail -6
 

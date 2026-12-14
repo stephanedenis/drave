@@ -4491,3 +4491,185 @@ started background job bash-198
   ```
 
 - **job_output** `{"job_id": "bash-198", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 3c9f1c845] A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache
+ 14 files changed, 620 insertions(+), 22 deletions(-)
+ create mode 100644 journal/2026-12-14/moteur.md
+ create mode 100644 reports/compteur-experts.json
+ create mode 100644 reports/rapport-compteur-experts.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; for c in 0:12 12:24; do echo \"=== $c ===\"; $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 8 --couches $c --chrono-couches 2>&1 | grep -E \"couches  … [129 caractères tronqués]`
+
+  ```
+=== 0:12 ===
+[modele] 24 couches chargées en 1.07702986s — listes 0.00 Go , 8 threads
+      31 tokens notés — perplexité cumulée 5665262.964  (41.3 tok/s)
+  somme des couches : 0.461 s pour 32 jetons · total par jeton 14.397 ms · couche la plus lente 1.243 ms · la plus rapide 1.186 ms
+  (temps de la passe : 0.751 s — la somme des couches en est une partie)
+=== perplexité 5665262.9641 sur 31 tokens (0 événements, 0.8 s) ===
+=== 12:24 ===
+[modele] 24 couches chargées en 992.804463ms — listes 0.00 Go , 8 threads
+      31 tokens notés — perplexité cumulée 3035526.792  (41.0 tok/s)
+  somme des couches : 0.491 s pour 32 jetons · total par jeton 15.349 ms · couche la plus lente 1.344 ms · la plus rapide 1.249 ms
+  (temps de la passe : 0.757 s — la somme des couches en est une partie)
+=== perplexité 3035526.7920 sur 31 tokens (0 événements, 0.8 s) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/frontiere && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; for i in 1 2 3; do $D \"$M\" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 8 --chrono-couches > work/frontiere/full-$i.log 2>&1; $D … [415 caractères tronqués]`
+
+  ```
+== full
+  somme des couches : 0.994 s pour 32 jetons · total par jeton 31.053 ms · couche la plus lente 1.366 ms · la plus rapide 1.259 ms
+  (temps de la passe : 1.280 s — la somme des couches en est une partie)
+  somme des couches : 1.016 s pour 32 jetons · total par jeton 31.743 ms · couche la plus lente 1.435 ms · la plus rapide 1.274 ms
+  (temps de la passe : 1.322 s — la somme des couches en est une partie)
+  somme des couches : 0.973 s pour 32 jetons · total par jeton 30.407 ms · couche la plus lente 1.339 ms · la plus rapide 1.236 ms
+  (temps de la passe : 1.279 s — la somme des couches en est une partie)
+== haut
+  somme des couches : 0.494 s pour 32 jetons · total par jeton 15.436 ms · couche la plus lente 1.361 ms · la plus rapide 1.256 ms
+  (temps de la passe : 0.766 s — la somme des couches en est une partie)
+  somme des couches : 0.505 s pour 32 jetons · total par jeton 15.766 ms · couche la plus lente 1.356 ms · la plus rapide 1.267 ms
+  (temps de la passe : 0.768 s — la somme des couches en est une partie)
+  somme des couches : 0.515 s pour 32 jetons · total par jeton 16.086 ms · couche la plus lente 1.414 ms · la plus rapide 1.312 ms
+  (temps de la passe : 0.791 s — 
+… [658 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; timeout 120 $D \"$M\" --infer --prompt \"Bonjour\" --n 1 --ctx 16 --threads 8 --couches 0:12 --etat-sortie /tmp/etat12.f32 --etat-pos 0 > /tmp/etat12.log 2>&1; ech … [129 caractères tronqués]`
+
+  ```
+EXIT=0
+postes (ms/token) : matvec-attn 49.9 | rope 0.2 | attention 50.2 | matvec+mlp 802.5 | total mesuré 902.8
+[tete] densite de l'entree : 8.1 % de coordonnees vivantes sur 1 jetons
+[tete] -> un stockage par COLONNES ne lirait que ces coordonnees : 8.1 % de la matrice au lieu de 100 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '\"--etat' drave-core/src/main.rs; grep -n \"capturer_etat\" drave-core/src/model.rs | head; sed -n \"$(grep -n 'fn capturer_etat' drave-core/src/model.rs | cut -d: -f1),+20p\" drave-core/src/model.rs", "description": "Check  … [34 caractères tronqués]`
+
+  ```
+1587:            "--etat-sortie" => { o.etat_sortie = Some(suivant(i).clone()); 2 }
+1590:            "--etat-fin" => {
+1606:            "--etat-pos" => {
+5871:    fn capturer_etat(etat_sortie: &Option<(String, Vec<usize>)>, pos: usize, x: &[f32]) {
+8853:            Self::capturer_etat(etat_sortie, pos, &x);
+8903:        Self::capturer_etat(etat_sortie, pos, &x);
+    fn capturer_etat(etat_sortie: &Option<(String, Vec<usize>)>, pos: usize, x: &[f32]) {
+        let Some((chemin, positions)) = etat_sortie.as_ref() else { return };
+        if !positions.contains(&pos) { return; }
+        use std::io::Write;
+        let chemin = &format!("{chemin}.{pos}");
+        match std::fs::File::create(chemin) {
+            Ok(mut f) => {
+                let mut octets = Vec::with_capacity(x.len() * 4);
+                for v in x.iter() { octets.extend_from_slice(&v.to_le_bytes()); }
+                match f.write_all(&octets) {
+                    Ok(()) => eprintln!("[etat] {} valeurs écrites dans {chemin} (position {pos})",
+                                        x.len()),
+                    Err(e) => eprintln!("[etat] écriture de {chemin} impossible : {e}"),
+                }
+            }
+    
+… [207 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -l /tmp/etat12.f32.0 2>/dev/null; stat -c '%s' /tmp/etat12.f32.0 2>/dev/null; grep -i \"etat\" /tmp/etat12.log | head -3", "description": "Check captured boundary state size"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 3584 14 déc 00:21 /tmp/etat12.f32.0
+3584
+  capture d'état    : position(s) [0] écrite(s) dans /tmp/etat12.f32.*
+[etat] 896 valeurs écrites dans /tmp/etat12.f32.0 (position 0)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, json, pathlib, statistics\ndef parse(p):\n    t = pathlib.Path(p).read_text()\n    m = re.search(r'somme des couches : ([\\d.]+) s pour (\\d+) jetons · total par jeton ([\\d.]+) ms', t)\n    p2 = re.sear … [4317 caractères tronqués]`
+
+  ```
+medianes {'complet_ms': 31.053, 'haut_ms': 15.766, 'bas_ms': 15.399, 'somme_des_hautes_ms': 31.165}
+controles {'somme_des_hautes_ms': 31.165, 'complet_ms': 31.053, 'ecart_pct': 99.36, 'verdict': "les deux moitiés s'additionnent au complet à +0,4 % : la coupe déplace le calcul, elle ne le duplique pas"} {'haut_ms': 15.766, 'bas_ms': 15.399, 'ecart_pct': 101.38, 'verdict': "les deux moitiés coûtent la même chose à 2,4 % (l'écart est dans la dispersion des passes)"}
+passes {'complet_s': 1.28, 'somme_des_moitie_s': 1.537, 'verdict': "le TEMPS de passe n'est pas additif : chaque moitié calcule sa propre tête ; une vraie coupe n'en calcule qu'une"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path('reports/frontiere-coupe.json'); j = json.load(open(p))\na = j['controles']['additivite']; s = j['controles']['symetrie']\na['ecart_pct'] = round(100*((a['somme_des_hautes_ms' … [221 caractères tronqués]`
+
+  ```
+{'somme_des_hautes_ms': 31.165, 'complet_ms': 31.053, 'ecart_pct': 0.36, 'verdict': "les deux moitiés s'additionnent au complet à +0,4 % : la coupe déplace le calcul, elle ne le duplique pas"} {'haut_ms': 15.766, 'bas_ms': 15.399, 'ecart_pct': 2.38, 'verdict': "les deux moitiés coûtent la même chose à 2,4 % (l'écart est dans la dispersion des passes)"}
+  ```
+
+- **write** `{"content": "# A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton\n\n> **En une ligne** : couper le modèle en deux à la couche 12 ne duplique pas le calcul — les\n> deux moitiés s'additionnent au modèle complet à **+0,4 %** (15,77 + 15,40  … [6888 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-frontiere-coupe.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\n\n# consolider les trois paragraphes A6.2 en un seul\nlignes = t.splitlines()\nidx = [i for i, l in enumerate(lignes) if l.startsw … [3047 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1906 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+1063
+1547
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -4; echo ---; python3 tools/verifie_journal.py 2>&1 | tail -2; echo ---; sed -n 50p docs/pilotage/roadmap.md | grep -o \"A6.2.*frontière[^|]*\" | head -2", "description": "Run review a … [18 caractères tronqués]`
+
+  ```
+revue de documentation · 1063 fiche(s) · 1547 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+---
+  journal · 72 jour(s) · 299 session(s) · 3694 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+---
+A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; le **chronomètre par couche** (23/24 à ±2 %, MLP **84,6 %** ; MoE : **le cache d'abord**), le **compteur d'octets** (1,097 Go/jeton, 0,773 au lot 4) et la **coupe** (12+12 à +0,4 %) ([chrono](../../reports/rapport-chrono-couches.md) · [experts](../../reports/rapport-compteur-experts.md) · [coupe](../../reports/rapport-frontiere-coupe.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **`dp4a` vivant** (`.s
+… [710 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-frontiere-coupe.md reports/frontiere-coupe.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4) … [113 caractères tronqués]`
+
+  ```
+started background job bash-208
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p docs/pilotage/backlog/A8.3-defaut.md", "description": "Read A8.3b backlog"}`
+
+  ```
+# A8.3 — Passer la règle place+perte par défaut
+
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : A · **Dépend de** : A8.0
+> **Ligne de roadmap** : A8.3 · **Fiches de résultat** :
+> [`a83-defaut`](../../../reports/rapport-a83-defaut.md) et
+> [`a83b-regimes`](../../../reports/rapport-a83b-regimes.md).
+> **Résumé** : décider si `DRAVE_PERTE_MAX` devient le défaut ; la mesure dit **non**, pas
+> encore.
+
+## Le besoin
+
+La règle choisit la précision du KV par couche selon la perte mesurée. Elle payait (+0,03 %
+sur les dernières couches) et rendait le choix de la main. La passer par défaut ferait
+bénéficier tout le monde de l'int8 tardif — à condition de ne pas déplacer les chiffres.
+
+## L'état
+
+**Mesurée négative** — le défaut déplace les portes épinglées de **−5,9 % à +19,5 %** ; trois
+régimes sont reproductibles (f32, mélange tardif 1 %, int8 partout), et le **mélange** est un
+troisième point : il **améliore deux mesures sur trois** et dégrade le mode de lot. La cause du
+signe (le lot) n'est pas isolée. **A8.3 reste opt-in.**
+
+## Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | un budget de perte en %, la profondeur du modèle |
+| **sortie** | une précision de KV p
+… [1181 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-208", "timeout_ms": 240000, "wait": true}`

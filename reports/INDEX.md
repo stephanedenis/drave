@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1059 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1060 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -293,6 +293,7 @@
 | [rapport-flou-calibration.md](rapport-flou-calibration.md) | La calibration floue — le degré est une confiance pour la présence, pas pour l'absence |
 | [rapport-flux-a6.2.md](rapport-flux-a6.2.md) | A6.2 — le flux : 16,6 Mo d'activations par passe de 128 jetons, 527 Mo de chargement — et le joint experts, 210 Go par passe, que `/proc/self/io` ne voit pas |
 | [rapport-format-rsn.md](rapport-format-rsn.md) | Le format RSN v0 — le sens devient un fichier qu'on refuse |
+| [rapport-frontiere-coupe.md](rapport-frontiere-coupe.md) | A6.2 — la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
 | [rapport-frontieres-phrase.md](rapport-frontieres-phrase.md) | Frontières de phrase — P0-4 du bloc linguistique |
 | [rapport-g017.md](rapport-g017.md) | B13 — g017 : l'adverbe final hors de la SUB est rejeté (g017 gagné, r264 et r288 perdus) |

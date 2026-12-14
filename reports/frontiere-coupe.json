@@ -1,0 +1,146 @@
+{
+  "schema": "drave.a6.2-frontiere",
+  "version": 1,
+  "date": "2026-12-14",
+  "ligne": "A6.2",
+  "titre": "la coupe coûte ce que coûtent ses couches : 12 + 12 = 24 à 0,4 %, et 3 584 octets de frontière par jeton",
+  "modele": {
+    "nom": "Qwen2.5-0.5B-Q8_0.gguf",
+    "octets": 531068480,
+    "couches": 24,
+    "hidden": 896,
+    "sha256": "25130a98aa782284a7dabea0c23245b2fd371ed47244e79d78b8ec23245fdf96"
+  },
+  "dispositif": {
+    "jetons": 32,
+    "contexte": 64,
+    "threads": 8,
+    "repetitions": 3,
+    "regimes": [
+      "0:24 (complet)",
+      "0:12 (haut)",
+      "12:24 (bas)"
+    ],
+    "drapeau": "--chrono-couches",
+    "capture": "--etat-sortie (une position) pour la frontière"
+  },
+  "mesure": {
+    "complet": [
+      {
+        "somme_s": 0.994,
+        "jetons": 32,
+        "ms_par_jeton": 31.053,
+        "passe_s": 1.28
+      },
+      {
+        "somme_s": 1.016,
+        "jetons": 32,
+        "ms_par_jeton": 31.743,
+        "passe_s": 1.322
+      },
+      {
+        "somme_s": 0.973,
+        "jetons": 32,
+        "ms_par_jeton": 30.407,
+        "passe_s": 1.279
+      }
+    ],
+    "haut": [
+      {
+        "somme_s": 0.494,
+        "jetons": 32,
+        "ms_par_jeton": 15.436,
+        "passe_s": 0.766
+      },
+      {
+        "somme_s": 0.505,
+        "jetons": 32,
+        "ms_par_jeton": 15.766,
+        "passe_s": 0.768
+      },
+      {
+        "somme_s": 0.515,
+        "jetons": 32,
+        "ms_par_jeton": 16.086,
+        "passe_s": 0.791
+      }
+    ],
+    "bas": [
+      {
+        "somme_s": 0.48,
+        "jetons": 32,
+        "ms_par_jeton": 14.996,
+        "passe_s": 0.75
+      },
+      {
+        "somme_s": 0.493,
+        "jetons": 32,
+        "ms_par_jeton": 15.399,
+        "passe_s": 0.769
+      },
+      {
+        "somme_s": 0.522,
+        "jetons": 32,
+        "ms_par_jeton": 16.301,
+        "passe_s": 0.822
+      }
+    ],
+    "medianes": {
+      "complet_ms": 31.053,
+      "haut_ms": 15.766,
+      "bas_ms": 15.399,
+      "somme_des_hautes_ms": 31.165
+    }
+  },
+  "frontiere": {
+    "hidden": 896,
+    "octets_par_flottant": 4,
+    "octets_par_jeton": 3584,
+    "octets_pour_32_jetons": 114688,
+    "fichier_capture_octets": 3584,
+    "poids_du_modele_octets": 531068480,
+    "frontiere_sur_poids": 6.749e-06,
+    "note": "3 584 o = 896 canaux × 4 o, mesuré par --etat-sortie (fichier de 3 584 o)"
+  },
+  "controles": {
+    "additivite": {
+      "somme_des_hautes_ms": 31.165,
+      "complet_ms": 31.053,
+      "ecart_pct": 0.36,
+      "verdict": "les deux moitiés s'additionnent au complet à +0,4 % : la coupe déplace le calcul, elle ne le duplique pas"
+    },
+    "symetrie": {
+      "haut_ms": 15.766,
+      "bas_ms": 15.399,
+      "ecart_pct": 2.38,
+      "verdict": "les deux moitiés coûtent la même chose à 2,4 % (l'écart est dans la dispersion des passes)"
+    },
+    "frontiere": {
+      "mesure_octets": 3584,
+      "derive_octets": 3584,
+      "verdict": "la frontière mesurée vaut exactement hidden × 4 ; elle est 6,75e-6 du flux de poids (531 Mo)"
+    },
+    "passe_non_additive": {
+      "complet_s": 1.28,
+      "somme_des_moitie_s": 1.537,
+      "verdict": "le TEMPS de passe n'est pas additif : chaque moitié calcule sa propre tête ; une vraie coupe n'en calcule qu'une"
+    },
+    "ppl_des_moitie": {
+      "note": "la PPL des moitiés est sans sens (tête sans les couches amont) et n'est pas un contrôle"
+    }
+  },
+  "limites": [
+    "32 jetons, un seul modèle dense ; les moitiés 0:12 et 12:24 ne forment PAS le modèle complet (la seconde ne reçoit pas l'état de la première) — c'est un banc de coût, pas une inférence coupée.",
+    "Le temps de passe des moitiés paie une tête chacun : la comparaison des passes n'est pas celle d'une vraie coupe.",
+    "La frontière est mesurée à une position (3 584 o) et multipliée par les jetons ; le format de transport (REFD) peut ajouter un en-tête."
+  ],
+  "prochaine_action": [
+    "A6.2 #3 : le flux HC — négatif nommé tant qu'un V4.1 n'est pas local.",
+    "Le placement : confronter la frontière (3,6 Ko/jeton) au flux d'experts (1,097 Go/jeton au lot 1, 0,773 au lot 4)."
+  ],
+  "fichiers": {
+    "rapport": "reports/rapport-frontiere-coupe.md",
+    "json": "reports/frontiere-coupe.json",
+    "bruts": "work/frontiere/"
+  }
+}
