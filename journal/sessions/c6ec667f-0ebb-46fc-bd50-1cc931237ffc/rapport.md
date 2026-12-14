@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 0.2 h |
+| Durée | 2.2 h |
 | Tours | 1 |
-| Messages | 44 |
-| Appels d'outils | 64 |
-| Fichiers touchés | 0 |
-| Commandes | 59 |
+| Messages | 126 |
+| Appels d'outils | 157 |
+| Fichiers touchés | 1 |
+| Commandes | 136 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -30,7 +30,7 @@
 
 ### Tour 1 — complète les sessions compâtible avec le régime de nuit. ne t'arrête pas jusqu'à 8h, travaille localement autant que pos … [5 caractères tronqués]
 
-*64 appels d'outils.* Actions notables :
+*157 appels d'outils.* Actions notables :
 
 - bash — Show date, time, and git status
 - bash — List root and pilotage directory
@@ -46,11 +46,11 @@
 - bash — Check night scripts, work dir, GPU status
 - bash — Inspect journal and session digest
 - bash — Show working tree diff
-- … et 48 autres
+- … et 115 autres
 
 **Synthèse produite :**
 
-⏵ Création du goal de nuit et rafraîchissement de l'état des sessions
+⏵ Passe complète terminée : je lis le verdict et je clôture Mémoire & pont
 
 ## 3. Travail accompli
 
@@ -58,6 +58,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1213-plan.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -101,7 +102,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 19 autres
+- … et 96 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -229,14 +230,18 @@
 
 ## 5. Erreurs rencontrées
 
-2 sorties en erreur ou divergentes. Les premières :
+5 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : `p6p2` reçoit **4 voies sur 4** (ch1 à **−4,7 dBm**), `p6p1` 3/4 (voie 2 éteinte). Côté FPGA (1-3.3) : `tx_stable = 1`, `local_fault = 1`, `deskewed = 0`. Côté NIC : `carrier 0`, `Link detected: no`. 
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+- **T1** : memoire n3-pont pont --- == memoire coûter une seule paire, et elle refuse ce qu'elle ne peut pas faire. C'est la structure dont la mesure de C8 avait montré l'absence (l'état : R² −0,68 ; un tampon :
+- **T1** : #!/bin/bash # porte-audit-drapeaux.sh — chaque drapeau du harnais laisse-t-il dans le FICHIER sa trace ? # # POURQUOI CETTE PORTE. Le dépôt a un audit des drapeaux du MOTEUR (« huit drapeaux analysés 
+- **T1** : 32:IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt} 47:"$D" "$M" --tokenize --fichier "$TEXTE" --sortie "$T/jetons.txt" 2>&1 \ 96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1
 
 ## 6. Commits
 
 - Sessions — clôture de Listes (1fb7c4cb) : Huffman ×2,10, préfixe −38/−45 %, parité DRVM 1,4e-4 ; portes codec et drvm vertes" 2>&1 | tail -15
 - docs — carte de l'écosystème Panini : source unique, lien depuis AGENTS et le document de confrontation" 2>&1 | tail -8
 - état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes" 2>&1 | tail -8
+- Sessions — clôture de Mémoire & pont (9a4f27c3) : passe 95/97 (2 rouges tolérées), N5-k + pont FR + sonde 3B closes" 2>&1 | tail -10
 

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-13, 22 h 15 HNE (nuit locale : **Listes close**, **Mémoire & pont** à la passe complète ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
+**Mis à jour : 2026-12-14, 0 h 10 HNE (nuit locale : **Listes et Mémoire & pont closes** ; passe complète **95/97** ; **A6.2** chronomètre par couche en cours ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 060 f. / 1 544 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -18,23 +18,23 @@
 >
 > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
 
-### Session `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — Mémoire & pont *(actif)*
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*
 
-- **Id** : `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — [`plan.md`](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md).
-- **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dhātu (N6.7, N6.2).
-- **Plan** : N5-k (la courbe en k), N6.7-fr (le pont français), N6.2-3B (la sonde des atomes), R2.1 (le gist).
-- **Ambition** : relier **ce que le réseau peut lire** et **ce qu'il utilise** : la courbe en k de la mémoire
-  de travail, et le pont sur une langue que le décomposeur ne couvre pas.
-- **Stratégie** : N5-k (GPU0) ; le pont français (CPU) ; la sonde des atomes sur un 3B (GPU1) ; R2.1 si le temps.
-- **Objectif final** : trois fiches, trois JSON, une ligne d'état par résultat, portes vertes, un commit par résultat.
-- **Fait** : **N5-k** (r 0,891 à k=1, 0,593 à k=2, 0,125 à k=4 ; LoRA k=2 0,791 ; tampon 0,945 ; les couches : 0,634 sur les 4 dernières contre 0,791 sur les 24) ; le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) ; la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — trois fiches, trois JSON.
-- **Ce qu'elle fait** : la **passe complète des portes** (nuit du 13/12), puis la clôture.
+- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+- **Rôle** : **Coût** — les deux usages de DeepSeek, la règle de la fenêtre, l'agent local.
+- **Plan** : la règle 12 et les deux compteurs ; l'agent local (Windows, session longue, routeur, préemption).
+- **Ambition** : que le prix d'une tâche se lise en deux lignes, et que la nuit ne soit plus « gratuite » par convention.
+- **Stratégie** : mesurer les fenêtres, corriger la règle, puis porter l'agent local sur Windows.
+- **Objectif final** : deux compteurs séparés, une règle de nuit explicite, une fiche avec le chiffre et le contrôle.
+- **Ce qu'elle fait** : rien — **en pause** (le reste demande une machine Windows).
 - **Ce que font les autres** : A6.2 (le flux) ; N (le palier 1) ; R (J4).
-- **Prochaine action** : la **passe complète des portes** (lancée le 13/12 à 22 h 20, `work/portes/nuit-1213`), puis la **clôture**.
-- **Bloquants** : aucun (GPU libre, modèles locaux).
-- **Journal** : [la session](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/).
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**, **routeur**, **préemption**.
+- **Bloquants** : une machine Windows (le reste est écrit et committé).
+- **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
-**Coût** (`a9775987…`, en pause) : **1 005×**, 149,03 $ DSH contre 0,148 $ professeur ; prochaine : Windows, Inkling 2 Mini. [plan](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+**Sessions closes le 13-14/12** : **Listes** (`1fb7c4cb` — Huffman ×2,10, préfixe −38/−45 %, DRVM
+`liste-h`, parité 1,4e-4) et **Mémoire & pont** (`9a4f27c3` — N5-k, pont FR, sonde 3B : trois fiches et
+trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`indice`, `melange`).
 
 ## Ce qui est en cours
 
@@ -81,7 +81,7 @@
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **04/12 14 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice`, `melange`) ; `sessions` rejouée **verte**, `vision` **verte** | `work/portes/nuit-full/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **14/12 23 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` **vertes** | `work/portes/nuit-1213/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
@@ -110,7 +110,7 @@ OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la 
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
 **Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; **pousser** (décision humaine).
-**Sessions** : **Listes close le 13/12** ; **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
+**Sessions** : **Listes et Mémoire & pont closes les 13-14/12** ; **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).
 **Agent local** : Windows (test, ufw, BYOK 4.1), Inkling 2 Mini, session longue, routeur, préemption.
 

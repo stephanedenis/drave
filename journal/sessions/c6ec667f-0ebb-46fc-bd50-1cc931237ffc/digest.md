@@ -1410,3 +1410,1601 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -m \"état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes\" 2>&1 | tail -8", "description": "Commit night state update"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-59]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-59", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 c5d027384] état — nuit du 13/12 : Listes close, Mémoire & pont à la passe complète des portes
+ 11 files changed, 45 insertions(+), 25 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv; echo ---; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv", "description": "Check GPU processes before pass"}`
+
+  ```
+pid, process_name, used_gpu_memory [MiB]
+---
+index, memory.used [MiB], utilization.gpu [%]
+0, 1596 MiB, 8 %
+1, 2 MiB, 0 %
+  ```
+
+- **bash** `{"command": "bash tools/agent-local/serve.sh status 2>&1 | head -5; echo ---; free -g | head -2; echo ---; uptime", "description": "Check local agent server and load"}`
+
+  ```
+choix inconnu : status (qwen3|bonsai|gpt-oss)
+---
+               total        used        free      shared  buff/cache   available
+Mem:             125          16          56           1          54         109
+---
+ 21:53:38  up 3 days 22:42,  2 users,  load average: 2,20, 1,97, 1,38
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/portes/nuit-1213 && JOURNAUX=$PWD/work/portes/nuit-1213 bash tools/toutes-les-portes.sh > work/portes/nuit-1213/passe.log 2>&1; echo \"EXIT=$?\"", "description": "Launch full gate pass for the night", "run_in_background … [8 caractères tronqués]`
+
+  ```
+started background job bash-62
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète lancée ; je prépare A6.2 (chrono par couche) en lecture seule
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/flux-a6.2/ 2>/dev/null | head -20; echo ---; ls -la models/*.gguf 2>/dev/null | head; echo ---; ls -la /tmp/ids30.txt 2>/dev/null; ls models/ | head -20", "description": "Check A6.2 measurement assets"}`
+
+  ```
+total 130824
+drwxr-xr-x. 1 stephane stephane     1878  1 déc 15:59 .
+drwxr-xr-x. 1 stephane stephane     7340  4 déc 12:53 ..
+-rw-r--r--. 1 stephane stephane     1440  1 déc 15:00 A_froid_128.log
+-rw-r--r--. 1 stephane stephane      932  1 déc 15:00 A_froid_128.temps
+-rw-r--r--. 1 stephane stephane     1440  1 déc 15:00 B_chaud_128.log
+-rw-r--r--. 1 stephane stephane      925  1 déc 15:00 B_chaud_128.temps
+-rw-r--r--. 1 stephane stephane 16592092  1 déc 15:00 C.drvf
+-rw-r--r--. 1 stephane stephane     1549  1 déc 15:00 C_froid_128_trace.log
+-rw-r--r--. 1 stephane stephane      970  1 déc 15:00 C_froid_128_trace.temps
+-rw-r--r--. 1 stephane stephane     1548  1 déc 15:00 D_chaud_128_trace.log
+-rw-r--r--. 1 stephane stephane      963  1 déc 15:00 D_chaud_128_trace.temps
+-rw-r--r--. 1 stephane stephane 16592092  1 déc 15:00 D.drvf
+-rw-------. 1 stephane stephane     6923  1 déc 15:05 depouille.py
+-rw-r--r--. 1 stephane stephane   343322  1 déc 15:00 E.drvf
+-rw-r--r--. 1 stephane stephane     1546  1 déc 15:00 E_froid_128_c0.log
+-rw-r--r--. 1 stephane stephane      986  1 déc 15:00 E_froid_128_c0.temps
+-rw-r--r--. 1 stephane stephane      197  1 déc 15:01 execution.log
+-rw-r--r--. 1 st
+… [349 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 6200,6260p drave-core/src/model.rs", "description": "Read forward timing code"}`
+
+  ```
+c.matmul(&xf, t, &mut yc);
+                    self.paires[0] += c.nnz() * t as u64;
+                    for i in 0..t {
+                        for oo in 0..taille {
+                            dst[i * taille + oo] = yc[oo * t + i]
+                                + pj.bias.as_ref().map_or(0.0, |b| b[oo]);
+                        }
+                    }
+                } else if let Some(d8) = pj.d.as_ref() {
+                    if let Some(c) = pj.creux.as_ref() {
+                        self.paires[0] += c.nnz() * t as u64;
+                        let xf: Vec<f32> = (0..xi.len())
+                            .map(|k| xi[k] as f32 * sx[k % t]).collect();
+                        c.matmul(&xf, t, &mut yl[..d8.n_out * t]);
+                    } else {
+                        self.paires[0] += (d8.n_in as u64) * (d8.n_out as u64) * t as u64;
+                        self.pool.gemm_dense_i8(d8, &xi, t, &sx, &mut yl[..d8.n_out * t]);
+                    }
+                    for i in 0..t {
+                        for oo in 0..taille {
+                            dst[i * taille + oo] = yl[oo * t + i]
+                                + pj.bias.as_ref().map_or(0.0, |b| b[oo]);
+              
+… [1966 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,80p work/flux-a6.2/mesure_flux.sh 2>/dev/null; echo ====; ls work/flux-a6.2/*.sh work/flux-a6.2/*.py 2>/dev/null", "description": "Read A6.2 measurement script"}`
+
+  ```
+#!/bin/bash
+# mesure_flux.sh — A6.2 : séparer le CHARGEMENT du FLUX d'activations.
+#
+# Chaque passe est jouée deux fois : à froid (pages du modèle évincées par
+# posix_fadvise) et à chaud (sans éviction). Le contraste dit ce qui est du
+# disque (chargement) et ce qui reste quand le disque ne lit plus (le flux).
+#
+# Usage : work/flux-a6.2/mesure_flux.sh
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+D=./drave-core/target/release/drave
+M=models/Qwen2.5-0.5B-Q8_0.gguf
+IDS=/tmp/ids30.txt
+OUT=work/flux-a6.2
+EVINCER=/home/stephane/gpu-env/bin/python
+
+evincer() {
+  "$EVINCER" - "$M" <<'PY'
+import os, sys
+f = os.open(sys.argv[1], os.O_RDONLY)
+os.posix_fadvise(f, 0, os.fstat(f).st_size, os.POSIX_FADV_DONTNEED)
+os.close(f)
+PY
+}
+
+run() {  # run <nom> <froid|chaud> <args...>
+  local nom=$1 etat=$2; shift 2
+  [ "$etat" = froid ] && evincer
+  /usr/bin/time -v "$D" "$M" --ppl "$IDS" --ctx 256 --threads 20 "$@" \
+      > "$OUT/$nom.log" 2> "$OUT/$nom.temps"
+  echo "$nom $etat exit=$?"
+}
+
+run A_froid_128         froid --limit 128
+run B_chaud_128         chaud --limit 128
+run C_froid_128_trace   froid --limit 128 --trace-flux "$OUT/C.drvf"
+run D_chaud_128_trace   chaud --limit 1
+… [381 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fn forward\\|for \\(i, lay\\)\\|for lay in\\|for \\(.*\\) in .*layers\" drave-core/src/model.rs | head -20", "description": "Locate forward layer loop"}`
+
+  ```
+6036:    pub fn forward_lot(&mut self, toks: &[u32], pos0: usize) -> Vec<Vec<f32>> {
+7432:    pub fn forward_mla(&mut self, tok: u32, pos: usize) -> Vec<f32> {
+7565:    pub fn forward(&mut self, tok: u32, pos: usize) -> Vec<f32> {
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 6036,6135p drave-core/src/model.rs", "description": "Read forward_lot start and layer loop"}`
+
+  ```
+pub fn forward_lot(&mut self, toks: &[u32], pos0: usize) -> Vec<Vec<f32>> {
+        // **Le chemin par lots ne porte PAS les hyper-connexions** : son corps
+        // n'a aucune occurrence de `hc_*`, et l'état résiduel y est donc
+        // additionné au lieu d'être remélangé. Un `--lot 8` sur V4-Flash ou V4.1
+        // calculait donc un AUTRE modèle, sans un mot — le pire cas du dépôt.
+        // On refuse, au lieu de rendre un chiffre faux qui a l'air d'un chiffre.
+        // (Vérifié le 02/10 : `grep -c hc` dans le corps de `forward_lot` = 0.)
+        if self.hc.is_some() && toks.len() > 1 {
+            panic!("chemin par LOTS et hyper-connexions : ce chemin n'est pas porté (le \
+résidu y est additionné au lieu d'être remélangé par `hc_post`) — utilisez `--lot 1`, ou \
+implémentez-le. Le lot n'est pas neutre ici : il change le modèle");
+        }
+        // Modèle MLA : le chemin par lots ne connaît que Q/K/V denses. On
+        // repasse par le jeton seul, qui porte la MLA et le cache latent. Le
+        // préremplissage par lots perd son intérêt sur ces modèles — c'est dit
+        // ici plutôt que découvert par un panic « projection sans format ».
+        if self.mla.is_some
+… [4494 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 6580,6635p drave-core/src/model.rs", "description": "Read end of layer and ffn timing"}`
+
+  ```
+for i in 0..t {
+                            for oo in 0..taille { dst[i * taille + oo] = yl[oo * t + i]; }
+                        }
+                    }
+                }
+                for i in 0..t {
+                    let g0 = gate[i * self.cfg.ffn..(i + 1) * self.cfg.ffn].to_vec();
+                    let u0 = up[i * self.cfg.ffn..(i + 1) * self.cfg.ffn].to_vec();
+                    let mut gg = g0;
+                    Self::activation(&mut gg, &u0, self.cfg.ffn, self.cfg.ffn_act_oss, 0.0);
+                    gate[i * self.cfg.ffn..(i + 1) * self.cfg.ffn].copy_from_slice(&gg);
+                }
+                quantifier(&gate, &mut gi, &mut sg, self.act_levels, self.act_thresh);
+                {
+                    let d8 = self.layers[l].wdown.d.as_ref().expect("projection dense requise");
+                    self.pool.gemm_dense_i8(d8, &gi, t, &sg, &mut yl[..d8.n_out * t]);
+                }
+                for i in 0..t {
+                    for oo in 0..h {
+                        down[i * h + oo] = yl[oo * t + i];
+                        x[i * h + oo] = o[i * h + oo] + down[i * h + oo];
+                    }
+                }
+            }
+            self.prof[3] 
+… [1618 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 6160,6205p drave-core/src/model.rs; echo ----; grep -n \"for l in\" drave-core/src/model.rs | head", "description": "Read layer loop header"}`
+
+  ```
+let mut mx = 0f32;
+                for &val in ligne { let a = val.abs(); if a > mx { mx = a; } }
+                let s = if mx > 0.0 { mx / niveaux } else { 1.0 };
+                ech[i] = s;
+                let inv = 1.0 / s;
+                let se = (seuil * niveaux) as i32;
+                for (j, &val) in ligne.iter().enumerate() {
+                    let r = (val * inv).round() as i32;
+                    dst[i * n + j] = if r.abs() > se { r } else { 0 };
+                }
+            }
+        };
+        for l in self.couche_debut..self.couche_fin {
+            let lay = &self.layers[l];
+            // 1. norme d'entrée du lot
+            for i in 0..t {
+                let r = &x[i * h..(i + 1) * h];
+                Self::rmsnorm(r, &lay.attn_norm, self.cfg.eps, &mut hn[i * h..(i + 1) * h]);
+            }
+            quantifier(&hn, &mut xi, &mut sx, self.act_levels, self.act_thresh);
+            Self::flux_lot(&mut self.trace, &mut self.flux_force, j0,
+                           0, l, t, &mut xi, &mut sx, h);
+            let t_proj = Instant::now();
+            // 2. q, k, v : un produit matrice-matrice chacun. Trois tampons
+            //    DISTINCTS (un `y` partagé avec
+… [1835 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"self.prof\\[\" drave-core/src/model.rs; echo ---; grep -n \"prof:\" drave-core/src/model.rs drave-core/src/main.rs | head; echo ---; grep -n \"prof\\[\" drave-core/src/main.rs | head", "description": "Map prof array usage"}`
+
+  ```
+6239:            self.prof[0] += t_proj.elapsed().as_secs_f64();
+6386:            self.prof[2] += t_att.elapsed().as_secs_f64();
+6604:            self.prof[3] += t_ffn.elapsed().as_secs_f64();
+8012:                self.prof[0] += tm.elapsed().as_secs_f64();
+8046:                self.prof[1] += tr.elapsed().as_secs_f64();
+8105:                    self.prof[4] += t_scores.elapsed().as_secs_f64();
+8123:                    self.prof[5] += t_soft.elapsed().as_secs_f64();
+8364:            self.prof[2] += ta.elapsed().as_secs_f64();
+8676:                self.prof[3] += tf.elapsed().as_secs_f64();
+8745:            self.prof[3] += tf.elapsed().as_secs_f64();
+---
+drave-core/src/model.rs:2922:    pub prof: [f64; 6],
+drave-core/src/model.rs:5108:            stop_id: None, stop_id2: None, prof: [0.0; 6],
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"prof\\b\\|chrono\\|Instant\" drave-core/src/main.rs | head -40", "description": "Find profile print in main"}`
+
+  ```
+100:use std::time::Instant;
+290:        let t = std::time::Instant::now();
+302:        let t = std::time::Instant::now();
+794:    let t0 = Instant::now();
+886:    let t0 = Instant::now();
+954:        let t0 = Instant::now();
+958:        let t0 = Instant::now();
+983:        let t0 = Instant::now();
+986:        let t0 = Instant::now();
+1015:    let t0 = Instant::now();
+1018:    let t0 = Instant::now();
+2150:        let t0 = Instant::now();
+2233:    let p = mdl.prof;
+3060:    let t0 = std::time::Instant::now();
+3134:    let t0 = Instant::now();
+3163:        let t1 = Instant::now();
+3296:            let t0 = std::time::Instant::now();
+3322:                let t0 = std::time::Instant::now();
+3353:            let t0 = std::time::Instant::now();
+3409:                let t0 = std::time::Instant::now();
+3422:                        let t0 = std::time::Instant::now();
+3765:    let t0 = Instant::now();
+5224:    use std::time::Instant;
+5502:    let t0 = Instant::now();
+5552:    let t1 = Instant::now();
+5565:            let horloge = Instant::now();
+5569:            let horloge = Instant::now();
+5668:        let horloge = Instant::now();
+5671:        let horloge = Instant::now();
+5872:/// référ
+… [418 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"prof\" drave-core/src/model.rs | sed -n 1,30p; echo ---; sed -n 2915,2930p drave-core/src/model.rs", "description": "Inspect prof field and uses"}`
+
+  ```
+2467:/// groupée. Le profil publiait « somme pondérée + écriture KV » pour TOUT
+2889:    /// que le chemin par événements. `None` = profilage éteint.
+2890:    pub profil_neurones: Option<(Vec<u64>, Vec<f64>)>,   // (tirs, somme des |a|)
+2894:    pub profil_experts: Option<Vec<u64>>,
+2895:    pub profil_jetons: u64,
+2922:    pub prof: [f64; 6],
+3121:    /// C2/E4 : gains de la FFN, PAR COUCHE. Une LISTE et non un couple : le profil mesuré
+3123:    /// appliquer un profil demande de pouvoir en poser plusieurs à la fois. La question que
+5091:            profil_neurones: None,
+5092:            profil_experts: None,
+5103:            profil_jetons: 0,
+5108:            stop_id: None, stop_id2: None, prof: [0.0; 6],
+5468:    /// Active le profilage des neurones et alloue les compteurs.
+5469:    pub fn activer_profil_neurones(&mut self) {
+5471:        self.profil_neurones = Some((vec![0u64; self.cfg.n_layer * largeur],
+5474:            self.profil_experts = Some(vec![0u64; self.cfg.n_layer * self.cfg.n_expert]);
+5476:        self.profil_jetons = 0;
+5484:    /// Seuil d'activation du profilage : une activation vaut `SEUIL_PROFIL` du
+5493:    fn compter_neurones(profil: &mut Option<(Vec<u64>,
+… [1692 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 2200,2265p drave-core/src/main.rs", "description": "Read profile summary print"}`
+
+  ```
+st.prompt_s * 1e3 / st.n_prompt.max(1) as f64);
+    println!("généré  : {} tokens en {:.3} s  ({:.2} tok/s)",
+             st.n_gen, st.gen_s, st.n_gen as f64 / st.gen_s);
+    stats_experts(&mdl);
+    stats_tampons();
+    println!("événements : {} au total, {:.1} par token",
+             st.events, st.events as f64 / (st.n_prompt + st.n_gen) as f64);
+    let pa = mdl.paires;
+    let ng = (st.n_prompt + st.n_gen).max(1) as f64;
+    println!("paires (poids × activation) : {} au total, {:.1} M par token — attention {:.1} M · experts {:.1} M · partagé {:.1} M",
+             pa.iter().sum::<u64>(), pa.iter().sum::<u64>() as f64 / ng / 1e6,
+             pa[0] as f64 / ng / 1e6, pa[1] as f64 / ng / 1e6, pa[2] as f64 / ng / 1e6);
+    rapport_hebb_diff(&mdl);
+    // SAUVEGARDE de `D` après une passe d'adaptation : c'est ce qui rend le
+    // test hors échantillon possible (adapter sur A, évaluer sur B).
+    if let (Ok(f), Some(hd)) = (std::env::var("DRAVE_HEBB_D_SAUVE"), mdl.hebb_diff.as_ref()) {
+        use std::io::Write;
+        let mut fic = std::fs::File::create(&f).expect("écriture de D");
+        for v in &hd.d { fic.write_all(&v.to_le_bytes()).unwrap(); }
+        eprintln!("[hebb-di
+… [2023 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"forward_lot\\|forward(\" drave-core/src/main.rs | head -20; echo ---; sed -n 8382,8460p drave-core/src/main.rs", "description": "Check PPL forward call path"}`
+
+  ```
+314:        n.forward(&ids);
+603:        let logits = n.forward(&ids);
+1145:/// Le compteur n'est lu QUE dans la branche à fenêtre de `forward()`
+2152:        for (pos, &t) in ids.iter().enumerate() { last = mdl.forward(t, pos); }
+2163:            last = mdl.forward(next, ids.len() + step);
+2954:                let _ = mdl.forward(0, p);
+2961:            let mut hn = mdl.forward(ids.first().copied().unwrap_or(0), n_tok);
+2963:                hn = mdl.forward(tok, n_tok + k);
+4015:            // `forward_lot` qui le consomme. L'appeler ici serait une erreur de
+4058:    /// Le lot aplati, pour le nœud qui doit le rendre à `forward_lot`.
+4858:                    let hs = mdl.forward_lot(&vec![0u32; t], f.pos as usize);
+4917:                let mut sortie = mdl.forward(0, f.pos as usize);
+5508:            let hs = mdl.forward_lot(&ids[pos..pos + t], pos);
+5519:            let last = mdl.forward(t, pos);
+5566:            let hs = mdl.forward_lot(&ids[pos..pos + t], pos);
+5628:            // inatteignable (`forward_lot` refuse les modèles à hyper-connexions
+5669:        let etat = mdl.forward(t, pos);
+7537:        let h = mdl.forward(t, pos);
+7570:            let h = m.forward(t, pos);
+7
+… [3937 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 5480,5530p drave-core/src/main.rs", "description": "Read PPL token loop"}`
+
+  ```
+// `1..=limite` en sort dès que `limite > vocab` (modèle à 256 entrées,
+        // limite 256) et fait paniquer l'indexation des logits — panique qui
+        // accuse le modèle alors que c'est l'appelant.
+        let vocab = mdl.cfg.vocab.max(1);
+        (1..=limite).map(|i| (i % vocab) as u32).collect()
+    };
+    if ids.len() > limite {
+        println!("[flux] {} jetons fournis > limite {} (ctx {}) : troncature aux {} derniers",
+                 ids.len(), limite, ctx, limite);
+        ids = ids[ids.len() - limite..].to_vec();
+    }
+    if ids.len() < 2 {
+        // La perplexité est une moyenne sur `len - 1` jetons notés : avec un seul
+        // jeton elle vaut NaN, et un NaN affiché comme un résultat ne dit rien.
+        println!("[flux] il faut au moins DEUX jetons pour noter une perplexité \
+(le premier ne prédit rien) — reçu {}. Rien n'a été calculé.", ids.len());
+        return;
+    }
+    println!("[flux] pilote : {couches_locales} couches en local, {} chez le pair, {} jetons",
+             n_layer - couches_locales, ids.len());
+
+    // 1. référence locale, tout le modèle (même découpage que le chemin réparti)
+    let t0 = Instant::now();
+    let mut nll_ref = 0f64;
+    
+… [1064 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 8620,8760p drave-core/src/main.rs", "description": "Read main PPL loop and stats"}`
+
+  ```
+let marque = Instant::now();
+            let lgs = if t > 1 { Some(mdl.logits_lot(&hs)) } else { None };
+            t_tete += marque.elapsed().as_secs_f64();
+            for (i, h) in hs.iter().enumerate() {
+            let pos = pos + i;
+            if pos + 1 < chunk.len() && masque[pos + 1] {
+                // Tête au fil du jeton (lot 1) : chronométrée à part, sinon son
+                // coût se cachait dans « notation log-sum-exp » et la
+                // comparaison avec la tête par lots n'avait plus de sens.
+                let lg = match &lgs {
+                    Some(v) => v[i].clone(),
+                    None => {
+                        let mt = Instant::now();
+                        let r = mdl.logits(h);
+                        t_tete += mt.elapsed().as_secs_f64();
+                        r
+                    }
+                };
+                let marque = Instant::now();
+                let mut mx = f32::NEG_INFINITY;
+                for &v in &lg { if v > mx { mx = v; } }
+                let mut sum = 0f64;
+                for &v in &lg { sum += ((v - mx) as f64).exp(); }
+                let lse = mx as f64 + sum.ln();
+                let nll_tok = lse - lg
+… [5885 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in reports/rapport-memoire-horizon.md reports/rapport-memoire-scala.md reports/rapport-memoire-contenu.md reports/rapport-pont-dhatu-v14-fr.md reports/rapport-sonde-atomes-3b.md; do printf \"%-45s \" \"$f\"; git log -1 --format … [216 caractères tronqués]`
+
+  ```
+reports/rapport-memoire-horizon.md            043c4f4d5 2026-12-04
+reports/rapport-memoire-scala.md              b3f8c5a19 2026-12-04
+reports/rapport-memoire-contenu.md            ccadce0ed 2026-12-04
+reports/rapport-pont-dhatu-v14-fr.md          043c4f4d5 2026-12-04
+reports/rapport-sonde-atomes-3b.md            f826a786d 2026-12-04
+---
+-rw-r--r--. 1 stephane stephane   657  4 déc 12:24 reports/memoire-contenu-3b.json
+-rw-r--r--. 1 stephane stephane   852  4 déc 03:21 reports/memoire-contenu.json
+-rw-r--r--. 1 stephane stephane   629  4 déc 12:29 reports/memoire-contenu-mots.json
+-rw-r--r--. 1 stephane stephane  6397  3 déc 23:31 reports/memoire-horizon.json
+-rw-r--r--. 1 stephane stephane  2088  4 déc 00:29 reports/memoire-scala.json
+-rw-r--r--. 1 stephane stephane   213 22 oct 10:58 reports/pont-croise-3b.json
+-rw-r--r--. 1 stephane stephane 36522  3 déc 22:58 reports/pont-dhatu-v14-fr.json
+-rw-r--r--. 1 stephane stephane  7323 29 nov 12:58 reports/pont-dhatu-v14.json
+-rw-r--r--. 1 stephane stephane 11661  1 déc 12:10 reports/pont-dhatu-v14-ocr.json
+-rw-r--r--. 1 stephane stephane  2426  1 déc 12:11 reports/pont-dhatu-v14-ocr-pool.json
+-rw-r--r--. 1 stephane stephane  5934  1 déc
+… [771 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/portes/nuit-1213/passe.log 2>/dev/null; echo ---; grep -c \"✅\\|❌\" work/portes/nuit-1213/passe.log 2>/dev/null; ls work/portes/nuit-1213/*.log 2>/dev/null | wc -l", "description": "Check gate pass progress"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (97 portes, borne 1800 s) ===
+    journaux : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1213
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+---
+1
+3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 7530,7600p drave-core/src/model.rs; echo ====; awk 'NR>=5400 && NR<=5560 && /fn /' drave-core/src/model.rs | head", "description": "Identify forward functions"}`
+
+  ```
+}
+                x = z;
+            }
+            Self::rmsnorm(&x, &self.out_norm, eps, &mut hn);
+            hn
+        } else {
+            x
+        }
+    }
+
+    /// Logits d'un état caché avec une tête **liée en f32** (le harnais MLA n'a
+    /// pas de blocs Q8_0 : `logits` ne s'applique pas).
+    pub fn logits_f32(&self, hn: &[f32]) -> Vec<f32> {
+        let h = self.cfg.hidden;
+        let v = self.cfg.vocab;
+        let mut out = vec![0f32; v];
+        for o in 0..v {
+            let ligne = self.g.row_f32("token_embd.weight", o, h);
+            let mut acc = 0f32;
+            for i in 0..h { acc += ligne[i] * hn[i]; }
+            out[o] = acc;
+        }
+        out
+    }
+
+    /// Un token, une position. Retourne l'état caché après la dernière norme.
+    /// **L'état d'entrée d'un jeton** — `token_embd` en f32.
+    ///
+    /// Pour la PÉRIPHÉRIE (`--entree signal:…`) : une région frontière reçoit un SIGNAL, pas un
+    /// jeton. Le signal se pose sur cet état d'entrée (un canal, cf. `--entree-canal`), et c'est
+    /// cet état qui entre dans la pile de couches — le reste de la chaîne est inchangé.
+    pub fn entree_du_jeton(&self, tok: u32) -> Vec<f32> {
+        self.g.row
+… [2927 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 5530,5575p drave-core/src/model.rs", "description": "Read single-token layer loop start"}`
+
+  ```
+idx_poids.sort_by(|&a, &b| poids[b].partial_cmp(&poids[a]).unwrap());
+        let mut cumul = 0f64;
+        let mut parts = Vec::new();
+        for part in [0.01f64, 0.05, 0.10, 0.20, 0.50] {
+            let k = ((n as f64 * part) as usize).max(1);
+            let deja: f64 = idx_poids[..k.min(n)].iter().map(|&i| poids[i]).sum();
+            cumul = deja;
+            parts.push((part, 100.0 * cumul / tot_poids.max(1e-12)));
+        }
+        for (part, pct) in &parts {
+            out.push_str(&format!("  les {:>4.0} % de neurones les plus LOURDS portent {:>5.1} %                                   de la magnitude d'activation\n", part * 100.0, pct));
+        }
+        for (seuil, nom) in [(0.9f32, "> 90 %"), (0.5, "> 50 %"), (0.1, "> 10 %")] {
+            let chauds = tirs.iter().filter(|&&c| c as f32 / n_tok as f32 > seuil).count();
+            out.push_str(&format!("  neurones tirés {nom} du temps : {:>5.2} %\n",
+                                  100.0 * chauds as f64 / n as f64));
+        }
+        // Dispersion entre couches : une localité qui ne tient que sur quelques
+        // couches ne se place pas de la même façon.
+        let mut par_couche: Vec<(f64, f64)> = Vec::new();
+… [1617 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk 'NR>=7565 && NR<=8400 && /for .*layer|for l in|\\.iter\\(\\)\\.enumerate/' drave-core/src/model.rs | head -20; echo ---; grep -n \"t_proj\\|t_att\\|t_ffn\" drave-core/src/model.rs | sed -n 1,40p", "description": "Find single-toke … [19 caractères tronqués]`
+
+  ```
+for l in self.couche_debut..self.couche_fin {
+---
+4641:                // gpt-oss nomme `post_attention_norm` la normale d'entrée du
+4646:                    g.dequant(&p("post_attention_norm.weight"))
+6182:            let t_proj = Instant::now();
+6239:            self.prof[0] += t_proj.elapsed().as_secs_f64();
+6240:            let t_att = Instant::now();
+6386:            self.prof[2] += t_att.elapsed().as_secs_f64();
+6387:            let t_ffn = Instant::now();
+6604:            self.prof[3] += t_ffn.elapsed().as_secs_f64();
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"couche_debut..self.couche_fin\\|couche_debut\\.\\.\" drave-core/src/model.rs | head; echo ---; sed -n 7890,7920p drave-core/src/model.rs", "description": "Locate single-token layer loop exactly"}`
+
+  ```
+5550:        for l in self.couche_debut..self.couche_fin {
+5583:                for l in self.couche_debut..self.couche_fin {
+6172:        for l in self.couche_debut..self.couche_fin {
+7443:        for l in self.couche_debut..self.couche_fin {
+7799:        // La plage PORTÉE par ce nœud (`couche_debut..couche_fin`), et non
+7810:        for l in self.couche_debut..self.couche_fin {
+---
+            }
+            // Fenêtre EFFECTIVE de cette couche : le motif déclaré (gpt-oss :
+            // une couche sur deux en attention complète) prime sur le réglage
+            // global. Lue en champs directs : `self` est déjà déstructuré.
+            let fen = if self.attn_window == 0 { 0 }
+                      else if self.swa_pattern <= 1 { self.attn_window }
+                      else if l % self.swa_pattern < self.swa_pattern - 1 { self.attn_window }
+                      else { 0 };
+            // ---- hyper-connexions : l'entrée de l'attention n'est pas l'état,
+            // c'est le MÉLANGE de ses `hc` copies (`pre`), et la sortie sera
+            // re-router par `comb` au lieu d'être additionnée.
+            let hc_l = self.hc.as_ref().map(|v| &v[l]);
+            let mut hc_attn: O
+… [1179 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 120,165p reports/rapport-flux-a6.2.md", "description": "Read A6.2 missing pieces section"}`
+
+  ```
+dans les pages du modèle (125 Go de RAM, 72 Go disponibles : le 30B y tient). Le compteur `/proc/self/io` voit 17,3 Go de **chargement** et
+  conclut « le modèle entier par passe » ; le flux réel est **12,0× les poids experts** et
+  il est **en RAM**. C'est pour cela que le cache RAM ne change rien : le noyau garde déjà
+  les pages, et le goulot est le **lecteur unique à ~7 Go/s** (A2.6), pas le support.
+- **Seuil d'amortissement** : le flux d'activations égale les poids d'une couche après
+  **~31 500 jetons** ; le flux d'experts les égale après **~16 jetons**. C'est la vraie
+  hiérarchie des joints : les activations sont négligeables, les experts sont tout.
+
+## 6. Ce qui pourrait rendre cela faux
+
+- **Un seul modèle, une seule quantification** (Q8_0) : la densité de 99,95 % est celle de
+  la quantification 8 bits à `act_thresh` par défaut ; un autre seuil ou `--abits` change la
+  trace. La mesure dit « la trace du moteur est dense », pas « les activations du modèle
+  sont denses ».
+- **La trace n'est pas l'état brut** : elle enregistre le vecteur **quantifié** (i16, 3 o par
+  activation), pas le f32 ; le rapport 16,59/22,02 Mo (75,3 %) est un effet du codec.
+- **Deux joints par co
+… [1802 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -lah models/ | head -20; echo ---; ls -lah ~/IA/models 2>/dev/null | head -20; echo ---; find /home/stephane -maxdepth 4 -name \"*30B*gguf\" -o -maxdepth 4 -name \"*30b*gguf\" 2>/dev/null | head", "description": "Check local large … [9 caractères tronqués]`
+
+  ```
+total 844M
+drwxr-xr-x. 1 stephane stephane  100  3 nov 09:12 .
+drwxr-xr-x. 1 stephane stephane  786 11 déc 09:52 ..
+-rw-r--r--. 1 stephane stephane 337M 25 sep 17:13 Qwen2.5-0.5B-Q4_0.gguf
+-rw-r--r--. 1 stephane stephane 507M 25 sep 16:52 Qwen2.5-0.5B-Q8_0.gguf
+drwxr-xr-x. 1 stephane stephane  138 15 oct 09:02 vision
+---
+---
+/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+/home/stephane/FastNVMe/qwen3-30b-a3b-Q4_K_M.gguf
+/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Vue4\\|CacheExpertsRam\" drave-core/src/*.rs | head -20", "description": "Locate expert read structures"}`
+
+  ```
+drave-core/src/gguf.rs:302:// deux champs à `Vue4` (et de toucher tous ses constructeurs).
+drave-core/src/kimi_k3.rs:1155:/// (`unsafe impl Send for Vue4`) : les octets visés sont en **lecture seule** et
+drave-core/src/list.rs:1290:        // Un format IQ n'a pas de noyau ici : il passe par `Vue4::matvec_iq`.
+drave-core/src/model.rs:799:/// Type ggml → origine des blocs pour `Vue4`.
+drave-core/src/model.rs:830:    let vues = |s: &str| -> Option<(Vec<usize>, Vec<Vue4>)> {
+drave-core/src/model.rs:896:            out.push(Vue4 { base: ptr, n_out, n_in, nb: n_in / bloc, src });
+drave-core/src/model.rs:907:    let vue_unique = |nom: &str| -> Option<Vue4> {
+drave-core/src/model.rs:917:        Some(Vue4 { base: g.data_ptr(nom)?, n_out, n_in, nb: n_in / bloc, src })
+drave-core/src/model.rs:1017:    // demande. Une `Vue4` porte PLUSIEURS experts (un par `e`, à `base + e × octets_expert`), donc
+drave-core/src/model.rs:1023:        let batir = |vues: &Vec<Vue4>| -> Vec<Option<Creux>> {
+drave-core/src/model.rs:1063:pub struct Vue4 {
+drave-core/src/model.rs:1335:impl Vue4 {
+drave-core/src/model.rs:1500:unsafe impl Send for Vue4 {}
+drave-core/src/model.rs:1501:unsafe impl Sync for Vue4 {}
+drave-
+… [335 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1590,1680p drave-core/src/model.rs", "description": "Read expert cache structure"}`
+
+  ```
+/// **Ce que ça ne fait pas** : aucun octet n'est modifié, aucun ordre de
+/// sommation ne change — un expert lu en RAM rend exactement ce que le mmap
+/// rendait. Vérifié : 2 544 vides identiques au bit près, perplexité inchangée.
+///
+/// **MESURÉ PLUS LENT, et c'est le résultat qui compte.** La trace de routage
+/// rendait l'idée plausible (63 jetons de wiki réel : 15 360 lectures, 3 817
+/// experts distincts, 50 % des lectures dans 394 experts, 31,9 % de réutilisation
+/// entre jetons consécutifs) — mais le noyau fait DÉJÀ ce travail : `buff/cache`
+/// garde ~95 Go de pages du fichier, donc la copie ajoute un second exemplaire et
+/// du trafic mémoire sans retirer les lectures NVMe. Mesuré, passe ctx 32
+/// (31 jetons) : **145,1 s sans cache, 151,2 s à 4 Go (+4 %), 175,5 s à 32 Go
+/// (+21 %)** — plus le cache est grand, plus il coûte. Le drapeau reste, éteint
+/// par défaut, pour re-mesurer là où le cache de pages est petit.
+pub struct CacheExpertsRam {
+    budget: usize,
+    octets: usize,
+    horloge: u64,
+    table: std::collections::HashMap<(u8, usize, usize), (Box<[u8]>, u64)>,
+}
+
+impl CacheExpertsRam {
+    pub fn nouveau(budget: usize) -> Self {
+        CacheExpertsRam { 
+… [3414 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1380,1400p drave-core/src/main.rs; echo ---; sed -n 1455,1475p drave-core/src/main.rs; echo ---; sed -n 1625,1640p drave-core/src/main.rs", "description": "Read Options struct and arg parsing"}`
+
+  ```
+/// Banc du KV déporté : nombre de clés à faire tenir en VRAM.
+    banc_kv: usize,
+    /// Banc des SCORES d'attention : nombre de clés à noter (noyau 1 du top-k).
+    banc_topk: usize,
+    /// Banc MLA : écrit les logits `(n_pos × vocab)` en f32 pour les comparer à
+    /// la référence numpy du modèle synthétique.
+    banc_mla: Option<String>,
+    /// Trace du flux d'activation : fichier de sortie.
+    trace_flux: Option<String>,
+    /// Relecture d'une trace : les activations enregistrées remplacent celles
+    /// calculées (rejeu).
+    flux_forcer: Option<String>,
+    /// Phase 3 : nœud MOTEUR qui écoute et applique sa plage de couches.
+    /// `--options-actives` : imprime, APRÈS toutes les affectations, les réglages
+    /// que le moteur utilise réellement. C'est la réponse au mode d'échec le plus
+    /// coûteux du dépôt — huit drapeaux « analysés mais jamais appliqués » en une
+    /// seule session : une valeur affichée ici est une valeur qui agit.
+    options_actives: bool,
+    /// Drapeaux `--xxx` que l'analyse n'a PAS reconnus. Ils étaient ignorés en
+    /// silence : `--keeep 0.05` (une faute de frappe) faisait tourner le modèle
+    /// entier sans élagage et sans un mot
+… [2405 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 8760,8810p drave-core/src/main.rs", "description": "Read end of PPL function"}`
+
+  ```
+stats_experts(&mdl);
+    stats_tampons();
+    println!("\n=== perplexité {:.4} sur {} tokens ({} événements, {:.1} s) ===",
+             ppl, n, mdl.events_total(), t0.elapsed().as_secs_f64());
+    println!("    {:.1} tok/s effectifs (avant + tête)", n as f64 / t0.elapsed().as_secs_f64());
+    let ae = mdl.attn_events as f64 / n.max(1) as f64;
+    let fe = mdl.events_total() as f64 / n.max(1) as f64;
+    println!("    attention : {:.2} M paires (requête, clé) par token", ae / 1e6);
+    println!("    projections : {:.1} M événements par token", fe / 1e6);
+    // Le flux par provenance : la question que la vision pose au modèle est
+    // « d'où vient le flux », parce que la réponse dit ce qu'on peut déporter,
+    // découper ou simplifier. Les paires sont ce qui est PAYÉ ; les événements
+    // sont ce qui est payé sur un chemin en listes. Un modèle MLA ou IQ
+    // n'affichait que des zéros avant ce compteur.
+    let pa = mdl.paires;
+    // Les scores d'attention (paires requête-clé) ne sont pas dans `paires` :
+    // ils sont comptés par `attn_events` depuis toujours. Le flux TOTAL d'un
+    // jeton est donc la somme des deux, sinon la part de l'attention serait
+    // fausse — et
+… [2067 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 8700,8760p drave-core/src/model.rs; echo ----; awk 'NR>=7810 && NR<=8760 && /continue;|break;|return /' drave-core/src/model.rs | head", "description": "Read single-token loop end and control flow"}`
+
+  ```
+// par jeton — négligeable devant le matvec qui précède.
+                    let gate_brut = gate.clone();
+                    let _ = hd.pas(&hn, &gate_brut, &mut gate);
+                }
+            }
+            Self::matvec(pool, g, &lay.wup, &hn, &mut up, events, &mut paires[2], self.act_levels, self.act_thresh, tk(5), self.act_renorm, &mut scratch, self.seuil_push);
+            Self::activation(&mut gate, &up, cfg.ffn, cfg.ffn_act_oss, 0.0);
+            Self::compter_neurones(&mut self.profil_neurones, largeur_profil,
+                                   l, &gate[..cfg.ffn]);
+            Self::matvec(pool, g, &lay.wdown, &gate, &mut down, events, &mut paires[2], self.act_levels, self.act_thresh, tk(6), self.act_renorm, &mut scratch, self.seuil_push);
+            // --- greffon : neurone supplémentaire, sans réentraînement
+            if let Some(pt) = self.patch.as_ref() {
+                if pt.layer == l {
+                    let mut g = 0f32;
+                    let mut uu = 0f32;
+                    for i in 0..h { g += pt.u[i] * hn[i]; uu += pt.v[i] * hn[i]; }
+                    let a = (g / (1.0 + (-g).exp())) * uu;
+                    for i in 0..h { down[i] += pt.d[i] *
+… [2595 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk 'NR>=7810 && NR<=8750 && /return /{print NR\": \"$0}' drave-core/src/model.rs | head; echo ---; sed -n 7805,7830p drave-core/src/model.rs; echo ---; grep -n \"let tf = \\|let ta = \\|let tm = \\|let tr = \" drave-core/src/model.r … [73 caractères tronqués]`
+
+  ```
+---
+        let fils_prelecture = crate::gguf::fils_prelecture();
+        let prelecture_on = crate::gguf::prelecture_active();
+        // `DRAVE_PRELIRE_DENSE=0` ne garde que la prélecture des EXPERTS : sans ce
+        // témoin, un gain ne dirait pas laquelle des deux lectures l'a donné.
+        let prelecture_dense = crate::gguf::prelecture_dense_voulue();
+        for l in self.couche_debut..self.couche_fin {
+            // ---------------------------------------------------- prélecture (S4)
+            // La couche SUIVANTE, pendant que celle-ci calcule : ses poids denses sont
+            // connus d'avance, et ce sont les lectures les plus chères d'une passe à
+            // froid. Mesuré le 12/10 (`tools/porte-prechargement.sh`) : par défauts de
+            // page, un jeton lit ses poids denses à ~160 Mo/s ; entrés par des fils qui
+            // parcourent les pages dans l'ordre, les mêmes octets passent à ~1 Go/s.
+            // Aucun routage n'est requis ici — contrairement aux experts, dont on ne
+            // sait rien avant d'avoir calculé la couche.
+            if prelecture_on && prelecture_dense && fils_prelecture > 0 {
+                if let Some(suivante) = layer
+… [700 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 7924,7972p drave-core/src/model.rs; echo ----; sed -n 8358,8372p drave-core/src/model.rs", "description": "Read single-token proj and attention timing"}`
+
+  ```
+}
+                None => xin.copy_from_slice(&x),
+            }
+            Self::vider_couche(self.dump_couches.as_deref(), "hc_attn_pre", l, pos, &xin);
+            let tm = Instant::now();
+            Self::rmsnorm(&xin, &lay.attn_norm, cfg.eps, &mut hn);
+            if self.flux_force.is_some() {
+                // Diagnostic : comparer ce que la trace impose à ce que le
+                // calcul vient de produire. Un écart minuscule = la liste est
+                // fidèle ; un écart énorme = le codage de la liste est faux.
+                let verif = std::env::var("DRAVE_FLUX_VERIF").is_ok();
+                let avant = if verif { hn.clone() } else { Vec::new() };
+                let j = self.jeton_trace;
+                let r = self.flux_force.as_mut().unwrap();
+                r.appliquer(l, j as usize, &mut hn);
+                if verif && r.servies < 4 {
+                    let mut mx = 0f32;
+                    let mut dyn_ = 0f32;
+                    for (a, b) in avant.iter().zip(hn.iter()) {
+                        mx = mx.max((a - b).abs());
+                        dyn_ = dyn_.max(a.abs());
+                    }
+                    println!("[verif] couche {l} pos {
+… [2616 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"ids30\" --include=*.md --include=*.py --include=*.sh . 2>/dev/null | head -10; echo ---; grep -rn \"ids30\" journal/ 2>/dev/null | head -5", "description": "Find ids30 generation"}`
+
+  ```
+./reports/rapport-flux-a6.2.md:20:`/tmp/ids30.txt`, **128 jetons**, contexte 256, 20 fils. Quatre réglages croisés :
+./reports/rapport-flux-a6.2.md:173:  --ppl /tmp/ids30.txt --limit 8 --ctx 32 --threads 8 --couches 0:1 \
+./journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md:10125:896 tokens écrits dans /tmp/ids30.txt (vocabulaire du modèle : 151936)
+./journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md:10127:1 /tmp/ids30.txt
+./journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md:10130:- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && echo \"=== opt-in, budget 1 s (VRAM) ===\" && DRAVE_PERTE_MAX=1 timeout 600 ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --ctx 512 --limit 8 2>&1 | grep - … [382 caractères tronqués]`
+./journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md:10137:- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && DRAVE_PERTE_MAX=1 timeout 900 ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --ctx 512 --limit 8 > /tmp/
+… [2605 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"ids30\\|--ppl\" reports/rapport-flux-a6.2.md | head -10; echo ---; ls data/ | head -20", "description": "Check corpus for ids generation"}`
+
+  ```
+19:`Qwen2.5-0.5B-Q8_0.gguf` (531 068 480 o, **24 couches**, hidden **896**), `--ppl` sur
+20:`/tmp/ids30.txt`, **128 jetons**, contexte 256, 20 fils. Quatre réglages croisés :
+96:| **temps par bloc** | **4 postes agrégés** (projets-attn, rope, attention, proj+mlp) | `mdl.prof` `model.rs` / `main.rs:8832` ; `--ppl-profil` = PPL par tranche de 256 positions, pas un temps | **aucun chronomètre par couche** : la couche 0 ne se distingue pas de la 23 |
+173:  --ppl /tmp/ids30.txt --limit 8 --ctx 32 --threads 8 --couches 0:1 \
+---
+adaptateurs
+alignement
+composition-etats.npz
+composition-verne-14b-etats.npz
+composition-verne-7b-etats.npz
+composition-verne-etats.npz
+composition-verne-large-etats.npz
+composition-verne-plan-etats.npz
+consignes_train.jsonl
+consignes_val.jsonl
+corpus_en.txt
+corpus_en_val.txt
+corpus_fr_litterature.txt
+corpus_fr_train.txt
+corpus_fr.txt
+corpus_fr_val.txt
+corpus_litt_propre
+corpus_mixte_dev.txt
+corpus_mixte_litt2.txt
+corpus_mixte_litt.txt
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l work/portes/nuit-1213/passe.log; tail -4 work/portes/nuit-1213/passe.log; echo ---; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; date +%H:%M", "description": "Check gate pass progress"}`
+
+  ```
+4 work/portes/nuit-1213/passe.log
+=== PASSE COMPLÈTE DES PORTES (97 portes, borne 1800 s) ===
+    journaux : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1213
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          68 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+---
+2
+21:55
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"let mut mdl = match g_drvm\\|let mut mdl = \\|Model::load\" drave-core/src/main.rs | head -20; echo ---; grep -n \"Options {\" drave-core/src/main.rs | head", "description": "Find model load sites and Options init"}`
+
+  ```
+1876:    let mut mdl = model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
+2949:            let mut mdl = model::Model::load(&chemin, 512, 16, true, 1.0, false, 0, 0);
+4679:    let mut mdl = model::Model::load(&chemin, ctx, fils(&opt), true, opt.keep, false, 0, 0);
+5398:    let mut mdl = model::Model::load(&chemin,
+6460:    let mut mdl = model::Model::load(path, 4096, fils(&opt), opt.dense, opt.keep, false, 0, 0);
+7524:    let mut mdl = model::Model::load_partiel(&path, ctx, n_threads, false, 1.0, false, 0, 0, None);
+7562:        let mut m = model::Model::load_partiel(&path, ctx, n_threads, false, 1.0, false, 0, 0,
+7662:        let mut mdl = model::Model::load_partiel(&path, ctx, n_threads, false, 1.0, false, 0, 0,
+7673:            let mut mdl = model::Model::load_partiel(&path, ctx, n_threads, false, 1.0, false,
+8223:    let mut mdl = model::Model::load_partiel(chemin, ctx, fils(opt), true, opt.keep, false, 0, 0,
+8424:    let mut mdl = match g_drvm {
+8425:        Some(g) => model::Model::load_partiel_g(g, ctx, n_threads, dense, keep, auto, q4, b6,
+8427:        None => model::Model::load_partiel(path, ctx, n_threads, dense, keep, auto, q4, b6,
+---
+1266:struc
+… [322 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1516,1535p drave-core/src/main.rs; echo ---; sed -n 1855,1885p drave-core/src/main.rs; echo ---; sed -n 8368,8384p drave-core/src/main.rs", "description": "Read Options init and both destructuring sites"}`
+
+  ```
+fn analyser(args: &[String]) -> Options {
+    let mut o = Options {
+        n: 32, temp: 0.0, top_p: 1.0, hist: 64, hebb_q: 0.1,
+        hebb_out: String::from("hebb.bin"), keep: 1.0, abits: 8,
+        hebb_diff: None, hebb_eta: 1e-4, hebb_clamp: 1.0,
+        // Ces deux valeurs ne peuvent PAS venir de `Default` : `f32::default()` vaut
+        // 0,0 et `usize::default()` vaut 0, donc un `--fusion-etat` sans
+        // `--fusion-alpha` aurait injecté un vecteur multiplié par ZÉRO (aucun effet,
+        // en silence) et `--fusion-pos` absent aurait injecté à la SEULE position 0.
+        // C'est le défaut le plus coûteux du dépôt — un drapeau qui ne fait rien.
+        fusion_alpha: 1.0, fusion_pos: usize::MAX,
+        auto: true, limit: usize::MAX,
+        entree: None, entree_canal: usize::MAX, entree_gain: 1.0, delai: 0, entree_jeton: 0,
+        recurent: false, entree_memoire: 0, memoire: 0, sortie_memoire: None, recurrence: 0.0,
+        matrix: String::from("blk.0.ffn_gate.weight"),
+        ..Default::default()
+    };
+    let cpu = engine::coeurs_physiques();
+    o.ctx = 512;
+    o.threads = cpu.max(1);
+---
+    // Capturés AVANT la déstructuration (`let Options { .. } = opt` dép
+… [3087 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 8660,8682p drave-core/src/model.rs; echo ---; sed -n 8738,8750p drave-core/src/model.rs; echo ---; sed -n 8006,8018p drave-core/src/model.rs; echo ---; sed -n 8040,8050p drave-core/src/model.rs", "description": "Read prof accu … [37 caractères tronqués]`
+
+  ```
+match (hc_x.as_ref(), hc_ffn.as_ref(), hc_l) {
+                    (Some(nx), Some(sf), Some((_, hf))) => {
+                        let mut suite = vec![0f32; hf.hc * h];
+                        Hc::retro(&down, nx, sf, hf.hc, h, &mut suite);
+                        x = suite;
+                    }
+                    _ => for i in 0..h { x[i] = o[i] + down[i]; },
+                }
+                Self::vider_couche(self.dump_couches.as_deref(), "l_last", l, pos, &x);
+                if debug_etat {
+                    let n2: f32 = x.iter().map(|v| v * v).sum();
+                    let na: f32 = att.iter().map(|v| v * v).sum();
+                    let nd: f32 = down.iter().map(|v| v * v).sum();
+                    eprintln!("[etat] couche {l:3} pos {pos} : |x| {:.4e} · |att| {:.4e} · \
+|ffn| {:.4e}", n2.sqrt(), na.sqrt(), nd.sqrt());
+                }
+                self.prof[3] += tf.elapsed().as_secs_f64();
+                continue;
+            }
+            Self::matvec(pool, g, &lay.wgate, &hn, &mut gate, events, &mut paires[2], self.act_levels, self.act_thresh, tk(4), self.act_renorm, &mut scratch, self.seuil_push);
+            // --- capteur hebbien : espionne la co-activat
+… [2447 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M:%S; tail -3 work/portes/nuit-1213/passe.log; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log", "description": "Check pass progress again"}`
+
+  ```
+21:56:00
+    journaux : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1213
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          68 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+2
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1213-plan.md", "content": "# Nuit 13 → 14/12 — plan local (A6.2)\n\n**Objectif.** Répondre au manque n° 1 de `reports/rapport-flux-a6.2.md` § 7 : « aucun\nchronomètre par couche — la couche 0 ne se distingue pas de la 23 ». Ajo … [1611 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1213-plan.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | sed 's#tools/porte-##;s#\\.sh##' | grep -E \"memoire|pont|sonde|dhatu|atome\"; echo ---; for g in memoire pont sonde; do [ -f work/portes/nuit-full/porte-$g.log ] && { echo \"== $g\"; tail -2 work/portes/nuit-fu … [72 caractères tronqués]`
+
+  ```
+memoire
+n3-pont
+pont
+---
+== memoire
+coûter une seule paire, et elle refuse ce qu'elle ne peut pas faire. C'est la structure dont
+la mesure de C8 avait montré l'absence (l'état : R² −0,68 ; un tampon : 1,000).
+== pont
+    transport         : listes à échelle par bloc (2 octets/actif, écarts) · 1004 octets par flux (aller) · 1004 au retour · 43.7 % d'activité (392 neurones par flux) · 47 flux
+  ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p tools/porte-audit-drapeaux.sh", "description": "Read flag audit gate"}`
+
+  ```
+#!/bin/bash
+# porte-audit-drapeaux.sh — chaque drapeau du harnais laisse-t-il dans le FICHIER sa trace ?
+#
+# POURQUOI CETTE PORTE. Le dépôt a un audit des drapeaux du MOTEUR (« huit drapeaux analysés mais
+# jamais appliqués »). Le harnais vient de coûter **trois résultats faux publiés** pour la même
+# raison, et le 11/10 l'audit en a trouvé **deux de plus** :
+#
+#   · `--masque 0.25` ne masquait que les `nn.Linear` (5,8 % des poids) : l'occupation du fichier
+#     valait **83,9 %** là où le drapeau annonçait 26 %. Les chiffres d'E1 et d'E2 décrivaient
+#     l'attention seule, sans le dire ;
+#   · `--croissance` héritait du même défaut, et son gradient était lu sur `mod.weight.grad` — qui
+#     vaut `None` quand le poids est reparamétré, donc la croissance ne voyait **aucun** gradient.
+#
+# CE QU'ELLE VÉRIFIE : pour chaque drapeau, une propriété **lisible dans le fichier exporté**
+# (occupation, ratio de signes), comparée à ce que le drapeau promet — et **comparative** quand un
+# seuil absolu jugerait la théorie plutôt que le drapeau (la croissance se juge contre le même
+# masque statique, pas contre un pourcentage deviné).
+#
+# CE QU'ELLE NE VÉRIFIE PAS : les drapeaux sans trace atten
+… [1020 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | sed 's#.*/##' | grep -iE \"option|drapeau|audit\"; echo ---; grep -rln \"trace-flux\" tools/*.sh tools/*.py | head", "description": "Check flag-related gates"}`
+
+  ```
+porte-audit-drapeaux.sh
+---
+tools/porte-diff-couche.sh
+tools/portes.sh
+tools/calibre_modes.py
+tools/flux_codec.py
+tools/pont_recurrent.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -2 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+21:56
+2
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          68 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 10105,10132p journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md", "description": "Find ids30 generation command"}`
+
+  ```
+32:IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt}
+47:"$D" "$M" --tokenize --fichier "$TEXTE" --sortie "$T/jetons.txt" 2>&1 \
+96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 --ctx 1024 \
+107:APRES=$("$D" "$T/consolide.gguf" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 \
+  ```
+
+- **bash** `{"command": "ls /tmp/campagne24/ 2>/dev/null | head -5; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -c 4000 data/wiki_mix/propre/val.txt > /tmp/txt30.txt && timeout 300 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --tokenize --fichier /tmp … [166 caractères tronqués]`
+
+  ```
+ids_0.5B-Q8.txt
+fichier illisible: Error { kind: InvalidData, message: "stream did not contain valid UTF-8" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+timeout: the monitored command dumped core
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nb=open('data/wiki_mix/propre/val.txt','rb').read(8000); t=b.decode('utf-8',errors='ignore')[:3000]\nopen('/tmp/txt30.txt','w').write(t); print(len(t))\" && timeout 300 ./drave-core
+… [583 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"b=open('data/wiki_mix/propre/val.txt','rb').read(8000); t=b.decode('utf-8',errors='ignore')[:3000]; open('/tmp/txt30.txt','w').write(t); print(len(t))\" && timeout 300 ./drave-core/target/release/drave /home/stephane/Fas … [185 caractères tronqués]`
+
+  ```
+3000
+896 tokens écrits dans /tmp/ids30.txt (vocabulaire du modèle : 151936)
+réversibilité : texte reconstruit identique ✅ (3071 octets)
+-rw-r--r--. 1 stephane stephane 4167 13 déc 21:56 /tmp/ids30.txt
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 50,53p docs/pilotage/roadmap.md", "description": "Read roadmap A and N lines"}`
+
+  ```
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossible** (canaux QSFP0/QSFP1 dans le même triplet, refclk QSFP0 non HSSI) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit par le
+… [2157 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M:%S; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+21:56:38
+2
+  porte-adaptateur-sortie ✅                          68 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M:%S; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -3 work/portes/nuit-1213/passe.log", "description": "Check pass progress after wait"}`
+
+  ```
+22:06:45
+19
+  porte-coalescence      ✅                           0 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  porte-codec-listes     ✅                           1 s    ✅ porte-codec-listes : verte
+  porte-consolidation    ✅                          70 s    ✅ porte tenue (fusion exacte : nulle ⇒ identique, réelle ⇒ visible, lecteur ⇒ hors fichier)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json\nd=json.load(open('reports/flux-a6.2.json'))\ndef show(o, pre=''):\n    if isinstance(o,dict):\n        for k,v in o.items():\n            if isinstance(v,(dict,list)): print(pre+k, type(v).__name__, le … [234 caractères tronqués]`
+
+  ```
+schema = drave.a6.2-flux
+version = 1
+date = 2026-12-01
+ligne = A6.2
+titre = le flux d'activations mesuré à part du chargement ; le joint experts du 30B est en RAM
+modele dict 6
+  nom = Qwen2.5-0.5B-Q8_0.gguf
+  chemin = models/Qwen2.5-0.5B-Q8_0.gguf
+  octets = 531068480
+  couches = 24
+  hidden = 896
+  quantification = Q8_0
+dispositif dict 11
+  harnais list 2
+  depouillement = work/flux-a6.2/depouille.py
+  jetons = 128
+  contexte = 256
+  threads = 20
+  ids = /tmp/ids30.txt
+  froid = posix_fadvise(POSIX_FADV_DONTNEED) sur le fichier du modèle
+  chaud = même passe immédiatement après, sans éviction
+  lecture = /usr/bin/time -v File system inputs (blocs de 512 o)
+  trace = --trace-flux (DRVF v2, 3 o par activation)
+  repetitions = 3 par cellule pour les 4 cellules froid/chaud × sans/avec trace
+mesure dict 6
+  passes dict 7
+    A_froid_128 dict 8
+      ppl = 22.7321
+      tokens = 127
+      chargement_s = 3.167731109
+      calcul_moteur_s = 5.2
+      mur_s = 9.14
+      lus_blocs512 = 1029496
+      lus_Mio = 502.7
+      rss_Mio = 652.2
+    B_chaud_128 dict 8
+      ppl = 22.7321
+      tokens = 127
+      chargement_s = 1.271975716
+      calcul_moteur_s = 4.3
+      mur_s = 6.23
+      lus_blo
+… [9122 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p tools/porte-memoire.sh", "description": "Read a gate script as a model"}`
+
+  ```
+#!/bin/bash
+# porte-memoire.sh — C8 : la MÉMOIRE de la région frontière, retenue HORS du réseau.
+#
+# POURQUOI ELLE EXISTE. La tâche fermée de C8 (poursuivre un signal) n'était pas résolue, et la
+# mesure a nommé la cause : l'état de sortie porte le signal **courant** (R² 0,992) mais pas celui
+# d'il y a 8 pas (R² −0,681, y compris pour une lecture non linéaire) ; un tampon remis **en
+# entrée** ne le rend que partiellement (+0,283) ; une **ligne à retard** le rend exactement
+# (1,000). Autrement dit : **retenir demande une structure qui ne passe pas par la
+# transformation du réseau** (reports/rapport-c8-peripherie.md). Le moteur l'a maintenant :
+# `--memoire K` retient les K derniers signaux injectés, `--sortie-memoire F` les écrit.
+#
+# Ce que la porte verrouille, et pourquoi chacun :
+#   1. **la mémoire est EXACTE** (au bit près) : c'est un tampon, pas un approximateur — la
+#      comparaison se fait en f32 des DEUX côtés (comparer des octets écrits en f32 à des flottants
+#      relus en f64 fabrique un écart de 5,9e-08 qui n'existe pas) ;
+#   2. **elle ne coûte AUCUNE paire** : la mémoire ne traverse aucune couche ⇒ les paires par
+#      décision doivent être identiques avec et 
+… [1684 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -2 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+22:16
+31
+  porte-flux             ✅                          25 s    mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 16); do python3 - <<'EOF'\nfrom datetime import datetime\nfrom pathlib import Path\np = Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\nt = p.read_text()\nimport re\nh = datetime.now().strftime … [251 caractères tronqués]`
+
+  ```
+started background job bash-111
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+22:27
+32
+  porte-gain             ✅                         214 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+22:37
+34
+  porte-harnais-invariants ✅                         109 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+22:47
+36
+  porte-horloge          ✅                          25 s    ✅ borne atteinte : arrêt EXPLICITE (code 5) et AUCUNE perplexité rendue
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep \"Heartbeat\" journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md; python3 tools/sessions.py --check --strict; echo \"[exit $?]\"", "description": "Verify heartbeat keeper and plan check"}`
+
+  ```
+- **Heartbeat** : 2026-12-13 22:47
+  ✅ plans cohérents
+[exit 0]
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+22:58
+43
+  porte-m5-brouillon     ✅                           0 s    ✅ brouillon déclaré (cibles [37,38,39]) et porté : 75 tenseurs, 41 263 M poids
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+23:08
+72
+  porte-occupation-moteur ✅                          56 s  ✅ porte occupation du moteur : la ligne « occupation des poids » est annoncée, elle COLLE à
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+23:18
+76
+  porte-peripherie       ✅                          16 s  PORTE TENUE : l'entrée est injectée, la sortie est écrite, le délai est exact, les refus sont
+  ```
+
+- **job_kill** `{"job_id": "bash-111", "reason": "Remplacement par un gardien qui couvre jusqu'à la porte-sessions"}`
+
+  ```
+requested cancellation of job bash-111
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do python3 - <<'EOF'\nfrom datetime import datetime\nfrom pathlib import Path\nimport re\np = Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\nt = p.read_text()\nh = datetime.now().strftime … [250 caractères tronqués]`
+
+  ```
+started background job bash-119
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+23:28
+80
+  porte-produit          ✅                         162 s  ✅ porte produit verte
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -1 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+23:38
+85
+  porte-reflexe          ✅                         149 s    ✅ 3. l'accord est mesuré AVANT (0.4 %) et APRÈS — la mesure est branchée
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; grep -c \"^  porte-\" work/portes/nuit-1213/passe.log; tail -2 work/portes/nuit-1213/passe.log", "description": "Check pass progress"}`
+
+  ```
+23:48
+96
+  porte-topologie        ✅                          95 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          26 s    ✅ la trace fausse est détectée et nommée
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"porte-(sessions|indice|melange|vision)\" work/portes/nuit-1213/passe.log; echo ---; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-1213/registre.txt 2>/dev/null | wc -l; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-1213/registr … [60 caractères tronqués]`
+
+  ```
+porte-indice           ❌ code 1                  846 s    ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, questio
+  porte-melange          ❌ code 1                  106 s    ❌ l'état de A ne rend pas le code de A dans une
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+---
+2
+porte-indice 1 846
+porte-melange 1 106
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 900000, "wait": true}`
+
+  ```
+EXIT=1
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète terminée : je lis le verdict et je clôture Mémoire & pont
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -8 work/portes/nuit-1213/passe.log; echo ---; awk '$1 ~ /^porte-/ && $2' work/portes/nuit-1213/registre.txt; echo ---; tail -3 work/portes/nuit-1213/registre.txt; date +%H:%M", "description": "Read final gate pass verdict"}`
+
+  ```
+--- porte-melange ---
+    === 1. prélever l'état FINAL depuis l'INFÉRENCE (même numérotation) ===
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.KhFEOjhu1i/etatA
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.KhFEOjhu1i/etatB
+    === 2. CALIBRATION : quelle position porte vraiment le contenu ? ===
+      ❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1213
+---
+porte-indice 1 846
+porte-melange 1 106
+---
+porte-trace 0 26
+porte-vision 0 552
+--- 95 vertes, 2 rouges ---
+23:52
+  ```
+
+- **job_kill** `{"job_id": "bash-119", "reason": "Passe terminée : plus besoin du gardien de heartbeat"}`
+
+  ```
+requested cancellation of job bash-119
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Heartbeat\\|Prochaine action\\|État\" journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md; echo ---; sed -n 20,36p journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md", "description": "Read session plan  … [16 caractères tronqués]`
+
+  ```
+4:> et passe `État : terminé` quand la session se retire.
+13:- **Heartbeat** : 2026-12-13 23:48
+14:- **Prochaine action** : la **passe complète des portes** (en cours), puis la clôture.
+16:- **État** : actif
+---
+Écrire la premier résultat qui relie **ce que le réseau peut lire** et **ce qu'il utilise** : la courbe
+en k de la mémoire de travail, et la profondeur du pont dhātu × V14 sur une langue que le décomposeur
+ne couvre pas.
+
+## Stratégie
+
+1. **N5-k** (GPU0) : k ∈ {1,2,4,8,16}, gelé et entraîné, une graine ; k=2 et k=8 à deux graines ;
+   puis LoRA sur les **premières** vs les **dernières** couches (k=8).
+2. **N6.7-fr** (CPU) : le pont sur le français, avec l'artefact V14 français (`reports/lexique-v14-30k.npz`)
+   comme « décomposeur » et les listes de dhātu françaises ; contrôles : table permutée, atomes mélangés,
+   couverture déclarée.
+3. **N6.2-3B** (GPU1) : les 14 atomes sont-ils dans l'état d'un Qwen2.5-3B ? ridge LOO sur ACP,
+   1 000 permutations, par atome ; le contrôle : le même texte en anglais.
+4. **R2.1** (GPU1, si le temps) : l'indice en section 2, la question après la section 5, avec citation ;
+   gist contre closed-book contre lecture intégrale.
+
+## Objectif fi
+… [3 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"session\" tools/verifie_en_cours.py | head -20; echo ---; grep -n \"session\" tools/revue_documentation.py | head -10", "description": "Check session count validation"}`
+
+  ```
+2:"""verifie_en_cours.py — l'état doit rester court, structuré, reprenable et multi-session.
+7:  3. « Sessions en cours » : une sous-section `### Session ...` par session active, avec
+68:def sessions(section: str) -> list[tuple[str, str]]:
+94:    blocs = sessions(corps_section(texte, "Sessions en cours"))
+102:                alertes.append(f"session « {titre} » ne dit pas « {champ} »")
+143:    print(f"  en-cours · {n} mots · {len(SECTIONS)} sections · {len(blocs)} session(s) · "
+146:        print("  ✅ état court, structuré, multi-session et reprenable")
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md | head -50", "description": "Read cost session plan"}`
+
+  ```
+# Plan de session — le coût des deux usages de DeepSeek
+
+> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :
+> l'humain demande d'optimiser la consommation de **nuit à plein tarif** et de séparer deux
+> usages confondus — **DeepSeek dans DSH** (l'agent) et **DeepSeek comme professeur** (les
+> scripts de `tools/llm/`).
+
+- **Session** : `a9775987-49a7-4c03-82b1-375e8f0c5e03`
+- **Rôle** : **Coût** — mesurer les deux usages de l'API, nommer la confusion, poser la règle
+  de la fenêtre pleine et les leviers chiffrés.
+- **Périmètre** : `tools/cout_api.py`, `reports/rapport-cout-deux-usages.md`,
+  `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
+  `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
+- **Heartbeat** : 2026-11-24 08:55 EST
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
+  **routeur**, **préemption**.
+- **État** : en pause
+- **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
+  hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `aut
+… [1498 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p docs/pilotage/en-cours.md", "description": "Read current state top"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-13, 22 h 15 HNE (nuit locale : **Listes close**, **Mémoire & pont** à la passe complète ; matériel : **MAC/PCS 40G construit**, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 013 f. / 1 497 JSON)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `9a4
+… [3284 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 60,115p tools/verifie_en_cours.py", "description": "Read state validator session rules"}`
+
+  ```
+suivant = re.search(r"^## ", texte[debut:], re.M)
+    return texte[debut: debut + suivant.start()] if suivant else texte[debut:]
+
+
+def puces(section: str) -> list[str]:
+    return [l.strip("- ").strip() for l in section.splitlines() if l.startswith("- ")]
+
+
+def sessions(section: str) -> list[tuple[str, str]]:
+    """Rend [(titre, corps)] des sous-sections `### ...` de « Sessions en cours »."""
+    titres = list(re.finditer(r"(?m)^### (.+)$", section))
+    blocs = []
+    for i, m in enumerate(titres):
+        debut = m.end()
+        fin = titres[i + 1].start() if i + 1 < len(titres) else len(section)
+        blocs.append((m.group(1).strip(), section[debut:fin]))
+    return blocs
+
+
+def main() -> int:
+    alertes: list[str] = []
+    if not FICHIER.exists():
+        print(f"  ❌ {FICHIER.relative_to(RACINE)} manque")
+        return 1
+    texte = FICHIER.read_text(encoding="utf-8")
+    n = mots(texte)
+    if n > 2000:
+        alertes.append(f"{n} mots > budget 2 000")
+    if not re.search(r"^\*\*Mis à jour : 2026-\d\d-\d\d", texte, re.M):
+        alertes.append("date « Mis à jour : AAAA-MM-JJ » absente")
+    for section in SECTIONS:
+        if f"## {section}" not in texte:
+            al
+… [947 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"CHAMPS_SESSION\" -A3 tools/verifie_en_cours.py", "description": "Read required session fields"}`
+
+  ```
+35:CHAMPS_SESSION = (
+36-    "**Id**",
+37-    "**Rôle**",
+38-    "**Plan**",
+--
+100:        for champ in CHAMPS_SESSION:
+101-            if champ not in corps:
+102-                alertes.append(f"session « {titre} » ne dit pas « {champ} »")
+103-
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 35,50p tools/verifie_en_cours.py", "description": "List required session fields fully"}`
+
+  ```
+CHAMPS_SESSION = (
+    "**Id**",
+    "**Rôle**",
+    "**Plan**",
+    "**Ambition**",
+    "**Stratégie**",
+    "**Objectif final**",
+    "**Ce qu'elle fait**",
+    "**Ce que font les autres**",
+    "**Prochaine action**",
+    "**Bloquants**",
+    "**Journal**",
+)
+CHANTIERS = ("**A — le moteur**", "**B — l'intelligence**", "**N — le natif**", "**R — le lecteur**")
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\n\n# ---------- 1. plan de la session Mémoire & pont ----------\np = Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\nt = p.read_text()\nt = t.replace('- **Prochaine a … [4164 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1808 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+[sessions 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\n\n# ---------- roadmap ----------\np = Path('docs/pilotage/roadmap.md')\nt = p.read_text()\nt = t.replace(\"le format vit par le **bus** (÷2,67) et le **code d'adresses** (−38 %) ([fiche]( … [1379 caractères tronqués]`
+
+  ```
+ok
+50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossible** (canaux QSFP0/QSFP1 dans le même triplet, refclk QSFP0 non HSSI) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit 
+… [1244 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; echo \"---\"; python3 tools/verifie_journal.py 2>&1 | tail -3; echo \"---\"; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -3", "description": "Run docs review and journal c … [7 caractères tronqués]`
+
+  ```
+revue de documentation · 1060 fiche(s) · 1544 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-14, le dernier commit date du 2026-12-13
+---
+  journal · 71 jour(s) · 298 session(s) · 3680 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+---
+     → mettre à jour docs/pilotage/en-cours.md (l'état du travail, les questions ouvertes, ce qui est
+       nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+       que personne ne peut lire.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,80p .git/hooks/pre-commit 2>/dev/null", "description": "Read pre-commit hook"}`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [234 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/references-non-regression.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md && git commit -m \"Sessions — clôture de Mémoire & pont (9a4f27c3) :  … [160 caractères tronqués]`
+
+  ```
+started background job bash-136
+  ```
+
+- **job_output** `{"job_id": "bash-136", "timeout_ms": 240000, "wait": true}`
