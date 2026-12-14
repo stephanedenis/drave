@@ -6245,3 +6245,99 @@ started background job bash-301
   ```
 
 - **job_output** `{"job_id": "bash-301", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 8ccd0643a] A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)
+ 12 files changed, 504 insertions(+), 24 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; echo ---; git status --short; echo ---; git log --oneline --since='2026-12-13 21: … [80 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1065 fiche(s) · 1549 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 72 jour(s) · 299 session(s) · 3704 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+---
+ M reports/rapport-placement-lot.md
+ m tools/structures
+---
+17
+10:34
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-f35c69b8-b0d7-4cdf-a195-41865f79b314","revision":1,"objective":"Compléter les sessions compatibles avec le régime de nuit, en local d'abord, jusqu'à 08:00 HNE : (1) clore 1fb7c4cb (Listes) — livrables et portes vérifiés, plan à terminé, état/roadmap/journal, commit ; (2) clore 9a4f27c3 (Mémoire & pont) après la passe complète des portes — mêmes preuves ; (3) avancer la file locale ensuite (A6.2 : chronomètre par couche + compteur de flux HC, fiche + JSON + commit ; puis la ligne suivante de la file). Chaque fait mesuré, écrit dans reports/ et journal/, committé ; bilan final à 08:00.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --stat reports/rapport-placement-lot.md; git diff reports/rapport-placement-lot.md | head -30", "description": "Inspect uncommitted placement fiche change"}`
+
+  ```
+reports/rapport-placement-lot.md | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+diff --git a/reports/rapport-placement-lot.md b/reports/rapport-placement-lot.md
+index ff3eae568..6190de22a 100644
+--- a/reports/rapport-placement-lot.md
++++ b/reports/rapport-placement-lot.md
+@@ -60,8 +60,10 @@ $D "$M" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 --lot 32 --chrono-
+   jetons. Le flux par jeton passe de **1,097 Go** à **0,247 Go** : c'est le **même chiffre**
+   que le compteur d'octets, appliqué au placement.
+ - **La PPL ne bouge pas** : 19,6937 contre 19,7003 (**−0,03 %**). Le lot n'est pas une
+-  approximation grossière ; la petite différence est la **non-equivalence du lot** (A8.3c),
+-  qui valait 1,90 % sur un autre modèle — elle **dépend du modèle**.
++  approximation grossière ; la petite différence est la **non-equivalence du lot**. Elle valait
++  **1,90 %** sur le **même 0,5B coupé à 12 couches** (A8.3c/d) ; sur le 0,5B **plein**, le lot
++  8/32/128 donne **22,7297** contre **22,7321** (0,01 %). La non-equivalence est donc
++  **amplifiée par la coupe**, pas par le modèle seul.
+ - **Les trois passes lot 32 sont identiques** : même PPL (19,6937), même c
+… [1034 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,80p tools/verifie_etat_a_jour.py", "description": "Read state-line hook rule"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [2088 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom pathlib import Path\np = Path('docs/pilotage/en-cours.md'); t = p.read_text()\ndef rep(old, new):\n    global t\n    assert t.count(old) == 1, old[:70]\n    t = t.replace(old, new)\nrep(\"sur le 0,5B, profil * … [988 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 1 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-placement-lot.md docs/pilotage/en-cours.md && git commit -m \"A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %\" 2>&1 | tail -6", "description": … [64 caractères tronqués]`
+
+  ```
+started background job bash-306
+  ```
+
+- **job_output** `{"job_id": "bash-306", "timeout_ms": 240000, "wait": true}`

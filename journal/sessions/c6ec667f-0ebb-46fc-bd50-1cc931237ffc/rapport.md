@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 12.8 h |
+| Durée | 12.9 h |
 | Tours | 3 |
-| Messages | 353 |
-| Appels d'outils | 394 |
+| Messages | 359 |
+| Appels d'outils | 401 |
 | Fichiers touchés | 10 |
-| Commandes | 301 |
+| Commandes | 306 |
 | Sous-agents | 0 |
-| Commits | 18 |
+| Commits | 19 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -60,7 +60,7 @@
 
 ### Tour 3 — où en est-on?
 
-*6 appels d'outils.* Actions notables :
+*13 appels d'outils.* Actions notables :
 
 - bash — Analyze Q4_0 chrono results
 - bash — Add Q4_0 regime to chrono JSON
@@ -68,6 +68,12 @@
 - bash — Trim state to fit word budget
 - bash — Commit Q4_0 chrono result
 - job_output
+- bash — Final checks and night commit count
+- get_goal
+- bash — Inspect uncommitted placement fiche change
+- bash — Read state-line hook rule
+- bash — Add non-equivalence clause within state budget
+- bash — Commit placement fiche correction
 
 **Synthèse produite :**
 
@@ -150,7 +156,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 261 autres
+- … et 266 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -309,4 +315,5 @@
 - A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)" 2>&1 | tail -6
 - Portes — passe finale 98 portes : 96 vertes, 2 tolérées ; R2.1 corrigé au rapport de session ; corrélations du placement au JSON" 2>&1 | tail -6
 - A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)" 2>&1 | tail -6
+- A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %" 2>&1 | tail -6
 

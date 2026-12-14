@@ -60,8 +60,10 @@ $D "$M" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 --lot 32 --chrono-
   jetons. Le flux par jeton passe de **1,097 Go** à **0,247 Go** : c'est le **même chiffre**
   que le compteur d'octets, appliqué au placement.
 - **La PPL ne bouge pas** : 19,6937 contre 19,7003 (**−0,03 %**). Le lot n'est pas une
-  approximation grossière ; la petite différence est la **non-equivalence du lot** (A8.3c),
-  qui valait 1,90 % sur un autre modèle — elle **dépend du modèle**.
+  approximation grossière ; la petite différence est la **non-equivalence du lot**. Elle valait
+  **1,90 %** sur le **même 0,5B coupé à 12 couches** (A8.3c/d) ; sur le 0,5B **plein**, le lot
+  8/32/128 donne **22,7297** contre **22,7321** (0,01 %). La non-equivalence est donc
+  **amplifiée par la coupe**, pas par le modèle seul.
 - **Les trois passes lot 32 sont identiques** : même PPL (19,6937), même compteur (2 766
   lectures, 7,919 Go), même somme à **0,5 %** (122,3–123,4 ms). Le lot est **déterministe**.
 - **Le profil par couche change avec le lot** : la part du MLP tombe de 78,1 % à **69,4 %**
@@ -97,7 +99,11 @@ $D "$M" --ppl /tmp/ids30.txt --limit 32 --ctx 64 --threads 20 --lot 32 --chrono-
 - **Le temps inclut l'état du cache** : la 1re passe lot 1 était à froid partiel ; les
   passages chauds restent sensibles aux pages et aux fils.
 - **Le lot 32 n'est pas bit-identique au lot 1** : 19,6937 contre 19,7003. La différence est
-  petite ici, mais c'est une **non-equivalence**, pas une égalité.
+  petite ici (0,03 %), mais c'est une **non-equivalence** — et elle atteint **1,90 %** sur la
+  coupe 0:12 du 0,5B (A8.3c), alors que le 0,5B **plein** ne bouge que de **0,01 %**.
+- **La coupe est un facteur** : la non-equivalence du lot n'est pas une propriété du seul
+  modèle ; elle est amplifiée par le chemin partiel (0:12), et le lot 32 du 30B (−0,03 %) est
+  dans le régime **plein**.
 
 ## 6. Prochaine action
 
