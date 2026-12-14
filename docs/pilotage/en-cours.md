@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG**, **3/4** cartes programmées, **1-3.3/1-3.4 saines**, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 066 f. / 1 550 JSON**)**
+**Mis à jour : 2026-12-14, 13 h 50 HNE (nuit close : Listes et Mémoire & pont **closes** ; A6.2 **clos** ; passe **96/98** ; matériel : **3/4 JTAG** (`1-3.2` câble, `1-3.3` oscillante), **1-3.4 saine**, **0/2 liens** ; NIC x8, 2 ports 40G ; **1 066 f. / 1 550 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -38,7 +38,7 @@ trois JSON). Passe complète de la nuit : **95/97**, 2 rouges **tolérées** (`i
 
 ## Ce qui est en cours
 
-**A5.4 — 3/4 JTAG, 2 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« Maybe the USB cable is bad? »). Cartes reprogrammées (`ring_top.svf`) : `1-3.3`/`1-3.4` = **0xA5A501E6** (TX stable), `1-3.1` = **0xA5A501E4** (TX arrêté). NIC **carrier 0** ; optique **4/4** avant (ancien design `0xA5A501E0`), **2/4** (`p6p1`) et **3/4** (`p6p2`) après (design courant, voie 1 éteinte). Reste : câble de `1-3.2`, **voie 1** du design, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+**A5.4 — 3/4 JTAG, 1-3.3 oscillante, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« câble ? ») ; `1-3.3` **oscille** (déconnexions ; FPGA `0xFFFFFFFF`), `1-3.1` = **0xA5A501E4** (TX arrêté), `1-3.4` = **0xA5A501E6** (TX stable). NIC **carrier 0** ; l'optique **suit le câblage** (`ch1` puis `ch2` ; `p6p2` **4/4** à 14 h 50). Reste : câbles `1-3.2`/`1-3.3`, **voie 1**, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 

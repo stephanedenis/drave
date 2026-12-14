@@ -7,14 +7,14 @@
 | Identifiant | `c6ec667f-0ebb-46fc-bd50-1cc931237ffc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-13 21:40 |
-| Durée | 16.0 h |
-| Tours | 4 |
-| Messages | 399 |
-| Appels d'outils | 443 |
+| Durée | 17.2 h |
+| Tours | 5 |
+| Messages | 422 |
+| Appels d'outils | 466 |
 | Fichiers touchés | 11 |
-| Commandes | 344 |
+| Commandes | 364 |
 | Sous-agents | 0 |
-| Commits | 20 |
+| Commits | 21 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -33,6 +33,8 @@
 **Tour 3** — où en est-on?
 
 **Tour 4** — reteste les 4 connexions usb et continue
+
+**Tour 5** — reteste les 4 connexions usb et continue
 
 ## 2. Déroulé, étape par étape
 
@@ -108,7 +110,7 @@
 
 ### Tour 4 — reteste les 4 connexions usb et continue
 
-*40 appels d'outils.* Actions notables :
+*50 appels d'outils.* Actions notables :
 
 - bash — List FT232H USB devices on the rig
 - bash — Check FPGA work dir and current A5.4 state
@@ -124,11 +126,66 @@
 - bash — Compare local and rig SVF hashes
 - bash — Program the 3 reachable FPGA cards
 - bash — Find OMA measurement command in digest
-- … et 25 autres
+- … et 35 autres
 
 **Synthèse produite :**
 
-⏵ Résultat : 3 JTAG sur 4 (1-3.2 : « câble USB peut-être mauvais »), 2 cartes saines, lien down — je consigne
+⏵ Retest USB fait et consigné ; le lien reste bloqué par le matériel
+
+\## Retest des 4 USB et suite A5.4
+
+**Résultat du retest — 3 liaisons sur 4 :**
+
+| carte | état | preuve |
+|---|---|---|
+| **1-3.1** | ✅ présente | FT232H, lu et reprogrammé |
+| **1-3.2** | ❌ **absente** | le port 2 du hub échoue : `usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?` (×4) → `attempt power cycle` → `unable to enumerate USB device` |
+| **1-3.3** | ✅ présente | FT232H, lu et reprogrammé |
+| **1-3.4** | ✅ présente | FT232H, lu et reprogrammé |
+
+J'ai aussi fait un **cycle `authorized 0 → 1` du hub** pour réessayer : les 3 cartes présentes ré-énumèrent bien (`1-3.1`, `1-3.3`, `1-3.4`), et **1-3.2 échoue au même port**. Le noyau désigne le **câble** (ou le port du hub) : c'est à échanger physiquement — côté carte, rappel de la dernière session : `J3`/`CN1` et l'aiguillage `U75` (et `JP1`).
+
+**Reprogrammation des 3 cartes joignables** (`ring_top.svf`, md5 `3912e270…`, 20 commandes, 0 erreur, ~43 s chacune) :
+
+| carte | avant | après | `tx_stable` |
+|---|---|---|---|
+| 1-3.1 | `0xA5A501E0` | **`0xA5A501E4`** | **0** (TX arrêté) |
+| 1-3.3 | `0xA5A501E0` | **`0xA5A501E6`** | **1** |
+| 1-3.4 | `0xA5A501E0` | **`0xA5A501E6`** | **1** |
+
+**Optique et lien — un fait nouveau :**
+- **Avant** reprogrammation (cartes sur l'ancien design `0xA5A501E0`) : le NIC voyait **4/4 voies sur les deux ports** (`p6p1` : −24,2/−24,7/−22,3/−16,5 dBm ; `p6p2` : −23,7/−22,8/−22,3/−17,0).
+- **Après** (design courant) : **2/4** sur `p6p1` (voies 1 et 2 à −40) et **3/4** sur `p6p2` (voie 1 à −40) — le motif déjà connu du design courant.
+- **Le lien reste down** : `carrier 0`, `Link detected: no`, `phys_state: 3 Disabled` sur les deux ports ; le biais laser du NIC est normal (6,4–7,6 mA).
+
+Donc le trajet **FPGA → NIC peut porter 4/4** (mesuré sur l'ancien design) : la voie 1 perdue n'est pas un état fixe de la fibre, elle dépend du **TX du design courant** (ou de la table de voies) ; et le sens **NIC → FPGA** n'a pas été re-mesuré depuis (il lisait 0/4 en I2C).
+
+**Consigné et committé** : `reports/rapport-usb-4-liens.md`, `reports/usb-4-liens.json`, `docs/pilotage/en-cours.md` — commit `f69481f31`. Revue de documentation et état **verts** ; l'arbre est propre (hors le sous-module `tools/structures`).
+
+**Ce qu'il me faut de toi pour débloquer le lien :**
+1. **Échanger le câble USB (ou le port) de la carte 1-3.2** — je relance le test des 4 immédiatement après.
+2. Pour le lien : le **DAC 40G passif** (ou 
+… [409 caractères tronqués]
+
+### Tour 5 — reteste les 4 connexions usb et continue
+
+*13 appels d'outils.* Actions notables :
+
+- bash — Retest the four USB links on the rig
+- bash — Check NIC carrier and optical power now
+- bash — Read current card statuses before reprogramming
+- bash — Reprogram the 3 cards with current design
+- job_output
+- bash — Recheck USB devices after 1-3.3 dropped
+- bash — Reprogram 1-3.3 and read all statuses
+- bash — Wait, recheck USB and optical state
+- bash — Record second USB retest in report and JSON
+- bash — Update A5.4 state with second retest
+- bash — Commit second USB retest
+
+**Synthèse produite :**
+
+⏵ Toujours 3/4 USB (1-3.2 échoue) ; les cartes sont retombées sur l'ancien design — je les reprogramme
 
 ## 3. Travail accompli
 
@@ -190,7 +247,7 @@
 - **T1** Find previous experiment commands in reports
 - **T1** Read A6.2 flow report
 - **T1** Find A6.2 instrumentation tools
-- … et 304 autres
+- … et 324 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -351,4 +408,5 @@
 - A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)" 2>&1 | tail -6
 - A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %" 2>&1 | tail -6
 - A5.4 — retest des 4 USB : 3/4 (1-3.2 câble/port hub), 1-3.3/1-3.4 saines, 1-3.1 TX arrêté ; NIC 4/4 avant, 2-3/4 après, lien down" 2>&1 | tail -6
+- A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage" 2>&1 | tail -5
 

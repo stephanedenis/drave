@@ -75,6 +75,21 @@ rapporte pas de puissance d'émission courante (`-inf` sur les seuils), et le po
 **Suite** : 1. rebrancher / échanger le **câble USB de `1-3.2`** (port 2 du hub) ; 2. la
 **voie 1** du design courant ; 3. re-mesurer le **sens NIC → FPGA** ; 4. le **DAC/CDR**.
 
+## 6. Deuxième retest (14 h 45) : 1-3.3 oscillante, optique mouvante
+
+**USB** : toujours **3/4** (`1-3.1`, `1-3.3`, `1-3.4`). `1-3.2` reste absent (port 2 du hub,
+`Cannot enable. Maybe the USB cable is bad?`). **`1-3.3` est devenue instable** : elle s'est
+déconnectée et ré-énumérée deux fois en ~10 min (Device 087 → 092), et la programmation a
+échoué sur `LIBUSB_ERROR_NO_DEVICE` — son FPGA est resté **non configuré (`0xFFFFFFFF`)**.
+`1-3.1` (`0xA5A501E4`) et `1-3.4` (`0xA5A501E6`) sont stables et programmées.
+
+**Optique** : elle bouge pendant les manipulations physiques — `p6p1` 3/4 puis 2/4, `p6p2`
+3/4 puis **4/4** à 14 h 50 ; **la voie éteinte suit le câblage** (`ch1` puis `ch2`), ce n'est
+donc pas une voie fixe du design, c'est le brin/connecteur. `carrier 0` sur les deux ports.
+
+**À faire** : échanger/refixer le **câble de `1-3.2`** (port 2 du hub) et vérifier celui de
+**`1-3.3`** (oscillante) ; puis reprogrammer `1-3.3` et relancer le lien.
+
 ## 5. Fichiers
 
 - **Fiche** : `reports/rapport-usb-4-liens.md` · **JSON** : `reports/usb-4-liens.json`
