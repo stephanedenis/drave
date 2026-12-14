@@ -9,12 +9,12 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 0.6 h |
 | Tours | 1 |
-| Messages | 135 |
-| Appels d'outils | 234 |
+| Messages | 144 |
+| Appels d'outils | 244 |
 | Fichiers touchés | 12 |
-| Commandes | 189 |
+| Commandes | 196 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*234 appels d'outils.* Actions notables :
+*244 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 205 autres
+- … et 212 autres
 
 **Synthèse produite :**
 
-⏵ Contrôles complémentaires N4.9 : base 34 M et SFT lr 2e-4
+⏵ Attente du contrôle multi-graines et du commit N4.9
 
 ## 3. Travail accompli
 
@@ -68,7 +68,7 @@
 | `tools/banc_palier1_critere.py` | 1 | 0 |
 | `docs/pilotage/natif-plan.md` | 0 | 3 |
 | `reports/rapport-palier1-critere.md` | 1 | 0 |
-| `reports/rapport-n4-consignes-142m.md` | 1 | 0 |
+| `reports/rapport-n4-consignes-142m.md` | 2 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -112,7 +112,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 149 autres
+- … et 156 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -252,4 +252,5 @@
 - N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé" 2>&1 | tail -3
 - N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés" 2>&1 | tail -4
 - N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)" 2>&1 | tail -3
+- N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40" 2>&1 | tail -3
 

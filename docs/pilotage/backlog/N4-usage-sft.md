@@ -15,7 +15,7 @@ Le service tourne (69 octets, 611 ms) mais le SFT mémorise : 24/24 vus, 0/4 ten
 
 Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/200, pas d'alignement SFT.
 
-**N4.9 (14/12)** : sur le **142 M q28**, les consignes courtes généralisent aux **mots tenus** — **35/40** en préfixe (34 M : 0/40 ; base q28 : 0/40), **40/40** sur l'échantillon vu, **0 overlap** ; **exact 0/40** : l'arrêt n'est pas appris (pas de jeton de fin dans la cible). Les 5 échecs sont accentués (`île` 1/4) ([fiche](../../../reports/rapport-n4-consignes-142m.md)).
+**N4.9 (14/12)** : les consignes courtes généralisent aux **mots tenus** — **142 M q28 : 35/40** en préfixe ; **34 M pré-entraîné (`mix1024-60k`) : 27/40 (lr 1e-4) et 31/40 (lr 2e-4)** ; base 0/40 ; **40/40** sur l'échantillon vu ; **0 overlap** ; **exact 0/40** : l'arrêt n'est pas appris (pas de jeton de fin dans la cible). N4.8 (34 M `prof20k`, 0/40) : init absente, non rejouée. Les 5 échecs du 142 M sont accentués (`île` 1/4) ([fiche](../../../reports/rapport-n4-consignes-142m.md)).
 
 ## La porte
 

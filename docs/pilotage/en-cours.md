@@ -48,7 +48,7 @@
 
 ## Ce qui est en cours
 
-**N4.9 (14/12) — consignes courtes sur 142 M.** Mots tenus : **35/40** préfixe (34 M, base q28 : 0/40), **40/40** vus ; **exact 0/40** (sans jeton de fin) ; échecs accentués (`île`) ([fiche](../../reports/rapport-n4-consignes-142m.md)).
+**N4.9 (14/12) — consignes courtes.** Mots tenus : **35/40** préfixe au 142 M, **27–31/40** au 34 M pré-entraîné (base 0/40) ; **exact 0/40** (sans jeton de fin) ; échecs accentués (`île`) ([fiche](../../reports/rapport-n4-consignes-142m.md)).
 
 **N — critère palier 1 v2 (14/12).** Pré-enregistré ; **q28 142 M refusé d'une règle** (boucle 8 o, 1/3), **73 M de deux**, **34 M de trois** ; contrôles refusés ; q28 V14 **0,681**, ciment **0,595**, 3/3 GV ([fiche](../../reports/rapport-palier1-critere.md)).
 

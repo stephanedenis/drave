@@ -501,7 +501,7 @@
 | [rapport-n3.5e-generation.md](rapport-n3.5e-generation.md) | N3.5e — la génération est répartie sur deux processus TCP |
 | [rapport-n3.5f-positions.md](rapport-n3.5f-positions.md) | N3.5f — la position est vérifiée à chaque pas |
 | [rapport-n3.6-service-briques.md](rapport-n3.6-service-briques.md) | N3.6 — le pont, le placement et le seuil composent dans le service |
-| [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes sur le 142 M q28 : 35/40 sur mots tenus (contre 0/40 au 34 M), mais l'arrêt n'est pas appris (exact 0/40) |
+| [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
 | [rapport-n4-dessin-b.md](rapport-n4-dessin-b.md) | N4 — le chemin court entraîné (dessin B) : ÷1,2 à ÷1,9 selon la profondeur, et deux corrections de mesure |
 | [rapport-n4-porte-execution.md](rapport-n4-porte-execution.md) | N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24) |
 | [rapport-natif-exploitable.md](rapport-natif-exploitable.md) | Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11) |

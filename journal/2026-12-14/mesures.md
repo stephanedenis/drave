@@ -4,13 +4,14 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 10:34 | `2384166c6` | A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 % | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 14:51 | `2e36b2469` | A5.4 — deuxième retest : 3/4 USB, 1-3.3 oscillante (FPGA 0xFFFFFFFF), 1-3.2 port 2 ; la voie optique éteinte suit le câblage | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 | 17:48 | `3dd10e161` | N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé | `natif-plan.md`, `README.md`, `distribue.md` (+10) |
+| 18:00 | `f562e40ca` | N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris) | `N4-usage-sft.md`, `en-cours.md`, `roadmap.md` (+17) |
 
 ## Chiffres du jour
 
@@ -25,6 +26,9 @@
 
 ## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/README.md](../../reports/README.md)
+- [reports/rapport-n4-consignes-142m.md](../../reports/rapport-n4-consignes-142m.md)
 - [reports/rapport-placement-lot.md](../../reports/rapport-placement-lot.md)
 - [reports/rapport-usb-4-liens.md](../../reports/rapport-usb-4-liens.md)
 

@@ -5114,3 +5114,157 @@ pas    300 · perte 1.5750 · PPL val 4.443 · 217 s
 2026-12-14 18:00:36
   ```
 
+### 🤖 Assistant
+
+⏵ Contrôle N4.9 : même SFT à lr égal sur un 34 M pré-entraîné
+
+- **bash** `{"command": "ls -lh /tmp/drave-n0-prof20k-5.pt 2>/dev/null || echo \"prof20k absent\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/n2ac/mix1024-60k.pt --data data/consignes_train.jsonl --pas 800 --lot 4 … [217 caractères tronqués]`
+
+  ```
+prof20k absent
+sft code=0
+ "sortie": "work/n4-sft-142m/ref34m-sft.pt",
+ "pas": 800,
+ "paires": 2000
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python work/n4-sft-142m/eval_consignes.py --modele work/n4-sft-142m/ref34m-sft.pt --device cuda --sortie work/n4-sft-142m/eval-ref34m-sft.json > work/n4-sft-142m/eval-ref34m-sft.log 2 … [423 caractères tronqués]`
+
+  ```
+code=0
+[eval] tenus : 27/40
+[eval] vus_echantillon : 40/40
+écrit : work/n4-sft-142m/eval-ref34m-sft.json
+  tenus: 27/40
+  vus_echantillon: 40/40
+tenus prefix 27/40
+vus_echantillon prefix 40/40
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles complémentaires N4.9 : base 34 M et SFT lr 2e-4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\n~/gpu-env/bin/python work/n4-sft-142m/eval_consignes.py --modele work/n2ac/mix1024-60k.pt --device cuda --sortie work/n4-sft-142m/eval-base-34m.json > work/n4-sft-142m/eval-base-34m.log 2>& … [733 caractères tronqués]`
+
+  ```
+base34 code=0
+écrit : work/n4-sft-142m/eval-base-34m.json
+  tenus: 0/40
+  vus_echantillon: 0/40
+[still running after 60000ms; moved to background job bash-189]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des contrôles N4 et vérification du commit N4.9
+
+- **bash** `{"command": "git log --oneline -3; echo \"---\"; cat work/n4-sft-142m/chaine.log; tail -2 work/n2-clean-nuit/73m.log; tail -2 work/n2-clean-nuit/142m.log", "description": "Check commit and run progress"}`
+
+  ```
+ae2998116 N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés
+3dd10e161 N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé
+8667cc6c3 N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête
+---
+base code 0 2026-12-14 17:54:54
+sft code 0 2026-12-14 17:55:58
+eval code 0 2026-12-14 17:56:24
+pas   1500 · perte 1.4572 · PPL val 4.628 · 563 s
+pas   1550 · perte 1.4925 · PPL val 4.652 · 586 s
+pas    500 · perte 1.4216 · PPL val 4.001 · 362 s
+pas    550 · perte 1.5470 · PPL val 3.948 · 398 s
+  ```
+
+- **job_output** `{"job_id": "bash-189", "timeout_ms": 180000, "wait": true}`
+
+  ```
+sft2 code=0
+ "pas": 800,
+ "paires": 2000
+}
+eval2 code=0
+écrit : work/n4-sft-142m/eval-ref34m-sft-lr2e4.json
+  tenus: 31/40
+  vus_echantillon: 40/40
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-185 (bash: git add reports/rapport-n4-consignes-142m.md reports/n4-consignes-142m.json reports/INDEX.md reports/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/backlog/N4-usage-sft.md && git commit -m "N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)" 2>&1 | tail -3) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Correction de la fiche N4.9 avec les contrôles 34 M (27–31/40)
+
+- **bash** `{"command": "git log --oneline -4; git status --short | head; echo \"---\"; python3 - <<'PY'\nimport json\nfor f in ('eval-base-34m.json','eval-ref34m-sft.json','eval-ref34m-sft-lr2e4.json'):\n    d=json.load(open('work/n4-sft-142m/'+f))\n    print(f, d['resultats']['tenus']['tenus'], d['resultats'] … [96 caractères tronqués]`
+
+  ```
+f562e40ca N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)
+ae2998116 N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés
+3dd10e161 N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé
+8667cc6c3 N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 73M/142M prête
+ m tools/structures
+---
+eval-base-34m.json 0/40 0/40
+eval-ref34m-sft.json 27/40 40/40
+eval-ref34m-sft-lr2e4.json 31/40 40/40
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, collections, pathlib, datetime\nbase=json.load(open('work/n4-sft-142m/eval-base.json'))\nsft=json.load(open('work/n4-sft-142m/eval-sft.json'))\nbis=json.load(open('work/n4-sft-142m/eval-sft-bis.json'))\nb34=json.load(open('work/n4-sft-142m/eval-base-34m.js … [5066 caractères tronqués]`
+
+  ```
+JSON réécrit ; exacts 34m: 0 0
+  ```
+
+- **write** `{"file_path": "reports/rapport-n4-consignes-142m.md", "content": "# N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente)\n\n> **Ligne de roadmap** : **N4** (l'usage : consigne courte) · **Date** : 2026-1 … [10545 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-consignes-142m.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nold=\"**N4.9 (14/12) — consignes courtes sur 142 M.** Mots tenus : **35/40** préfixe (34 M, base q28 : 0/40), **40/40** vus ; **exact 0/40** (sans jeton de fin) ; échecs accentués (`île`)\" … [2849 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1069 fiche(s) · 1553 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la correction N4.9 et suivi des entraînements
+
+- **bash** `{"command": "git add reports/rapport-n4-consignes-142m.md reports/n4-consignes-142m.json reports/INDEX.md reports/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/backlog/N4-usage-sft.md && git commit -m \"N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré … [160 caractères tronqués]`
+
+  ```
+started background job bash-194
+  ```
+
+- **bash** `{"command": "echo \"--- 73m ---\"; tail -2 work/n2-clean-nuit/73m.log; echo \"--- 142m ---\"; tail -2 work/n2-clean-nuit/142m.log; echo \"--- nuit.log ---\"; cat work/n2-clean-nuit/nuit.log; date '+%F %T'", "description": "Check N2 training progress"}`
+
+  ```
+--- 73m ---
+pas   1750 · perte 1.4074 · PPL val 4.471 · 675 s
+pas   1800 · perte 1.3262 · PPL val 4.432 · 692 s
+--- 142m ---
+pas    650 · perte 1.3507 · PPL val 3.863 · 470 s
+pas    700 · perte 1.3800 · PPL val 3.823 · 506 s
+--- nuit.log ---
+=== nuit lancee 2026-12-14 17:53:25 ===
+critere code 0 2026-12-14 17:54:28
+2026-12-14 18:05:09
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle exploratoire multi-graines du critère v2 (q28 et 73 M)
+
+- **bash** `{"command": "cat > work/n2-clean-nuit/critere_seeds.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"critere_seeds.py — robustnesse exploratoire du critère v2 : 3 graines, top-40/0,5, q28 et 73 M.\"\"\"\nimport json, pathlib, sys\nRACINE = pathlib.Path(__file__).resolve().parents[2]\nsys.path.insert(0, str … [1708 caractères tronqués]`
