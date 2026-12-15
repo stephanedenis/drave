@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 23.9 h |
+| Durée | 24.0 h |
 | Tours | 5 |
-| Messages | 501 |
-| Appels d'outils | 657 |
+| Messages | 508 |
+| Appels d'outils | 664 |
 | Fichiers touchés | 17 |
-| Commandes | 515 |
+| Commandes | 520 |
 | Sous-agents | 5 |
-| Commits | 22 |
+| Commits | 24 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*190 appels d'outils.* Actions notables :
+*197 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 155 autres
+- … et 160 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit du guide, push et vérifications complémentaires (cas limites, holdout)
+⏵ Attente du commit hors gold, push, puis audit final
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 475 autres
+- … et 480 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -484,4 +484,6 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte" 2>&1 | tail -3
 - Portes — passe complète soir 15/12 : 99 portes, 96 vertes, 3 rouges (indice/melange tolérées ; porte-lecteur corrigée et rejouée verte) ; porte-trois-niveaux ve
 - N — guide d'utilisation du modèle natif à trois niveaux (contrat, API, commandes, mesures, limites)" 2>&1 | tail -3
+- N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux" 2>&1 | tail -3
+- N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux" 2>&1 | tail -3
 

@@ -113,6 +113,7 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | **N3** | vue sans surface / contextes masqués / déterminisme | 23/23 · 24/24 · oui |
 | **N3** | table vide / permutation des rôles / sans prédicats | 24/24 inconnu · 2/24 · 13/24 |
 | **total** | critères du banc | **21/21** (`porte-trois-niveaux` verte, 99ᵉ porte) |
+| **hors gold** | 5 phrases / 10 questions nouvelles, sans réglage | **10/10** |
 
 ## 5. Limites et suite
 
@@ -136,4 +137,5 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | [`../../tools/n1_surface.py`](../../tools/n1_surface.py) | le banc N1 sur 64 phrases réelles (miroir, invariance, non-fuite) |
 | [`../../tools/tests/trois_niveaux/gold.json`](../../tools/tests/trois_niveaux/gold.json) | le gold (10 phrases, 24 requêtes, 24 questions) |
 | [`../../tools/porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) | la porte (99ᵉ) |
+| [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (10/10) |
 | [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |

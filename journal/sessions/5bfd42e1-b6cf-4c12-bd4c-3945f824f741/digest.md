@@ -14755,3 +14755,121 @@ revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s
 started background job bash-712
   ```
 
+### 🤖 Assistant
+
+⏵ Attente du commit du guide, push et vérifications complémentaires (cas limites, holdout)
+
+- **job_output** `{"job_id": "bash-712", "timeout_ms": 180000, "wait": true}`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1932 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[s/v7 478e3fe63] N — guide d'utilisation du modèle natif à trois niveaux (contrat, API, commandes, mesures, limites)
+ 14 files changed, 241 insertions(+), 22 deletions(-)
+ create mode 100644 docs/implantation/modele-natif-3-niveaux.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; python3 - <<'PY'\nimport sys, json, pathlib\nsys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\nfrom tools.rsn_interface import RSNNatif, depuis_annotation_interface, RS … [1257 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   9113b2d63..478e3fe63  s/v7 -> s/v7
+2026-12-15 17:23:52 EST
+interface RSNNatif annotation: ok 22
+holdout phrases propres: 5
+  Le fermier regarde le chien. [('agent', 'le fermier', 'regarde'), ('patient', 'le chien', 'fermier'), ('predicat', 'regarde', 'fermier')]
+  La souris mange le fromage. [('agent', 'la souris', 'mange'), ('patient', 'le fromage', 'souris'), ('predicat', 'mange', 'souris')]
+  Le musicien joue un morceau. [('agent', 'le musicien', 'joue'), ('patient', 'un morceau', 'musicien'), ('predicat', 'joue', 'musicien')]
+  Le directeur lit la lettre. [('agent', 'le directeur', 'lit'), ('patient', 'la lettre', 'directeur'), ('predicat', 'lit', 'directeur')]
+  La chèvre mange l'herbe. [('agent', 'la chèvre', 'mange'), ('patient', "l'herbe", 'chèvre'), ('predicat', 'mange', 'chèvre')]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation hors gold du modèle à 3 niveaux (5 phrases, 10 questions)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,json; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import ModeleNatif3Niveaux\nphrases=[\"Le fermier regarde le chien.\",\"La souris mange le fromage.\",\"Le musicien joue un morceau.\",\"Le dir … [992 caractères tronqués]`
+
+  ```
+ok  Qui regarde le chien ? -> le fermier (attendu le fermier )
+ok  Que regarde le fermier ? -> le chien (attendu le chien )
+ok  Que mange la souris ? -> le fromage (attendu le fromage )
+ok  Qui mange le fromage ? -> la souris (attendu la souris )
+ok  Qui joue un morceau ? -> le musicien (attendu le musicien )
+ok  Que lit le directeur ? -> la lettre (attendu la lettre )
+ok  Qui lit la lettre ? -> le directeur (attendu le directeur )
+ok  Que mange la chèvre ? -> l'herbe (attendu l'herbe )
+ok  Qui mange l'herbe ? -> la chèvre (attendu la chèvre )
+ok  Qui dort ? -> None (attendu None )
+holdout 10 / 10
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du test de validation hors gold (10/10) et mise à jour de la porte/fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib\nhold={\n \"schema\":\"drave.trois-niveaux.holdout\",\"version\":1,\"date\":\"2026-12-15\",\n \"note\":\"Validation hors gold, écrite après le banc : 5 phrases et 10 questions nouvelles (aucune ph … [6324 caractères tronqués]`
+
+  ```
+=== N3 : tests du modèle à trois niveaux (banc 21 critères) ===
+Modèle natif 3 niveaux : 21/21 critères, N1 10/10 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 24/24, contrôles OK
+=== validation hors gold (10 questions nouvelles) ===
+Modèle natif 3 niveaux — hors gold : 10/10 (5 phrases, 10 questions, 0 recoupement)
+=== banc rejoué dans un JSON temporaire + invariants ===
+  invariants JSON : 21/21 critères, N1 10/10 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18, N3 24/24, contrôles 2/24 et 13/24
+=== tests RSN historique et moteur de pensée ===
+PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (10/10, miroir 10/10+20/20, 21/21 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 30/30 falsificateurs), N3 pensée (24/24, 24 questions naturelles, hors gold 10/10, sans surface, déterministe, vide→inconnu, permutation 2/24, sans prédicats 13/24)
+gate code=0
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîche
+… [350 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push du test hors gold et note de porte rejouée dans les références
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nold=\"> **Sous-ensemble du 15/12 :** `PORTES=\\\"rsn n3\\\"` — **23/23 portes vertes** (dont `porte-trois-niveaux`, modè … [1151 caractères tronqués]`
+
+  ```
+started background job bash-716
+  ```
+
+- **job_output** `{"job_id": "bash-716", "timeout_ms": 180000, "wait": true}`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1932 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ M docs/implantation/modele-natif-3-niveaux.md
+ M docs/pilotage/references-non-regression.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M reports/rapport-modele-natif-3-niveaux.md
+ M tools/porte-trois-niveaux.sh
+?? tools/tests/test_modele_natif_3_niveaux_holdout.py
+?? tools/tests/trois_niveaux/holdout.json
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la ligne d'état hors gold et nouveau commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"**N3** 24/24 + 24 questions, sans surface, permutation 2/24, sans prédicats 13/24 ;\"\nnew=\"**N3** 24/24 + 24 questions, **hors go … [962 caractères tronqués]`
+
+  ```
+started background job bash-717
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit hors gold, push, puis audit final
+
+- **job_output** `{"job_id": "bash-717", "timeout_ms": 180000, "wait": true}`

@@ -1,0 +1,55 @@
+{
+ "schema": "drave.trois-niveaux.holdout",
+ "version": 1,
+ "date": "2026-12-15",
+ "note": "Validation hors gold, écrite après le banc : 5 phrases et 10 questions nouvelles (aucune phrase du gold). Même API N1/N2/N3, sans réglage.",
+ "phrases": [
+  "Le fermier regarde le chien.",
+  "La souris mange le fromage.",
+  "Le musicien joue un morceau.",
+  "Le directeur lit la lettre.",
+  "La chèvre mange l'herbe."
+ ],
+ "questions": [
+  {
+   "texte": "Qui regarde le chien ?",
+   "attendu": "le fermier"
+  },
+  {
+   "texte": "Que regarde le fermier ?",
+   "attendu": "le chien"
+  },
+  {
+   "texte": "Que mange la souris ?",
+   "attendu": "le fromage"
+  },
+  {
+   "texte": "Qui mange le fromage ?",
+   "attendu": "la souris"
+  },
+  {
+   "texte": "Qui joue un morceau ?",
+   "attendu": "le musicien"
+  },
+  {
+   "texte": "Que lit le directeur ?",
+   "attendu": "la lettre"
+  },
+  {
+   "texte": "Qui lit la lettre ?",
+   "attendu": "le directeur"
+  },
+  {
+   "texte": "Que mange la chèvre ?",
+   "attendu": "l'herbe"
+  },
+  {
+   "texte": "Qui mange l'herbe ?",
+   "attendu": "la chèvre"
+  },
+  {
+   "texte": "Qui dort ?",
+   "attendu": null
+  }
+ ]
+}

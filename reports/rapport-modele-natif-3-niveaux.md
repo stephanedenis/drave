@@ -30,7 +30,8 @@
 > pensée [`../tools/moteur_pensee.py`](../tools/moteur_pensee.py) (`MoteurRSN`) ; gold
 > [`../tools/tests/trois_niveaux/gold.json`](../tools/tests/trois_niveaux/gold.json) ; tests
 > `test_rsn_noyau.py` (5/5), `test_n1_surface.py` (7/7),
-> `test_modele_natif_3_niveaux.py` (21/21), `test_rsn.py` (5/5), `test_moteur.py` (7/7).
+> `test_modele_natif_3_niveaux.py` (21/21), `test_modele_natif_3_niveaux_holdout.py` (10/10),
+> `test_rsn.py` (5/5), `test_moteur.py` (7/7).
 > **Contrôles négatifs** : table vide → tous `inconnu` ; permutation des rôles → 2/24 ;
 > retrait des prédicats → 13/24 ; preuves invalides / règles inconnues / prémisses non prouvées
 > → `refuse` ; span hors bornes → `RSN_CONTEXTE` ; flottant dans le corps → refus ;
@@ -135,6 +136,8 @@ déterministes** (pas de NLU générale) ; 24/24 + 72/72 variantes + 6/6 refus.
   (`37794ad9dee7bcf3`).
 - **Contrôles négatifs** : table vide → **24/24** `inconnu` ; rôles permutés (agent↔patient,
   lieu→predicat, etc.) → **2/24** ; retrait des faits `predicat` → **13/24**.
+- **Validation hors gold** : 5 phrases et 10 questions nouvelles (aucune phrase du gold, sans
+  réglage) → **10/10** (`tools/tests/test_modele_natif_3_niveaux_holdout.py`, test dans la porte).
 
 ## 5. Ce que ça ne prouve pas
 
@@ -169,6 +172,7 @@ bash tools/porte-trois-niveaux.sh          # porte complète (99ᵉ porte)
 | [`../tools/rsn_interface.py`](../tools/rsn_interface.py) | `Noyau`, `RSNFormel`, `RSNNatif`, vue sans surface dans le modèle |
 | [`../tools/n1_surface.py`](../tools/n1_surface.py) · [`rapport-n1-surface.md`](rapport-n1-surface.md) | N1 sur 64 phrases réelles (limites) |
 | [`../tools/tests/trois_niveaux/gold.json`](../tools/tests/trois_niveaux/gold.json) | gold 10 phrases / 30 faits / 24 requêtes / 24 questions |
+| [`../tools/tests/trois_niveaux/holdout.json`](../tools/tests/trois_niveaux/holdout.json) | validation hors gold : 5 phrases / 10 questions |
 | [`../tools/porte-trois-niveaux.sh`](../tools/porte-trois-niveaux.sh) | la porte du modèle à trois niveaux |
 | [`../docs/implantation/modele-natif-3-niveaux.md`](../docs/implantation/modele-natif-3-niveaux.md) | le guide d'utilisation (contrat, API, commandes, limites) |
 | [`modele-natif-3-niveaux.json`](modele-natif-3-niveaux.json) | les 21 critères et toutes les mesures |

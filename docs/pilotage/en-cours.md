@@ -48,7 +48,7 @@
 
 ## Ce qui est en cours
 
-**Modèle natif à 3 niveaux (15/12).** **N1** surface 10/10 + miroir canonique 10/10+20/20 + 21/21 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 30/30 falsificateurs ; **N3** 24/24 + 24 questions, sans surface, permutation 2/24, sans prédicats 13/24 ; `porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Modèle natif à 3 niveaux (15/12).** **N1** surface 10/10 + miroir canonique 10/10+20/20 + 21/21 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 30/30 falsificateurs ; **N3** 24/24 + 24 questions, **hors gold 10/10**, sans surface, permutation 2/24, sans prédicats 13/24 ; `porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 
