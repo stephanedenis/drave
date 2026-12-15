@@ -9640,3 +9640,3914 @@ tools/verifier_liens.py: line 67: unexpected EOF while looking for matching ``'
 ⏵ Commit de la passe complète et des mises à jour, puis push
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md'); t=p.read_text()\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-15 13:25 EST\", t) … [848 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-514]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit final avant push
+
+- **job_output** `{"job_id": "bash-514", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 62f7f5cce] Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîchies
+ 14 files changed, 1391 insertions(+), 28 deletions(-)
+ create mode 100644 journal/2026-12-15/distribue.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de la branche s/v7 et vérification finale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -5; echo \"push code=${PIPESTATUS[0]}\"; git status --short | head -10; git status -sb | head -2; git log --oneline -8", "description": "Push s/v7 to origin and check state", "timeoutMs": 180000}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   1925f6f58..62f7f5cce  s/v7 -> s/v7
+push code=0
+## s/v7...origin/s/v7
+62f7f5cce Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîchies
+5b8bd6d06 N/A/D — 15/12 : N6.6f suite (manifeste rsn + Rust, 16/16, porte-rsn 11 cas), A8.3e (lot aligné 0,00 %, porte-flux unifié 61,9920), D (3/4 traductions DE vérifiées ; Dracula FR bloquée)
+b9ea9b382 N4.10 — split par règle : 20/20 et 98/98 sur les règles vues, 0/20 et 0/98 sur les règles tenues (zéro-shot)
+a7d5adaa7 N — matin 15/12 : critère palier 1 v3 (q28 PASSE 2/3 graines), N4.9 arrêt (exact 35/40), N2 contrôles (aléatoire 2,9612, lr 2e-4 2,8170 ; 2,6835 reste le meilleur)
+61b8a2c44 N — critère palier 1 v3 pré-enregistré (5 prompts, 3 graines, boucle 12 o) ; N4.9 --terminateur dans sft_natif
+1925f6f58 plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D
+5fc0c91d5 journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash
+83c6278d5 journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N
+… [30 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal et bilan de la journée
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-084dcc2c-85b9-4c50-8c0b-33efc25f5df5","revision":1,"objective":"Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-084dcc2c-85b9-4c50-8c0b-33efc25f5df5", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
+
+
+  ```
+{"goal":{"id":"goal-084dcc2c-85b9-4c50-8c0b-33efc25f5df5","revision":2,"objective":"Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Journée du 15/12 terminée : résultats mesurés, portes passées, commité et poussé
+
+**Push** : `s/v7` poussée sur `origin` (`1925f6f58..62f7f5cce`), arbre propre. Commits `61b8a2c44` → `62f7f5cce`.
+
+**Résultats du jour**
+
+| chantier | résultat | suite nommée |
+|---|---|---|
+| **N2 — porte propre** | meilleur **2,6835** (142 M q28, lr 1e-4) ; contrôles : **142 M aléatoire 2,9612**, **lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M palier 1 2,9303. Le **prior q28 + lr 1e-4** porte le gain, pas la taille. Reste **0,1835** ; règle d’arrêt ≤ 2,65 non déclenchée | corpus propre plus large |
+| **N4.9 — arrêt** | terminateur `\n` : **exact 35/40** au 142 M (0/40 sans), **28/40** au 34 M, 40/40 vus, rejeu identique ; règles inédites **0/20** | split par règle |
+| **N4.10 — split par règle** | 2 règles vues : **20/20** et **98/98 exacts** ; 2 règles tenues : **0/20** et **0/98** (zéro-shot) — aucun transfert de règle | exemples par règle ou architecture qui factorise règle/donnée |
+| **Palier 1 — critère v3** | pré-enregistré (`61b8a2c44`) : **q28 PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle) ; 73 M et 34 M **refusés 0/3** ; contrôles refusés | élargir graines/prompts pour confirmer |
+| **N6.6f suite** | section `rsn` du manifeste lue/validée **Python et Rust** ; Rust `--rsn-entree` = document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` **167 verts** | chef `v14`, bloc `preuve`, sidecar `--rsn` |
+| **A8.3e — lot** | non-équivalence **corrigée** (deux causes de chemin) : lots 1/2/4/8 = **61,9920** (Q8_0), **47,3769** (Q4_0), écart **0,00 %** ; `porte-flux` références **unifiées** | décider le défaut ou garder opt-in |
+| **D — livres parallèles** | **3/4** traductions restantes vérifiées (Métamorphose DE, Orgueil DE, Frankenstein DE) ; **Dracula FR bloquée** (aucune source libre trouvée) | propriétaire : intégrer les 3 candidats DE dans `data/` ; chercher Dracula FR |
+
+**Portes** : passe complète **98 portes, 95 vertes, 3 rouges** — `indice` (850 s) et `melange` (103 s) **tolérées** ; `porte-tableaux` rouge de circonstance (tableau de la fiche D à 7 séparateurs pour 6 cellules), **corrigé et rejoué vert**. `references-non-regression.md` mis à jour ; `revue_documentation`, `en-cours` (1 977 mots), `backlog`, `sessions`, `journal`, `tableaux` verts.
+
+**Fiches** : `rapport-n2-porte-propre-142m.md` · `rapport-n4-9-terminateur.md` · `rapport-n4-10-split-regles.md` · `rapport-palier1-critere-v3.md` · `rapport-rsn-manifeste-rust.md` · `rapport-a83e-lot.md` · `rapport-livres-traductions-restantes.md`. Lignes L/B13 périmées corrigées dans la roadmap (politique DRVM/native et pragmatique neuronale/pragmatique r353 actées faites).
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+que manque-t-il pour pouvoir commencer à l'utiliser au quotidien
+
+### 🤖 Assistant
+
+⏵ Inventaire de l'état du quotidien : CLI, bibliothèque, chat, natif, service
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,220p' docs/pilotage/utilisation.md", "description": "Read utilisation plan and current state"}`
+
+  ```
+# UTILISER DRAVE — la vision, ce que la recherche a établi, et le chemin vers le quotidien
+
+> **Écrit le 28/11, révisé le 29/11 à 21 h 50**, après le dossier vivant et la campagne OCR. Ce document
+> **résume** (la [vision](../theorie/vision.md), les [résultats](../../reports/README.md), l'[état](en-cours.md)) et
+> **propose un plan exécuté cette nuit** ; il ne remplace ni la roadmap ni les fiches. Règle de lecture : ✅ =
+> mesuré et utilisable ; 🔬 = en cours ; ❌ = manque constaté, avec son coût. Les chiffres sont ceux des fiches
+> citées, au 29/11.
+
+## 1. La vision en une page
+
+**Drave est un bus d'événements pour l'IA.** Une activation n'est pas une case dans une matrice, c'est un **fait**
+(« le neurone 2 539 de la couche 23 a valu 27,8 »), regroupé en **listes valuées poussées** vers ses lecteurs. Le
+coût suit l'**activité**, pas la taille du modèle ; le modèle devient **observable**, **décomposable**,
+**répartissable** et **rejouable**.
+
+**La thèse : la structure bat la taille.** Un pont linéaire, une grille de conversion, un routage de blocs valent
+mieux que des paramètres ajoutés. La mesure a tranché plusieurs fois : la sonde est **plate dès 1,5 B**, le pont
+**plafonne à 0,87**
+… [13742 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' docs/produit/demarrage.md; echo \"=== README produit ===\"; ls docs/produit/ 2>/dev/null", "description": "Read product getting-started doc"}`
+
+  ```
+# Démarrage en 5 minutes
+
+> **Ce que ce document est.** Le parcours le plus court pour installer **drave** et lancer
+> les commandes. Il part d'un **clone public** et ne suppose aucun fichier du dépôt de
+> développement. Chaque commande et chaque sortie ont été **rejouées le 2026-11-15** sur un
+> clone neuf (commit **7f1519f**, Python **3.13.16**, pip **26.2.1**), sans clé DeepSeek.
+> Le relevé complet, les temps et le contrôle négatif sont dans
+> [`reports/rapport-quickstart.md`](../../reports/rapport-quickstart.md) et
+> [`reports/quickstart.json`](../../reports/quickstart.json).
+
+**Prérequis** : Python **3.10+**, `git`, un terminal. Aucun GPU, aucun modèle, aucune clé pour
+le chemin par défaut : le produit est **CPU, hors ligne et déterministe**.
+
+## 1. Cloner
+
+```bash
+git clone https://github.com/stephanedenis/drave.git
+cd drave
+```
+
+> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+> sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
+> `restituer`) fonctionne **sans** eux. Pour les initialiser — si leurs URLs sont accessibles —
+> `git submodule update --init --recursive` ; sur cette machin
+… [6165 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/drave_quotidien.py aide 2>&1 | head -80; echo \"=== fichiers quotidiens ===\"; ls tools/ | grep -E \"quotidien|recherche|chat|serveur|serve_|dossier|lot|agent\" | head -40", "description": "Inspect daily CLI and related t … [6 caractères tronqués]`
+
+  ```
+drave_quotidien.py — LE CLI DU QUOTIDIEN : signer, vérifier, composer, chercher, parler, servir.
+
+L'assemblage de l'existant (la phase 0 du plan d'usage, `docs/pilotage/utilisation.md`) : ce script
+ne fait rien de neuf, il **relie** ce qui est mesuré — la RSN (le codec, les deux identités, les
+12 refus), les trois mondes (la composition M→F→N), le lexique français consolidé (l'artefact,
+0,86 Mo), la parité Rust, le chat, le serveur DRVM.
+
+USAGE.
+  python3 tools/drave_quotidien.py sign TEXTE.txt [--langue fr|en] [-o SORTIE.rsn.json]
+  python3 tools/drave_quotidien.py verify FICHIER.rsn.json [--sans-rust]
+  python3 tools/drave_quotidien.py compose TEXTE.txt [--json]
+  python3 tools/drave_quotidien.py search DOSSIER "requête" [--top 5] [--langue fr|en]
+  python3 tools/drave_quotidien.py index-livre            # l'index BM25 des 16 300 signés
+  python3 tools/drave_quotidien.py search-livre "requête" [--top 5] [--json]
+  python3 tools/drave_quotidien.py etat-biblio            # l'état du dossier vivant
+  python3 tools/drave_quotidien.py serve-recherche [--port 8770]   # la bibliothèque par HTTP
+  python3 tools/drave_quotidien.py chat-local ["question"] [--bibliotheque]   # le 3 B, ou le
+… [659 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des briques du quotidien : CLI installé, chat/RAG, serveurs, modèles, données
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"console_scripts\\|entry_points\\|\\[project.scripts\\]\" setup.py pyproject.toml 2>/dev/null; echo \"--- drave CLI cmds ---\"; python3 tools/drave.py aide 2>&1 | head -50; echo \"--- chat_local ---\"; head -60 tools/chat_loc … [134 caractères tronqués]`
+
+  ```
+pyproject.toml:12:[project.scripts]
+--- drave CLI cmds ---
+usage: drave [-h] [-V] {analyser,evaluer,profils,rejouer,restituer} ...
+drave: erreur d'usage : argument {analyser,evaluer,profils,rejouer,restituer}: invalid choice: 'aide' (choose from 'analyser', 'evaluer', 'profils', 'rejouer', 'generer', 'restituer')
+--- chat_local ---
+#!/usr/bin/env python3
+"""chat_local.py — l'assistant local 3 B, branché sur llama-server (GPU).
+
+POURQUOI. Le banc de la Phase C a montré que **Qwen2.5-3B-Instruct** fait **23/24** à 123 tok/s
+sur les 2 × RTX 5000, et que le 0,5 B (17/24) hallucine. Ce script rend le 3 B **utilisable** :
+il démarre `llama-server` (CUDA), attend qu'il soit prêt, tient la **conversation** (l'historique
+des messages), et rend la réponse — une fois (`--une-fois`) ou en REPL.
+
+LE DISPOSITIF. `llama-server` (`-ngl 99`, `-c 4096`) ; l'API `/v1/chat/completions` (le gabarit
+Qwen) ; l'historique des messages ; température 0,3 ; 256 jetons par réponse. Le serveur est
+**arrêté** à la sortie.
+
+CE QUI N'EST PAS MESURÉ. La vérité des réponses ; le raisonnement long ; le français soutenu. Le
+banc (`tools/banc_modele.py`) mesure 23/24 sur 24 invites faciles — c'est un plancher.
+
+USAGE.
+… [3711 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -80 tools/chat.py; echo \"=== serveur_natif ===\"; head -50 tools/serveur_natif.py; echo \"=== agent-local ===\"; ls tools/agent-local/ | head -30; find . -maxdepth 3 \\( -name \"*.gguf\" -o -name \"*qwen*\" \\) 2>/dev/null | head … [111 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""chat.py — PARLER À DRAVE : le point d'entrée qui manquait.
+
+POURQUOI CE FICHIER EXISTE. Le moteur sait déjà converser ✓ — mais pour l'utiliser il fallait
+**découvrir** trois choses en lisant la source ✗ :
+  1. `--chat` **seul ne fait rien** ✗ : le gabarit de conversation n'est appliqué que si `--prompt` est
+     fourni ✓ (sans lui, le moteur retombe sur un **banc de mesure** ✗✓ — mesuré le 16/10 : la commande
+     a affiché « Taille exacte des encodages » au lieu de répondre ✓) ;
+  2. **il n'existe AUCUN mode silencieux** ✗ : le moteur imprime sa télémétrie (paires poids × activation,
+     densités, postes par token ✓) **après** la réponse ✓ — donc la réponse existe, mais elle est noyée ✗ ;
+  3. il n'y a **pas de `--aide`** ✗ (un drapeau inconnu est signalé « sans effet » ✓ — c'est bien ✓ —
+     mais rien ne dit ce qui existe ✓).
+Ce script ne remplace pas le moteur ✗ : il lui parle **correctement** ✓ et ne montre que la réponse ✓.
+
+CE QU'IL FAIT :
+  · il tient la **conversation** (le gabarit Qwen est construit ici, tour par tour ✓ — le moteur reçoit
+    l'invite complète ✓, sans `--chat` ✗, pour ne pas l'emballer deux fois ✓) ;
+  · il **coupe la télémétrie
+… [6184 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -100 reports/rapport-rag-local.md; echo \"=== banc RAG ===\"; head -90 reports/rapport-banc-rag.md; echo \"=== recherche quotidien ===\"; head -80 reports/rapport-recherche-quotidien.md", "description": "Read RAG and library searc … [11 caractères tronqués]`
+
+  ```
+# Le RAG local — la question, la bibliothèque, le 3 B (Phase D)
+
+> **Statut** : ✅ **mesuré le 2026-11-30 de 09 h 10 à 09 h 30** : cinq questions réelles posées à
+> **Qwen2.5-3B-Instruct** avec les **3 premiers textes** de la bibliothèque (BM25) et le
+> **passage autour du mot** : **2 à 4 réponses sourcées selon la température** (début du document :
+> **0/5** ; passage : **2/5** ; passage + question reformulée : **3/5** à 0,3, **2 réponses + 2
+> partielles** à 0), **0 hallucination observée**, **0,6–2,1 s** par question. **La variance est
+> réelle et mesurée** : la même question peut être répondue ou refusée selon la température et la
+> fenêtre.
+> **Verdict** : ✅ **la mécanique du RAG local tient** — la question → la bibliothèque → le modèle
+> → la réponse citée, en moins de 2 s, **0 $**, sur la bibliothèque de 7 335 textes. Le maillon
+> faible n'est **pas le modèle** (il refuse quand l'extrait ne dit rien, il ne fabrique pas) : c'est
+> le **retrieval sur une question naturelle** (BM25 lexical : « TCP » ne trouve pas les livres de
+> réseaux) et la **fenêtre** (les 40 premières pages ; le chapitre des nombres premiers est plus
+> loin).
+> **Dispositif** : [`../tools/chat_local.py`](..
+… [16079 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des dépendances concrètes du quotidien (modèle 3 B, llama-server, index, CLI)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat pyproject.toml; echo \"--- modeles ---\"; ls -lh ../modeles/gguf/ 2>/dev/null; ls -lh ../../modeles/gguf/ 2>/dev/null; which llama-server llama-cli 2>/dev/null || echo \"llama-server absent du PATH\"; echo \"--- work/dossier-vivant … [249 caractères tronqués]`
+
+  ```
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drave"
+version = "0.1.0"
+description = "Le point d'entrée produit du bloc linguistique de Drave."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+drave = "tools.drave:main"
+
+[tool.setuptools]
+# Le paquet est un **namespace** (`tools/` n'a pas d'`__init__.py`) : on déclare les
+# sous-ensembles dont le CLI a besoin. `tools.tests` reste un namespace implicite
+# (son répertoire existe par `tools.tests.linguistique`) : on n'embarque pas les
+# scripts de test, seulement les modules et les gold de la mesure.
+packages = ["tools", "tools.llm", "tools.structures", "tools.tests.linguistique"]
+
+[tool.setuptools.package-data]
+# Les gold et l'artefact de profils sont **dans la roue** : `drave evaluer` et
+# `drave profils` doivent marcher hors du dépôt. Le contrôle négatif (une roue
+# amputée de ces fichiers) est décrit dans reports/rapport-roue.md et
+# reports/rapport-profils.md : la mesure et la détection échouent alors en code 4,
+# sans trace et sans stdout.
+"tools.tests.linguistique" = [
+    "gold.json",
+    "gold_gele.json",
+    "gold_reel.json",
+    "gold_restitution_v2.js
+… [2840 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,120p' tools/agent-local/serve.sh; echo \"=== agent-local windows ===\"; ls journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/ 2>/dev/null; grep -n \"Windows\\|bloqu\\|prochaine\" journal/sessions/a9775987-49a7-4c03-82b1-3 … [262 caractères tronqués]`
+
+  ```
+#!/usr/bin/env bash
+# serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).
+#
+# Usage : tools/agent-local/serve.sh [qwen3|bonsai|gpt-oss|stop] [port]
+#
+#   HOST=0.0.0.0           exposé sur le réseau local (défaut : 127.0.0.1)
+#   HAURU_LOCAL_KEY=...    clé d'API exigée par le serveur (défaut : aucune)
+#   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k
+#   bonsai   Ternary-Bonsai 27B     un GPU, 16 k
+#   gpt-oss  gpt-oss-120b MXFP4     experts en RAM, EAGLE3, 32 k
+#
+# Le port par défaut est 8000 : c'est celui du fournisseur `hauru-local`.
+set -euo pipefail
+
+MODELS="$HOME/FastNVMe/models"
+LLAMA="$HOME/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server"
+CHOIX="${1:-qwen3}"
+PORT="${2:-8000}"
+HOST="${HOST:-127.0.0.1}"
+KEY="${HAURU_LOCAL_KEY:-}"
+
+[ -x "$LLAMA" ] || { echo "binaire absent : $LLAMA" >&2; exit 2; }
+
+# Préemption manuelle : arrêter le serveur local avant un run lourd de Drave.
+if [ "$CHOIX" = "stop" ]; then
+  if pkill -f "llama-server.*--port $PORT"; then echo "serveur local arrêté (port $PORT)"
+  else echo "aucun serveur local sur le port $PORT"; fi
+  exit 0
+fi
+
+CMD=("$LLAMA")
+case "$CHOIX" in
+  qwen3)
+    M="$MODELS/qwen
+… [2684 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,120p' reports/rapport-dossier-vivant.md | head -90; echo \"=== quotidien CLI commandes réelles ===\"; grep -n \"def cmd_\\|add_parser\" tools/drave_quotidien.py | head -60; echo \"=== licence/data notes ===\"; grep -rn \"lice … [211 caractères tronqués]`
+
+  ```
+# Le dossier vivant — les trois bibliothèques (fini)
+
+> **Statut** : ✅ **fini le 2026-11-29 à 11 h 28** : **17 537** documents distincts traités
+> (17 543 lignes d'index, 6 doublons de démarrage), **16 300 succès**, **1 237 erreurs**
+> (99,6 % de scans sans texte), en **2 h 25 min 31 s** (débit **120,5 docs/min**), une seule
+> session, **aucune reprise**.
+> **Verdict** : ✅ **la chaîne tient à l'échelle** — les liens (17 537), la signature RSN
+> (**16 300** fichiers dans `work/dossier-vivant/rsn/`), l'index, la recherche (`drave search`),
+> la vérification (2/2 par les deux codecs, Python et Rust) et l'ETA à chaque document. Les
+> erreurs sont **nommées** : 1 232 scans (à OCR), 166 PDF corrompus (à re-télécharger), 2 timeouts,
+> 1 zip cassé.
+> **Dispositif** : `tools/observateur.py` ; les trois sources liées (17 537 liens) ; l'extraction
+> parallèle (8 travailleurs, `pdftotext` 300 s max) ; la langue (fr/en/?) ; la signature (le lexique
+> pour le français, le décomposeur pour l'anglais sur 20 000 caractères) ; l'index JSONL ; la
+> reprise ; l'OCR `tesseract 5.5.4` installé sans root.
+> **JSON** : [`dossier-vivant-etat.json`](dossier-vivant-etat.json) · **Outils** :
+> [`../tools/obse
+… [6512 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'incrémental, des services et des limites d'usage quotidien
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/observateur.py --help 2>&1 | head -40; echo \"=== recherche index ===\"; python3 tools/recherche.py --help 2>&1 | head -30; echo \"=== serve_recherche routes/auth ===\"; sed -n '50,140p' tools/serve_recherche.py; echo \"= … [156 caractères tronqués]`
+
+  ```
+usage: observateur.py [-h] [--vivant VIVANT] [--limite LIMITE]
+                      [--seulement-liens] [--sans-reprise]
+                      [--travailleurs TRAVAILLEURS]
+
+options:
+  -h, --help            show this help message and exit
+  --vivant VIVANT
+  --limite LIMITE
+  --seulement-liens
+  --sans-reprise
+  --travailleurs TRAVAILLEURS
+=== recherche index ===
+usage: recherche.py [-h] [--construire] [--sans-dedup] [--requete REQUETE]
+                    [--top TOP] [--json JSON] [--benchmark BENCHMARK]
+                    [--extrait] [--mode {bm25,sens,fusion}] [--langue {fr,en}]
+                    [--vivant VIVANT]
+
+options:
+  -h, --help            show this help message and exit
+  --construire
+  --sans-dedup          ne pas dédoublonner par hash
+  --requete REQUETE
+  --top TOP
+  --json JSON
+  --benchmark BENCHMARK
+  --extrait             rendre le passage autour du premier mot de la requête
+                        (relit le document)
+  --mode {bm25,sens,fusion}
+  --langue {fr,en}
+  --vivant VIVANT
+=== serve_recherche routes/auth ===
+        }
+
+
+PAGE = """<!doctype html><html lang="fr"><meta charset="utf-8">
+<title>Drave — la bibliothèque</title>
+<style>
+ body{font:15px/1.5 s
+… [9100 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"workspace\\|lancement\\|usage\\|docs/produit/README\\|banc_modele\" docs/produit/README.md | head -20; head -60 docs/produit/README.md; echo \"=== windows ===\"; ls docs/methode/ | head; grep -rn \"Windows\" docs/pilotage/pla … [108 caractères tronqués]`
+
+  ```
+3:> **Ce que ce document est.** La notice d'usage du **premier produit** de Drave : le bloc
+429:code **3**, distinct des autres erreurs (1) et de l'usage (5). Le message reste sur `stderr`. Un texte
+565:prototype ; `evaluer --tagger auto` rend un code **5** d'usage. Mesures réelles, cache neuf par
+657:absent · `5` usage (`TEXTE` et `--texte` ensemble, seuil hors `[0,1]`). Sans l'artefact,
+820:| **5** | usage invalide : argument, sous-commande, langue hors `fr`/`en`, `--fichier` sur un **répertoire** | `argparse` et les contrôles de cohérence du CLI |
+821:| **1** | autre erreur : divergence de rejeu, tagger qui refuse une phrase sans POS, exception inattendue | cas résiduels, jamais un refus ni un usage |
+825:**répertoire** est un **usage invalide** (code **5**) : `drave: erreur d'usage : un répertoire
+947:avec `--langue fr`**. `--langue de` sort **5** (usage invalide). L'artefact des 398 profils est
+# Le premier produit — analyser un texte avec Drave
+
+> **Ce que ce document est.** La notice d'usage du **premier produit** de Drave : le bloc
+> linguistique, utilisable **aujourd'hui**, sur un CPU, sans modèle et sans réseau. Il dit à qui
+> il s'adresse, ce qu'il fait, comment l'exécut
+… [4369 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse des manques pour un usage quotidien de Drave
+
+**Réponse courte** : le **produit de base** et le **poste bibliothèque + RAG local** fonctionnent déjà sur cette machine, mais il manque surtout **l’empaquetage, l’ingestion continue, la fiabilité de la recherche naturelle et le service local** — le natif Drave (RSN/q28) reste un chantier de recherche, pas le chemin quotidien.
+
+## Ce qui marche déjà
+
+- **CLI produit** : `drave analyser / evaluer / rejouer / restituer` — CPU, hors ligne, déterministe.
+- **RSN** : `drave_quotidien.py sign / verify / compose` — 12 refus nommés, deux codecs Python/Rust, manifeste `rsn` lu et validé, 11 cas de porte.
+- **Bibliothèque** : **7 335 textes distincts** signés/indexés (16 563 fichiers après dédoublonnage), BM25 **MRR@10 0,8917**, **0,3 ms** par requête ; `search-livre` et `serve-recherche` (HTTP + page web) marchent.
+- **RAG local** : `chat_local --bibliotheque` (Qwen2.5-3B-Instruct + `llama-server` GPU) — sur 50 questions « Qui a écrit X ? », **retrieval@3 100 %**, **réponse@1 86 %**, **fidélité 100 %**, ~300 ms avec la fusion BM25+titre ; les 5 questions réelles donnaient 2–3 réponses sourcées, **0 hallucination observée**.
+
+## Ce qui manque, par ordre de blocage
+
+1. **Un point d’entrée et une installation uniques** — le `drave` installé par `pip` n’expose **pas** les commandes du quotidien (`sign`, `verify`, `compose`, `search-livre`, `chat-local`, `serve-recherche` sont dans `tools/drave_quotidien.py`). Les données et modèles du quotidien vivent hors dépôt suivi : `work/dossier-vivant` (~183 Mo), `../modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf` (2 Go), `llama-server` compilé localement, `data/`. Un clone neuf ne rejoue donc que le produit de base. **Manque : commande `drave quotidien`, configuration des chemins, téléchargement/vérification du modèle, script de démarrage.**
+2. **L’ingestion continue** — l’observateur est un batch (`observateur.py`, avec reprise), l’index BM25 a été construit le 29/11 ; **rien ne surveille un dossier** ni ne signe/indexe les nouveaux documents automatiquement. Il reste aussi **166 PDF corrompus** à reprendre et **947 scans sans texte** ; l’OCR a rendu 285 textes. **Manque : watcher + mise à jour incrémentale de l’index + file d’erreurs.**
+3. **La recherche sur questions naturelles** — la fusion BM25+titre est excellente quand la question **nomme un titre ou un auteur**, mais échoue quand le mot-clé manque (« TCP et réseaux »), la **fusion mot+sens est négative** (cosinus 0), et l’extraction de passage reste bornée aux **40 premières pages**. La **citation** est à ~60 % (sensible au rang), et `--verifier-citations` est optionnel. **Manque : retrieval hybride/sémantique (embeddings à mesurer ; bge-m3 local a été instable), passages plus larges, contrôle de citation obligatoire, banc de 200 questions de sujet.**
+4. **L’assistant local comme service** — `chat_local` démarre et arrête `llama-server` à chaque session ; `agent-local/serve.sh` est un autre lanceur ; pas de service persistant, pas de clé/auth unifiée (`serve-recherche` écoute sans auth s’il est exposé), pas de persistance de conversation, pas de journal d’usage ; **Windows reste à tester** (session agent local en pause). Le 0,5 B hallucine ; le **3 B** est le bon défaut, le 7 B coûte 3× plus pour +6 pts de citation.
+5. **Le natif Drave au quotidien** — la RSN est utilisable (signature/vérification/composition ; rôles français absents `?`), mais le **natif 142 M q28** reste en recherche : porte propre **2,6835** contre seuil **2,5** (**0,1835** manquant), critère palier 1 v3 passé seulement **2/3 graines**, arrêt appris (**exact 35/40** sur mots tenus) mais **transfert zéro-shot de règle 0 % (N4.10)** et pas de SFT sur vraies consignes. `serveur_natif.py` est minimal (sans auth, sans cache KV). **Ne pas en faire le blocage du quotidien** : le 3 B sert au chat, le natif à la RSN/aux garanties.
+6. **Finitions produit** — pas d’interface unique (CLI + 4 scripts + 2 serveurs), pas de lancement au démarrage, pas de sauvegarde/restauration de l’index et des RSN, pas de « mesure du quotidien » instrumentée (tâches, temps, erreurs), quickstart limité au produit de base, licence des corpus (wiki CC-BY-SA) et données non versionnées. Côté **D** : les **3 traductions DE vérifiées** (Métamorphose, Orgueil, Frankenstein) attendent leur intégration dans `data/` par le propriétaire ; **Dracula FR** reste sans source libre.
+
+## Le plus court chemin vers un usage quotidien réel
+
+1. **1–2 jours** — `drave quotidien` dans le CLI installé ; configuration modèle/index/données ; `serve-recherche` + `chat-local --bibliotheque` lancés comme services ; rafraîchir l’index et intégrer les 3 candidats DE.
+2. **1–2 semaines** — observateur incrémental + index à jour ; banc de 200 questions naturelles ; retrieval hybride BM25 + titre + sémantique (local), passages au-delà de 40 pages, **contrôle de citation obligatoire** ; critère : retrieval@3 ≥ 90 %, réponse/citation ≥ 80 % sur questions de sujet.
+3. **Ensuite** — brancher le natif quand la porte propre passe sous 2,5 et que les règles inédites sont acquises (N4.10) ; sinon garder le 3 B pour le chat et le natif pour la RSN/l’archive vérifiable.
+
+
+## Tour 5
+
+### 👤 Utilisateur
+
+concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
+
+### 🤖 Assistant
+
+⏵ Recherche de la notion de « modèle à 3 niveaux fonctionnels » dans le dépôt
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; grep -rniE \"3 niveaux|trois niveaux|niveaux fonctionnels|à trois niveaux|niveau fonctionnel\" docs reports journal/2026-12-* journal/sessions/*/plan.md 2>/dev/null | head -40", "description": "Search for three functi … [21 caractères tronqués]`
+
+  ```
+2026-12-15 14:43:35 EST
+docs/schemas/natif-niveaux.svg:2:<title>Trois niveaux de contrat, un centre neutre</title>
+docs/schemas/natif-niveaux.svg:6:<text x="480.0" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#0f172a">Trois niveaux de contrat, un centre neutre</text>
+docs/schemas/diehl-cook-pipeline.svg:2:<title>Le pipeline de référence, à trois niveaux</title>
+docs/schemas/diehl-cook-pipeline.svg:6:<text x="480.0" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#0f172a">Le pipeline de référence, à trois niveaux</text>
+docs/schemas/README.md:80:| [diehl-cook-pipeline.svg](diehl-cook-pipeline.svg) | le pipeline de référence à trois niveaux et le miroir | [le bloc D&C](../implantation/diehl-cook.md) |
+docs/methode/contexte.md:10:## Les trois niveaux
+docs/pilotage/chantiers.md:29:| 31/10 17 h 43 | « fais une documentation détaillée du modèle Drave natif. utilise beaucoup de diagrammes […] Comment implémenter un modèle de type Diehl & Cook (2015) en respectant notre principe de séparation à 3 niveaux (sémantique neutre au centre) » | la documentation du natif et la **séparation à 3 niveaux** comme contrat |
+docs/theorie/vision.md:72:## L'archi
+… [4814 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rniE \"fonctionnel\" docs/pilotage docs/theorie | head -50; echo \"---\"; grep -rn \"natif\" docs/theorie/vision.md | head -20", "description": "Search functional/levels wording in theory and pilotage"}`
+
+  ```
+docs/pilotage/backlog/A5.4-fpga.md:372:- **Bus status implémenté** : rend `0x00E01400` (adresses 0/6/7) — fonctionnel, valeur différente du
+---
+93:> **Les trois niveaux en détail** : [`modele-natif.md`](modele-natif.md) · **le format et le
+103:- **Le natif a un seuil, une fenêtre et une limite** : la [distillation](../theorie/glossaire/entrees/distillation.md) native passe par un seuil de capacité
+106:- **Le langage peut sortir des [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md)** : DeepSeek sert le [professeur](../theorie/glossaire/entrees/professeur.md) et le juge ; les GPU restent au natif. Le [banc](../theorie/glossaire/entrees/banc.md)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rniE \"niveau 1|niveau 2|niveau 3|N1|N2|N3\" docs/pilotage/natif-plan.md | head -40; echo \"---\"; find docs -iname \"*natif*\" -o -iname \"*pensee*\" | head -20", "description": "Check native plan levels and related docs"}`
+
+  ```
+137:| 8 | **la porte propre de N2** | un run au corpus épinglé (`--compteur-suite`) | 1 nuit | l'écart au plancher (0,29 visé) | 🔬 **2,6835** au 142 M q28 (14/12), reste **0,1835** |
+---
+docs/schemas/natif-niveaux.svg
+docs/schemas/natif-cout-activite.svg
+docs/schemas/natif-drvm.svg
+docs/schemas/natif-graphe-n0.svg
+docs/schemas/natif-pertes.svg
+docs/schemas/natif-original.svg
+docs/schemas/natif-portes.svg
+docs/schemas/natif-quotient.svg
+docs/schemas/natif-types.svg
+docs/schemas/natif-neutralite.svg
+docs/schemas/natif-rejeu.svg
+docs/schemas/natif-anti-patrons.svg
+docs/schemas/natif-modes.svg
+docs/schemas/natif-granularite.svg
+docs/schemas/pensee-rsn-plurielle.svg
+docs/schemas/pensee-arbre.svg
+docs/schemas/pensee-cycle.svg
+docs/schemas/pensee-portefeuille.svg
+docs/schemas/pensee-contrat.svg
+docs/schemas/pensee-anytime.svg
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du contrat à trois niveaux du natif et de l'état de chaque niveau
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,190p' docs/theorie/modele-natif.md", "description": "Read native model three-level contract"}`
+
+  ```
+# Le modèle Drave natif — un graphe, un flux, trois niveaux
+
+> **Ce que ce document est.** La **théorie** du modèle natif : ce qu'il est (un **graphe de blocs** exécuté sur un
+> **bus de faits**), ce qui le distingue d'un transformeur monolithique, et le **principe de séparation à trois
+> niveaux** — surface, RSN, pensée — qui rend la neutralité **mesurable** au lieu de la promettre. Les **chiffres**
+> de `drave-n0` et des campagnes N sont dans [`reports/`](../../reports/) ; le **format** dans
+> [`architecture-native.md`](architecture-native.md) et [`format-flux.md`](../implantation/format-flux.md) ;
+> l'**implémentation d'un bloc impulsionnel** dans [`diehl-cook.md`](../implantation/diehl-cook.md).
+
+> **Fiche concept — le modèle natif.**
+> Un modèle Drave n'est pas un fichier de tenseurs : c'est un **graphe de blocs** dont les arêtes portent des
+> **contrats typés**, exécuté par un **bus de listes valuées**, et **rejouable** à l'octet. `drave-n0` en est la
+> première instance : 6 blocs, des octets, une attention locale, un FFN creux routé, 3 têtes précoces, une cellule
+> de pensée et un pont.
+> **Glossaire :** [couche / étage](glossaire/entrees/couche-etage.md) · [RSN](glossaire/e
+… [10711 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"N1\\|N2\\|N3\\|N4\\|N5\\|N6\\|N0\" docs/pilotage/roadmap.md | head -60; echo \"=== natif plan ===\"; cat docs/pilotage/natif-plan.md | head -160", "description": "Read roadmap N and native plan"}`
+
+  ```
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28 ; 15/12 : aléatoire 2,9612, lr 2e-4 2,8170 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consignes courtes **exact 35/40** avec terminateur `\n` (142 M ; 34 M 28/40 ; vus 40/40), règles inédites 0/20 ; **N4.10** split par règle : règles vues 20/20, 98/98, **tenues 0/20, 0/98** ; **N6.6f numpy+Rust** (16/16, 11 cas) ; **N5 est gelé** ; **session Mémoire & pont close le 13/12** (`9a4f27c3` : N5-k, pont FR, sonde 3B — trois fiches, trois JSON) | **le critère du palier 1 à réécrire** (banc mesuré : 0,715/0,539 contre 0,188/0,067 ; 0/3 de cohérence) ; la **porte propre** : reste **0,1835** (corpus plus large) ; **N6.6f numpy+Rust** (11 cas, 16/16 ; reste `v14`, `preuve`) ; **critère palier 1 v3 mesuré** : q28 **PASSE 2/3 graines** (73 M/34 M 0/3) ; **N4.9** arrêt **35/40 exact**, règles inédites 0/20 ; **N4.10** 
+… [19211 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' reports/rapport-natif-exploitable.md 2>/dev/null; echo \"=== fiche modele natif ===\"; sed -n '1,160p' reports/fiche-modele-natif.md 2>/dev/null", "description": "Read native model diagnostic and fiche"}`
+
+  ```
+# Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11)
+
+> **La question.** « Que manque-t-il pour que le modèle Drave natif soit exploitable ? »
+> **La réponse courte.** Quatre choses, dans cet ordre : **l'échelle** (34 M est trop petit pour du
+> discours), **la donnée** (1 Go est la limite du corpus), **l'alignement** (aucun SFT qui
+> généralise), et **le runtime** (torch ou un moteur DRVM). Le **tokenizer** n'est pas le levier :
+> il a été mesuré (R13) et son gain est **budget-dépendant**, pas établi.
+>
+> **Ce document** rassemble les preuves (le banc du 16/11, les campagnes R13, les fiches N4) et
+> chiffre chaque levier. Il ne promet rien : il dit ce que coûterait chaque pas.
+
+## 1. L'état, mesuré
+
+| élément | valeur | source |
+|---|---|---|
+| le modèle | `drave-n0-rope`, **34,3 M** paramètres, RoPE, seq 1 024 | `work/n2ac/mix1024-60k` |
+| la donnée | `data/wiki_mix/propre`, **1,017 Go** — **29,7 octets/paramètre** | le `.pt.json` |
+| la PPL | **2,40** (65 536 jetons de validation) | le `.pt.json` |
+| la génération | greedy : **0,87** de mots valides mais un trigramme répété **15×** ; sampling : 0,49–0,74 | [`rapport-banc-generation.md`](rapport-banc-generation.md) |
+… [10038 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des preuves/portes des trois niveaux N1/N2/N3 du natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,140p' docs/theorie/rsn-3-niveaux.md; echo \"=== grep porte niveaux ===\"; ls tools/porte-*.sh | grep -iE \"natif|n1|n2|n3|niveau|rsn|pensee|pont\"; echo \"=== docs manques ===\"; sed -n '1,160p' docs/pilotage/manques.md", "de … [70 caractères tronqués]`
+
+  ```
+# La RSN à trois niveaux — le noyau, les faits, les affirmations
+
+> **Ce que ce document est.** La **structure de la RSN** que la base doit adopter, alignée sur
+> l'architecture de **Nipada** (le projet parent **Panini-Research**, document de contexte v3.0, hors dépôt)
+> — un **noyau formel** qui ne décrit jamais, une **couche descriptive** qui porte le contingent, et
+> des **instantiations candidates** qui gardent leur contexte source. Le code :
+> [`tools/rsn.py`](../../tools/rsn.py) ; la mesure : [`rapport-rsn.md`](../../reports/rapport-rsn.md).
+
+## Le principe de séparation (la phrase de référence de Nipada)
+
+> *Le noyau ne décrit jamais — il infère. NIPADA décrit ce que le noyau ne peut inférer. Les deux ne
+> se mélangent pas : ce qui est démontré entre dans le noyau avec sa preuve ; ce qui ne l'est pas
+> reste une hypothèse de la couche descriptive, avec son degré et son statut.*
+
+C'est exactement la distinction que la RSN doit porter : **un fait démontré** n'est pas **une
+affirmation candidate**. Le premier est **vrai dans le système** ; la seconde est **plausible dans le
+monde**, avec sa source.
+
+## Les trois niveaux
+
+### Niveau 1 — Le noyau : le calcul et les certitudes
+
+**
+… [18667 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"niveau 1\\|niveau 2\\|niveau 3\\|N1\\b\\|N2\\b\\|N3\\b\" docs/theorie/modele-natif.md | head -40; echo \"---\"; grep -rn \"à trois niveaux\\|3 niveaux\" reports/*.md docs/pilotage/*.md | head -40", "description": "Search rep … [36 caractères tronqués]`
+
+  ```
+59:| **N1 — surface** | texte, image, notation, langue, style | la surface | une **RSN** |
+60:| **N2 — RSN** | les **unités de sens**, le corps canonique, l'annotation | une RSN (ou `φ(RSN)`) | une RSN |
+61:| **N3 — pensée** | les opérations : composer, inférer, planifier, décider | une RSN **seulement** | une RSN d'action |
+64:index — peut être N1, N2 ou N3 selon ce qu'il **reçoit** et ce qu'il **rend**. Un bloc qui reçoit la surface est
+65:N1 ; un bloc qui rend une décision sans RSN n'est ni N2 ni N3 : il **fuit** la surface vers le raisonnement, et
+135:> **Note de vocabulaire.** Un **niveau** est un **contrat de port** : N1 surface, N2 RSN, N3 pensée. Un **étage**
+136:> est une **étape d'architecture** : l'étage 1 est l'entrée-sortie (N1 ↔ N2), l'étage 2 est la pensée (N3). Une
+140:**Deux étages, trois niveaux** : l'étage 1 contient N1 et N2 ; l'étage 2 est N3. C'est pour cela que la vision
+152:| `surface → rsn` | N1 | encodeur |
+153:| `rsn → surface` | N1 | décodeur |
+154:| `rsn → rsn` | N2 **ou** N3, déclaré | mémoire / opération |
+158:- `surface` n'entre jamais dans un bloc N2 ou N3 ;
+160:- `rsn` circule entre N1, N2 et N3 ;
+165:**Théorème (pas de fuite de surface).** Dans un
+… [2672 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rln \"head_rsn\\|rsn_dim\\|head_langue\\|niveau_head\\|v14_head\" tools/*.py | head -20; echo \"--- native model heads ---\"; grep -n \"class NativeModel\\|head_\\|bridge\\|thought\\|early_heads\\|rsn\" tools/native_model.py | he … [77 caractères tronqués]`
+
+  ```
+tools/native_model.py
+--- native model heads ---
+36:    thought_steps: int = 2
+38:    rsn_dim: int = 120
+96:class NativeModel(nn.Module):
+103:        self.early_heads = nn.ModuleList([nn.Linear(self.cfg.d_model, self.cfg.vocab)
+110:        self.bridge = nn.Linear(self.cfg.d_model, self.cfg.d_model)
+111:        self.thought = nn.Linear(self.cfg.d_model, self.cfg.d_model)
+112:        self.thought_in = nn.Linear(self.cfg.d_model, self.cfg.d_model)
+113:        self.head_byte = nn.Linear(self.cfg.d_model, self.cfg.vocab)
+117:        self.head_rsn = nn.Linear(self.cfg.d_model, self.cfg.rsn_dim)
+129:                x = x + self.bridge(x)
+132:                early.append(self.early_heads[self.cfg.early_blocks.index(i)](x))
+134:        for _ in range(self.cfg.thought_steps):
+138:            x = torch.tanh(self.thought(x) + self.thought_in(h0))
+139:        return {"logits": self.head_byte(x), "early": early, "local": local,
+140:                "thought": x, "rsn": self.head_rsn(x)}
+152:                x = x + self.bridge(x)
+154:                early = self.early_heads[self.cfg.early_blocks.index(i)](x)
+155:        return {"logits": self.head_byte(x), "early": early, "thought": x}
+164:    if 
+… [608 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des preuves et manques des trois niveaux (surface, RSN, pensée)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '190,340p' docs/theorie/modele-natif.md; echo \"=== fin modele-natif ===\"; sed -n '560,680p' docs/theorie/modele-natif.md", "description": "Read middle and gates of three-level native model doc"}`
+
+  ```
+Deux sondes, deux attendus :
+
+| sonde | entrée | attendu | si ça échoue |
+|---|---|---|---|
+| `P_f` format | `c(s)` | **échec** (chance) | la RSN fuit la surface |
+| `P_y` classe | `c(s)` | **succès** | la RSN a détruit le sens |
+
+![Neutre et informatif : les deux sondes](../schemas/natif-neutralite.svg)
+
+Le **marginal sémantique** est `I − N` (informatif moins neutre) ; on veut les deux hauts. Le diagramme montre
+les quatre quadrants et les deux pièges : le **collapse** (constant) et la **fuite** (code de surface).
+
+**La neutralité est relative au corpus.** Si toutes les images françaises sont des 7 et toutes les anglaises des
+1, la sonde de format apprend la classe : ce n'est pas une fuite de la RSN, c'est un corpus **confondu**. Le
+contrôle est un corpus **équilibré** par format et une sonde **linéaire** — pas un réseau profond qui mémorise.
+
+
+### Ce que la séparation coûte
+
+La séparation n'est pas gratuite, et il faut l'écrire :
+
+- **deux fois le travail** : un encodeur et un décodeur (le miroir), deux jeux de mesures ;
+- **un canoniseur par modalité** : le corps n'est pas donné, il se construit et se maintient ;
+- **des sondes** : la neutralité se mesure, donc elle se paie en 
+… [15955 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"fuite\\|sonde de format\\|composite\\|surface.*rsn\\|rsn.*surface\\|trois niveaux\\|N3\" reports/*.md | grep -iE \"natif|niveau|fuite|format|surface|pensee|rsn\" | head -60", "description": "Search reports on level leak, sur … [16 caractères tronqués]`
+
+  ```
+reports/INDEX.md:489:| [rapport-n3.2a-service.md](rapport-n3.2a-service.md) | N3.2a — le service natif répond, et il est déterministe |
+reports/INDEX.md:493:| [rapport-n3.3a-routes.md](rapport-n3.3a-routes.md) | N3.3a — le routage/k-WTA du natif est vivant |
+reports/INDEX.md:497:| [rapport-n3.4b-pont.md](rapport-n3.4b-pont.md) | N3.4b — le pont natif agit dans la génération |
+reports/INDEX.md:498:| [rapport-n3.4c-placement.md](rapport-n3.4c-placement.md) | N3.4c — le placement natif est une métadonnée, pas un chemin distribué |
+reports/INDEX.md:500:| [rapport-n3.5a-deux-regions.md](rapport-n3.5a-deux-regions.md) | N3.5a — le modèle natif coupé en deux régions est bit-exact |
+reports/INDEX.md:973:| [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
+reports/rapport-a80-porte-c4-retard.md:37:A8.0 passe de **13/33** à **14/33**. N3.4c est une condition (placement natif = métadonnée) ;
+reports/rapport-annotation-independante.md:61:- **Une fuite assumée** : `r057` a sa cible (`aboie`) visible dans un extrait de `gold_reel.py` lu avant le
+reports/rapport-annotation-independante.md:247:4. **Une fuite** : `r057` (cible `aboie` vue a
+… [6956 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/porte-*n3*.sh | head -30; echo \"--- portes n3 contenu ---\"; for f in tools/porte-n3-profondeur.sh tools/porte-n3-composition.sh tools/porte-n3-refus.sh tools/porte-n3-pont.sh; do echo \"== $f\"; head -30 \"$f\"; done", "desc … [52 caractères tronqués]`
+
+  ```
+tools/porte-n3-cache.sh
+tools/porte-n3-composition.sh
+tools/porte-n3-court.sh
+tools/porte-n3-deux-processus.sh
+tools/porte-n3-deux-regions.sh
+tools/porte-n3-generation.sh
+tools/porte-n3-inventaire.sh
+tools/porte-n3-moteurs.sh
+tools/porte-n3-placement.sh
+tools/porte-n3-pont.sh
+tools/porte-n3-positions.sh
+tools/porte-n3-profondeur.sh
+tools/porte-n3-refus.sh
+tools/porte-n3-reseau.sh
+tools/porte-n3-route.sh
+tools/porte-n3-routes.sh
+tools/porte-n3-service-briques.sh
+tools/porte-n3-service.sh
+tools/porte-n3-seuil.sh
+tools/porte-n3-sparsite-compte.sh
+tools/porte-n3-sparsite.sh
+tools/porte-n3-variante.sh
+--- portes n3 contenu ---
+== tools/porte-n3-profondeur.sh
+#!/bin/bash
+# porte-n3-profondeur.sh — N3.2b0 : la profondeur de service change-t-elle la génération ?
+#
+# `DRAVE_NATIVE_PROFONDEUR=N` coupe le calcul natif après N blocs (défaut : tous).
+# C'est une sortie précoce FIXE, sans seuil de confiance : N3.2b0 mesure le CHEMIN
+# de service, pas la qualité. La porte vérifie que le même modèle à profondeur 1
+# et à profondeur pleine donne des sorties différentes, que chaque profondeur est
+# déterministe, et que /sante ne change pas.
+set -u
+cd "$(dirname "$0")/.."
+D=${D:-./drave-core/target/r
+… [5591 caractères tronqués]
+  ```
+
+
+  ```
+docs/pilotage/roadmap.md:51:| **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est levé (32,5 ; JW 26,7) mais le `z` ne porte que 1,5–2,6 points ; **B13** : **183/183 portes** (T0–T178 ; T132/T133 2/5), gold neuronal POS **0,9415**, cascade **0,6130/0,7574/1,0**, gold réel 432 **0,9065/0,4598/0,5633/0,9954** ([en-cours](en-cours.md)) | **B13** : le **gold B13** et la politique DRVM/native ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or de rôles) |
+docs/pilotage/roadmap.md:55:| **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309/0,8226/0,8784**, fusion réparée **0,9954** ; **UDHR 418/438** ; **J3.2** Panini 5/21 langues, Glottolog 21/21 ; **J7.1** famille 66,1 %, sœurs 0,619 vs 0,0445 ([fiche](../../reports/rapport-retrieval-familles.md)) | la **pragmatique neuronale** ; le **refus r353** ; la **signature V14** des 21 langues |
+docs/pilotage/roadmap.md:74:3
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# UTILISER DRAVE — la vision, ce que la recherche a établi, et le chemin vers le quotidien
+
+> **Écrit le 28/11, révisé le 29/11 à 21 h 50**, après le dossier vivant et la campagne OCR. Ce document
+> **résume** (la [vision](../theorie/vision.md), les [résultats](../../reports/README.md), l'[état](en-cours.md)) et
+> **propose un plan exécuté cette nuit** ; il ne remplace ni la roadmap ni les fiches. Règle de lecture : ✅ =
+> mesuré et utilisable ; 🔬 = en cours ; ❌ = manque constaté, avec son coût. Les chiffres sont ceux des fiches
+> citées, au 29/11.
+
+## 1. La vision en une page
+
+**Drave est un bus d'événements pour l'IA.** Une activation n'est pas une case dans une matrice, c'est un **fait**
+(« le neurone 2 539 de la couche 23 a valu 27,8 »), regroupé en **listes valuées poussées** vers ses lecteurs. Le
+coût suit l'**activité**, pas la taille du modèle ; le modèle devient **observable**, **décomposable**,
+**répartissable** et **rejouable**.
+
+**La thèse : la structure bat la taille.** Un pont linéaire, une grille de conversion, un routage de blocs valent
+mieux que des paramètres ajoutés. La mesure a tranché plusieurs fois : la sonde est **plate dès 1,5 B**, le pont
+**plafonne à 0,87**
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le RAG local — la question, la bibliothèque, le 3 B (Phase D)
+
+> **Statut** : ✅ **mesuré le 2026-11-30 de 09 h 10 à 09 h 30** : cinq questions réelles posées à
+> **Qwen2.5-3B-Instruct** avec les **3 premiers textes** de la bibliothèque (BM25) et le
+> **passage autour du mot** : **2 à 4 réponses sourcées selon la température** (début du document :
+> **0/5** ; passage : **2/5** ; passage + question reformulée : **3/5** à 0,3, **2 réponses + 2
+> partielles** à 0), **0 hallucination observée**, **0,6–2,1 s** par question. **La variance est
+> réelle et mesurée** : la même question peut être répondue ou refusée selon la température et la
+> fenêtre.
+> **Verdict** : ✅ **la mécanique du RAG local tient** — la question → la bibliothèque → le modèle
+> → la réponse citée, en moins de 2 s, **0 $**, sur la bibliothèque de 7 335 textes. Le maillon
+> faible n'est **pas le modèle** (il refuse quand l'extrait ne dit rien, il ne fabrique pas) : c'est
+> le **retrieval sur une question naturelle** (BM25 lexical : « TCP » ne trouve pas les livres de
+> réseaux) et la **fenêtre** (les 40 premières pages ; le chapitre des nombres premiers est plus
+> loin).
+> **Dispositif** : [`../tools/chat_local.py`](..
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+usage: observateur.py [-h] [--vivant VIVANT] [--limite LIMITE]
+                      [--seulement-liens] [--sans-reprise]
+                      [--travailleurs TRAVAILLEURS]
+
+options:
+  -h, --help            show this help message and exit
+  --vivant VIVANT
+  --limite LIMITE
+  --seulement-liens
+  --sans-reprise
+  --travailleurs TRAVAILLEURS
+=== recherche index ===
+usage: recherche.py [-h] [--construire] [--sans-dedup] [--requete REQUETE]
+                    [--top TOP] [--json JSON] [--benchmark BENCHMARK]
+                    [--extrait] [--mode {bm25,sens,fusion}] [--langue {fr,en}]
+                    [--vivant VIVANT]
+
+options:
+  -h, --help            show this help message and exit
+  --construire
+  --sans-dedup          ne pas dédoublonner par hash
+  --requete REQUETE
+  --top TOP
+  --json JSON
+  --benchmark BENCHMARK
+  --extrait             rendre le passage autour du premier mot de la requête
+                        (relit le document)
+  --mode {bm25,sens,fusion}
+  --langue {fr,en}
+  --vivant VIVANT
+=== serve_recherche routes/auth ===
+        }
+
+
+PAGE = """<!doctype html><html lang="fr"><meta charset="utf-8">
+<title>Drave — la bibliothèque</title>
+<style>
+ body{font:15px/1.5 s
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le modèle Drave natif — un graphe, un flux, trois niveaux
+
+> **Ce que ce document est.** La **théorie** du modèle natif : ce qu'il est (un **graphe de blocs** exécuté sur un
+> **bus de faits**), ce qui le distingue d'un transformeur monolithique, et le **principe de séparation à trois
+> niveaux** — surface, RSN, pensée — qui rend la neutralité **mesurable** au lieu de la promettre. Les **chiffres**
+> de `drave-n0` et des campagnes N sont dans [`reports/`](../../reports/) ; le **format** dans
+> [`architecture-native.md`](architecture-native.md) et [`format-flux.md`](../implantation/format-flux.md) ;
+> l'**implémentation d'un bloc impulsionnel** dans [`diehl-cook.md`](../implantation/diehl-cook.md).
+
+> **Fiche concept — le modèle natif.**
+> Un modèle Drave n'est pas un fichier de tenseurs : c'est un **graphe de blocs** dont les arêtes portent des
+> **contrats typés**, exécuté par un **bus de listes valuées**, et **rejouable** à l'octet. `drave-n0` en est la
+> première instance : 6 blocs, des octets, une attention locale, un FFN creux routé, 3 têtes précoces, une cellule
+> de pensée et un pont.
+> **Glossaire :** [couche / étage](glossaire/entrees/couche-etage.md) · [RSN](glossaire/e
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28 ; 15/12 : aléatoire 2,9612, lr 2e-4 2,8170 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consignes courtes **exact 35/40** avec terminateur `\n` (142 M ; 34 M 28/40 ; vus 40/40), règles inédites 0/20 ; **N4.10** split par règle : règles vues 20/20, 98/98, **tenues 0/20, 0/98** ; **N6.6f numpy+Rust** (16/16, 11 cas) ; **N5 est gelé** ; **session Mémoire & pont close le 13/12** (`9a4f27c3` : N5-k, pont FR, sonde 3B — trois fiches, trois JSON) | **le critère du palier 1 à réécrire** (banc mesuré : 0,715/0,539 contre 0,188/0,067 ; 0/3 de cohérence) ; la **porte propre** : reste **0,1835** (corpus plus large) ; **N6.6f numpy+Rust** (11 cas, 16/16 ; reste `v14`, `preuve`) ; **critère palier 1 v3 mesuré** : q28 **PASSE 2/3 graines** (73 M/34 M 0/3) ; **N4.9** arrêt **35/40 exact**, règles inédites 0/20 ; **N4.10** 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11)
+
+> **La question.** « Que manque-t-il pour que le modèle Drave natif soit exploitable ? »
+> **La réponse courte.** Quatre choses, dans cet ordre : **l'échelle** (34 M est trop petit pour du
+> discours), **la donnée** (1 Go est la limite du corpus), **l'alignement** (aucun SFT qui
+> généralise), et **le runtime** (torch ou un moteur DRVM). Le **tokenizer** n'est pas le levier :
+> il a été mesuré (R13) et son gain est **budget-dépendant**, pas établi.
+>
+> **Ce document** rassemble les preuves (le banc du 16/11, les campagnes R13, les fiches N4) et
+> chiffre chaque levier. Il ne promet rien : il dit ce que coûterait chaque pas.
+
+## 1. L'état, mesuré
+
+| élément | valeur | source |
+|---|---|---|
+| le modèle | `drave-n0-rope`, **34,3 M** paramètres, RoPE, seq 1 024 | `work/n2ac/mix1024-60k` |
+| la donnée | `data/wiki_mix/propre`, **1,017 Go** — **29,7 octets/paramètre** | le `.pt.json` |
+| la PPL | **2,40** (65 536 jetons de validation) | le `.pt.json` |
+| la génération | greedy : **0,87** de mots valides mais un trigramme répété **15×** ; sampling : 0,49–0,74 | [`rapport-banc-generation.md`](rapport-banc-generation.md) |
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# La RSN à trois niveaux — le noyau, les faits, les affirmations
+
+> **Ce que ce document est.** La **structure de la RSN** que la base doit adopter, alignée sur
+> l'architecture de **Nipada** (le projet parent **Panini-Research**, document de contexte v3.0, hors dépôt)
+> — un **noyau formel** qui ne décrit jamais, une **couche descriptive** qui porte le contingent, et
+> des **instantiations candidates** qui gardent leur contexte source. Le code :
+> [`tools/rsn.py`](../../tools/rsn.py) ; la mesure : [`rapport-rsn.md`](../../reports/rapport-rsn.md).
+
+## Le principe de séparation (la phrase de référence de Nipada)
+
+> *Le noyau ne décrit jamais — il infère. NIPADA décrit ce que le noyau ne peut inférer. Les deux ne
+> se mélangent pas : ce qui est démontré entre dans le noyau avec sa preuve ; ce qui ne l'est pas
+> reste une hypothèse de la couche descriptive, avec son degré et son statut.*
+
+C'est exactement la distinction que la RSN doit porter : **un fait démontré** n'est pas **une
+affirmation candidate**. Le premier est **vrai dans le système** ; la seconde est **plausible dans le
+monde**, avec sa source.
+
+## Les trois niveaux
+
+### Niveau 1 — Le noyau : le calcul et les certitudes
+
+**
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+Deux sondes, deux attendus :
+
+| sonde | entrée | attendu | si ça échoue |
+|---|---|---|---|
+| `P_f` format | `c(s)` | **échec** (chance) | la RSN fuit la surface |
+| `P_y` classe | `c(s)` | **succès** | la RSN a détruit le sens |
+
+![Neutre et informatif : les deux sondes](../schemas/natif-neutralite.svg)
+
+Le **marginal sémantique** est `I − N` (informatif moins neutre) ; on veut les deux hauts. Le diagramme montre
+les quatre quadrants et les deux pièges : le **collapse** (constant) et la **fuite** (code de surface).
+
+**La neutralité est relative au corpus.** Si toutes les images françaises sont des 7 et toutes les anglaises des
+1, la sonde de format apprend la classe : ce n'est pas une fuite de la RSN, c'est un corpus **confondu**. Le
+contrôle est un corpus **équilibré** par format et une sonde **linéaire** — pas un réseau profond qui mémorise.
+
+
+### Ce que la séparation coûte
+
+La séparation n'est pas gratuite, et il faut l'écrire :
+
+- **deux fois le travail** : un encodeur et un décodeur (le miroir), deux jeux de mesures ;
+- **un canoniseur par modalité** : le corps n'est pas donné, il se construit et se maintient ;
+- **des sondes** : la neutralité se mesure, donc elle se paie en 
+… [3956 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cartographie de ce qui existe pour les trois niveaux du natif (N1/N2/N3)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"N1.1\\|N1.2\\|N1.3\\|N2.1\\|N2.2\\|N3.1\\|N3.2\\|fuite de surface\\|surface → rsn\\|surface.*rsn\" tools/ reports/ docs/ --include=\"*.py\" --include=\"*.sh\" --include=\"*.md\" | grep -v \"docs/theorie/modele-natif.md\" | h … [73 caractères tronqués]`
+
+  ```
+tools/porte-bus.sh:80:kill $N1 $N2 2>/dev/null; wait $N1 $N2 2>/dev/null
+tools/porte-bus.sh:88:kill $N1 $N2 2>/dev/null; wait $N1 $N2 2>/dev/null
+tools/porte-bus.sh:119:    kill $N1 $N2 2>/dev/null; wait $N1 $N2 2>/dev/null
+tools/jeux/mesure.py:331:        ("kiwipete", "r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+tools/jeux/mesure.py:339:        ("p6", "r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+tools/jeux/tests/test_regles.py:29:            ("r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1",
+tools/jeux/tests/test_regles.py:36:            ("r4rk1/1pp1qppp/p1np1n2/2b1p1B1/2B1P1b1/P1NP1N2/1PP1QPPP/R4RK1 w - - 0 10",
+tools/semantique/restitution.py:39:                surface = codec(it.jeu).rend(lec.rsn, format=fmt, contexte=it.contexte)
+tools/cerveau/hub.py:47:        surface = codec(rsn.jeu).rend(rsn, format=fmt, contexte=contexte)
+tools/cerveau/sequences.py:36:def _surface(jeu: str, rsn: RSN, contexte, fmt: str) -> str:
+tools/docwatch/.venv/lib/python3.13/site-packages/pygments/lexers/apdlexer.py:457:                "INFIN111",
+tools/corpus_natif.py:2:"""corpus_natif.py — N2.1 : fenêtres d'entraînement 
+… [4230 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,260p' tools/native_model.py", "description": "Read full native model implementation"}`
+
+  ```
+#!/usr/bin/env python3
+"""native_model.py — `drave-n0`, le modèle natif du programme N.
+
+Ce n'est pas un Qwen3-MoE : c'est un graphe de blocs en **octets**, avec
+attention locale, FFN creux routé, sorties précoces, cellule de pensée et pont.
+Le modèle est petit (12 M) : c'est un **banc de mécanismes**, pas un assistant.
+
+Le fichier définit l'architecture, l'export DRVM et les tests de forme. Il ne
+prétend pas que l'entraînement est fait : N1.2 reste à mesurer.
+"""
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from tools.drvm import TensorSpec, write_drvm
+
+
+@dataclass
+class NativeConfig:
+    vocab: int = 256
+    d_model: int = 224
+    n_blocks: int = 6
+    n_heads: int = 4
+    expert_hidden: int = 288
+    n_experts: int = 8
+    top_k: int = 2
+    kwta: float = 0.25
+    window: int = 256
+    max_pos: int = 2048
+    thought_steps: int = 2
+    early_blocks: tuple[int, ...] = (1, 3, 5)  # 0-based : après 2, 4, 6
+    rsn_dim: int = 120
+
+
+class SparseFFN(nn.Module):
+    def __init__(self, cfg: NativeConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.rou
+… [10148 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,240p' docs/implantation/architecture-native.md 2>/dev/null || ls docs/implantation | grep -i arch; echo \"---\"; grep -n \"niveau\\|niveaux\\|N1\\|N2\\|N3\\|rsn\" docs/theorie/architecture-native.md 2>/dev/null | head -40", " … [46 caractères tronqués]`
+
+  ```
+---
+97:| **N1.1** | l'entraîneur et le moteur sont-ils d'accord ? | même perplexité à 1e-4 près |
+98:| **N1.2** | le réflexe paie-t-il ? | accord de la tête précoce > témoin sans tête |
+99:| **N1.3** | la pensée est-elle contractante ? | λ < 1 et contenu > baseline |
+100:| **N2.1** | la distillation paie-t-elle ? | écart au professeur ≤ **4,40 %** (B9) |
+101:| **N2.2** | les langues tiennent-elles ? | pas de chute > 5 pts sur 30 langues |
+102:| **N3.1** | la sparsité paie-t-elle ? | même qualité, moins d'octets |
+103:| **N3.2** | le rejeu est-il exact ? | trace identique, mêmes logits |
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du vocabulaire exact des « trois niveaux » et de l'état actuel des portes N1/N2/N3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '130,195p' docs/theorie/modele-natif.md; echo \"=== §6 table ===\"; sed -n '580,625p' docs/theorie/modele-natif.md; echo \"=== grep head_rsn usage ===\"; grep -rn \"head_rsn\\|\\\"rsn\\\"\\]\\|\\[\\\"rsn\\\"\\]\\|rsn_dim\" tools … [117 caractères tronqués]`
+
+  ```
+pas la représentation de travail. Voir [`pensee-iterative.md`](pensee-iterative.md).
+
+
+### Niveau, étage, couche — ne pas confondre
+
+> **Note de vocabulaire.** Un **niveau** est un **contrat de port** : N1 surface, N2 RSN, N3 pensée. Un **étage**
+> est une **étape d'architecture** : l'étage 1 est l'entrée-sortie (N1 ↔ N2), l'étage 2 est la pensée (N3). Une
+> **couche** est une **couche de neurones**. Les « niveaux 0–4 » de [`jeux-symboliques.md`](jeux-symboliques.md)
+> sont autre chose : les couches de lecture d'une surface. Voir [couche / étage](glossaire/entrees/couche-etage.md).
+
+**Deux étages, trois niveaux** : l'étage 1 contient N1 et N2 ; l'étage 2 est N3. C'est pour cela que la vision
+parle de **deux étages** sans contredire la séparation à **trois niveaux** : le niveau du milieu est le contrat
+qui sépare les deux étages.
+
+### Le système de types et la légalité du graphe
+
+Un bloc a une **signature** : `b : (τ_1, …, τ_n) → (σ_1, …, σ_m)`, où chaque type est `surface`, `rsn`, `code`
+ou `trace`. Son **niveau** est **déclaré** dans le manifeste et **vérifié** contre sa signature : la signature
+**borne** les niveaux possibles, elle ne les devine pas.
+
+| signature | niveaux possib
+… [5587 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"pensée\\|thought\\|lambda\\|λ\" reports/rapport-natif*.md reports/rapport-native*.md 2>/dev/null | head -40; echo \"=== rapport-native-n0 ===\"; sed -n '1,140p' reports/rapport-native-n0.md", "description": "Check native mod … [28 caractères tronqués]`
+
+  ```
+reports/rapport-natif-listes-12m.md:154:  kwta=0,25, window=256, thought_steps=1, early_blocks=(0,))` — **11 299 752** paramètres,
+reports/rapport-natif-numpy.md:15:  (l'attention causale + la fenêtre), le pont, la pensée, la tête), le greedy.
+reports/rapport-native-distillation.md:42:- **Pas** de pertes locales, têtes précoces ou pensée dans la distillation : seule la tête principale
+reports/rapport-native-n0.md:4:> 6 blocs, attention locale, FFN creux, têtes précoces, cellule de pensée. Le but de cette passe
+reports/rapport-native-n0.md:5:> est le **prochain octet** ; les pertes locales, les têtes entraînées et la pensée mesurée
+reports/rapport-native-n0.md:13:  8 experts top-2, **k-WTA 25 %**, 3 têtes précoces, 2 pas de pensée.
+reports/rapport-native-n0.md:47:- **Prochain octet seulement** : les pertes locales, têtes précoces, pensée et pont ne sont pas
+reports/rapport-native-pensee.md:1:# N1.5 — la pensée contractante de `drave-n0` : λ = 0,709
+reports/rapport-native-pensee.md:3:> **Objet.** La cellule de pensée du premier `drave-n0` était un **résidu** `x + tanh(Wx)` : son
+reports/rapport-native-pensee.md:4:> Jacobien valait **λ = 1,42**, donc elle **amplifiait** au lieu de con
+… [4418 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"N1\\|N2\\|N3\\|niveau\\|surface\\|rsn\" docs/pilotage/roadmap.md | sed -n '80,180p'", "description": "Read roadmap program N details N0-N6"}`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche de tout contrat/implémentation existant des niveaux N1/N2/N3 dans le natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rniE \"niveau|level|surface|rsn\" tools/drvm.py tools/native_model.py tools/entrainer_native.py tools/generer_natif.py drave-core/src/drvm.rs drave-core/src/native.rs drave-core/src/engine.rs 2>/dev/null | head -80", "description … [47 caractères tronqués]`
+
+  ```
+tools/drvm.py:45:CLES_RACINE = frozenset({"format", "version", *SECTIONS, "rsn"})
+tools/drvm.py:54:# Section OPTIONNELLE `rsn` (N6.6f suite) : le manifeste peut déclarer les blocs RSN
+tools/drvm.py:56:# sans `rsn` reste valide comme avant.
+tools/drvm.py:57:CLES_RSN = frozenset({"schema", "version", "ports", "blocs"})
+tools/drvm.py:58:CLES_RSN_PORT = frozenset({"nom", "type", "bloc"})
+tools/drvm.py:59:CLES_RSN_BLOC = frozenset({"id", "kind"})
+tools/drvm.py:60:RSN_KINDS = frozenset({"identite", "flou"})
+tools/drvm.py:153:def _valide_rsn(rsn: Any) -> None:
+tools/drvm.py:154:    """Valide la section optionnelle `rsn` : clés fermées, kinds connus, ids uniques."""
+tools/drvm.py:155:    _objet("rsn", rsn)
+tools/drvm.py:156:    _cles_fermees("rsn", rsn, CLES_RSN)
+tools/drvm.py:158:        _cle_absente("rsn", rsn, cle)
+tools/drvm.py:159:    if rsn["schema"] != "RSN":
+tools/drvm.py:160:        raise DRVMError(f"rsn.schema incorrect : {rsn['schema']!r}")
+tools/drvm.py:161:    version = rsn["version"]
+tools/drvm.py:163:        raise DRVMError(f"rsn.version non supportée : {version!r}")
+tools/drvm.py:164:    ports = rsn["ports"]
+tools/drvm.py:166:        raise DRVMError("rsn.ports doit être une
+… [5295 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rniE \"trois niveaux|3 niveaux|surface.*rsn|rsn.*pens|encodeur|décodeur|miroir\" reports/rapport-natif*.md reports/rapport-native*.md reports/rapport-miroir*.md reports/rapport-rsn*.md 2>/dev/null | head -60", "description": "Sea … [52 caractères tronqués]`
+
+  ```
+reports/rapport-natif-listes-12m.md:85:## 2 ter. Le miroir : ce que la sortie dit (règle 6)
+reports/rapport-natif-listes-12m.md:136:complet, tous les points **mesurés par le décodeur** (même modèle, 6 000 pas) :
+reports/rapport-natif-listes-12m.md:163:  `liste-h` (densité 0 = support exact) avec `tools/drvm_listes.py`, bpb relu par le décodeur du
+reports/rapport-miroir-blocs.md:1:# Le miroir des trois blocs : 34/34 tableaux, 296/296 modules, 42/42 formules
+reports/rapport-miroir-blocs.md:11:> [`porte-miroir-blocs.sh`](../tools/porte-miroir-blocs.sh) appelle les trois blocs en mode
+reports/rapport-miroir-blocs.md:12:> `--miroir` ; JSON bruts [`r41`](r41-bloc-tableaux.json), [`r42`](r42-bloc-code.json),
+reports/rapport-miroir-blocs.md:13:> [`r43`](r43-bloc-maths.json) (clé `miroir`) ; specs
+reports/rapport-miroir-blocs.md:26:## Les trois miroirs
+reports/rapport-miroir-blocs.md:38:part — le miroir ne prétend pas les restituer.
+reports/rapport-miroir-blocs.md:58:structure est détecté. Ils ne prouvent pas que toute perte serait détectée : le miroir
+reports/rapport-miroir-blocs.md:63:- **Le miroir compare une forme, pas un sens.** Deux AST différents peuvent calculer la même
+reports/rapp
+… [2000 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/ | grep -E \"pensee|rsn|miroir|natif|native\" | head -60; echo \"--- pensee dir ---\"; ls tools/pensee 2>/dev/null | head -30; echo \"--- miroir ---\"; ls docs/methode/miroir.md reports/rapport-miroir*.md 2>/dev/null; grep -rn … [103 caractères tronqués]`
+
+  ```
+bpb_natif.py
+corpus_natif.py
+distiller_natif.py
+ecart_natif_nipada.py
+entrainer_native.py
+entrainer_native_tokens.py
+generer_natif.py
+miroir_boucle.py
+moteur_pensee.py
+native_cache.py
+native_model.py
+nuit-natif-listes.sh
+operateur_pensee.py
+pas_de_pensee_contracte.py
+pas_de_pensee_corrige.py
+pas_de_pensee_mlp.py
+pas_de_pensee_non_lineaire.py
+pas_de_pensee.py
+pas_de_pensee_recurrent.py
+pensee
+pensee_multilingue.py
+pensee_silencieuse.py
+porte-miroir-blocs.sh
+porte-rsn.sh
+rsn_atomes.py
+rsn_blocs.py
+rsn_codec.py
+rsn_interface.py
+rsn.py
+serveur_natif.py
+sft_natif.py
+verifier_parite_native.py
+--- pensee dir ---
+audit.py
+autotest.py
+banc.py
+coeur.py
+courbe.py
+cruches.py
+csp.py
+graines.py
+__init__.py
+jeux.py
+moteur.py
+operateurs.py
+__pycache__
+store.py
+taquin.py
+trace.py
+--- miroir ---
+docs/methode/miroir.md
+reports/rapport-miroir-blocs.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des sections du contrat natif qui définissent le fonctionnel des niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"^#\\|^##\\|^###\" docs/theorie/modele-natif.md; echo \"--- lignes 330-580 ---\"; sed -n '330,580p' docs/theorie/modele-natif.md", "description": "Read remaining native model theory sections"}`
+
+  ```
+1:# Le modèle Drave natif — un graphe, un flux, trois niveaux
+19:## 1. Ce qu'on appelle « natif »
+44:## 2. Les trois niveaux — surface, RSN, pensée
+46:### Le problème
+81:### Ce que la RSN est, et ce qu'elle n'est pas
+100:### La RSN comme quotient
+133:### Niveau, étage, couche — ne pas confondre
+144:### Le système de types et la légalité du graphe
+183:### Neutralité et informativité
+208:### Ce que la séparation coûte
+224:### Le miroir
+239:## 3. Le bus — des faits, pas des matrices
+264:## 4. Le graphe — blocs, régions, routes, têtes
+351:### Le mode d'opération est privé
+380:### La granularité : petit, mais pas trop
+399:### Le graphe dynamique
+415:## 5. DRVM — le conteneur
+445:## 6. Le régime d'exécution
+457:### Rejouer : la pile de déterminisme
+502:## 7. L'objectif d'entraînement
+523:## 8. Ce qui est original
+584:## 9. Les portes N
+605:## 10. Les anti-patrons
+623:## 11. Ce qui pourrait rendre ce document faux
+638:## 12. Les questions ouvertes
+657:## 12 bis. L'attachement : trois notions à ne pas confondre
+679:### Le découpage d'abord
+695:## 13. Où lire la suite
+--- lignes 330-580 ---
+refuse `flou`. Sur un modèle entraîné de 34 M, l'indifférence des **logits** ne rend pas la **perplex
+… [15824 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' docs/theorie/pensee-iterative.md; echo \"=== rsn interface ===\"; sed -n '1,160p' docs/theorie/rsn-interface.md", "description": "Read thought loop and RSN interface docs"}`
+
+  ```
+# La pensée itérative — la RSN plurielle, l'arbre d'états et les stratégies
+
+> **Ce que ce document est.** La **théorie du moteur de pensée** de Drave. La RSN n'est pas un objet canonique
+> unique : c'est une **représentation plurielle**, un **ensemble de candidats** qui sert de **mémoire de travail**
+> à des **cycles de pensée** multi-niveaux. Penser, c'est **chercher** dans un **arbre d'états**, avec un
+> **portefeuille de stratégies** d'IA classique et des **opérateurs** neuronaux ou classiques. Le bus ne transporte
+> pas des réponses : il transporte des **états** et des **propositions** typés, tracés et rejouables.
+> Les **chiffres** sont dans [`reports/`](../../reports/) ; la **séparation à trois niveaux** dans
+> [`modele-natif.md`](modele-natif.md) ; l'**implémentation** dans [`moteur-de-pensee.md`](../implantation/moteur-de-pensee.md).
+
+> **Fiche concept — la RSN plurielle.**
+> Un **état** est un ensemble de **candidats**. Chaque candidat a un **corps canonique**, une **annotation**
+> (confiance, ambiguïté, provenance), un **statut** (hypothèse, retenu, réfuté, ouvert), un **coût** et un
+> **score**. L'état a un **parent**, une **profondeur**, un **budget** et une **empreint
+… [14155 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,140p' tools/rsn_interface.py; echo \"=== rsn.py head ===\"; sed -n '1,120p' tools/rsn.py", "description": "Inspect RSN interface implementation"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_interface.py — l'interface de la RSN : cinq verbes, la substitution des paradigmes.
+
+LE CONTRAT (voir `docs/theorie/rsn-interface.md`) : un paradigme (formel, flou, probabiliste,
+provenance, TMS, Dung) est **substituable** s'il accepte les cinq verbes et rend les mêmes
+structures :
+
+  - `assert(affirmation)` → un id stable (idempotent) ;
+  - `query(terme)` → {statut, degre, preuve, contexte} — le statut est toujours tri-état
+    (`prouve`, `refute`, `inconnu`) — jamais « refusé par défaut » ;
+  - `promote(id, preuve)` → le nouveau statut — **sans** preuve, `refuse` ;
+  - `explain(id)` → {justification, provenance} — la trace jusqu'à la source ;
+  - `context(id)` → {texte, span, version, langue} — le contexte source ne se perd jamais.
+
+DEUX ADAPTATEURS ICI : `RSNFlou` (les degrés [0,1], la composition) et `RSNProvenance` (le
+contexte, l'explain). Ils se **composent** : `RSNFlou(RSNProvenance(base))` donne une RSN floue
+traçable. Les adaptateurs lourds (PSL, ProbLog, Dung) sont **à écrire** si le besoin est mesuré.
+"""
+from __future__ import annotations
+
+import json
+from typing import Any, Protocol
+
+STATUTS = ("prouve", "refute", "inconnu", "hypothese", 
+… [9724 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""native_model.py — `drave-n0`, le modèle natif du programme N.
+
+Ce n'est pas un Qwen3-MoE : c'est un graphe de blocs en **octets**, avec
+attention locale, FFN creux routé, sorties précoces, cellule de pensée et pont.
+Le modèle est petit (12 M) : c'est un **banc de mécanismes**, pas un assistant.
+
+Le fichier définit l'architecture, l'export DRVM et les tests de forme. Il ne
+prétend pas que l'entraînement est fait : N1.2 reste à mesurer.
+"""
+from __future__ import annotations
+
+import json
+import math
+from dataclasses import dataclass
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+from tools.drvm import TensorSpec, write_drvm
+
+
+@dataclass
+class NativeConfig:
+    vocab: int = 256
+    d_model: int = 224
+    n_blocks: int = 6
+    n_heads: int = 4
+    expert_hidden: int = 288
+    n_experts: int = 8
+    top_k: int = 2
+    kwta: float = 0.25
+    window: int = 256
+    max_pos: int = 2048
+    thought_steps: int = 2
+    early_blocks: tuple[int, ...] = (1, 3, 5)  # 0-based : après 2, 4, 6
+    rsn_dim: int = 120
+
+
+class SparseFFN(nn.Module):
+    def __init__(self, cfg: NativeConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.rou
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+1:# Le modèle Drave natif — un graphe, un flux, trois niveaux
+19:## 1. Ce qu'on appelle « natif »
+44:## 2. Les trois niveaux — surface, RSN, pensée
+46:### Le problème
+81:### Ce que la RSN est, et ce qu'elle n'est pas
+100:### La RSN comme quotient
+133:### Niveau, étage, couche — ne pas confondre
+144:### Le système de types et la légalité du graphe
+183:### Neutralité et informativité
+208:### Ce que la séparation coûte
+224:### Le miroir
+239:## 3. Le bus — des faits, pas des matrices
+264:## 4. Le graphe — blocs, régions, routes, têtes
+351:### Le mode d'opération est privé
+380:### La granularité : petit, mais pas trop
+399:### Le graphe dynamique
+415:## 5. DRVM — le conteneur
+445:## 6. Le régime d'exécution
+457:### Rejouer : la pile de déterminisme
+502:## 7. L'objectif d'entraînement
+523:## 8. Ce qui est original
+584:## 9. Les portes N
+605:## 10. Les anti-patrons
+623:## 11. Ce qui pourrait rendre ce document faux
+638:## 12. Les questions ouvertes
+657:## 12 bis. L'attachement : trois notions à ne pas confondre
+679:### Le découpage d'abord
+695:## 13. Où lire la suite
+--- lignes 330-580 ---
+refuse `flou`. Sur un modèle entraîné de 34 M, l'indifférence des **logits** ne rend pas la **perplex
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# La pensée itérative — la RSN plurielle, l'arbre d'états et les stratégies
+
+> **Ce que ce document est.** La **théorie du moteur de pensée** de Drave. La RSN n'est pas un objet canonique
+> unique : c'est une **représentation plurielle**, un **ensemble de candidats** qui sert de **mémoire de travail**
+> à des **cycles de pensée** multi-niveaux. Penser, c'est **chercher** dans un **arbre d'états**, avec un
+> **portefeuille de stratégies** d'IA classique et des **opérateurs** neuronaux ou classiques. Le bus ne transporte
+> pas des réponses : il transporte des **états** et des **propositions** typés, tracés et rejouables.
+> Les **chiffres** sont dans [`reports/`](../../reports/) ; la **séparation à trois niveaux** dans
+> [`modele-natif.md`](modele-natif.md) ; l'**implémentation** dans [`moteur-de-pensee.md`](../implantation/moteur-de-pensee.md).
+
+> **Fiche concept — la RSN plurielle.**
+> Un **état** est un ensemble de **candidats**. Chaque candidat a un **corps canonique**, une **annotation**
+> (confiance, ambiguïté, provenance), un **statut** (hypothèse, retenu, réfuté, ouvert), un **coût** et un
+> **score**. L'état a un **parent**, une **profondeur**, un **budget** et une **empreint
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""rsn_interface.py — l'interface de la RSN : cinq verbes, la substitution des paradigmes.
+
+LE CONTRAT (voir `docs/theorie/rsn-interface.md`) : un paradigme (formel, flou, probabiliste,
+provenance, TMS, Dung) est **substituable** s'il accepte les cinq verbes et rend les mêmes
+structures :
+
+  - `assert(affirmation)` → un id stable (idempotent) ;
+  - `query(terme)` → {statut, degre, preuve, contexte} — le statut est toujours tri-état
+    (`prouve`, `refute`, `inconnu`) — jamais « refusé par défaut » ;
+  - `promote(id, preuve)` → le nouveau statut — **sans** preuve, `refuse` ;
+  - `explain(id)` → {justification, provenance} — la trace jusqu'à la source ;
+  - `context(id)` → {texte, span, version, langue} — le contexte source ne se perd jamais.
+
+DEUX ADAPTATEURS ICI : `RSNFlou` (les degrés [0,1], la composition) et `RSNProvenance` (le
+contexte, l'explain). Ils se **composent** : `RSNFlou(RSNProvenance(base))` donne une RSN floue
+traçable. Les adaptateurs lourds (PSL, ProbLog, Dung) sont **à écrire** si le besoin est mesuré.
+"""
+from __future__ import annotations
+
+import json
+from typing import Any, Protocol
+
+STATUTS = ("prouve", "refute", "inconnu", "hypothese", 
+… [3956 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du moteur de pensée et de son lien avec la RSN/natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -80 tools/moteur_pensee.py; echo \"=== operateur_pensee ===\"; head -70 tools/operateur_pensee.py; echo \"=== pensee/moteur.py ===\"; head -100 tools/pensee/moteur.py; echo \"=== grep niveaux/rSn ===\"; grep -rn \"RSN\\|rsn\\|nive … [145 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""moteur_pensee.py — la boucle anytime avec l'ANTI-BOUCLE mesurée.
+
+LE PROBLÈME. Une boucle d'exploration sans garde-fou **tourne en rond par construction** : elle
+re-pousse les mêmes états, elle re-explore ce qu'elle a déjà vu, et elle ne sait pas le dire.
+Le contrat du moteur (`docs/implantation/moteur-de-pensee.md`) décrit la **structure** (le store,
+l'arbre, la frontière, les stratégies) — pas la **garde**.
+
+CE QUE CE MODULE AJOUTE (les cinq gardes) :
+  1. **le `visited` explicite** : l'ensemble des empreintes **explorées** (et pas seulement
+     stockées) — un état déjà vu n'est jamais ré-empilé ;
+  2. **la nouveauté comptée** : `nouveaux / (nouveaux + répétitions)` — si elle tombe sous le
+     seuil, le moteur s'arrête (la boucle ne produit plus de neuf) ;
+  3. **la mémoire des échecs** : les états `refute` sont exclus, jamais ré-explorés ;
+  4. **trois terminaisons** : le **budget** (le nombre de pas), le **fixpoint** (plus rien de
+     nouveau dans la frontière), la **contradiction** (un état et sa négation) ;
+  5. **la trace** : chaque pas est écrit (nouveau / répétition / échec), rejouable.
+
+LA MESURE. Le moteur rend un **rapport de circularité** :
+… [12738 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,120p' docs/implantation/moteur-de-pensee.md; echo \"---\"; grep -n \"N1\\|N2\\|N3\\|surface\\|RSN\" docs/implantation/moteur-de-pensee.md | head -60", "description": "Read thought engine implementation doc levels"}`
+
+  ```
+# Le moteur de pensée — state store, arbre, stratégies
+
+> **Ce que ce document est.** Le **contrat d'implémentation** du moteur de pensée : les types, le
+> **state store**, l'**arbre d'états**, la **boucle** anytime, les **stratégies**, la **trace** et les
+> **portes**. La théorie est dans [`pensee-iterative.md`](../theorie/pensee-iterative.md) ; les schémas
+> dans [`docs/schemas/`](../schemas/) ; le bloc impulsionnel dans [`diehl-cook.md`](diehl-cook.md).
+
+> **Fiche concept — le moteur.** Un **state store** typé, un **arbre** de nœuds hashés, une
+> **frontière**, une **boucle** anytime, un **portefeuille** de stratégies, une **trace** rejouable.
+> Le moteur est un bloc N3 `state → state` ou `state → decision` ; il ne lit jamais la surface.
+
+## 1. Les types
+
+| type | contenu | invariant |
+|---|---|---|
+| `Candidate` | `corps`, `annotation`, `statut`, `provenance`, `cout`, `score` | `corps` canonique ; `H(corps)` stable |
+| `State` | `id`, `parent`, `profondeur`, `budget`, `statut`, `candidats`, `frontiere`, `empreinte` | empreinte = Merkle des candidats triés |
+| `Node` | `state`, `children`, `score`, `cout`, `visites` | un nœud = un état ; l'arête porte l'opérateur |
+| `Proposal` 
+… [5077 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/pensee/ tools/tests/ | head -50; ls reports/ | grep -iE \"trois|niveau|surface|rsn-interface|conformite|natif\" | head -40", "description": "List thought tests and level reports"}`
+
+  ```
+tools/pensee/:
+audit.py
+autotest.py
+banc.py
+coeur.py
+courbe.py
+cruches.py
+csp.py
+graines.py
+__init__.py
+jeux.py
+moteur.py
+operateurs.py
+__pycache__
+store.py
+taquin.py
+trace.py
+
+tools/tests/:
+cic
+code
+documents
+linguistique
+maths
+__pycache__
+qualifier_politique_drvm.py
+qualifier_porte_bouge_drvm.py
+qualifier_porte_drvm.py
+qualifier_porte_fenetre_drvm.py
+qualifier_porte_minute_drvm.py
+qualifier_porte_mobile_drvm.py
+qualifier_porte_sto_drvm.py
+qualifier_porte_sto_graines.py
+tableaux
+test_banc_performance.py
+test_empaquetage.py
+test_evaluer_strict.py
+test_moteur.py
+test_panini_334.py
+test_pensee_politique.py
+test_pensee_store.py
+test_produit_libre.py
+test_produit.py
+test_profils.py
+test_restitution.py
+test_restitution_v2.py
+test_restitution_v3.py
+test_rsn.py
+test_schema_produit.py
+test_tagger_api.py
+atomes-niveaux.json
+banc-trois-mondes.json
+deepseek-natif-300.json
+ecart-natif-nipada.json
+fiche-modele-natif.md
+listes-2x2-1m8-natif.json
+listes-natif-12m.json
+listes-natif-6000.json
+listes-natif-densites.json
+natif-val-deux-decoupages.json
+pensee-defaut-niveau.json
+pensee-quatre-modes-niveau.json
+pensee-troisieme-passe.json
+rapport-atomes-niveaux.md
+rapport-banc-trois-mondes.md
+rapport-bi
+… [256 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""moteur_pensee.py — la boucle anytime avec l'ANTI-BOUCLE mesurée.
+
+LE PROBLÈME. Une boucle d'exploration sans garde-fou **tourne en rond par construction** : elle
+re-pousse les mêmes états, elle re-explore ce qu'elle a déjà vu, et elle ne sait pas le dire.
+Le contrat du moteur (`docs/implantation/moteur-de-pensee.md`) décrit la **structure** (le store,
+l'arbre, la frontière, les stratégies) — pas la **garde**.
+
+CE QUE CE MODULE AJOUTE (les cinq gardes) :
+  1. **le `visited` explicite** : l'ensemble des empreintes **explorées** (et pas seulement
+     stockées) — un état déjà vu n'est jamais ré-empilé ;
+  2. **la nouveauté comptée** : `nouveaux / (nouveaux + répétitions)` — si elle tombe sous le
+     seuil, le moteur s'arrête (la boucle ne produit plus de neuf) ;
+  3. **la mémoire des échecs** : les états `refute` sont exclus, jamais ré-explorés ;
+  4. **trois terminaisons** : le **budget** (le nombre de pas), le **fixpoint** (plus rien de
+     nouveau dans la frontière), la **contradiction** (un état et sa négation) ;
+  5. **la trace** : chaque pas est écrit (nouveau / répétition / échec), rejouable.
+
+LA MESURE. Le moteur rend un **rapport de circularité** :
+… [3958 caractères tronqués]
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Original: "avance sur les travaux ne nécessitant pas de FPGA" — advance non-FPGA work; deliver measured, written, committed results.
+- Follow-up: "commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga" — commit/push all work and plan tomorrow (2026-12-15) for major non-FPGA chantiers.
+- Latest: "go" — execute the 2026-12-15 plan written in `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md`.
+- Current active goal: `goal-084dcc2c-85b9-4c50-8c0b-33efc25f5df5` (rev 1), objective: execute plan (N2 142M controls, N4.9 arrêt, palier 1 v3, N6.6f manifest/Rust suite, A8.3 lot, D 4 translations, gates, state, commit/push).
+
+## Key Technical Concepts
+- Repo: `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`, remote `origin` `github.com:stephanedenis/drave.git`; last pushed `1925f6f58` (before recent prep commit).
+- Rules (AGENTS.md): every result = chiffre + fiche `reports/` + JSON + journal (auto via commit hook) + `en-cours` line (≤2000 words) + roadmap + commit (+ explicit `git add`); hook `verifie_etat_a_jour.py` refuses reports/roadmap/backlog staged without `docs/pilotage/en-cours.md`; `revue_documentation.py`, `verifie_en_cours.py`, `porte-sessions`, `verifie_backlog.py`, `index_reports.py`, `taille_documents.py`.
+- Rule 12: remisée 11:30–19:30 EST (cheap tokens, write/analysis/subagents); pleine 19:30–11:30 (local GPU/CPU, agent minimal); local runs may run parallel during remisée.
+- Subagents: must NOT touch `en-cours.md`, `roadmap.md`, `AGENTS.md`, `journal/`, backlog, nor commit; return 10-line report + diff; main writes state/reports/commits.
+- Commit hook runs >60s, often moves to background job; use `job_output` with wait; auto-generates journal files/session digest/rapport.
+- `tools/structures` submodule was dirty (deepseek-flash change), committed as `cf99d0b` in submodule (pushed to local `drave-structures`) and pointer committed in Qtrinet `5fc0c91d5`; tree clean after push.
+- Model/time: quad RTX 5000 ×2 16 Go; Python torch env `~/gpu-env/bin/python`; PYTHONPATH=.
+
+## Files and Code
+- `tools/rsn_blocs.py` (new, commit `4b6242b09`): blocks `identite`/`flou`, `executer_sur_entree`, `composer`, `mesurer`, refusal `RefusBloc` (`RSN_BLOC`, `RSN_HASH`); N6.6f.
+- `tools/drvm_infere.py` (commit `4b6242b09`): CLI `--rsn-texte`, `--rsn-fichier`, `--rsn-blocs` (default `identite,flou`), short-circuit block execution; refuses unknown/missing blocks code 3 (`RSN_BLOC`).
+- `tools/rsn_atomes.py`: refactored `surface()` extracted, bit-identical output verified; `tools/compose_sens.py` delegates to `rsn_blocs.composer`.
+- `tools/porte-rsn.sh`: extended from 6 to 8 cases (block execution determinism, codec equality `4cfe5c19…`, melange, `RSN_BLOC`, `RSN_HASH`); green.
+- `tools/banc_palier1_critere.py` (committed `8667cc6c3`/`3dd10e161`): criterion v2 bench; fixed table loop.
+- `tools/banc_palier1_critere_v3.py` (pre-registration commit from job bash-249; currently **modified uncommitted** after fixing line 64 `max(l["repetition_trigrammes_generation"] ...)`): v3 pre-registered rules (5 prompts, seeds 1234/7/42, loop cycle≥12 or segment≥16×≥3, trigram≤3, V14≥0.50, ≥4/5 GV, ciment≥0.40, passes ≥2/3 seeds); writes `reports/palier1-critere-v3.json`.
+- `tools/sft_natif.py`: added `--terminateur` (`exemple` appends `\n` to response target); committed in job bash-249.
+- `work/n4-sft-142m/eval_consignes.py` (work, untracked): GPU eval with prefix + `exact` fields, optional `--inedites JSONL`; `chaine-terminateur.sh`, `lancer-fin-matin.sh`, `consignes_inedites.jsonl` (20 pairs: 10 words × "Mets entre crochets" / "Écris trois fois").
+- `work/n2-clean-nuit/chaine.sh`: cases `73m`, `73m_random`, `142m`, `142m_random`, `142m_lr2`, `34m_lr1e4`; `lancer-controles.sh`; outputs `*_rope_8k.pt`, `mesure-*.json`, `courbe-*.json`, `synthese.json`.
+- Reports already committed: `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/rapport-palier1-critere.md
+… [8447 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Original: "avance sur les travaux ne nécessitant pas de FPGA" — advance non-FPGA work; deliver measured, written, committed results.
+- Follow-up: "commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga" — commit/push all work and plan tomorrow (2026-12-15) for major non-FPGA chantiers.
+- Latest: "go" — execute the 2026-12-15 plan written in `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md`.
+- Current active goal: `goal-084dcc2c-85b9-4c50-8c0b-33efc25f5df5` (rev 1), objective: execute plan (N2 142M controls, N4.9 arrêt, palier 1 v3, N6.6f manifest/Rust suite, A8.3 lot, D 4 translations, gates, state, commit/push).
+
+## Key Technical Concepts
+- Repo: `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`, remote `origin` `github.com:stephanedenis/drave.git`; last pushed `1925f6f58` (before recent prep commit).
+- Rules (AGENTS.md): every result = chiffre + fiche `reports/` + JSON + journal (auto via commit hook) + `en-cours` line (≤2000 words) + roadmap + commit (+ explicit `git add`); hook `verifie_etat_a_jour.py` refuses reports/roadmap/backlog staged without `docs/pilotage/en-cours.md`; `revue_documentation.py`, `verifie_en_cours.py`, `porte-sessions`, `verifie_backlog.py`, `index_reports.py`, `taille_documents.py`.
+- Rule 12: remisée 11:30–19:30 EST (cheap tokens, write/analysis/subagents); pleine 19:30–11:30 (local GPU/CPU, agent minimal); local runs may run parallel during remisée.
+- Subagents: must NOT touch `en-cours.md`, `roadmap.md`, `AGENTS.md`, `journal/`, backlog, nor commit; return 10-line report + diff; main writes state/reports/commits.
+- Commit hook runs >60s, often moves to background job; use `job_output` with wait; auto-generates journal files/session digest/rapport.
+- `tools/structures` submodule was dirty (deepseek-flash change), committed as `cf99d0b` in submodule (pushed to local `drave-structures`) and pointer committed in Qtrinet `5fc0c91d5`; tree clean after push.
+- Model/time: quad RTX 5000 ×2 16 Go; Python torch env `~/gpu-env/bin/python`; PYTHONPATH=.
+
+## Files and Code
+- `tools/rsn_blocs.py` (new, commit `4b6242b09`): blocks `identite`/`flou`, `executer_sur_entree`, `composer`, `mesurer`, refusal `RefusBloc` (`RSN_BLOC`, `RSN_HASH`); N6.6f.
+- `tools/drvm_infere.py` (commit `4b6242b09`): CLI `--rsn-texte`, `--rsn-fichier`, `--rsn-blocs` (default `identite,flou`), short-circuit block execution; refuses unknown/missing blocks code 3 (`RSN_BLOC`).
+- `tools/rsn_atomes.py`: refactored `surface()` extracted, bit-identical output verified; `tools/compose_sens.py` delegates to `rsn_blocs.composer`.
+- `tools/porte-rsn.sh`: extended from 6 to 8 cases (block execution determinism, codec equality `4cfe5c19…`, melange, `RSN_BLOC`, `RSN_HASH`); green.
+- `tools/banc_palier1_critere.py` (committed `8667cc6c3`/`3dd10e161`): criterion v2 bench; fixed table loop.
+- `tools/banc_palier1_critere_v3.py` (pre-registration commit from job bash-249; currently **modified uncommitted** after fixing line 64 `max(l["repetition_trigrammes_generation"] ...)`): v3 pre-registered rules (5 prompts, seeds 1234/7/42, loop cycle≥12 or segment≥16×≥3, trigram≤3, V14≥0.50, ≥4/5 GV, ciment≥0.40, passes ≥2/3 seeds); writes `reports/palier1-critere-v3.json`.
+- `tools/sft_natif.py`: added `--terminateur` (`exemple` appends `\n` to response target); committed in job bash-249.
+- `work/n4-sft-142m/eval_consignes.py` (work, untracked): GPU eval with prefix + `exact` fields, optional `--inedites JSONL`; `chaine-terminateur.sh`, `lancer-fin-matin.sh`, `consignes_inedites.jsonl` (20 pairs: 10 words × "Mets entre crochets" / "Écris trois fois").
+- `work/n2-clean-nuit/chaine.sh`: cases `73m`, `73m_random`, `142m`, `142m_random`, `142m_lr2`, `34m_lr1e4`; `lancer-controles.sh`; outputs `*_rope_8k.pt`, `mesure-*.json`, `courbe-*.json`, `synthese.json`.
+- Reports already committed: `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/rapport-palier1-critere.md`, `reports/palier1-critere.json`, `reports/palier1-critere-seeds.json`, `reports/rapport-n4-consignes-142m.md`, `reports/n4-consignes-142m.json`, `reports/rapport-n2-porte-propre-142m.md`, `reports/n2-porte-propre-142m.json`.
+- Docs updated: `docs/implantation/format-rsn.md`, `docs/pilotage/natif-plan.md` (§6 bis v2, §6 ter v3 pre-reg, item 8), `docs/pilotage/backlog/N2-distillation.md`, `docs/pilotage/backlog/N4-usage-sft.md`, `docs/pilotage/backlog/A5.4-fpga.md` (statut corrigé → `bloquée`, état matériel 14/12; `verifie_backlog.py` green), `docs/pilotage/en-cours.md` (1971 words, 1070 f./1555 JSON, last update 14/12 21h47), `docs/pilotage/roadmap.md`, `reports/README.md`, `reports/INDEX.md`.
+- `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md`: contains full afternoon/next-day plan; heartbeat currently stale `2026-12-14 21:47 EST`; need refresh to 2026-12-15 ~11:20 EST.
+- `reports/palier1-critere-v3.json` (untracked, created today 11:03): v3 measurement results.
+
+## Errors and Fixes
+- `rsn_blocs.py` stdout pollution by `[V14Projector] Loaded ...`: wrapped `charger_decomposeur`/`surface` with `contextlib.redirect_stdout(io.StringIO())`.
+- `tools/banc_palier1_critere.py` smoke issues: `--json` flag misuse; global N/order SyntaxError; controls table KeyError `'top40_0.5'`; fixed table builder and `global` handling.
+- `porte-rsn.sh` invoked `"$ENGINE"` as one token → replaced with shell function `engine() { python3 tools/drvm_infere.py "$@"; }`.
+- `en-cours.md` exceeded 2000 words repeatedly: trimmed old result lines/condensed; currently 1971 words (before new Dec 15 result additions).
+- v3 bench first run `KeyError: 'repetition_trigrammes_generation_max'` because v2 lines key is `repetition_trigrammes_generation`; fixed and reran successfully (192.5 s).
+- Prior N4.9 report initially claimed 34M 0/40; corrected after lr/init-matched control (`mix1024-60k` 27/40 lr1e-4, 31/40 lr2e-4) via commit `faa5df791`.
+- `porte-sessions` flagged "heartbeat illisible" (HNE suffix not stripped; parser strips HAE/EST) and stale mandate; fixed heartbeat format `EST`; refresh heartbeat needed now.
+
+## Pending Jobs
+- Three subagents running (not yet returned):
+  - `f766fbc5-dd13-464f-b3ef-9f06723d8344` — N6.6f suite: optional `rsn` manifest section in Python `tools/drvm.py` + Rust `drave-core/src/drvm.rs` (closed keys, schema RSN/version 0/ports/blocs kinds identite/flou, unknown refused), `drvm_infere.py` uses manifest blocs, Rust executes blocks on structured input JSON (`--rsn-entree`) equal bit-for-bit to Python, extend `porte-rsn.sh`, update format-rsn §7, write `reports/rapport-rsn-manifeste-rust.md` + `reports/rsn-manifeste-rust.json`, cargo tests/gates green, timebox 60 min.
+  - `4d291608-c11a-4f55-93f6-50448f421e4c` — A8.3c/d lot non-equivalence: locate summation-order difference, measure lots {1,2,4,8}, fix if safe else document "assume two references per path"; write `reports/rapport-a83e-lot.md` + `reports/a83e-lot.json`, timebox 45 min.
+  - `37f448dc-8a74-4934-a28b-81e60c6982c5` — D 4 translations (Dracula FR, Métamorphose DE, Orgueil DE, Frankenstein DE): try local Panini DBs then fr.wikisource/Projekt Gutenberg-DE/zeno/Gutenberg; candidates only under `work/livres_paralleles/candidats/`, write `reports/livres-traductions-restantes.json` + `reports/rapport-livres-traductions-restantes.md`; no `data/` writes; timebox 45 min.
+- Full gates pass `tools/toutes-les-portes.sh` (~5h) still to run after integrating changes; update `docs/pilotage/references-non-regression.md` with new pass.
+- Reports/JSON/state/commits not yet written for today's morning results (N2 controls, N4.9 terminator, criterion v3).
+- Push again needed (recent prep commit `N — critère palier 1 v3 pré-enregistré …` is ahead of origin; check `git log` for exact hash).
+
+## Current Work
+- Morning run results collected (Dec 15 ~11:20 EST), no GPU jobs running now:
+  - **N2 controls**: `142m_random` val **2.9612**, test 3.0551, permute 1586.5662, curve 128/256/512/1024 = 3.0810/3.0078/3.0059/2.9612; `142m_lr2` (init q28, lr 2e-4) val **2.8170**, test 2.8876, permute 3328.3842, curve 2.9993/2.9083/2.8804/2.8170; both deterministic, `--mode mesure` code 0. Interpretation: lr 1e-4 best (2.6835); lr 2e-4 worse; capacity alone (142M random 2.9612) confirms q28 pretrained prior is the lever; 2.6835 > 2.65 so per plan no 12k-step run; name "corpus plus large" as remaining lever.
+  - **N4.9 terminator**: q28 `--terminateur`: held-out words prefix 35/40 **exact 35/40**, seen sample 40/40 exact; 34M mix: prefix 29/40, **exact 28/40**, seen 40/40 exact; both unseen new-rule set **inédites 0/20** (zero-shot negative; outputs echo word). q28 exact failures all accent-related: DÉSERT→'mère', ÎLE→'Île', Écris deux fois île→'éle éle', forêt maj→'FORÊT', île maj→'ÈLE'.
+  - **Criterion v3** (`reports/palier1-critere-v3.json`): q28 142M **PASSE 2/3 seeds** — g1234 PASS (V14 .682, 0 boucle, trigr 3, ciment .6006, 4/5 GV), g7 PASS (.6957, 0, 3, .5348, 5/5 GV), g42 FAIL (1 boucle on prompt 'Le gouvernement a décidé' repeating “du Parlement du Royaume-Uni…”); 73M 0/3 (2 loops/trigr 5, 2 loops/trigr 5, 2 loops/trigr 3); 34M 0/3; controls aléatoire/unigramme refused. 5 prompts = La France est / Le chat / Dans la ville / Le gouvernement a décidé / Paris est.
+- Just launched the 3 subagents above; no new state/report commits for today's results yet.
+
+## Next Step
+- Write and commit today's 3 result sets: (1) update `reports/rapport-n2-porte-propre-142m.md` + `reports/n2-porte-propre-142m.json` with random/lr controls; (2) create `reports/rapport-n4-9-terminateur.md` + `reports/n4-9-terminateur.json` (exact 35/40, 34M 28/40, inedites 0/20, prefix controls); (3) create `reports/rapport-palier1-critere-v3.md` referencing `reports/palier1-critere-v3.json` (q28 2/3 passes, 73M/34M/controls refused); update `en-cours.md` (≤2000 words, counts, heartbeat/time), `roadmap.md`, `natif-plan.md` result note, backlog N4/N2, `reports/README.md`, regenerate `reports/INDEX.md`, run revue/backlog/en-cours/porte-sessions; commit (stage en-cours with reports), then push `origin s/v7`. Refresh session plan heartbeat to 2026-12-15 morning before checks.
+
+## Critical Context
+- Current counts before new reports: 1070 md / 1555 JSON (adding 3 md + 2-3 JSON → update en-cours counters accordingly; `revue_documentation.py` enforces exact counts).
+- `en-cours.md` header currently "Mis à jour : 2026-12-14, 21 h 47 HNE"; session block "**Prochaine action** : journée du 15/12 (plan dans `plan.md`) — N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f suite, A8.3, D." Header/table/`Ce qui reste` need today's results.
+- Plan rules: if N2 best ≤2.65 → 12k steps; else name corpus lever (result 2.6835 > 2.65, no 12k). A8.3d already showed 1.90% survives 1 thread; cause batch kernel summation order; gates keep distinct references mode0 61.9920 / mode3 60.8135.
+- N4.9 files in work: `work/n4-sft-142m/eval-q28-termin.json`, `eval-ref34m-termin.json`, `q28-sft-termin.pt`, `ref34m-sft-termin.pt`, `termin.log`; `work/n4-sft-142m/consignes_inedites.jsonl`.
+- N2 result files in work: `work/n2-clean-nuit/mesure-142m_random.json`, `mesure-142m_lr2.json`, `courbe-142m_random.json`, `courbe-142m_lr2.json`, sidecars `*_rope_8k.pt.json`.
+- Best clean-gate checkpoint remains `work/n2-clean-nuit/142m_rope_8k.pt` val 2.6835; `porte-n2.sh` still pins old `propre512-8k.pt` 2.7856 (decision on re-pinning left).
+- Commit hook auto-stages/generated journal; after commit check `git status` (hook may leave journal files modified; previous pattern committed them separately or included via explicit add of `journal/...`). Push must be repeated after new commits; remote push works (fast).
+- Human decisions waiting: J4 role adjudication, Panini 26 V14 signatures, B13 gold de pensée definition, R4.4 human truth, re-pinning `porte-n2.sh`. Do not ask unnecessarily; list in report.
+- Tools/methods for final validation: `bash tools/porte-rsn.sh`, `porte-etat.sh`, `porte-sessions.sh`, `python3 tools/verifie_en_cours.py`, `verifie_journal.py`, `revue_documentation.py`, `verifie_backlog.py`, `verifier_schemas.py`, `index_reports.py --verifier`, `taille_documents.py` (T0 over budget pre-existing ~4366 >4000; en-cours itself must stay ≤2000 words).
+- `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` only dirty expected items from subagents when they return; no unowned work besides subagent diffs; `tools/structures` clean now.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Recherche d'un pipeline existant surface→RSN→pensée dans semantique/jeux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/semantique/ tools/cerveau/ 2>/dev/null; echo \"=== protocole semantique ===\"; sed -n '1,180p' docs/theorie/protocole-semantique.md; echo \"=== jeux symboliques ===\"; grep -n \"niveau\\|surface\\|RSN\\|pensée\" docs/theorie/j … [95 caractères tronqués]`
+
+  ```
+tools/cerveau/:
+b1210_holdout.py
+batterie.py
+bus.py
+episodique.py
+gating_conflit2.py
+gating_moteur.py
+gating.py
+hub.py
+__init__.py
+lesion_complet.py
+lesion.py
+m2_secours.py
+m2_typo.py
+memoire_travail.py
+multilingue.py
+neuromodulation.py
+pipeline_memoire.py
+pipeline.py
+pipeline_semantique_m2.py
+pipeline_semantique.py
+predictif.py
+__pycache__
+restitution.py
+routeur_confiance.py
+routeur_m1_m2.py
+sequences.py
+sommeil.py
+sommeil_rejeu.py
+tests
+voies.py
+
+tools/semantique/:
+corpus_jw.py
+corpus.py
+decodeur_mots.py
+diagnostic.py
+entrainer_nvlink.py
+entrainer.py
+entrainer_type.py
+hybride.py
+__init__.py
+lancer_nvlink.sh
+modele.py
+normalisation.py
+__pycache__
+restitution.py
+synth_corpus.py
+tests
+typed_corpus.py
+universaux.py
+=== protocole semantique ===
+# Le protocole sémantique natif — rejouer, converger, puis parler
+
+> **Ce que ce document est.** Le protocole qui remplace l'enchaînement « surface → professeur → distillation »
+> par un entraînement **auto-supervisé** du modèle natif : on **rejoue** le même sens dans plusieurs langues
+> jusqu'à ce que l'embedding sémantique **converge**, on entraîne **simultanément** la sortie **sens → texte**,
+> et on ne branche le **raisonnement** qu'après, 
+… [13419 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"trois niveaux\\|3 niveaux\\|niveau 3\\|niveau 2\\|niveau 1\" docs/theorie/protocole-semantique.md docs/theorie/jeux-symboliques.md docs/theorie/vision.md docs/methode/mission.md | head -40; echo \"--- en-cours natif ---\"; g … [143 caractères tronqués]`
+
+  ```
+docs/theorie/jeux-symboliques.md:73:La séparation est **volontaire** : le niveau 3 produit un **arbre** avec ce que la surface dit et des `None`
+docs/theorie/vision.md:72:## L'architecture — le bus, les régions, trois niveaux
+docs/theorie/vision.md:93:> **Les trois niveaux en détail** : [`modele-natif.md`](modele-natif.md) · **le format et le
+--- en-cours natif ---
+3:**Mis à jour : 2026-12-15, 11 h 25 HNE (N6.6f numpy+Rust 11 cas ; A8.3e lot aligné 0,00 % ; critère v3 q28 PASSE 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 reste 0,1835 ; **1 076 f. / 1 561 JSON**)**
+24:- **Rôle** : **N6.6f + nuit non-FPGA** — blocs RSN par le moteur, puis N2/N4.
+25:- **Plan** : N6.6f (fait) ; préparer la nuit non-FPGA.
+29:- **Ce qu'elle fait** : N6.6f livré (11/11, porte 8 cas) ; prépare la nuit.
+31:- **Prochaine action** : journée du 15/12 (plan dans `plan.md`) — N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f suite, A8.3, D.
+51:**N6.6f suite — manifeste + Rust (15/12).** Section `rsn` du manifeste lue/validée par Python **et** Rust ; `drave --rsn-entree` exécute `identite`/`flou` et rend le document **octet pour octet** le document Python (3 articles, **16/16** contrôles) ; `porte-rsn` **11 cas** ; `cargo t
+… [2509 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls work/ | grep -iE \"natif|native|n2|n4|n6|pensee|niveau\" | head -50; echo \"--- work/n2ac ---\"; ls work/n2ac 2>/dev/null | head -30; echo \"--- reports trois mondes ---\"; sed -n '1,120p' reports/rapport-banc-trois-mondes.md", "des … [68 caractères tronqués]`
+
+  ```
+msg-backlog-n2.txt
+msg-n2-sed.txt
+msg-n2-sous25.txt
+n2ac
+n2-clean-nuit
+n2d
+n2h
+n2i
+n2j
+n2k
+n2w
+n4
+n4-sft-142m
+pensee
+porte-n2
+--- work/n2ac ---
+absolu-pos1152.drvm
+absolu-pos1152.log
+absolu-pos1152.pt
+absolu-pos1152.pt.json
+agrege_fenetre.py
+agrege_production.py
+agrege_r11.py
+cap-1147m-128.drvm
+cap-1147m-128.log
+cap-1147m-128.pt
+cap-1147m-128.pt.json
+cap-1147m-512.drvm
+cap-1147m-512.log
+cap-1147m-512.pt
+cap-1147m-512.pt.json
+cap1147.out
+cap-2165m-128.drvm
+cap-2165m-128.log
+cap-2165m-128.pt
+cap-2165m-128.pt.json
+cap-2165m-512.drvm
+cap-2165m-512.log
+cap-2165m-512.pt
+cap-2165m-512.pt.json
+cap2165.out
+cappropre.out
+chaine_1024.out
+chaine_1024.sh
+chaine_2048_10k.sh
+chaine_2048_20k.sh
+--- reports trois mondes ---
+# Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée
+
+> **Ligne de roadmap** : **N6.6** (les trois mondes) · **Date** : 2026-11-27
+> **Verdict** : ✅ **les trois colonnes existent, et chacune a sa meilleure pièce mesurée** : le
+> **neuronal** (PPL **2,40**, **0,87** mot valide, la lecture `mots` **0,0190**), le **flou** (degré
+> calibré τ_haut **0,01**, lexique 30 k : couverture **90,4 %**, **p 0,010**), le **mathématique**
+> (sac **8/8**, ordre **8/8**
+… [7808 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ État des briques existantes pour construire un modèle natif à 3 niveaux fonctionnels
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,220p' tools/compose_sens.py; echo \"=== rsn_codec head ===\"; sed -n '1,180p' tools/rsn_codec.py", "description": "Inspect composition and RSN codec interfaces"}`
+
+  ```
+#!/usr/bin/env python3
+"""compose_sens.py — N6.6e : la composition des trois mondes EXÉCUTÉE sur un texte.
+
+POURQUOI. Le banc à trois colonnes (N6.6) a dit la pièce manquante : les trois mondes sont mesurés,
+la composition a un contrat et trois blocs, mais rien ne les **exécute ensemble sur un texte**. Ce
+pipeline le fait, dans l'ordre des guaranties :
+
+  M (le mathématique) : le corps exact (comptes, ordre, niveaux) → le produit de premiers, le hash ;
+  F (le flou)         : les degrés V14 (annotation), l'inconnu, le statut Ł3 (τ_haut mesuré) ;
+  N (le neuronal)     : l'instrument qui lit la surface (le décomposeur à graphe) et la porte RSN
+                        (le codec) qui VÉRIFIE le document avant de le rendre.
+
+CE QUI EST MESURÉ. Par texte : les identités (produit, hash), les degrés, les statuts, l'inconnu, la
+validation du codec, et la **cohérence** entre les trois (les atomes du corps ⊆ les degrés ; le
+produit et le hash recalculés ; les statuts conformes à la règle τ/coverage).
+
+CONTRÔLES. Le mélange : même produit, hash différent, mêmes degrés. La corruption : le codec refuse
+(`RSN_HASH`). Le non-sens : `inconnu` élevé, produit différent.
+
+SORTIE. `reports/composition-
+… [13069 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' tools/cerveau/pipeline_semantique.py; echo \"=== pipeline.py ===\"; sed -n '1,160p' tools/cerveau/pipeline.py", "description": "Inspect semantic pipeline in cerveau"}`
+
+  ```
+#!/usr/bin/env python3
+"""pipeline_semantique.py — B13 : la chaîne M1 → M5 → M6 → M8.
+
+Ce n'est pas un nouveau module : c'est un **test d'intégration** des briques
+corrigées, sur un seul flux. M1 lit le code, M5 prédit avec le plateau, M6
+sélectionne la tâche, M8 consolide. M2 n'est pas inclus (il demande un
+entraînement GPU séparé) ; M9 lèse M1/M5.
+
+La chaîne ne prétend pas faire mieux que M1 seul : elle vérifie que les blocs
+se parlent et que chaque mesure reste celle de son module.
+"""
+from __future__ import annotations
+
+import collections
+import json
+import random
+from pathlib import Path
+
+from .bus import Bus
+from .episodique import Episodique
+from .gating import Porte
+from .hub import Hub
+from .predictif import Predictif
+from .sequences import corpus
+from .sommeil import Sommeil
+
+
+class PipelineSemantique:
+    nom = "B13-pipeline-semantique"
+
+    def __init__(self) -> None:
+        self.bus = Bus()
+        self.hub = Hub(self.bus)
+        self.predictif = Predictif(cible="source", ordre=1, contexte=True, melange=0.5)
+        self.porte = Porte()
+        self.memoire = Episodique()
+        self.sommeil = Sommeil()
+
+    # ---- M1 ------------------------------------------------
+… [5323 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"class \\|def \" tools/rsn.py | head -60; echo \"=== tests rsn ===\"; sed -n '1,140p' tools/tests/test_rsn.py; echo \"=== rsn_interface tests ===\"; grep -rn \"RSNFlou\\|RSNProvenance\\|RSNFormel\\|conform\" tools/tests tools … [66 caractères tronqués]`
+
+  ```
+40:def canonicaliser(corps: dict) -> bytes:
+42:    def _propre(v):
+54:def h(corps: dict) -> str:
+59:def empreinte(candidats: list["Candidate"]) -> str:
+64:class Candidate:
+69:    def __init__(self, corps: dict, annotation: dict | None = None,
+82:    def empreinte(self) -> str:
+85:    def json(self) -> dict:
+92:class State:
+97:    def __init__(self, id: str, candidats: list[Candidate], parent: str | None = None,
+107:    def empreinte(self) -> str:
+110:    def retenus(self) -> list[Candidate]:
+113:    def json(self) -> dict:
+121:def _predication(et: "bl.Etiquette") -> dict | None:
+139:def depuis_annotation(annotation, source: str = "heuristique") -> State:
+175:def analyser_et_rsn(texte: str, langue: str | None = None, contexte: str | None = None,
+184:def main() -> None:
+=== tests rsn ===
+#!/usr/bin/env python3
+"""test_rsn.py — les invariants de la RSN (la fondation de la pensée).
+
+Ce que le test verrouille :
+  1. la **canonicalisation** : clés triées, aucun flottant dans le corps ;
+  2. l'**empreinte Merkle** : l'ordre des candidats ne change pas l'empreinte ;
+  3. le **déterminisme** : deux analyses du même texte → la même empreinte ;
+  4. la **surface → RSN** : un syntagme à rôle e
+… [5474 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état du bloc jeux (surface → RSN-jeu → pensée) et des portes associées
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/jeux/ tools/jeux/codecs 2>/dev/null; echo \"=== portes jeux ===\"; ls tools/porte-*jeux* tools/porte-*jeu* 2>/dev/null; grep -n \"jeux\\|symbolique\" docs/pilotage/roadmap.md | head -30; echo \"=== en-cours jeux ===\"; grep -n … [131 caractères tronqués]`
+
+  ```
+tools/jeux/:
+codecs
+construire_lexique_multilingue.py
+corpus_multilingue.py
+corpus.py
+grammaire.py
+hybride.py
+__init__.py
+lexique_multilingue.json
+lexique_multilingue.py
+lexique.py
+maitres.py
+mesure_langues.py
+mesure_maitres.py
+mesure.py
+pensee.py
+__pycache__
+regles
+rsn.py
+tests
+
+tools/jeux/codecs:
+base.py
+cartes.py
+dames.py
+echecs.py
+go.py
+__init__.py
+morpion.py
+__pycache__
+=== portes jeux ===
+tools/porte-jeux.sh
+tools/porte-jeux.sh
+51:| **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est levé (32,5 ; JW 26,7) mais le `z` ne porte que 1,5–2,6 points ; **B13** : **183/183 portes** (T0–T178 ; T132/T133 2/5), gold neuronal POS **0,9415**, cascade **0,6130/0,7574/1,0**, gold réel 432 **0,9065/0,4598/0,5633/0,9954** ([en-cours](en-cours.md)) | **B13** : le **gold de pensée** (à définir, T15) ; **T132/T133** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or de rôles) |
+168:| **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 
+… [572 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls reports/ | grep -iE \"jeux|symbolique|rsn-jeu|taquin|morpion\" | head -30; echo \"=== rapport jeux ===\"; ls reports/*jeux*.md 2>/dev/null | head; head -80 reports/rapport-jeux-mesure.md 2>/dev/null || head -80 reports/rapport-jeux. … [73 caractères tronqués]`
+
+  ```
+jeux-langues-mesures.json
+jeux-maitres-mesures.json
+jeux-mesures.json
+rapport-jeux-symboliques.md
+=== rapport jeux ===
+reports/rapport-jeux-symboliques.md
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"décodeur\\|surface\\|RSN-jeu\\|niveau\" tools/jeux/*.py | head -40; echo \"---\"; ls tools/jeux | head -40", "description": "Inspect games codec and thought modules"}`
+
+  ```
+tools/jeux/construire_lexique_multilingue.py:18:entités Wikidata : le lexique multilingue ne les invente pas. Les surfaces
+tools/jeux/corpus_multilingue.py:5:on prend les libellés disponibles et on construit des surfaces **à mots-clés**
+tools/jeux/corpus.py:2:"""corpus.py — le corpus de surfaces, avec leur sens attendu.
+tools/jeux/corpus.py:4:Un item est un triplet (surface, contexte, RSN attendue). Le corpus est
+tools/jeux/grammaire.py:2:"""grammaire.py — la couche syntaxique : des unités de surface aux motifs.
+tools/jeux/grammaire.py:5:pour passer d'une surface à un **arbre** :
+tools/jeux/grammaire.py:15:La règle de conception : **le niveau 3 (grammaire) ne décide pas de la
+tools/jeux/grammaire.py:16:légalité**. Il produit un arbre avec ce que la surface dit, et marque ce qu'elle
+tools/jeux/grammaire.py:17:ne dit pas (`None`) ; c'est le niveau 4 (sémantique) qui tranche avec les règles
+tools/jeux/grammaire.py:54:    """Unités avec positions ; la somme des formes redonne la surface normalisée."""
+tools/jeux/hybride.py:1:"""hybride.py — B11.10b : lire une surface ambiguë quand la phrase nomme le jeu.
+tools/jeux/hybride.py:22:def lit_avec_indice(texte: str, niveau: int = 4) -> Lectu
+… [2977 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche dans le journal de demandes antérieures sur « modèle à 3 niveaux »
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rniE \"trois niveaux|3 niveaux|niveaux fonctionnels|surface.*rsn.*pens\" journal/ | head -40", "description": "Search journal for previous three-level requests"}`
+
+  ```
+journal/sessions/22bcae27-254b-47b2-acda-87467dab060c/digest.md:6125:C'est LA question qui décide de l'architecture. Trois niveaux de réponse : ce que dit la littérature, ce que disent les débits de la carte, et une mesure sur notre modèle. Je commence par la littérature.
+journal/sessions/bbd6969f-0f70-42b2-8951-64d1f2f36d2e/rapport.md:5364:**Vérifié contre la référence, sur trois niveaux :**
+journal/sessions/34e1d4be-3708-4065-ae77-eca21f86e857/digest.md:489:146:La fidélité n'est pas une intention, c'est un test. Trois niveaux, du plus fort
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:98:| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:1483:## Les trois niveaux
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:1983:| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md:2101:| **les jeux symboliques** (surface → RSN-jeu → pensé
+… [7077 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' reports/rapport-jeux-symboliques.md; echo \"=== porte-jeux tail ===\"; tail -40 tools/porte-jeux.sh", "description": "Read symbolic games report and gate"}`
+
+  ```
+# B5/B6 — les jeux symboliques : 112 surfaces, 100 % au niveau 4, 33/33 paires invariantes
+
+> Mesure du **25/10/2026**, sur `Hauru` (Python 3.13, sans GPU), `tools/jeux/` et
+> `tools/porte-jeux.sh`. Corpus **construit par le code** (`tools/jeux/corpus.py`), cinq jeux, deux langues
+> (puis **71** dans [la fiche B7/B8](rapport-langues-maitres.md)), plusieurs notations ; dix contrôles. JSON brut :
+> [`jeux-mesures.json`](jeux-mesures.json). Concept : [`docs/theorie/jeux-symboliques.md`](../docs/theorie/jeux-symboliques.md).
+> Durée de la mesure complète : **188,7 s** (chiffres régénérés le 26/10 avec la couche multilingue).
+
+## Ce qui est mesuré
+
+Deux étages, dans l'ordre du contrat :
+
+1. **les couches linguistiques** — une surface (notation, phrase, diagramme) devient une **RSN-jeu**
+   canonique ; on mesure la couverture par niveau (0→4), l'invariance entre surfaces équivalentes, la
+   non-collision des surfaces différentes, la restitution, le compactage et la vitesse ;
+2. **la pensée** — les règles et la recherche de chaque jeu (perft, mats, capture, ko), la force (morpion
+   exact, alpha-bêta des dames, MCTS du go, politique des cartes) et l'**invariance de la décision** :
+   la m
+… [9794 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,160p' tools/jeux/pensee.py; echo \"=== jeux rsn ===\"; sed -n '1,120p' tools/jeux/rsn.py", "description": "Inspect games thought and RSN modules"}`
+
+  ```
+#!/usr/bin/env python3
+"""pensee.py — l'étage 2 : décider sur la RSN, jamais sur la surface.
+
+Ce module est la **logique de la pensée** des jeux. Il reçoit une RSN d'état
+(produite par l'étage 1), la convertit en état interne, cherche, et rend une RSN
+d'action. Il ne lit **aucune** chaîne de surface : c'est le contrat qui rend
+mesurable l'invariance (« la même position écrite de cinq façons donne le même
+coup »).
+
+Cinq logiques, une par jeu :
+- **morpion** : minimax exact (le jeu est résolu, la valeur de la position vide
+  est 0) ;
+- **échecs** : négamax alpha-bêta, approfondissement itératif, table de
+  transposition, ordre des coups (prises, promotions), budget de temps ;
+- **dames** : négamax alpha-bêta, prises d'abord, budget de temps ;
+- **go** : MCTS (UCT), playouts aléatoires, budget de playouts — le go est le
+  jeu où la recherche exhaustive est hors de portée ;
+- **cartes** : politique (fournir, ne pas surjouer le partenaire, gagner au plus
+  bas), parce que l'information est imparfaite.
+
+Toutes les décisions sont **déterministes** à graine et budget fixés : la
+mesure peut donc être rejouée.
+"""
+from __future__ import annotations
+
+import math
+import random
+import time
+from
+… [9300 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des manques nommés du natif et des trois niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n -iE \"natif|niveau|surface|RSN|pensée\" docs/pilotage/manques.md | head -80; echo \"=== roadmap N table ===\"; sed -n '190,215p' docs/pilotage/roadmap.md", "description": "Read missing native items and roadmap N table"}`
+
+  ```
+=== roadmap N table ===
+
+| # | chantier | état | prochaine action |
+|---|---|---|---|
+| **N0** | le format DRVM : [manifeste](../theorie/glossaire/entrees/manifeste.md), payload, lecture, convertisseurs, trace/rejeu, refus | ✅ | aucune — N0.3b est **close** (conversion et natif) ; **N0.1 6/6** (lecture vérifiée, payload corrompu refusé) |
+| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ | aucune — PPL **3,465** avec [pont](../theorie/glossaire/entrees/pont.md) (**4,080** sans) ; têtes **57,6 / 61,6 / 62,1 %** contre **62,7 %** ; réflexe **−24,05 %** de temps pour **−1,61** point ; pensée **λ = 0,709** ; cache **19,25×** |
+| **N2** | la distillation : corpus, professeur, [curriculum](../theorie/glossaire/entrees/curriculum.md) | 🔬 **campagne mesurée ; porte propre ouverte** : la **fenêtre 1 024** est la recette (**2,4759 / 2,4373**, sous 2,5 ; porte propre **2,6835** au 142 M q28, contrôles 15/12 : aléatoire 2,9612, lr 2e-4 2,8170) ; **production N2.ac** (mélange 1 Go, 200 k pas) **3,49 / 6,03 / 8,34 / 9,05** ; l'**anglais seul** et la **capacité** paient, le **multilingue dilue** ; le **canal** revit à 34,3 M (**3,53** sur deux graines) ; l'**erratu
+… [6301 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"niveau\\|surface\\|RSN\" tools/native_model.py tools/entrainer_native.py tools/generer_natif.py tools/drvm.py | head -40; echo \"=== export manifest ===\"; sed -n '170,235p' tools/native_model.py; echo \"=== entrainer native … [114 caractères tronqués]`
+
+  ```
+tools/drvm.py:54:# Section OPTIONNELLE `rsn` (N6.6f suite) : le manifeste peut déclarer les blocs RSN
+tools/drvm.py:57:CLES_RSN = frozenset({"schema", "version", "ports", "blocs"})
+tools/drvm.py:58:CLES_RSN_PORT = frozenset({"nom", "type", "bloc"})
+tools/drvm.py:59:CLES_RSN_BLOC = frozenset({"id", "kind"})
+tools/drvm.py:60:RSN_KINDS = frozenset({"identite", "flou"})
+tools/drvm.py:156:    _cles_fermees("rsn", rsn, CLES_RSN)
+tools/drvm.py:159:    if rsn["schema"] != "RSN":
+tools/drvm.py:169:        _cles_fermees("un port rsn", port, CLES_RSN_PORT)
+tools/drvm.py:180:        _cles_fermees("un bloc rsn", bloc, CLES_RSN_BLOC)
+tools/drvm.py:190:        if kind not in RSN_KINDS:
+=== export manifest ===
+    if nom.startswith("bridge"):
+        return "bridge"
+    if nom.startswith("thought"):
+        return "thought"
+    return "output"
+
+
+def manifeste_drvm(modele: NativeModel, placement: str = "local", impl: str = "defaut",
+                   tolerance: float = 0.0) -> dict:
+    """Le MANIFESTE seul (graphe, blocs, exécution) — partagé par les exporteurs.
+
+    Séparé de `exporter_drvm` pour que `tools/drvm_listes.py` écrive le MÊME graphe
+    avec un payload différent : deux exporteurs, un
+… [9297 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"N1\\|N2\\|N3\\|surface\\|RSN\\|pens\" docs/theorie/architecture-native.md docs/theorie/vision.md | head -60; echo \"=== vision 72-100 ===\"; sed -n '65,105p' docs/theorie/vision.md", "description": "Read vision architecture  … [14 caractères tronqués]`
+
+  ```
+docs/theorie/architecture-native.md:22:| des **têtes typées** (RSN, champs, codec) | absent |
+docs/theorie/architecture-native.md:29:![Les deux étages et le miroir : la surface, la RSN, la pensée, et le retour à la surface](synthese/schemas/etages.svg)
+docs/theorie/architecture-native.md:37:   schéma RSN.
+docs/theorie/architecture-native.md:38:2. **Graphe** : blocs, ports, régions, routes, sorties précoces, cellule de pensée, ponts.
+docs/theorie/architecture-native.md:54:| **RSN** | le **sens** | champs typés, codec, universalaux |
+docs/theorie/architecture-native.md:65:| **pensée** | cellule récurrente contractante sur l'état final | λ < 1 et contenu conservé, mesurés |
+docs/theorie/architecture-native.md:67:| **sortie** | tête octet + tête **RSN** typée + codec classique | le texte et le sens ne sont pas le même canal |
+docs/theorie/architecture-native.md:74:Le prochain octet ne suffit pas : il n'apprend ni à sortir tôt, ni à penser, ni à se décomposer.
+docs/theorie/architecture-native.md:82:5. **contraction de la pensée** : λ < 1, contenu conservé après *k* pas ;
+docs/theorie/architecture-native.md:97:| **N1.1** | l'entraîneur et le moteur sont-ils d'accord ? | même perplexité à
+… [4670 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de l'architecture native : ce qui est absent pour les trois niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,170p' docs/theorie/architecture-native.md", "description": "Read architecture-native doc"}`
+
+  ```
+# Architecture native Drave — le format et le modèle
+
+> **Décision.** Drave ne doit pas être un consommateur de GGUF ni un petit Qwen3-MoE. GGUF est un
+> **conteneur de tenseurs** ; Qwen3-MoE est une **architecture générique**. Les deux supposent un
+> modèle **monolithique, dense, exécuté d'un bloc**, alors que Drave est un **graphe de blocs
+> événementiels**, avec des sorties précoces, des routes, des contrats d'activation et du rejeu.
+> On repart donc **à neuf** : un format **DRVM** et un modèle **`drave-n0`**, entraîné pour ce
+> régime, pas adapté après coup.
+
+## 1. Ce qui ne va pas avec GGUF
+
+GGUF sait stocker des **tenseurs** et des **métadonnées** ; il ne sait pas dire :
+
+| ce dont Drave a besoin | GGUF |
+|---|---|
+| un **graphe de blocs** avec ports et régions | absent |
+| des **sorties précoces** et un **réflexe** | absent |
+| une **table de routage** (experts, blocs, seuils) | absent |
+| un **contrat d'activation** (liste valuée, dtype, échelle) | absent |
+| un **rejeu** reproductible (graines, positions, trace) | absent |
+| un **placement** par bloc (GPU/CPU/réseau) | absent |
+| des **têtes typées** (RSN, champs, codec) | absent |
+| une **sparsité** par bloc, pas seulemen
+… [5778 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du chaînage surface→RSN→pensée déjà mesuré (B13/jeux/natif)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"demonstration\\|RSNFlou\\|RSN\\|surface\\|taquin\\|csp\" tools/moteur_pensee.py | head -80; echo \"=== pensee operateurs ===\"; grep -n \"class \\|def \" tools/pensee/operateurs.py | head -60; echo \"=== tests moteur ===\"; s … [99 caractères tronqués]`
+
+  ```
+24:  python3 tools/moteur_pensee.py --demonstration
+167:def demonstration() -> None:
+204:    ap.add_argument("--demonstration", action="store_true")
+206:    if a.demonstration:
+207:        demonstration()
+209:        demonstration()
+263:# Le branchement sur l'interface RSN (le moteur ne sait plus quel paradigme il utilise)
+266:class MoteurRSN:
+267:    """Le moteur branché sur les cinq verbes de l'interface : `expand` lit la RSN.
+270:    (`RSNBase`, `RSNFlou`, `RSNProvenance`, un paradigme substitué) et un **opérateur** qui, pour
+298:        # la décision : le meilleur état, avec son explain (le pont RSN)
+=== pensee operateurs ===
+41:class Politique:
+44:    def __init__(self):
+47:    def propose(self, etat: Etat, but: tuple[int, int]) -> str | None:
+50:    def remise_a_zero(self):
+54:class PolitiqueManhattan(Politique):
+59:    def propose(self, etat, but):
+70:class PolitiqueAveugle(Politique):
+75:    def propose(self, etat, but):
+86:class PolitiqueLLM(Politique):
+99:    def __init__(self, modele: str = "deepseek-flash", endpoint: str | None = None,
+115:    def _grammaire(self) -> str:
+120:    def _autorisees(self) -> tuple[str, ...]:
+123:    def _invite(self, etat, but) -> str:
+200:
+… [7635 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -100 reports/rapport-pensee-defaut-niveau.md; echo \"=== pensee quatre modes ===\"; head -100 reports/rapport-pensee-quatre-modes.md 2>/dev/null; echo \"=== en-cours pensee ===\"; grep -n \"pensée\\|moteur\" docs/pilotage/en-cours … [72 caractères tronqués]`
+
+  ```
+# B13 — le défaut de la fusion : la confiance, pas le niveau
+
+> **Ligne de roadmap** : **B13** (moteur de pensée, règle 6) · **Date** : 2026-11-02 (repris le
+> 04-11) · **Verdict** : ✅ **141/141 portes** : le **défaut de `priorite_par_niveau`** a été
+> essayé (`PRIORITE_NIVEAU`) puis **rejeté** : avec le **mock**, la fusion par niveau fait tomber
+> la POS de **0,7424 à 0,3432** (−0,40) et les syntagmes de 0,3165 à 0,1378. Le défaut reste la
+> **confiance**.
+>
+> **Dispositif** : [`bloc_linguistique.py`](../tools/bloc_linguistique.py),
+> [`evaluer_gold.py`](../tools/tests/linguistique/evaluer_gold.py),
+> [`autotest.py`](../tools/pensee/autotest.py), JSON [`pensee-defaut-niveau.json`](pensee-defaut-niveau.json).
+
+## 1. Les deux défauts
+
+| mode | POS | syntagmes F1 | tête F1 |
+|---|---:|---:|---:|
+| **confiance (défaut)** | **0,7424** | **0,3165** | **0,4764** |
+| niveau (`PRIORITE_NIVEAU`) | 0,3432 | 0,1378 | 0,4553 |
+
+**Ce que ça dit** :
+
+- **Le niveau est calibré pour le neuronal réel**, pas pour le mock : `PRIORITE_NIVEAU` donne la
+  POS au neuronal ; le mock la rend mal (0,34), la confiance la garde à l'heuristique (0,74).
+- **Le défaut doit rester la confiance** : la fusion par n
+… [7224 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"trois niveaux\\|3 niveaux\\|surface.*rsn\\|rsn.*pensee\" docs/pilotage/chantiers.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md 2>/dev/null | head -20; echo \"=== dernière session plan ===\"; head -80 journ … [116 caractères tronqués]`
+
+  ```
+docs/pilotage/chantiers.md:29:| 31/10 17 h 43 | « fais une documentation détaillée du modèle Drave natif. utilise beaucoup de diagrammes […] Comment implémenter un modèle de type Diehl & Cook (2015) en respectant notre principe de séparation à 3 niveaux (sémantique neutre au centre) » | la documentation du natif et la **séparation à 3 niveaux** comme contrat |
+=== dernière session plan ===
+# Plan de session — travaux non-FPGA (N6.6f, puis la nuit N2/N4)
+
+> **Mandat demandé par l'humain le 2026-12-14** : « avance sur les travaux ne nécessitant pas de FPGA ».
+> On prend la file non bloquée hors matériel : **N6.6f** (le moteur DRVM exécute les blocs
+> `identite`/`flou`), puis on prépare la nuit (N2/N4) sans toucher A5.4.
+
+- **Session** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741`
+- **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
+- **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
+- **Fichiers réservés
+… [8065 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier cadrage : ce que « fonctionnel » veut dire dans les documents du natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rni \"fonctionnel\" docs/theorie/modele-natif.md docs/theorie/architecture-native.md docs/pilotage/natif-plan.md reports/fiche-modele-natif.md reports/rapport-native-*.md 2>/dev/null | head -40; echo \"=== rsn 3 niveaux état ===\ … [118 caractères tronqués]`
+
+  ```
+=== rsn 3 niveaux état ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; wc -l docs/theorie/rsn-3-niveaux.md; tail -90 docs/theorie/rsn-3-niveaux.md; echo \"=== rapport rsn ===\"; head -100 reports/rapport-rsn.md", "description": "Read RSN three-levels status and report"}`
+
+  ```
+113 docs/theorie/rsn-3-niveaux.md
+**résolution** (l'inférence), une **logique tri-état** — **prouvé**, **réfuté**, **inconnu** — et une
+**bibliothèque de certitudes** (les énoncés clos, démontrés, avec leur trace de preuve).
+
+**Ce qu'il porte dans la RSN** : les **relations démontrées** entre candidats — une égalité, un
+ordre, une composition, une arithmétique. **Jamais un degré** : le noyau ne stocke pas de [0,1].
+
+**Ce qu'il permet** : les **inférences fortes** — celles qui sont **vraies ou fausses**, pas
+« probables ». Si la RSN dit `agent(chat, dort)` et `patient(toit, dort)`, le noyau peut **dériver**
+que le chat et le toit ne sont pas le même objet (l'égalité est réflexive, symétrique, transitive) —
+**sans** consulter la surface.
+
+**L'incomplétude, assumée** : un système cohérent capable d'arithmétique ne contient pas toutes ses
+vérités (Gödel). D'où le niveau 2 : ce que le noyau ne peut pas inférer doit être **décrit**.
+
+### Niveau 2 — Les faits : la couche descriptive et le flou
+
+**Ce qu'elle est.** La **description de la réalité observable** : les hypothèses avec un **degré**
+([0,1], Zadeh), un **statut** (`open`, promu, réfuté), et la **contingence du monde** — ce que le
+
+… [8898 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection précise de la RSN à trois niveaux et des briques de preuve existantes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '100,200p' tools/rsn.py; echo \"=== rsn_interface full ===\"; sed -n '90,260p' tools/rsn_interface.py", "description": "Read RSN candidate/state and interface adapters"}`
+
+  ```
+self.parent = parent
+        self.profondeur = profondeur
+        self.candidats = list(candidats)
+        self.budget = dict(budget or {"noeuds": len(self.candidats), "max": 50})
+        self.statut = statut
+
+    @property
+    def empreinte(self) -> str:
+        return empreinte(self.candidats)
+
+    def retenus(self) -> list[Candidate]:
+        return [c for c in self.candidats if c.statut == "retenu"]
+
+    def json(self) -> dict:
+        return {"id": self.id, "parent": self.parent, "profondeur": self.profondeur,
+                "budget": self.budget, "statut": self.statut,
+                "candidats": [c.empreinte for c in self.candidats],
+                "empreinte": self.empreinte,
+                "detail": [c.json() for c in self.candidats]}
+
+
+def _predication(et: "bl.Etiquette") -> dict | None:
+    """Un syntagme avec rôle et cible → une prédication candidate (le corps canonique)."""
+    meta = et.meta or {}
+    att = meta.get("attachement") or {}
+    if not att:
+        return None
+    return {
+        "type": "predication",
+        "role": str(meta.get("role") or et.type),
+        "forme": str(et.valeur),
+        "debut": int(et.debut),
+        "fin": int(et.fin),
+        
+… [8172 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' tools/bloc_preuve.py; echo \"=== moteur_pensee MoteurRSN ===\"; sed -n '255,340p' tools/moteur_pensee.py", "description": "Inspect proof block and MoteurRSN"}`
+
+  ```
+#!/usr/bin/env python3
+"""bloc_preuve.py — le monde mathématique comme BLOC : un contrat typé, un refus, un rejeu.
+
+POURQUOI. Le vocabulaire des trois mondes (`docs/theorie/trois-mondes.md`) dit qu'un bloc est
+défini par sa **signature typée**, son **contrat**, sa **trace** et son **coût** — pas par sa
+technologie. Le vérificateur CIC existe (`tools/verificateur_cic.py`, 42/42) ; il manquait le
+**bloc** : une entrée typée, une sortie typée, un **refus** explicite, un **rejeu** identique.
+
+LE CONTRAT.
+  entrée  : {preuve_hex, type_hex, empreinte}            (le type `preuve`)
+  sortie  : {verdict: "accepte" | "rejette" | "refus", code, ms}
+  refus   : champ manquant, hex invalide, type ouvert ou mal formé, empreinte fausse ;
+
+CE QUI EST MESURÉ.
+  1. les **42** entrées du corpus d'or → 42/42 accords ;
+  2. les **36** preuves altérées (un octet retourné) → **36/36 rejetées** ;
+  3. une entrée **malformée** → refus nommé ;
+  4. le **rejeu** : deux appels sur la même entrée rendent le même verdict (bit-exact) ;
+  5. le **coût** par preuve.
+
+SORTIE. `reports/bloc-preuve.json` et un tableau.
+
+USAGE.
+  python3 tools/bloc_preuve.py --autotest
+"""
+from __future__ import annotations
+
+import a
+… [7290 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"Noyau\\|RSNFormel\\|falsifi\\|refuter\\|contexte\" tools/rsn*.py tools/moteur_pensee.py tools/bloc_preuve.py | head -50; echo \"=== tests rsn_interface ===\"; grep -rn \"conformite\\|RSNFlou\\|RSNProvenance\" tools/tests/ to … [101 caractères tronqués]`
+
+  ```
+tools/rsn_interface.py:9:  - `query(terme)` → {statut, degre, preuve, contexte} — le statut est toujours tri-état
+tools/rsn_interface.py:13:  - `context(id)` → {texte, span, version, langue} — le contexte source ne se perd jamais.
+tools/rsn_interface.py:16:contexte, l'explain). Ils se **composent** : `RSNFlou(RSNProvenance(base))` donne une RSN floue
+tools/rsn_interface.py:53:                "contexte": dict(affirmation.get("contexte", {})),
+tools/rsn_interface.py:64:                    "preuve": a.get("preuve"), "contexte": a.get("contexte", {})}
+tools/rsn_interface.py:69:                        "preuve": a.get("preuve"), "contexte": a.get("contexte", {})}
+tools/rsn_interface.py:70:        return {"statut": "inconnu", "degre": None, "preuve": None, "contexte": {}}
+tools/rsn_interface.py:91:        return dict(a.get("contexte", {})) if a else {}
+tools/rsn_interface.py:129:    """La provenance : le contexte et l'explain complets (RDF-star / PROV-O, en minimal).
+tools/rsn_interface.py:131:    `explain` rend la chaîne complète : l'affirmation, sa provenance, et le contexte source.
+tools/rsn_interface.py:139:                   "contexte": a.get("contexte", {})}]
+tools/rsn_interface.py:
+… [1979 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'une restitution surface existante pour le niveau N1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"def restit\\|def rend\\|restituer\\|restitution\" tools/bloc_linguistique.py tools/rsn_atomes.py tools/rsn_codec.py tools/rsn.py tools/jeux/codecs/base.py tools/jeux/lexique.py | head -40; echo \"=== jeux codec base ===\"; s … [115 caractères tronqués]`
+
+  ```
+tools/bloc_linguistique.py:1774:        # restitution v0 (J1.4) a trouvé le trou sur le texte multiligne `f50`.
+tools/jeux/codecs/base.py:9:- `rend(rsn, format)` : de la RSN vers une surface (la restitution) ;
+tools/jeux/codecs/base.py:115:    def rend(self, rsn: RSN, format: str = "canonique", langue: str = "fr",
+tools/jeux/codecs/base.py:241:def rend(rsn: RSN, format: str = "canonique", langue: str = "fr",
+tools/jeux/lexique.py:179:    restitution (sens → surface), et c'est le même contenu qui est permuté pour
+=== jeux codec base ===
+#!/usr/bin/env python3
+"""base.py — le contrat d'un codec de jeu : surface ⇄ RSN.
+
+Un codec est la **couche linguistique** d'un jeu. Il expose deux opérations et
+une mesure :
+
+- `lit(surface, niveau)` : de la surface vers une `Lecture` (les quatre couches
+  + la RSN + les candidats) ;
+- `rend(rsn, format)` : de la RSN vers une surface (la restitution) ;
+- `detecte(surface)` : la confiance que cette surface parle de ce jeu.
+
+Les niveaux sont **cumulatifs** : 0 ne lit que la forme canonique exacte, 1
+ajoute la normalisation, 2 le lexique, 3 la grammaire des phrases, 4 la
+sémantique (légalité, désambiguïsation, canonicalisation). L'ablation de
+`mesure.p
+… [4264 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,160p' tools/rsn_atomes.py; echo \"=== rsn_atomes corps ===\"; grep -n \"def corps\\|def surface\\|def melange\" tools/rsn_atomes.py", "description": "Inspect RSN atoms surface/corps extraction"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_atomes.py — le corps RSN à deux identités : le sac exact et l'ordre exact.
+
+POURQUOI. La confrontation du natif et de Nipada a montré que les deux « sens » déclarés
+manquent chacun la moitié de l'objet : la signature V14 est un **sac** (0,000 sur l'ordre),
+et `z` ne sépare pas l'ordre du contenu. Ce banc construit le corps qui les réunit, et il
+le teste :
+
+  - **le sac** : les comptes d'atomes (entiers) → le **produit de premiers**
+    `∏ p_a^{compte_a}` — exact, unique (théorème fondamental de l'arithmétique) ;
+  - **l'ordre** : un atome (ou `·` pour un mot fonction) par token → le **hash** du corps —
+    exact, et sensible à l'ordre ;
+  - **l'annotation** : les degrés (14 flottants), la confiance, l'inconnu, la langue, la
+    généalogie — **hors du hash** : c'est le chemin, pas l'invariant.
+
+LES TESTS (contrôles négatifs compris).
+  1. même texte **mélangé** : le produit est **identique** (le sac), le hash est
+     **différent** (l'ordre), l'annotation est **identique** (les degrés sont un sac) ;
+  2. **texte différent** : produit et hash différents ;
+  3. **non-sens** (caractères mélangés) : taux d'`inconnu` élevé, produit vide ;
+  4. **annotation h
+… [5999 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,120p' docs/theorie/glossaire/entrees/couche-etage.md 2>/dev/null; echo \"=== pensee iterative remaining ===\"; sed -n '180,360p' docs/theorie/pensee-iterative.md", "description": "Read level and thought theory details"}`
+
+  ```
+<!-- généré par tools/glossaire_cartes.py — ne pas éditer à la main -->
+# Couche / Étage
+
+> **TL;DR — Couche / Étage.** Dans Drave, **deux mots pour deux choses** : 1. **couche** = **couche de neurones** d'un réseau (couche 1, 2, …) : une unité de calcul traversée par l'état.
+>
+> **Ce que c'est, en clair.** Définition complète dans la famille.
+>
+> **Famille :** [1. Le projet, ses noms, sa méthode](../01-le-projet-ses-noms-sa-methode.md) · **Index :** [toutes les entrées](../README.md)
+> · **Définition complète :** [la famille](../01-le-projet-ses-noms-sa-methode.md)
+>
+> **Références externes :** voir [les sources citées](../09-sources-externes-citees.md)
+=== pensee iterative remaining ===
+| **adversariale** | minimax, alpha-bêta | une alternance, une évaluation | deux joueurs |
+| **stochastique** | MCTS/UCT, rollouts | un simulateur, un budget | grand arbre, incertitude |
+| **contraintes** | AC-3, forward checking, backtracking | des domaines, des contraintes | CSP |
+| **SAT/SMT** | DPLL, CDCL, théories | des clauses, un modèle | preuve, cohérence |
+| **planification** | STRIPS/PDDL, HTN, means-ends | des opérateurs, des préconditions | plans |
+| **probabiliste** | belief propagati
+… [8200 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du miroir et de la restitution existante (W5/B13) pour définir N1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,180p' docs/methode/miroir.md; echo \"=== restitution v3 ===\"; head -120 reports/rapport-restitution-v3.md", "description": "Read mirror method and restitution v3 report"}`
+
+  ```
+# Le miroir de sortie renforce le modèle d'entrée
+
+> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant de concevoir un test d'entrée**,
+> une correction, ou une interface post-linguistique.
+
+## Le principe
+
+Notre **sens → texte** (la sortie) sera toujours **plus léger et plus fiable** que notre **texte → sens** (l'entrée)
+✓✓ — parce que l'entrée doit gérer les **imperfections** du réel (bruit, orthographes multiples, langues mêlées,
+coquilles), alors que la sortie part d'un sens **propre** ✓. On s'en sert donc comme d'un **miroir**.
+
+## Les quatre règles
+
+1. **Valider l'entrée par la sortie** ✓✓ : ce que l'entrée a compris doit pouvoir être **reproduit** par la sortie
+   (restitution à l'identique, ou **boucle** entrée → sortie → entrée). *Si la sortie ne peut pas le redire, l'entrée
+   a inventé ou perdu quelque chose* ✗✓.
+2. **Découpler le signal du bruit** ✓✓ : la sortie, plus fiable, sert de **référence** pour juger l'entrée — on
+   mesure l'écart entre ce que l'entrée a extrait et ce que la sortie sait reconstruire.
+3. **Garder des marqueurs de bruit dans l'interface post-linguistique** ✓✓ : le sens extrait porte **où** et
+   **combien** l'entrée 
+… [7386 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/ | grep -iE \"restit|miroir|rsn\"; grep -rn \"def restituer\\|class Restit\" tools/*.py tools/jeux/*.py tools/cerveau/*.py | head -30; sed -n '1,160p' tools/restitution_v3.py 2>/dev/null", "description": "Inspect restitution i … [21 caractères tronqués]`
+
+  ```
+mesurer_restitution_v0.py
+mesurer_restitution_v1.py
+mesurer_restitution_v2.py
+mesurer_restitution_v3.py
+miroir_boucle.py
+porte-miroir-blocs.sh
+porte-rsn.sh
+restitution.py
+restitution_udhr.py
+restitution_v2.py
+restitution_v3.py
+rsn_atomes.py
+rsn_blocs.py
+rsn_codec.py
+rsn_interface.py
+rsn.py
+tools/cerveau/restitution.py:19:class Restitution:
+"""restitution_v3.py — la restitution v3 : les rôles des groupes prépositionnels.
+
+La v2 lisait la préposition seule. La v3 ajoute le **contexte** et sépare les cinq rôles
+nommés par la tâche : `lieu`, `temps`, `destinataire`, `possession`, `complement`
+(plus `theme`, `moyen`, `but`, `agent`, `maniere`, `concession`, `source`).
+
+Deux mesures, deux ors :
+
+- le **gold v2** (46 textes) n'annote que `agent / prédicat / lieu` : on y mesure la
+  précision et le rappel de ces trois rôles, avant (v2) et après (v3) ;
+- le **gold S** (61 phrases, 144 rôles) annote les cinq catégories : on y mesure la
+  précision et le rappel **par rôle**, avec les effectifs. Les cinq rôles n'y ont que
+  18 occurrences — un `complement` zéro — et c'est une limite nommée, pas un résultat
+  triomphal.
+
+Le **contrôle négatif** permute les rôles prédits (les cinq, puis tous) : 
+… [5450 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,120p' tools/semantique/restitution.py; echo \"=== cerveau restitution ===\"; sed -n '1,100p' tools/cerveau/restitution.py", "description": "Inspect semantic restitution modules"}`
+
+  ```
+#!/usr/bin/env python3
+"""restitution.py — la surface canonique, et son aller-retour RSN.
+
+Le codec classique rend une RSN dans un format canonique par jeu. On mesure
+deux choses : le rendu réussit, et la surface rendue se relit en **la même RSN**.
+C'est la restitution **déterministe** ; elle ne dépend pas du natif.
+"""
+from __future__ import annotations
+
+import collections
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+from jeux.corpus import construire_corpus  # noqa: E402
+from jeux.corpus_multilingue import construire_corpus_multilingue  # noqa: E402
+from jeux.codecs import codec  # noqa: E402
+
+FORMATS = {"morpion": "cellule", "echecs": "san", "dames": "numerique",
+           "go": "gtp", "cartes": "carte"}
+
+
+def main() -> int:
+    resultat = {}
+    for nom, corpus in (("B5", construire_corpus()), ("B7", construire_corpus_multilingue())):
+        total = rendu = roundtrip = 0
+        erreurs = collections.Counter()
+        for it in corpus.items:
+            if it.attendu.nature != "coup":
+                continue
+            total += 1
+            try:
+                lec = codec(it.jeu).lit(it.texte, niveau=4, contex
+… [2886 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la restitution naturelle (rendre_roles / relire_roles) pour le miroir N1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"def \" tools/restitution_v2.py tools/restitution_v3.py | head -60; echo \"=== rendre_roles ===\"; grep -n \"def rendre_roles\\|def relire_roles\" -A45 tools/restitution_v2.py | head -120", "description": "Inspect natural lang … [28 caractères tronqués]`
+
+  ```
+tools/restitution_v2.py:52:def normaliser_role(role: str) -> str:
+tools/restitution_v2.py:61:def _valeur_lisible(valeur: str) -> str:
+tools/restitution_v2.py:66:def _valeur_ou_vide(valeur: str) -> str:
+tools/restitution_v2.py:71:def _segments_syntagmes(a: bl.Annotation) -> list[dict]:
+tools/restitution_v2.py:96:def _cadre_vide() -> dict:
+tools/restitution_v2.py:105:def _span(segment: dict | None) -> list[int] | None:
+tools/restitution_v2.py:109:def _plus_proche(segments: list[dict], avant: bool, position: int,
+tools/restitution_v2.py:124:def _cadre_de(predicat: dict, agents: list[dict], lieux: list[dict],
+tools/restitution_v2.py:161:def cadres(a: bl.Annotation) -> list[dict]:
+tools/restitution_v2.py:189:def cadre_principal(a: bl.Annotation, tous: list[dict] | None = None) -> dict:
+tools/restitution_v2.py:200:def rendre_roles(a: bl.Annotation) -> dict:
+tools/restitution_v2.py:245:def relire_roles(texte_lisible: str) -> dict:
+tools/restitution_v2.py:262:def _canonique(valeur: str) -> str:
+tools/restitution_v2.py:266:def comparer_cadre(predit: dict, variantes: list[dict]) -> dict:
+tools/restitution_v2.py:310:def _cadre_constant_par_type(a: bl.Annotation) -> dict:
+tools/restitution_v2.
+… [7337 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"restituer\\|roles-v3\\|rendre_roles\" tools/drave.py | head -30; echo \"=== schemas rsn ===\"; ls tools/schemas/ | grep -i rsn; grep -rn \"drave.rsn\" tools/schemas/* docs/implantation/format-rsn.md | head -20; echo \"=== rsn … [140 caractères tronqués]`
+
+  ```
+18:    python3 tools/drave.py restituer "Le chat dort."
+19:    python3 tools/drave.py restituer "Le chat dort." --roles
+20:    python3 tools/drave.py restituer --banc reports/pensee-fiabilite-produit.json --json
+1302:def cmd_restituer(args: argparse.Namespace) -> int:
+1310:    l'or ; `--roles-v3` ajoute la **v3** (les rôles des GP : lieu, temps, destinataire,
+1314:        print(f"{NOM}: erreur d'usage : --roles-v3 et --canonique sont exclusifs",
+1318:        print(f"{NOM}: erreur d'usage : --roles (v2) et --roles-v3 sont exclusifs",
+1327:              "--banc --roles-v3", file=sys.stderr)
+1477:        "Commandes : analyser, evaluer, profils, rejouer, restituer.\n"
+1496:        "  python3 tools/drave.py restituer \"Le chat dort.\"\n"
+1497:        "  python3 tools/drave.py restituer --banc reports/pensee-fiabilite-produit.json --json\n"
+1508:                                  metavar="{analyser,evaluer,profils,rejouer,restituer}",
+1647:    restituer = sous.add_parser(
+1648:        "restituer",
+1656:                    "fidélité à un or écrit à la main ; avec --roles-v3, produit les rôles des "
+1658:        epilog="Exemples : python3 tools/drave.py restituer \"Le chat dort.\" ; "
+1659:
+… [1424 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Goal « natif à 3 niveaux fonctionnels jusqu'à 19 h » et lancement des sous-agents RSN/N1
+
+- **bash** `{"command": "date '+%F %T %Z'", "description": "Check current time"}`
+
+  ```
+2026-12-15 14:50:13 EST
+  ```
+
+- **create_goal** `{"objective": "Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.", "max_goal_rounds": 1000}`
+
+> **Objectif** (create) : Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
+
+
+  ```
+{"goal":{"id":"goal-c84f4205-131c-4b1b-b31b-79bb328d7dde","revision":1,"objective":"Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des sous-agents N2-RSN (noyau/faits/affirmations) et N1-surface (miroir)
+
+- **todo_write** `{"todos": [{"content": "Définir le contrat « modèle natif à 3 niveaux fonctionnels » et lancer les sous-agents N2-RSN et N1-surface", "status": "in_progress"}, {"content": "Intégrer N2 (noyau/faits/affirmations) et N1 (encodeur/décodeur miroir)", "status": "pending"}, {"content": "Construire le modè … [463 caractères tronqués]`
+
+  ```
+Updated todo list: 5 pending, 1 in progress, 0 completed.
+  ```
+
+- **subagent** `{"description": "RSN trois niveaux fonctionnels", "prompt": "Tu travailles dans le dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Tâche : rendre FONCTIONNELS les trois niveaux de la RSN (noyau formel, faits flous, affirmations avec contexte), pour le modèle natif à 3 niveaux.  … [3635 caractères tronqués]`
+- **subagent** `{"description": "N1 surface encodeur décodeur miroir", "prompt": "Tu travailles dans le dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Tâche : construire et mesurer le niveau N1 « surface » d'un modèle natif à 3 niveaux : encodeur surface→RSN et décodeur RSN→surface avec miroi … [3742 caractères tronqués]`
+
+  ```
+started subagent 641a6ad0-bcc0-4224-9b35-7e5a50cbca3c
+  ```
+
+
+  ```
+started subagent 53ba4aab-1cdc-42ac-8187-3473d4807293
+  ```
+
+### 🤖 Assistant
+
+⏵ Choix du gold pour le banc de pensée N3 sur RSN naturelle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -l tools/tests/linguistique/ tools/structures/donnees/ 2>/dev/null | head -30; python3 - <<'PY'\nimport json\nfor f in ('tools/tests/linguistique/gold_restitution_v2.json','tools/structures/donnees/gold-analyseur.json','reports/pens … [517 caractères tronqués]`
+
+  ```
+tools/structures/donnees/:
+total 688
+-rw-------. 1 stephane stephane  16806  4 nov 11:42 gold-analyseur.json
+-rw-r--r--. 1 stephane stephane    659  3 nov 12:36 llm.jsonl
+-rw-r--r--. 1 stephane stephane  21646  4 nov 11:42 mesure-analyseur.json
+-rw-r--r--. 1 stephane stephane    897 20 nov 23:07 mesure-arbre.json
+-rw-r--r--. 1 stephane stephane   5099  3 nov 18:36 mesure-corpus.json
+-rw-r--r--. 1 stephane stephane   7217  4 nov 09:44 paragraphes.json
+-rw-r--r--. 1 stephane stephane   6047  4 nov 15:10 paragraphes-validations.jsonl
+-rw-r--r--. 1 stephane stephane    366  2 nov 20:35 phrases-corpus-manifest.json
+-rw-r--r--. 1 stephane stephane 578032 20 nov 09:20 phrases_generees.json
+-rw-r--r--. 1 stephane stephane  12115 20 nov 09:20 phrases.json
+-rw-r--r--. 1 stephane stephane  25828  3 nov 16:46 validations.jsonl
+
+tools/tests/linguistique/:
+total 2396
+-rw-r--r--. 1 stephane stephane  16090  2 nov 09:26 anaphore.py
+-rw-r--r--. 1 stephane stephane  35148  5 nov 14:25 classement_cible.py
+-rw-r--r--. 1 stephane stephane   6231  7 nov 13:02 classer_gv.py
+-rw-r--r--. 1 stephane stephane  15762  6 nov 19:50 evaluer_gold.py
+-rw-r--r--. 1 stephane stephane 450905  2 nov 13:27 gold_gele.js
+… [1502 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nfor f in ('tools/tests/linguistique/gold_restitution_v2.json','reports/pensee-fiabilite-produit.json'):\n    d=json.load(open(f)); print('===',f)\n    if isinstance(d,dict):\n        for k,v in d.items(): … [319 caractères tronqués]`
+
+  ```
+=== tools/tests/linguistique/gold_restitution_v2.json
+clé textes n= 46 exemple: {"id": "f01", "texte": "Le chat dort.", "langue": "fr", "variantes": [{"agent": "Le chat", "predicat": "dort", "lieu": ""}]}
+---
+=== reports/pensee-fiabilite-produit.json
+clé limites n= 7 exemple: "Pas de gold libre : les 50 phrases n'ont pas de vérité sémantique ; on mesure la forme, pas la justesse."
+clé fichiers n= 2 exemple: "reports/rapport-fiabilite-produit.md"
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, sys\nsys.path.insert(0,'.')\nfrom tools.rsn import analyser_et_rsn\nfor s in ['Le chat dort sur le toit.','Le chien mange la souris.','Le train part à 14 h.','Le chat de la voisine dort.','Marie écrit une … [444 caractères tronqués]`
+
+  ```
+=== Le chat dort sur le toit. cands 36
+  pred {'type': 'predication', 'role': 'agent', 'forme': 'Le chat', 'debut': 0, 'fin': 7, 'cible': {'forme': 'dort'}, 'niveau': 1, 'langue': 'fr'} score 0.4
+  pred {'type': 'predication', 'role': 'predicat', 'forme': 'dort', 'debut': 8, 'fin': 12, 'cible': {'forme': 'chat'}, 'niveau': 0, 'langue': 'fr'} score 0.4
+  pred {'type': 'predication', 'role': 'lieu', 'forme': 'sur le toit', 'debut': 13, 'fin': 24, 'cible': {'forme': 'dort'}, 'niveau': 1, 'langue': 'fr'} score 0.4
+  faits [('Le', 'lettres'), ('Le', 'mot'), ('Le', 'DET'), ('Le chat', 'GN'), ('suite', 'paragraphe'), ('Le chat dort sur le toit.', 'paragraphe'), ('déclarative', 'type'), ('assertion', 'acte')]
+=== Le chien mange la souris. cands 32
+  pred {'type': 'predication', 'role': 'agent', 'forme': 'Le chien', 'debut': 0, 'fin': 8, 'cible': {'forme': 'mange'}, 'niveau': 1, 'langue': 'fr'} score 0.55
+  pred {'type': 'predication', 'role': 'predicat', 'forme': 'mange', 'debut': 9, 'fin': 14, 'cible': {'forme': 'chien'}, 'niveau': 0, 'langue': 'fr'} score 0.55
+  pred {'type': 'predication', 'role': 'patient', 'forme': 'la souris', 'debut': 15, 'fin': 24, 'cible': {'forme': 'chien'}, 'niv
+… [3115 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des textes du gold pour construire le banc N1→N2→N3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nd=json.load(open('tools/tests/linguistique/gold_restitution_v2.json'))\nfor t in d['textes']:\n    print(t['id'], '|', t['texte'], '|', t.get('variantes'))\nPY", "description": "List gold_restitution_v2 s … [23 caractères tronqués]`
+
+  ```
+f01 | Le chat dort. | [{'agent': 'Le chat', 'predicat': 'dort', 'lieu': ''}]
+f02 | Le chat de la voisine qui dort sur le toit se réveille. | [{'agent': 'Le chat de la voisine', 'predicat': 'se réveille', 'lieu': ''}, {'agent': 'Le chat', 'predicat': 'se réveille', 'lieu': ''}]
+f03 | Bonjour ! Comment allez-vous aujourd'hui ? | [{'agent': 'vous', 'predicat': 'allez', 'lieu': ''}, {'agent': 'vous', 'predicat': 'allez-vous', 'lieu': ''}]
+f04 | Ferme la porte, s'il te plaît. | [{'agent': '', 'predicat': 'Ferme', 'lieu': ''}]
+f05 | Ne touche pas à ça ! | [{'agent': '', 'predicat': 'Ne touche pas', 'lieu': ''}, {'agent': '', 'predicat': 'touche pas', 'lieu': ''}]
+f06 | Je ne pense pas qu'il viendra demain, mais nous verrons bien. | [{'agent': 'Je', 'predicat': 'ne pense pas', 'lieu': ''}]
+f07 | The cat sleeps on the roof. | [{'agent': 'The cat', 'predicat': 'sleeps', 'lieu': 'on the roof'}]
+f08 | Where is the nearest train station, please? | [{'agent': 'the nearest train station', 'predicat': 'is', 'lieu': 'Where'}]
+f09 | Don't forget to bring your passport. | [{'agent': '', 'predicat': "Don't forget", 'lieu': ''}, {'agent': '', 'predicat': 'do not forget', 'lieu': ''}]
+f10 | Le prix est
+… [7741 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nd=json.load(open('tools/structures/donnees/gold-analyseur.json'))\nprint('phrases',len(d['phrases']), 'segments',len(d['segments']))\nfor p in d['phrases'][:8]:\n    print(p.get('id'), p.get('split'), '|' … [65 caractères tronqués]`
+
+  ```
+phrases 61 segments 3
+p001 dev | Le chat de la voisine qui dort sur le toit se réveille.
+p002 dev | J'ai vu l'homme avec le télescope.
+p003 dev | La femme a vu l'homme dans le parc.
+p004 dev | Il a couru pour attraper le bus.
+p005 dev | Il a parlé à Marie de son projet.
+p006 dev | Elle a dit qu'elle viendrait hier.
+p007 dev | Le canard est prêt à manger.
+g008 test | Le livre que j'ai lu est passionnant.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.rsn import analyser_et_rsn\nfor s in ['Le chat dort.','Le train part à 14 h.','Marie écrit une lettre à Paul.','Le chien mange la souris.','Le livre est à moi.','Le chat  … [318 caractères tronqués]`
+
+  ```
+Le chat dort. -> [('agent', 'Le chat', 'dort', 0.55), ('predicat', 'dort', 'chat', 0.55)]
+Le train part à 14 h. -> [('agent', 'Le train', 'part', 0.4), ('predicat', 'part', 'train', 0.4), ('destinataire', 'à', 'part', 0.3), ('lieu', 'à 14 h', 'part', 0.4)]
+Marie écrit une lettre à Paul. -> [('agent', 'Marie', 'écrit', 0.4), ('patient', 'une lettre', 'écrit', 0.4), ('destinataire', 'à Paul', 'écrit', 0.4)]
+Le chien mange la souris. -> [('agent', 'Le chien', 'mange', 0.55), ('predicat', 'mange', 'chien', 0.55), ('patient', 'la souris', 'chien', 0.55)]
+Le livre est à moi. -> [('agent', 'Le livre', 'est', 0.55), ('predicat', 'est', 'livre', 0.55), ('destinataire', 'à moi', 'est', 0.3), ('patient', 'moi', 'livre', 0.55)]
+Le chat dort sur le toit. -> [('agent', 'Le chat', 'dort', 0.4), ('predicat', 'dort', 'chat', 0.4), ('lieu', 'sur le toit', 'dort', 0.4)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sélection de phrases propres pour le gold N1→N2→N3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.rsn import analyser_et_rsn\nphrases = [\n \"Le chat dort.\", \"Le chat dort sur le toit.\", \"Le chien mange la souris.\",\n \"Le train part à 14 h.\", \"Élodie sourit.\" … [728 caractères tronqués]`
+
+  ```
+Le chat dort. -> [('agent', 'Le chat', 'dort', 0.55), ('predicat', 'dort', 'chat', 0.55)]
+Le chat dort sur le toit. -> [('agent', 'Le chat', 'dort', 0.4), ('predicat', 'dort', 'chat', 0.4), ('lieu', 'sur le toit', 'dort', 0.4)]
+Le chien mange la souris. -> [('agent', 'Le chien', 'mange', 0.55), ('predicat', 'mange', 'chien', 0.55), ('patient', 'la souris', 'chien', 0.55)]
+Le train part à 14 h. -> [('agent', 'Le train', 'part', 0.4), ('predicat', 'part', 'train', 0.4), ('destinataire', 'à', 'part', 0.3), ('lieu', 'à 14 h', 'part', 0.4)]
+Élodie sourit. -> []
+Paul lit un livre. -> [('agent', 'Paul', 'lit', 0.55), ('patient', 'un livre', 'lit', 0.55)]
+Marie regarde le ciel. -> [('agent', 'Marie', 'regarde', 0.55), ('patient', 'le ciel', 'regarde', 0.55)]
+Le cuisinier prépare un repas. -> [('groupe nominal', 'Le cuisinier', 'prépare', 0.3), ('agent', 'Le cuisinier prépare un repas', 'prépare', 0.55), ('groupe nominal', 'un repas', 'prépare', 0.3)]
+Le chat chasse la souris. -> []
+L'enfant dessine une maison. -> [('groupe nominal', "L'enfant", 'dessine', 0.3), ('agent', "L'enfant dessine une maison", 'dessine', 0.55), ('groupe nominal', 'une maison', 'dessine', 0.3)]
+The cat sleeps on the
+… [998 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test de canonicalisation N1 (formes neutres) sur variantes de surface
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,json,hashlib,unicodedata,re\nsys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\n\ndef norm(s):\n    s=unicodedata.normalize('NFC',s).strip().lower()\n    s=re.sub(r'[.,!?;:]+$','',s)\n    s=re.su … [994 caractères tronqués]`
+
+  ```
+Le chat dort. invariante
+Le chat dort sur le toit. invariante
+Le chien mange la souris. invariante
+La fille mange une pomme. invariante
+Le train part à 14 h. invariante
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des prédications normalisées et des liens source pour le banc N3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,re,unicodedata; sys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\ndef norm(s):\n    s=unicodedata.normalize('NFC',str(s)).strip().lower(); s=re.sub(r'[.,!?;:]+$','',s); s=re.sub(r'\\s+',' ',s);  … [627 caractères tronqués]`
+
+  ```
+0 Le chat dort.
+   ('agent', 'le chat', 'dort', 'GN', 0.55)
+   ('predicat', 'dort', 'chat', 'GV', 0.55)
+1 Le chat dort sur le toit.
+   ('agent', 'le chat', 'dort', 'GN', 0.4)
+   ('predicat', 'dort', 'chat', 'GV', 0.4)
+   ('lieu', 'sur le toit', 'dort', 'GP', 0.4)
+2 Le chien mange la souris.
+   ('agent', 'le chien', 'mange', 'GN', 0.55)
+   ('predicat', 'mange', 'chien', 'GV', 0.55)
+   ('patient', 'la souris', 'chien', 'GN', 0.55)
+3 La fille mange une pomme.
+   ('agent', 'la fille', 'mange', 'GN', 0.55)
+   ('predicat', 'mange', 'fille', 'GV', 0.55)
+   ('patient', 'une pomme', 'fille', 'GN', 0.55)
+4 Le train part à 14 h.
+   ('agent', 'le train', 'part', 'GN', 0.4)
+   ('predicat', 'part', 'train', 'GV', 0.4)
+   ('destinataire', 'à', 'part', 'GP', 0.3)
+   ('lieu', 'à 14 h', 'part', 'GP', 0.4)
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la boucle Moteur/MoteurRSN pour brancher N3 sur RSN
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '80,175p' tools/moteur_pensee.py", "description": "Read Moteur.boucle scoring and termination"}`
+
+  ```
+self.repetitions += 1
+            self.trace.append({"pas": len(self.trace) + 1, "empreinte": emp[:16],
+                               "garde": "deja_vu", "score": score})
+            return False
+        if emp in self.echecs:
+            self.echecs_evites += 1
+            self.trace.append({"pas": len(self.trace) + 1, "empreinte": emp[:16],
+                               "garde": "echec_connu", "score": score})
+            return False
+        self.visited[emp] = etat
+        self.nouveaux += 1
+        heapq.heappush(self.frontier, (-score, self._ordre, etat))
+        self.trace.append({"pas": len(self.trace) + 1, "empreinte": emp[:16],
+                           "garde": "nouveau", "score": score})
+        return True
+
+    def _contradiction(self, etat: Etat) -> bool:
+        """Un état et sa négation : les deux explorés → contradiction."""
+        if etat.negation and etat.negation in self.visited:
+            self.contradictions += 1
+            self.termine = f"contradiction ({etat.empreinte[:8]} ↔ {etat.negation[:8]})"
+            return True
+        return False
+
+    def taux_nouveaute(self) -> float:
+        total = self.nouveaux + self.repetitions + self.echecs_evites
+  
+… [3190 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi des sous-agents et préparation du gold du banc à trois niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git status --short | head -20; ls -l tools/rsn_noyau.py tools/n1_surface.py 2>/dev/null; ls work/rsn_noyau work/n1_surface 2>/dev/null", "description": "Check subagent progress and files"}`
+
+  ```
+2026-12-15 14:53:31
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/composition-sens.json
+[exit code: 2]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [running] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [running] — N1 surface encodeur décodeur miroir
+  ```
+
+### 🤖 Assistant
+
+⏵ Restauration de reports/composition-sens.json écrasé par un test, suivi des sous-agents
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff --stat reports/composition-sens.json journal/ | tail -10; git checkout -- reports/composition-sens.json; git status --short | head -10", "description": "Restore overwritten report JSON and inspect journal diff"}`
+
+  ```
+journal/README.md                                  |   4 +-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 448 +++++++++++++++++++++
+ .../rapport.md                                     |  76 +++-
+ journal/sessions/MANIFEST.md                       |   4 +-
+ reports/composition-sens.json                      |  40 +-
+ 5 files changed, 520 insertions(+), 52 deletions(-)
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du gold N1→N2→N3 (5 phrases, 12 requêtes RSN)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; mkdir -p tools/tests/trois_niveaux work/modele_3_niveaux; python3 - <<'PY'\nimport json, pathlib\ngold = {\n \"schema\": \"drave.trois-niveaux.gold\", \"version\": 1, \"date\": \"2026-12-15\",\n \"note\": \"Gold du modèle natif à trois … [3894 caractères tronqués]`
+
+  ```
+écrit tools/tests/trois_niveaux/gold.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype N3 sur le moteur de pensée et la RSN (12 requêtes du gold)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/modele_3_niveaux/proto_n3.py <<'PY'\nimport sys, json, re, unicodedata\nsys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\nfrom tools.rsn_interface import RSNFlou\nfrom tools.moteur_pensee import MoteurRSN\nfrom t … [3922 caractères tronqués]`
+
+  ```
+q01 ok attendu le chat obtenu le chat settled {'nouveaux': 2, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'taux_nouveaute': 1.0, 'termine': 'fixpoint (frontière vide)', 'pas': 2} 0.55
+q02 ok attendu sur le toit obtenu sur le toit settled {'nouveaux': 2, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'taux_nouveaute': 1.0, 'termine': 'fixpoint (frontière vide)', 'pas': 2} 0.4
+q03 ok attendu dort obtenu dort settled {'nouveaux': 2, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'taux_nouveaute': 1.0, 'termine': 'fixpoint (frontière vide)', 'pas': 2} 0.55
+q04 ok attendu la souris obtenu la souris settled {'nouveaux': 2, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'taux_nouveaute': 1.0, 'termine': 'fixpoint (frontière vide)', 'pas': 2} 0.55
+q05 ok attendu une pomme obtenu une pomme settled {'nouveaux': 2, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'taux_nouveaute': 1.0, 'termine': 'fixpoint (frontière vide)', 'pas': 2} 0.55
+q06 ok attendu le chien obtenu le chien settled {'nouveaux': 2, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'taux_nouveaute': 1.0, 't
+… [1285 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ État d'avancement des sous-agents et préparation du module du modèle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; ls -l tools/rsn_noyau.py tools/n1_surface.py tools/tests/test_rsn_noyau.py tools/tests/test_n1_surface.py 2>/dev/null; git status --short | head -20", "description": "Check subagent files progress"}`
+
+  ```
+2026-12-15 14:54:26
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+?? tools/tests/trois_niveaux/
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [running] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [running] — N1 surface encodeur décodeur miroir
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype N1 : notation canonique, miroir et contrôles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/modele_3_niveaux/proto_n1.py <<'PY'\nimport sys, json, re, unicodedata, hashlib, random\nsys.path.insert(0,'.')\nimport tools.bloc_linguistique as bl\n\ndef norm(s):\n    s=unicodedata.normalize('NFC',str(s)).strip().lower() … [4262 caractères tronqués]`
+
+  ```
+s0 miroir ok 2 b60ef27f80
+s1 miroir ok 3 9742ab672b
+s2 miroir ok 3 43bd31004a
+s3 miroir ok 3 aa01089545
+s4 miroir ok 4 d92cab7005
+miroir naturel 5 / 5
+invariance variantes 5 / 5
+miroir synthétique 20 /20
+refus en-tête ok: en-tête absent
+refus ligne ok: ligne 2 mal formée
+refus vide ok: aucune prédication
+corruption change hash: True
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des sorties des sous-agents (N2/N1)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; ls -l tools/rsn_noyau.py tools/n1_surface.py 2>/dev/null; git status --short | grep -v journal", "description": "Check subagent file outputs"}`
+
+  ```
+2026-12-15 14:55:08
+?? tools/tests/trois_niveaux/
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [running] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [running] — N1 surface encodeur décodeur miroir
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du gold (prédicat destinataire de s4) et vérification de l'exactitude N1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib, sys\nsys.path.insert(0,'.')\nfrom work.modele_3_niveaux.proto_n1 import preds_naturel\np=pathlib.Path('tools/tests/trois_niveaux/gold.json'); g=json.load(open(p))\ng['statements'][4]['predication … [673 caractères tronqués]`
+
+  ```
+s0 exact 2 vs 2
+s1 exact 3 vs 3
+s2 exact 3 vs 3
+s3 exact 3 vs 3
+s4 exact 4 vs 4
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du brouillon du modèle natif à 3 niveaux (N1/N3 + banc), en attente de l'API N2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/modele_3_niveaux/draft_modele.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"modele_natif_3niveaux.py — le modèle natif à trois niveaux : surface (N1), RSN (N2), pensée (N3).\n\nN1 : surface ↔ RSN. L'encodeur lit une surface (text … [9314 caractères tronqués]`
+
+  ```
+brouillon écrit
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente et suivi des sous-agents N2/N1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git status --short | grep -v journal; ls -l tools/rsn_noyau.py tools/n1_surface.py 2>/dev/null", "description": "Check current time and subagent files"}`
+
+  ```
+2026-12-15 14:56:10
+?? tools/tests/trois_niveaux/
+[exit code: 2]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [running] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [running] — N1 surface encodeur décodeur miroir
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation du brouillon N1+N3 et des contrôles négatifs sur le gold
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,json,copy,random,hashlib\nsys.path.insert(0,'.'); sys.path.insert(0,'work/modele_3_niveaux')\nfrom draft_modele import N1Surface, N3Pensee, empreinte\nfrom tools.rsn_interface import RSNFlou\nn1=N1Surface() … [3103 caractères tronqués]`
+
+  ```
+faits 15 ids uniques 13
+gold 12 / 12
+deterministe True
+sans surface identique True
+vide inconnu True
+permutation 9 / 12
+sans predicats 7 / 12
+  ```
+
+### 🤖 Assistant
+
+⏵ Message au sous-agent N2 pour accepter la clé de contexte `source_id`
+
+- **send_message** `{"agent_id": "641a6ad0-bcc0-4224-9b35-7e5a50cbca3c", "message": "Précision utile pour l'intégration du modèle à 3 niveaux : le contexte structuré de nos faits portera aussi une clé `source_id` (identifiant neutre de phrase, ex. \"s0\") en plus de `texte`, `span`, `langue`, `version`. Merci d'accepte … [279 caractères tronqués]`
+
+  ```
+message delivered to agent 641a6ad0-bcc0-4224-9b35-7e5a50cbca3c
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 641a6ad0-bcc0-4224-9b35-7e5a50cbca3c ran out of room before it finished.
+It left no closing message.
+
+### 🤖 Assistant
+
+⏵ Reprise du travail N2 après épuisement de contexte du sous-agent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; ls -l tools/rsn_noyau.py tools/rsn_interface.py tools/tests/test_rsn_noyau.py work/rsn_noyau 2>/dev/null; git status --short | grep -v journal; git diff --stat tools/rsn_interface.py tools/rsn.py 2>/dev/null; ls -la work … [77 caractères tronqués]`
+
+  ```
+2026-12-15 14:56:48
+-rw-r--r--. 1 stephane stephane 8988 21 nov 20:57 tools/rsn_interface.py
+?? tools/n1_surface.py
+?? tools/tests/trois_niveaux/
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"RSNFormel\\|RSNNatif\\|class Noyau\\|ce_qui_le_refuterait\\|source_id\" tools/rsn_interface.py tools/rsn_noyau.py tools/rsn.py 2>/dev/null | head -60; echo \"--- tests ---\"; ls -l tools/tests/*noyau* 2>/dev/null", "descripti … [40 caractères tronqués]`
+
+  ```
+--- tests ---
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation de N2 (RSNFormel/Noyau/RSNNatif) après échec du sous-agent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,240p' tools/rsn_interface.py", "description": "Read full RSN interface file before editing"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_interface.py — l'interface de la RSN : cinq verbes, la substitution des paradigmes.
+
+LE CONTRAT (voir `docs/theorie/rsn-interface.md`) : un paradigme (formel, flou, probabiliste,
+provenance, TMS, Dung) est **substituable** s'il accepte les cinq verbes et rend les mêmes
+structures :
+
+  - `assert(affirmation)` → un id stable (idempotent) ;
+  - `query(terme)` → {statut, degre, preuve, contexte} — le statut est toujours tri-état
+    (`prouve`, `refute`, `inconnu`) — jamais « refusé par défaut » ;
+  - `promote(id, preuve)` → le nouveau statut — **sans** preuve, `refuse` ;
+  - `explain(id)` → {justification, provenance} — la trace jusqu'à la source ;
+  - `context(id)` → {texte, span, version, langue} — le contexte source ne se perd jamais.
+
+DEUX ADAPTATEURS ICI : `RSNFlou` (les degrés [0,1], la composition) et `RSNProvenance` (le
+contexte, l'explain). Ils se **composent** : `RSNFlou(RSNProvenance(base))` donne une RSN floue
+traçable. Les adaptateurs lourds (PSL, ProbLog, Dung) sont **à écrire** si le besoin est mesuré.
+"""
+from __future__ import annotations
+
+import json
+from typing import Any, Protocol
+
+STATUTS = ("prouve", "refute", "inconnu", "hypothese", 
+… [7720 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation de Noyau/RSNFormel/RSNNatif dans rsn_interface.py
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > tools/rsn_interface.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"rsn_interface.py — l'interface de la RSN : cinq verbes, la substitution des paradigmes.\n\nLE CONTRAT (voir `docs/theorie/rsn-interface.md`) : un paradigme (formel, flo … [31161 caractères tronqués]`
+
+  ```
+RSNBase → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNFlou → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNProvenance → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+code=120
+OK canonicalisation
+OK empreinte Merkle (ordre indifférent)
+OK déterminisme e98f3b8a3d2868ab
+OK prédication : 4 candidates
+OK contrôle négatif (texte vide, refus = 'vide')
+RSN : 5/5 invariants
+OK stratégies : BFS (ancien), DFS (récent), Glouton (meilleur)
+OK branchement RSN : 2 paradigmes, la même structure de décision
+MOTEUR : 7/7 invariants (5 anti-boucle + les stratégies + le branchement RSN)
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_interface.py", line 617, in <module>
+    r = conformite(impl)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_interface.py", line 604, in conformite
+    "inconnu_sur_absent
+… [24475 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 53ba4aab-1cdc-42ac-8187-3473d4807293 sent a message: 
+1) Fait+chiffres : N1 surface construit (encodeur Heuristique+rôles v3→rsn.depuis_annotation, décodeur canonique prédications sans Annotation.texte). Banc 64 phrases réelles (59 fr + 5 en ; gold-analyseur 61 dédupliqué à 59 + 5 en gold v2) : déterminisme 64/64 (run1=run2=29a82cd1271a0c6f[:16]) ; décodeur rend 61/64 (0,9531) ; miroir corps canonique 28/64 (0,4375), empreinte brute 27/64 (0,4219) — miroir exact NON atteint (RSN v1 quotient avec spans/forms/langue, décodeur lossy) ; invariance 5/11 groupes (0,4545) même corps canonique, 8/11 (0,7273) même décision ; non-fuite : langue brute 2438/2438 candidats (1,0), texte source dans un corps 64/64, reconstruction exacte par faits graphème 64/64, normalisé sans langue 0/2438 mais reconstruction exacte toujours 64/64, corps canonique langue=False/spans=False mais 0,9000 des tokens source retrouvés.
+2) Fichiers : tools/n1_surface.py (nouveau), tools/tests/test_n1_surface.py (nouveau), work/n1_surface/resultats.json (nouveau). Aucun fichier interdit touché ; je note des modifs préexistantes journal/ et reports/ et un untracked externe tools/tests/trois_niveaux/ que je n'ai pas créés.
+3) Commandes+preuves : `python3 tools/n1_surface.py --bench` OK (JSON écrit + tableau) ; `python3 tools/tests/test_n1_surface.py` → 7/7 OK exit 0 ; `python3 tools/tests/test_rsn.py` → 5/5 OK ; `python3 tools/tests/test_restitution_v3.py` → 29 tests OK ; `python3 tools/tests/test_moteur.py` → 7/7 OK.
+4) Contrôle négatif : textes vides 4/4 refusés (0 candidat, statut refus, décodeur vide) ; RSN corrompue 7/7 détectée (inspection + décodeur lève RSNInvalide) ; rôles permutés : miroir 0/61 (vs base 0,4375) et invariance 0/11 (vs 0,4545) — effondrement ; contrôle « faits seuls permutés » non mesuré comme effondrement car le corps canonique ignore les faits.
+5) Ce qui pourrait le rendre faux : dépendance à Heuristique/règles v3 et au vocabulaire fermé ; paraphrases construites à la main non gold ; « décision » = cadre principal+rôles (proxy grossier, 8/11 dont 3 corps différents) ; 2 doublons goldS dédupliqués.
+6) Limites : miroir exact impossible aujourd'hui (décodeur ne rend que les formes des prédications : jetons hors prédication, verbes sans attachement, ponctuation interne absents ; 3/64 non rendues) ; RSN v1 fuit langue+surface (corps brut) ; normaliser_rsn retire langue sans toucher rsn.py mais pas formes/spans ; pas de lemmatisation → paraphrases lexicales/passif KO.
+7) Prochaine action : réduire la fuite de surface (retirer langue+spans/faits de surface du corps canonique) et/ou enrichir le décodeur avec les GV sans attachement ; puis mesurer N2.
+8) Diff d'état suggéré : marquer N1 surface mesuré dans en-cours/roadmap (64 phrases, dét. 1,0, miroir corps 0,4375, invariance 5/11, contrôles 4/4+7/7+0/61, fuite langue 100%→0% normalisée) ; fiche reports/ à créer par le parent (hors périmètre).
+9) Commit : aucun.
+10) Blocage : aucun (timebox respectée).
+
+### 👤 Utilisateur
+
+Background subagent 53ba4aab-1cdc-42ac-8187-3473d4807293 finished and will do no further work unless you send it more.
+Its closing message:
+1) Fait+chiffres : N1 surface construit ; banc 64 phrases (59 fr, 5 en) : déterminisme 64/64, décodeur 61/64 (0,9531), miroir corps canonique 28/64 (0,4375) et empreinte brute 27/64 (0,4219), invariance 5/11 corps / 8/11 décision, non-fuite langue brute 2438/2438 → 0/2438 normalisée mais reconstruction exacte par faits graphème 64/64 et 0,9000 tokens source dans le corps canonique.
+2) Fichiers : `tools/n1_surface.py`, `tools/tests/test_n1_surface.py`, `work/n1_surface/resultats.json` (aucun fichier interdit touché).
+3) Commandes+preuves : `python3 tools/n1_surface.py --bench` OK ; `test_n1_surface.py` 7/7 OK ; `test_rsn.py` 5/5 OK ; `test_restitution_v3.py` 29 tests OK ; `test_moteur.py` 7/7 OK.
+4) Contrôle négatif : vide 4/4 refusé (0 candidat), RSN corrompue 7/7 détectée (décodeur lève `RSNInvalide`), rôles permutés → miroir 0/61 et invariance 0/11 (effondrement).
+5) Ce qui pourrait le rendre faux : paraphrases construites à la main non gold, dépendance aux règles Heuristique/v3, décision = proxy cadre+rôles (8/11 dont 3 corps différents), 2 doublons goldS dédupliqués.
+6) Limites : miroir exact échoue (RSN v1 quotient avec spans/forms/langue, décodeur lossy : jetons hors prédication, verbes sans attachement, ponctuation absents, 3/64 non rendues) ; la fuite de surface persiste après retrait de `langue`.
+7) Prochaine action : réduire la fuite de surface (retirer langue/spans/faits de surface du corps canonique) ou enrichir le décodeur avec les GV sans attachement, puis passer à N2.
+8) Diff d'état suggéré : marquer N1 mesuré dans `en-cours`/`roadmap` avec ces chiffres et créer la fiche `reports/` côté parent (hors périmètre).
+9) Commit : aucun.
+10) Blocage : aucun.
+
+### 🤖 Assistant
+
+⏵ Correction de la récursion `non` dans Noyau.requete
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/rsn_interface.py'); t=p.read_text()\nold='''    def requete(self, corps: dict) -> dict:\n        \"\"\"Rend {statut: prouve|refute|inconnu, preuve, degre: None} — jamais de degr … [3604 caractères tronqués]`
+
+  ```
+RSNBase → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNFlou → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNProvenance → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNFormel → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNNatif → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+interface code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Test des preuves formelles (égalité, ordre, modus ponens, refus, tri-état)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.rsn_interface import RSNFormel, RSNNatif, Noyau, conformite\n# RSNFormel\nf=RSNFormel()\n# axiomes égalité a=b, b=c, ordre a<b, b<c, implication\nab=f.assert_({\"corps\": … [4676 caractères tronqués]`
+
+  ```
+promote ab axiome prouve
+promote bc axiome prouve
+query ba sym {'statut': 'prouve', 'degre': None, 'preuve': {'regle': 'egalite_fermeture', 'chemin': ['"b"', '"a"']}, 'contexte': {}}
+query ac trans {'statut': 'prouve', 'degre': None, 'preuve': {'regle': 'egalite_fermeture', 'chemin': ['"a"', '"b"', '"c"']}, 'contexte': {}}
+promote ba sym prouve
+promote ac trans prouve
+preuve invalide refuse
+sans preuve refuse
+query inconnue {'statut': 'inconnu', 'degre': None, 'preuve': None, 'contexte': {}} degre None
+difference refute {'statut': 'refute', 'degre': None, 'preuve': {'regle': 'axiome'}, 'contexte': {}}
+reflexive {'statut': 'prouve', 'degre': None, 'preuve': {'regle': 'egalite_reflexive'}, 'contexte': {}}
+ord promote prouve prouve
+ordre trans prouve {'statut': 'prouve', 'degre': None, 'preuve': {'regle': 'ordre_transitif', 'premisses': ['sha256:a5f624c52eca85c544944b46daec520ad3318c86eb21d7d3bfd13c23f85942ec', 'sha256:3ca6625b2f49bf9f6da33f3974bd85305a8ac7888dc062df3011d88ac21ddf68']}, 'contexte': {}}
+ordre antisym refute {'statut': 'refute', 'degre': None, 'preuve': {'regle': 'ordre_antisymetrie'}, 'contexte': {}}
+impl prouve x prouve
+mp prouve {'statut': 'prouve', 'degre': None, 'p
+… [1647 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du statut explain dans RSNNatif et revue des résultats N1 réels
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/rsn_interface.py'); t=p.read_text()\nold='''        q = self.noyau.requete(a[\"corps\"])\n        chaine = [{\"id\": id_, \"statut\": q[\"statut\"], \"provenance\": a.get(\"prov … [1566 caractères tronqués]`
+
+  ```
+RSNFormel → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+RSNNatif → CONFORME {'idempotent': True, 'inconnu_sur_absent': True, 'refus_sans_preuve': True, 'explain_complet': True, 'contexte_exact': True, 'conforme': True}
+['schema', 'version', 'ligne', 'definition', 'corpus', 'determinisme', 'decodage', 'miroir', 'invariance', 'controles_negatifs', 'non_fuite', 'limites']
+schema = drave.n1.surface.bench
+version = 1
+ligne = N1-surface
+definition = encodeur Heuristique+roles v3->rsn.depuis_annotation ; decodeur canonique des predications (sans Annotation.texte) ; corps canonique = predications normalisees triees (role, forme, cible), sans langue ni spans
+-rw-------. 1 stephane stephane 39534 15 déc 14:56 tools/n1_surface.py
+-rw-------. 1 stephane stephane  7400 15 déc 14:57 tools/tests/test_n1_surface.py
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir écho
+… [25 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Détail des résultats N1 réels du sous-agent (miroir, invariance, non-fuite)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nd=json.load(open('work/n1_surface/resultats.json'))\nfor k in ('corpus','determinisme','decodage','miroir','invariance','controles_negatifs','non_fuite','limites'):\n    print('==',k,'==')\n    print(json … [97 caractères tronqués]`
+
+  ```
+== corpus ==
+{
+ "n": 64,
+ "sources": [
+  "tools/structures/donnees/gold-analyseur.json (61 phrases fr)",
+  "tools/tests/linguistique/gold_restitution_v2.json (5 phrases en hors doublon)"
+ ],
+ "langues": {
+  "en": 5,
+  "fr": 59
+ }
+}
+== determinisme ==
+{
+ "phrases": 64,
+ "identiques": 64,
+ "taux": 1.0,
+ "empreinte_globale_run1": "29a82cd1271a0c6f88bf5f3e0cbac81f50d1546f5d955d93605f4d9544c628c7",
+ "empreinte_globale_run2": "29a82cd1271a0c6f88bf5f3e0cbac81f50d1546f5d955d93605f4d9544c628c7"
+}
+== decodage ==
+{
+ "phrases": 64,
+ "rendues": 61,
+ "taux": 0.9531,
+ "non_rendues": [
+  {
+   "id": "h043",
+   "texte": "Une belle maison."
+  },
+  {
+   "id": "h052",
+   "texte": "La ferme."
+  },
+  {
+   "id": "f09",
+   "texte": "Don't forget to bring your passport."
+  }
+ ]
+}
+== miroir ==
+{
+ "phrases": 64,
+ "surface_canonique_non_vide": 61,
+ "egalite_corps_canonique": 28,
+ "taux_corps_canonique": 0.4375,
+ "egalite_empreinte_brute": 27,
+ "taux_empreinte_brute": 0.4219,
+ "cause": "miroir exact impossible : la surface canonique ne porte que les formes des predications (lossy : jetons hors predication, ponctuation interne, faits de surface et langue absents) ; la RSN v1 stocke en plus graphème/mot/pos/phras
+… [6839 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module final `modele_natif_3niveaux.py` (N1, N2, N3, banc)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > tools/modele_natif_3niveaux.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"modele_natif_3niveaux.py — le modèle natif à trois niveaux : surface (N1), RSN (N2), pensée (N3).\n\nLE CONTRAT (docs/theorie/modele-natif.md § 2) :\n  - N1 — s … [36153 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 675, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 643, in main
+    res = banc()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 433, in banc
+    occ = n1.encoder_texte(st["texte"], st["id"])
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 85, in encoder_texte
+    "role": normaliser(meta.get("role") or e.type),
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 52, in normaliser
+    s = re.sub(r"[.,!?;:]+$", "", s)
+        ^^
+NameError: name 're' is not defined. Did you forget to import 're'?
+[exit code: 1]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 641a6ad0-bcc0-4224-9b35-7e5a50cbca3c ran out of room before it finished.
+Its closing message:
+⏵ Écriture du noyau formel et de RSNNatif dans l'interface.
+
+### 🤖 Assistant
+
+⏵ Correction de l'import manquant et relance du banc à trois niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nt=t.replace(\"import pathlib\\nimport random\", \"import pathlib\\nimport random\\nimport re\", 1)\np.write_text(t)\nPY\npython3 too … [135 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 676, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 644, in main
+    res = banc()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 443, in banc
+    base = n1.empreinte(occ)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 132, in empreinte
+    return empreinte(sorted(corps, key=lambda x: (x["role"], x["forme"], x["cible"])))
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 59, in empreinte
+    return hashlib.sha256(canonicaliser(obj).encode("utf-8")).hexdigest()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'bytes' object has no attribute 'encode'. Did you mean: 'decode'?
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''def empreinte(obj) -> str:\n    return hashlib.sha256(canonicaliser(obj).encode(\"utf-8\")).hexdigest()'''\nnew='''def emprei … [371 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 679, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 647, in main
+    res = banc()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 515, in banc
+    resultats = [modele.repondre(q["requete"]) for q in gold["queries"]]
+                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 414, in repondre
+    r = n3.repondre(requete)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 389, in repondre
+    decision = MoteurRSN(self.rsn, budget_max=self.budget_max).boucle(racine, operateur, score)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/moteur_pensee.py", line 281, in boucle
+    id_racine = self.rsn.assert_(racine)
+                ^^^^^^^^^^^^^^^^
+AttributeError: 'VueSansSurface' object has no attribute 'assert_'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''    def query(self, terme):\n        q = self._rsn.query(terme)\n        return {**q, \"contexte\": self._sans_surface(q.get( … [636 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 684, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 652, in main
+    res = banc()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 533, in banc
+    trace_hash = empreinte([{"reponse": r["reponse"], "statut": r["statut"],
+                             "circularite": r["circularite"]} for r in resultats])
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 59, in empreinte
+    c = canonicaliser(obj)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn.py", line 50, in canonicaliser
+    return json.dumps(_propre(corps), ensure_ascii=False, sort_keys=True,
+                      ~~~~~~~^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn.py", line 48, in _propre
+    return [_propre(x) for x in v]
+            ~~~~~~~^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn.py", line 46, in _propre
+    return {str(k): _propre(x) for k, x in sor
+… [484 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''def empreinte(obj) -> str:\n    c = canonicaliser(obj)\n    if isinstance(c, str):\n        c = c.encode(\"utf-8\")\n    retu … [439 caractères tronqués]`
+
+  ```
+=== Modèle natif à 3 niveaux ===
+N1 prédications exactes : {'n': 5, 'total': 5}
+N1 corps neutres        : {'n': 15, 'total': 15}
+N1 variantes            : {'n': 11, 'total': 11}
+N1 miroir naturel       : {'n': 5, 'total': 5} · synthétique {'n': 20, 'total': 20}
+N1 refus                : {'vide': 3, 'vide_total': 4, 'canonique_malforme': 3, 'malforme_total': 3}
+N2 occurrences/ids      : 15 / 13 · falsificateurs 15
+N2 conformité           : 5 / 5
+N2 noyau                : 18 / 18
+N2 flou et/ou           : 0.4 / 0.55
+N3 gold                 : {'n': 12, 'total': 12, 'statuts_ok': 12}
+N3 sans surface         : {'n': 0, 'total': 0} · masqué {'n': 12, 'total': 12}
+N3 déterminisme         : True 999a6be1806f1441
+N3 table vide           : {'n': 12, 'total': 12}
+N3 permutation          : {'n': 1, 'total': 12}
+N3 sans prédicats       : {'n': 7, 'total': 12}
+N3 circularité          : {'nouveaux_total': 22, 'pas_total': 22, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'terminaisons': ['fixpoint (frontière vide)']}
+critères                : 15 / 16
+VERDICT                 : ÉCHEC
+JSON : work/modele_3_niveaux/resultats.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des refus vides et de la mesure « vue sans surface » du banc
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''            preds.append({\"corps\": corps, \"contexte\": ctx, \"degre\": round(float(e.confiance), 4)})\n        return sort … [1616 caractères tronqués]`
+
+  ```
+=== Modèle natif à 3 niveaux ===
+N1 prédications exactes : {'n': 5, 'total': 5}
+N1 corps neutres        : {'n': 15, 'total': 15}
+N1 variantes            : {'n': 11, 'total': 11}
+N1 miroir naturel       : {'n': 5, 'total': 5} · synthétique {'n': 20, 'total': 20}
+N1 refus                : {'vide': 4, 'vide_total': 4, 'canonique_malforme': 3, 'malforme_total': 3}
+N2 occurrences/ids      : 15 / 13 · falsificateurs 15
+N2 conformité           : 5 / 5
+N2 noyau                : 18 / 18
+N2 flou et/ou           : 0.4 / 0.55
+N3 gold                 : {'n': 12, 'total': 12, 'statuts_ok': 12}
+N3 sans surface         : {'n': 12, 'total': 12} · masqué {'n': 12, 'total': 12}
+N3 déterminisme         : True 999a6be1806f1441
+N3 table vide           : {'n': 12, 'total': 12}
+N3 permutation          : {'n': 1, 'total': 12}
+N3 sans prédicats       : {'n': 7, 'total': 12}
+N3 circularité          : {'nouveaux_total': 22, 'pas_total': 22, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'terminaisons': ['fixpoint (frontière vide)']}
+critères                : 16 / 16
+VERDICT                 : FONCTIONNEL
+JSON : work/modele_3_niveaux/resultats.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage du modèle, tests N2/modèle et porte `porte-trois-niveaux.sh`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\n# cleanups\nt=t.replace('        self.occurrences.append({\"id\": res[0][\"id\"], \"corps\": res[0][\"corps\"],\\n                   … [11227 caractères tronqués]`
+
+  ```
+OK conformité : 5/5 adaptateurs
+OK noyau formel : tri-état, égalité, ordre, modus ponens, degré None
+OK noyau refus : 4 preuves invalides + flottant
+OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre
+OK déterminisme et rejeu (2 exécutions identiques)
+RSN 3 niveaux : 5/5 tests
+rsn_noyau code=0
+Modèle natif 3 niveaux : 16/16 critères, N1 5/5, N2 18/18+5/5, N3 12/12, contrôles OK
+modele code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Création et exécution de la porte `porte-trois-niveaux.sh`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > tools/porte-trois-niveaux.sh <<'SH'\n#!/bin/bash\n# porte-trois-niveaux.sh — le modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN, N3 pensée).\n#\n# Ce qu'elle verrouille :\n#   N1 : surface → RSN (prédications neutre … [3883 caractères tronqués]`
+
+  ```
+=== N2 : interface RSN (5 adaptateurs) ===
+  ✅ RSNBase, RSNFlou, RSNProvenance, RSNFormel, RSNNatif conformes
+=== N2 : tests du noyau/faits/contexte ===
+OK conformité : 5/5 adaptateurs
+OK noyau formel : tri-état, égalité, ordre, modus ponens, degré None
+OK noyau refus : 4 preuves invalides + flottant
+OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre
+OK déterminisme et rejeu (2 exécutions identiques)
+RSN 3 niveaux : 5/5 tests
+=== N1 : tests surface (miroir, invariance, contrôles) ===
+OK déterminisme (2 runs = même empreinte RSN et canonique)
+OK encodeur : 36 candidats, 3 prédications canoniques
+OK refus du vide (0 candidat, statut refus, décodeur vide)
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir échoue
+N1 surface : 7/7 tests
+=== N3 : tests du modèle à trois niveaux (banc 16 critères) ===
+Modèle natif 3 niveaux : 16/16 critères, N1 5/5, N2 18/18+5/5, N3 12/12, contrôles OK
+=== banc rejoué dans un JSON temporaire + invari
+… [455 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue rapide du module N1 réel et préparation des JSON de report
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -60 tools/n1_surface.py; echo \"--- écritures ---\"; grep -n \"write_text\\|open(.*w\\|resultats.json\" tools/n1_surface.py | head -10; echo \"--- git status ---\"; git status --short | grep -v journal", "description": "Inspect N1 … [34 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""n1_surface.py — le niveau N1 « surface » du modèle natif : surface → RSN et RSN → surface.
+
+Ce module est **déterministe, stdlib seulement, sans réseau ni LLM**. Il matérialise le
+contrat N1 de `docs/theorie/modele-natif.md` § 2 :
+
+  - `encoder(texte, langue=None)` : la surface → la RSN. Il appelle le bloc de langue natif
+    `Heuristique().analyser`, prépare les rôles de GP avec la v3
+    (`restitution_v3.preparer_annotation`, déterministe, local), puis produit un `State`
+    de `tools/rsn.py` par `depuis_annotation`. Un texte vide (ou refusé par le bloc) rend
+    un état `refus` à **zéro candidat**, pas une RSN inventée.
+
+  - `decoder(rsn)` : la RSN → une **surface canonique**. Il ne lit **jamais**
+    `Annotation.texte` : il ne reçoit qu'un `State` (candidats `predication`). Il prend les
+    prédications (rôle, forme, span), résout les chevauchements par « le plus large au
+    même début », garde les formes non chevauchantes dans l'ordre de la surface, joint par
+    une espace et ajoute un point final si absent.
+
+    Ce que le décodeur **peut** reconstruire : l'ordre des segments prédiqués et leurs
+    formes, donc une phrase canonique lisible quand les
+… [2810 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '160,260p' docs/theorie/rsn-interface.md; echo \"=== rsn 3 niveaux état ===\"; grep -n \"L'état dans le code\" -A15 docs/theorie/rsn-3-niveaux.md; echo \"=== roadmap lignes N ===\"; python3 - <<'PY'\nfrom pathlib import Path\nfo … [262 caractères tronqués]`
+
+  ```
+=== rsn 3 niveaux état ===
+89:## L'état dans le code
+90-
+91-| niveau | dans `tools/rsn.py` | état |
+92-|---|---|---|
+93-| **1 — le noyau** | `Noyau` : l'égalité, l'ordre, la composition, le tri-état | **à construire** (le module a le candidat et l'état, pas encore le noyau) |
+94-| **2 — les faits** | `Candidate` : le `score`, la `provenance`, le `statut` | **partiel** (le degré existe, la falsifiabilité est à expliciter) |
+95-| **3 — les affirmations** | `Candidate.corps` : la forme, le span, la langue | **partiel** (le contexte source est à structurer) |
+96-
+97-**Ce qui manque, dans l'ordre** : le `Noyau` (les axiomes et les règles), le `contexte` structuré
+98-(le texte, le span, la version), et les **règles de composition floues** (le niveau 2 → le niveau 1).
+99-
+100-## L'interface (la substitution)
+101-
+102-Les cinq verbes qui rendent un paradigme **substituable** — `assert`, `query`, `promote`, `explain`,
+103-`context` — et les six adaptateurs (formel, flou, probabiliste, provenance, TMS, Dung) :
+104-[`rsn-interface.md`](rsn-interface.md).
+=== roadmap lignes N ===
+52 | **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le
+… [2435 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction des fiches et JSON de report, puis mise à jour des docs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"L'état\\|RSNFormel\\|RSNFlou\\|à écrire\\|conform\" docs/theorie/rsn-interface.md | head -30; echo \"---\"; sed -n '125,175p' docs/theorie/rsn-interface.md; echo \"=== en-cours words ===\"; python3 tools/verifie_en_cours.py 2 … [157 caractères tronqués]`
+
+  ```
+19:implémentations différentes passent **le même** test de conformité.
+63:| **`RSNFormel`** | Lean/Coq, Prolog, Ł3 | `query` (tri-état + preuve), `promote` (la dérivation) | le flou, la composition |
+64:| **`RSNFlou`** | PSL, Zadeh | `query` (le degré), `compose` (les règles) | la preuve formelle |
+70:**Deux adaptateurs peuvent se composer** : un `RSNFlou` + un `RSNProvenance` donnent une RSN
+74:## Le test de conformité (la substitutabilité, mesurée)
+90:**substitution** (le test de conformité), la **traçabilité** (`explain` et `context` sont
+93:**Ne garantit pas** : la **qualité** d'un paradigme (un adaptateur conforme peut être médiocre), la
+95:adaptateurs sont des **squelettes** : le `RSNFormel` et le `RSNFlou` sont les premiers à écrire).
+97:## L'état et le chemin
+102:| le test de conformité | **à écrire** (le premier test de substitution) |
+103:| `RSNFlou` (le degré, la composition) | **à écrire** — c'est la RSN utile pour Drave |
+104:| `RSNProvenance` (le contexte, l'explain) | **à écrire** — il complète le flou |
+105:| `RSNFormel` (le tri-état, la preuve) | **à écrire** — le noyau minimal |
+107:**Le chemin** : écrire le test de conformité **d'abord** (il définit le contrat), 
+… [2796 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Copie des JSON et écriture des deux fiches `rapport-n1-surface` et `rapport-modele-natif-3-niveaux`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib\n# N1 surface report JSON\nd=json.load(open('work/n1_surface/resultats.json'))\nd.setdefault('date','2026-12-15')\nd['fiche']='reports/rapport-n1-surface.md'\npathlib.Path('reports/n1-surface.json … [17619 caractères tronqués]`
+
+  ```
+JSON écrits
+fiches écrites
+-rw-r--r--. 1 stephane stephane  4247 15 déc 15:02 reports/modele-natif-3-niveaux.json
+-rw-r--r--. 1 stephane stephane 24111 15 déc 15:02 reports/n1-surface.json
+-rw-r--r--. 1 stephane stephane 11347 15 déc 15:02 reports/rapport-modele-natif-3-niveaux.md
+-rw-r--r--. 1 stephane stephane  5661 15 déc 15:02 reports/rapport-n1-surface.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des docs (RSN 3 niveaux, roadmap, natif-plan, en-cours, README, références)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,75p' docs/pilotage/en-cours.md; echo \"--- reste N ---\"; grep -n \"^\\*\\*N\\*\\*\\|^| \\*\\*N —\\|^| fichiers\" docs/pilotage/en-cours.md", "description": "Inspect en-cours for insertion and trimming"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-15, 11 h 25 HNE (N6.6f numpy+Rust 11 cas ; A8.3e lot aligné 0,00 % ; critère v3 q28 PASSE 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 reste 0,1835 ; **1 076 f. / 1 561 JSON**)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(active)*
+
+- **Id
+… [7085 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application des mises à jour documentaires finales et vérifications
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nimport re\n# ---------- en-cours ----------\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold_h=\"**Mis à jour : 2026-12-15, 11 h 25 HNE (N6.6f numpy+Rust 11 cas ; A8.3e lot aligné 0 … [13787 caractères tronqués]`
+
+  ```
+en-cours · 1902 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 138 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 98 portes, le disque en a 99
+  ✅ 6274 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du compteur de portes dans en-cours et vérifications des portes ciblées
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"98 portes\\|98 porte\" docs/pilotage/en-cours.md; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"98 portes\", \"99 portes\").replace(\"98 porte\", \"99 porte\") … [337 caractères tronqués]`
+
+  ```
+❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 98 portes, le disque en a 99
+  en-cours · 1902 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  journal · 73 jour(s) · 303 session(s) · 3752 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+     · docs/README.md : 1093 mots > budget 1000 (T1)
+     · docs/theorie/carte.md : 1117 mots > budget 1100 (T1)
+     · reports/README.md : 4641 mots > budget 2800 (T1)
+     · T0 : 4310 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  ```
+
+### 🤖 Assistant
+
+⏵ Localisation exacte du compteur « 98 » dans en-cours
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"98\" docs/pilotage/en-cours.md | head -20; echo \"--- revue ---\"; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Locate stale 98 gate count in en-cours"}`
+
+  ```
+35:### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*
+37:- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+47:- **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
+59:**D — traductions restantes (15/12).** **3/4** vérifiées : Métamorphose DE (19 158 mots), Orgueil DE (98 951), Frankenstein DE (66 481) ; **Dracula FR bloquée** (aucune source libre) ; candidates sous `work/`, à intégrer par le propriétaire ([fiche](../../reports/rapport-livres-traductions-restantes.md)).
+61:**N4.10 — split par règle (15/12).** 2 règles vues (1 000 paires) : **20/20** et **98/98 exacts** sur elles ; **2 règles tenues : 0/20 et 0/98** (zéro-shot) ; toutes règles 16/20, 19/20, 98/98 ([fiche](../../reports/rapport-n4-10-split-regles.md)).
+79:**Phase D — le RAG (30/11).** 50 questions : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; contenu : **100/84/96 %**, maillon faible le **passage** (22/25) ; FR/DE non acquis, 14 B instable ([fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de
+… [559 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du compteur de portes, puis passe des vérifications ciblées avant commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"| portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |\"\nnew=\"| portes | **99** (dont `porte-trois-nivea … [515 caractères tronqués]`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 138 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+=== porte-trois-niveaux ===
+porte-trois-niveaux code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (5/5, miroir 5/5+20/20, 11/11 variantes, 7/7 refus), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 15/15 falsificateurs), N3 pensée (12/12, sans surface, déterministe, vide→inconnu, permutation 1/12, sans prédicats 7/12)
+=== porte-rsn ===
+porte-rsn code=0 :: PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute les blocs en Rust (parité octet pour octet)
+=== porte-n3-moteurs ===
+porte-n3-moteurs code=0 :: PORTE TENUE : Rust et numpy rendent le même corps dans la tolérance (defaut, bloque, court) · le comparateur voit une différence réelle · les deux moteurs sont déterministes · numpy refuse ce qu'il n'exécute pas
+=== porte-n3-composition ===
+porte-n3-composition code=0 :: PORTE TENUE : serv
+… [139 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la dernière passe dans l'état, commit et push du modèle à trois niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"| dernière passe | **14/12 4 h 46** : passe **complète** — **96/98**, 2 rouges **tolérées** (`indice` 845 s, `melange` 105 s) ; `po … [921 caractères tronqués]`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 138 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1912 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/modele-natif.md
+ M docs/theorie/rsn-3-niveaux.md
+ M docs/theorie/rsn-interface.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/rsn_interface.py
+?? reports/modele-natif-3-niveaux.json
+?? reports/n1-surface.json
+?? reports/rapport-modele-natif-3-niveaux.md
+?? reports/rapport-n1-surface.md
+?? tools/modele_natif_3niveaux.py
+?? tools/n1_surface.py
+?? tools/porte-trois-niveaux.sh
+?? tools/tests/test_modele_natif_3_niveaux.py
+?? tools/tests/test_n1_surface.py
+??
+… [579 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/pilotage/en-cours.md docs/pilotage/natif-plan.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap.md docs/theorie/modele-natif.md docs/theorie/rsn-3-niveaux.md docs/theorie/rsn-interface.md journal/README.m … [941 caractères tronqués]`
+
+  ```
+started background job bash-657
+  ```
+

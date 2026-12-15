@@ -147,3 +147,16 @@ celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
 
 **Hors file** : **N5** attend R11 ; la **fenêtre 1 024** est mesurée (2,4759) ; **A5.4**,
 **A3.4**, **A6.2** attendent une ressource nommée — on prend la ligne suivante.
+
+## 7. Résultat du 15/12 — le modèle natif à trois niveaux fonctionnel
+
+**N1 surface** (5/5 prédications, corps neutres 15/15, variantes 11/11, miroir canonique 5/5 +
+20/20 synthétiques, refus 7/7) ; **N2 RSN** (`Noyau`/`RSNFormel`/`RSNNatif` : 5/5 adaptateurs,
+noyau 18/18, degré `None`, flou 0,40/0,55 jamais promu, 15/15 falsificateurs) ; **N3 pensée**
+(12/12 requêtes, vue sans surface 12/12, déterministe, table vide → `inconnu`, permutation
+1/12, sans prédicats 7/12, boucle fixpoint). **16/16 critères**, porte
+[`porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) verte (99ᵉ porte). **Limites** :
+gold 5 phrases / 12 requêtes ; miroir texte réel N1 **28/64** et fuite de surface ; N3 lit des
+requêtes RSN, pas encore des questions naturelles ; N1/N2/N3 symboliques (q28 non branché).
+Fiches : [`rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) ·
+[`rapport-n1-surface.md`](../../reports/rapport-n1-surface.md).

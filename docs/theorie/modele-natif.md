@@ -236,6 +236,13 @@ langue, c'est un classifieur : il peut être juste sans être **fidèle**. Le mi
 La formule du dépôt : **la fluidité n'est pas la fidélité**. Une sortie belle peut être fausse ; c'est la
 restitution qui tranche. Voir [`miroir.md`](../methode/miroir.md).
 
+**État fonctionnel (15/12)** : le modèle à trois niveaux existe et est mesuré —
+N1 surface (5/5, miroir canonique 5/5 + 20/20 synthétiques), N2 RSN (Noyau/RSNFormel/RSNNatif,
+18/18 contrôles, 5/5 adaptateurs) et N3 pensée (12/12 requêtes, sans surface, déterministe) :
+[`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md).
+La limite N1 sur texte réel est nommée : miroir exact **28/64**
+([`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)).
+
 ## 3. Le bus — des faits, pas des matrices
 
 Une activation n'est pas une case dans un tenseur : c'est un **fait** — « le neurone 2 539 de la couche 23 a valu

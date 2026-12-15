@@ -88,14 +88,21 @@ de l'analyseur).
 
 ## L'état dans le code
 
-| niveau | dans `tools/rsn.py` | état |
+| niveau | dans le code | état |
 |---|---|---|
-| **1 — le noyau** | `Noyau` : l'égalité, l'ordre, la composition, le tri-état | **à construire** (le module a le candidat et l'état, pas encore le noyau) |
-| **2 — les faits** | `Candidate` : le `score`, la `provenance`, le `statut` | **partiel** (le degré existe, la falsifiabilité est à expliciter) |
-| **3 — les affirmations** | `Candidate.corps` : la forme, le span, la langue | **partiel** (le contexte source est à structurer) |
+| **1 — le noyau** | `Noyau`, `RSNFormel` (`tools/rsn_interface.py`) : égalité, ordre, différence, implication, modus ponens, tri-état, preuves vérifiées, `degre=None` | **fait** (18/18 contrôles, 4 preuves invalides refusées) |
+| **2 — les faits** | `RSNFlou` / `RSNNatif` : `Candidate` (`score`, `provenance`, `statut`) + degré [0,1], **falsificateur** `ce_qui_le_refuterait`, composition de Zadeh min/max jamais promue | **fait** (0,40 ET / 0,55 OU, 15/15 falsificateurs) |
+| **3 — les affirmations** | `RSNNatif` : contexte `{texte, span, langue, version, source_id}` validé, provenance, `explain` en chaîne, id neutre (corps seulement) | **fait** (span hors bornes refusé) |
 
-**Ce qui manque, dans l'ordre** : le `Noyau` (les axiomes et les règles), le `contexte` structuré
-(le texte, le span, la version), et les **règles de composition floues** (le niveau 2 → le niveau 1).
+**Ce qui est mesuré** : `python3 tools/rsn_interface.py` (5 adaptateurs conformes),
+`tools/tests/test_rsn_noyau.py` (5/5), le modèle à trois niveaux
+[`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md)
+(N1/N2/N3, 16/16) et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)
+(limite N1 réelle : miroir 28/64).
+
+**Ce qui manque encore** : l'arithmétique et la quantification dans le noyau ; des règles de
+composition plus riches que min/max ; un plongement neural en N2 ; un gold plus large que
+5 phrases / 12 requêtes (les questions en langue naturelle restent à parser en RSN).
 
 ## L'interface (la substitution)
 

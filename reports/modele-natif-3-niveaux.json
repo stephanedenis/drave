@@ -1,0 +1,158 @@
+{
+ "schema": "drave.modele-natif-trois-niveaux",
+ "version": 1,
+ "date": "2026-12-15",
+ "gold": {
+  "chemin": "tools/tests/trois_niveaux/gold.json",
+  "sha256": "8302218137e94863a1f0197a22619b213af75d4553c728207082367ace24d64c"
+ },
+ "n1": {
+  "predications_exactes": {
+   "n": 5,
+   "total": 5
+  },
+  "corps_neutres": {
+   "n": 15,
+   "total": 15
+  },
+  "variantes_surface": {
+   "n": 11,
+   "total": 11
+  },
+  "miroir_naturel": {
+   "n": 5,
+   "total": 5
+  },
+  "miroir_synthetique": {
+   "n": 20,
+   "total": 20
+  },
+  "refus": {
+   "vide": 4,
+   "vide_total": 4,
+   "canonique_malforme": 3,
+   "malforme_total": 3
+  }
+ },
+ "n2": {
+  "occurrences": 15,
+  "ids_uniques": 13,
+  "sources": 5,
+  "falsificateurs": 15,
+  "noyau": {
+   "checks": {
+    "tri_etat_prouve": true,
+    "tri_etat_refute": true,
+    "tri_etat_inconnu": true,
+    "preuves_valides": true,
+    "preuve_sans_refusee": true,
+    "preuve_invalide_refusee": true,
+    "regle_inconnue_refusee": true,
+    "premisse_non_prouvee_refusee": true,
+    "degre_jamais_dans_noyau": true,
+    "ordre_transitif": true,
+    "modus_ponens": true,
+    "flou_et_min": true,
+    "flou_ou_max": true,
+    "flou_jamais_promu": true,
+    "falsificateur_explique": true,
+    "contexte_structure": true,
+    "contexte_hors_bornes_refuse": true,
+    "id_neutre_degre_contexte": true
+   },
+   "n": 18,
+   "total": 18,
+   "degre_fait": 0.55,
+   "commutateur": true
+  },
+  "conformite": {
+   "resultats": {
+    "RSNBase": true,
+    "RSNFlou": true,
+    "RSNProvenance": true,
+    "RSNFormel": true,
+    "RSNNatif": true
+   },
+   "n": 5,
+   "total": 5
+  },
+  "compose_et": 0.4,
+  "compose_ou": 0.55
+ },
+ "n3": {
+  "gold": {
+   "n": 12,
+   "total": 12,
+   "statuts_ok": 12
+  },
+  "vue_sans_surface": {
+   "n": 12,
+   "total": 12
+  },
+  "contexte_masque": {
+   "n": 12,
+   "total": 12
+  },
+  "deterministe": true,
+  "trace_hash": "999a6be1806f144162f3aca1877b7216e092ccbb638a611c139492811d0276c7",
+  "table_vide_inconnu": {
+   "n": 12,
+   "total": 12
+  },
+  "permutation_roles": {
+   "n": 1,
+   "total": 12
+  },
+  "sans_predicats": {
+   "n": 7,
+   "total": 12
+  },
+  "circularite": {
+   "nouveaux_total": 22,
+   "pas_total": 22,
+   "repetitions_evitees": 0,
+   "echecs_evites": 0,
+   "contradictions": 0,
+   "terminaisons": [
+    "fixpoint (frontière vide)"
+   ]
+  }
+ },
+ "criteres": {
+  "n1_predications": true,
+  "n1_corps_neutres": true,
+  "n1_variantes": true,
+  "n1_miroir_canonique": true,
+  "n1_refus": true,
+  "n2_conformite": true,
+  "n2_noyau": true,
+  "n2_falsificateurs": true,
+  "n2_flou": true,
+  "n3_gold": true,
+  "n3_sans_surface": true,
+  "n3_deterministe": true,
+  "n3_vide": true,
+  "n3_permutation_effondre": true,
+  "n3_alteration_effondre": true,
+  "n3_boucle_termine": true
+ },
+ "verdict": true,
+ "limites": [
+  "or de 5 phrases / 12 requêtes : banc de démonstration, pas une mesure de langue générale",
+  "N1 : le miroir EXACT est mesuré sur la notation canonique RSN-PREDICATIONS (5/5 + 20/20 synthétiques) ; sur texte naturel, la reconstruction est lossy (miroir texte 28/64, 0,4375, et N1 fuit langue/spans — fiche N1 réelle)",
+  "N1 : la sémantique vient du bloc de langue heuristique (règles), pas du modèle neural q28 ; q28 est mesuré à part (N2 2,6835 ; N4.9 exact 35/40)",
+  "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
+  "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
+  "N3 : les requêtes sont des structures RSN (rôle + filtres), pas des questions en langue naturelle ; le regroupement par source_id est une annotation neutre",
+  "N3 : 10 requêtes ont une réponse, 2 sont des refus attendus ; la permutation des rôles donne 1/12 et le retrait des prédicats 7/12",
+  "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe"
+ ],
+ "fichiers": {
+  "gold": "tools/tests/trois_niveaux/gold.json",
+  "modele": "tools/modele_natif_3niveaux.py",
+  "n2": "tools/rsn_interface.py (Noyau, RSNFormel, RSNNatif)",
+  "n1_reel": "tools/n1_surface.py (banc N1 sur 64 phrases réelles)",
+  "temoins": "tools/moteur_pensee.py (MoteurRSN)"
+ },
+ "fiche": "reports/rapport-modele-natif-3-niveaux.md"
+}

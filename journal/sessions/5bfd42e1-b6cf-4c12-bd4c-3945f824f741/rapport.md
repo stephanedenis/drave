@@ -7,21 +7,23 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 20.0 h |
-| Tours | 3 |
-| Messages | 341 |
-| Appels d'outils | 453 |
+| Durée | 21.6 h |
+| Tours | 5 |
+| Messages | 429 |
+| Appels d'outils | 585 |
 | Fichiers touchés | 17 |
-| Commandes | 340 |
-| Sous-agents | 3 |
-| Commits | 17 |
-| Compactages de contexte | 0 |
+| Commandes | 460 |
+| Sous-agents | 5 |
+| Commits | 18 |
+| Compactages de contexte | 1 |
 
 ## Objectifs déclarés
 
 - **create** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
 - **complete** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
 - **create** — Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
+- **complete** — Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
+- **create** — Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
 
 ## 1. Ce qui a été demandé
 
@@ -30,6 +32,10 @@
 **Tour 2** — commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
 
 **Tour 3** — go
+
+**Tour 4** — que manque-t-il pour pouvoir commencer à l'utiliser au quotidien
+
+**Tour 5** — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
 ## 2. Déroulé, étape par étape
 
@@ -133,7 +139,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 3 — go
 
-*140 appels d'outils.* Actions notables :
+*143 appels d'outils.* Actions notables :
 
 - bash — Check time, GPUs and current chain script
 - create_goal
@@ -149,11 +155,90 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Check progress of 142M controls
 - bash — Check progress at ~09:57
 - bash — Check progress at ~10:07
-- … et 95 autres
+- … et 98 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit final avant push
+⏵ Journée du 15/12 terminée : résultats mesurés, portes passées, commité et poussé
+
+**Push** : `s/v7` poussée sur `origin` (`1925f6f58..62f7f5cce`), arbre propre. Commits `61b8a2c44` → `62f7f5cce`.
+
+**Résultats du jour**
+
+| chantier | résultat | suite nommée |
+|---|---|---|
+| **N2 — porte propre** | meilleur **2,6835** (142 M q28, lr 1e-4) ; contrôles : **142 M aléatoire 2,9612**, **lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M palier 1 2,9303. Le **prior q28 + lr 1e-4** porte le gain, pas la taille. Reste **0,1835** ; règle d’arrêt ≤ 2,65 non déclenchée | corpus propre plus large |
+| **N4.9 — arrêt** | terminateur `\n` : **exact 35/40** au 142 M (0/40 sans), **28/40** au 34 M, 40/40 vus, rejeu identique ; règles inédites **0/20** | split par règle |
+| **N4.10 — split par règle** | 2 règles vues : **20/20** et **98/98 exacts** ; 2 règles tenues : **0/20** et **0/98** (zéro-shot) — aucun transfert de règle | exemples par règle ou architecture qui factorise règle/donnée |
+| **Palier 1 — critère v3** | pré-enregistré (`61b8a2c44`) : **q28 PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle) ; 73 M et 34 M **refusés 0/3** ; contrôles refusés | élargir graines/prompts pour confirmer |
+| **N6.6f suite** | section `rsn` du manifeste lue/validée **Python et Rust** ; Rust `--rsn-entree` = document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` **167 verts** | chef `v14`, bloc `preuve`, sidecar `--rsn` |
+| **A8.3e — lot** | non-équivalence **corrigée** (deux causes de chemin) : lots 1/2/4/8 = **61,9920** (Q8_0), **47,3769** (Q4_0), écart **0,00 %** ; `porte-flux` références **unifiées** | décider le défaut ou garder opt-in |
+| **D — livres parallèles** | **3/4** traductions restantes vérifiées (Métamorphose DE, Orgueil DE, Frankenstein DE) ; **Dracula FR bloquée** (aucune source libre trouvée) | propriétaire : intégrer les 3 candidats DE dans `data/` ; chercher Dracula FR |
+
+**Portes** : passe complète **98 portes, 95 vertes, 3 rouges** — `indice` (850 s) et `melange` (103 s) **tolérées** ; `porte-tableaux` rouge de circonstance (tableau de la fiche D à 7 séparateurs pour 6 cellules), **corrigé et rejoué vert**. `references-non-regression.md` mis à jour ; `revue_documentation`, `en-cours` (1 977 mots), `backlog`, `sessions`, `journal`, `tableaux` verts.
+
+**Fiches** : `rapport-n2-porte-propre-142m.md` · `rapport-n4-9-terminateur.md` · `rapport-n4-10-split-regles.md` · `rapport-palier1-critere-v3.md` · `rapport-
+… [220 caractères tronqués]
+
+### Tour 4 — que manque-t-il pour pouvoir commencer à l'utiliser au quotidien
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Read utilisation plan and current state
+- bash — Read product getting-started doc
+- bash — Inspect daily CLI and related tools
+- bash — Inspect entry points and daily services
+- bash — Inspect chat, native server, local agent and model files
+- bash — Read RAG and library search reports
+- bash — Check daily-install dependencies and local models
+- bash — Check agent-local server and chat_local wiring
+- bash — Check dossier vivant and packaging/license gaps
+- bash — Check incremental indexing, auth and chat features
+- bash — Check product README and Windows status
+
+**Synthèse produite :**
+
+⏵ Synthèse des manques pour un usage quotidien de Drave
+
+**Réponse courte** : le **produit de base** et le **poste bibliothèque + RAG local** fonctionnent déjà sur cette machine, mais il manque surtout **l’empaquetage, l’ingestion continue, la fiabilité de la recherche naturelle et le service local** — le natif Drave (RSN/q28) reste un chantier de recherche, pas le chemin quotidien.
+
+\## Ce qui marche déjà
+
+- **CLI produit** : `drave analyser / evaluer / rejouer / restituer` — CPU, hors ligne, déterministe.
+- **RSN** : `drave_quotidien.py sign / verify / compose` — 12 refus nommés, deux codecs Python/Rust, manifeste `rsn` lu et validé, 11 cas de porte.
+- **Bibliothèque** : **7 335 textes distincts** signés/indexés (16 563 fichiers après dédoublonnage), BM25 **MRR@10 0,8917**, **0,3 ms** par requête ; `search-livre` et `serve-recherche` (HTTP + page web) marchent.
+- **RAG local** : `chat_local --bibliotheque` (Qwen2.5-3B-Instruct + `llama-server` GPU) — sur 50 questions « Qui a écrit X ? », **retrieval@3 100 %**, **réponse@1 86 %**, **fidélité 100 %**, ~300 ms avec la fusion BM25+titre ; les 5 questions réelles donnaient 2–3 réponses sourcées, **0 hallucination observée**.
+
+\## Ce qui manque, par ordre de blocage
+
+1. **Un point d’entrée et une installation uniques** — le `drave` installé par `pip` n’expose **pas** les commandes du quotidien (`sign`, `verify`, `compose`, `search-livre`, `chat-local`, `serve-recherche` sont dans `tools/drave_quotidien.py`). Les données et modèles du quotidien vivent hors dépôt suivi : `work/dossier-vivant` (~183 Mo), `../modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf` (2 Go), `llama-server` compilé localement, `data/`. Un clone neuf ne rejoue donc que le produit de base. **Manque : commande `drave quotidien`, configuration des chemins, téléchargement/vérification du modèle, script de démarrage.**
+2. **L’ingestion continue** — l’observateur est un batch (`observateur.py`, avec reprise), l’index BM25 a été construit le 29/11 ; **rien ne surveille un dossier** ni ne signe/indexe les nouveaux documents automatiquement. Il reste aussi **166 PDF corrompus** à reprendre et **947 scans sans texte** ; l’OCR a rendu 285 textes. **Manque : watcher + mise à jour incrémentale de l’index + file d’erreurs.**
+3. **La recherche sur questions naturelles** — la fusion BM25+titre est excellente quand la question **nomme un titre ou un auteur**, mais échoue quand le mot-clé manque (« TCP et réseaux »), la **fusion mot+sens est négative** (cosinus 0),
+… [2703 caractères tronqués]
+
+### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
+
+*118 appels d'outils.* Actions notables :
+
+- bash — Search for three functional levels concept
+- bash — Search functional/levels wording in theory and pilotage
+- bash — Check native plan levels and related docs
+- bash — Read native model three-level contract
+- bash — Read roadmap N and native plan
+- bash — Read native model diagnostic and fiche
+- bash — Read RSN three levels doc and list native gates/manques
+- bash — Search reports on three-level implementation
+- bash — Inspect native model architecture heads for levels
+- bash — Read middle and gates of three-level native model doc
+- bash — Search reports on level leak, surface/RSN tests
+- bash — Inspect existing N3 gates and contracts
+- bash — Search implementation of N1/N2/N3 level tests
+- bash — Read full native model implementation
+- … et 101 autres
+
+**Synthèse produite :**
+
+⏵ Attente du commit du modèle à trois niveaux, puis push
 
 ## 3. Travail accompli
 
@@ -184,6 +269,8 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - tour 3 — N6.6f suite manifeste + Rust
 - tour 3 — A8.3 non-équivalence du lot
 - tour 3 — D 4 traductions manquantes
+- tour 5 — RSN trois niveaux fonctionnels
+- tour 5 — N1 surface encodeur décodeur miroir
 
 ### Commandes exécutées (échantillon)
 
@@ -227,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 300 autres
+- … et 420 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -355,13 +442,23 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-5 sorties en erreur ou divergentes. Les premières :
+15 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
 - **T3** : 2026-12-15 10:36:20 pas   5750 · perte 0.8962 · PPL val 3.581 · 3853 s pas   6800 · perte 0.8712 · PPL val 3.573 · 3853 s [exit code: 2]
 - **T3** : 1937538       03:16  3.2 python3 work/livres_paralleles/collecter_traductions_restantes.py --- D files --- total 108 drwxr-xr-x. 1 stephane stephane    56 15 déc 11:11 cache_pgde drwxr-xr-x. 1 stephan
 - **T3** : 2026-12-15 11:19:10 -rw-------. 1 stephane stephane 8350 15 déc 11:18 reports/rapport-a83e-lot.md [exit code: 2]
+- **T5** : jeux-langues-mesures.json jeux-maitres-mesures.json jeux-mesures.json rapport-jeux-symboliques.md === rapport jeux === reports/rapport-jeux-symboliques.md [exit code: 1]
+- **T5** : 2026-12-15 14:53:31  M journal/README.md  M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md  M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md  M journal/sessions/MANI
+- **T5** : 2026-12-15 14:56:10 ?? tools/tests/trois_niveaux/ [exit code: 2]
+- **T5** : 2026-12-15 14:56:48 -rw-r--r--. 1 stephane stephane 8988 21 nov 20:57 tools/rsn_interface.py ?? tools/n1_surface.py ?? tools/tests/trois_niveaux/ [exit code: 2]
+- **T5** : --- tests --- [exit code: 2]
+- **T5** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 675, in <module>     main()     ~~~~^^   File "/home/stephane/
+- **T5** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 676, in <module>     main()     ~~~~^^   File "/home/stephane/
+- **T5** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 679, in <module>     main()     ~~~~^^   File "/home/stephane/
+- **T5** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 684, in <module>     main()     ~~~~^^   File "/home/stephane/
+- **T5** : === Modèle natif à 3 niveaux === N1 prédications exactes : {'n': 5, 'total': 5} N1 corps neutres        : {'n': 15, 'total': 15} N1 variantes            : {'n': 11, 'total': 11} N1 miroir naturel     
 
 ## 6. Commits
 
@@ -382,4 +479,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N4.10 — split par règle : 20/20 et 98/98 sur les règles vues, 0/20 et 0/98 sur les règles tenues (zéro-shot)" 2>&1 | tail -3
 - N/A/D — 15/12 : N6.6f suite (manifeste rsn + Rust, 16/16, porte-rsn 11 cas), A8.3e (lot aligné 0,00 %, porte-flux unifié 61,9920), D (3/4 traductions DE vérifié
 - Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîch
+- N — modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN noyau/faits/affirmations, N3 pensée) : 16/16 critères, porte-trois-niveaux verte (99e porte) ;
 

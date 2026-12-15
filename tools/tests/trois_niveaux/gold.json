@@ -1,0 +1,265 @@
+{
+ "schema": "drave.trois-niveaux.gold",
+ "version": 1,
+ "date": "2026-12-15",
+ "note": "Gold du modèle natif à trois niveaux : surfaces simples (N1), prédications RSN normalisées (N2), requêtes de pensée sur la RSN seule (N3). Construit le 15/12 ; 5 phrases, 12 requêtes ; aucune requête ne lit la surface.",
+ "statements": [
+  {
+   "id": "s0",
+   "texte": "Le chat dort.",
+   "variantes": [
+    "le chat dort",
+    "Le chat dort !",
+    "Le  chat  dort."
+   ],
+   "predications": [
+    [
+     "agent",
+     "le chat",
+     "dort"
+    ],
+    [
+     "predicat",
+     "dort",
+     "chat"
+    ]
+   ]
+  },
+  {
+   "id": "s1",
+   "texte": "Le chat dort sur le toit.",
+   "variantes": [
+    "le chat dort sur le toit",
+    "Le chat dort sur le toit !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le chat",
+     "dort"
+    ],
+    [
+     "predicat",
+     "dort",
+     "chat"
+    ],
+    [
+     "lieu",
+     "sur le toit",
+     "dort"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "texte": "Le chien mange la souris.",
+   "variantes": [
+    "le chien mange la souris",
+    "Le chien mange la souris !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le chien",
+     "mange"
+    ],
+    [
+     "predicat",
+     "mange",
+     "chien"
+    ],
+    [
+     "patient",
+     "la souris",
+     "chien"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "texte": "La fille mange une pomme.",
+   "variantes": [
+    "la fille mange une pomme",
+    "La fille mange une pomme !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "la fille",
+     "mange"
+    ],
+    [
+     "predicat",
+     "mange",
+     "fille"
+    ],
+    [
+     "patient",
+     "une pomme",
+     "fille"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "texte": "Le train part à 14 h.",
+   "variantes": [
+    "le train part à 14 h",
+    "Le train part à 14 h !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le train",
+     "part"
+    ],
+    [
+     "predicat",
+     "part",
+     "train"
+    ],
+    [
+     "lieu",
+     "à 14 h",
+     "part"
+    ],
+    [
+     "destinataire",
+     "à",
+     "part"
+    ]
+   ]
+  }
+ ],
+ "queries": [
+  {
+   "id": "q01",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "dort"
+    }
+   },
+   "attendu": "le chat"
+  },
+  {
+   "id": "q02",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "predicat": "dort",
+     "agent": "le chat"
+    }
+   },
+   "attendu": "sur le toit"
+  },
+  {
+   "id": "q03",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "le chat"
+    }
+   },
+   "attendu": "dort"
+  },
+  {
+   "id": "q04",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "agent": "le chien"
+    }
+   },
+   "attendu": "la souris"
+  },
+  {
+   "id": "q05",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "agent": "la fille"
+    }
+   },
+   "attendu": "une pomme"
+  },
+  {
+   "id": "q06",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "patient": "la souris"
+    }
+   },
+   "attendu": "le chien"
+  },
+  {
+   "id": "q07",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "agent": "le train"
+    }
+   },
+   "attendu": "à 14 h"
+  },
+  {
+   "id": "q08",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "patient": "la souris"
+    }
+   },
+   "attendu": "mange"
+  },
+  {
+   "id": "q09",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "lieu": "sur le toit"
+    }
+   },
+   "attendu": "le chat"
+  },
+  {
+   "id": "q10",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "predicat": "part"
+    }
+   },
+   "attendu": "à 14 h"
+  },
+  {
+   "id": "q11",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "vole"
+    }
+   },
+   "attendu": null
+  },
+  {
+   "id": "q12",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "dort"
+    }
+   },
+   "attendu": null
+  }
+ ],
+ "controles": {
+  "variantes": "même corps RSN canonique pour les variantes de surface (casse/espaces/ponctuation)",
+  "surface_absente": "N3 reçoit la requête et les faits RSN ; aucune lecture de texte/langue",
+  "vide": "sans fait, toute requête rend inconnu",
+  "permutation": "les rôles/entités sont permutés entre sources : la précision doit s'effondrer",
+  "alteration": "retirer les prédicats ou corrompre la RSN : refus ou inconnu",
+  "determinisme": "deux exécutions rendent les mêmes réponses et la même trace"
+ }
+}

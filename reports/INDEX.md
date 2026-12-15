@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1073 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1075 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -430,6 +430,7 @@
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |
+| [rapport-modele-natif-3-niveaux.md](rapport-modele-natif-3-niveaux.md) | N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 5/5 + miroir canonique 5/5 & 20/20, N2 RSN 5/5 adaptateurs + noyau 18/18, N3 pensée 12/12 sans surface |
 | [rapport-modele-reel.md](rapport-modele-reel.md) | Drave — le modèle réel expose-t-il ses grappes ? |
 | [rapport-module-fpga.md](rapport-module-fpga.md) | Cage QSFP1 du FPGA : un module présent, mais pas un module 40G optique |
 | [rapport-module-nic.md](rapport-module-nic.md) | Les modules NIC sont des **QSFP-40G-SR4** : ils émettent, mais ne reçoivent rien |
@@ -439,6 +440,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-surface.md](rapport-n1-surface.md) | N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste |
 | [rapport-n2-200k.md](rapport-n2-200k.md) | N2.ae — 200 000 pas sur le mélange 1 Go : −0,33 en domaine, −1,06 en largeur, et la porte 2,5 à un million de pas |
 | [rapport-n2-34m-distille.md](rapport-n2-34m-distille.md) | N2.r — Le 34,3 M distillé : **3,69**, le meilleur modèle de la nuit, et la courbe plate |
 | [rapport-n2-anglais-34m.md](rapport-n2-anglais-34m.md) | N2.w — L'anglais à 34,3 M distillé : 3,77, et 4,18 à 512 octets |

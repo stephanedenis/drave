@@ -1,0 +1,63 @@
+#!/bin/bash
+# porte-trois-niveaux.sh — le modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN, N3 pensée).
+#
+# Ce qu'elle verrouille :
+#   N1 : surface → RSN (prédications neutres, variantes de surface), RSN → surface canonique,
+#        miroir exact sur la notation canonique (5/5 + 20/20 synthétiques), refus (vide, malformé),
+#        et N1 sur texte réel (banc 64 phrases : déterminisme, refus, limites nommées) ;
+#   N2 : RSN à trois niveaux — noyau formel (tri-état, égalité/ordre/implication, preuves
+#        vérifiées, degré None), faits flous (min/max Zadeh jamais promus), affirmations
+#        (contexte source validé, falsificateur), conformité des 5 adaptateurs ;
+#   N3 : pensée sur la RSN seule (vue sans surface) — or 12/12, déterminisme, table vide →
+#        inconnu, permutation des rôles → 1/12, retrait des prédicats → 7/12, boucle qui termine.
+set -u
+cd "$(dirname "$0")/.."
+T=$(mktemp -d "${TMPDIR:-/tmp}/porte-trois-niveaux-XXXXXX")
+trap 'rm -rf "$T"' EXIT
+
+echo "=== N2 : interface RSN (5 adaptateurs) ==="
+python3 tools/rsn_interface.py > "$T/interface.log" || { cat "$T/interface.log"; exit 1; }
+grep -q "RSNFormel → CONFORME" "$T/interface.log" || { cat "$T/interface.log"; exit 1; }
+grep -q "RSNNatif → CONFORME" "$T/interface.log" || { cat "$T/interface.log"; exit 1; }
+echo "  ✅ RSNBase, RSNFlou, RSNProvenance, RSNFormel, RSNNatif conformes"
+
+echo "=== N2 : tests du noyau/faits/contexte ==="
+python3 tools/tests/test_rsn_noyau.py || exit 1
+
+echo "=== N1 : tests surface (miroir, invariance, contrôles) ==="
+python3 tools/tests/test_n1_surface.py || exit 1
+
+echo "=== N3 : tests du modèle à trois niveaux (banc 16 critères) ==="
+python3 tools/tests/test_modele_natif_3_niveaux.py || exit 1
+
+echo "=== banc rejoué dans un JSON temporaire + invariants ==="
+python3 tools/modele_natif_3niveaux.py --autotest --json "$T/modele.json" > "$T/banc.log" || { cat "$T/banc.log"; exit 1; }
+python3 - "$T/modele.json" <<'PY' || exit 1
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+assert d["verdict"] is True, d["criteres"]
+assert d["n1"]["predications_exactes"]["n"] == 5
+assert d["n1"]["corps_neutres"]["n"] == 15
+assert d["n1"]["variantes_surface"]["n"] == 11
+assert d["n1"]["miroir_naturel"]["n"] == 5 and d["n1"]["miroir_synthetique"]["n"] == 20
+assert d["n1"]["refus"]["vide"] == 4 and d["n1"]["refus"]["canonique_malforme"] == 3
+assert d["n2"]["conformite"]["n"] == 5 and d["n2"]["conformite"]["total"] == 5
+assert d["n2"]["noyau"]["n"] == d["n2"]["noyau"]["total"]
+assert d["n2"]["falsificateurs"] == d["n2"]["occurrences"] == 15
+assert d["n2"]["compose_et"] == 0.4 and d["n2"]["compose_ou"] == 0.55
+assert d["n3"]["gold"]["n"] == 12 and d["n3"]["gold"]["statuts_ok"] == 12
+assert d["n3"]["vue_sans_surface"]["n"] == d["n3"]["vue_sans_surface"]["total"] > 0
+assert d["n3"]["contexte_masque"]["n"] == 12
+assert d["n3"]["deterministe"] is True
+assert d["n3"]["table_vide_inconnu"]["n"] == 12
+assert d["n3"]["permutation_roles"]["n"] == 1
+assert d["n3"]["sans_predicats"]["n"] == 7
+assert all(d["n3"]["circularite"]["terminaisons"])
+print("  invariants JSON : 16/16 critères, N1 5/5, N2 18/18, N3 12/12, contrôles 1/12 et 7/12")
+PY
+
+echo "=== tests RSN historique et moteur de pensée ==="
+python3 tools/tests/test_rsn.py > /dev/null || exit 1
+python3 tools/tests/test_moteur.py > /dev/null || exit 1
+
+echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (5/5, miroir 5/5+20/20, 11/11 variantes, 7/7 refus), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 15/15 falsificateurs), N3 pensée (12/12, sans surface, déterministe, vide→inconnu, permutation 1/12, sans prédicats 7/12)"

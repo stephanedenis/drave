@@ -39,6 +39,11 @@
 >
 > `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 
+> **Sous-ensemble du 15/12 (soir) :** **99ᵉ porte** `porte-trois-niveaux` **verte** (modèle natif
+> à trois niveaux : N1/N2/N3, 16/16 critères) ; `cargo test --release` **167 verts** (inchangé) ;
+> porte isolée, pas de nouvelle passe complète (la passe du 15/12 reste 98 portes/95 vertes/3
+> rouges, dont `porte-tableaux` corrigée et rejouée verte).
+
 ## 1. Ce qui se vérifie en une commande
 
 | quoi | commande | attendu |

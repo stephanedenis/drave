@@ -1,0 +1,1003 @@
+{
+ "schema": "drave.n1.surface.bench",
+ "version": 1,
+ "ligne": "N1-surface",
+ "definition": "encodeur Heuristique+roles v3->rsn.depuis_annotation ; decodeur canonique des predications (sans Annotation.texte) ; corps canonique = predications normalisees triees (role, forme, cible), sans langue ni spans",
+ "corpus": {
+  "n": 64,
+  "sources": [
+   "tools/structures/donnees/gold-analyseur.json (61 phrases fr)",
+   "tools/tests/linguistique/gold_restitution_v2.json (5 phrases en hors doublon)"
+  ],
+  "langues": {
+   "en": 5,
+   "fr": 59
+  }
+ },
+ "determinisme": {
+  "phrases": 64,
+  "identiques": 64,
+  "taux": 1.0,
+  "empreinte_globale_run1": "29a82cd1271a0c6f88bf5f3e0cbac81f50d1546f5d955d93605f4d9544c628c7",
+  "empreinte_globale_run2": "29a82cd1271a0c6f88bf5f3e0cbac81f50d1546f5d955d93605f4d9544c628c7"
+ },
+ "decodage": {
+  "phrases": 64,
+  "rendues": 61,
+  "taux": 0.9531,
+  "non_rendues": [
+   {
+    "id": "h043",
+    "texte": "Une belle maison."
+   },
+   {
+    "id": "h052",
+    "texte": "La ferme."
+   },
+   {
+    "id": "f09",
+    "texte": "Don't forget to bring your passport."
+   }
+  ]
+ },
+ "miroir": {
+  "phrases": 64,
+  "surface_canonique_non_vide": 61,
+  "egalite_corps_canonique": 28,
+  "taux_corps_canonique": 0.4375,
+  "egalite_empreinte_brute": 27,
+  "taux_empreinte_brute": 0.4219,
+  "cause": "miroir exact impossible : la surface canonique ne porte que les formes des predications (lossy : jetons hors predication, ponctuation interne, faits de surface et langue absents) ; la RSN v1 stocke en plus graphème/mot/pos/phrase et spans, donc l'empreinte brute n'est egale que si la surface canonique redevient exactement la source",
+  "detail": [
+   {
+    "id": "p001",
+    "surface_canonique": "Le chat de la voisine qui dort sur le toit se réveille.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "p002",
+    "surface_canonique": "J'ai l'homme avec le télescope.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "p003",
+    "surface_canonique": "La femme a vu l'homme dans le parc.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "p004",
+    "surface_canonique": "Il pour attraper le bus.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "p005",
+    "surface_canonique": "Il à Marie de son projet.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "p006",
+    "surface_canonique": "Elle qu'elle viendrait hier.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "p007",
+    "surface_canonique": "Le canard est prêt à manger.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "g008",
+    "surface_canonique": "Le livre que j'ai lu est passionnant.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "g009",
+    "surface_canonique": "Je que le chat dort.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g010",
+    "surface_canonique": "Quand il pleut je à la maison.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g011",
+    "surface_canonique": "Elle parce qu'elle est fatiguée.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g012",
+    "surface_canonique": "Bien qu'il soit tard il.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g013",
+    "surface_canonique": "S'il vient nous.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g014",
+    "surface_canonique": "Nous dès qu'il arrivera.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g015",
+    "surface_canonique": "Le livre dont je parle est bon.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "g016",
+    "surface_canonique": "La ville où je vis est grande.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "g017",
+    "surface_canonique": "Il un livre à Marie.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g018",
+    "surface_canonique": "La lettre a été écrite par Marie.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "g019",
+    "surface_canonique": "Il de son projet à Marie.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g020",
+    "surface_canonique": "Je qu'il viendra demain.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g021",
+    "surface_canonique": "Il afin qu'elle réussisse.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g022",
+    "surface_canonique": "Puisqu'il pleut nous.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "g023",
+    "surface_canonique": "Comme il pleuvait elle.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h024",
+    "surface_canonique": "L'homme que tu as vu hier mon voisin.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h025",
+    "surface_canonique": "Je qu'elle partira quand il.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h026",
+    "surface_canonique": "Pendant qu'il dormait elle.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h027",
+    "surface_canonique": "Il par la police.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h028",
+    "surface_canonique": "Elle une lettre à Paul.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h029",
+    "surface_canonique": "Le pont dont je t'ai parlé est vieux.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h030",
+    "surface_canonique": "Puisqu'elle est arrivée nous.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h031",
+    "surface_canonique": "Il il.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h032",
+    "surface_canonique": "Elle ma sœur.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h033",
+    "surface_canonique": "La femme parle à son fils.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h034",
+    "surface_canonique": "Il du chien.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h035",
+    "surface_canonique": "Quand elle chante il.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h036",
+    "surface_canonique": "Je qu'elle a raison.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h037",
+    "surface_canonique": "Le gâteau que tu as fait est délicieux.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h038",
+    "surface_canonique": "Il sans que je le voie.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h039",
+    "surface_canonique": "Elle par le jury.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h040",
+    "surface_canonique": "La voisine arrive.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h041",
+    "surface_canonique": "Le chat dort sur le canapé.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h042",
+    "surface_canonique": "Le train part demain.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h044",
+    "surface_canonique": "Le petit chat noir dort.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h045",
+    "surface_canonique": "Le roi Louis parle.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h046",
+    "surface_canonique": "La petite ferme est belle.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h047",
+    "surface_canonique": "Le simple fait surprend.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h048",
+    "surface_canonique": "La vieille porte est ouverte.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h049",
+    "surface_canonique": "Le grand lit est dur.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h050",
+    "surface_canonique": "Le triste fait demeure.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h051",
+    "surface_canonique": "Le fait divers est intéressant.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h053",
+    "surface_canonique": "Le grand lit.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h056",
+    "surface_canonique": "Le chien crie si fort que la maison tremble.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h057",
+    "surface_canonique": "S'il pleut je.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "h058",
+    "surface_canonique": "La vieille ferme demeure.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h059",
+    "surface_canonique": "La vieille porte.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h060",
+    "surface_canonique": "Le chat fait des bonds.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "h061",
+    "surface_canonique": "Le fait divers surprend.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": true
+   },
+   {
+    "id": "f07",
+    "surface_canonique": "The cat on the roof.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "f08",
+    "surface_canonique": "Where is the nearest train station.",
+    "corps_canonique_egal": true,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "f35",
+    "surface_canonique": "The quick brown fox over the lazy dog.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   },
+   {
+    "id": "f36",
+    "surface_canonique": "I.",
+    "corps_canonique_egal": false,
+    "empreinte_brute_egale": false
+   }
+  ]
+ },
+ "invariance": {
+  "groupes": 11,
+  "meme_corps_canonique": 5,
+  "taux_meme_corps_canonique": 0.4545,
+  "meme_decision": 8,
+  "taux_meme_decision": 0.7273,
+  "detail": [
+   {
+    "nom": "fr_chat_lieu",
+    "surfaces": [
+     "Le chat dort sur le toit.",
+     "Sur le toit, le chat dort."
+    ],
+    "meme_corps_canonique": false,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "le chat",
+     "predicat": "dort",
+     "lieu": "sur le toit",
+     "roles": [
+      "agent",
+      "lieu",
+      "predicat"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "le chat",
+       "cible": "dort"
+      },
+      {
+       "role": "lieu",
+       "forme": "sur le toit",
+       "cible": "dort"
+      },
+      {
+       "role": "predicat",
+       "forme": "dort",
+       "cible": "chat"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_ponctuation_casse",
+    "surfaces": [
+     "Le chat dort.",
+     "le chat dort",
+     "Le chat dort !"
+    ],
+    "meme_corps_canonique": true,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "le chat",
+     "predicat": "dort",
+     "lieu": "",
+     "roles": [
+      "agent",
+      "predicat"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "le chat",
+       "cible": "dort"
+      },
+      {
+       "role": "predicat",
+       "forme": "dort",
+       "cible": "chat"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_espaces",
+    "surfaces": [
+     "Le chat dort sur le toit.",
+     "Le chat  dort  sur le toit ."
+    ],
+    "meme_corps_canonique": true,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "le chat",
+     "predicat": "dort",
+     "lieu": "sur le toit",
+     "roles": [
+      "agent",
+      "lieu",
+      "predicat"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "le chat",
+       "cible": "dort"
+      },
+      {
+       "role": "lieu",
+       "forme": "sur le toit",
+       "cible": "dort"
+      },
+      {
+       "role": "predicat",
+       "forme": "dort",
+       "cible": "chat"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_paraphrase_lexicale",
+    "surfaces": [
+     "Le chat dort sur le toit.",
+     "Le chat se repose sur le toit."
+    ],
+    "meme_corps_canonique": false,
+    "meme_decision": false,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "le chat",
+     "predicat": "dort",
+     "lieu": "sur le toit",
+     "roles": [
+      "agent",
+      "lieu",
+      "predicat"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "le chat",
+       "cible": "dort"
+      },
+      {
+       "role": "lieu",
+       "forme": "sur le toit",
+       "cible": "dort"
+      },
+      {
+       "role": "predicat",
+       "forme": "dort",
+       "cible": "chat"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_actif_passif",
+    "surfaces": [
+     "La femme a vu l'homme dans le parc.",
+     "L'homme a été vu par la femme dans le parc."
+    ],
+    "meme_corps_canonique": false,
+    "meme_decision": false,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "la femme",
+     "predicat": "a vu",
+     "lieu": "dans le parc",
+     "roles": [
+      "agent",
+      "lieu",
+      "objet",
+      "predicat"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "la femme",
+       "cible": "vu"
+      },
+      {
+       "role": "lieu",
+       "forme": "dans le parc",
+       "cible": "vu"
+      },
+      {
+       "role": "objet",
+       "forme": "l homme",
+       "cible": "femme"
+      },
+      {
+       "role": "predicat",
+       "forme": "a vu",
+       "cible": "femme"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_ordre_arguments",
+    "surfaces": [
+     "Il a parlé à Marie de son projet.",
+     "Il a parlé de son projet à Marie."
+    ],
+    "meme_corps_canonique": true,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "il",
+     "predicat": "",
+     "lieu": "",
+     "roles": [
+      "agent",
+      "destinataire",
+      "objet"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "il",
+       "cible": "parlé"
+      },
+      {
+       "role": "destinataire",
+       "forme": "à marie",
+       "cible": "parlé"
+      },
+      {
+       "role": "objet",
+       "forme": "de son projet",
+       "cible": "parlé"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_preposition_temps",
+    "surfaces": [
+     "Le train part à 14 h.",
+     "Le train part vers 14 h."
+    ],
+    "meme_corps_canonique": false,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "le train",
+     "predicat": "part",
+     "lieu": "",
+     "roles": [
+      "agent",
+      "predicat",
+      "temps"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "agent",
+       "forme": "le train",
+       "cible": "part"
+      },
+      {
+       "role": "predicat",
+       "forme": "part",
+       "cible": "train"
+      },
+      {
+       "role": "temps",
+       "forme": "à 14 h",
+       "cible": "part"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "fr_politesse",
+    "surfaces": [
+     "Ferme la porte.",
+     "Ferme la porte, s'il te plaît."
+    ],
+    "meme_corps_canonique": false,
+    "meme_decision": false,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "",
+     "predicat": "",
+     "lieu": "",
+     "roles": [
+      "objet"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "objet",
+       "forme": "la porte",
+       "cible": "ferme"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "en_aspect_lexical",
+    "surfaces": [
+     "The cat sleeps on the roof.",
+     "The cat is sleeping on the roof."
+    ],
+    "meme_corps_canonique": false,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "",
+     "predicat": "",
+     "lieu": "on the roof",
+     "roles": [
+      "lieu",
+      "objet"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "lieu",
+       "forme": "on the roof",
+       "cible": "sleeps"
+      },
+      {
+       "role": "objet",
+       "forme": "the cat",
+       "cible": "sleeps"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "en_politesse",
+    "surfaces": [
+     "Where is the nearest train station, please?",
+     "Where is the nearest train station?"
+    ],
+    "meme_corps_canonique": true,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "",
+     "predicat": "",
+     "lieu": "",
+     "roles": [
+      "qualite"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "qualite",
+       "forme": "where is the nearest train station",
+       "cible": "station"
+      }
+     ]
+    }
+   },
+   {
+    "nom": "en_ponctuation_casse",
+    "surfaces": [
+     "The cat sleeps on the roof.",
+     "the cat sleeps on the roof"
+    ],
+    "meme_corps_canonique": true,
+    "meme_decision": true,
+    "meme_corps_canonique_roles_permutes": false,
+    "meme_decision_roles_permutes": false,
+    "decision": {
+     "agent": "",
+     "predicat": "",
+     "lieu": "on the roof",
+     "roles": [
+      "lieu",
+      "objet"
+     ]
+    },
+    "corps_canonique_0": {
+     "type": "n1.corps_canonique",
+     "predications": [
+      {
+       "role": "lieu",
+       "forme": "on the roof",
+       "cible": "sleeps"
+      },
+      {
+       "role": "objet",
+       "forme": "the cat",
+       "cible": "sleeps"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "controles_negatifs": {
+  "texte_vide": [
+   {
+    "texte": "",
+    "candidats": 0,
+    "statut": "refus",
+    "decodeur": "",
+    "refuse": true
+   },
+   {
+    "texte": "   ",
+    "candidats": 0,
+    "statut": "refus",
+    "decodeur": "",
+    "refuse": true
+   },
+   {
+    "texte": "...",
+    "candidats": 0,
+    "statut": "refus",
+    "decodeur": "",
+    "refuse": true
+   },
+   {
+    "texte": "\n\t",
+    "candidats": 0,
+    "statut": "refus",
+    "decodeur": "",
+    "refuse": true
+   }
+  ],
+  "texte_vide_refuses": 4,
+  "texte_vide_total": 4,
+  "rsn_corrompue": [
+   {
+    "cas": "forme_manquante",
+    "anomalies": [
+     "candidat[4]: predication sans forme chaîne"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   },
+   {
+    "cas": "role_inconnu",
+    "anomalies": [
+     "candidat[4]: rôle hors vocabulaire 'inventé'"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   },
+   {
+    "cas": "cible_non_dict",
+    "anomalies": [
+     "candidat[4]: predication sans cible.forme chaîne"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   },
+   {
+    "cas": "type_inconnu",
+    "anomalies": [
+     "candidat[4]: type de corps inconnu 'mystère'"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   },
+   {
+    "cas": "flottant_dans_corps",
+    "anomalies": [
+     "candidat[4]: corps non canonique (aucun flottant dans un corps : mets-le dans l'annotation)"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   },
+   {
+    "cas": "debut_fin_inverses",
+    "anomalies": [
+     "candidat[4]: debut > fin"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   },
+   {
+    "cas": "corps_non_dict",
+    "anomalies": [
+     "candidat[0]: corps n'est pas un dict"
+    ],
+    "detecte_par_inspection": true,
+    "detecte_par_decodeur": true,
+    "detecte": true
+   }
+  ],
+  "rsn_corrompue_detectees": 7,
+  "rsn_corrompue_total": 7,
+  "roles_permutes_miroir": {
+   "eligibles": 61,
+   "egalites": 0,
+   "taux": 0.0,
+   "base_taux": 0.4375
+  },
+  "roles_permutes_invariance": {
+   "groupes": 11,
+   "meme_corps_canonique": 0,
+   "taux_meme_corps_canonique": 0.0,
+   "base_taux": 0.4545,
+   "meme_decision": 0,
+   "taux_meme_decision": 0.0,
+   "base_taux_decision": 0.7273
+  }
+ },
+ "non_fuite": {
+  "brut": {
+   "phrases": 64,
+   "candidats": 2438,
+   "candidats_avec_langue": 2438,
+   "taux_candidats_avec_langue": 1.0,
+   "phrases_texte_source_dans_un_corps": 64,
+   "taux_phrases_texte_source_dans_un_corps": 1.0,
+   "phrases_reconstruction_faits_exacte": 64,
+   "taux_reconstruction_faits_exacte": 1.0,
+   "tokens_source": 400,
+   "tokens_source_retrouves_corps_canonique": 360,
+   "taux_tokens_source_retrouves_corps_canonique": 0.9
+  },
+  "normalise_sans_langue": {
+   "phrases": 64,
+   "candidats": 2438,
+   "candidats_avec_langue": 0,
+   "taux_candidats_avec_langue": 0.0,
+   "phrases_texte_source_dans_un_corps": 64,
+   "taux_phrases_texte_source_dans_un_corps": 1.0,
+   "phrases_reconstruction_faits_exacte": 64,
+   "taux_reconstruction_faits_exacte": 1.0,
+   "tokens_source": 400,
+   "tokens_source_retrouves_corps_canonique": 360,
+   "taux_tokens_source_retrouves_corps_canonique": 0.9
+  },
+  "corps_canonique": {
+   "champ_langue": false,
+   "champs_debut_fin": false,
+   "taux_tokens_source_retrouves": 0.9
+  },
+  "note": "tools/rsn.py met 'langue' dans le corps des faits et des predications ; la RSN brute stocke aussi des faits graphème et document qui contiennent le texte source exact. normaliser_rsn() retire langue sans toucher rsn.py, mais les formes et spans restent : la neutralite n'est pas acquise au niveau N1."
+ },
+ "limites": [
+  "RSN v1 = quotient avec spans/forms : le corps contient la langue, les formes et les spans ; la reconstruction par les faits est exacte.",
+  "decodeur semantique lossy : jetons hors predication, ponctuation, faits de surface et langue ne sont pas reconstruits.",
+  "corps canonique = formes lexicales normalisees, pas de lemmatisation : les paraphrases lexicales/voix passive ne convergent pas.",
+  "les paraphrases sont construites a la main (11 groupes), pas un gold."
+ ],
+ "date": "2026-12-15",
+ "fiche": "reports/rapport-n1-surface.md"
+}

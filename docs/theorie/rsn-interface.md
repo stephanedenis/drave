@@ -99,11 +99,14 @@ adaptateurs sont des **squelettes** : le `RSNFormel` et le `RSNFlou` sont les pr
 | pièce | état |
 |---|---|
 | l'interface (les 5 verbes + le JSON) | **ce document** |
-| le test de conformité | **à écrire** (le premier test de substitution) |
-| `RSNFlou` (le degré, la composition) | **à écrire** — c'est la RSN utile pour Drave |
-| `RSNProvenance` (le contexte, l'explain) | **à écrire** — il complète le flou |
-| `RSNFormel` (le tri-état, la preuve) | **à écrire** — le noyau minimal |
+| le test de conformité | **fait** (`conformite()` dans `rsn_interface.py`) |
+| `RSNFlou` (le degré, la composition) | **fait** — degrés [0,1], min/max Zadeh, jamais promus |
+| `RSNProvenance` (le contexte, l'explain) | **fait** — contexte structuré, chaîne `explain`, falsificateur |
+| `RSNFormel` (le tri-état, la preuve) | **fait** — `Noyau` : égalité, ordre, différence, implication, modus ponens, preuves vérifiées, `degre=None` |
+| **`RSNNatif`** (composition des trois) | **fait** — noyau + faits flous + provenance, contexte `{texte, span, langue, version, source_id}` validé |
 
-**Le chemin** : écrire le test de conformité **d'abord** (il définit le contrat), puis le couple
-**`RSNFlou` + `RSNProvenance`** (la RSN de Drave), puis `RSNFormel` (le noyau), et enfin les
-adaptateurs « lourds » (PSL, ProbLog, Dung) **si** le besoin est mesuré.
+**Résultat du 15/12** : les **cinq adaptateurs** sont conformes (`python3 tools/rsn_interface.py`),
+`test_rsn_noyau.py` passe 5/5 et le modèle natif à trois niveaux utilise `RSNNatif`
+([fiche](../../reports/rapport-modele-natif-3-niveaux.md)). **Ce qui reste** : les adaptateurs
+« lourds » (PSL, ProbLog, Dung) **si** le besoin est mesuré, l'arithmétique/quantification dans
+le noyau, et un plongement neural en N2.
