@@ -48,7 +48,7 @@
 
 ## Ce qui est en cours
 
-**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir canonique 12/12+20/20 + 25/25 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 36/36 falsificateurs ; **N3** 29/29 dont **4 chaînes multi-sauts** + 24 questions, **hors gold 20/20 + 3/3 chaînes**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` 99ᵉ porte verte ; banc robuste sans le sous-module `structures` ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir canonique 12/12+20/20 + 25/25 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 36/36 falsificateurs ; **N3** 29/29 dont **4 chaînes multi-sauts** + 24 questions, **hors gold 20/20 + 3/3 chaînes**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` 99ᵉ porte verte ; prérequis `tools/structures` pour les rôles ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 

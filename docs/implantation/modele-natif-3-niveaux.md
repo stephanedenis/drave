@@ -10,6 +10,10 @@
 
 ## 1. Ce que c'est
 
+**Prérequis** : Python 3.10+ et le sous-module `tools/structures` (les rôles `agent`/`patient`/
+`predicat` du bloc de langue viennent de ses règles ; sans lui, le bloc rend des rôles
+génériques et le banc échoue — prérequis testé sur une archive à froid).
+
 Un **modèle natif hybride** (blocs classiques déterministes, sans LLM, sans GPU, sans réseau)
 qui exécute les **trois niveaux** du contrat Drave de bout en bout :
 
@@ -130,6 +134,9 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 - **Questions naturelles** : quatre gabarits déterministes, pas une NLU générale.
 - **Noyau minimal** : égalité, ordre, différence, implication, modus ponens, négation ; pas
   d'arithmétique ni de quantification.
+- **Sous-module `tools/structures` requis** pour les rôles du bloc de langue : sur une archive
+  sans lui, les phrases sont lues avec des rôles génériques (`groupe nominal`, `prédicat`) et
+  le banc échoue ; les questions N1 (`requete_texte`) et la RSN (N2) ne dépendent pas de lui.
 
 ## 6. Fichiers
 

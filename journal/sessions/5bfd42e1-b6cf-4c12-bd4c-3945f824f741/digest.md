@@ -15187,3 +15187,172 @@ started background job bash-734
   ```
 
 - **job_output** `{"job_id": "bash-734", "timeout_ms": 180000, "wait": true}`
+
+  ```
+en-cours · 1949 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[s/v7 8931989bb] N — banc à trois niveaux robuste sans le sous-module tools/structures (corpus réel optionnel)
+ 12 files changed, 99 insertions(+), 22 deletions(-)
+ create mode 100644 journal/2026-12-15/portes.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push final et audit complet (tests, portes ciblées, état, journal)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; echo \"--- status ---\"; git status --short | head -10; git submodule status | head -3; echo \"--- tests ---\"; for t in tools/tests/test_rsn.py tools/tests/test_moteur.py tools/te … [853 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   7de9e2480..8931989bb  s/v7 -> s/v7
+2026-12-15 17:39:38 EST
+--- status ---
+ 0ea516c2437be2129d53f52bc03540c8cc61f5fe tools/docwatch (v0.4.1-1-g0ea516c)
+ cf99d0bacc509cb55facfaca6ad510c40052335e tools/structures (heads/master)
+--- tests ---
+test_rsn.py code=0 :: RSN : 5/5 invariants
+test_moteur.py code=0 :: MOTEUR : 7/7 invariants (5 anti-boucle + les stratégies + le branchement RSN)
+test_rsn_noyau.py code=0 :: RSN 3 niveaux : 5/5 tests
+test_n1_surface.py code=0 :: N1 surface : 7/7 tests
+test_restitution_v3.py code=0 :: OK
+test_modele_natif_3_niveaux.py code=0 :: Modèle natif 3 niveaux : 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes, contrôles OK
+test_modele_natif_3_niveaux_holdout.py code=0 :: Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · chaînes 3/3
+--- gates ---
+porte-trois-niveaux code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noya
+… [1203 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test à froid sur une archive sans sous-module (reproductibilité du banc)
+
+- **bash** `{"command": "rm -rf /tmp/qtrinet-cold && mkdir -p /tmp/qtrinet-cold && cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git archive HEAD | tar -x -C /tmp/qtrinet-cold && cd /tmp/qtrinet-cold && python3 tools/modele_natif_3niveaux.py --autotest --json /tmp/cold-modele.json 2>&1 | tail -4; echo \ … [339 caractères tronqués]`
+
+  ```
+File "/tmp/qtrinet-cold/tools/modele_natif_3niveaux.py", line 378, in composer_flou
+    return float(res[0]["degre"])
+                 ~~~^^^
+IndexError: list index out of range
+bench code=1
+IndexError: list index out of range
+AssertionError: 2/20
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'n1.corps_canonique', 'predications': [{'role': 'lieu', 'forme': 'sur le toit', 'cible': 'dort'}, {'role': 'objet', 'forme': 'le chat', 'cible': 'dort'}]}
+n1 test code=1
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de la dépendance cachée au sous-module (analyse différente sans tools/structures)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"structures\\|data/\\|lexique\\|charger\\|json\" tools/bloc_linguistique.py | head -50; echo \"--- diff cold analyzer ---\"; python3 - <<'PY'\nimport sys\nsys.path.insert(0,'/tmp/qtrinet-cold')\nimport tools.bloc_linguistique  … [706 caractères tronqués]`
+
+  ```
+24:    python3 tools/bloc_linguistique.py --mode parallele --fichier page.txt --json
+25:    python3 tools/bloc_linguistique.py --autotest --udhr data/udhr/articles.jsonl
+39:import json
+71:    def json(self) -> dict:
+89:    def json(self) -> dict:
+95:            "script": self.script, "meta": _meta_json(self.meta),
+104:def _meta_json(meta: dict) -> dict:
+151:    def json(self, avec_duree: bool = False) -> dict:
+160:            "etiquettes": [e.json() for e in self.etiquettes],
+161:            "unites_semantiques": [u.json() for u in self.unites_semantiques],
+195:def charger_profils_udhr(chemin: pathlib.Path, train=(0, 14), test=(15, 30),
+207:        d = json.loads(ligne)
+307:# --------------------------------------------------------------------------- lexiques
+425:# Un lexique verbal minimal, bilingue, pour arbitrer les classes ouvertes : le POS de surface
+818:    r"(?<![\w])(?:[\w.-]+)\.(?:py|pyi|md|rst|txt|json|jsonl|csv|tsv|ya?ml|toml|ini|cfg|sh|bash|zsh|html?|css|js|ts|jsx|tsx|svg|png|jpe?g|gif|pdf|docx?|xlsx?|pptx?|zip|tar|gz|log|sql|xml)(?![\w])",
+1222:            if str(RACINE / "tools/structures") not in sys.path:
+1223:                sys.path.insert(0, str(RACINE / "tools/s
+… [2987 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la dépendance aux règles de `tools/structures` dans le bloc de langue
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1200,1280p' tools/bloc_linguistique.py; echo \"--- cold roles all gold ---\"; python3 - <<'PY'\nimport sys,json\nsys.path.insert(0,'/tmp/qtrinet-cold')\nimport tools.bloc_linguistique as bl\ng=json.load(open('tools/tests/trois_ … [319 caractères tronqués]`
+
+  ```
+and n0 not in lex.get("CONJ", set())
+                              and n0 not in lex.get("PRON", set()))
+                if (n0e in _suj or nom_propre) and sv:
+                    fin_sujet = mots[0][1]
+                    if fin_sujet < f:
+                        gn = dict(s)
+                        gn.update({"type": "GN", "role": "agent", "niveau": 0,
+                                   "fin": fin_sujet,
+                                   "texte": texte[d:fin_sujet], "parent": None})
+                        gv = dict(s)
+                        debut_gv = mots[1][0]
+                        gv.update({"debut": debut_gv, "texte": texte[debut_gv:f]})
+                        sortie.extend([gn, gv])
+                        continue
+                sortie.append(s)
+            c["segments"] = sortie
+        return cands
+
+    def _syntagmes_s(self, texte: str) -> list[dict] | None:
+        if not self.segmenter_s:
+            return None
+        try:
+            if str(RACINE / "tools/structures") not in sys.path:
+                sys.path.insert(0, str(RACINE / "tools/structures"))
+            import generateur  # le générateur S, importé en lecture seule
+            return generateur.an
+… [4048 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration d'un repli N1 sans `tools/structures` (rôles génériques → agent/patient/predicat)
+
+- **bash** `{"command": "cd /tmp/qtrinet-cold; python3 - <<'PY'\nimport sys,json\nsys.path.insert(0,'/tmp/qtrinet-cold')\nimport tools.bloc_linguistique as bl\ng=json.load(open('tools/tests/trois_niveaux/gold.json'))\nfor st in g['statements']:\n    a=bl.Heuristique().analyser(st['texte'])\n    syn=[(e.type,e.v … [255 caractères tronqués]`
+
+  ```
+s0 Le chat dort. -> [('GN', 'Le chat', 'groupe nominal', 'dort', 0, 7), ('GV', 'dort', 'prédicat', None, 8, 12)]
+s1 Le chat dort sur le toit. -> [('GN', 'Le chat', 'groupe nominal', 'dort', 0, 7), ('GV', 'dort', 'prédicat', None, 8, 12), ('GP', 'sur le toit', 'lieu', 'dort', 13, 24)]
+s2 Le chien mange la souris. -> [('GN', 'Le chien', 'groupe nominal', 'mange', 0, 8), ('GV', 'mange', 'prédicat', None, 9, 14), ('GN', 'la souris', 'groupe nominal', 'mange', 15, 24)]
+s3 La fille mange une pomme. -> [('GN', 'La fille', 'groupe nominal', 'mange', 0, 8), ('GV', 'mange', 'prédicat', None, 9, 14), ('GN', 'une pomme', 'groupe nominal', 'mange', 15, 24)]
+s4 Le train part à 14 h. -> [('GN', 'Le train', 'groupe nominal', 'part', 0, 8), ('GV', 'part', 'prédicat', None, 9, 13), ('GP', 'à', 'destinataire', 'part', 14, 15)]
+s5 Le garçon lit un livre. -> [('GN', 'Le garçon', 'groupe nominal', 'lit', 0, 9), ('GV', 'lit', 'prédicat', None, 10, 13), ('GN', 'un livre', 'groupe nominal', 'lit', 14, 22)]
+s6 La femme regarde le chat. -> [('GN', 'La femme', 'groupe nominal', 'regarde', 0, 8), ('GV', 'regarde', 'prédicat', None, 9, 16), ('GN', 'le chat', 'groupe nominal', 'regarde', 17, 24)]
+s7 Le boulanger
+… [880 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du diagnostic hors sous-module et documentation du prérequis `tools/structures`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\n# composer_flou : message clair si antécédents absents\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''        res = self.rsn.compose([{\"nom\": \"agent+lieu\", \"si\": [bo … [4153 caractères tronqués]`
+
+  ```
+hot gate code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1948 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 6277 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+--- cold after ---
+    return float(res[0]["degre"])
+                 ~~~^^^
+IndexError: list index out of range
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push du prérequis documenté, puis re-test à froid sur HEAD
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/implantation/modele-natif-3-niveaux.md docs/pilotage/en-cours.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md reports/rapport-modele-natif-3-niveaux.md tools/modele_natif_3niveaux.py && git commit -m \"N — … [204 caractères tronqués]`
+
+  ```
+started background job bash-741
+  ```
+
+- **job_output** `{"job_id": "bash-741", "timeout_ms": 180000, "wait": true}`

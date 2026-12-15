@@ -166,6 +166,9 @@ déterministes** (pas de NLU générale) ; 24/24 + 72/72 variantes + 6/6 refus.
    noyau est minimal (pas d'arithmétique ni de quantification).
 6. **`source_id`** est une annotation neutre de regroupement : elle vient de N1, pas de la
    surface lue par N3.
+7. **Prérequis `tools/structures`** : les rôles `agent`/`patient`/`predicat` viennent des règles
+   de ce sous-module ; sur une archive à froid sans lui, le bloc de langue rend des rôles
+   génériques (`groupe nominal`, `prédicat`) et le banc échoue (erreur claire).
 
 ## 6. Fichiers et reproduction
 

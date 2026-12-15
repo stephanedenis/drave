@@ -375,6 +375,10 @@ class N2RSN:
         body2 = {"type": "predication", "role": "lieu", "forme": "sur le toit", "cible": "dort"}
         res = self.rsn.compose([{"nom": "agent+lieu", "si": [body1, body2], "mode": mode,
                                  "alors": {"type": "conclusion", "forme": "chat_sur_toit"}}])
+        if not res:
+            raise RuntimeError(
+                "composition floue impossible : antécédents introuvables — le sous-module "
+                "tools/structures est requis pour les rôles agent/lieu")
         return float(res[0]["degre"])
 
 

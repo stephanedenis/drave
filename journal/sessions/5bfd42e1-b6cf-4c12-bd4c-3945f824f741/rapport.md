@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 24.1 h |
+| Durée | 24.2 h |
 | Tours | 5 |
-| Messages | 528 |
-| Appels d'outils | 684 |
+| Messages | 536 |
+| Appels d'outils | 692 |
 | Fichiers touchés | 17 |
-| Commandes | 537 |
+| Commandes | 544 |
 | Sous-agents | 5 |
-| Commits | 27 |
+| Commits | 28 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*217 appels d'outils.* Actions notables :
+*225 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 177 autres
+- … et 184 autres
 
 **Synthèse produite :**
 
-⏵ Commit/push de la robustesse du banc (sous-module optionnel) et audits finaux
+⏵ Commit/push du prérequis documenté, puis re-test à froid sur HEAD
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 497 autres
+- … et 504 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -489,4 +489,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — pensée multi-saut : chaîne toit→maison→colline (profondeur 2/3/5, degré min), 29 requêtes, 22/22 critères ; hors gold 10/10" 2>&1 | tail -3
 - N — validation hors gold étendue : 10 phrases, 20 questions, 3 chaînes → 20/20 + 3/3 ; fiche, guide et porte à jour" 2>&1 | tail -3
 - N — banc à trois niveaux robuste sans le sous-module tools/structures (corpus réel optionnel)" 2>&1 | tail -3
+- N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module" 2>&1 | tail -3
 
