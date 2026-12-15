@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | 15:08 | `c81db68c3` | N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères | `en-cours.md`, `natif-plan.md`, `references-non-regression.md` (+22) |
 | 15:13 | `0309a3ccc` | N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte | `en-cours.md`, `natif-plan.md`, `references-non-regression.md` (+21) |
 | 17:20 | `478e3fe63` | N — guide d'utilisation du modèle natif à trois niveaux (contrat, API, commandes, mesures, limites) | `README.md`, `modele-natif-3-niveaux.md`, `en-cours.md` (+11) |
+| 17:24 | `6ab9a5837` | N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux | `modele-natif-3-niveaux.md`, `en-cours.md`, `references-non-regression.md` (+14) |
 
 ## Sessions actives ce jour
 

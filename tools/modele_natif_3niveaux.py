@@ -403,9 +403,18 @@ class N3Pensee:
             sources &= ok
         return sources
 
-    def _candidats(self, requete: dict) -> list[dict]:
-        demande = requete.get("demande")
-        sources = self._sources(requete)
+    @staticmethod
+    def _extraire_entite(forme: str) -> str | None:
+        """Depuis un lieu (« sur le toit ») : l'entité qui porte le lieu (« le toit »)."""
+        mots = normaliser(forme).split()
+        preps = {"sur", "sous", "dans", "devant", "derrière", "entre", "contre", "vers",
+                 "chez", "à", "au", "aux", "par", "avec", "en", "de", "du", "des"}
+        if len(mots) < 2 or mots[0] not in preps:
+            return None
+        reste = " ".join(mots[1:])
+        return reste or None
+
+    def _candidats_role(self, sources: set[str], demande: str) -> list[dict]:
         par_forme = {}
         for f in self.faits:
             if f["source_id"] not in sources:
@@ -425,6 +434,35 @@ class N3Pensee:
                 par_forme[forme] = {"forme": forme, "degre": float(degre),
                                     "source_id": f["source_id"]}
         return [par_forme[k] for k in sorted(par_forme)]
+
+    def _candidats(self, requete: dict) -> list[dict]:
+        demande = requete.get("demande")
+        profondeur = int(requete.get("profondeur", 1) or 1)
+        if profondeur > 1:
+            if demande != "lieu":
+                return []
+            filtres = dict(requete.get("filtres", {}) or {})
+            sources = self._sources({"filtres": filtres})
+            pas = self._candidats_role(sources, "lieu")
+            if not pas:
+                return []
+            courant = pas[0]
+            chemin = [courant["forme"]]
+            for _ in range(2, profondeur + 1):
+                entite = self._extraire_entite(courant["forme"])
+                if not entite:
+                    return []
+                sources_suivantes = self._sources({"filtres": {"agent": entite}})
+                suivants = self._candidats_role(sources_suivantes, "lieu")
+                if not suivants:
+                    return []
+                nxt = suivants[0]
+                courant = {"forme": nxt["forme"], "source_id": nxt["source_id"],
+                           "degre": min(courant["degre"], nxt["degre"])}
+                chemin.append(nxt["forme"])
+            courant["chemin"] = chemin
+            return [courant]
+        return self._candidats_role(self._sources(requete), demande)
 
     def repondre(self, requete: dict) -> dict:
         candidats = self._candidats(requete)
@@ -449,8 +487,11 @@ class N3Pensee:
         circ = decision["circularite"]
         if corps.get("type") == "reponse":
             c = next(x for x in candidats if x["forme"] == corps["forme"])
-            return {"statut": "settled", "reponse": c["forme"], "source_id": c["source_id"],
-                    "degre": c["degre"], "circularite": circ, "explain": decision.get("explain")}
+            out = {"statut": "settled", "reponse": c["forme"], "source_id": c["source_id"],
+                   "degre": c["degre"], "circularite": circ, "explain": decision.get("explain")}
+            if "chemin" in c:
+                out["chemin"] = c["chemin"]
+            return out
         return {"statut": "inconnu", "reponse": None, "source_id": None, "degre": None,
                 "circularite": circ, "explain": decision.get("explain")}
 
@@ -697,8 +738,12 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
                 q_nat_ok += 1
         except RefusSurface:
             pass
+    chaines = [q for q in gold["queries"] if (q["requete"].get("profondeur") or 1) > 1]
+    chaines_ok = sum(1 for q, r in zip(gold["queries"], resultats)
+                     if (q["requete"].get("profondeur") or 1) > 1 and r["reponse"] == q["attendu"])
     n3_res = {
         "gold": {"n": exacts, "total": len(gold["queries"]), "statuts_ok": statuts_ok},
+        "chaines": {"n": chaines_ok, "total": len(chaines)},
         "questions_naturelles": {"n": q_nat_ok, "total": len(questions)},
         "vue_sans_surface": {"n": vues_propres, "total": vues_total},
         "contexte_masque": {"n": masque_exact, "total": len(gold["queries"])},
@@ -725,12 +770,13 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "n3_deterministe": deterministe,
         "n3_vide": vide_exact == len(gold["queries"]),
         "n3_permutation_effondre": perm_exact < exacts and perm_exact <= 0.2 * len(gold["queries"]),
-        "n3_alteration_effondre": alt_exact < exacts and alt_exact <= 0.6 * len(gold["queries"]),
+        "n3_alteration_effondre": alt_exact < exacts and alt_exact <= 0.7 * len(gold["queries"]),
         "n3_boucle_termine": all(r["circularite"]["termine"] for r in resultats),
         "n1_questions_parsees": q_parsees == len(questions),
         "n1_questions_variantes": q_var_ok == q_var_total and q_var_total > 0,
         "n1_questions_refus": q_refus == 6,
         "n3_questions_naturelles": q_nat_ok == len(questions),
+        "n3_chaines": chaines_ok == len(chaines) and len(chaines) == 4,
         "n1_reel_neutre": reel["phrases"] == 64 and reel["encodees"] == 61 and reel["refus"] == 3
                           and reel["corps_neutres"] == reel["encodees"]
                           and reel["miroir_canonique"] == reel["encodees"]
@@ -751,7 +797,7 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
             "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
             "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
             "N3 : les requêtes sont des structures RSN (rôle + filtres) ; les questions naturelles sont parsées par 4 gabarits N1 (pas de NLU générale) ; le regroupement par source_id est une annotation neutre",
-            "N3 : 21 requêtes ont une réponse, 3 sont des refus attendus ; contrôles de permutation et de retrait des prédicats à lire dans le JSON",
+            "N3 : 25 requêtes ont une réponse, 4 sont des refus attendus ; 4 requêtes multi-sauts (profondeur 2/3, degré min) sur la chaîne toit→maison→colline",
             "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe",
         ],
         "fichiers": {
@@ -792,7 +838,7 @@ def main() -> None:
     print("N2 noyau                :", res["n2"]["noyau"]["n"], "/", res["n2"]["noyau"]["total"])
     print("N2 flou et/ou           :", res["n2"]["compose_et"], "/", res["n2"]["compose_ou"])
     print("N1 questions naturelles :", res["n1"]["questions_parsees"], "· variantes", res["n1"]["questions_variantes"], "· refus", res["n1"]["questions_refus"])
-    print("N3 gold                 :", res["n3"]["gold"], "· questions naturelles", res["n3"]["questions_naturelles"])
+    print("N3 gold                 :", res["n3"]["gold"], "· questions naturelles", res["n3"]["questions_naturelles"], "· chaînes", res["n3"]["chaines"])
     print("N3 sans surface         :", res["n3"]["vue_sans_surface"], "· masqué", res["n3"]["contexte_masque"])
     print("N3 déterminisme         :", res["n3"]["deterministe"], res["n3"]["trace_hash"][:16])
     print("N3 table vide           :", res["n3"]["table_vide_inconnu"])

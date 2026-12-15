@@ -2,7 +2,7 @@
  "schema": "drave.trois-niveaux.gold",
  "version": 1,
  "date": "2026-12-15",
- "note": "Gold du modèle natif à trois niveaux : 10 phrases (30 faits), 24 requêtes RSN, 24 questions naturelles (surface→requête RSN). Aucune requête ne lit la surface. Construit le 15/12 ; étendu une fois (10 phrases / 24 requêtes / 24 questions).",
+ "note": "Gold du modèle natif à trois niveaux : 10 phrases (30 faits), 24 requêtes RSN, 24 questions naturelles (surface→requête RSN). Aucune requête ne lit la surface. Construit le 15/12 ; étendu une fois (10 phrases / 24 requêtes / 24 questions). 2 phrases chaînées (toit→maison→colline) et 5 requêtes dont 4 multi-sauts (profondeur 2/3, degré min).",
  "statements": [
   {
    "id": "s0",
@@ -254,6 +254,56 @@
      "renard"
     ]
    ]
+  },
+  {
+   "id": "s10",
+   "texte": "Le toit est sur la maison.",
+   "variantes": [
+    "le toit est sur la maison",
+    "Le toit est sur la maison !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le toit",
+     "est"
+    ],
+    [
+     "predicat",
+     "est",
+     "toit"
+    ],
+    [
+     "lieu",
+     "sur la maison",
+     "est"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "texte": "La maison est sur la colline.",
+   "variantes": [
+    "la maison est sur la colline",
+    "La maison est sur la colline !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "la maison",
+     "est"
+    ],
+    [
+     "predicat",
+     "est",
+     "maison"
+    ],
+    [
+     "lieu",
+     "sur la colline",
+     "est"
+    ]
+   ]
   }
  ],
  "queries": [
@@ -497,6 +547,60 @@
     "filtres": {
      "predicat": "danse"
     }
+   },
+   "attendu": null
+  },
+  {
+   "id": "q25",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "agent": "le toit"
+    }
+   },
+   "attendu": "sur la maison"
+  },
+  {
+   "id": "q26",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "agent": "le toit"
+    },
+    "profondeur": 2
+   },
+   "attendu": "sur la colline"
+  },
+  {
+   "id": "q27",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "agent": "le chat"
+    },
+    "profondeur": 2
+   },
+   "attendu": "sur la maison"
+  },
+  {
+   "id": "q28",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "agent": "le chat"
+    },
+    "profondeur": 3
+   },
+   "attendu": "sur la colline"
+  },
+  {
+   "id": "q29",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "agent": "le chat"
+    },
+    "profondeur": 5
    },
    "attendu": null
   }

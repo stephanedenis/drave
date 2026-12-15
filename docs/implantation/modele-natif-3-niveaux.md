@@ -98,26 +98,29 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
   du rôle demandé, départagée par le degré puis par l'ordre de source ; sinon `inconnu`.
 - `MoteurRSN` déroule la boucle anytime (garde anti-boucle, trace, circularité) et rend la
   décision avec `explain` ; la terminaison est tracée (`fixpoint`, `budget`, `contradiction`).
+- **Multi-saut** : une requête `lieu` avec `"profondeur": N` compose N pas de proche en proche
+  (entité extraite du lieu, puis source de cette entité), degré = min des degrés (ET flou) ;
+  au-delà de la chaîne disponible, la réponse est `inconnu` (refus).
 
 ## 4. Mesures du 15/12
 
 | niveau | mesure | chiffre |
 |---|---|---:|
-| **N1** | prédications exactes / corps neutres / variantes | 10/10 · 30/30 · 21/21 |
+| **N1** | prédications exactes / corps neutres / variantes | 12/12 · 36/36 · 25/25 |
 | **N1** | questions naturelles / variantes / refus | 24/24 · 72/72 · 6/6 |
-| **N1** | miroir canonique / synthétique / refus | 10/10 · 20/20 · 7/7 |
+| **N1** | miroir canonique / synthétique / refus | 12/12 · 20/20 · 7/7 |
 | **N1** | 64 phrases réelles : corps neutre / miroir canonique / déterminisme | 61/64 · 61/61 · 61/61 |
-| **N2** | adaptateurs conformes / noyau / falsificateurs | 5/5 · 18/18 · 30/30 |
+| **N2** | adaptateurs conformes / noyau / falsificateurs | 5/5 · 18/18 · 36/36 |
 | **N2** | flou ET / OU (jamais promus) | 0,40 · 0,55 |
-| **N3** | requêtes / questions naturelles bout en bout | 24/24 · 24/24 |
-| **N3** | vue sans surface / contextes masqués / déterminisme | 23/23 · 24/24 · oui |
-| **N3** | table vide / permutation des rôles / sans prédicats | 24/24 inconnu · 2/24 · 13/24 |
-| **total** | critères du banc | **21/21** (`porte-trois-niveaux` verte, 99ᵉ porte) |
+| **N3** | requêtes (dont 4 chaînes) / questions naturelles | 29/29 · 24/24 |
+| **N3** | vue sans surface / contextes masqués / déterminisme | 34/34 · 29/29 · oui |
+| **N3** | table vide / permutation des rôles / sans prédicats | 29/29 inconnu · 3/29 · 18/29 |
+| **total** | critères du banc | **22/22** (`porte-trois-niveaux` verte, 99ᵉ porte) |
 | **hors gold** | 5 phrases / 10 questions nouvelles, sans réglage | **10/10** |
 
 ## 5. Limites et suite
 
-- **Banc petit** : 10 phrases, 30 faits, 24 requêtes, 24 questions — démonstration des trois
+- **Banc petit** : 12 phrases, 36 faits, 29 requêtes (dont 4 chaînes), 24 questions — démonstration des trois
   niveaux, pas une mesure de langue générale.
 - **N1 naturel lossy** : le miroir exact est sur la notation canonique ; le texte source n'est
   pas reconstruit (28/64) et le format RSN v1 fuit la surface (fiche N1).
@@ -135,7 +138,7 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | [`../../tools/modele_natif_3niveaux.py`](../../tools/modele_natif_3niveaux.py) | le modèle N1/N2/N3, le banc et l'autotest |
 | [`../../tools/rsn_interface.py`](../../tools/rsn_interface.py) | `Noyau`, `RSNFormel`, `RSNNatif` (interface à cinq verbes) |
 | [`../../tools/n1_surface.py`](../../tools/n1_surface.py) | le banc N1 sur 64 phrases réelles (miroir, invariance, non-fuite) |
-| [`../../tools/tests/trois_niveaux/gold.json`](../../tools/tests/trois_niveaux/gold.json) | le gold (10 phrases, 24 requêtes, 24 questions) |
+| [`../../tools/tests/trois_niveaux/gold.json`](../../tools/tests/trois_niveaux/gold.json) | le gold (12 phrases, 29 requêtes, 24 questions) |
 | [`../../tools/porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) | la porte (99ᵉ) |
 | [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (10/10) |
 | [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |

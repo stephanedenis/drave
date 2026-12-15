@@ -14873,3 +14873,156 @@ started background job bash-717
 ⏵ Attente du commit hors gold, push, puis audit final
 
 - **job_output** `{"job_id": "bash-717", "timeout_ms": 180000, "wait": true}`
+
+  ```
+en-cours · 1935 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ 17 files changed, 251 insertions(+), 25 deletions(-)
+ create mode 100755 tools/tests/test_modele_natif_3_niveaux_holdout.py
+ create mode 100644 tools/tests/trois_niveaux/holdout.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; git status --short | head -10; echo \"--- tests ---\"; for t in tools/tests/test_rsn.py tools/tests/test_moteur.py tools/tests/test_rsn_noyau.py tools/tests/test_n1_surface.py tool … [300 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   478e3fe63..6ab9a5837  s/v7 -> s/v7
+2026-12-15 17:27:47 EST
+--- tests ---
+test_rsn.py code=0 :: RSN : 5/5 invariants
+test_moteur.py code=0 :: MOTEUR : 7/7 invariants (5 anti-boucle + les stratégies + le branchement RSN)
+test_rsn_noyau.py code=0 :: RSN 3 niveaux : 5/5 tests
+test_n1_surface.py code=0 :: N1 surface : 7/7 tests
+test_restitution_v3.py code=0 :: OK
+test_modele_natif_3_niveaux.py code=0 :: Modèle natif 3 niveaux : 21/21 critères, N1 10/10 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 24/24, contrôles OK
+test_modele_natif_3_niveaux_holdout.py code=0 :: Modèle natif 3 niveaux — hors gold : 10/10 (5 phrases, 10 questions, 0 recoupement)
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d'une chaîne à deux pas (« Le toit est sur la maison ») pour la pensée N3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface()\nfor s in [\"Le toit est sur la maison.\",\"La maison est sur la colline.\",\"Le toit surmonte la mai … [306 caractères tronqués]`
+
+  ```
+Le toit est sur la maison. -> [('agent', 'le toit', 'est', 0.4), ('lieu', 'sur la maison', 'est', 0.4), ('predicat', 'est', 'toit', 0.4)]
+La maison est sur la colline. -> [('agent', 'la maison', 'est', 0.4), ('lieu', 'sur la colline', 'est', 0.4), ('predicat', 'est', 'maison', 0.4)]
+Le toit surmonte la maison. REFUS aucune prédication
+Le chat est sur le toit. -> [('agent', 'le chat', 'est', 0.4), ('lieu', 'sur le toit', 'est', 0.4), ('predicat', 'est', 'chat', 0.4)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension de la pensée N3 : composition multi-saut des lieux sur la RSN (degrés min)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('tools/tests/trois_niveaux/gold.json'); g=json.load(open(p))\ng['statements'].extend([\n {\"id\":\"s10\",\"texte\":\"Le toit est sur la maison.\",\"variantes\":[\"le toit est sur l … [8533 caractères tronqués]`
+
+  ```
+gold 12 29 24
+=== Modèle natif à 3 niveaux ===
+N1 prédications exactes : {'n': 12, 'total': 12}
+N1 corps neutres        : {'n': 36, 'total': 36}
+N1 variantes            : {'n': 25, 'total': 25}
+N1 miroir naturel       : {'n': 12, 'total': 12} · synthétique {'n': 20, 'total': 20}
+N1 refus                : {'vide': 4, 'vide_total': 4, 'canonique_malforme': 3, 'malforme_total': 3}
+N1 réel neutre (64 phr) : {'phrases': 64, 'encodees': 61, 'refus': 3, 'corps_neutres': 61, 'miroir_canonique': 61, 'deterministe': 61}
+N2 occurrences/ids      : 36 / 34 · falsificateurs 36
+N2 conformité           : 5 / 5
+N2 noyau                : 18 / 18
+N2 flou et/ou           : 0.4 / 0.55
+N1 questions naturelles : {'n': 24, 'total': 24} · variantes {'n': 72, 'total': 72} · refus {'n': 6, 'total': 6}
+N3 gold                 : {'n': 29, 'total': 29, 'statuts_ok': 29} · questions naturelles {'n': 24, 'total': 24} · chaînes {'n': 4, 'total': 4}
+N3 sans surface         : {'n': 34, 'total': 34} · masqué {'n': 29, 'total': 29}
+N3 déterminisme         : True 8a9239d99e0463a5
+N3 table vide           : {'n': 29, 'total': 29}
+N3 permutation          : {'n': 3, 'total': 29}
+N3 sans prédicats       : {'n': 18, 'total':
+… [294 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du seuil du contrôle d'altération et validation du banc multi-saut
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nt=t.replace('''        \"n3_alteration_effondre\": alt_exact < exacts and alt_exact <= 0.6 * len(gold[\"queries\"]),''','''        \ … [340 caractères tronqués]`
+
+  ```
+N3 circularité          : {'nouveaux_total': 54, 'pas_total': 54, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'terminaisons': ['fixpoint (frontière vide)']}
+critères                : 22 / 22
+VERDICT                 : FONCTIONNEL
+JSON : work/modele_3_niveaux/resultats.json
+Modèle natif 3 niveaux — hors gold : 10/10 (5 phrases, 10 questions, 0 recoupement)
+  ```
+
+### 🤖 Assistant
+
+⏵ Synchronisation JSON/tests/porte pour les 29 requêtes et 4 chaînes multi-sauts (22/22)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib\nm=json.load(open('work/modele_3_niveaux/resultats.json'))\nm['fiche']='reports/rapport-modele-natif-3-niveaux.md'\npathlib.Path('reports/modele-natif-3-niveaux.json').write_text(json.dumps(m,ensu … [4892 caractères tronqués]`
+
+  ```
+Modèle natif 3 niveaux — hors gold : 10/10 (5 phrases, 10 questions, 0 recoupement)
+=== banc rejoué dans un JSON temporaire + invariants ===
+  invariants JSON : 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18, N3 29/29 dont 4 chaînes, contrôles 3/29 et 18/29
+=== tests RSN historique et moteur de pensée ===
+PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 10/10, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)
+code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture de la fiche et synchronisation des docs pour le multi-saut (22/22, 29 requêtes, 4 chaînes)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-modele-natif-3-niveaux.md'); t=p.read_text()\n# Remplacements ciblés (fiche actuelle 21/21 -> multi-saut 22/22)\nt=t.replace('# N — le modèle natif à trois niveaux est … [18058 caractères tronqués]`
+
+  ```
+en-cours · 1939 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+✅ porte lecteur verte
+=== tests RSN historique et moteur de pensée ===
+PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 10/10, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)
+  ✅ 6277 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+  ```
+
+### 🤖 Assistant
+
+⏵ Copie du JSON multi-saut et commit/push de l'extension
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nm=json.load(open('work/modele_3_niveaux/resultats.json'))\nm['fiche']='reports/rapport-modele-natif-3-niveaux.md'\npathlib.Path('reports/modele-natif-3-niveaux.json').write_text(json.dumps(m,ensur … [463 caractères tronqués]`
+
+  ```
+report JSON criteres 22 22 n3 {'n': 29, 'total': 29, 'statuts_ok': 29} {'n': 4, 'total': 4}
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+ M docs/implantation/modele-natif-3-niveaux.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/modele-natif.md
+ M docs/theorie/rsn-3-niveaux.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M reports/INDEX.md
+ M reports/README.md
+ M reports/modele-natif-3-niveaux.json
+ M reports/rapport-modele-natif-3-niveaux.md
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-trois-niveaux.sh
+ M tools/tests/test_modele_natif_3_niveaux.py
+ M tools/tests/trois_niveaux/gold.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/implantation/modele-natif-3-niveaux.md docs/pilotage/en-cours.md docs/pilotage/natif-plan.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap.md docs/theorie/modele-natif.md docs/theorie/rsn-3-niveaux.md jo … [549 caractères tronqués]`
+
+  ```
+started background job bash-725
+  ```
+

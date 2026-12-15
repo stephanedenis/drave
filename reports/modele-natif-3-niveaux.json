@@ -4,24 +4,24 @@
  "date": "2026-12-15",
  "gold": {
   "chemin": "tools/tests/trois_niveaux/gold.json",
-  "sha256": "36dc272965b7199f5bb818fcd28390ba4c493252f98529e4d898a25e7e4c553d"
+  "sha256": "ef472257bc38ca7f5ac1f50b1f6a48e182deba0dbdb079173b4d053f34fe1d92"
  },
  "n1": {
   "predications_exactes": {
-   "n": 10,
-   "total": 10
+   "n": 12,
+   "total": 12
   },
   "corps_neutres": {
-   "n": 30,
-   "total": 30
+   "n": 36,
+   "total": 36
   },
   "variantes_surface": {
-   "n": 21,
-   "total": 21
+   "n": 25,
+   "total": 25
   },
   "miroir_naturel": {
-   "n": 10,
-   "total": 10
+   "n": 12,
+   "total": 12
   },
   "miroir_synthetique": {
    "n": 20,
@@ -55,10 +55,10 @@
   }
  },
  "n2": {
-  "occurrences": 30,
-  "ids_uniques": 28,
-  "sources": 10,
-  "falsificateurs": 30,
+  "occurrences": 36,
+  "ids_uniques": 34,
+  "sources": 12,
+  "falsificateurs": 36,
   "noyau": {
    "checks": {
     "tri_etat_prouve": true,
@@ -101,39 +101,43 @@
  },
  "n3": {
   "gold": {
-   "n": 24,
-   "total": 24,
-   "statuts_ok": 24
+   "n": 29,
+   "total": 29,
+   "statuts_ok": 29
+  },
+  "chaines": {
+   "n": 4,
+   "total": 4
   },
   "questions_naturelles": {
    "n": 24,
    "total": 24
   },
   "vue_sans_surface": {
-   "n": 23,
-   "total": 23
+   "n": 34,
+   "total": 34
   },
   "contexte_masque": {
-   "n": 24,
-   "total": 24
+   "n": 29,
+   "total": 29
   },
   "deterministe": true,
-  "trace_hash": "37794ad9dee7bcf31a409cd1edafedae3dccb8e3f32cef0edaf8bdc4fe120be7",
+  "trace_hash": "8a9239d99e0463a57aee8a0ec18a97cfd4c83cbeaa9616a863335aff8b3ada44",
   "table_vide_inconnu": {
-   "n": 24,
-   "total": 24
+   "n": 29,
+   "total": 29
   },
   "permutation_roles": {
-   "n": 2,
-   "total": 24
+   "n": 3,
+   "total": 29
   },
   "sans_predicats": {
-   "n": 13,
-   "total": 24
+   "n": 18,
+   "total": 29
   },
   "circularite": {
-   "nouveaux_total": 45,
-   "pas_total": 45,
+   "nouveaux_total": 54,
+   "pas_total": 54,
    "repetitions_evitees": 0,
    "echecs_evites": 0,
    "contradictions": 0,
@@ -163,6 +167,7 @@
   "n1_questions_variantes": true,
   "n1_questions_refus": true,
   "n3_questions_naturelles": true,
+  "n3_chaines": true,
   "n1_reel_neutre": true
  },
  "verdict": true,
@@ -173,7 +178,7 @@
   "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
   "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
   "N3 : les requêtes sont des structures RSN (rôle + filtres) ; les questions naturelles sont parsées par 4 gabarits N1 (pas de NLU générale) ; le regroupement par source_id est une annotation neutre",
-  "N3 : 21 requêtes ont une réponse, 3 sont des refus attendus ; contrôles de permutation et de retrait des prédicats à lire dans le JSON",
+  "N3 : 25 requêtes ont une réponse, 4 sont des refus attendus ; 4 requêtes multi-sauts (profondeur 2/3, degré min) sur la chaîne toit→maison→colline",
   "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe"
  ],
  "fichiers": {

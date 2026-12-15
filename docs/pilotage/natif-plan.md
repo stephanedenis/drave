@@ -150,13 +150,13 @@ celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
 
 ## 7. Résultat du 15/12 — le modèle natif à trois niveaux fonctionnel
 
-**N1 surface** (10/10 prédications, corps neutres 30/30, variantes 21/21, questions 24/24 + 72/72 variantes + 6/6 refus, miroir canonique 10/10 +
+**N1 surface** (12/12 prédications, corps neutres 36/36, variantes 25/25, questions 24/24 + 72/72 variantes + 6/6 refus, miroir canonique 12/12 +
 20/20 synthétiques, refus 7/7, réel neutre 61/64) ; **N2 RSN** (`Noyau`/`RSNFormel`/`RSNNatif` : 5/5 adaptateurs,
-noyau 18/18, degré `None`, flou 0,40/0,55 jamais promu, 30/30 falsificateurs) ; **N3 pensée**
-(24/24 requêtes + 24/24 questions naturelles, vue sans surface 23/23, déterministe, table vide → `inconnu`, permutation
-2/24, sans prédicats 13/24, boucle fixpoint 45 pas). **21/21 critères**, porte
+noyau 18/18, degré `None`, flou 0,40/0,55 jamais promu, 36/36 falsificateurs) ; **N3 pensée**
+(29/29 requêtes dont 4 chaînes multi-sauts + 24/24 questions naturelles, vue sans surface 34/34, déterministe, table vide → `inconnu`, permutation
+3/29, sans prédicats 18/29, boucle fixpoint 54 pas). **22/22 critères**, porte
 [`porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) verte (99ᵉ porte). **Limites** :
-gold 10 phrases / 24 requêtes / 24 questions ; miroir texte réel N1 **28/64** et fuite de surface ; N3 lit des
+gold 12 phrases / 29 requêtes (dont 4 chaînes multi-sauts) / 24 questions ; miroir texte réel N1 **28/64** et fuite de surface ; N3 lit des
 requêtes RSN, pas encore des questions naturelles ; N1/N2/N3 symboliques (q28 non branché).
 Fiches : [`rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) ·
 [`rapport-n1-surface.md`](../../reports/rapport-n1-surface.md).

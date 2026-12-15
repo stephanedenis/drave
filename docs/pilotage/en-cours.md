@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-15, 17 h 20 HNE (**modèle natif 3 niveaux** 21/21 ; N1 réel miroir 28/64, neutre 61/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 078 f. / 1 563 JSON**)**
+**Mis à jour : 2026-12-15, 17 h 45 HNE (**modèle natif 3 niveaux** 21/21 ; N1 réel miroir 28/64, neutre 61/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 078 f. / 1 563 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -48,7 +48,7 @@
 
 ## Ce qui est en cours
 
-**Modèle natif à 3 niveaux (15/12).** **N1** surface 10/10 + miroir canonique 10/10+20/20 + 21/21 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 30/30 falsificateurs ; **N3** 24/24 + 24 questions, **hors gold 10/10**, sans surface, permutation 2/24, sans prédicats 13/24 ; `porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir canonique 12/12+20/20 + 25/25 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 36/36 falsificateurs ; **N3** 29/29 dont **4 chaînes multi-sauts** + 24 questions, **hors gold 10/10**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 
@@ -104,7 +104,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** : N1/N2/N3 fonctionnels (21/21, porte 99) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** arrêt **35/40 exact** ; **N4.10** split règle 0/20 |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** : N1/N2/N3 fonctionnels (22/22, porte 99) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** arrêt **35/40 exact** ; **N4.10** split règle 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
@@ -115,7 +115,7 @@ externes** et la **prochaine action**.
 **N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
 mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
 OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
-**N** : modèle natif **3 niveaux fonctionnels** (21/21) ; porte propre **0,1835** (2,6835 ; corpus plus large) ; **N4.9** arrêt **35/40 exact**, inédites 0/20 ; **N4.10** zéro-shot 0/20 ; **critère v3** q28 **2/3** ; N1 réel miroir **28/64**, neutre **61/64** (limite).
+**N** : modèle natif **3 niveaux fonctionnels** (22/22) ; porte propre **0,1835** (2,6835 ; corpus plus large) ; **N4.9** arrêt **35/40 exact**, inédites 0/20 ; **N4.10** zéro-shot 0/20 ; **critère v3** q28 **2/3** ; N1 réel miroir **28/64**, neutre **61/64** (limite).
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local) ; **A8.3e** lot aligné (0,00 %), défaut à trancher.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 gold de pensée (à définir, T15) ; T132/T133 ; B10.3. **Panini** : 26 signatures V14. **L** : signature V14 des 21 langues.
