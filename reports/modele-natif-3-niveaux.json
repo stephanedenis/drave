@@ -4,24 +4,24 @@
  "date": "2026-12-15",
  "gold": {
   "chemin": "tools/tests/trois_niveaux/gold.json",
-  "sha256": "8c67c9563b1ce5d2458b4cff4f052f57d8218204a079725af5b68f509cdf0ecd"
+  "sha256": "36dc272965b7199f5bb818fcd28390ba4c493252f98529e4d898a25e7e4c553d"
  },
  "n1": {
   "predications_exactes": {
-   "n": 5,
-   "total": 5
+   "n": 10,
+   "total": 10
   },
   "corps_neutres": {
-   "n": 15,
-   "total": 15
+   "n": 30,
+   "total": 30
   },
   "variantes_surface": {
-   "n": 11,
-   "total": 11
+   "n": 21,
+   "total": 21
   },
   "miroir_naturel": {
-   "n": 5,
-   "total": 5
+   "n": 10,
+   "total": 10
   },
   "miroir_synthetique": {
    "n": 20,
@@ -34,23 +34,31 @@
    "malforme_total": 3
   },
   "questions_parsees": {
-   "n": 12,
-   "total": 12
+   "n": 24,
+   "total": 24
   },
   "questions_variantes": {
-   "n": 36,
-   "total": 36
+   "n": 72,
+   "total": 72
   },
   "questions_refus": {
    "n": 6,
    "total": 6
+  },
+  "reel_neutre": {
+   "phrases": 64,
+   "encodees": 61,
+   "refus": 3,
+   "corps_neutres": 61,
+   "miroir_canonique": 61,
+   "deterministe": 61
   }
  },
  "n2": {
-  "occurrences": 15,
-  "ids_uniques": 13,
-  "sources": 5,
-  "falsificateurs": 15,
+  "occurrences": 30,
+  "ids_uniques": 28,
+  "sources": 10,
+  "falsificateurs": 30,
   "noyau": {
    "checks": {
     "tri_etat_prouve": true,
@@ -93,39 +101,39 @@
  },
  "n3": {
   "gold": {
-   "n": 12,
-   "total": 12,
-   "statuts_ok": 12
+   "n": 24,
+   "total": 24,
+   "statuts_ok": 24
   },
   "questions_naturelles": {
-   "n": 12,
-   "total": 12
+   "n": 24,
+   "total": 24
   },
   "vue_sans_surface": {
-   "n": 12,
-   "total": 12
+   "n": 23,
+   "total": 23
   },
   "contexte_masque": {
-   "n": 12,
-   "total": 12
+   "n": 24,
+   "total": 24
   },
   "deterministe": true,
-  "trace_hash": "999a6be1806f144162f3aca1877b7216e092ccbb638a611c139492811d0276c7",
+  "trace_hash": "37794ad9dee7bcf31a409cd1edafedae3dccb8e3f32cef0edaf8bdc4fe120be7",
   "table_vide_inconnu": {
-   "n": 12,
-   "total": 12
+   "n": 24,
+   "total": 24
   },
   "permutation_roles": {
-   "n": 1,
-   "total": 12
+   "n": 2,
+   "total": 24
   },
   "sans_predicats": {
-   "n": 7,
-   "total": 12
+   "n": 13,
+   "total": 24
   },
   "circularite": {
-   "nouveaux_total": 22,
-   "pas_total": 22,
+   "nouveaux_total": 45,
+   "pas_total": 45,
    "repetitions_evitees": 0,
    "echecs_evites": 0,
    "contradictions": 0,
@@ -154,17 +162,18 @@
   "n1_questions_parsees": true,
   "n1_questions_variantes": true,
   "n1_questions_refus": true,
-  "n3_questions_naturelles": true
+  "n3_questions_naturelles": true,
+  "n1_reel_neutre": true
  },
  "verdict": true,
  "limites": [
-  "or de 5 phrases / 12 requêtes : banc de démonstration, pas une mesure de langue générale",
-  "N1 : le miroir EXACT est mesuré sur la notation canonique RSN-PREDICATIONS (5/5 + 20/20 synthétiques) ; sur texte naturel, la reconstruction est lossy (miroir texte 28/64, 0,4375, et N1 fuit langue/spans — fiche N1 réelle)",
+  "or de 10 phrases / 24 requêtes / 24 questions naturelles : banc de démonstration, pas une mesure de langue générale",
+  "N1 : le miroir EXACT est mesuré sur la notation canonique RSN-PREDICATIONS (10/10 + 20/20 synthétiques) ; sur texte naturel, la reconstruction est lossy (miroir texte 28/64, 0,4375, et le format RSN v1 fuit langue/spans — fiche N1 réelle) ; le corps neutre encode 61/64 phrases réelles (3 refus nommés)",
   "N1 : la sémantique vient du bloc de langue heuristique (règles), pas du modèle neural q28 ; q28 est mesuré à part (N2 2,6835 ; N4.9 exact 35/40)",
   "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
   "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
   "N3 : les requêtes sont des structures RSN (rôle + filtres) ; les questions naturelles sont parsées par 4 gabarits N1 (pas de NLU générale) ; le regroupement par source_id est une annotation neutre",
-  "N3 : 10 requêtes ont une réponse, 2 sont des refus attendus ; la permutation des rôles donne 1/12 et le retrait des prédicats 7/12",
+  "N3 : 21 requêtes ont une réponse, 3 sont des refus attendus ; contrôles de permutation et de retrait des prédicats à lire dans le JSON",
   "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe"
  ],
  "fichiers": {

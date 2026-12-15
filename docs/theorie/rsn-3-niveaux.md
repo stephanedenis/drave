@@ -91,18 +91,18 @@ de l'analyseur).
 | niveau | dans le code | état |
 |---|---|---|
 | **1 — le noyau** | `Noyau`, `RSNFormel` (`tools/rsn_interface.py`) : égalité, ordre, différence, implication, modus ponens, tri-état, preuves vérifiées, `degre=None` | **fait** (18/18 contrôles, 4 preuves invalides refusées) |
-| **2 — les faits** | `RSNFlou` / `RSNNatif` : `Candidate` (`score`, `provenance`, `statut`) + degré [0,1], **falsificateur** `ce_qui_le_refuterait`, composition de Zadeh min/max jamais promue | **fait** (0,40 ET / 0,55 OU, 15/15 falsificateurs) |
+| **2 — les faits** | `RSNFlou` / `RSNNatif` : `Candidate` (`score`, `provenance`, `statut`) + degré [0,1], **falsificateur** `ce_qui_le_refuterait`, composition de Zadeh min/max jamais promue | **fait** (0,40 ET / 0,55 OU, 30/30 falsificateurs) |
 | **3 — les affirmations** | `RSNNatif` : contexte `{texte, span, langue, version, source_id}` validé, provenance, `explain` en chaîne, id neutre (corps seulement) | **fait** (span hors bornes refusé) |
 
 **Ce qui est mesuré** : `python3 tools/rsn_interface.py` (5 adaptateurs conformes),
 `tools/tests/test_rsn_noyau.py` (5/5), le modèle à trois niveaux
 [`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md)
-(N1/N2/N3, 20/20) et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)
+(N1/N2/N3, 21/21) et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)
 (limite N1 réelle : miroir 28/64).
 
 **Ce qui manque encore** : l'arithmétique et la quantification dans le noyau ; des règles de
 composition plus riches que min/max ; un plongement neural en N2 ; un gold plus large que
-5 phrases / 12 requêtes (les questions en langue naturelle restent à parser en RSN).
+10 phrases / 30 faits / 24 requêtes / 24 questions naturelles ; le parseur de questions est à 4 gabarits déterministes (pas une NLU générale).
 
 ## L'interface (la substitution)
 

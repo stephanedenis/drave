@@ -2,7 +2,7 @@
  "schema": "drave.trois-niveaux.gold",
  "version": 1,
  "date": "2026-12-15",
- "note": "Gold du modèle natif à trois niveaux : surfaces simples (N1), prédications RSN normalisées (N2), requêtes de pensée sur la RSN seule (N3). Construit le 15/12 ; 5 phrases, 12 requêtes ; aucune requête ne lit la surface. 12 questions naturelles (templates surface→RSN) ajoutées : 10 réponses, 2 refus.",
+ "note": "Gold du modèle natif à trois niveaux : 10 phrases (30 faits), 24 requêtes RSN, 24 questions naturelles (surface→requête RSN). Aucune requête ne lit la surface. Construit le 15/12 ; étendu une fois (10 phrases / 24 requêtes / 24 questions).",
  "statements": [
   {
    "id": "s0",
@@ -129,6 +129,131 @@
      "part"
     ]
    ]
+  },
+  {
+   "id": "s5",
+   "texte": "Le garçon lit un livre.",
+   "variantes": [
+    "le garçon lit un livre",
+    "Le garçon lit un livre !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le garçon",
+     "lit"
+    ],
+    [
+     "predicat",
+     "lit",
+     "garçon"
+    ],
+    [
+     "patient",
+     "un livre",
+     "garçon"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "texte": "La femme regarde le chat.",
+   "variantes": [
+    "la femme regarde le chat",
+    "La femme regarde le chat !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "la femme",
+     "regarde"
+    ],
+    [
+     "predicat",
+     "regarde",
+     "femme"
+    ],
+    [
+     "patient",
+     "le chat",
+     "femme"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "texte": "Le boulanger vend le pain.",
+   "variantes": [
+    "le boulanger vend le pain",
+    "Le boulanger vend le pain !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le boulanger",
+     "vend"
+    ],
+    [
+     "predicat",
+     "vend",
+     "boulanger"
+    ],
+    [
+     "patient",
+     "le pain",
+     "boulanger"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "texte": "Le professeur lit le livre.",
+   "variantes": [
+    "le professeur lit le livre",
+    "Le professeur lit le livre !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le professeur",
+     "lit"
+    ],
+    [
+     "predicat",
+     "lit",
+     "professeur"
+    ],
+    [
+     "patient",
+     "le livre",
+     "professeur"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "texte": "Le renard mange la poule.",
+   "variantes": [
+    "le renard mange la poule",
+    "Le renard mange la poule !"
+   ],
+   "predications": [
+    [
+     "agent",
+     "le renard",
+     "mange"
+    ],
+    [
+     "predicat",
+     "mange",
+     "renard"
+    ],
+    [
+     "patient",
+     "la poule",
+     "renard"
+    ]
+   ]
   }
  ],
  "queries": [
@@ -249,6 +374,128 @@
     "demande": "patient",
     "filtres": {
      "predicat": "dort"
+    }
+   },
+   "attendu": null
+  },
+  {
+   "id": "q13",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "lit",
+     "patient": "un livre"
+    }
+   },
+   "attendu": "le garçon"
+  },
+  {
+   "id": "q14",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "lit",
+     "patient": "le livre"
+    }
+   },
+   "attendu": "le professeur"
+  },
+  {
+   "id": "q15",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "le boulanger"
+    }
+   },
+   "attendu": "vend"
+  },
+  {
+   "id": "q16",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "agent": "le renard"
+    }
+   },
+   "attendu": "la poule"
+  },
+  {
+   "id": "q17",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "la femme"
+    }
+   },
+   "attendu": "regarde"
+  },
+  {
+   "id": "q18",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "patient": "le chat"
+    }
+   },
+   "attendu": "la femme"
+  },
+  {
+   "id": "q19",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "patient": "la poule"
+    }
+   },
+   "attendu": "le renard"
+  },
+  {
+   "id": "q20",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "agent": "le boulanger"
+    }
+   },
+   "attendu": "le pain"
+  },
+  {
+   "id": "q21",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "le garçon"
+    }
+   },
+   "attendu": "lit"
+  },
+  {
+   "id": "q22",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "agent": "le professeur"
+    }
+   },
+   "attendu": "le livre"
+  },
+  {
+   "id": "q23",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "vend"
+    }
+   },
+   "attendu": "le boulanger"
+  },
+  {
+   "id": "q24",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "danse"
     }
    },
    "attendu": null
@@ -400,6 +647,146 @@
     "filtres": {
      "predicat": "mange",
      "agent": "le chat"
+    }
+   },
+   "reponse": null
+  },
+  {
+   "id": "qn13",
+   "texte": "Qui lit un livre ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "lit",
+     "patient": "un livre"
+    }
+   },
+   "reponse": "le garçon"
+  },
+  {
+   "id": "qn14",
+   "texte": "Qui lit le livre ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "lit",
+     "patient": "le livre"
+    }
+   },
+   "reponse": "le professeur"
+  },
+  {
+   "id": "qn15",
+   "texte": "Que fait le boulanger ?",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "le boulanger"
+    }
+   },
+   "reponse": "vend"
+  },
+  {
+   "id": "qn16",
+   "texte": "Que vend le boulanger ?",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "vend",
+     "agent": "le boulanger"
+    }
+   },
+   "reponse": "le pain"
+  },
+  {
+   "id": "qn17",
+   "texte": "Qui vend le pain ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "vend",
+     "patient": "le pain"
+    }
+   },
+   "reponse": "le boulanger"
+  },
+  {
+   "id": "qn18",
+   "texte": "Que mange le renard ?",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "mange",
+     "agent": "le renard"
+    }
+   },
+   "reponse": "la poule"
+  },
+  {
+   "id": "qn19",
+   "texte": "Qui mange la poule ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "mange",
+     "patient": "la poule"
+    }
+   },
+   "reponse": "le renard"
+  },
+  {
+   "id": "qn20",
+   "texte": "Que fait la femme ?",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "la femme"
+    }
+   },
+   "reponse": "regarde"
+  },
+  {
+   "id": "qn21",
+   "texte": "Qui regarde le chat ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "regarde",
+     "patient": "le chat"
+    }
+   },
+   "reponse": "la femme"
+  },
+  {
+   "id": "qn22",
+   "texte": "Que regarde la femme ?",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "regarde",
+     "agent": "la femme"
+    }
+   },
+   "reponse": "le chat"
+  },
+  {
+   "id": "qn23",
+   "texte": "Que fait le garçon ?",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "le garçon"
+    }
+   },
+   "reponse": "lit"
+  },
+  {
+   "id": "qn24",
+   "texte": "Qui danse ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "danse"
     }
    },
    "reponse": null

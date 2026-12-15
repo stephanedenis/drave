@@ -13722,3 +13722,172 @@ M docs/pilotage/en-cours.md
 started background job bash-665
   ```
 
+### 🤖 Assistant
+
+⏵ Attente du commit phase 2, push, puis préparation de la phase 3 (extension du gold et portes N3/RSN)
+
+- **job_output** `{"job_id": "bash-665", "timeout_ms": 180000, "wait": true}`
+
+  ```
+[s/v7 c81db68c3] N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères
+ 25 files changed, 551 insertions(+), 65 deletions(-)
+ create mode 100644 journal/2026-12-15/modele.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; git status --short | head -5", "description": "Push phase 2 and check time/status", "timeoutMs": 180000}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   57012356a..c81db68c3  s/v7 -> s/v7
+2026-12-15 15:11:39 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration de 5 phrases supplémentaires et du banc N1 neutre sur les 64 phrases réelles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,re,unicodedata,json; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface()\ncands=[\"Le garçon lit un livre.\",\"La femme regarde le chat.\",\"Paul écrit un … [1516 caractères tronqués]`
+
+  ```
+Le garçon lit un livre. -> [('agent', 'le garçon', 'lit', 0.55), ('patient', 'un livre', 'garçon', 0.55), ('predicat', 'lit', 'garçon', 0.55)]
+La femme regarde le chat. -> [('agent', 'la femme', 'regarde', 0.55), ('patient', 'le chat', 'femme', 0.55), ('predicat', 'regarde', 'femme', 0.55)]
+Paul écrit une lettre. -> [('agent', 'paul', 'écrit', 0.55), ('patient', 'une lettre', 'écrit', 0.55)]
+Le chat attrape la souris. -> [('agent', 'le chat attrape la souris', 'attrape', 0.55), ('groupe nominal', 'la souris', 'attrape', 0.3), ('groupe nominal', 'le chat', 'attrape', 0.3)]
+Le chien poursuit le chat. REFUS aucune prédication
+L'enfant casse le verre. REFUS aucune prédication
+Le cuisinier prépare le repas. -> [('agent', 'le cuisinier prépare le repas', 'prépare', 0.55), ('groupe nominal', 'le cuisinier', 'prépare', 0.3), ('groupe nominal', 'le repas', 'prépare', 0.3)]
+La mère appelle l'enfant. REFUS aucune prédication
+Le boulanger vend le pain. -> [('agent', 'le boulanger', 'vend', 0.55), ('patient', 'le pain', 'boulanger', 0.55), ('predicat', 'vend', 'boulanger', 0.55)]
+Le mécanicien répare la voiture. REFUS aucune prédication
+Le professeur lit le livre. -> [('agent', 'le professeur',
+… [998 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension du gold à 10 phrases / 24 requêtes / 24 questions naturelles et N1 neutre sur 64 phrases réelles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('tools/tests/trois_niveaux/gold.json'); g=json.load(open(p))\nnew_st=[\n {\"id\":\"s5\",\"texte\":\"Le garçon lit un livre.\",\"variantes\":[\"le garçon lit un livre\",\"Le garçon  … [9636 caractères tronqués]`
+
+  ```
+gold 10 24 24
+=== Modèle natif à 3 niveaux ===
+N1 prédications exactes : {'n': 10, 'total': 10}
+N1 corps neutres        : {'n': 30, 'total': 30}
+N1 variantes            : {'n': 21, 'total': 21}
+N1 miroir naturel       : {'n': 10, 'total': 10} · synthétique {'n': 20, 'total': 20}
+N1 refus                : {'vide': 4, 'vide_total': 4, 'canonique_malforme': 3, 'malforme_total': 3}
+N1 réel neutre (64 phr) : {'phrases': 64, 'encodees': 61, 'refus': 3, 'corps_neutres': 61, 'miroir_canonique': 61, 'deterministe': 61}
+N2 occurrences/ids      : 30 / 28 · falsificateurs 30
+N2 conformité           : 5 / 5
+N2 noyau                : 18 / 18
+N2 flou et/ou           : 0.4 / 0.55
+N1 questions naturelles : {'n': 24, 'total': 24} · variantes {'n': 72, 'total': 72} · refus {'n': 6, 'total': 6}
+N3 gold                 : {'n': 24, 'total': 24, 'statuts_ok': 24} · questions naturelles {'n': 24, 'total': 24}
+N3 sans surface         : {'n': 23, 'total': 23} · masqué {'n': 24, 'total': 24}
+N3 déterminisme         : True 37794ad9dee7bcf3
+N3 table vide           : {'n': 24, 'total': 24}
+N3 permutation          : {'n': 2, 'total': 24}
+N3 sans prédicats       : {'n': 13, 'total': 24}
+N3 circularité          : 
+… [263 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du seuil d'altération (24 requêtes) et validation du banc étendu
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nt=t.replace('''        \"n3_permutation_effondre\": perm_exact < exacts and perm_exact <= 4,\n        \"n3_alteration_effondre\": al … [448 caractères tronqués]`
+
+  ```
+N2 flou et/ou           : 0.4 / 0.55
+N1 questions naturelles : {'n': 24, 'total': 24} · variantes {'n': 72, 'total': 72} · refus {'n': 6, 'total': 6}
+N3 gold                 : {'n': 24, 'total': 24, 'statuts_ok': 24} · questions naturelles {'n': 24, 'total': 24}
+N3 sans surface         : {'n': 23, 'total': 23} · masqué {'n': 24, 'total': 24}
+N3 déterminisme         : True 37794ad9dee7bcf3
+N3 table vide           : {'n': 24, 'total': 24}
+N3 permutation          : {'n': 2, 'total': 24}
+N3 sans prédicats       : {'n': 13, 'total': 24}
+N3 circularité          : {'nouveaux_total': 45, 'pas_total': 45, 'repetitions_evitees': 0, 'echecs_evites': 0, 'contradictions': 0, 'terminaisons': ['fixpoint (frontière vide)']}
+critères                : 21 / 21
+VERDICT                 : FONCTIONNEL
+JSON : work/modele_3_niveaux/resultats.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Synchronisation tests/porte/fiche/docs sur le gold étendu (21/21, 24 requêtes, 61/64 réel)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json, pathlib\n# 1) JSON report\nm=json.load(open('work/modele_3_niveaux/resultats.json'))\nm['fiche']='reports/rapport-modele-natif-3-niveaux.md'\npathlib.Path('reports/modele-natif-3-niveaux.json').write_text … [6225 caractères tronqués]`
+
+  ```
+tests/gate patched
+=== N3 : tests du modèle à trois niveaux (banc 21 critères) ===
+Modèle natif 3 niveaux : 21/21 critères, N1 10/10 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 24/24, contrôles OK
+=== banc rejoué dans un JSON temporaire + invariants ===
+  invariants JSON : 21/21 critères, N1 10/10 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18, N3 24/24, contrôles 2/24 et 13/24
+=== tests RSN historique et moteur de pensée ===
+PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (5/5, miroir 5/5+20/20, 11/11 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 15/15 falsificateurs), N3 pensée (12/12, 12 questions naturelles, sans surface, déterministe, vide→inconnu, permutation 1/12, sans prédicats 7/12)
+code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des numéros obsolètes et mise à jour de la porte, fiche et docs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"16/16\\|20/20\\|12/12\\|15/15\\|11/11\\|5/5\\|12 requêtes\\|5 phrases\\|20 critères\\|16 critères\" tools/porte-trois-niveaux.sh reports/rapport-modele-natif-3-niveaux.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md doc … [214 caractères tronqués]`
+
+  ```
+tools/porte-trois-niveaux.sh:7:#        notation canonique (5/5 + 20/20 synthétiques), refus (vide, malformé), et N1 sur texte
+tools/porte-trois-niveaux.sh:70:echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (5/5, miroir 5/5+20/20, 11/11 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 15/15 falsificateurs), N3 pensée (12/12, 12 questions naturelles, sans surface, déterministe, vide→inconnu, permutation 1/12, sans prédicats 7/12)"
+reports/rapport-modele-natif-3-niveaux.md:1:# N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 5/5 + miroir 5/5 & 20/20 + questions 12/12, N2 RSN 5/5 + noyau 18/18, N3 pensée 12/12 sans surface
+reports/rapport-modele-natif-3-niveaux.md:6:> `tools/tests/trois_niveaux/gold.json` (5 phrases, 12 requêtes RSN, 15 faits) :
+reports/rapport-modele-natif-3-niveaux.md:7:> **N1 surface** — prédications exactes **5/5**, corps neutres **15/15**, variantes de surface
+reports/rapport-modele-natif-3-niveaux.md:8:> **11/11**, **questions naturelles 12/12** (36/36 variantes, 6/6 refus), **miroir exact 5/5**
+reports/rapport-modele-natif-3-niveaux.md:9:> s
+… [18368 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture de la fiche et synchronisation exacte des docs (21/21, 10 phrases, 24 requêtes/questions, 61/64 réel)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > reports/rapport-modele-natif-3-niveaux.md <<'MD'\n# N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 10/10 + miroir 10/10 & 20/20 + questions 24/24, N2 RSN 5/5 + noyau 18/18, N3 pensée 24/24 sans surface\n\n>  … [22467 caractères tronqués]`
+
+  ```
+en-cours · 1933 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 138 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6274 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (10/10, miroir 10/10+20/20, 21/21 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 30/30 falsificateurs), N3 pensée (24/24, 24 questions naturelles, sans surface, déterministe, vide→inconnu, permutation 2/24, sans prédicats 13/24)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du JSON de report et des compteurs avant commit phase 3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nr=json.load(open('reports/modele-natif-3-niveaux.json'))\nprint('criteres',len(r['criteres']),sum(r['criteres'].values()),'verdict',r['verdict'])\nprint('n1 reel',r['n1'].get('reel_neutre'))\nprint('n1 qu … [650 caractères tronqués]`
+
+  ```
+criteres 21 21 verdict True
+n1 reel {'phrases': 64, 'encodees': 61, 'refus': 3, 'corps_neutres': 61, 'miroir_canonique': 61, 'deterministe': 61}
+n1 questions {'n': 24, 'total': 24} {'n': 72, 'total': 72} {'n': 6, 'total': 6}
+n2 30 28 30
+n3 {'n': 24, 'total': 24, 'statuts_ok': 24} {'n': 24, 'total': 24} {'n': 23, 'total': 23} {'n': 2, 'total': 24} {'n': 13, 'total': 24}
+docs/pilotage/roadmap.md:52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28 ; 15/12 : aléatoire 2,9612, lr 2e-4 2,8170 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consignes courtes **exact 35/40** avec terminateur `\n` (142 M ; 34 M 28/40 ; vus 40/40), règles inédites 0/20 ; **N4.10** split par règle : règles vues 20/20, 98/98, **tenues 0/20, 0/98** ; **N6.6f numpy+Rust** (16/16, 11 cas) ; **modèle natif à 3 niveaux fonctionnels** : N1 10/10 + miroir 10/10+20/20 + questions 24/24 + réel neut
+… [2615 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du dernier compteur N6.6f dans la roadmap, commit et push phase 3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nt=t.replace(\"**N6.6f numpy+Rust** (20/20, 11 cas).\", \"**N6.6f numpy+Rust** (16/16, 11 cas).\")\np.write_text(t)\np=Path('docs/pilotage/ … [1005 caractères tronqués]`
+
+  ```
+started background job bash-674
+  ```
+

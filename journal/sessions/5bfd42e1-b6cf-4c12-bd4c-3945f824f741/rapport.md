@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 21.7 h |
+| Durée | 21.8 h |
 | Tours | 5 |
-| Messages | 438 |
-| Appels d'outils | 594 |
+| Messages | 448 |
+| Appels d'outils | 604 |
 | Fichiers touchés | 17 |
-| Commandes | 468 |
+| Commandes | 477 |
 | Sous-agents | 5 |
-| Commits | 19 |
+| Commits | 20 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*127 appels d'outils.* Actions notables :
+*137 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 109 autres
+- … et 118 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit phase 2, push, puis préparation de la phase 3 (extension du gold et portes N3/RSN)
+⏵ Attente du commit phase 3, push, puis vérification des portes N3/RSN
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 428 autres
+- … et 437 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -442,7 +442,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-15 sorties en erreur ou divergentes. Les premières :
+16 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -481,4 +481,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîch
 - N — modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN noyau/faits/affirmations, N3 pensée) : 16/16 critères, porte-trois-niveaux verte (99e porte) ;
 - N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères" 2>&1 |
+- N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte" 2>&1 | tail -3
 

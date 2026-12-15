@@ -430,7 +430,7 @@
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
 | [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |
-| [rapport-modele-natif-3-niveaux.md](rapport-modele-natif-3-niveaux.md) | N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 5/5 + miroir 5/5 & 20/20 + questions 12/12, N2 RSN 5/5 + noyau 18/18, N3 pensée 12/12 sans surface |
+| [rapport-modele-natif-3-niveaux.md](rapport-modele-natif-3-niveaux.md) | N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 10/10 + miroir 10/10 & 20/20 + questions 24/24, N2 RSN 5/5 + noyau 18/18, N3 pensée 24/24 sans surface |
 | [rapport-modele-reel.md](rapport-modele-reel.md) | Drave — le modèle réel expose-t-il ses grappes ? |
 | [rapport-module-fpga.md](rapport-module-fpga.md) | Cage QSFP1 du FPGA : un module présent, mais pas un module 40G optique |
 | [rapport-module-nic.md](rapport-module-nic.md) | Les modules NIC sont des **QSFP-40G-SR4** : ils émettent, mais ne reçoivent rien |

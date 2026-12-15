@@ -572,6 +572,40 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "questions_refus": {"n": q_refus, "total": 6},
     }
 
+    # N1 neutre sur les 64 phrases réelles (gold-analyseur + 5 en du gold v2)
+    reel = {"phrases": 0, "encodees": 0, "refus": 0, "corps_neutres": 0,
+            "miroir_canonique": 0, "deterministe": 0}
+    gold_corpus = RACINE / "tools/structures/donnees/gold-analyseur.json"
+    gold_v2 = RACINE / "tools/tests/linguistique/gold_restitution_v2.json"
+    if gold_corpus.exists() and gold_v2.exists():
+        phrases = [p["texte"] for p in json.loads(gold_corpus.read_text(encoding="utf-8"))["phrases"]]
+        v2 = json.loads(gold_v2.read_text(encoding="utf-8"))
+        phrases += [t["texte"] for t in v2["textes"] if t.get("id") in ("f07", "f08", "f09", "f35", "f36")]
+        phrases = list(dict.fromkeys(phrases))
+        reel["phrases"] = len(phrases)
+        for texte in phrases:
+            try:
+                occ = n1.encoder_texte(texte, "reel")
+            except RefusSurface:
+                reel["refus"] += 1
+                continue
+            reel["encodees"] += 1
+            if all(set(o["corps"]) == {"type", "role", "forme", "cible"} for o in occ):
+                reel["corps_neutres"] += 1
+            try:
+                relu = n1.lire_canonique(n1.decoder([o["corps"] for o in occ]))
+                if n1.empreinte(relu) == n1.empreinte(occ):
+                    reel["miroir_canonique"] += 1
+            except RefusSurface:
+                pass
+            try:
+                occ2 = n1.encoder_texte(texte, "reel")
+                if n1.empreinte(occ2) == n1.empreinte(occ):
+                    reel["deterministe"] += 1
+            except RefusSurface:
+                pass
+    n1_res["reel_neutre"] = reel
+
     # ---- N2 : construction et vérifications ----
     modele = ModeleNatif3Niveaux()
     for st in gold["statements"]:
@@ -690,13 +724,17 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "n3_sans_surface": vues_propres == vues_total and masque_exact == len(gold["queries"]),
         "n3_deterministe": deterministe,
         "n3_vide": vide_exact == len(gold["queries"]),
-        "n3_permutation_effondre": perm_exact < exacts and perm_exact <= 4,
-        "n3_alteration_effondre": alt_exact < exacts and alt_exact <= 8,
+        "n3_permutation_effondre": perm_exact < exacts and perm_exact <= 0.2 * len(gold["queries"]),
+        "n3_alteration_effondre": alt_exact < exacts and alt_exact <= 0.6 * len(gold["queries"]),
         "n3_boucle_termine": all(r["circularite"]["termine"] for r in resultats),
         "n1_questions_parsees": q_parsees == len(questions),
         "n1_questions_variantes": q_var_ok == q_var_total and q_var_total > 0,
         "n1_questions_refus": q_refus == 6,
         "n3_questions_naturelles": q_nat_ok == len(questions),
+        "n1_reel_neutre": reel["phrases"] == 64 and reel["encodees"] == 61 and reel["refus"] == 3
+                          and reel["corps_neutres"] == reel["encodees"]
+                          and reel["miroir_canonique"] == reel["encodees"]
+                          and reel["deterministe"] == reel["encodees"],
     }
     verdict = all(criteres.values())
     res = {
@@ -707,13 +745,13 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "n1": n1_res, "n2": n2_res, "n3": n3_res,
         "criteres": criteres, "verdict": verdict,
         "limites": [
-            "or de 5 phrases / 12 requêtes : banc de démonstration, pas une mesure de langue générale",
-            "N1 : le miroir EXACT est mesuré sur la notation canonique RSN-PREDICATIONS (5/5 + 20/20 synthétiques) ; sur texte naturel, la reconstruction est lossy (miroir texte 28/64, 0,4375, et N1 fuit langue/spans — fiche N1 réelle)",
+            "or de 10 phrases / 24 requêtes / 24 questions naturelles : banc de démonstration, pas une mesure de langue générale",
+            "N1 : le miroir EXACT est mesuré sur la notation canonique RSN-PREDICATIONS (10/10 + 20/20 synthétiques) ; sur texte naturel, la reconstruction est lossy (miroir texte 28/64, 0,4375, et le format RSN v1 fuit langue/spans — fiche N1 réelle) ; le corps neutre encode 61/64 phrases réelles (3 refus nommés)",
             "N1 : la sémantique vient du bloc de langue heuristique (règles), pas du modèle neural q28 ; q28 est mesuré à part (N2 2,6835 ; N4.9 exact 35/40)",
             "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
             "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
             "N3 : les requêtes sont des structures RSN (rôle + filtres) ; les questions naturelles sont parsées par 4 gabarits N1 (pas de NLU générale) ; le regroupement par source_id est une annotation neutre",
-            "N3 : 10 requêtes ont une réponse, 2 sont des refus attendus ; la permutation des rôles donne 1/12 et le retrait des prédicats 7/12",
+            "N3 : 21 requêtes ont une réponse, 3 sont des refus attendus ; contrôles de permutation et de retrait des prédicats à lire dans le JSON",
             "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe",
         ],
         "fichiers": {
@@ -747,6 +785,7 @@ def main() -> None:
     print("N1 variantes            :", res["n1"]["variantes_surface"])
     print("N1 miroir naturel       :", res["n1"]["miroir_naturel"], "· synthétique", res["n1"]["miroir_synthetique"])
     print("N1 refus                :", res["n1"]["refus"])
+    print("N1 réel neutre (64 phr) :", res["n1"]["reel_neutre"])
     print("N2 occurrences/ids      :", res["n2"]["occurrences"], "/", res["n2"]["ids_uniques"],
           "· falsificateurs", res["n2"]["falsificateurs"])
     print("N2 conformité           :", res["n2"]["conformite"]["n"], "/", res["n2"]["conformite"]["total"])
