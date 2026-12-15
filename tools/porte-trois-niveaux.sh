@@ -32,7 +32,7 @@ python3 tools/tests/test_n1_surface.py || exit 1
 echo "=== N3 : tests du modèle à trois niveaux (banc 22 critères) ==="
 python3 tools/tests/test_modele_natif_3_niveaux.py || exit 1
 
-echo "=== validation hors gold (10 questions nouvelles) ==="
+echo "=== validation hors gold (10 phrases, 20 questions, 3 requêtes chaînées) ==="
 python3 tools/tests/test_modele_natif_3_niveaux_holdout.py || exit 1
 
 echo "=== banc rejoué dans un JSON temporaire + invariants ==="
@@ -71,4 +71,4 @@ echo "=== tests RSN historique et moteur de pensée ==="
 python3 tools/tests/test_rsn.py > /dev/null || exit 1
 python3 tools/tests/test_moteur.py > /dev/null || exit 1
 
-echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 10/10, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)"
+echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)"

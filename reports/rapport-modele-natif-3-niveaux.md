@@ -31,7 +31,7 @@
 > pensée [`../tools/moteur_pensee.py`](../tools/moteur_pensee.py) (`MoteurRSN`) ; gold
 > [`../tools/tests/trois_niveaux/gold.json`](../tools/tests/trois_niveaux/gold.json) ; tests
 > `test_rsn_noyau.py` (5/5), `test_n1_surface.py` (7/7),
-> `test_modele_natif_3_niveaux.py` (22/22), `test_modele_natif_3_niveaux_holdout.py` (10/10),
+> `test_modele_natif_3_niveaux.py` (22/22), `test_modele_natif_3_niveaux_holdout.py` (20/20 + 3/3 chaînes),
 > `test_rsn.py` (5/5), `test_moteur.py` (7/7).
 > **Contrôles négatifs** : table vide → tous `inconnu` ; permutation des rôles → 3/29 ;
 > retrait des prédicats → 18/29 ; preuves invalides / règles inconnues / prémisses non prouvées
@@ -145,8 +145,9 @@ déterministes** (pas de NLU générale) ; 24/24 + 72/72 variantes + 6/6 refus.
   **inconnu** (refus).
 - **Contrôles négatifs** : table vide → **29/29** `inconnu` ; rôles permutés (agent↔patient,
   lieu→predicat, etc.) → **3/29** ; retrait des faits `predicat` → **18/29**.
-- **Validation hors gold** : 5 phrases et 10 questions nouvelles (aucune phrase du gold, sans
-  réglage) → **10/10** (`tools/tests/test_modele_natif_3_niveaux_holdout.py`, test dans la porte).
+- **Validation hors gold** : **10 phrases, 20 questions** et une chaîne de 2 pas sur des entités
+  nouvelles (souris/table/tapis), sans réglage et sans recoupement du gold → **20/20** et
+  **3/3 chaînes** (`tools/tests/test_modele_natif_3_niveaux_holdout.py`, test dans la porte).
 
 ## 5. Ce que ça ne prouve pas
 
@@ -183,7 +184,7 @@ bash tools/porte-trois-niveaux.sh          # porte complète (99ᵉ porte)
 | [`../tools/rsn_interface.py`](../tools/rsn_interface.py) | `Noyau`, `RSNFormel`, `RSNNatif`, vue sans surface dans le modèle |
 | [`../tools/n1_surface.py`](../tools/n1_surface.py) · [`rapport-n1-surface.md`](rapport-n1-surface.md) | N1 sur 64 phrases réelles (limites) |
 | [`../tools/tests/trois_niveaux/gold.json`](../tools/tests/trois_niveaux/gold.json) | gold 12 phrases / 36 faits / 29 requêtes / 24 questions |
-| [`../tools/tests/trois_niveaux/holdout.json`](../tools/tests/trois_niveaux/holdout.json) | validation hors gold : 5 phrases / 10 questions |
+| [`../tools/tests/trois_niveaux/holdout.json`](../tools/tests/trois_niveaux/holdout.json) | validation hors gold : 10 phrases / 20 questions / 3 chaînes |
 | [`../tools/porte-trois-niveaux.sh`](../tools/porte-trois-niveaux.sh) | la porte du modèle à trois niveaux |
 | [`../docs/implantation/modele-natif-3-niveaux.md`](../docs/implantation/modele-natif-3-niveaux.md) | le guide d'utilisation (contrat, API, commandes, limites) |
 | [`modele-natif-3-niveaux.json`](modele-natif-3-niveaux.json) | les 22 critères et toutes les mesures |

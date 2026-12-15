@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-15 17:45 EST
+- **Heartbeat** : 2026-12-15 17:50 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -73,5 +73,5 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **15/12 — N1 surface réelle** : 64 phrases, déterminisme 64/64, décodeur 61/64, miroir 28/64 (négatif), invariance 5/11, rôles permutés 0/61, fuite langue 100 %/texte 64/64 (`reports/rapport-n1-surface.md`).
 - **15/12 — modèle 3 niveaux, extension** : questions naturelles surface→requête RSN 24/24, variantes 72/72, refus 6/6 ; bout en bout N1→N2→N3 24/24 ; gold 10 phrases/24 requêtes/24 questions ; N1 réel neutre 61/64 ; banc 21/21 critères, porte verte.
 - **15/12 — passe complète soir** : **99 portes, 96 vertes, 3 rouges** — `indice` (856 s) et `melange` (106 s) tolérées ; `porte-lecteur` rouge de circonstance (ligne N de roadmap trop longue) corrigée et rejouée verte ; `porte-trois-niveaux` (99ᵉ) verte dans la passe.
-- **15/12 — validation hors gold** : 5 phrases / 10 questions nouvelles → 10/10 (`tools/tests/test_modele_natif_3_niveaux_holdout.py`, dans la porte).
+- **15/12 — validation hors gold** : 10 phrases / 20 questions / 3 requêtes chaînées nouvelles → 20/20 + 3/3 (`tools/tests/test_modele_natif_3_niveaux_holdout.py`, dans la porte).
 - **15/12 — multi-saut N3** : chaîne toit→maison→colline, 4 requêtes profondeur 2/3/5 (3 réponses + 1 refus), degré min ; banc 22/22 critères, porte verte.

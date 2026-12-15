@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 24.0 h |
+| Durée | 24.1 h |
 | Tours | 5 |
-| Messages | 517 |
-| Appels d'outils | 673 |
+| Messages | 525 |
+| Appels d'outils | 681 |
 | Fichiers touchés | 17 |
-| Commandes | 528 |
+| Commandes | 535 |
 | Sous-agents | 5 |
-| Commits | 25 |
+| Commits | 26 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*206 appels d'outils.* Actions notables :
+*214 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 168 autres
+- … et 175 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit multi-saut, push, puis extension de la validation hors gold
+⏵ Attente du commit hors gold, puis robustesse du banc (sous-module optionnel)
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 488 autres
+- … et 495 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -442,7 +442,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-17 sorties en erreur ou divergentes. Les premières :
+18 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -487,4 +487,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux" 2>&1 | tail -3
 - N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux" 2>&1 | tail -3
 - N — pensée multi-saut : chaîne toit→maison→colline (profondeur 2/3/5, degré min), 29 requêtes, 22/22 critères ; hors gold 10/10" 2>&1 | tail -3
+- N — validation hors gold étendue : 10 phrases, 20 questions, 3 chaînes → 20/20 + 3/3 ; fiche, guide et porte à jour" 2>&1 | tail -3
 

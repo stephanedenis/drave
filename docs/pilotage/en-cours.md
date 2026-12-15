@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-15, 17 h 45 HNE (**modèle natif 3 niveaux** 21/21 ; N1 réel miroir 28/64, neutre 61/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 078 f. / 1 563 JSON**)**
+**Mis à jour : 2026-12-15, 17 h 50 HNE (**modèle natif 3 niveaux** 21/21 ; N1 réel miroir 28/64, neutre 61/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 078 f. / 1 563 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -48,7 +48,7 @@
 
 ## Ce qui est en cours
 
-**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir canonique 12/12+20/20 + 25/25 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 36/36 falsificateurs ; **N3** 29/29 dont **4 chaînes multi-sauts** + 24 questions, **hors gold 10/10**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir canonique 12/12+20/20 + 25/25 variantes + questions 24/24 (72/72, 6/6 refus) + réel neutre 61/64 ; **N2** 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 36/36 falsificateurs ; **N3** 29/29 dont **4 chaînes multi-sauts** + 24 questions, **hors gold 20/20 + 3/3 chaînes**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 

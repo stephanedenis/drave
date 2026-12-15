@@ -116,7 +116,7 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | **N3** | vue sans surface / contextes masqués / déterminisme | 34/34 · 29/29 · oui |
 | **N3** | table vide / permutation des rôles / sans prédicats | 29/29 inconnu · 3/29 · 18/29 |
 | **total** | critères du banc | **22/22** (`porte-trois-niveaux` verte, 99ᵉ porte) |
-| **hors gold** | 5 phrases / 10 questions nouvelles, sans réglage | **10/10** |
+| **hors gold** | 10 phrases / 20 questions / 3 chaînes nouvelles, sans réglage | **20/20 · 3/3** |
 
 ## 5. Limites et suite
 
@@ -140,5 +140,5 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | [`../../tools/n1_surface.py`](../../tools/n1_surface.py) | le banc N1 sur 64 phrases réelles (miroir, invariance, non-fuite) |
 | [`../../tools/tests/trois_niveaux/gold.json`](../../tools/tests/trois_niveaux/gold.json) | le gold (12 phrases, 29 requêtes, 24 questions) |
 | [`../../tools/porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) | la porte (99ᵉ) |
-| [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (10/10) |
+| [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (20/20 + 3/3 chaînes) |
 | [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |

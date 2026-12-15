@@ -8,7 +8,12 @@
   "La souris mange le fromage.",
   "Le musicien joue un morceau.",
   "Le directeur lit la lettre.",
-  "La chèvre mange l'herbe."
+  "La chèvre mange l'herbe.",
+  "La vache mange l'herbe.",
+  "Le pêcheur regarde la mer.",
+  "La fille écoute la musique.",
+  "Le garçon regarde la télévision.",
+  "Le pêcheur vend le poisson."
  ],
  "questions": [
   {
@@ -44,12 +49,90 @@
    "attendu": "l'herbe"
   },
   {
-   "texte": "Qui mange l'herbe ?",
-   "attendu": "la chèvre"
+   "texte": "Que mange la vache ?",
+   "attendu": "l'herbe"
+  },
+  {
+   "texte": "Qui dort ?",
+   "attendu": null
+  },
+  {
+   "texte": "Que mange la vache ?",
+   "attendu": "l'herbe"
+  },
+  {
+   "texte": "Que fait la vache ?",
+   "attendu": "mange"
+  },
+  {
+   "texte": "Qui regarde la mer ?",
+   "attendu": "le pêcheur"
+  },
+  {
+   "texte": "Que regarde le pêcheur ?",
+   "attendu": "la mer"
+  },
+  {
+   "texte": "Qui écoute la musique ?",
+   "attendu": "la fille"
+  },
+  {
+   "texte": "Qui regarde la télévision ?",
+   "attendu": "le garçon"
+  },
+  {
+   "texte": "Que regarde le garçon ?",
+   "attendu": "la télévision"
+  },
+  {
+   "texte": "Qui vend le poisson ?",
+   "attendu": "le pêcheur"
+  },
+  {
+   "texte": "Que vend le pêcheur ?",
+   "attendu": "le poisson"
   },
   {
    "texte": "Qui dort ?",
    "attendu": null
   }
- ]
+ ],
+ "notes": "Validation hors gold, écrite après le banc : 10 phrases (5 premières + 5 nouvelles), 20 questions et une chaîne de 2 pas sur des entités nouvelles (souris/table/tapis). Aucune phrase du gold.",
+ "chaines": {
+  "phrases": [
+   "La souris est sur la table.",
+   "La table est sur le tapis."
+  ],
+  "requetes": [
+   {
+    "requete": {
+     "demande": "lieu",
+     "filtres": {
+      "agent": "la table"
+     }
+    },
+    "attendu": "sur le tapis"
+   },
+   {
+    "requete": {
+     "demande": "lieu",
+     "filtres": {
+      "agent": "la souris"
+     },
+     "profondeur": 2
+    },
+    "attendu": "sur le tapis"
+   },
+   {
+    "requete": {
+     "demande": "lieu",
+     "filtres": {
+      "agent": "la souris"
+     },
+     "profondeur": 3
+    },
+    "attendu": null
+   }
+  ]
+ }
 }
