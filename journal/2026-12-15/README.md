@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**12 commits** · **6 session(s)** · **4 thème(s)**
+**13 commits** · **6 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,6 +15,7 @@
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | modele | 5 | [modele.md](modele.md) |
+| portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -43,6 +44,7 @@
 | 17:20 | `478e3fe63` | N — guide d'utilisation du modèle natif à trois niveaux (contrat, API, commandes, mesures, limites) |
 | 17:24 | `6ab9a5837` | N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux |
 | 17:29 | `994cd1f9f` | N — pensée multi-saut : chaîne toit→maison→colline (profondeur 2/3/5, degré min), 29 requêtes, 22/22 critères ; hors gold 10/10 |
+| 17:33 | `7de9e2480` | N — validation hors gold étendue : 10 phrases, 20 questions, 3 chaînes → 20/20 + 3/3 ; fiche, guide et porte à jour |
 
 ## Le récit de la journée (écrit à la main)
 

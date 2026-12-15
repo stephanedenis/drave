@@ -15147,3 +15147,43 @@ gate code=0
 started background job bash-732
   ```
 
+### 🤖 Assistant
+
+⏵ Attente du commit hors gold, puis robustesse du banc (sous-module optionnel)
+
+- **job_output** `{"job_id": "bash-732", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 7de9e2480] N — validation hors gold étendue : 10 phrases, 20 questions, 3 chaînes → 20/20 + 3/3 ; fiche, guide et porte à jour
+ 17 files changed, 269 insertions(+), 42 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push et correction de robustesse : le banc n'exige plus le sous-module `tools/structures`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''    reel = {\"phrases\": 0, \"encodees\": 0, \"refus\": 0, \"corps_neutres\": 0,\n       … [3079 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   994cd1f9f..7de9e2480  s/v7 -> s/v7
+critères                : 22 / 22
+VERDICT                 : FONCTIONNEL
+JSON : work/modele_3_niveaux/resultats.json
+reel {'disponible': True, 'phrases': 64, 'encodees': 61, 'refus': 3, 'corps_neutres': 61, 'miroir_canonique': 61, 'deterministe': 61}
+gate code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push de la robustesse du banc (sous-module optionnel) et audits finaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"`porte-trois-niveaux` 99ᵉ porte verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).\",\n            \"`porte- … [700 caractères tronqués]`
+
+  ```
+started background job bash-734
+  ```
+
+- **job_output** `{"job_id": "bash-734", "timeout_ms": 180000, "wait": true}`

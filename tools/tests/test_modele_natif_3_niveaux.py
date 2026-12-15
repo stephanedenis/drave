@@ -20,8 +20,9 @@ def main():
     assert r["n1"]["refus"]["vide"] == 4 and r["n1"]["refus"]["canonique_malforme"] == 3
     assert r["n1"]["questions_parsees"]["n"] == 24
     assert r["n1"]["questions_variantes"]["n"] == r["n1"]["questions_variantes"]["total"] == 72
-    assert r["n1"]["reel_neutre"]["encodees"] == 61 and r["n1"]["reel_neutre"]["refus"] == 3
-    assert r["n1"]["reel_neutre"]["miroir_canonique"] == 61
+    if r["n1"]["reel_neutre"].get("disponible"):
+        assert r["n1"]["reel_neutre"]["encodees"] == 61 and r["n1"]["reel_neutre"]["refus"] == 3
+        assert r["n1"]["reel_neutre"]["miroir_canonique"] == 61
     assert r["n1"]["questions_refus"]["n"] == 6
     assert r["n2"]["conformite"]["n"] == 5
     assert r["n2"]["noyau"]["n"] == r["n2"]["noyau"]["total"]

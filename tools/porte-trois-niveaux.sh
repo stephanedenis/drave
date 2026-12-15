@@ -49,7 +49,8 @@ assert d["n1"]["refus"]["vide"] == 4 and d["n1"]["refus"]["canonique_malforme"] 
 assert d["n1"]["questions_parsees"]["n"] == 24
 assert d["n1"]["questions_variantes"]["n"] == d["n1"]["questions_variantes"]["total"] == 72
 assert d["n1"]["questions_refus"]["n"] == 6
-assert d["n1"]["reel_neutre"]["encodees"] == 61 and d["n1"]["reel_neutre"]["miroir_canonique"] == 61
+if d["n1"]["reel_neutre"].get("disponible"):
+    assert d["n1"]["reel_neutre"]["encodees"] == 61 and d["n1"]["reel_neutre"]["miroir_canonique"] == 61
 assert d["n2"]["conformite"]["n"] == 5 and d["n2"]["conformite"]["total"] == 5
 assert d["n2"]["noyau"]["n"] == d["n2"]["noyau"]["total"]
 assert d["n2"]["falsificateurs"] == d["n2"]["occurrences"] == 36

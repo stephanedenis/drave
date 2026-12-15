@@ -46,6 +46,7 @@
    "total": 6
   },
   "reel_neutre": {
+   "disponible": true,
    "phrases": 64,
    "encodees": 61,
    "refus": 3,
