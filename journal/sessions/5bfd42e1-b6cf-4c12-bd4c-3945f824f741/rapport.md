@@ -7,29 +7,32 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 2.5 h |
-| Tours | 1 |
-| Messages | 191 |
-| Appels d'outils | 294 |
+| Durée | 4.3 h |
+| Tours | 2 |
+| Messages | 203 |
+| Appels d'outils | 309 |
 | Fichiers touchés | 14 |
-| Commandes | 228 |
+| Commandes | 239 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
 
 - **create** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
+- **complete** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — avance sur les travaux ne nécessitant pas de FPGA
 
+**Tour 2** — commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*294 appels d'outils.* Actions notables :
+*298 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +48,60 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 246 autres
+- … et 249 autres
 
 **Synthèse produite :**
 
-⏵ Ajustement d'horodatage et commit final du plan de session
+⏵ Bilan des travaux non-FPGA livrés
+
+Quatre résultats mesurés, écrits, committés — tous hors FPGA.
+
+\## 1. N6.6f — le moteur exécute les blocs `identite` et `flou` (`4b6242b09`)
+- `tools/drvm_infere.py --rsn-fichier/--rsn-texte --rsn-blocs identite,flou` produit un document RSN **valide**, **identique au codec** (`4cfe5c19…` sur l’article 1) et trace son identité.
+- **11/11 contrôles** : déterminisme, mélange (même produit / hash différent), kind inconnu et bloc manquant → `RSN_BLOC` code 3, document corrompu → `RSN_HASH` code 3.
+- `porte-rsn` passe de 6 à **8 cas** (8 s) ; les 5 portes moteur liées (`drvm-listes`, `n3-court`, `n3-moteurs`, `n3-route`, `n3-variante`) restent vertes.
+- Fiche : `reports/rapport-rsn-blocs.md` · JSON : `reports/rsn-blocs.json`.
+
+\## 2. Critère palier 1 v2 — pré-enregistré puis mesuré (`3dd10e161`, `ae2998116`, `a644bc0ca`)
+- Critère réécrit dans `docs/pilotage/natif-plan.md` § 6 bis : top-40/T=0,5, 3 prompts × 200 octets, UTF-8 strict, V14 ≥ 0,50, aucune boucle, ≥ 2/3 GV + ciment ≥ 0,40.
+- Graine pré-enregistrée 1 234 : **q28 142 M refusé d’une seule règle** (boucle de 8 o, ` au rang au rang`, 1/3 sorties), **73 M refusé de deux**, **34 M de trois** ; contrôles aléatoire/unigramme refusés.
+- Robustesse exploratoire 3 graines : **q28 passe 2/3**, le 73 M **1/3**.
+- Fiche : `reports/rapport-palier1-critere.md` · JSON : `reports/palier1-critere.json`, `reports/palier1-critere-seeds.json`.
+
+\## 3. N4.9 — consignes courtes sur le 142 M q28 (`f562e40ca`, corrigé `faa5df791`)
+- Sur 10 mots tenus à l’écart : **35/40** au 142 M q28 (préfixe, protocole N4.8), **27–31/40** au 34 M pré-entraîné (`mix1024-60k`, lr 1e-4/2e-4), 0/40 avant SFT, 0 overlap.
+- Le 0/40 de N4.8 venait de son init (`/tmp/drave-n0-prof20k-5.pt`), **absente et non rejouée**.
+- **Exact 0/40** : l’arrêt n’est pas appris (pas de jeton de fin) — prochaine action nommée.
+- Fiche : `reports/rapport-n4-consignes-142m.md` · JSON : `reports/n4-consignes-142m.json`.
+
+\## 4. N2 — porte propre : nouveau meilleur au 142 M q28 (`4fc9a7466`)
+- **2,6835** en validation (**test 2,7368**), soit **−0,1021** sous le chiffre publié 2,7856 (36 % de l’écart comblé) ; il reste **0,1835** avant le seuil 2,5.
+- Contrôles : 34 M lr 1e-4 **2,7551** ; 73 M aléatoire **2,8533** ; 73 M init palier 1 **2,9303** ; déterministes, permutation sensible (724–2 113), test > val.
+- Fiche : `reports/rapport-n2-porte-propre-142m.md` · JSON : `reports/n2-porte-propre-142m.json`.
+
+\## État et vérifications
+- `en-c
+… [463 caractères tronqués]
+
+### Tour 2 — commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Inspect working tree, submodule and branch state
+- bash — Look for daily planning conventions
+- bash — Inspect pending journal and submodule diffs
+- bash — Check planning conventions and journal notes block
+- bash — Inspect submodule changes and remote
+- bash — Check submodule branch and remote
+- bash — Check whether deepseek-flash commit exists in submodule history
+- bash — Commit and push submodule deepseek-flash change
+- bash — Read human relations method for reporting and plans
+- bash — Commit journal regeneration and submodule pointer
+- job_output
+
+**Synthèse produite :**
+
+⏵ Commit de la régénération journal + pointeur du sous-module, puis push
 
 ## 3. Travail accompli
 
@@ -114,7 +166,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 188 autres
+- … et 199 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -258,4 +310,6 @@
 - N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un accident de tirage" 2>&1 | tail -3
 - N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,930
 - journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés" 2>&1 | tail -3
+- politique — modèle deepseek-flash (README, llm.py, retro_traduction.py)" 2>&1 | tail -2 && git push origin master 2>&1 | tail -2
+- journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash" 2>&1 | tail -3; git status --short | head
 

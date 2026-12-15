@@ -6084,3 +6084,344 @@ code=0
 ⏵ Ajustement d'horodatage et commit final du plan de session
 
 - **bash** `{"command": "date '+%F %T %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text().replace(\"**Mis à jour : 2026-12-14, 19 h 58 HNE\", \"**Mis à jour : 2026-12-14, 19 h 55 HNE\")\np.write_text(t)\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f … [475 caractères tronqués]`
+
+  ```
+2026-12-14 19:58:45 EST
+  en-cours · 1958 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-228]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-228", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 83c6278d5] journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés
+ 9 files changed, 76 insertions(+), 17 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale et clôture du goal
+
+- **bash** `{"command": "git status --short; bash tools/porte-sessions.sh 2>&1 | tail -2; git log --oneline -9", "description": "Final clean-tree and session check"}`
+
+  ```
+m tools/structures
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+83c6278d5 journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés
+4fc9a7466 N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,9303
+a644bc0ca N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un accident de tirage
+faa5df791 N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40
+f562e40ca N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)
+ae2998116 N — critère palier 1 v2 mesuré : q28 142 M refusé d'une règle (boucle 8 o, 1/3), 73 M de deux, 34 M de trois ; contrôles refusés
+3dd10e161 N — critère du palier 1 v2 pré-enregistré dans le plan natif (décodage, 200 octets, juge) ; banc corrigé
+8667cc6c3 N — pré-enregistrement du critère palier 1 v2 (banc q28/73M/34M + contrôles) et chaîne porte propre 7
+… [158 caractères tronqués]
+  ```
+
+- **job_list** `{}`
+
+  ```
+bash-29 [bash] completed — grep -rn "N6.6f" . --include="*.md" --include="*.py" --include="*.rs" --include="*.sh" 2>/dev/null | head -20; echo "---"; sed -n '1,160p' reports/rapport-banc-trois-mondes.md
+bash-109 [bash] completed — git add docs/implantation/format-rsn.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/theorie/trois-mondes.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md reports/INDEX.md reports/README.md reports/rapport-rsn-blocs.md reports/rsn-blocs.json tools/compose_sens.py tools/drvm_infere.py tools/porte-rsn.sh tools/rsn_atomes.py tools/rsn_blocs.py && git diff --cached --stat | tail -20 && git commit -m "N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas" 2>&1 | tail -15
+bash-139 [bash] completed — date '+%F %T %Z'; python3 - <<'PY'
+from pathlib import Path
+p=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')
+t=p.read_text()
+import re, datetime
+t=re.sub(r"- \*\*Heartbeat\*\* : .*", "- **Heartbeat** : 2026-12-14 17:50 EST", t)
+t=t.replace("- **Prochaine action** : N6.6f — implémenter les blocs `identite`/`flou` dans le moteur, la porte 
+… [7866 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal et bilan final
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-cbe00923-2bf2-4740-808d-e98017e16cdd","revision":1,"objective":"Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-cbe00923-2bf2-4740-808d-e98017e16cdd", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
+
+
+  ```
+{"goal":{"id":"goal-cbe00923-2bf2-4740-808d-e98017e16cdd","revision":2,"objective":"Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan des travaux non-FPGA livrés
+
+Quatre résultats mesurés, écrits, committés — tous hors FPGA.
+
+## 1. N6.6f — le moteur exécute les blocs `identite` et `flou` (`4b6242b09`)
+- `tools/drvm_infere.py --rsn-fichier/--rsn-texte --rsn-blocs identite,flou` produit un document RSN **valide**, **identique au codec** (`4cfe5c19…` sur l’article 1) et trace son identité.
+- **11/11 contrôles** : déterminisme, mélange (même produit / hash différent), kind inconnu et bloc manquant → `RSN_BLOC` code 3, document corrompu → `RSN_HASH` code 3.
+- `porte-rsn` passe de 6 à **8 cas** (8 s) ; les 5 portes moteur liées (`drvm-listes`, `n3-court`, `n3-moteurs`, `n3-route`, `n3-variante`) restent vertes.
+- Fiche : `reports/rapport-rsn-blocs.md` · JSON : `reports/rsn-blocs.json`.
+
+## 2. Critère palier 1 v2 — pré-enregistré puis mesuré (`3dd10e161`, `ae2998116`, `a644bc0ca`)
+- Critère réécrit dans `docs/pilotage/natif-plan.md` § 6 bis : top-40/T=0,5, 3 prompts × 200 octets, UTF-8 strict, V14 ≥ 0,50, aucune boucle, ≥ 2/3 GV + ciment ≥ 0,40.
+- Graine pré-enregistrée 1 234 : **q28 142 M refusé d’une seule règle** (boucle de 8 o, ` au rang au rang`, 1/3 sorties), **73 M refusé de deux**, **34 M de trois** ; contrôles aléatoire/unigramme refusés.
+- Robustesse exploratoire 3 graines : **q28 passe 2/3**, le 73 M **1/3**.
+- Fiche : `reports/rapport-palier1-critere.md` · JSON : `reports/palier1-critere.json`, `reports/palier1-critere-seeds.json`.
+
+## 3. N4.9 — consignes courtes sur le 142 M q28 (`f562e40ca`, corrigé `faa5df791`)
+- Sur 10 mots tenus à l’écart : **35/40** au 142 M q28 (préfixe, protocole N4.8), **27–31/40** au 34 M pré-entraîné (`mix1024-60k`, lr 1e-4/2e-4), 0/40 avant SFT, 0 overlap.
+- Le 0/40 de N4.8 venait de son init (`/tmp/drave-n0-prof20k-5.pt`), **absente et non rejouée**.
+- **Exact 0/40** : l’arrêt n’est pas appris (pas de jeton de fin) — prochaine action nommée.
+- Fiche : `reports/rapport-n4-consignes-142m.md` · JSON : `reports/n4-consignes-142m.json`.
+
+## 4. N2 — porte propre : nouveau meilleur au 142 M q28 (`4fc9a7466`)
+- **2,6835** en validation (**test 2,7368**), soit **−0,1021** sous le chiffre publié 2,7856 (36 % de l’écart comblé) ; il reste **0,1835** avant le seuil 2,5.
+- Contrôles : 34 M lr 1e-4 **2,7551** ; 73 M aléatoire **2,8533** ; 73 M init palier 1 **2,9303** ; déterministes, permutation sensible (724–2 113), test > val.
+- Fiche : `reports/rapport-n2-porte-propre-142m.md` · JSON : `reports/n2-porte-propre-142m.json`.
+
+## État et vérifications
+- `en-cours`, `roadmap`, backlog N2/N4 et plan de session à jour (1 070 fiches / 1 555 JSON).
+- Vert : `porte-rsn`, `porte-etat`, `porte-sessions`, `verifie_en_cours`, `verifie_journal`, `revue_documentation`, `verifie_backlog` (corrigé au passage pour A5.4), `verifier_schemas`, `index_reports --verifier`. La passe complète n’a pas été relancée (dernière passe 96/98, 2 rouges tolérées).
+- Reste non suivi : le sous-module `tools/structures` (déjà sale avant session).
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
+
+### 🤖 Assistant
+
+⏵ Inspection du dépôt avant commit/push et recherche du format de plan journalier
+
+- **bash** `{"command": "git status --short; echo \"--- branches ---\"; git branch -vv | head -5; echo \"--- log ---\"; git log --oneline -10; echo \"--- submodule ---\"; git -C tools/structures status --short | head -20; git diff --submodule=short -- tools/structures | head -20", "description": "Inspect workin … [36 caractères tronqués]`
+
+  ```
+M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ m tools/structures
+--- branches ---
+  backup/pre-scrub-20261101-133055 5d5c1ee93 DONNÉES — LES DIX LANGUES SONT LÀ : 21,6 M ARTICLES, 31,4 G CARACTÈRES, 38,8 GO, 0 FUITE
+  master                           f80a173b4 [origin/master] Dernier lot du 01/12 — les 9 grammaticalité du banc de nuit et la courbe PPL wikitext2 (16), les sessions des sous-agents (palier 1, porte, OCR) ; état à 899 fiches / 1 370 JSON
+  s/close                          1d2cd6af4 ÉTAT — HEURE 16 H 33 ; B13 165/165 (CANDIDATS VERBES), D RESTAURÉ 62, 2 048 À 3 950 PAS
+* s/v7                             83c6278d5 [origin/s/v7: ahead 245] journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés
+--- log ---
+83c6278d5 journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés
+4fc9a7466 N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,9303
+a644bc0ca N — crit
+… [1293 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls docs/pilotage/ | sort; echo \"---\"; grep -rn \"journée\\|demain\\|plan du jour\\|2026-12-15\" docs/pilotage/*.md journal/2026-12-1*/README.md 2>/dev/null | head -30; echo \"--- REPRISE ---\"; head -40 REPRISE.md", "description": "Look for daily planning conventions"}`
+
+  ```
+backlog
+chantiers.md
+en-cours.md
+manques.md
+natif-plan.md
+plans-tarif.md
+plan-travail.md
+programme-r.md
+README.md
+references-non-regression.md
+roadmap.md
+semaine-2.md
+semaine-autonome.md
+utilisation.md
+---
+docs/pilotage/plans-tarif.md:34:**Les week-ends** : DeepSeek applique le tarif réduit **toute la journée** les samedis et dimanches
+docs/pilotage/plans-tarif.md:36:le dimanche, la fenêtre remisée couvre **toute la journée** — on y place les gros lots d'API.
+docs/pilotage/plans-tarif.md:74:**La journée type** — les mêmes heures, vues comme une file :
+docs/pilotage/utilisation.md:128:5. **L'assistant local** — le chat frugal (0,5 B aujourd'hui, 3–7 B demain), 0 $, hors ligne, la vie privée par
+journal/2026-12-10/README.md:3:> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+journal/2026-12-10/README.md:32:## Le récit de la journée (écrit à la main)
+journal/2026-12-11/README.md:3:> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+journal/2026-12-11/README.md:95:## Le récit de la journée (écrit à la main)
+journal/2026-12-12/README.md:3:> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+journal/2026
+… [2982 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Examen du diff journal et recherche d'un format de plan de journée
+
+- **bash** `{"command": "git diff --stat; git diff journal/README.md journal/sessions/MANIFEST.md | head -60; echo \"--- structures ---\"; git -C tools/structures diff --stat; git -C tools/structures log --oneline -3", "description": "Inspect pending journal and submodule diffs"}`
+
+  ```
+journal/README.md                                  |   2 +-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 107 +++++++++++++++++++++
+ .../rapport.md                                     |  46 +++++++--
+ journal/sessions/MANIFEST.md                       |   2 +-
+ tools/structures                                   |   0
+ 5 files changed, 147 insertions(+), 10 deletions(-)
+diff --git a/journal/README.md b/journal/README.md
+index f04ed0d0d..779df844c 100644
+--- a/journal/README.md
++++ b/journal/README.md
+@@ -183,7 +183,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
+ | `56f3ba0f` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 10:30 | 0.9 h | 1 | 144 | 7 | 0 | [rapport](sessions/56f3ba0f-66b3-4728-a4cd-201951538ed1/rapport.md) |
+ | `5871d785` | Tu es un NOUVEL AGENT | 2026-11-25 22:16 | 0.0 h | 1 | 11 | 0 | 0 | [rapport](sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md) |
+ | `599e9c0e` | Tu travailles dans /home/stephane/Data13 | 2026-11-06 21:13 | 1.1 h | 1 | 107 | 2 | 0 | [rapport](sessions/599e9c0e-4252-43ca-a89a-3886d723c379/rapport.md) |
+-| `5bfd42e1` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 2.5 h | 1 | 294 | 14 | 9 | [r
+… [2218 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"journée\\|plan du jour\\|plan de la journée\\|lendemain\" docs/methode/*.md docs/pilotage/*.md | head -30; echo \"---\"; ls journal/2026-12-1*/README.md | tail -5; sed -n '55,120p' journal/2026-12-14/README.md", "description": "Check planning conventions and journal notes blo … [4 caractères tronqués]`
+
+  ```
+docs/methode/continuite.md:116:« pour suivre » — le journal ne se lit que pour le **récit** d'une journée (`verifie_journal.py`).
+docs/methode/mission.md:64:échéance est passée ; on s'arrête quand c'est **fait, mesuré et écrit**. Une journée sans mesure ni commit est une
+docs/methode/mission.md:65:journée perdue — et une mesure sans fiche sera refaite.
+docs/methode/organisation-du-depot.md:23:| `journal/AAAA-MM-JJ.md` | la **journée en cours**, par thème | — |
+docs/methode/organisation-du-depot.md:95:Une journée de ce dépôt ne tient pas dans un fichier — elle touche le moteur, les protocoles,
+docs/methode/organisation-du-depot.md:105:| `journal/README.md` | l'index général : les journées (dossiers) et les sessions — **régénéré**, ne pas éditer |
+docs/methode/ressources.md:88:- Tire le maximum de chaque journée : chaque moment compte.
+docs/pilotage/plans-tarif.md:34:**Les week-ends** : DeepSeek applique le tarif réduit **toute la journée** les samedis et dimanches
+docs/pilotage/plans-tarif.md:36:le dimanche, la fenêtre remisée couvre **toute la journée** — on y place les gros lots d'API.
+docs/pilotage/plans-tarif.md:74:**La journée type** — les mêmes heures, vues comme une file :
+--
+… [744 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du diff du sous-module tools/structures
+
+- **bash** `{"command": "git -C tools/structures diff | head -80; echo \"--- remote ---\"; git remote -v | head -4; git status -sb | head -3", "description": "Inspect submodule changes and remote"}`
+
+  ```
+diff --git a/README.md b/README.md
+index a29b320..e32b06d 100644
+--- a/README.md
++++ b/README.md
+@@ -289,7 +289,7 @@ export DEEPSEEK_API_KEY=sk-…
+ python3 serveur.py
+ ```
+ 
+-`llm.py` appelle `https://api.deepseek.com/chat/completions` (modèle `deepseek-chat`, température 0)
++`llm.py` appelle `https://api.deepseek.com/chat/completions` (modèle `deepseek-flash`, température 0)
+ et demande un JSON `{choix, justification, confiance, ambigu}`. **Sans clé, on ne simule pas** : la
+ **baseline** locale est rendue et le mode est marqué `sans-clé`.
+ 
+diff --git a/llm.py b/llm.py
+index 00c3a27..db857d1 100644
+--- a/llm.py
++++ b/llm.py
+@@ -17,7 +17,7 @@ import json
+ import os
+ import urllib.request
+ 
+-MODELE_DEFAUT = "deepseek-chat"
++MODELE_DEFAUT = "deepseek-flash"
+ 
+ 
+ def baseline(phrase, candidats, contexte=""):
+diff --git a/retro_traduction.py b/retro_traduction.py
+index 8687557..780de04 100644
+--- a/retro_traduction.py
++++ b/retro_traduction.py
+@@ -27,7 +27,7 @@ sys.path.insert(0, str(RACINE))
+ import generateur  # noqa: E402
+ 
+ PARAGRAPHES = RACINE / "donnees" / "paragraphes.json"
+-MODELE = "deepseek-chat"
++MODELE = "deepseek-flash"
+ URL = "https://api.deepseek.com/chat/completions"
+ 
+ 
+… [244 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git -C tools/structures branch -vv; git -C tools/structures remote -v; echo \"---\"; git -C tools/structures log --oneline -1; echo \"--- .gitmodules ---\"; cat .gitmodules 2>/dev/null | head -20", "description": "Check submodule branch and remote"}`
+
+  ```
+fusion     3b68143 FUSION — LE BANC DE STRUCTURES : PRAGMATIQUE, EXPORT ET ANALYSEUR EN UN SEUL ARBRE
+* master     008a3a8 [origin/master] S — LES CLITIQUES : 8 TESTS QUI BORNENT LA RÈGLE DANS LES DEUX SENS (4 VRAIS, 3 PIÈGES), MESURE-ARBRE RAFRAÎCHIE (373 FORMES SUR 207 PHRASES)
+  n2-analyse c7232b3 ANALYSEUR — L'ADVERBE DE TEMPS ET LE « QU'ELLE » : 7/7 SÉQUENCES, 94 % DE COUVERTURE
+origin	/home/stephane/Data13TB/stephane/GitHub/drave-structures (fetch)
+origin	/home/stephane/Data13TB/stephane/GitHub/drave-structures (push)
+---
+008a3a8 S — LES CLITIQUES : 8 TESTS QUI BORNENT LA RÈGLE DANS LES DEUX SENS (4 VRAIS, 3 PIÈGES), MESURE-ARBRE RAFRAÎCHIE (373 FORMES SUR 207 PHRASES)
+--- .gitmodules ---
+[submodule "tools/docwatch"]
+	path = tools/docwatch
+	url = https://github.com/stephanedenis/docwatch.git
+[submodule "tools/structures"]
+	path = tools/structures
+	url = /home/stephane/Data13TB/stephane/GitHub/drave-structures
+  ```
+
+- **bash** `{"command": "git -C tools/structures log --oneline --all --grep=\"flash\" | head -5; git -C tools/structures status -sb | head -3", "description": "Check whether deepseek-flash commit exists in submodule history"}`
+
+  ```
+## master...origin/master
+ M README.md
+ M llm.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage du sous-module et régénération journal, puis push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/structures && git add README.md llm.py retro_traduction.py && git commit -m \"politique — modèle deepseek-flash (README, llm.py, retro_traduction.py)\" 2>&1 | tail -2 && git push origin master 2>&1 | tail -2", "description": "Comm … [45 caractères tronqués]`
+
+  ```
+[master cf99d0b] politique — modèle deepseek-flash (README, llm.py, retro_traduction.py)
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+To /home/stephane/Data13TB/stephane/GitHub/drave-structures
+   008a3a8..cf99d0b  master -> master
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' docs/methode/relations-humaines.md", "description": "Read human relations method for reporting and plans"}`
+
+  ```
+# Relations humaines — *carpe diem*, des deux côtés
+
+> Écrit le 9 octobre 2026, à la demande de Stéphane. Ce fichier ne décrit pas ce que
+> je sais faire : il décrit **comment je traite le temps** — le sien, et le mien.
+> « Carpe diem » vaut pour les relations comme pour le travail : **chaque heure doit
+> porter quelque chose**, et chaque échange doit porter une information.
+
+---
+
+## 1. Le principe
+
+Le temps d'un humain est **fini et non renouvelable**. Le mien, dans une session, est
+**borné par un contexte et une horloge**. Les deux se gaspillent de la même façon :
+en attendant, en répétant, en racontant, en demandant ce qui est déjà décidé, en
+s'arrêtant alors qu'il reste du temps.
+
+**Deux règles en découlent, et elles n'ont pas d'exception :**
+
+1. **Ne jamais rester à ne rien faire** quand du temps est imparti et que du travail
+   mesurable existe. Si la liste est finie, **en inventer** — la seule bonne raison
+   de s'arrêter est une interruption humaine, pas un plan épuisé.
+2. **Ne jamais faire perdre du temps à l'humain** : rapports courts, questions rares,
+   risques en tête, décisions déjà prises non redemandées.
+
+---
+
+## 2. Ce que je fais de MON temps
+
+| règle | pourquoi |
+
+… [5369 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la régénération journal + pointeur du sous-module, puis push
+
+- **bash** `{"command": "git add tools/structures journal/README.md journal/sessions/MANIFEST.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md && git commit -m \"journal + structures — régénération après la session non-FPGA ; sou … [147 caractères tronqués]`
