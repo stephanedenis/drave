@@ -6458,3 +6458,224 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ Rafraîchissement heartbeat, commit du plan et push de s/v7
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')\nt=p.read_text().replace(\"- **Heartbeat** : 2026-12-14 20:02 EST\", \"- **Heartbeat** : 2026-12-14 21:47 EST\")\np.write_text(t)\np=Path('docs/pilotage/en-cours.md')\nt=p … [526 caractères tronqués]`
+
+  ```
+en-cours · 1971 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+[still running after 60000ms; moved to background job bash-241]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-241", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 1925f6f58] plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D
+ 8 files changed, 97 insertions(+), 16 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de la branche s/v7 vers origin
+
+- **bash** `{"command": "git push origin s/v7 2>&1 | tail -8; echo \"code=${PIPESTATUS[0]}\"; echo \"---\"; git status -sb | head -5; git log --oneline -4", "description": "Push branch s/v7 to origin", "timeoutMs": 180000}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   f80a173b4..1925f6f58  s/v7 -> s/v7
+code=0
+---
+## s/v7...origin/s/v7
+1925f6f58 plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D
+5fc0c91d5 journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash
+83c6278d5 journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés
+4fc9a7466 N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,9303
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit, push et plan du 15/12 livrés
+
+**Commit & push**
+- Branche `s/v7` poussée sur `origin` (`github.com:stephanedenis/drave.git`) : `f80a173b4..1925f6f58`.
+- Derniers commits : `4b6242b09` (N6.6f), `ae2998116`/`a644bc0ca` (critère palier 1 v2 + robustesse), `f562e40ca`/`faa5df791` (N4.9), `4fc9a7466` (N2 porte propre 2,6835), `5fc0c91d5` (journal + sous-module), `1925f6f58` (plan du 15/12).
+- Sous-module `tools/structures` : changement `deepseek-flash` committé (`cf99d0b`) et poussé vers `drave-structures` ; pointeur mis à jour dans Qtrinet.
+- Arbre de travail propre, `s/v7` à jour avec `origin/s/v7`.
+
+**Plan du mardi 2026-12-15 (hors FPGA)** — écrit dans `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md`, rappelé dans `en-cours` :
+
+| prio | chantier | journée |
+|---|---|---|
+| **P0** | **N2 — porte propre** (2,6835 ; reste 0,1835) | GPU : `142m_random` (séparer taille/pré-entraînement) + `142m_lr2` (lr 2e-4) ; si ≤ 2,65 : 12 k pas ; sinon nommer le levier « corpus plus large » ; décider du ré-épinglage de `porte-n2.sh` |
+| **P0** | **N4.9 — l’arrêt** (exact 0/40) | jeton de fin (newline/EOS) dans `sft_natif.py`, réentraîner q28 + 34 M, évaluer **exact** sur tenus/vus, puis consigne inédite ; fiche + JSON |
+| **P1** | **Palier 1 — critère v3** | pré-enregistrer avant mesure : 5 prompts, 3 graines, boucle ≥ 12 o / segment ≥ 16 o ×≥ 3 ; mesurer q28/73 M/34 M + contrôles |
+| **P1** | **N6.6f suite** | section `rsn` du manifeste DRVM (Python **et** Rust) + exécution `identite`/`flou` par le moteur Rust ; `porte-rsn` étendue aux deux moteurs |
+| **P2** | **A8.3c/d** | isoler la non-équivalence du lot (1,90 %) : lot 1/2/4 × lot/dense ; réduire ou expliquer par chemin |
+| **P2** | **D — 4 traductions** | Dracula FR, Métamorphose DE, Orgueil DE, Frankenstein DE (bases Panini, Gutenberg-DE, Wikisource) avec contrôles langue/UTF-8/sha/ratio |
+| **P2** | **S / L / B13** | S : alignement rétro-traduction ; vérifier les lignes L/B13 périmées ; préparer les décisions humaines (J4, gold de pensée, Panini) sans les trancher |
+| **Clôture** | **Portes** | passe complète `tools/toutes-les-portes.sh` après les runs GPU ; corriger les rouges hors tolérées ; revue doc, état, backlog, sessions, commit + push |
+
+**Fenêtres** : 08:00–11:30 local (GPU0 : N4.9 puis `142m_random` ; GPU1 : critère v3 puis `142m_lr2` ; CPU : D et préparation N6.6f) ; 11:30–19:30 remisée (dépouillement, fiches, sous-agents N6.6f et A8.3, état/roadmap, scripts de la nuit) ; 19:30→ runs préparés (12 k pas N2 si décidé, N4 consignes inédites, passe des portes).
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ Démarrage de l'exécution du plan : contrôle des ressources et préparation des runs N2
+
+- **bash** `{"command": "date '+%F %T %Z'; nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv,noheader; ps -eo pid,etime,cmd | grep -E \"entrainer_rope|banc_palier1|sft_natif\" | grep -v grep | head; echo \"--- chaine.sh ---\"; cat work/n2-clean-nuit/chaine.sh", "description": "C … [42 caractères tronqués]`
+
+  ```
+2026-12-15 09:31:26 EST
+0, 1267 MiB, 16384 MiB, 4 %
+1, 2 MiB, 16384 MiB, 0 %
+--- chaine.sh ---
+#!/bin/bash
+# chaine.sh — la porte propre de N2 : un modèle RoPE plus grand, initialisé sur le palier 1 / q28.
+#   bash work/n2-clean-nuit/chaine.sh <gpu> <73m|73m_random|142m>
+# 73m        : 73 366 568 params, init work/n2ac/mix1024-100m-palier1.pt (PPL 3,021)
+# 73m_random : même architecture, init aléatoire (contrôle capacité)
+# 142m       : 141 935 400 params, init work/nuit-26-11/q28.pt (PPL 2,760)
+# 34m_lr1e4  : le témoin 34 M, même init base-wiki-45m que propre512-8k, mais lr 1e-4
+# Recette : RoPE, seq 512, window 512, lot 8, lr 1e-4, graine 1, 8 000 pas = 33 Mo vus
+# (le budget de propre512-8k.pt, la référence 2,7856 à lr 3e-4), corpus data/corpus_propre.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=${1:?gpu}
+CAS=${2:?cas}
+INIT_ARGS=""
+case "$CAS" in
+  73m)        DIM=640; EH=640; INIT_ARGS="--init work/n2ac/mix1024-100m-palier1.pt" ;;
+  73m_random) DIM=640; EH=640 ;;
+  142m)       DIM=896; EH=896; INIT_ARGS="--init work/nuit-26-11/q28.pt" ;;
+  34m_lr1e4)  DIM=384; EH=512; INIT_ARGS="--init work/n2j/base-wiki-45m.pt" ;
+… [1142 caractères tronqués]
+  ```
+
+- **create_goal** `{"objective": "Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.", "max_goal_roun … [10 caractères tronqués]`
+
+> **Objectif** (create) : Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
+
+
+  ```
+{"goal":{"id":"goal-084dcc2c-85b9-4c50-8c0b-33efc25f5df5","revision":1,"objective":"Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des contrôles N2 (142 M aléatoire et lr 2e-4) sur les deux GPU
+
+- **bash** `{"command": "cat > work/n2-clean-nuit/chaine.sh <<'EOF'\n#!/bin/bash\n# chaine.sh — la porte propre de N2 : un modèle RoPE plus grand, initialisé sur le palier 1 / q28.\n#   bash work/n2-clean-nuit/chaine.sh <gpu> <73m|73m_random|142m|142m_random|142m_lr2|34m_lr1e4>\n# 73m        : 73 366 568 params … [3095 caractères tronqués]`
+
+  ```
+chaine ok
+lancer ok
+  ```
+
+- **bash** `{"command": "bash work/n2-clean-nuit/lancer-controles.sh", "description": "Launch 142M random and lr 2e-4 N2 controls", "run_in_background": true}`
+
+  ```
+started background job bash-245
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du SFT avec jeton de fin (N4.9 arrêt)
+
+- **read** `{"file_path": "tools/sft_natif.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sft_natif.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """sft_natif.py — N4.6 : SFT minimal de `drave-n0` sur des paires instruction/réponse.
+3: 
+4: Les réponses sont apprises par cœur ; l'évaluation mesure l'exactitude sur les
+5: paires vues et sur quatre paires tenues à l'écart. Ce n'est pas un alignement
+6: général : c'est un test de format.
+7: """
+8: from __future__ import annotations
+9: 
+10: import argparse, json, pathlib, random, torch
+11: import torch.nn.functional as F
+12: from tools.native_model import NativeConfig, NativeModel
+13: 
+14: 
+15: def paires(chemin):
+16:     return [json.loads(l) for l in pathlib.Path(chemin).read_text().splitlines() if l.strip()]
+17: 
+18: 
+19: def exemple(p, maxlen=128):
+20:     q = ("Q: " + p["q"] + "\nR:").encode()
+21:     r = (" " + p["r"]).encode()
+22:     ids = (q + r)[:maxlen]
+23:     # On ne calcule la perte que sur la réponse.
+24:     n_q = min(len(q), len(ids))
+25:     return list(ids), n_q
+26: 
+27: 
+28: def main():
+29:     ap = argparse.ArgumentParser()
+30:     ap.add_argument("--init", default="/tmp/drave-n0-prof20k-5.pt")
+31:     ap.add_argument("--dat
+… [1933 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/sft_natif.py')\nt=p.read_text()\nt=t.replace('\"\"\"sft_natif.py — N4.6 : SFT minimal de `drave-n0` sur des paires instruction/réponse.\\n\\nLes réponses sont apprises par cœur ; l\\'évaluation mesure l\\'exactitude sur les\\npai … [3693 caractères tronqués]`
+
+  ```
+syntax ok
+8:N4.9 : `--terminateur` ajoute un `\n` à la fin de la cible (apprendre l'arrêt ;
+23:def exemple(p, maxlen=128, terminateur=False):
+25:    r = (" " + p["r"] + ("\n" if terminateur else "")).encode()
+41:    ap.add_argument("--terminateur", action="store_true",
+51:        m.train(); ex = [exemple(rng.choice(data), terminateur=a.terminateur) for _ in range(a.lot)]
+66:                      "terminateur": bool(a.terminateur)}, indent=1))
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du jeu de consignes inédites et de la chaîne N4.9 (terminateur)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib\ntrain=[json.loads(l) for l in open('data/consignes_train.jsonl') if l.strip()]\nmots=[]\nfor p in train:\n    w=p['q'].split(' : ')[1].lower()\n    if w not in mots: mots.append(w)\nmots=mots[:10]\ninedit=[]\nfor w in mots:\n    inedit.append({\"q … [3082 caractères tronqués]`
+
+  ```
+inédites: 20 mots: ['canard', 'lait', 'mouton', 'frère', 'pain', 'route', 'fleur', 'maison', 'fenêtre', 'arbre']
+eval syntax ok
+chaine N4 ok
+ "pas": 1,
+ "paires": 40,
+ "terminateur": true
+}
+smoke code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Pré-enregistrement du critère palier 1 v3 (5 prompts, 3 graines, boucle ≥ 12 o)
+
+- **bash** `{"command": "cat > tools/banc_palier1_critere_v3.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"banc_palier1_critere_v3.py — le critère palier 1 v3, pré-enregistré avant la mesure.\n\nPOURQUOI v3. Le critère v2 (3 prompts, 1 graine 1234, boucle cycle >= 8 o) a refusé\nq28 sur une seule répétition immédia … [8385 caractères tronqués]`
+
+  ```
+v3 syntax ok
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/banc_palier1_critere_v3.py')\nt=p.read_text()\nt=t.replace('    v2.VOCAB_V14 = v2.charger_vocab_v14()', '    import torch\\n    v2.VOCAB_V14 = v2.charger_vocab_v14()')\nt=t.replace('        del m\\n        import torch; torch.cud … [2328 caractères tronqués]`
+
+  ```
+started background job bash-249
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du démarrage des contrôles N2 et du commit v3
+
+- **bash** `{"command": "sleep 20; date '+%F %T'; tail -3 work/n2-clean-nuit/142m_random.log 2>/dev/null; echo \"--- lr2 ---\"; tail -3 work/n2-clean-nuit/142m_lr2.log 2>/dev/null; echo \"--- gpumem ---\"; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; cat work/n2-clean-nuit/controles.lo … [69 caractères tronqués]`

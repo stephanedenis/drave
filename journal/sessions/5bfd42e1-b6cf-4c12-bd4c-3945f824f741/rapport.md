@@ -7,26 +7,29 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 4.3 h |
-| Tours | 2 |
-| Messages | 206 |
-| Appels d'outils | 312 |
+| Durée | 16.1 h |
+| Tours | 3 |
+| Messages | 219 |
+| Appels d'outils | 324 |
 | Fichiers touchés | 14 |
-| Commandes | 241 |
+| Commandes | 250 |
 | Sous-agents | 0 |
-| Commits | 12 |
+| Commits | 13 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
 
 - **create** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
 - **complete** — Avancer sur les travaux non-FPGA (hors A5.4) : livrer des résultats mesurés, écrits, committés — commencer par N6.6f (le moteur DRVM exécute les blocs identite/flou, avec porte, fiche, JSON, état, roadmap), puis préparer et lancer pendant la nuit la suite non-FPGA (N2/N4).
+- **create** — Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — avance sur les travaux ne nécessitant pas de FPGA
 
 **Tour 2** — commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
+
+**Tour 3** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -85,7 +88,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 2 — commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
 
-*14 appels d'outils.* Actions notables :
+*15 appels d'outils.* Actions notables :
 
 - bash — Inspect working tree, submodule and branch state
 - bash — Look for daily planning conventions
@@ -100,10 +103,53 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - job_output
 - bash — Write tomorrow plan in session plan and state next action
 - bash — Fix heartbeat, commit tomorrow plan
+- bash — Push branch s/v7 to origin
 
 **Synthèse produite :**
 
-⏵ Rafraîchissement heartbeat, commit du plan et push de s/v7
+⏵ Commit, push et plan du 15/12 livrés
+
+**Commit & push**
+- Branche `s/v7` poussée sur `origin` (`github.com:stephanedenis/drave.git`) : `f80a173b4..1925f6f58`.
+- Derniers commits : `4b6242b09` (N6.6f), `ae2998116`/`a644bc0ca` (critère palier 1 v2 + robustesse), `f562e40ca`/`faa5df791` (N4.9), `4fc9a7466` (N2 porte propre 2,6835), `5fc0c91d5` (journal + sous-module), `1925f6f58` (plan du 15/12).
+- Sous-module `tools/structures` : changement `deepseek-flash` committé (`cf99d0b`) et poussé vers `drave-structures` ; pointeur mis à jour dans Qtrinet.
+- Arbre de travail propre, `s/v7` à jour avec `origin/s/v7`.
+
+**Plan du mardi 2026-12-15 (hors FPGA)** — écrit dans `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md`, rappelé dans `en-cours` :
+
+| prio | chantier | journée |
+|---|---|---|
+| **P0** | **N2 — porte propre** (2,6835 ; reste 0,1835) | GPU : `142m_random` (séparer taille/pré-entraînement) + `142m_lr2` (lr 2e-4) ; si ≤ 2,65 : 12 k pas ; sinon nommer le levier « corpus plus large » ; décider du ré-épinglage de `porte-n2.sh` |
+| **P0** | **N4.9 — l’arrêt** (exact 0/40) | jeton de fin (newline/EOS) dans `sft_natif.py`, réentraîner q28 + 34 M, évaluer **exact** sur tenus/vus, puis consigne inédite ; fiche + JSON |
+| **P1** | **Palier 1 — critère v3** | pré-enregistrer avant mesure : 5 prompts, 3 graines, boucle ≥ 12 o / segment ≥ 16 o ×≥ 3 ; mesurer q28/73 M/34 M + contrôles |
+| **P1** | **N6.6f suite** | section `rsn` du manifeste DRVM (Python **et** Rust) + exécution `identite`/`flou` par le moteur Rust ; `porte-rsn` étendue aux deux moteurs |
+| **P2** | **A8.3c/d** | isoler la non-équivalence du lot (1,90 %) : lot 1/2/4 × lot/dense ; réduire ou expliquer par chemin |
+| **P2** | **D — 4 traductions** | Dracula FR, Métamorphose DE, Orgueil DE, Frankenstein DE (bases Panini, Gutenberg-DE, Wikisource) avec contrôles langue/UTF-8/sha/ratio |
+| **P2** | **S / L / B13** | S : alignement rétro-traduction ; vérifier les lignes L/B13 périmées ; préparer les décisions humaines (J4, gold de pensée, Panini) sans les trancher |
+| **Clôture** | **Portes** | passe complète `tools/toutes-les-portes.sh` après les runs GPU ; corriger les rouges hors tolérées ; revue doc, état, backlog, sessions, commit + push |
+
+**Fenêtres** : 08:00–11:30 local (GPU0 : N4.9 puis `142m_random` ; GPU1 : critère v3 puis `142m_lr2` ; CPU : D et préparation N6.6f) ; 11:30–19:30 remisée (dépouillement, fiches, sous-agents N6.6f et A8.3, état/roadmap, scripts de la nuit) ; 19:30→ runs
+… [75 caractères tronqués]
+
+### Tour 3 — go
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Check time, GPUs and current chain script
+- create_goal
+- bash — Extend N2 chain with 142M controls and launcher
+- bash — Launch 142M random and lr 2e-4 N2 controls
+- read
+- bash — Add terminator option to SFT and exact metrics to eval
+- bash — Prepare N4 terminator chain and smoke test
+- bash — Create pre-registered criterion v3 bench script
+- bash — Pre-register criterion v3 and commit with SFT terminator
+- bash — Check N2 controls started correctly
+- job_output
+
+**Synthèse produite :**
+
+⏵ Suivi du commit v3 et des contrôles N2
 
 ## 3. Travail accompli
 
@@ -168,7 +214,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 201 autres
+- … et 210 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -315,4 +361,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - politique — modèle deepseek-flash (README, llm.py, retro_traduction.py)" 2>&1 | tail -2 && git push origin master 2>&1 | tail -2
 - journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash" 2>&1 | tail -3; git status --short | head
 - plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D" 2>&1 | tail -3
+- N — critère palier 1 v3 pré-enregistré (5 prompts, 3 graines, boucle 12 o) ; N4.9 --terminateur dans sft_natif" 2>&1 | tail -3
 

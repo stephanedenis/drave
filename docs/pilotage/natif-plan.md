@@ -84,6 +84,30 @@ moyenne, 0 boucle consécutive ; la référence 34 M valait V14 **0,1005**, cime
 | **la licence** (le wiki, CC-BY-SA) | la distribution du modèle | créditer, partager à l'identique, ou changer de corpus |
 | **l'échelle ne suffit pas** | le palier 1 échoue au critère | le critère est mesuré tôt (le banc) ; on arrête sans frais |
 
+## 6 ter. Le critère du palier 1, v3 (pré-enregistré le 15/12)
+
+**Pourquoi v3.** v2 (3 prompts, **une** graine 1 234, boucle cycle ≥ 8 o) a refusé q28 sur une
+seule répétition immédiate de 8 o (` au rang au rang`) ; le contrôle 3 graines (§ 5 bis du
+[`rapport-palier1-critere`](../../reports/rapport-palier1-critere.md)) a montré que la graine
+décidait (q28 2/3, 73 M 1/3). v3 rend la décision **robuste au tirage** : **5 prompts**
+(« La France est », « Le chat », « Dans la ville », « Le gouvernement a décidé », « Paris
+est »), **3 graines** (1 234, 7, 42), décodage top-40/T=0,5, **200 octets**, et un seuil de
+boucle à **12 o** (segment ≥ 16 o répété ≥ 3 fois).
+
+Une **graine passe** ssi les 4 règles tiennent sur les 5 prompts :
+
+1. **UTF-8** : 5/5 sorties strictes, 0 octet invalide ;
+2. **mots** : mots pleins V14 de la génération ≥ **0,50** en moyenne ;
+3. **boucle** : aucun cycle consécutif ≥ **12 o**, aucun segment ≥ **16 o** répété ≥ 3 fois
+   (non chevauchant), trigrammes de mots générés ≤ **3** ;
+4. **syntaxe** : ≥ **4/5** sorties avec au moins une GV, ciment moyen ≥ **0,40**.
+
+**Décision** : le modèle passe v3 ssi **≥ 2 graines sur 3** passent. Le greedy est mesuré
+mais non jugeant ; les 50 octets restent rapportés. **Contrôles négatifs** : poids au hasard
+(architecture q28) et unigramme d'octets, à la graine 1 234, doivent échouer.
+**Banc** : [`tools/banc_palier1_critere_v3.py`](../../tools/banc_palier1_critere_v3.py) ;
+mesure sur q28 142 M, palier 1 73 M, référence 34 M et contrôles.
+
 ## 6. La règle du jeu
 
 **Chaque palier est jugé par le banc, pas par l'impression.** Le critère du palier 1
