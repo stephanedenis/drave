@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | 02:49 | `591b0816e` | A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 | 17:37 | `4b6242b09` | N6.6f — le moteur exécute les blocs identite et flou : document RSN valide, hash du codec (4cfe5c19), 11/11 contrôles, porte-rsn 8 cas | `format-rsn.md`, `en-cours.md`, `roadmap.md` (+25) |
 | 18:05 | `faa5df791` | N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40 | `N4-usage-sft.md`, `en-cours.md`, `roadmap.md` (+10) |
+| 21:43 | `5fc0c91d5` | journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash | `README.md`, `distribue.md`, `docs.md` (+10) |
 
 ## Chiffres du jour
 

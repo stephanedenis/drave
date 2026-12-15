@@ -8,8 +8,8 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-14 19:56 EST
-- **Prochaine action** : N2 porte propre **2,6835** (142 M q28) écrit et committé ; suites : contrôle 142 M aléatoire, lr, corpus plus large ; clôture de session.
+- **Heartbeat** : 2026-12-14 21:47 EST
+- **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
 - **Fait — N6.6f** (`4b6242b09`) : le moteur exécute les blocs `identite`/`flou` ; document RSN valide, identique au codec (`4cfe5c19…`), **11/11** contrôles, `RSN_BLOC`/`RSN_HASH` (code 3), porte `porte-rsn` **8 cas**.
@@ -17,3 +17,46 @@
 - **Fait — N4.9** (`f562e40ca`, correction `faa5df791`) : consignes courtes **35/40** mots tenus au 142 M (préfixe), **27–31/40** au 34 M pré-entraîné (base 0/40) ; **exact 0/40** (arrêt non appris) ; N4.8 (0/40) init absente.
 - **En cours — nuit N2** : `work/n2-clean-nuit/` — GPU1 : 73 M (init palier 1), 73 M aléatoire, 34 M lr 1e-4 ; GPU0 : 142 M (init q28) après critère et N4 ; mesures `porte-n2.sh --mode mesure` + courbes.
 - **Fait — N2 porte propre** (`N2` résultat) : 142 M q28 **2,6835** val / 2,7368 test (référence 2,7856 ; −0,1021 ; reste 0,1835) ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M init palier 1 2,9303 ; déterministe, permutation sensible (`reports/rapport-n2-porte-propre-142m.md`).
+
+## Plan de la journée du mardi 2026-12-15 — plus gros chantiers hors FPGA
+
+**Objectif de la journée.** Faire baisser la porte propre N2 (ou nommer le levier restant),
+apprendre l'**arrêt** à N4.9, fermer N6.6f côté **manifeste/Rust**, pré-enregistrer le critère
+palier 1 **v3** ; en second rideau A8.3c/d (lot) et D (4 traductions). Ne pas toucher A5.4/FPGA.
+
+**Constat au soir du 14/12.** N2 porte propre **2,6835** (142 M q28 ; reste **0,1835**) ; contrôles
+142 M aléatoire et lr non faits. N4.9 **35/40** mots tenus (préfixe), **exact 0/40** (pas de jeton
+de fin). Critère palier 1 v2 : q28 **2/3 graines**, 73 M 1/3. N6.6f : blocs exécutés par le moteur
+**numpy**, pas encore le manifeste `rsn` ni le moteur **Rust**. Gates ciblées vertes ; passe
+complète à refaire.
+
+### Priorités
+
+| # | chantier | action du jour | livrable | contrôle |
+|---|---|---|---|---|
+| **P0** | **N2 — porte propre** | GPU : `142m_random` (même recette, init aléatoire) et `142m_lr2` (lr 2e-4, init q28) ; si ≤ 2,65 : 12 k pas ; sinon nommer le levier « corpus plus large » | `reports/rapport-n2-142m-controles.md` + JSON ; décision sur le checkpoint épinglé dans `porte-n2.sh` (2,7856 reste la référence de non-régression ou on ré-épingle 2,6835) | déterministe, permutation > 100, test > val ; contrôle 142 M aléatoire sépare taille et prior |
+| **P0** | **N4.9 — arrêt** | `tools/sft_natif.py --terminateur` (newline/EOS) ; réentraîner q28 et 34 M pré-entraîné (800 pas, lot 4, lr 1e-4) ; évaluer **exact** sur 40 tenus + 40 vus ; puis une consigne **inédite** | fiche + JSON ; `N4` backlog mis à jour | base 0/40, 0 overlap, rejeu identique ; si exact reste 0, négatif nommé |
+| **P1** | **Palier 1 — critère v3** | **pré-enregistrer** avant mesure : 5 prompts, 3 graines (passe si ≥ 2/3 graines), boucle cycle ≥ 12 o ou segment ≥ 16 o ×≥ 3, trigrammes ≤ 3, V14 ≥ 0,50, ciment ≥ 0,40 ; mesurer q28/73 M/34 M + contrôles | § 6 ter dans `natif-plan.md` + fiche/JSON | aléatoire et unigramme refusés ; v2 conservé dans l'historique |
+| **P1** | **N6.6f suite — manifeste + Rust** | section `rsn` du manifeste DRVM (lecture/validation fermée Python **et** Rust : schema, version, ports, blocs) ; faire exécuter `identite`/`flou` par le moteur Rust ; étendre `porte-rsn` aux deux moteurs | fiche + JSON + `porte-rsn` | clé ou kind inconnu → refus nommé (code 3), pas d'ignorance ; JSON canonique identique au codec ; `drvm*`/`n3*` vertes |
+| **P2** | **A8.3c/d — non-équivalence du lot** | isoler le mécanisme du lot (A8.3c : 1,90 % seul) : lot 1/2/4 × chemin lot/dense sur les modèles épinglés ; réduire ou expliquer par chemin | fiche + JSON ; `A8.3-defaut.md` à jour ; porte si corrigé | références A8.0 inchangées dans leur tolérance |
+| **P2** | **D — 4 traductions** | retrouver Dracula FR, Métamorphose DE, Orgueil DE, Frankenstein DE (bases Panini, Projekt Gutenberg-DE, fr.wikisource) ; langue/UTF-8/sha/ratio | `rapport-livres-traductions.md` + JSON | 0 texte faux, langue détectée, ratio expliqué ; si 503, nommer et prendre la ligne suivante |
+| **P2** | **S / L / B13** | S : alignement rétro-traduction (sous-module propre) ; L/B13 : vérifier les lignes périmées (`pragmatique`, `r353` mesurés le 04/11) et préparer les **décisions humaines** (J4, gold de pensée, Panini 26 signatures) | notes/état | aucune décision humaine prise à la place de l'humain |
+| **P1** | **Portes + clôture** | passe complète `tools/toutes-les-portes.sh` (≈ 5 h) après les runs GPU ; corriger toute rouge hors tolérées ; `references-non-regression.md` | registre + état | `awk '$1 ~ /^porte-/ && $2'` ; revue doc, en-cours, backlog, sessions verts |
+
+### Fenêtres (règle 12)
+
+- **08:00–11:30 (pleine, local)** — GPU0 : N4.9 arrêt (≈ 2 min) puis `142m_random` (≈ 1,5 h) ;
+  GPU1 : critère v3 (≈ 1–2 min) puis `142m_lr2` (≈ 1,5 h) ; CPU : D traductions, préparation
+  N6.6f. L'agent lance, vérifie, note — pas d'exploration.
+- **11:30–19:30 (remisée, API)** — dépouillement et fiches des runs du matin ; sous-agent
+  **N6.6f suite** (manifeste + Rust) ; sous-agent **A8.3 lot** ; mises à jour état/roadmap ;
+  préparation des scripts de la nuit 15→16 (12 k pas N2, 5 prompts palier 1, consignes inédites).
+- **19:30–11:30 (pleine, local)** — runs préparés (12 k pas N2 si décidé, N4 consignes inédites,
+  **passe complète des portes**) ; agent au minimum.
+- **Clôture** — chaque résultat porte chiffre, mesure, contrôle négatif, fiche, JSON, ligne
+  d'état, commit et push ; `en-cours` ≤ 2 000 mots ; préparer la reprise.
+
+### Décisions humaines en attente (non bloquantes)
+
+J4 (adjudication des rôles), Panini (26 signatures V14), gold de pensée B13 (définir l'objet),
+R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur 2,6835.

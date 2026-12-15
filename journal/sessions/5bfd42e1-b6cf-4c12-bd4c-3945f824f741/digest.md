@@ -6425,3 +6425,36 @@ s'arrêtant alors qu'il reste du temps.
 ⏵ Commit de la régénération journal + pointeur du sous-module, puis push
 
 - **bash** `{"command": "git add tools/structures journal/README.md journal/sessions/MANIFEST.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md && git commit -m \"journal + structures — régénération après la session non-FPGA ; sou … [147 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-239]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-239", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 5fc0c91d5] journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash
+ 13 files changed, 422 insertions(+), 25 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du plan du 15/12 dans le plan de session et push
+
+- **bash** `{"command": "date '+%F %T %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')\nt=p.read_text()\nimport re\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-14 20:02 EST\", t)\nt=re.sub(r\"- \\*\\*Prochaine ac … [5588 caractères tronqués]`
+
+  ```
+2026-12-14 21:46:45 EST
+  en-cours · 1971 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ❌ mandat périmé (105 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+  ```
+
+### 🤖 Assistant
+
+⏵ Rafraîchissement heartbeat, commit du plan et push de s/v7
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')\nt=p.read_text().replace(\"- **Heartbeat** : 2026-12-14 20:02 EST\", \"- **Heartbeat** : 2026-12-14 21:47 EST\")\np.write_text(t)\np=Path('docs/pilotage/en-cours.md')\nt=p … [526 caractères tronqués]`

@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**26 commits** · **2 session(s)** · **7 thème(s)**
+**27 commits** · **2 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,7 +15,7 @@
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
-| modele | 4 | [modele.md](modele.md) |
+| modele | 5 | [modele.md](modele.md) |
 | moteur | 4 | [moteur.md](moteur.md) |
 | portes | 4 | [portes.md](portes.md) |
 
@@ -56,6 +56,7 @@
 | 18:08 | `a644bc0ca` | N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un accident de tirage |
 | 19:55 | `4fc9a7466` | N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,9303 |
 | 19:58 | `83c6278d5` | journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés |
+| 21:43 | `5fc0c91d5` | journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -9,12 +9,12 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 4.3 h |
 | Tours | 2 |
-| Messages | 203 |
-| Appels d'outils | 309 |
+| Messages | 206 |
+| Appels d'outils | 312 |
 | Fichiers touchés | 14 |
-| Commandes | 239 |
+| Commandes | 241 |
 | Sous-agents | 0 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -85,7 +85,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 2 — commit, push et plsnifie la journée de demain pour les plus gros chantiers hors fpga
 
-*11 appels d'outils.* Actions notables :
+*14 appels d'outils.* Actions notables :
 
 - bash — Inspect working tree, submodule and branch state
 - bash — Look for daily planning conventions
@@ -98,10 +98,12 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Read human relations method for reporting and plans
 - bash — Commit journal regeneration and submodule pointer
 - job_output
+- bash — Write tomorrow plan in session plan and state next action
+- bash — Fix heartbeat, commit tomorrow plan
 
 **Synthèse produite :**
 
-⏵ Commit de la régénération journal + pointeur du sous-module, puis push
+⏵ Rafraîchissement heartbeat, commit du plan et push de s/v7
 
 ## 3. Travail accompli
 
@@ -166,7 +168,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 199 autres
+- … et 201 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -312,4 +314,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés" 2>&1 | tail -3
 - politique — modèle deepseek-flash (README, llm.py, retro_traduction.py)" 2>&1 | tail -2 && git push origin master 2>&1 | tail -2
 - journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash" 2>&1 | tail -3; git status --short | head
+- plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D" 2>&1 | tail -3
 
