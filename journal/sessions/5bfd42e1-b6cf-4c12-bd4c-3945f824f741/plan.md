@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-14 20:05 EST
+- **Heartbeat** : 2026-12-14 19:56 EST
 - **Prochaine action** : N2 porte propre **2,6835** (142 M q28) écrit et committé ; suites : contrôle 142 M aléatoire, lr, corpus plus large ; clôture de session.
 - **État** : actif
 

@@ -6034,3 +6034,53 @@ started background job bash-226
 ⏵ Vérifications finales après le commit N2
 
 - **job_output** `{"job_id": "bash-226", "timeout_ms": 180000, "wait": true}`
+
+  ```
+2026-12-14 19:55:26 EST
+[s/v7 4fc9a7466] N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,9303
+ 22 files changed, 1035 insertions(+), 48 deletions(-)
+ create mode 100644 reports/n2-porte-propre-142m.json
+ create mode 100644 reports/rapport-n2-porte-propre-142m.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale (portes, état, journal, revue, backlog)
+
+- **bash** `{"command": "set +e\nfor cmd in \"bash tools/porte-rsn.sh\" \"bash tools/porte-etat.sh\" \"bash tools/porte-sessions.sh\" \"python3 tools/verifie_en_cours.py\" \"python3 tools/verifie_journal.py\" \"python3 tools/revue_documentation.py\" \"python3 tools/verifie_backlog.py\" \"python3 tools/verifier_ … [330 caractères tronqués]`
+
+  ```
+=== bash tools/porte-rsn.sh ===
+  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)
+PORTE TENUE : 8 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte et trace l'identité
+code=0
+=== bash tools/porte-etat.sh ===
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+code=0
+=== bash tools/porte-sessions.sh ===
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+code=0
+=== python3 tools/verifie_en_cours.py ===
+  en-cours · 1958 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+code=0
+=== python3 tools/verifie_journal.py ===
+  journal · 72 jour(s) · 300 session(s) · 3719 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+code=0
+=== python3 tools/revue_documentation.py ===
+  revue de documentation · 1070 fiche(s) · 1555 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+code=0
+=== pytho
+… [1527 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement d'horodatage et commit final du plan de session
+
+- **bash** `{"command": "date '+%F %T %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text().replace(\"**Mis à jour : 2026-12-14, 19 h 58 HNE\", \"**Mis à jour : 2026-12-14, 19 h 55 HNE\")\np.write_text(t)\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f … [475 caractères tronqués]`

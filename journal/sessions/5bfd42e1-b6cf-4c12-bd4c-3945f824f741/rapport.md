@@ -9,12 +9,12 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 2.5 h |
 | Tours | 1 |
-| Messages | 188 |
-| Appels d'outils | 291 |
+| Messages | 191 |
+| Appels d'outils | 294 |
 | Fichiers touchés | 14 |
-| Commandes | 226 |
+| Commandes | 228 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*291 appels d'outils.* Actions notables :
+*294 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 244 autres
+- … et 246 autres
 
 **Synthèse produite :**
 
-⏵ Vérifications finales après le commit N2
+⏵ Ajustement d'horodatage et commit final du plan de session
 
 ## 3. Travail accompli
 
@@ -114,7 +114,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 186 autres
+- … et 188 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -257,4 +257,5 @@
 - N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40" 2>&1 | tail -3
 - N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un accident de tirage" 2>&1 | tail -3
 - N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,930
+- journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés" 2>&1 | tail -3
 

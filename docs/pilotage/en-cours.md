@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 19 h 58 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v2** : q28 2/3 graines ; **N4.9** : 35/40 tenus ; **N2** : porte propre **2,6835**, reste 0,1835 ; matériel : **3/4 JTAG**, **3 cartes saines**, **0/2 liens** ; **1 070 f. / 1 555 JSON**)**
+**Mis à jour : 2026-12-14, 19 h 55 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v2** : q28 2/3 graines ; **N4.9** : 35/40 tenus ; **N2** : porte propre **2,6835**, reste 0,1835 ; matériel : **3/4 JTAG**, **3 cartes saines**, **0/2 liens** ; **1 070 f. / 1 555 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
