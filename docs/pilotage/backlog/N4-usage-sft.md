@@ -28,7 +28,7 @@ Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/2
 
 ## Prochaine action
 
-**15/12** : terminateur `\n` — **exact 35/40** au 142 M q28 (0/40 sans), **28/40** au 34 M pré-entraîné, 40/40 vus, rejeu identique ; **règles inédites 0/20** (négatif zéro-shot) ([fiche](../../../reports/rapport-n4-9-terminateur.md)). Prochaine action : **split par règle** (apprendre sur des règles, tester sur d'autres) ; puis R31.
+**15/12** : terminateur `\n` — **exact 35/40** au 142 M q28 (0/40 sans), **28/40** au 34 M pré-entraîné, 40/40 vus, rejeu identique ; **règles inédites 0/20** (négatif zéro-shot) ([fiche](../../../reports/rapport-n4-9-terminateur.md)). **N4.10** (15/12) : **split par règle** — 2 règles vues (1 000 paires) → 20/20 et 98/98 exacts sur elles ; **2 règles tenues → 0/20 et 0/98** (zéro-shot) ; toutes règles 16/20, 19/20, 98/98 ([fiche](../../../reports/rapport-n4-10-split-regles.md)). Prochaine action : couvrir chaque règle à l'entraînement ou séparer règle/donnée ; puis R31.
 
 ## Voir aussi
 

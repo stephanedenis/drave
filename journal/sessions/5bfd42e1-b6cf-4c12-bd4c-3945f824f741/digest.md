@@ -7390,3 +7390,427 @@ started background job bash-359
 ⏵ Suivi du commit et des sous-agents
 
 - **job_output** `{"job_id": "bash-359", "timeout_ms": 180000, "wait": true}`
+
+  ```
+2026-12-15 11:07:29 EST
+ create mode 100644 reports/palier1-critere-v3.json
+ create mode 100644 reports/rapport-n4-9-terminateur.md
+ create mode 100644 reports/rapport-palier1-critere-v3.md
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [running] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [running] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [running] — A8.3 non-équivalence du lot
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la passe complète des portes (références et durée)
+
+- **bash** `{"command": "cat docs/pilotage/references-non-regression.md | head -80; echo \"---\"; sed -n '1,45p' tools/toutes-les-portes.sh", "description": "Read non-regression references and gate pass usage"}`
+
+  ```
+# Références de non-régression
+
+> **Ce que ce fichier porte.** Les **rouges tolérées** d'une passe complète, les **repères stables** qui ne
+> changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
+> (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
+
+> **Passe finale du 14/12 (nuit, 2 h 50 → 4 h 46) :** **98 portes, 96 vertes, 2 rouges**
+> tolérées (`indice` 845 s, `melange` 105 s) ; `porte-chrono-couches` **verte** (11 s),
+> `sessions` et `vision` **vertes**. Journal `work/portes/nuit-finale/registre.txt`.
+>
+> **Passe du 14/12 (nuit, 0 h 25 → 2 h 20) :** **98 portes, 96 vertes, 2 rouges**
+> tolérées (`indice` 839 s, `melange` 105 s) ; **`porte-chrono-couches` verte** (la 98e porte),
+> `sessions` et `vision` **vertes**. Journal `work/portes/nuit-1213b/registre.txt`.
+>
+> **Passe du 13/12 (nuit, 21 h 51 → 23 h 52) :** **97 portes, 95 vertes, 2 rouges**
+> tolérées (`indice` 846 s, `melange` 106 s) ; `sessions`, `vision` et `document` **vertes**.
+> Journal `work/portes/nuit-1213/registre.txt`.
+>
+> **Dernière passe — 2026-12-04 (2 h 07, fin de nuit) :** **97 portes, 95 vertes, 2 rouges** —
+> `indice` (8
+… [5970 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de N4.10 (split par règle) pendant les sous-agents
+
+- **bash** `{"command": "date '+%F %T'; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; echo \"--- sous-agents ---\"; ls -la reports/ | grep -E \"a83e|livres-traductions-restantes|rsn-manifeste\" 2>/dev/null; git status --short | head -20", "description": "Check GPU and subagent outputs"}`
+
+  ```
+2026-12-15 11:10:53
+1934727, 120 MiB
+1934780, 120 MiB
+--- sous-agents ---
+ M drave-core/src/drvm.rs
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M drave-core/src/rsn.rs
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/rsn_blocs.py
+?? drave-core/src/rsn_blocs.rs
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement N4.10 : split par règle (2 règles vues, 2 tenues)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, collections\ntrain=[json.loads(l) for l in open('data/consignes_train.jsonl') if l.strip()]\nval=[json.loads(l) for l in open('data/consignes_val.jsonl') if l.strip()]\ndef regle(q): return q.split(' : ')[0]\nR_VUES={'Répète','Écris deux fois'}\nR … [6557 caractères tronqués]`
+
+  ```
+train vues 1000 | val tenues/mots tenus 20 | vues/mots tenus 20 | tenues/mots vus 98 | vues/mots vus 98
+ok
+  ```
+
+- **bash** `{"command": "bash work/n4-sft-142m/chaine-split-regles.sh", "description": "Run N4.10 rule-split experiment on GPU", "run_in_background": true}`
+
+  ```
+started background job bash-411
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de N4.10 (split par règle) et des sous-agents
+
+- **job_output** `{"job_id": "bash-411", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultats N4.10 et état des sous-agents
+
+- **bash** `{"command": "date '+%F %T'; cat work/n4-sft-142m/split.log; for f in base regles23 toutes; do echo \"== $f\"; cat work/n4-sft-142m/eval-split-$f.log 2>/dev/null; done; echo \"--- rapports sous-agents ---\"; ls -l reports/ | grep -E \"a83e|livres-traductions-restantes|rsn-manifeste\" 2>/dev/null; git … [92 caractères tronqués]`
+
+  ```
+2026-12-15 11:14:10
+=== split règles 2026-12-15 11:11:12 ===
+sft regles23 code 0 2026-12-15 11:13:18
+split fini 2026-12-15 11:14:08
+== base
+[tenues_mots_tenus] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 0/20 · exact 0/20
+[tenues_mots_vus] préfixe 0/98 · exact 0/98
+[vues_mots_vus] préfixe 0/98 · exact 0/98
+== regles23
+[tenues_mots_tenus] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 20/20 · exact 20/20
+[tenues_mots_vus] préfixe 0/98 · exact 0/98
+[vues_mots_vus] préfixe 98/98 · exact 98/98
+== toutes
+[tenues_mots_tenus] préfixe 16/20 · exact 16/20
+[vues_mots_tenus] préfixe 19/20 · exact 19/20
+[tenues_mots_vus] préfixe 98/98 · exact 98/98
+[vues_mots_vus] préfixe 98/98 · exact 98/98
+--- rapports sous-agents ---
+-rw-------. 1 stephane stephane   11673 15 déc 11:13 rapport-rsn-manifeste-rust.md
+-rw-r--r--. 1 stephane stephane    3505 15 déc 11:13 rsn-manifeste-rust.json
+ M docs/implantation/format-rsn.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/engine.rs
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M drave-core/src/rsn.rs
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/porte-flux.sh
+ M tools/porte-rsn.sh
+ M tools/rsn_blocs.py
+?? drave-core/src/rsn_blocs.rs
+?? 
+… [72 caractères tronqués]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [running] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [running] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [running] — A8.3 non-équivalence du lot
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse N4.10 (split par règle) et préparation de la fiche
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ('base','regles23','toutes'):\n    d=json.load(open(f'work/n4-sft-142m/eval-split-{f}.json'))\n    print('==',f, d['modele'], d['parametres'])\n    for nom,j in d['jeux'].items():\n        print(' ',nom,j['prefixe'],j['exact'])\n        if f=='reg … [376 caractères tronqués]`
+
+  ```
+== base work/nuit-26-11/q28.pt 141935400
+  tenues_mots_tenus 0/20 0/20
+  vues_mots_tenus 0/20 0/20
+  tenues_mots_vus 0/98 0/98
+  vues_mots_vus 0/98 0/98
+== regles23 work/n4-sft-142m/q28-sft-regles23.pt 141935400
+  tenues_mots_tenus 0/20 0/20
+   exemples KO: [('Mets en majuscules : désert', 'désert'), ('Mets en minuscules : DÉSERT', 'Députe'), ('Mets en minuscules : ÎLE', 'ÎLE')]
+  vues_mots_tenus 20/20 20/20
+  tenues_mots_vus 0/98 0/98
+  vues_mots_vus 98/98 98/98
+== toutes work/n4-sft-142m/q28-sft-termin.pt 141935400
+  tenues_mots_tenus 16/20 16/20
+   KO: [('Mets en minuscules : DÉSERT', 'désert', 'mère'), ('Mets en minuscules : ÎLE', 'île', 'Île'), ('Mets en majuscules : forêt', 'FORÊT', 'FORÈT'), ('Mets en majuscules : île', 'ÎLE', 'ÈLE')]
+  vues_mots_tenus 19/20 19/20
+  tenues_mots_vus 98/98 98/98
+  vues_mots_vus 98/98 98/98
+  ```
+
+### 👤 Utilisateur
+
+Agent f766fbc5-dd13-464f-b3ef-9f06723d8344 sent a message: 
+1. FAIT + CHIFFRES : section `rsn` optionnelle du manifeste DRVM lue/validée par Python et Rust (clés fermées schema/version/ports/blocs, kinds identite/flou, refus clé/schema/version/kind/id dupliqué) ; blocs du manifeste exécutés par drvm_infere.py sans --rsn-blocs (override explicite prioritaire, défaut identite,flou) ; moteur Rust `--rsn-entree` exécute identite/flou sur entrée structurée = document canonique Python octet pour octet sur 3 articles DUDH (1125/1720/866 o ; hashes 4cfe5c19…, 47651c6e…, c3b41454…), trace hash/produit égale ; 16/16 contrôles.
+2. FICHIERS TOUCHÉS : tools/drvm.py, tools/drvm_infere.py, tools/rsn_blocs.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, drave-core/src/drvm.rs, drave-core/src/main.rs, drave-core/src/rsn.rs, drave-core/src/rsn_blocs.rs (nouveau), reports/rapport-rsn-manifeste-rust.md, reports/rsn-manifeste-rust.json ; aucun fichier interdit, aucun commit.
+3. COMMANDES + PREUVES : `cd drave-core && cargo test --release && cargo build --release` → 167 tests verts, build OK ; `bash tools/porte-rsn.sh` → 11 cas verts (anciens 8 intacts) ; portes porte-drvm-listes, porte-n3-court, porte-n3-moteurs, porte-n3-route, porte-n3-variante → toutes RC=0.
+4. CONTRÔLE NÉGATIF : manifeste rsn clé `extra` et kind `magique` refusés Python DRVMError et Rust code 3 nommé ; schema faux/version 1/id dupliqué refusés des 2 côtés ; manifeste sans rsn accepté ; --rsn-blocs identite,inconnu (même sur manifeste valide) → RSN_BLOC code 3 ; Rust input kind inconnu → RSN_BLOC code 3 ; entrée malformée → RSN_ENTREE code 3 Python et Rust.
+5. CE QUI POURRAIT LE RENDRE FAUX : parité octet dépend de `python_float_repr` (rendu json.dumps Python arrondi/notation scientifique) vérifié sur 3 articles mais pas sur une distribution aléatoire de flottants limites ; le Rust ne lit pas le texte, il consomme l'entrée structurée de l'instrument Python.
+6. LIMITES : texte = instrument Python (décomposeur Panini anglais, pas de lexique Rust) ; corpus 3 articles anglais, rôles heuristiques dans le hash ; la section rsn déclare des blocs, pas un document RSN (sidecar --rsn toujours à vérifier) ; bloc preuve reste séparé.
+7. PROCHAINE ACTION : brancher le texte/chef v14 ou le bloc preuve dans le moteur, et le document RSN sidecar dans le manifeste si retenu.
+8. DIFF D'ÉTAT SUGGÉRÉ : ajouter dans en-cours N6.6f suite : section rsn lue/validée 2 lecteurs, Rust --rsn-entree = Python octet pour octet (3 entrées, 16/16), porte-rsn 11 cas, fiche reports/rapport-rsn-manifeste-rust.md.
+9. COMMIT : aucun (interdit).
+10. BLOCAGE : aucun. Note : le test Rust rsn::tests_document::valide était déjà rouge au baseline (hash fictif) et a été réparé dans rsn.rs (fichier autorisé) pour rendre cargo test vert.
+
+### 🤖 Assistant
+
+⏵ Rédaction du JSON et de la fiche N4.10 (split par règle)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, datetime\nbase=json.load(open('work/n4-sft-142m/eval-split-base.json'))\nr23=json.load(open('work/n4-sft-142m/eval-split-regles23.json'))\ntoutes=json.load(open('work/n4-sft-142m/eval-split-toutes.json'))\ndef slug(d):\n    return {nom:{\"n\":j[\" … [3191 caractères tronqués]`
+
+  ```
+écrit reports/n4-10-split-regles.json
+  ```
+
+### 👤 Utilisateur
+
+Background subagent f766fbc5-dd13-464f-b3ef-9f06723d8344 finished and will do no further work unless you send it more.
+Its closing message:
+1. **Fait + chiffres** : section `rsn` optionnelle du manifeste DRVM lue/validée par Python et Rust (clés fermées, kinds `identite`/`flou`, refus clé/schema/version/kind/id dupliqué) ; blocs du manifeste exécutés par `drvm_infere.py` sans `--rsn-blocs` (override explicite prioritaire, défaut `identite,flou`) ; moteur Rust `--rsn-entree` exécute `identite`/`flou` sur entrée structurée = document canonique Python **octet pour octet** sur 3 articles DUDH (1 125 / 1 720 / 866 o ; hashes `4cfe5c19…`, `47651c6e…`, `c3b41454…`), trace hash/produit égale ; **16/16 contrôles**.
+2. **Fichiers touchés** : `tools/drvm.py`, `tools/drvm_infere.py`, `tools/rsn_blocs.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `drave-core/src/drvm.rs`, `drave-core/src/main.rs`, `drave-core/src/rsn.rs`, `drave-core/src/rsn_blocs.rs` (nouveau), `reports/rapport-rsn-manifeste-rust.md`, `reports/rsn-manifeste-rust.json` ; aucun fichier interdit, aucun commit.
+3. **Commandes + preuves** : `cd drave-core && cargo test --release && cargo build --release` → **167 tests verts**, build OK ; `bash tools/porte-rsn.sh` → **11 cas verts** (anciens 8 intacts) ; `porte-drvm-listes`, `porte-n3-court`, `porte-n3-moteurs`, `porte-n3-route`, `porte-n3-variante` → toutes **RC=0**.
+4. **Contrôle négatif** : manifeste `rsn` clé `extra` et kind `magique` refusés Python `DRVMError` et Rust code 3 nommé ; schema faux/version 1/id dupliqué refusés des deux côtés ; manifeste sans `rsn` accepté ; `--rsn-blocs identite,inconnu` (même sur manifeste valide) → `RSN_BLOC` code 3 ; Rust input kind inconnu → `RSN_BLOC` code 3 ; entrée malformée → `RSN_ENTREE` code 3 Python et Rust.
+5. **Ce qui pourrait le rendre faux** : la parité octet dépend de `python_float_repr` (rendu `json.dumps` Python : arrondi, notation scientifique/`.0`), vérifiée sur 3 articles mais pas sur une distribution aléatoire de flottants limites.
+6. **Limites** : le texte reste lu par l'instrument Python (décomposeur Panini anglais, pas de lexique Rust) ; corpus 3 articles anglais, rôles heuristiques dans le hash ; la section `rsn` déclare des blocs, pas un document RSN (sidecar `--rsn` toujours à vérifier) ; bloc `preuve` séparé.
+7. **Prochaine action** : brancher le texte/chef `v14` ou le bloc `preuve` dans le moteur, et le document RSN sidecar dans le manifeste si retenu.
+8. **Diff d'état suggéré** : ajouter dans `en-cours` N6.6f suite : section `rsn` lue/validée 2 lecteurs, Rust `--rsn-entree` = Python octet pour octet (3 entrées, 16/16), porte-rsn 11 cas, fiche `reports/rapport-rsn-manifeste-rust.md`.
+9. **Commit** : aucun (interdit).
+10. **Blocage** : aucun. Note : le test Rust `rsn::tests_document::valide` était déjà rouge au baseline (hash fictif) et a été réparé dans `rsn.rs` (fichier autorisé) pour rendre `cargo test --release` vert.
+
+- **write** `{"file_path": "reports/rapport-n4-10-split-regles.md", "content": "# N4.10 — split par règle : **0 transfert zéro-shot** — 2 règles vues → 20/20 et 98/98 sur elles, **0/20 et 0/98** sur les 2 règles tenues\n\n> **Ligne de roadmap** : **N4** (l'usage : consigne courte) · **Date** : 2026-12-15\n> **Ve … [7332 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-10-split-regles.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue du travail N6.6f en attendant A8.3 et D
+
+- **bash** `{"command": "sed -n '1,120p' reports/rapport-rsn-manifeste-rust.md; echo \"--- diff stat ---\"; git diff --stat | tail -25; echo \"--- untracked ---\"; git status --short | grep '??' | head -20", "description": "Review N6.6f report and current working tree"}`
+
+  ```
+# N6.6f suite — section `rsn` du manifeste DRVM et blocs `identite`/`flou` exécutés par le moteur Rust
+
+> **Ligne de roadmap** : **N6.6f** (les trois mondes) · **Date** : 2026-12-15
+> **Verdict** : ✅ **la section `rsn` du manifeste est LUE et VALIDÉE par les deux lecteurs
+> (Python et Rust), et le moteur Rust EXÉCUTE les blocs `identite` et `flou` sur une entrée
+> structurée — document canonique identique octet pour octet à `tools/rsn_blocs.py`.** Sur 3
+> articles de la DUDH anglaise, les sorties Rust et Python sont **égales octet pour octet**
+> (`1 125`, `1 720`, `866` octets canoniques ; hashes `4cfe5c19…`, `47651c6e…`, `c3b41454…`),
+> la trace `{blocs, hash, produit}` est **égale** après parsing (hash et produit inclus), le
+> document est valide et son identité est celle du codec de référence
+> (`reports/format-rsn.json`). **16/16 contrôles**, dont les refus nommés (clé inconnue,
+> `kind` inconnu, `schema`/`version` faux, `id` dupliqué, entrée malformée) **des deux côtés**.
+> La porte [`../tools/porte-rsn.sh`](../tools/porte-rsn.sh) passe de **8 à 11 cas**, ses anciens
+> cas intacts ; `cargo test --release` : **167 tests verts** ; les portes `porte-drvm-listes`,
+> `porte-n3-cour
+… [8955 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents A8.3 et D
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [running] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [running] — A8.3 non-équivalence du lot
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue des diffs N6.6f (manifeste rsn) avant intégration
+
+- **bash** `{"command": "git diff tools/drvm.py tools/drvm_infere.py | sed -n '1,260p'", "description": "Review N6.6f Python manifest diffs"}`
+
+  ```
+diff --git a/tools/drvm.py b/tools/drvm.py
+index 2d744f296..3a6b296a2 100644
+--- a/tools/drvm.py
++++ b/tools/drvm.py
+@@ -42,7 +42,7 @@ SECTIONS = ("model", "graph", "tensors", "execution")
+ # lecteur déclarait `routes`, `regions`, `heads`, `thought`, `bridge` et les
+ # ignorait en silence ; une route est maintenant LUE, validée et exécutée par le
+ # moteur Rust (le moteur numpy, lui, refuse les routes).
+-CLES_RACINE = frozenset({"format", "version", *SECTIONS})
++CLES_RACINE = frozenset({"format", "version", *SECTIONS, "rsn"})
+ CLES_GRAPHE = frozenset({"blocks", "regions", "routes", "heads", "thought", "bridge"})
+ CLES_BLOC = frozenset({"id", "kind", "inputs", "outputs", "impl", "contrat"})
+ CLES_EXECUTION = frozenset({"activation", "placement", "cache", "replay", "import"})
+@@ -51,6 +51,13 @@ CLES_REGION = frozenset({"id", "blocks"})
+ CLES_CONTRAT = frozenset({"version", "tolerance"})
+ CLES_ROUTE = frozenset({"id", "bloc", "si", "alors", "sinon"})
+ CLES_SI = frozenset({"kind", "seuil"})
++# Section OPTIONNELLE `rsn` (N6.6f suite) : le manifeste peut déclarer les blocs RSN
++# qu'il porte. Clés fermées, kinds `identite` et `flou` seulement ; un manifeste
++# sans `rsn` reste valide com
+… [5363 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git diff drave-core/src/drvm.rs | sed -n '1,220p'; echo \"=== rsn_blocs.rs head ===\"; sed -n '1,80p' drave-core/src/rsn_blocs.rs", "description": "Review N6.6f Rust manifest and blocks diffs"}`
+
+  ```
+diff --git a/drave-core/src/drvm.rs b/drave-core/src/drvm.rs
+index a42f7f37f..e7c056435 100644
+--- a/drave-core/src/drvm.rs
++++ b/drave-core/src/drvm.rs
+@@ -56,7 +56,12 @@ impl Json {
+ /// un manifeste à moitié compris qui s'exécute est un manifeste qui ment. Avant
+ /// le 17/11, le lecteur DÉCLARAIT `routes`, `regions`, `heads`, `thought`,
+ /// `bridge` dans son en-tête et les IGNORAIT en silence.
+-const CLES_RACINE: &[&str] = &["format", "version", "model", "graph", "tensors", "execution"];
++const CLES_RACINE: &[&str] = &[
++    "format", "version", "model", "graph", "tensors", "execution", "rsn",
++];
++/// Sections toujours requises. `rsn` est OPTIONNELLE : un manifeste sans section
++/// `rsn` reste valide comme avant ; une section `rsn` présente est lue et validée.
++const SECTIONS_REQUISES: &[&str] = &["format", "version", "model", "graph", "tensors", "execution"];
+ const CLES_GRAPHE: &[&str] = &["blocks", "regions", "routes", "heads", "thought", "bridge"];
+ const CLES_BLOC: &[&str] = &["id", "kind", "inputs", "outputs", "impl", "contrat"];
+ const CLES_EXECUTION: &[&str] = &["activation", "placement", "cache", "replay", "import"];
+@@ -65,6 +70,10 @@ const CLES_REGION: &[&str] = &
+… [9631 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration documentaire N4.10 et attente des sous-agents restants
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/README.md')\nt=p.read_text()\nold=\"| [`rapport-n4-9-terminateur.md`](rapport-n4-9-terminateur.md) |\"\nnew=\"| [`rapport-n4-10-split-regles.md`](rapport-n4-10-split-regles.md) | **N4.10** — split par règle : 2 règles vues → ** … [991 caractères tronqués]`
+
+  ```
+ok
+2026-12-15 11:14:54
+ M docs/implantation/format-rsn.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/engine.rs
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M drave-core/src/rsn.rs
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/porte-flux.sh
+ M tools/porte-rsn.sh
+ M tools/rsn_blocs.py
+?? drave-core/src/rsn_blocs.rs
+?? reports/n4-10-split-regles.json
+?? reports/rapport-n4-10-split-regles.md
+?? reports/rapport-rsn-manifeste-rust.md
+?? reports/rsn-manifeste-rust.json
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [running] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [running] — A8.3 non-équivalence du lot
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'activité des sous-agents A8.3 et D
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E \"cargo|drave|porte-flux|python3.*livres|curl|wget\" | grep -v grep | head -20; echo \"--- D files ---\"; ls -lt work/livres_paralleles/ | head -10; ls reports/ | grep -E \"livres-traductions-restantes|a83e\"", "description": "Check A8.3 and D subagen … [23 caractères tronqués]`
+
+  ```
+1937538       03:16  3.2 python3 work/livres_paralleles/collecter_traductions_restantes.py
+--- D files ---
+total 108
+drwxr-xr-x. 1 stephane stephane    56 15 déc 11:11 cache_pgde
+drwxr-xr-x. 1 stephane stephane    40 15 déc 11:11 candidats
+-rw-------. 1 stephane stephane 29931 15 déc 11:11 collecter_traductions_restantes.py
+-rw-------. 1 stephane stephane  9533  1 déc 16:19 collecter_traductions.py
+-rw-r--r--. 1 stephane stephane  1858  1 déc 16:19 index_traductions.json
+-rw-------. 1 stephane stephane  4861  1 déc 16:16 mesurer_traductions.py
+drwxr-xr-x. 1 stephane stephane 13232  1 déc 16:05 cache_wikisource
+drwxr-xr-x. 1 stephane stephane   142  1 déc 16:00 __pycache__
+-rw-r--r--. 1 stephane stephane 14517  1 déc 15:26 analyser_onze.py
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; stat -c '%y %n' drave-core/src/engine.rs drave-core/src/model.rs tools/porte-flux.sh drave-core/src/drvm.rs drave-core/src/rsn_blocs.rs 2>/dev/null; echo \"---\"; git status --short | wc -l", "description": "Check file modification times for A8.3 activity"}`
+
+  ```
+2026-12-15 11:15:05
+2026-12-15 11:14:03.670264540 -0500 drave-core/src/engine.rs
+2026-12-15 11:07:35.582444304 -0500 drave-core/src/model.rs
+2026-12-15 11:12:08.664282103 -0500 tools/porte-flux.sh
+2026-12-15 11:07:42.058564344 -0500 drave-core/src/drvm.rs
+2026-12-15 11:09:58.789044831 -0500 drave-core/src/rsn_blocs.rs
+---
+19
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de N4.10 (split par règle)
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -3; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nt=t.replace(\"**1 072 f. / 1 557 JSON**\", \"**1 073 f. / 1 558 JSON**\")\nt=t.replace(\"| fichiers / JSON de résultats | **1072** / **1 … [2584 caractères tronqués]`
+
+  ```
+started background job bash-440
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents A8.3 et D (suite)
+
+- **bash** `{"command": "sleep 30; date '+%F %T'; ps -eo pid,etime,pcpu,cmd | grep -E \"cargo|drave|porte-flux|python3.*livres|collecter\" | grep -v grep | head; echo \"--- fichiers D ---\"; ls -l reports/ | grep -E \"livres-traductions-restantes|a83e\" 2>/dev/null; echo \"--- git ---\"; git status --short | wc … [57 caractères tronqués]`
+
+  ```
+2026-12-15 11:15:48
+1949881       00:03  658 ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --flux-serveur 49351 --ctx 64 --threads 8
+1949956       00:02  679 ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl-reparti 127.0.0.1:49351 --couches-locales 12 --limit 24 --ctx 64 --threads 8 --lot 2
+--- fichiers D ---
+-rw-r--r--. 1 stephane stephane   61315 15 déc 11:15 livres-traductions-restantes.json
+--- git ---
+25
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [running] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [running] — A8.3 non-équivalence du lot
+  ```
+
+- **job_output** `{"job_id": "bash-440", "timeout_ms": 180000, "wait": true}`

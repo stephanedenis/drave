@@ -959,3 +959,618 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has 
 The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
   ```
 
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py", "old_string": "def main() -> None:\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--texte\", default=None, help=\"un texte à composer par le moteur de blocs\")\n    ap.add_argument(\"--blocs\", default=\" … [1131 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py", "old_string": "    try:\n        if a.texte is not None:\n            r = executer_blocs(a.texte, a.blocs)\n            sortie = {\"schema\": \"drave.rsn-execution\", \"version\": 1,\n                      \"blocs\": … [2251 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_blocs.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, json\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import charger_instrument, instrumenter, executer_sur_entree\nfrom tools.rsn_codec import canonique\ndecomp,_=charger_instrument()\nfor l in open('data/udhr/articles.jsonl', encoding='utf-8'):\n    d=json.l … [1056 caractères tronqués]`
+
+  ```
+art 1 doc same True trace same True
+art 2 doc same True trace same True
+art 3 doc same True trace same True
+{"annotation":{"confiance":0.95,"couverture":1.0,"degres":{"λ":0.036426,"№":0.054232,"↗":0.080691,"∃":0.187228,"∆":0.087631,"∼":0.091798,"≍":0.0,"≡":0.00118,"⊕":0.035379,"⊗":0.05866
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du module Rust `rsn_blocs` (exécution `identite`/`flou` sur entrée structurée)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "content": "//! rsn_blocs.rs — N6.6f suite : les blocs `identite` et `flou` exécutés par le moteur Rust.\n//!\n//! POURQUOI. Le moteur Python (`tools/rsn_blocs.py`) exécute les blocs sur la surface lue par\n … [18629 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs", "old_string": "fn premier(sym: &str) -> Option<u64> {\n    PREMIERS.iter().find(|(s, _)| *s == sym).map(|(_, p)| *p)\n}", "new_string": "fn premier(sym: &str) -> Option<u64> {\n    PREMIERS.iter().find(|(s, _)| *s … [168 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "        assert!(r.document_canonique.contains(\"\\\"statut_l3\\\":{\\\"∆\\\":\\\"vrai\\\",\\\"∃\\\":\\\"vrai\\\",\\\"∼\\\":\\\"vrai\\\"}\"));\n        assert!(r.document_canonique.ends_with(\" … [428 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "mod sha256;\nmod rsn;", "new_string": "mod sha256;\nmod rsn;\nmod rsn_blocs;"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "fn main() {\n    let mut args: Vec<String> = std::env::args().collect();\n    if args.get(1).map(|s| s.as_str()) == Some(\"--rsn-doc\") {", "new_string": "fn main() {\n    let mut args: Vec<String> … [1567 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ `drvm_infere.py` : blocs `rsn` lus dans le manifeste, `--rsn-blocs` explicite prioritaire
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py", "old_string": "from tools.drvm import IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402", "new_string": "from tools.drvm import DRVMError, IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py", "old_string": "    ap.add_argument(\"--rsn-blocs\", default=\"identite,flou\",\n                    help=\"les blocs RSN à exécuter, séparés par des virgules (defaut : identite,flou)\")", "new_string": "    ap.add_ … [209 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py", "old_string": "        else:\n            texte_rsn = a.rsn_texte\n        try:\n            r = executer_blocs(texte_rsn, a.rsn_blocs)", "new_string": "        else:\n            texte_rsn = a.rsn_texte\n        # … [853 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Compilation et tests Rust préliminaires
+
+- **bash** `{"command": "cd drave-core && cargo test --release 2>&1 | tail -40", "description": "Build and run Rust tests", "timeoutMs": 300000}`
+
+  ```
+--> src/main.rs:2609:22
+     |
+2609 |             let (wg, bg) = if a_gate {
+     |                      ^^ help: if this is intentional, prefix it with an underscore: `_bg`
+
+warning: unused variable: `base_rot`
+    --> src/main.rs:2652:17
+     |
+2652 |             let base_rot = 10000.0f32;
+     |                 ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_base_rot`
+
+warning: unused variable: `jeton`
+    --> src/main.rs:3158:13
+     |
+3158 |         let jeton = k / (e.couches.len() * n_hash_cols);
+     |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_jeton`
+
+warning: unused variable: `charge`
+    --> src/main.rs:4472:9
+     |
+4472 |     let charge = match mode {
+     |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_charge`
+
+warning: variable does not need to be mutable
+    --> src/main.rs:4808:25
+     |
+4808 |                     let mut sc = std::net::TcpStream::connect(&adresse_succ).unwrap_or_else(|e| {
+     |                         ----^^
+     |                         |
+     |                         help: remove this `mut`
+
+warning: unused variable: `ua`
+    --> src/main.rs:8861:22
+   
+… [377 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd drave-core && cargo test --release 2>&1 | grep -A8 \"^error\" | head -80", "description": "Show Rust compile errors", "timeoutMs": 120000}`
+
+  ```
+error[E0277]: `Execution` doesn't implement `Debug`
+   --> src/rsn_blocs.rs:388:77
+    |
+388 |         let r = executer_entree(&entree_simple(), Some("identite,inconnu")).unwrap_err();
+    |                                                                             ^^^^^^^^^^ the trait `Debug` is not implemented for `Execution`
+    |
+note: required by a bound in `Result::<T, E>::unwrap_err`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:1323:4
+help: consider annotating `Execution` with `#[derive(Debug)]`
+--
+error[E0277]: `Execution` doesn't implement `Debug`
+   --> src/rsn_blocs.rs:391:69
+    |
+391 |         let r = executer_entree(&entree_simple(), Some("identite")).unwrap_err();
+    |                                                                     ^^^^^^^^^^ the trait `Debug` is not implemented for `Execution`
+    |
+note: required by a bound in `Result::<T, E>::unwrap_err`
+   --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/result.rs:1323:4
+help: consider annotating `Execution` with `#[derive(Debug)]`
+--
+error[E0277]: `Execution` doesn't implement `Debug`
+   --> src/rsn_blocs.rs:394:45
+    |
+394 |         let r = execute
+… [1958 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "pub struct Execution {\n    pub document_canonique: String,", "new_string": "#[derive(Debug)]\npub struct Execution {\n    pub document_canonique: String,"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd drave-core && cargo test --release 2>&1 | tail -25", "description": "Rebuild and run Rust tests", "timeoutMs": 300000}`
+
+  ```
+---- rsn_blocs::tests::document_canonique_et_trace stdout ----
+
+thread 'rsn_blocs::tests::document_canonique_et_trace' (1931230) panicked at src/rsn_blocs.rs:364:9:
+assertion failed: r.document_canonique.contains("\"degres\":{\"∆\":0.25,\"∃\":0.5,\"∼\":0.25}")
+
+---- rsn_blocs::tests::flou_statut_et_arrondis stdout ----
+
+thread 'rsn_blocs::tests::flou_statut_et_arrondis' (1931232) panicked at src/rsn_blocs.rs:378:9:
+assertion failed: r.document_canonique.contains("\"inconnu\":0.25,\"couverture\":0.75")
+
+---- rsn::tests_document::document_refuse stdout ----
+
+thread 'rsn::tests_document::document_refuse' (1931223) panicked at src/rsn.rs:574:13:
+RSN_CLE attendu, obtenu ["RSN_FORMAT"]
+
+
+failures:
+    rsn::tests_document::document_refuse
+    rsn_blocs::tests::document_canonique_et_trace
+    rsn_blocs::tests::flou_statut_et_arrondis
+
+test result: FAILED. 164 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+error: test failed, to rerun pass `--bin drave`
+  ```
+
+- **bash** `{"command": "sed -n '550,600p' drave-core/src/rsn.rs; cd drave-core && ./target/release/drave --rsn-entree /tmp/entree1.json >/tmp/out_rs.json 2>/tmp/out_rs.err; echo code=$?; head -c 500 /tmp/out_rs.json; echo; cat /tmp/out_rs.err | head -c 500", "description": "Inspect failing RSN test and run Rus … [9 caractères tronqués]`
+
+  ```
+let corps = canonique(&[("∃".to_string(), 1), ("∆".to_string(), 1)],
+                              "·∃·∆", &["a".to_string(), "b".to_string(), "c".to_string(), "d".to_string()]);
+        let h = crate::sha256::hex_digest(corps.as_bytes());
+        format!("{{\"format\":\"RSN\",\"version\":0,\"corps\":{corps},\"annotation\":{{}},\"identites\":{{\"produit\":\"6\",\"hash\":\"{h}\"}},\"sha256\":\"{h}\"}}")
+    }
+
+    #[test]
+    fn valide() {
+        assert!(valider_document(&doc()).is_ok());
+    }
+
+    #[test]
+    fn document_refuse() {
+        let d = doc();
+        let h_faux = "0".repeat(64);
+        let cas = [
+            (d.replace("\"RSN\"", "\"GGUF\""), "RSN_FORMAT"),
+            (d.replace("\"version\":0", "\"version\":1"), "RSN_VERSION"),
+            (format!("{},\"extra\":1", &d[..d.len() - 1]), "RSN_CLE"),
+            (d.replace("\"niveaux\"", "\"langue\":\"fra\",\"niveaux\""), "RSN_FUITE"),
+            (d.replace(&rsn_hash(&d), &h_faux), "RSN_HASH"),
+        ];
+        for (texte, code) in cas {
+            let e = valider_document(&texte).unwrap_err();
+            assert!(e.contains(&code.to_string()), "{code} attendu, obtenu {e:?}");
+        }
+    }
+
+    /// Le hash por
+… [598 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs", "old_string": "            (format!(\"{},\\\"extra\\\":1\", &d[..d.len() - 1]), \"RSN_CLE\"),", "new_string": "            (format!(\"{},\\\"extra\\\":1}}\", &d[..d.len() - 1]), \"RSN_CLE\"),"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "        assert!(r.document_canonique.contains(\n            \"\\\"degres\\\":{\\\"∆\\\":0.25,\\\"∃\\\":0.5,\\\"∼\\\":0.25}\"));\n        assert!(r.document_canonique.contains(\"\\\"statut_l3\\ … [368 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "        // ∃ = 0.0 et inconnus > 0 -> inconnu ; ∆ = 0.001 < 0.01 -> inconnu ; ∼ = 0.5 -> vrai\n        assert!(r.document_canonique.contains(\"\\\"inconnu\\\":0.25,\\\"couverture\\\":0.75\")); … [624 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd drave-core && cargo test --release 2>&1 | tail -15", "description": "Run Rust tests again", "timeoutMs": 300000}`
+
+  ```
+test native::tests::split_amont_aval_egal_pas ... ok
+test topologie::tests::refuse_un_trou_de_couverture ... ok
+test topologie::tests::refuse_une_cle_inconnue ... ok
+test trace_globale::tests::lien_non_verifiable_en_encodage_avec_perte ... ok
+test native::tests::execute_une_petite_fixture_drvm ... ok
+test episodique::tests::consolider_est_un_rejeu_deterministe ... ok
+test tests_vars::les_vars_lues_sont_completes ... ok
+test episodique::tests::le_cout_annonce_est_le_cout_paye ... ok
+test materiel::tests::plan_dans_les_bornes ... ok
+test materiel::tests::detection_coherente ... ok
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 167 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+  ```
+
+### 🤖 Assistant
+
+⏵ Parité octet pour octet Rust/Python sur les entrées réelles
+
+- **bash** `{"command": "cd drave-core && cargo build --release 2>&1 | tail -5\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\npython3 - <<'PY'\nimport json, sys, subprocess\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import charger_instrument, instrumenter, executer_sur_entree\nfrom tools.rsn_codec impo … [1733 caractères tronqués]`
+
+  ```
+|
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 73 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 59.75s
+art 1 code 0 bytes equal True len 1126 1126
+  trace equal True
+art 2 code 0 bytes equal True len 1721 1721
+  trace equal True
+art 3 code 0 bytes equal True len 867 867
+  trace equal True
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension de `tools/porte-rsn.sh` avec les cas manifeste et parité Rust
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh", "old_string": "echo \"PORTE TENUE : 8 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte et trace l'identité\"", "new_string": "echo \"=== 9. la section rsn du manifeste DRV … [12261 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte RSN étendue
+
+- **bash** `{"command": "bash tools/porte-rsn.sh; echo EXIT=$?", "description": "Run porte-rsn gate", "timeoutMs": 300000}`
+
+  ```
+=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ===
+=== 1. document valide ===
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+=== 6. le moteur Rust : --rsn refuse AVANT le chargement ===
+  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide
+=== 7. le moteur EXÉCUTE les blocs identite et flou (N6.6f) ===
+  ✅ identite et flou exécutés : document valide, déterministe, identique au codec (N6.1a)
+  ✅ mélange : même produit, hash différent, mêmes degrés
+=== 8. les refus des blocs (N6.6f) ===
+  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)
+=== 9. la section rsn du manifeste DRVM est lue et validée (Python et Rust) ===
+  ✅ Python : rsn valide accepté, sans rsn valide, clé/kind/schema/version/doublon refusés
+  ✅ manifeste rsn : blocs déclarés exécutés, défaut sans rsn, override explicite prioritaire
+  ✅ Rus
+… [777 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement en arrière-plan des portes DRVM/N3 de non-régression
+
+- **bash** `{"command": "set -u\nfor g in porte-drvm-listes porte-n3-court porte-n3-moteurs porte-n3-route porte-n3-variante; do\n  echo \"=== $g ===\"\n  bash tools/$g.sh > /tmp/gate-$g.log 2>&1\n  rc=$?\n  echo \"RC=$rc\"\n  tail -n 6 /tmp/gate-$g.log\ndone", "description": "Run five non-regression gates", "r … [24 caractères tronqués]`
+
+  ```
+started background job bash-419
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, subprocess\n# Gather concrete numbers for the report from current gate/execution\nimport sys\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import charger_instrument, instrumenter, executer_sur_entree\nfrom tools.rsn_codec import canonique, verifier\ndecomp … [1445 caractères tronqués]`
+
+  ```
+[
+ {
+  "article": 1,
+  "jetons": 30,
+  "contenus": 15,
+  "atomes": 7,
+  "produit_chiffres": 11,
+  "hash": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+  "statuts": {
+   "vrai": 12,
+   "inconnu": 1,
+   "faux": 1
+  },
+  "inconnu": 0.0,
+  "couverture": 1.0,
+  "canon_octets": 1125,
+  "valide": true,
+  "trace": {
+   "blocs": [
+    {
+     "id": "identite",
+     "kind": "identite",
+     "sortie": {
+      "hash": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+      "produit_chiffres": 11
+     }
+    },
+    {
+     "id": "flou",
+     "kind": "flou",
+     "sortie": {
+      "statut_l3": {
+       "vrai": 12,
+       "inconnu": 1,
+       "faux": 1
+      },
+      "inconnu": 0.0,
+      "couverture": 1.0
+     }
+    }
+   ],
+   "hash": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+   "produit": "90281730000"
+  }
+ },
+ {
+  "article": 2,
+  "jetons": 77,
+  "contenus": 42,
+  "atomes": 8,
+  "produit_chiffres": 32,
+  "hash": "47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466",
+  "statuts": {
+   "vrai": 11,
+   "inconnu": 3,
+   "faux": 0
+  },
+  "inconnu": 0.2143,
+  "couverture": 0.7857,
+  "canon_octets": 1720,
+  "valide": true,
+  "
+… [1435 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la spécification `format-rsn.md` § 7
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md", "old_string": "> **Statut** : **v0, implémenté en sidecar — et exécuté par le moteur.** Le moteur DRVM refuse un\n> `rsn` invalide (`--rsn`, N6.6c) et **exécute les blocs `identite` et `flou`** sur un te … [1250 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md", "old_string": "| bloc invalide | `kind` de bloc inconnu, bloc dupliqué, ou composition incomplète (`identite`/`flou` manquant) | `RSN_BLOC` |", "new_string": "| bloc invalide | `kind` de bloc inconnu, bl … [278 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md", "old_string": "## 7. L'intégration DRVM (proposition v0)\n\nLe format RSN est un **sidecar** : un fichier `.rsn.json` référencé par le manifeste, à côté du\nDRVM. Le manifeste gagne une section `rsn` :\n … [7345 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md", "old_string": "4. **Le sidecar n'est pas le manifeste** : le moteur refuse un `rsn` invalide (N6.6c) et exécute\n   `identite` et `flou` (N6.6f), mais le RSN reste un **sidecar passé en argument** ; un D … [562 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte des mesures et vérification de l'état des portes
+
+- **bash** `{"command": "date -I; git diff --stat -- tools/drvm.py tools/drvm_infere.py tools/rsn_blocs.py tools/porte-rsn.sh docs/implantation/format-rsn.md drave-core/src/drvm.rs drave-core/src/main.rs drave-core/src/rsn.rs drave-core/src/rsn_blocs.rs", "description": "Check date and changed files stat"}`
+
+  ```
+2026-12-15
+ docs/implantation/format-rsn.md |  78 +++++++++++----
+ drave-core/src/drvm.rs          | 107 ++++++++++++++++++++-
+ drave-core/src/main.rs          |  32 +++++++
+ drave-core/src/rsn.rs           |  27 +++++-
+ tools/drvm.py                   |  52 +++++++++-
+ tools/drvm_infere.py            |  24 ++++-
+ tools/porte-rsn.sh              | 204 +++++++++++++++++++++++++++++++++++++++-
+ tools/rsn_blocs.py              | 137 +++++++++++++++++++++++++--
+ 8 files changed, 621 insertions(+), 40 deletions(-)
+  ```
+
+- **job_list** `{}`
+
+  ```
+bash-419 [bash] running — set -u
+for g in porte-drvm-listes porte-n3-court porte-n3-moteurs porte-n3-route porte-n3-variante; do
+  echo "=== $g ==="
+  bash tools/$g.sh > /tmp/gate-$g.log 2>&1
+  rc=$?
+  echo "RC=$rc"
+  tail -n 6 /tmp/gate-$g.log
+done
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du JSON de mesure et vérification complète des contrôles
+
+- **bash** `{"command": "python3 - <<'PY'\nimport hashlib, json, pathlib, subprocess, sys, tempfile\nsys.path.insert(0, '.')\nfrom tools import drvm\nfrom tools.rsn_blocs import charger_instrument, instrumenter, executer_sur_entree\nfrom tools.rsn_codec import canonique, verifier\n\nRACINE = pathlib.Path('.').r … [9992 caractères tronqués]`
+
+  ```
+controles 16/16
+1 4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1 11 1125 True True True
+2 47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466 32 1720 True True True
+3 c3b414545fb15a22b8577c7a77910a95a373148f2a3f02e8c60c717298045eec 4 866 True True True
+  ```
+
+### 👤 Utilisateur
+
+background job bash-419 (bash: set -u
+for g in porte-drvm-listes porte-n3-court porte-n3-moteurs porte-n3-route porte-n3-variante; do
+  echo "=== $g ==="
+  bash tools/$g.sh > /tmp/gate-$g.log 2>&1
+  rc=$?
+  echo "RC=$rc"
+  tail -n 6 /tmp/gate-$g.log
+done) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture du résultat des portes de non-régression
+
+- **job_output** `{"job_id": "bash-419"}`
+
+  ```
+=== porte-drvm-listes ===
+RC=0
+  Rust : décode et donne la même perplexité que numpy (284.1022)
+=== 3 bis. le moteur Rust REFUSE une quant inconnue ===
+  Rust : refuse une quant inconnue (code 3, quant nommée)
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+=== porte-n3-court ===
+RC=0
+  court   médiane   54.4 ms  (CV 4 %)
+  rapport court / defaut : 0.672×
+=== 5. provenance, et le moteur numpy exécute court ===
+  numpy defaut vs court (128 o) : max|Δ| = 1.937e-02 > 0
+  ✅ inspecteur : impl=court · numpy : court exécuté et différent au-delà de 64 o
+PORTE TENUE : en deçà de la fenêtre bit-exact · au-delà non substituable · 0,69× le temps sur une charge d'attention · numpy exécute court
+=== porte-n3-moteurs ===
+RC=0
+  defaut  Rust vs numpy : max|Δ| = 2.980e-07  (tolérance 0.0001)
+  bloque  Rust vs numpy : max|Δ| = 3.576e-07  (tolérance 0.0001)
+  court   Rust vs numpy : max|Δ| = 2.980e-07  (tolérance 0.0001)
+  contrôle : Rust defaut vs flou = 3.730e-03 > 0.0001
+  ✅ deux moteurs d'accord (defaut, bloque, court) · déterminisme des deux côtés · comparateur non vide · numpy refuse flou
+PORTE TENUE : 
+… [1094 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche `reports/rapport-rsn-manifeste-rust.md`
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-manifeste-rust.md", "content": "# N6.6f suite — section `rsn` du manifeste DRVM et blocs `identite`/`flou` exécutés par le moteur Rust\n\n> **Ligne de roadmap** : **N6.6f** (les trois mondes) · **Date** : 2026-12-15\n … [11386 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-manifeste-rust.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale CLI `--canonique` et entrées minimales sans champs optionnels
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, subprocess, sys, tempfile, pathlib\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import charger_instrument, instrumenter\ndecomp,_=charger_instrument()\nwith tempfile.TemporaryDirectory() as d:\n    d=pathlib.Path(d)\n    for l in open('data/udhr/articles. … [1112 caractères tronqués]`
+
+  ```
+art 1 code py/rs 0 0 CLI bytes equal True
+art 2 code py/rs 0 0 CLI bytes equal True
+art 3 code py/rs 0 0 CLI bytes equal True
+  ```
+
+- **bash** `{"command": "git status --short; echo ===; python3 -c \"import json; d=json.load(open('reports/rsn-manifeste-rust.json')); print(d['controles_vrais'], d['schema'])\"", "description": "Check working tree and report JSON"}`
+
+  ```
+M docs/implantation/format-rsn.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M drave-core/src/rsn.rs
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/porte-flux.sh
+ M tools/porte-rsn.sh
+ M tools/rsn_blocs.py
+?? drave-core/src/rsn_blocs.rs
+?? reports/rapport-rsn-manifeste-rust.md
+?? reports/rsn-manifeste-rust.json
+===
+16/16 drave.rsn-manifeste-rust
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale : tests Rust, build release et porte RSN
+
+- **bash** `{"command": "cd drave-core && cargo test --release 2>&1 | tail -6 && cargo build --release 2>&1 | tail -2 && cd .. && bash tools/porte-rsn.sh > /tmp/porte-rsn-final.log 2>&1; rc=$?; tail -n 8 /tmp/porte-rsn-final.log; echo PORTE_RC=$rc", "description": "Final acceptance validation commands", "timeou … [13 caractères tronqués]`
+
+  ```
+test materiel::tests::detection_coherente ... ok
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 167 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+warning: `drave-core` (bin "drave") generated 73 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.01s
+  ✅ Python : rsn valide accepté, sans rsn valide, clé/kind/schema/version/doublon refusés
+  ✅ manifeste rsn : blocs déclarés exécutés, défaut sans rsn, override explicite prioritaire
+  ✅ Rust : rsn valide accepté, clé/kind/schema/version/doublon refusés (code 3)
+=== 10. le moteur Rust exécute identite/flou sur entrée structurée (N6.6f suite) ===
+  ✅ Rust == Python (octets, corps, annotation, hash, produit, trace) sur 3 entrées ; déterministe
+=== 11. refus nommés du moteur Rust (code 3) ===
+  ✅ refus Rust : RSN_BLOC (kind inconnu) et RSN_ENTREE (entrée malformée), code 3, nommés
+PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute le
+… [52 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du rapport final au parent
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "1. FAIT + CHIFFRES : section `rsn` optionnelle du manifeste DRVM lue/validée par Python et Rust (clés fermées schema/version/ports/blocs, kinds identite/flou, refus clé/schema/version/kind/id dupliqué) ; blocs du manifeste exécutés par … [2515 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+1. **Fait + chiffres** : section `rsn` optionnelle du manifeste DRVM lue/validée par Python et Rust (clés fermées, kinds `identite`/`flou`, refus clé/schema/version/kind/id dupliqué) ; blocs du manifeste exécutés par `drvm_infere.py` sans `--rsn-blocs` (override explicite prioritaire, défaut `identite,flou`) ; moteur Rust `--rsn-entree` exécute `identite`/`flou` sur entrée structurée = document canonique Python **octet pour octet** sur 3 articles DUDH (1 125 / 1 720 / 866 o ; hashes `4cfe5c19…`, `47651c6e…`, `c3b41454…`), trace hash/produit égale ; **16/16 contrôles**.
+2. **Fichiers touchés** : `tools/drvm.py`, `tools/drvm_infere.py`, `tools/rsn_blocs.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `drave-core/src/drvm.rs`, `drave-core/src/main.rs`, `drave-core/src/rsn.rs`, `drave-core/src/rsn_blocs.rs` (nouveau), `reports/rapport-rsn-manifeste-rust.md`, `reports/rsn-manifeste-rust.json` ; aucun fichier interdit, aucun commit.
+3. **Commandes + preuves** : `cd drave-core && cargo test --release && cargo build --release` → **167 tests verts**, build OK ; `bash tools/porte-rsn.sh` → **11 cas verts** (anciens 8 intacts) ; `porte-drvm-listes`, `porte-n3-court`, `porte-n3-moteurs`, `porte-n3-route`, `porte-n3-variante` → toutes **RC=0**.
+4. **Contrôle négatif** : manifeste `rsn` clé `extra` et kind `magique` refusés Python `DRVMError` et Rust code 3 nommé ; schema faux/version 1/id dupliqué refusés des deux côtés ; manifeste sans `rsn` accepté ; `--rsn-blocs identite,inconnu` (même sur manifeste valide) → `RSN_BLOC` code 3 ; Rust input kind inconnu → `RSN_BLOC` code 3 ; entrée malformée → `RSN_ENTREE` code 3 Python et Rust.
+5. **Ce qui pourrait le rendre faux** : la parité octet dépend de `python_float_repr` (rendu `json.dumps` Python : arrondi, notation scientifique/`.0`), vérifiée sur 3 articles mais pas sur une distribution aléatoire de flottants limites.
+6. **Limites** : le texte reste lu par l'instrument Python (décomposeur Panini anglais, pas de lexique Rust) ; corpus 3 articles anglais, rôles heuristiques dans le hash ; la section `rsn` déclare des blocs, pas un document RSN (sidecar `--rsn` toujours à vérifier) ; bloc `preuve` séparé.
+7. **Prochaine action** : brancher le texte/chef `v14` ou le bloc `preuve` dans le moteur, et le document RSN sidecar dans le manifeste si retenu.
+8. **Diff d'état suggéré** : ajouter dans `en-cours` N6.6f suite : section `rsn` lue/validée 2 lecteurs, Rust `--rsn-entree` = Python octet pour octet (3 entrées, 16/16), porte-rsn 11 cas, fiche `reports/rapport-rsn-manifeste-rust.md`.
+9. **Commit** : aucun (interdit).
+10. **Blocage** : aucun. Note : le test Rust `rsn::tests_document::valide` était déjà rouge au baseline (hash fictif) et a été réparé dans `rsn.rs` (fichier autorisé) pour rendre `cargo test --release` vert.
+

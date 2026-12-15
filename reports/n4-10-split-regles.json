@@ -1,0 +1,177 @@
+{
+ "schema": "drave.n4-10-split-regles",
+ "version": 1,
+ "date": "2026-12-15",
+ "ligne": "N4.10 — split par règle (2 règles vues, 2 tenues)",
+ "question": "le 142 M q28 pré-entraîné avec terminateur généralise-t-il une règle jamais vue à partir de 2 règles vues ?",
+ "dispositif": {
+  "train": "work/n4-sft-142m/consignes_train_regles23.jsonl — 1000 paires, 2 règles vues (Répète, Écris deux fois) × 50 mots × 10",
+  "regles_tenues": "Mets en majuscules, Mets en minuscules (jamais vues à l'entraînement de ce bras)",
+  "jeux": {
+   "tenues_mots_tenus": "20 paires = 10 mots tenus × 2 règles tenues",
+   "vues_mots_tenus": "20 paires = 10 mots tenus × 2 règles vues",
+   "tenues_mots_vus": "98 paires = 49 mots vus × 2 règles tenues",
+   "vues_mots_vus": "98 paires = 49 mots vus × 2 règles vues"
+  },
+  "recette": "tools/sft_natif.py --terminateur : 800 pas, lot 4, lr 1e-4, graine 1 ; init q28 142 M",
+  "evaluation": "work/n4-sft-142m/eval_split.py : greedy 32 o, arrêt sur \\n, préfixe et exact"
+ },
+ "resultats": {
+  "base_q28": {
+   "tenues_mots_tenus": {
+    "n": 20,
+    "prefixe": "0/20",
+    "exact": "0/20",
+    "prefixe_n": 0,
+    "exact_n": 0
+   },
+   "vues_mots_tenus": {
+    "n": 20,
+    "prefixe": "0/20",
+    "exact": "0/20",
+    "prefixe_n": 0,
+    "exact_n": 0
+   },
+   "tenues_mots_vus": {
+    "n": 98,
+    "prefixe": "0/98",
+    "exact": "0/98",
+    "prefixe_n": 0,
+    "exact_n": 0
+   },
+   "vues_mots_vus": {
+    "n": 98,
+    "prefixe": "0/98",
+    "exact": "0/98",
+    "prefixe_n": 0,
+    "exact_n": 0
+   }
+  },
+  "q28_sft_regles23": {
+   "tenues_mots_tenus": {
+    "n": 20,
+    "prefixe": "0/20",
+    "exact": "0/20",
+    "prefixe_n": 0,
+    "exact_n": 0
+   },
+   "vues_mots_tenus": {
+    "n": 20,
+    "prefixe": "20/20",
+    "exact": "20/20",
+    "prefixe_n": 20,
+    "exact_n": 20
+   },
+   "tenues_mots_vus": {
+    "n": 98,
+    "prefixe": "0/98",
+    "exact": "0/98",
+    "prefixe_n": 0,
+    "exact_n": 0
+   },
+   "vues_mots_vus": {
+    "n": 98,
+    "prefixe": "98/98",
+    "exact": "98/98",
+    "prefixe_n": 98,
+    "exact_n": 98
+   }
+  },
+  "q28_sft_toutes_regles_n4_9": {
+   "tenues_mots_tenus": {
+    "n": 20,
+    "prefixe": "16/20",
+    "exact": "16/20",
+    "prefixe_n": 16,
+    "exact_n": 16
+   },
+   "vues_mots_tenus": {
+    "n": 20,
+    "prefixe": "19/20",
+    "exact": "19/20",
+    "prefixe_n": 19,
+    "exact_n": 19
+   },
+   "tenues_mots_vus": {
+    "n": 98,
+    "prefixe": "98/98",
+    "exact": "98/98",
+    "prefixe_n": 98,
+    "exact_n": 98
+   },
+   "vues_mots_vus": {
+    "n": 98,
+    "prefixe": "98/98",
+    "exact": "98/98",
+    "prefixe_n": 98,
+    "exact_n": 98
+   }
+  }
+ },
+ "echecs": {
+  "regles23_tenues_mots_tenus": [
+   {
+    "q": "Mets en majuscules : désert",
+    "attendu": "DÉSERT",
+    "obtenu": "désert"
+   },
+   {
+    "q": "Mets en minuscules : DÉSERT",
+    "attendu": "désert",
+    "obtenu": "Députe"
+   },
+   {
+    "q": "Mets en minuscules : ÎLE",
+    "attendu": "île",
+    "obtenu": "ÎLE"
+   },
+   {
+    "q": "Mets en minuscules : NUAGE",
+    "attendu": "nuage",
+    "obtenu": "NUAGE NUAGE"
+   },
+   {
+    "q": "Mets en minuscules : FORÊT",
+    "attendu": "forêt",
+    "obtenu": "FORête en minuscule"
+   }
+  ],
+  "toutes_tenues_mots_tenus": [
+   {
+    "q": "Mets en minuscules : DÉSERT",
+    "attendu": "désert",
+    "obtenu": "mère"
+   },
+   {
+    "q": "Mets en minuscules : ÎLE",
+    "attendu": "île",
+    "obtenu": "Île"
+   },
+   {
+    "q": "Mets en majuscules : forêt",
+    "attendu": "FORÊT",
+    "obtenu": "FORÈT"
+   },
+   {
+    "q": "Mets en majuscules : île",
+    "attendu": "ÎLE",
+    "obtenu": "ÈLE"
+   }
+  ]
+ },
+ "controles": {
+  "base_zero_partout": true,
+  "regles_vues_20_sur_20": true,
+  "regles_vues_98_sur_98": true,
+  "regles_tenues_zero_avec_regles23": true,
+  "toutes_regles_16_sur_20_et_98_sur_98": true
+ },
+ "verdict": "négatif pour le transfert zéro-shot de règle : avec 2 règles vues, 0/20 (mots tenus) et 0/98 (mots vus) sur les 2 règles tenues ; les règles vues sont exactes 20/20 et 98/98 ; le modèle toutes règles (N4.9) fait 16/20 et 98/98.",
+ "limites": [
+  "2 règles tenues seulement (majuscules, minuscules) ; 2 règles vues (identité, copie)",
+  "une graine, lr 1e-4, 800 pas, terminateur \\n",
+  "49 mots vus (liste avec doublon fleur) et 10 mots tenus",
+  "évaluation greedy 32 o ; juge = égalité exacte de la réponse",
+  "les règles vues sont triviales (recopier) : un transfert aurait pu venir du format, pas de la sémantique"
+ ]
+}

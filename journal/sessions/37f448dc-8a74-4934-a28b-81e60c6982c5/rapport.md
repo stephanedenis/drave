@@ -7,12 +7,12 @@
 | Identifiant | `37f448dc-8a74-4934-a28b-81e60c6982c5` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-15 11:04 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 18 |
-| Appels d'outils | 52 |
-| Fichiers touchés | 0 |
-| Commandes | 51 |
+| Messages | 33 |
+| Appels d'outils | 78 |
+| Fichiers touchés | 1 |
+| Commandes | 76 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAM … [3423 caractères tronqués]
 
-*52 appels d'outils.* Actions notables :
+*78 appels d'outils.* Actions notables :
 
 - bash — Inspect repo state and work directory
 - read
@@ -41,11 +41,11 @@
 - bash — List data directory contents
 - bash — List verified multilingual corpus files
 - bash — Read verified corpus metadata from JSON
-- … et 38 autres
+- … et 64 autres
 
 **Synthèse produite :**
 
-⏵ Recherche complémentaire de Dracula FR (full_texts, Wikisource multi-namespaces) et classification des `full_texts`.
+⏵ Correction du ratio en caractères (normalisation CRLF) et finalisation du JSON.
 
 ## 3. Travail accompli
 
@@ -53,6 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/collecter_traductions_restantes.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -96,7 +97,7 @@
 - **T1** Search Gutenberg catalog for French Dracula
 - **T1** Count full_texts languages and check candidate ids
 - **T1** Inspect gutenberg_meta database schema and rows
-- … et 11 autres
+- … et 36 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -104,6 +105,7 @@
 - **T1** `**+1 790 (+0,027 %)** au total, mais **de −2,1 % à +3,4 %** fichier par fichier (les deux`
 - **T1** `ERR https://www.zeno.org/Literatur/M/Kafka,+Franz/Erz%C3%A4hlungen/Die+Verwandlung ConnectTimeout HTTPSConnectionPool(host='www.zeno.org', port=443): Max retries exceeded with url: /Literatur/M/Kafk`
 - **T1** `https://www.amazon.de/s?k=Franz+Kafka+Die+Verwandlung&#038;__mk_de_DE=%C3%85M%C3%85%C5%BD%C3%95%C3%91&#038;ref=nb_sb_noss_1&#038;tag=gutenberg01-21 | Bei Amazon`
+- **T1** `PG22367: {'source': 'gutenberg.org PG 22367 (contrôle secondaire, pas la source du candidat)', 'url': 'https://www.gutenberg.org/cache/epub/22367/pg22367.txt', 'http_octets': 145983, 'sha256': '359d3f`
 
 ## 5. Erreurs rencontrées
 

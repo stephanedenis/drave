@@ -7,12 +7,12 @@
 | Identifiant | `4d291608-c11a-4f55-93f6-50448f421e4c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-15 11:04 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 31 |
-| Appels d'outils | 52 |
-| Fichiers touchés | 1 |
-| Commandes | 40 |
+| Messages | 47 |
+| Appels d'outils | 77 |
+| Fichiers touchés | 3 |
+| Commandes | 59 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAM … [3034 caractères tronqués]
 
-*52 appels d'outils.* Actions notables :
+*77 appels d'outils.* Actions notables :
 
 - bash — Check repo status and list A8.3 reports
 - read
@@ -41,11 +41,11 @@
 - bash — Read DenseQ8 dot implementations
 - bash — Read forward_lot body
 - bash — Read quant_scratch and matvec helper
-- … et 33 autres
+- … et 55 autres
 
 **Synthèse produite :**
 
-⏵ Mesure directe mode 3 et mode 4 à LOT=4 (référence et deux nœuds)
+⏵ Lecture du format JSON A8.3d et rédaction du rapport A8.3e
 
 ## 3. Travail accompli
 
@@ -54,6 +54,8 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs` | 0 | 6 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-flux.sh` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/engine.rs` | 0 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -97,6 +99,7 @@
 - **T1** Read exact node response code
 - **T1** Find ecart printing in main.rs
 - **T1** Measure mode 3 and 4 reference vs two-node PPL
+- … et 19 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -181,4 +184,42 @@
 - **T1** `référence locale  : perplexité 61.9920  (1.3 s)`
 - **T1** `deux nœuds        : perplexité 64.2535  (1.2 s)`
 - **T1** `transport         : listes à échelle par bloc (2 octets/actif, écarts) · 1974 octets par flux (aller) · 1989 au retour · 97.9 % d'activité (877 neurones par flux) · 23 flux`
+- **T1** `// relecture adversariale : VmSize 17 572 760 ko sur une seule trame).`
+- **T1** `deux nœuds        : perplexité 61.9920  (0.9 s)`
+- **T1** `référence locale  : perplexité 61.9920  (0.8 s)`
+- **T1** `deux nœuds        : perplexité 64.2535  (0.8 s)`
+- **T1** `référence locale  : perplexité 61.9920  (1.2 s)`
+- **T1** `référence locale  : perplexité 58.3200  (1.2 s)`
+- **T1** `référence locale  : perplexité 58.3200  (1.1 s)`
+- **T1** `f32 lot1 c12 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0`
+- **T1** `f32 lot4 c12 t8 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0`
+- **T1** `f32 lot4 c12 t8 (bis) |   référence locale  : perplexité 61.9920  (0.9 s)   deux nœuds        : perplexité 61.9920  (0.9 s)   écart             : 0.00e0`
+- **T1** `f32 lot1 c12 t1 |   référence locale  : perplexité 61.9920  (5.0 s)   deux nœuds        : perplexité 61.9920  (4.9 s)   écart             : 0.00e0`
+- **T1** `f32 lot4 c12 t1 |   référence locale  : perplexité 61.9920  (4.9 s)   deux nœuds        : perplexité 61.9920  (4.9 s)   écart             : 0.00e0`
+- **T1** `f32 lot1 c6 t8 |   référence locale  : perplexité 61.9920  (0.9 s)   deux nœuds        : perplexité 61.9920  (1.1 s)   écart             : 0.00e0`
+- **T1** `f32 lot4 c6 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (0.8 s)   écart             : 0.00e0`
+- **T1** `f32 lot1 c18 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (1.1 s)   écart             : 0.00e0`
+- **T1** `f32 lot4 c18 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (0.9 s)   écart             : 0.00e0`
+- **T1** `perte1 lot1 c12 t8 |   référence locale  : perplexité 58.3200  (1.2 s)   deux nœuds        : perplexité 58.3200  (1.1 s)   écart             : 0.00e0`
+- **T1** `perte1 lot4 c12 t8 |   référence locale  : perplexité 58.3200  (1.1 s)   deux nœuds        : perplexité 58.3200  (1.0 s)   écart             : 0.00e0`
+- **T1** `perte1 lot4 blocs c12 t8 |   référence locale  : perplexité 58.3200  (1.2 s)   deux nœuds        : perplexité 64.9975  (1.0 s)   écart             : 1.14e-1`
+- **T1** `deux nœuds        : perplexité 64.9975  (1.1 s)`
+- **T1** `deux nœuds        : perplexité 64.9975  (0.9 s)`
+- **T1** `référence locale  : perplexité 47.3769  (1.1 s)`
+- **T1** `deux nœuds        : perplexité 47.3769  (1.1 s)`
+- **T1** `référence locale  : perplexité 48.6948  (1.0 s)`
+- **T1** `deux nœuds        : perplexité 48.6948  (1.0 s)`
+- **T1** `Q4_0 lot1 |   référence locale  : perplexité 47.3769  (1.1 s)   deux nœuds        : perplexité 47.3769  (1.1 s)   écart             : 0.00e0`
+- **T1** `Q4_0 lot2 |   référence locale  : perplexité 47.3769  (1.2 s)   deux nœuds        : perplexité 47.3769  (1.2 s)   écart             : 0.00e0`
+- **T1** `Q4_0 lot4 |   référence locale  : perplexité 47.3769  (1.0 s)   deux nœuds        : perplexité 47.3769  (1.1 s)   écart             : 0.00e0`
+- **T1** `Q4_0 lot8 |   référence locale  : perplexité 47.3769  (1.2 s)   deux nœuds        : perplexité 47.3769  (1.0 s)   écart             : 0.00e0`
+- **T1** `Q8_0 lot1 |   référence locale  : perplexité 61.9920  (1.2 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0`
+- **T1** `Q8_0 lot2 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0`
+- **T1** `Q8_0 lot4 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (0.9 s)   écart             : 0.00e0`
+- **T1** `Q8_0 lot8 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (0.8 s)   écart             : 0.00e0`
+- **T1** `Q8_0 lot4 bis |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (0.9 s)   écart             : 0.00e0`
+- **T1** `| `porte-c4-retard.sh` | 60 s | PORTE TENUE : un état n'est valide qu'à sa position (×633 pour un pas), et l'asynchronisme ne |`
+- **T1** `| `porte-coupe.sh` | 125 s | ✅ le coût du pont va de +0.52 % (coupe 18/24) à +17.09 % (coupe 15/24) — il y a un bon endroit |`
+- **T1** `| `porte-delais.sh` | 20 s | ✅ le temps, lui, augmente : 6.43 s → 9.75 s (+3.3 s ≈ 50 ms × 64 pas) |`
+- **T1** `+        // et le lot déplaçait la PPL de 1,90 % à lui seul, même à 1 thread.`
 

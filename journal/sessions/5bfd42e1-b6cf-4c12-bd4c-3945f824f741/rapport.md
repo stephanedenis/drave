@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 17.7 h |
+| Durée | 17.8 h |
 | Tours | 3 |
-| Messages | 262 |
-| Appels d'outils | 370 |
-| Fichiers touchés | 16 |
-| Commandes | 280 |
+| Messages | 282 |
+| Appels d'outils | 393 |
+| Fichiers touchés | 17 |
+| Commandes | 295 |
 | Sous-agents | 3 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -133,7 +133,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 3 — go
 
-*57 appels d'outils.* Actions notables :
+*80 appels d'outils.* Actions notables :
 
 - bash — Check time, GPUs and current chain script
 - create_goal
@@ -149,11 +149,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Check progress of 142M controls
 - bash — Check progress at ~09:57
 - bash — Check progress at ~10:07
-- … et 33 autres
+- … et 50 autres
 
 **Synthèse produite :**
 
-⏵ Suivi du commit et des sous-agents
+⏵ Attente des sous-agents A8.3 et D (suite)
 
 ## 3. Travail accompli
 
@@ -177,6 +177,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 | `reports/rapport-n2-porte-propre-142m.md` | 2 | 0 |
 | `reports/rapport-n4-9-terminateur.md` | 1 | 0 |
 | `reports/rapport-palier1-critere-v3.md` | 1 | 0 |
+| `reports/rapport-n4-10-split-regles.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -226,7 +227,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 240 autres
+- … et 255 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -354,11 +355,12 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-3 sorties en erreur ou divergentes. Les premières :
+4 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
 - **T3** : 2026-12-15 10:36:20 pas   5750 · perte 0.8962 · PPL val 3.581 · 3853 s pas   6800 · perte 0.8712 · PPL val 3.573 · 3853 s [exit code: 2]
+- **T3** : 1937538       03:16  3.2 python3 work/livres_paralleles/collecter_traductions_restantes.py --- D files --- total 108 drwxr-xr-x. 1 stephane stephane    56 15 déc 11:11 cache_pgde drwxr-xr-x. 1 stephan
 
 ## 6. Commits
 
@@ -376,4 +378,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D" 2>&1 | tail -3
 - N — critère palier 1 v3 pré-enregistré (5 prompts, 3 graines, boucle 12 o) ; N4.9 --terminateur dans sft_natif" 2>&1 | tail -3
 - N — matin 15/12 : critère palier 1 v3 (q28 PASSE 2/3 graines), N4.9 arrêt (exact 35/40), N2 contrôles (aléatoire 2,9612, lr 2e-4 2,8170 ; 2,6835 reste le meille
+- N4.10 — split par règle : 20/20 et 98/98 sur les règles vues, 0/20 et 0/98 sur les règles tenues (zéro-shot)" 2>&1 | tail -3
 

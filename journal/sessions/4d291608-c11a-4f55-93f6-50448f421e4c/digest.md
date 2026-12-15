@@ -1299,3 +1299,533 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs
 ⏵ Compilation release du moteur après la correction
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && time cargo build --release 2>&1 | tail -8", "description": "Build drave release binary", "timeoutMs": 600000}`
+
+  ```
+|
+1867 |         ids: mut ids, ids_file, prompt, n: n_new, temp, top_p, topk, rep_pen, hist,
+     |         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 50.94s
+[stderr]
+
+real	0m50,961s
+user	0m50,582s
+sys	0m0,463s
+  ```
+
+### 🤖 Assistant
+
+⏵ Test post-correction à LOT=4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time (LOT=4 bash tools/porte-flux.sh; echo \"code=$?\") 2>&1 | tail -12", "description": "Run porte-flux at LOT=4 after fix", "timeoutMs": 300000}`
+
+  ```
+mode 0 — f32 dense               0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ❌ référence PPL 61.9920 (attendu 60.8135)
+  mode 4 — lot en listes           3.65e-2  ❌ référence PPL 61.9920 (attendu 60.8135)
+code=1
+[stderr]
+
+real	0m23,563s
+user	4m5,118s
+sys	0m5,221s
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du codec « lot en listes » (mode 4)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '4319,4370p' drave-core/src/main.rs && echo ==== && sed -n '4835,4910p' drave-core/src/main.rs && echo ==== && grep -n \"fn recevoir_lot\\|fn recevoir_flux\" drave-core/src/main.rs | head", "description": "Read lot-list codec  … [19 caractères tronqués]`
+
+  ```
+for v in etats { corps.extend_from_slice(&v.to_le_bytes()); }
+    // UNE SEULE ÉCRITURE, et ce n'est pas de la cosmétique : le protocole écrivait la trame en
+    // DEUX fois (en-tête puis corps), donc un pas coûtait QUATRE messages sur un lien qui facture
+    // par message — mesuré par la pente délai → pas médian : 4,24 à 2 ms, 4,01 à 5 ms. Une trame,
+    // un envoi : le pas retombe à ~2 messages, soit −29 % de sa durée sur un lien à 5 ms/message,
+    // sans toucher ni au calcul ni aux octets.
+    let mut trame = Vec::with_capacity(tete.len() + corps.len());
+    trame.extend_from_slice(&tete);
+    trame.extend_from_slice(&corps);
+    s.write_all(&trame)?;
+    s.flush()?;
+    Ok(TAILLE_TETE + corps.len())
+}
+
+/// **Un état** encodé comme le mode 2 : `a_j · n_blocs_j · longueur_j`, puis les
+/// échelles f32 par bloc de 32 canaux, puis les paires (écart u8, valeur i8).
+///
+/// L'ordre est délibéré : les trois tailles se lisent d'un `read_exact` de 12
+/// octets AVANT toute allocation, et un état est sautable sans lire le reste.
+fn encoder_etat_blocs(mdl: &model::Model, etat: &[f32]) -> Vec<u8> {
+    let (idx, val, echelles) = mdl.flux_en_liste_blocs(etat);
+    let paires = encoder_
+… [6448 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '4380,4565p' drave-core/src/main.rs", "description": "Read reception functions for lots"}`
+
+  ```
+let mut tete = [0u8; TAILLE_TETE];
+    s.read_exact(&mut tete)?;
+    let u = |o: usize| u32::from_le_bytes([tete[o], tete[o+1], tete[o+2], tete[o+3]]);
+    if u(0) != MAGIE_FLUX {
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData,
+                                       "magie de flux absente"));
+    }
+    let version = tete[4];
+    let mode = tete[5];
+    if version != VERSION_FLUX {
+        // Refus EXPLICITE : on ne devine pas la version du pair, on la nomme.
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData,
+            format!("flux en version {version}, cette build parle la {VERSION_FLUX} \
+                     (pair incompatible : rien n'a été interprété)")));
+    }
+    let (debut, fin, pos) = (u(6), u(10), u(14));
+    let n = u(18) as usize;
+    let echelle = f32::from_le_bytes([tete[22], tete[23], tete[24], tete[25]]);
+    let mut topk_proj = [0u32; 7];
+    for (i, v) in topk_proj.iter_mut().enumerate() { *v = u(39 + i * 4); }
+    // v8 : le compte de paires du pair (0 si c'est le pilote qui a parlé).
+    let paires_du_pair = u64::from_le_bytes([tete[91], tete[92], tete[93], tete[94],
+                                             tet
+… [9697 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du nœud pour le mode 4 et mesure directe des deux nœuds
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '4870,4915p' drave-core/src/main.rs", "description": "Read exact node response code"}`
+
+  ```
+// calculent pas la même chose.
+                f.act.appliquer(&mut mdl);
+                mdl.couche_debut = f.debut as usize;
+                mdl.couche_fin = f.fin as usize;
+                // Le nœud moteur rend TOUJOURS un flux résiduel brut : la norme
+                // finale appartient au nœud qui a la tête de sortie, et à lui
+                // seul. C'est ce qui manquait — 798,3 au lieu de 18,2.
+                mdl.flux_brut = true;
+                // Les DEUX modes de lot : 3 (dense f32) et 4 (listes). Oublier le
+                // second faisait tomber un flux de listes dans le chemin « un seul
+                // vecteur » et paniquait sur `en_dense` — attrapé au premier essai.
+                if f.mode == MODE_LOT || f.mode == MODE_LOT_LISTES {
+                    // Préremplissage réparti : N états d'un coup. Le nœud n'a pas
+                    // les identifiants de jetons — il n'en a pas besoin, les
+                    // états entrent directement dans SA première couche.
+                    let t = f.n;
+                    // Refus EXPLICITE plutôt qu'une boucle sans fin : au-delà de
+                    // son contexte, `KvCache::assurer` ne peut pas agrandir et
+  
+… [1664 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fn recevoir_flux\" -A 10 drave-core/src/main.rs | head -20 && grep -n \"écart\\|ecart\" drave-core/src/main.rs | grep -i \"println\\|format\" | head -20", "description": "Find ecart printing in main.rs"}`
+
+  ```
+4377:fn recevoir_flux(s: &mut std::net::TcpStream, hidden: usize, hc_destinataire: usize)
+4378-                -> std::io::Result<Flux> {
+4379-    use std::io::Read;
+4380-    let mut tete = [0u8; TAILLE_TETE];
+4381-    s.read_exact(&mut tete)?;
+4382-    let u = |o: usize| u32::from_le_bytes([tete[o], tete[o+1], tete[o+2], tete[o+3]]);
+4383-    if u(0) != MAGIE_FLUX {
+4384-        return Err(std::io::Error::new(std::io::ErrorKind::InvalidData,
+4385-                                       "magie de flux absente"));
+4386-    }
+4387-    let version = tete[4];
+865:        println!("  listes signées + écarts {}", fmt_bits(sd.bits(), n));
+866:        println!("  (varint : {} événements, {:.1} écart moyen)",
+965:                 else { format!("DIVERGENT rang {} (écart relatif {:.3}) ❌", pire.0, pire.1) });
+974:                 else { format!("DIVERGENT rang {} (écart relatif {:.3}) ❌", pire.0, pire.1) });
+3316:            Err(_) => eprintln!("[k3-essai] {} : en-tête incomplet (shard en cours), écarté",
+3335:            println!("  couche {l} : {} écart(s)", e.len());
+5887:    println!("  écart             : {:.2e}", (ppl - ppl_ref).abs() / ppl_ref);
+6012:    println!("  écart max {mx:.3e} 
+… [1108 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure directe mode 3 et mode 4 à LOT=4 (référence et deux nœuds)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; T=$(mktemp -d); $D $M --tokenize --fichier data/wikitext2_test.txt --sortie $T/ids.txt >/dev/null 2>&1; for args in \"--lot 4\" \"--lot 4 --flux-blocs\" \"--lot 1  … [510 caractères tronqués]`
+
+  ```
+=== --lot 4
+  référence locale  : perplexité 61.9920  (1.1 s)
+  deux nœuds        : perplexité 61.9920  (1.0 s)
+  écart             : 0.00e0
+=== --lot 4 --flux-blocs
+  référence locale  : perplexité 61.9920  (1.0 s)
+  deux nœuds        : perplexité 64.2535  (1.0 s)
+  écart             : 3.65e-2
+=== --lot 1 --flux-blocs
+  référence locale  : perplexité 61.9920  (1.3 s)
+  deux nœuds        : perplexité 64.2535  (1.2 s)
+  écart             : 3.65e-2
+  transport         : listes à échelle par bloc (2 octets/actif, écarts) · 1974 octets par flux (aller) · 1989 au retour · 97.9 % d'activité (877 neurones par flux) · 23 flux
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la réponse du nœud (mode 4) et de la réception pilote
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '4905,4945p' drave-core/src/main.rs && echo ==== && sed -n '4565,4665p' drave-core/src/main.rs", "description": "Read node return and pilot reception for lot modes"}`
+
+  ```
+}
+                    }
+                    trace.enregistrer_mode(&region_trace, f.pos as u32, "local->pair",
+                                           &recu_lot, 0.0, f.mode);
+                    mdl.emb_imposee_lot = Some(recu_lot);
+                    let hs = mdl.forward_lot(&vec![0u32; t], f.pos as usize);
+                    let mut plat: Vec<f32> = hs.concat();
+                    if opt.pont_k > 0 {
+                        for q in plat.chunks_mut(largeur_etat) {
+                            pont_sparsifier(q, opt.pont_k);
+                        }
+                    }
+                    if std::env::var("DRAVE_DEBUG_FLUX").is_ok() {
+                        eprintln!("[debug] lot reçu : n={t} pos={} états={} plat={} corps={}",
+                                  f.pos, hs.len(), plat.len(), f.octets_corps);
+                    }
+                    mdl.paires_flux = mdl.paires.iter().sum();
+                    trace.enregistrer_mode(&region_trace, f.pos as u32, "pair->local",
+                                           &plat, 0.0, f.mode);
+                    let reponse = if f.mode == MODE_LOT_LISTES {
+                        envoyer_lot_listes(&mut sock, f.debut, f.fin, f
+… [6623 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des références documentées et du régime DRAVE_PERTE_MAX=1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"60\\.8135\\|62\\.7357\\|61\\.9920\\|58\\.3200\" docs/pilotage/references-non-regression.md tools/porte-*.sh reports/a83d-lot-threads.json 2>/dev/null | head -30", "description": "Locate pinned references for lot PPL"}`
+
+  ```
+tools/porte-flux.sh:80:            "mode 0"*|"mode 1"*|"mode 2"*) ref_attendue="58.3200" ;;
+tools/porte-flux.sh:81:            "mode 3"*|"mode 4"*) ref_attendue="62.7357" ;;
+tools/porte-flux.sh:146:tester "mode 0 — f32 dense"          "0"      "61.9920" --flux
+tools/porte-flux.sh:147:tester "mode 1 — listes quantifiées" "0"      "61.9920" --flux-listes
+tools/porte-flux.sh:148:tester "mode 2 — listes par blocs"   "6e-2"   "61.9920" --flux-blocs --lot 1
+tools/porte-flux.sh:149:tester "mode 3 — lot dense f32"      "0"      "60.8135" --lot "${LOT:-4}"
+tools/porte-flux.sh:150:tester "mode 4 — lot en listes"      "1e-2"   "60.8135" --lot "${LOT:-4}" --flux-blocs
+reports/a83d-lot-threads.json:13:    "threads_8": {"lot_1": 61.9920, "lot_4": 60.8135},
+reports/a83d-lot-threads.json:14:    "threads_1": {"lot_1": 61.9920, "lot_4": 60.8135}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; T=$(mktemp -d); $D $M --tokenize --fichier data/wikitext2_test.txt --sortie $T/ids.txt >/dev/null 2>&1; for args in \"--lot 4\" \"--lot 4 --flux-blocs\" \"--lot 2\ … [1005 caractères tronqués]`
+
+  ```
+=== --lot 4
+  référence locale  : perplexité 61.9920  (1.1 s)
+  deux nœuds        : perplexité 61.9920  (0.9 s)
+  écart             : 0.00e0
+=== --lot 4 --flux-blocs
+  référence locale  : perplexité 61.9920  (0.8 s)
+  deux nœuds        : perplexité 64.2535  (0.8 s)
+  écart             : 3.65e-2
+=== --lot 2
+  référence locale  : perplexité 61.9920  (1.2 s)
+  deux nœuds        : perplexité 61.9920  (1.0 s)
+  écart             : 0.00e0
+=== --lot 8
+  référence locale  : perplexité 61.9920  (1.2 s)
+  deux nœuds        : perplexité 61.9920  (1.0 s)
+  écart             : 0.00e0
+=== perte max 1
+--- --lot 4
+  référence locale  : perplexité 58.3200  (1.2 s)
+  deux nœuds        : perplexité 61.9920  (1.0 s)
+  écart             : 6.30e-2
+--- --lot 4 --flux-blocs
+  référence locale  : perplexité 58.3200  (1.2 s)
+  deux nœuds        : perplexité 64.2535  (1.0 s)
+  écart             : 1.02e-1
+--- --lot 1
+  référence locale  : perplexité 58.3200  (1.1 s)
+  deux nœuds        : perplexité 61.9920  (1.0 s)
+  écart             : 6.30e-2
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesures complémentaires : déterminisme, 1 thread, seconde coupe, régime perte 1 %
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; T=$(mktemp -d); $D $M --tokenize --fichier data/wikitext2_test.txt --sortie $T/ids.txt >/dev/null 2>&1\nrun() { # label envprefix port couches threads args\n  loca … [1427 caractères tronqués]`
+
+  ```
+f32 lot1 c12 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0 
+f32 lot4 c12 t8 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0 
+f32 lot4 c12 t8 (bis) |   référence locale  : perplexité 61.9920  (0.9 s)   deux nœuds        : perplexité 61.9920  (0.9 s)   écart             : 0.00e0 
+f32 lot1 c12 t1 |   référence locale  : perplexité 61.9920  (5.0 s)   deux nœuds        : perplexité 61.9920  (4.9 s)   écart             : 0.00e0 
+f32 lot4 c12 t1 |   référence locale  : perplexité 61.9920  (4.9 s)   deux nœuds        : perplexité 61.9920  (4.9 s)   écart             : 0.00e0 
+f32 lot1 c6 t8 |   référence locale  : perplexité 61.9920  (0.9 s)   deux nœuds        : perplexité 61.9920  (1.1 s)   écart             : 0.00e0 
+f32 lot4 c6 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (0.8 s)   écart             : 0.00e0 
+f32 lot1 c18 t8 |   référence locale  : perplexité 61.9920  (1.1 s)   deux nœuds        : perplexité 61.9920  (1.1 s)   écart             : 0.00e0 
+f32 lot4 c18
+… [594 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des autres portes qui épinglent les références du lot
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"60\\.8135\\|62\\.7357\" tools/ drave-core/src/ docs/pilotage/references-non-regression.md 2>/dev/null | head -30", "description": "Find all hardcoded lot reference PPLs"}`
+
+  ```
+tools/tests/documents/corpus/tableau/references-non-regression.md:116:| `porte-flux.sh` | 20 s | mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427) |
+tools/porte-flux.sh:81:            "mode 3"*|"mode 4"*) ref_attendue="62.7357" ;;
+tools/porte-flux.sh:149:tester "mode 3 — lot dense f32"      "0"      "60.8135" --lot "${LOT:-4}"
+tools/porte-flux.sh:150:tester "mode 4 — lot en listes"      "1e-2"   "60.8135" --lot "${LOT:-4}" --flux-blocs
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; T=$(mktemp -d); $D $M --tokenize --fichier data/wikitext2_test.txt --sortie $T/ids.txt >/dev/null 2>&1; export DRAVE_PERTE_MAX=1; for args in \"--lot 1 --flux-bloc … [522 caractères tronqués]`
+
+  ```
+=== --lot 1 --flux-blocs
+  référence locale  : perplexité 58.3200  (1.1 s)
+  deux nœuds        : perplexité 64.9975  (1.1 s)
+  écart             : 1.14e-1
+  transport         : listes à échelle par bloc (2 octets/actif, écarts) · 1974 octets par flux (aller) · 1989 au retour · 97.9 % d'activité (877 neurones par flux) · 23 flux
+=== --lot 4 --flux-blocs
+  référence locale  : perplexité 58.3200  (1.2 s)
+  deux nœuds        : perplexité 64.9975  (0.9 s)
+  écart             : 1.14e-1
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des références et plafonds de porte-flux.sh
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-flux.sh", "old_string": "    if [ \"${DRAVE_PERTE_MAX:-}\" = \"1\" ]; then\n        case \"$nom\" in\n            \"mode 0\"*|\"mode 1\"*|\"mode 2\"*) ref_attendue=\"58.3200\" ;;\n            \"mode 3\"*|\"mode 4\"*) ref_atte … [676 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-flux.sh has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-flux.sh", "old_string": "# Plafonds : 0 pour les modes SANS perte (0, 1, 3) ; pour les deux modes à codec\n# quantifié, une valeur mesurée majorée d'un facteur ~2 — et le mode 4 doit en\n# plus rester sous le mode 2 (même cod … [1683 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-flux.sh has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture rapide de porte-n3-moteurs.sh avant exécution des preuves
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n3-moteurs.sh"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n3-moteurs.sh</path>
+<type>file</type>
+<content>
+1: #!/bin/bash
+2: # porte-n3-moteurs.sh — N3.9 : les deux moteurs du même manifeste rendent le même corps.
+3: #
+4: # LA QUESTION. Un DRVM a deux moteurs : le Rust (`native.rs`, le chemin de
+5: # service, avec cache KV) et le numpy (`drvm_infere.py`, le « 0 dépendance
+6: # lourde »). Le théorème d'indifférence ne vaut que si les deux rendent le MÊME
+7: # corps pour les mêmes entrées : sinon « le même modèle » n'en est pas un, et
+8: # une substitution mesurée sur un moteur ne dit rien de l'autre. La parité 4/4
+9: # de N4 a été mesurée une fois ; rien ne la gardait.
+10: #
+11: # LE DISPOSITIF. Un même modèle (même graine) exporté avec les profils `defaut`,
+12: # `bloque` et `court` ; trois exécutions : les logits du dernier pas par
+13: # `--drvm-pas-hex` (Rust) et par `logits()` (numpy), comparés à la tolérance
+14: # déclarée par le manifeste (`contrat.tolerance`).
+15: #
+16: # CONTRÔLES NÉGATIFS. (1) Le comparateur doit VOIR une différence réelle : le
+17: # profil `flou` (autre fonction) diffère de `defaut` de 5,790e-03 > 1e-4 — s'il
+18: # passait la tolérance, le comparat
+… [4066 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time (LOT=1 bash tools/porte-flux.sh; echo \"code_LOT1=$?\") 2>&1 | tail -10", "description": "Run required gate LOT=1", "timeoutMs": 300000}`
+
+  ```
+mode 0 — f32 dense               0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+code_LOT1=0
+[stderr]
+
+real	0m23,656s
+user	4m17,785s
+sys	0m5,094s
+  ```
+
+### 🤖 Assistant
+
+⏵ Preuves : porte-flux LOT=4 et porte-n3-moteurs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time (LOT=4 bash tools/porte-flux.sh; echo \"code_LOT4=$?\") 2>&1 | tail -9", "description": "Run required gate LOT=4", "timeoutMs": 300000}`
+
+  ```
+mode 0 — f32 dense               0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+code_LOT4=0
+[stderr]
+
+real	0m25,108s
+user	4m29,472s
+sys	0m5,608s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-n3-moteurs.sh; echo \"code_n3=$?\"", "description": "Run porte-n3-moteurs gate", "timeoutMs": 300000}`
+
+  ```
+=== 1. un modèle, trois profils (même graine) ===
+  defaut  132720 paramètres
+  bloque  132720 paramètres
+  court   132720 paramètres
+  flou    132720 paramètres
+=== 2. Rust et numpy : les mêmes logits dans la tolérance déclarée ===
+  defaut  Rust vs numpy : max|Δ| = 2.980e-07  (tolérance 0.0001)
+  bloque  Rust vs numpy : max|Δ| = 3.576e-07  (tolérance 0.0001)
+  court   Rust vs numpy : max|Δ| = 2.980e-07  (tolérance 0.0001)
+  contrôle : Rust defaut vs flou = 3.730e-03 > 0.0001
+  ✅ deux moteurs d'accord (defaut, bloque, court) · déterminisme des deux côtés · comparateur non vide · numpy refuse flou
+PORTE TENUE : Rust et numpy rendent le même corps dans la tolérance (defaut, bloque, court) · le comparateur voit une différence réelle · les deux moteurs sont déterministes · numpy refuse ce qu'il n'exécute pas
+code_n3=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d'un second modèle (Q4_0) pour caractériser l'écart lot 1 vs lot 4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q4_0.gguf; T=$(mktemp -d); $D $M --tokenize --fichier data/wikitext2_test.txt --sortie $T/ids.txt >/dev/null 2>&1; for args in \"--lot 1\" \"--lot 4\"; do echo \"=== Q4_0 $ar … [465 caractères tronqués]`
+
+  ```
+=== Q4_0 --lot 1
+  référence locale  : perplexité 47.3769  (1.1 s)
+  deux nœuds        : perplexité 47.3769  (1.1 s)
+  écart             : 0.00e0
+=== Q4_0 --lot 4
+  référence locale  : perplexité 48.6948  (1.0 s)
+  deux nœuds        : perplexité 48.6948  (1.0 s)
+  écart             : 0.00e0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time (DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh; echo \"code_perte1=$?\") 2>&1 | tail -9", "description": "Validate updated porte-flux under perte max 1", "timeoutMs": 300000}`
+
+  ```
+mode 0 — f32 dense               0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 2 — listes par blocs        1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 4 — lot en listes           1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+code_perte1=0
+[stderr]
+
+real	0m22,476s
+user	4m5,116s
+sys	0m4,850s
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la parenthèse `Propre` du GEMM par lots (alignement sur le jeton)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/engine.rs", "offset": 500, "limit": 20}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/engine.rs</path>
+<type>file</type>
+<content>
+500:                         let sx = unsafe { std::slice::from_raw_parts(
+501:                             sh.gsx.load(Ordering::Acquire), t) };
+502:                         const TUILE: usize = 16;
+503:                         if mode == 5 {
+504:                             let d = unsafe { &*sh.dense.load(Ordering::Acquire) };
+505:                             let x = unsafe { std::slice::from_raw_parts(
+506:                                 sh.gx.load(Ordering::Acquire), t * d.n_in) };
+507:                             for i0 in (0..t).step_by(TUILE) {
+508:                                 let i1 = (i0 + TUILE).min(t);
+509:                                 for o in lo..hi {
+510:                                     for i in i0..i1 {
+511:                                         let xi = &x[i * d.n_in..(i + 1) * d.n_in];
+512:                                         let v = match d.src {
+513:                                             crate::list::Source8::Q8_0 => d.dot_q8_source(o, xi),
+514:                                             crate::list::Source8::PropreBloc => d.
+… [430 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/engine.rs", "old_string": "                                        let xi = &x[i * d.n_in..(i + 1) * d.n_in];\n                                        let v = match d.src {\n                                            crat … [1865 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/engine.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Reconstruction après l'alignement de la parenthèse `Propre`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && cargo build --release 2>&1 | tail -4", "description": "Rebuild release after engine fix", "timeoutMs": 600000}`
+
+  ```
+= note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 73 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 51.03s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification Q4_0 et Q8_0 après le second correctif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=./drave-core/target/release/drave; T=$(mktemp -d)\nrun() { local M=\"$1\"; shift; local lab=\"$1\"; shift; local args=\"$*\"; $D $M --tokenize --fichier data/wikitext2_test.txt --sortie $T/ids.txt >/dev/null 2>&1; $D $M --flux-serv … [745 caractères tronqués]`
+
+  ```
+Q4_0 lot1 |   référence locale  : perplexité 47.3769  (1.1 s)   deux nœuds        : perplexité 47.3769  (1.1 s)   écart             : 0.00e0 
+Q4_0 lot2 |   référence locale  : perplexité 47.3769  (1.2 s)   deux nœuds        : perplexité 47.3769  (1.2 s)   écart             : 0.00e0 
+Q4_0 lot4 |   référence locale  : perplexité 47.3769  (1.0 s)   deux nœuds        : perplexité 47.3769  (1.1 s)   écart             : 0.00e0 
+Q4_0 lot8 |   référence locale  : perplexité 47.3769  (1.2 s)   deux nœuds        : perplexité 47.3769  (1.0 s)   écart             : 0.00e0 
+Q8_0 lot1 |   référence locale  : perplexité 61.9920  (1.2 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0 
+Q8_0 lot2 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (1.0 s)   écart             : 0.00e0 
+Q8_0 lot4 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (0.9 s)   écart             : 0.00e0 
+Q8_0 lot8 |   référence locale  : perplexité 61.9920  (1.0 s)   deux nœuds        : perplexité 61.9920  (0.8 s)   écart             : 0.00e0 
+Q8_0 lot4 bis |   référence locale  : perplexité 61.9920  (1.0 s
+… [80 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rejeu final des portes : LOT=1, LOT=4, porte-n3 et régime perte 1 %
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && LOT=1 bash tools/porte-flux.sh; echo \"code_LOT1=$?\"", "description": "Final proof gate LOT=1", "timeoutMs": 300000}`
+
+  ```
+mode 0 — f32 dense               0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+code_LOT1=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && LOT=4 bash tools/porte-flux.sh; echo \"code_LOT4=$?\"", "description": "Final proof gate LOT=4", "timeoutMs": 300000}`
+
+  ```
+mode 0 — f32 dense               0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+code_LOT4=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-n3-moteurs.sh >/tmp/n3.out 2>&1; echo \"code_n3=$?\"; tail -2 /tmp/n3.out; DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh; echo \"code_perte1=$?\"", "description": "Final proof porte-n3 and perte1 flux", "timeoutMs … [10 caractères tronqués]`

@@ -972,3 +972,799 @@ Christian Fürchtegot
 === search frankenstein 200 90709 https://projekt-gutenberg.org/?s=frankenstein
   ```
 
+### 🤖 Assistant
+
+⏵ Récupération des pages Projekt Gutenberg-DE (Austen, Shelley, Kafka) et recherche Dracula FR sur Gutenberg.org.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor name,url in [('austen','https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil'),('shelley','https://projekt-gutenberg.org/authors/mary-shelley/books … [288 caractères tronqués]`
+
+  ```
+=== austen 200 155564 UTF-8 utf-8 https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/
+<!DOCTYPE html>
+<html lang="de" prefix="og: https://ogp.me/ns#">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Suchmaschinen-Optimierung durch Rank Math PRO - https://rankmath.com/ -->
+<title>Stolz und Vorurtheil – Jane Austen</title>
+<meta name="description" content="E-Books"/>
+<meta name="robots" content="index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large"/>
+<link rel="canonical" href="https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="EPUBs auf einem Lesegerät speichern - Projekt Gutenberg" />
+<meta property="og:description" content="E-Books" />
+<meta property="og:url" content="https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/" />
+<meta property="og:site_name" content="Projekt Gutenberg" />
+<meta property="og:updated_time" content="2026-06-17T14:16:42+00:00" />
+<meta property="og:image" content="https://projekt-gutenberg.
+… [4047 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor url in ['https://projekt-gutenberg.org/authors/franz-kafka/','https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung','https://www.gutenberg.org/ebooks/22 … [610 caractères tronqués]`
+
+  ```
+=== https://projekt-gutenberg.org/authors/franz-kafka/ 200 111171 https://projekt-gutenberg.org/authors/franz-kafka/
+https://projekt-gutenberg.org/authors/franz-kafka/books/brief-an-den-vater | Brief an den Vater
+https://projekt-gutenberg.org/authors/franz-kafka/books/das-schloss | Das Schloß                                                                      
+https://projekt-gutenberg.org/authors/franz-kafka/books/der-bau | Der Bau                                                                         
+https://projekt-gutenberg.org/authors/franz-kafka/books/die-acht-oktavhefte | Die Acht Oktavhefte                                                             
+https://projekt-gutenberg.org/authors/franz-kafka/books/franz-kafka-amerika | Franz Kafka: Amerika                                                            
+https://projekt-gutenberg.org/authors/franz-kafka/books/franz-kafka-aphorismen | Franz Kafka: Aphorismen
+https://projekt-gutenberg.org/authors/franz-kafka/books/franz-kafka-blumfeld-ein-aelterer-junggeselle | Franz Kafka: Blumfeld, ein älterer Junggeselle
+https://projekt-gutenberg.org/authors/franz-kafka/books/franz-kafka-erzaehlungen-i | Franz Kafka: Erzählungen I
+htt
+… [3035 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor q in ['Dracula','Dracula french','Dracula Stoker']:\n    r=requests.get('https://www.gutenberg.org/ebooks/search/',params={'query':q},headers=UA,timeout=30)\n    print('== … [496 caractères tronqués]`
+
+  ```
+=== Dracula 200 10386
+/ebooks/345 Dracula
+Bram Stoker
+22729 downloads | Bram Stoker
+22729 downloads
+/ebooks/45839 Dracula
+Bram Stoker
+1158 downloads | Bram Stoker
+1158 downloads
+/ebooks/10150 Dracula's Guest
+Bram Stoker
+829 downloads | Bram Stoker
+829 downloads
+/ebooks/19797 Dracula
+Bram Stoker
+486 downloads | Bram Stoker
+486 downloads
+/ebooks/6534 Dracula
+Bram Stoker
+129 downloads | Bram Stoker
+129 downloads
+/ebooks/69347 Drakula: angol regény (Hungarian)
+Bram Stoker
+95 downloads | Bram Stoker
+95 downloads
+=== Dracula french 200 7276
+=== Dracula Stoker 200 10041
+/ebooks/345 Dracula
+Bram Stoker
+22729 downloads | Bram Stoker
+22729 downloads
+/ebooks/45839 Dracula
+Bram Stoker
+1158 downloads | Bram Stoker
+1158 downloads
+/ebooks/10150 Dracula's Guest
+Bram Stoker
+829 downloads | Bram Stoker
+829 downloads
+/ebooks/19797 Dracula
+Bram Stoker
+486 downloads | Bram Stoker
+486 downloads
+/ebooks/6534 Dracula
+Bram Stoker
+129 downloads | Bram Stoker
+129 downloads
+/ebooks/69347 Drakula: angol regény (Hungarian)
+Bram Stoker
+95 downloads | Bram Stoker
+95 downloads
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor url in ['https://www.gutenberg.org/cache/epub/22367/pg22367.txt','https://www.gutenberg.org/ebooks/22367.txt.utf-8']:\n    try:\n        r=requests.get(url,headers=UA,timeout … [243 caractères tronqués]`
+
+  ```
+=== https://www.gutenberg.org/cache/epub/22367/pg22367.txt 200 145983 text/plain; charset=utf-8
+The Project Gutenberg eBook of Die Verwandlung
+    
+This eBook is for the use of anyone anywhere in the United States and
+most other parts of the world at no cost and with almost no restrictions
+whatsoever. You may copy it, give it away or re-use it under the terms
+of the Project Gutenberg License included with this eBook or online
+at www.gutenberg.org. If you are not located in the United States,
+you will have to check the laws of the country where you are located
+before using this eBoo
+=== https://www.gutenberg.org/ebooks/22367.txt.utf-8 200 145983 text/plain; charset=utf-8
+The Project Gutenberg eBook of Die Verwandlung
+    
+This eBook is for the use of anyone anywhere in the United States and
+most other parts of the world at no cost and with almost no restrictions
+whatsoever. You may copy it, give it away or re-use it under the terms
+of the Project Gutenberg License included with this eBook or online
+at www.gutenberg.org. If you are not located in the United States,
+you will have to check the laws of the country where you are located
+before using this eBoo
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse de la structure HTML des pages Projekt Gutenberg-DE (chapitres, contenu, navigation).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor name,url in [('austen','https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/'),('shelley','https://projekt-gutenber … [1176 caractères tronqués]`
+
+  ```
+=== austen len 155564 status 200
+links 66
+  https://www.awin1.com/cread.php?awinmid=14158&awinaffid=2737436&ued=https%3A%2F%2Fwww.thalia.de%2Fsuche%2F%3Fsq%3Dtredition%252C%2520Stolz%2520und%2520Vorurtheil%252C%2520Jane%2520Austen%252C%2520Buch | Bei Thalia
+  https://www.awin1.com/cread.php?awinmid=17358&awinaffid=2737436&ued=https%3A%2F%2Fwww.genialokal.de%2FSuche%2F%3Fq%3DJane%2BAusten%2BStolz%2Bund%2BVorurtheil | Lokale Buchhandlung
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/1 | 1 Titelseite
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/2 | 2 Erstes Capitel.
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/3 | 3 Zweites Capitel.
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/4 | 4 Drittes Capitel.
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/5 | 5 Viertes Capitel.
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/6 | 6 Fünftes Capitel.
+  https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/7 | 7 Sechstes Capit
+… [13232 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls /home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts | sed 's/.*_//' | sort | uniq -c | head; echo \"---\"; ls /home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts | grep -vE '_en\\.txt$' | head -20; echo \"count non … [178 caractères tronqués]`
+
+  ```
+1 00008c03e9b4.txt
+      1 00527493dd5e.txt
+      1 007d24499916.txt
+      1 010ad3a9a64d.txt
+      1 015b6e0431f4.txt
+      1 018ef0d986fa.txt
+      1 01c51c2199e7.txt
+      1 0417ba47498c.txt
+      1 0426ac76ad7c.txt
+      1 04c8038a21ed.txt
+---
+pg21801_de.txt
+pg2229_de.txt
+pg23756_de.txt
+pg24746_de.txt
+pg25721_de.txt
+pg27220_de.txt
+pg31284_de.txt
+pg34811_de.txt
+pg35312_de.txt
+pg40739_de.txt
+pg48040_de.txt
+pg49501_de.txt
+pg50285_de.txt
+pg50528_de.txt
+pg55487_de.txt
+pg56156_de.txt
+pg60353_de.txt
+pg65661_de.txt
+pg65662_de.txt
+pg66452_de.txt
+count non-en:
+410
+[stderr]
+uniq: write error: Broken pipe
+grep: write error: Broken pipe
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor url in ['https://gutendex.com/books?search=dracula&languages=fr','https://www.gutenberg.org/ebooks/search/?query=vampire&lang=fr','https://www.gutenberg.org/ebooks/search/?qu … [298 caractères tronqués]`
+
+  ```
+ERR https://gutendex.com/books?search=dracula&languages=fr HTTPSConnectionPool(host='gutendex.com', port=443): Read timed out. (read timeout=30)
+=== https://www.gutenberg.org/ebooks/search/?query=vampire&lang=fr 200 19001
+<!DOCTYPE html> <!--  DON'T USE THIS PAGE FOR SCRAPING.  Seriously. You'll only get your IP blocked.  Download https://www.gutenberg.org/feeds/catalog.rdf.bz2 instead, which contains *all* Project Gutenberg metadata in one RDF/XML file.  --><html lang="fr-FR">     <head> <style> .icon   { background: transparent url(/pics/sprite.png) 0 0 no-repeat; } .page_content a.subtle_link:link {color:currentColor; text-decoration: none;} .page_content a.subtle_link:hover {color:#003366} </style> <link rel="stylesheet" type="text/css" href="/gutenberg/gutenberg-globals.css?v=5"> <script>// var canonical_u
+=== https://www.gutenberg.org/ebooks/search/?query=dracula&lang=fr 200 10454
+<!DOCTYPE html> <!--  DON'T USE THIS PAGE FOR SCRAPING.  Seriously. You'll only get your IP blocked.  Download https://www.gutenberg.org/feeds/catalog.rdf.bz2 instead, which contains *all* Project Gutenberg metadata in one RDF/XML file.  --><html lang="fr-FR">     <head> <style> .icon   { background
+… [300 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des `full_texts` Panini (410 fichiers non-anglais) et de `gutenberg_meta.db` pour les œuvres cibles.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport os,re,collections\nd='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts'\nfiles=os.listdir(d)\nc=collections.Counter()\nfor f in files:\n    m=re.search(r'_([a-z]{2})\\.txt$',f)\n    c[m.group(1) if m else '?']+=1\nprint(len( … [209 caractères tronqués]`
+
+  ```
+2269 Counter({'en': 1859, '?': 381, 'de': 29})
+pg22367 []
+pg345 ['pg345_en.txt']
+pg84 ['pg8419_en.txt', 'pg8438_en.txt', 'pg844_en.txt', 'pg8486_en.txt', 'pg8492_en.txt', 'pg84_en.txt']
+pg1342 ['pg1342_en.txt']
+pg50098 []
+pg228 ['pg22800_en.txt', 'pg22815_en.txt', 'pg22820_en.txt', 'pg22822_en.txt', 'pg22831_en.txt', 'pg22849_en.txt', 'pg22872_en.txt', 'pg22874_en.txt', 'pg22879_en.txt', 'pg228_en.txt']
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sqlite3\np='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/gutenberg_meta.db'\ncon=sqlite3.connect('file:'+p+'?mode=ro',uri=True)\nfor r in con.execute(\"select name, sql from sqlite_master where type='table'\"):\n    print(r[0], r[1 … [379 caractères tronqués]`
+
+  ```
+books CREATE TABLE books (
+    id INTEGER PRIMARY KEY, title TEXT, lang TEXT, authors TEXT,
+    subjects TEXT, downloads INTEGER, url TEXT, fetched INTEGER DEFAULT 0
+)
+books rows 1999
+[(10, 'The King James Version of the Bible', 'en', '', 'Bible', 17381, 'https://gutenberg.org/ebooks/10', 1), (11, "Alice's Adventures in Wonderland", 'en', 'Carroll, Lewis', "Alice (Fictitious character from Carroll) -- Juvenile fiction, Children's stories, Fantasy fiction, Imaginary places -- Juvenile fiction", 73700, 'https://gutenberg.org/ebooks/11', 1), (12, 'Through the Looking-Glass', 'en', 'Carroll, Lewis', "Alice (Fictitious character from Carroll) -- Juvenile fiction, Children's stories, Fantasy fiction, Imaginary places -- Juvenile fiction", 13653, 'https://gutenberg.org/ebooks/12', 1)]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport os\nd='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts'\nfiles=sorted(os.listdir(d))\n# look for German/French titles via first 3KB\nneedles=['Die Verwandlung','Verwandlung','Stolz und','Vorurtheil','Vorurteil','Frankenstei … [544 caractères tronqués]`
+
+  ```
+1
+('pg35312_de.txt', 'Stolz und')
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche dans `gutenberg_meta.db` et les fichiers sans suffixe des `full_texts`.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sqlite3\np='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/gutenberg_meta.db'\ncon=sqlite3.connect('file:'+p+'?mode=ro',uri=True)\nprint('langs', con.execute(\"select lang,count(*) from books group by lang\").fetchall())\nfor pat in  … [392 caractères tronqués]`
+
+  ```
+langs [('de', 30), ('en', 1969)]
+=== %Verwandl% 0
+=== %Kafka% 1
+(5200, 'Metamorphosis', 'en', 'Kafka, Franz')
+=== %Vorurteil% 0
+=== %Vorurtheil% 0
+=== %Stolz% 0
+=== %Austen% 18
+(105, 'Persuasion', 'en', 'Austen, Jane')
+(121, 'Northanger Abbey', 'en', 'Austen, Jane')
+(141, 'Mansfield Park', 'en', 'Austen, Jane')
+(158, 'Emma', 'en', 'Austen, Jane')
+(161, 'Sense and Sensibility', 'en', 'Austen, Jane')
+(1212, 'Love and Freindship [sic]', 'en', 'Austen, Jane')
+(1342, 'Pride and Prejudice', 'en', 'Austen, Jane')
+(19839, 'Emma', 'en', 'Austen, Jane')
+(20682, 'Northanger Abbey', 'en', 'Austen, Jane')
+(20686, 'Pride and Prejudice', 'en', 'Austen, Jane')
+(20687, 'Pride and Prejudice', 'en', 'Austen, Jane')
+(21839, 'Sense and Sensibility', 'en', 'Austen, Jane')
+(22536, 'Jane Austen, Her Life and Letters: A Family Record', 'en', 'Austen-Leigh, William, Austen-Leigh, Richard Arthur')
+(22962, 'Mansfield Park', 'en', 'Austen, Jane')
+(22964, 'Sense and Sensibility', 'en', 'Austen, Jane')
+(26301, 'Pride and Prejudice', 'en', 'Austen, Jane')
+(31100, 'The Complete Project Gutenberg Works of Jane Austen: A Linked Index of all PG Editions of Jane Austen', 'en', 'Austen, Jane')
+(42671, 'Pride and Prejud
+… [783 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport os,random\nd='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts'\nfiles=[f for f in os.listdir(d) if not f.startswith('pg')]\nprint(len(files), files[:15])\nfor f in files[:3]:\n    p=os.path.join(d,f)\n    b=open(p,'rb').rea … [115 caractères tronqués]`
+
+  ```
+381 ['wp_de_44309883b5e1.txt', 'wp_de_53371e98ab97.txt', 'wp_de_a368ceec8483.txt', 'wp_de_b27fe102111c.txt', 'wp_de_ba653ee33017.txt', 'wp_de_f4befba81eb0.txt', 'wp_de_f96782fa3405.txt', 'wp_en_00527493dd5e.txt', 'wp_en_007d24499916.txt', 'wp_en_010ad3a9a64d.txt', 'wp_en_015b6e0431f4.txt', 'wp_en_018ef0d986fa.txt', 'wp_en_01c51c2199e7.txt', 'wp_en_0417ba47498c.txt', 'wp_en_0426ac76ad7c.txt']
+=== wp_de_44309883b5e1.txt 404 b'Der Yamani (arabisch \xd8\xa7\xd9\x84\xd9\x8a\xd9\x85\xd8\xa7\xd9\x86\xd9\x8a, DMG al-Yam\xc4\x81n\xc4\xab) ist eine Figur der schiitischen Eschatologie. Nach schiitischer \xc3\x9cberlieferung soll er vor dem Erscheinen des verborgenen Mahdi auftreten, um die '
+=== wp_de_53371e98ab97.txt 4632 b'Religion (von lateinisch religio  \xe2\x80\x9agewissenhafte Ber\xc3\xbccksichtigung, Sorgfalt\xe2\x80\x98, zu lateinisch relegere  \xe2\x80\x9abedenken, achtgeben\xe2\x80\x98, urspr\xc3\xbcnglich gemeint ist \xe2\x80\x9edie gewissenhafte Sorgfalt in der Bea'
+=== wp_de_a368ceec8483.txt 810 b'Die Mand\xc3\xa4er (von mand\xc3\xa4isch \xe0\xa1\x8c\xe0\xa1\x80\xe0\xa1\x8d\xe0\xa1\x83\xe0\xa1\x80, aram\xc3\xa4isch \xd7\x9e\xd7\xa0\xd7\x93\xd7\xa2 manda\xe2\x80\x98, \xe2\x80\x9e
+… [200 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nr=requests.get('https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/2',headers=UA,timeout=30)\nprint(r.status_code,l … [704 caractères tronqués]`
+
+  ```
+200 350197 UTF-8 utf-8
+title Die Verwandlung – Franz Kafka
+main 1 [241966]
+#content 1 [242793]
+Kapitel 2 Kapitel 2 A− A+ Lesemodus Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt. Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, zum gänzlichen Niedergleiten bereit, kaum noch erhalten konnte. Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen. »Was ist mit mir geschehen?«, dachte er. Es war kein Traum. Sein Zimmer, ein richtiges, nur etwas zu kleines Menschenzimmer, lag ruhig zwischen den vier wohlbekannten Wänden. Über dem Tisch, auf dem eine auseinandergepackte Musterkollektion von Tuchwaren ausgebreitet war – Samsa war Reisender – hing das Bild, das er vor kurzem aus einer illustrierten Zeitschrift ausgeschnitten und in einem hübschen, vergoldeten Rahmen untergebracht hatte. Es stellte 
+---links---
+https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/1 | 1 Titels
+… [309 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection fine du DOM des chapitres PG-DE (contenu vs contrôles de lecture).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nurl='https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/2'\nr=requests.get(url,headers=UA,timeout=30)\nsoup=Be … [719 caractères tronqués]`
+
+  ```
+main len html 14508
+ div ['book-reader__chapter-header'] None 25 'Kapitel 2 Erstes Capitel.'
+   span ['book-reader__chapter-badge'] None 9 'Kapitel 2'
+   h2 ['book-reader__chapter-heading'] None 15 'Erstes Capitel.'
+ div ['book-reader__font-controls'] None 15 'A− A+ Lesemodus'
+   button ['book-reader__font-button'] None 2 'A−'
+   button ['book-reader__font-button'] None 2 'A+'
+   button ['book-reader__font-button', 'book-reader__reading-mode-toggle'] None 9 'Lesemodus'
+ div ['book-reader__chapter-text'] None 5279 'Erster Theil. N ichts ist leichter vorauszusetzen, als daß ein junger, reicher, '
+   div ['book-reader__chapter-content-wrapper'] None 5279 'Erster Theil. N ichts ist leichter vorauszusetzen, als daß ein junger, reicher, '
+     h2 None None 13 'Erster Theil.'
+     hr ['short'] None 0 ''
+     p None None 129 'N ichts ist leichter vorauszusetzen, als daß ein junger, reicher, unverheirathet'
+       span ['big'] None 1 'N'
+     p None None 372 'So wenig nun auch die Bewohner der Grafschaft Hertfordshire von den Neigungen un'
+     p None None 152 '»Lieber Bennet! weißt Du schon, daß Netherfield-Park nun endlich verpachtet ist?'
+     p None None 7 '»Nein!«'
+     p None None 76 
+… [5597 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor name,url in [('austen','https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/'),('shelley','https://projekt-gutenberg.org/authors/mary-shelley/book … [400 caractères tronqués]`
+
+  ```
+=== austen
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+https://projekt-gutenberg.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fprojekt-gutenberg.org%2Fepubs-auf-einem-lesegeraet-speichern%2F
+https://projekt-gutenberg.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fprojekt-gutenberg.org%2Fepubs-auf-einem-lesegeraet-speichern%2F&#038;format=xml
+https://projekt-gutenberg.org/bibliothek/meistgelesen/
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+=== shelley
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+https://projekt-gutenberg.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fprojekt-gutenberg.org%2Fepubs-auf-einem-lesegeraet-speichern%2F
+https://projekt-gutenberg.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fprojekt-gutenberg.org%2Fepubs-auf-einem-lesegeraet-speichern%2F&#038;format=xml
+https://projekt-gutenberg.org/bibliothek/meistgelesen/
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+=== kafka
+https://projekt-gutenberg.org/epubs-auf-einem-lesegeraet-speichern/
+h
+… [479 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor ch in [1,2]:\n    url=f'https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/{ch}'\n    r=requests.get(url,headers=U … [331 caractères tronqués]`
+
+  ```
+=== ch 1 len 101858 textlen 246
+Kapitel 1 Titelseite A− A+ Lesemodus Die Verwandlung Zuerst erschienen: 1915 Die Verwandlung · Franz Kafka Kapitel 1: Titelseite A− A+ ← → Lesemodus schließen ✕ Die Verwandlung Zuerst erschienen: 1915 ← Vorheriges Kapitel 1 / 2 Nächstes Kapitel →
+...TAIL...
+Kapitel 1 Titelseite A− A+ Lesemodus Die Verwandlung Zuerst erschienen: 1915 Die Verwandlung · Franz Kafka Kapitel 1: Titelseite A− A+ ← → Lesemodus schließen ✕ Die Verwandlung Zuerst erschienen: 1915 ← Vorheriges Kapitel 1 / 2 Nächstes Kapitel →
+=== ch 2 len 350197 textlen 241966
+Kapitel 2 Kapitel 2 A− A+ Lesemodus Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt. Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, zum gänzlichen Niedergleiten bereit, kaum noch erhalten konnte. Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen. »Was ist mit mir geschehen?«, dachte er. Es war kein Traum. Sein Zimmer, ein richt
+… [784 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche complémentaire de Dracula FR (full_texts, Wikisource multi-namespaces) et classification des `full_texts`.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport os,re,collections\nd='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts'\nfiles=os.listdir(d)\npref=collections.Counter(f.split('_')[0] for f in files)\nprint(pref.most_common(20))\n# find all files not pg and not wp\nother=[ … [301 caractères tronqués]`
+
+  ```
+[('wp', 381), ('pg10002', 1), ('pg10007', 1), ('pg1001', 1), ('pg100', 1), ('pg10102', 1), ('pg10148', 1), ('pg1023', 1), ('pg103', 1), ('pg1041', 1), ('pg10441', 1), ('pg105', 1), ('pg10615', 1), ('pg10623', 1), ('pg10625', 1), ('pg10636', 1), ('pg1063', 1), ('pg10676', 1), ('pg10681', 1), ('pg1079', 1)]
+other 0 []
+wp langs Counter({'en': 305, 'fr': 69, 'de': 7})
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport os\nd='/home/stephane/Data13TB/stephane/GitHub/Panini/research/data/mass_ingestion/full_texts'\nneedles=[b'Dracula',b'Bram Stoker',b'Van Helsing',b'Mina Harker']\nhits=[]\nfor f in os.listdir(d):\n    p=os.path.join(d,f)\n    try:\n        with open(p,'rb') as f … [364 caractères tronqués]`
+
+  ```
+2
+('pg19797_en.txt', 24576, ['Dracula', 'Bram Stoker'])
+('pg345_en.txt', 890348, ['Dracula', 'Bram Stoker', 'Van Helsing', 'Mina Harker'])
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,json\nUA={\"User-Agent\":\"Drave-corpus/1.0 (recherche locale; contact: stephane)\"}\nS=requests.Session(); S.headers.update(UA)\n# siteinfo namespaces\nr=S.get('https://fr.wikisource.org/w/api.php',params={'action':'query','meta':'siteinfo','siprop':'n … [832 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+KeyError: 'name'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor q in ['dracula','vampire']:\n    r=requests.get('https://www.gutenberg.org/ebooks/search/',params={'query':q,'lang':'fr'},headers=UA,timeout … [536 caractères tronqués]`
+
+  ```
+=== dracula 200 booklinks 6
+/ebooks/345 Dracula | Bram Stoker
+/ebooks/45839 Dracula | Bram Stoker
+/ebooks/10150 Dracula's Guest | Bram Stoker
+/ebooks/19797 Dracula | Bram Stoker
+/ebooks/6534 Dracula | Bram Stoker
+/ebooks/69347 Drakula: angol regény (Hungarian) | Bram Stoker
+Books: dracula - Project Gutenberg Skip to main content Open Search X Close Search Go! Donate About ▼ About Project Gutenberg Reading Options & Kindle Contact Us History & Philosophy Help Pages Offline Catalogs Donate Frequently Downloaded Main Categories Reading Lists Search Options Frequently Down
+=== vampire 200 booklinks 25
+/ebooks/345 Dracula | Bram Stoker
+/ebooks/10007 Carmilla | Joseph Sheridan Le Fanu
+/ebooks/6087 The Vampyre; a Tale | John William Polidori
+/ebooks/22373 Russian Fairy Tales: A Choice Collection of Muscovite Folk-lore | None
+/ebooks/45839 Dracula | Bram Stoker
+/ebooks/2400 Vikram and the Vampire: Classic Hindu Tales of Adventure, Magic, and Romance | Sir Richard Francis Burton
+/ebooks/69700 The case-book of Sherlock Holmes | Arthur Conan Doyle
+/ebooks/14833 Varney the vampyre; or, the feast of blood | Thomas Peckett Prest and James Malcolm Rymer
+/ebooks/28917 Carmilla | Joseph Sheridan Le
+… [1081 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des pages de titre, de l'introduction Shelley et de la structure interne (Kafka/Austen).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\ndef show(url):\n    r=requests.get(url,headers=UA,timeout=30)\n    soup=BeautifulSoup(r.text,'html.parser')\n    c=soup.select_one('.book-reader__c … [1117 caractères tronqués]`
+
+  ```
+=== stolz-und-vorurtheil/chapter/1 status 200 heading= 'Titelseite' textlen 246
+  top tags [('div', ['book-reader__chapter-content-wrapper'])]
+   Stolz und Vorurtheil Ein Roman frei nach dem Englischen von Louise Marezoll Leipzig, bei C. H. F. Hartmann 1830 3 Bde., 190, 178 & 227 S. Originalausgabe: ›Pride and Prejudice‹ (Anonym, 1813) Die Errata (Bd. 3, S. 227) sind im Text eingearbeitet.
+   TAIL... Stolz und Vorurtheil Ein Roman frei nach dem Englischen von Louise Marezoll Leipzig, bei C. H. F. Hartmann 1830 3 Bde., 190, 178 & 227 S. Originalausgabe: ›Pride and Prejudice‹ (Anonym, 1813) Die Errata (Bd. 3, S. 227) sind im Text eingearbeitet.
+=== frankenstein-oder-der-moderne-prometheus/chapter/1 status 200 heading= 'Titelseite' textlen 111
+  top tags [('div', ['book-reader__chapter-content-wrapper'])]
+   Frankenstein oder Der moderne Prometheus Deutsch von Heinz Widtmann 1908 Diese Übersetzung erschien zuerst 1908
+   TAIL... Frankenstein oder Der moderne Prometheus Deutsch von Heinz Widtmann 1908 Diese Übersetzung erschien zuerst 1908
+=== frankenstein-oder-der-moderne-prometheus/chapter/2 status 200 heading= 'Einführung' textlen 6848
+  top tags [('div', ['book-reader__chapter-cont
+… [3065 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,json\nUA={\"User-Agent\":\"Drave-corpus/1.0 (recherche locale; contact: stephane)\"}\nS=requests.Session(); S.headers.update(UA)\nr=S.get('https://fr.wikisource.org/w/api.php',params={'action':'query','meta':'siteinfo','siprop':'namespaces','format':'js … [1436 caractères tronqués]`
+
+  ```
+{'-2': 'Média', '-1': 'Spécial', '0': '', '102': 'Auteur', '104': 'Page', '106': 'Portail', '112': 'Livre'}
+=== "Bram Stoker" None
+{'totalhits': 4} [('Auteur:Bram Stoker', '◄\xa0Auteur·ices\xa0S \xa0\xa0Fac-similés \xa0\xa0Biographie \xa0\xa0Citations \xa0\xa0Médias \xa0\xa0Données\xa0struct'), ('Auteur:Lucie Paul-Margueritte', 'sa sœur Ève 1952\xa0: Bacchanale après décès\xa0 1953\xa0: L’Amour en flèches\xa0 <span clas'), ('Auteur:Ève Paul-Margueritte', '(1864-1869), 1911 W. R. H. Trowbridge Sept belles pécheresses, 1914 <span class='), ('Portail:Littérature de langue anglaise', 'George du Maurier\xa0· H. Rider Haggard\xa0· Oscar Wilde\xa0· Arthur Conan Doyle\xa0· <span ')]
+=== Drak None
+[]
+=== Dracula|Dracula (roman)|Dracula (Stoker)|Le Vampire (Stoker) None
+[('Dracula', '', None), ('Dracula (roman)', '', None), ('Dracula (Stoker)', '', None), ('Le Vampire (Stoker)', '', None)]
+  ```
+
+- **bash** `{"command": "grep -n -i -m 10 \"introduction\\|introduction\" /home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_en.txt | head; echo \"---\"; head -80 /home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/franke … [101 caractères tronqués]`
+
+  ```
+1109:The next morning I delivered my letters of introduction and paid a visit to
+4035:firm hold on my mind; perhaps, if my first introduction to humanity had
+5058:introduction that I had brought with me, addressed to the most
+---
+
+
+
+Letter 1
+
+_To Mrs. Saville, England._
+
+
+St. Petersburgh, Dec. 11th, 17—.
+
+
+You will rejoice to hear that no disaster has accompanied the
+commencement of an enterprise which you have regarded with such evil
+forebodings. I arrived here yesterday, and my first task is to assure
+my dear sister of my welfare and increasing confidence in the success
+of my undertaking.
+
+I am already far north of London, and as I walk in the streets of
+Petersburgh, I feel a cold northern breeze play upon my cheeks, which
+braces my nerves and fills me with delight. Do you understand this
+feeling? This breeze, which has travelled from the regions towards
+which I am advancing, gives me a foretaste of those icy climes.
+Inspirited by this wind of promise, my daydreams become more fervent
+and vivid. I try in vain to be persuaded that the pole is the seat of
+frost and desolation; it ever presents itself to my imagination as the
+region of beauty and delight. There, Margaret, the sun is
+… [983 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la structure Kafka (sections) et de la page Auteur:Bram Stoker, puis écriture du collecteur.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nurl='https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/2'\nr=requests.get(url,headers=UA,timeout=30)\nsoup=Beautif … [881 caractères tronqués]`
+
+  ```
+h tags []
+hr 0 p 117 div 1
+wrapper children tags [('p', 509), ('p', 634), ('p', 740), ('p', 827), ('p', 1209), ('p', 1670), ('p', 208), ('p', 1778), ('p', 687), ('p', 704), ('p', 601), ('p', 602), ('p', 1091), ('p', 814), ('p', 771), ('p', 1981), ('p', 640), ('p', 354), ('p', 1047), ('p', 683)]
+n direct children 117
+short paras 0 []
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nUA={\"User-Agent\":\"Drave-corpus/1.0 (recherche locale; contact: stephane)\"}\nS=requests.Session(); S.headers.update(UA)\nr=S.get('https://fr.wikisource.org/w/api.php',params={'action':'query','prop':'revisions','rvprop':'content','titles':'Auteur:Br … [324 caractères tronqués]`
+
+  ```
+Auteur:Bram Stoker None
+{{Auteur
+|contenu=
+
+== Œuvres ==
+
+=== Romans ===
+* The Chain of Destiny (1875)
+* The Snake's Pass (1890)
+* The Watter's Mou (1895)
+* The Shoulder of Shasta (1895)
+* [[Dracula]] (1897) (trad. E. et L. Paul-Margueritte, 1920), [http://catalogue.bnf.fr/ark:/12148/cb31409902j cat BNF]
+* Miss Betty (1898)
+* The Mystery of the Sea (1902)
+* The Jewel of Seven Stars (''Le Joyau des sept étoiles'') (1903)
+* The Man (Stoker novel) (connu aussi sous le titre ''The Gates of Life'') (1905)
+* Lady Athlyne (1908)
+* The Lady of the Shroud (La Dame au linceul) (1909)
+* The Lair of the White Worm (Le Repaire du ver blanc) (1911)
+
+=== Recueils de nouvelles ===
+* L'Invité de Dracula (Dracula's Guest) (1914) 
+}}
+
+{{Portail|Littérature de langue anglaise}}
+
+[[Catégorie:Auteurs irlandais]]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\n# List all Stoker results with languages from Gutenberg search\nr=requests.get('https://www.gutenberg.org/ebooks/search/',params={'query':'Stoke … [448 caractères tronqués]`
+
+  ```
+status 200 n 25
+/ebooks/345 Dracula | Bram Stoker
+/ebooks/45839 Dracula | Bram Stoker
+/ebooks/10150 Dracula's Guest | Bram Stoker
+/ebooks/19797 Dracula | Bram Stoker
+/ebooks/3781 The Jewel of Seven Stars | Bram Stoker
+/ebooks/1188 The Lair of the White Worm | Bram Stoker
+/ebooks/42455 The Mystery of the Sea | Bram Stoker
+/ebooks/68779 Personal reminiscences of Henry Irving | Bram Stoker
+/ebooks/69402 Twice round the clock; or, The hours of the day and night in London | George Augustus Sala
+/ebooks/3095 The Lady of the Shroud | Bram Stoker
+/ebooks/51391 Famous Impostors | Bram Stoker
+/ebooks/2520 The Man | Bram Stoker
+/ebooks/65799 Lady Athlyne | Bram Stoker
+/ebooks/59671 Index of the Project Gutenberg Works of Bram Stoker | Bram Stoker
+/ebooks/26668 The Strange Adventures of Captain Dangerous, Vol. 2 | George Augustus Sala
+/ebooks/6534 Dracula | Bram Stoker
+/ebooks/26667 The Strange Adventures of Captain Dangerous, Vol. 1 | George Augustus Sala
+/ebooks/26669 The Strange Adventures of Captain Dangerous, Vol. 3 | George Augustus Sala
+/ebooks/22967 The Stoker and the Stars | Algis Budrys
+/ebooks/48107 In the Line of Battle: Soldiers' Stories of the War | 
+/ebooks/68966 The Snake's Pas
+… [334 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du balisage des lettrines et du texte brut pour un nettoyage fidèle.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nr=requests.get('https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/2',headers=UA,timeout=30)\nhtml=r.text\ni=html.find('Nichts ist leichter') … [357 caractères tronqués]`
+
+  ```
+idx -1
+
+---kafka---
+                  </div>
+                            
+                            <div class="book-reader__chapter-text">
+                                                                    <div class="book-reader__chapter-content-wrapper">
+                                        <p class="initial">Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt. Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, zum gänzlichen Niedergleiten bereit, kaum noch erhalten konnte. Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor d
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nr=requests.get('https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/2',headers=UA,timeout=30)\nhtml=r.text\nfor needle in ['ichts ist leichter … [212 caractères tronqués]`
+
+  ```
+NEEDLE ichts ist leichter idx 122733
+eader__chapter-text">
+                                                                    <div class="book-reader__chapter-content-wrapper">
+                                        <h2>Erster Theil.</h2><hr class="short"><p><span class="big">N</span>ichts ist leichter vorauszusetzen, als daß ein junger, reicher, unverheiratheter Mann vor allen andern Dingen eine Frau bedarf.</p><p>So wenig nun auch die Bewohner der Grafschaft Hertfordshire von den Neigungen und Aussichten eines solchen, eben unter ihnen auftretenden fremden Mannes wußten und wi
+NEEDLE class="big" idx 122713
+  <div class="book-reader__chapter-text">
+                                                                    <div class="book-reader__chapter-content-wrapper">
+                                        <h2>Erster Theil.</h2><hr class="short"><p><span class="big">N</span>ichts ist leichter vorauszusetzen, als daß ein junger, reicher, unverheiratheter Mann vor allen andern Dingen eine Frau bedarf.</p><p>So wenig nun auch die Bewohner der Grafschaft Hertfordshire von den Neigungen und Aussichten eines solchen, eben unter ihnen auftretenden fremden 
+NEEDLE Erster Theil idx 122668
+
+… [550 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du script collecteur PG-DE (cache, extraction, contrôles) et calcul des métriques.
+
+- **bash** `{"command": "date -Iseconds", "description": "Check current date"}`
+
+  ```
+2026-12-15T11:11:42-05:00
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/collecter_traductions_restantes.py", "content": "#!/usr/bin/env python3\n\"\"\"collecter_traductions_restantes.py — collecter les 3 traductions allemandes\nmanquantes sur Projekt Gutenberg-DE et inventorier les sou … [31577 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/collecter_traductions_restantes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du collecteur : téléchargement des 94 chapitres PG-DE et contrôles.
+
+- **bash** `{"command": "python3 work/livres_paralleles/collecter_traductions_restantes.py", "description": "Run collector for remaining translations", "timeoutMs": 300000}`
+
+  ```
+collecte metamorphosis ...
+collecte pride_prejudice ...
+collecte frankenstein ...
+écrit : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/livres-traductions-restantes.json
+  dracula_fr: bloquee — aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que des éditions anglaises (5) et une hongroise.
+  metamorphosis_de: 123737 o, 19158 mots, langue=de {'en': 0.0153, 'fr': 0.0055, 'de': 0.2064, 'es': 0.013}, ratio=0.7583 (False), sha256=739c057cef351170…
+  pride_prejudice_de: 662639 o, 98951 mots, langue=de {'en': 0.0164, 'fr': 0.006, 'de': 0.1738, 'es': 0.0096}, ratio=0.7752 (False), sha256=91694e206cbe9a65…
+  frankenstein_de: 425659 o, 66481 mots, langue=de {'en': 0.0163, 'fr': 0.0094, 'de': 0.1845, 'es': 0.0123}, ratio=0.8845 (True), sha256=b3810026bea7b55a…
+faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue'), 'metamorphosis_de_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'pride_prejudice_de_faux_verifie': ('en', True, 'faux : mauvaise lang
+… [466 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des résultats, des identités et des fichiers faux actuels.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/livres-traductions-restantes.json'))\nprint('=== oeuvres ===')\nfor k,v in d['oeuvres'].items():\n    print('\\n---',k,v.get('statut'))\n    if 'metriques' in v:\n        m=v['metriques']\n        print('lignes',m['premieres_ligne … [1210 caractères tronqués]`
+
+  ```
+=== oeuvres ===
+
+--- dracula_fr bloquee
+{
+ "oeuvre": "Dracula",
+ "auteur": "Bram Stoker",
+ "langue_attendue": "fr",
+ "statut": "bloquee",
+ "raison": "aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que des éditions anglaises (5) et une hongroise.",
+ "preuves": {
+  "a_bases_panini": {
+   "backlog_gutenberg_fr": {
+    "lignes": 11,
+    "titres": [
+     "Arsène Lupin, gentleman-cambrioleur",
+     "L'île mystérieuse",
+     "Le Fantôme de l'Opéra",
+     "Le cas étrange du docteur Jekyll; Un logement pour la nuit",
+     "Le comte de Monte-Cristo, Tome I",
+     "Les crimes de l'amour: Précédé d'un avant-propos, suivi des idées sur les romans, de l'auteur des crimes de l'amour à Villeterque, d'une notice bio-bibliographique du marquis de Sade: l'homme et ses é",
+     "Les enchantements de la forêt",
+     "Les mille et une nuits, tome premier",
+     "Les trois mousquetaires",
+     "Roméo et Juliette: Tragédie",
+     "Voyage au Centre de la Terre"
+    ],
+    "dracula_present": false
+   },
+   "full_texts"
+… [9385 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests,re,hashlib\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nr=requests.get('https://www.gutenberg.org/cache/epub/22367/pg22367.txt',headers=UA,timeout=30)\nprint('HTTP',r.status_code,'bytes',len(r.content))\nopen('work/livres_p … [402 caractères tronqués]`
+
+  ```
+HTTP 200 bytes 145983
+words total 22380
+head:
+The Project Gutenberg eBook of Die Verwandlung
+    
+This eBook is for the use of anyone anywhere in the United States and
+most other parts of the world at no cost and with almost no restrictions
+whatsoever. You may copy it, give it away or re-use it under the terms
+of the Project Gutenberg License included with this eBook or online
+at www.gutenberg.org. If you are not located in the United States,
+you will have to check the laws of the country where you are located
+before using this eBook.
+
+Title: Die Verwandlung
+
+Author: Franz Kafka
+
+
+        
+Release date: August 21, 2007 [eBook #22367]
+                Most recently updated: December 29, 2017
+
+Language: German
+
+Other information and formats: www.gutenberg.org/ebooks/22367
+
+Credits: Produced by Jana Srna, Alexander Bauer and the Online
+        Distributed Proofreading Team at http://www.pgdp.net
+tail:
+donate, please visit: www.gutenberg.org/donate.
+
+Section 5. General Information About Project Gutenberg electronic works
+
+Professor Michael S. Hart was the originator of the Project
+Gutenberg concept of a library of electronic works that could be
+freely shared with anyone. For forty years
+… [719 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\nc=pathlib.Path('work/livres_paralleles/candidats')\nfor f in ['metamorphosis_de.txt','pride_prejudice_de.txt','frankenstein_de.txt']:\n    t=(c/f).read_text('utf-8')\n    lines=[l for l in t.splitlines() if l.strip()]\n    print('===',f,'chars',len(t … [186 caractères tronqués]`
+
+  ```
+=== metamorphosis_de.txt chars 121089 lines non vides 122
+HEAD: Die Verwandlung | Franz Kafka | Die Verwandlung | Zuerst erschienen: | 1915 | Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt. Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, zum gänzlichen Niedergleiten bereit, kaum noch erhalten konnte. Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen. | »Was ist m
+TAIL: Da öffnete sich die Tür des Schlafzimmers, und Herr Samsa erschien in seiner Livree an einem Arm seine Frau, am anderen seine Tochter. Alle waren ein wenig verweint; Grete drückte bisweilen ihr Gesicht an den Arm des Vaters. | »Verlassen Sie sofort meine Wohnung!« sagte Herr Samsa und zeigte auf die Tür, ohne die Frauen von sich zu lassen. »Wie meinen Sie das?« sagte der mittlere der Herren etwas bestürzt und lächelte süßlich. Die zwei anderen hielten die Hände auf dem Rücken und rieben sie ununterbrochen aneinander, wie in
+… [1726 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\nfor f in ['metamorphosis/metamorphosis_en.txt','pride_prejudice/pride_prejudice_en.txt','frankenstein/frankenstein_en.txt']:\n    p='/home/stephane/Data13TB/stephane/GitHub/Panin … [353 caractères tronqués]`
+
+  ```
+=== metamorphosis/metamorphosis_en.txt chars 138408 lines 2083
+HEAD: ﻿The Project Gutenberg eBook of Metamorphosis, by Franz Kafka | This eBook is for the use of anyone anywhere in the United States and | most other parts of the world at no cost and with almost no restrictions | whatsoever. You may copy it, give it away or re-use it under the terms | of the Project Gutenberg License included with this eBook or online at | www.gutenberg.org. If you are not located i
+TAIL: facility: www.gutenberg.org | This website includes information about Project Gutenberg-tm, | including how to make donations to the Project Gutenberg Literary | Archive Foundation, how to help produce our new eBooks, and how to | subscribe to our email newsletter to hear about new eBooks.
+=== pride_prejudice/pride_prejudice_en.txt chars 728846 lines 11574
+HEAD: *** START OF THE PROJECT GUTENBERG EBOOK 1342 *** | [Illustration: | GEORGE ALLEN | PUBLISHER | 156 CHARING CROSS ROAD | LONDON | RUSKIN HOUSE | ]
+TAIL: END | ] | CHISWICK PRESS:--CHARLES WHITTINGHAM AND CO. | TOOKS COURT, CHANCERY LANE, LONDON. | *** END OF THE PROJECT GUTENBERG EBOOK 1342 ***
+=== frankenstein/frankenstein_en.txt chars 419434 lines 6421
+HE
+… [421 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de complétude Kafka contre PG 22367 et vérification d'absence d'artefacts HTML.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re,pathlib\nt=pathlib.Path('work/livres_paralleles/cache_pgde/pg22367_verwandlung_de.txt').read_text('utf-8')\nMOT=re.compile(r\"[0-9A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’\\-][0-9A-Za-zÀ-ÖØ-öø-ÿ]+)*\")\nm1=re.search(r'\\*\\*\\* START OF THE PROJECT GUTENBERG EBOOK.*?\\*\\*\\*' … [1165 caractères tronqués]`
+
+  ```
+start (861, 921) end (122587, 122645)
+words body 19235 chars 121666
+head body: '\n\n\n\n\nProduced by Jana Srna, Alexander Bauer and the Online\nDistributed Proofreading Team at http://www.pgdp.net\n\n\n\n\n\n\n                          DIE VERWANDLUNG\n\n                                VON\n\n                            FRANZ KAFKA\n\n\n                  K\xa0U\xa0R\xa0T\xa0 W\xa0O\xa0L\xa0F\xa0F\xa0 V\xa0E\xa0R\xa0L\xa0A\xa0G\n\n         '
+tail body: 'ßt durch Blicke sich\nverständigend, dachten sie daran, daß es nun Zeit sein werde, auch einen\nbraven Mann für sie zu suchen. Und es war ihnen wie eine Bestätigung\nihrer neuen Träume und guten Absichten, als am Ziele ihrer Fahrt die\nTochter als erste sich erhob und ihren jungen Körper dehnte.\n\n\n\n\n\n\n\n'
+cand words 19158 chars 121089
+10-gram A 19226 C 19149 inter 18378 jaccard 0.919 containment 0.9597
+pg22367 section markers lines: []
+cand section markers lines: []
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\nc=pathlib.Path('work/livres_paralleles/candidats')\nbad=['Vorheriges Kapitel','Nächstes Kapitel','Lesemodus','Zum Inhalt','Kapitel 2','Titelseite','book-reader','<p','</','&nbsp;','{{','}}','[[',']]']\nfor f in sorted(c.glob('*.txt')):\n    t=f.read_ … [369 caractères tronqués]`
+
+  ```
+=== frankenstein_de.txt chars 418061 lines 1569
+  NUL 0 FFFD 0 ctrl 0
+=== metamorphosis_de.txt chars 121089 lines 242
+  NUL 0 FFFD 0 ctrl 0
+=== pride_prejudice_de.txt chars 647891 lines 3651
+  NUL 0 FFFD 0 ctrl 0
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport requests\nfrom bs4 import BeautifulSoup\nUA={\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) Drave-corpus/1.0\"}\n# verify all chapter pages: chapter-text equals reading-mode body length (no truncation)\nimport pathlib,re\nfor slug,base in [('metamorphosis','ht … [1183 caractères tronqués]`
+
+  ```
+metamorphosis chapters 2 diffs [] 0
+pride_prejudice chapters 62 diffs [] 0
+frankenstein chapters 30 diffs [] 0
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/livres-traductions-restantes.json'))\nfor k,v in d['controles_negatifs']['candidats'].items():\n    print(k, {kk:vv for kk,vv in v.items() if kk!='identite'})\nPY", "description": "Inspect candidate control metrics"}`
+
+  ```
+metamorphosis_de {'langue_detectee': 'de', 'langue_attendue': 'de', 'langue_conforme': True, 'utf8_valide': True, 'remplacement': 0, 'nul': 0, 'mojibake': 0, 'controles': 0}
+pride_prejudice_de {'langue_detectee': 'de', 'langue_attendue': 'de', 'langue_conforme': True, 'utf8_valide': True, 'remplacement': 0, 'nul': 0, 'mojibake': 0, 'controles': 0}
+frankenstein_de {'langue_detectee': 'de', 'langue_attendue': 'de', 'langue_conforme': True, 'utf8_valide': True, 'remplacement': 0, 'nul': 0, 'mojibake': 0, 'controles': 0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des sondes (page absente) et de l'identité, ajout du contrôle de complétude Kafka PG 22367.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/livres_paralleles/collecter_traductions_restantes.py')\nt=p.read_text('utf-8')\n# 1) add caracteres in mesurer\nt=t.replace('    info[\"octets\"] = len(octets), \"sha256\": hashlib.sha256(octets).hexdigest()', '') if False else t\ … [9087 caractères tronqués]`
+
+  ```
+script patché
+collecte metamorphosis ...
+collecte pride_prejudice ...
+collecte frankenstein ...
+écrit : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/livres-traductions-restantes.json
+  dracula_fr: bloquee — aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que des éditions anglaises (5) et une hongroise.
+  metamorphosis_de: 123737 o, 19158 mots, langue=de {'en': 0.0153, 'fr': 0.0055, 'de': 0.2064, 'es': 0.013}, ratio=0.7583 (False), sha256=739c057cef351170…
+  pride_prejudice_de: 662639 o, 98951 mots, langue=de {'en': 0.0164, 'fr': 0.006, 'de': 0.1738, 'es': 0.0096}, ratio=0.7752 (False), sha256=91694e206cbe9a65…
+  frankenstein_de: 425659 o, 66481 mots, langue=de {'en': 0.0163, 'fr': 0.0094, 'de': 0.1845, 'es': 0.0123}, ratio=0.8845 (True), sha256=b3810026bea7b55a…
+faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'metamorphosis_de_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'pride_prejudice_de_faux_verifie': ('en',
+… [471 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la référence EN de Dracula au JSON et extraction des chiffres finaux.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/livres_paralleles/collecter_traductions_restantes.py')\nt=p.read_text('utf-8')\nold='''    preuves_dr, info_dr = sonder_dracula_fr(s)\n    resultat[\"oeuvres\"][\"dracula_fr\"] = {\n        \"oeuvre\": \"Dracula\", \"auteur\": \"B … [3325 caractères tronqués]`
