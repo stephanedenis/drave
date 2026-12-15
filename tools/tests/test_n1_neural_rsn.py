@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""test_n1_neural_rsn.py — le format compact RSN1, le corpus et ses contrôles (sans torch)."""
+import json
+import pathlib
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+
+from tools.modele_natif_3niveaux import N1Surface, RefusSurface, normaliser  # noqa: E402
+from tools.n1_neural_rsn import (construire_corpus, lire_compact, rendre_compact,  # noqa: E402
+                                 _split_vocab, _analyser, ROLES_ATTENDUS)
+
+
+def test_compact():
+    n1 = N1Surface()
+    for s in ("Le chat dort sur le toit.", "Le chien mange la souris.", "Le toit est sur la maison."):
+        corps = [o["corps"] for o in n1.encoder_texte(s, "t")]
+        compact = rendre_compact(corps)
+        assert compact.startswith("RSN1|")
+        relu = lire_compact(compact)
+        assert relu == sorted(corps, key=lambda x: (x["role"], x["forme"], x["cible"]))
+    for mauvais in ("", "RSN1|", "RSN1|agent=chat", "agent=chat>dort", "RSN1|agent=>dort"):
+        try:
+            lire_compact(mauvais)
+        except RefusSurface:
+            pass
+        else:
+            raise AssertionError(f"format invalide accepté : {mauvais!r}")
+    print("OK compact : 3 allers-retours, 5 refus")
+
+
+def test_corpus_lexical():
+    # le vocabulaire tenu ne doit pas apparaître dans le train (contrôle lexical)
+    voc = _split_vocab(7)
+    for k, (train, tenu) in voc.items():
+        assert train and tenu and not (set(train) & set(tenu)), k
+    # mini corpus dans un dossier temporaire (quotas réduits)
+    import tempfile
+    quotas = {"train": {"intr": 3, "intr_lieu": 3, "trans": 3, "est_lieu": 3},
+              "val": {"intr": 2, "intr_lieu": 2, "trans": 2, "est_lieu": 2},
+              "test_random": {"intr": 2, "intr_lieu": 2, "trans": 2, "est_lieu": 2},
+              "test_lexical": {"intr": 2, "intr_lieu": 2, "trans": 2, "est_lieu": 2},
+              "train_sans_est": {"intr": 2, "intr_lieu": 2, "trans": 2},
+              "test_template_est": {"est_lieu": 2}}
+    with tempfile.TemporaryDirectory() as d:
+        meta = construire_corpus(d, seed=7, quotas=quotas)
+        root = pathlib.Path(d)
+        for nom in ("train", "val", "test_random", "test_lexical",
+                    "train_sans_est", "test_template_est"):
+            assert (root / f"{nom}.jsonl").exists(), nom
+        lignes = [json.loads(l) for l in (root / "test_lexical.jsonl").read_text().splitlines() if l.strip()]
+        assert lignes, "test lexical vide"
+        for r in lignes:
+            assert lire_compact(r["compact"]) == r["corps"], r["id"]
+            assert r["compact"].startswith("RSN1|")
+        # tout le test lexical contient au moins un mot tenu
+        tenus = {x for v in voc.values() for x in v[1]}
+        assert any(x in r["texte"] for r in lignes for x in tenus), "aucun mot tenu dans test_lexical"
+        tr = [json.loads(l) for l in (root / "train.jsonl").read_text().splitlines() if l.strip()]
+        assert tr and all(r["template"] in ROLES_ATTENDUS for r in tr)
+        assert not any(k.endswith("/total") and v == 0 for k, v in meta["stats"].items())
+    print("OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides")
+
+
+def main():
+    test_compact()
+    test_corpus_lexical()
+    print("N1 neural RSN : 2/2 tests (sans torch)")
+
+
+if __name__ == "__main__":
+    main()

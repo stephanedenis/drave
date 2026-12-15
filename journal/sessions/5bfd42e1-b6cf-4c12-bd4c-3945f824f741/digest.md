@@ -15489,3 +15489,505 @@ started background job bash-747
   ```
 
 - **job_output** `{"job_id": "bash-747", "timeout_ms": 180000, "wait": true}`
+
+  ```
+[s/v7 496c33ead] N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour
+ 20 files changed, 258 insertions(+), 25 deletions(-)
+ create mode 100644 journal/2026-12-15/docs.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; git status --short | head -5; bash tools/porte-etat.sh 2>&1 | tail -1; bash tools/porte-sessions.sh 2>&1 | tail -1; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 too … [329 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   d4b8397ec..496c33ead  s/v7 -> s/v7
+2026-12-15 17:50:58 EST
+✅ porte état verte : aucun fait commité après le dernier état
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+porte-trois-niveaux code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)
+496c33ead N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour
+d4b8397ec N 
+… [595 caractères tronqués]
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-c84f4205-131c-4b1b-b31b-79bb328d7dde","revision":1,"objective":"Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-c84f4205-131c-4b1b-b31b-79bb328d7dde", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
+
+
+  ```
+{"goal":{"id":"goal-c84f4205-131c-4b1b-b31b-79bb328d7dde","revision":2,"objective":"Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Objectif atteint : modèle natif à trois niveaux fonctionnel, mesuré, porté, committé et poussé
+
+**Résultat** : le **modèle natif à trois niveaux fonctionne de bout en bout** — N1 surface → N2 RSN → N3 pensée — sur un banc de **12 phrases / 36 faits / 29 requêtes RSN / 24 questions naturelles**, avec **22/22 critères** et sa porte dédiée `porte-trois-niveaux` (**99ᵉ porte**, verte). Travail committé et poussé sur `s/v7` jusqu’à `496c33ead` ; arbre propre.
+
+## Ce qui est fonctionnel
+
+| niveau | ce qui marche | chiffres |
+|---|---|---|
+| **N1 — surface** | encodeur `Heuristique` → prédications RSN **neutres** (`role/forme/cible`, sans langue/span/texte) ; décodeur → notation canonique `RSN-PREDICATIONS v1` ; `requete_texte` (4 gabarits) | prédications **12/12**, corps neutres **36/36**, variantes **25/25**, questions **24/24** (**72/72** variantes, **6/6** refus), miroir canonique **12/12** + **20/20** synthétiques, refus **4/4** + **3/3** ; sur **64 phrases réelles** : corps neutre **61/64** (3 refus), miroir canonique **61/61**, déterminisme **61/61** |
+| **N2 — RSN à trois niveaux** | **noyau formel** (`Noyau`/`RSNFormel` : tri-état `prouve`/`refute`/`inconnu`, égalité, ordre, différence, implication, modus ponens, **preuves vérifiées**, `degre=None`) ; **faits flous** (degrés, falsificateur `ce_qui_le_refuterait`, composition Zadeh min/max **jamais promue**) ; **affirmations** (contexte `{texte, span, langue, version, source_id}` validé, provenance, id = sha256 du corps seul) | **5/5** adaptateurs conformes, noyau **18/18** (4 preuves invalides refusées), flou **0,40 ET / 0,55 OU**, **36/36** falsificateurs, **36 occurrences / 34 ids** |
+| **N3 — pensée** | `N3Pensee` + `MoteurRSN` sur `VueSansSurface` (texte/langue retirés) ; requêtes RSN rôle+filtres ; **multi-saut** `profondeur: N` (chaîne toit→maison→colline, degré = min des pas) ; refus `inconnu` | **29/29** requêtes dont **4 chaînes multi-sauts**, **24/24** questions naturelles bout en bout, **20/20 + 3/3 chaînes hors gold**, **34/34** contextes sans surface, **29/29** identiques contextes masqués, déterminisme `8a9239d99e0463a5`, table vide **29/29** `inconnu`, permutation **3/29**, sans prédicats **18/29**, boucle fixpoint 54 pas |
+
+**Contrôles négatifs** : preuves invalides / règles inconnues / prémisses non prouvées → `refuse` ; span hors bornes → `RSN_CONTEXTE` ; flottant dans le corps → refus ; texte vide / notation malformée → `RefusSurface` ; rôles permutés → effondrement. Le manifeste déclaratif est disponible via `python3 tools/modele_natif_3niveaux.py --manifeste` (N1/N2/N3, ports, invariants, prérequis, limites).
+
+## Validation et intégration
+
+- **Passe complète du soir** : **99 portes, 96 vertes, 3 rouges** — `indice` (856 s) et `melange` (106 s) tolérées ; `porte-lecteur` rouge de circonstance (ligne N de roadmap devenue trop longue pour R0.2), **corrigée** (ligne N condensée) et **rejouée verte** ; `porte-trois-niveaux` verte dans la passe.
+- **Sous-ensemble RSN/N3 final** : **23/23 vertes** ; `porte-trois-niveaux`, `porte-lecteur`, `porte-tableaux`, `porte-document`, `porte-etat`, `porte-sessions`, `revue_documentation`, `en-cours` (1 951 mots), journal, schémas : **verts**.
+- **Tests** : `test_rsn_noyau.py` 5/5, `test_n1_surface.py` 7/7, `test_modele_natif_3_niveaux.py` **22/22**, `test_modele_natif_3_niveaux_holdout.py` **20/20 + 3/3 chaînes**, `test_rsn.py` 5/5, `test_moteur.py` 7/7, `test_restitution_v3.py` OK ; `cargo test --release` 167 verts (inchangé).
+- **Livrables** : `tools/modele_natif_3niveaux.py`, `tools/rsn_interface.py` (`Noyau`, `RSNFormel`, `RSNNatif`), `tools/n1_surface.py`, `tools/porte-trois-niveaux.sh`, `tools/tests/trois_niveaux/{gold,holdout}.json`, `reports/rapport-modele-natif-3-niveaux.md` + JSON, `reports/rapport-n1-surface.md` + JSON, guide `docs/implantation/modele-natif-3-niveaux.md` ; état, roadmap, backlog, références et journal mis à jour.
+
+## Limites nommées
+
+1. **Banc petit** : 12 phrases, 36 faits, 29 requêtes, 24 questions — démonstration des trois niveaux, pas mesure de langue générale.
+2. **N1 naturel lossy** : le miroir exact est sur la **notation canonique** (12/12 + 20/20) ; sur texte naturel le miroir est **28/64** et le format RSN v1 fuit langue/spans (fiche N1) — le modèle utilise un corps neutre (61/64 des phrases réelles).
+3. **Symbolique, pas encore neural** : N1/N2/N3 n’utilisent pas le natif q28 (mesuré à part : porte propre 2,6835, N4.9 exact 35/40) ; prochaine étape : brancher q28 en N1 ou un plongement en N2.
+4. **Questions naturelles** : 4 gabarits déterministes, pas une NLU générale ; **noyau minimal** (pas d’arithmétique ni de quantification).
+5. **Prérequis `tools/structures`** pour les rôles du bloc de langue : testé sur archive à froid (sans le sous-module, rôles génériques et erreur claire) — prérequis documenté dans le guide et la fiche.
+
+**Prochaines actions natives** : brancher q28 en N1, plongement neural en N2, étendre le gold et les gabarits de questions, réintégrer les frontières N1 naturelles (fuite du format RSN v1).
+
+
+## Tour 6
+
+### 👤 Utilisateur
+
+continue jusqu'à demain 8h
+
+### 🤖 Assistant
+
+⏵ Nouveau goal jusqu’à demain 8 h : préparation de la campagne de nuit (N1 neural q28 surface→RSN)
+
+- **bash** `{"command": "date '+%F %T %Z'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader; ls -lh work/nuit-26-11/q28.pt work/n2ac/mix1024-60k.pt work/n4-sft-142m/q28-sft-termin.pt 2>/dev/null", "description": "Check time, GPU … [25 caractères tronqués]`
+
+  ```
+2026-12-15 18:09:49 EST
+0, Quadro RTX 5000, 1191 MiB, 16384 MiB
+1, Quadro RTX 5000, 2 MiB, 16384 MiB
+-rw-r--r--. 1 stephane stephane 131M  3 nov 17:22 work/n2ac/mix1024-60k.pt
+-rw-r--r--. 1 stephane stephane 542M 15 déc 10:50 work/n4-sft-142m/q28-sft-termin.pt
+-rw-r--r--. 1 stephane stephane 542M 27 nov 06:39 work/nuit-26-11/q28.pt
+  ```
+
+- **create_goal** `{"objective": "Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.", "max_goal_rounds": 1000}`
+
+> **Objectif** (create) : Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
+
+
+  ```
+{"goal":{"id":"goal-c7fcefc6-1d32-449e-831c-32be59ca1710","revision":1,"objective":"Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l’outil SFT natif et des temps de run N4 pour calibrer la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,220p' tools/sft_natif.py", "description": "Read SFT native tool"}`
+
+  ```
+#!/usr/bin/env python3
+"""sft_natif.py — SFT minimal de `drave-n0` sur des paires instruction/réponse.
+
+Les réponses sont apprises par cœur ; l'évaluation mesure l'exactitude sur les
+paires vues et sur quatre paires tenues à l'écart. Ce n'est pas un alignement
+général : c'est un test de format.
+
+N4.9 : `--terminateur` ajoute un `\n` à la fin de la cible (apprendre l'arrêt ;
+l'évaluation coupe déjà sur l'octet 10). Sans lui, le modèle écrit la bonne
+réponse puis continue à répéter (exact 0/40).
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, torch
+import torch.nn.functional as F
+from tools.native_model import NativeConfig, NativeModel
+
+
+def paires(chemin):
+    return [json.loads(l) for l in pathlib.Path(chemin).read_text().splitlines() if l.strip()]
+
+
+def exemple(p, maxlen=128, terminateur=False):
+    q = ("Q: " + p["q"] + "\nR:").encode()
+    r = (" " + p["r"] + ("\n" if terminateur else "")).encode()
+    ids = (q + r)[:maxlen]
+    # On ne calcule la perte que sur la réponse.
+    n_q = min(len(q), len(ids))
+    return list(ids), n_q
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--init", default="/tmp/drave-n0-prof20k-5.pt")
+  
+… [2028 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -l work/n4-sft-142m/ | head -20; cat work/n4-sft-142m/termin.log 2>/dev/null | tail -20; cat work/n4-sft-142m/eval-q28-termin.log 2>/dev/null | head -10; echo \"--- generer_natif ---\"; sed -n '1,120p' tools/generer_natif.py", "desc … [55 caractères tronqués]`
+
+  ```
+total 2065968
+-rw-r--r--. 1 stephane stephane        95 14 déc 17:56 chaine.log
+-rwxr-xr-x. 1 stephane stephane      1176 14 déc 17:53 chaine.sh
+-rwxr-xr-x. 1 stephane stephane      1414 15 déc 11:11 chaine-split-regles.sh
+-rwxr-xr-x. 1 stephane stephane      1089 15 déc 09:32 chaine-terminateur.sh
+-rw-r--r--. 1 stephane stephane      1610 15 déc 09:32 consignes_inedites.jsonl
+-rw-r--r--. 1 stephane stephane     47500 15 déc 11:11 consignes_train_regles23.jsonl
+-rw-r--r--. 1 stephane stephane      6214 15 déc 11:03 critere-v3.log
+-rw-r--r--. 1 stephane stephane     11708 14 déc 18:02 eval-base-34m.json
+-rw-r--r--. 1 stephane stephane       133 14 déc 18:02 eval-base-34m.log
+-rw-r--r--. 1 stephane stephane     11739 14 déc 17:54 eval-base.json
+-rw-r--r--. 1 stephane stephane       129 14 déc 17:54 eval-base.log
+-rw-r--r--. 1 stephane stephane      3361 15 déc 09:32 eval_consignes.py
+-rw-r--r--. 1 stephane stephane     14528 15 déc 11:05 eval-q28-termin-bis.json
+-rw-r--r--. 1 stephane stephane       325 15 déc 11:05 eval-q28-termin-bis.log
+-rw-r--r--. 1 stephane stephane     14528 15 déc 10:50 eval-q28-termin.json
+-rw-r--r--. 1 stephane stephane       321 15 déc 10:50 eval-q28-termin
+… [3904 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ps -eo pid,cmd | grep -E \"python|drave\" | grep -v grep | head -10; find work -maxdepth 2 -name \"*.pt\" | head -20; nvidia-smi --query-compute-apps=pid,used_memory,process_name --format=csv,noheader", "description": "Check GPU proces … [31 caractères tronqués]`
+
+  ```
+2277 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   2478 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+   3352 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ 208625 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+1146046 /usr/bin/python3.14 /usr/bin/ebook-viewer --detach /home/stephane/Downloads/agent_engineering_using_claude.epub
+1146070 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.utils.safe_atexit import main; main()
+1146131 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.srv.render_book import viewer_main; viewer_main()
+1151057 /usr/bin/python3.14 /usr/bin/ebook-viewer --detach /home/stephane/Downloads/emergence-agentic-ai.epub
+1151086 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.utils.safe_atexit import main; main()
+1151162 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.srv.render_book import viewer_main; viewer_main()
+work/n2d/essai-fr.pt
+work/n2d/essai-multi.pt
+work/n2d/B-multi-g1.pt
+work/n2d/A-fr-g1.pt
+work/n2d/
+… [429 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype de génération du corpus surface→RSN (N1 classique) pour le SFT neural q28
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys, json, time\nsys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface()\nsubs=[\"le chat\",\"la fille\",\"le chien\",\"le garçon\",\"la femme\",\"le boulanger\", … [5293 caractères tronqués]`
+
+  ```
+temps 3.19 stats {'intr': (327, 600, 0.545), 'intr_lieu': (408, 480, 0.85), 'tr': (612, 2400, 0.255), 'est_lieu': (480, 480, 1.0)}
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module/corpus N1 neural (format compact surface→RSN) et génération du jeu de nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; mkdir -p work/n1-neural; cat > tools/n1_neural_rsn.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"n1_neural_rsn.py — N1 neural : le natif q28 apprend surface → RSN (format compact).\n\nLE BUT. Le modèle natif à trois niveaux utilise le bloc  … [22349 caractères tronqués]`
+
+  ```
+Le chat dort sur le toit. -> RSN1|agent=le chat>dort;lieu=sur le toit>dort;predicat=dort>chat
+Le chien mange la souris. -> RSN1|agent=le chien>mange;patient=la souris>chien;predicat=mange>chien
+Le toit est sur la maison. -> RSN1|agent=le toit>est;lieu=sur la maison>est;predicat=est>toit
+généré en 13.5 s
+{
+ "train/intr": {
+  "trouves": 640,
+  "essais": 1833
+ },
+ "train/intr_lieu": {
+  "trouves": 800,
+  "essais": 1482
+ },
+ "train/trans": {
+  "trouves": 960,
+  "essais": 3419
+ },
+ "train/est_lieu": {
+  "trouves": 800,
+  "essais": 1138
+ },
+ "train/total": 3200,
+ "val/intr": {
+  "trouves": 100,
+  "essais": 171
+ },
+ "val/intr_lieu": {
+  "trouves": 100,
+  "essais": 182
+ },
+ "val/trans": {
+  "trouves": 100,
+  "essais": 376
+ },
+ "val/est_lieu": {
+  "trouves": 100,
+  "essais": 107
+ },
+ "val/total": 400,
+ "test_random/intr": {
+  "trouves": 100,
+  "essais": 161
+ },
+ "test_random/intr_lieu": {
+  "trouves": 100,
+  "essais": 196
+ },
+ "test_random/trans": {
+  "trouves": 100,
+  "essais": 343
+ },
+ "test_random/est_lieu": {
+  "trouves": 100,
+  "essais": 106
+ },
+ "test_random/total": 400,
+ "test_lexical/intr": {
+  "trouves": 0,
+  "essais": 20000
+ },
+ "test_lexical/intr_lieu": {
+  "trouves": 0,
+  "essai
+… [305 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des tailles/quotas du corpus et longueurs max pour le SFT
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -lh work/n1-neural/corpus/; python3 - <<'PY'\nimport json,pathlib,collections\nroot=pathlib.Path('work/n1-neural/corpus')\nmeta=json.load(open(root/'corpus.json'))\nprint('stats totaux',{k:v for k,v in meta['stats'].items() if k.end … [582 caractères tronqués]`
+
+  ```
+total 3,1M
+-rw-r--r--. 1 stephane stephane 3,0K 15 déc 18:12 corpus.json
+-rw-r--r--. 1 stephane stephane  98K 15 déc 18:12 test_lexical.jsonl
+-rw-r--r--. 1 stephane stephane 185K 15 déc 18:12 test_random.jsonl
+-rw-r--r--. 1 stephane stephane  98K 15 déc 18:12 test_template_est.jsonl
+-rw-r--r--. 1 stephane stephane 1,5M 15 déc 18:12 train.jsonl
+-rw-r--r--. 1 stephane stephane 1,1M 15 déc 18:12 train_sans_est.jsonl
+-rw-r--r--. 1 stephane stephane 181K 15 déc 18:12 val.jsonl
+stats totaux {'train/total': 3200, 'val/total': 400, 'test_random/total': 400, 'test_lexical/total': 200, 'train_sans_est/total': 2400, 'test_template_est/total': 200}
+voc tenu {'sujets': ["l'abeille", "l'ours", "l'étudiant", 'la fille', 'la serveuse', 'la sorcière'], 'intr': ['marche', 'pleure', 'saute', 'vole'], 'trans': ['apporte', 'cache', 'coupe', 'déteste', 'emmène', 'garde'], 'objets': ["l'école", 'la chaise', 'la voiture', 'le jardin', 'le vélo', 'un colis'], 'lieux': ['dans la rue', 'dans le pré', 'sur la table', 'sur le chemin', 'sur le toit', "à l'école"]}
+test_lexical.jsonl n 200 max_len 135 longueur>224 0 templates {'trans': 100, 'est_lieu': 100}
+test_random.jsonl n 400 max_len 137 longueur>224 0 temp
+… [499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test lexical (mot tenu par phrase) et régénération du corpus
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='''def _candidat(template: str, rng: random.Random, voc: dict, lexical: bool = False) -> str:\n    if template == \"intr\":\n        s = … [3576 caractères tronqués]`
+
+  ```
+corpus code=0
+{'train/total': 3200, 'val/total': 400, 'test_random/total': 400, 'test_lexical/total': 400, 'train_sans_est/total': 2400, 'test_template_est/total': 200}
+test_lexical.jsonl 400 {'est_lieu': 100, 'intr': 100, 'trans': 100, 'intr_lieu': 100}
+test_random.jsonl 400 {'intr_lieu': 100, 'intr': 100, 'est_lieu': 100, 'trans': 100}
+test_template_est.jsonl 200 {'est_lieu': 200}
+train.jsonl 3200 {'intr': 640, 'trans': 960, 'intr_lieu': 800, 'est_lieu': 800}
+train_sans_est.jsonl 2400 {'intr': 640, 'trans': 960, 'intr_lieu': 800}
+val.jsonl 400 {'est_lieu': 100, 'intr': 100, 'intr_lieu': 100, 'trans': 100}
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération batchée pour l’évaluation et test à blanc sur un petit modèle CPU
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='''def evaluer_modele(m, data_path: str, device: str = \"cuda\", limite: int | None = None,\n                   max_octets: int = 160) - … [4033 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+ModuleNotFoundError: No module named 'torch'
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test à blanc CPU avec l’environnement torch `~/gpu-env`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; PYTHONPATH=. ~/gpu-env/bin/python - <<'PY'\nimport sys, json, pathlib, torch\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.n1_neural_rsn import sft, evaluer\ncfg=NativeConfig(vocab=256,d_ … [1164 caractères tronqués]`
+
+  ```
+sft meta {'sortie': '/tmp/tiny-sft.pt', 'init': '/tmp/tiny-n1.pt', 'train': '/tmp/tiny-train.jsonl', 'pas': 2, 'lot': 2, 'lr': 0.001, 'maxlen': 128, 'seed': 1, 'paires': 16, 'duree_s': 0.6, 'pertes': []}
+{'n': 8, 'exact': 0, 'parse': 0, 'f1_faits': 0.0}
+echec exemple: {'id': 'test_random-00123', 'texte': 'le fermier parle dans la cuisine.', 'attendu': 'RSN1|agent=le fermier>parle;lieu=dans la cuisine>parle;predicat=parle>fermier', 'obtenu': "q'(�e��;`���C����f�;\x06�wI}�\x02�3�]\x08���\x12V�\x0e\x11�+�\x02��p\x0e\x11{g�eٿ2�<Q \x0e�\x06.�w", 'parse': False}
+  ```
+
+### 🤖 Assistant
+
+⏵ Capitalisation des surfaces du corpus et régénération
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='''                texte = _candidat(template, rng, voc, lexical=lexical)\n                cle = f\"{jeu}|{texte}\"'''\nnew='''          … [806 caractères tronqués]`
+
+  ```
+code=0
+{'train/total': 3200, 'val/total': 400, 'test_random/total': 400, 'test_lexical/total': 400, 'train_sans_est/total': 2400, 'test_template_est/total': 200}
+test_lexical.jsonl 400 exemple: Le dragon est dans la rue. -> RSN1|agent=le dragon>est;lieu=dans la rue>est;predicat=est>dragon
+test_random.jsonl 400 exemple: Le fermier parle dans la cuisine. -> RSN1|agent=le fermier>parle;lieu=dans la cuisine>parle;predicat=parle>fermier
+test_template_est.jsonl 200 exemple: La cuisinière est sur la colline. -> RSN1|agent=la cuisinière>est;lieu=sur la colline>est;predicat=est>cuisinière
+train.jsonl 3200 exemple: La filleule part. -> RSN1|agent=la filleule>part;predicat=part>filleule
+train_sans_est.jsonl 2400 exemple: Le robot parle. -> RSN1|agent=le robot>parle;predicat=parle>robot
+val.jsonl 400 exemple: La fourmi est vers la mer. -> RSN1|agent=la fourmi>est;lieu=vers la mer>est;predicat=est>fourmi
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage du module N1 neural et ajout du test/gate compact (sans torch)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='''@torch.no_grad() if False else (lambda f: f)  # placé pour lisibilité : voir _charger\ndef _noop():\n    pass\n\n\n'''\nassert old in … [3773 caractères tronqués]`
+
+  ```
+OK compact : 3 allers-retours, 5 refus
+OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides
+N1 neural RSN : 2/2 tests (sans torch)
+code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du grand corpus N1 neural (12 800 paires train, tests 1 000/1 600)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,json,time\nsys.path.insert(0,'.')\nfrom tools.n1_neural_rsn import construire_corpus\nq={\"train\":{\"intr\":2560,\"intr_lieu\":3200,\"trans\":3840,\"est_lieu\":3200},\n   \"val\":{\"intr\":250,\"intr_lieu\ … [676 caractères tronqués]`
+
+  ```
+grand corpus 46.9 s
+{'train/total': 9639, 'val/total': 1000, 'test_random/total': 1000, 'test_lexical/total': 1392, 'train_sans_est/total': 7868, 'test_template_est/total': 400}
+{'test_lexical/intr': {'trouves': 192, 'essais': 80000}, 'test_lexical/intr_lieu': {'trouves': 400, 'essais': 1129}, 'test_lexical/trans': {'trouves': 400, 'essais': 1459}, 'test_lexical/est_lieu': {'trouves': 400, 'essais': 538}, 'test_lexical/total': 1392}
+  ```
+
+### 🤖 Assistant
+
+⏵ Évaluation bout en bout N1 neural → N2 → N3 (question générée, référence classique 100 %)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\n# imports N3\nold='''from tools.modele_natif_3niveaux import N1Surface, RefusSurface, normaliser  # noqa: E402'''\nnew='''from tools.mo … [8513 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_rsn.py", line 440, in _repondre_depuis_corps
+    n2.asserer_predications(preds)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py", line 245, in asserer_predications
+    id_ = self.rsn.assert_({
+        "corps": corps, "contexte": ctx, "degre": p["degre"],
+        "provenance": {"operateur": "N1.surface", "source_id": src},
+        "ce_qui_le_refuterait": fals,
+    })
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_interface.py", line 528, in assert_
+    contexte = _valide_contexte(affirmation.get("contexte"))
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_interface.py", line 79, in _valide_contexte
+    raise ValueError("RSN_CONTEXTE : span hors bornes du texte")
+ValueError: RSN_CONTEXTE : span hors bornes du texte
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_rsn.py", line 487, in evaluer_bout_en_bout
+    res = evaluer_bout_e
+… [1166 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du span de contexte « neural » (0,6) et relance des tests bout en bout
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='\"contexte\": {\"texte\": \"neural\", \"span\": [0, 7], \"langue\": \"fr\",'\nnew='\"contexte\": {\"texte\": \"neural\", \"span\": [0,  … [1175 caractères tronqués]`
+
+  ```
+reference classique 50 phrases: 50 /50
+{'n': 6, 'n1_exact': 0, 'reponse_exacte': 0, 'reference_classique_exacte': 6, 'reference_taux': 1.0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du script de nuit : N1 neural (q28/34M, lexical, gabarit tenu, grand corpus) + évaluations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; df -h . | tail -1; mkdir -p work/n1-neural/ckpt work/n1-neural/evals work/n1-neural/logs; cat > work/n1-neural/chaine-nuit.sh <<'SH'\n#!/bin/bash\n# chaine-nuit.sh — campagne N1 neural (q28/34M) : surface française → RSN1 compacte.\n#  … [7888 caractères tronqués]`
+
+  ```
+/dev/mapper/system-root   11T  9,2T  1,7T  85% /home/stephane/Data13TB
+script ok
+2026-12-15 18:16:18 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l’affectation GPU des branches SFT et préparation du commit de préparation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/n1-neural/chaine-nuit.sh'); t=p.read_text()\nt=t.replace('branche0() {\\n  log \"branche0 : début\"', 'branche0() {\\n  export CUDA_VISIBLE_DEVICES=0\\n  log \"branche0 : début\" … [373 caractères tronqués]`
+
+  ```
+script ok
+44:  export CUDA_VISIBLE_DEVICES=0
+81:  export CUDA_VISIBLE_DEVICES=1
+?? tools/n1_neural_rsn.py
+?? tools/tests/test_n1_neural_rsn.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du jeu QA natif N3 neural (question→réponse) et de son évaluation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\n# Ajouter construire_qa + evaluer_qa avant main\nold='''def main():\n    ap = argparse.ArgumentParser(description=__doc__)'''\nnew='''d … [6975 caractères tronqués]`
+
+  ```
+{
+ "train": 3200,
+ "val": 400,
+ "test_random": 400,
+ "test_lexical": 400
+}
+{
+ "train": 9639,
+ "val": 1000,
+ "test_random": 1000,
+ "test_lexical": 1392
+}
+work/n1-neural/qa_grand:
+total 5,6M
+-rw-r--r--. 1 stephane stephane  210 15 déc 18:16 qa.json
+-rw-r--r--. 1 stephane stephane 610K 15 déc 18:16 test_lexical.jsonl
+-rw-r--r--. 1 stephane stephane 427K 15 déc 18:16 test_random.jsonl
+-rw-r--r--. 1 stephane stephane 4,2M 15 déc 18:16 train.jsonl
+-rw-r--r--. 1 stephane stephane 420K 15 déc 18:16 val.jsonl
+
+work/n1-neural/qa_small:
+total 1,9M
+-rw-r--r--. 1 stephane stephane  201 15 déc 18:16 qa.json
+-rw-r--r--. 1 stephane stephane 171K 15 déc 18:16 test_lexical.jsonl
+-rw-r--r--. 1 stephane stephane 172K 15 déc 18:16 test_random.jsonl
+-rw-r--r--. 1 stephane stephane 1,4M 15 déc 18:16 train.jsonl
+-rw-r--r--. 1 stephane stephane 168K 15 déc 18:16 val.jsonl
+{"texte": "Que fait le pharmacien ?", "compact": "danse", "attendu": "danse", "question": "Que fait le pharmacien ?", "reponse": "danse", "template": "intr", "source_id": "test_random-00006", "corps": [{"type": "predication", "role": "agent", "forme": "le pharmacien", "cible": "danse"}, {"type": "pr
+{"texte": "Qui voit la porte ?", "compa
+… [296 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de préparation N1 neural et préparation de la phase QA/bout-en-bout
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; python3 tools/tests/test_n1_neural_rsn.py | tail -1; python3 tools/tests/test_modele_natif_3_niveaux.py | tail -1; git status --short | head -10; git add tools/n1_neural_rsn.py tools/tests/test_n1_neural_rsn.py && git … [238 caractères tronqués]`
+
+  ```
+started background job bash-767
+  ```
+
+- **job_output** `{"job_id": "bash-767", "timeout_ms": 180000, "wait": true}`

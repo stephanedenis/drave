@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 24.3 h |
-| Tours | 5 |
-| Messages | 543 |
-| Appels d'outils | 699 |
+| Durée | 24.8 h |
+| Tours | 6 |
+| Messages | 566 |
+| Appels d'outils | 723 |
 | Fichiers touchés | 17 |
-| Commandes | 550 |
+| Commandes | 570 |
 | Sous-agents | 5 |
-| Commits | 29 |
+| Commits | 30 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -24,6 +24,8 @@
 - **create** — Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
 - **complete** — Exécuter le plan du 15/12 hors FPGA : N2 contrôles 142 M (aléatoire, lr 2e-4), N4.9 arrêt (jeton de fin), critère palier 1 v3 pré-enregistré et mesuré, N6.6f suite (manifeste rsn + moteur Rust), A8.3c/d lot, D 4 traductions, puis passe des portes, état et commit/push.
 - **create** — Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
+- **complete** — Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
+- **create** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
 
 ## 1. Ce qui a été demandé
 
@@ -36,6 +38,8 @@
 **Tour 4** — que manque-t-il pour pouvoir commencer à l'utiliser au quotidien
 
 **Tour 5** — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
+
+**Tour 6** — continue jusqu'à demain 8h
 
 ## 2. Déroulé, étape par étape
 
@@ -218,7 +222,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*232 appels d'outils.* Actions notables :
+*235 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +238,48 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 190 autres
+- … et 193 autres
 
 **Synthèse produite :**
 
-⏵ Commit/push final du manifeste et clôture des vérifications
+⏵ Objectif atteint : modèle natif à trois niveaux fonctionnel, mesuré, porté, committé et poussé
+
+**Résultat** : le **modèle natif à trois niveaux fonctionne de bout en bout** — N1 surface → N2 RSN → N3 pensée — sur un banc de **12 phrases / 36 faits / 29 requêtes RSN / 24 questions naturelles**, avec **22/22 critères** et sa porte dédiée `porte-trois-niveaux` (**99ᵉ porte**, verte). Travail committé et poussé sur `s/v7` jusqu’à `496c33ead` ; arbre propre.
+
+\## Ce qui est fonctionnel
+
+| niveau | ce qui marche | chiffres |
+|---|---|---|
+| **N1 — surface** | encodeur `Heuristique` → prédications RSN **neutres** (`role/forme/cible`, sans langue/span/texte) ; décodeur → notation canonique `RSN-PREDICATIONS v1` ; `requete_texte` (4 gabarits) | prédications **12/12**, corps neutres **36/36**, variantes **25/25**, questions **24/24** (**72/72** variantes, **6/6** refus), miroir canonique **12/12** + **20/20** synthétiques, refus **4/4** + **3/3** ; sur **64 phrases réelles** : corps neutre **61/64** (3 refus), miroir canonique **61/61**, déterminisme **61/61** |
+| **N2 — RSN à trois niveaux** | **noyau formel** (`Noyau`/`RSNFormel` : tri-état `prouve`/`refute`/`inconnu`, égalité, ordre, différence, implication, modus ponens, **preuves vérifiées**, `degre=None`) ; **faits flous** (degrés, falsificateur `ce_qui_le_refuterait`, composition Zadeh min/max **jamais promue**) ; **affirmations** (contexte `{texte, span, langue, version, source_id}` validé, provenance, id = sha256 du corps seul) | **5/5** adaptateurs conformes, noyau **18/18** (4 preuves invalides refusées), flou **0,40 ET / 0,55 OU**, **36/36** falsificateurs, **36 occurrences / 34 ids** |
+| **N3 — pensée** | `N3Pensee` + `MoteurRSN` sur `VueSansSurface` (texte/langue retirés) ; requêtes RSN rôle+filtres ; **multi-saut** `profondeur: N` (chaîne toit→maison→colline, degré = min des pas) ; refus `inconnu` | **29/29** requêtes dont **4 chaînes multi-sauts**, **24/24** questions naturelles bout en bout, **20/20 + 3/3 chaînes hors gold**, **34/34** contextes sans surface, **29/29** identiques contextes masqués, déterminisme `8a9239d99e0463a5`, table vide **29/29** `inconnu`, permutation **3/29**, sans prédicats **18/29**, boucle fixpoint 54 pas |
+
+**Contrôles négatifs** : preuves invalides / règles inconnues / prémisses non prouvées → `refuse` ; span hors bornes → `RSN_CONTEXTE` ; flottant dans le corps → refus ; texte vide / notation malformée → `RefusSurface` ; rôles permutés → effondrement. Le manifeste déc
+… [2554 caractères tronqués]
+
+### Tour 6 — continue jusqu'à demain 8h
+
+*21 appels d'outils.* Actions notables :
+
+- bash — Check time, GPU and native checkpoints
+- create_goal
+- bash — Read SFT native tool
+- bash — Inspect N4 logs and native generation tool
+- bash — Check GPU processes and available checkpoints
+- bash — Probe clean parsing rates for synthetic RSN corpus templates
+- bash — Create N1 neural module and generate synthetic RSN corpus
+- bash — Inspect generated corpus sizes and lengths
+- bash — Fix lexical corpus generation and regenerate
+- bash — Add batched eval and CPU smoke test
+- bash — Run CPU smoke test of SFT/eval with torch env
+- bash — Capitalize corpus surfaces and regenerate
+- bash — Clean module and add pure-Python test
+- bash — Generate larger N1 neural corpus
+- … et 7 autres
+
+**Synthèse produite :**
+
+⏵ Commit de préparation N1 neural et préparation de la phase QA/bout-en-bout
 
 ## 3. Travail accompli
 
@@ -314,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 510 autres
+- … et 530 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -442,7 +483,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-19 sorties en erreur ou divergentes. Les premières :
+21 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -491,4 +532,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — banc à trois niveaux robuste sans le sous-module tools/structures (corpus réel optionnel)" 2>&1 | tail -3
 - N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module" 2>&1 | tail -3
 - N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour" 2>&1 | tail -3
+- N1 neural — préparation : corpus synthétique surface→RSN1, SFT q28/34M, évaluations (exact, lexical, gabarit, bout en bout, QA)" 2>&1 | tail -3
 
