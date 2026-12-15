@@ -28,7 +28,7 @@ Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/2
 
 ## Prochaine action
 
-Ajouter un **jeton de fin** (newline/EOS) à la réponse, mesurer l'**exact** ; puis une consigne **inédite** (template tenu à l'écart). Le protocole de partage est commun avec R31.
+**15/12** : terminateur `\n` — **exact 35/40** au 142 M q28 (0/40 sans), **28/40** au 34 M pré-entraîné, 40/40 vus, rejeu identique ; **règles inédites 0/20** (négatif zéro-shot) ([fiche](../../../reports/rapport-n4-9-terminateur.md)). Prochaine action : **split par règle** (apprendre sur des règles, tester sur d'autres) ; puis R31.
 
 ## Voir aussi
 

@@ -1,0 +1,543 @@
+{
+ "schema": "drave.palier1-critere-v3",
+ "version": 1,
+ "date": "2026-12-15T10:59:55",
+ "critere": {
+  "nom": "palier 1 v3 — pré-enregistré le 2026-12-15",
+  "regime": "top40_0.5",
+  "prompts": [
+   "La France est",
+   "Le chat",
+   "Dans la ville",
+   "Le gouvernement a décidé",
+   "Paris est"
+  ],
+  "graines": [
+   1234,
+   7,
+   42
+  ],
+  "octets": 200,
+  "regles": [
+   "UTF-8 : 5/5 sorties strictes, 0 octet invalide",
+   "mots : mots pleins V14 de la génération >= 0,50 en moyenne",
+   "boucle : aucun cycle consécutif >= 12 o, aucun segment >= 16 o répété >= 3 fois ; trigrammes <= 3",
+   "syntaxe : >= 4/5 sorties avec au moins une GV, ciment moyen >= 0,40"
+  ],
+  "decision": "passe ssi >= 2 graines sur 3 passent les 4 règles ; greedy mesuré mais non jugeant",
+  "controles": "poids au hasard (archi q28) et unigramme d'octets, graines 1234, doivent échouer"
+ },
+ "dispositif": {
+  "outil": "tools/banc_palier1_critere_v3.py",
+  "device": "cuda"
+ },
+ "modeles": {
+  "q28_142m": {
+   "graines": {
+    "1234": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.682,
+      "repetition_trigrammes_generation_max": 3,
+      "boucles": 0,
+      "gv_moyen": 4.0,
+      "sorties_avec_gv": 4,
+      "ciment": 0.6006
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": true,
+      "syntaxe": true,
+      "passe": true
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": " de forme et de noir de couleur vert ou bleu primaire. Dérivés L'avertissement de la face est le produit de la face extérieure (Bourg-en-Bresse) et de la face extérieure (Bourg-en-Bresse). En cas ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": " de Rouen est l'abbé et le chat de Rouen et procureur du roi du Mouvement de Rouen en 1889. Son chat de Rouen est également procureur de la République de Rouen en 1911 et de Rouen à la fin du . Il",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": " de Rome, en Italie, de la côte du Monte Carpino et de la Corte d'Italie. Elle a été élevée au rang au rang de la partie située dans le nord de la partie supérieure de la ville de Rome, dans la",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " de former des partisans de l'armée austro-hongroise. Déroulement de la guerre Au service de la guerre au roi de Bohême et de la guerre franco-allemande. Le , le gouvernement a refusé de travaille",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " de former des parcs de loisirs, ce qui lui permet de reçoir la construction de l'église Saint-Vincent au nord de la ville de Bruxelles, dans le de Paris. Le pont de la recherche sur le territoire d",
+       "boucle_v3": false
+      }
+     ]
+    },
+    "7": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.6957,
+      "repetition_trigrammes_generation_max": 3,
+      "boucles": 0,
+      "gv_moyen": 5.2,
+      "sorties_avec_gv": 5,
+      "ciment": 0.5348
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": true,
+      "syntaxe": true,
+      "passe": true
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": " la première fois de son histoire. La France part au concours de l'équipe de France en 2019. Palmarès Champion de France de division en 1998 Coupe de France de division en 2000 Coupe de France de d",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": " du chat est un chat en rouge de chat et de la chat du chat espagnole. Ce chat est un sommet de la maison du chat et de la maison de la ville de Santa Lucia et du chat espagnol de la région Le chat e",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": " de Barcelone : le vieux vieux vieux arrivées à la course de cette année-là, les reprises de la ville de Barcelone en 2002, sur le site https://www.filmportal.fr/insources/culture-par-commerce/mai",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " que les membres du gouvernement ont été reconduits en 2014 par le Parti du peuple libéral du Parti du président du Parlement de la République du Libéral et du Parti du peuple libéral (PDL) de ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " la première fois depuis 2005, à l'occasion du troisième tour. Le tournoi de tennis de tableau est la première fois depuis 2016. Le tournoi fait partie de la catégorie Titre original : Titre fran",
+       "boucle_v3": false
+      }
+     ]
+    },
+    "42": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.6654,
+      "repetition_trigrammes_generation_max": 3,
+      "boucles": 1,
+      "gv_moyen": 3.0,
+      "sorties_avec_gv": 5,
+      "ciment": 0.5627
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": " décrite par Samuel Bertel, de l'épopée de Samuel Bertel et de l'artiste comme « L'Art de la vie », décrit par Samuel Bertel en 1895 l'auteur de la vie de « L'Art de la vie ». Ce dernier est d",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": " de chat, Roland Bertrand et de l'empereur Girondin de Bretagne (province de Bretagne et de Charles II), qui se rend au service de la Charles III en 1682. Il est nommé conservateur de la Charles III ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": " de Montréal Salvador et dispose d'un objet prévu pour le projet de la société de village en 2003 avec un conseil de revenu de prêtre d'autres artistes de l'époque. Cette société de développe",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " de créer une coalition de six ans auparavant. Six membres du gouvernement colombien de la Chambre des représentants du Parlement du Royaume-Uni au Parlement du Royaume-Uni au Parlement du Royaume-U",
+       "boucle_v3": true
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " décrit par le phylogénétique de la réalisation de la présence de tissu de la taille de ce sont la présence de cette microbiologie relative aux réseaux de tissu de la taille de l'adverbaire. L'",
+       "boucle_v3": false
+      }
+     ]
+    }
+   },
+   "passes": 2,
+   "decision": "PASSE",
+   "role": "candidat 142 M (q28, 100 000 pas, PPL val 2,760 sur wiki_mix)",
+   "sidecar": {
+    "parametres": 141935400,
+    "pas": 10000,
+    "corpus": "data/corpus_wiki_fr_palier1/train.txt",
+    "ppl_val": 2.7604705306162303
+   }
+  },
+  "palier1_73m": {
+   "graines": {
+    "1234": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.6542,
+      "repetition_trigrammes_generation_max": 5,
+      "boucles": 2,
+      "gv_moyen": 3.0,
+      "sorties_avec_gv": 5,
+      "ciment": 0.6343
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": " de , avec des parties de la chapelle de la Légende et à son propre travaillant dans le cadre de la Légende de la Légende. Elle est professeur pour la première fois en 1994 et conserve par les co",
+       "boucle_v3": true
+      },
+      {
+       "prompt": "Le chat",
+       "texte": "tant la concession de la concession de sa construction. À son retour de la construction de la construction de la construction de la consistance de la construction de la construction de la constructio",
+       "boucle_v3": true
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": " de Rome en 1992. Il est décrit par l'Armée royale de Saint-Martin et le décrivain de la famille de Chaudon de Hérault. Il a été nommé par l'Armée de la Mauna. Le , le , le conseil d'administr",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " au moment de l'armée et de la présence de sa carrière de la faculté de grands émissions provisoires. En 1963, il a été installé en raison de la faculté de l'armée de communication de change",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " accusé de la part le groupe de réformée de la famille des langues tandis que la sixième étant en anglais par le conseil de la famille et de l'anglais. Le son nom de la sixième était étant de ",
+       "boucle_v3": false
+      }
+     ]
+    },
+    "7": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.629,
+      "repetition_trigrammes_generation_max": 5,
+      "boucles": 2,
+      "gv_moyen": 2.0,
+      "sorties_avec_gv": 5,
+      "ciment": 0.5634
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": " la pression de l'époque de l'époque de son père en 1894. Il entre en 1894 et le frère de Toronto et en 1940, son tend avec sa famille et son sourire à son travail et cherche de l'anglais et de s",
+       "boucle_v3": true
+      },
+      {
+       "prompt": "Le chat",
+       "texte": "teur Jamais a reçu le dessin de son arrivée par la commune de The Maria Boudet de Maria Boudet de Maria Boudet de Maria Badet de Maria Badet de Maria Badet de Maria Badet de Maria Badet de Learento ",
+       "boucle_v3": true
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": " de Bersançon et de Venise en Allemagne et le sortie de la commune de Bersançon. Géographie Le village est situé à environ du canton de Denis Augustin dans la région de la Marine au sud-est de l",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " la chaîne du repère de celle de la chaîne par la chaîne de chaîne de sa vie dans la chaîne de chaîne et de chaîne allemande. Les antichas sont directement qui soit le chaîne de chaîne de ch",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " la preste en revue de la chorité de la choristé au conservatoire de la médecine des feuilles de la ligne de la chatelle de la rivière Marie et de la chatelle de Western et de la rivière Marie et",
+       "boucle_v3": false
+      }
+     ]
+    },
+    "42": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.5875,
+      "repetition_trigrammes_generation_max": 3,
+      "boucles": 2,
+      "gv_moyen": 3.6,
+      "sorties_avec_gv": 5,
+      "ciment": 0.5641
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": true,
+      "boucle": false,
+      "syntaxe": true,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": " décrit sous le nom de Castriola et de Castriola en 1933. Il est repris en collaboration au conseil de la Nouvelle-Aquitaine. Il écrit un régiment de construction de la commune de Morray dans la pr",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": "eau du chateau de la commune de La Terre de la Maison et de l'Islande de la République de La République de Vaux et de la République tchèque. La partie est la plus grande source en grande plus souv",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": " de Grand Roland et de Marie de Bordeaux en 1946. Il fait ses études de son père en 1966 et le second amiral de l'université de Grand Roland en 1966. Il est né à Carlo Sandoria et rediffuseur de ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " de créer l'automobile des sciences de la ville de Paris et de la ville de Paris et de la construction de Nouvelle-Alpes. Liste des gouvernements Nouvelle-Alpes Liste des gouvernements rurals de la v",
+       "boucle_v3": true
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " de 200 m Recherche et en 1984 à 200 m Recherche en 1985 par le projet de Berlin. La série est de 30 m Recherche et de 30 m Recherche en 1983 et 1996. La série est dénommée The London en 1988. L'",
+       "boucle_v3": true
+      }
+     ]
+    }
+   },
+   "passes": 0,
+   "decision": "refusé",
+   "role": "palier 1 (73 M, 30 000 pas, PPL val 3,021)",
+   "sidecar": {
+    "parametres": 73366568,
+    "pas": 30000,
+    "corpus": "data/corpus_wiki_fr_palier1/train.txt",
+    "ppl_val": 3.0208581484129358
+   }
+  },
+  "reference_34m": {
+   "graines": {
+    "1234": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.0441,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "gv_moyen": 8.0,
+      "sorties_avec_gv": 5,
+      "ciment": 0.3149
+     },
+     "jugement": {
+      "utf8": false,
+      "mots": false,
+      "boucle": true,
+      "syntaxe": false,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": "a cha a (20 1 llabori egin mé 1 201101 ba 4a 1 201 19 Néte1 dalina 201919199 An 19020201 1 197 20 202019 pi 1 jux 2019 10 lun201019019 Lorana d 19 1997 120  Brola 1. 1 daNan 19 1901 sta 20 Lidguspr",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": "in 1 : lin d. letor lle : pré fa la 11 aus Lele pocecorâten la fona tanitaga A 19 Chane penepr 20 20 20agena 1 1620? 1 20 1012010 10101990190181019 pprinapes. 101.orsa datht 2013.ou s.14 19101019701",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": "na 1 la (2 da la de la lina é le la a dale dela ple 20 éena la la le pla den Anesthtà des 19 e la ma ele na pela la a ba lusila Binana a ela d la Nola a le Besauna da arana la loc1 sta 2 Nan 20 Bri",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " de Rore 20il l'senal es). ar lina des stonanen 20 dedenétes puse e d pesed d Avest.cicht. uspi es 20 : a pa lides 2019 balatesta Bond prineda d.cet pporichesatonana. d e. d. 20 arof stesteste 200 d",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " diones (den de Tor lees Strin f 2 201 s 20 191920.dely át 19 pprasprithted d 20 Géma le Muba Ges 20 : a 501 ped fÉ5  ene en 19 Bonenedinesenec. t par 10 2019.anes. Novina Br : 20  stan20198 sthara",
+       "boucle_v3": false
+      }
+     ]
+    },
+    "7": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.0885,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "gv_moyen": 10.0,
+      "sorties_avec_gv": 5,
+      "ciment": 0.3043
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": false,
+      "boucle": true,
+      "syntaxe": false,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": "e de Jes ese me lon  el 20 de   1 n 1 A ces la 1 1 an  N Bi 20 mana 20 Bed 19 1 150. Re 204 ana 10 ma 20 201 Nusha 20 9 4 20? Sasune l Mada Resa 2 20 3 20120 1 10 19 2 2020101 4   frinama Bre 19 201 s",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": "in a J. 20 e  :  ori ene 2019 2 Son. Nese dese a Ca e N. 20 2 Ca. Ma 10 1 a La BMavi Re Br. a Tat amç  : prina Le : eth Rà: 19. a 20 asexa  cor  A Re 20 2011 ata St. 2020101A Mo A Ma mæ 89 Matha : ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": "s anagestenet : les) ela 201 da de 201 Aces la nale pece lai d mana da l da la 2 ma f s B Sta Ta 20 Achaban a ma estana n 20?Wa stara  Madana cha lovena 1019 ena Ta t  sa.cane     fin 1. Ra e e a St s",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " la e a 20 20 No pur ena 20 o 201 na 20101  lena 1 au Nara d 20 ena da l da da Ba 205 sa pusana a a 10spompra ma esa eta 20a 1.a 197 lushta htan e na enabova 1019 10 9 sa20101A 20 20  10 Rabe 10120 : ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " lana as me a :  pon end 20 ori don. n 1 le lipibr an 20 20 20 meni d. . da de 20 20192020209 Tor 2 Aunab. 11920 20203 Nousa?ma st. 20 Ma ani 202019: par1019 1 farati97. 20101  20 20  1.pororirarouri ",
+       "boucle_v3": false
+      }
+     ]
+    },
+    "42": {
+     "agregat": {
+      "textes": 5,
+      "utf8_strict": 5,
+      "octets_invalides": 0,
+      "mots_valides_v14_generation": 0.0588,
+      "repetition_trigrammes_generation_max": 1,
+      "boucles": 0,
+      "gv_moyen": 11.2,
+      "sorties_avec_gv": 5,
+      "ciment": 0.3348
+     },
+     "jugement": {
+      "utf8": true,
+      "mots": false,
+      "boucle": true,
+      "syntaxe": false,
+      "passe": false
+     },
+     "lignes": [
+      {
+       "prompt": "La France est",
+       "texte": "a domen a Rola da  d a e d t dor ce e por wa fa de nese 1 ena orina 1 d d o col  a  a 1 20 10  espe  vina 20  1 Lesteaiv i (ides chi Sove  1 199 201 d dexa qunana 203ne Nore 20  Tra wag 1 Ba d 20 splu",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le chat",
+       "texte": "in a ra dopena : c dari 20 t d meste 201 20? 1 da Licona chtht. fora 1 19 Ré la N10 -13019102011010 20?x1901 17010 1201 314icarucop.  10.fid 2010101901200 1176-2010301004012013.00101 1 101 d 1010.jun",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Dans la ville",
+       "texte": "s la ra da ele da  d a e de dané e esporin lane enaile denest d pra ena s est  e man est a enorane d a avate e Lest ail na Kaspecé Sone. le 20 ena n de A qunananinana porill. sorie Ma fa bon la .ja ",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Le gouvernement a décidé",
+       "texte": " de dé dunele den dale 20 tril. celes onana en Sen l eches pen este e tis est  201 achta a e les echt : 19Ne es ps cai pralinarilar Scovina 199. ves (de A nan= 2010 na Norinamanen.o. 20 d be 10100010",
+       "boucle_v3": false
+      },
+      {
+       "prompt": "Paris est",
+       "texte": " dionenana (lisa.c dabe Canesicatéra pocina en dena fec ca penarpranenary ecte 20 a cht. atenonaxa forina Na e Lest aivina fa 1 cht a la. ar Tht la a. 20. 20. nanayana Noralaratira.wa  rd a we ma.ja ",
+       "boucle_v3": false
+      }
+     ]
+    }
+   },
+   "passes": 0,
+   "decision": "refusé",
+   "role": "référence 34 M (PPL val 2,404)",
+   "sidecar": {
+    "parametres": 34301224,
+    "pas": 30000,
+    "corpus": "data/wiki_mix/propre/train.txt",
+    "ppl_val": 2.4038261088297856
+   }
+  }
+ },
+ "controles": {
+  "aleatoire": {
+   "graine": 1234,
+   "agregat": {
+    "textes": 5,
+    "utf8_strict": 0,
+    "octets_invalides": 473,
+    "mots_valides_v14_generation": 0.0,
+    "repetition_trigrammes_generation_max": 1,
+    "boucles": 0,
+    "gv_moyen": 7.2,
+    "sorties_avec_gv": 5,
+    "ciment": 0.8213
+   },
+   "jugement": {
+    "utf8": false,
+    "mots": false,
+    "boucle": true,
+    "syntaxe": true,
+    "passe": false
+   }
+  },
+  "unigramme": {
+   "graine": 1234,
+   "agregat": {
+    "textes": 5,
+    "utf8_strict": 0,
+    "octets_invalides": 68,
+    "mots_valides_v14_generation": 0.0143,
+    "repetition_trigrammes_generation_max": 1,
+    "boucles": 0,
+    "gv_moyen": 7.6,
+    "sorties_avec_gv": 5,
+    "ciment": 0.3939
+   },
+   "jugement": {
+    "utf8": false,
+    "mots": false,
+    "boucle": true,
+    "syntaxe": false,
+    "passe": false
+   }
+  }
+ },
+ "duree_s": 192.5
+}

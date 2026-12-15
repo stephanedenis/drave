@@ -16,7 +16,7 @@
 | palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
 |---|---|---|---|---|---|
 | **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
-| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **critère v2** (§ 6 bis) : UTF-8 strict, mots pleins V14 ≥ 0,50, aucune boucle, ≥ 2/3 GV et ciment ≥ 0,40 sur 3 × 200 octets en top-40/T=0,5 | des phrases |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **critère v3** (§ 6 ter) : 5 prompts × 3 graines, top-40/T=0,5, 200 o, UTF-8 strict, V14 ≥ 0,50, aucune boucle (12/16 o), ≥ 4/5 GV, ciment ≥ 0,40 ; ≥ 2/3 graines — **q28 PASSE 2/3** | des phrases |
 | **2 — le produit** | **300–600 M** | **10–20 Go** | **~2–4 semaines GPU** | **une phrase sur deux sans faute** (le juge : notre analyseur) | de la prose courte |
 | **3 — le service** | 1–3 Md | 20–60 Go | des mois GPU | un discours + le SFT (le refus, la consigne) | un assistant |
 
@@ -107,6 +107,10 @@ mais non jugeant ; les 50 octets restent rapportés. **Contrôles négatifs** : 
 (architecture q28) et unigramme d'octets, à la graine 1 234, doivent échouer.
 **Banc** : [`tools/banc_palier1_critere_v3.py`](../../tools/banc_palier1_critere_v3.py) ;
 mesure sur q28 142 M, palier 1 73 M, référence 34 M et contrôles.
+
+**Mesure du 15/12** (après l'enregistrement) : **q28 142 M PASSE 2/3 graines** (1 234 et 7 ; 42 :
+1 boucle), **73 M refusé 0/3**, **34 M refusé 0/3**, contrôles aléatoire/unigramme refusés
+([fiche](../../reports/rapport-palier1-critere-v3.md)).
 
 ## 6. La règle du jeu
 

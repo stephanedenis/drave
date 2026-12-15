@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-14, 21 h 47 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v2** : q28 2/3 graines ; **N4.9** : 35/40 tenus ; **N2** : porte propre **2,6835**, reste 0,1835 ; matériel : **3/4 JTAG**, **3 cartes saines**, **0/2 liens** ; **1 070 f. / 1 555 JSON**)**
+**Mis à jour : 2026-12-15, 11 h 07 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v3** : q28 **PASSE 2/3** ; **N4.9** : arrêt **exact 35/40** ; **N2** : **2,6835**, reste 0,1835 ; **1 072 f. / 1 557 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -48,11 +48,11 @@
 
 ## Ce qui est en cours
 
-**N2 — la porte propre au 142 M q28 (14/12).** **2,6835** val (test 2,7368), **−0,1021** sous 2,7856 (**36 %** de l'écart), reste **0,1835** ; 34 M lr 1e-4 **2,7551** ; 73 M aléatoire **2,8533** ; 73 M init palier 1 **2,9303** ; déterministe, permutation sensible ([fiche](../../reports/rapport-n2-porte-propre-142m.md)).
+**N2 — porte propre (15/12).** **2,6835** (test 2,7368 ; reste **0,1835**) ; contrôles : **142 M aléatoire 2,9612**, **lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M palier 1 2,9303 ; le **prior q28** porte le gain ([fiche](../../reports/rapport-n2-porte-propre-142m.md)).
 
-**N4.9 (14/12) — consignes courtes.** Mots tenus : **35/40** préfixe au 142 M, **27–31/40** au 34 M pré-entraîné (base 0/40) ; **exact 0/40** (sans jeton de fin) ; échecs accentués (`île`) ([fiche](../../reports/rapport-n4-consignes-142m.md)).
+**N4.9 — consignes courtes (15/12).** Terminateur `\n` : **exact 35/40** au 142 M (0/40 sans), **28/40** au 34 M ; 40/40 vus ; **règles inédites 0/20** ; 5 échecs accentués ([fiche](../../reports/rapport-n4-9-terminateur.md)).
 
-**N — critère palier 1 v2 (14/12).** Pré-enregistré ; **q28 142 M refusé d'une règle** (boucle 8 o), **73 M de deux**, **34 M de trois** ; en robustesse q28 **2/3 graines**, 73 M **1/3** ; q28 V14 **0,681** ([fiche](../../reports/rapport-palier1-critere.md)).
+**N — critère palier 1 v3 (15/12).** Pré-enregistré ; **q28 142 M PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle), **73 M et 34 M refusés 0/3**, contrôles refusés ([fiche](../../reports/rapport-palier1-critere-v3.md)).
 
 **N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_infere.py --rsn-blocs identite,flou` rend un document **valide**, **identique au codec** (`4cfe5c19…`) ; mélange : produit conservé, hash changé ; **11/11 contrôles** (`RSN_BLOC`, `RSN_HASH`, code 3) ; `porte-rsn` **8 cas** ([fiche](../../reports/rapport-rsn-blocs.md)).
 
@@ -88,7 +88,7 @@
 |---|---|---|
 | portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1070** / **1555** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1072** / **1557** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -103,7 +103,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (11/11 ; reste `rsn`, Rust, v14) ; **critère v2** mesuré (q28 2/3 graines) ; **N2** porte propre **2,6835** (0,1835 restant ; 142 M q28) ; **le palier 1** ; **N4.9** 35/40 tenus (préfixe), **arrêt non appris** |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (11/11 ; reste `rsn`, Rust, v14) ; **critère v3** : q28 **PASSE 2/3** ; **N2** **2,6835** (0,1835 ; prior q28) ; **N4.9** arrêt **35/40 exact** |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
@@ -114,7 +114,7 @@ externes** et la **prochaine action**.
 **N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
 mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
 OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
-**N** : porte propre **0,1835** (142 M **2,6835**) ; **N4.9** 35/40 tenus, exact 0/40 (jeton de fin) ; N6.6f **fait** (reste `rsn`, Rust, v14).
+**N** : porte propre **0,1835** (2,6835 ; prior q28 ; corpus plus large) ; **N4.9** arrêt **35/40 exact**, règles inédites 0/20 ; **critère v3** q28 **2/3 graines** ; N6.6f **fait** (reste `rsn`, Rust, v14).
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.

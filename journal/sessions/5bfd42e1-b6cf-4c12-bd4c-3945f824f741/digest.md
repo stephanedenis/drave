@@ -6679,3 +6679,714 @@ started background job bash-249
 ⏵ Vérification du démarrage des contrôles N2 et du commit v3
 
 - **bash** `{"command": "sleep 20; date '+%F %T'; tail -3 work/n2-clean-nuit/142m_random.log 2>/dev/null; echo \"--- lr2 ---\"; tail -3 work/n2-clean-nuit/142m_lr2.log 2>/dev/null; echo \"--- gpumem ---\"; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; cat work/n2-clean-nuit/controles.lo … [69 caractères tronqués]`
+
+  ```
+2026-12-15 09:33:06
+pas      1 · perte 5.7659 · PPL val 189.324 · 1 s
+pas     50 · perte 2.4783 · PPL val 14.527 · 34 s
+pas    100 · perte 2.1516 · PPL val 9.715 · 68 s
+--- lr2 ---
+pas      1 · perte 7.1882 · PPL val 33.327 · 1 s
+pas     50 · perte 2.0863 · PPL val 6.787 · 28 s
+pas    100 · perte 1.8035 · PPL val 5.168 · 56 s
+--- gpumem ---
+1872014, 6662 MiB
+1872013, 6662 MiB
+=== controles N2 lances 2026-12-15 09:31:50 ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du commit v3 et des contrôles N2
+
+- **job_output** `{"job_id": "bash-249", "timeout_ms": 180000, "wait": true}`
+
+  ```
+v3 ok
+  revue de documentation · 1070 fiche(s) · 1555 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ 8 files changed, 502 insertions(+), 17 deletions(-)
+ create mode 100644 journal/2026-12-15/README.md
+ create mode 100644 tools/banc_palier1_critere_v3.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) des contrôles N2 en cours
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -2 work/n2-clean-nuit/142m_random.log; tail -2 work/n2-clean-nuit/142m_lr2.log", "description": "Check progress of 142M controls"}`
+
+  ```
+2026-12-15 09:45:52
+pas   1150 · perte 1.2620 · PPL val 4.052 · 771 s
+pas   1200 · perte 1.3505 · PPL val 4.048 · 805 s
+pas   1400 · perte 1.1709 · PPL val 3.359 · 791 s
+pas   1450 · perte 1.1518 · PPL val 3.340 · 819 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) des entraînements de contrôle
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -1 work/n2-clean-nuit/142m_random.log; tail -1 work/n2-clean-nuit/142m_lr2.log", "description": "Check progress at ~09:57"}`
+
+  ```
+2026-12-15 09:55:58
+pas   2150 · perte 1.1223 · PPL val 3.704 · 1439 s
+pas   2500 · perte 1.0649 · PPL val 3.245 · 1415 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -1 work/n2-clean-nuit/142m_random.log; tail -1 work/n2-clean-nuit/142m_lr2.log", "description": "Check progress at ~10:07"}`
+
+  ```
+2026-12-15 10:06:03
+pas   3050 · perte 1.0600 · PPL val 3.536 · 2042 s
+pas   3600 · perte 1.0645 · PPL val 3.222 · 2038 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -1 work/n2-clean-nuit/142m_random.log; tail -1 work/n2-clean-nuit/142m_lr2.log", "description": "Check progress at ~10:17"}`
+
+  ```
+2026-12-15 10:16:10
+pas   3950 · perte 1.0423 · PPL val 3.454 · 2644 s
+pas   4650 · perte 0.9351 · PPL val 3.317 · 2634 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -1 work/n2-clean-nuit/142m_random.log; tail -1 work/n2-clean-nuit/142m_lr2.log", "description": "Check progress at ~10:27"}`
+
+  ```
+2026-12-15 10:26:14
+pas   4850 · perte 0.9183 · PPL val 3.485 · 3250 s
+pas   5750 · perte 0.8927 · PPL val 3.422 · 3257 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -1 work/n2-clean-nuit/142m_random.log; tail -1 work/n2-clean-nuit/142m_lr2.log; ls work/n2-clean-nuit/mesure-142m_lr2.json 2>/dev/null", "description": "Check progress at ~10:37"}`
+
+  ```
+2026-12-15 10:36:20
+pas   5750 · perte 0.8962 · PPL val 3.581 · 3853 s
+pas   6800 · perte 0.8712 · PPL val 3.573 · 3853 s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) : fin imminente du contrôle lr 2e-4
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; tail -2 work/n2-clean-nuit/142m_random.log; echo \"--- lr2 ---\"; tail -3 work/n2-clean-nuit/142m_lr2.log; echo \"--- mesure lr2 ---\"; cat work/n2-clean-nuit/mesure-142m_lr2.log 2>/dev/null | tail -12", "description": "Check lr2 completion and measurement"}`
+
+  ```
+2026-12-15 10:46:26
+pas   6600 · perte 0.8243 · PPL val 3.667 · 4423 s
+pas   6650 · perte 0.8460 · PPL val 3.598 · 4457 s
+--- lr2 ---
+pas   7750 · perte 0.7873 · PPL val 3.675 · 4392 s
+pas   7800 · perte 0.7991 · PPL val 3.707 · 4420 s
+pas   7850 · perte 0.7742 · PPL val 3.842 · 4449 s
+--- mesure lr2 ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (3 min) de la mesure lr 2e-4
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 180000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%F %T'; echo \"--- lr2 ---\"; cat work/n2-clean-nuit/mesure-142m_lr2.log 2>/dev/null | tail -14; cat work/n2-clean-nuit/courbe-142m_lr2.json 2>/dev/null; echo; echo \"--- random ---\"; tail -1 work/n2-clean-nuit/142m_random.log", "description": "Check lr2 measurement result"}`
+
+  ```
+2026-12-15 10:49:32
+--- lr2 ---
+  point        : work/n2-clean-nuit/142m_lr2_rope_8k.pt (567 785 774 o)
+  sha256       : 889ad266432b4256…ae96  (HORS RÉFÉRENCE)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,8170   (12.0 s)
+  val   1 024 : 2,8170   (11.9 s, exécution 2)
+  test  1 024 : 2,8876   (11.8 s)
+  perm. 1 024 : 3328,3842   (11.7 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,8170 ; aucun seuil appliqué
+  json         : work/n2-clean-nuit/mesure-142m_lr2.json
+=== mesure 142m_lr2 finie code 0 2026-12-15 10:48:26 ===
+{
+ "fichier": "142m_lr2_rope_8k.pt",
+ "val": "data/corpus_propre",
+ "positions": "rope",
+ "L128": 2.9993,
+ "L256": 2.9083,
+ "L512": 2.8804,
+ "L1024": 2.817
+}
+
+--- random ---
+pas   6900 · perte 0.8510 · PPL val 3.734 · 4625 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement N4.9 (terminateur) et critère palier 1 v3 sur le GPU libéré
+
+- **bash** `{"command": "cat > work/n4-sft-142m/lancer-fin-matin.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nbash work/n4-sft-142m/chaine-terminateur.sh 1\n~/gpu-env/bin/python tools/banc_palier1_critere_v3.py --devic … [349 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+- **bash** `{"command": "bash work/n4-sft-142m/lancer-fin-matin.sh", "description": "Run N4 terminator then criterion v3 on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-260
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du contrôle 142 M aléatoire et des runs N4/v3
+
+- **job_output** `{"job_id": "bash-245", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-260 (bash: bash work/n4-sft-142m/lancer-fin-matin.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture des résultats N4.9 (terminateur) et critère v3
+
+- **bash** `{"command": "date '+%F %T'; echo \"=== N4 termin ===\"; cat work/n4-sft-142m/termin.log; for f in q28 ref34m; do echo \"-- $f\"; tail -5 work/n4-sft-142m/eval-${f}-termin.log 2>/dev/null; done; echo \"=== v3 ===\"; tail -12 work/n4-sft-142m/critere-v3.log; echo \"=== random ===\"; tail -2 work/n2-cl … [170 caractères tronqués]`
+
+  ```
+2026-12-15 10:59:44
+=== N4 termin ===
+=== q28 terminateur 2026-12-15 10:49:40 ===
+sft q28 code 0 2026-12-15 10:50:38
+eval q28 code 0 2026-12-15 10:50:48
+=== ref34m terminateur 2026-12-15 10:50:48 ===
+sft ref34m code 0 2026-12-15 10:51:27
+eval ref34m code 0 2026-12-15 10:51:37
+critere v3 code 1 2026-12-15 10:51:52
+-- q28
+[eval] inedites : préfixe 0/20 · exact 0/20
+écrit : work/n4-sft-142m/eval-q28-termin.json
+  tenus: préfixe 35/40 · exact 35/40
+  vus_echantillon: préfixe 40/40 · exact 40/40
+  inedites: préfixe 0/20 · exact 0/20
+-- ref34m
+[eval] inedites : préfixe 0/20 · exact 0/20
+écrit : work/n4-sft-142m/eval-ref34m-termin.json
+  tenus: préfixe 29/40 · exact 28/40
+  vus_echantillon: préfixe 40/40 · exact 40/40
+  inedites: préfixe 0/20 · exact 0/20
+=== v3 ===
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere_v3.py", line 120, in main
+    r = mesurer_modele(nom, m, None, True)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere_v3.py", line 94, in mesurer_modele
+    ag = agreger(lignes)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere_v3.py", line 64, in agreger
+    "repetiti
+… [678 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du banc v3 (clé de trigrammes) et relance
+
+- **bash** `{"command": "grep -n \"repetition_trigrammes\" tools/banc_palier1_critere.py tools/banc_palier1_critere_v3.py | head -20", "description": "Check trigram key names in v2/v3 benches"}`
+
+  ```
+tools/banc_palier1_critere.py:183:        "repetition_trigrammes_generation": rep_tri,
+tools/banc_palier1_critere.py:255:        "repetition_trigrammes_generation_max": max(l["repetition_trigrammes_generation"] for l in lignes),
+tools/banc_palier1_critere.py:273:        "boucle": ag["boucles"] == 0 and ag["repetition_trigrammes_generation_max"] <= 3,
+tools/banc_palier1_critere.py:306:                "repetition_trigrammes_generation_max": ag50["repetition_trigrammes_generation_max"],
+tools/banc_palier1_critere.py:402:              f"{ag['repetition_trigrammes_generation_max']} | {ag['ciment']:.3f} | "
+tools/banc_palier1_critere_v3.py:64:        "repetition_trigrammes_generation_max": max(l["repetition_trigrammes_generation_max"] for l in lignes),
+tools/banc_palier1_critere_v3.py:76:        "boucle": ag["boucles"] == 0 and ag["repetition_trigrammes_generation_max"] <= 3,
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/banc_palier1_critere_v3.py')\nt=p.read_text().replace('\"repetition_trigrammes_generation_max\": max(l[\"repetition_trigrammes_generation_max\"] for l in lignes),',\n                        '\"repetition_trigrammes_generation_max … [471 caractères tronqués]`
+
+  ```
+ok
+v3 lancé pid 1915645
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte des résultats N2 aléatoire et critère v3
+
+- **bash** `{"command": "sleep 30; date '+%F %T'; echo \"=== random ===\"; tail -2 work/n2-clean-nuit/142m_random.log; cat work/n2-clean-nuit/mesure-142m_random.log 2>/dev/null | tail -12; cat work/n2-clean-nuit/courbe-142m_random.json 2>/dev/null; echo; echo \"=== v3 ===\"; tail -12 work/n4-sft-142m/critere-v3 … [131 caractères tronqués]`
+
+  ```
+2026-12-15 11:00:26
+=== random ===
+pas   7850 · perte 0.7639 · PPL val 3.997 · 5258 s
+pas   7900 · perte 0.7390 · PPL val 4.031 · 5301 s
+
+=== v3 ===
+[q28_142m] chargement work/nuit-26-11/q28.pt …
+[q28_142m/g1234] 'La France est' → " de forme et de noir de couleur vert ou bleu primaire. Dérivés L'avert" boucle=False
+[q28_142m/g1234] 'Le chat' → " de Rouen est l'abbé et le chat de Rouen et procureur du roi du Mouvem" boucle=False
+[q28_142m/g1234] 'Dans la ville' → " de Rome, en Italie, de la côte du Monte Carpino et de la Corte d'Ital" boucle=False
+[q28_142m/g1234] 'Le gouvernement a décidé' → " de former des partisans de l'armée austro-hongroise. Déroulement de l" boucle=False
+[q28_142m/g1234] 'Paris est' → ' de former des parcs de loisirs, ce qui lui permet de reçoir la constr' boucle=False
+1915645       00:32 timeout 600 /home/stephane/gpu-env/bin/python tools/banc_palier1_critere_v3.py --device cuda --sortie reports/palier1-critere-v3.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du critère v3 et de la mesure aléatoire
+
+- **bash** `{"command": "timeout 420 tail --pid=1915645 -f /dev/null 2>/dev/null; echo \"v3 fini $(date '+%F %T')\"; tail -14 work/n4-sft-142m/critere-v3.log; echo \"=== random ===\"; cat work/n2-clean-nuit/mesure-142m_random.log 2>/dev/null | tail -12; cat work/n2-clean-nuit/courbe-142m_random.json 2>/dev/null … [124 caractères tronqués]`
+
+  ```
+v3 fini 2026-12-15 11:03:09
+[reference_34m/g42] 'Le chat' → 'in a ra dopena : c dari 20 t d meste 201 20? 1 da Licona chtht. fora 1' boucle=False
+[reference_34m/g42] 'Dans la ville' → 's la ra da ele da  d a e de dané e esporin lane enaile denest d pra en' boucle=False
+[reference_34m/g42] 'Le gouvernement a décidé' → ' de dé dunele den dale 20 tril. celes onana en Sen l eches pen este e ' boucle=False
+[reference_34m/g42] 'Paris est' → ' dionenana (lisa.c dabe Canesicatéra pocina en dena fec ca penarpranen' boucle=False
+[reference_34m] refusé (0/3)
+
+écrit reports/palier1-critere-v3.json en 192.5 s
+| modèle | graines passées | décision |
+|---|---:|---|
+| q28_142m | 2/3 | PASSE |
+| palier1_73m | 0/3 | refusé |
+| reference_34m | 0/3 | refusé |
+| contrôle aleatoire (g1234) | 0/1 | refusé |
+| contrôle unigramme (g1234) | 0/1 | refusé |
+=== random ===
+=== PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+  point        : work/n2-clean-nuit/142m_random_rope_8k.pt (567 786 173 o)
+  sha256       : 53b6c345a164cbca…673e  (HORS RÉFÉRENCE)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       :
+… [276 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des résultats v3 et fin de la mesure 142 M aléatoire
+
+- **bash** `{"command": "sleep 20; date '+%F %T'; cat work/n2-clean-nuit/mesure-142m_random.log | tail -12; cat work/n2-clean-nuit/courbe-142m_random.json 2>/dev/null; echo; cat work/n2-clean-nuit/controles.log; echo \"=== v3 détails ===\"; python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-criter … [660 caractères tronqués]`
+
+  ```
+2026-12-15 11:03:35
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,9612   (19.0 s)
+  val   1 024 : 2,9612   (22.2 s, exécution 2)
+  test  1 024 : 3,0551   (13.6 s)
+  perm. 1 024 : 1586,5662   (13.1 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,9612 ; aucun seuil appliqué
+  json         : work/n2-clean-nuit/mesure-142m_random.json
+=== mesure 142m_random finie code 0 2026-12-15 11:03:32 ===
+
+=== controles N2 lances 2026-12-15 09:31:50 ===
+=== v3 détails ===
+q28_142m PASSE 2/3
+  g 1234 passe True {'mots_valides_v14_generation': 0.682, 'boucles': 0, 'repetition_trigrammes_generation_max': 3, 'ciment': 0.6006, 'sorties_avec_gv': 4, 'utf8_strict': 5, 'octets_invalides': 0}
+  g 7 passe True {'mots_valides_v14_generation': 0.6957, 'boucles': 0, 'repetition_trigr
+… [1954 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte des détails N4.9, v3 et courbe aléatoire avant les fiches
+
+- **bash** `{"command": "sleep 15; cat work/n2-clean-nuit/courbe-142m_random.json 2>/dev/null; echo; cat work/n2-clean-nuit/controles.log; echo \"=== N4 q28 termin ===\"; python3 - <<'PY'\nimport json\nfor f in ('eval-q28-termin.json','eval-ref34m-termin.json'):\n    d=json.load(open('work/n4-sft-142m/'+f))\n   … [825 caractères tronqués]`
+
+  ```
+{
+ "fichier": "142m_random_rope_8k.pt",
+ "val": "data/corpus_propre",
+ "positions": "rope",
+ "L128": 3.081,
+ "L256": 3.0078,
+ "L512": 3.0059,
+ "L1024": 2.9612
+}
+
+=== controles N2 lances 2026-12-15 09:31:50 ===
+=== controles N2 finis 2026-12-15 11:03:52 ===
+=== N4 q28 termin ===
+== eval-q28-termin.json work/n4-sft-142m/q28-sft-termin.pt 141935400
+  tenus 35/40 exact 35/40
+   KO exact: 'Mets en minuscules : DÉSERT' attendu 'désert' obtenu 'mère'
+   KO exact: 'Mets en minuscules : ÎLE' attendu 'île' obtenu 'Île'
+   KO exact: 'Écris deux fois : île' attendu 'île île' obtenu 'éle éle'
+   KO exact: 'Mets en majuscules : forêt' attendu 'FORÊT' obtenu 'FORÈT'
+   KO exact: 'Mets en majuscules : île' attendu 'ÎLE' obtenu 'ÈLE'
+  vus_echantillon 40/40 exact 40/40
+  inedites 0/20 exact 0/20
+   inédites exemples: [('Mets entre crochets : canard', 'canard'), ('Écris trois fois : canard', 'canard'), ('Mets entre crochets : lait', 'lait'), ('Écris trois fois : lait', 'lait lait')]
+== eval-ref34m-termin.json work/n4-sft-142m/ref34m-sft-termin.pt 34301224
+  tenus 29/40 exact 28/40
+   KO exact: 'Mets en majuscules : désert' attendu 'DÉSERT' obtenu 'DÉSE'
+   KO exact: 'Écris deux fois : neige' attendu
+… [1258 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-245 (bash: bash work/n2-clean-nuit/lancer-controles.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Préparation des briefs sous-agents (N6.6f manifeste/Rust, A8.3 lot, D traductions)
+
+- **bash** `{"command": "ls work/livres_paralleles/ 2>/dev/null | head; echo \"---\"; head -40 work/livres_paralleles/collecter_traductions.py 2>/dev/null; echo \"--- D json ---\"; python3 - <<'PY'\nimport json\nd=json.load(open('reports/livres-traductions.json'))\nprint(list(d['oeuvres'].keys()))\nfor k in lis … [312 caractères tronqués]`
+
+  ```
+analyser_onze.py
+cache_wikisource
+collecter_traductions.py
+controler_bases.py
+extraire_livres_paralleles.py
+index_traductions.json
+mesurer_traductions.py
+__pycache__
+tableaux.md
+---
+#!/usr/bin/env python3
+"""collecter_traductions.py — compléter les 8 traductions anglaises des livres FR Wikisource.
+
+Sources locales d'abord (Panini/research/data/mass_ingestion/full_texts) :
+  pg1257 (The Three Musketeers), pg2413 (Madame Bovary), pg164 (Twenty Thousand Leagues).
+Sources réseau (en.wikisource.org, seul recours, Gutenberg étant en 503) :
+  Germinal (Havelock Ellis, 1925), The Red and the Black (H. B. Samuel, 1916),
+  Father Goriot (Ellen Marriage), Bel-Ami (The Life Work..., vol. 7, 1903),
+  Devils Pool (Sedgwick, 1895).
+
+ATTENTION : Bel-Ami collecté ici depuis en.wikisource.org est la version 1903, abrégée
+(51 672 mots, ratio 0,50) ; le en.txt livré a été remplacé par l'édition Standard Ebooks
+(Vizetelly, 108 259 mots) et l'ancien texte conservé dans en_wikisource_partiel.txt.
+Le texte est extrait du rendu HTML de l'API MediaWiki (action=parse), nettoyé des
+en-têtes de page, numéros de page et navigation. Les octets finaux sont de l'UTF-8
+sans normalisation supplémentaire.
+
+Usage : py
+… [4274 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"rsn\\|CLES_RACINE\\|BLOCS_CONNUS\\|verifie_racine\" drave-core/src/drvm.rs | head -30; echo \"---\"; grep -n \"rsn\" drave-core/src/main.rs | head -20; echo \"--- tests ---\"; ls drave-core/tests 2>/dev/null; grep -n \"#\\[test\\]\" drave-core/src/rsn.rs | head", "description" … [49 caractères tronqués]`
+
+  ```
+18:pub const BLOCS_CONNUS: &[&str] = &[
+59:const CLES_RACINE: &[&str] = &["format", "version", "model", "graph", "tensors", "execution"];
+83:fn verifie_racine(m: &Json) -> Result<(), ErreurDrvm> {
+84:    cles_fermees("le manifeste", m, CLES_RACINE)?;
+85:    for s in CLES_RACINE {
+432:        verifie_racine(&manifeste)?;
+449:            if !BLOCS_CONNUS.contains(&kind) {
+---
+95:mod rsn;
+127:    if args.get(1).map(|s| s.as_str()) == Some("--rsn-doc") {
+130:            None => { eprintln!("usage: drave --rsn-doc DOCUMENT.json"); std::process::exit(2); }
+133:        match rsn::valider_document(&t) {
+135:                let c = rsn::canonique(&atomes, &ordre, &niveaux);
+137:                println!("{}", rsn::produit(&atomes).unwrap_or_default());
+146:    if args.get(1).map(|s| s.as_str()) == Some("--rsn-corps") {
+149:            None => { eprintln!("usage: drave --rsn-corps FICHIER [--canonique]"); std::process::exit(2); }
+152:        let (atomes, ordre, niveaux) = rsn::lire(&t).unwrap_or_else(|e| { eprintln!("corps : {e}"); std::process::exit(2); });
+158:        let refus = rsn::valider(&atomes, &ordre, &niveaux, attendu.as_deref(), produit_att.as_deref());
+163:        let c = rsn::ca
+… [686 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contexte A8.3c et fichiers D manquants pour les briefs
+
+- **bash** `{"command": "head -80 reports/rapport-a83c-lot.md; echo \"=== a83d ===\"; head -60 reports/rapport-a83d-lot-threads.md; echo \"=== a83c json ===\"; python3 -c \"import json;d=json.load(open('reports/a83c-lot.json'));print(list(d.keys()));print(str(d)[:800])\"", "description": "Read A8.3c/d lot repor … [4 caractères tronqués]`
+
+  ```
+# A8.3c — le lot n'est pas neutre : la « non-monotonie » du KV était un effet de chemin
+
+> **Ligne de roadmap** : A8.3 (suite d'A8.3b) · **Date** : 2026-10-29 · **Verdict** : ✅
+> **expliqué** — le régime du KV a un effet **cohérent sur chaque chemin** : **−5,9 %** sur le
+> chemin jeton par jeton, **+3,2 %** sur le chemin par lots. La « non-monotonie » d'A8.3b
+> n'était pas la règle : c'étaient **deux chemins différents**, et le lot déplace à lui seul la
+> PPL de **1,90 %** (61,9920 à lot 1 contre 60,8135 à lot ≥ 2, en f32).
+>
+> **Dispositif** : `porte-flux`, mode 3 (`--lot`), deux régimes de KV (f32 ; mélange 1 % par
+> `DRAVE_PERTE_MAX=1`), trois lots (1, 2, 4) ; Qwen2.5-0.5B-Q8_0, GPU ; JSON
+> [`a83c-lot.json`](a83c-lot.json) ; suite d'[A8.3](rapport-a83-defaut.md) et
+> [A8.3b](rapport-a83b-regimes.md).
+
+## La question
+
+A8.3b a montré que le mélange KV « améliore » le mode 0 (−5,9 %) et « dégrade » le mode 3
+(+3,2 %) — un signe qui n'est pas celui d'une quantification. D'où vient-il : de la règle, du
+nombre de couches, ou du **chemin de calcul** ?
+
+## Ce qui est mesuré
+
+| lot | f32 | mélange 1 % | effet du mélange |
+|---|---:|---:|---:|
+| **1** (jeton par jeton) | **61,9920** | **
+… [6865 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls data/wikisource/ | head -30; echo \"---\"; grep -rn \"Dracula\\|Métamorphose\\|Orgueil\\|Frankenstein\" reports/*.md docs/pilotage/*.md | head -20; echo \"---\"; ls data/livres_paralleles/ 2>/dev/null | head -20", "description": "Find missing D works and local files"}`
+
+  ```
+livre-balzac-le-p-re-goriot-1910-djvu.txt
+livre-dumas-les-trois-mousquetaires-1849-pdf.txt
+livre-flaubert-madame-bovary-conard-1910-djvu.txt
+livre-hugo-les-mis-rables-tome-iv-1890-djvu.txt
+livre-hugo-les-mis-rables-tome-v-1890-djvu.txt
+livre-le-rouge-et-le-noir-djvu.txt
+livre-maupassant-bel-ami-djvu.txt
+livre-sand-la-mare-au-diable-djvu.txt
+livre-verne-le-tour-du-monde-en-quatre-vingts-jours-djvu.txt
+livre-verne-vingt-mille-lieues-sous-les-mers-djvu.txt
+livre-zola-germinal-djvu.txt
+---
+reports/rapport-livres-paralleles.md:95:| `frankenstein/frankenstein_en.txt` | Frankenstein | en | en | 421 633 | vrai |
+reports/rapport-livres-paralleles.md:96:| `metamorphosis/metamorphosis_en.txt` | La Métamorphose | en | en | 142 017 | vrai |
+reports/rapport-livres-paralleles.md:97:| `dracula/dracula_en.txt` | Dracula | en | en | 870 683 | vrai |
+reports/rapport-livres-paralleles.md:98:| `pride_prejudice/pride_prejudice_en.txt` | Orgueil et Préjugés | en | en | 752 583 | vrai |
+reports/rapport-livres-paralleles.md:99:| `dracula/dracula_fr.txt` | Dracula | fr | **en** | 87 871 | **autre œuvre** |
+reports/rapport-livres-paralleles.md:100:| `metamorphosis/metamorphosis_de.txt` | La Métamorphose | de
+… [2407 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des 3 sous-agents (N6.6f manifeste/Rust, A8.3 lot, D traductions)
+
+- **subagent** `{"description": "N6.6f suite manifeste + Rust", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAMAIS docs/pilotage/en-cours.md, docs/pilotage/roadmap.md, AGENTS.md, journal/, ni aucun commit ; ne fais aucun git commit. … [3671 caractères tronqués]`
+- **subagent** `{"description": "A8.3 non-équivalence du lot", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAMAIS docs/pilotage/en-cours.md, docs/pilotage/roadmap.md, docs/pilotage/backlog/, AGENTS.md, journal/, ni aucun commit.\n\n … [2464 caractères tronqués]`
+- **subagent** `{"description": "D 4 traductions manquantes", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAMAIS docs/pilotage/en-cours.md, docs/pilotage/roadmap.md, AGENTS.md, journal/, ni aucun commit ; NE MODIFIE PAS `data/` (écr … [2850 caractères tronqués]`
+
+  ```
+started subagent f766fbc5-dd13-464f-b3ef-9f06723d8344
+  ```
+
+
+  ```
+started subagent 4d291608-c11a-4f55-93f6-50448f421e4c
+  ```
+
+
+  ```
+started subagent 37f448dc-8a74-4934-a28b-81e60c6982c5
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte des données finales N2/N4.9/v3 et contrôle de déterminisme N4
+
+- **bash** `{"command": "date '+%F %T'; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; python3 - <<'PY'\nimport json\nfor c in ('142m_random','142m_lr2'):\n    s=json.load(open(f'work/n2-clean-nuit/{c}_rope_8k.pt.json'))\n    m=json.load(open(f'work/n2-clean-nuit/mesure-{c}.json'))\n     … [1093 caractères tronqués]`
+
+  ```
+2026-12-15 11:05:11
+142m_random params 141935400 init None lr 0.0001 pas 8000 duree_s 5425.9 perte 0.8034 ppl_val 3.6747 sha 53b6c345a164cbca {'val': 2.9612, 'val_bis': 2.9612, 'test': 3.0551, 'permute': 1586.5662} {'128': 3.081, '256': 3.0078, '512': 3.0059, '1024': 2.9612}
+142m_lr2 params 141935400 init work/nuit-26-11/q28.pt lr 0.0002 pas 8000 duree_s 4540.0 perte 0.821 ppl_val 3.4312 sha 889ad266432b4256 {'val': 2.817, 'val_bis': 2.817, 'test': 2.8876, 'permute': 3328.3842} {'128': 2.9993, '256': 2.9083, '512': 2.8804, '1024': 2.817}
+bis code=0
+écrit : work/n4-sft-142m/eval-q28-termin-bis.json
+  tenus: préfixe 35/40 · exact 35/40
+  vus_echantillon: préfixe 40/40 · exact 40/40
+  inedites: préfixe 0/20 · exact 0/20
+déterminisme N4 termin: True
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiches et JSON des résultats du matin : N2 contrôles, N4.9 arrêt, critère v3
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, datetime\nD=pathlib.Path('work/n2-clean-nuit')\ncas=['34m_lr1e4','73m','73m_random','142m','142m_random','142m_lr2']\ndef lire(c):\n    out={'cas':c}\n    side=json.load(open(D/f'{c}_rope_8k.pt.json'))\n    for k in ('parametres','pas','seq','wind … [3407 caractères tronqués]`
+
+  ```
+JSON N2 mis à jour, 6 bras
+  ```
+
+- **write** `{"file_path": "reports/rapport-n2-porte-propre-142m.md", "content": "# N2 — la porte propre : **2,6835** au 142 M q28, le prior pré-entraîné porte le gain (aléatoire 2,9612, lr 2e-4 2,8170) ; le seuil 2,5 manque de **0,1835**\n\n> **Ligne de roadmap** : **N2** (la porte propre < 2,5) · **Date** : 20 … [10174 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-porte-propre-142m.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, datetime\nq=json.load(open('work/n4-sft-142m/eval-q28-termin.json'))\nr=json.load(open('work/n4-sft-142m/eval-ref34m-termin.json'))\nqb=json.load(open('work/n4-sft-142m/eval-q28-termin-bis.json'))\nprev=json.load(open('reports/n4-consignes-142m.js … [3024 caractères tronqués]`
+
+  ```
+écrit reports/n4-9-terminateur.json
+q28 tenus 35/40 35/40
+34m tenus 29/40 28/40
+  ```
+
+- **write** `{"file_path": "reports/rapport-n4-9-terminateur.md", "content": "# N4.9 — l'arrêt s'apprend : jeton de fin `\\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20\n\n> **Ligne de roadmap** : **N4** (l'usage : consigne courte) · **Date** : 2026-12-15\n> **Ve … [7874 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-9-terminateur.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "git log --oneline -4; echo \"---\"; cat reports/palier1-critere-v3.json | python3 -c \"import json,sys; d=json.load(sys.stdin); print('date',d['date'],'duree',d['duree_s'])\"", "description": "Get pre-registration commit hash and v3 metadata"}`
+
+  ```
+61b8a2c44 N — critère palier 1 v3 pré-enregistré (5 prompts, 3 graines, boucle 12 o) ; N4.9 --terminateur dans sft_natif
+1925f6f58 plan — journée du 2026-12-15 hors FPGA : N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f manifeste/Rust, A8.3, D
+5fc0c91d5 journal + structures — régénération après la session non-FPGA ; sous-module au modèle deepseek-flash
+83c6278d5 journal — plan de session : N6.6f, critère palier 1 v2, N4.9, N2 porte propre (2,6835) livrés
+---
+date 2026-12-15T10:59:55 duree 192.5
+  ```
+
+- **write** `{"file_path": "reports/rapport-palier1-critere-v3.md", "content": "# N — critère palier 1 v3 : **q28 142 M PASSE (2/3 graines)**, 73 M et 34 M refusés (0/3), contrôles refusés\n\n> **Ligne de roadmap** : **N** (le palier 1, le 142 M q28 candidat) · **Date** : 2026-12-15\n> **Verdict** : ✅ **le critè … [8539 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-palier1-critere-v3.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état, roadmap et backlog pour les 3 résultats du matin
+
+- **bash** `{"command": "date '+%F %T %Z'; python3 tools/index_reports.py >/dev/null; python3 tools/revue_documentation.py 2>&1 | tail -3", "description": "Check time and current counts"}`
+
+  ```
+2026-12-15 11:06:48 EST
+     · fraîcheur : en-cours.md dit 2026-12-14, le dernier commit date du 2026-12-15
+     · compteurs : en-cours.md dit 1070 fichiers, le disque en a 1072
+     · compteurs : en-cours.md dit 1555 JSON, le disque en a 1557
+  ```
+
+- **bash** `{"command": "grep -n \"Mis à jour\\|^## Ce qui est en cours\\|^\\*\\*N2 —\\|^\\*\\*N4.9\\|^\\*\\*N —\\|^\\*\\*N6.6f\\|^\\*\\*A5.4\\|^| \\*\\*N —\\|^\\*\\*N\\*\\*\" docs/pilotage/en-cours.md | head -20; echo \"---\"; sed -n '40,70p' docs/pilotage/en-cours.md", "description": "Inspect en-cours lines t … [10 caractères tronqués]`
+
+  ```
+3:**Mis à jour : 2026-12-14, 21 h 47 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v2** : q28 2/3 graines ; **N4.9** : 35/40 tenus ; **N2** : porte propre **2,6835**, reste 0,1835 ; matériel : **3/4 JTAG**, **3 cartes saines**, **0/2 liens** ; **1 070 f. / 1 555 JSON**)**
+49:## Ce qui est en cours
+51:**N2 — la porte propre au 142 M q28 (14/12).** **2,6835** val (test 2,7368), **−0,1021** sous 2,7856 (**36 %** de l'écart), reste **0,1835** ; 34 M lr 1e-4 **2,7551** ; 73 M aléatoire **2,8533** ; 73 M init palier 1 **2,9303** ; déterministe, permutation sensible ([fiche](../../reports/rapport-n2-porte-propre-142m.md)).
+53:**N4.9 (14/12) — consignes courtes.** Mots tenus : **35/40** préfixe au 142 M, **27–31/40** au 34 M pré-entraîné (base 0/40) ; **exact 0/40** (sans jeton de fin) ; échecs accentués (`île`) ([fiche](../../reports/rapport-n4-consignes-142m.md)).
+55:**N — critère palier 1 v2 (14/12).** Pré-enregistré ; **q28 142 M refusé d'une règle** (boucle 8 o), **73 M de deux**, **34 M de trois** ; en robustesse q28 **2/3 graines**, 73 M **1/3** ; q28 V14 **0,681** ([fiche](../../reports/rapport-palier1-critere.md)).
+57:**N6.6f — le moteur exécute les blocs RSN (14/12).** `drvm_i
+… [5004 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md')\nt=p.read_text()\nold_h=\"**Mis à jour : 2026-12-14, 21 h 47 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v2** : q28 2/3 graines ; **N4.9** : 35/40 tenus ; **N2** : porte propre **2,6835**, reste 0,1835  … [3470 caractères tronqués]`
+
+  ```
+en-cours · 1947 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1072 fiche(s) · 1557 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nold=\"**N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28, 14/12 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consigne … [6540 caractères tronqués]`
+
+  ```
+revue de documentation · 1072 fiche(s) · 1557 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1947 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des résultats du matin (N2 contrôles, N4.9 arrêt, critère v3)
+
+- **bash** `{"command": "date '+%F %T %Z'; python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')\nt=p.read_text()\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-15 11:15 EST\", t)\nif \"**15/12 — N4.9 arrêt**\" no … [1593 caractères tronqués]`
+
+  ```
+started background job bash-359
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du commit et des sous-agents
+
+- **job_output** `{"job_id": "bash-359", "timeout_ms": 180000, "wait": true}`

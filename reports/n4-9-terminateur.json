@@ -1,0 +1,217 @@
+{
+ "schema": "drave.n4-9-terminateur",
+ "version": 1,
+ "date": "2026-12-15",
+ "ligne": "N4.9 — l'arrêt (terminateur)",
+ "question": "ajouter un \\n à la fin de la cible SFT apprend-il l'arrêt (exact) sur les consignes courtes ?",
+ "dispositif": {
+  "donnees": "data/consignes_train.jsonl (2000) / data/consignes_val.jsonl (40, 10 mots tenus) / work/n4-sft-142m/consignes_inedites.jsonl (20, 2 règles inédites)",
+  "recette": "tools/sft_natif.py --terminateur : 800 pas, lot 4, lr 1e-4, graine 1, cible = réponse + \\n ; évaluation greedy 32 o qui coupe sur l'octet 10 ; préfixe et exact",
+  "modeles": {
+   "q28_sft_termin": {
+    "init": "work/nuit-26-11/q28.pt",
+    "params": 141935400,
+    "sortie": "work/n4-sft-142m/q28-sft-termin.pt"
+   },
+   "ref34m_sft_termin": {
+    "init": "work/n2ac/mix1024-60k.pt",
+    "params": 34301224,
+    "sortie": "work/n4-sft-142m/ref34m-sft-termin.pt"
+   }
+  }
+ },
+ "resultats": {
+  "q28_sft_termin": {
+   "tenus": {
+    "prefixe": "35/40",
+    "exact": "35/40",
+    "n": 40,
+    "echecs_exact": [
+     {
+      "q": "Mets en minuscules : DÉSERT",
+      "attendu": "désert",
+      "obtenu": "mère"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "Île"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "éle éle"
+     },
+     {
+      "q": "Mets en majuscules : forêt",
+      "attendu": "FORÊT",
+      "obtenu": "FORÈT"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÈLE"
+     }
+    ]
+   },
+   "vus_echantillon": {
+    "prefixe": "40/40",
+    "exact": "40/40",
+    "n": 40
+   },
+   "inedites": {
+    "prefixe": "0/20",
+    "exact": "0/20",
+    "n": 20,
+    "exemples": [
+     {
+      "q": "Mets entre crochets : canard",
+      "attendu": "[canard]",
+      "obtenu": "canard"
+     },
+     {
+      "q": "Écris trois fois : canard",
+      "attendu": "canard canard canard",
+      "obtenu": "canard"
+     },
+     {
+      "q": "Mets entre crochets : lait",
+      "attendu": "[lait]",
+      "obtenu": "lait"
+     },
+     {
+      "q": "Écris trois fois : lait",
+      "attendu": "lait lait lait",
+      "obtenu": "lait lait"
+     }
+    ]
+   }
+  },
+  "ref34m_sft_termin": {
+   "tenus": {
+    "prefixe": "29/40",
+    "exact": "28/40",
+    "n": 40,
+    "echecs_exact": [
+     {
+      "q": "Mets en majuscules : désert",
+      "attendu": "DÉSERT",
+      "obtenu": "DÉSE"
+     },
+     {
+      "q": "Écris deux fois : neige",
+      "attendu": "neige neige",
+      "obtenu": "neige ne"
+     },
+     {
+      "q": "Mets en minuscules : DÉSERT",
+      "attendu": "désert",
+      "obtenu": "dÉse"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "éle"
+     },
+     {
+      "q": "Mets en minuscules : FORÊT",
+      "attendu": "forêt",
+      "obtenu": "ford"
+     },
+     {
+      "q": "Répète : île",
+      "attendu": "île",
+      "obtenu": "é"
+     },
+     {
+      "q": "Mets en minuscules : VENT",
+      "attendu": "vent",
+      "obtenu": "venthe"
+     },
+     {
+      "q": "Écris deux fois : désert",
+      "attendu": "désert désert",
+      "obtenu": "désertsert"
+     },
+     {
+      "q": "Répète : désert",
+      "attendu": "désert",
+      "obtenu": "désese"
+     },
+     {
+      "q": "Mets en majuscules : forêt",
+      "attendu": "FORÊT",
+      "obtenu": "FORENÊT"
+     },
+     {
+      "q": "Écris deux fois : plage",
+      "attendu": "plage plage",
+      "obtenu": "plage pge"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÉLE"
+     }
+    ]
+   },
+   "vus_echantillon": {
+    "prefixe": "40/40",
+    "exact": "40/40",
+    "n": 40
+   },
+   "inedites": {
+    "prefixe": "0/20",
+    "exact": "0/20",
+    "n": 20,
+    "exemples": [
+     {
+      "q": "Mets entre crochets : canard",
+      "attendu": "[canard]",
+      "obtenu": "canard"
+     },
+     {
+      "q": "Écris trois fois : canard",
+      "attendu": "canard canard canard",
+      "obtenu": "anard anard"
+     },
+     {
+      "q": "Mets entre crochets : lait",
+      "attendu": "[lait]",
+      "obtenu": "cait"
+     },
+     {
+      "q": "Écris trois fois : lait",
+      "attendu": "lait lait lait",
+      "obtenu": "ait ait ait"
+     }
+    ]
+   }
+  }
+ },
+ "comparaison_sans_terminateur": {
+  "q28": {
+   "prefixe": "35/40",
+   "exact": "0/40"
+  },
+  "34m_lr1e4": {
+   "prefixe": "27/40",
+   "exact": "0/40"
+  },
+  "source": "reports/n4-consignes-142m.json"
+ },
+ "controles": {
+  "fuite_zero": true,
+  "base_q28_0_sur_40": true,
+  "vus_40_40": true,
+  "deterministe": true,
+  "regles_inedites_0_sur_20": true
+ },
+ "limites": [
+  "octets de fin = \\n (pas un jeton EOS séparé)",
+  "les 5 échecs q28 restent des mots accentués (île 1/4 ; forêt/DÉSERT)",
+  "une graine, un lr",
+  "les 2 règles inédites (crochets, trois fois) ne sont pas apprises zéro-shot (0/20)",
+  "10 mots tenus ; 800 pas ; évaluation sur préfixe/exact greedy"
+ ]
+}

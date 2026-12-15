@@ -1,13 +1,13 @@
 {
  "schema": "drave.n2-porte-propre-142m",
- "version": 1,
- "date": "2026-12-14",
+ "version": 2,
+ "date": "2026-12-15",
  "ligne": "N2 — la porte propre < 2,5",
- "question": "la capacité et une init pré-entraînée (142 M q28, 73 M palier 1) ferment-elles l écart au seuil 2,5 sur data/corpus_propre ?",
+ "question": "la capacité, une init pré-entraînée (q28, palier 1) ou le lr ferment-ils l écart au seuil 2,5 sur data/corpus_propre ?",
  "dispositif": {
   "corpus": "data/corpus_propre (train 3 244 858 o ; val/test 180 224 o ; sha_val d9ffb0bb… ; sha_test 566d467e…)",
-  "recette": "RoPE, seq 512, window 512, lot 8, graine 1, 8 000 pas = 33 Mo vus (budget de propre512-8k), -1, lr 1e-4 pour les 4 bras",
-  "metre": "tools/porte-n2.sh <pt> --mode mesure (eval_longueurs.py --rope, 8 lots x 16 fenêtres, canal fourni, L 1024)",
+  "recette": "RoPE, seq 512, window 512, lot 8, graine 1, 8 000 pas = 33 Mo vus (budget de propre512-8k) ; lr 1e-4 sauf mention",
+  "metre": "tools/porte-n2.sh <pt> --mode mesure (eval_longueurs.py --rope, 8 lots x 16 fenêtres, canal fourni, L 1024) ; courbe eval_longueurs 128/256/512/1024",
   "reference_publiee": {
    "cas": "propre512-8k.pt",
    "params": 34301224,
@@ -26,9 +26,11 @@
    "source": "reports/rapport-n2-porte-propre.md"
   },
   "controles_negatifs": [
-   "34 M lr 1e-4 (init base-wiki-45m) : effet du lr",
-   "73 M aléatoire (init None) : capacité seule",
-   "73 M init palier1 : prior palier 1",
+   "34 M lr 1e-4 (effet du lr, même init)",
+   "73 M aléatoire (capacité seule)",
+   "73 M init palier1 (prior palier 1)",
+   "142 M aléatoire (taille vs prior)",
+   "142 M lr 2e-4 (lr sur q28)",
    "permutation des octets (graine 0)",
    "deux exécutions du val"
   ]
@@ -181,6 +183,80 @@
     "512": 2.7323,
     "1024": 2.6835
    }
+  },
+  {
+   "cas": "142m_random",
+   "parametres": 141935400,
+   "pas": 8000,
+   "seq": 512,
+   "window": 512,
+   "lr": 0.0001,
+   "graine": 1,
+   "init": null,
+   "perte_finale": 0.8034383654594421,
+   "ppl_val": 3.674699853767982,
+   "duree_s": 5425.874430179596,
+   "mesures": {
+    "val": 2.9612,
+    "val_bis": 2.9612,
+    "test": 3.0551,
+    "permute": 1586.5662
+   },
+   "sha256_pt": "53b6c345a164cbca0fd4e44248080568072746cb95e0effff7eb96cc500a673e",
+   "octets_pt": 567786173,
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "courbe": {
+    "128": 3.081,
+    "256": 3.0078,
+    "512": 3.0059,
+    "1024": 2.9612
+   }
+  },
+  {
+   "cas": "142m_lr2",
+   "parametres": 141935400,
+   "pas": 8000,
+   "seq": 512,
+   "window": 512,
+   "lr": 0.0002,
+   "graine": 1,
+   "init": "work/nuit-26-11/q28.pt",
+   "perte_finale": 0.8210041522979736,
+   "ppl_val": 3.4311921183454066,
+   "duree_s": 4539.99786233902,
+   "mesures": {
+    "val": 2.817,
+    "val_bis": 2.817,
+    "test": 2.8876,
+    "permute": 3328.3842
+   },
+   "sha256_pt": "889ad266432b4256d9e9a4f627a2600763fa4948a8e3715bb9dbc4747395ae96",
+   "octets_pt": 567785774,
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "courbe": {
+    "128": 2.9993,
+    "256": 2.9083,
+    "512": 2.8804,
+    "1024": 2.817
+   }
   }
  ],
  "lecture": {
@@ -188,13 +264,29 @@
   "gain_vs_2_7856": 0.1021,
   "manque_au_seuil_2_5": 0.1835,
   "part_de_l_ecart_comblee": 0.3575,
-  "note": "le 34 M lr 1e-4 fait 2.7551 (mieux que 2.7856) ; le 73 M init palier 1 fait 2.9303 (pire que le 73 M aléatoire 2.8533) ; la capacité seule (73 M aléatoire 2.8533) ne bat pas le 34 M init base-wiki 2.7856"
+  "controles_15_12": {
+   "142m_random": {
+    "val": 2.9612,
+    "test": 3.0551,
+    "ecart_vs_q28": 0.2777
+   },
+   "142m_lr2": {
+    "val": 2.817,
+    "test": 2.8876,
+    "ecart_vs_lr1e4": 0.1335
+   },
+   "34m_lr1e4": {
+    "val": 2.7551,
+    "ecart_vs_q28": 0.0716
+   }
+  },
+  "note": "le prior q28 vaut -0,2777 vs aléatoire à architecture égale (142 M) ; le lr 1e-4 vaut -0,1335 vs 2e-4 ; la capacité seule (73 M aléatoire 2,8533 ; 142 M aléatoire 2,9612) ne bat pas 34 M lr 1e-4 (2,7551) ; le prior palier 1 (2,9303) nuit. 2,6835 > 2,65 : la règle d arrêt du plan n a pas déclenché le run 12 k pas ; le levier nommé est un corpus plus large."
  },
  "limites": [
   "une graine (1)",
-  "pas de contrôle 142 M aléatoire : taille et pré-entraînement restent confondus",
-  "lr 1e-4 pour tous les bras (la référence 2.7856 était à 3e-4 ; le contrôle 34 M lr 1e-4 donne 2.7551)",
-  "corpus_propre 3,24 Mo, ~10 époques en 8 000 pas (33 Mo vus) : allonger peut mémoriser",
+  "8 000 pas = 33 Mo vus sur 3,24 Mo (~10 époques) : allonger peut mémoriser",
+  "lr non balayé au-delà de 1e-4/2e-4 sur le 142 M",
+  "taille, pré-entraînement et budget de pré-entraînement (q28 100 k vs palier1 30 k) confondus",
   "seuil 2,5 non appliqué (--mode mesure) ; la porte reste à 0,1835 du seuil",
   "le meilleur point (2.6835) n est pas épinglé dans tools/porte-n2.sh (référence 2.7856 conservée)"
  ]

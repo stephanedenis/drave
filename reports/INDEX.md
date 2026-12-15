@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1067 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1069 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -471,7 +471,7 @@
 | [rapport-n2-multilingue-distille.md](rapport-n2-multilingue-distille.md) | N2.o — La distillation multilingue : dix langues s'améliorent, la dilution reste |
 | [rapport-n2-multilingue.md](rapport-n2-multilingue.md) | N2.k — Dix langues : la base multilingue paie **0,60 bit/octet** en français et en gagne **0,8 à 3,2** ailleurs |
 | [rapport-n2-pas-vs-texte.md](rapport-n2-pas-vs-texte.md) | N2.ab — Plus de pas paie ; plus de texte paie en largeur, pas en français |
-| [rapport-n2-porte-propre-142m.md](rapport-n2-porte-propre-142m.md) | N2 — la porte propre au 142 M q28 : **2,6835** en validation (test 2,7368), nouveau meilleur ; le seuil 2,5 manque de **0,1835** |
+| [rapport-n2-porte-propre-142m.md](rapport-n2-porte-propre-142m.md) | N2 — la porte propre : **2,6835** au 142 M q28, le prior pré-entraîné porte le gain (aléatoire 2,9612, lr 2e-4 2,8170) ; le seuil 2,5 manque de **0,1835** |
 | [rapport-n2-porte-propre.md](rapport-n2-porte-propre.md) | N2 — La porte < 2,5 sur le corpus propre, attaquée avec la fenêtre |
 | [rapport-n2-production-fenetre.md](rapport-n2-production-fenetre.md) | N2 — La production à fenêtre entraînée (512 / 1 024 / 2 048) et le compute qui va avec |
 | [rapport-n2-professeur.md](rapport-n2-professeur.md) | N2.u — Le professeur plus gros ne change presque rien en domaine, mais gagne 0,3 hors domaine |
@@ -502,6 +502,7 @@
 | [rapport-n3.5e-generation.md](rapport-n3.5e-generation.md) | N3.5e — la génération est répartie sur deux processus TCP |
 | [rapport-n3.5f-positions.md](rapport-n3.5f-positions.md) | N3.5f — la position est vérifiée à chaque pas |
 | [rapport-n3.6-service-briques.md](rapport-n3.6-service-briques.md) | N3.6 — le pont, le placement et le seuil composent dans le service |
+| [rapport-n4-9-terminateur.md](rapport-n4-9-terminateur.md) | N4.9 — l'arrêt s'apprend : jeton de fin `\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20 |
 | [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
 | [rapport-n4-dessin-b.md](rapport-n4-dessin-b.md) | N4 — le chemin court entraîné (dessin B) : ÷1,2 à ÷1,9 selon la profondeur, et deux corrections de mesure |
 | [rapport-n4-porte-execution.md](rapport-n4-porte-execution.md) | N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24) |
@@ -594,6 +595,7 @@
 | [rapport-p0-flux.md](rapport-p0-flux.md) | P0 — Le harnais de flux : compter ce qu'on paie, par provenance |
 | [rapport-page-s-mesure.md](rapport-page-s-mesure.md) | La page `/` de S : 369/0 contre 359/99 — la recette, et pourquoi « 0 » n'est pas « zéro verdict » |
 | [rapport-palier1-banc.md](rapport-palier1-banc.md) | Le banc du palier 1 — 50 octets sur trois prompts |
+| [rapport-palier1-critere-v3.md](rapport-palier1-critere-v3.md) | N — critère palier 1 v3 : **q28 142 M PASSE (2/3 graines)**, 73 M et 34 M refusés (0/3), contrôles refusés |
 | [rapport-palier1-critere.md](rapport-palier1-critere.md) | N — le critère du palier 1 réécrit (v2) : le 142 M q28 échoue d'une seule règle (une boucle de 8 octets), le 73 M de deux, la référence 34 M sur les mots |
 | [rapport-palier1-resumes.md](rapport-palier1-resumes.md) | Le palier 1 : les résumés Wikipédia, 3,69 Go — à 20 000 pas, il mène `wiki_big` |
 | [rapport-panini-334.md](rapport-panini-334.md) | J12.1 — Le §334 et les 44 œuvres : le retrieval et la prédiction de l'époque vs la filiation |

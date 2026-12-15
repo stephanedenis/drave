@@ -61,7 +61,7 @@ def agreger(lignes: list[dict]) -> dict:
         "utf8_strict": sum(1 for l in lignes if l["utf8"]["strict"]),
         "octets_invalides": sum(l["utf8"]["invalides"] for l in lignes),
         "mots_valides_v14_generation": round(sum(l["mots_valides_v14_generation"] for l in lignes) / n, 4),
-        "repetition_trigrammes_generation_max": max(l["repetition_trigrammes_generation_max"] for l in lignes),
+        "repetition_trigrammes_generation_max": max(l["repetition_trigrammes_generation"] for l in lignes),
         "boucles": sum(1 for l in lignes if l["boucle_v3"]),
         "gv_moyen": round(sum(l["grammaticalite"]["gv"] for l in lignes) / n, 2),
         "sorties_avec_gv": sum(1 for l in lignes if l["grammaticalite"]["gv"] > 0),

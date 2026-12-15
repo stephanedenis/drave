@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-14 21:47 EST
+- **Heartbeat** : 2026-12-15 11:15 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -60,3 +60,7 @@ complète à refaire.
 
 J4 (adjudication des rôles), Panini (26 signatures V14), gold de pensée B13 (définir l'objet),
 R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur 2,6835.
+- **15/12 — N2 contrôles** : 142 M aléatoire **2,9612**, 142 M lr 2e-4 **2,8170** ; le 142 M q28 lr 1e-4 **2,6835** reste le meilleur (reste 0,1835) — le **prior q28 + lr 1e-4** porte le gain, pas la taille seule (`reports/rapport-n2-porte-propre-142m.md`).
+- **15/12 — N4.9 arrêt** : terminateur `\n` → **exact 35/40** au 142 M q28 (0/40 sans), **28/40** au 34 M, 40/40 vus, rejeu identique ; **règles inédites 0/20** (`reports/rapport-n4-9-terminateur.md`).
+- **15/12 — critère palier 1 v3** : pré-enregistré (`61b8a2c44`) ; **q28 PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle), 73 M/34 M refusés 0/3, contrôles refusés (`reports/rapport-palier1-critere-v3.md`).
+- **15/12 — sous-agents lancés** : N6.6f manifeste/Rust, A8.3 lot, D 4 traductions (remisée).
