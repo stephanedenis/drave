@@ -4,6 +4,13 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
+> **Passe du 15/12 (jour, 11 h 26 → 13 h 23) :** **98 portes, 95 vertes, 3 rouges** —
+> `indice` (850 s) et `melange` (103 s) **tolérées** ; `porte-tableaux` **rouge de circonstance**
+> (un tableau de `reports/rapport-livres-traductions-restantes.md` à 7 séparateurs pour 6 cellules),
+> **corrigé et rejoué vert** (2 323 fichiers, 6 245 liens). `cargo test --release` **167 verts** ;
+> `porte-rsn` **11 cas** ; `porte-flux` références **unifiées à 61,9920** (A8.3e). Journal
+> `work/portes/jour-1215/registre.txt`.
+>
 > **Passe finale du 14/12 (nuit, 2 h 50 → 4 h 46) :** **98 portes, 96 vertes, 2 rouges**
 > tolérées (`indice` 845 s, `melange` 105 s) ; `porte-chrono-couches` **verte** (11 s),
 > `sessions` et `vision` **vertes**. Journal `work/portes/nuit-finale/registre.txt`.

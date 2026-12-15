@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 18.0 h |
+| Durée | 20.0 h |
 | Tours | 3 |
-| Messages | 304 |
-| Appels d'outils | 416 |
+| Messages | 341 |
+| Appels d'outils | 453 |
 | Fichiers touchés | 17 |
-| Commandes | 316 |
+| Commandes | 340 |
 | Sous-agents | 3 |
-| Commits | 16 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -133,7 +133,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 3 — go
 
-*103 appels d'outils.* Actions notables :
+*140 appels d'outils.* Actions notables :
 
 - bash — Check time, GPUs and current chain script
 - create_goal
@@ -149,11 +149,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Check progress of 142M controls
 - bash — Check progress at ~09:57
 - bash — Check progress at ~10:07
-- … et 71 autres
+- … et 95 autres
 
 **Synthèse produite :**
 
-⏵ Commit consolidé N6.6f suite + A8.3e + D, puis préparation de la passe complète
+⏵ Attente du commit final avant push
 
 ## 3. Travail accompli
 
@@ -227,7 +227,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 276 autres
+- … et 300 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -381,4 +381,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — matin 15/12 : critère palier 1 v3 (q28 PASSE 2/3 graines), N4.9 arrêt (exact 35/40), N2 contrôles (aléatoire 2,9612, lr 2e-4 2,8170 ; 2,6835 reste le meille
 - N4.10 — split par règle : 20/20 et 98/98 sur les règles vues, 0/20 et 0/98 sur les règles tenues (zéro-shot)" 2>&1 | tail -3
 - N/A/D — 15/12 : N6.6f suite (manifeste rsn + Rust, 16/16, porte-rsn 11 cas), A8.3e (lot aligné 0,00 %, porte-flux unifié 61,9920), D (3/4 traductions DE vérifié
+- Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîch
 

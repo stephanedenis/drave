@@ -115,7 +115,7 @@ OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit
 **N** : porte propre **0,1835** (2,6835 ; corpus plus large) ; **N4.9** arrêt **35/40 exact**, inédites 0/20 ; **N4.10** zéro-shot 0/20 ; **critère v3** q28 **2/3 graines** ; N6.6f **fait** (reste `v14`, `preuve`).
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local) ; **A8.3e** lot aligné (0,00 %), défaut à trancher.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
-**B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
+**B** : B13 gold de pensée (à définir, T15) ; T132/T133 ; B10.3. **Panini** : 26 signatures V14. **L** : signature V14 des 21 langues.
 **D** : **3/4 traductions restantes** vérifiées (DE) à intégrer dans `data/` ; **Dracula FR bloquée** ; livres Wikisource, Gutenberg.
 **Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; **pousser** (décision humaine).
 **Sessions** : **Listes et Mémoire & pont closes les 13-14/12** ; **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).

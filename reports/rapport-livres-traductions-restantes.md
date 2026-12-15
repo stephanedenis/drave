@@ -232,7 +232,7 @@ Cibles naturelles dans le corpus « vérifié » Panini (remplacer les faux fich
 fichiers candidats sont prêts, avec leurs empreintes :
 
 | candidat (Qtrinet) | cible propriétaire | remplace | octets | mots | sha256 |
-|---|---|---|---:|---:|---:|---|
+|---|---|---|---:|---:|---:|
 | `work/livres_paralleles/candidats/metamorphosis_de.txt` | `Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt` | faux *Library Work with Children* (809 302 o) | 123 737 | 19 158 | `739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b` |
 | `work/livres_paralleles/candidats/pride_prejudice_de.txt` | `Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt` | faux anglais PG 42671 (705 378 o) | 662 639 | 98 951 | `91694e206cbe9a654b3ce5c04237fc8b0c86f62633da19f65b231b0729a57251` |
 | `work/livres_paralleles/candidats/frankenstein_de.txt` | `Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt` (à créer ; actuellement seul `frankenstein_en.txt` est dans `verified`, le faux est dans `multilingual_corpus`) | faux *Bessie and Her Friends* (340 534 o) | 425 659 | 66 481 | `b3810026bea7b55acd31a5c780d6a7b5b33380bfca859899283787c0c4cb702d` |
