@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1066 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1067 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -471,6 +471,7 @@
 | [rapport-n2-multilingue-distille.md](rapport-n2-multilingue-distille.md) | N2.o — La distillation multilingue : dix langues s'améliorent, la dilution reste |
 | [rapport-n2-multilingue.md](rapport-n2-multilingue.md) | N2.k — Dix langues : la base multilingue paie **0,60 bit/octet** en français et en gagne **0,8 à 3,2** ailleurs |
 | [rapport-n2-pas-vs-texte.md](rapport-n2-pas-vs-texte.md) | N2.ab — Plus de pas paie ; plus de texte paie en largeur, pas en français |
+| [rapport-n2-porte-propre-142m.md](rapport-n2-porte-propre-142m.md) | N2 — la porte propre au 142 M q28 : **2,6835** en validation (test 2,7368), nouveau meilleur ; le seuil 2,5 manque de **0,1835** |
 | [rapport-n2-porte-propre.md](rapport-n2-porte-propre.md) | N2 — La porte < 2,5 sur le corpus propre, attaquée avec la fenêtre |
 | [rapport-n2-production-fenetre.md](rapport-n2-production-fenetre.md) | N2 — La production à fenêtre entraînée (512 / 1 024 / 2 048) et le compute qui va avec |
 | [rapport-n2-professeur.md](rapport-n2-professeur.md) | N2.u — Le professeur plus gros ne change presque rien en domaine, mais gagne 0,3 hors domaine |

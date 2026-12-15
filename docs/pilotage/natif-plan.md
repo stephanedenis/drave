@@ -106,7 +106,7 @@ celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
 | 5 | **`liste-h` dans DRVM** | fait : format, décodeur numpy, refus Rust, porte | 1 jour | fichier **÷4,05**, parité **1,4·10⁻⁴** | ✅ [fait](../../reports/rapport-drvm-listes.md) |
 | 6 | **le noyau creux** (2:4, tuilage) | un banc GEMV contre BLAS | 1 jour | le temps : aujourd'hui **×0,5** (les listes perdent) | ⏳ |
 | 7 | **la consigne courte (N4)** | `tools/sft_natif.py`, 4 consignes tenues à l'écart | 1 nuit | **0/4** aujourd'hui | ⏳ |
-| 8 | **la porte propre de N2** | un run au corpus épinglé (`--compteur-suite`) | 1 nuit | l'écart au plancher (0,29 visé) | ⏳ |
+| 8 | **la porte propre de N2** | un run au corpus épinglé (`--compteur-suite`) | 1 nuit | l'écart au plancher (0,29 visé) | 🔬 **2,6835** au 142 M q28 (14/12), reste **0,1835** |
 | 9 | **la mémoire (R2.1)** | le tampon gelé en entrée de bloc | 1 nuit | la lecture **+0,879** est-elle utilisée ? | ⏳ |
 
 **Deux avertissements mesurés**, qui changent l'ordre :

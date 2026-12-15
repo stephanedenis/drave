@@ -1,0 +1,201 @@
+{
+ "schema": "drave.n2-porte-propre-142m",
+ "version": 1,
+ "date": "2026-12-14",
+ "ligne": "N2 — la porte propre < 2,5",
+ "question": "la capacité et une init pré-entraînée (142 M q28, 73 M palier 1) ferment-elles l écart au seuil 2,5 sur data/corpus_propre ?",
+ "dispositif": {
+  "corpus": "data/corpus_propre (train 3 244 858 o ; val/test 180 224 o ; sha_val d9ffb0bb… ; sha_test 566d467e…)",
+  "recette": "RoPE, seq 512, window 512, lot 8, graine 1, 8 000 pas = 33 Mo vus (budget de propre512-8k), -1, lr 1e-4 pour les 4 bras",
+  "metre": "tools/porte-n2.sh <pt> --mode mesure (eval_longueurs.py --rope, 8 lots x 16 fenêtres, canal fourni, L 1024)",
+  "reference_publiee": {
+   "cas": "propre512-8k.pt",
+   "params": 34301224,
+   "init": "work/n2j/base-wiki-45m.pt",
+   "lr": 0.0003,
+   "pas": 8000,
+   "val": 2.7856,
+   "test": 2.8566,
+   "permute": 1636.1104,
+   "courbe": {
+    "128": 2.9726,
+    "256": 2.8988,
+    "512": 2.8443,
+    "1024": 2.7856
+   },
+   "source": "reports/rapport-n2-porte-propre.md"
+  },
+  "controles_negatifs": [
+   "34 M lr 1e-4 (init base-wiki-45m) : effet du lr",
+   "73 M aléatoire (init None) : capacité seule",
+   "73 M init palier1 : prior palier 1",
+   "permutation des octets (graine 0)",
+   "deux exécutions du val"
+  ]
+ },
+ "mesures": [
+  {
+   "cas": "34m_lr1e4",
+   "parametres": 34301224,
+   "pas": 8000,
+   "seq": 512,
+   "window": 512,
+   "lr": 0.0001,
+   "graine": 1,
+   "init": "work/n2j/base-wiki-45m.pt",
+   "perte_finale": 0.9595670700073242,
+   "ppl_val": 3.218750432288869,
+   "duree_s": 1512.048094511032,
+   "mesures": {
+    "val": 2.7551,
+    "val_bis": 2.7551,
+    "test": 2.7773,
+    "permute": 1084.4138
+   },
+   "sha256_pt": "d468318073c60025aa4fa626fe580360f6039fe3f4a93257f7f1b7c905f3494a",
+   "octets_pt": 137249203,
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "courbe": {
+    "128": 2.9213,
+    "256": 2.8305,
+    "512": 2.7986,
+    "1024": 2.7551
+   }
+  },
+  {
+   "cas": "73m",
+   "parametres": 73366568,
+   "pas": 8000,
+   "seq": 512,
+   "window": 512,
+   "lr": 0.0001,
+   "graine": 1,
+   "init": "work/n2ac/mix1024-100m-palier1.pt",
+   "perte_finale": 1.0887227058410645,
+   "ppl_val": 3.3778981102795904,
+   "duree_s": 2845.746481657028,
+   "mesures": {
+    "val": 2.9303,
+    "val_bis": 2.9303,
+    "test": 2.9484,
+    "permute": 724.584
+   },
+   "sha256_pt": "2398730a50a0083b2c5795c2dc8fd877b90761a52077c8b9404fde32b194fd5e",
+   "octets_pt": 293509717,
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "courbe": {
+    "128": 3.1018,
+    "256": 3.0096,
+    "512": 2.9735,
+    "1024": 2.9303
+   }
+  },
+  {
+   "cas": "73m_random",
+   "parametres": 73366568,
+   "pas": 8000,
+   "seq": 512,
+   "window": 512,
+   "lr": 0.0001,
+   "graine": 1,
+   "init": null,
+   "perte_finale": 0.9269740581512451,
+   "ppl_val": 3.4249017952085943,
+   "duree_s": 2734.8414466381073,
+   "mesures": {
+    "val": 2.8533,
+    "val_bis": 2.8533,
+    "test": 2.8886,
+    "permute": 907.7761
+   },
+   "sha256_pt": "674a3a6cb8931b7018a29afe09484fa88c7d1fa1456fd05776b17f9d5b473720",
+   "octets_pt": 293510712,
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "courbe": {
+    "128": 3.0203,
+    "256": 2.9389,
+    "512": 2.8993,
+    "1024": 2.8533
+   }
+  },
+  {
+   "cas": "142m",
+   "parametres": 141935400,
+   "pas": 8000,
+   "seq": 512,
+   "window": 512,
+   "lr": 0.0001,
+   "graine": 1,
+   "init": "work/nuit-26-11/q28.pt",
+   "perte_finale": 0.9032784104347229,
+   "ppl_val": 3.1779070517474564,
+   "duree_s": 5476.477614879608,
+   "mesures": {
+    "val": 2.6835,
+    "val_bis": 2.6835,
+    "test": 2.7368,
+    "permute": 2113.0265
+   },
+   "sha256_pt": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+   "octets_pt": 567785178,
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "courbe": {
+    "128": 2.861,
+    "256": 2.7666,
+    "512": 2.7323,
+    "1024": 2.6835
+   }
+  }
+ ],
+ "lecture": {
+  "meilleur": "142m (init q28, lr 1e-4) : val 2.6835, test 2.7368",
+  "gain_vs_2_7856": 0.1021,
+  "manque_au_seuil_2_5": 0.1835,
+  "part_de_l_ecart_comblee": 0.3575,
+  "note": "le 34 M lr 1e-4 fait 2.7551 (mieux que 2.7856) ; le 73 M init palier 1 fait 2.9303 (pire que le 73 M aléatoire 2.8533) ; la capacité seule (73 M aléatoire 2.8533) ne bat pas le 34 M init base-wiki 2.7856"
+ },
+ "limites": [
+  "une graine (1)",
+  "pas de contrôle 142 M aléatoire : taille et pré-entraînement restent confondus",
+  "lr 1e-4 pour tous les bras (la référence 2.7856 était à 3e-4 ; le contrôle 34 M lr 1e-4 donne 2.7551)",
+  "corpus_propre 3,24 Mo, ~10 époques en 8 000 pas (33 Mo vus) : allonger peut mémoriser",
+  "seuil 2,5 non appliqué (--mode mesure) ; la porte reste à 0,1835 du seuil",
+  "le meilleur point (2.6835) n est pas épinglé dans tools/porte-n2.sh (référence 2.7856 conservée)"
+ ]
+}

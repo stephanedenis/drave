@@ -40,10 +40,12 @@ corpus propre (**0,29** de la porte) et **2,4759 / 2,4373** au grand corpus — 
 
 ## Prochaine action
 
-**La fenêtre est la recette ; il reste la porte propre.** Prochaine action : la **porte propre**
-(0,29 manquant à 2,7856) — données ou capacité — puis **R1.2 à 1 024** entraînée et **N4**. Les
-200 k pas seuls ne suffisent pas (3,16) ; la longueur reste le levier de la largeur (positions
-aléatoires : 256 octets de 14,11 à 3,25).
+**La fenêtre est la recette ; la porte propre est à 0,1835.** **14/12** : le **142 M q28**
+(init `work/nuit-26-11/q28.pt`, RoPE 512, 8 000 pas, lr 1e-4) donne **2,6835** val / **2,7368**
+test (référence 2,7856 ; **−0,1021**, 36 % de l'écart comble) ; le 34 M à lr 1e-4 fait 2,7551 ; le
+73 M aléatoire 2,8533 ; le 73 M init palier 1 2,9303 ([fiche](../../../reports/rapport-n2-porte-propre-142m.md)).
+Prochaine action : **contrôle 142 M aléatoire** (séparer taille et pré-entraînement), balayage lr,
+et corpus propre plus large ; puis **R1.2 à 1 024** entraînée et **N4**.
 
 ## Voir aussi
 

@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 0.7 h |
+| Durée | 2.5 h |
 | Tours | 1 |
-| Messages | 153 |
-| Appels d'outils | 254 |
-| Fichiers touchés | 12 |
-| Commandes | 204 |
+| Messages | 188 |
+| Appels d'outils | 291 |
+| Fichiers touchés | 14 |
+| Commandes | 226 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -29,7 +29,7 @@
 
 ### Tour 1 — avance sur les travaux ne nécessitant pas de FPGA
 
-*254 appels d'outils.* Actions notables :
+*291 appels d'outils.* Actions notables :
 
 - bash — Check git status and recent commits
 - read
@@ -45,11 +45,11 @@
 - bash — Read N2 and N4 backlog fiches
 - bash — List recent reports and search porte propre
 - bash — List gates and read REPRISE
-- … et 220 autres
+- … et 244 autres
 
 **Synthèse produite :**
 
-⏵ Mise à jour du plan de session et attente des jobs N2
+⏵ Vérifications finales après le commit N2
 
 ## 3. Travail accompli
 
@@ -69,6 +69,8 @@
 | `docs/pilotage/natif-plan.md` | 0 | 3 |
 | `reports/rapport-palier1-critere.md` | 1 | 0 |
 | `reports/rapport-n4-consignes-142m.md` | 2 | 0 |
+| `docs/pilotage/backlog/A5.4-fpga.md` | 0 | 1 |
+| `reports/rapport-n2-porte-propre-142m.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -112,7 +114,7 @@
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 164 autres
+- … et 186 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -254,4 +256,5 @@
 - N4.9 — consignes courtes sur 142 M q28 : 35/40 sur mots tenus (préfixe ; 34 M 0/40), 40/40 vus, exact 0/40 (arrêt non appris)" 2>&1 | tail -3
 - N4.9 — correction du contrôle : 35/40 au 142 M, 27–31/40 au 34 M pré-entraîné ; le 0/40 de N4.8 venait de l'init (absente) ; exact 0/40" 2>&1 | tail -3
 - N — critère palier 1 v2 : robustesse 3 graines — q28 passe 2/3 (7, 42), 73 M 1/3 ; la boucle de 8 o de la graine 1234 est un accident de tirage" 2>&1 | tail -3
+- N2 — porte propre au 142 M q28 : 2,6835 val (test 2,7368), −0,1021 sous 2,7856, reste 0,1835 ; 34 M lr 1e-4 2,7551 ; 73 M aléatoire 2,8533 ; 73 M palier 1 2,930
 
