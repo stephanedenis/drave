@@ -170,6 +170,7 @@ bash tools/porte-trois-niveaux.sh          # porte complète (99ᵉ porte)
 | [`../tools/n1_surface.py`](../tools/n1_surface.py) · [`rapport-n1-surface.md`](rapport-n1-surface.md) | N1 sur 64 phrases réelles (limites) |
 | [`../tools/tests/trois_niveaux/gold.json`](../tools/tests/trois_niveaux/gold.json) | gold 10 phrases / 30 faits / 24 requêtes / 24 questions |
 | [`../tools/porte-trois-niveaux.sh`](../tools/porte-trois-niveaux.sh) | la porte du modèle à trois niveaux |
+| [`../docs/implantation/modele-natif-3-niveaux.md`](../docs/implantation/modele-natif-3-niveaux.md) | le guide d'utilisation (contrat, API, commandes, limites) |
 | [`modele-natif-3-niveaux.json`](modele-natif-3-niveaux.json) | les 21 critères et toutes les mesures |
 
 ## 7. Verdict

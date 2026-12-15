@@ -1,0 +1,139 @@
+# Le modèle natif à trois niveaux — guide d'utilisation
+
+> **Ce que ce document est.** Le **guide d'utilisation** du modèle natif à trois niveaux
+> (`tools/modele_natif_3niveaux.py`) : son contrat, son API, ses commandes, ses mesures et ses
+> limites. La **théorie** est dans [`modele-natif.md`](../theorie/modele-natif.md) (surface,
+> RSN, pensée) et [`rsn-3-niveaux.md`](../theorie/rsn-3-niveaux.md) (noyau, faits,
+> affirmations) ; les **chiffres** sont dans
+> [`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md)
+> et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md).
+
+## 1. Ce que c'est
+
+Un **modèle natif hybride** (blocs classiques déterministes, sans LLM, sans GPU, sans réseau)
+qui exécute les **trois niveaux** du contrat Drave de bout en bout :
+
+| niveau | rôle | dans le code | entrée → sortie |
+|---|---|---|---|
+| **N1 — surface** | lire la surface, rendre la surface | `N1Surface` (`encoder_texte`, `decoder`, `lire_canonique`, `requete_texte`) | surface → RSN (prédications ou requête) ; RSN → notation canonique |
+| **N2 — RSN** | porter le sens, les preuves et le bruit | `N2RSN` + `RSNNatif` (`Noyau`, `RSNFormel`) | RSN → RSN (affirmations, noyau, faits flous, contexte) |
+| **N3 — pensée** | décider sur la RSN seule | `N3Pensee` + `MoteurRSN` sur `VueSansSurface` | requête RSN + faits RSN → décision tracée ou `inconnu` |
+
+Le modèle ne lit **jamais** la surface en N3 : `VueSansSurface` retire `texte` et `langue` du
+contexte avant toute requête ; l'id d'une affirmation ne dépend que de son corps canonique.
+
+## 2. Démarrage rapide
+
+```bash
+# le banc complet (21 critères, contrôles négatifs) et son JSON
+python3 tools/modele_natif_3niveaux.py --bench --json work/modele_3_niveaux/resultats.json
+
+# l'autotest (code 0 si le modèle est fonctionnel)
+python3 tools/modele_natif_3niveaux.py --autotest
+
+# la porte dédiée (l'interface RSN, les tests N1/N2/N3 et les invariants JSON)
+bash tools/porte-trois-niveaux.sh
+```
+
+Exemple Python — **surface → RSN → pensée → réponse** :
+
+```python
+from tools.modele_natif_3niveaux import ModeleNatif3Niveaux
+
+m = ModeleNatif3Niveaux()
+m.ingerer("Le chat dort sur le toit.", "s0")
+m.ingerer("Le chien mange la souris.", "s1")
+
+requete = m.n1.requete_texte("Où dort le chat ?")   # N1 : surface → requête RSN
+r = m.repondre(requete)                             # N3 : RSN seule → décision
+assert r["statut"] == "settled" and r["reponse"] == "sur le toit"
+```
+
+Résultat : `{"statut": "settled", "reponse": "sur le toit", "source_id": "s0",
+"degre": 0.4, "circularite": {...}, "explain": {...}}`. Une question sans réponse dans la
+RSN rend `statut="inconnu"` (refus), jamais une invention.
+
+## 3. Les trois niveaux en détail
+
+### N1 — surface (`N1Surface`)
+
+- `encoder_texte(texte, source_id)` : `Heuristique().analyser` (bloc de langue natif) →
+  **prédications neutres** `{type, role, forme, cible}` (formes normalisées : casse, espaces,
+  ponctuation) + contexte `{texte, span, langue, version, source_id}` + degré (confiance).
+  Textes vides ou sans prédication → `RefusSurface`.
+- `decoder(corps_list)` / `lire_canonique(surface)` : notation `RSN-PREDICATIONS v1`
+  (en-tête + lignes `role<TAB>forme<TAB>cible`). Le miroir `RSN → surface → RSN` est **exact**
+  sur cette notation (10/10 sur le gold, 20/20 sur 20 RSN synthétiques) ; le texte naturel
+  perdu par le quotient n'est **pas** reconstruit (miroir texte réel : 28/64, voir la fiche N1).
+- `requete_texte(texte)` : quatre gabarits déterministes de question → requête RSN :
+  `Qui <verbe> [complément] ?`, `Où <verbe> <agent> ?` / `Où <agent> <verbe> ?`,
+  `Que fait <agent> ?`, `Que <verbe> <agent> ?` (un complément prépositionnel spatial va dans
+  `lieu`, sinon dans `patient`). Toute autre forme → `RefusSurface`.
+- Sur les **64 phrases réelles** (gold-analyseur + 5 en) : corps neutre **61/64** (3 refus),
+  miroir canonique **61/61**, déterminisme **61/61** ; la fuite de surface du format RSN v1 est
+  mesurée dans [`rapport-n1-surface.md`](../../reports/rapport-n1-surface.md) (langue 100 %,
+  texte source 64/64 dans le RSN v1 brut ; le corps neutre du modèle n'a aucune de ces clés).
+
+### N2 — RSN (`N2RSN`, `RSNNatif`, `Noyau`, `RSNFormel`)
+
+- **Noyau formel** : `assert_`, `query` (tri-état strict `prouve`/`refute`/`inconnu`,
+  `degre=None`), `promote` (preuve **vérifiée** : `egalite_reflexive`, `egalite_symetrique`,
+  `egalite_transitive`, `ordre_transitif`, `modus_ponens`, `axiome` enregistré ; une preuve
+  sans règle, sans prémisse prouvée ou avec une mauvaise conclusion est **refusée**).
+- **Faits flous** : degrés [0,1], falsificateur `ce_qui_le_refuterait` rendu par `explain`,
+  `compose(regles)` en Zadeh (`et` = min, `ou` = max) — une composition reste une hypothèse,
+  elle **ne promeut jamais** en `prouve`.
+- **Affirmations** : contexte source structuré validé
+  `{texte, span, langue, version, source_id}` (span dans les bornes du texte, langue/version
+  non vides), provenance, chaîne `explain`. L'id est le SHA-256 du corps canonique seul.
+- `N2RSN.asserer_predications(preds)` ingère les prédications N1 ; `N2RSN.rsn` expose les cinq
+  verbes de l'interface (`assert_`, `query`, `promote`, `explain`, `context`).
+
+### N3 — pensée (`N3Pensee`, `MoteurRSN`)
+
+- Reçoit une `VueSansSurface` (les cinq verbes, `texte` et `langue` retirés) et les faits
+  neutres (`corps`, `source_id`, `degre`).
+- Une requête est un objet RSN `{demande: rôle, filtres: {rôle: valeur, ...}}`. Les filtres
+  désignent les sources (grâce à `source_id`) où ils apparaissent ; la réponse est la forme
+  du rôle demandé, départagée par le degré puis par l'ordre de source ; sinon `inconnu`.
+- `MoteurRSN` déroule la boucle anytime (garde anti-boucle, trace, circularité) et rend la
+  décision avec `explain` ; la terminaison est tracée (`fixpoint`, `budget`, `contradiction`).
+
+## 4. Mesures du 15/12
+
+| niveau | mesure | chiffre |
+|---|---|---:|
+| **N1** | prédications exactes / corps neutres / variantes | 10/10 · 30/30 · 21/21 |
+| **N1** | questions naturelles / variantes / refus | 24/24 · 72/72 · 6/6 |
+| **N1** | miroir canonique / synthétique / refus | 10/10 · 20/20 · 7/7 |
+| **N1** | 64 phrases réelles : corps neutre / miroir canonique / déterminisme | 61/64 · 61/61 · 61/61 |
+| **N2** | adaptateurs conformes / noyau / falsificateurs | 5/5 · 18/18 · 30/30 |
+| **N2** | flou ET / OU (jamais promus) | 0,40 · 0,55 |
+| **N3** | requêtes / questions naturelles bout en bout | 24/24 · 24/24 |
+| **N3** | vue sans surface / contextes masqués / déterminisme | 23/23 · 24/24 · oui |
+| **N3** | table vide / permutation des rôles / sans prédicats | 24/24 inconnu · 2/24 · 13/24 |
+| **total** | critères du banc | **21/21** (`porte-trois-niveaux` verte, 99ᵉ porte) |
+
+## 5. Limites et suite
+
+- **Banc petit** : 10 phrases, 30 faits, 24 requêtes, 24 questions — démonstration des trois
+  niveaux, pas une mesure de langue générale.
+- **N1 naturel lossy** : le miroir exact est sur la notation canonique ; le texte source n'est
+  pas reconstruit (28/64) et le format RSN v1 fuit la surface (fiche N1).
+- **Pas de modèle neural dans la boucle** : N1 est le bloc de langue heuristique, N2/N3 sont
+  symboliques ; le natif `drave-n0` q28 reste un bloc mesuré à part (porte propre 2,6835,
+  N4.9 exact 35/40). Prochaine étape : brancher q28 en N1 ou un plongement en N2.
+- **Questions naturelles** : quatre gabarits déterministes, pas une NLU générale.
+- **Noyau minimal** : égalité, ordre, différence, implication, modus ponens, négation ; pas
+  d'arithmétique ni de quantification.
+
+## 6. Fichiers
+
+| fichier | rôle |
+|---|---|
+| [`../../tools/modele_natif_3niveaux.py`](../../tools/modele_natif_3niveaux.py) | le modèle N1/N2/N3, le banc et l'autotest |
+| [`../../tools/rsn_interface.py`](../../tools/rsn_interface.py) | `Noyau`, `RSNFormel`, `RSNNatif` (interface à cinq verbes) |
+| [`../../tools/n1_surface.py`](../../tools/n1_surface.py) | le banc N1 sur 64 phrases réelles (miroir, invariance, non-fuite) |
+| [`../../tools/tests/trois_niveaux/gold.json`](../../tools/tests/trois_niveaux/gold.json) | le gold (10 phrases, 24 requêtes, 24 questions) |
+| [`../../tools/porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) | la porte (99ᵉ) |
+| [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |

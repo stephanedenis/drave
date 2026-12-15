@@ -85,7 +85,7 @@
 | [`implantation/document-graph.md`](implantation/document-graph.md) · [`implantation/lecteur-controleur.md`](implantation/lecteur-controleur.md) · [`implantation/pipeline-lecture.md`](implantation/pipeline-lecture.md) | le graphe de document · le contrôleur · le pipeline de lecture |
 | [`implantation/banc-lecture.md`](implantation/banc-lecture.md) · [`implantation/tete-balayage.md`](implantation/tete-balayage.md) · [`implantation/corpus-gele.md`](implantation/corpus-gele.md) | le banc · la tête de balayage · le corpus gelé |
 | [`implantation/diehl-cook.md`](implantation/diehl-cook.md) | équations, contrat DRVM, RSN, portes |
-| [`implantation/moteur-de-pensee.md`](implantation/moteur-de-pensee.md) | state store, arbre d'états, stratégies, portes |
+| [`implantation/moteur-de-pensee.md`](implantation/moteur-de-pensee.md) · [`implantation/modele-natif-3-niveaux.md`](implantation/modele-natif-3-niveaux.md) | state store, arbre d'états, stratégies, portes · le guide du modèle natif à trois niveaux (surface, RSN, pensée) |
 | [`implantation/llm-externe.md`](implantation/llm-externe.md) | le [banc externe](theorie/glossaire/entrees/banc-externe.md), le [professeur](theorie/glossaire/entrees/professeur.md) et l'[élève](theorie/glossaire/entrees/eleve.md) |
 | [`implantation/numa-segregation.md`](implantation/numa-segregation.md) · [`implantation/configuration-nvme-raid-amd.md`](implantation/configuration-nvme-raid-amd.md) | la ségrégation [NUMA](theorie/glossaire/entrees/numa.md) mesurée · l'array [NVMe](theorie/glossaire/entrees/nvme-ssd-odirect-pread.md) |
 | [`implantation/strategies-fpga.md`](implantation/strategies-fpga.md) | les stratégies [FPGA](theorie/glossaire/entrees/fpga.md) : P0/P1/P2, M0/M1, RTL |

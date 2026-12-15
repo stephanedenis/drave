@@ -14679,3 +14679,79 @@ PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check s
 started background job bash-708
   ```
 
+### 🤖 Assistant
+
+⏵ Attente du commit de passe, push, puis rédaction du guide d'utilisation du modèle natif à 3 niveaux
+
+- **job_output** `{"job_id": "bash-708", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 9113b2d63] Portes — passe complète soir 15/12 : 99 portes, 96 vertes, 3 rouges (indice/melange tolérées ; porte-lecteur corrigée et rejouée verte) ; porte-trois-niveaux verte
+ 13 files changed, 824 insertions(+), 28 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; git status --short | head -5; grep -n \"implantation\" docs/README.md | head -20", "description": "Push pass commit and inspect docs README nav", "timeoutMs": 180000}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   0309a3ccc..9113b2d63  s/v7 -> s/v7
+2026-12-15 17:20:05 EST
+3:> **`docs/` dit ce qui reste vrai** : la méthode, l'état, la théorie, l'implantation. Les **chiffres** vivent dans
+77:| [`implantation/format-flux.md`](implantation/format-flux.md) | la spécification [DRVF](theorie/glossaire/entrees/drvf.md) : [trace](theorie/glossaire/entrees/trace.md), [rejeu](theorie/glossaire/entrees/rejeu.md), transport |
+78:| [`implantation/format-clusters.md`](implantation/format-clusters.md) · [`implantation/format-liste-h.md`](implantation/format-liste-h.md) | le modèle éclaté en clusters · le format des listes Huffman |
+79:| [`implantation/format-rsn.md`](implantation/format-rsn.md) | **N6** — le format du sens : corps exact, annotation floue, deux identités, refus |
+80:| [`implantation/convertisseur.md`](implantation/convertisseur.md) · [`implantation/tokenisation.md`](implantation/tokenisation.md) | le convertisseur et le chargement · la tokenisation native |
+81:| [`implantation/contexte-long.md`](implantation/contexte-long.md) | ce que 1 M de contexte veut dire, et par où ça casse |
+82:| [`implantation/encodeur-visuel.md`](implantation/encodeur-visuel.
+… [2254 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du guide d'implantation/utilisation du modèle natif à trois niveaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > docs/implantation/modele-natif-3-niveaux.md <<'MD'\n# Le modèle natif à trois niveaux — guide d'utilisation\n\n> **Ce que ce document est.** Le **guide d'utilisation** du modèle natif à trois niveaux\n> (`tools/modele_natif_3nive … [10307 caractères tronqués]`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 138 documents, le disque en a 139
+  en-cours · 1932 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 6276 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+     · docs/theorie/carte.md : 1117 mots > budget 1100 (T1)
+     · reports/README.md : 4644 mots > budget 2800 (T1)
+     · T0 : 4340 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du compteur docs, commit et push du guide d'utilisation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"| documents | **138** |\", \"| documents | **139** |\")\np.write_text(t)\nPY\ngrep -n \"documents\" docs/pilotage/en-cours. … [198 caractères tronqués]`
+
+  ```
+93:| documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 138 documents, le disque en a 139
+  en-cours · 1932 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ M docs/README.md
+ M docs/theorie/modele-natif.md
+ M reports/rapport-modele-natif-3-niveaux.md
+?? docs/implantation/modele-natif-3-niveaux.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"| documents de `docs/` | **138** (hors archive et README) |\", \"| documents de `docs/` | **139** (hors archive et README)  … [555 caractères tronqués]`
+
+  ```
+started background job bash-712
+  ```
+

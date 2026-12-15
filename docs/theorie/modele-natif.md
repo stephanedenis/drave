@@ -240,7 +240,7 @@ restitution qui tranche. Voir [`miroir.md`](../methode/miroir.md).
 N1 surface (10/10, miroir canonique 10/10 + 20/20 synthétiques, questions naturelles 24/24, corps neutre 61/64 sur 64 phrases réelles), N2 RSN (Noyau/RSNFormel/RSNNatif, 18/18 contrôles, 5/5 adaptateurs, 30/30 falsificateurs) et N3 pensée (24/24 requêtes + 24/24 questions naturelles, sans surface, déterministe) :
 [`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md).
 La limite N1 sur texte réel est nommée : miroir exact **28/64**
-([`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)).
+([`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)) ; guide d'utilisation : [`../implantation/modele-natif-3-niveaux.md`](../implantation/modele-natif-3-niveaux.md).
 
 ## 3. Le bus — des faits, pas des matrices
 
