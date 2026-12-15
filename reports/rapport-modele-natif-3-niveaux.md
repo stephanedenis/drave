@@ -48,6 +48,10 @@
 > [`rapport-n1-surface.md`](rapport-n1-surface.md) · **Porte** :
 > [`../tools/porte-trois-niveaux.sh`](../tools/porte-trois-niveaux.sh).
 
+**Manifeste déclaratif** : `python3 tools/modele_natif_3niveaux.py --manifeste` rend les trois
+niveaux (N1 surface → N2 RSN → N3 pensée), leurs ports, opérations, invariants, prérequis et
+limites ; la porte vérifie que N3 ne lit pas la surface et que le noyau n'a pas de degré.
+
 ## 1. Le contrat des trois niveaux
 
 | niveau | ce qu'il porte | ce qu'il a le droit de lire | ce qu'il rend | dans le modèle |

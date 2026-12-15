@@ -520,6 +520,43 @@ class ModeleNatif3Niveaux:
         return r
 
 
+def manifeste() -> dict:
+    """Le manifeste déclaratif du modèle : trois niveaux, ports, opérations, invariants."""
+    return {
+        "schema": "drave.modele-natif-3-niveaux.manifeste", "version": 1,
+        "modele": "modele-natif-3-niveaux",
+        "niveaux": [
+            {"id": "N1", "nom": "surface", "entree": "surface", "sortie": "rsn",
+             "operations": ["encoder_texte", "decoder", "lire_canonique", "requete_texte"],
+             "lit_surface": True},
+            {"id": "N2", "nom": "rsn", "entree": "rsn", "sortie": "rsn",
+             "operations": ["assert_", "query", "promote", "explain", "context", "compose"],
+             "lit_surface": False,
+             "noyau": {"tri_etat": ["prouve", "refute", "inconnu"], "degre": None,
+                       "preuves": "verifiees"}},
+            {"id": "N3", "nom": "pensee", "entree": "rsn", "sortie": "decision",
+             "operations": ["repondre", "boucle"], "lit_surface": False,
+             "vue": "VueSansSurface", "profondeur": "N (multi-saut, degre min)"},
+        ],
+        "invariants": [
+            "id = sha256(corps canonique) (contexte et degre hors de l'id)",
+            "aucun flottant dans un corps",
+            "contexte source valide (texte, span dans les bornes, langue, version)",
+            "N3 ne lit jamais la surface (VueSansSurface)",
+            "composition floue Zadeh min/max, jamais promue en prouve",
+            "rejeu deterministe, refus inconnu sans reponse",
+        ],
+        "prerequis": ["Python >= 3.10", "sous-module tools/structures pour les roles N1"],
+        "limites": [
+            "banc de demonstration (12 phrases, 36 faits, 29 requetes, 24 questions)",
+            "N1 naturel lossy (miroir exact sur la notation canonique seulement)",
+            "N1/N2/N3 symboliques (q28 non branche)",
+            "questions naturelles : 4 gabarits deterministes",
+            "noyau minimal (pas d'arithmetique ni de quantification)",
+        ],
+    }
+
+
 def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
     """Le banc complet du modèle à trois niveaux, avec les contrôles négatifs."""
     gold_path = pathlib.Path(gold_chemin) if gold_chemin else GOLD
@@ -821,8 +858,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--bench", action="store_true")
     ap.add_argument("--autotest", action="store_true")
+    ap.add_argument("--manifeste", action="store_true")
     ap.add_argument("--json", default=None)
     a = ap.parse_args()
+    if a.manifeste:
+        m = manifeste()
+        if a.json:
+            pathlib.Path(a.json).write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(m, ensure_ascii=False, indent=1))
+        return
     if not (a.bench or a.autotest):
         ap.print_help()
         return

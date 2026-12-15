@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 24.2 h |
+| Durée | 24.3 h |
 | Tours | 5 |
-| Messages | 536 |
-| Appels d'outils | 692 |
+| Messages | 543 |
+| Appels d'outils | 699 |
 | Fichiers touchés | 17 |
-| Commandes | 544 |
+| Commandes | 550 |
 | Sous-agents | 5 |
-| Commits | 28 |
+| Commits | 29 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*225 appels d'outils.* Actions notables :
+*232 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 184 autres
+- … et 190 autres
 
 **Synthèse produite :**
 
-⏵ Commit/push du prérequis documenté, puis re-test à froid sur HEAD
+⏵ Commit/push final du manifeste et clôture des vérifications
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 504 autres
+- … et 510 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -442,7 +442,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-18 sorties en erreur ou divergentes. Les premières :
+19 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -490,4 +490,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — validation hors gold étendue : 10 phrases, 20 questions, 3 chaînes → 20/20 + 3/3 ; fiche, guide et porte à jour" 2>&1 | tail -3
 - N — banc à trois niveaux robuste sans le sous-module tools/structures (corpus réel optionnel)" 2>&1 | tail -3
 - N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module" 2>&1 | tail -3
+- N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour" 2>&1 | tail -3
 

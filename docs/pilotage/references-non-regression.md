@@ -46,7 +46,7 @@
 >
 > `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 
-> **Sous-ensemble du 15/12 :** `PORTES="rsn n3"` — **23/23 portes vertes** (dont `porte-trois-niveaux`, modèle natif à trois niveaux, 22/22 critères + hors gold 20/20 + 3/3 chaînes) ; `cargo test --release` **167 verts**. `porte-trois-niveaux` **rejouée verte** après l'ajout du test hors gold (postérieur à la passe complète).
+> **Sous-ensemble du 15/12 :** `PORTES="rsn n3"` — **23/23 portes vertes** (dont `porte-trois-niveaux`, modèle natif à trois niveaux, 22/22 critères + hors gold 20/20 + 3/3 chaînes) ; `cargo test --release` **167 verts**. `porte-trois-niveaux` **rejouée verte** après les extensions postérieures à la passe complète (multi-saut, holdout étendu 20/20 + 3/3 chaînes, manifeste N1/N2/N3) ; sous-ensemble RSN/N3 final **23/23 vertes**.
 
 ## 1. Ce qui se vérifie en une commande
 

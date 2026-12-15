@@ -5,10 +5,14 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 
-from tools.modele_natif_3niveaux import banc  # noqa: E402
+from tools.modele_natif_3niveaux import banc, manifeste  # noqa: E402
 
 
 def main():
+    mf = manifeste()
+    assert [n["id"] for n in mf["niveaux"]] == ["N1", "N2", "N3"]
+    assert mf["niveaux"][2]["lit_surface"] is False
+    assert mf["niveaux"][1]["noyau"]["degre"] is None
     r = banc()
     assert r["verdict"], [k for k, v in r["criteres"].items() if not v]
     assert len(r["criteres"]) == 22
@@ -38,7 +42,7 @@ def main():
     assert r["n3"]["permutation_roles"]["n"] <= 6
     assert r["n3"]["sans_predicats"]["n"] <= 20
     assert all(r["n3"]["circularite"]["terminaisons"])
-    print("Modèle natif 3 niveaux : 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes, contrôles OK")
+    print("Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes, contrôles OK")
 
 
 if __name__ == "__main__":

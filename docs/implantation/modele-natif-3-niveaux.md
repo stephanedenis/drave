@@ -35,6 +35,9 @@ python3 tools/modele_natif_3niveaux.py --bench --json work/modele_3_niveaux/resu
 # l'autotest (code 0 si le modèle est fonctionnel)
 python3 tools/modele_natif_3niveaux.py --autotest
 
+# le manifeste déclaratif (trois niveaux, ports, invariants, limites)
+python3 tools/modele_natif_3niveaux.py --manifeste
+
 # la porte dédiée (l'interface RSN, les tests N1/N2/N3 et les invariants JSON)
 bash tools/porte-trois-niveaux.sh
 ```

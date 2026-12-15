@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-15 17:55 EST
+- **Heartbeat** : 2026-12-15 18:05 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -76,3 +76,4 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **15/12 — validation hors gold** : 10 phrases / 20 questions / 3 requêtes chaînées nouvelles → 20/20 + 3/3 (`tools/tests/test_modele_natif_3_niveaux_holdout.py`, dans la porte).
 - **15/12 — multi-saut N3** : chaîne toit→maison→colline, 4 requêtes profondeur 2/3/5 (3 réponses + 1 refus), degré min ; banc 22/22 critères, porte verte.
 - **15/12 — archive à froid** : sans le sous-module `tools/structures`, le bloc de langue rend des rôles génériques (groupe nominal/prédicat) et le banc échoue — prérequis documenté (guide + fiche), erreur claire dans `composer_flou`.
+- **15/12 — manifeste déclaratif** : `--manifeste` (N1 surface → N2 RSN → N3 pensée, invariants, prérequis, limites), vérifié par la porte ; sous-ensemble RSN/N3 final 23/23 vertes.

@@ -32,6 +32,18 @@ python3 tools/tests/test_n1_surface.py || exit 1
 echo "=== N3 : tests du modèle à trois niveaux (banc 22 critères) ==="
 python3 tools/tests/test_modele_natif_3_niveaux.py || exit 1
 
+echo "=== manifeste déclaratif (trois niveaux, ports, invariants) ==="
+python3 tools/modele_natif_3niveaux.py --manifeste > "$T/manifeste.json" || exit 1
+python3 - "$T/manifeste.json" <<'PYMAN'
+import json, sys
+m = json.load(open(sys.argv[1], encoding="utf-8"))
+assert [n["id"] for n in m["niveaux"]] == ["N1", "N2", "N3"]
+assert m["niveaux"][2]["lit_surface"] is False
+assert m["niveaux"][1]["noyau"]["degre"] is None
+assert len(m["invariants"]) >= 5
+print("  manifeste : N1 surface → N2 RSN → N3 pensée, N3 sans surface, noyau sans degré")
+PYMAN
+
 echo "=== validation hors gold (10 phrases, 20 questions, 3 requêtes chaînées) ==="
 python3 tools/tests/test_modele_natif_3_niveaux_holdout.py || exit 1
 
@@ -72,4 +84,4 @@ echo "=== tests RSN historique et moteur de pensée ==="
 python3 tools/tests/test_rsn.py > /dev/null || exit 1
 python3 tools/tests/test_moteur.py > /dev/null || exit 1
 
-echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)"
+echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)"

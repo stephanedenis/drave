@@ -15356,3 +15356,136 @@ started background job bash-741
   ```
 
 - **job_output** `{"job_id": "bash-741", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 d4b8397ec] N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module
+ 15 files changed, 211 insertions(+), 24 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; rm -rf /tmp/qtrinet-cold && mkdir -p /tmp/qtrinet-cold && git archive HEAD | tar -x -C /tmp/qtrinet-cold && cd /tmp/qtrinet-cold && python3 tools/modele_natif_3niveaux.py --bench 2 … [239 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   8931989bb..d4b8397ec  s/v7 -> s/v7
+2026-12-15 17:44:15 EST
+        "composition floue impossible : antécédents introuvables — le sous-module "
+        "tools/structures est requis pour les rôles agent/lieu")
+RuntimeError: composition floue impossible : antécédents introuvables — le sous-module tools/structures est requis pour les rôles agent/lieu
+cold code=1
+d4b8397ec N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module
+8931989bb N — banc à trois niveaux robuste sans le sous-module tools/structures (corpus réel optionnel)
+7de9e2480 N — validation hors gold étendue : 10 phrases, 20 questions, 3 chaînes → 20/20 + 3/3 ; fiche, guide et porte à jour
+994cd1f9f N — pensée multi-saut : chaîne toit→maison→colline (profondeur 2/3/5, degré min), 29 requêtes, 22/22 critères ; hors gold 10/10
+6ab9a5837 N — validation hors gold du modèle 3 niveaux : 5 phrases / 10 questions nouvelles → 10/10, test dans porte-trois-niveaux
+478e3fe63 N — guide d'utilisation du modèle natif à trois niveaux (contrat, API, commandes, mesures, limites)
+9113b2d63 Portes — passe complète soir 15/12 : 99 portes, 96 vertes, 3 rouges (i
+… [247 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : sous-ensemble 23 portes RSN/N3, déterminisme du JSON, tests et état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; rm -rf work/portes/final-rsn-n3; PORTES=\"rsn n3\" JOURNAUX=work/portes/final-rsn-n3 bash tools/toutes-les-portes.sh >/tmp/final-subset.log 2>&1; echo \"subset code=$?\"; awk '$1 ~ /^porte-/ {n++; if($2==0) v++; else r++} END {print n\ … [1019 caractères tronqués]`
+
+  ```
+subset code=0
+23 portes, 23 vertes,  rouges
+--- JSON determinisme ---
+JSON déterministe: oui
+JSON report == bench: True
+--- tests/cargo ---
+Modèle natif 3 niveaux : 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes, contrôles OK
+Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · chaînes 3/3
+✅ porte état verte : aucun fait commité après le dernier état
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+2026-12-15 17:47:06 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d'un manifeste déclaratif des trois niveaux (CLI `--manifeste`) et vérification
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\n# Ajouter manifeste() avant _json_defaut supprimé? insérer avant banc\nold='''def banc(gold_chemin: str | pathlib.Path | None = None … [6042 caractères tronqués]`
+
+  ```
+[stderr]
+  File "<stdin>", line 87
+    new='''echo "=== manifeste déclaratif (trois niveaux, ports, invariants) ==="
+        ^
+SyntaxError: unterminated triple-quoted string literal (detected at line 96)
+bash: -c: line 106: syntax error near unexpected token `('
+bash: -c: line 106: `old='''# la porte dédiée (l'interface RSN, les tests N1/N2/N3 et les invariants JSON)'
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Reprise propre de l'ajout du manifeste (héredoc corrigé)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | head -10; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/modele_natif_3niveaux.py'); t=p.read_text()\nold='''def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:'''\nnew='''def manifeste … [5843 caractères tronqués]`
+
+  ```
+ok
+{
+ "schema": "drave.modele-natif-3-niveaux.manifeste",
+ "version": 1,
+ "modele": "modele-natif-3-niveaux",
+ "niveaux": [
+  {
+   "id": "N1",
+   "nom": "surface",
+   "entree": "surface",
+   "sortie": "rsn",
+   "operations": [
+    "encoder_texte",
+=== manifeste déclaratif (trois niveaux, ports, invariants) ===
+  manifeste : N1 surface → N2 RSN → N3 pensée, N3 sans surface, noyau sans degré
+=== validation hors gold (10 phrases, 20 questions, 3 requêtes chaînées) ===
+Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · chaînes 3/3
+=== banc rejoué dans un JSON temporaire + invariants ===
+  invariants JSON : 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18, N3 29/29 dont 4 chaînes, contrôles 3/29 et 18/29
+=== tests RSN historique et moteur de pensée ===
+PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions natu
+… [132 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit final : manifeste déclaratif, notes de vérification post-passe et audits
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport re\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nt=t.replace(\"`porte-trois-niveaux` **rejouée verte** après l'ajout du test hors gold  … [1723 caractères tronqués]`
+
+  ```
+2026-12-15 17:47:41 EST
+  revue de documentation · 1078 fiche(s) · 1563 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1951 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 6277 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+✅ porte lecteur verte
+ M docs/implantation/modele-natif-3-niveaux.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/references-non-regression.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M reports/rapport-modele-natif-3-niveaux.md
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-trois-niveaux.sh
+ M tools/tests/test_modele_natif_3_niveaux.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push final du manifeste et clôture des vérifications
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/implantation/modele-natif-3-niveaux.md docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md reports/rapport-modele-natif-3-niveaux.md tools/mode … [309 caractères tronqués]`
+
+  ```
+started background job bash-747
+  ```
+
+- **job_output** `{"job_id": "bash-747", "timeout_ms": 180000, "wait": true}`
