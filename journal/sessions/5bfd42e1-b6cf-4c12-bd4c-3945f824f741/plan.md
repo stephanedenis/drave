@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-15 11:15 EST
+- **Heartbeat** : 2026-12-15 11:25 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -64,3 +64,7 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **15/12 — N4.9 arrêt** : terminateur `\n` → **exact 35/40** au 142 M q28 (0/40 sans), **28/40** au 34 M, 40/40 vus, rejeu identique ; **règles inédites 0/20** (`reports/rapport-n4-9-terminateur.md`).
 - **15/12 — critère palier 1 v3** : pré-enregistré (`61b8a2c44`) ; **q28 PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle), 73 M/34 M refusés 0/3, contrôles refusés (`reports/rapport-palier1-critere-v3.md`).
 - **15/12 — sous-agents lancés** : N6.6f manifeste/Rust, A8.3 lot, D 4 traductions (remisée).
+- **15/12 — N6.6f suite** : section `rsn` manifeste lue/validée Python+Rust ; Rust `--rsn-entree` = Python octet pour octet (3 articles, 16/16) ; `porte-rsn` 11 cas ; `cargo test` 167 verts (`reports/rapport-rsn-manifeste-rust.md`).
+- **15/12 — A8.3e** : lot aligné sur le jeton (deux causes : `dot8`/`dot8_avx`, parenthèse f32 `Propre`) ; lots 1/2/4/8 = 61,9920 (Q8_0), 47,3769 (Q4_0), écart 0,00 % ; `porte-flux` unifié (`reports/rapport-a83e-lot.md`).
+- **15/12 — D** : 3/4 traductions restantes vérifiées (Métamorphose DE, Orgueil DE, Frankenstein DE) ; Dracula FR bloquée ; candidates sous `work/` (`reports/rapport-livres-traductions-restantes.md`).
+- **15/12 — N4.10** : split par règle, 2 règles vues 20/20 et 98/98, règles tenues 0/20 et 0/98 zéro-shot (`reports/rapport-n4-10-split-regles.md`).

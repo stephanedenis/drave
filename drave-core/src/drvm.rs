@@ -56,7 +56,12 @@ impl Json {
 /// un manifeste à moitié compris qui s'exécute est un manifeste qui ment. Avant
 /// le 17/11, le lecteur DÉCLARAIT `routes`, `regions`, `heads`, `thought`,
 /// `bridge` dans son en-tête et les IGNORAIT en silence.
-const CLES_RACINE: &[&str] = &["format", "version", "model", "graph", "tensors", "execution"];
+const CLES_RACINE: &[&str] = &[
+    "format", "version", "model", "graph", "tensors", "execution", "rsn",
+];
+/// Sections toujours requises. `rsn` est OPTIONNELLE : un manifeste sans section
+/// `rsn` reste valide comme avant ; une section `rsn` présente est lue et validée.
+const SECTIONS_REQUISES: &[&str] = &["format", "version", "model", "graph", "tensors", "execution"];
 const CLES_GRAPHE: &[&str] = &["blocks", "regions", "routes", "heads", "thought", "bridge"];
 const CLES_BLOC: &[&str] = &["id", "kind", "inputs", "outputs", "impl", "contrat"];
 const CLES_EXECUTION: &[&str] = &["activation", "placement", "cache", "replay", "import"];
@@ -65,6 +70,10 @@ const CLES_REGION: &[&str] = &["id", "blocks"];
 const CLES_CONTRAT: &[&str] = &["version", "tolerance"];
 const CLES_ROUTE: &[&str] = &["id", "bloc", "si", "alors", "sinon"];
 const CLES_SI: &[&str] = &["kind", "seuil"];
+const CLES_RSN: &[&str] = &["schema", "version", "ports", "blocs"];
+const CLES_RSN_PORT: &[&str] = &["nom", "type", "bloc"];
+const CLES_RSN_BLOC: &[&str] = &["id", "kind"];
+pub const RSN_KINDS: &[&str] = &["identite", "flou"];
 pub const IMPLS_CONNUES: &[&str] = &["defaut", "bloque", "flou", "court"];
 
 fn cles_fermees(ou: &str, obj: &Json, connues: &[&str]) -> Result<(), ErreurDrvm> {
@@ -80,9 +89,55 @@ fn cles_fermees(ou: &str, obj: &Json, connues: &[&str]) -> Result<(), ErreurDrvm
     }
 }
 
+fn verifie_rsn(rsn: &Json) -> Result<(), ErreurDrvm> {
+    cles_fermees("rsn", rsn, CLES_RSN)?;
+    for c in CLES_RSN {
+        if rsn.get(c).is_none() {
+            return Err(ErreurDrvm(format!("clé absente : rsn.{c}")));
+        }
+    }
+    if rsn.get("schema").and_then(Json::as_str) != Some("RSN") {
+        return Err(ErreurDrvm("rsn.schema incorrect".into()));
+    }
+    match rsn.get("version").and_then(Json::as_f64) {
+        Some(v) if v == 0.0 => {}
+        _ => return Err(ErreurDrvm("rsn.version non supportée".into())),
+    }
+    let ports = rsn.get("ports").and_then(Json::as_array)
+        .ok_or_else(|| ErreurDrvm("rsn.ports doit être une liste".into()))?;
+    for port in ports {
+        cles_fermees("un port rsn", port, CLES_RSN_PORT)?;
+        for c in CLES_RSN_PORT {
+            let s = port.get(c).and_then(Json::as_str)
+                .ok_or_else(|| ErreurDrvm(format!("port rsn.{c} invalide")))?;
+            if s.is_empty() {
+                return Err(ErreurDrvm(format!("port rsn.{c} invalide : vide")));
+            }
+        }
+    }
+    let blocs = rsn.get("blocs").and_then(Json::as_array)
+        .ok_or_else(|| ErreurDrvm("rsn.blocs doit être une liste".into()))?;
+    let mut ids = BTreeSet::new();
+    for bloc in blocs {
+        cles_fermees("un bloc rsn", bloc, CLES_RSN_BLOC)?;
+        let id = bloc.get("id").and_then(Json::as_str)
+            .filter(|s| !s.is_empty())
+            .ok_or_else(|| ErreurDrvm("bloc rsn sans id valide".into()))?;
+        let kind = bloc.get("kind").and_then(Json::as_str)
+            .ok_or_else(|| ErreurDrvm("bloc rsn mal typé".into()))?;
+        if !ids.insert(id.to_string()) {
+            return Err(ErreurDrvm(format!("bloc rsn dupliqué : {id}")));
+        }
+        if !RSN_KINDS.contains(&kind) {
+            return Err(ErreurDrvm(format!("kind de bloc rsn inconnu : {kind}")));
+        }
+    }
+    Ok(())
+}
+
 fn verifie_racine(m: &Json) -> Result<(), ErreurDrvm> {
     cles_fermees("le manifeste", m, CLES_RACINE)?;
-    for s in CLES_RACINE {
+    for s in SECTIONS_REQUISES {
         if m.get(s).is_none() {
             return Err(ErreurDrvm(format!("section absente : {s}")));
         }
@@ -95,6 +150,9 @@ fn verifie_racine(m: &Json) -> Result<(), ErreurDrvm> {
     }
     if m.get("model").and_then(|x| x.get("name")).and_then(Json::as_str).is_none() {
         return Err(ErreurDrvm("model.name absent".into()));
+    }
+    if let Some(rsn) = m.get("rsn") {
+        verifie_rsn(rsn)?;
     }
     Ok(())
 }
@@ -682,6 +740,51 @@ mod tests {
     /// Les variantes sont un CONTRAT, pas un commentaire : un profil déclaré et
     /// sa tolérance se lisent et se propagent ; un profil inconnu, mal appliqué,
     /// sans contrat ou avec un contrat incohérent est refusé et nommé.
+    fn manifeste_avec_rsn(rsn: &str) -> String {
+        let m = manifeste_graphe(&graphe_valide("input"));
+        format!("{},\"rsn\":{}}}", &m[..m.len() - 1], rsn)
+    }
+
+    /// La section `rsn` est OPTIONNELLE : un manifeste sans `rsn` reste valide ;
+    /// une section `rsn` présente est lue et validée par les mêmes listes fermées,
+    /// et chaque refus nomme sa cause (clé, schéma, version, kind, doublon).
+    #[test]
+    fn la_section_rsn_est_optionnelle_et_validee() {
+        let d = std::env::temp_dir().join("drave_drvm_rsn_ok.bin");
+        let rsn_ok = r#"{"schema":"RSN","version":0,"ports":[{"nom":"sens","type":"rsn","bloc":"identite"}],"blocs":[{"id":"identite","kind":"identite"},{"id":"flou","kind":"flou"}]}"#;
+        std::fs::write(&d, entete(VERSION, &manifeste_avec_rsn(rsn_ok))).unwrap();
+        Drvm::open(&d).expect("section rsn valide");
+        let _ = std::fs::remove_file(&d);
+
+        // sans section rsn : manifeste toujours valide
+        let d2 = std::env::temp_dir().join("drave_drvm_sans_rsn.bin");
+        std::fs::write(&d2, entete(VERSION, &manifeste_graphe(&graphe_valide("input")))).unwrap();
+        Drvm::open(&d2).expect("manifeste sans rsn");
+        let _ = std::fs::remove_file(&d2);
+
+        refuse("rsn_cle", &manifeste_avec_rsn(
+            r#"{"schema":"RSN","version":0,"ports":[],"blocs":[],"extra":1}"#),
+            "clé inconnue dans rsn : extra");
+        refuse("rsn_schema", &manifeste_avec_rsn(
+            r#"{"schema":"GGUF","version":0,"ports":[],"blocs":[]}"#),
+            "rsn.schema incorrect");
+        refuse("rsn_version", &manifeste_avec_rsn(
+            r#"{"schema":"RSN","version":1,"ports":[],"blocs":[]}"#),
+            "rsn.version non supportée");
+        refuse("rsn_kind", &manifeste_avec_rsn(
+            r#"{"schema":"RSN","version":0,"ports":[],"blocs":[{"id":"b","kind":"magique"}]}"#),
+            "kind de bloc rsn inconnu : magique");
+        refuse("rsn_doublon", &manifeste_avec_rsn(
+            r#"{"schema":"RSN","version":0,"ports":[],"blocs":[{"id":"x","kind":"identite"},{"id":"x","kind":"flou"}]}"#),
+            "bloc rsn dupliqué : x");
+        refuse("rsn_port_cle", &manifeste_avec_rsn(
+            r#"{"schema":"RSN","version":0,"ports":[{"nom":"s","type":"rsn","bloc":"identite","x":1}],"blocs":[]}"#),
+            "clé inconnue dans un port rsn : x");
+        refuse("rsn_absent_blocs", &manifeste_avec_rsn(
+            r#"{"schema":"RSN","version":0,"ports":[]}"#),
+            "clé absente : rsn.blocs");
+    }
+
     #[test]
     fn les_variantes_sont_un_contrat() {
         let d = std::env::temp_dir().join("drave_drvm_variante_ok.bin");

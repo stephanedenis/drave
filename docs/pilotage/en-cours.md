@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-15, 11 h 07 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v3** : q28 **PASSE 2/3** ; **N4.9** : arrêt **exact 35/40** ; **N2** : **2,6835**, reste 0,1835 ; **1 073 f. / 1 558 JSON**)**
+**Mis à jour : 2026-12-15, 11 h 25 HNE (N6.6f numpy+Rust 11 cas ; A8.3e lot aligné 0,00 % ; critère v3 q28 PASSE 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 reste 0,1835 ; **1 076 f. / 1 561 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -48,6 +48,12 @@
 
 ## Ce qui est en cours
 
+**N6.6f suite — manifeste + Rust (15/12).** Section `rsn` du manifeste lue/validée par Python **et** Rust ; `drave --rsn-entree` exécute `identite`/`flou` et rend le document **octet pour octet** le document Python (3 articles, **16/16** contrôles) ; `porte-rsn` **11 cas** ; `cargo test` **167 verts** ([fiche](../../reports/rapport-rsn-manifeste-rust.md)).
+
+**A8.3e — le lot aligné sur le jeton (15/12).** Lots 1/2/4/8 = **61,9920** (Q8_0), **47,3769** (Q4_0), écart **0,00 %** (deux causes : `dot8` vs `dot8_avx`, parenthèse f32 `Propre`) ; `porte-flux` références unifiées 61,9920 (58,3200 en perte 1 %) ; A8.3 reste opt-in ([fiche](../../reports/rapport-a83e-lot.md)).
+
+**D — traductions restantes (15/12).** **3/4** vérifiées : Métamorphose DE (19 158 mots), Orgueil DE (98 951), Frankenstein DE (66 481) ; **Dracula FR bloquée** (aucune source libre) ; candidates sous `work/`, à intégrer par le propriétaire ([fiche](../../reports/rapport-livres-traductions-restantes.md)).
+
 **N4.10 — split par règle (15/12).** 2 règles vues (1 000 paires) : **20/20** et **98/98 exacts** sur elles ; **2 règles tenues : 0/20 et 0/98** (zéro-shot) ; toutes règles 16/20, 19/20, 98/98 ([fiche](../../reports/rapport-n4-10-split-regles.md)).
 
 **N2 — porte propre (15/12).** **2,6835** (test 2,7368 ; reste **0,1835**) ; contrôles : **142 M aléatoire 2,9612**, **lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M palier 1 2,9303 ; le **prior q28** porte le gain ([fiche](../../reports/rapport-n2-porte-propre-142m.md)).
@@ -60,17 +66,7 @@
 
 **A5.4 — 3/4 JTAG, 3 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« câble ? »). Les **3 cartes joignables sont saines** : `1-3.1`, `1-3.3`, `1-3.4` = **0xA5A501E6** (TX stable ; `1-3.1` débloquée). NIC **carrier 0** (down/up, forçage 40G : rien) ; optique `p6p1` **2/4**, `p6p2` **3/4**. Reste : câble `1-3.2`, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
-**N6.3 (04/12).** Le chef `v14` pré-entraîné sur l'anglais prédit la signature depuis le français : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; mélangé −0,116 ([fiche](../../reports/rapport-chef-v14-3b.md)).
-
-**N5-contenu (04/12).** 16 classes : **0,725/0,156/0,075** (k=1/2/4) à 0,5B ; tampon **0,392** ; 3B **0,977/0,281** ; mots réels **0,818/0,193** ([fiche](../../reports/rapport-memoire-contenu.md)).
-
-**N5-k (04/12).** **r 0,891/0,593/0,125/0,084** (k=1/2/4/8) ; LoRA k=2 **0,791** ; tampon **0,945** ; le R² publié était l'**échelle** ; **la taille n'achète pas la mémoire** (3B **0,663** comme 0,5B 0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
-
-**R2.1 — la désambiguïsation se joue sur la séparation des concurrents (04/12).** Concurrents **adjacents** **100 %**, **absents** **94,4 %**, **séparés** **4,4 %** (proche) / **83,4 %** (loin) ; un **filtre d'entités** classique fait **88,3 %** à **118 jetons** sans oracle (deux graines ; **1,000** au 0,5B) contre **10,0 %** au document entier ([fiche](../../reports/rapport-r21-gist.md)).
-
-**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre 0,1557 (p 0,0012) sans décomposeur anglais ; clés sales **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
-
-**N6.2 (3B, 03/12).** **7 dhātu** dans `z` (R² **+0,239**, p 0,001, L30, FR→EN) ; table **14 → 7** bat 400 regroupements dès L12 (p 0,0025–0,055) ; **14 atomes** partiels (+0,110) ([fiche](../../reports/rapport-sonde-atomes-3b.md)).
+**R2.1 (04/12).** Concurrents adjacents **100 %**, absents **94,4 %**, séparés **4,4 %** ; filtre d'entités **88,3 %** à 118 jetons contre **10,0 %** document ([fiche](../../reports/rapport-r21-gist.md)).
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
@@ -90,7 +86,7 @@
 |---|---|---|
 | portes | **98** (dont `porte-chrono-couches` le 14/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1073** / **1558** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1076** / **1561** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -105,7 +101,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f fait** (11/11 ; reste `rsn`, Rust, v14) ; **critère v3** : q28 **PASSE 2/3** ; **N2** **2,6835** (0,1835 ; prior q28) ; **N4.9** arrêt **35/40 exact** ; **N4.10** split règle 0/20 zéro-shot |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **N6.6f numpy+Rust** (11 cas, 16/16 ; reste `v14`, `preuve`) ; **critère v3** : q28 **PASSE 2/3** ; **N2** **2,6835** (0,1835 ; prior q28) ; **N4.9** arrêt **35/40 exact** ; **N4.10** split règle 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
@@ -116,11 +112,11 @@ externes** et la **prochaine action**.
 **N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
 mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
 OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
-**N** : porte propre **0,1835** (2,6835 ; prior q28 ; corpus plus large) ; **N4.9** arrêt **35/40 exact**, règles inédites 0/20 ; **N4.10** zéro-shot 0/20 ; **critère v3** q28 **2/3 graines** ; N6.6f **fait** (reste `rsn`, Rust, v14).
-**A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local).
+**N** : porte propre **0,1835** (2,6835 ; corpus plus large) ; **N4.9** arrêt **35/40 exact**, inédites 0/20 ; **N4.10** zéro-shot 0/20 ; **critère v3** q28 **2/3 graines** ; N6.6f **fait** (reste `v14`, `preuve`).
+**A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local) ; **A8.3e** lot aligné (0,00 %), défaut à trancher.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
-**D** : 11 livres Wikisource, Gutenberg.
+**D** : **3/4 traductions restantes** vérifiées (DE) à intégrer dans `data/` ; **Dracula FR bloquée** ; livres Wikisource, Gutenberg.
 **Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; **pousser** (décision humaine).
 **Sessions** : **Listes et Mémoire & pont closes les 13-14/12** ; **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).

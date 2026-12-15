@@ -77,12 +77,13 @@ tester() {   # nom, plafond d'écart, référence PPL, arguments du pilote
     # règle change la PPL et l'écart du codec. On ne mélange pas les deux régimes.
     if [ "${DRAVE_PERTE_MAX:-}" = "1" ]; then
         case "$nom" in
-            "mode 0"*|"mode 1"*|"mode 2"*) ref_attendue="58.3200" ;;
-            "mode 3"*|"mode 4"*) ref_attendue="62.7357" ;;
+            "mode 0"*|"mode 1"*|"mode 2"*|"mode 3"*|"mode 4"*) ref_attendue="58.3200" ;;
         esac
         case "$nom" in
             "mode 2"*) plafond="1.2e-1" ;;
-            "mode 4"*) plafond="4e-2" ;;
+            # A8.3e : le lot est aligné sur le jeton — le mode 4 a le MÊME codec
+            # et le même écart que le mode 2 (1,14e-1 mesuré).
+            "mode 4"*) plafond="1.2e-1" ;;
         esac
     fi
     demarrer_serveur || { printf "  %-34s %s\n" "$nom" "❌ nœud moteur"; echec=1; return; }
@@ -140,14 +141,16 @@ tester() {   # nom, plafond d'écart, référence PPL, arguments du pilote
 # Plafonds : 0 pour les modes SANS perte (0, 1, 3) ; pour les deux modes à codec
 # quantifié, une valeur mesurée majorée d'un facteur ~2 — et le mode 4 doit en
 # plus rester sous le mode 2 (même codec, un état à la fois).
-# Références PPL (A8.0) : les modes 0/1/2 partent de 61,9920 ; les modes 3/4 de
-# 60,8135 (le lot dense change la référence locale). La PPL à deux nœuds des modes
-# avec perte n'est pas épinglée : elle dépend du codec, et l'écart ci-dessus la borne.
+# Références PPL (A8.0, mises à jour A8.3e) : les modes 0/1/2 ET 3/4 partent de
+# 61,9920 — le chemin par lots est désormais bit à bit celui du jeton (même
+# produit scalaire d'attention), il n'y a plus deux références. La PPL à deux
+# nœuds des modes avec perte n'est pas épinglée : elle dépend du codec, et
+# l'écart ci-dessus la borne.
 tester "mode 0 — f32 dense"          "0"      "61.9920" --flux
 tester "mode 1 — listes quantifiées" "0"      "61.9920" --flux-listes
 tester "mode 2 — listes par blocs"   "6e-2"   "61.9920" --flux-blocs --lot 1
-tester "mode 3 — lot dense f32"      "0"      "60.8135" --lot "${LOT:-4}"
-tester "mode 4 — lot en listes"      "1e-2"   "60.8135" --lot "${LOT:-4}" --flux-blocs
+tester "mode 3 — lot dense f32"      "0"      "61.9920" --lot "${LOT:-4}"
+tester "mode 4 — lot en listes"      "6e-2"   "61.9920" --lot "${LOT:-4}" --flux-blocs
 
 arreter_serveur
 exit $echec

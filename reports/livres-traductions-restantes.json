@@ -1,0 +1,1591 @@
+{
+  "date": "2026-12-15",
+  "ligne_roadmap": "D (livres parallèles)",
+  "methode": {
+    "mots": "regex [0-9A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’\\-][0-9A-Za-zÀ-ÖØ-öø-ÿ]+)* ; l'homme = 1 mot",
+    "langue": "part des mots-outils en/fr/de/es sur 2 000 000 de caractères après 2 000 ; max = langue détectée",
+    "utf8": "décodage strict des octets écrits",
+    "sha256": "sur les octets écrits, sans normalisation",
+    "ratio": "mots traduction / mots original EN ; plausible 0,85–1,15 sauf édition expliquée",
+    "ratio_caracteres": "caractères traduction / caractères original EN après normalisation CRLF→LF (les sources ont des fins de ligne différentes)",
+    "extraction_pgde": "chapitres lus sur la page livre et sur /chapter/N ; seul le bloc .book-reader__chapter-text est gardé (le mode lecture duplique le texte) ; paragraphes séparés par une ligne vide, espaces internes normalisés ; en-tête de 2 lignes (titre, auteur) repris du titre de la page PG-DE ; heading de chapitre conservé sauf « Titelseite » et « Kapitel 2 » (Kafka)"
+  },
+  "sources_essayees": {
+    "a_panini_local": "backlog_gutenberg_{fr,de,en,es}.db (44 lignes) : aucune des 4 traductions ; full_texts 2269 fichiers (en 1859 pg + 305 wp_en, de 29 pg + 7 wp_de, wp_fr 69, autre 0) : seul Dracula EN pg345/pg19797, aucun Dracula FR ; aucun des 3 DE.",
+    "b_wikisource_fr": "Dracula FR : recherche Dracula 0 hit, allpages préfixe Dracula vide, page [[Dracula]] absente (lien rouge sur Auteur:Bram Stoker, trad. E. et L. Paul-Margueritte 1920 non hébergée).",
+    "c_pgde_zeno": "projekt-gutenberg.org : 3 œuvres DE trouvées (Stolz und Vorurtheil, Frankenstein oder Der moderne Prometheus, Die Verwandlung) ; zeno.org : ConnectTimeout (injoignable).",
+    "d_gutenberg_org": "sondé (HTTP 200) : Die Verwandlung DE = PG 22367 disponible, mais les 3 DE sont déjà sur PG-DE ; aucun Dracula français (25 résultats Stoker = anglais + 1 hongrois)."
+  },
+  "oeuvres": {
+    "dracula_fr": {
+      "oeuvre": "Dracula",
+      "titre_attendu": "Dracula",
+      "auteur": "Bram Stoker",
+      "auteur_attendu": "Bram Stoker",
+      "langue_attendue": "fr",
+      "statut": "bloquee",
+      "raison": "aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que 4 éditions anglaises du roman, Dracula's Guest et une édition hongroise, aucune française.",
+      "preuves": {
+        "a_bases_panini": {
+          "backlog_gutenberg_fr": {
+            "lignes": 11,
+            "titres": [
+              "Arsène Lupin, gentleman-cambrioleur",
+              "L'île mystérieuse",
+              "Le Fantôme de l'Opéra",
+              "Le cas étrange du docteur Jekyll; Un logement pour la nuit",
+              "Le comte de Monte-Cristo, Tome I",
+              "Les crimes de l'amour: Précédé d'un avant-propos, suivi des idées sur les romans, de l'auteur des crimes de l'amour à Villeterque, d'une notice bio-bibliographique du marquis de Sade: l'homme et ses é",
+              "Les enchantements de la forêt",
+              "Les mille et une nuits, tome premier",
+              "Les trois mousquetaires",
+              "Roméo et Juliette: Tragédie",
+              "Voyage au Centre de la Terre"
+            ],
+            "dracula_present": false
+          },
+          "full_texts": {
+            "total": 2269,
+            "par_type": {
+              "pg_en": 1859,
+              "pg_de": 29,
+              "wp_en": 305,
+              "wp_fr": 69,
+              "wp_de": 7,
+              "autre": 0
+            },
+            "occurrences_dracula_ou_stoker": [
+              {
+                "fichier": "pg19797_en.txt",
+                "octets": 24576
+              },
+              {
+                "fichier": "pg345_en.txt",
+                "octets": 890348
+              }
+            ]
+          }
+        },
+        "b_wikisource_fr": {
+          "api": "https://fr.wikisource.org/w/api.php",
+          "recherche_Dracula": {
+            "http": 200,
+            "totalhits": 0,
+            "resultats": []
+          },
+          "allpages_prefixe_Dracula": [],
+          "page_Dracula": {
+            "http": 200,
+            "missing": true,
+            "pageid": null
+          },
+          "auteur_Bram_Stoker": {
+            "present": true,
+            "ligne_dracula": "* [[Dracula]] (1897) (trad. E. et L. Paul-Margueritte, 1920), [http://catalogue.bnf.fr/ark:/12148/cb31409902j cat BNF]",
+            "lien_rouge": true
+          }
+        },
+        "c_pgde_zeno": {
+          "projekt_gutenberg_de": "catalogue allemand, pas de traduction française de Dracula",
+          "zeno_org": "injoignable (ConnectTimeout HTTPS, testé 2026-12-15)"
+        },
+        "d_gutenberg_org": {
+          "http": 200,
+          "n_resultats_Stoker": 25,
+          "editions_du_roman_Dracula": [
+            {
+              "href": "/ebooks/345",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/45839",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/19797",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/6534",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            }
+          ],
+          "tous_resultats_dracula": [
+            {
+              "href": "/ebooks/345",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/45839",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/10150",
+              "titre": "Dracula's Guest",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/19797",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/6534",
+              "titre": "Dracula",
+              "auteur": "Bram Stoker"
+            },
+            {
+              "href": "/ebooks/69347",
+              "titre": "Drakula: angol regény (Hungarian)",
+              "auteur": "Bram Stoker"
+            }
+          ],
+          "langues_dracula": [
+            "Hungarian",
+            "en"
+          ],
+          "edition_francaise": []
+        }
+      },
+      "fichier_candidat": null,
+      "original_en": {
+        "fichier": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/dracula/dracula_en.txt",
+        "octets": 870683,
+        "mots": 161624,
+        "sha256": "8cf05c0f0ac5b282d84f2fb36dbccd744bdb5bce7b5612438a63b43cbe27b472",
+        "langue_detectee": "en",
+        "premieres_lignes": [
+          "*** START OF THE PROJECT GUTENBERG EBOOK 345 ***",
+          "DRACULA",
+          "_by_",
+          "Bram Stoker",
+          "[Illustration: colophon]",
+          "NEW YORK"
+        ],
+        "debut": "*** START OF THE PROJECT GUTENBERG EBOOK 345 *** | DRACULA | _by_ | Bram Stoker"
+      }
+    },
+    "metamorphosis_de": {
+      "oeuvre": "Die Verwandlung",
+      "auteur": "Franz Kafka",
+      "langue_attendue": "de",
+      "statut": "trouvee_et_verifiee",
+      "source": {
+        "nom": "projekt-gutenberg.org (Projekt Gutenberg-DE)",
+        "url_base": "https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/",
+        "chapitres": 2,
+        "urls_chapitres": [
+          "https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/1",
+          "https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/2"
+        ],
+        "traducteur": null,
+        "edition": "Die Verwandlung, Franz Kafka (1915)"
+      },
+      "fichier_candidat": "work/livres_paralleles/candidats/metamorphosis_de.txt",
+      "metriques": {
+        "octets": 123737,
+        "sha256": "739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b",
+        "utf8_valide": true,
+        "erreur_utf8": null,
+        "bom": false,
+        "remplacement": 0,
+        "nul": 0,
+        "mojibake": 0,
+        "controles": 0,
+        "mots": 19158,
+        "caracteres": 121089,
+        "langue_scores": {
+          "en": 0.0153,
+          "fr": 0.0055,
+          "de": 0.2064,
+          "es": 0.013
+        },
+        "langue_detectee": "de",
+        "premieres_lignes": [
+          "Die Verwandlung",
+          "Franz Kafka",
+          "Die Verwandlung",
+          "Zuerst erschienen:",
+          "1915",
+          "Als Gregor Samsa eines Morgens aus unruhigen Träumen erwachte, fand er sich in seinem Bett zu einem ungeheueren Ungeziefer verwandelt. Er lag auf seinem panzerartig harten Rücken und sah, wenn er den Kopf ein wenig hob, seinen gewölbten, braunen, von bogenförmigen Versteifungen geteilten Bauch, auf dessen Höhe sich die Bettdecke, zum gänzlichen Niedergleiten bereit, kaum noch erhalten konnte. Seine vielen, im Vergleich zu seinem sonstigen Umfang kläglich dünnen Beine flimmerten ihm hilflos vor den Augen."
+        ],
+        "debut": "Die Verwandlung | Franz Kafka | Die Verwandlung | Zuerst erschienen:"
+      },
+      "identite": {
+        "titre_attendus": [
+          "Die Verwandlung",
+          "Verwandlung"
+        ],
+        "auteur_attendu": "Franz Kafka",
+        "titre_present_debut": true,
+        "auteur_present_debut": true,
+        "signatures_attendues": [
+          "Gregor Samsa",
+          "Ungeziefer",
+          "Grete",
+          "Samsa"
+        ],
+        "signatures_trouvees": [
+          "Gregor Samsa",
+          "Ungeziefer",
+          "Grete",
+          "Samsa"
+        ],
+        "oeuvre_identifiee": true,
+        "verdict": "œuvre attendue"
+      },
+      "original_en": {
+        "fichier": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_en.txt",
+        "octets": 142017,
+        "mots": 25266,
+        "sha256": "0cb5b982c99bf866cb61e10089acf1525b406f943f5b019a4a5e9832065aae77",
+        "langue_detectee": "en"
+      },
+      "ratio_mots_traduction_sur_en": 0.7583,
+      "ratio_caracteres_traduction_sur_en": 0.8749,
+      "ratio_plausible": false,
+      "ratio_caracteres_plausible": true,
+      "explication_ratio": "original allemand (1915) face à une traduction anglaise plus verbale et mots allemands plus longs ; ratio en caractères 0.8749 dans la plage ; complétude confirmée contre PG 22367 (contenance 10-grammes 0,9597)",
+      "chapitres": [
+        {
+          "n": 1,
+          "url": "https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/1",
+          "heading": "Titelseite",
+          "caracteres": 40,
+          "mots": 5
+        },
+        {
+          "n": 2,
+          "url": "https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/chapter/2",
+          "heading": "Kapitel 2",
+          "caracteres": 121016,
+          "mots": 19149
+        }
+      ],
+      "controle_extraction": {
+        "chapitres_caches": 2,
+        "chapitres_egaux_mode_lecture": 2,
+        "chapitres_divergents": [],
+        "artefacts_html_ou_navigation": {},
+        "nul": 0,
+        "remplacement": 0
+      },
+      "controle_pg22367": {
+        "source": "gutenberg.org PG 22367 (contrôle secondaire, pas la source du candidat)",
+        "url": "https://www.gutenberg.org/cache/epub/22367/pg22367.txt",
+        "http_octets": 145983,
+        "sha256": "359d3f5983c812393f4bd7ee49a350ffffc7d476015e58d6b84b6c848dd2b0e9",
+        "mots_corps_pg22367": 19235,
+        "mots_candidat": 19158,
+        "contenance_10_grammes_candidat_dans_pg22367": 0.9597,
+        "jaccard_10_grammes": 0.919,
+        "verdict": "complétude confirmée (même texte, écart de 0,4 % de mots et contenance 0,96)"
+      }
+    },
+    "pride_prejudice_de": {
+      "oeuvre": "Stolz und Vorurtheil",
+      "auteur": "Jane Austen",
+      "langue_attendue": "de",
+      "statut": "trouvee_et_verifiee",
+      "source": {
+        "nom": "projekt-gutenberg.org (Projekt Gutenberg-DE)",
+        "url_base": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/",
+        "chapitres": 62,
+        "urls_chapitres": [
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/1",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/2",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/3",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/4",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/5",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/6",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/7",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/8",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/9",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/10",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/11",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/12",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/13",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/14",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/15",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/16",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/17",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/18",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/19",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/20",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/21",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/22",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/23",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/24",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/25",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/26",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/27",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/28",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/29",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/30",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/31",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/32",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/33",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/34",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/35",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/36",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/37",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/38",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/39",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/40",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/41",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/42",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/43",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/44",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/45",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/46",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/47",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/48",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/49",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/50",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/51",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/52",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/53",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/54",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/55",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/56",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/57",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/58",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/59",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/60",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/61",
+          "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/62"
+        ],
+        "traducteur": "Louise Marezoll (1830)",
+        "edition": "Stolz und Vorurtheil, frei nach dem Englischen von Louise Marezoll, Leipzig, C. H. F. Hartmann, 1830, 3 Bde. (Errata Bd. 3 S. 227 intégrée)"
+      },
+      "fichier_candidat": "work/livres_paralleles/candidats/pride_prejudice_de.txt",
+      "metriques": {
+        "octets": 662639,
+        "sha256": "91694e206cbe9a654b3ce5c04237fc8b0c86f62633da19f65b231b0729a57251",
+        "utf8_valide": true,
+        "erreur_utf8": null,
+        "bom": false,
+        "remplacement": 0,
+        "nul": 0,
+        "mojibake": 0,
+        "controles": 0,
+        "mots": 98951,
+        "caracteres": 647891,
+        "langue_scores": {
+          "en": 0.0164,
+          "fr": 0.006,
+          "de": 0.1738,
+          "es": 0.0096
+        },
+        "langue_detectee": "de",
+        "premieres_lignes": [
+          "Stolz und Vorurtheil",
+          "Jane Austen",
+          "Stolz und Vorurtheil",
+          "Ein Roman",
+          "frei nach dem Englischen",
+          "von"
+        ],
+        "debut": "Stolz und Vorurtheil | Jane Austen | Stolz und Vorurtheil | Ein Roman"
+      },
+      "identite": {
+        "titre_attendus": [
+          "Stolz und Vorurtheil",
+          "Stolz und Vorurteil"
+        ],
+        "auteur_attendu": "Jane Austen",
+        "titre_present_debut": true,
+        "auteur_present_debut": true,
+        "signatures_attendues": [
+          "Bennet",
+          "Darcy",
+          "Bingley",
+          "Elisabeth",
+          "Elizabeth"
+        ],
+        "signatures_trouvees": [
+          "Bennet",
+          "Darcy",
+          "Bingley",
+          "Elisabeth"
+        ],
+        "oeuvre_identifiee": true,
+        "verdict": "œuvre attendue"
+      },
+      "original_en": {
+        "fichier": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_en.txt",
+        "octets": 752583,
+        "mots": 127649,
+        "sha256": "fca78c786a72407f88426e771b9a984f59a73314fd1b31acc39da5412532a96b",
+        "langue_detectee": "en"
+      },
+      "ratio_mots_traduction_sur_en": 0.7752,
+      "ratio_caracteres_traduction_sur_en": 0.8889,
+      "ratio_plausible": false,
+      "ratio_caracteres_plausible": true,
+      "explication_ratio": "édition expliquée : traduction libre de 1830 (Louise Marezoll, 3 volumes, « frei nach dem Englischen », 61 chapitres présents) ; ratio en caractères 0.8889 dans la plage, écart en mots dû à la traduction libre et aux mots allemands plus longs",
+      "chapitres": [
+        {
+          "n": 1,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/1",
+          "heading": "Titelseite",
+          "caracteres": 253,
+          "mots": 41
+        },
+        {
+          "n": 2,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/2",
+          "heading": "Erstes Capitel.",
+          "caracteres": 5311,
+          "mots": 818
+        },
+        {
+          "n": 3,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/3",
+          "heading": "Zweites Capitel.",
+          "caracteres": 4588,
+          "mots": 716
+        },
+        {
+          "n": 4,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/4",
+          "heading": "Drittes Capitel.",
+          "caracteres": 10406,
+          "mots": 1610
+        },
+        {
+          "n": 5,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/5",
+          "heading": "Viertes Capitel.",
+          "caracteres": 5337,
+          "mots": 794
+        },
+        {
+          "n": 6,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/6",
+          "heading": "Fünftes Capitel.",
+          "caracteres": 4599,
+          "mots": 716
+        },
+        {
+          "n": 7,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/7",
+          "heading": "Sechstes Capitel.",
+          "caracteres": 10610,
+          "mots": 1645
+        },
+        {
+          "n": 8,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/8",
+          "heading": "Siebentes Capitel.",
+          "caracteres": 11685,
+          "mots": 1777
+        },
+        {
+          "n": 9,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/9",
+          "heading": "Achtes Capitel.",
+          "caracteres": 11658,
+          "mots": 1756
+        },
+        {
+          "n": 10,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/10",
+          "heading": "Neuntes Capitel.",
+          "caracteres": 6091,
+          "mots": 910
+        },
+        {
+          "n": 11,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/11",
+          "heading": "Zehntes Capitel.",
+          "caracteres": 5504,
+          "mots": 843
+        },
+        {
+          "n": 12,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/12",
+          "heading": "Elftes Capitel.",
+          "caracteres": 7978,
+          "mots": 1213
+        },
+        {
+          "n": 13,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/13",
+          "heading": "Zwölftes Capitel.",
+          "caracteres": 3574,
+          "mots": 536
+        },
+        {
+          "n": 14,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/14",
+          "heading": "Dreizehntes Capitel.",
+          "caracteres": 8781,
+          "mots": 1329
+        },
+        {
+          "n": 15,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/15",
+          "heading": "Vierzehntes Capitel.",
+          "caracteres": 6359,
+          "mots": 954
+        },
+        {
+          "n": 16,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/16",
+          "heading": "Fünfzehntes Capitel.",
+          "caracteres": 9047,
+          "mots": 1340
+        },
+        {
+          "n": 17,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/17",
+          "heading": "Sechzehntes Capitel.",
+          "caracteres": 16679,
+          "mots": 2527
+        },
+        {
+          "n": 18,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/18",
+          "heading": "Siebzehnte Capitel.",
+          "caracteres": 5924,
+          "mots": 879
+        },
+        {
+          "n": 19,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/19",
+          "heading": "Achtzehntes Capitel.",
+          "caracteres": 24886,
+          "mots": 3783
+        },
+        {
+          "n": 20,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/20",
+          "heading": "Neunzehntes Capitel.",
+          "caracteres": 10925,
+          "mots": 1629
+        },
+        {
+          "n": 21,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/21",
+          "heading": "Zwanzigstes Capitel.",
+          "caracteres": 8100,
+          "mots": 1229
+        },
+        {
+          "n": 22,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/22",
+          "heading": "Ein und zwanzigstes Capitel.",
+          "caracteres": 10098,
+          "mots": 1527
+        },
+        {
+          "n": 23,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/23",
+          "heading": "Zwei und zwanzigstes Capitel.",
+          "caracteres": 10478,
+          "mots": 1552
+        },
+        {
+          "n": 24,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/24",
+          "heading": "Drei und zwanzigstes Capitel.",
+          "caracteres": 7712,
+          "mots": 1154
+        },
+        {
+          "n": 25,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/25",
+          "heading": "Erstes Capitel.",
+          "caracteres": 8298,
+          "mots": 1258
+        },
+        {
+          "n": 26,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/26",
+          "heading": "Zweites Capitel.",
+          "caracteres": 8115,
+          "mots": 1199
+        },
+        {
+          "n": 27,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/27",
+          "heading": "Drittes Capitel.",
+          "caracteres": 12068,
+          "mots": 1858
+        },
+        {
+          "n": 28,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/28",
+          "heading": "Viertes Capitel.",
+          "caracteres": 7616,
+          "mots": 1161
+        },
+        {
+          "n": 29,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/29",
+          "heading": "Fünftes Capitel.",
+          "caracteres": 6904,
+          "mots": 1038
+        },
+        {
+          "n": 30,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/30",
+          "heading": "Sechstes Capitel.",
+          "caracteres": 12681,
+          "mots": 1898
+        },
+        {
+          "n": 31,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/31",
+          "heading": "Siebentes Capitel.",
+          "caracteres": 6941,
+          "mots": 1031
+        },
+        {
+          "n": 32,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/32",
+          "heading": "Achtes Capitel.",
+          "caracteres": 9386,
+          "mots": 1465
+        },
+        {
+          "n": 33,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/33",
+          "heading": "Neuntes Capitel.",
+          "caracteres": 9082,
+          "mots": 1387
+        },
+        {
+          "n": 34,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/34",
+          "heading": "Zehntes Capitel.",
+          "caracteres": 11363,
+          "mots": 1743
+        },
+        {
+          "n": 35,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/35",
+          "heading": "Eilftes Capitel.",
+          "caracteres": 13928,
+          "mots": 2067
+        },
+        {
+          "n": 36,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/36",
+          "heading": "Zwölftes Capitel.",
+          "caracteres": 19064,
+          "mots": 2902
+        },
+        {
+          "n": 37,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/37",
+          "heading": "Dreizehntes Capitel.",
+          "caracteres": 13176,
+          "mots": 1970
+        },
+        {
+          "n": 38,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/38",
+          "heading": "Vierzehntes Capitel.",
+          "caracteres": 8811,
+          "mots": 1345
+        },
+        {
+          "n": 39,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/39",
+          "heading": "Funfzehntes Capitel.",
+          "caracteres": 6708,
+          "mots": 1001
+        },
+        {
+          "n": 40,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/40",
+          "heading": "Sechzehntes Capitel.",
+          "caracteres": 8954,
+          "mots": 1400
+        },
+        {
+          "n": 41,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/41",
+          "heading": "Siebzehntes Capitel.",
+          "caracteres": 8421,
+          "mots": 1283
+        },
+        {
+          "n": 42,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/42",
+          "heading": "Achtzehntes Capitel.",
+          "caracteres": 14039,
+          "mots": 2141
+        },
+        {
+          "n": 43,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/43",
+          "heading": "Neunzehntes Capitel.",
+          "caracteres": 9924,
+          "mots": 1500
+        },
+        {
+          "n": 44,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/44",
+          "heading": "Erstes Capitel.",
+          "caracteres": 25727,
+          "mots": 3995
+        },
+        {
+          "n": 45,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/45",
+          "heading": "Zweites Capitel.",
+          "caracteres": 11953,
+          "mots": 1843
+        },
+        {
+          "n": 46,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/46",
+          "heading": "Drittes Capitel.",
+          "caracteres": 10370,
+          "mots": 1566
+        },
+        {
+          "n": 47,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/47",
+          "heading": "Viertes Capitel.",
+          "caracteres": 16103,
+          "mots": 2492
+        },
+        {
+          "n": 48,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/48",
+          "heading": "Fünftes Capitel.",
+          "caracteres": 20658,
+          "mots": 3256
+        },
+        {
+          "n": 49,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/49",
+          "heading": "Sechstes Capitel.",
+          "caracteres": 12641,
+          "mots": 1915
+        },
+        {
+          "n": 50,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/50",
+          "heading": "Siebentes Capitel.",
+          "caracteres": 9226,
+          "mots": 1451
+        },
+        {
+          "n": 51,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/51",
+          "heading": "Achtes Capitel.",
+          "caracteres": 11225,
+          "mots": 1700
+        },
+        {
+          "n": 52,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/52",
+          "heading": "Neuntes Capitel.",
+          "caracteres": 10542,
+          "mots": 1649
+        },
+        {
+          "n": 53,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/53",
+          "heading": "Zehntes Capitel.",
+          "caracteres": 15905,
+          "mots": 2488
+        },
+        {
+          "n": 54,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/54",
+          "heading": "Eilftes Capitel.",
+          "caracteres": 11930,
+          "mots": 1853
+        },
+        {
+          "n": 55,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/55",
+          "heading": "Zwölftes Capitel.",
+          "caracteres": 5985,
+          "mots": 928
+        },
+        {
+          "n": 56,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/56",
+          "heading": "Dreizehntes Capitel.",
+          "caracteres": 11062,
+          "mots": 1711
+        },
+        {
+          "n": 57,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/57",
+          "heading": "Vierzehntes Capitel.",
+          "caracteres": 16550,
+          "mots": 2565
+        },
+        {
+          "n": 58,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/58",
+          "heading": "Fünfzehntes Capitel.",
+          "caracteres": 9667,
+          "mots": 1480
+        },
+        {
+          "n": 59,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/59",
+          "heading": "Sechzehntes Capitel.",
+          "caracteres": 15187,
+          "mots": 2347
+        },
+        {
+          "n": 60,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/60",
+          "heading": "Siebzehntes Capitel.",
+          "caracteres": 14394,
+          "mots": 2284
+        },
+        {
+          "n": 61,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/61",
+          "heading": "Achtzehntes Capitel.",
+          "caracteres": 8713,
+          "mots": 1367
+        },
+        {
+          "n": 62,
+          "url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/chapter/62",
+          "heading": "Neunzehntes Capitel.",
+          "caracteres": 6605,
+          "mots": 1003
+        }
+      ],
+      "controle_extraction": {
+        "chapitres_caches": 62,
+        "chapitres_egaux_mode_lecture": 62,
+        "chapitres_divergents": [],
+        "artefacts_html_ou_navigation": {},
+        "nul": 0,
+        "remplacement": 0
+      }
+    },
+    "frankenstein_de": {
+      "oeuvre": "Frankenstein oder Der moderne Prometheus",
+      "auteur": "Mary Shelley",
+      "langue_attendue": "de",
+      "statut": "trouvee_et_verifiee",
+      "source": {
+        "nom": "projekt-gutenberg.org (Projekt Gutenberg-DE)",
+        "url_base": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/",
+        "chapitres": 30,
+        "urls_chapitres": [
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/1",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/2",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/3",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/4",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/5",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/6",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/7",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/8",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/9",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/10",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/11",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/12",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/13",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/14",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/15",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/16",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/17",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/18",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/19",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/20",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/21",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/22",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/23",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/24",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/25",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/26",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/27",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/28",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/29",
+          "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/30"
+        ],
+        "traducteur": "Heinz Widtmann (1908)",
+        "edition": "Frankenstein oder Der moderne Prometheus, Deutsch von Heinz Widtmann, 1908 (1er tirage 1908) ; Einführung 1831 incluse"
+      },
+      "fichier_candidat": "work/livres_paralleles/candidats/frankenstein_de.txt",
+      "metriques": {
+        "octets": 425659,
+        "sha256": "b3810026bea7b55acd31a5c780d6a7b5b33380bfca859899283787c0c4cb702d",
+        "utf8_valide": true,
+        "erreur_utf8": null,
+        "bom": false,
+        "remplacement": 0,
+        "nul": 0,
+        "mojibake": 0,
+        "controles": 0,
+        "mots": 66481,
+        "caracteres": 418061,
+        "langue_scores": {
+          "en": 0.0163,
+          "fr": 0.0094,
+          "de": 0.1845,
+          "es": 0.0123
+        },
+        "langue_detectee": "de",
+        "premieres_lignes": [
+          "Frankenstein oder Der moderne Prometheus",
+          "Mary Shelley",
+          "Frankenstein",
+          "oder",
+          "Der moderne Prometheus",
+          "Deutsch von Heinz Widtmann"
+        ],
+        "debut": "Frankenstein oder Der moderne Prometheus | Mary Shelley | Frankenstein | oder"
+      },
+      "identite": {
+        "titre_attendus": [
+          "Frankenstein",
+          "moderne Prometheus"
+        ],
+        "auteur_attendu": "Mary Shelley",
+        "titre_present_debut": true,
+        "auteur_present_debut": true,
+        "signatures_attendues": [
+          "Walton",
+          "Frankenstein",
+          "Clerval",
+          "Justine",
+          "Prometheus"
+        ],
+        "signatures_trouvees": [
+          "Walton",
+          "Frankenstein",
+          "Clerval",
+          "Justine",
+          "Prometheus"
+        ],
+        "oeuvre_identifiee": true,
+        "verdict": "œuvre attendue"
+      },
+      "original_en": {
+        "fichier": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_en.txt",
+        "octets": 421633,
+        "mots": 75158,
+        "sha256": "06c37d2c52d208d3d81eb12c3b10b5edbd7728b73554325ddceadbe2fb427e77",
+        "langue_detectee": "en"
+      },
+      "ratio_mots_traduction_sur_en": 0.8845,
+      "ratio_caracteres_traduction_sur_en": 0.9967,
+      "ratio_plausible": true,
+      "ratio_caracteres_plausible": true,
+      "explication_ratio": null,
+      "chapitres": [
+        {
+          "n": 1,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/1",
+          "heading": "Titelseite",
+          "caracteres": 113,
+          "mots": 15
+        },
+        {
+          "n": 2,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/2",
+          "heading": "Einführung",
+          "caracteres": 6861,
+          "mots": 1031
+        },
+        {
+          "n": 3,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/3",
+          "heading": "1. Brief",
+          "caracteres": 6043,
+          "mots": 935
+        },
+        {
+          "n": 4,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/4",
+          "heading": "2. Brief",
+          "caracteres": 3800,
+          "mots": 590
+        },
+        {
+          "n": 5,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/5",
+          "heading": "3. Brief",
+          "caracteres": 1874,
+          "mots": 299
+        },
+        {
+          "n": 6,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/6",
+          "heading": "4. Brief",
+          "caracteres": 16583,
+          "mots": 2625
+        },
+        {
+          "n": 7,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/7",
+          "heading": "1. Kapitel",
+          "caracteres": 9971,
+          "mots": 1583
+        },
+        {
+          "n": 8,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/8",
+          "heading": "2. Kapitel",
+          "caracteres": 11509,
+          "mots": 1754
+        },
+        {
+          "n": 9,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/9",
+          "heading": "3. Kapitel",
+          "caracteres": 15883,
+          "mots": 2453
+        },
+        {
+          "n": 10,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/10",
+          "heading": "4. Kapitel",
+          "caracteres": 14176,
+          "mots": 2189
+        },
+        {
+          "n": 11,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/11",
+          "heading": "5. Kapitel",
+          "caracteres": 13678,
+          "mots": 2221
+        },
+        {
+          "n": 12,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/12",
+          "heading": "6. Kapitel",
+          "caracteres": 16170,
+          "mots": 2529
+        },
+        {
+          "n": 13,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/13",
+          "heading": "7. Kapitel",
+          "caracteres": 21295,
+          "mots": 3413
+        },
+        {
+          "n": 14,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/14",
+          "heading": "8. Kapitel",
+          "caracteres": 18281,
+          "mots": 2889
+        },
+        {
+          "n": 15,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/15",
+          "heading": "9. Kapitel",
+          "caracteres": 12912,
+          "mots": 2052
+        },
+        {
+          "n": 16,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/16",
+          "heading": "10. Kapitel",
+          "caracteres": 13541,
+          "mots": 2201
+        },
+        {
+          "n": 17,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/17",
+          "heading": "11. Kapitel",
+          "caracteres": 16128,
+          "mots": 2630
+        },
+        {
+          "n": 18,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/18",
+          "heading": "12. Kapitel",
+          "caracteres": 12355,
+          "mots": 1960
+        },
+        {
+          "n": 19,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/19",
+          "heading": "13. Kapitel",
+          "caracteres": 11162,
+          "mots": 1788
+        },
+        {
+          "n": 20,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/20",
+          "heading": "14. Kapitel",
+          "caracteres": 10724,
+          "mots": 1665
+        },
+        {
+          "n": 21,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/21",
+          "heading": "15. Kapitel",
+          "caracteres": 13258,
+          "mots": 2126
+        },
+        {
+          "n": 22,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/22",
+          "heading": "16. Kapitel",
+          "caracteres": 18989,
+          "mots": 3094
+        },
+        {
+          "n": 23,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/23",
+          "heading": "17. Kapitel",
+          "caracteres": 11401,
+          "mots": 1867
+        },
+        {
+          "n": 24,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/24",
+          "heading": "18. Kapitel",
+          "caracteres": 10715,
+          "mots": 1656
+        },
+        {
+          "n": 25,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/25",
+          "heading": "19. Kapitel",
+          "caracteres": 9620,
+          "mots": 1509
+        },
+        {
+          "n": 26,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/26",
+          "heading": "20. Kapitel",
+          "caracteres": 20648,
+          "mots": 3328
+        },
+        {
+          "n": 27,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/27",
+          "heading": "21. Kapitel",
+          "caracteres": 20201,
+          "mots": 3238
+        },
+        {
+          "n": 28,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/28",
+          "heading": "22. Kapitel",
+          "caracteres": 19385,
+          "mots": 3075
+        },
+        {
+          "n": 29,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/29",
+          "heading": "23. Kapitel",
+          "caracteres": 13956,
+          "mots": 2263
+        },
+        {
+          "n": 30,
+          "url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein-oder-der-moderne-prometheus/chapter/30",
+          "heading": "24. Kapitel",
+          "caracteres": 46359,
+          "mots": 7439
+        }
+      ],
+      "controle_extraction": {
+        "chapitres_caches": 30,
+        "chapitres_egaux_mode_lecture": 30,
+        "chapitres_divergents": [],
+        "artefacts_html_ou_navigation": {},
+        "nul": 0,
+        "remplacement": 0
+      }
+    }
+  },
+  "controles_negatifs": {
+    "oeuvre_differente": [
+      {
+        "texte_testé": "work/livres_paralleles/candidats/pride_prejudice_de.txt",
+        "œuvre_attendue_simulee": "Die Verwandlung",
+        "resultat": {
+          "titre_attendus": [
+            "Die Verwandlung",
+            "Verwandlung"
+          ],
+          "auteur_attendu": "Franz Kafka",
+          "titre_present_debut": false,
+          "auteur_present_debut": false,
+          "signatures_attendues": [
+            "Gregor Samsa",
+            "Ungeziefer",
+            "Grete",
+            "Samsa"
+          ],
+          "signatures_trouvees": [],
+          "oeuvre_identifiee": false,
+          "verdict": "autre œuvre"
+        },
+        "echec_titre_contenance": true
+      },
+      {
+        "texte_testé": "work/livres_paralleles/candidats/metamorphosis_de.txt",
+        "œuvre_attendue_simulee": "Frankenstein oder Der moderne Prometheus",
+        "resultat": {
+          "titre_attendus": [
+            "Frankenstein",
+            "moderne Prometheus"
+          ],
+          "auteur_attendu": "Mary Shelley",
+          "titre_present_debut": false,
+          "auteur_present_debut": false,
+          "signatures_attendues": [
+            "Walton",
+            "Frankenstein",
+            "Clerval",
+            "Justine",
+            "Prometheus"
+          ],
+          "signatures_trouvees": [],
+          "oeuvre_identifiee": false,
+          "verdict": "autre œuvre"
+        },
+        "echec_titre_contenance": true
+      },
+      {
+        "texte_testé": "work/livres_paralleles/candidats/frankenstein_de.txt",
+        "œuvre_attendue_simulee": "Stolz und Vorurtheil",
+        "resultat": {
+          "titre_attendus": [
+            "Stolz und Vorurtheil",
+            "Stolz und Vorurteil"
+          ],
+          "auteur_attendu": "Jane Austen",
+          "titre_present_debut": false,
+          "auteur_present_debut": false,
+          "signatures_attendues": [
+            "Bennet",
+            "Darcy",
+            "Bingley",
+            "Elisabeth",
+            "Elizabeth"
+          ],
+          "signatures_trouvees": [
+            "Elisabeth"
+          ],
+          "oeuvre_identifiee": false,
+          "verdict": "autre œuvre"
+        },
+        "echec_titre_contenance": true
+      }
+    ],
+    "candidats": {
+      "metamorphosis_de": {
+        "langue_detectee": "de",
+        "langue_attendue": "de",
+        "langue_conforme": true,
+        "utf8_valide": true,
+        "remplacement": 0,
+        "nul": 0,
+        "mojibake": 0,
+        "controles": 0,
+        "identite": {
+          "titre_attendus": [
+            "Die Verwandlung",
+            "Verwandlung"
+          ],
+          "auteur_attendu": "Franz Kafka",
+          "titre_present_debut": true,
+          "auteur_present_debut": true,
+          "signatures_attendues": [
+            "Gregor Samsa",
+            "Ungeziefer",
+            "Grete",
+            "Samsa"
+          ],
+          "signatures_trouvees": [
+            "Gregor Samsa",
+            "Ungeziefer",
+            "Grete",
+            "Samsa"
+          ],
+          "oeuvre_identifiee": true,
+          "verdict": "œuvre attendue"
+        }
+      },
+      "pride_prejudice_de": {
+        "langue_detectee": "de",
+        "langue_attendue": "de",
+        "langue_conforme": true,
+        "utf8_valide": true,
+        "remplacement": 0,
+        "nul": 0,
+        "mojibake": 0,
+        "controles": 0,
+        "identite": {
+          "titre_attendus": [
+            "Stolz und Vorurtheil",
+            "Stolz und Vorurteil"
+          ],
+          "auteur_attendu": "Jane Austen",
+          "titre_present_debut": true,
+          "auteur_present_debut": true,
+          "signatures_attendues": [
+            "Bennet",
+            "Darcy",
+            "Bingley",
+            "Elisabeth",
+            "Elizabeth"
+          ],
+          "signatures_trouvees": [
+            "Bennet",
+            "Darcy",
+            "Bingley",
+            "Elisabeth"
+          ],
+          "oeuvre_identifiee": true,
+          "verdict": "œuvre attendue"
+        }
+      },
+      "frankenstein_de": {
+        "langue_detectee": "de",
+        "langue_attendue": "de",
+        "langue_conforme": true,
+        "utf8_valide": true,
+        "remplacement": 0,
+        "nul": 0,
+        "mojibake": 0,
+        "controles": 0,
+        "identite": {
+          "titre_attendus": [
+            "Frankenstein",
+            "moderne Prometheus"
+          ],
+          "auteur_attendu": "Mary Shelley",
+          "titre_present_debut": true,
+          "auteur_present_debut": true,
+          "signatures_attendues": [
+            "Walton",
+            "Frankenstein",
+            "Clerval",
+            "Justine",
+            "Prometheus"
+          ],
+          "signatures_trouvees": [
+            "Walton",
+            "Frankenstein",
+            "Clerval",
+            "Justine",
+            "Prometheus"
+          ],
+          "oeuvre_identifiee": true,
+          "verdict": "œuvre attendue"
+        }
+      }
+    }
+  },
+  "fichiers_faux_actuels": {
+    "dracula_fr_faux_verifie": {
+      "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/dracula/dracula_fr.txt",
+      "oeuvre_attendue": "Dracula",
+      "langue_attendue": "fr",
+      "langue_detectee": "en",
+      "langue_scores": {
+        "en": 0.2764,
+        "fr": 0.0007,
+        "de": 0.0003,
+        "es": 0.0007
+      },
+      "echec_detection_langue": true,
+      "octets": 87871,
+      "mots": 14646,
+      "sha256": "e84effd9eab11c0b8cc5038fb43905ec46c6f53559c3ada93b5635c9c2dc0544",
+      "debut": "﻿The Project Gutenberg eBook of Vocations Explained: Matrimony, Virginity, the Religious State and the Priesthood | This ebook is for the use of anyone anywhere in the United States and | most other parts of the world at no cost and with almost no restrictions | whatsoever. You may copy it, give it away or re-use it under the terms",
+      "identite": {
+        "titre_attendus": [
+          "Dracula"
+        ],
+        "auteur_attendu": "Bram Stoker",
+        "titre_present_debut": false,
+        "auteur_present_debut": false,
+        "signatures_attendues": [
+          "Dracula",
+          "Van Helsing",
+          "Mina",
+          "Harker",
+          "Transylvanie",
+          "Transylvania",
+          "Comte",
+          "vampire"
+        ],
+        "signatures_trouvees": [],
+        "oeuvre_identifiee": false,
+        "verdict": "autre œuvre"
+      },
+      "verdict": "faux : mauvaise langue + autre œuvre"
+    },
+    "metamorphosis_de_faux_verifie": {
+      "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt",
+      "oeuvre_attendue": "Die Verwandlung",
+      "langue_attendue": "de",
+      "langue_detectee": "en",
+      "langue_scores": {
+        "en": 0.2932,
+        "fr": 0.0001,
+        "de": 0.0,
+        "es": 0.0003
+      },
+      "echec_detection_langue": true,
+      "octets": 809302,
+      "mots": 137595,
+      "sha256": "b7819f02d45517e88857cc63a2a193dc2d1706916be8157d4edaed6442b3183d",
+      "debut": "﻿The Project Gutenberg eBook of Library Work with Children | This ebook is for the use of anyone anywhere in the United States and | most other parts of the world at no cost and with almost no restrictions | whatsoever. You may copy it, give it away or re-use it under the terms",
+      "identite": {
+        "titre_attendus": [
+          "Die Verwandlung",
+          "Verwandlung"
+        ],
+        "auteur_attendu": "Franz Kafka",
+        "titre_present_debut": false,
+        "auteur_present_debut": false,
+        "signatures_attendues": [
+          "Gregor Samsa",
+          "Ungeziefer",
+          "Grete",
+          "Samsa"
+        ],
+        "signatures_trouvees": [],
+        "oeuvre_identifiee": false,
+        "verdict": "autre œuvre"
+      },
+      "verdict": "faux : mauvaise langue + autre œuvre"
+    },
+    "pride_prejudice_de_faux_verifie": {
+      "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt",
+      "oeuvre_attendue": "Stolz und Vorurtheil",
+      "langue_attendue": "de",
+      "langue_detectee": "en",
+      "langue_scores": {
+        "en": 0.3035,
+        "fr": 0.0004,
+        "de": 0.0,
+        "es": 0.0004
+      },
+      "echec_detection_langue": true,
+      "octets": 705378,
+      "mots": 122551,
+      "sha256": "7ecb19f643cddb6cd82ab793ee4f7a61392e87322c91af0d611bcba89d85ad53",
+      "debut": "*** START OF THE PROJECT GUTENBERG EBOOK 42671 *** | Note: Project Gutenberg also has an HTML version of this | file which includes the original illustrations. | See 42671-h.htm or 42671-h.zip:",
+      "identite": {
+        "titre_attendus": [
+          "Stolz und Vorurtheil",
+          "Stolz und Vorurteil"
+        ],
+        "auteur_attendu": "Jane Austen",
+        "titre_present_debut": false,
+        "auteur_present_debut": false,
+        "signatures_attendues": [
+          "Bennet",
+          "Darcy",
+          "Bingley",
+          "Elisabeth",
+          "Elizabeth"
+        ],
+        "signatures_trouvees": [
+          "Bennet",
+          "Darcy",
+          "Bingley",
+          "Elizabeth"
+        ],
+        "oeuvre_identifiee": true,
+        "verdict": "œuvre attendue (indices partiels)"
+      },
+      "verdict": "faux : mauvaise langue"
+    },
+    "frankenstein_de_faux_non_verifie": {
+      "chemin": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_corpus/frankenstein/frankenstein_de.txt",
+      "oeuvre_attendue": "Frankenstein oder Der moderne Prometheus",
+      "langue_attendue": "de",
+      "langue_detectee": "en",
+      "langue_scores": {
+        "en": 0.296,
+        "fr": 0.0,
+        "de": 0.0,
+        "es": 0.0
+      },
+      "echec_detection_langue": true,
+      "octets": 340534,
+      "mots": 62668,
+      "sha256": "3fc2b2abdb88c9ab66d32578947c273e28873e744baf78ba85e74ea95818caba",
+      "debut": "*** START OF THE PROJECT GUTENBERG EBOOK 46762 *** | Note: Project Gutenberg also has an HTML version of this | file which includes the original illustrations. | See 46762-h.htm or 46762-h.zip:",
+      "identite": {
+        "titre_attendus": [
+          "Frankenstein",
+          "moderne Prometheus"
+        ],
+        "auteur_attendu": "Mary Shelley",
+        "titre_present_debut": false,
+        "auteur_present_debut": false,
+        "signatures_attendues": [
+          "Walton",
+          "Frankenstein",
+          "Clerval",
+          "Justine",
+          "Prometheus"
+        ],
+        "signatures_trouvees": [],
+        "oeuvre_identifiee": false,
+        "verdict": "autre œuvre"
+      },
+      "verdict": "faux : mauvaise langue + autre œuvre"
+    }
+  },
+  "a_integrer_dans_data": [
+    {
+      "oeuvre": "Die Verwandlung",
+      "langue": "de",
+      "candidat": "work/livres_paralleles/candidats/metamorphosis_de.txt",
+      "cible_corpus_verifie": "Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt",
+      "octets": 123737,
+      "mots": 19158,
+      "sha256": "739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b"
+    },
+    {
+      "oeuvre": "Stolz und Vorurtheil",
+      "langue": "de",
+      "candidat": "work/livres_paralleles/candidats/pride_prejudice_de.txt",
+      "cible_corpus_verifie": "Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt",
+      "octets": 662639,
+      "mots": 98951,
+      "sha256": "91694e206cbe9a654b3ce5c04237fc8b0c86f62633da19f65b231b0729a57251"
+    },
+    {
+      "oeuvre": "Frankenstein oder Der moderne Prometheus",
+      "langue": "de",
+      "candidat": "work/livres_paralleles/candidats/frankenstein_de.txt",
+      "cible_corpus_verifie": "Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt",
+      "octets": 425659,
+      "mots": 66481,
+      "sha256": "b3810026bea7b55acd31a5c780d6a7b5b33380bfca859899283787c0c4cb702d"
+    }
+  ],
+  "limites": [
+    "Dracula FR reste bloqué : aucune source autorisée ne fournit de traduction française (la traduction Paul-Margueritte 1920 est un lien rouge sur fr.wikisource ; Gutenberg.org n'a que l'anglais et le hongrois).",
+    "Les 3 textes DE proviennent de Projekt Gutenberg-DE (site WordPress récent) : le texte est extrait du HTML des chapitres, pas d'un fichier texte source ; les paragraphes sont reconstitués (une ligne vide entre paragraphes), les espaces internes normalisés, et un en-tête de 2 lignes (titre, auteur) est ajouté.",
+    "Les originaux EN sont lus dans Panini/data/gutenberg_multilingual_verified/ (lecture seule ; le chemin Qtrinet/data/gutenberg_multilingual_verified n'existe pas dans ce workspace).",
+    "Le contrôle de langue est statistique (mots-outils), pas un jugement humain ; le ratio n'établit pas la fidélité phrase à phrase.",
+    "zeno.org est injoignable (ConnectTimeout) : il n'a donc pas été possible de comparer une seconde source allemande.",
+    "Projekt Gutenberg-DE annonce pour Kafka un chapitrage site « Titelseite » + « Kapitel 2 » (le corps contient tout le texte) ; les 3 sections originales ne sont pas numérotées dans le HTML extrait."
+  ],
+  "ce_qui_pourrait_etre_faux": [
+    "Ratio hors plage pour Orgueil et Préjugés : la traduction de 1830 de Louise Marezoll se présente comme « frei nach dem Englischen » (libre) et peut être condensée ; un écart 0,85–1,15 ne serait pas une preuve de falsification.",
+    "Frankenstein DE inclut l'Einführung de 1831, absente de l'original EN PG 84 (le ratio est légèrement gonflé par cet appareil).",
+    "L'extraction HTML PG-DE peut perdre des séparateurs de sections ou des notes de bas de page absentes du bloc chapitre ; les caractères et la langue ont été mesurés sur le texte écrit.",
+    "Dracula FR n'a pas de candidat : le corpus reste incomplet pour cette œuvre."
+  ]
+}

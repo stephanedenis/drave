@@ -93,6 +93,7 @@ mod episodique;
 mod bus;
 mod sha256;
 mod rsn;
+mod rsn_blocs;
 
 use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
 use gguf::Gguf;
@@ -124,6 +125,37 @@ fn rapport_hebb_diff(mdl: &model::Model) {
 
 fn main() {
     let mut args: Vec<String> = std::env::args().collect();
+    // N6.6f suite : le moteur Rust exécute les blocs RSN `identite` et `flou` sur une
+    // entrée STRUCTURÉE (`{atomes, ordre, niveaux, degres, inconnus, contenus}`, et en
+    // option confiance/fonction/langue). Le document canonique est imprimé sur stdout
+    // (octets identiques à `rsn_blocs.executer_sur_entree`) ; la trace (hash, produit,
+    // sorties des blocs) est imprimée sur stderr. Un refus est nommé, code 3.
+    if args.get(1).map(|s| s.as_str()) == Some("--rsn-entree") {
+        let f = match args.get(2) {
+            Some(f) => f.clone(),
+            None => {
+                eprintln!("usage: drave --rsn-entree ENTREE.json [--rsn-blocs identite,flou]");
+                std::process::exit(2);
+            }
+        };
+        let blocs = args.iter().position(|a| a == "--rsn-blocs")
+            .and_then(|i| args.get(i + 1)).map(|s| s.as_str());
+        let t = std::fs::read_to_string(&f).unwrap_or_else(|e| {
+            eprintln!("REFUS RSN : RSN_LISIBLE ({e})");
+            std::process::exit(3);
+        });
+        match rsn_blocs::executer_entree(&t, blocs) {
+            Ok(r) => {
+                println!("{}", r.document_canonique);
+                eprintln!("RSN TRACE : {}", r.trace_json);
+            }
+            Err(e) => {
+                eprintln!("REFUS RSN : {} ({})", e.code, e.message);
+                std::process::exit(3);
+            }
+        }
+        return;
+    }
     if args.get(1).map(|s| s.as_str()) == Some("--rsn-doc") {
         let f = match args.get(2) {
             Some(f) => f.clone(),

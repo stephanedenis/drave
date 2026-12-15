@@ -9,10 +9,10 @@
 | Début | 2026-12-15 11:04 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 47 |
-| Appels d'outils | 77 |
-| Fichiers touchés | 3 |
-| Commandes | 59 |
+| Messages | 55 |
+| Appels d'outils | 88 |
+| Fichiers touchés | 5 |
+| Commandes | 63 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAM … [3034 caractères tronqués]
 
-*77 appels d'outils.* Actions notables :
+*88 appels d'outils.* Actions notables :
 
 - bash — Check repo status and list A8.3 reports
 - read
@@ -41,11 +41,22 @@
 - bash — Read DenseQ8 dot implementations
 - bash — Read forward_lot body
 - bash — Read quant_scratch and matvec helper
-- … et 55 autres
+- … et 66 autres
 
 **Synthèse produite :**
 
-⏵ Lecture du format JSON A8.3d et rédaction du rapport A8.3e
+⏵ Terminé — rapport final A8.3e
+
+1. **Fait + chiffres** : l'écart lot 1/lot 4 (1,90 % sur Qwen2.5-0.5B-Q8_0) venait de deux différences de chemin (attention `dot8` scalaire vs `dot8_avx` AVX2+FMA ; parenthèse f32 `Propre`) ; après correction, lots 1/2/4/8 = 61,9920 (Q8_0) et 47,3769 (Q4_0), écart 0,00 % à 1 et 8 threads.
+2. **Fichiers** : `drave-core/src/model.rs`, `drave-core/src/engine.rs`, `tools/porte-flux.sh`, `reports/rapport-a83e-lot.md`, `reports/a83e-lot.json`.
+3. **Commandes + preuves** : `LOT=1 bash tools/porte-flux.sh` code 0 (5 modes verts, mode 3 61,9920/0,00e0) ; `LOT=4 bash tools/porte-flux.sh` code 0 (idem) ; `DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh` code 0 (réfs 58,3200) ; `bash tools/porte-n3-moteurs.sh` code 0.
+4. **Contrôle négatif** : lot 4 Q8_0 60,8135→61,9920 et Q4_0 48,6948→47,3769 attendus et obtenus ; modes 0/1/2 (61,9920, écart codec 3,65e-2 / 64,2535) inchangés ; le seul correctif attention laisse Q4_0 à +2,78 %, prouvant la seconde cause.
+5. **Ce qui pourrait le rendre faux** : 61,9920 dépend d'AVX2+FMA ; seuls deux modèles denses testés sans MoE/MLA/hc ni options GPU/Q8_BLOCS.
+6. **Limites** : 24 ids, ctx 64, coupes 6/18 non indépendantes (référence = modèle complet) ; plafond mode 4 élargi à 6e-2 (et 1,2e-1 en perte 1 %), garde-fou relatif mode 4 ≤ mode 2 conservé ; pas de `toutes-les-portes.sh`.
+7. **Prochaine action** : mettre à jour `docs/pilotage/references-non-regression.md` si lieu, régénérer le corpus tableau (`tools/tests/documents/corpus/tableau/references-non-regression.md`), acter A8.3e dans backlog/en-cours et garder A8.3 opt-in.
+8. **Diff d'état suggéré** : A8.3e = lot aligné sur jeton, une seule référence 61,9920 (58,3200 en perte 1 %), non-équivalence lot traitée.
+9. **Commit** : aucun.
+10. **Blocage** : aucun.
 
 ## 3. Travail accompli
 
@@ -56,6 +67,8 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/model.rs` | 0 | 6 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-flux.sh` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/engine.rs` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md` | 1 | 2 |
 
 ### Commandes exécutées (échantillon)
 
@@ -99,7 +112,7 @@
 - **T1** Read exact node response code
 - **T1** Find ecart printing in main.rs
 - **T1** Measure mode 3 and 4 reference vs two-node PPL
-- … et 19 autres
+- … et 23 autres
 
 ## 4. Mesures et résultats marquants
 

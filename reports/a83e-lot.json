@@ -1,0 +1,126 @@
+{
+  "ligne": "A8.3e",
+  "date": "2026-12-15",
+  "dispositif": {
+    "modele": "Qwen2.5-0.5B-Q8_0",
+    "second_modele": "Qwen2.5-0.5B-Q4_0",
+    "porte": "tools/porte-flux.sh (--ppl-reparti, mode 3 --lot / mode 4 --flux-blocs)",
+    "lots": [1, 2, 4, 8],
+    "threads": [1, 8],
+    "coupe": "couches-locales 6/12/18 (la reference locale est le modele complet)",
+    "ids": 24,
+    "ctx": 64,
+    "build": "cargo build --release (profil release)"
+  },
+  "causes": {
+    "1_produit_scalaire_attention": {
+      "ou": "drave-core/src/model.rs, forward_lot (l. 6395 et 6429) vs forward (point l. 7818-7824)",
+      "avant": "forward() utilise point = dot8_avx (AVX2+FMA) ; forward_lot utilisait dot8 (scalaire, 8 accumulateurs) : ordre de somme et FMA differents sur les scores d'attention",
+      "apres": "forward_lot utilise le meme point que forward (dot8_avx si AVX2+FMA, sinon dot8)",
+      "effet": "Q8_0 f32, lot 1 = 61.9920 vs lot 4 = 60.8135 (-1.90 %) ; apres : 61.9920 aux lots 1,2,4,8 (0.00 %)"
+    },
+    "2_parentheses_source_propre": {
+      "ou": "drave-core/src/engine.rs, branche mode == 5 (l. 503-527) vs branche mode == 3 (l. 568-611)",
+      "avant": "Propre : (dot_chunked * scale) * sx cote lot contre dot_chunked * (scale * sx) cote jeton (multiplication f32 non associative)",
+      "apres": "meme parenthese et meme ordre que le mode 3 pour Q8_0, PropreBloc et Propre",
+      "effet": "Q4_0 (Source8::Propre), apres le seul correctif attention : lot 1 = 47.3769 vs lot 4 = 48.6948 (+2.78 %) ; apres : 47.3769 aux lots 1,2,4,8 (0.00 %)"
+    }
+  },
+  "mesures": {
+    "q8_0_f32_avant": {
+      "lot_1": 61.9920,
+      "lot_4": 60.8135,
+      "ecart_pct": -1.90,
+      "mode_3_ecart_deux_noeuds": 0.0,
+      "mode_4_ref": 60.8135,
+      "mode_4_deux_noeuds": 60.5427,
+      "mode_4_ecart": 0.00445
+    },
+    "q8_0_f32_apres": {
+      "lots_1_2_4_8": 61.9920,
+      "lot_1_vs_lot_4_ecart_pct": 0.0,
+      "deux_noeuds_mode_3": 61.9920,
+      "ecart_deux_noeuds_mode_3": 0.0,
+      "mode_4_deux_noeuds": 64.2535,
+      "mode_4_ecart": 0.0365,
+      "determinisme_lot_4_deux_mesures": [61.9920, 61.9920],
+      "threads_1_lot_1_et_4": [61.9920, 61.9920],
+      "coupes_6_12_18_lot_1_et_4": [61.9920, 61.9920]
+    },
+    "q4_0_source_propre": {
+      "avant_correctif_parentheses_lot_1": 47.3769,
+      "avant_correctif_parentheses_lot_4": 48.6948,
+      "avant_correctif_parentheses_ecart_pct": 2.78,
+      "apres_lots_1_2_4_8": 47.3769,
+      "apres_ecart_pct": 0.0
+    },
+    "regime_perte_1": {
+      "lots_1_4_ref_avant": 62.7357,
+      "lots_1_4_ref_apres": 58.3200,
+      "mode_3_ecart_deux_noeuds_apres": 0.0,
+      "mode_2_deux_noeuds": 64.9975,
+      "mode_2_ecart": 0.114,
+      "mode_4_lot_1_et_4_deux_noeuds": 64.9975,
+      "mode_4_ecart": 0.114
+    }
+  },
+  "controle_negatif": {
+    "ce_que_la_correction_devait_changer": [
+      "Q8_0 f32 : lot 4 devait quitter 60.8135 et rejoindre 61.9920 (= lot 1/mode 0) — obtenu 61.9920",
+      "Q4_0 : lot 4 devait quitter 48.6948 et rejoindre 47.3769 — obtenu 47.3769",
+      "mode 4 lot 4 : reference devait suivre les modes 0/1/2 a 61.9920 — obtenu 61.9920",
+      "regime perte 1 % : modes 3/4 devaient rejoindre 58.3200 — obtenu 58.3200"
+    ],
+    "ce_que_la_correction_ne_devait_pas_changer": [
+      "mode 0/1 : 61.9920 avant et apres",
+      "mode 2 : reference 61.9920 et ecart codec 3.65e-2 (deux noeuds 64.2535) avant et apres",
+      "mode 3 a deux noeuds : ecart exact 0.00e0 avant et apres",
+      "mode 4 a deux noeuds : meme valeur que le mode 2 (64.2535, 3.65e-2) apres ; l'ancien 4.45e-3 (60.5427) etait un artefact de la divergence de chemin"
+    ],
+    "contre_controle_du_diagnostic": "Le correctif attention seul laisse Q4_0 lot 4 a 48.6948 (+2.78 %) : l'ecart n'etait donc pas entierement le produit scalaire d'attention ; apres le correctif de parenthese, lot 4 = 47.3769. Deux causes distinctes, toutes deux alignees sur le chemin jeton."
+  },
+  "references_changees": {
+    "tools/porte-flux.sh": {
+      "mode_3_ref_f32": "60.8135 -> 61.9920",
+      "mode_4_ref_f32": "60.8135 -> 61.9920",
+      "mode_3_4_ref_perte_1": "62.7357 -> 58.3200",
+      "mode_4_plafond_f32": "1e-2 -> 6e-2 (mesure 3.65e-2, egal au mode 2 meme codec)",
+      "mode_4_plafond_perte_1": "4e-2 -> 1.2e-1 (mesure 1.14e-1, egal au mode 2 meme codec)"
+    },
+    "a_signaler_a_l_agent_principal": [
+      "reports/rapport-a83c-lot.md et reports/rapport-a83d-lot-threads.md gardent 60.8135/62.7357 comme recits historiques (non modifies, hors fichiers autorises)",
+      "tools/tests/documents/corpus/tableau/references-non-regression.md contient encore la ligne ancienne mode 4 4.45e-3 (ref 60.8135 / deux noeuds 60.5427) — non modifie, hors fichiers autorises",
+      "docs/pilotage/references-non-regression.md ne porte pas ces nombres dans ses sections lues, mais toute reference pedagogique au lot 60.8135 doit passer a 61.9920",
+      "docs/pilotage/backlog/A8.3-defaut.md : la phrase « reduire la non-equivalence du lot » est desormais traitee (A8.3e) ; laisser A8.3 opt-in"
+    ]
+  },
+  "preuves_portes": {
+    "LOT_1_porte_flux": "code 0 : 5 modes verts (mode 3 ref 61.9920 / deux noeuds 61.9920, ecart 0.00e0 ; mode 4 3.65e-2)",
+    "LOT_4_porte_flux": "code 0 : 5 modes verts (mode 3 ref 61.9920 / deux noeuds 61.9920, ecart 0.00e0 ; mode 4 3.65e-2)",
+    "DRAVE_PERTE_MAX_1_LOT_4_porte_flux": "code 0 : 5 modes verts (refs 58.3200 ; modes 3 ecart 0.00e0 ; modes 2/4 1.14e-1)",
+    "porte_n3_moteurs": "code 0 : Rust vs numpy 2.980e-07/3.576e-07/2.980e-07 <= 1e-4, controle defaut vs flou 3.730e-03"
+  },
+  "ce_qui_pourrait_le_rendre_faux": [
+    "Reference 61.9920 depend de la presence d'AVX2+FMA (chemin point) ; sur une machine sans AVX2+FMA, les deux chemins restent alignes (dot8 scalaire) mais le chiffre epingle peut differer — non mesure ici",
+    "Deux modeles seulement (Q8_0 emprunte, Q4_0 via Source8::Propre), 24 ids, ctx 64, pas de MoE/MLA/hyper-connexions, pas de DRAVE_GPU_TETE/KV, pas de DRAVE_Q8_BLOCS",
+    "La « seconde coupe » 6/18 ne change pas la reference locale (modele complet) et le transport mode 3 est f32 exact : l'egalite de PPL y est attendue par construction, elle ne teste pas une autre coupe du modele",
+    "Le mode 4 a vu son plafond elargi (1e-2 -> 6e-2) : l'ancien 4.45e-3 etait compense par l'erreur de chemin ; le garde-fou restant est relatif (mode 4 <= mode 2, meme codec)",
+    "Seules les portes requises ont ete rejouees (porte-flux, porte-n3-moteurs) ; la suite complete toutes-les-portes n'a pas ete lancee dans la timebox",
+    "L'egalite bit a bit est etablie sur ce build/machine ; un autre compilateur/LLVM ou une autre architecture peut changer les arrondis, meme si les deux chemins appellent la meme fonction"
+  ],
+  "limites": [
+    "PPL n'est pas qualite : aligner le chemin lot sur le jeton ne dit rien de la qualite du modele, seulement de l'egalite des chemins",
+    "Le correctif ne touchait que deux differences observees sur Qwen2.5 dense ; un autre noyau/architecture pourrait avoir d'autres differences non testees",
+    "Les mesures de gap avant (60.8135, 48.6948) ont ete faites sur la meme machine et le meme dispositif, avant/apres correctif, pas sur une autre machine",
+    "Timebox 45 min : pas de mesure de debit avant/apres ; le produit scalaire AVX2+FMA etant deja utilise par le jeton, le lot ne devrait pas regresser (voire accelerer les scores d'attention)"
+  ],
+  "reproduction": [
+    "cargo build --release --manifest-path drave-core/Cargo.toml",
+    "LOT=1 bash tools/porte-flux.sh",
+    "LOT=4 bash tools/porte-flux.sh",
+    "DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh",
+    "bash tools/porte-n3-moteurs.sh",
+    "D=./drave-core/target/release/drave; M=models/Qwen2.5-0.5B-Q8_0.gguf; $D $M --tokenize --fichier data/wikitext2_test.txt --sortie /tmp/ids.txt; $D $M --flux-serveur 49321 --ctx 64 --threads 8 & $D $M --ppl-reparti 127.0.0.1:49321 --couches-locales 12 --limit 24 --ctx 64 --threads 8 --lot 4"
+  ],
+  "verdict": "corrige : les deux causes (produit scalaire d'attention lot = dot8 scalaire contre point AVX2+FMA ; parenthese Propre) sont alignees sur le chemin jeton ; lots 1,2,4,8 et threads 1/8 donnent 61.9920 (Q8_0) et 47.3769 (Q4_0), ecart 0.00 % ; deux references separees deviennent une seule"
+}

@@ -9,10 +9,10 @@
 | Début | 2026-12-15 11:04 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 33 |
-| Appels d'outils | 78 |
-| Fichiers touchés | 1 |
-| Commandes | 76 |
+| Messages | 39 |
+| Appels d'outils | 83 |
+| Fichiers touchés | 2 |
+| Commandes | 79 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Lis AGENTS.md en tête. Interdits : ne touche JAM … [3423 caractères tronqués]
 
-*78 appels d'outils.* Actions notables :
+*83 appels d'outils.* Actions notables :
 
 - bash — Inspect repo state and work directory
 - read
@@ -41,11 +41,21 @@
 - bash — List data directory contents
 - bash — List verified multilingual corpus files
 - bash — Read verified corpus metadata from JSON
-- … et 64 autres
+- … et 69 autres
 
 **Synthèse produite :**
 
-⏵ Correction du ratio en caractères (normalisation CRLF) et finalisation du JSON.
+1/ 3/4 traductions retrouvées et vérifiées : Métamorphose DE 123 737 o / 19 158 mots (ratio mots/EN 0,7583, car. 0,8749, contrôle PG 22367 contenance 10-g 0,9597) ; Orgueil DE 662 639 o / 98 951 mots (0,7752, car. 0,8889, traduction libre Marezoll 1830, 61 chapitres) ; Frankenstein DE 425 659 o / 66 481 mots (0,8845, car. 0,9967, Widtmann 1908) ; Dracula FR bloquée (aucun candidat).
+2/ Fichiers : `work/livres_paralleles/candidats/{metamorphosis_de,pride_prejudice_de,frankenstein_de}.txt` ; `work/livres_paralleles/collecter_traductions_restantes.py` (+ `cache_pgde/`) ; `reports/livres-traductions-restantes.json` ; `reports/rapport-livres-traductions-restantes.md`.
+3/ Preuves : `python3 work/livres_paralleles/collecter_traductions_restantes.py` ; `sha256sum` des 3 candidats (cités dans JSON/fiche) ; JSON valide ; 94/94 chapitres PG-DE égaux au mode lecture, 0 artefact HTML ; langue 0,1738–0,2064, UTF-8 strict, 0 NUL/U+FFFD/mojibake/ctrl.
+4/ Contrôles négatifs : 4/4 faux actuels échouent la langue attendue (tous détectés `en` ; ex. dracula_fr faux `en` 0,2764 vs `fr` ≤ 0,0007) ; 3/3 tests croisés « œuvre différente » → `autre œuvre` (règle stricte titre/auteur ou ≥ 2 signatures, homonyme isolé `Elisabeth` écarté).
+5/ Ce qui pourrait être faux : ratios en mots hors plage pour Kafka/Austen (expliqués par langue/édition libre 1830 ; ratios en caractères dans la plage) ; extraction HTML PG-DE sans 2e source pour Austen/Shelley (zeno timeout) ; Frankenstein inclut l'Einführung 1831 absente de l'EN PG84 ; en-tête synthétique de 2 lignes ajouté ; transcription PG-DE non contrôlée contre l'imprimé.
+6/ Limites : Dracula FR introuvable dans les sources autorisées ; zeno.org ConnectTimeout ; contrôle de langue statistique ; le ratio n'établit pas la fidélité phrase à phrase ; originaux EN lus dans `../Panini/data/gutenberg_multilingual_verified/` (Qtrinet/data ne contient pas ce dossier).
+7/ Prochaine action : le propriétaire intègre les 3 candidats dans `Panini/data/gutenberg_multilingual_verified/{metamorphosis/metamorphosis_de.txt, pride_prejudice/pride_prejudice_de.txt, frankenstein/frankenstein_de.txt}` d'après le JSON (sha256/octets/mots), met à jour métadonnées et rapport D, et cherche une source FR libre de droits pour Dracula.
+8/ Diff d'état suggéré : D — « 3 traductions DE vérifiées (Métamorphose, Orgueil, Frankenstein) ; Dracula FR bloqué ; prochaine action : intégration data/ + source FR ».
+9/ Commit : aucun.
+10/ Blocage nommé : Dracula FR — absente de `back
+… [248 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -54,6 +64,7 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/collecter_traductions_restantes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions-restantes.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -97,7 +108,7 @@
 - **T1** Search Gutenberg catalog for French Dracula
 - **T1** Count full_texts languages and check candidate ids
 - **T1** Inspect gutenberg_meta database schema and rows
-- … et 36 autres
+- … et 39 autres
 
 ## 4. Mesures et résultats marquants
 

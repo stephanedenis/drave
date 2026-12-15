@@ -1768,3 +1768,265 @@ faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue 
 ⏵ Ajout de la référence EN de Dracula au JSON et extraction des chiffres finaux.
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/livres_paralleles/collecter_traductions_restantes.py')\nt=p.read_text('utf-8')\nold='''    preuves_dr, info_dr = sonder_dracula_fr(s)\n    resultat[\"oeuvres\"][\"dracula_fr\"] = {\n        \"oeuvre\": \"Dracula\", \"auteur\": \"B … [3325 caractères tronqués]`
+
+  ```
+collecte metamorphosis ...
+collecte pride_prejudice ...
+collecte frankenstein ...
+écrit : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/livres-traductions-restantes.json
+  dracula_fr: bloquee — aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que des éditions anglaises (5) et une hongroise.
+  metamorphosis_de: 123737 o, 19158 mots, langue=de {'en': 0.0153, 'fr': 0.0055, 'de': 0.2064, 'es': 0.013}, ratio=0.7583 (False), sha256=739c057cef351170…
+  pride_prejudice_de: 662639 o, 98951 mots, langue=de {'en': 0.0164, 'fr': 0.006, 'de': 0.1738, 'es': 0.0096}, ratio=0.7752 (False), sha256=91694e206cbe9a65…
+  frankenstein_de: 425659 o, 66481 mots, langue=de {'en': 0.0163, 'fr': 0.0094, 'de': 0.1845, 'es': 0.0123}, ratio=0.8845 (True), sha256=b3810026bea7b55a…
+faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'metamorphosis_de_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'pride_prejudice_de_faux_verifie': ('en', True, 'faux :
+… [6399 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des ratios en caractères et mise à jour des explications chiffrées.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\nd=json.load(open('reports/livres-traductions-restantes.json'))\nVER=pathlib.Path('/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified')\nfor slug,de in [('metamorphosis','metamorphosis_de'),('pride_prejudice','pride_ … [571 caractères tronqués]`
+
+  ```
+metamorphosis EN chars 138408 DE chars 121089 ratio 0.8749 JSON 0.8608 JSON chars DE 121089
+  EN octets 142017 debut '\ufeffThe Project Gutenberg eBook of Metamorphosis, by '
+pride_prejudice EN chars 728846 DE chars 647891 ratio 0.8889 JSON 0.8715 JSON chars DE 647891
+  EN octets 752583 debut '*** START OF THE PROJECT GUTENBERG EBOOK 1342 ***\n'
+frankenstein EN chars 419434 DE chars 418061 ratio 0.9967 JSON 0.9967 JSON chars DE 418061
+  EN octets 421633 debut '*** START OF THE PROJECT GUTENBERG EBOOK 84 ***\n\nF'
+  ```
+
+- **bash** `{"command": "grep -n \"ratio_car\\|caracteres\\|en_t\" work/livres_paralleles/collecter_traductions_restantes.py | head -30; sed -n '405,455p' work/livres_paralleles/collecter_traductions_restantes.py", "description": "Inspect character ratio code in script"}`
+
+  ```
+148:    info["caracteres"] = len(t)
+294:                           "caracteres": len(texte), "mots": len(mots(texte))})
+514:        en_t = en_m.pop("_texte")
+516:        ratio_car = round(m["caracteres"] / len(en_t), 4) if en_t else None
+541:            "ratio_caracteres_traduction_sur_en": ratio_car,
+        ws["erreur"] = f"{type(e).__name__}: {e}"
+    preuves["b_wikisource_fr"] = ws
+
+    # (c) Projekt Gutenberg-DE / zeno (hors langue FR) : simple constat
+    preuves["c_pgde_zeno"] = {
+        "projekt_gutenberg_de": "catalogue allemand, pas de traduction française de Dracula",
+        "zeno_org": f"injoignable (ConnectTimeout HTTPS, testé {datetime.date.today().isoformat()})",
+    }
+
+    # (d) gutenberg.org
+    gut: dict = {}
+    try:
+        r = s.get("https://www.gutenberg.org/ebooks/search/", params={"query": "Stoker"},
+                  timeout=30)
+        soup = BeautifulSoup(r.text, "html.parser")
+        livres = []
+        for li in soup.select("li.booklink"):
+            t = li.select_one(".title")
+            a = li.select_one(".subtitle")
+            l = li.select_one("a")
+            if t and l:
+                livres.append({"href": l.get("href"), "titre": t.get_tex
+… [1443 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '490,555p' work/livres_paralleles/collecter_traductions_restantes.py", "description": "Inspect collection loop metrics code"}`
+
+  ```
+"auteur_attendu": "Bram Stoker", "langue_attendue": "fr",
+        "statut": info_dr["statut"], "raison": info_dr["raison"], "preuves": preuves_dr,
+        "fichier_candidat": None,
+        "original_en": {
+            "fichier": str(VER / "dracula/dracula_en.txt"),
+            "octets": en_dr["octets"], "mots": en_dr["mots"], "sha256": en_dr["sha256"],
+            "langue_detectee": en_dr["langue_detectee"],
+            "premieres_lignes": [l for l in en_dr["premieres_lignes"] if l][:6],
+            "debut": en_dr["debut"],
+        },
+    }
+
+    # --- 3 œuvres DE sur Projekt Gutenberg-DE ---
+    for slug in ("metamorphosis", "pride_prejudice", "frankenstein"):
+        o = OEUVRES[slug]
+        print("collecte", slug, "...", flush=True)
+        col = collecter_pgde(slug, s, a.force)
+        octets = col["texte"].encode("utf-8")
+        dest = CANDIDATS / f"{slug}_{o['langue']}.txt"
+        dest.write_bytes(octets)
+        m = mesurer(octets)
+        ident = identite(m.pop("_texte"), slug)
+        en_octets = (VER / o["titre_fichier_en"]).read_bytes()
+        en_m = mesurer(en_octets)
+        en_t = en_m.pop("_texte")
+        ratio = round(m["mots"] / en_m["mots"], 4) if en_m["mots"]
+… [2820 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '125,170p' work/livres_paralleles/collecter_traductions_restantes.py; python3 - <<'PY'\nimport sys, importlib.util, pathlib\nspec=importlib.util.spec_from_file_location('m','work/livres_paralleles/collecter_traductions_restantes.py')\nmod=importlib.util.module_from_spec(spec); sp … [557 caractères tronqués]`
+
+  ```
+def mots(t: str) -> list[str]:
+    return [m.lower() for m in MOT.findall(t)]
+
+
+def mesurer(octets: bytes) -> dict:
+    info = {"octets": len(octets), "sha256": hashlib.sha256(octets).hexdigest()}
+    try:
+        t = octets.decode("utf-8")
+        info["utf8_valide"] = True
+        info["erreur_utf8"] = None
+    except UnicodeDecodeError as e:
+        t = octets.decode("utf-8", "replace")
+        info["utf8_valide"] = False
+        info["erreur_utf8"] = f"{e.reason} à l'octet {e.start}"
+    info["bom"] = octets[:3] == b"\xef\xbb\xbf"
+    info["remplacement"] = t.count("\ufffd")
+    info["nul"] = t.count("\x00")
+    info["mojibake"] = sum(t.count(x) for x in MOJIBAKE)
+    info["controles"] = sum(1 for c in t if unicodedata.category(c) == "Cc" and c not in "\n\r\t")
+    w = mots(t)
+    info["mots"] = len(w)
+    info["caracteres"] = len(t)
+    corps = t[2000:2_000_000].lower()
+    jet = re.findall(r"[a-zà-ÿ']+", corps)
+    n = len(jet) or 1
+    sc = {k: round(sum(j in s for j in jet) / n, 4) for k, s in STOP.items()}
+    info["langue_scores"] = sc
+    info["langue_detectee"] = max(sc, key=sc.get)
+    lignes = [l.strip() for l in t.splitlines() if l.strip()]
+    info["premieres_lignes
+… [743 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du ratio en caractères (normalisation CRLF) et finalisation du JSON.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/livres_paralleles/collecter_traductions_restantes.py')\nt=p.read_text('utf-8')\nt=t.replace('''            \"ratio\": \"mots traduction / mots original EN ; plausible 0,85–1,15 sauf édition expliquée\",''','''            \"ratio\" … [3681 caractères tronqués]`
+
+  ```
+collecte metamorphosis ...
+collecte pride_prejudice ...
+collecte frankenstein ...
+écrit : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/livres-traductions-restantes.json
+  dracula_fr: bloquee — aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que des éditions anglaises (5) et une hongroise.
+  metamorphosis_de: 123737 o, 19158 mots, langue=de {'en': 0.0153, 'fr': 0.0055, 'de': 0.2064, 'es': 0.013}, ratio=0.7583 (False), sha256=739c057cef351170…
+  pride_prejudice_de: 662639 o, 98951 mots, langue=de {'en': 0.0164, 'fr': 0.006, 'de': 0.1738, 'es': 0.0096}, ratio=0.7752 (False), sha256=91694e206cbe9a65…
+  frankenstein_de: 425659 o, 66481 mots, langue=de {'en': 0.0163, 'fr': 0.0094, 'de': 0.1845, 'es': 0.0123}, ratio=0.8845 (True), sha256=b3810026bea7b55a…
+faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'metamorphosis_de_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'pride_prejudice_de_faux_verifie': ('en', True, 'faux :
+… [1042 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Précisant la preuve Gutenberg.org (4 éditions anglaises + 1 hongroise) et relançant.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/livres_paralleles/collecter_traductions_restantes.py')\nt=p.read_text('utf-8')\nold='''        fr = [x for x in livres if any(k in (x[\"titre\"] or \"\").lower() for k in (\"french\", \"français\"))]\n        dracula = [x for x in … [2648 caractères tronqués]`
+
+  ```
+collecte metamorphosis ...
+collecte pride_prejudice ...
+collecte frankenstein ...
+écrit : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/livres-traductions-restantes.json
+  dracula_fr: bloquee — aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que 4 éditions anglaises du roman, Dracula's Guest et une édition hongroise, aucune française.
+  metamorphosis_de: 123737 o, 19158 mots, langue=de {'en': 0.0153, 'fr': 0.0055, 'de': 0.2064, 'es': 0.013}, ratio=0.7583 (False), sha256=739c057cef351170…
+  pride_prejudice_de: 662639 o, 98951 mots, langue=de {'en': 0.0164, 'fr': 0.006, 'de': 0.1738, 'es': 0.0096}, ratio=0.7752 (False), sha256=91694e206cbe9a65…
+  frankenstein_de: 425659 o, 66481 mots, langue=de {'en': 0.0163, 'fr': 0.0094, 'de': 0.1845, 'es': 0.0123}, ratio=0.8845 (True), sha256=b3810026bea7b55a…
+faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'metamorphosis_de_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'pride_pr
+… [1586 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du contrôle d'extraction (égalité mode lecture, zéro artefact HTML) au JSON.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('work/livres_paralleles/collecter_traductions_restantes.py')\nt=p.read_text('utf-8')\nmarker='def collecter_pgde(slug: str, s: requests.Session, force: bool = False) -> dict:'\nfunc='''def controler_extraction(slug: str, texte_candidat: … [2494 caractères tronqués]`
+
+  ```
+collecte frankenstein ...
+écrit : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/livres-traductions-restantes.json
+  dracula_fr: bloquee — aucune traduction française exploitable dans les sources autorisées : absente des bases Panini/backlog_gutenberg_fr et full_texts ; absente de fr.wikisource (page [[Dracula]] = lien rouge, aucune page préfixée Dracula) ; gutenberg.org n'a que 4 éditions anglaises du roman, Dracula's Guest et une édition hongroise, aucune française.
+  metamorphosis_de: 123737 o, 19158 mots, langue=de {'en': 0.0153, 'fr': 0.0055, 'de': 0.2064, 'es': 0.013}, ratio=0.7583 (False), sha256=739c057cef351170…
+  pride_prejudice_de: 662639 o, 98951 mots, langue=de {'en': 0.0164, 'fr': 0.006, 'de': 0.1738, 'es': 0.0096}, ratio=0.7752 (False), sha256=91694e206cbe9a65…
+  frankenstein_de: 425659 o, 66481 mots, langue=de {'en': 0.0163, 'fr': 0.0094, 'de': 0.1845, 'es': 0.0123}, ratio=0.8845 (True), sha256=b3810026bea7b55a…
+faux actuels : {'dracula_fr_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'metamorphosis_de_faux_verifie': ('en', True, 'faux : mauvaise langue + autre œuvre'), 'pride_prejudice_de_faux_verifie': ('en', True, 'faux : mauvaise 
+… [959 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche `reports/rapport-livres-traductions-restantes.md`.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions-restantes.md", "content": "# Traductions restantes de D — 3 œuvres allemandes retrouvées, Dracula FR bloqué\n\n> **Statut** : ✅ **3/4 trouvées et vérifiées** (La Métamorphose DE, Orgueil et Préjugés DE, … [19332 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions-restantes.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de deux coqilles dans la fiche et validation finale des fichiers/empreintes.
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-livres-traductions-restantes.md')\nt=p.read_text('utf-8')\nt=t.replace(\"le propriétaire ne l'remplace pas\", \"le propriétaire ne le remplace pas\")\nt=t.replace(\"le propriétaire devra mette à jour les métadonnées\",  … [1338 caractères tronqués]`
+
+  ```
+typos corrigées
+--- sha256sum ---
+b3810026bea7b55acd31a5c780d6a7b5b33380bfca859899283787c0c4cb702d  work/livres_paralleles/candidats/frankenstein_de.txt
+739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b  work/livres_paralleles/candidats/metamorphosis_de.txt
+91694e206cbe9a654b3ce5c04237fc8b0c86f62633da19f65b231b0729a57251  work/livres_paralleles/candidats/pride_prejudice_de.txt
+9a91b0f0851ef8bcc050f3ec9a55e0eeb6c198cbc430c5101fad5ed6bf6ef175  reports/livres-traductions-restantes.json
+--- json valide ---
+OK
+--- fichiers autorisés / git status ---
+ M docs/implantation/format-rsn.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/engine.rs
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M drave-core/src/rsn.rs
+ M journal/README.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/porte-flux.sh
+ M tools/porte-rsn.sh
+ M tools/rsn_blocs.py
+?? drave-core/src/rsn_blocs.rs
+?? reports/a83e-lot.json
+?? reports/livres-traductions-restantes.json
+?? reports/rapport-a83e-lot.md
+?? reports/rapport-livres-traductions-restantes.md
+?? reports/rapport-rsn-manifeste-rust.md
+?? reports/rsn-manifeste-rust.json
+--- rapport taille ---
+  258 19675 reports/rapport-livres-traductions-restantes
+… [898 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat final au parent et clôture.
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "1/ 3/4 traductions retrouvées et vérifiées : Métamorphose DE 123 737 o / 19 158 mots (ratio mots/EN 0,7583, car. 0,8749, contrôle PG 22367 contenance 10-g 0,9597) ; Orgueil DE 662 639 o / 98 951 mots (0,7752, car. 0,8889, traduction li … [2491 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+1/ 3/4 traductions retrouvées et vérifiées : Métamorphose DE 123 737 o / 19 158 mots (ratio mots/EN 0,7583, car. 0,8749, contrôle PG 22367 contenance 10-g 0,9597) ; Orgueil DE 662 639 o / 98 951 mots (0,7752, car. 0,8889, traduction libre Marezoll 1830, 61 chapitres) ; Frankenstein DE 425 659 o / 66 481 mots (0,8845, car. 0,9967, Widtmann 1908) ; Dracula FR bloquée (aucun candidat).
+2/ Fichiers : `work/livres_paralleles/candidats/{metamorphosis_de,pride_prejudice_de,frankenstein_de}.txt` ; `work/livres_paralleles/collecter_traductions_restantes.py` (+ `cache_pgde/`) ; `reports/livres-traductions-restantes.json` ; `reports/rapport-livres-traductions-restantes.md`.
+3/ Preuves : `python3 work/livres_paralleles/collecter_traductions_restantes.py` ; `sha256sum` des 3 candidats (cités dans JSON/fiche) ; JSON valide ; 94/94 chapitres PG-DE égaux au mode lecture, 0 artefact HTML ; langue 0,1738–0,2064, UTF-8 strict, 0 NUL/U+FFFD/mojibake/ctrl.
+4/ Contrôles négatifs : 4/4 faux actuels échouent la langue attendue (tous détectés `en` ; ex. dracula_fr faux `en` 0,2764 vs `fr` ≤ 0,0007) ; 3/3 tests croisés « œuvre différente » → `autre œuvre` (règle stricte titre/auteur ou ≥ 2 signatures, homonyme isolé `Elisabeth` écarté).
+5/ Ce qui pourrait être faux : ratios en mots hors plage pour Kafka/Austen (expliqués par langue/édition libre 1830 ; ratios en caractères dans la plage) ; extraction HTML PG-DE sans 2e source pour Austen/Shelley (zeno timeout) ; Frankenstein inclut l'Einführung 1831 absente de l'EN PG84 ; en-tête synthétique de 2 lignes ajouté ; transcription PG-DE non contrôlée contre l'imprimé.
+6/ Limites : Dracula FR introuvable dans les sources autorisées ; zeno.org ConnectTimeout ; contrôle de langue statistique ; le ratio n'établit pas la fidélité phrase à phrase ; originaux EN lus dans `../Panini/data/gutenberg_multilingual_verified/` (Qtrinet/data ne contient pas ce dossier).
+7/ Prochaine action : le propriétaire intègre les 3 candidats dans `Panini/data/gutenberg_multilingual_verified/{metamorphosis/metamorphosis_de.txt, pride_prejudice/pride_prejudice_de.txt, frankenstein/frankenstein_de.txt}` d'après le JSON (sha256/octets/mots), met à jour métadonnées et rapport D, et cherche une source FR libre de droits pour Dracula.
+8/ Diff d'état suggéré : D — « 3 traductions DE vérifiées (Métamorphose, Orgueil, Frankenstein) ; Dracula FR bloqué ; prochaine action : intégration data/ + source FR ».
+9/ Commit : aucun.
+10/ Blocage nommé : Dracula FR — absente de `backlog_gutenberg_fr`/`full_texts` (2 269 fichiers, seuls `pg345_en`/`pg19797_en`), fr.wikisource (recherche 0, page `Dracula` missing, `[[Dracula]]` lien rouge sur Auteur:Bram Stoker), Gutenberg.org (4 éditions EN + Dracula's Guest + 1 HU, aucune FR).
+

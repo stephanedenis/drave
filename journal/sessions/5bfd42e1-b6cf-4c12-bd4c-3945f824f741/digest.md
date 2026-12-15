@@ -7814,3 +7814,512 @@ f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
   ```
 
 - **job_output** `{"job_id": "bash-440", "timeout_ms": 180000, "wait": true}`
+
+  ```
+❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1072 fichiers, le disque en a 1074
+     · compteurs : en-cours.md dit 1557 JSON, le disque en a 1559
+  en-cours · 1992 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1073 fichiers, le disque en a 1074
+     · compteurs : en-cours.md dit 1558 JSON, le disque en a 1559
+ create mode 100644 journal/2026-12-15/mesures.md
+ create mode 100644 reports/n4-10-split-regles.json
+ create mode 100644 reports/rapport-n4-10-split-regles.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des sous-agents A8.3 et D
+
+- **bash** `{"command": "sleep 45; date '+%F %T'; ps -eo pid,etime,cmd | grep -E \"drave.*porte|drave .*ppl|collecter_traductions\" | grep -v grep | head; ls -l reports/rapport-livres-traductions-restantes.md reports/rapport-a83e-lot.md 2>/dev/null", "description": "Wait briefly and check subagent output files" … [1 caractères tronqués]`
+
+  ```
+2026-12-15 11:19:10
+-rw-------. 1 stephane stephane 8350 15 déc 11:18 reports/rapport-a83e-lot.md
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+Agent 4d291608-c11a-4f55-93f6-50448f421e4c sent a message: 
+A8.3e — corrigé : l'écart lot 1/lot 4 (1,90 % sur Qwen2.5-0.5B-Q8_0 f32) venait de DEUX différences de chemin, toutes deux alignées sur le chemin jeton.
+
+CAUSES LOCALISÉES
+1) Attention : forward() utilise `point` = dot8_avx (AVX2+FMA) ; forward_lot utilisait `Self::dot8` (scalaire, 8 accumulateurs) sur les scores (drave-core/src/model.rs l. 6395/6429 vs 7818-7824). Corrigé : forward_lot définit et utilise le même `point`.
+2) Parenthèse f32 pour Source8::Propre : le GEMM par lots (engine.rs, branche mode 5) faisait `(dot_chunked * scale) * sx` contre `dot_chunked * (scale * sx)` côté jeton (mode 3). Corrigé : expressions du mode 3 reprises à l'identique (Q8_0, PropreBloc, Propre).
+
+CHIFFRES (porte-flux --ppl-reparti, 24 ids, ctx 64, coupe 12, threads 8)
+- Q8_0 f32 : avant lot1 61,9920 / lot4 60,8135 (-1,90 %). Après : lots 1, 2, 4, 8 = 61,9920 ; deux nœuds mode 3 = 61,9920 (écart 0,00e0) ; déterminisme : deux mesures lot4 = 61,9920 ; t1 et t8 = 61,9920 ; coupes 6/12/18 = 61,9920.
+- Q4_0 (Source8::Propre) : après le seul correctif attention, lot1 47,3769 vs lot4 48,6948 (+2,78 %) ; après correctif parenthèse, lots 1,2,4,8 = 47,3769 (0,00 %). C'est le contrôle négatif qui prouve la 2e cause.
+- Régime DRAVE_PERTE_MAX=1 : modes 3/4 valent 58,3200 (et non 62,7357), mode 3 écart 0,00e0 ; mode 4 --flux-blocs = 64,9975, écart 1,14e-1 (identique mode 2 et lot1/lot4).
+- Mode 4 f32 : référence 61,9920 (au lieu de 60,8135), deux nœuds 64,2535, écart 3,65e-2 = exactement mode 2 (l'ancien 4,45e-3 était un artefact de la divergence de chemin).
+
+CONTRÔLE NÉGATIF
+- Ce qui devait changer : lot4 Q8_0 60,8135→61,9920 (fait) ; lot4 Q4_0 48,6948→47,3769 (fait) ; réf mode4 60,8135→61,9920 (fait) ; perte1 62,7357→58,3200 (fait).
+- Ce qui ne devait pas changer : mode 0/1 = 61,9920 avant/après ; mode 2 = 61,9920 + écart 3,65e-2 (64,2535) avant/après ; mode 3 à deux nœuds 0,00e0 avant/après.
+
+FICHIERS MODIFIÉS (uniquement autorisés, aucun commit)
+- drave-core/src/model.rs ; drave-core/src/engine.rs ; tools/porte-flux.sh
+- reports/rapport-a83e-lot.md ; reports/a83e-lot.json (JSON validé)
+
+PREUVES PORTES (après build release final)
+- LOT=1 bash tools/porte-flux.sh : code 0, 5 modes verts (mode 3 réf 61,9920 / 0,00e0 ; mode 4 3,65e-2)
+- LOT=4 bash tools/porte-flux.sh : code 0, idem
+- DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh : code 0 (réfs 58,3200 ; mode 3 0,00e0 ; modes 2/4 1,14e-1)
+- bash tools/porte-n3-moteurs.sh : code 0 (Rust vs numpy 2.980e-07/3.576e-07/2.980e-07 <= 1e-4 ; contrôle 3.730e-03)
+
+CHANGEMENTS DE RÉFÉRENCE À SIGNALER / METTRE À JOUR (hors fichiers autorisés)
+- tools/porte-flux.sh déjà mis à jour : mode 3/4 f32 60,8135→61,9920 ; perte1 62,7357→58,3200 ; plafond mode 4 1e-2→6e-2 (f32) et 4e-2→1,2e-1 (perte1), avec garde-fou relatif mode4≤mode2 conservé.
+- tools/tests/documents/corpus/tableau/references-non-regression.md contient encore l'ancienne ligne mode 4 (4.45e-3, réf 60.8135 / 60.5427) : à régénérer.
+- docs/pilotage/references-non-regression.md : aucune ligne numérique de ce type trouvée dans les sections lues, à vérifier par toi.
+- docs/pilotage/backlog/A8.3-defaut.md : la réduction de la non-équivalence du lot est traitée par A8.3e ; A8.3 reste opt-in. Anciens rapports a83c/a83d conservés comme récits historiques (60,8135/62,7357).
+
+LIMITES / CE QUI POURRAIT LE RENDRE FAUX
+- 61,9920 dépend d'AVX2+FMA (chemin point) ; sans ces instructions les deux chemins restent alignés sur dot8 scalaire mais le chiffre absolu peut différer (non mesuré).
+- Deux modèles seulement, 24 ids, ctx 64 ; pas testé MoE/MLA/hc, ni DRAVE_GPU_TETE/KV, ni DRAVE_Q8_BLOCS ; « seconde coupe » 6/18 non indépendante (référence = modèle complet, transport mode 3 exact).
+- Plafond mode 4 élargi ; seule la suite requise de portes a été rejouée (pas toutes-les-portes.sh).
+
+DIFF D'ÉTAT SUGGÉRÉ : en-cours/roadmap A8.3 : « A8.3e — lot aligné sur jeton : lots 1/2/4/8 = 61,9920 (Q8_0), 47,3769 (Q4_0), écart 0,00 % ; références porte-flux unifiées à 61,9920 (58,3200 en perte 1 %) ; A8.3 reste opt-in » ; backlog A8.3-defaut : non-équivalence lot traitée, suite = décider le défaut avec références par chemin ou unique ; régénérer le corpus tableau references-non-regression.md. COMMIT : aucun. BLOCAGE : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 4d291608-c11a-4f55-93f6-50448f421e4c finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Terminé — rapport final A8.3e
+
+1. **Fait + chiffres** : l'écart lot 1/lot 4 (1,90 % sur Qwen2.5-0.5B-Q8_0) venait de deux différences de chemin (attention `dot8` scalaire vs `dot8_avx` AVX2+FMA ; parenthèse f32 `Propre`) ; après correction, lots 1/2/4/8 = 61,9920 (Q8_0) et 47,3769 (Q4_0), écart 0,00 % à 1 et 8 threads.
+2. **Fichiers** : `drave-core/src/model.rs`, `drave-core/src/engine.rs`, `tools/porte-flux.sh`, `reports/rapport-a83e-lot.md`, `reports/a83e-lot.json`.
+3. **Commandes + preuves** : `LOT=1 bash tools/porte-flux.sh` code 0 (5 modes verts, mode 3 61,9920/0,00e0) ; `LOT=4 bash tools/porte-flux.sh` code 0 (idem) ; `DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh` code 0 (réfs 58,3200) ; `bash tools/porte-n3-moteurs.sh` code 0.
+4. **Contrôle négatif** : lot 4 Q8_0 60,8135→61,9920 et Q4_0 48,6948→47,3769 attendus et obtenus ; modes 0/1/2 (61,9920, écart codec 3,65e-2 / 64,2535) inchangés ; le seul correctif attention laisse Q4_0 à +2,78 %, prouvant la seconde cause.
+5. **Ce qui pourrait le rendre faux** : 61,9920 dépend d'AVX2+FMA ; seuls deux modèles denses testés sans MoE/MLA/hc ni options GPU/Q8_BLOCS.
+6. **Limites** : 24 ids, ctx 64, coupes 6/18 non indépendantes (référence = modèle complet) ; plafond mode 4 élargi à 6e-2 (et 1,2e-1 en perte 1 %), garde-fou relatif mode 4 ≤ mode 2 conservé ; pas de `toutes-les-portes.sh`.
+7. **Prochaine action** : mettre à jour `docs/pilotage/references-non-regression.md` si lieu, régénérer le corpus tableau (`tools/tests/documents/corpus/tableau/references-non-regression.md`), acter A8.3e dans backlog/en-cours et garder A8.3 opt-in.
+8. **Diff d'état suggéré** : A8.3e = lot aligné sur jeton, une seule référence 61,9920 (58,3200 en perte 1 %), non-équivalence lot traitée.
+9. **Commit** : aucun.
+10. **Blocage** : aucun.
+
+### 🤖 Assistant
+
+⏵ Vérification du code intégré (N6.6f + A8.3e) : tests Rust, portes, références
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && timeout 420 cargo test --release 2>&1 | tail -8; echo \"test code=${PIPESTATUS[0]}\"; timeout 300 cargo build --release 2>&1 | tail -4; echo \"build code=${PIPESTATUS[0]}\"", "description": "Run Rust tests and release buil … [42 caractères tronqués]`
+
+  ```
+test episodique::tests::le_cout_annonce_est_le_cout_paye ... ok
+test materiel::tests::detection_coherente ... ok
+test materiel::tests::plan_dans_les_bornes ... ok
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 167 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+test code=0
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 73 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 0.01s
+build code=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"60[.,]8135\\|62[.,]7357\\|4[.,]45e-3\\|60[.,]5427\" docs tools reports/*.md reports/*.json 2>/dev/null | grep -v \"rapport-a83[c-d]\\|a83c-lot.json\\|a83d-lot\\|a83b\\|rapport-a83-defaut\\|a83-defaut.json\" | head -30; echo  … [226 caractères tronqués]`
+
+  ```
+docs/archive/etat-cerveau.md:295:changement, rend **exactement** ses valeurs de référence (61,9920 / 60,8135) : c'est elle qui a
+docs/archive/plan-cerveau-complet.md:20:| **découpage à deux nœuds** (`--flux-serveur`, `--ppl-reparti`, modes 0-4) | écart **0,00e0** (modes 0, 1, 3), 3,65e-2 (mode 2), 4,45e-3 (mode 4) ; protocole TCP, exact à toute latence |
+docs/archive/plan-cerveau-complet.md:274:  3,65e-2 / 0,00e0 / 4,45e-3**.
+docs/archive/plan-kimi-k3.md:109:   plafonnée (3,65e-2 · 4,45e-3) ; la granularité **route** plus qu'elle ne
+docs/archive/roadmap-drave.md:91:déjà : cinq modes sous porte, écarts nuls à 4,45e-3 (`tools/portes.sh`,
+docs/archive/roadmap-detail-2026-10-29.md:125:| A7.4 | **La grappe déportée** : le flux ne transporte que les valeurs utiles | ✅ mesuré | le format v2 (masque + valeurs) coûte **4,22× moins** que le dense (1 704 o contre 7 196 o) et la porte du flux rend **60,8135 / 60,8135** — les mêmes chiffres, [`reports/rapport-grappe-deportee.md`](../../reports/rapport-grappe-deportee.md) |
+docs/pilotage/backlog/A8.0-portes-ppl.md:23:| [`porte-flux`](../../../tools/porte-flux.sh) | **61,9920 / 60,8135** (modes dense et lot) |
+docs/implantation/format-flux.md:111
+… [4365 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 37f448dc-8a74-4934-a28b-81e60c6982c5 sent a message: 
+1/ 3/4 traductions retrouvées et vérifiées : Métamorphose DE 123 737 o / 19 158 mots (ratio mots/EN 0,7583, car. 0,8749, contrôle PG 22367 contenance 10-g 0,9597) ; Orgueil DE 662 639 o / 98 951 mots (0,7752, car. 0,8889, traduction libre Marezoll 1830, 61 ch.) ; Frankenstein DE 425 659 o / 66 481 mots (0,8845, car. 0,9967, Widtmann 1908) ; Dracula FR bloquée (aucun candidat).
+2/ Fichiers : work/livres_paralleles/candidats/{metamorphosis_de,pride_prejudice_de,frankenstein_de}.txt ; work/livres_paralleles/collecter_traductions_restantes.py (+ cache_pgde/) ; reports/livres-traductions-restantes.json ; reports/rapport-livres-traductions-restantes.md.
+3/ Preuves : `python3 work/livres_paralleles/collecter_traductions_restantes.py` ; sha256sum des 3 candidats (cités dans JSON/fiche) ; JSON valide ; 94/94 chapitres PG-DE égaux au mode lecture, 0 artefact HTML ; langue de 0,1738–0,2064, UTF-8 strict, 0 NUL/U+FFFD/mojibake/ctrl.
+4/ Contrôles négatifs : 4/4 faux actuels échouent la langue attendue (tous détectés en ; ex. dracula_fr_faux en 0,2764 vs fr ≤0,0007) ; 3/3 tests croisés « œuvre différente » → "autre œuvre" (titre/auteur absents, <2 signatures ; règle stricte pour éviter l'homonyme isolé Elisabeth).
+5/ Ce qui pourrait être faux : ratios en mots hors plage pour Kafka/Austen (expliqués par langue/édition libre 1830, ratios en caractères dans la plage) ; extraction HTML PG-DE sans 2e source pour Austen/Shelley (zeno timeout) ; Frankenstein inclut l'Einführung 1831 absente de l'EN PG84 ; en-tête synthétique de 2 lignes ajouté ; transcription PG-DE non contrôlée contre l'imprimé.
+6/ Limites : Dracula FR introuvable dans les sources autorisées ; zeno.org ConnectTimeout ; contrôle de langue statistique ; le ratio n'établit pas la fidélité phrase à phrase ; originaux EN lus dans ../Panini/data/gutenberg_multilingual_verified/ (Qtrinet/data ne contient pas ce dossier).
+7/ Prochaine action : propriétaire intègre les 3 candidats dans Panini/data/gutenberg_multilingual_verified/{metamorphosis/metamorphosis_de.txt, pride_prejudice/pride_prejudice_de.txt, frankenstein/frankenstein_de.txt} d'après le JSON (sha256/octets/mots), met à jour métadonnées et rapport D, et cherche une source FR libre de droits pour Dracula.
+8/ Diff d'état suggéré : D — « 3 traductions DE vérifiées (Métamorphose, Orgueil, Frankenstein) ; Dracula FR bloqué ; prochaine action : intégration data/ + source FR ».
+9/ Commit : aucun.
+10/ Blocage nommé : Dracula FR — absente de backlog_gutenberg_fr/full_texts (2 269 fichiers, seuls pg345_en/pg19797_en), fr.wikisource (recherche 0, page Dracula missing, [[Dracula]] lien rouge Auteur:Bram Stoker), Gutenberg.org (4 éditions EN + Dracula's Guest + 1 HU, aucune FR).
+
+### 👤 Utilisateur
+
+Background subagent 37f448dc-8a74-4934-a28b-81e60c6982c5 finished and will do no further work unless you send it more.
+Its closing message:
+1/ 3/4 traductions retrouvées et vérifiées : Métamorphose DE 123 737 o / 19 158 mots (ratio mots/EN 0,7583, car. 0,8749, contrôle PG 22367 contenance 10-g 0,9597) ; Orgueil DE 662 639 o / 98 951 mots (0,7752, car. 0,8889, traduction libre Marezoll 1830, 61 chapitres) ; Frankenstein DE 425 659 o / 66 481 mots (0,8845, car. 0,9967, Widtmann 1908) ; Dracula FR bloquée (aucun candidat).
+2/ Fichiers : `work/livres_paralleles/candidats/{metamorphosis_de,pride_prejudice_de,frankenstein_de}.txt` ; `work/livres_paralleles/collecter_traductions_restantes.py` (+ `cache_pgde/`) ; `reports/livres-traductions-restantes.json` ; `reports/rapport-livres-traductions-restantes.md`.
+3/ Preuves : `python3 work/livres_paralleles/collecter_traductions_restantes.py` ; `sha256sum` des 3 candidats (cités dans JSON/fiche) ; JSON valide ; 94/94 chapitres PG-DE égaux au mode lecture, 0 artefact HTML ; langue 0,1738–0,2064, UTF-8 strict, 0 NUL/U+FFFD/mojibake/ctrl.
+4/ Contrôles négatifs : 4/4 faux actuels échouent la langue attendue (tous détectés `en` ; ex. dracula_fr faux `en` 0,2764 vs `fr` ≤ 0,0007) ; 3/3 tests croisés « œuvre différente » → `autre œuvre` (règle stricte titre/auteur ou ≥ 2 signatures, homonyme isolé `Elisabeth` écarté).
+5/ Ce qui pourrait être faux : ratios en mots hors plage pour Kafka/Austen (expliqués par langue/édition libre 1830 ; ratios en caractères dans la plage) ; extraction HTML PG-DE sans 2e source pour Austen/Shelley (zeno timeout) ; Frankenstein inclut l'Einführung 1831 absente de l'EN PG84 ; en-tête synthétique de 2 lignes ajouté ; transcription PG-DE non contrôlée contre l'imprimé.
+6/ Limites : Dracula FR introuvable dans les sources autorisées ; zeno.org ConnectTimeout ; contrôle de langue statistique ; le ratio n'établit pas la fidélité phrase à phrase ; originaux EN lus dans `../Panini/data/gutenberg_multilingual_verified/` (Qtrinet/data ne contient pas ce dossier).
+7/ Prochaine action : le propriétaire intègre les 3 candidats dans `Panini/data/gutenberg_multilingual_verified/{metamorphosis/metamorphosis_de.txt, pride_prejudice/pride_prejudice_de.txt, frankenstein/frankenstein_de.txt}` d'après le JSON (sha256/octets/mots), met à jour métadonnées et rapport D, et cherche une source FR libre de droits pour Dracula.
+8/ Diff d'état suggéré : D — « 3 traductions DE vérifiées (Métamorphose, Orgueil, Frankenstein) ; Dracula FR bloqué ; prochaine action : intégration data/ + source FR ».
+9/ Commit : aucun.
+10/ Blocage nommé : Dracula FR — absente de `backlog_gutenberg_fr`/`full_texts` (2 269 fichiers, seuls `pg345_en`/`pg19797_en`), fr.wikisource (recherche 0, page `Dracula` missing, `[[Dracula]]` lien rouge sur Auteur:Bram Stoker), Gutenberg.org (4 éditions EN + Dracula's Guest + 1 HU, aucune FR).
+
+### 🤖 Assistant
+
+⏵ Vérification des portes et des références après intégration N6.6f/A8.3e
+
+- **bash** `{"command": "for g in porte-rsn porte-flux porte-drvm-listes porte-n3-court porte-n3-moteurs porte-n3-route porte-n3-variante; do echo \"=== $g ===\"; timeout 600 bash tools/$g.sh > /tmp/gate-$g.log 2>&1; echo \"$g code=$? :: $(tail -1 /tmp/gate-$g.log)\"; done", "description": "Run integrated engin … [44 caractères tronqués]`
+
+  ```
+started background job bash-473
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -rn \"tools/tests/documents/corpus/tableau/references-non-regression\\|corpus/tableau\" tools/*.py tools/*.sh | head -20; echo \"--- fixture ---\"; sed -n '1,40p' tools/tests/documents/corpus/tableau/references-non-regression.md;  … [317 caractères tronqués]`
+
+  ```
+--- fixture ---
+# Références de non-régression
+
+> **Dernière passe complète :**
+> **49 portes, 47 vertes, 2 rouges, 1 h 40** (28/10 23 h 55). Depuis, **une porte ajoutée**
+> (`porte-document`, R0.1, **verte** le 29/10 en 5 s) : le compte est **50**. Les deux rouges sont les
+> structurelles connues (`porte-indice`, `porte-melange`) ; `porte-harnais-invariants` et
+> `porte-audit-drapeaux`, rouges dans la passe complète, ont été corrigés (import VDC) et
+> **rejoués verts** individuellement. L'historique des
+> passes est dans [`reports/historique-passes-portes.md`](../../reports/historique-passes-portes.md).
+> Les compteurs de la page d'état sont vérifiés par `tools/revue_documentation.py`.
+
+> **Ce que ce fichier porte.** Les repères chiffrés qu'une passe complète imprime, et
+> les invariants qui ne sont pas des chiffres. Les mesures de campagne (perplexités,
+> budgets, latences) sont dans `reports/` — une fiche par expérience — et non ici :
+> ce fichier ne porte que ce qu'une **porte** vérifie.
+
+> **Passe du 2026-10-28 à 00 h 12** (**49 portes, 46 vertes, 3 rouges**, **1 h 40 min**) — la passe
+> du programme N. Les deux rouges structurelles (`porte-indice`, `porte-melange`) et
+> `port
+… [6875 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des portes intégrées (RSN, flux, n3)
+
+- **job_output** `{"job_id": "bash-473", "timeout_ms": 420000, "wait": true}`
+
+  ```
+=== porte-rsn ===
+porte-rsn code=0 :: PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute les blocs en Rust (parité octet pour octet)
+=== porte-flux ===
+porte-flux code=0 ::   mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+=== porte-drvm-listes ===
+porte-drvm-listes code=0 ::   ✅ porte-drvm-listes : verte
+=== porte-n3-court ===
+porte-n3-court code=1 :: AssertionError: mesure instable pour court (CV 0.18)
+=== porte-n3-moteurs ===
+porte-n3-moteurs code=0 :: PORTE TENUE : Rust et numpy rendent le même corps dans la tolérance (defaut, bloque, court) · le comparateur voit une différence réelle · les deux moteurs sont déterministes · numpy refuse ce qu'il n'exécute pas
+=== porte-n3-route ===
+porte-n3-route code=0 :: PORTE TENUE : seuil 0 = flou bit-exact · seuil 10^9 = defaut bit-exact · mixte déterministe et différent · provenance lue · numpy refuse · routes invalides refusées
+=== porte-n3-variante ===
+porte-n3-variante code=0 :: PORTE TENUE : substitution indifférente dans le contrat · contrôle négatif vivant · provenance lue · numpy exécute def
+… [78 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rejeu de porte-n3-court (échec de stabilité temporelle) et revue des rapports sous-agents
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E \"python3|drave|cargo\" | grep -v grep | head -10; echo \"--- rerun n3-court ---\"; timeout 300 bash tools/porte-n3-court.sh 2>&1 | tail -5; echo \"code=${PIPESTATUS[0]}\"", "description": "Rerun porte-n3-court alone", "timeoutMs": 330000}`
+
+  ```
+2277  5-12:10:30  0.0 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   2478  5-12:10:29  0.1 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+   3352  5-12:10:23  0.2 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ 558963  4-03:32:37  0.0 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqgui.py
+1145605  1-02:11:11  0.0 /usr/bin/python3.14 /usr/bin/ebook-viewer --detach /home/stephane/Downloads/agileArchitecture.epub
+1145631  1-02:11:07  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.utils.safe_atexit import main; main()
+1145703  1-02:11:06  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.srv.render_book import viewer_main; viewer_main()
+1146046  1-02:10:22  0.0 /usr/bin/python3.14 /usr/bin/ebook-viewer --detach /home/stephane/Downloads/agent_engineering_using_claude.epub
+1146070  1-02:10:19  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.utils.safe_atexit import main; main()
+1146131  1-02:10:18  0.0 /usr/bin/python3.14 /usr/bin/calibre-parallel --pipe-worker from calibre.srv.render_book import viewer_main; viewer_main()
+--- rerun n3-court ---
+  de
+… [207 caractères tronqués]
+  ```
+
+- **bash** `{"command": "head -80 reports/rapport-livres-traductions-restantes.md; echo \"--- json keys ---\"; python3 - <<'PY'\nimport json\nd=json.load(open('reports/livres-traductions-restantes.json'))\nprint(list(d.keys()))\nfor k,v in d.get('oeuvres',d).items() if isinstance(d.get('oeuvres',None),dict) els … [146 caractères tronqués]`
+
+  ```
+# Traductions restantes de D — 3 œuvres allemandes retrouvées, Dracula FR bloqué
+
+> **Statut** : ✅ **3/4 trouvées et vérifiées** (La Métamorphose DE, Orgueil et Préjugés DE,
+> Frankenstein DE) ; ⛔ **1/4 bloquée** (Dracula FR, aucune source autorisée disponible).
+> **Date** : 2026-12-15 · **Ligne de roadmap** : **D** (les livres parallèles).
+> **Dispositif** : `work/livres_paralleles/collecter_traductions_restantes.py` ;
+> candidats dans `work/livres_paralleles/candidats/` ; cache HTML dans
+> `work/livres_paralleles/cache_pgde/` ; mesures dans
+> [`livres-traductions-restantes.json`](livres-traductions-restantes.json).
+> **Interdits respectés** : `data/` non modifié, aucun commit, aucun fichier de pilotage
+> (`en-cours`, `roadmap`, `AGENTS.md`, `journal/`) touché. Les originaux EN sont lus en
+> lecture seule dans `../Panini/data/gutenberg_multilingual_verified/` (le dossier
+> `gutenberg_multilingual_verified` n'existe pas sous `Qtrinet/data/` dans ce workspace).
+
+## 1. Résultat
+
+| œuvre | statut | source | édition | octets | caractères | mots | ratio mots / EN | ratio car. / EN | sha256 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| **La Métamorphose DE** | trouvée / vérifiée | 
+… [5552 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de porte-n3-court (CV temporel) avant intégration
+
+- **bash** `{"command": "cat /tmp/gate-porte-n3-court.log | tail -30; echo \"--- rerun 1 ---\"; timeout 300 bash tools/porte-n3-court.sh 2>&1 | tail -8; echo \"code=${PIPESTATUS[0]}\"; uptime", "description": "Inspect and retry porte-n3-court", "timeoutMs": 330000}`
+
+  ```
+=== 1. deux profils, même graine, fenêtre 256 ===
+  defaut  132720 paramètres
+  court   132720 paramètres
+=== 2. en deçà de la fenêtre courte : bit-exact (la fenêtre ne mord pas) ===
+  ✅ 32 octets : logits bit-exacts (seule la fenêtre diffère)
+=== 3. au-delà : non substituable (et le désaccord est mesuré) ===
+  1 024 octets : max|Δ| = 3.633e-02 > 0 → NON substituable
+=== 4. le coût : médiane de 11 passes alternées ===
+  defaut  médiane   83.3 ms  (CV 3 %)
+  court   médiane   55.6 ms  (CV 18 %)
+Traceback (most recent call last):
+  File "<stdin>", line 16, in <module>
+AssertionError: mesure instable pour court (CV 0.18)
+--- rerun 1 ---
+=== 4. le coût : médiane de 11 passes alternées ===
+  defaut  médiane   82.2 ms  (CV 14 %)
+  court   médiane   54.7 ms  (CV 5 %)
+  rapport court / defaut : 0.666×
+=== 5. provenance, et le moteur numpy exécute court ===
+  numpy defaut vs court (128 o) : max|Δ| = 1.937e-02 > 0
+  ✅ inspecteur : impl=court · numpy : court exécuté et différent au-delà de 64 o
+PORTE TENUE : en deçà de la fenêtre bit-exact · au-delà non substituable · 0,69× le temps sur une charge d'attention · numpy exécute court
+code=0
+ 11:21:39  up 5 days 12:10,  2 users,  load average: 7,
+… [14 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des mises à jour d'état/roadmap (N6.6f suite, A8.3e, D) et vérification porte-flux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; (LOT=4 bash tools/porte-flux.sh > /tmp/porte-flux-L4.log 2>&1; echo \"flux L4 code=$? $(tail -1 /tmp/porte-flux-L4.log)\"; DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh > /tmp/porte-flux-P1.log 2>&1; echo \"flux P1 code=$? $(tail -1 … [124 caractères tronqués]`
+
+  ```
+flux lancé
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '18,30p' docs/pilotage/backlog/A8.0-portes-ppl.md; echo \"--- roadmap A/A8/D/N6 ---\"; python3 - <<'PY'\nfrom pathlib import Path\ntxt=Path('docs/pilotage/roadmap.md').read_text().splitlines()\nfor l in txt:\n    if l.startswith … [394 caractères tronqués]`
+
+  ```
+**Mesurée** — les portes qui mesurent une PPL sont épinglées :
+
+| porte | référence épinglée |
+|---|---|
+| [`porte-flux`](../../../tools/porte-flux.sh) | **61,9920 / 60,8135** (modes dense et lot) |
+| [`porte-pont`](../../../tools/porte-pont.sh) | **113,0068 / 111,9225** ; falaise **+2,81 % / +25,35 %** |
+| [`porte-topologie`](../../../tools/porte-topologie.sh) | **17,4702 / 30,4363 / 42,5477** |
+
+**Ce qu'elle a immédiatement attrapé** : A8.3, le passage de `DRAVE_PERTE_MAX` par défaut,
+déplace ces références de **−5,9 % à +19,5 %** ([fiche](../../../reports/rapport-a83-defaut.md)).
+La condition n'était pas une formalité : elle bloque un défaut qui aurait changé les chiffres
+du moteur en silence.
+--- roadmap A/A8/D/N6 ---
+| **A6.2, B13, R0.7** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 |
+---
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consomm
+… [7941 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des contrôles porte-flux (lot 4, perte 1 %) et préparation des docs
+
+- **bash** `{"command": "sleep 15; ps -eo pid,etime,cmd | grep \"porte-flux\" | grep -v grep | head; tail -3 /tmp/porte-flux-L4.log 2>/dev/null; tail -3 /tmp/porte-flux-P1.log 2>/dev/null; echo \"---\"; date '+%F %T'", "description": "Check porte-flux controls progress"}`
+
+  ```
+1966422       00:38 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; (LOT=4 bash tools/porte-flux.sh > /tmp/porte-flux-L4.log 2>&1; echo "flux L4 code=$? $(tail -1 /tmp/porte-flux-L4.log)"; DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh > /tmp/porte-flux-P1.log 2>&1; echo "flux P1 code=$? $(tail -1 /tmp/porte-flux-P1.log)") & echo "flux lancé"
+1968344       00:15 bash tools/porte-flux.sh
+1969814       00:01 bash tools/porte-flux.sh
+  mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 0 — f32 dense               0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 2 — listes par blocs        1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+---
+2026-12-15 11:22:27
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\ntxt=Path('docs/pilotage/roadmap.md').read_text().splitlines()\nfor i,l in enumerate(txt):\n    if l.startswith('| **A —') or l.startswith('| **A8') or l.startswith('| **D —'):\n        print( … [97 caractères tronqués]`
+
+  ```
+50 de d'adresses** (−38 %) ([fiche](../../reports/rapport-campagne-w2048.md)) ; **session Listes close le 13/12** (`1fb7c4cb`, portes `codec-listes` et `drvm-listes` vertes) | **A6.2** : chronomètre par couche **fait**, **compteur d'octets des experts fait** (1,097 Go/jeton mesuré, 0,773 au lot 4) ; **frontières pesées** (12+12 = 24 à +0,4 %, 3 584 o/jeton) , **trace v3** (2,12 %, +0,12 %) et **lot 32** (×1,64, ÷4,4, −0,03 %) ; reste le HC (négatif nommé) ; **A5.4** : M0/M1 puis rig+ring ; le **chemin de données** de la tête (ni mémoire ni calcul) ; le lot ≥ 2 **chiffré** (×1,64, ÷4,4, −0,03 %) |
+---
+56 | **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81,2 Go, **8 Ko 0**) ; **PDF** (1 927 doc., 322 Mo) ; **documents** (3 384 doc., 8 Ko 2,07 %) ; **OCR** (20 livres, 8 Ko 0 ; [CEGEP](../theorie/glossaire/entrees/cegep.md) 91 scans, 60 doc.) ; **genres** | **l'OCR est clos** (seuil 50) ; **5 paires sur 11** : 4 traductions à corriger, puis Les Misérables et Vingt mille lieues |
+---
+151 | **A8** | l'ordonnanceur place **et** perte : `chois
+… [576 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour documentaire : état, roadmap, backlog A8.3, format-flux, README
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# ---------- en-cours ----------\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold_h=\"**Mis à jour : 2026-12-15, 11 h 07 HNE (A6.2 **clos** ; **N6.6f** 11/11 ; **critère v3** : q28 **PASSE 2/3** ; **N4.9** : arrêt **exact 35/40** ; * … [11873 caractères tronqués]`
+
+  ```
+en-cours · 2055 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2055 mots > budget 2 000
+  revue de documentation · 1076 fiche(s) · 1561 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 63, in <module>
+AssertionError
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des remplacements roadmap/backlog et allègement de l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\ntxt=Path('docs/pilotage/roadmap.md').read_text().splitlines()\nfor l in txt:\n    if l.startswith('| **D — les données**'):\n        print(repr(l))\nPY\necho \"--- changed ---\"; git status - … [85 caractères tronqués]`
+
+  ```
+"| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81,2 Go, **8 Ko 0**) ; **PDF** (1 927 doc., 322 Mo) ; **documents** (3 384 doc., 8 Ko 2,07 %) ; **OCR** (20 livres, 8 Ko 0 ; [CEGEP](../theorie/glossaire/entrees/cegep.md) 91 scans, 60 doc.) ; **genres** ; **3/4 traductions restantes** vérifiées (Métamorphose DE, Orgueil DE, Frankenstein DE ; candidates sous `work/`) ([fiche](../../reports/rapport-livres-traductions-restantes.md)) | **l'OCR est clos** (seuil 50) ; **intégrer les 3 candidats DE dans `data/`** (propriétaire) ; **Dracula FR bloquée** (aucune source libre) ; Les Misérables et Vingt mille lieues |"
+--- changed ---
+ M docs/implantation/format-rsn.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/engine.rs
+ M drave-core/src/main.rs
+ M drave-core/src/model.rs
+ M drave-core/src/rsn.rs
+ M journal/README.md
+ M reports/INDEX.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/porte-flux.sh
+ M tools/porte-rsn.sh
+ M tools/rsn_blocs.py
+?? drave-core/src/rsn_blocs.rs
+?? reports/a83
+… [213 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"A8.3e\" docs/pilotage/backlog/A8.3-defaut.md docs/pilotage/backlog/A8.0-portes-ppl.md docs/implantation/format-flux.md reports/README.md docs/pilotage/roadmap.md | head -20; echo \"--- roadmap diff ---\"; git diff docs/pilota … [74 caractères tronqués]`
+
+  ```
+docs/pilotage/roadmap.md:151:| **A8** | l'ordonnanceur place **et** perte : `choisir_avec_perte` | ✅ **opt-in** ; 6 portes épinglées ; **A8.3e** : le lot est aligné sur le jeton (**0,00 %**, 61,9920 unique, 47,3769 Q4_0) | **A8.3e fait** ; décider le défaut avec références unifiées ou garder opt-in |
+--- roadmap diff ---
+diff --git a/docs/pilotage/roadmap.md b/docs/pilotage/roadmap.md
+index 8a34e056a..d78996cfc 100644
+--- a/docs/pilotage/roadmap.md
++++ b/docs/pilotage/roadmap.md
+@@ -49,11 +49,11 @@ dans [`reports/README.md`](../../reports/README.md).
+ |---|---|---|---|
+ | **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossible** (canaux QSFP0/QSFP1 dans le même triplet, refclk QSFP0 non HSSI) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/je
+… [18412 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nfor f,needle in [('docs/pilotage/backlog/A8.3-defaut.md','L\\'état'),('docs/pilotage/backlog/A8.3-defaut.md','Prochain'),('docs/pilotage/backlog/A8.0-portes-ppl.md','porte-flux'),('docs/impla … [224 caractères tronqués]`
+
+  ```
+=== docs/pilotage/backlog/A8.3-defaut.md L'état ===
+"ferait\nbénéficier tout le monde de l'int8 tardif — à condition de ne pas déplacer les chiffres.\n\n## L'état\n\n**Mesurée négative** — le défaut déplace les portes épinglées de **−5,9 % à +19,5 %** ; trois\nrégimes sont reproductibles (f32, mélange tardif 1 %, int8 partout), et le **mélange** est un\ntroisième point : il **améliore deux mesures sur trois** et dégrade le mode de lot. La cause du\nsigne (le lot) n'est pas isolée. **A8.3 reste opt-in.**\n\n## Le contrat\n\n| élément | contenu |\n|---|---|\n| **entrée** | un budget de perte en %, la profondeur du modèle |\n| **sortie** | une précision de KV par couche (f32 ou int8) |\n| **coût** | nul : une décision, pas un calcul |\n| **trace** | la règle impr"
+=== docs/pilotage/backlog/A8.3-defaut.md Prochain ===
+" modèle seulement ;\n- la PPL déplacée n'est pas une qualité ;\n- le mode de lot n'est pas isolé.\n\n## Prochain\n\n**A8.3c — fait** : le lot n'est pas neutre (**1,90 %** à lui seul) et l'effet du KV est\n**cohérent par chemin** (−5,9 % jeton par jeton, +3,2 % par lots). Prochain : réduire la\nnon-équivalence du lot, ou passer la règle par défaut **avec des références pa
+… [1724 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fin des mises à jour documentaires (A8.3e, D, README) et allègement de l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nimport re\n# en-cours trim\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nfor prefixe in (\"**N6.3 (04/12).**\", \"**N6.7 — le pont tient en français (03/12).**\", \"**N6.2 (3B, 03/12 … [5297 caractères tronqués]`
+
+  ```
+README ancre non trouvée: | [`rapport-a83a-coupe.md`](rapport-a83a-coupe.md) |
+README ancre non trouvée: | [`rapport-livres-traductions.md`](rapport-livres-traductio
+  en-cours · 1969 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1076 fiche(s) · 1561 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"a83\\|livres-traductions\\|rsn-manifeste\\|rsn-blocs\" reports/README.md | head -20", "description": "Find README anchors for A8.3 and D rows"}`
+
+  ```
+55:| [`rapport-rsn-manifeste-rust.md`](rapport-rsn-manifeste-rust.md) | **N6.6f suite** — section `rsn` du manifeste lue/validée Python **et** Rust ; Rust `--rsn-entree` exécute `identite`/`flou` = document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` 167 |
+56:| [`rapport-rsn-blocs.md`](rapport-rsn-blocs.md) | **N6.6f** — le moteur **exécute** les blocs `identite`/`flou` : document RSN valide, trace déterministe, hash identique au codec (`4cfe5c19…`), **11/11** contrôles ; `RSN_BLOC` et `RSN_HASH` refusés (code 3), porte **8 cas** |
+  ```
+
+- **bash** `{"command": "sed -n '1,45p' reports/README.md; grep -n \"rapport-a2\\|rapport-a8\\|rapport-a26\\|rapport-a80\" reports/README.md | head", "description": "Inspect README top to place new rows"}`
+
+  ```
+# Les rapports — données intermédiaires et références
+
+> **Ce dossier porte les résultats et les données**, jamais la documentation de référence
+> (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord
+> [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md).
+
+> **Navigation** : [la carte des sujets](../docs/theorie/carte.md) · [l'état du moment](../docs/pilotage/en-cours.md) ·
+> [l'inventaire des docs](../docs/README.md) · [le journal](../journal/README.md).
+>
+> **Contexte** : la fiche [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) est un **hub** de
+> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par
+> partie**, jamais en entier ; l'index exhaustif des fiches est [`INDEX.md`](INDEX.md).
+
+## Les fiches courantes
+
+| fichier | ce qu'il porte |
+|---|---|
+| [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — l'écho de la mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA porte k=2 à **0,791** ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal |
+| [`rapport-memoire-contenu.md`](rapport-memoire-contenu.md) | **N5-
+… [4664 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation README, vérification porte-flux et commit consolidé N6.6f/A8.3e/D
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; tail -3 /tmp/porte-flux-L4.log; tail -3 /tmp/porte-flux-P1.log; echo \"---\"; python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/README.md'); t=p.read_text()\nold=\"| [`rapport-rsn-manifeste-rust.md`](rapport-rsn-manifeste-rus … [851 caractères tronqués]`
+
+  ```
+mode 2 — listes par blocs        3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 61.9920 / deux nœuds 61.9920)
+  mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  mode 2 — listes par blocs        1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 4 — lot en listes           1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+---
+40:PEREMPTION_MIN = 45
+192:        if a["age"] is not None and a["age"] > PEREMPTION_MIN:
+229:        marque = "⏰" if p["age"] is not None and p["age"] > PEREMPTION_MIN and p["etat"] in ACTIFS else " "
+  revue de documentation · 1076 fiche(s) · 1561 JSON · 138 doc(s) · 98 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1969 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ M docs/implantation/format-flux.md
+ M docs/implantation/format-rsn.md
+ M docs/pilotage/backlog/A8.0-portes-ppl.md
+ M docs/pilotage/backlog/A8.3-defaut.md
+ M docs/pilotage
+… [601 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit consolidé N6.6f suite + A8.3e + D, puis préparation de la passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/README.md'); t=p.read_text().replace(\"Orgeuil DE\",\"Orgueil DE\"); p.write_text(t)\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md'); t=p.read_text()\ … [2194 caractères tronqués]`

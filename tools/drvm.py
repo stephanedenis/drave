@@ -42,7 +42,7 @@ SECTIONS = ("model", "graph", "tensors", "execution")
 # lecteur déclarait `routes`, `regions`, `heads`, `thought`, `bridge` et les
 # ignorait en silence ; une route est maintenant LUE, validée et exécutée par le
 # moteur Rust (le moteur numpy, lui, refuse les routes).
-CLES_RACINE = frozenset({"format", "version", *SECTIONS})
+CLES_RACINE = frozenset({"format", "version", *SECTIONS, "rsn"})
 CLES_GRAPHE = frozenset({"blocks", "regions", "routes", "heads", "thought", "bridge"})
 CLES_BLOC = frozenset({"id", "kind", "inputs", "outputs", "impl", "contrat"})
 CLES_EXECUTION = frozenset({"activation", "placement", "cache", "replay", "import"})
@@ -51,6 +51,13 @@ CLES_REGION = frozenset({"id", "blocks"})
 CLES_CONTRAT = frozenset({"version", "tolerance"})
 CLES_ROUTE = frozenset({"id", "bloc", "si", "alors", "sinon"})
 CLES_SI = frozenset({"kind", "seuil"})
+# Section OPTIONNELLE `rsn` (N6.6f suite) : le manifeste peut déclarer les blocs RSN
+# qu'il porte. Clés fermées, kinds `identite` et `flou` seulement ; un manifeste
+# sans `rsn` reste valide comme avant.
+CLES_RSN = frozenset({"schema", "version", "ports", "blocs"})
+CLES_RSN_PORT = frozenset({"nom", "type", "bloc"})
+CLES_RSN_BLOC = frozenset({"id", "kind"})
+RSN_KINDS = frozenset({"identite", "flou"})
 
 # Les profils d'implémentation d'un bloc. Le NOM est public (il est dans le
 # manifeste, donc dans le hash, donc dans la trace) ; l'ALGORITHME est privé.
@@ -143,6 +150,47 @@ def _chaines(ou: str, valeur: Any) -> list[str]:
     return valeur
 
 
+def _valide_rsn(rsn: Any) -> None:
+    """Valide la section optionnelle `rsn` : clés fermées, kinds connus, ids uniques."""
+    _objet("rsn", rsn)
+    _cles_fermees("rsn", rsn, CLES_RSN)
+    for cle in ("schema", "version", "ports", "blocs"):
+        _cle_absente("rsn", rsn, cle)
+    if rsn["schema"] != "RSN":
+        raise DRVMError(f"rsn.schema incorrect : {rsn['schema']!r}")
+    version = rsn["version"]
+    if not isinstance(version, int) or isinstance(version, bool) or version != 0:
+        raise DRVMError(f"rsn.version non supportée : {version!r}")
+    ports = rsn["ports"]
+    if not isinstance(ports, list):
+        raise DRVMError("rsn.ports doit être une liste")
+    for port in ports:
+        _objet("un port rsn", port)
+        _cles_fermees("un port rsn", port, CLES_RSN_PORT)
+        for cle in ("nom", "type", "bloc"):
+            valeur = _cle_absente("un port rsn", port, cle)
+            if not isinstance(valeur, str) or not valeur:
+                raise DRVMError(f"port rsn.{cle} invalide : {valeur!r}")
+    blocs = rsn["blocs"]
+    if not isinstance(blocs, list):
+        raise DRVMError("rsn.blocs doit être une liste")
+    ids = set()
+    for bloc in blocs:
+        _objet("un bloc rsn", bloc)
+        _cles_fermees("un bloc rsn", bloc, CLES_RSN_BLOC)
+        id_ = _cle_absente("un bloc rsn", bloc, "id")
+        kind = _cle_absente("un bloc rsn", bloc, "kind")
+        if not isinstance(id_, str) or not id_:
+            raise DRVMError(f"bloc rsn sans id valide : {bloc!r}")
+        if not isinstance(kind, str):
+            raise DRVMError(f"bloc rsn mal typé : {bloc!r}")
+        if id_ in ids:
+            raise DRVMError(f"bloc rsn dupliqué : {id_}")
+        ids.add(id_)
+        if kind not in RSN_KINDS:
+            raise DRVMError(f"kind de bloc rsn inconnu : {kind}")
+
+
 def _valide(manifest: dict[str, Any]) -> None:
     """Refuse ce que le lecteur ne sait pas exécuter — il ne l'ignore jamais."""
     _objet("le manifeste", manifest)
@@ -154,6 +202,8 @@ def _valide(manifest: dict[str, Any]) -> None:
         raise DRVMError("format != DRVM")
     if manifest.get("version") != VERSION:
         raise DRVMError(f"version non supportée : {manifest.get('version')}")
+    if "rsn" in manifest:
+        _valide_rsn(manifest["rsn"])
     modele = _objet("model", manifest["model"])
     if not isinstance(modele.get("name"), str):
         raise DRVMError("model.name absent")

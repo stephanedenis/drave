@@ -132,4 +132,206 @@ engine --rsn "$T/corrompu.json" > /dev/null 2> "$T/cor.err"; code=$?
   || { echo "  ❌ document corrompu non refusé (code $code)"; cat "$T/cor.err"; exit 1; }
 echo "  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)"
 
-echo "PORTE TENUE : 8 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte et trace l'identité"
+echo "=== 9. la section rsn du manifeste DRVM est lue et validée (Python et Rust) ==="
+python3 - "$T" <<'PY' || exit 2
+import hashlib, json, pathlib, sys
+sys.path.insert(0, '.')
+from tools import drvm
+T = pathlib.Path(sys.argv[1])
+
+def manifeste(rsn=None):
+    m = {"format": "DRVM", "version": 0, "model": {"name": "rsn-test"},
+         "graph": {"blocks": [{"id": "b0", "kind": "input", "inputs": [], "outputs": []}],
+                   "regions": [{"id": "r0", "blocks": ["b0"]}], "routes": [], "heads": [],
+                   "thought": None, "bridge": None},
+         "execution": {"activation": "DRVF", "placement": "local"},
+         "tensors": [{"name": "b0.w", "bloc": "b0", "dtype": "f32", "shape": [1],
+                      "offset": 0, "nbytes": 4, "quant": None, "sparsity": 0.0}]}
+    if rsn is not None:
+        m["rsn"] = rsn
+    return m
+
+def ecrire(nom, rsn):
+    path = T / nom
+    mj = drvm._canonique(manifeste(rsn))
+    mj_pad = mj + b"\0" * (drvm._aligne(len(mj)) - len(mj))
+    payload = b"\x00\x00\x80\x3f"
+    header = drvm.HEADER.pack(
+        drvm.MAGIC, drvm.VERSION, drvm.HEADER.size,
+        len(mj), drvm.HEADER.size + len(mj_pad), drvm.HEADER.size + len(mj_pad) + len(payload),
+        hashlib.sha256(mj).digest(), hashlib.sha256(payload).digest())
+    path.write_bytes(header + mj_pad + payload)
+    return path
+
+rsn_ok = {"schema": "RSN", "version": 0,
+          "ports": [{"nom": "sens", "type": "rsn", "bloc": "identite"}],
+          "blocs": [{"id": "m_identite", "kind": "identite"},
+                    {"id": "m_flou", "kind": "flou"}]}
+p_ok = ecrire("rsn-ok.drvm", rsn_ok)
+ecrire("sans-rsn.drvm", None)
+with drvm.read_drvm(p_ok) as d:
+    assert d.manifest["rsn"] == rsn_ok
+refus = [
+    ("cle", {"schema": "RSN", "version": 0, "ports": [], "blocs": [], "extra": 1},
+     "clé inconnue dans rsn : extra"),
+    ("kind", {"schema": "RSN", "version": 0, "ports": [],
+              "blocs": [{"id": "x", "kind": "magique"}]},
+     "kind de bloc rsn inconnu : magique"),
+    ("schema", {"schema": "GGUF", "version": 0, "ports": [], "blocs": []},
+     "rsn.schema incorrect"),
+    ("version", {"schema": "RSN", "version": 1, "ports": [], "blocs": []},
+     "rsn.version non supportée"),
+    ("doublon", {"schema": "RSN", "version": 0, "ports": [],
+                 "blocs": [{"id": "x", "kind": "identite"}, {"id": "x", "kind": "flou"}]},
+     "bloc rsn dupliqué : x"),
+]
+for nom, rsn, attendu in refus:
+    p = ecrire(f"rsn-{nom}.drvm", rsn)
+    try:
+        with drvm.read_drvm(p):
+            pass
+    except drvm.DRVMError as e:
+        assert attendu in str(e), (nom, str(e))
+    else:
+        raise AssertionError(f"{nom} accepté par le lecteur Python")
+print("  ✅ Python : rsn valide accepté, sans rsn valide, clé/kind/schema/version/doublon refusés")
+PY
+# le moteur numpy exécute les blocs DÉCLARÉS par le manifeste sans --rsn-blocs
+python3 tools/drvm_infere.py --drvm "$T/rsn-ok.drvm" --rsn-fichier "$T/art1.txt" --json \
+  > "$T/manifeste.json" 2> "$T/manifeste.err" \
+  || { echo "  ❌ le manifeste avec rsn n'est pas exécuté"; cat "$T/manifeste.err"; exit 1; }
+python3 tools/drvm_infere.py --drvm "$T/sans-rsn.drvm" --rsn-fichier "$T/art1.txt" --json \
+  > "$T/sans-rsn.json" 2> "$T/sans-rsn.err" \
+  || { echo "  ❌ manifeste sans rsn : défaut identite,flou non exécuté"; cat "$T/sans-rsn.err"; exit 1; }
+python3 tools/drvm_infere.py --drvm "$T/rsn-ok.drvm" --rsn-fichier "$T/art1.txt" \
+  --rsn-blocs identite,flou --json > "$T/override.json" 2> "$T/override.err" \
+  || { echo "  ❌ --rsn-blocs explicite refusé"; cat "$T/override.err"; exit 1; }
+python3 tools/drvm_infere.py --drvm "$T/rsn-ok.drvm" --rsn-fichier "$T/art1.txt" \
+  --rsn-blocs identite,inconnu --json > /dev/null 2> "$T/override-ko.err"; code=$?
+[ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_BLOC" "$T/override-ko.err" \
+  || { echo "  ❌ --rsn-blocs explicite invalide non refusé (code $code)"; cat "$T/override-ko.err"; exit 1; }
+python3 tools/drvm_infere.py --drvm "$T/rsn-cle.drvm" --rsn-fichier "$T/art1.txt" --json \
+  > /dev/null 2> "$T/manifeste-ko.err"; code=$?
+[ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_MANIFESTE" "$T/manifeste-ko.err" \
+  || { echo "  ❌ manifeste rsn clé inconnue non refusé (code $code)"; cat "$T/manifeste-ko.err"; exit 1; }
+python3 - "$T" <<'PY' || exit 1
+import json, pathlib, sys
+T = pathlib.Path(sys.argv[1])
+m = json.loads((T / "manifeste.json").read_text())
+base = json.loads((T / "exec1.json").read_text())
+sans = json.loads((T / "sans-rsn.json").read_text())
+over = json.loads((T / "override.json").read_text())
+assert [b["id"] for b in m["blocs"]] == ["m_identite", "m_flou"], m["blocs"]
+assert [b["id"] for b in m["trace"]["blocs"]] == ["m_identite", "m_flou"], m["trace"]
+assert m["document"] == base["document"], "document du manifeste != document de référence"
+assert [b["id"] for b in sans["blocs"]] == ["identite", "flou"], sans["blocs"]
+assert sans["document"] == base["document"], "défaut sans rsn != document de référence"
+assert [b["id"] for b in over["blocs"]] == ["identite", "flou"], over["blocs"]
+assert over["document"] == base["document"], "--rsn-blocs explicite a changé le document"
+print("  ✅ manifeste rsn : blocs déclarés exécutés, défaut sans rsn, override explicite prioritaire")
+PY
+RUST_BIN="drave-core/target/release/drave"
+if [ -x "$RUST_BIN" ]; then
+  "$RUST_BIN" --drvm-inspect "$T/rsn-ok.drvm" > /dev/null 2> "$T/rust-rsn-ok.err" \
+    || { echo "  ❌ Rust refuse un manifeste avec rsn valide"; cat "$T/rust-rsn-ok.err"; exit 1; }
+  "$RUST_BIN" --drvm-inspect "$T/sans-rsn.drvm" > /dev/null 2> "$T/rust-rsn-sans.err" \
+    || { echo "  ❌ Rust refuse un manifeste sans rsn"; cat "$T/rust-rsn-sans.err"; exit 1; }
+  for cas in "cle:clé inconnue dans rsn : extra" "kind:kind de bloc rsn inconnu : magique" \
+             "schema:rsn.schema incorrect" "version:rsn.version non supportée" \
+             "doublon:bloc rsn dupliqué : x"; do
+    nom=${cas%%:*}; attendu=${cas#*:}
+    "$RUST_BIN" --drvm-inspect "$T/rsn-$nom.drvm" > /dev/null 2> "$T/rust-rsn-$nom.err"; code=$?
+    [ "$code" -eq 3 ] && grep -q "$attendu" "$T/rust-rsn-$nom.err" \
+      || { echo "  ❌ Rust : rsn-$nom code $code, attendu « $attendu »"; cat "$T/rust-rsn-$nom.err"; exit 1; }
+  done
+  echo "  ✅ Rust : rsn valide accepté, clé/kind/schema/version/doublon refusés (code 3)"
+else
+  echo "  ⚠️ binaire Rust absent : les cas manifeste Rust sont sautés"
+fi
+
+echo "=== 10. le moteur Rust exécute identite/flou sur entrée structurée (N6.6f suite) ==="
+if [ -x "$RUST_BIN" ]; then
+  python3 - "$T" <<'PY' || exit 2
+import json, pathlib, sys
+sys.path.insert(0, '.')
+from tools.rsn_blocs import charger_instrument, instrumenter, executer_sur_entree
+from tools.rsn_codec import canonique
+T = pathlib.Path(sys.argv[1])
+arts = {}
+for l in open('data/udhr/articles.jsonl', encoding='utf-8'):
+    d = json.loads(l)
+    if d.get('iso3') == 'eng' and isinstance(d.get('art'), int) and 1 <= d['art'] <= 3:
+        arts[d['art']] = d['texte']
+decomp, _ = charger_instrument()
+for art in (1, 2, 3):
+    e = instrumenter(decomp, arts[art])
+    struct = {
+        "atomes": e["comptes"], "ordre": e["sequence"], "niveaux": e["roles"],
+        "degres": e["degres"], "inconnus": e["inconnus"], "contenus": e["contenus"],
+        "confiance": round(sum(e["confiances"]) / len(e["confiances"]), 4) if e["confiances"] else None,
+        "fonction": round((e["jetons"] - e["contenus"]) / max(e["jetons"], 1), 4),
+        "langue": "eng",
+    }
+    (T / f"entree{art}.json").write_text(json.dumps(struct, ensure_ascii=False), encoding="utf-8")
+    r = executer_sur_entree(struct, ["identite", "flou"])
+    (T / f"py{art}.canon").write_text(canonique(r["doc"]) + "\n", encoding="utf-8")
+    (T / f"py{art}.trace.json").write_text(
+        json.dumps(r["trace"], ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    (T / f"py{art}.doc.json").write_text(
+        json.dumps(r["doc"], ensure_ascii=False), encoding="utf-8")
+PY
+  for art in 1 2 3; do
+    "$RUST_BIN" --rsn-entree "$T/entree$art.json" > "$T/rs$art.canon" 2> "$T/rs$art.err" \
+      || { echo "  ❌ Rust a échoué sur l'entrée $art"; cat "$T/rs$art.err"; exit 1; }
+    "$RUST_BIN" --rsn-entree "$T/entree$art.json" > "$T/rs$art.canon2" 2> /dev/null \
+      || { echo "  ❌ Rust a échoué (2e exécution) sur l'entrée $art"; exit 1; }
+    cmp -s "$T/rs$art.canon" "$T/py$art.canon" \
+      || { echo "  ❌ sortie Rust != document canonique Python (entrée $art)"; \
+           diff -u "$T/py$art.canon" "$T/rs$art.canon" | head -5; exit 1; }
+    cmp -s "$T/rs$art.canon" "$T/rs$art.canon2" \
+      || { echo "  ❌ Rust non déterministe (entrée $art)"; exit 1; }
+  done
+  python3 - "$T" <<'PY' || exit 1
+import json, pathlib, sys
+T = pathlib.Path(sys.argv[1])
+ref = json.load(open('reports/format-rsn.json'))['documents']
+for art in (1, 2, 3):
+    doc = json.loads((T / f"rs{art}.canon").read_text(encoding="utf-8"))
+    py = json.loads((T / f"py{art}.doc.json").read_text(encoding="utf-8"))
+    assert doc == py, f"art {art} : document Rust != document Python"
+    lignes = [l for l in (T / f"rs{art}.err").read_text(encoding="utf-8").splitlines()
+              if l.startswith("RSN TRACE : ")]
+    assert len(lignes) == 1, f"art {art} : trace Rust absente ou multiple"
+    trace = json.loads(lignes[0].split("RSN TRACE : ", 1)[1])
+    pytrace = json.loads((T / f"py{art}.trace.json").read_text(encoding="utf-8"))
+    assert trace == pytrace, f"art {art} : trace Rust != trace Python"
+    assert trace["hash"] == doc["sha256"] == doc["identites"]["hash"]
+    assert trace["produit"] == doc["identites"]["produit"]
+    r = ref[str(art)]
+    assert doc["corps"] == r["corps"] and doc["identites"] == r["identites"] \
+        and doc["sha256"] == r["sha256"], f"art {art} : identité différente du codec format-rsn"
+print("  ✅ Rust == Python (octets, corps, annotation, hash, produit, trace) sur 3 entrées ; déterministe")
+PY
+else
+  echo "  ⚠️ binaire Rust absent : l'exécution Rust sur entrée est sautée"
+fi
+
+echo "=== 11. refus nommés du moteur Rust (code 3) ==="
+if [ -x "$RUST_BIN" ]; then
+  "$RUST_BIN" --rsn-entree "$T/entree1.json" --rsn-blocs identite,inconnu \
+    > /dev/null 2> "$T/rust-blocs.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_BLOC (kind de bloc inconnu : inconnu)" "$T/rust-blocs.err" \
+    || { echo "  ❌ Rust kind inconnu : code $code"; cat "$T/rust-blocs.err"; exit 1; }
+  printf '%s' '{"atomes":{},"ordre":"","niveaux":[]}' > "$T/entree-malade.json"
+  "$RUST_BIN" --rsn-entree "$T/entree-malade.json" > /dev/null 2> "$T/rust-malade.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_ENTREE" "$T/rust-malade.err" \
+    || { echo "  ❌ Rust entrée malformée : code $code"; cat "$T/rust-malade.err"; exit 1; }
+  python3 tools/rsn_blocs.py --entree "$T/entree-malade.json" > /dev/null 2> "$T/py-malade.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_ENTREE" "$T/py-malade.err" \
+    || { echo "  ❌ Python entrée malformée : code $code"; cat "$T/py-malade.err"; exit 1; }
+  echo "  ✅ refus Rust : RSN_BLOC (kind inconnu) et RSN_ENTREE (entrée malformée), code 3, nommés"
+else
+  echo "  ⚠️ binaire Rust absent : les refus Rust sont sautés"
+fi
+
+echo "PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute les blocs en Rust (parité octet pour octet)"

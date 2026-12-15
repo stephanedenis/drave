@@ -6217,6 +6217,19 @@ l'attention par lots est DENSE. Utiliser --lot 1 pour l'attention creuse.", self
                 }
             }
         };
+        // A8.3e — le MÊME produit scalaire d'attention que le chemin jeton seul
+        // (`point` de `forward`) : sans cela, le chemin par lots utilisait
+        // `dot8` scalaire tandis que le jeton utilisait `dot8_avx` (AVX2+FMA),
+        // et le lot déplaçait la PPL de 1,90 % à lui seul, même à 1 thread.
+        #[cfg(target_arch = "x86_64")]
+        let simd = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+        #[cfg(not(target_arch = "x86_64"))]
+        let simd = false;
+        let point = |a: &[f32], b: &[f32]| -> f32 {
+            #[cfg(target_arch = "x86_64")]
+            if simd { return unsafe { Self::dot8_avx(a, b) }; }
+            Self::dot8(a, b)
+        };
         for l in self.couche_debut..self.couche_fin {
             let t_couche = Instant::now();
             let lay = &self.layers[l];
@@ -6379,7 +6392,7 @@ l'attention par lots est DENSE. Utiliser --lot 1 pour l'attention creuse.", self
                             kvc.cle(kvh, tt, &mut kd);
                             for hh in h0..h1 {
                                 let qh = &qi[hh * hd..(hh + 1) * hd];
-                                sc2[hh * ctx + tt] = Self::dot8(qh, &kd) * scale;
+                                sc2[hh * ctx + tt] = point(qh, &kd) * scale;
                             }
                         }
                         for hh in h0..h1 {
@@ -6413,7 +6426,7 @@ l'attention par lots est DENSE. Utiliser --lot 1 pour l'attention creuse.", self
                     let qh = &qi[hh * hd..(hh + 1) * hd];
                     for tt in lo..n {
                         kvc.cle(kvh, tt, &mut kd);
-                        sc[tt] = Self::dot8(&qh, &kd) * scale;
+                        sc[tt] = point(&qh, &kd) * scale;
                     }
                     let puits = lay.sinks.as_ref().map(|s| s[hh]);
                     let mut mx = f32::NEG_INFINITY;

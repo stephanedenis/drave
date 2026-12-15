@@ -509,13 +509,23 @@ impl Pool {
                                 for o in lo..hi {
                                     for i in i0..i1 {
                                         let xi = &x[i * d.n_in..(i + 1) * d.n_in];
+                                        // A8.3e — EXACTEMENT la parenthèse du chemin
+                                        // jeton (mode 3, `matvec_dense_i8`) : pour
+                                        // `Propre`, `dot × (échelle_poids × échelle_act)`
+                                        // et non `(dot × échelle_poids) × échelle_act`.
+                                        // La multiplication f32 n'est pas associative :
+                                        // sur Q4_0 (Source8::Propre), lot 1 → 47,3769
+                                        // contre lot 4 → 48,6948 avant ce correctif.
                                         let v = match d.src {
-                                            crate::list::Source8::Q8_0 => d.dot_q8_source(o, xi),
-                                            crate::list::Source8::PropreBloc => d.dot_blocs(o, xi),
+                                            crate::list::Source8::Q8_0 =>
+                                                d.dot_q8_source(o, xi) * sx[i],
+                                            crate::list::Source8::PropreBloc =>
+                                                d.dot_blocs(o, xi) * sx[i],
                                             crate::list::Source8::Propre =>
-                                                d.dot_chunked(o, xi) as f32 * d.scale[o],
+                                                d.dot_chunked(o, xi) as f32
+                                                    * (d.scale[o] * sx[i]),
                                         };
-                                        out[o * t + i] = v * sx[i];
+                                        out[o * t + i] = v;
                                     }
                                 }
                             }

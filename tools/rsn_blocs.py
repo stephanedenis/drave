@@ -33,6 +33,7 @@ import contextlib
 import datetime
 import io
 import json
+import math
 import pathlib
 import subprocess
 import sys
@@ -41,12 +42,18 @@ import time
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
-from tools.rsn_codec import canonique, encoder, produit as produit_codec, sha, verifier  # noqa: E402
+from tools.rsn_codec import (  # noqa: E402
+    PREMIER, SYMBOLES, canonique, encoder, produit as produit_codec, sha, verifier,
+)
 from tools.rsn_atomes import charger_decomposeur, melange_mots, surface  # noqa: E402
 
 TAU_HAUT = 0.01          # seuil Ł3 mesuré (flou-calibration, N6.2c)
 BLOCS_CONNUS = ("identite", "flou")
 BLOCS_REQUIS = ("identite", "flou")
+# Entrée STRUCTURÉE (N6.6f suite) : ce que le moteur Rust reçoit par `--rsn-entree`,
+# et que `executer_sur_entree` accepte telle quelle pour la parité octet pour octet.
+CLES_ENTREE = frozenset({"atomes", "ordre", "niveaux", "degres", "inconnus", "contenus",
+                         "confiance", "fonction", "langue", "jetons"})
 
 
 class RefusBloc(ValueError):
@@ -116,6 +123,93 @@ def normaliser_blocs(blocs=None) -> list[dict]:
     return config
 
 
+def _normaliser_entree(entree: dict) -> dict:
+    """Normalise l'entrée interne du décomposeur OU l'entrée structurée `--rsn-entree`.
+
+    L'entrée structurée porte `{atomes, ordre, niveaux, degres, inconnus, contenus}`
+    et, en option, `confiance`, `fonction`, `langue` (et `jetons`). Elle est refusée
+    si une clé est inconnue, absente ou mal typée — jamais lue à moitié.
+    """
+    if not isinstance(entree, dict):
+        raise RefusBloc("RSN_ENTREE", "l'entrée doit être un objet")
+    if "comptes" in entree or "sequence" in entree or "roles" in entree:
+        # entrée INTERNE de l'instrument (rsn_atomes.surface) : comportement inchangé.
+        for cle in ("comptes", "sequence", "roles", "degres", "inconnus", "contenus"):
+            if cle not in entree:
+                raise RefusBloc("RSN_ENTREE", f"clé absente : {cle}")
+        jetons = int(entree.get("jetons", len(str(entree["sequence"]))))
+        contenus = int(entree["contenus"])
+        confiances = [float(x) for x in entree.get("confiances", [])]
+        confiance = round(sum(confiances) / len(confiances), 4) if confiances else None
+        fonction = round((jetons - contenus) / max(jetons, 1), 4)
+        return {
+            "comptes": dict(entree["comptes"]), "sequence": str(entree["sequence"]),
+            "roles": list(entree["roles"]), "degres": dict(entree["degres"]),
+            "inconnus": int(entree["inconnus"]), "contenus": contenus, "jetons": jetons,
+            "confiance": confiance, "fonction": fonction,
+            "langue": str(entree.get("langue", "eng")),
+        }
+    inconnues = sorted(set(entree) - CLES_ENTREE)
+    if inconnues:
+        raise RefusBloc("RSN_ENTREE", "clé inconnue dans l'entrée : " + ", ".join(inconnues))
+    for cle in ("atomes", "ordre", "niveaux", "degres", "inconnus", "contenus"):
+        if cle not in entree:
+            raise RefusBloc("RSN_ENTREE", f"clé absente : {cle}")
+    atomes = entree["atomes"]
+    if not isinstance(atomes, dict):
+        raise RefusBloc("RSN_ENTREE", "atomes doit être un objet")
+    for s, n in atomes.items():
+        if s not in PREMIER:
+            raise RefusBloc("RSN_ATOME", f"atome inconnu : {s}")
+        if not isinstance(n, int) or isinstance(n, bool) or n < 0:
+            raise RefusBloc("RSN_COMPTE", f"compte invalide pour {s} : {n!r}")
+    ordre = entree["ordre"]
+    if not isinstance(ordre, str):
+        raise RefusBloc("RSN_ENTREE", "ordre doit être une chaîne")
+    niveaux = entree["niveaux"]
+    if not isinstance(niveaux, list) or any(not isinstance(x, str) for x in niveaux):
+        raise RefusBloc("RSN_NIVEAUX", "niveaux doit être une liste de chaînes")
+    degres = entree["degres"]
+    if not isinstance(degres, dict):
+        raise RefusBloc("RSN_ENTREE", "degres doit être un objet")
+    for s, v in degres.items():
+        if s not in PREMIER:
+            raise RefusBloc("RSN_ATOME", f"atome inconnu dans degres : {s}")
+        if (not isinstance(v, (int, float)) or isinstance(v, bool)
+                or not math.isfinite(float(v))):
+            raise RefusBloc("RSN_ENTREE", f"degré invalide pour {s} : {v!r}")
+    inconnus, contenus = entree["inconnus"], entree["contenus"]
+    for ou, v in (("inconnus", inconnus), ("contenus", contenus)):
+        if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+            raise RefusBloc("RSN_ENTREE", f"{ou} invalide : {v!r}")
+    jetons = entree.get("jetons", len(ordre))
+    if not isinstance(jetons, int) or isinstance(jetons, bool) or jetons < 0:
+        raise RefusBloc("RSN_ENTREE", f"jetons invalide : {jetons!r}")
+    confiance = entree.get("confiance")
+    if confiance is not None:
+        if (not isinstance(confiance, (int, float)) or isinstance(confiance, bool)
+                or not math.isfinite(float(confiance))):
+            raise RefusBloc("RSN_ENTREE", f"confiance invalide : {confiance!r}")
+        confiance = float(confiance)
+    if entree.get("fonction") is not None:
+        fonction = entree["fonction"]
+        if (not isinstance(fonction, (int, float)) or isinstance(fonction, bool)
+                or not math.isfinite(float(fonction))):
+            raise RefusBloc("RSN_ENTREE", f"fonction invalide : {fonction!r}")
+        fonction = float(fonction)
+    else:
+        fonction = round((jetons - contenus) / max(jetons, 1), 4)
+    langue = entree.get("langue", "eng")
+    if not isinstance(langue, str):
+        raise RefusBloc("RSN_ENTREE", "langue doit être une chaîne")
+    return {
+        "comptes": dict(atomes), "sequence": ordre, "roles": list(niveaux),
+        "degres": {s: float(v) for s, v in degres.items()},
+        "inconnus": inconnus, "contenus": contenus, "jetons": jetons,
+        "confiance": confiance, "fonction": fonction, "langue": langue,
+    }
+
+
 def bloc_identite(entree: dict) -> dict:
     """M — le corps exact, le produit de premiers, le hash du corps canonique."""
     corps = {
@@ -138,17 +232,27 @@ def bloc_flou(entree: dict, tau: float = TAU_HAUT) -> dict:
         a: ("vrai" if v >= tau else ("inconnu" if v > 0 or inconnus else "faux"))
         for a, v in entree["degres"].items()
     }
-    confiance = round(sum(entree["confiances"]) / len(entree["confiances"]), 4) if entree["confiances"] else None
-    fonction = round((entree["jetons"] - contenus) / max(entree["jetons"], 1), 4)
+    if "confiance" in entree:
+        confiance = entree["confiance"]
+    else:  # appel direct avec l'ancienne entrée interne
+        confiances = entree.get("confiances", [])
+        confiance = round(sum(confiances) / len(confiances), 4) if confiances else None
+    if entree.get("fonction") is not None:
+        fonction = entree["fonction"]
+    else:
+        jetons = int(entree["jetons"])
+        fonction = round((jetons - contenus) / max(jetons, 1), 4)
     return {
         "degres": {a: round(v, 6) for a, v in entree["degres"].items()},
         "statut_l3": statut_l3, "inconnu": inconnu, "couverture": couverture,
-        "tau_haut": tau, "confiance": confiance, "fonction": fonction, "langue": "eng",
+        "tau_haut": tau, "confiance": confiance, "fonction": fonction,
+        "langue": entree.get("langue", "eng"),
     }
 
 
 def executer_sur_entree(entree: dict, blocs=None, tau: float = TAU_HAUT) -> dict:
     """Exécute les blocs sur une entrée déjà lue, assemble et vérifie le document RSN."""
+    entree = _normaliser_entree(entree)
     config = normaliser_blocs(blocs)
     sorties, trace, durees = {}, [], {}
     for b in config:
@@ -379,6 +483,10 @@ def mesurer(json_path: pathlib.Path, articles: int = 3) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--texte", default=None, help="un texte à composer par le moteur de blocs")
+    ap.add_argument("--entree", default=None,
+                    help="entrée structurée JSON {atomes, ordre, niveaux, degres, inconnus, contenus}")
+    ap.add_argument("--canonique", action="store_true",
+                    help="avec --entree : n'imprime que le document canonique (octets de parité Rust)")
     ap.add_argument("--blocs", default="identite,flou")
     ap.add_argument("--mesure", action="store_true", help="mesure N6.6f sur la DUDH")
     ap.add_argument("--articles", type=int, default=3)
@@ -398,7 +506,20 @@ def main() -> None:
         print(f"JSON : {a.json}")
         sys.exit(0 if all(res["controles"].values()) else 1)
     try:
-        if a.texte is not None:
+        if a.entree is not None:
+            entree = json.loads(pathlib.Path(a.entree).read_text(encoding="utf-8"))
+            r = executer_sur_entree(entree, a.blocs)
+            if a.canonique:
+                print(canonique(r["doc"]))
+            else:
+                sortie = {"schema": "drave.rsn-execution", "version": 1,
+                          "blocs": r["config"],
+                          "rsn": {"valide": True, "sha256": r["doc"]["sha256"],
+                                  "produit": r["doc"]["identites"]["produit"]},
+                          "trace": r["trace"], "durees_ms": r["durees_ms"],
+                          "document": r["doc"]}
+                print(json.dumps(sortie, ensure_ascii=False, indent=1))
+        elif a.texte is not None:
             r = executer_blocs(a.texte, a.blocs)
             sortie = {"schema": "drave.rsn-execution", "version": 1,
                       "blocs": r["config"], "rsn": {"valide": True, "sha256": r["doc"]["sha256"],
@@ -407,8 +528,10 @@ def main() -> None:
             print(json.dumps(sortie, ensure_ascii=False, indent=1))
         else:
             ap.print_help()
-    except RefusBloc as exc:
-        print(f"REFUS RSN : {exc.code} ({exc.message})", file=sys.stderr)
+    except (RefusBloc, OSError, ValueError) as exc:
+        code = exc.code if isinstance(exc, RefusBloc) else "RSN_ENTREE"
+        message = exc.message if isinstance(exc, RefusBloc) else str(exc)
+        print(f"REFUS RSN : {code} ({message})", file=sys.stderr)
         sys.exit(3)
 
 

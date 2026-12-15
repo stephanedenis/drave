@@ -109,7 +109,10 @@ aucun délai de [lecture](../theorie/glossaire/entrees/lecture.md) en production
 qu'à la fermeture du client. Un seul encodeur les sert désormais
 (`prefixe_premix`), et le mode 3 vérifie à **0,00e0** sur deux nœuds réels
 (Qwen2.5-0.5B Q8_0, 24 jetons, `--lot 4`) ; le mode 4 donne 4,45e-3, du même ordre
-que la perte de son codec (mode 2 sur le même modèle : 3,65e-2).
+que la perte de son codec (mode 2 sur le même modèle : 3,65e-2). **A8.3e (15/12)** : après
+alignement du chemin par lots sur le chemin jeton (même produit scalaire d'attention, même
+parenthèse f32), le mode 4 donne **3,65e-2** (identique au mode 2) et les lots 1/2/4/8 donnent la
+même PPL (**61,9920** en Q8_0 ; **47,3769** en Q4_0) ([fiche](../../reports/rapport-a83e-lot.md)).
 
 Le **mode 4 est le même lot, en listes** : chaque état est encodé comme le mode 2
 (indices par écarts, valeurs i8, une échelle f32 par bloc de 32 canaux) et

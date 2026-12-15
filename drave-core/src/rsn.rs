@@ -114,6 +114,11 @@ fn premier(sym: &str) -> Option<u64> {
     PREMIERS.iter().find(|(s, _)| *s == sym).map(|(_, p)| *p)
 }
 
+/// Vrai si `sym` est l'un des 14 symboles V14 du corps RSN.
+pub fn symbole_connu(sym: &str) -> bool {
+    premier(sym).is_some()
+}
+
 fn mul(a: &[u32], b: &[u32]) -> Vec<u32> {
     let mut r = vec![0u32; a.len() + b.len() + 1];
     for i in 0..a.len() {
@@ -542,7 +547,10 @@ mod tests_document {
     use super::*;
 
     fn doc() -> String {
-        "{\"format\":\"RSN\",\"version\":0,\"corps\":{\"atomes\":{\"∃\":1,\"∆\":1},\"niveaux\":[\"a\",\"b\",\"c\",\"d\"],\"ordre\":\"·∃·∆\"},\"annotation\":{},\"identites\":{\"produit\":\"6\",\"hash\":\"x\"},\"sha256\":\"x\"}".to_string()
+        let corps = canonique(&[("∃".to_string(), 1), ("∆".to_string(), 1)],
+                              "·∃·∆", &["a".to_string(), "b".to_string(), "c".to_string(), "d".to_string()]);
+        let h = crate::sha256::hex_digest(corps.as_bytes());
+        format!("{{\"format\":\"RSN\",\"version\":0,\"corps\":{corps},\"annotation\":{{}},\"identites\":{{\"produit\":\"6\",\"hash\":\"{h}\"}},\"sha256\":\"{h}\"}}")
     }
 
     #[test]
@@ -552,15 +560,24 @@ mod tests_document {
 
     #[test]
     fn document_refuse() {
+        let d = doc();
+        let h_faux = "0".repeat(64);
         let cas = [
-            (doc().replace("\"RSN\"", "\"GGUF\""), "RSN_FORMAT"),
-            (doc().replace("\"version\":0", "\"version\":1"), "RSN_VERSION"),
-            (doc().replace("\"sha256\":\"x\"", "\"sha256\":\"x\",\"extra\":1"), "RSN_CLE"),
-            (doc().replace("\"niveaux\"", "\"langue\":\"fra\",\"niveaux\""), "RSN_FUITE"),
+            (d.replace("\"RSN\"", "\"GGUF\""), "RSN_FORMAT"),
+            (d.replace("\"version\":0", "\"version\":1"), "RSN_VERSION"),
+            (format!("{},\"extra\":1}}", &d[..d.len() - 1]), "RSN_CLE"),
+            (d.replace("\"niveaux\"", "\"langue\":\"fra\",\"niveaux\""), "RSN_FUITE"),
+            (d.replace(&rsn_hash(&d), &h_faux), "RSN_HASH"),
         ];
         for (texte, code) in cas {
             let e = valider_document(&texte).unwrap_err();
             assert!(e.contains(&code.to_string()), "{code} attendu, obtenu {e:?}");
         }
+    }
+
+    /// Le hash porté par le document de test (pour le corrompre sans le recalculer).
+    fn rsn_hash(doc: &str) -> String {
+        let h = doc.split("\"sha256\":\"").nth(1).unwrap();
+        h[..64].to_string()
     }
 }

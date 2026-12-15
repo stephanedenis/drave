@@ -24,7 +24,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from tools.drvm import IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402
+from tools.drvm import DRVMError, IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402
 
 F32 = np.float32
 
@@ -191,8 +191,9 @@ def main() -> None:
                     help="N6.6f : un texte dont le moteur EXÉCUTE les blocs RSN (identite, flou)")
     ap.add_argument("--rsn-fichier", default=None,
                     help="N6.6f : un fichier texte dont le moteur EXÉCUTE les blocs RSN")
-    ap.add_argument("--rsn-blocs", default="identite,flou",
-                    help="les blocs RSN à exécuter, séparés par des virgules (defaut : identite,flou)")
+    ap.add_argument("--rsn-blocs", default=None,
+                    help="les blocs RSN à exécuter, séparés par des virgules "
+                         "(défaut : ceux du manifeste DRVM, sinon identite,flou)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     # LA PORTE DU SENS (N6.6c). Si le moteur doit émettre un RSN, il le VÉRIFIE d'abord :
@@ -231,8 +232,23 @@ def main() -> None:
                 sys.exit(3)
         else:
             texte_rsn = a.rsn_texte
+        # N6.6f suite : sans `--rsn-blocs` explicite, les blocs déclarés par la section
+        # OPTIONNELLE `rsn` du manifeste DRVM prévalent sur le défaut `identite,flou`.
+        # Un `--rsn-blocs` explicite reste prioritaire et validé (RSN_BLOC).
+        blocs_rsn = a.rsn_blocs
+        if blocs_rsn is None:
+            section_rsn = None
+            try:
+                with read_drvm(a.drvm) as d:
+                    section_rsn = d.manifest.get("rsn")
+            except FileNotFoundError:
+                section_rsn = None
+            except DRVMError as exc:
+                print(f"REFUS RSN : RSN_MANIFESTE ({exc})", file=sys.stderr)
+                sys.exit(3)
+            blocs_rsn = section_rsn["blocs"] if section_rsn is not None else "identite,flou"
         try:
-            r = executer_blocs(texte_rsn, a.rsn_blocs)
+            r = executer_blocs(texte_rsn, blocs_rsn)
         except RefusBloc as exc:
             print(f"REFUS RSN : {exc.code} ({exc.message})", file=sys.stderr)
             sys.exit(3)

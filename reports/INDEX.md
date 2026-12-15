@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1071 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1073 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -67,6 +67,7 @@
 | [rapport-a83c-ctx.md](rapport-a83c-ctx.md) | A8.3c.1 — le signe du mélange ne dépend pas de la taille du contexte |
 | [rapport-a83c-lot.md](rapport-a83c-lot.md) | A8.3c — le lot n'est pas neutre : la « non-monotonie » du KV était un effet de chemin |
 | [rapport-a83d-lot-threads.md](rapport-a83d-lot-threads.md) | A8.3d — le lot n'est pas les threads : l'écart de 1,90 % survit à 1 thread |
+| [rapport-a83e-lot.md](rapport-a83e-lot.md) | A8.3e — le lot est aligné sur le jeton : l'écart de 1,90 % venait de deux différences de chemin |
 | [rapport-address-map-doc.md](rapport-address-map-doc.md) | Documentation externe : « TX PHY Address Map » (Intel 732147) |
 | [rapport-adresse-mif.md](rapport-adresse-mif.md) | Carte d'adresses du contrôleur : le MIF est le slot 7 (0x38) |
 | [rapport-agent-local-qwen3.md](rapport-agent-local-qwen3.md) | L'agent local — Qwen3-30B-A3B pilote DSH : 5/5 outils, 3,2× plus vite que la frontière |
@@ -381,6 +382,7 @@
 | [rapport-listes-huffman.md](rapport-listes-huffman.md) | Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale) |
 | [rapport-listes-modele-natif.md](rapport-listes-modele-natif.md) | Listes — sur les vrais modèles natifs, le prix ne dépend que de la densité (0,571 b/poids à 10 %) |
 | [rapport-livres-paralleles.md](rapport-livres-paralleles.md) | D — Les livres parallèles Wikisource/Gutenberg : inventaire et extraction |
+| [rapport-livres-traductions-restantes.md](rapport-livres-traductions-restantes.md) | Traductions restantes de D — 3 œuvres allemandes retrouvées, Dracula FR bloqué |
 | [rapport-livres-traductions.md](rapport-livres-traductions.md) | Les traductions anglaises retrouvées — 13 paires de livres parallèles (D) |
 | [rapport-localite-activation.md](rapport-localite-activation.md) | Localité d'activation : ce que PowerInfer apporte, et ce qu'on en garde |
 | [rapport-localite-poids-27b.md](rapport-localite-poids-27b.md) | Localité et structure des poids — rien dans le bf16, rien à compacter dans le ternaire |

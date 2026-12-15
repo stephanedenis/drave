@@ -8,12 +8,16 @@
 > [`tools/rsn_codec.py`](../../tools/rsn_codec.py) ; la mesure est dans
 > [`reports/rapport-format-rsn.md`](../../reports/rapport-format-rsn.md).
 >
-> **Statut** : **v0, implémenté en sidecar — et exécuté par le moteur.** Le moteur DRVM refuse un
-> `rsn` invalide (`--rsn`, N6.6c) et **exécute les blocs `identite` et `flou`** sur un texte
-> (`--rsn-texte`/`--rsn-fichier`, `--rsn-blocs`, N6.6f) ; le codec refuse ce qu'il ne comprend pas
-> (11 codes + `RSN_BLOC`). La section `rsn` du manifeste (§ 7) reste une **proposition** : le RSN
-> est encore un **sidecar** passé en argument. Mesure de l'exécution :
-> [`reports/rapport-rsn-blocs.md`](../../reports/rapport-rsn-blocs.md).
+> **Statut** : **v0, implémenté et exécuté par les deux moteurs.** Le moteur DRVM refuse un
+> `rsn` invalide (`--rsn`, N6.6c), **exécute les blocs `identite` et `flou`** sur un texte
+> (`--rsn-texte`/`--rsn-fichier`, `--rsn-blocs`, N6.6f), **lit et valide la section optionnelle
+> `rsn` du manifeste** (Python `tools/drvm.py` et Rust `drave-core/src/drvm.rs`), et le moteur
+> **Rust** exécute les deux blocs sur une **entrée structurée** (`--rsn-entree`, document
+> **identique octet pour octet** à `tools/rsn_blocs.py`) ; le codec refuse ce qu'il ne comprend
+> pas (11 codes + `RSN_BLOC`, `RSN_ENTREE`). Le **texte** reste lu par l'**instrument Python**
+> (décomposeur) ; le Rust n'a pas le lexique. Mesures :
+> [`reports/rapport-rsn-blocs.md`](../../reports/rapport-rsn-blocs.md) et
+> [`reports/rapport-rsn-manifeste-rust.md`](../../reports/rapport-rsn-manifeste-rust.md).
 
 ## 1. Pourquoi un format, et pas une structure en mémoire
 
@@ -106,14 +110,15 @@ Le lecteur **refuse** (il ne devine pas) :
 | produit faux | le produit recalculé diffère | `RSN_PRODUIT` |
 | annotation dans le corps | une clé d'annotation dans `corps` | `RSN_FUITE` |
 | bloc invalide | `kind` de bloc inconnu, bloc dupliqué, ou composition incomplète (`identite`/`flou` manquant) | `RSN_BLOC` |
+| entrée structurée invalide | clé inconnue/absente, type faux, atome/compte/ordre/niveaux invalide (`--rsn-entree`) | `RSN_ENTREE` (ou `RSN_ATOME`, `RSN_COMPTE`, `RSN_ORDRE`, `RSN_NIVEAUX`) |
 
 C'est la règle déjà écrite pour DRVM : **l'inconnu est une erreur, pas une extension**. Le refus
 `RSN_BLOC` est rendu par le moteur avec le **code de sortie 3**, jamais ignoré.
 
-## 7. L'intégration DRVM (proposition v0)
+## 7. L'intégration DRVM (lue, validée, exécutée par les deux moteurs)
 
-Le format RSN est un **sidecar** : un fichier `.rsn.json` référencé par le manifeste, à côté du
-DRVM. Le manifeste gagne une section `rsn` :
+Le manifeste DRVM porte une section **optionnelle** `rsn` — un manifeste sans `rsn` reste valide
+comme avant :
 
 ```json
 {
@@ -125,8 +130,17 @@ DRVM. Le manifeste gagne une section `rsn` :
 }
 ```
 
+**La section est LUE et VALIDÉE par les deux lecteurs** (`tools/drvm.py` et
+`drave-core/src/drvm.rs`). Clés **fermées** : `schema`, `version`, `ports`, `blocs` ; chaque port
+est `{nom, type, bloc}` (chaînes non vides), chaque bloc `{id, kind}` ; kinds autorisés
+**`identite` et `flou` uniquement**. Sont refusés — et nommés — une clé inconnue (racine, `rsn`,
+port ou bloc), un `schema` différent de `"RSN"`, une `version` différente de `0`, un `kind`
+inconnu et un `id` dupliqué. `rsn` est ajouté aux clés racine connues des deux lecteurs ; la règle
+« clé inconnue refusée » reste entière.
+
 Les nouveaux **types de blocs** (`identite` et `flou` sont **exécutés par le moteur numpy** depuis
-N6.6f ; `preuve` reste le bloc séparé de `tools/bloc_preuve.py`) :
+N6.6f et par le **moteur Rust** sur entrée structurée ; `preuve` reste le bloc séparé de
+`tools/bloc_preuve.py`) :
 
 | kind | rôle | entrées | sorties | nature |
 |---|---|---|---|---|
@@ -134,15 +148,18 @@ N6.6f ; `preuve` reste le bloc séparé de `tools/bloc_preuve.py`) :
 | `flou` | calcule le statut Ł3, l'`inconnu`, la couverture | `v14`, la couverture du lexique | `statut` | classique, déterministe |
 | `preuve` | vérifie une preuve (CIC) | `rsn`, une preuve | `verdict` | classique, exact |
 
-**L'exécution (N6.6f, mesurée).** L'entrée des deux blocs est la **même** : ce que l'instrument
-rend de la surface (`tools/rsn_atomes.py:surface` — comptes, ordre, niveaux, degrés bruts,
-couverture). Le moteur (`tools/drvm_infere.py`) les exécute dans l'ordre demandé :
+**L'instrument et le texte restent Python.** L'entrée des deux blocs est la **même** : ce que
+l'instrument rend de la surface (`tools/rsn_atomes.py:surface` — comptes, ordre, niveaux, degrés
+bruts, couverture). Le moteur numpy (`tools/drvm_infere.py`) les exécute dans l'ordre demandé :
 
 ```bash
 python3 tools/drvm_infere.py --rsn-fichier TEXTE.txt --rsn-blocs identite,flou --json
 python3 tools/drvm_infere.py --rsn-texte "La France est un pays" --rsn-blocs identite,flou --json
 ```
 
+- sans `--rsn-blocs` explicite, quand le manifeste DRVM porte une section `rsn`, le moteur exécute
+  les **blocs déclarés par le manifeste** ; sinon il retombe sur le défaut `identite,flou` ;
+  `--rsn-blocs` explicite **prévaut** toujours et reste validé/refusé `RSN_BLOC` ;
 - le document RSN est assemblé et **vérifié** par `rsn_codec.verifier` ;
 - la **trace** est déterministe : `{blocs: [{id, kind, sortie}], hash, produit}` ;
 - un `kind` inconnu, un bloc dupliqué ou une composition incomplète est **refusé** (`RSN_BLOC`,
@@ -153,10 +170,29 @@ python3 tools/drvm_infere.py --rsn-texte "La France est un pays" --rsn-blocs ide
 - Le coût des blocs est négligeable (0,1–0,2 ms par bloc sur 12–77 jetons) ; le coût du moteur
   (≈ 1,2 s par article) est le chargement du décomposeur, pas les blocs.
 
-**Ce que le moteur ne fait pas encore** : lire la section `rsn` du manifeste (le RSN reste un
-sidecar passé en argument), exécuter les blocs dans le moteur **Rust** (`drave-core`, qui valide
-`--rsn` sans exécuter), ou brancher le bloc `preuve` (outil séparé). L'instrument est le
-**décomposeur** anglais, pas le chef `v14` du natif (N6.3b3).
+**L'exécution Rust sur ENTRÉE STRUCTURÉE (N6.6f suite).** Le Rust n'a pas le lexique : le moteur
+`drave-core` reçoit par `--rsn-entree FICHIER.json` l'entrée structurée
+`{atomes, ordre, niveaux, degres, inconnus, contenus}` (et, en option, `confiance`, `fonction`,
+`langue`, `jetons`) et exécute les blocs `identite` et `flou` — réutilisant `rsn.rs` (SHA-256,
+produit de premiers, corps canonique, parseur JSON). Il produit le **document RSN canonique**
+(`corps`, `annotation` avec `statut_l3` et τ_haut = **0,01**, `identites.produit/hash`,
+`sha256`) **identique octet pour octet** à `rsn_blocs.executer_sur_entree` sur la même entrée, et
+trace `{blocs, hash, produit}` sur la sortie d'erreur (stdout = document canonique seul) :
+
+```bash
+python3 tools/rsn_blocs.py --entree ENTREE.json --canonique
+./drave-core/target/release/drave --rsn-entree ENTREE.json
+```
+
+- égalité vérifiée sur 3 articles réels de la DUDH anglaise (corps, annotation, hash, produit,
+  trace ; 1 125 / 1 720 / 866 octets canoniques) ; le document Rust a les mêmes hash
+  `4cfe5c19…`, `47651c6e…`, `c3b41454…` que le codec et Python ;
+- un `kind` inconnu (`--rsn-blocs`) est refusé `RSN_BLOC` (code 3) ; une entrée malformée
+  (clé inconnue/absente, type faux, JSON illisible) est refusée `RSN_ENTREE` (code 3), nommée.
+
+**Ce que le moteur ne fait pas encore** : brancher le bloc `preuve` (outil séparé) ; exécuter le
+Rust directement sur du **texte** (l'instrument reste le décomposeur Python, pas le chef `v14` du
+natif, N6.3b3) ; le RSN sans `--rsn` passé en argument reste un sidecar à vérifier explicitement.
 
 ## 8. Le coût, et pourquoi il est optimisable
 
@@ -181,8 +217,10 @@ pas un recalcul.
    le hash, donc un rôle instable change l'identité ordonnée. À refaire avec le gold J4.
 3. **Le produit grandit** : à 10⁶ tokens, les exposants sont grands (des centaines de chiffres) ;
    exact, mais il faut un codec d'entiers et un test à l'échelle.
-4. **Le sidecar n'est pas le manifeste** : le moteur refuse un `rsn` invalide (N6.6c) et exécute
-   `identite` et `flou` (N6.6f), mais le RSN reste un **sidecar passé en argument** ; un DRVM sans
-   `--rsn` n'est pas vérifié. La section `rsn` du manifeste (§ 7) n'est pas encore lue.
+4. **Le sidecar reste explicite** : le moteur refuse un `rsn` invalide (N6.6c), exécute
+   `identite` et `flou` (N6.6f), et lit/valide la section optionnelle `rsn` du manifeste (§ 7,
+   Python et Rust) ; mais un DRVM sans `--rsn` n'est pas vérifié — la section `rsn` déclare des
+   blocs, elle ne porte pas le document. Le **texte** reste lu par l'instrument Python (le Rust
+   exécute les blocs sur l'entrée structurée, pas sur le lexique).
 5. **La canonicalisation est une convention** : un changement de sérialisation change tous les hash.
    C'est une version de format (`version: 0`), pas une erreur — mais elle doit être déclarée.

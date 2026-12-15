@@ -1829,3 +1829,315 @@ code_LOT4=0
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-n3-moteurs.sh >/tmp/n3.out 2>&1; echo \"code_n3=$?\"; tail -2 /tmp/n3.out; DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh; echo \"code_perte1=$?\"", "description": "Final proof porte-n3 and perte1 flux", "timeoutMs … [10 caractères tronqués]`
+
+  ```
+code_n3=0
+  ✅ deux moteurs d'accord (defaut, bloque, court) · déterminisme des deux côtés · comparateur non vide · numpy refuse flou
+PORTE TENUE : Rust et numpy rendent le même corps dans la tolérance (defaut, bloque, court) · le comparateur voit une différence réelle · les deux moteurs sont déterministes · numpy refuse ce qu'il n'exécute pas
+  mode 0 — f32 dense               0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 1 — listes quantifiées     0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 2 — listes par blocs        1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+  mode 3 — lot dense f32           0.00e0  ✅  (réf 58.3200 / deux nœuds 58.3200)
+  mode 4 — lot en listes           1.14e-1  ✅  (réf 58.3200 / deux nœuds 64.9975)
+code_perte1=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de references-non-regression.md et des tableaux de sortie attendus
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date -I && grep -n \"porte-flux\\|mode 3\\|mode 4\" docs/pilotage/references-non-regression.md | head -30 && echo ==== && sed -n '100,125p' tools/tests/documents/corpus/tableau/references-non-regression.md && grep -rn \"60\\.8135\\|6 … [132 caractères tronqués]`
+
+  ```
+2026-12-15
+69:   passage des portes (`porte-flux` au minimum, cinq modes, ~2 min).
+====
+> peut venir de l'outil qu'elle appelle ✓ — c'est le **code de sortie** qui fait foi, et la passe le
+> lisait déjà correctement ✓✓.*
+
+## 2. Les repères imprimés par chaque porte
+
+| porte | durée | ce qu'elle vérifie, chiffré (passe du 2026-10-11 06:30) |
+|---|---|---|
+| `porte-audit-drapeaux.sh` | 149 s | ✅ porte audit des drapeaux : occupation, ratio de signes et densité de croissance — chacun |
+| `porte-budget.sh` | 42 s | ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite |
+| `porte-bus.sh` | 75 s | ✅ le canal diffusé par fichier change la région du milieu |
+| `porte-bus-socket.sh` | 88 s | ✅ le bus du pilote agit (113.0068 -> 148.9144) |
+| `porte-c4-retard.sh` | 60 s | PORTE TENUE : un état n'est valide qu'à sa position (×633 pour un pas), et l'asynchronisme ne |
+| `porte-coupe.sh` | 125 s | ✅ le coût du pont va de +0.52 % (coupe 18/24) à +17.09 % (coupe 15/24) — il y a un bon endroit |
+| `porte-delais.sh` | 20 s | ✅ le temps, lui, augmente : 6.43 s → 9.75 s (+3.3 s ≈ 50 ms × 64 pas) |
+| `porte-episodique.sh` | 166 s | ✅ la porte C6 est franchie — et elle d
+… [1474 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"flux\" docs/pilotage/references-non-regression.md | head -30 && sed -n '55,80p' docs/pilotage/references-non-regression.md", "description": "Inspect live references-non-regression entries"}`
+
+  ```
+69:   passage des portes (`porte-flux` au minimum, cinq modes, ~2 min).
+`porte-sessions` n'est **pas** tolérée : une rouge vient d'un heartbeat périmé (mandat arrêté ou session
+courante non rafraîchie). On met la session `en pause` ou on rafraîchit son heartbeat, puis on la rejoue : elle
+doit être **verte**. `porte-reflexe` est **conditionnelle** : elle échoue par OOM quand l'agent désigné occupe le
+GPU (règle 11) ; GPU libre, elle est verte.
+
+Toute rouge **hors de ce tableau** est une **régression** : on la corrige avant de continuer.
+
+Un **heartbeat** peut redevenir périmé après une passe : `python3 tools/sessions.py --status` le dit ;
+on le rafraîchit et on rejoue `porte-sessions`.
+
+## 3. Les repères stables
+
+1. **Le crate reste `std` seul, zéro dépendance** — toute dépendance ajoutée est un refus, pas une négociation.
+2. **Le profil `release` est le binaire de mesure** : toute promotion dans le chemin d'exécution se paie d'un
+   passage des portes (`porte-flux` au minimum, cinq modes, ~2 min).
+3. **On ne laisse jamais l'arbre cassé** : une tentative qui échoue se **renverse** (et la tentative est écrite
+   dans le journal), elle ne reste pas à moitié appliquée.
+4. **Chaque port
+… [581 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du format JSON A8.3d et rédaction du rapport A8.3e
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83d-lot-threads.json"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83d-lot-threads.json</path>
+<type>file</type>
+<content>
+1: {
+2:   "ligne": "A8.3d",
+3:   "date": "2026-10-30",
+4:   "dispositif": {
+5:     "modele": "Qwen2.5-0.5B-Q8_0",
+6:     "porte": "porte-flux mode 3 (--lot)",
+7:     "lots": [1, 4],
+8:     "threads": [1, 8],
+9:     "ids": 24,
+10:     "ctx": 64
+11:   },
+12:   "mesures": {
+13:     "threads_8": {"lot_1": 61.9920, "lot_4": 60.8135},
+14:     "threads_1": {"lot_1": 61.9920, "lot_4": 60.8135}
+15:   },
+16:   "ecart_pct": {"threads_8": -1.90, "threads_1": -1.90},
+17:   "verdict": "le lot n'est pas les threads : l'ecart de 1,90 % survit a 1 thread",
+18:   "condition": "le noyau par lots (sommes par bloc) est la cause restante ; le pool de threads n'y est pour rien"
+19: }
+
+(End of file - total 19 lines)
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --stat -- drave-core/src/model.rs drave-core/src/engine.rs tools/porte-flux.sh && git diff -- drave-core/src/model.rs drave-core/src/engine.rs tools/porte-flux.sh | head -160", "description": "Review working diff of code and … [7 caractères tronqués]`
+
+  ```
+drave-core/src/engine.rs | 18 ++++++++++++++----
+ drave-core/src/model.rs  | 17 +++++++++++++++--
+ tools/porte-flux.sh      | 19 +++++++++++--------
+ 3 files changed, 40 insertions(+), 14 deletions(-)
+diff --git a/drave-core/src/engine.rs b/drave-core/src/engine.rs
+index e0084479a..ac1fe7910 100644
+--- a/drave-core/src/engine.rs
++++ b/drave-core/src/engine.rs
+@@ -509,13 +509,23 @@ impl Pool {
+                                 for o in lo..hi {
+                                     for i in i0..i1 {
+                                         let xi = &x[i * d.n_in..(i + 1) * d.n_in];
++                                        // A8.3e — EXACTEMENT la parenthèse du chemin
++                                        // jeton (mode 3, `matvec_dense_i8`) : pour
++                                        // `Propre`, `dot × (échelle_poids × échelle_act)`
++                                        // et non `(dot × échelle_poids) × échelle_act`.
++                                        // La multiplication f32 n'est pas associative :
++                                        // sur Q4_0 (Source8::Propre), lot 1 → 47,3769
++                                        // contre lot 4 → 48,6948 avant ce correc
+… [5945 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de reports/rapport-a83e-lot.md et reports/a83e-lot.json
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json", "content": "{\n  \"ligne\": \"A8.3e\",\n  \"date\": \"2026-12-15\",\n  \"dispositif\": {\n    \"modele\": \"Qwen2.5-0.5B-Q8_0\",\n    \"second_modele\": \"Qwen2.5-0.5B-Q4_0\",\n    \"porte\": \"tools/porte-flux.sh … [8481 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md", "content": "# A8.3e — le lot est aligné sur le jeton : l'écart de 1,90 % venait de deux différences de chemin\n\n> **Ligne de roadmap** : A8.3 (suite d'A8.3d) · **Date** : 2026-12-15 · **Verdict** : ✅\n> **c … [8049 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation JSON et vérification des numéros de ligne et de l'état git
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"import json;d=json.load(open('reports/a83e-lot.json'));print('json ok', d['ligne'])\" && grep -n \"point(qh\\|point(&qh\\|let point = \" drave-core/src/model.rs && grep -n \"A8.3e\\|matvec_dense_i8\\|gemm_dense_i8\" drav … [117 caractères tronqués]`
+
+  ```
+json ok A8.3e
+6228:        let point = |a: &[f32], b: &[f32]| -> f32 {
+6395:                                sc2[hh * ctx + tt] = point(qh, &kd) * scale;
+6429:                        sc[tt] = point(&qh, &kd) * scale;
+7818:        let point = |a: &[f32], b: &[f32]| -> f32 {
+8186:                                sc2[hh * ctx + t] = point(qh, &kd) * scale;
+8347:                        sc[t] = point(qh, &kd) * scale;
+512:                                        // A8.3e — EXACTEMENT la parenthèse du chemin
+513:                                        // jeton (mode 3, `matvec_dense_i8`) : pour
+582:                        // `matvec_dense_i8` somme les vecteurs de TOUS les
+700:    pub fn matvec_dense_i8(&mut self, d: &DenseQ8, x: &[i32], sx: f32) -> Vec<f32> {
+718:    pub fn gemm_dense_i8(&mut self, d: &DenseQ8, x: &[i32], t: usize, sx: &[f32], out: &mut [f32]) {
+974:                let _ = pool.matvec_dense_i8(&d, xi, sx[i]);
+982:            pool.gemm_dense_i8(&d, &x, t, &sx, &mut out);
+990:            let r = pool.matvec_dense_i8(&d, xi, sx[i]);
+ M docs/implantation/format-rsn.md
+M  docs/pilotage/backlog/N4-usage-sft.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+ M drave-cor
+… [1145 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des changements concurrents et correction des numéros de ligne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"if mode == 5\\|if mode == 3\\|if mode == 4\" drave-core/src/engine.rs && git diff --stat -- drave-core/src/main.rs drave-core/src/drvm.rs drave-core/src/rsn.rs && git diff -- drave-core/src/main.rs | head -40", "description … [58 caractères tronqués]`
+
+  ```
+464:                    if mode == 4 {
+486:                    if mode == 5 || mode == 6 {
+503:                        if mode == 5 {
+568:                    if mode == 3 {
+ drave-core/src/drvm.rs | 107 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ drave-core/src/main.rs |  32 +++++++++++++++
+ drave-core/src/rsn.rs  |  27 ++++++++++---
+ 3 files changed, 159 insertions(+), 7 deletions(-)
+diff --git a/drave-core/src/main.rs b/drave-core/src/main.rs
+index 53c161969..a6856814d 100644
+--- a/drave-core/src/main.rs
++++ b/drave-core/src/main.rs
+@@ -93,6 +93,7 @@ mod episodique;
+ mod bus;
+ mod sha256;
+ mod rsn;
++mod rsn_blocs;
+ 
+ use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
+ use gguf::Gguf;
+@@ -124,6 +125,37 @@ fn rapport_hebb_diff(mdl: &model::Model) {
+ 
+ fn main() {
+     let mut args: Vec<String> = std::env::args().collect();
++    // N6.6f suite : le moteur Rust exécute les blocs RSN `identite` et `flou` sur une
++    // entrée STRUCTURÉE (`{atomes, ordre, niveaux, degres, inconnus, contenus}`, et en
++    // option confiance/fonction/langue). Le document canonique est imprimé sur stdout
++    // (octets identiques à `rsn_blocs.executer_sur_entree`) ; la trace (hash, p
+… [924 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des références de lignes dans les rapports
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '7810,7828p' drave-core/src/model.rs && sed -n '568,615p' drave-core/src/engine.rs | tail -8", "description": "Check exact point block end line"}`
+
+  ```
+let mut sc = vec![0f32; pos + 1];
+        // scores par TÊTE pour le chemin groupé (cf. plus bas) : les têtes
+        // d'un même groupe KV partagent les mêmes clés et valeurs.
+        let mut sc2 = vec![0f32; nh * ctx];
+        #[cfg(target_arch = "x86_64")]
+        let simd = std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma");
+        #[cfg(not(target_arch = "x86_64"))]
+        let simd = false;
+        let point = |a: &[f32], b: &[f32]| -> f32 {
+            #[cfg(target_arch = "x86_64")]
+            if simd { return unsafe { Self::dot8_avx(a, b) }; }
+            Self::dot8(a, b)
+        };
+        let mut attn_idx: Vec<u32> = Vec::with_capacity(ctx);
+        let attn_all: Vec<u32> = (0..ctx as u32).collect();
+
+        // `DRAVE_SANS_ENGRAM=1` : mesure de VIVACITÉ, lue une fois et ANNONCÉE.
+        // Une injection branchée, vérifiée contre la référence numpy et non nulle
+        // peut encore n'entrer dans aucun calcul sans que rien ne le dise ; le
+                    let f = unsafe { &*sh.lists.load(Ordering::Acquire) };
+                    let dl = unsafe { &*sh.delta.load(Ordering::Acquire) };
+                    let pm = unsafe { &*sh.push.load(O
+… [551 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json", "old_string": "      \"ou\": \"drave-core/src/model.rs, forward_lot (l. 6392 et 6426) vs forward (point l. 7802-7808)\",", "new_string": "      \"ou\": \"drave-core/src/model.rs, forward_lot (l. 6395 et 6429) vs f … [32 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json", "old_string": "      \"ou\": \"drave-core/src/engine.rs, mode 5 gemm_dense_i8 (l. 503-530) vs mode 3 matvec_dense_i8 (l. 626-637)\",", "new_string": "      \"ou\": \"drave-core/src/engine.rs, branche mode == 5 (l. … [48 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/a83e-lot.json has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md", "old_string": "1. **Produit scalaire d'attention** (`drave-core/src/model.rs`, `forward_lot` l. 6392/6426\n   contre `forward` l. 7802-7808). `forward` passe par `point`, qui appelle `dot8_avx`", "new_string … [184 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md", "old_string": "2. **Parenthèse de multiplication `Source8::Propre`** (`drave-core/src/engine.rs`, mode 5\n   `gemm_dense_i8` contre mode 3 `matvec_dense_i8`). Pour `Propre`, le jeton calcule", "new_string":  … [194 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a83e-lot.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale du JSON et envoi du résultat à l'agent parent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"import json;d=json.load(open('reports/a83e-lot.json'));print('json ok', d['ligne'])\" && wc -l reports/rapport-a83e-lot.md reports/a83e-lot.json && git status --short -- drave-core/src/model.rs drave-core/src/engine.rs t … [121 caractères tronqués]`
+
+  ```
+json ok A8.3e
+  141 reports/rapport-a83e-lot.md
+  126 reports/a83e-lot.json
+  267 total
+ M drave-core/src/engine.rs
+ M drave-core/src/model.rs
+ M tools/porte-flux.sh
+?? reports/a83e-lot.json
+?? reports/rapport-a83e-lot.md
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "A8.3e — corrigé : l'écart lot 1/lot 4 (1,90 % sur Qwen2.5-0.5B-Q8_0 f32) venait de DEUX différences de chemin, toutes deux alignées sur le chemin jeton.\n\nCAUSES LOCALISÉES\n1) Attention : forward() utilise `point` = dot8_avx (AVX2+FM … [4045 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Terminé — rapport final A8.3e
+
+1. **Fait + chiffres** : l'écart lot 1/lot 4 (1,90 % sur Qwen2.5-0.5B-Q8_0) venait de deux différences de chemin (attention `dot8` scalaire vs `dot8_avx` AVX2+FMA ; parenthèse f32 `Propre`) ; après correction, lots 1/2/4/8 = 61,9920 (Q8_0) et 47,3769 (Q4_0), écart 0,00 % à 1 et 8 threads.
+2. **Fichiers** : `drave-core/src/model.rs`, `drave-core/src/engine.rs`, `tools/porte-flux.sh`, `reports/rapport-a83e-lot.md`, `reports/a83e-lot.json`.
+3. **Commandes + preuves** : `LOT=1 bash tools/porte-flux.sh` code 0 (5 modes verts, mode 3 61,9920/0,00e0) ; `LOT=4 bash tools/porte-flux.sh` code 0 (idem) ; `DRAVE_PERTE_MAX=1 LOT=4 bash tools/porte-flux.sh` code 0 (réfs 58,3200) ; `bash tools/porte-n3-moteurs.sh` code 0.
+4. **Contrôle négatif** : lot 4 Q8_0 60,8135→61,9920 et Q4_0 48,6948→47,3769 attendus et obtenus ; modes 0/1/2 (61,9920, écart codec 3,65e-2 / 64,2535) inchangés ; le seul correctif attention laisse Q4_0 à +2,78 %, prouvant la seconde cause.
+5. **Ce qui pourrait le rendre faux** : 61,9920 dépend d'AVX2+FMA ; seuls deux modèles denses testés sans MoE/MLA/hc ni options GPU/Q8_BLOCS.
+6. **Limites** : 24 ids, ctx 64, coupes 6/18 non indépendantes (référence = modèle complet) ; plafond mode 4 élargi à 6e-2 (et 1,2e-1 en perte 1 %), garde-fou relatif mode 4 ≤ mode 2 conservé ; pas de `toutes-les-portes.sh`.
+7. **Prochaine action** : mettre à jour `docs/pilotage/references-non-regression.md` si lieu, régénérer le corpus tableau (`tools/tests/documents/corpus/tableau/references-non-regression.md`), acter A8.3e dans backlog/en-cours et garder A8.3 opt-in.
+8. **Diff d'état suggéré** : A8.3e = lot aligné sur jeton, une seule référence 61,9920 (58,3200 en perte 1 %), non-équivalence lot traitée.
+9. **Commit** : aucun.
+10. **Blocage** : aucun.
+
