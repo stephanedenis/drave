@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**7 commits** · **6 session(s)** · **4 thème(s)**
+**8 commits** · **6 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 1 | [distribue.md](distribue.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
-| modele | 2 | [modele.md](modele.md) |
+| modele | 3 | [modele.md](modele.md) |
 
 ## Sessions DSH
 
@@ -23,7 +23,7 @@
 | `37f448dc-8a74-4934-a28b-81e60c6982c5` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | [rapport](../sessions/37f448dc-8a74-4934-a28b-81e60c6982c5/rapport.md) · [digest](../sessions/37f448dc-8a74-4934-a28b-81e60c6982c5/digest.md) |
 | `4d291608-c11a-4f55-93f6-50448f421e4c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | [rapport](../sessions/4d291608-c11a-4f55-93f6-50448f421e4c/rapport.md) · [digest](../sessions/4d291608-c11a-4f55-93f6-50448f421e4c/digest.md) |
 | `53ba4aab-1cdc-42ac-8187-3473d4807293` | Tu travailles dans le dépôt | 2026-12-15 14:50 | 0.1 h | [rapport](../sessions/53ba4aab-1cdc-42ac-8187-3473d4807293/rapport.md) · [digest](../sessions/53ba4aab-1cdc-42ac-8187-3473d4807293/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 21.8 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 23.8 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `641a6ad0-bcc0-4224-9b35-7e5a50cbca3c` | Tu travailles dans le dépôt | 2026-12-15 14:50 | 0.2 h | [rapport](../sessions/641a6ad0-bcc0-4224-9b35-7e5a50cbca3c/rapport.md) · [digest](../sessions/641a6ad0-bcc0-4224-9b35-7e5a50cbca3c/digest.md) |
 | `f766fbc5-dd13-464f-b3ef-9f06723d8344` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | [rapport](../sessions/f766fbc5-dd13-464f-b3ef-9f06723d8344/rapport.md) · [digest](../sessions/f766fbc5-dd13-464f-b3ef-9f06723d8344/digest.md) |
 
@@ -38,6 +38,7 @@
 | 13:24 | `62f7f5cce` | Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîchies |
 | 15:04 | `57012356a` | N — modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN noyau/faits/affirmations, N3 pensée) : 16/16 critères, porte-trois-niveaux verte (99e porte) ; N1 réel miroir 28/64 (limite) |
 | 15:08 | `c81db68c3` | N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères |
+| 15:13 | `0309a3ccc` | N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 21.8 h |
+| Durée | 23.8 h |
 | Tours | 5 |
-| Messages | 448 |
-| Appels d'outils | 604 |
+| Messages | 496 |
+| Appels d'outils | 652 |
 | Fichiers touchés | 17 |
-| Commandes | 477 |
+| Commandes | 511 |
 | Sous-agents | 5 |
-| Commits | 20 |
+| Commits | 21 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*137 appels d'outils.* Actions notables :
+*185 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 118 autres
+- … et 151 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit phase 3, push, puis vérification des portes N3/RSN
+⏵ Attente du commit de passe, push, puis rédaction du guide d'utilisation du modèle natif à 3 niveaux
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 437 autres
+- … et 471 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -482,4 +482,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN noyau/faits/affirmations, N3 pensée) : 16/16 critères, porte-trois-niveaux verte (99e porte) ;
 - N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères" 2>&1 |
 - N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte" 2>&1 | tail -3
+- Portes — passe complète soir 15/12 : 99 portes, 96 vertes, 3 rouges (indice/melange tolérées ; porte-lecteur corrigée et rejouée verte) ; porte-trois-niveaux ve
 

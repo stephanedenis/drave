@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-15, 15 h 35 HNE (**modèle natif 3 niveaux** 21/21 ; N1 réel miroir 28/64, neutre 61/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 078 f. / 1 563 JSON**)**
+**Mis à jour : 2026-12-15, 17 h 20 HNE (**modèle natif 3 niveaux** 21/21 ; N1 réel miroir 28/64, neutre 61/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 078 f. / 1 563 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -93,7 +93,7 @@
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **15/12 13 h 23** : passe complète **95/98**, 2 rouges **tolérées** (`indice` 850 s, `melange` 103 s), `porte-tableaux` rouge de circonstance corrigée et rejouée verte ; **15/12 15 h** : `porte-trois-niveaux` (**99ᵉ porte**) verte | `work/portes/jour-1215/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **15/12 17 h 16** : passe complète **96/99**, 2 rouges **tolérées** (`indice` 856 s, `melange` 106 s), `porte-lecteur` rouge de circonstance corrigée et rejouée verte ; `porte-trois-niveaux` (**99ᵉ porte**) verte dans la passe | `work/portes/soir-1215/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 

@@ -13891,3 +13891,791 @@ docs/pilotage/roadmap.md:52:| **N — le natif** | DRVM, `drave-n0`, distillatio
 started background job bash-674
   ```
 
+### 🤖 Assistant
+
+⏵ Attente du commit phase 3, push, puis vérification des portes N3/RSN
+
+- **job_output** `{"job_id": "bash-674", "timeout_ms": 180000, "wait": true}`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 138 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[s/v7 0309a3ccc] N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte
+ 24 files changed, 816 insertions(+), 193 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; date '+%F %T %Z'; git status --short | head -5", "description": "Push phase 3 and check time", "timeoutMs": 180000}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   c81db68c3..0309a3ccc  s/v7 -> s/v7
+2026-12-15 15:16:26 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe ciblée des portes RSN/N3 après modifications de l'interface
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; PORTES=\"rsn n3\" JOURNAUX=work/portes/rsn-n3-1215 bash tools/toutes-les-portes.sh > /tmp/portes-rsn-n3.log 2>&1; echo \"code=$?\"; awk '$1 ~ /^porte-/ {n++; if($2==0) v++; else r++} END {print n\" portes, \"v\" vertes, \"r\" rouges\"} … [186 caractères tronqués]`
+
+  ```
+started background job bash-676
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des schémas JSON existants pendant la passe ciblée RSN/N3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls tools/schemas | head -30; head -60 tools/schemas/README.md 2>/dev/null; grep -n \"schemas\" tools/verifier_schemas.py | head -20; head -30 tools/verifier_schemas.py", "description": "Inspect schemas conventions and verifier"}`
+
+  ```
+drave-annotation-v1.json
+drave-annotation-v2.json
+2:"""verifier_schemas.py — les illustrations sont des SVG, pas de l'ASCII art.
+27:SCHEMAS = DOCS / "schemas"
+28:SCHEMAS_SYNTH = DOCS / "synthese" / "schemas"
+#!/usr/bin/env python3
+"""verifier_schemas.py — les illustrations sont des SVG, pas de l'ASCII art.
+
+Ce que l'outil vérifie :
+  1. aucun bloc de code des documents ne dessine une architecture, un flux, un arbre ou une
+     carte (caractères de boîte, flèches `──►`, `+--+`) ;
+  2. chaque SVG parse, a un `viewBox`, un `<title>`, un `<desc>`, `role="img"` et n'appelle
+     aucune ressource externe. Un SVG **généré** (`<source>.puml.svg` / `<source>.mmd.svg`)
+     n'a pas à porter les métadonnées : docwatch les produit ;
+  3. chaque image Markdown est relative, pointe vers un `.svg` et a un texte alternatif ; un
+     `<source>.svg` peut être **absent** si le source `.puml`/`.mmd` existe (docwatch le génère) ;
+  4. chaque SVG direct et chaque source `.puml`/`.mmd` est référencé dans un document ;
+  5. chaque bloc **PlantUML inline** (```plantuml) se rend (PlantUML requis ; Mermaid est
+     rendu par docwatch mais non vérifié ici).
+
+Sortie : un rapport lisible, code 0 si tout passe, 
+… [363 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la passe ciblée RSN/N3
+
+- **job_output** `{"job_id": "bash-676", "timeout_ms": 120000, "wait": true}`
+
+  ```
+code=0
+23 portes, 23 vertes,  rouges
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la passe complète des 99 portes (journée 15/12, soir) avec heartbeat maintenu
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git status --short | head -10; echo \"---\"; git log --oneline -3", "description": "Check tree clean before full pass"}`
+
+  ```
+2026-12-15 15:18:50
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+---
+0309a3ccc N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte
+c81db68c3 N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères
+57012356a N — modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN noyau/faits/affirmations, N3 pensée) : 16/16 critères, porte-trois-niveaux verte (99e porte) ; N1 réel miroir 28/64 (limite)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de porte-etat avant la passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -60 tools/porte-etat.sh; echo \"---\"; bash tools/porte-etat.sh 2>&1 | tail -3; echo \"code=${PIPESTATUS[0]}\"", "description": "Check porte-etat behavior with dirty journal"}`
+
+  ```
+#!/bin/bash
+# porte-etat.sh — l'état est COURT, STRUCTURÉ, et À JOUR (le fait et sa ligne).
+#
+# POURQUOI CETTE PORTE EXISTE. `verifie_en_cours.py` vérifie la forme ; il ne peut pas
+# savoir qu'un fait a été commité sans sa ligne. Le 29/10, A8.0 (15 h 51) est passé
+# après le dernier état (15 h 34) : la revue comparait des DATES, donc deux commits du
+# même jour passaient. Cette porte compare des COMMITS, et vérifie son propre contrôle
+# négatif dans un dépôt temporaire (fait seul → refus ; état ensuite → passe).
+#
+# Ce qu'elle verrouille :
+#   1. la forme et le budget de l'état (délégué à verifie_en_cours.py) ;
+#   2. aucun fait commité après le dernier commit d'`en-cours` ;
+#   3. le contrôle négatif des deux modes (--head, --index) reste valide.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE ÉTAT — LE FAIT ET SA LIGNE ==="
+python3 tools/verifie_en_cours.py || { echo "❌ porte état ROUGE : forme"; exit 1; }
+python3 tools/verifie_etat_a_jour.py --head || { echo "❌ porte état ROUGE : fraîcheur"; exit 1; }
+python3 tools/verifie_etat_a_jour.py --autotest || { echo "❌ porte état ROUGE : contrôle négatif"; exit 1; }
+echo "✅ porte état verte : aucun fait commité après le dernier état"
+---
+… [170 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; nohup bash -c 'for i in $(seq 1 20); do python3 /tmp/refresh_hb.py; sleep 900; done' > /tmp/hb2.log 2>&1 & echo $! > /tmp/hb2.pid; rm -rf work/portes/soir-1215; JOURNAUX=work/portes/soir-1215 bash tools/tout … [182 caractères tronqués]`
+
+  ```
+started background job bash-680
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe complète (99 portes) — suivi périodique
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt 2>/dev/null; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt 2>/dev/null; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; ta … [97 caractères tronqués]`
+
+  ```
+2026-12-15 15:29:22
+19 work/portes/soir-1215/registre.txt
+2645831       00:46 timeout 1800 bash tools/porte-consolidation.sh
+porte-codec-listes 0 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) de la passe complète
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt 2>/dev/null; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt 2>/dev/null; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; ta … [107 caractères tronqués]`
+
+  ```
+2026-12-15 15:39:44
+32 work/portes/soir-1215/registre.txt
+2726082       00:45 timeout 1800 bash tools/porte-gain.sh
+porte-fusion 0 8
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt 2>/dev/null; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt 2>/dev/null; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; ta … [210 caractères tronqués]`
+
+  ```
+2026-12-15 15:49:50
+33 work/portes/soir-1215/registre.txt
+2758389       07:22 timeout 1800 bash tools/porte-greffe.sh
+porte-gain 0 209
+heartbeat:
+- **Heartbeat** : 2026-12-15 15:49 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — porte-greffe en cours
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 15:59:58
+35 work/portes/soir-1215/registre.txt
+2763882       05:01 timeout 1800 bash tools/porte-homeostasie.sh
+porte-harnais-invariants 0 111
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 16:10:04
+37 work/portes/soir-1215/registre.txt
+2851938       06:10 timeout 1800 bash tools/porte-indice.sh
+porte-horloge 0 25
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — porte-indice en cours
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 16:20:11
+39 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+2910980       00:06 timeout 1800 bash tools/porte-jumeaux.sh
+porte-jeux 0 114
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 16:30:19
+73 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+2936839       03:14 timeout 1800 bash tools/porte-ocr-scans.sh
+porte-occupation-moteur 0 53
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de porte-lecteur rouge pendant la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls work/portes/soir-1215/porte-lecteur.log 2>/dev/null; cat work/portes/soir-1215/porte-lecteur.log 2>/dev/null | tail -40; echo \"--- script ---\"; head -80 tools/porte-lecteur.sh", "description": "Inspect porte-lecteur failure log"}`
+
+  ```
+work/portes/soir-1215/porte-lecteur.log
+  code       aleatoire_0.30     0.000  0.022   0.000     1778
+  code       melangee_0.30      1.000  0.522   0.500     1244
+  code       sans_but           0.250  0.000   0.000     1024
+  code       closed_book        0.000  0.000   0.000        0
+  juridique  integrale          1.000  0.306   0.250     3711
+  juridique  controlee_0.10     0.750  0.056   0.000      340
+  juridique  controlee_0.30     1.000  0.306   0.250      837
+  juridique  controlee_0.50     1.000  0.306   0.250     1040
+  juridique  aleatoire_0.30     0.250  0.102   0.250     1112
+  juridique  melangee_0.30      1.000  0.306   0.250      837
+  juridique  sans_but           0.500  0.000   0.000      315
+  juridique  closed_book        0.000  0.000   0.000        0
+  prose      integrale          1.000  0.750   0.750     8527
+  prose      controlee_0.10     1.000  0.750   0.750      517
+  prose      controlee_0.30     1.000  0.750   0.750      517
+  prose      controlee_0.50     1.000  0.750   0.750      517
+  prose      aleatoire_0.30     0.000  0.029   0.000     2558
+  prose      melangee_0.30      1.000  0.750   0.750      517
+  prose      sans_but           0.750  0.000
+… [1915 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse de l'impact de nos changements sur porte-lecteur (rouge inattendue)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"import\\|rsn\\|interface\\|tableau\\|STRUCT\\|random\\|graine\" tools/banc_lecture.py | head -60; echo \"--- git diff names since morning ---\"; git log --oneline --since=\"2026-12-15 13:23\" --name-only | head -60", "descrip … [69 caractères tronqués]`
+
+  ```
+25:  python3 tools/banc_lecture.py                    # le tableau
+29:from __future__ import annotations
+31:import argparse
+32:import json
+33:import pathlib
+34:import random
+35:import re
+36:import sys
+37:from collections import Counter, defaultdict
+40:import graphe_document  # noqa: E402
+41:import lecteur_controleur as lc  # noqa: E402
+104:        import lecteur_modele
+110:          aleatoire: random.Random | None = None, scores: list[float] | None = None) -> dict:
+128:        for i in (aleatoire or random.Random(GRAINE)).sample(
+138:        (aleatoire or random.Random(GRAINE)).shuffle(ordre)
+213:    return {"date": "2026-10-29", "ligne": "R0.2", "graine": GRAINE, "critere": CRITERE,
+--- git diff names since morning ---
+0309a3ccc N — modèle 3 niveaux étendu : 10 phrases / 30 faits / 24 requêtes / 24 questions naturelles, N1 neutre réel 61/64, 21/21 critères ; porte verte
+docs/pilotage/en-cours.md
+docs/pilotage/natif-plan.md
+docs/pilotage/references-non-regression.md
+docs/pilotage/roadmap.md
+docs/theorie/modele-natif.md
+docs/theorie/rsn-3-niveaux.md
+journal/2026-12-15/README.md
+journal/2026-12-15/distribue.md
+journal/2026-12-15/memoire.md
+journal/2026-12-15/mesures.md
+journal/2026-1
+… [1947 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche de la cause de la rougeur de porte-lecteur (données/lignes)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"tableau\\|chemin\\|Path\\|json\\|data\\|STRUCT\" tools/banc_lecture.py | head -50; echo \"--- submodule ---\"; git -C tools/structures status --short 2>/dev/null | head; git -C tools/structures log --oneline -2 2>/dev/null; e … [153 caractères tronqués]`
+
+  ```
+25:  python3 tools/banc_lecture.py                    # le tableau
+26:  python3 tools/banc_lecture.py --json rapports/r02-banc-lecture.json
+32:import json
+39:sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+47:RACINE = pathlib.Path(__file__).resolve().parent.parent
+48:BANC = RACINE / "tools/tests/documents/bench-pilote.json"
+76:        chemin = RACINE / document["chemin"]
+77:        manifeste = graphe_document.manifeste(chemin)
+85:                raise SystemExit(f"gold introuvable : {document['chemin']} · {question['indice']}")
+176:            ligne = {"document": document["chemin"], "type": document["type"],
+287:    ap.add_argument("--banc", type=pathlib.Path, default=BANC)
+288:    ap.add_argument("--json", type=pathlib.Path)
+291:    ap.add_argument("--depuis", type=pathlib.Path, help="relit un JSON de résultats déjà écrit")
+300:        raise SystemExit("la porte est extractive : le modèle se mesure avec --json, pas en porte")
+305:        return affiche(json.loads(args.depuis.read_text(encoding="utf-8")), conclure=False)
+306:    documents = charge(json.loads(args.banc.read_text(encoding="utf-8"))["documents"])
+311:    if args.json:
+312:        args.json.write_text
+… [573 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du banc de lecture et des documents testés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nb=json.load(open('tools/tests/documents/bench-pilote.json'))\nfor d in b['documents']:\n    print(d['type'], d['chemin'], len(d.get('questions',[])))\nPY\necho \"--- graphe_document/lecteur imports ---\"; … [142 caractères tronqués]`
+
+  ```
+technique docs/implantation/format-flux.md 4
+prose docs/theorie/vision.md 4
+tableau docs/pilotage/roadmap.md 4
+juridique data/onu/pdf/A_RES_80_1-fr.pdf 4
+code docs/implantation/document-graph.md 4
+--- graphe_document/lecteur imports ---
+#!/usr/bin/env python3
+"""lecteur_controleur.py — R0.2 : choisir ce qu'on lit, et le payer.
+
+POURQUOI CE FICHIER. La sortie précoce d'un modèle décide quand le prochain octet est
+facile ; elle ne décide pas ce qui vaut la peine d'être lu. Il manque une **politique** :
+survoler, balayer, lire, relire, s'arrêter — avec un budget et une trace.
+
+Le point de mesure n'est pas le débit, c'est la **compréhension par unité de calcul**. On
+compare donc deux lectures du MÊME document avec le MÊME lecteur : la lecture intégrale
+(tout est lu) et la lecture contrôlée (une fraction du budget). Si le contrôleur choisit
+bien, il retrouve le passage de la réponse intégrale pour une fraction du coût.
+
+Trois décisions de conception, et leurs raisons :
+
+  1. **le budget est en OCTETS de texte effectivement lus** — pas en régions, pas en
+     secondes : un octet lu est un octet payé, et le graphe de document (R0.1) donne déjà
+     les offsets exacts ;
+  2. **le lecteur e
+… [4209 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la question R0.2 sur roadmap.md pour corriger porte-lecteur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nb=json.load(open('tools/tests/documents/bench-pilote.json'))\nfor d in b['documents']:\n    if d['type']=='tableau':\n        print(json.dumps(d,ensure_ascii=False,indent=1))\nPY\necho \"--- lecteur log - … [117 caractères tronqués]`
+
+  ```
+{
+ "chemin": "docs/pilotage/roadmap.md",
+ "type": "tableau",
+ "questions": [
+  {
+   "question": "Quel est le meilleur score de perplexité de N2 ?",
+   "indice": "2,6998",
+   "valeur": "2,6998"
+  },
+  {
+   "question": "Quelle porte N2 doit-elle franchir ?",
+   "indice": "sous 2,5",
+   "valeur": "2,5"
+  },
+  {
+   "question": "Quelle ligne d'échelle est suspendue ?",
+   "indice": "N5 est gelé",
+   "valeur": "N5"
+  },
+  {
+   "question": "Combien de pages R0.1 a-t-il découpées ?",
+   "indice": "51 pages",
+   "valeur": "51"
+  }
+ ]
+}
+--- lecteur log ---
+=== PORTE R0.2 — LE CONTRÔLEUR DE LECTURE ===
+=== BANC DE LECTURE PILOTE (R0.2) ===
+  20 questions · 5 types · code, juridique, prose, tableau, technique
+  type       mode              récup.     F1  valeur   octets
+  code       integrale          1.000  0.522   0.500     5969
+  code       controlee_0.10     0.750  0.522   0.500      534
+  code       controlee_0.30     1.000  0.522   0.500     1244
+  code       controlee_0.50     1.000  0.522   0.500     1358
+  code       aleatoire_0.30     0.000  0.022   0.000     1778
+  code       melangee_0.30      1.000  0.522   0.500     1244
+  code       sans_but           0.250  0.000   0.000     10
+… [1490 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des indices R0.2 dans la roadmap modifiée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; for s in \"2,6998\" \"sous 2,5\" \"N5 est gelé\" \"51 pages\"; do echo \"== $s\"; grep -n \"$s\" docs/pilotage/roadmap.md | head -3; done; git diff 62f7f5cce..HEAD -- docs/pilotage/roadmap.md | head -80", "description": "Check if roadm … [39 caractères tronqués]`
+
+  ```
+== 2,6998
+203:1. **Le contexte est le verrou.** 129 octets est le meilleur point (**PPL 2,6998**, mesurée sur un
+== sous 2,5
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28 ; 15/12 : aléatoire 2,9612, lr 2e-4 2,8170 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consignes courtes **exact 35/40** avec terminateur `\n` (142 M ; 34 M 28/40 ; vus 40/40), règles inédites 0/20 ; **N4.10** split par règle : règles vues 20/20, 98/98, **tenues 0/20, 0/98** ; **N6.6f numpy+Rust** (16/16, 11 cas) ; **modèle natif à 3 niveaux fonctionnels** : N1 10/10 + miroir 10/10+20/20 + questions 24/24 + réel neutre 61/64, N2 5/5 + noyau 18/18 + 30/30 falsificateurs, N3 24/24 sans surface (permutation 2/24) ; **N1 texte réel** miroir **28/64** (négatif nommé) ([fiche](../../reports/rapport-modele-natif-3-niveaux.md) · [N1](../../reports/rapport-n1-surface.md)) ; **N5 est gelé** ; 
+… [12439 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de la question tableau/roadmap qui échoue à R0.2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '60,210p' tools/banc_lecture.py", "description": "Read banc_lecture evaluation to identify failing question"}`
+
+  ```
+return 2 * precision * rappel / (precision + rappel)
+
+
+def normalise(texte: str) -> str:
+    """Comparaison de valeurs : les séparateurs de milliers et la virgule décimale ne sont
+    pas des différences. « 3 663 », « 3.663 » et « 3,663 » sont la même réponse — sans cette
+    règle, un modèle juste était compté faux, et le banc mesurait la typographie."""
+    texte = texte.lower()
+    texte = re.sub(r"(?<=\d)[\s.,](?=\d)", "", texte)
+    return re.sub(r"\s+", " ", texte).strip()
+
+
+def charge(documents: list[dict]) -> list[dict]:
+    """Chaque question reçoit son passage gold, résolu par l'indice. Un indice absent est une
+    ERREUR du banc, pas un cas à ignorer : un gold introuvable ferait mesurer du vide."""
+    for document in documents:
+        chemin = RACINE / document["chemin"]
+        manifeste = graphe_document.manifeste(chemin)
+        document["passages"] = lc.passages(manifeste)
+        document["index"] = lc.Index(document["passages"])
+        document["octets"] = sum(p["octets"] for p in document["passages"])
+        for question in document["questions"]:
+            trouves = [i for i, p in enumerate(document["passages"])
+                       if question["indice"] i
+… [6682 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification de la question roadmap non récupérée à 30 % (R0.2)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,json,pathlib\nsys.path.insert(0,'tools')\nimport banc_lecture as b\ndocs=b.charge(json.loads(pathlib.Path('tools/tests/documents/bench-pilote.json').read_text())['documents'])\nfor d in docs:\n    if d['typ … [434 caractères tronqués]`
+
+  ```
+Quel est le meilleur score de perplexité de N2 ? | or 2,6998 | lu True | passages lus [0, 8, 13, 25, 28, 32, 41, 45, 50, 75, 91, 96, 111, 129, 131, 138, 144, 147, 153, 156, 161, 169, 174, 179, 180, 181, 187, 193, 201, 205, 212, 222, 228, 235, 237, 239, 241] | rep PPL, bpb	perplexité (qualité du modèle, plus bas est mieux) ; bits par octet (qu | raison score marginal trop bas
+Quelle porte N2 doit-elle franchir ? | or sous 2,5 | lu True | passages lus [0, 8, 13, 23, 28, 31, 32, 41, 45, 50, 75, 91, 96, 111, 124, 131, 138, 139, 142, 144, 147, 153, 156, 161, 163, 167, 174, 175, 179, 180, 181, 182, 186, 187, 188, 193, 194, 201, 202, 205, 210, 212, 221, 222, 224, 228, 235, 237, 239, 241] | rep R1.1 doit être tenté avant R1.2, sur un jeu décontaminé (N2.h1). | raison part de budget de lecture atteinte
+Quelle ligne d'échelle est suspendue ? | or N5 est gelé | lu False | passages lus [0, 8, 11, 12, 13, 20, 22, 26, 28, 41, 50, 51, 96, 111, 116, 117, 131, 141, 147, 153, 161, 171, 174, 181, 187, 193, 201, 205, 212, 222, 223, 228, 229, 235, 241] | rep Échelle. | raison score marginal trop bas
+Combien de pages R0.1 a-t-il découpées ? | or 51 pages | lu True | passages lus [0, 5, 8, 13, 17, 18, 20
+… [372 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test en copie temporaire d'une roadmap condensée pour restaurer porte-lecteur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport subprocess,json,pathlib,sys\nsys.path.insert(0,'tools')\norig=subprocess.check_output(['git','show','62f7f5cce:docs/pilotage/roadmap.md']).decode()\ncur=pathlib.Path('docs/pilotage/roadmap.md').read_text()\n# l … [2291 caractères tronqués]`
+
+  ```
+longueurs 1253 1707
+=== orig_row code 0
+=== BANC DE LECTURE PILOTE (R0.2) ===
+  20 questions · 5 types · code, juridique, prose, tableau, technique
+  tableau    integrale          1.000  0.270   0.250    40552
+  tableau    controlee_0.10     0.750  0.270   0.250     3642
+  tableau    controlee_0.30     1.000  0.270   0.250     7703
+  tableau    controlee_0.50     1.000  0.270   0.250     9882
+=== orig_row_short code 0
+=== BANC DE LECTURE PILOTE (R0.2) ===
+  20 questions · 5 types · code, juridique, prose, tableau, technique
+  tableau    integrale          1.000  0.270   0.250    40602
+  tableau    controlee_0.10     0.750  0.270   0.250     3656
+  tableau    controlee_0.30     1.000  0.270   0.250     7741
+  tableau    controlee_0.50     1.000  0.270   0.250     9932
+=== cur_trim code 0
+=== BANC DE LECTURE PILOTE (R0.2) ===
+  20 questions · 5 types · code, juridique, prose, tableau, technique
+  tableau    integrale          1.000  0.270   0.250    40590
+  tableau    controlee_0.10     0.750  0.270   0.250     3654
+  tableau    controlee_0.30     1.000  0.270   0.250     7734
+  tableau    controlee_0.50     1.000  0.270   0.250     9920
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d'une ligne N condensée gardant les faits clés pour R0.2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib,subprocess,re\ncur=pathlib.Path('docs/pilotage/roadmap.md').read_text()\nln_cur=[l for l in cur.splitlines() if l.startswith('| **N — le natif** |')][0]\n# candidate : retirer l'ajout long, ajouter … [1289 caractères tronqués]`
+
+  ```
+longueur 1444
+code 0
+=== BANC DE LECTURE PILOTE (R0.2) ===
+  20 questions · 5 types · code, juridique, prose, tableau, technique
+  tableau    integrale          1.000  0.269   0.250    40683
+  tableau    controlee_0.10     0.750  0.269   0.250     3679
+  tableau    controlee_0.30     1.000  0.269   0.250     7810
+  tableau    controlee_0.50     1.000  0.269   0.250     9998
+  tableau    aleatoire_0.30     0.500  0.100   0.250    12200
+  tableau    melangee_0.30      1.000  0.269   0.250     7809
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la passe complète et préparation de la correction roadmap (porte-lecteur)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [61 caractères tronqués]`
+
+  ```
+2026-12-15 16:31:27
+73 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+2936839       04:22 timeout 1800 bash tools/porte-ocr-scans.sh
+porte-occupation-moteur 0 53
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — portes OCR/scan en cours
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 16:41:33
+77 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+2948356       05:20 timeout 1800 bash tools/porte-poids-creux.sh
+porte-peripherie 0 14
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min)
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 16:51:38
+81 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+2985287       02:55 timeout 1800 bash tools/porte-profondeur-routee.sh
+porte-produit 0 166
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — dernières portes
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 17:01:45
+85 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+3081637       02:40 timeout 1800 bash tools/porte-reflexe.sh
+porte-recurrence 0 13
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — porte-reflexe/vision
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; wc -l work/portes/soir-1215/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print}' work/portes/soir-1215/registre.txt; ps -eo pid,etime,cmd | grep \"bash tools/porte-\" | grep -v grep | head -1; tail -1 work/portes/soir-1 … [71 caractères tronqués]`
+
+  ```
+2026-12-15 17:11:51
+98 work/portes/soir-1215/registre.txt
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+3143304       05:14 timeout 1800 bash tools/porte-vision.sh
+porte-trois-niveaux 0 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de porte-vision et de la passe
+
+- **job_output** `{"job_id": "bash-680", "timeout_ms": 420000, "wait": true}`
+
+  ```
+(no new output)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la passe complète 99 portes et correction roadmap/porte-lecteur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; kill $(cat /tmp/hb2.pid) 2>/dev/null || true; pkill -f /tmp/refresh_hb.py 2>/dev/null || true; date '+%F %T'; tail -8 /tmp/passe-soir.log; echo \"--- registre ---\"; awk '$1 ~ /^porte-/ {n++; if ($2==0) v++; else r++} END {print n\" po … [222 caractères tronqués]`
+
+  ```
+(no output)
+[killed by signal: SIGTERM]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la passe (sans pkill)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; kill $(cat /tmp/hb2.pid) 2>/dev/null || true; date '+%F %T'; tail -10 /tmp/passe-soir.log; echo \"--- registre ---\"; awk '$1 ~ /^porte-/ {n++; if ($2==0) v++; else r++} END {print n\" portes, \"v\" vertes, \"r\" rouges\"}' work/portes … [226 caractères tronqués]`
+
+  ```
+2026-12-15 17:16:17
+    ❌ porte lecteur ROUGE (code 1)
+  --- porte-melange ---
+    === 1. prélever l'état FINAL depuis l'INFÉRENCE (même numérotation) ===
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.sJ31cGTgEn/etatA
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.sJ31cGTgEn/etatB
+    === 2. CALIBRATION : quelle position porte vraiment le contenu ? ===
+      ❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : work/portes/soir-1215
+passe code=1
+--- registre ---
+99 portes, 96 vertes, 3 rouges
+porte-indice 1 856
+porte-lecteur 1 1
+porte-melange 1 106
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la ligne N de roadmap (condensée) et rejeu de porte-lecteur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nln_cur=[l for l in t.splitlines() if l.startswith('| **N — le natif** |')][0]\nnew_row=ln_cur\nnew_row=re.sub(r\" ; \\*\\*modèl … [818 caractères tronqués]`
+
+  ```
+ligne N longueur 1444
+
+✅ à 30 % du budget, la lecture contrôlée récupère ≥ 90 % des passages de la
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+✅ porte lecteur verte
+lecteur code=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des références de passe et de l'état, puis commit/push de la passe 99 portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nanchor=\"> **Passe du 15/12 (jour, 11 h 26 → 13 h 23) :**\"\nnew=\"\"\"> **Passe du 15/12 (soir, 15 h 20 → 17 … [3138 caractères tronqués]`
+
+  ```
+revue de documentation · 1078 fiche(s) · 1563 JSON · 138 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1932 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 6274 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  journal · 73 jour(s) · 305 session(s) · 3767 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du heartbeat/processus et commit des mises à jour de passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ps -eo pid,ppid,cmd | grep -E \"refresh_hb|seq 1 20\" | grep -v grep | head; grep -n \"dernière passe\" docs/pilotage/en-cours.md | head -2; git status --short | head -20", "description": "Check refresher processes, pass line, git stat … [4 caractères tronqués]`
+
+  ```
+96:| dernière passe | **15/12 17 h 16** : passe complète **96/99**, 2 rouges **tolérées** (`indice` 856 s, `melange` 106 s), `porte-lecteur` rouge de circonstance corrigée et rejouée verte ; `porte-trois-niveaux` (**99ᵉ porte**) verte dans la passe | `work/portes/soir-1215/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit et push du bilan de la passe complète 99 portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap.md journal/README.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f7 … [376 caractères tronqués]`
+
+  ```
+started background job bash-708
+  ```
+

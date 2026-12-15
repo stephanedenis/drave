@@ -4,6 +4,13 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
+> **Passe du 15/12 (soir, 15 h 20 → 17 h 16) :** **99 portes, 96 vertes, 3 rouges** —
+> `indice` (856 s) et `melange` (106 s) **tolérées** ; `porte-lecteur` **rouge de circonstance**
+> (la ligne N de `docs/pilotage/roadmap.md` devenue trop longue pour le contrôleur R0.2),
+> **corrigée** (ligne N condensée) et **rejouée verte** ; `porte-trois-niveaux` (**99ᵉ porte**)
+> **verte dans la passe**. `cargo test --release` **167 verts**. Journal
+> `work/portes/soir-1215/registre.txt`.
+>
 > **Passe du 15/12 (jour, 11 h 26 → 13 h 23) :** **98 portes, 95 vertes, 3 rouges** —
 > `indice` (850 s) et `melange` (103 s) **tolérées** ; `porte-tableaux` **rouge de circonstance**
 > (un tableau de `reports/rapport-livres-traductions-restantes.md` à 7 séparateurs pour 6 cellules),
@@ -39,10 +46,7 @@
 >
 > `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 
-> **Sous-ensemble du 15/12 (soir) :** **99ᵉ porte** `porte-trois-niveaux` **verte** (modèle natif
-> à trois niveaux : N1/N2/N3, 21/21 critères) ; `cargo test --release` **167 verts** (inchangé) ;
-> porte isolée, pas de nouvelle passe complète (la passe du 15/12 reste 98 portes/95 vertes/3
-> rouges, dont `porte-tableaux` corrigée et rejouée verte).
+> **Sous-ensemble du 15/12 :** `PORTES="rsn n3"` — **23/23 portes vertes** (dont `porte-trois-niveaux`, modèle natif à trois niveaux, 21/21 critères) ; `cargo test --release` **167 verts**.
 
 ## 1. Ce qui se vérifie en une commande
 
