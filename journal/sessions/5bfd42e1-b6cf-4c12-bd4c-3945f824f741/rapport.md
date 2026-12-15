@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 21.6 h |
+| Durée | 21.7 h |
 | Tours | 5 |
-| Messages | 429 |
-| Appels d'outils | 585 |
+| Messages | 438 |
+| Appels d'outils | 594 |
 | Fichiers touchés | 17 |
-| Commandes | 460 |
+| Commandes | 468 |
 | Sous-agents | 5 |
-| Commits | 18 |
+| Commits | 19 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -218,7 +218,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 5 — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
-*118 appels d'outils.* Actions notables :
+*127 appels d'outils.* Actions notables :
 
 - bash — Search for three functional levels concept
 - bash — Search functional/levels wording in theory and pilotage
@@ -234,11 +234,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Inspect existing N3 gates and contracts
 - bash — Search implementation of N1/N2/N3 level tests
 - bash — Read full native model implementation
-- … et 101 autres
+- … et 109 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit du modèle à trois niveaux, puis push
+⏵ Attente du commit phase 2, push, puis préparation de la phase 3 (extension du gold et portes N3/RSN)
 
 ## 3. Travail accompli
 
@@ -314,7 +314,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 420 autres
+- … et 428 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -480,4 +480,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N/A/D — 15/12 : N6.6f suite (manifeste rsn + Rust, 16/16, porte-rsn 11 cas), A8.3e (lot aligné 0,00 %, porte-flux unifié 61,9920), D (3/4 traductions DE vérifié
 - Portes — passe complète 15/12 : 98 portes, 95 vertes, 3 rouges (indice/melange tolérées ; tableaux corrigé et rejoué vert) ; références et lignes L/B13 rafraîch
 - N — modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN noyau/faits/affirmations, N3 pensée) : 16/16 critères, porte-trois-niveaux verte (99e porte) ;
+- N — modèle 3 niveaux, extension : questions naturelles surface→RSN 12/12 (36/36 variantes, 6/6 refus), bout en bout N1→N2→N3 12/12 ; banc 20/20 critères" 2>&1 |
 

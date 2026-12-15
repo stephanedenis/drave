@@ -237,8 +237,8 @@ La formule du dépôt : **la fluidité n'est pas la fidélité**. Une sortie bel
 restitution qui tranche. Voir [`miroir.md`](../methode/miroir.md).
 
 **État fonctionnel (15/12)** : le modèle à trois niveaux existe et est mesuré —
-N1 surface (5/5, miroir canonique 5/5 + 20/20 synthétiques), N2 RSN (Noyau/RSNFormel/RSNNatif,
-18/18 contrôles, 5/5 adaptateurs) et N3 pensée (12/12 requêtes, sans surface, déterministe) :
+N1 surface (5/5, miroir canonique 5/5 + 20/20 synthétiques, questions naturelles 12/12), N2 RSN (Noyau/RSNFormel/RSNNatif,
+18/18 contrôles, 5/5 adaptateurs) et N3 pensée (12/12 requêtes + 12/12 questions naturelles, sans surface, déterministe) :
 [`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md).
 La limite N1 sur texte réel est nommée : miroir exact **28/64**
 ([`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)).

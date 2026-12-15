@@ -134,6 +134,61 @@ class N1Surface:
         corps = [p["corps"] if "corps" in p else p for p in preds]
         return empreinte(sorted(corps, key=lambda x: (x["role"], x["forme"], x["cible"])))
 
+    def requete_texte(self, texte: str) -> dict:
+        """N1 : une question naturelle → une requête RSN (structure neutre, sans surface).
+
+        Quatre gabarits déterministes (pas de LLM) : « Qui <verbe> [complément] ? »,
+        « Où <verbe> <agent> ? » / « Où <agent> <verbe> ? », « Que fait <agent> ? »,
+        « Que <verbe> <agent> ? ». Un complément commençant par une préposition spatiale
+        est un `lieu`, sinon un `patient`. Toute autre forme est refusée.
+        """
+        if not isinstance(texte, str) or not texte.strip():
+            raise RefusSurface("question vide")
+        q = normaliser(texte)
+        mots = q.split()
+        if not mots:
+            raise RefusSurface("question vide")
+        PREPS = {"sur", "sous", "dans", "à", "au", "aux", "vers", "chez", "par", "avec",
+                 "devant", "derrière", "entre", "contre", "en", "près", "loin"}
+        DET = {"le", "la", "les", "l'", "un", "une", "des", "du", "de", "mon", "ma", "mes",
+               "son", "sa", "ses", "ce", "cette", "ces", "chaque"}
+        if mots[0] == "qui":
+            if len(mots) < 2:
+                raise RefusSurface("question « qui » incomplète")
+            verbe = mots[1]
+            reste = mots[2:]
+            filtres = {"predicat": verbe}
+            if reste:
+                if reste[0] in PREPS:
+                    filtres["lieu"] = " ".join(reste)
+                else:
+                    filtres["patient"] = " ".join(reste)
+            return {"demande": "agent", "filtres": filtres}
+        if mots[0] == "où":
+            reste = mots[1:]
+            if not reste:
+                raise RefusSurface("question « où » incomplète")
+            if len(reste) == 1:
+                return {"demande": "lieu", "filtres": {"predicat": reste[0]}}
+            if reste[0] in DET or reste[0].endswith("'"):
+                if len(reste) < 2:
+                    raise RefusSurface("question « où » incomplète")
+                agent, verbe = " ".join(reste[:-1]), reste[-1]
+            else:
+                verbe, agent = reste[0], " ".join(reste[1:])
+            filtres = {"predicat": verbe}
+            if agent:
+                filtres["agent"] = agent
+            return {"demande": "lieu", "filtres": filtres}
+        if mots[0] == "que":
+            if len(mots) < 3:
+                raise RefusSurface("question « que » incomplète")
+            if mots[1] == "fait":
+                return {"demande": "predicat", "filtres": {"agent": " ".join(mots[2:])}}
+            return {"demande": "patient", "filtres": {"predicat": mots[1],
+                                                       "agent": " ".join(mots[2:])}}
+        raise RefusSurface("question non reconnue")
+
 
 class VueSansSurface:
     """Vue de la RSN pour N3 : les cinq verbes, sans texte ni langue dans le contexte.
@@ -484,6 +539,26 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
             n1.lire_canonique(s)
         except RefusSurface:
             refus["canonique_malforme"] += 1
+    # questions naturelles : surface → requête RSN (gabarits N1)
+    questions = gold.get("questions", [])
+    q_parsees = sum(1 for q in questions
+                    if n1.requete_texte(q["texte"]) == q["requete"])
+    q_var_ok, q_var_total = 0, 0
+    for q in questions:
+        for v in (q["texte"].lower(), q["texte"].replace(" ?", " ?").replace("?", " !"),
+                  q["texte"].replace(" ", "  ")):
+            q_var_total += 1
+            try:
+                if n1.requete_texte(v) == q["requete"]:
+                    q_var_ok += 1
+            except RefusSurface:
+                pass
+    q_refus = 0
+    for bad in ("", "   ", "Bonjour", "Le chat dort.", "Qui ?", "Où ?"):
+        try:
+            n1.requete_texte(bad)
+        except RefusSurface:
+            q_refus += 1
     n1_res = {
         "predications_exactes": {"n": preds_exactes, "total": len(gold["statements"])},
         "corps_neutres": {"n": corps_neutres_ok, "total": corps_total},
@@ -492,6 +567,9 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "miroir_synthetique": {"n": miroir_synth, "total": 20},
         "refus": {"vide": refus["vide"], "vide_total": 4,
                   "canonique_malforme": refus["canonique_malforme"], "malforme_total": 3},
+        "questions_parsees": {"n": q_parsees, "total": len(questions)},
+        "questions_variantes": {"n": q_var_ok, "total": q_var_total},
+        "questions_refus": {"n": q_refus, "total": 6},
     }
 
     # ---- N2 : construction et vérifications ----
@@ -575,8 +653,19 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "contradictions": sum(r["circularite"]["contradictions"] for r in resultats),
         "terminaisons": sorted({r["circularite"]["termine"] for r in resultats}),
     }
+    # bout en bout surface : question naturelle → N1 requête RSN → N3 → réponse
+    q_nat_ok = 0
+    for q in questions:
+        try:
+            req = n1.requete_texte(q["texte"])
+            r = modele.repondre(req)
+            if r["reponse"] == q["reponse"]:
+                q_nat_ok += 1
+        except RefusSurface:
+            pass
     n3_res = {
         "gold": {"n": exacts, "total": len(gold["queries"]), "statuts_ok": statuts_ok},
+        "questions_naturelles": {"n": q_nat_ok, "total": len(questions)},
         "vue_sans_surface": {"n": vues_propres, "total": vues_total},
         "contexte_masque": {"n": masque_exact, "total": len(gold["queries"])},
         "deterministe": deterministe, "trace_hash": trace_hash,
@@ -604,6 +693,10 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
         "n3_permutation_effondre": perm_exact < exacts and perm_exact <= 4,
         "n3_alteration_effondre": alt_exact < exacts and alt_exact <= 8,
         "n3_boucle_termine": all(r["circularite"]["termine"] for r in resultats),
+        "n1_questions_parsees": q_parsees == len(questions),
+        "n1_questions_variantes": q_var_ok == q_var_total and q_var_total > 0,
+        "n1_questions_refus": q_refus == 6,
+        "n3_questions_naturelles": q_nat_ok == len(questions),
     }
     verdict = all(criteres.values())
     res = {
@@ -619,7 +712,7 @@ def banc(gold_chemin: str | pathlib.Path | None = None) -> dict:
             "N1 : la sémantique vient du bloc de langue heuristique (règles), pas du modèle neural q28 ; q28 est mesuré à part (N2 2,6835 ; N4.9 exact 35/40)",
             "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
             "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
-            "N3 : les requêtes sont des structures RSN (rôle + filtres), pas des questions en langue naturelle ; le regroupement par source_id est une annotation neutre",
+            "N3 : les requêtes sont des structures RSN (rôle + filtres) ; les questions naturelles sont parsées par 4 gabarits N1 (pas de NLU générale) ; le regroupement par source_id est une annotation neutre",
             "N3 : 10 requêtes ont une réponse, 2 sont des refus attendus ; la permutation des rôles donne 1/12 et le retrait des prédicats 7/12",
             "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe",
         ],
@@ -659,7 +752,8 @@ def main() -> None:
     print("N2 conformité           :", res["n2"]["conformite"]["n"], "/", res["n2"]["conformite"]["total"])
     print("N2 noyau                :", res["n2"]["noyau"]["n"], "/", res["n2"]["noyau"]["total"])
     print("N2 flou et/ou           :", res["n2"]["compose_et"], "/", res["n2"]["compose_ou"])
-    print("N3 gold                 :", res["n3"]["gold"])
+    print("N1 questions naturelles :", res["n1"]["questions_parsees"], "· variantes", res["n1"]["questions_variantes"], "· refus", res["n1"]["questions_refus"])
+    print("N3 gold                 :", res["n3"]["gold"], "· questions naturelles", res["n3"]["questions_naturelles"])
     print("N3 sans surface         :", res["n3"]["vue_sans_surface"], "· masqué", res["n3"]["contexte_masque"])
     print("N3 déterminisme         :", res["n3"]["deterministe"], res["n3"]["trace_hash"][:16])
     print("N3 table vide           :", res["n3"]["table_vide_inconnu"])

@@ -4,7 +4,7 @@
  "date": "2026-12-15",
  "gold": {
   "chemin": "tools/tests/trois_niveaux/gold.json",
-  "sha256": "8302218137e94863a1f0197a22619b213af75d4553c728207082367ace24d64c"
+  "sha256": "8c67c9563b1ce5d2458b4cff4f052f57d8218204a079725af5b68f509cdf0ecd"
  },
  "n1": {
   "predications_exactes": {
@@ -32,6 +32,18 @@
    "vide_total": 4,
    "canonique_malforme": 3,
    "malforme_total": 3
+  },
+  "questions_parsees": {
+   "n": 12,
+   "total": 12
+  },
+  "questions_variantes": {
+   "n": 36,
+   "total": 36
+  },
+  "questions_refus": {
+   "n": 6,
+   "total": 6
   }
  },
  "n2": {
@@ -85,6 +97,10 @@
    "total": 12,
    "statuts_ok": 12
   },
+  "questions_naturelles": {
+   "n": 12,
+   "total": 12
+  },
   "vue_sans_surface": {
    "n": 12,
    "total": 12
@@ -134,7 +150,11 @@
   "n3_vide": true,
   "n3_permutation_effondre": true,
   "n3_alteration_effondre": true,
-  "n3_boucle_termine": true
+  "n3_boucle_termine": true,
+  "n1_questions_parsees": true,
+  "n1_questions_variantes": true,
+  "n1_questions_refus": true,
+  "n3_questions_naturelles": true
  },
  "verdict": true,
  "limites": [
@@ -143,7 +163,7 @@
   "N1 : la sémantique vient du bloc de langue heuristique (règles), pas du modèle neural q28 ; q28 est mesuré à part (N2 2,6835 ; N4.9 exact 35/40)",
   "N2 : le noyau est minimal (égalité, ordre, différence, implication, modus ponens, négation) ; pas d'arithmétique ni de quantification",
   "N2 : un fait non prouvé reste hypothèse avec degré ; la promotion exige une preuve vérifiée",
-  "N3 : les requêtes sont des structures RSN (rôle + filtres), pas des questions en langue naturelle ; le regroupement par source_id est une annotation neutre",
+  "N3 : les requêtes sont des structures RSN (rôle + filtres) ; les questions naturelles sont parsées par 4 gabarits N1 (pas de NLU générale) ; le regroupement par source_id est une annotation neutre",
   "N3 : 10 requêtes ont une réponse, 2 sont des refus attendus ; la permutation des rôles donne 1/12 et le retrait des prédicats 7/12",
   "pas de plongement neural dans N2/N3 : la RSN est symbolique et déterministe"
  ],

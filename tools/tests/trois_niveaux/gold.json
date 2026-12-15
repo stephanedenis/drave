@@ -2,7 +2,7 @@
  "schema": "drave.trois-niveaux.gold",
  "version": 1,
  "date": "2026-12-15",
- "note": "Gold du modèle natif à trois niveaux : surfaces simples (N1), prédications RSN normalisées (N2), requêtes de pensée sur la RSN seule (N3). Construit le 15/12 ; 5 phrases, 12 requêtes ; aucune requête ne lit la surface.",
+ "note": "Gold du modèle natif à trois niveaux : surfaces simples (N1), prédications RSN normalisées (N2), requêtes de pensée sur la RSN seule (N3). Construit le 15/12 ; 5 phrases, 12 requêtes ; aucune requête ne lit la surface. 12 questions naturelles (templates surface→RSN) ajoutées : 10 réponses, 2 refus.",
  "statements": [
   {
    "id": "s0",
@@ -261,5 +261,148 @@
   "permutation": "les rôles/entités sont permutés entre sources : la précision doit s'effondrer",
   "alteration": "retirer les prédicats ou corrompre la RSN : refus ou inconnu",
   "determinisme": "deux exécutions rendent les mêmes réponses et la même trace"
- }
+ },
+ "questions": [
+  {
+   "id": "qn01",
+   "texte": "Qui dort ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "dort"
+    }
+   },
+   "reponse": "le chat"
+  },
+  {
+   "id": "qn02",
+   "texte": "Qui dort sur le toit ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "dort",
+     "lieu": "sur le toit"
+    }
+   },
+   "reponse": "le chat"
+  },
+  {
+   "id": "qn03",
+   "texte": "Qui mange la souris ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "mange",
+     "patient": "la souris"
+    }
+   },
+   "reponse": "le chien"
+  },
+  {
+   "id": "qn04",
+   "texte": "Qui mange une pomme ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "mange",
+     "patient": "une pomme"
+    }
+   },
+   "reponse": "la fille"
+  },
+  {
+   "id": "qn05",
+   "texte": "Où dort le chat ?",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "predicat": "dort",
+     "agent": "le chat"
+    }
+   },
+   "reponse": "sur le toit"
+  },
+  {
+   "id": "qn06",
+   "texte": "Où part le train ?",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "predicat": "part",
+     "agent": "le train"
+    }
+   },
+   "reponse": "à 14 h"
+  },
+  {
+   "id": "qn07",
+   "texte": "Où le chat dort ?",
+   "requete": {
+    "demande": "lieu",
+    "filtres": {
+     "predicat": "dort",
+     "agent": "le chat"
+    }
+   },
+   "reponse": "sur le toit"
+  },
+  {
+   "id": "qn08",
+   "texte": "Que fait le chat ?",
+   "requete": {
+    "demande": "predicat",
+    "filtres": {
+     "agent": "le chat"
+    }
+   },
+   "reponse": "dort"
+  },
+  {
+   "id": "qn09",
+   "texte": "Que mange le chien ?",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "mange",
+     "agent": "le chien"
+    }
+   },
+   "reponse": "la souris"
+  },
+  {
+   "id": "qn10",
+   "texte": "Que mange la fille ?",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "mange",
+     "agent": "la fille"
+    }
+   },
+   "reponse": "une pomme"
+  },
+  {
+   "id": "qn11",
+   "texte": "Qui vole ?",
+   "requete": {
+    "demande": "agent",
+    "filtres": {
+     "predicat": "vole"
+    }
+   },
+   "reponse": null
+  },
+  {
+   "id": "qn12",
+   "texte": "Que mange le chat ?",
+   "requete": {
+    "demande": "patient",
+    "filtres": {
+     "predicat": "mange",
+     "agent": "le chat"
+    }
+   },
+   "reponse": null
+  }
+ ]
 }

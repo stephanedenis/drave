@@ -1,23 +1,25 @@
-# N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 5/5 + miroir canonique 5/5 & 20/20, N2 RSN 5/5 adaptateurs + noyau 18/18, N3 pensée 12/12 sans surface
+# N — le modèle natif à trois niveaux est **fonctionnel** : N1 surface 5/5 + miroir 5/5 & 20/20 + questions 12/12, N2 RSN 5/5 + noyau 18/18, N3 pensée 12/12 sans surface
 
 > **Ligne de roadmap** : **N** (le modèle natif à trois niveaux : surface, RSN, pensée) · **Date** :
 > 2026-12-15
 > **Verdict** : ✅ **le modèle natif à trois niveaux fonctionne de bout en bout** sur le banc
 > `tools/tests/trois_niveaux/gold.json` (5 phrases, 12 requêtes RSN, 15 faits) :
 > **N1 surface** — prédications exactes **5/5**, corps neutres **15/15**, variantes de surface
-> **11/11**, **miroir exact 5/5** sur la notation canonique et **20/20** sur 20 RSN
-> synthétiques, refus **4/4** vides + **3/3** notations malformées ; **N2 RSN** — les **cinq
+> **11/11**, **questions naturelles 12/12** (36/36 variantes, 6/6 refus), **miroir exact 5/5**
+> sur la notation canonique et **20/20** sur 20 RSN synthétiques, refus **4/4** vides + **3/3**
+> notations malformées ; **N2 RSN** — les **cinq
 > adaptateurs** (`RSNBase`, `RSNFlou`, `RSNProvenance`, `RSNFormel`, `RSNNatif`) sont
 > **conformes 5/5**, le **noyau** passe **18/18** contrôles (tri-état `prouve`/`refute`/`inconnu`,
 > égalité réflexive/symétrique/transitive, ordre transitif/antisymétrique, modus ponens,
 > **4 preuves invalides refusées**, **degré toujours `None` dans le noyau**), la composition
 > floue donne **0,40 (ET) / 0,55 (OU)** sans jamais promouvoir, les **15/15** faits portent un
 > falsificateur, les contextes sont structurés et validés (span hors bornes **refusé**) ;
-> **N3 pensée** — **12/12** requêtes (10 réponses + 2 refus `inconnu`), les **12/12** contextes
+> **N3 pensée** — **12/12** requêtes (10 réponses + 2 refus `inconnu`) et **12/12** questions
+> naturelles bout en bout (surface → N1 requête RSN → N3 réponse), les **12/12** contextes
 > vus par N3 sont **sans surface** (texte/langue retirés par la vue), **12/12** identiques avec
 > contextes masqués, **déterminisme** (`trace_hash 999a6be1806f1441`), table vide **12/12**
 > `inconnu`, **permutation des rôles → 1/12**, **retrait des prédicats → 7/12**, boucle qui
-> termine (fixpoint, 22 pas, 0 contradiction). **16/16 critères** ; la porte
+> termine (fixpoint, 22 pas, 0 contradiction). **20/20 critères** ; la porte
 > [`../tools/porte-trois-niveaux.sh`](../tools/porte-trois-niveaux.sh) est **verte** (99ᵉ porte).
 > **Dispositif** : [`../tools/modele_natif_3niveaux.py`](../tools/modele_natif_3niveaux.py) ;
 > [`../tools/rsn_interface.py`](../tools/rsn_interface.py) (`Noyau`, `RSNFormel`, `RSNNatif`) ;
@@ -25,7 +27,7 @@
 > pensée [`../tools/moteur_pensee.py`](../tools/moteur_pensee.py) (`MoteurRSN`) ; gold
 > [`../tools/tests/trois_niveaux/gold.json`](../tools/tests/trois_niveaux/gold.json) ; tests
 > `test_rsn_noyau.py` (5/5), `test_n1_surface.py` (7/7),
-> `test_modele_natif_3_niveaux.py` (16/16), `test_rsn.py` (5/5), `test_moteur.py` (7/7).
+> `test_modele_natif_3_niveaux.py` (20/20), `test_rsn.py` (5/5), `test_moteur.py` (7/7).
 > **Contrôles négatifs** : table vide → tous `inconnu` ; permutation des rôles → 1/12 ;
 > retrait des prédicats → 7/12 ; preuves invalides / règles inconnues / prémisses non prouvées
 > → `refuse` ; span hors bornes → `RSN_CONTEXTE` ; flottant dans le corps → refus ;
@@ -64,6 +66,9 @@ négatifs effondrent la mesure (surface masquée → identique ; rôles permuté
 | miroir exact sur la notation canonique | **5/5** | décodeur → `lire_canonique` → même empreinte |
 | miroir synthétique (20 RSN arbitraires) | **20/20** | rôles/entités aléatoires, graine 0 |
 | refus | **4/4** vides, **3/3** malformés | en-tête absent, ligne incomplète, vide |
+| questions naturelles → requête RSN | **12/12** | 10 réponses, 2 refus (`Qui vole ?`, `Que mange le chat ?`) |
+| variantes de question (casse/ponctuation/espaces) | **36/36** | même requête RSN normalisée |
+| refus de questions malformées | **6/6** | vide, « Bonjour », « Le chat dort. », « Qui ? », « Où ? » |
 
 **La limite mesurée** : sur **64 phrases réelles**, le miroir texte naturel est **28/64**
 (0,4375), l'invariance 5/11 et la fuite de surface persiste (langue 2 438/2 438, texte source
@@ -106,6 +111,14 @@ avec falsificateur ; **15 occurrences / 13 ids** (2 corps partagés par s0/s1).
 | `agent` de `vole` | **inconnu** (refus) | — | — |
 | `patient` de `dort` | **inconnu** (refus) | — | — |
 
+**Questions naturelles (bout en bout surface → N3)** : « Qui dort ? » → `le chat` ; « Qui dort
+sur le toit ? » → `le chat` ; « Qui mange la souris ? » → `le chien` ; « Qui mange une pomme ? »
+→ `la fille` ; « Où dort le chat ? » et « Où le chat dort ? » → `sur le toit` ; « Où part le
+train ? » → `à 14 h` ; « Que fait le chat ? » → `dort` ; « Que mange le chien ? » → `la souris` ;
+« Que mange la fille ? » → `une pomme` ; « Qui vole ? » et « Que mange le chat ? » → **inconnu**.
+Le parseur N1 est **quatre gabarits déterministes** (pas de NLU générale) ; 12/12 + 36/36
+variantes + 6/6 refus.
+
 - **Vue sans surface** : N3 ne reçoit qu'une `VueSansSurface` (texte/langue retirés) et des
   faits neutres (`corps`, `source_id`, `degre`) ; **12/12** contextes vus sont sans surface ;
   avec des **contextes masqués** (texte remplacé par des `x`, langue `xx`), les **12/12**
@@ -122,12 +135,12 @@ avec falsificateur ; **15 occurrences / 13 ids** (2 corps partagés par s0/s1).
    trois niveaux, pas une mesure de langue générale.
 2. **N1 naturel reste lossy** : le miroir exact est sur la **notation canonique** ; le miroir
    texte réel est **28/64** et le format RSN v1 fuit la surface (fiche N1).
-3. **Pas de modèle neural dans la boucle** : N1 est le bloc de langue heuristique, N2/N3 sont
+3. **Questions naturelles** : le parseur N1 couvre 4 gabarits (12/12, 36/36 variantes, 6/6 refus) — pas une NLU générale.
+4. **Pas de modèle neural dans la boucle** : N1 est le bloc de langue heuristique, N2/N3 sont
    symboliques ; le natif `drave-n0` q28 reste mesuré à part (porte propre **2,6835**, N4.9
    exact **35/40**). Le prochain pas est de brancher q28 en N1 (ou un plongement en N2).
-4. **N3 lit des requêtes RSN**, pas des questions en langue naturelle ; l'égalité/ordre du
-   noyau est minimal (pas d'arithmétique ni de quantification).
-5. **`source_id`** est une annotation neutre de regroupement : elle vient de N1, pas de la
+5. **N3 lit des requêtes RSN** (ou des questions naturelles parsées par N1) ; l'égalité/ordre du noyau est minimal (pas d'arithmétique ni de quantification).
+6. **`source_id`** est une annotation neutre de regroupement : elle vient de N1, pas de la
    surface lue par N3.
 
 ## 6. Fichiers et reproduction
@@ -136,7 +149,7 @@ avec falsificateur ; **15 occurrences / 13 ids** (2 corps partagés par s0/s1).
 python3 tools/modele_natif_3niveaux.py --bench --json work/modele_3_niveaux/resultats.json
 python3 tools/tests/test_rsn_noyau.py      # RSN 3 niveaux : 5/5
 python3 tools/tests/test_n1_surface.py     # N1 surface réelle : 7/7
-python3 tools/tests/test_modele_natif_3_niveaux.py  # modèle : 16/16
+python3 tools/tests/test_modele_natif_3_niveaux.py  # modèle : 20/20
 bash tools/porte-trois-niveaux.sh          # porte complète (99ᵉ porte)
 ```
 
@@ -151,12 +164,10 @@ bash tools/porte-trois-niveaux.sh          # porte complète (99ᵉ porte)
 
 ## 7. Verdict
 
-- **N1** : encodeur/décodeur fonctionnels sur le gold (5/5, 11/11 variantes, miroir canonique
-  5/5 + 20/20 synthétique, 7/7 refus) ; **limite** : texte naturel lossy 28/64.
+- **N1** : encodeur/décodeur fonctionnels sur le gold (5/5, 11/11 variantes, questions 12/12 + 36/36 variantes + 6/6 refus, miroir canonique 5/5 + 20/20 synthétique, 7/7 refus) ; **limite** : texte naturel lossy 28/64.
 - **N2** : noyau formel (18/18, tri-état, preuves vérifiées, `degre=None`), faits flous
   (0,40/0,55, jamais promus), affirmations (contexte validé, 15/15 falsificateurs), **5/5**
   adaptateurs conformes.
-- **N3** : **12/12** requêtes, sans surface (12/12 + masqué 12/12), déterministe, refus sur
-  table vide, **1/12** sous permutation, **7/12** sans prédicats, boucle qui termine.
+- **N3** : **12/12** requêtes et **12/12** questions naturelles bout en bout, sans surface (12/12 + masqué 12/12), déterministe, refus sur table vide, **1/12** sous permutation, **7/12** sans prédicats, boucle qui termine.
 - **Le modèle natif à trois niveaux est fonctionnel ; il reste symbolique et petit** — la
   suite : questions naturelles en surface, branchement du natif q28 en N1 et gold plus large.

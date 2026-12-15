@@ -11,17 +11,22 @@ from tools.modele_natif_3niveaux import banc  # noqa: E402
 def main():
     r = banc()
     assert r["verdict"], [k for k, v in r["criteres"].items() if not v]
+    assert len(r["criteres"]) == 20
     assert r["n1"]["predications_exactes"]["n"] == 5
     assert r["n1"]["corps_neutres"]["n"] == 15
     assert r["n1"]["variantes_surface"]["n"] == 11
     assert r["n1"]["miroir_naturel"]["n"] == 5
     assert r["n1"]["miroir_synthetique"]["n"] == 20
     assert r["n1"]["refus"]["vide"] == 4 and r["n1"]["refus"]["canonique_malforme"] == 3
+    assert r["n1"]["questions_parsees"]["n"] == 12
+    assert r["n1"]["questions_variantes"]["n"] == r["n1"]["questions_variantes"]["total"] == 36
+    assert r["n1"]["questions_refus"]["n"] == 6
     assert r["n2"]["conformite"]["n"] == 5
     assert r["n2"]["noyau"]["n"] == r["n2"]["noyau"]["total"]
     assert r["n2"]["falsificateurs"] == r["n2"]["occurrences"]
     assert r["n2"]["compose_et"] == 0.4 and r["n2"]["compose_ou"] == 0.55
     assert r["n3"]["gold"]["n"] == 12 and r["n3"]["gold"]["statuts_ok"] == 12
+    assert r["n3"]["questions_naturelles"]["n"] == 12
     assert r["n3"]["vue_sans_surface"]["n"] == r["n3"]["vue_sans_surface"]["total"] > 0
     assert r["n3"]["contexte_masque"]["n"] == 12
     assert r["n3"]["deterministe"]
@@ -29,7 +34,7 @@ def main():
     assert r["n3"]["permutation_roles"]["n"] <= 4
     assert r["n3"]["sans_predicats"]["n"] <= 8
     assert all(r["n3"]["circularite"]["terminaisons"])
-    print("Modèle natif 3 niveaux : 16/16 critères, N1 5/5, N2 18/18+5/5, N3 12/12, contrôles OK")
+    print("Modèle natif 3 niveaux : 20/20 critères, N1 5/5 + questions 12/12 + variantes 36/36 + refus 6/6, N2 18/18+5/5, N3 12/12, contrôles OK")
 
 
 if __name__ == "__main__":

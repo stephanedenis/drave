@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-15 15:05 EST
+- **Heartbeat** : 2026-12-15 15:35 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -71,3 +71,4 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **15/12 — passe complète** : **98 portes, 95 vertes, 3 rouges** — `indice` (850 s) et `melange` (103 s) tolérées ; `porte-tableaux` rouge de circonstance (tableau D à 7 séparateurs) corrigé et rejoué vert. `cargo test --release` 167 verts (`work/portes/jour-1215/registre.txt`).
 - **15/12 — modèle natif 3 niveaux** : N1 surface 5/5 + miroir canonique 5/5 & 20/20 + variantes 11/11 ; N2 RSN 5/5 adaptateurs + noyau 18/18 + flou 0,40/0,55 + 15/15 falsificateurs ; N3 pensée 12/12 sans surface, permutation 1/12, sans prédicats 7/12 ; porte `porte-trois-niveaux` (99ᵉ) verte ; 16/16 critères (`reports/rapport-modele-natif-3-niveaux.md`).
 - **15/12 — N1 surface réelle** : 64 phrases, déterminisme 64/64, décodeur 61/64, miroir 28/64 (négatif), invariance 5/11, rôles permutés 0/61, fuite langue 100 %/texte 64/64 (`reports/rapport-n1-surface.md`).
+- **15/12 — modèle 3 niveaux, extension** : questions naturelles surface→requête RSN 12/12, variantes 36/36, refus 6/6 ; bout en bout N1→N2→N3 12/12 ; banc 20/20 critères, porte verte.

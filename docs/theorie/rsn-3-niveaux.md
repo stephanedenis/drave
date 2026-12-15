@@ -97,7 +97,7 @@ de l'analyseur).
 **Ce qui est mesuré** : `python3 tools/rsn_interface.py` (5 adaptateurs conformes),
 `tools/tests/test_rsn_noyau.py` (5/5), le modèle à trois niveaux
 [`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md)
-(N1/N2/N3, 16/16) et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)
+(N1/N2/N3, 20/20) et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md)
 (limite N1 réelle : miroir 28/64).
 
 **Ce qui manque encore** : l'arithmétique et la quantification dans le noyau ; des règles de
