@@ -50,7 +50,7 @@
 
 **Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir 12/12+20/20 + 25/25 variantes + questions 24/24 + réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes multi-sauts, 24 questions, **hors gold 20/20 + 3/3**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` verte ; manifeste ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
-**N1 neural q28 (nuit 15→16/12).** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; hors gabarits 2/61 ; QA neural ~15 % vs N3 symbolique 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+**N1 neural q28 (nuit 15→16/12).** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; hors gabarits 1–3/61 (riche 99,17 %) ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 

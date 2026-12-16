@@ -83,7 +83,36 @@ ROLES_ATTENDUS = {
     "trans": {"agent", "predicat", "patient"},
     "est_lieu": {"agent", "predicat", "lieu"},
     "trans_lieu": {"agent", "predicat", "patient", "lieu"},
+    # gabarits riches (corpus_riche)
+    "adj_trans": {"agent", "predicat", "patient"},
+    "adj_intr": {"agent", "predicat"},
+    "adj_lieu": {"agent", "predicat", "lieu"},
+    "passe_trans": {"agent", "predicat", "patient"},
+    "rel_lieu": {"agent", "predicat", "lieu", "qualite"},
+    "plural_intr": {"agent", "predicat"},
+    "neg_intr": {"agent", "predicat"},
+    "adv_intr": {"agent", "predicat", "temps"},
 }
+
+# Vocabulaire des gabarits riches (accordé ; le bloc de langue classique filtre le reste).
+SUJETS_ADJ = ["Le petit chat", "La petite fille", "Le grand chien", "La vieille femme",
+              "Le jeune garçon", "Le vieux lion", "Le gros chat", "La belle maison",
+              "Le petit oiseau", "Le bon boulanger", "La jeune fille", "Le grand cheval",
+              "La petite sœur", "Le vieux renard", "Le jeune pêcheur", "La belle princesse"]
+VERBES_RICHES_INTR = ["dort", "chante", "marche", "saute", "pleure", "joue", "rit", "vole",
+                      "nage", "travaille"]
+VERBES_RICHES_TRANS = ["mange", "regarde", "lit", "vend", "écoute", "prépare", "boit",
+                       "attrape", "cherche", "trouve", "porte", "ouvre", "ferme", "dessine"]
+PARTICIPES = {"mange": "mangé", "regarde": "regardé", "lit": "lu", "vend": "vendu",
+              "écoute": "écouté", "prépare": "préparé", "boit": "bu", "attrape": "attrapé",
+              "cherche": "cherché", "trouve": "trouvé", "porte": "porté", "ouvre": "ouvert",
+              "ferme": "fermé", "dessine": "dessiné"}
+SUJETS_PLURIEL = ["Les chats", "Les filles", "Les chiens", "Les femmes", "Les garçons",
+                  "Les oiseaux", "Les chevaux", "Les lions", "Les souris", "Les renards"]
+VERBES_PLURIEL = ["dorment", "chantent", "marchent", "sautent", "jouent", "rient", "volent",
+                  "nagent", "travaillent", "courent"]
+VERBES_NEG = ["dort", "chante", "marche", "saute", "joue", "rit", "parle", "travaille"]
+ADVERBES = ["souvent", "hier", "demain", "toujours", "ici", "vite", "lentement", "maintenant"]
 
 
 def rendre_compact(corps_list: list[dict]) -> str:
@@ -247,6 +276,84 @@ def construire_corpus(sortie: str | pathlib.Path, seed: int = 7, quotas: dict | 
             "vocabulaire": {k: {"train": len(v[0]), "tenu": len(v[1]), "tenu_exemples": v[1][:6]}
                             for k, v in voc.items()},
             "format": "Q: phrase\\nR: RSN1|role=forme>cible;...\\n"}
+    (sortie / "corpus.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return meta
+
+
+def _candidat_riche(template: str, rng: random.Random, voc: dict) -> str:
+    if template in ("intr", "intr_lieu", "trans", "est_lieu"):
+        return _candidat(template, rng, voc, lexical=False)
+    if template in ("adj_trans", "adj_intr", "adj_lieu"):
+        s = rng.choice(SUJETS_ADJ)
+        if template == "adj_trans":
+            return f"{s} {rng.choice(VERBES_RICHES_TRANS)} {rng.choice(OBJETS)}."
+        if template == "adj_intr":
+            return f"{s} {rng.choice(VERBES_RICHES_INTR)}."
+        return f"{s} {rng.choice(VERBES_RICHES_INTR)} {rng.choice(LIEUX)}."
+    if template == "passe_trans":
+        v = rng.choice(list(PARTICIPES))
+        return f"{rng.choice(SUJETS_ADJ)} a {PARTICIPES[v]} {rng.choice(OBJETS)}."
+    if template == "rel_lieu":
+        return f"{rng.choice(SUJETS_ADJ)} qui {rng.choice(VERBES_RICHES_INTR)} est {rng.choice(LIEUX)}."
+    if template == "plural_intr":
+        return f"{rng.choice(SUJETS_PLURIEL)} {rng.choice(VERBES_PLURIEL)}."
+    if template == "neg_intr":
+        s = rng.choice(["Le chat", "La fille", "Le chien", "La femme", "Le garçon", "Le lion"])
+        return f"{s} ne {rng.choice(VERBES_NEG)} pas."
+    if template == "adv_intr":
+        s = rng.choice(["Le chat", "La fille", "Le chien", "La femme", "Le garçon", "Le lion"])
+        return f"{s} {rng.choice(VERBES_RICHES_INTR)} {rng.choice(ADVERBES)}."
+    raise ValueError(template)
+
+
+def construire_corpus_riche(sortie: str | pathlib.Path, seed: int = 7):
+    """Corpus riche : gabarits de base + adjectifs, passé composé, relatives, pluriel,
+    négation, adverbes ; cibles = RSN neutre du bloc classique ; contrôle hors gabarits
+    séparé (61 phrases réelles)."""
+    sortie = pathlib.Path(sortie); sortie.mkdir(parents=True, exist_ok=True)
+    base_voc = _split_vocab(seed)
+    voc = {k: (v[0], []) for k, v in base_voc.items()}
+    q = {"train": {"intr": 300, "intr_lieu": 300, "trans": 300, "est_lieu": 300,
+                   "adj_trans": 700, "adj_intr": 300, "adj_lieu": 300, "passe_trans": 600,
+                   "rel_lieu": 600, "plural_intr": 300, "neg_intr": 300, "adv_intr": 300},
+         "val": {"intr": 25, "intr_lieu": 25, "trans": 25, "est_lieu": 25,
+                 "adj_trans": 50, "adj_intr": 50, "adj_lieu": 50, "passe_trans": 50,
+                 "rel_lieu": 50, "plural_intr": 50, "neg_intr": 50, "adv_intr": 50},
+         "test_random": {"intr": 25, "intr_lieu": 25, "trans": 25, "est_lieu": 25,
+                         "adj_trans": 50, "adj_intr": 50, "adj_lieu": 50, "passe_trans": 50,
+                         "rel_lieu": 50, "plural_intr": 50, "neg_intr": 50, "adv_intr": 50}}
+    n1 = N1Surface(); rng = random.Random(seed); stats = {}; vus = set()
+    for jeu, quotas in q.items():
+        lignes = []
+        for template, cible_n in quotas.items():
+            essais = 0; trouves = 0
+            max_essais = max(3000, cible_n * 500)
+            while trouves < cible_n and essais < max_essais:
+                essais += 1
+                texte = _candidat_riche(template, rng, voc)
+                texte = texte[0].upper() + texte[1:]
+                cle = f"{jeu}|{texte}"
+                if cle in vus:
+                    continue
+                vus.add(cle)
+                item = _analyser(n1, texte, template)
+                if item is None:
+                    continue
+                if len(item["compact"]) + len(texte) + 16 > 220:
+                    continue
+                item["id"] = f"{jeu}-{len(lignes):05d}"
+                item["split"] = "random"
+                lignes.append(item); trouves += 1
+            stats[f"{jeu}/{template}"] = {"trouves": trouves, "essais": essais}
+        rng.shuffle(lignes)
+        with (sortie / f"{jeu}.jsonl").open("w", encoding="utf-8") as f:
+            for item in lignes:
+                f.write(json.dumps(item, ensure_ascii=False) + "\n")
+        stats[f"{jeu}/total"] = len(lignes)
+    meta = {"schema": "drave.n1-neural.corpus-riche", "version": 1, "date": "2026-12-16",
+            "seed": seed, "quotas": q, "stats": stats,
+            "format": "Q: phrase\nR: RSN1|role=forme>cible;...\n",
+            "controle_hors_gabarits": "work/n1-neural/test_reel_64.jsonl (61 phrases réelles)"}
     (sortie / "corpus.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return meta
 
@@ -566,6 +673,8 @@ def main():
     sp = ap.add_subparsers(dest="cmd", required=True)
     c = sp.add_parser("corpus"); c.add_argument("--sortie", default="work/n1-neural/corpus")
     c.add_argument("--seed", type=int, default=7)
+    cr = sp.add_parser("corpus-riche"); cr.add_argument("--sortie", default="work/n1-neural/corpus_riche")
+    cr.add_argument("--seed", type=int, default=7)
     s = sp.add_parser("sft")
     s.add_argument("--init", required=True); s.add_argument("--train", required=True)
     s.add_argument("--sortie", required=True); s.add_argument("--pas", type=int, default=4000)
@@ -590,6 +699,9 @@ def main():
     if a.cmd == "corpus":
         meta = construire_corpus(a.sortie, a.seed)
         print(json.dumps(meta["stats"], ensure_ascii=False, indent=1))
+    elif a.cmd == "corpus-riche":
+        meta = construire_corpus_riche(a.sortie, a.seed)
+        print(json.dumps({k: v for k, v in meta["stats"].items() if k.endswith("/total")}, ensure_ascii=False, indent=1))
     elif a.cmd == "sft":
         meta = sft(a.train, a.init, a.sortie, a.pas, a.lot, a.lr, a.maxlen, a.seed,
                    a.device, a.eval_tous, a.val)

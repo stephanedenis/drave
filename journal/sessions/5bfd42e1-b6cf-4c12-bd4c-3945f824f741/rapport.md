@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 29.1 h |
+| Durée | 29.9 h |
 | Tours | 6 |
-| Messages | 667 |
-| Appels d'outils | 817 |
+| Messages | 686 |
+| Appels d'outils | 836 |
 | Fichiers touchés | 17 |
-| Commandes | 662 |
+| Commandes | 680 |
 | Sous-agents | 5 |
-| Commits | 32 |
+| Commits | 33 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -259,7 +259,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*115 appels d'outils.* Actions notables :
+*134 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +275,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 96 autres
+- … et 113 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit addendum
+⏵ Attente du commit riche
 
 ## 3. Travail accompli
 
@@ -355,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 622 autres
+- … et 640 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -483,7 +483,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-27 sorties en erreur ou divergentes. Les premières :
+29 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -535,4 +535,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N1 neural — préparation : corpus synthétique surface→RSN1, SFT q28/34M, évaluations (exact, lexical, gabarit, bout en bout, QA)" 2>&1 | tail -3
 - N — N1 neural q28 : surface→RSN1 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical à lr 5e-5 16k ; 5ᵉ gabarit 99,4 % ; gabarit tenu 83,5 % ; bout en bout
 - N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour" 2>&1 | tail -3
+- N1 neural — corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, mais 1–3/61 exact hors gabarits (parse 88–95 %
 

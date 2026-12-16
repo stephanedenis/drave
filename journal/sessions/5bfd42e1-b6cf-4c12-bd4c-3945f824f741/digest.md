@@ -18960,3 +18960,369 @@ started background job bash-859
 ⏵ Attente du commit addendum
 
 - **job_output** `{"job_id": "bash-859", "timeout_ms": 180000, "wait": true}`
+
+  ```
+écrit /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n1-neural.json evals: 66 runs: 20
+  revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 6282 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+  ✅ index : aucun fait stagé sans état
+[s/v7 f15b56e15] N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour
+ 20 files changed, 358 insertions(+), 38 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de l’addendum, préparation du lanceur de passe complète et du heartbeat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; ls -l /tmp/refresh_hb.py 2>/dev/null && sed -n '1,60p' /tmp/refresh_hb.py; echo \"--- sessions heartbeat parse ---\"; grep -n \"Heartbeat\\|heartbeat\\|PEREMPTION\" tools/porte-sessions.sh | head -2 … [106 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   76921c79e..f15b56e15  s/v7 -> s/v7
+-rw-r--r--. 1 stephane stephane 325 15 déc 11:26 /tmp/refresh_hb.py
+from pathlib import Path
+import re, datetime
+p=Path('/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md')
+t=p.read_text()
+now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M EST')
+t=re.sub(r"- \*\*Heartbeat\*\* : .*", f"- **Heartbeat** : {now}", t)
+p.write_text(t)
+--- sessions heartbeat parse ---
+2026-12-15 22:38:10 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Planification de la passe complète à 04 h 45 avec heartbeat ; vérification du budget de contexte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/taille_documents.py 2>&1 | tail -8; mkdir -p work/portes; cat > work/portes/refresh_hb_loop.sh <<'SH'\n#!/bin/bash\nwhile true; do python3 /tmp/refresh_hb.py; sleep 600; done\nSH\ncat > work/portes/lancer_passe_nuit.sh << … [1093 caractères tronqués]`
+
+  ```
+· 72 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 5 violation(s) :
+     · AGENTS.md : 1212 mots > budget 1200 (T0)
+     · docs/README.md : 1107 mots > budget 1000 (T1)
+     · docs/theorie/carte.md : 1117 mots > budget 1100 (T1)
+     · reports/README.md : 4708 mots > budget 2800 (T1)
+     · T0 : 4407 mots (AGENTS + en-cours + une tâche) > budget 4 000
+scheduler ok
+passe planifiée à 04:45, pid 3304134
+2026-12-15 22:38:24 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration de gabarits plus riches pour améliorer les phrases hors gabarits (négatif 2/61)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,random; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface(); rng=random.Random(0)\ntests={\n 'adj_intr': lambda: f\"{rng.choice(['Le petit','La petite','L … [2439 caractères tronqués]`
+
+  ```
+[stderr]
+  File "<stdin>", line 8
+    'poss_intr': lambda: f"{rng.choice(['Le chat','La fille','Le chien','L\\'enfant'])} de {rng.choice(['la voisine','Paul','Marie','la maison'])} {rng.choice(['dort','chante','marche'])}.",
+                                                                        ^^^^^^^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance du sondage des gabarits riches (correction syntaxe)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,random; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface(); rng=random.Random(0)\ntests={\n 'adj_intr': lambda: f\"{rng.choice(['Le petit','La petite','L … [2424 caractères tronqués]`
+
+  ```
+[stderr]
+  File "<stdin>", line 8
+    'poss_intr': lambda: f"{rng.choice(['Le chat','La fille','Le chien',\"L'enfant\"])} de {rng.choice(['la voisine','Paul','Marie','la maison'])} {rng.choice(['dort','chante','marche'])}.",
+                                                                         ^
+SyntaxError: unexpected character after line continuation character
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sondage des gabarits riches (variables hors f-string)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,random; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface(); rng=random.Random(0)\nADJ=['Le petit','La petite','Le grand','La vieille','Le jeune']; NOM=[' … [2261 caractères tronqués]`
+
+  ```
+adj_intr 25 / 60 [('La vieille femme dort.', [('agent', 'la vieille femme', 'dort'), ('predicat', 'dort', 'femme')])]
+adj_lieu 20 / 60 [('Le petit fille dort sur la table.', [('agent', 'le petit fille', 'dort'), ('lieu', 'sur la table', 'dort'), ('predicat', 'dort', 'fille')])]
+adj_trans 60 / 60 [('La vieille garçon vend un livre.', [('agent', 'la vieille garçon', 'vend'), ('patient', 'un livre', 'garçon'), ('predicat', 'vend', 'garçon')])]
+poss_intr 0 / 60 []
+coord_subj 0 / 60 []
+neg_intr 60 / 60 [('Le chat ne chante pas.', [('agent', 'le chat ne', 'chante'), ('predicat', 'chante pas', 'ne')])]
+passe_trans 60 / 60 [('Le chat a mangé un livre.', [('agent', 'le chat', 'mangé'), ('patient', 'un livre', 'chat'), ('predicat', 'a mangé', 'chat')])]
+adv_intr 37 / 60 [('Le chien dort souvent.', [('agent', 'le chien', 'dort'), ('predicat', 'dort', 'chien'), ('temps', 'souvent', 'dort')])]
+rel_lieu 60 / 60 [('Le chat qui chante est sur le toit.', [('agent', 'le chat', 'est'), ('lieu', 'sur le toit', 'est'), ('predicat', 'est', 'chat'), ('qualite', 'qui chante', 'chat')])]
+plural_intr 48 / 60 [('Les chiens dorment.', [('agent', 'les chiens', 'dorment'), ('predicat', 'dorment', 'chiens')])]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sondage des gabarits riches avec vocabulaire accordé (pour corpus naturel synthétique)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,random,collections; sys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nn1=N1Surface(); rng=random.Random(0)\nSA=[\"Le petit chat\",\"La petite fille\",\"Le grand chien\ … [3046 caractères tronqués]`
+
+  ```
+adj_trans 142 / 200 role_sets [(('agent', 'patient', 'predicat'), 142), (('agent', 'agent', 'groupe nominal'), 37), (('agent',), 21)] ex [('Le jeune garçon cherche la musique.', [('agent', 'le jeune garçon', 'cherche'), ('patient', 'la musique', 'garçon'), ('predicat', 'cherche', 'garçon')])]
+adj_intr 75 / 200 role_sets [(('agent', 'groupe nominal'), 78), (('agent', 'predicat'), 75), (('agent', 'groupe nominal', 'predicat'), 21)] ex [('Le petit chat dort.', [('agent', 'le petit chat', 'dort'), ('predicat', 'dort', 'chat')])]
+adj_lieu 64 / 200 role_sets [(('agent', 'groupe nominal', 'lieu'), 99), (('agent', 'lieu', 'predicat'), 64), (('lieu',), 19)] ex [('La belle maison chante dans la maison.', [('agent', 'la belle maison', 'chante'), ('lieu', 'dans la maison', 'chante'), ('predicat', 'chante', 'maison')])]
+passe_trans 200 / 200 role_sets [(('agent', 'patient', 'predicat'), 200)] ex [('Le grand cheval a vendu un livre.', [('agent', 'le grand cheval', 'vendu'), ('patient', 'un livre', 'cheval'), ('predicat', 'a vendu', 'cheval')])]
+rel_lieu 200 / 200 role_sets [(('agent', 'lieu', 'predicat', 'qualite'), 200)] ex [('La belle maison qui pleure est dans la maison.', [('agent', 'la bell
+… [838 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d’un corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) pour améliorer les phrases hors gabarits
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='''ROLES_ATTENDUS = {\n    \"intr\": {\"agent\", \"predicat\"},\n    \"intr_lieu\": {\"agent\", \"predicat\", \"lieu\"},\n    \"tra … [9559 caractères tronqués]`
+
+  ```
+riche 9.4 s {'train/total': 3692, 'val/total': 480, 'test_random/total': 480}
+{'train/adj_lieu': {'trouves': 300, 'essais': 1086}, 'train/passe_trans': {'trouves': 600, 'essais': 618}, 'train/rel_lieu': {'trouves': 600, 'essais': 679}, 'train/adv_intr': {'trouves': 144, 'essais': 150000}, 'val/adj_lieu': {'trouves': 50, 'essais': 175}, 'val/passe_trans': {'trouves': 50, 'essais': 50}, 'val/rel_lieu': {'trouves': 50, 'essais': 51}, 'val/adv_intr': {'trouves': 50, 'essais': 191}, 'test_random/adj_lieu': {'trouves': 50, 'essais': 220}, 'test_random/passe_trans': {'trouves': 50, 'essais': 51}, 'test_random/rel_lieu': {'trouves': 50, 'essais': 54}, 'test_random/adv_intr': {'trouves': 50, 'essais': 177}}
+N1 neural RSN : 3/3 tests (sans torch)
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des entraînements N1 neural sur le corpus riche (2 GPU) et évaluation sur les 61 phrases réelles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-riche.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; C=$R/corpus_riche; CK=$R/ckpt; EV=$R/evals; … [3123 caractères tronqués]`
+
+  ```
+ok
+riche lancé pid 3304612
+3304612       00:08  0.0 bash work/n1-neural/chaine-riche.sh
+3304618       00:08  0.0 bash work/n1-neural/chaine-riche.sh
+3304619       00:08  0.0 bash work/n1-neural/chaine-riche.sh
+3304620       00:08  126 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_riche/train.jsonl --sortie work/n1-neural/ckpt/q28_riche_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 224
+3304621       00:08  129 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_riche/train.jsonl --sortie work/n1-neural/ckpt/q28_riche_l1_8000.pt --pas 8000 --lr 1e-4 --seed 1 --device cuda --maxlen 224
+2026-12-15 22:40:03
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) de la chaîne riche
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -8 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_riche_lr5e5_16000.log; tail -1 work/n1-neural/logs/sft_q28_riche_l1_8000.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural|chaine-\" | gr … [99 caractères tronqués]`
+
+  ```
+2026-12-15 22:49:08
+[2026-12-15 22:08:02] eval q28_grand_lr5e5_16000_full_lexical rc=0 }
+[2026-12-15 22:10:37] eval-bebe q28_grand_lr5e5_16000_bebe_full rc=0 }
+[2026-12-15 22:10:37] === évaluations finales : fin ===
+[2026-12-15 22:28:29] sft q28_grand_lr5e5_16000_s2 ok
+[2026-12-15 22:31:29] eval q28_grand_lr5e5_16000_s2_random rc=0 }
+[2026-12-15 22:34:30] eval q28_grand_lr5e5_16000_s2_lexical rc=0 }
+[2026-12-15 22:34:30] seed2 : fin
+[2026-12-15 22:39:55] === chaîne riche : début ===
+pas 4600 · perte 0.0004 · 538s
+pas 5300 · perte 0.0192 · 543s
+3304612       09:13  0.0 bash work/n1-neural/chaine-riche.sh
+3304618       09:13  0.0 bash work/n1-neural/chaine-riche.sh
+3304619       09:13  0.0 bash work/n1-neural/chaine-riche.sh
+3304620       09:13  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_riche/train.jsonl --sortie work/n1-neural/ckpt/q28_riche_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 224
+3304621       09:13  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_riche/train.jsonl --sortie work/n1-neural/ckp
+… [79 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — premiers résultats corpus riche
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -10 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_riche_lr5e5_16000.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural|chaine-\" | grep -v grep | head -5; python3 - <<'PY'\nimport json,pa … [331 caractères tronqués]`
+
+  ```
+2026-12-15 22:58:11
+[2026-12-15 22:08:02] eval q28_grand_lr5e5_16000_full_lexical rc=0 }
+[2026-12-15 22:10:37] eval-bebe q28_grand_lr5e5_16000_bebe_full rc=0 }
+[2026-12-15 22:10:37] === évaluations finales : fin ===
+[2026-12-15 22:28:29] sft q28_grand_lr5e5_16000_s2 ok
+[2026-12-15 22:31:29] eval q28_grand_lr5e5_16000_s2_random rc=0 }
+[2026-12-15 22:34:30] eval q28_grand_lr5e5_16000_s2_lexical rc=0 }
+[2026-12-15 22:34:30] seed2 : fin
+[2026-12-15 22:39:55] === chaîne riche : début ===
+[2026-12-15 22:53:41] sft q28_riche_l1_8000 ok
+[2026-12-15 22:57:50] eval q28_riche_l1_8000_random rc=0 }
+pas 9300 · perte 0.0001 · 1089s
+3304612       18:16  0.0 bash work/n1-neural/chaine-riche.sh
+3304618       18:16  0.0 bash work/n1-neural/chaine-riche.sh
+3304619       18:16  0.0 bash work/n1-neural/chaine-riche.sh
+3304620       18:16  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_riche/train.jsonl --sortie work/n1-neural/ckpt/q28_riche_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 224
+3310536       00:21  122 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt
+… [265 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — contrôle hors gabarits du modèle riche 8 000
+
+- **bash** `{"command": "sleep 280; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*riche*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in  … [269 caractères tronqués]`
+
+  ```
+2026-12-15 23:02:55
+[2026-12-15 22:31:29] eval q28_grand_lr5e5_16000_s2_random rc=0 }
+[2026-12-15 22:34:30] eval q28_grand_lr5e5_16000_s2_lexical rc=0 }
+[2026-12-15 22:34:30] seed2 : fin
+[2026-12-15 22:39:55] === chaîne riche : début ===
+[2026-12-15 22:53:41] sft q28_riche_l1_8000 ok
+[2026-12-15 22:57:50] eval q28_riche_l1_8000_random rc=0 }
+[2026-12-15 22:58:40] eval q28_riche_l1_8000_reel64 rc=0 }
+[2026-12-15 23:01:48] sft 34m_riche_l1_4000 ok
+q28_riche_l1_8000_random {'n': 480, 'exact': 454, 'exact_taux': 0.9458, 'parse_taux': 0.9854, 'f1_faits': 0.9785}
+q28_riche_l1_8000_reel64 {'n': 61, 'exact': 1, 'exact_taux': 0.0164, 'parse_taux': 0.8852, 'f1_faits': 0.0862}
+3304612       22:59  0.0 bash work/n1-neural/chaine-riche.sh
+3304618       22:59  0.0 bash work/n1-neural/chaine-riche.sh
+3304619       22:59  0.0 bash work/n1-neural/chaine-riche.sh
+3304620       22:59  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_riche/train.jsonl --sortie work/n1-neural/ckpt/q28_riche_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 224
+3311942       01:07  105 /home/stephane/gpu-env/bin/python tools/n
+… [212 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — fin de la chaîne riche (16k et 34 M)
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -10 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural|chaine-\" | grep -v grep | head -4; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals') … [286 caractères tronqués]`
+
+  ```
+2026-12-15 23:12:01
+[2026-12-15 22:34:30] seed2 : fin
+[2026-12-15 22:39:55] === chaîne riche : début ===
+[2026-12-15 22:53:41] sft q28_riche_l1_8000 ok
+[2026-12-15 22:57:50] eval q28_riche_l1_8000_random rc=0 }
+[2026-12-15 22:58:40] eval q28_riche_l1_8000_reel64 rc=0 }
+[2026-12-15 23:01:48] sft 34m_riche_l1_4000 ok
+[2026-12-15 23:03:28] eval 34m_riche_l1_4000_random rc=0 }
+[2026-12-15 23:03:43] eval 34m_riche_l1_4000_reel64 rc=0 }
+[2026-12-15 23:03:43] riche1 : fin
+[2026-12-15 23:11:11] sft q28_riche_lr5e5_16000 ok
+3304612       32:05  0.0 bash work/n1-neural/chaine-riche.sh
+3304618       32:05  0.0 bash work/n1-neural/chaine-riche.sh
+3315006       00:49  109 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_riche_lr5e5_16000.pt --data work/n1-neural/corpus_riche/test_random.jsonl --json work/n1-neural/evals/q28_riche_lr5e5_16000_random.json --max-octets 160 --device cuda
+34m_riche_l1_4000_random {'n': 480, 'exact': 425, 'exact_taux': 0.8854, 'parse_taux': 0.9833, 'f1_faits': 0.9538}
+34m_riche_l1_4000_reel64 {'n': 61, 'exact': 3, 'exact_taux': 0.0492, 'parse_taux': 0.9508, 'f1_faits': 0.0958}
+q28_riche_l1_8000_random {'n': 480, 'exact': 
+… [179 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) de la fin du modèle riche 16k
+
+- **bash** `{"command": "sleep 280; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -8 work/n1-neural/nuit.log; ls work/n1-neural/riche*.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*riche*16000*.json')):\n    d=json. … [304 caractères tronqués]`
+
+  ```
+2026-12-15 23:16:45
+[2026-12-15 22:57:50] eval q28_riche_l1_8000_random rc=0 }
+[2026-12-15 22:58:40] eval q28_riche_l1_8000_reel64 rc=0 }
+[2026-12-15 23:01:48] sft 34m_riche_l1_4000 ok
+[2026-12-15 23:03:28] eval 34m_riche_l1_4000_random rc=0 }
+[2026-12-15 23:03:43] eval 34m_riche_l1_4000_reel64 rc=0 }
+[2026-12-15 23:03:43] riche1 : fin
+[2026-12-15 23:11:11] sft q28_riche_lr5e5_16000 ok
+[2026-12-15 23:16:04] eval q28_riche_lr5e5_16000_random rc=0 }
+work/n1-neural/riche1.done
+q28_riche_lr5e5_16000_random {'n': 480, 'exact': 476, 'exact_taux': 0.9917, 'parse_taux': 1.0, 'f1_faits': 0.997}
+3316589       00:41 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_riche_lr5e5_16000.pt --data work/n1-neural/test_reel_64.jsonl --json work/n1-neural/evals/q28_riche_lr5e5_16000_reel64.json --max-octets 160 --device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte — contrôle réel 61 et bout-en-bout du modèle riche 16k
+
+- **bash** `{"command": "sleep 110; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -5 work/n1-neural/nuit.log; ls work/n1-neural/riche*.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*riche_lr5e5_16000_*.json')):\n     … [254 caractères tronqués]`
+
+  ```
+2026-12-15 23:18:39
+[2026-12-15 23:03:43] eval 34m_riche_l1_4000_reel64 rc=0 }
+[2026-12-15 23:03:43] riche1 : fin
+[2026-12-15 23:11:11] sft q28_riche_lr5e5_16000 ok
+[2026-12-15 23:16:04] eval q28_riche_lr5e5_16000_random rc=0 }
+[2026-12-15 23:17:11] eval q28_riche_lr5e5_16000_reel64 rc=0 }
+work/n1-neural/riche1.done
+q28_riche_lr5e5_16000_random {'n': 480, 'exact': 476, 'exact_taux': 0.9917, 'parse_taux': 1.0, 'f1_faits': 0.997}
+q28_riche_lr5e5_16000_reel64 {'n': 61, 'exact': 2, 'exact_taux': 0.0328, 'parse_taux': 0.9016, 'f1_faits': 0.094}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte du bout-en-bout riche et intégration du corpus riche (contrôle hors gabarits 1–3/61)
+
+- **bash** `{"command": "sleep 120; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; tail -4 work/n1-neural/nuit.log; ls work/n1-neural/riche*.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*riche*16000_bebe.json')):\n    d=j … [234 caractères tronqués]`
+
+  ```
+2026-12-15 23:20:45
+[2026-12-15 23:17:11] eval q28_riche_lr5e5_16000_reel64 rc=0 }
+[2026-12-15 23:19:18] eval-bebe q28_riche_lr5e5_16000_bebe rc=0 }
+[2026-12-15 23:19:18] riche0 : fin
+[2026-12-15 23:19:18] === chaîne riche : fin ===
+work/n1-neural/riche0.done
+work/n1-neural/riche1.done
+q28_riche_lr5e5_16000_bebe {'n': 200, 'n1_exact_taux': 0.995, 'reponse_exacte_taux': 0.87}
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du bout-en-bout riche (N1 99,5 %, réponse 87 %) et mise à jour du rapport
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nd=json.load(open('work/n1-neural/evals/q28_riche_lr5e5_16000_bebe.json'))\nprint({k:d.get(k) for k in ('n','n1_exact','n1_exact_taux','reponse_exacte','reponse_exacte_taux','reference_classique_exacte','r … [117 caractères tronqués]`
+
+  ```
+{'n': 200, 'n1_exact': 199, 'n1_exact_taux': 0.995, 'reponse_exacte': 174, 'reponse_exacte_taux': 0.87, 'reference_classique_exacte': 174, 'reference_taux': 0.87}
+{'id': 'test_random-00271', 'question': 'Que a regardé le petit chat ?', 'attendu': 'la ville', 'n1_exact': True, 'reponse': None, 'reference': None, 'sortie': 'RSN1|agent=le petit chat>regardé;patient=la ville>chat;predicat=a regardé>chat'}
+{'id': 'test_random-00270', 'question': 'Qui a dessiné le lit ?', 'attendu': 'la jeune fille', 'n1_exact': True, 'reponse': None, 'reference': None, 'sortie': 'RSN1|agent=la jeune fille>dessiné;patient=le lit>fille;predicat=a dessiné>fille'}
+{'id': 'test_random-00281', 'question': 'Qui a cherché un tableau ?', 'attendu': 'le jeune garçon', 'n1_exact': True, 'reponse': None, 'reference': None, 'sortie': 'RSN1|agent=le jeune garçon>cherché;patient=un tableau>garçon;predicat=a cherché>garçon'}
+{'id': 'test_random-00408', 'question': 'Qui dort pas ?', 'attendu': 'le garçon ne', 'n1_exact': True, 'reponse': None, 'reference': None, 'sortie': 'RSN1|agent=le garçon ne>dort;predicat=dort pas>ne'}
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du corpus riche dans la fiche, le JSON et les docs (échec hors gabarits documenté)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\n# JSON builder\np=Path('work/n1-neural/rapport_json.py'); t=p.read_text()\nt=t.replace('(\"extra\", R / \"corpus_extra\" / \"corpus.json\")):', '(\"extra\", R / \"corpus_extra\" / \"corp … [4652 caractères tronqués]`
+
+  ```
+revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 anomalie(s) :
+     · 2005 mots > budget 2 000
+✅ porte lecteur verte
+  ✅ 6282 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+N1 neural RSN : 3/3 tests (sans torch)
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-neural/rapport_json.py", line 66, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-neural/rapport_json.py", line 39, in main
+    corpus[nom] = {"stats": d["stats"], "vocabulaire": d["vocabulaire"], "format": d["format"]}
+                                                       ~^^^^^^^^^^^^^^^
+KeyError: 'vocabulaire'
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction JSON riche et budget de l’état, puis commit/push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('work/n1-neural/rapport_json.py'); t=p.read_text()\nt=t.replace('corpus[nom] = {\"stats\": d[\"stats\"], \"vocabulaire\": d[\"vocabulaire\"], \"format\": d[\"format\"]}',\n        … [1449 caractères tronqués]`
+
+  ```
+started background job bash-877
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit riche
+
+- **job_output** `{"job_id": "bash-877", "timeout_ms": 180000, "wait": true}`

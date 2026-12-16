@@ -100,6 +100,24 @@ N1 classique (`gold-analyseur` + 5 phrases EN, cible = sortie classique) : **2/6
 (`aaaaaaaa…`) ou confondent les rôles : le modèle a appris la **grammaire des 4–5 gabarits**, pas la
 langue générale. C'est la limite principale et la prochaine étape (corpus naturel riche).
 
+## Corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes)
+
+Corpus `rich` (seed 7, generator `corpus-riche`) : 3 692 train, 480 val, 480 test_random
+(gabarits de base + `adj_trans/intr/lieu`, `passe_trans`, `rel_lieu`, `plural_intr`,
+`neg_intr`, `adv_intr` ; cibles classiques, y compris leurs irrégularités).
+
+| run | aléatoire (rich) | réel 61 exact | réel parse | réel F1 |
+|---|---:|---:|---:|---:|
+| q28 8 000 × lr 1e-4 | 454/480 · 94,58 % | 1/61 · 1,64 % | 88,52 % | 0,0862 |
+| q28 16 000 × lr 5e-5 | 476/480 · **99,17 %** | 2/61 · 3,28 % | 90,16 % | 0,0940 |
+| 34 M 4 000 × lr 1e-4 | 425/480 · 88,54 % | **3/61 · 4,92 %** | 95,08 % | 0,0958 |
+
+La richesse des gabarits améliore le **parse** (85 → 88–95 %) et le F1 (0,075 → 0,086–0,096)
+sur les phrases réelles, mais l'**exact reste 1–3/61** : le corpus synthétique ne remplace pas
+un corpus naturel. Bout en bout rich (q28 16k, 200 phrases) : N1 199/200 (99,5 %), réponse
+174/200 (87 %) = référence classique 174/200 (87 %, les gabarits de question N1 ne couvrent pas
+les prédicats riches) : aucune perte due au neural.
+
 ## Fichiers et reproduction
 
 - Code : [`../tools/n1_neural_rsn.py`](../tools/n1_neural_rsn.py) (corpus, `RSN1`, SFT, évaluations
@@ -113,6 +131,6 @@ langue générale. C'est la limite principale et la prochaine étape (corpus nat
   `RSN1` compacte (pas `RSN-PREDICATIONS v1`) ; dépendance `tools/structures` pour les rôles
   classiques du corpus ; sur 1 392 phrases lexicales complètes, 99,28 % exact (pas 100 %) ; le
   lexical du split extra reste à 64,8–79,2 % ; le N3 neural direct est faible (~15 %).
-- Ce qui pourrait rendre faux : un test sur des phrases naturelles hors gabarits (mesuré : **2/61**
-  exact) ; un split lexical différent (déjà observé : 99,28 % vs 70,2 %) ; l'usage de cibles classiques
+- Ce qui pourrait rendre faux : un test sur des phrases naturelles hors gabarits (mesuré : **1–3/61**
+  exact, même avec le corpus riche) ; un split lexical différent (déjà observé : 99,28 % vs 70,2 %) ; l'usage de cibles classiques
   irrégulières comme vérité (gabarit tenu 83,5 % en partie à cause d'elles).
