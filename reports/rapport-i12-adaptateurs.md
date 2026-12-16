@@ -1,11 +1,11 @@
-# I12 (partiel) — Réseau, sessions et persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5
+# I12 (partiel) — Réseau, sessions et persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, sessions persistées 8/8
 
 > **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **partiel — la couche
 > réseau/multi-utilisateur est mesurée ; FUSE et OntoWave restent différés** — **jeton 5/5**
 > (401 sans, 403 faux, 200 vrai, non divulgué, UI statique sans jeton) ; **quota 4/4** (2 ok,
 > 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After`, reset de fenêtre) ; **sessions 11/11** (interaction,
 > exécuteur, isolation, permissions non élargies, rejeu, annulation, audit, fermeture) ;
-> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **concurrence 5/5**.
+> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **concurrence 5/5**.
 >
 > **Dispositif** : CPU seul, bibliothèque standard, sans modèle ; sessions
 > [`sessions.py`](../tools/interactions/sessions.py), serveur
@@ -26,6 +26,7 @@
 | **sessions** | **11/11** | 2 sessions d'interaction + 3 d'exécution (permissions, état initial, fermeture) |
 | **persistance** | **5/5** | `--socle` JSONL : enregistrer, lire par HTTP, recharger dans un `Socle(chemin)`, décoder fidèle, candidats |
 | **TTL / borne** | **2/2** | `SessionStore(horloge injectée, ttl=10, max=2)` : expirée, `TROP_DE_SESSIONS` |
+| **sessions persistées** | **8/8** | snapshot JSON atomique (`--sessions` / `DRAVE_SESSIONS`, mode `0600`) : liste, audit interaction/exécuteur, événement continué, annulation après reprise, fichier 0600, création HTTP, reprise HTTP après redémarrage |
 | **concurrence** | **5/5** | 5 requêtes HTTP simultanées sur `/api/v1/sante` → 200 |
 
 **Auth** : sans en-tête `Authorization` → **401 `JETON_MANQUANT`** ; mauvais jeton → **403
@@ -61,9 +62,10 @@ ajoute au JSONL, `socle.lire` retrouve par id (chaque appel recharge le fichier)
 
 ## Ce qui pourrait le rendre faux
 
-- **magasin en mémoire** : les sessions (interaction/exécution) ne survivent pas au redémarrage
-  du processus ; seul le **socle** est persisté en JSONL (pas les sessions). Un redémarrage
-  ferme toutes les sessions (`SESSION_INCONNUE`), ce qui est un comportement nommé.
+- **persistance des sessions** : les sessions survivent désormais au redémarrage via un snapshot
+  JSON atomique (`--sessions` / `DRAVE_SESSIONS`, mode `0600`) ; mais **plusieurs instances** ne
+  partagent pas le même fichier en direct et un écrivain concurrent écraserait le snapshot
+  (pas de verrou inter-processus). Le socle reste en JSONL (ajout sous verrou).
 - **un seul processus** : `--limite-requetes` et les sessions ne sont pas partagés entre
   plusieurs instances ; il faudrait un magasin externe (I12 complet, non fait).
 - **jeton unique** : pas de comptes par utilisateur ni de rôles ; le jeton est global et
@@ -79,8 +81,8 @@ ajoute au JSONL, `socle.lire` retrouve par id (chaque appel recharge le fichier)
 ## Limites nommées (ce qui reste hors du partiel)
 
 - **FUSE** et **OntoWave** ne sont pas implémentés (ni installés) : différés.
-- **TLS**, comptes multi-utilisateurs, rôles, quotas par utilisateur, sessions persistées :
-  non faits (I12 complet).
+- **TLS**, comptes multi-utilisateurs, rôles, quotas par utilisateur, verrou inter-processus
+  du fichier de sessions : non faits (I12 complet).
 - **Pas de stockage atomique** : le JSONL du socle est ajouté sous verrou, sans fichier
   temporaire ni fsync ; un crash pendant l'écriture peut laisser une ligne partielle.
 
@@ -93,7 +95,7 @@ python3 -m tools.interfaces.mesure_i12 --mesure reports/i12-adaptateurs.json
 
 ## Fichiers
 
-- [`tools/interactions/sessions.py`](../tools/interactions/sessions.py) — `SessionStore` (interaction/exécuteur, TTL, borne).
+- [`tools/interactions/sessions.py`](../tools/interactions/sessions.py) — `SessionStore` (interaction/exécuteur, TTL, borne, persistance atomique `--sessions`).
 - [`tools/interfaces/serveur.py`](../tools/interfaces/serveur.py) — jeton, quota, routes sessions, `--socle`.
 - [`tools/interfaces/commandes.py`](../tools/interfaces/commandes.py) — 34 commandes, socle persisté, sessions.
 - [`tools/interfaces/mesure_i12.py`](../tools/interfaces/mesure_i12.py) — mesure.

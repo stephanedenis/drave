@@ -212,6 +212,48 @@ def mesurer() -> dict:
     st2.creer("interaction"); st2.creer("interaction")
     ttl["borne_sessions"] = bool(st2.creer("interaction").get("refus", {}).get("code")
                                  == "TROP_DE_SESSIONS")
+    # -- persistance des sessions : snapshot JSON atomique + reprise HTTP
+    sess_path = pathlib.Path(temp.name) / "sessions.json"
+    t3 = {"t": 1000.0}
+    st_s = SES.SessionStore(horloge=lambda: t3["t"], chemin=sess_path)
+    s_i = st_s.creer("interaction")
+    sid_i = s_i["session_id"]
+    st_s.evenement(sid_i, {"type": "demande", "surface": "jouer case:4",
+                           "format": "commande-console"})
+    s_e = st_s.creer("executeur", permissions=["partie.jouer"], etat_initial=etat)
+    sid_e = s_e["session_id"]
+    r_ex = st_s.executer(sid_e, A.interpreter("jouer case:0", "commande-console"))
+    ex_id = r_ex.get("resultat", {}).get("execution_id")
+    st_re = SES.SessionStore(horloge=lambda: t3["t"], chemin=sess_path)
+    ps = {
+        "rechargement_liste": st_re.lister()["n"] == 2,
+        "audit_interaction": len(st_re.audit(sid_i)["resultat"]["evenements"]) == 1,
+        "evenement_continue": st_re.evenement(sid_i, {"type": "interruption"})["ok"] is True,
+        "audit_executeur": len(st_re.audit(sid_e)["resultat"]["journal"]) >= 1,
+        "annulation_apres_reprise": st_re.annuler(sid_e, ex_id)["ok"] is True,
+        "fichier_0600": (sess_path.stat().st_mode & 0o777) == 0o600,
+    }
+    sess_http = pathlib.Path(temp.name) / "sessions_http.json"
+    C.configurer(socle_path="", sessions_path=str(sess_http))
+    srv_h = S.creer_serveur("127.0.0.1", 0, sessions_path=str(sess_http))
+    port_h, fil_h = _demarrer(srv_h)
+    try:
+        sth, hsh, bruth = MI.http_req(port_h, "POST", "/api/v1/sessions",
+                                       {"genre": "interaction"}, entetes={})
+        sid_h = json.loads(bruth).get("resultat", {}).get("session_id")
+        ps["http_creation"] = bool(sth == 200 and sid_h)
+    finally:
+        srv_h.shutdown(); srv_h.server_close(); fil_h.join(timeout=5)
+    C.configurer(socle_path="", sessions_path=str(sess_http))
+    srv_h2 = S.creer_serveur("127.0.0.1", 0, sessions_path=str(sess_http))
+    port_h2, fil_h2 = _demarrer(srv_h2)
+    try:
+        sth2, hsh2, bruth2 = MI.http_req(port_h2, "GET", "/api/v1/sessions", entetes={})
+        reps = json.loads(bruth2)
+        ids2 = [x.get("session_id") for x in reps.get("resultat", {}).get("sessions", [])]
+        ps["http_reprise"] = bool(sth2 == 200 and sid_h in ids2)
+    finally:
+        srv_h2.shutdown(); srv_h2.server_close(); fil_h2.join(timeout=5)
     C.configurer(socle_path="", reinitialiser_store=True)
     temp.cleanup()
     return {
@@ -228,13 +270,16 @@ def mesurer() -> dict:
         "persistance_total": len(persistance),
         "ttl": ttl,
         "ttl_ok": sum(1 for v in ttl.values() if v), "ttl_total": len(ttl),
+        "persistance_sessions": ps,
+        "persistance_sessions_ok": sum(1 for v in ps.values() if v),
+        "persistance_sessions_total": len(ps),
         "concurrence": concurrence,
     }
 
 
 def _porte(m: dict) -> tuple[bool, list[str]]:
     e = []
-    for cle in ("jeton", "quota", "sessions", "persistance", "ttl"):
+    for cle in ("jeton", "quota", "sessions", "persistance", "ttl", "persistance_sessions"):
         for nom, val in m[cle].items():
             if not val:
                 e.append(f"{cle}.{nom} faux")
@@ -260,13 +305,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  mesure I12 : jeton {m['jeton_ok']}/{m['jeton_total']} · quota {m['quota_ok']}/{m['quota_total']}"
               f" · sessions {m['sessions_ok']}/{m['sessions_total']}"
               f" · persistance {m['persistance_ok']}/{m['persistance_total']}"
-              f" · TTL {m['ttl_ok']}/{m['ttl_total']} · concurrence {m['concurrence']}")
+              f" · TTL {m['ttl_ok']}/{m['ttl_total']}"
+              f" · persistance sessions {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}"
+              f" · concurrence {m['concurrence']}")
         print(f"  écrit : {p}")
     if a.porte:
         if ok:
             print(f"  ✅ porte I12 verte : jeton {m['jeton_ok']}/{m['jeton_total']}, "
                   f"quota {m['quota_ok']}/{m['quota_total']}, sessions {m['sessions_ok']}/{m['sessions_total']}, "
-                  f"persistance {m['persistance_ok']}/{m['persistance_total']}, TTL {m['ttl_ok']}/{m['ttl_total']}")
+                  f"persistance {m['persistance_ok']}/{m['persistance_total']}, TTL {m['ttl_ok']}/{m['ttl_total']}, "
+                  f"sessions persistées {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}")
         else:
             for x in erreurs:
                 print("  ❌", x)

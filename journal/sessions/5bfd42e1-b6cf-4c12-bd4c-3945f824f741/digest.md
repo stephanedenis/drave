@@ -21526,3 +21526,54 @@ q28_nat_grand_continue_reel64 {'n': 61, 'exact': 4, 'exact_taux': 0.0656, 'parse
 ⏵ Attente (4 min) — fin des évaluations grand mixes puis lancement réel
 
 - **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k … [217 caractères tronqués]`
+
+  ```
+12:39:53
+[2026-12-16 11:36:22] grand nat0 : début
+[2026-12-16 12:19:40] sft q28_nat_grand_continue_24000 ok
+[2026-12-16 12:20:30] sft q28_nat_grand_mix_16000 ok
+[2026-12-16 12:34:15] eval q28_nat_grand_continue_naturel rc=0 }
+[2026-12-16 12:35:16] eval q28_nat_grand_continue_reel64 rc=0 }
+[2026-12-16 12:37:34] eval q28_nat_grand_mix_naturel rc=0 }
+[2026-12-16 12:38:17] eval q28_nat_grand_continue_template_random rc=0 }
+[2026-12-16 12:38:24] eval q28_nat_grand_mix_reel64 rc=0 }
+q28_nat_grand_continue_naturel {'n': 500, 'exact': 26, 'exact_taux': 0.052, 'parse_taux': 0.996, 'f1_faits': 0.2949}
+q28_nat_grand_continue_reel64 {'n': 61, 'exact': 4, 'exact_taux': 0.0656, 'parse_taux': 1.0, 'f1_faits': 0.3953}
+q28_nat_grand_continue_template_random {'n': 200, 'exact': 20, 'exact_taux': 0.1, 'parse_taux': 1.0, 'f1_faits': 0.3303}
+q28_nat_grand_mix_naturel {'n': 500, 'exact': 26, 'exact_taux': 0.052, 'parse_taux': 0.996, 'f1_faits': 0.2453}
+q28_nat_grand_mix_reel64 {'n': 61, 'exact': 5, 'exact_taux': 0.082, 'parse_taux': 1.0, 'f1_faits': 0.3867}
+4176496       01:36 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --dat
+… [467 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte puis lancement de la chaîne réelle (gold_reel/gold_gele)
+
+- **bash** `{"command": "sleep 150; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -3; if ! pgrep -f \"tools/n1_neural_rsn.py\" >/dev/null; then nohup bash work/n1-neural/chaine-reel.sh > work/n1- … [203 caractères tronqués]`
+
+  ```
+12:42:28
+[2026-12-16 12:41:36] eval q28_nat_grand_mix_template_lexical rc=0 }
+[2026-12-16 12:41:36] grand nat0 : fin
+[2026-12-16 12:41:50] eval q28_nat_grand_continue_template_lexical rc=0 }
+[2026-12-16 12:41:50] grand nat1 : fin
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement effectif de la chaîne réelle (golds réels)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ps -eo pid,cmd | grep \"n1_neural_rsn\" | grep -v grep | head -3; nohup bash work/n1-neural/chaine-reel.sh > work/n1-neural/logs/chaine-reel.out 2>&1 & echo $! > work/n1-neural/reel.pid; echo \"reel lancé pid $(cat work/n1-neural/reel. … [457 caractères tronqués]`
+
+  ```
+reel lancé pid 4180863
+4180877       00:06 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_reel/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_reel_mix_lr5e5_8000.pt --pas 8000 --lr 5e-5 --seed 1 --device cuda --maxlen 264
+4180878       00:06 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_reel/train_only.jsonl --sortie work/n1-neural/ckpt/q28_reel_only_lr5e5_8000.pt --pas 8000 --lr 5e-5 --seed 1 --device cuda --maxlen 264
+[2026-12-16 12:42:33] === chaîne réelle : début ===
+[2026-12-16 12:42:33] reel0 : début
+[2026-12-16 12:42:33] reel1 : début
+q28_nat_grand_mix_template_lexical {'n': 200, 'exact': 197, 'exact_taux': 0.985, 'parse_taux': 1.0, 'f1_faits': 0.9913}
+q28_nat_grand_mix_template_random {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse_taux': 1.0, 'f1_faits': 0.9835}
+  ```
+

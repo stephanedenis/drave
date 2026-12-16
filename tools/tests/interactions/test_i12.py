@@ -41,6 +41,9 @@ class TestI12(unittest.TestCase):
         self.assertGreaterEqual(m["sessions_total"], 8)
         self.assertGreaterEqual(m["persistance_total"], 4)
         self.assertTrue(m["concurrence"])
+        self.assertEqual(m["persistance_sessions_ok"], m["persistance_sessions_total"])
+        self.assertGreaterEqual(m["persistance_sessions_total"], 5)
+        self.assertTrue(m["persistance_sessions"]["http_reprise"])
 
 
 if __name__ == "__main__":

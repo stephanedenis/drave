@@ -54,13 +54,15 @@ _VERROU_SOCLE = threading.Lock()
 
 
 def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None = None,
-               reinitialiser_store: bool = False) -> None:
+               sessions_path: str | None = None, reinitialiser_store: bool = False) -> None:
     """Configure le socle persisté et le magasin de sessions (serveur, tests)."""
     global _SOCLE_PATH, _STORE
     if socle_path is not None:
         _SOCLE_PATH = str(socle_path) if str(socle_path) else None
     if store is not None:
         _STORE = store
+    elif sessions_path is not None:
+        _STORE = SES.SessionStore(chemin=sessions_path or None)
     elif reinitialiser_store:
         _STORE = SES.SessionStore()
 

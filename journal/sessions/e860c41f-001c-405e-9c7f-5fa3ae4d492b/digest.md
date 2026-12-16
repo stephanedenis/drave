@@ -10915,3 +10915,126 @@ docs/pilotage/plan-interactions.md:208:**A3 (16/12)** : robustesse I07 sur 60 do
 ⏵ A6/A7/A8 — Journalisation et commit du format Markdown, des schémas et de compileall
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 12:32 EST','2026-12-16 12:50 EST')\ns += \"\"\"\n## A6/A7/A8 faits (2026-12-16 12:50)\ … [2683 caractères tronqués]`
+
+  ```
+2026-12-16 12:38 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-261]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A6/A7/A8 puis étude d'une extension A9 (sessions persistantes)
+
+- **job_output** `{"job_id": "bash-261", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 efed4a867] Programme I — A6 format Markdown (4 formats, 7 modules) : I01 96/96, sonde 0,25 ; I05 7/7, 9/9 ; I07 48 surfaces, 0,25 ; robustesse 240 surfaces ; I09 DRVM 0,5/0,5/0,5 ; A7 schémas JSON 16/16 ; A8 compileall
+ 44 files changed, 1375 insertions(+), 213 deletions(-)
+ create mode 100644 tools/tests/interactions/test_schemas_json.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A9 — Inspection des états internes d'interaction et d'exécuteur pour les rendre persistants
+
+- **bash** `{"command": "grep -n \"class Session\\|self\\._\\|def evenement\\|def rejouer\\|__slots__\" tools/interactions/interaction.py | head -60; echo \"=== executeur ===\"; grep -n \"class Executeur\\|self\\._\\|def executer\\|def annuler\\|def audit\" tools/interactions/executeur.py | head -80; echo \"=== … [192 caractères tronqués]`
+
+  ```
+88:class Session:
+95:        self._seq = 0
+96:        self._etats: dict[str, dict] = {}
+97:        self._pile: list[str] = []
+98:        etat = self._nouvel_etat(None, [], "ouvert", 0, [], "racine")
+99:        self._courant = etat["id"]
+100:        self._pile.append(self._courant)
+104:        self._seq += 1
+105:        sid = f"s{self._seq}"
+106:        self._etats[sid] = {
+108:            "budget": {"noeuds": self._seq - 1, "max": self.max_noeuds},
+114:        return self._etats[sid]
+117:        return json.loads(json.dumps(self._etats[self._courant], ensure_ascii=False))
+122:                               etat=self.courant(), sequence=self._seq)
+127:    def evenement(self, evt: dict) -> dict:
+139:            courant = self._etats[self._courant]
+143:                self._courant = self._nouvel_etat(courant["id"], courant["candidats"],
+147:                self._pile.append(self._courant)
+150:                return self._demande(evt, trace)
+152:                return self._choix(evt, trace)
+154:                return self._confirmation(evt, trace)
+156:                etat = self._nouvel_etat(courant["id"], courant["candidats"], "interrompu",
+160:                self._courant = etat["
+… [5109 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A9 — Ajout de la persistance atomique des sessions (JSON, reprise après redémarrage)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/sessions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''import argparse\nimport copy\nimport pathlib\nimport sys\nimport time\nfrom typing import Any, Callable''','''import argparse\nimport copy\nimport json\n … [11640 caractères tronqués]`
+
+  ```
+evt True
+exec True 01fc2b37f2fc477b92f1ef4c3398646ad23c1760870a79cb6d2889505d84844d
+reload list 2
+reload evt True None
+audit saved 2
+reload exec False {'code': 'PRECONDITION_FAUSSE', 'message': 'la case 0 est déjà occupée'}
+exec audit entries 2
+file mode 0o600 size 5599
+  ```
+
+### 🤖 Assistant
+
+⏵ A9 — Branchement de `--sessions` (persistance), mesure de reprise HTTP/stockage et tests
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# commandes\nrep('tools/interfaces/commandes.py','''d … [5126 caractères tronqués]`
+
+  ```
+patched
+  ```
+
+### 🤖 Assistant
+
+⏵ A9 — Mesure de la persistance des sessions (stockage + reprise HTTP) et tests
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_i12.py'); s=p.read_text(encoding='utf-8')\nold='''    C.configurer(socle_path=\"\", reinitialiser_store=True)\n    temp.cleanup()\n    return {'''\nnew='''    # -- persistance des sessions : snapshot JSON atomiq … [4722 caractères tronqués]`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8
+✅ porte I12 verte
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 11/11 · persistance 5/5 · TTL 2/2 · persistance sessions 8/8 · concurrence True
+  écrit : reports/i12-adaptateurs.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A9 — Fiche I12 mise à jour (sessions persistées 8/8), guide et commit
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nr='reports/rapport-i12-ada … [7760 caractères tronqués]`
+
+  ```
+2026-12-16 12:42 EST
+MISSING reports/rapport-i12-adaptateurs.md - **sessions** : 2 sessions d'interaction + 3 d'exécution (permissions, état ini
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6464 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ A9 — Commit de la persistance des sessions et préparation de la suite
+
+- **bash** `{"command": "git add tools/interactions/sessions.py tools/interfaces/commandes.py tools/interfaces/serveur.py tools/interfaces/console.py tools/interfaces/mesure_i12.py tools/tests/interactions/test_i12.py reports/rapport-i12-adaptateurs.md reports/i12-adaptateurs.json docs/pilotage/backlog/I12-adap … [554 caractères tronqués]`

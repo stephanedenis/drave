@@ -128,3 +128,7 @@
 - **A7 — schémas JSON** : `test_schemas_json.py` valide les 16 schémas `drave-*-v1` et 11 enveloppes réelles (test vert) ; mini-validateur stdlib (type/const/enum/required/properties/items/additionalProperties).
 - **A8 — compileall** : `python3 -m compileall -q tools/interactions tools/interfaces tools/cas_usage tools/tests/interactions` → OK.
 - **Portes rejouées** : format, modules, corpus, i07-robustesse, interfaces, i12, natif-multisurface (vertes) ; docs/tableaux/schémas/en-cours/backlog verts.
+
+## A9 fait (2026-12-16 12:50)
+
+- **Sessions persistantes** : `SessionStore(chemin=...)` snapshot JSON atomique (tmp+fsync+replace, 0600), reprise interaction/exécuteur (journal, audit, état), `--sessions`/`DRAVE_SESSIONS` ; mesure I12 : sessions persistées **8/8** (liste, audit, événement continué, annulation après reprise, fichier 0600, création HTTP, reprise HTTP), total I12 jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, concurrence 5/5.

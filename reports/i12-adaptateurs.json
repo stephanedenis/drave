@@ -48,5 +48,17 @@
  },
  "ttl_ok": 2,
  "ttl_total": 2,
+ "persistance_sessions": {
+  "rechargement_liste": true,
+  "audit_interaction": true,
+  "evenement_continue": true,
+  "audit_executeur": true,
+  "annulation_apres_reprise": true,
+  "fichier_0600": true,
+  "http_creation": true,
+  "http_reprise": true
+ },
+ "persistance_sessions_ok": 8,
+ "persistance_sessions_total": 8,
  "concurrence": true
 }

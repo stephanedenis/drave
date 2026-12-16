@@ -277,11 +277,13 @@ class Handler(BaseHTTPRequestHandler):
 
 def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
                   limite_requetes: int = 0, fenetre_s: float = 60.0,
-                  socle_path: str | None = None,
+                  socle_path: str | None = None, sessions_path: str | None = None,
                   horloge: Any = None) -> ThreadingHTTPServer:
-    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle optionnels."""
+    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions optionnels."""
     if socle_path is not None:
         C.configurer(socle_path=socle_path)
+    if sessions_path is not None:
+        C.configurer(sessions_path=sessions_path)
     srv = ThreadingHTTPServer((hote, port), Handler)
     srv.jeton = jeton or None
     srv.limite_requetes = int(limite_requetes or 0)
@@ -295,13 +297,16 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
 
 def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
            limite_requetes: int = 0, fenetre_s: float = 60.0,
-           socle_path: str | None = None) -> None:
+           socle_path: str | None = None, sessions_path: str | None = None) -> None:
     if jeton is None:
         jeton = os.environ.get("DRAVE_API_TOKEN") or None
     if socle_path is None:
         socle_path = os.environ.get("DRAVE_SOCLE") or None
+    if sessions_path is None:
+        sessions_path = os.environ.get("DRAVE_SESSIONS") or None
     s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
-                      fenetre_s=fenetre_s, socle_path=socle_path)
+                      fenetre_s=fenetre_s, socle_path=socle_path,
+                      sessions_path=sessions_path)
     print(f"drave-interfaces sur http://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
           + (" · jeton requis" if jeton else ""), flush=True)
     try:
@@ -321,9 +326,11 @@ def main(argv: list[str] | None = None) -> int:
                     help="quota par fenêtre et par client (0 = illimité)")
     ap.add_argument("--fenetre", type=float, default=60.0, help="fenêtre du quota en secondes")
     ap.add_argument("--socle", default=None, help="fichier JSONL du socle (ou DRAVE_SOCLE)")
+    ap.add_argument("--sessions", default=None,
+                    help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
     a = ap.parse_args(argv)
     servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
-           fenetre_s=a.fenetre, socle_path=a.socle)
+           fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions)
     return 0
 
 

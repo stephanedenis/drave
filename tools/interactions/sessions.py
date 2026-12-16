@@ -17,8 +17,11 @@ from __future__ import annotations
 
 import argparse
 import copy
+import json
+import os
 import pathlib
 import sys
+import threading
 import time
 from typing import Any, Callable
 
@@ -34,11 +37,21 @@ GENRES = ("interaction", "executeur")
 OPERATIONS = ("creer", "lister", "evenement", "executer", "annuler", "audit", "fermer")
 
 
+def _verrouille(fn):
+    def enveloppe(self, *args, **kwargs):
+        with self._verrou:
+            return fn(self, *args, **kwargs)
+    enveloppe.__name__ = fn.__name__
+    enveloppe.__doc__ = fn.__doc__
+    return enveloppe
+
+
 class SessionStore:
     """Magasin borné de sessions isolées, avec TTL logique (horloge injectable)."""
 
     def __init__(self, horloge: Callable[[], float] | None = None,
-                 ttl_s: float = 3600.0, max_sessions: int = 32) -> None:
+                 ttl_s: float = 3600.0, max_sessions: int = 32,
+                 chemin: pathlib.Path | str | None = None) -> None:
         if not isinstance(max_sessions, int) or max_sessions < 1:
             raise Refus("CONFIG_INVALIDE", "max_sessions doit être un entier >= 1")
         if not isinstance(ttl_s, (int, float)) or ttl_s <= 0:
@@ -46,8 +59,90 @@ class SessionStore:
         self.horloge = horloge or time.time
         self.ttl_s = float(ttl_s)
         self.max_sessions = int(max_sessions)
+        self.chemin = pathlib.Path(chemin) if chemin else None
+        self._verrou = threading.RLock()
         self._seq = 0
         self._sessions: dict[str, dict] = {}
+        self._charger()
+
+    # -- persistance (snapshot JSON atomique) -------------------------------
+    def _serialiser(self) -> dict:
+        sessions = []
+        for sid in sorted(self._sessions):
+            s = self._sessions[sid]
+            if s["genre"] == "interaction":
+                etat_data = copy.deepcopy(vars(s["etat"]))
+                etat_courant = None
+            else:
+                ex = s["etat"]["executeur"]
+                etat_data = {"journal": copy.deepcopy(ex._journal),
+                             "audit": copy.deepcopy(ex._audit)}
+                etat_courant = copy.deepcopy(s["etat"]["etat"])
+            sessions.append({
+                "id": sid, "genre": s["genre"], "cree": s["cree"],
+                "dernier": s["dernier"], "ttl_s": s["ttl_s"],
+                "permissions": list(s["permissions"]), "max_noeuds": s["max_noeuds"],
+                "etat": etat_data, "etat_courant": etat_courant,
+                "evenements": copy.deepcopy(s["evenements"]), "executions": s["executions"],
+            })
+        return {"schema": "drave.sessions", "version": 1, "seq": self._seq,
+                "sessions": sessions}
+
+    def _sauver(self) -> None:
+        if self.chemin is None:
+            return
+        try:
+            self.chemin.parent.mkdir(parents=True, exist_ok=True)
+            texte = json.dumps(self._serialiser(), ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":")) + "\n"
+            tmp = self.chemin.with_name(self.chemin.name + f".tmp.{os.getpid()}")
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(texte)
+                f.flush()
+                os.fsync(f.fileno())
+            os.chmod(tmp, 0o600)
+            os.replace(tmp, self.chemin)
+        except OSError as exc:
+            raise Refus("SESSIONS_ILLISIBLE", f"écriture des sessions impossible : {exc}") from exc
+
+    def _charger(self) -> None:
+        if self.chemin is None or not self.chemin.exists():
+            return
+        try:
+            data = json.loads(self.chemin.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise Refus("SESSIONS_ILLISIBLE", f"fichier de sessions illisible : {exc}") from exc
+        if (not isinstance(data, dict) or data.get("schema") != "drave.sessions"
+                or data.get("version") != 1 or not isinstance(data.get("sessions"), list)):
+            raise Refus("SESSIONS_ILLISIBLE", "snapshot de sessions invalide")
+        self._seq = int(data.get("seq", 0) or 0)
+        for item in data["sessions"]:
+            try:
+                sid = str(item["id"])
+                genre = item["genre"]
+                if genre not in GENRES:
+                    raise ValueError("genre")
+                if genre == "interaction":
+                    etat: Any = I.Session(max_noeuds=int(item.get("max_noeuds", 50)))
+                    etat.__dict__.update(copy.deepcopy(item.get("etat") or {}))
+                else:
+                    ex = E.Executeur()
+                    ed = item.get("etat") or {}
+                    if isinstance(ed.get("journal"), dict):
+                        ex._journal = copy.deepcopy(ed["journal"])
+                    if isinstance(ed.get("audit"), list):
+                        ex._audit = copy.deepcopy(ed["audit"])
+                    etat = {"executeur": ex, "etat": copy.deepcopy(item.get("etat_courant") or {})}
+                self._sessions[sid] = {
+                    "id": sid, "genre": genre, "cree": float(item["cree"]),
+                    "dernier": float(item["dernier"]), "ttl_s": float(item["ttl_s"]),
+                    "permissions": sorted(set(item.get("permissions") or [])),
+                    "max_noeuds": int(item.get("max_noeuds", 50)), "etat": etat,
+                    "evenements": copy.deepcopy(item.get("evenements") or []),
+                    "executions": int(item.get("executions", 0)),
+                }
+            except (KeyError, TypeError, ValueError) as exc:
+                raise Refus("SESSIONS_ILLISIBLE", f"session invalide : {exc}") from exc
 
     # -- enveloppe ---------------------------------------------------------
     def _env(self, operation: str, ok: bool, **champs: Any) -> dict:
@@ -78,10 +173,12 @@ class SessionStore:
             raise Refus("SESSION_INCONNUE", f"session inconnue : {session_id!r}")
         if self._maintenant() - s["dernier"] > s["ttl_s"]:
             self._sessions.pop(session_id, None)
+            self._sauver()
             raise Refus("SESSION_EXPIREE", f"session expirée : {session_id!r}")
         return s
 
     # -- opérations --------------------------------------------------------
+    @_verrouille
     def creer(self, genre: str = "interaction", permissions: list[str] | None = None,
               max_noeuds: int = 50, ttl_s: float | None = None,
               etat_initial: dict | None = None) -> dict:
@@ -118,6 +215,7 @@ class SessionStore:
                 "etat": etat, "evenements": [], "executions": 0,
             }
             s = self._sessions[sid]
+            self._sauver()
             return self._env("creer", True, session_id=sid, genre=genre,
                              permissions=list(s["permissions"]),
                              ttl_s=s["ttl_s"],
@@ -125,6 +223,7 @@ class SessionStore:
         except Refus as exc:
             return self._refus("creer", exc.code, exc.message)
 
+    @_verrouille
     def lister(self) -> dict:
         self._purger()
         maintenant = self._maintenant()
@@ -141,6 +240,7 @@ class SessionStore:
         return self._env("lister", True, sessions=sessions, n=len(sessions),
                          trace=[{"etape": "lister", "n": len(sessions)}])
 
+    @_verrouille
     def evenement(self, session_id: str, evenement: dict) -> dict:
         try:
             s = self._get(session_id)
@@ -149,6 +249,7 @@ class SessionStore:
             res = s["etat"].evenement(evenement)
             s["dernier"] = self._maintenant()
             s["evenements"].append(copy.deepcopy(evenement))
+            self._sauver()
             if res.get("ok") is False:
                 return self._env("evenement", False, session_id=session_id,
                                  etat=res.get("etat"), refus=res.get("refus"),
@@ -160,6 +261,7 @@ class SessionStore:
         except Refus as exc:
             return self._refus("evenement", exc.code, exc.message)
 
+    @_verrouille
     def executer(self, session_id: str, action: dict, contexte: dict | None = None) -> dict:
         try:
             s = self._get(session_id)
@@ -174,6 +276,7 @@ class SessionStore:
             if res.get("ok"):
                 s["etat"]["etat"] = res.get("etat_apres")
                 s["executions"] += 1
+            self._sauver()
             return self._env("executer", bool(res.get("ok")), session_id=session_id,
                              etat=s["etat"]["etat"], resultat=res,
                              refus=res.get("refus"),
@@ -181,6 +284,7 @@ class SessionStore:
         except Refus as exc:
             return self._refus("executer", exc.code, exc.message)
 
+    @_verrouille
     def annuler(self, session_id: str, execution_id: str) -> dict:
         try:
             s = self._get(session_id)
@@ -190,12 +294,14 @@ class SessionStore:
             s["dernier"] = self._maintenant()
             if res.get("ok"):
                 s["etat"]["etat"] = res.get("etat_apres")
+            self._sauver()
             return self._env("annuler", bool(res.get("ok")), session_id=session_id,
                              etat=s["etat"]["etat"], resultat=res,
                              refus=res.get("refus"))
         except Refus as exc:
             return self._refus("annuler", exc.code, exc.message)
 
+    @_verrouille
     def audit(self, session_id: str) -> dict:
         try:
             s = self._get(session_id)
@@ -208,10 +314,12 @@ class SessionStore:
         except Refus as exc:
             return self._refus("audit", exc.code, exc.message)
 
+    @_verrouille
     def fermer(self, session_id: str) -> dict:
         try:
             s = self._get(session_id)
             self._sessions.pop(s["id"], None)
+            self._sauver()
             return self._env("fermer", True, session_id=session_id,
                              trace=[{"etape": "fermer"}])
         except Refus as exc:
