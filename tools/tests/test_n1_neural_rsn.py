@@ -91,11 +91,25 @@ def test_questions_qa():
     print("OK questions/QA : 3 questions, construction QA")
 
 
+def test_riche():
+    from tools.n1_neural_rsn import _candidat_riche, _split_vocab, ROLES_ATTENDUS
+    import random
+    voc = {k: (v[0], []) for k, v in _split_vocab(7).items()}
+    rng = random.Random(0)
+    for g in ("adj_trans", "adj_intr", "adj_lieu", "passe_trans", "rel_lieu",
+              "plural_intr", "neg_intr", "adv_intr"):
+        assert g in ROLES_ATTENDUS
+        s = _candidat_riche(g, rng, voc)
+        assert isinstance(s, str) and s.endswith(".") and len(s.split()) >= 3, (g, s)
+    print("OK riche : 8 gabarits génèrent une phrase")
+
+
 def main():
     test_compact()
     test_corpus_lexical()
     test_questions_qa()
-    print("N1 neural RSN : 3/3 tests (sans torch)")
+    test_riche()
+    print("N1 neural RSN : 4/4 tests (sans torch)")
 
 
 if __name__ == "__main__":

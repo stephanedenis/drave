@@ -19367,3 +19367,157 @@ started background job bash-878
 ⏵ Attente du commit final de l’état
 
 - **job_output** `{"job_id": "bash-878", "timeout_ms": 180000, "wait": true}`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit d’état
+
+- **job_output** `{"job_id": "bash-878", "timeout_ms": 180000, "wait": true}`
+
+  ```
+[s/v7 18aaee70f] État — budget 2 000 mots après le résultat N1 neural
+ 8 files changed, 65 insertions(+), 15 deletions(-)
+   f15b56e15..18aaee70f  s/v7 -> s/v7
+    PID     ELAPSED CMD
+3304134       49:10 bash work/portes/lancer_passe_nuit.sh
+2026-12-15 23:27:35 EST
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise en place d’un veilleur jusqu’à la fin de la passe complète (04 h 45 → ~07 h)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; while [ ! -f work/portes/nuit-finale-1612.done ]; do sleep 30; done; date '+%F %T'; tail -12 work/portes/nuit-finale-1612.log; echo \"--- registre ---\"; awk '$1 ~ /^porte-/ {n++; if($2==0) v++; else r++} END {print n\" portes, \"v\" v … [169 caractères tronqués]`
+
+  ```
+started background job bash-879
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente longue du veilleur de passe complète
+
+- **job_output** `{"job_id": "bash-879", "timeout_ms": 3600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l’heure et du planificateur
+
+- **bash** `{"command": "date '+%F %T %Z'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ps -p $(cat work/portes/lancer_passe_nuit.pid) -o pid,etime,cmd; ls -l work/portes/nuit-finale-1612.done work/portes/nuit-finale-1612.log 2>/dev/null; tail -3 work/portes/nuit-finale-hb.log 2>/dev/null; tail -3 work/p … [109 caractères tronqués]`
+
+  ```
+2026-12-15 23:37:51 EST
+    PID     ELAPSED CMD
+3304134       59:27 bash work/portes/lancer_passe_nuit.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente inactive jusqu’à la passe complète (polling 10 min)
+
+- **job_output** `{"job_id": "bash-879", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d’une attente longue de 20 min
+
+- **bash** `{"command": "sleep 1200; date '+%F %T %Z'; tail -3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-finale-1612.log 2>/dev/null; ls /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-finale-1612.done 2>/dev/null", "description": "Wait 20 minutes for scheduled full pass" … [23 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-881]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) jusqu’à la passe complète
+
+- **job_output** `{"job_id": "bash-879", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-881 (bash: sleep 1200; date '+%F %T %Z'; tail -3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-finale-1612.log 2>/dev/null; ls /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-finale-1612.done 2>/dev/null) finished [status: completed, exit code: 2]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) jusqu’à la passe complète
+
+- **job_output** `{"job_id": "bash-879", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) jusqu’à la passe complète
+
+- **job_output** `{"job_id": "bash-879", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Tâche utile en attendant : test du générateur riche et audit de l’arbre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; ps -p $(cat work/portes/lancer_passe_nuit.pid) -o pid,etime,cmd; git status --short | head -10; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/tests/test_n1_neural_rsn.py'); t=p.read_text()\nold='''def … [1182 caractères tronqués]`
+
+  ```
+2026-12-16 00:28:31 EST
+    PID     ELAPSED CMD
+3304134    01:50:06 bash work/portes/lancer_passe_nuit.sh
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+N1 neural RSN : 4/4 tests (sans torch)
+3n 0 PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) —
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du test riche 4/4 et push avant la passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add tools/tests/test_n1_neural_rsn.py; git commit -m \"N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99\" 2>&1 | tail -3; git push origin s/v7 2>&1 | tail -2; git status --short | head -10; date '+%F %T  … [80 caractères tronqués]`
+
+  ```
+started background job bash-883
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit de test
+
+- **job_output** `{"job_id": "bash-883", "timeout_ms": 180000, "wait": true}`

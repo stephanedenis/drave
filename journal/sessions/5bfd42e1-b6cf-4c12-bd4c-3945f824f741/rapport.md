@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 29.9 h |
+| Durée | 31.0 h |
 | Tours | 6 |
-| Messages | 689 |
-| Appels d'outils | 839 |
+| Messages | 703 |
+| Appels d'outils | 851 |
 | Fichiers touchés | 17 |
-| Commandes | 681 |
+| Commandes | 686 |
 | Sous-agents | 5 |
-| Commits | 34 |
+| Commits | 35 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -259,7 +259,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*137 appels d'outils.* Actions notables :
+*149 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +275,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 114 autres
+- … et 119 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit final de l’état
+⏵ Attente du commit de test
 
 ## 3. Travail accompli
 
@@ -355,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 641 autres
+- … et 646 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -537,4 +537,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour" 2>&1 | tail -3
 - N1 neural — corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, mais 1–3/61 exact hors gabarits (parse 88–95 %
 - État — budget 2 000 mots après le résultat N1 neural" 2>&1 | tail -2 && git push origin s/v7 2>&1 | tail -1; ps -p $(cat work/portes/lancer_passe_nuit.pid) -o p
+- N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99" 2>&1 | tail -3; git push origin s/v7 2>&1 | tail -2; git status --short | head -10
 
