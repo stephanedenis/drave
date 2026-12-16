@@ -1,0 +1,87 @@
+{
+ "schema": "drave.mesure.corpus_interactions.robustesse",
+ "version": 1,
+ "n_docs": 60,
+ "classes": [
+  "classe-a",
+  "classe-b",
+  "classe-c"
+ ],
+ "folds": 5,
+ "seuils_pre_enregistres": {
+  "format_max": 0.45,
+  "classe_min": 0.85,
+  "melangee_max": 0.5,
+  "fuite_min": 0.9,
+  "chute_min": 0.4
+ },
+ "par_fold": [
+  {
+   "fold": 0,
+   "n_test": 12,
+   "format": 0.3333,
+   "format_fuite": 1.0,
+   "classe": 1.0,
+   "classe_melangee": 0.0
+  },
+  {
+   "fold": 1,
+   "n_test": 12,
+   "format": 0.3333,
+   "format_fuite": 1.0,
+   "classe": 1.0,
+   "classe_melangee": 0.0
+  },
+  {
+   "fold": 2,
+   "n_test": 12,
+   "format": 0.3333,
+   "format_fuite": 1.0,
+   "classe": 1.0,
+   "classe_melangee": 0.0
+  },
+  {
+   "fold": 3,
+   "n_test": 12,
+   "format": 0.3333,
+   "format_fuite": 1.0,
+   "classe": 1.0,
+   "classe_melangee": 0.0
+  },
+  {
+   "fold": 4,
+   "n_test": 12,
+   "format": 0.3333,
+   "format_fuite": 1.0,
+   "classe": 1.0,
+   "classe_melangee": 0.0
+  }
+ ],
+ "agregats": {
+  "format_moyen": 0.3333,
+  "format_max": 0.3333,
+  "format_fuite_moyen": 1.0,
+  "format_fuite_min": 1.0,
+  "classe_moyen": 1.0,
+  "classe_min": 1.0,
+  "classe_melangee_moyen": 0.0,
+  "classe_melangee_max": 0.0
+ },
+ "invariance": 60,
+ "invariance_total": 60,
+ "collisions": 0,
+ "actions": {
+  "n": 12,
+  "interpretations_ok": 36,
+  "surfaces": 36,
+  "parite": 12
+ },
+ "controles": {
+  "format_au_hasard": true,
+  "format_fuite_attrapee": true,
+  "classe_reussit": true,
+  "melangee_chute": true,
+  "invariance_complete": true,
+  "aucune_collision": true
+ }
+}

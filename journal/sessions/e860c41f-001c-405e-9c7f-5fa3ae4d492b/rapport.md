@@ -7,15 +7,15 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 4.5 h |
+| Durée | 4.6 h |
 | Tours | 8 |
-| Messages | 251 |
-| Appels d'outils | 374 |
-| Fichiers touchés | 100 |
-| Commandes | 219 |
+| Messages | 260 |
+| Appels d'outils | 382 |
+| Fichiers touchés | 103 |
+| Commandes | 223 |
 | Sous-agents | 0 |
-| Commits | 16 |
-| Compactages de contexte | 0 |
+| Commits | 17 |
+| Compactages de contexte | 1 |
 
 ## Objectifs déclarés
 
@@ -350,7 +350,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 
 ### Tour 8 — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
-*41 appels d'outils.* Actions notables :
+*49 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and Rust engine availability
 - bash — Inspect DRVM checkpoints and session status
@@ -366,11 +366,11 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - read
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py`
 - bash — Pass new server options through console and test sessions gate
-- … et 24 autres
+- … et 31 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A2 puis lancement A3 (I07 robustesse, 60 docs, 3 classes, 5 folds)
+⏵ Attente du commit A3 puis lancement A4 (parité étendue console/API)
 
 ## 3. Travail accompli
 
@@ -478,6 +478,9 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i12.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-adaptateurs.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09b-drvm.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i07_robustesse.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i07-robustesse.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i07-robustesse.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -521,7 +524,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 179 autres
+- … et 183 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -684,4 +687,5 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - Session programme I — plan de travail autonome (A1–A5) indépendant de la session 5bfd42e1, jusqu'à 17 h" 2>&1 | tail -5
 - Programme I — A1/I12 partiel : jeton Bearer, quota 429, sessions isolées (interaction/exécuteur), persistance JSONL du socle ; 5/5 jeton, 4/4 quota, 11/11 sessi
 - Programme I — A2/I09b DRVM réel : modèle base-propre (19 blocs, 126 tenseurs) en features top-5 via drave --drvm-forward ; A/B négatif (classique 1,0 vs 0,667/0
+- Programme I — A3/I07 robustesse : 60 docs, 3 classes, 5 folds, seuils pré-enregistrés ; sonde format 0,3333 partout, fuite 1,0, classe 1,0 → mélangée 0,0, invar
 

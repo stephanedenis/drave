@@ -204,3 +204,5 @@ roadmap/état, commit explicite. Un contrat sans porte ni contrôle négatif res
 `rapport-i11`) ; l'état vivant est dans [`en-cours.md`](../pilotage/en-cours.md). La prochaine
 action réelle est **I09** (brancher le vrai modèle natif quand `torch` et un corpus/gold seront
 disponibles) ; **I12** reste différé par conception.
+
+**A3 (16/12)** : robustesse I07 sur 60 documents, 3 classes, 5 folds — sonde format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision ; seuils pré-enregistrés ; fiche [`rapport-i07-robustesse.md`](../../reports/rapport-i07-robustesse.md).

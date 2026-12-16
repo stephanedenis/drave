@@ -105,3 +105,8 @@
 
 - **I09 renforcé** : DRVM réel `work/n2h/base-propre.drvm` (19 blocs, 126 tenseurs, 47,3 Mo) via `drave --drvm-forward` (top-5 logits) ; A/B négatif N1 0,667/N2 0,5/N3 0,5 vs classique 1,0 ; φ 2/2 ; 14 appels ; tête numpy hors DRVM (`torch` absent). `reports/rapport-i09b-drvm.md` + JSON ; porte `natif-multisurface` verte (partielle).
 - **Suite** : A3 I07 robustesse, A4 parité étendue, A5 clôture.
+
+## A3 fait (2026-12-16 12:25)
+
+- **I07 robustesse mesurée** (`porte-i07-robustesse` verte) : 60 docs, 3 classes, 5 folds, format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision, 6/6 contrôles, actions 36/36 ; `reports/rapport-i07-robustesse.md` + JSON.
+- **Suite** : A4 parité étendue, A5 clôture.
