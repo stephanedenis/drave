@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 14:20 EST
+- **Heartbeat** : 2026-12-16 14:28 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -209,3 +209,12 @@
 
 - A62 CSV : 6 formats, 9 modules ; I01 144/144, I05 9/9+18/18, I07 72 surfaces, robustesse 360 (0,1667) ; I09 φ 12/12 (6 formats), DRVM N1 0,3333/20 appels, A18 0,3333/0,1667/0,3333.
 - A65 allowlist hôtes (10 tests) ; A85 persistance sessions TTL/ids/corruption (3 tests) ; A89 machine interaction 60 séquences/1160 transitions + bug `budget.noeuds > max_noeuds` corrigé.
+
+## Vague 5 — A91/A94 intégrés (14:28)
+
+- A91 détection console par première ligne `TITRE: ` → CSV prioritaire sur champ quoté ; A94 chaîne promotion D0→D3 4 versions, 16→11→6→1 patchs, D0..D3 décodent (3 tests).
+
+## Vague 5 — A92 intégré (14:35)
+
+- A92 fuzz HTTP : 80 requêtes, aucun 500/Traceback, serveur vivant, 3 contrôles négatifs, 3 tests 1,24 s.
+- A91 CSV/console, A94 chaînes promotions ; `test_catalogue` rendu dynamique (6 formats/9 modules).

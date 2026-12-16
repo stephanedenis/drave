@@ -38,6 +38,19 @@ le token **en suffixe** (`noyau.structures` ou `nipada.contenus`) : tous les ind
 restent valides, donc les objets de `D_i` se décodent encore avec `D_i`, et le ré-encodage sur
 `D_{i+1}` est vérifié avant toute promotion.
 
+## A94 — chaîne de promotions D0→D3 (16/12)
+
+`test_chaines_promotion.py` (**3 tests, 0,34 s**) : corpus déterministe de **14 textes**,
+3 tokens inconnus partagés (5 contenus chacun) + 1 token unique ; chaîne de **3 promotions**
+(`zorgon`→nipada, `plimbluk`→noyau, `vrakthar`→nipada) soit **D0→D3** et **4 versions SHA-256
+distinctes** ; à chaque étape : listes des versions antérieures = préfixes, ré-encodage fidèle
+sans croissance, patchs **16→11→6→1** (5 résorbés par promotion), token promu absent des patchs,
+token unique conservé puis refusé `CANDIDAT_UNIQUE`, `DEJA_PRESENT` ; **D0..D3 décodent
+fidèlement** leurs objets respectifs (Socle(D_i) rechargé), D3 ré-encode exactement ; deux
+chaînes identiques → mêmes versions/dictionnaire, autre ordre → version finale différente mais
+fidélité et conservatisme maintenus ; sans fait valide ou token déjà promu → dictionnaire/version
+inchangés. Aucun bug produit.
+
 ## A40 — propriétés de promotion (16/12)
 
 `test_proprietes_promotion.py` (seed 20261216, **5 tests, 2,44 s**) : **20 corpus** déterministes

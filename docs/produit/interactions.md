@@ -188,7 +188,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_drvm_erreurs tools.tests.interactions.test_drvm_modeles \
   tools.tests.interactions.test_catalogue tools.tests.interactions.test_audit_securite tools.tests.interactions.test_hotes_reseau \
   tools.tests.interactions.test_sessions_persistance tools.tests.interactions.test_format_csv \
-  tools.tests.interactions.test_machine_interaction tools.tests.interactions.test_hotes_reseau
+  tools.tests.interactions.test_machine_interaction tools.tests.interactions.test_hotes_reseau \
+  tools.tests.interactions.test_chaines_promotion tools.tests.interactions.test_fuzz_http
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

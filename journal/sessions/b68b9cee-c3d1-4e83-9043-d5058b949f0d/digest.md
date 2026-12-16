@@ -306,3 +306,135 @@ M docs/pilotage/backlog/I01-formats.md
 … [26952 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Création du fichier de test fuzz HTTP déterministe
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_http.py", "content": "#!/usr/bin/env python3\n\"\"\"test_fuzz_http.py — A92 : robustesse HTTP par fuzzing déterministe.\n\nGénère 80 requêtes aléatoires reproductibles (`random.Random(20261216)`) contre … [26522 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_http.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test fuzz HTTP et mesure du temps
+
+- **bash** `{"command": "start=$(date +%s.%N); python3 -m unittest tools.tests.interactions.test_fuzz_http -v; code=$?; end=$(date +%s.%N); echo \"EXIT=$code\"; python3 -c \"print(f'TEMPS={float('$end')-float('$start'):.3f}s')\"; exit $code", "description": "Run the new fuzz HTTP unittest verbosely", "workdir": … [51 caractères tronqués]`
+
+  ```
+EXIT=1
+TEMPS=1.317s
+[stderr]
+test_01_fuzz_80_requetes_et_serveur_vivant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_01_fuzz_80_requetes_et_serveur_vivant) ... ERROR
+test_02_controles_negatifs_nommes (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_02_controles_negatifs_nommes) ... ok
+test_03_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_03_arret_propre_sans_thread_bloquant) ... ok
+
+======================================================================
+ERROR: test_01_fuzz_80_requetes_et_serveur_vivant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_01_fuzz_80_requetes_et_serveur_vivant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_http.py", line 480, in test_01_fuzz_80_requetes_et_serveur_vivant
+    requetes = _generer_requetes()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_http.py", line 225, in _generer_requetes
+    entetes["Content-Type"] = rng.choice(
+                              ~~~~~~~~~~^
+        c 
+… [359 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du générateur de test puis nouvelle exécution
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_http.py", "old_string": "            entetes[\"Content-Type\"] = rng.choice(\n                c for c in CTYPES if c is not None)", "new_string": "            entetes[\"Content-Type\"] = rng.choice(\n   … [53 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_http.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "start=$(date +%s.%N); python3 -m unittest tools.tests.interactions.test_fuzz_http -v; code=$?; end=$(date +%s.%N); echo \"EXIT=$code\"; python3 -c \"print(f'TEMPS={float('$end')-float('$start'):.3f}s')\"; exit $code", "description": "Rerun the fuzz HTTP unittest verbosely", "workdir": " … [49 caractères tronqués]`
+
+  ```
+EXIT=0
+TEMPS=1.476s
+[stderr]
+test_01_fuzz_80_requetes_et_serveur_vivant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_01_fuzz_80_requetes_et_serveur_vivant) ... ok
+test_02_controles_negatifs_nommes (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_02_controles_negatifs_nommes) ... ok
+test_03_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_03_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.243s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des catégories générées et de l'état Git
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom collections import Counter\nfrom tools.tests.interactions import test_fuzz_http as T\nreqs = T._generer_requetes()\nprint(\"nb\", len(reqs))\nprint(\"methodes\", dict(sorted(Counter(r[\"methode\"] for r in reqs).items())))\nprint(\"profils\", dict(sorted(Counter(r … [630 caractères tronqués]`
+
+  ```
+nb 80
+methodes {'DELETE': 10, 'GET': 10, 'HEAD': 10, 'OPTIONS': 10, 'PATCH': 10, 'POST': 10, 'PUT': 10, 'XYZ': 10}
+profils {'cl_abc': 8, 'cl_negatif': 8, 'cl_trop_grand': 8, 'cl_zero': 8, 'corps_tronque': 12, 'json_aleatoire': 16, 'json_invalide': 12, 'sans_corps': 8}
+modes {'brut': 44, 'http': 36}
+ctypes {'<absent>': 10, 'application/json': 12, 'application/json; charset=utf-8': 10, 'application/octet-stream': 11, 'application/xml': 16, 'text/html': 11, 'text/plain': 10}
+long_max_chemin 500
+corps_envoyes_max 97
+seed 20261216
+?? tools/tests/interactions/test_fuzz_http.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu au parent puis réponse finale
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A92 réalisée. Fichier créé uniquement : `tools/tests/interactions/test_fuzz_http.py` (non suivi, aucun autre fichier modifié, aucun commit).\n\nRésumé :\n- Seed : `random.Random(20261216)`, serveur éphémère `127.0.0.1:0` SANS j … [2111 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A92 terminée
+
+**Fichier créé** : `tools/tests/interactions/test_fuzz_http.py` (seul fichier touché, non commité ; aucun autre fichier modifié).
+
+**Dispositif**
+- Serveur éphémère `127.0.0.1:0`, **sans jeton**, socle/sessions dans un répertoire temporaire.
+- Seed déterministe : `random.Random(20261216)`.
+- **80 requêtes de fuzzing** :
+  - méthodes : 10 × `GET`, `POST`, `DELETE`, `PUT`, `PATCH`, `OPTIONS`, `HEAD`, `XYZ` ;
+  - chemins : 4 `/`, 16 API connues, 12 inconnus, 16 sessions `<id>/<action>`, 10 avec `%`, 8 avec `..`, 6 longs de 500 caractères, 8 `//` ;
+  - profils : 16 JSON aléatoire, 12 JSON invalide, 8 sans corps, 8 `Content-Length: -1`, 8 `abc`, 8 `0`, 8 `Content-Length: 1048577` sans corps, 12 corps JSON tronqué ;
+  - transport : 36 requêtes `http.client.HTTPConnection` (timeout 3 s), 44 en socket brut ;
+  - corps maximal réellement envoyé : 97 octets (aucun corps > 1 Mio) ; `Content-Type` varié (7 valeurs dont absent) ; `Host: 127.0.0.1`.
+- Contrôle `GET /api/v1/sante` → **200** après chacune des 80 requêtes, puis vérification des threads résiduels.
+- **3 contrôles négatifs nommés** : Host `evil.example` → **403 `HOTE_REFUSE`**, POST JSON invalide → **400 `REQUETE_INVALIDE`**, chemin inconnu → **404 `CHEMIN_INCONNU`**, chacun suivi de `/api/v1/sante` → 200.
+- Test dédié d’arrêt propre `shutdown` + `server_close`, durée < 2 s, aucun thread résiduel.
+
+**Bugs** : aucun bug produit détecté (aucun 500, aucun `Traceback`/`Internal Server Error`, aucun blocage/timeout, serveur vivant, fermeture propre).
+
+**Temps** : `Ran 3 tests in 1.243s` (≈ 1,48 s au total mesuré, < 10 s).
+
+**Sortie exacte** de `python3 -m unittest tools.tests.interactions.test_fuzz_http -v` (code de sortie 0) :
+```text
+test_01_fuzz_80_requetes_et_serveur_vivant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_01_fuzz_80_requetes_et_serveur_vivant) ... ok
+test_02_controles_negatifs_nommes (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_02_controles_negatifs_nommes) ... ok
+test_03_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_03_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.243s
+
+OK
+```
+
+Compte rendu envoyé au parent (`e860c41f-001c-405e-9c7f-5fa3ae4d492b`).
+

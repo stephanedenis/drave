@@ -269,3 +269,119 @@ nipada ['chat', 'chien', 'dort', 'mange', 'toit', 'souris', 'maison', 'Paris']
 patchs []
   ```
 
+### 🤖 Assistant
+
+⏵ Création du fichier de test `tools/tests/interactions/test_chaines_promotion.py`.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_chaines_promotion.py", "content": "#!/usr/bin/env python3\n\"\"\"test_chaines_promotion.py — A94 : chaînes de promotions successives et versionnement.\n\nCorpus déterministe de 14 textes : trois tokens incon … [30400 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_chaines_promotion.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test avec chronométrage et vérification du statut git.
+
+- **bash** `{"command": "/usr/bin/time -p python3 -m unittest tools.tests.interactions.test_chaines_promotion -v 2>&1", "description": "Exécuter le nouveau test unittest avec chronométrage", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+test_chaine_reference (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_chaine_reference) ... ok
+test_controle_negatif_sans_fait_ni_alteration (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_controle_negatif_sans_fait_ni_alteration) ... ok
+test_determinisme_et_autre_ordre (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_determinisme_et_autre_ordre) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.333s
+
+OK
+real 0.43
+user 0.41
+sys 0.01
+  ```
+
+- **bash** `{"command": "git status --porcelain=v1 --untracked-files=all", "description": "Vérifier le statut git du dépôt", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M  docs/pilotage/backlog/I01-formats.md
+M  docs/pilotage/backlog/I05-modules.md
+M  docs/pilotage/backlog/I07-corpus-sondes.md
+M  docs/pilotage/backlog/I09-natifs-multisurfaces.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/pilotage/roadmap.md
+M  docs/produit/interactions.md
+M  docs/theorie/interactions-modules.md
+ M journal/README.md
+ M journal/sessions/27892486-c04a-4907-8399-16325de0a4e4/digest.md
+ M journal/sessions/27892486-c04a-4907-8399-16325de0a4e4/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/7252db5e-a5e4-4bde-94d3-9cb9f6f1b485/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/i01-formats.json
+M  reports/i05-modules.json
+M  reports/i07-corpus-interactions.json
+M  reports/i07-robustesse.json
+M  reports/i09-drvm.json
+M  reports/i09-natifs-multisurfaces.json
+M  
+… [1509 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nouvelle exécution de la commande exacte demandée pour relever la sortie.
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_chaines_promotion -v", "description": "Exécuter la commande unittest exacte demandée", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_chaine_reference (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_chaine_reference) ... ok
+test_controle_negatif_sans_fait_ni_alteration (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_controle_negatif_sans_fait_ni_alteration) ... ok
+test_determinisme_et_autre_ordre (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_determinisme_et_autre_ordre) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.344s
+
+OK
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A94 terminée. Fichier créé (seul fichier touché, aucun commit) : tools/tests/interactions/test_chaines_promotion.py\n\nContenu : unittest stdlib en français, déterministe. Corpus de 14 textes ; tokens inconnus partagés zorgon/p … [1860 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A94 terminée, résultat transmis au parent.
+
+Fichier créé uniquement : `tools/tests/interactions/test_chaines_promotion.py` — aucun autre fichier modifié, aucun commit.
+
+- **Corpus** : 14 textes déterministes, tokens partagés `zorgon`, `plimbluk`, `vrakthar` (5 contenus / 5 patchs chacun) + token unique `soliphon` (1 contenu).
+- **Chaîne de référence** : 3 promotions valides (`zorgon`→`nipada`, `plimbluk`→`noyau`, `vrakthar`→`nipada`), soit 4 dictionnaires/versions D0→D3 avec 4 SHA-256 distincts. Patchs : 16→11→6→1, `patchs_resorbes` = 5 à chaque étape.
+- **Contrôles couverts** : versions uniques, préfixes conservateurs, extension par suffixe, ré-encodage fidèle sans croissance, résorption exacte, disparition du token promu, token unique conservé puis `CANDIDAT_UNIQUE`, `DEJA_PRESENT`, décodage fidèle D0..D3 avec `Socle(D_i)` rechargé, déterminisme de deux chaînes identiques, rejeu dans un autre ordre avec versions finales différentes mais fidélité/conservatisme maintenus, contrôles négatifs sans fait valide et sans altération du dictionnaire.
+- **Temps** : 0.333–0.344 s pour les 3 tests (`real 0.43` avec `/usr/bin/time -p`), bien sous 10 s.
+- **Bug produit** : aucun.
+- **Sortie exacte** :
+```
+test_chaine_reference (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_chaine_reference) ... ok
+test_controle_negatif_sans_fait_ni_alteration (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_controle_negatif_sans_fait_ni_alteration) ... ok
+test_determinisme_et_autre_ordre (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_determinisme_et_autre_ordre) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.344s
+
+OK
+```
+
+Résultat envoyé au parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+

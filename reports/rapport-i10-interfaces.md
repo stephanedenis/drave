@@ -109,6 +109,11 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A92 (16/12)** : `test_fuzz_http.py` (seed 20261216, **80 requêtes** déterministes :
+  10 méthodes × chemins variés/API/sessions/`%`/`..`/500 car./`//`, Content-Length -1/abc/0/
+  >1 Mio sans corps, JSON tronqué ; 36 via http.client + 44 socket brut ; **aucun 500**, aucun
+  `Traceback`, serveur vivant 200 après chaque requête, aucun thread résiduel, arrêt <2 s) ;
+  3 contrôles négatifs nommés (Host 403, JSON invalide 400, chemin 404) ; 3 tests, 1,24 s.
 - **A65 (16/12)** : allowlist d'hôtes supplémentaires (`creer_serveur(..., hotes_supplementaires=...)`,
   `--hotes` / `DRAVE_HOTES`) : Host/Origin supplémentaires acceptés (nom, port, Origin http),
   `evil.example` toujours 403, entrées invalides `ValueError`, 10 tests dédiés ; 127.0.0.1 et
@@ -119,7 +124,7 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   404 ; quota 429 + `Retry-After` ; jeton absent des fichiers 0600), 3 tests, 0,24 s,
   aucune faille réelle ; limites : motifs statiques, pas de TLS/chunked/DELETE/quota reset.
 - **A61/A74/A78 (16/12)** : `tools/interfaces/catalogue.py` (CLI `--json`/`--porte`/`--mesure` :
-  5 formats, 8 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire `socle-v1`,
+  6 formats, 9 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire `socle-v1`,
   4 contrôles négatifs ; test 4 tests, 0,53 s) ; `test_drvm_modeles.py` (2 tests : modèle absent
   `MODELE_DRVM_ABSENT` + déterminisme) ; exemple XML ajouté au guide (A78).
 - **A42/A56 (16/12)** : `test_api_contrats.py` (**9 tests, 44 requêtes**, 1,69 s) couvre
@@ -167,5 +172,5 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   **A46 (16/12)** : `charger_schemas()` conserve les deux versions sous `nom@version`
   (`drave.annotation@1`, `@2`) et sélectionne par le champ `version` ; `drave.annotation` pointe
   la v2 (test `test_validation_schemas`).
-  `tools/interactions/diagnostic.py` : **15/15** contrôles (5 formats, 8 modules) (formats, modules, routes, schémas,
+  `tools/interactions/diagnostic.py` : **16/16** contrôles (6 formats, 9 modules) (formats, modules, routes, schémas,
   34 commandes, dictionnaire valide, refus dictionnaire invalide), 3 tests, CLI `--porte`/`--json`.

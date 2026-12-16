@@ -179,6 +179,82 @@ class TestFormatCsv(unittest.TestCase):
             self.assertTrue(da["ok"], (autre, da.get("refus")))
             self.assertEqual(da["format"], attendu, autre)
 
+    def test_ambiguite_csv_console(self):
+        # A91 : un champ quoté multi-ligne contenant des lignes qui ressemblent à
+        # des commandes console ne doit pas faire basculer la détection en console.
+        surface = (
+            "type,valeur\n"
+            "TITRE,T\n"
+            'PARAGRAPHE,"ligne avant\n'
+            "TITRE: piège\n"
+            "PARAGRAPHE: piège\n"
+            'ITEM: piège"\n'
+        )
+        self.assertEqual(F.Csv().score_detection(surface), 0.9)
+        self.assertEqual(F.ConsoleTexte().score_detection(surface), 0.0)
+        d = F.detecte(surface)
+        self.assertTrue(d["ok"], d.get("refus"))
+        self.assertEqual(d["format"], "csv")
+        lu = F.lire(surface)  # détection automatique, sans format explicite
+        self.assertTrue(lu["ok"], lu.get("refus"))
+        self.assertEqual(lu["format"], "csv")
+        attendu = {
+            "type": "document",
+            "titre": "T",
+            "paragraphes": ["ligne avant\nTITRE: piège\nPARAGRAPHE: piège\nITEM: piège"],
+            "liste": [],
+        }
+        self.assertEqual(lu["corps"], attendu)
+        self.assertEqual(lu["empreinte"], empreinte(attendu))
+
+        # Rendu CSV auto : le champ multi-ligne relu à l'identique.
+        corps = {
+            "type": "document",
+            "titre": "T",
+            "paragraphes": ["ligne avant\nTITRE: piège"],
+            "liste": ["ITEM: piège"],
+        }
+        rendu = F.rendre(corps, "csv", langue="fr")
+        self.assertTrue(rendu["ok"], rendu.get("refus"))
+        d2 = F.detecte(rendu["surface"])
+        self.assertTrue(d2["ok"], d2.get("refus"))
+        self.assertEqual(d2["format"], "csv")
+        lu2 = F.lire(rendu["surface"])
+        self.assertTrue(lu2["ok"], lu2.get("refus"))
+        self.assertEqual(lu2["format"], "csv")
+        self.assertEqual(lu2["corps"], corps)
+
+        # Surface console normale : toujours détectée console-texte.
+        for console in (
+            "TITRE: x\n",
+            "TITRE: T\nPARAGRAPHE: P\nITEM: I\n",
+        ):
+            self.assertEqual(F.ConsoleTexte().score_detection(console), 0.95)
+            dc = F.detecte(console)
+            self.assertTrue(dc["ok"], (console, dc.get("refus")))
+            self.assertEqual(dc["format"], "console-texte", console)
+            lc = F.lire(console)
+            self.assertTrue(lc["ok"], (console, lc.get("refus")))
+            self.assertEqual(lc["format"], "console-texte", console)
+
+        # Mauvais en-tête CSV : refusé, même avec un champ quoté ressemblant à du console.
+        invalide = (
+            "type,valeurs\n"
+            "TITRE,T\n"
+            'PARAGRAPHE,"ligne\n'
+            'TITRE: x"\n'
+        )
+        r_inv = F.lire(invalide, "csv")
+        self.assertFalse(r_inv["ok"])
+        self.assertEqual(r_inv["refus"]["code"], "FORMAT_ILLISIBLE")
+        d_inv = F.detecte(invalide)
+        self.assertFalse(d_inv["ok"])
+        r_auto = F.lire(invalide)
+        self.assertFalse(r_auto["ok"])
+
+        # Contrôle négatif : une surface sans format reste refusée.
+        self.assertFalse(F.detecte("ceci n'est aucun format")["ok"])
+
     def test_refus_nommes(self):
         cas_illisibles = [
             "", "   ", "TITRE,x\n", "valeur,type\nTITRE,x\n",

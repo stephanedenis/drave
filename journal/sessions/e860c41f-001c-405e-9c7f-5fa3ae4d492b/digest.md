@@ -15118,3 +15118,338 @@ interaction code=0 ✅ porte interaction verte
 ⏵ Commit A62 CSV, A65 hôtes, A85 sessions, A89 interaction + correctif budget
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; python3 tools/revue_documentation.py 2>&1 | tail -2; git add tools/interactions/formats.py tools/interactions/formats.json tools/interactions/modules.py tools/interactions/modules.json tools/interactions/interaction.py tool … [1708 caractères tronqués]`
+
+  ```
+lock_libre
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-609]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 5fc55d93-42d3-4b27-85b1-e61458a0fd31 sent a message: 
+A91 terminé — corrige l'ambiguïté CSV vs console-texte, sans commit.
+
+Solution choisie (alternative propre, la plus robuste) : dans `ConsoleTexte.score_detection` (`tools/interactions/formats.py`), n'accepter la surface que si la **première ligne non vide** commence par `TITRE: ` (le format console commence toujours par le titre). Aucun autre score n'est modifié : console reste 0.95, CSV reste 0.9. Commentaire bref A91 ajouté. Vérifié que le rendu console existant commence bien par `TITRE: ` et que les portes/corpus/tests restent verts.
+
+Fichiers modifiés (uniquement) :
+- `tools/interactions/formats.py` : `ConsoleTexte.score_detection` restreint à la première ligne non vide `TITRE: `.
+- `tools/tests/interactions/test_format_csv.py` : ajout de `test_ambiguite_csv_console` (CSV quoté multi-ligne contenant `TITRE: `, `PARAGRAPHE: `, `ITEM: ` → `detecte == csv`, `F.lire(surface)` auto redonne exactement le corps et l'empreinte ; rendu CSV multi-ligne relu exactement ; console normale → `console-texte` ; mauvais en-tête CSV avec champ quoté ressemblant au console → refusé `FORMAT_ILLISIBLE` et refusé en auto ; contrôle négatif `detecte("ceci n'est aucun format")` échoue).
+- `tools/tests/interactions/test_formats.py` : non modifié (les cas sont couverts dans `test_format_csv.py`).
+
+Sorties exactes :
+1) `bash tools/porte-format.sh`
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés
+✅ porte format verte
+
+2) `bash tools/porte-corpus-interactions.sh`
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+
+3) `python3 -m unittest tools.tests.interactions.test_format_csv tools.tests.interactions.test_formats tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_fuzz_adversarial -v`
+30 tests, tous avec `... ok` (dont `test_ambiguite_csv_console`, `test_detection` formats, `test_300_surfaces_adversariales`, etc.)
+----------------------------------------------------------------------
+Ran 30 tests in 0.734s
+
+OK
+
+Limites : seules les commandes demandées ont été exécutées (pas `toutes-les-portes.sh`) ; aucun commit ; les autres fichiers déjà modifiés/stagés dans l'arbre de travail par d'autres sessions n'ont pas été touchés.
+
+### 👤 Utilisateur
+
+Background subagent 5fc55d93-42d3-4b27-85b1-e61458a0fd31 finished and will do no further work unless you send it more.
+Its closing message:
+**Solution choisie** : restreindre `ConsoleTexte.score_detection` à la première ligne non vide, qui doit commencer par `TITRE: ` (le format console commence toujours par le titre). Les scores restent inchangés (console 0.95, CSV 0.9), et un CSV multi-ligne quoté contenant `TITRE: `, `PARAGRAPHE: ` ou `ITEM: ` obtient console 0.0 face à CSV 0.9.
+
+**Fichiers modifiés** :
+- `tools/interactions/formats.py`
+- `tools/tests/interactions/test_format_csv.py`
+
+`tools/tests/interactions/test_formats.py` n'a pas été modifié (cas couverts dans `test_format_csv.py`).
+
+**Sorties exactes** :
+- `bash tools/porte-format.sh` → porte verte, 6 tests, 6 formats.
+- `bash tools/porte-corpus-interactions.sh` → porte verte, 2 tests, 12 docs × 6 formats.
+- Tests ciblés → `Ran 30 tests in 0.734s` / `OK`.
+
+**Limites** : aucune autre porte globale lancée, aucun commit, autres modifications préexistantes de l'arbre non touchées.
+
+### 👤 Utilisateur
+
+background job bash-605 (bash: bash tools/porte-natif-multisurface.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture porte native I09 6 formats et état du commit A62/A65/A85/A89
+
+- **job_output** `{"job_id": "bash-605", "wait": false}`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+  ✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-609", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/a770d9a9-a563-4375-a182-055959be2456/digest.md
+ create mode 100644 journal/sessions/a770d9a9-a563-4375-a182-055959be2456/rapport.md
+ create mode 100644 journal/sessions/b68b9cee-c3d1-4e83-9043-d5058b949f0d/digest.md
+ create mode 100644 journal/sessions/b68b9cee-c3d1-4e83-9043-d5058b949f0d/rapport.md
+ create mode 100644 tools/tests/interactions/test_format_csv.py
+ create mode 100644 tools/tests/interactions/test_hotes_reseau.py
+ create mode 100644 tools/tests/interactions/test_machine_interaction.py
+ create mode 100644 tools/tests/interactions/test_sessions_persistance.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent a770d9a9-a563-4375-a182-055959be2456 sent a message: 
+Mission A94 terminée. Fichier créé (seul fichier touché, aucun commit) : tools/tests/interactions/test_chaines_promotion.py
+
+Contenu : unittest stdlib en français, déterministe. Corpus de 14 textes ; tokens inconnus partagés zorgon/plimbluk/vrakthar (5 contenus chacun, 5 patchs chacun) + token unique soliphon (1 contenu). Chaîne de référence : 3 promotions valides (zorgon→nipada, plimbluk→noyau, vrakthar→nipada), soit 4 dictionnaires/versions D0→D3, 4 SHA-256 distincts. Contrôles : ok, versions distinctes/uniques, préfixes de toutes les versions précédentes, extension par suffixe exacte, ré-encodage fidèle sans croissance (taille/patchs), résorption exacte (5,5,5 ; 16→11→6→1 patchs), disparition du token promu, token unique conservé puis CANDIDAT_UNIQUE, DEJA_PRESENT, décodage fidèle de D0..D3 par Socle(D_i) rechargé, ré-encodage D3 décodé exactement, déterminisme de 2 chaînes identiques (mêmes versions/dictionnaire), rejeu depuis D0 dans un autre ordre (version finale et dictionnaire différents, fidélité/conservatisme maintenus), contrôle négatif sans fait valide et avec token déjà promu (dictionnaire/version inchangés).
+
+Vérification : `python3 -m unittest tools.tests.interactions.test_chaines_promotion -v` → 3 tests OK en 0.344s (mesure /usr/bin/time -p : Ran 3 tests in 0.333s, real 0.43s).
+Sortie exacte :
+test_chaine_reference (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_chaine_reference) ... ok
+test_controle_negatif_sans_fait_ni_alteration (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_controle_negatif_sans_fait_ni_alteration) ... ok
+test_determinisme_et_autre_ordre (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_determinisme_et_autre_ordre) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 0.344s
+OK
+
+Bugs produit : aucun détecté. git status confirme uniquement le nouveau fichier non suivi tools/tests/interactions/test_chaines_promotion.py (les autres modifications listées préexistaient et n'ont pas été touchées).
+
+### 🤖 Assistant
+
+⏵ Intégration A91 (détection CSV/console) et A94 (chaînes de promotions D0→D3) ; point A92
+
+- **bash** `{"command": "git status --short | head -25; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# A91 report note\nrep … [3194 caractères tronqués]`
+
+  ```
+M tools/tests/interactions/test_format_csv.py
+?? tools/tests/interactions/test_chaines_promotion.py
+tests code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 14:02 EST
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 34, in <module>
+TypeError: rep() takes 3 positional arguments but 4 were given
+  ```
+
+### 👤 Utilisateur
+
+Background subagent a770d9a9-a563-4375-a182-055959be2456 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A94 terminée, résultat transmis au parent.
+
+Fichier créé uniquement : `tools/tests/interactions/test_chaines_promotion.py` — aucun autre fichier modifié, aucun commit.
+
+- **Corpus** : 14 textes déterministes, tokens partagés `zorgon`, `plimbluk`, `vrakthar` (5 contenus / 5 patchs chacun) + token unique `soliphon` (1 contenu).
+- **Chaîne de référence** : 3 promotions valides (`zorgon`→`nipada`, `plimbluk`→`noyau`, `vrakthar`→`nipada`), soit 4 dictionnaires/versions D0→D3 avec 4 SHA-256 distincts. Patchs : 16→11→6→1, `patchs_resorbes` = 5 à chaque étape.
+- **Contrôles couverts** : versions uniques, préfixes conservateurs, extension par suffixe, ré-encodage fidèle sans croissance, résorption exacte, disparition du token promu, token unique conservé puis `CANDIDAT_UNIQUE`, `DEJA_PRESENT`, décodage fidèle D0..D3 avec `Socle(D_i)` rechargé, déterminisme de deux chaînes identiques, rejeu dans un autre ordre avec versions finales différentes mais fidélité/conservatisme maintenus, contrôles négatifs sans fait valide et sans altération du dictionnaire.
+- **Temps** : 0.333–0.344 s pour les 3 tests (`real 0.43` avec `/usr/bin/time -p`), bien sous 10 s.
+- **Bug produit** : aucun.
+- **Sortie exacte** :
+```
+test_chaine_reference (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_chaine_reference) ... ok
+test_controle_negatif_sans_fait_ni_alteration (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_controle_negatif_sans_fait_ni_alteration) ... ok
+test_determinisme_et_autre_ordre (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_determinisme_et_autre_ordre) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.344s
+
+OK
+```
+
+Résultat envoyé au parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+
+### 🤖 Assistant
+
+⏵ Correction des docs A91/A94 (sans 4e argument) et attente A92
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/plan-interactions.md',\"**Vague 3/ … [1348 caractères tronqués]`
+
+  ```
+MISSING docs/pilotage/plan-interactions.md **Vague 3/4 (16/12)** : A91 détection CSV vs console ; A94 chaînes de promotions
+ M docs/pilotage/en-cours.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/rapport-i01-formats.md
+ M reports/rapport-i08-promotion.md
+ M tools/tests/interactions/test_format_csv.py
+?? tools/tests/interactions/test_chaines_promotion.py
+?? tools/tests/interactions/test_fuzz_http.py
+tests code=0 OK
+2026-12-16 14:02 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [659 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des notes A91/A94 au plan d'exécution et attente A92
+
+- **bash** `{"command": "tail -12 docs/pilotage/plan-interactions.md; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/plan-interactions.md'); s=p.read_text(encoding='utf-8')\ns += \"\\n**Vague 5 (16/12)** : A91 détection console par première ligne `TITRE: ` → CSV prioritaire sur champ quoté ;  … [350 caractères tronqués]`
+
+  ```
+**Où lire** : les fiches de résultat sont dans [`reports/`](../../reports/) (`rapport-i01` à
+`rapport-i11`) ; l'état vivant est dans [`en-cours.md`](../pilotage/en-cours.md). La prochaine
+action réelle est **I09** (brancher le vrai modèle natif quand `torch` et un corpus/gold seront
+disponibles) ; **I12** reste différé par conception.
+
+**A3 (16/12)** : robustesse I07 sur 60 documents, 3 classes, 5 folds — sonde format 0,2 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision ; seuils pré-enregistrés ; fiche [`rapport-i07-robustesse.md`](../../reports/rapport-i07-robustesse.md).
+
+**A4 (16/12)** : parité étendue console/API **27/27** commandes (sur 34 ; 7 `session.*` exclues, mesurées I12), refus/dépendances **9/9** (400 usage / 422 métier / 503 dépendance), sécurité 15/15 ; fiche [`rapport-i10b-parite-etendue.md`](../../reports/rapport-i10b-parite-etendue.md).
+
+**A6 (16/12)** : 4ᵉ format `markdown` historique (voir A17 pour le 5ᵉ : `xml`) ; nombres actuels : I01 120/120 miroirs, sonde 0,2 ; I05 8 modules, routes 8/8, substitutions 13/13 ; I07 12×5=60 surfaces, robustesse 60×5=300 ; I09 φ 12/12 sur 5 formats.
+
+**Vague 3 (16/12)** : A65 allowlist hôtes (`--hotes`
+… [2082 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des compteurs diagnostic/catalogue/A20a pour 6 formats et vérification
+
+- **bash** `{"command": "python3 -m tools.interactions.diagnostic --porte; python3 -m unittest tools.tests.interactions.test_catalogue tools.tests.interactions.test_diagnostic >/tmp/tcat2.log 2>&1; echo \"tests code=$? $(tail -1 /tmp/tcat2.log)\"\npython3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new) … [1143 caractères tronqués]`
+
+  ```
+✅ porte diagnostic verte : 16/16 contrôles
+tests code=1   ✅ porte diagnostic verte : 16/16 contrôles
+MISSING reports/rapport-i10-interfaces.md 80
+documents** de bord + aléatoires × 5 formats = **400 cas**
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de l'échec test_catalogue et ajustement I10
+
+- **bash** `{"command": "cat /tmp/tcat2.log | tail -30; grep -n \"400 cas\\|A20a\" reports/rapport-i10-interfaces.md reports/rapport-i01-formats.md | head -10", "description": "Inspect catalogue test failure and A20a text"}`
+
+  ```
+...F...
+======================================================================
+FAIL: test_structure_cles_et_compteurs (tools.tests.interactions.test_catalogue.TestCatalogue.test_structure_cles_et_compteurs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_catalogue.py", line 63, in test_structure_cles_et_compteurs
+    self.assertEqual(r["n_formats"], 5)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 6 != 5
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.510s
+
+FAILED (failures=1)
+  ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire 9379c6c6ef23d3b4…
+  ✅ porte diagnostic verte : 16/16 contrôles
+reports/rapport-i01-formats.md:105:**A20a — propriétés formats (16/12)** : `test_proprietes_formats.py` (seed 20261216, **80
+reports/rapport-i01-formats.md:106:documents** de bord + aléatoires × 5 formats = **400 cas**, 7 tests, 0,28 s) vérifie rendre/lire
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction test_catalogue (dynamique 6/9) et A20a 480 cas ; relance
+
+- **bash** `{"command": "sed -n 50,80p tools/tests/interactions/test_catalogue.py; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_catalogue.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('self.assertEqual(r[\"n_formats\"], 5)', 'self.assertEqual(r[\"n_formats\"], len(F.for … [988 caractères tronqués]`
+
+  ```
+self.assertEqual(
+            set(c),
+            {"schema", "version", "formats", "modules", "capacites", "commandes",
+             "schemas", "resume", "versions"},
+        )
+        r = c["resume"]
+        self.assertEqual(set(r), {"n_formats", "n_modules", "n_capacites",
+                                  "n_commandes", "n_schemas"})
+        self.assertEqual(r["n_formats"], len(c["formats"]))
+        self.assertEqual(r["n_modules"], len(c["modules"]))
+        self.assertEqual(r["n_capacites"], len(c["capacites"]))
+        self.assertEqual(r["n_commandes"], len(c["commandes"]))
+        self.assertEqual(r["n_schemas"], len(c["schemas"]))
+        self.assertEqual(r["n_formats"], 5)
+        self.assertEqual(r["n_modules"], 8)
+        self.assertEqual(r["n_capacites"], 3)
+        self.assertGreaterEqual(r["n_commandes"], 34)
+        self.assertGreaterEqual(r["n_schemas"], 15)
+
+        for f in c["formats"]:
+            self.assertEqual(set(f), {"id", "capacites"})
+            self.assertEqual(set(f["capacites"]), {"lire", "rendre", "detecte", "miroir"})
+        for m in c["modules"]:
+            self.assertEqual(set(m), {"id", "domaine", "regime", "ports", "schemas"})
+            sel
+… [469 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent b68b9cee-c3d1-4e83-9043-d5058b949f0d sent a message: 
+Mission A92 réalisée. Fichier créé uniquement : `tools/tests/interactions/test_fuzz_http.py` (non suivi, aucun autre fichier modifié, aucun commit).
+
+Résumé :
+- Seed : `random.Random(20261216)`, serveur éphémère `127.0.0.1:0` SANS jeton, tempfile isolé pour socle/sessions.
+- 80 requêtes de fuzzing déterministes :
+  * méthodes : 10 × GET, POST, DELETE, PUT, PATCH, OPTIONS, HEAD, XYZ ;
+  * chemins : 4 `/`, 16 API connues, 12 inconnus, 16 sessions `<id>/<action>`, 10 avec `%`, 8 avec `..`, 6 très longs (500 car.), 8 `//` ;
+  * profils corps/en-têtes : 16 JSON aléatoire, 12 JSON invalide, 8 sans corps, 8 `Content-Length: -1`, 8 `abc`, 8 `0`, 8 `Content-Length: 1048577` sans corps, 12 corps JSON tronqué (CL > corps envoyé) ;
+  * transport : 36 via `http.client.HTTPConnection` (timeout 3 s), 44 via socket brut ; corps max réellement envoyé = 97 octets (jamais > 1 Mio) ; `Content-Type` varié (7 valeurs dont absent) ; `Host: 127.0.0.1` ;
+  * contrôle `GET /api/v1/sante` -> 200 exigé après chacune des 80 requêtes, puis vérification qu'aucun thread résiduel ne subsiste.
+- 3 contrôles négatifs nommés (chacun suivi de `GET /api/v1/sante` -> 200) :
+  * Host `evil.example` -> 403 `HOTE_REFUSE` ;
+  * POST `/api/v1/commande` corps `{"schema": ` -> 400 `REQUETE_INVALIDE` ;
+  * GET `/api/v1/chemin-inconnu-a92` -> 404 `CHEMIN_INCONNU`.
+- Test dédié d'arrêt propre : `shutdown()` + `server_close()` + `join`, durée d'arrêt < 2 s et absence de thread résiduel.
+- Aucun bug produit trouvé : aucun 500, aucun `Traceback`/`Internal Server Error`, aucun timeout/blocage, connexions fermées proprement, serveur vivant après chaque requête.
+
+Sortie exacte de `python3 -m unittest tools.tests.interactions.test_fuzz_http -v` (exit 0, 1,243 s rapporté par unittest, ~1,48 s mesuré au total) :
+```
+test_01_fuzz_80_requetes_et_serveur_vivant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_01_fuzz_80_requetes_et_serveur_vivant) ... ok
+test_02_controles_negatifs_nommes (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_02_controles_negatifs_nommes) ... ok
+test_03_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_03_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.243s
+
+OK
+```
+
+### 🤖 Assistant
+
+⏵ A92 intégré (80 requêtes fuzz, aucun 500) et commit A91/A92/A94
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A65 (16 … [2299 caractères tronqués]`

@@ -298,3 +298,111 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/form
 The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_csv.py has been updated successfully.
   ```
 
+### 🤖 Assistant
+
+⏵ Exécution des portes et des tests ciblés
+
+- **bash** `{"command": "bash tools/porte-format.sh", "description": "Run format gate script", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés
+✅ porte format verte
+  ```
+
+- **bash** `{"command": "bash tools/porte-corpus-interactions.sh", "description": "Run interactions corpus gate script", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_format_csv tools.tests.interactions.test_formats tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_fuzz_adversarial -v", "description": "Run interaction format unit tests", "timeoutMs": 120000, "workdir": "/h … [47 caractères tronqués]`
+
+  ```
+[stderr]
+test_ambiguite_csv_console (tools.tests.interactions.test_format_csv.TestFormatCsv.test_ambiguite_csv_console) ... ok
+test_controle_negatif (tools.tests.interactions.test_format_csv.TestFormatCsv.test_controle_negatif) ... ok
+test_detection (tools.tests.interactions.test_format_csv.TestFormatCsv.test_detection) ... ok
+test_echappement_strict_et_roundtrip (tools.tests.interactions.test_format_csv.TestFormatCsv.test_echappement_strict_et_roundtrip) ... ok
+test_elements_vides (tools.tests.interactions.test_format_csv.TestFormatCsv.test_elements_vides) ... ok
+test_lire_rendre_miroir_empreinte (tools.tests.interactions.test_format_csv.TestFormatCsv.test_lire_rendre_miroir_empreinte) ... ok
+test_refus_nommes (tools.tests.interactions.test_format_csv.TestFormatCsv.test_refus_nommes) ... ok
+test_rendu_exact (tools.tests.interactions.test_format_csv.TestFormatCsv.test_rendu_exact) ... ok
+test_annotation_hors_empreinte (tools.tests.interactions.test_formats.TestFormats.test_annotation_hors_empreinte) ... ok
+test_detection (tools.tests.interactions.test_formats.TestFormats.test_detection) ... ok
+test_miroir_et_invariance (tools.tests.interactions.test_formats.TestFormats.test_miroir_
+… [2663 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du diff et de l'état Git
+
+- **bash** `{"command": "git status --short && git diff --stat -- tools/interactions/formats.py tools/tests/interactions/test_format_csv.py tools/tests/interactions/test_formats.py", "description": "Check working tree status and diff stat", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M  docs/pilotage/backlog/I01-formats.md
+M  docs/pilotage/backlog/I05-modules.md
+M  docs/pilotage/backlog/I07-corpus-sondes.md
+M  docs/pilotage/backlog/I09-natifs-multisurfaces.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/pilotage/roadmap.md
+M  docs/produit/interactions.md
+M  docs/theorie/interactions-modules.md
+ M journal/sessions/27892486-c04a-4907-8399-16325de0a4e4/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M  reports/i01-formats.json
+M  reports/i05-modules.json
+M  reports/i07-corpus-interactions.json
+M  reports/i07-robustesse.json
+M  reports/i09-drvm.json
+M  reports/i09-natifs-multisurfaces.json
+M  reports/rapport-i01-formats.md
+M  reports/rapport-i03-interaction.md
+M  reports/rapport-i05-modules.md
+M  reports/rapport-i07-corpus-interactions.md
+M  reports/rapport-i07-robustesse.md
+M  reports/rapport-i09-natifs-multisurfaces.md
+M  reports/rapport-i09b-drvm.md
+M  reports/rapport-i10-interfaces.md
+M  reports/rapport-i12-adaptateurs.md
+M  tools/interactions/formats.json
+M  tools/interactions/formats.py
+M  tools/interactions/interaction.py
+M  tools/inter
+… [879 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat au parent et synthèse finale
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A91 terminé — corrige l'ambiguïté CSV vs console-texte, sans commit.\n\nSolution choisie (alternative propre, la plus robuste) : dans `ConsoleTexte.score_detection` (`tools/interactions/formats.py`), n'accepter la surface que si la **p … [2279 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+**Solution choisie** : restreindre `ConsoleTexte.score_detection` à la première ligne non vide, qui doit commencer par `TITRE: ` (le format console commence toujours par le titre). Les scores restent inchangés (console 0.95, CSV 0.9), et un CSV multi-ligne quoté contenant `TITRE: `, `PARAGRAPHE: ` ou `ITEM: ` obtient console 0.0 face à CSV 0.9.
+
+**Fichiers modifiés** :
+- `tools/interactions/formats.py`
+- `tools/tests/interactions/test_format_csv.py`
+
+`tools/tests/interactions/test_formats.py` n'a pas été modifié (cas couverts dans `test_format_csv.py`).
+
+**Sorties exactes** :
+- `bash tools/porte-format.sh` → porte verte, 6 tests, 6 formats.
+- `bash tools/porte-corpus-interactions.sh` → porte verte, 2 tests, 12 docs × 6 formats.
+- Tests ciblés → `Ran 30 tests in 0.734s` / `OK`.
+
+**Limites** : aucune autre porte globale lancée, aucun commit, autres modifications préexistantes de l'arbre non touchées.
+

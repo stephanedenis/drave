@@ -93,12 +93,17 @@ python3 -m tools.interactions.formats --mesure reports/i01-formats.json
 - [`tools/tests/interactions/test_formats.py`](../tools/tests/interactions/test_formats.py) — 6 tests.
 - [`tools/porte-format.sh`](../tools/porte-format.sh) — porte I01.
 
+**A91 — détection CSV vs console (16/12)** : `ConsoleTexte.score_detection` n'accepte que si la
+première ligne non vide commence par `TITRE: ` ; un CSV multi-ligne dont un champ quoté contient
+`TITRE: `, `PARAGRAPHE: ` ou `ITEM: ` est donc détecté `csv` (0,9) et non console (0,95),
+relu exactement en mode auto ; test `test_ambiguite_csv_console`, 30 tests ciblés verts.
+
 **A62 — format CSV (16/12)** : 6ᵉ format `csv` (RFC 4180 strict, `type,valeur`, `TITRE/PARAGRAPHE/ITEM`, `csv.reader` strict, `StringIO(newline="")`) + module `format.csv` (9 modules) ; I01 **144/144** miroirs, sonde format **0,1667**.
 
 **A17 — format XML (16/12)** : 5ᵉ format pilote `xml` (schéma fermé `document`/`titre`/`paragraphes`/`liste`, échappement strict `& < >` et `\r` → `&#13;`, détection par préfixe `<?xml`/`<document`) + module `format.xml` (8 modules). I01 **120/120** miroirs, invariance 24/24, sonde format **0,2** (hasard 0,2), refus 6/6.
 
 **A20a — propriétés formats (16/12)** : `test_proprietes_formats.py` (seed 20261216, **80
-documents** de bord + aléatoires × 5 formats = **400 cas**, 7 tests, 0,28 s) vérifie rendre/lire
+documents** de bord + aléatoires × 6 formats = **480 cas**, 7 tests, 0,28 s) vérifie rendre/lire
 exact, empreinte, miroir, annotation, absence de clé de format et de flottant, détection,
 refus nommés (`CORPS_FLOTTANT`, `FORMAT_INCONNU`, `FORMAT_ILLISIBLE`) ; aucun bug produit, deux
 points de bord documentés (HTMLParser permissif sur balises non fermées ; test de fuite évite
