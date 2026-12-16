@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 8.3 h |
+| Durée | 8.4 h |
 | Tours | 9 |
-| Messages | 801 |
-| Appels d'outils | 913 |
+| Messages | 817 |
+| Appels d'outils | 927 |
 | Fichiers touchés | 108 |
-| Commandes | 569 |
+| Commandes | 581 |
 | Sous-agents | 73 |
-| Commits | 58 |
+| Commits | 60 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*455 appels d'outils.* Actions notables :
+*469 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 353 autres
+- … et 365 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit de clôture et point vague 25
+⏵ Attente du commit A282/A283 et point A285
 
 ## 3. Travail accompli
 
@@ -656,7 +656,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 529 autres
+- … et 541 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -862,4 +862,6 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — vague 23 : A275 fuzz interaction 300 séquences/3587 transitions, A276/A277 fuzz modules 200 combinaisons + 2 correctifs (substituer non textuel, c
 - Programme I — vague 24 : A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées, A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, 
 - Programme I — clôture vague 2 : synthèse A13–A280 (476 tests verts, 13/13 portes I, 18 bugs réels corrigés, 6 formats/9 modules/3 capacités/34 commandes/36 clés
+- ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|archive_sessions|journal_auto" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev
+- Programme I — vague 25 : A282/A283 fuzz formats.rendre 150 corps ×6 (900 appels) + 2 bugs corrigés (surrogates UTF-8, caractères interdits XML)" 2>&1 | tail -8
 

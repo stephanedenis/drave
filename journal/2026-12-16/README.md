@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**57 commits** · **77 session(s)** · **7 thème(s)**
+**58 commits** · **77 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 5 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
-| memoire | 16 | [memoire.md](memoire.md) |
+| memoire | 17 | [memoire.md](memoire.md) |
 | mesures | 11 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
@@ -96,8 +96,8 @@
 | `da92c962-7778-4d5d-b28d-f90e6ded486a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:51 | 0.0 h | [rapport](../sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/rapport.md) · [digest](../sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/digest.md) |
 | `e03719fb-def5-484c-a2c3-daefe8bf4d69` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:11 | 0.0 h | [rapport](../sessions/e03719fb-def5-484c-a2c3-daefe8bf4d69/rapport.md) · [digest](../sessions/e03719fb-def5-484c-a2c3-daefe8bf4d69/digest.md) |
 | `e3e4d00f-3136-4c4e-be42-034d3709b4d1` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:04 | 0.0 h | [rapport](../sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/rapport.md) · [digest](../sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/digest.md) |
-| `e4d50800-6f02-4cc0-af72-d31dda54065a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:01 | 0.0 h | [rapport](../sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/rapport.md) · [digest](../sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 8.3 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e4d50800-6f02-4cc0-af72-d31dda54065a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:01 | 0.1 h | [rapport](../sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/rapport.md) · [digest](../sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 8.4 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:08 | 0.1 h | [rapport](../sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/rapport.md) · [digest](../sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/digest.md) |
 | `fd773894-d169-4379-a18f-985c416e1004` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:21 | 0.0 h | [rapport](../sessions/fd773894-d169-4379-a18f-985c416e1004/rapport.md) · [digest](../sessions/fd773894-d169-4379-a18f-985c416e1004/digest.md) |
 
@@ -162,6 +162,7 @@
 | 15:37 | `3e40d5cd9` | Programme I — vague 22 : A272 charge TLS multi-rôles 120 requêtes 0×500, A273 sessions concurrence 16 sessions/40 événements + redémarrage |
 | 15:40 | `6ca0a5856` | Programme I — vague 23 : A275 fuzz interaction 300 séquences/3587 transitions, A276/A277 fuzz modules 200 combinaisons + 2 correctifs (substituer non textuel, clés mixtes route) |
 | 15:52 | `ae22f148d` | Programme I — vague 24 : A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées, A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, surrogates, seuil) |
+| 16:00 | `8d8d9ae51` | Programme I — clôture vague 2 : synthèse A13–A280 (476 tests verts, 13/13 portes I, 18 bugs réels corrigés, 6 formats/9 modules/3 capacités/34 commandes/36 clés de schémas), état 1099 fiches/1583 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

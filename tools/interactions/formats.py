@@ -58,6 +58,12 @@ def valide_document(corps: Any) -> dict:
         valeur = corps[cle]
         if not isinstance(valeur, list) or any(not isinstance(x, str) for x in valeur):
             raise Refus("CORPS_INVALIDE", f"{cle} doit être une liste de chaînes")
+    textes = [corps["titre"], *corps["paragraphes"], *corps["liste"]]
+    for texte in textes:
+        try:
+            texte.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise Refus("CORPS_INVALIDE", "texte non encodable UTF-8 (surrogate isolé)") from exc
     return corps
 
 
@@ -339,6 +345,19 @@ class Xml(FormatBase):
                 "liste": liste}, langue
 
     def rendre(self, corps: dict, langue: str | None = None) -> str:
+        def _valide_xml(texte: str) -> str:
+            for c in texte:
+                o = ord(c)
+                if not (o in (0x9, 0xA, 0xD) or 0x20 <= o <= 0xD7FF
+                        or 0xE000 <= o <= 0xFFFD or 0x10000 <= o <= 0x10FFFF):
+                    raise Refus("CORPS_INVALIDE",
+                                "caractère de contrôle interdit en XML")
+            return texte
+        _valide_xml(corps["titre"])
+        for p in corps["paragraphes"]:
+            _valide_xml(p)
+        for x in corps["liste"]:
+            _valide_xml(x)
         titre = _echappe_xml(corps["titre"])
         paragraphes = "".join(f"<p>{_echappe_xml(p)}</p>" for p in corps["paragraphes"])
         liste = "".join(f"<item>{_echappe_xml(x)}</item>" for x in corps["liste"])

@@ -93,6 +93,14 @@ python3 -m tools.interactions.formats --mesure reports/i01-formats.json
 - [`tools/tests/interactions/test_formats.py`](../tools/tests/interactions/test_formats.py) — 6 tests.
 - [`tools/porte-format.sh`](../tools/porte-format.sh) — porte I01.
 
+**A282/A283 — fuzz `rendre` sur corps malformés (16/12)** : `test_fuzz_formats_rendre.py`
+(4 tests, 0,031 s : 150 corps × 6 formats = 900 appels + 72 négatifs + 6 positifs) a révélé
+**86 anomalies** : surrogates isolés dans les corps (84 cas) → `UnicodeEncodeError` dans
+l'empreinte, `\x00` dans un titre XML (2 cas) → surface `ok:true` relue en `FORMAT_ILLISIBLE` ;
+**A283** valide l'encodage UTF-8 des textes du document (`CORPS_INVALIDE`) et refuse les
+caractères de contrôle interdits XML à l'écriture ; 39 tests formats verts (rendre/lire,
+XML, sécurité XML, propriétés A20a/A254).
+
 **A209/A215 — sécurité XML et DOCTYPE (16/12)** : `test_format_xml_securite.py` (8 tests,
 0,008 s, 37 appels chronométrés, max 3,2 ms) : entité interne simple développée, entité externe
 `file:///etc/passwd` → `FORMAT_ILLISIBLE` sans lecture ni fuite, DTD externe/paramètre ignorée,

@@ -23103,3 +23103,284 @@ lock_libre
 ⏵ Commit de clôture : fiche de synthèse vague 2, état et plan finalisés
 
 - **bash** `{"command": "git status --short | head -25; date '+%Y-%m-%d %H:%M %Z'; git add reports/rapport-vague2-programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md; python3 tools/verifie … [319 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+?? reports/rapport-vague2-programme-i.md
+2026-12-16 16:00 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1187]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 25 : 2 sous-agents compacts (fuzz `formats.rendre` corps malformés, HTTP brut malformé)
+
+- **subagent** `{"description": "A282 fuzz formats rendre malformé", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A282 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_formats_rendre.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne  … [1115 caractères tronqués]`
+- **subagent** `{"description": "A285 HTTP brut malformé", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A285 : créer UNIQUEMENT `tools/tests/interactions/test_http_brut_malforme.py` (unittest stdlib, français, <8 s). Ne modifie AUCUN autre fichier, ne commit pas. … [1089 caractères tronqués]`
+
+  ```
+started subagent 0f1e48d4-757c-4137-8a2e-fe6191a2ad3b
+  ```
+
+
+  ```
+started subagent e4d50800-6f02-4cc0-af72-d31dda54065a
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'", "description": "Record time while wave 25 starts"}`
+
+  ```
+2026-12-16 16:01 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit de clôture et point vague 25
+
+- **job_output** `{"job_id": "bash-1187", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "git log -2 --oneline; date '+%Y-%m-%d %H:%M %Z'", "description": "Check final commit status"}`
+
+  ```
+ae22f148d Programme I — vague 24 : A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées, A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, surrogates, seuil)
+6ca0a5856 Programme I — vague 23 : A275 fuzz interaction 300 séquences/3587 transitions, A276/A277 fuzz modules 200 combinaisons + 2 correctifs (substituer non textuel, clés mixtes route)
+2026-12-16 16:03 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du hook de commit en cours et point vague 25
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"git commit|pre-commit|session_report|archive_sessions|journal_auto\" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_libre; ls -l tools/tests/interactions/test_fuzz_formats_rendre.py tools/tests/interactions/test_http_brut_ … [96 caractères tronqués]`
+
+  ```
+lock_libre
+-rw-------. 1 stephane stephane 10734 16 déc 16:03 tools/tests/interactions/test_fuzz_formats_rendre.py
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1187 (bash: git status --short | head -25; date '+%Y-%m-%d %H:%M %Z'; git add reports/rapport-vague2-programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — clôture vague 2 : synthèse A13–A280 (476 tests verts, 13/13 portes I, 18 bugs réels corrigés, 6 formats/9 modules/3 capacités/34 commandes/36 clés de schémas), état 1099 fiches/1583 JSON" 2>&1 | tail -10) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Collecte du commit de clôture (sortie) et état Git
+
+- **job_output** `{"job_id": "bash-1187", "wait": false}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 8d8d9ae51] Programme I — clôture vague 2 : synthèse A13–A280 (476 tests verts, 13/13 portes I, 18 bugs réels corrigés, 6 formats/9 modules/3 capacités/34 commandes/36 clés de schémas), état 1099 fiches/1583 JSON
+ 19 files changed, 500 insertions(+), 44 deletions(-)
+ create mode 100644 journal/sessions/0f1e48d4-757c-4137-8a2e-fe6191a2ad3b/rapport.md
+ create mode 100644 journal/sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/rapport.md
+ create mode 100644 reports/rapport-vague2-programme-i.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -2 --oneline; git status --short | head -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Verify closure commit and worktree"}`
+
+  ```
+8d8d9ae51 Programme I — clôture vague 2 : synthèse A13–A280 (476 tests verts, 13/13 portes I, 18 bugs réels corrigés, 6 formats/9 modules/3 capacités/34 commandes/36 clés de schémas), état 1099 fiches/1583 JSON
+ae22f148d Programme I — vague 24 : A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées, A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, surrogates, seuil)
+?? tools/tests/interactions/test_fuzz_formats_rendre.py
+2026-12-16 16:04 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Test A282 (fuzz `formats.rendre`) pendant A285
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_fuzz_formats_rendre -v 2>&1 | tail -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Run A282 format rendering fuzz test", "timeoutMs": 60000}`
+
+  ```
+First list contains 86 additional elements.
+First extra element 0:
+"corps 12 format console-texte : exception non rattrapée UnicodeEncodeError: 'utf-8' codec can't encode character '\\ud800' in position 11: surrogates not allowed (corps={'type': 'document', 'titre': '\\ud800\\udfff', 'paragraphes': ['x\\ud800y'], 'liste': ['\\ud800']})"
+
+Diff is 25318 characters long. Set self.maxDiff to None to see it. : 86 anomalie(s) :
+  - corps 12 format console-texte : exception non rattrapée UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 11: surrogates not allowed (corps={'type': 'document', 'titre': '\ud800\udfff', 'paragraphes': ['x\ud800y'], 'liste': ['\ud800']})
+  - corps 12 format html : exception non rattrapée UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 11: surrogates not allowed (corps={'type': 'document', 'titre': '\ud800\udfff', 'paragraphes': ['x\ud800y'], 'liste': ['\ud800']})
+  - corps 12 format json-rsn : exception non rattrapée UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' in position 11: surrogates not allowed (corps={'type': 'document', 'titre': '\ud800\udfff', 'paragraphes': ['x\ud800y'], 'li
+… [1484 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic A282 : exceptions `formats.rendre` (surrogates) et correctif
+
+- **bash** `{"command": "grep -n \"def _corps\\|malform\\|surrogate\\|anomal\\|exception\" tools/tests/interactions/test_fuzz_formats_rendre.py | head -50; sed -n 1,220p tools/tests/interactions/test_fuzz_formats_rendre.py | tail -120", "description": "Inspect A282 fuzz test to enumerate anomalies"}`
+
+  ```
+2:"""test_fuzz_formats_rendre.py — fuzz A282 de `formats.rendre` sur corps malformés.
+4:Génère 150 corps malformés déterministes avec `random.Random(20261216)` et
+6:`html`, `json-rsn`, `markdown`, `xml`, `csv`). Vérifie qu'aucune exception ne
+66:    """Les quinze familles de corps malformés demandées par A282."""
+98:        # 12 : chaînes avec surrogate isolé
+112:def generer_corps_malformes(seed: int = SEED, n: int = N_CORPS) -> list:
+113:    """Génère exactement `n` corps malformés, déterministes pour `seed`."""
+131:def _resume(anomalies: list, limite: int = 8) -> str:
+132:    morceaux = [f"{len(anomalies)} anomalie(s) :"]
+133:    for a in anomalies[:limite]:
+135:    if len(anomalies) > limite:
+136:        morceaux.append(f"  ... et {len(anomalies) - limite} autre(s)")
+144:        cls.corps = generer_corps_malformes()
+149:        self.assertEqual(generer_corps_malformes(), self.corps)
+151:    def test_fuzz_corps_malformes_sans_exception_ni_corruption(self):
+152:        anomalies: list[str] = []
+158:                    anomalies.append(
+159:                        f"corps {i} format {fid} : exception non rattrapée "
+163:                    anomalies.append(f"corps {i} format {fid} 
+… [6595 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def rendre\\|def lire\\|def valide_corps\\|def empreinte\\|def _valide\\|class .*Format\\|def _env\\|def enveloppe\" tools/interactions/formats.py | head -50; sed -n 1,120p tools/interactions/formats.py | tail -80; sed -n 450,560p tools/interactions/formats.py", "description": … [44 caractères tronqués]`
+
+  ```
+66:class FormatBase:
+76:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+79:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+108:class ConsoleTexte(FormatBase):
+121:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+143:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+210:class Html(FormatBase):
+221:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+235:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+254:class JsonRsn(FormatBase):
+261:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+270:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+274:class Markdown(FormatBase):
+284:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+306:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+322:class Xml(FormatBase):
+331:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+341:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+418:class Csv(FormatBase):
+430:    de
+… [8056 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 0f1e48d4-757c-4137-8a2e-fe6191a2ad3b sent a message: 
+Corps/cas : 150 corps malformés ×6 formats = 900 appels `F.rendre`, + 12 corps invalides ×6 = 72 (tous refus nommés) + 1 document valide ×6 = 6 (relecture fidèle) = 978 cas.
+Temps : 0,161 s au total (unittest : 0,031 s), < 5 s.
+Sortie exacte unittest : `Ran 4 tests in 0.031s` / `FAILED (failures=1)` (3 ok, `test_fuzz_corps_malformes_sans_exception_ni_corruption` FAIL : `AssertionError: 86 anomalie(s)`).
+Bugs (scénario/attendu/obtenu) : (1) chaîne à surrogate isolé `\ud800` (14 corps ×6 = 84 cas) → attendu enveloppe/refus nommé, obtenu `UnicodeEncodeError` non rattrapée dans `empreinte`/`canon_json` (`commun.py:49`, via `formats.py:614` ou `:616`) pour les 6 formats ; (2) `\x00` dans le titre XML (2 corps) → attendu surface relisible ou refus, obtenu `ok=True` puis `F.lire(surface,"xml")` en `FORMAT_ILLISIBLE` (XML mal formé, sortie silencieusement corrompue).
+Fichier créé : `tools/tests/interactions/test_fuzz_formats_rendre.py` ; aucun autre fichier modifié, aucun commit.
+
+### 👤 Utilisateur
+
+Background subagent 0f1e48d4-757c-4137-8a2e-fe6191a2ad3b finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A282.
+
+Corps/cas : 150 corps malformés ×6 formats = 900 appels `F.rendre`, + 12 corps invalides ×6 = 72 (tous refus nommés) + 1 document valide ×6 = 6 (relecture fidèle) = 978 cas.
+Temps : 0,161 s au total (unittest : 0,031 s), < 5 s.
+Sortie exacte unittest : `Ran 4 tests in 0.031s` / `FAILED (failures=1)` (3 ok, `test_fuzz_corps_malformes_sans_exception_ni_corruption` FAIL : `AssertionError: 86 anomalie(s)`).
+Bugs (scénario/attendu/obtenu) : (1) chaîne à surrogate isolé `\ud800` (14 corps ×6 = 84 cas) → attendu enveloppe/refus nommé, obtenu `UnicodeEncodeError` non rattrapée dans `empreinte`/`canon_json` (`commun.py:49`, via `formats.py:614` ou `:616`) pour les 6 formats ; (2) `\x00` dans le titre XML (2 corps) → attendu surface relisible ou refus, obtenu `ok=True` puis `F.lire(surface,"xml")` en `FORMAT_ILLISIBLE` (XML mal formé, sortie silencieusement corrompue).
+Fichier créé : `tools/tests/interactions/test_fuzz_formats_rendre.py` ; aucun autre fichier modifié, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Correction A283 des bugs A282 (`formats.rendre` : surrogates UTF-8 et caractères interdits XML)
+
+- **bash** `{"command": "sed -n 335,370p tools/interactions/formats.py; sed -n 595,640p tools/interactions/formats.py", "description": "Inspect Xml.rendre and formats.rendre wrapper"}`
+
+  ```
+except (ET.ParseError, ValueError, LookupError, TypeError) as exc:
+            raise Refus("FORMAT_ILLISIBLE", f"XML invalide : {exc}") from exc
+        titre, paragraphes, liste = _lire_document_xml(racine)
+        return {"type": "document", "titre": titre, "paragraphes": paragraphes,
+                "liste": liste}, langue
+
+    def rendre(self, corps: dict, langue: str | None = None) -> str:
+        titre = _echappe_xml(corps["titre"])
+        paragraphes = "".join(f"<p>{_echappe_xml(p)}</p>" for p in corps["paragraphes"])
+        liste = "".join(f"<item>{_echappe_xml(x)}</item>" for x in corps["liste"])
+        return (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            f"<document><titre>{titre}</titre>"
+            f"<paragraphes>{paragraphes}</paragraphes>"
+            f"<liste>{liste}</liste></document>\n"
+        )
+
+
+def _refuse_xml(message: str) -> None:
+    raise Refus("FORMAT_ILLISIBLE", message)
+
+
+def _verifie_element_simple(el: ET.Element, role: str) -> str:
+    """Un élément feuille sans attribut ni enfant, dont seul le texte est permis."""
+    if not isinstance(el.tag, str):
+        _refuse_xml(f"balise XML inconnue dans <{role}>")
+    if el.attrib:
+
+… [2889 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A283 : validation UTF-8 des corps et caractères XML interdits à l'écriture
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    if not isinstance(corps[\"titre\"], str):\n        raise Refus(\"CORPS_INVALIDE\", \"titre non textuel\")\n    for cle in (\"paragraphes\", \"liste\") … [2202 caractères tronqués]`
+
+  ```
+doctype-parametre-interne : 0.000085
+xxe-titre : 0.000046
+xxe-paragraphe : 0.000053
+xxe-liste : 0.000038
+nul : 0.000033
+controle-01 : 0.000047
+attribut-document : 0.000035
+attribut-titre : 0.000040
+attribut-p : 0.000041
+attribut-item : 0.000047
+texte-avant-racine : 0.000027
+texte-apres-racine : 0.000031
+texte-dans-document : 0.000028
+plusieurs-racines : 0.000030
+deux-document-racines : 0.000029
+racine-inconnue : 0.000027
+1000-p-dans-paragraphes : 0.000500
+1000-item-dans-liste : 0.000508
+1000-balises-inconnues-dans-titre : 0.000416
+total des appels mesurés : 0.003268
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du résultat des tests A282/A283
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_fuzz_formats_rendre tools.tests.interactions.test_formats tools.tests.interactions.test_format_xml tools.tests.interactions.test_format_xml_securite tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_propriete … [214 caractères tronqués]`
+
+  ```
+code=0 total des appels mesurés : 0.003406
+Ran 39 tests in 0.764s
+OK
+2026-12-16 16:05 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A282/A283 et point A285 pendant la clôture
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_http_brut_malforme.py 2>/dev/null || true; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old, … [1960 caractères tronqués]`
+
+  ```
+2026-12-16 16:05 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A282/A283 (fuzz formats.rendre + correctifs UTF-8/XML)
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/interactions/formats.py tools/tests/interactions/test_fuzz_formats_rendre.py reports/rapport-i01-formats.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/ses … [324 caractères tronqués]`

@@ -9,10 +9,10 @@
 | Début | 2026-12-16 16:01 |
 | Durée | 0.0 h |
 | Tours | 1 |
-| Messages | 6 |
-| Appels d'outils | 3 |
-| Fichiers touchés | 0 |
-| Commandes | 1 |
+| Messages | 12 |
+| Appels d'outils | 8 |
+| Fichiers touchés | 1 |
+| Commandes | 4 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,14 +25,25 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A282 : créer UNIQUEMENT `tools/te … [1657 caractères tronqués]
 
-*3 appels d'outils.* Actions notables :
+*8 appels d'outils.* Actions notables :
 
 - read
 - bash — Probe rendre behavior on edge cases
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_formats_rendre.py`
+- bash — Run fuzz unittest and time it
+- bash — Summarize anomaly categories from fuzz corpus
+- bash — Check only new test file is shown
+- send_message
 
 **Synthèse produite :**
 
-⏵ Vérification rapide du comportement de `rendre` sur les cas limites clés.
+⏵ Compte rendu final de la mission A282.
+
+Corps/cas : 150 corps malformés ×6 formats = 900 appels `F.rendre`, + 12 corps invalides ×6 = 72 (tous refus nommés) + 1 document valide ×6 = 6 (relecture fidèle) = 978 cas.
+Temps : 0,161 s au total (unittest : 0,031 s), < 5 s.
+Sortie exacte unittest : `Ran 4 tests in 0.031s` / `FAILED (failures=1)` (3 ok, `test_fuzz_corps_malformes_sans_exception_ni_corruption` FAIL : `AssertionError: 86 anomalie(s)`).
+Bugs (scénario/attendu/obtenu) : (1) chaîne à surrogate isolé `\ud800` (14 corps ×6 = 84 cas) → attendu enveloppe/refus nommé, obtenu `UnicodeEncodeError` non rattrapée dans `empreinte`/`canon_json` (`commun.py:49`, via `formats.py:614` ou `:616`) pour les 6 formats ; (2) `\x00` dans le titre XML (2 corps) → attendu surface relisible ou refus, obtenu `ok=True` puis `F.lire(surface,"xml")` en `FORMAT_ILLISIBLE` (XML mal formé, sortie silencieusement corrompue).
+Fichier créé : `tools/tests/interactions/test_fuzz_formats_rendre.py` ; aucun autre fichier modifié, aucun commit.
 
 ## 3. Travail accompli
 
@@ -40,8 +51,18 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_formats_rendre.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
 - **T1** Probe rendre behavior on edge cases
+- **T1** Run fuzz unittest and time it
+- **T1** Summarize anomaly categories from fuzz corpus
+- **T1** Check only new test file is shown
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : Counter({'exception:UnicodeEncodeError': 84, 'illisible:xml:FORMAT_ILLISIBLE': 2}) exemples exceptions: (12, 'console-texte', 'UnicodeEncodeError', "'utf-8' codec can't encode character '\\ud800' in p
 
