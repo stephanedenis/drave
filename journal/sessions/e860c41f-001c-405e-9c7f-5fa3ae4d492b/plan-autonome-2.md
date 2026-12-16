@@ -66,7 +66,7 @@ seul le principal commite après relecture et portes.
 **État** : 13 portes I vertes ; paquet 12/12 ; docs 1098 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours ≤ 2000 mots ; commits fréquents ; aucun fichier de l'autre session touché.
 
 
-## 6. Bilan au 2026-12-16 15 h 20
+## 6. Bilan au 2026-12-16 14 h 35
 
 - **Vagues 4–10** : A94 (chaînes promotion), A109 (concurrence sessions, 80/32/8), A110 (serveur queue 128, Origin https), A113 (CLI 6 formats, 33 appels), A116 (UI exemples HTTP), A118/A123/A177 (promotion HTTP + sidecar + JSONL réécrit sous D1), A121r (360 surfaces fuzz + 120 roundtrips), A124 (CLI sidecar, 17 sous-processus), A127 (paquet 19 tests), A132/A146 (sidecar corrompu → `DICTIONNAIRE_ACTIF_INVALIDE`), A141 (route diagnostic), A145 (schéma diagnostic), A148 (CLI sessions typées), A149/A150 (fuzz routeur 250 requêtes + 3 bords), A168 (exécuteur HTTP 3 capacités), A171 (fuzz CLI 80 invocations), A172/A173 (fuzz shell + correctif JSON cassé), A175 (promotions concurrentes 4/4).
 - **Correctifs réels trouvés par le fuzz/propriétés** : détection HTML par préfixe ; `ValueError` JSON entiers >4300 chiffres ; `budget.noeuds > max_noeuds` ; sidecar actif non persisté/réécrit ; sidecar corrompu silencieux ; shell tué par JSON cassé ; entiers géants/format non textuel/TTL énorme dans le routeur ; CSV vs console.
@@ -74,7 +74,7 @@ seul le principal commite après relecture et portes.
 - **État** : 13 portes I vertes (dernière passe large : 287 tests interactions OK hors natif DRVM), produit/jeux/bloc-maths verts, paquet 12/12, docs 1098 fiches / 1583 JSON / 155 docs / 112 portes, en-cours 1977 mots.
 
 
-## 7. Bilan au 2026-12-16 16 h 00
+## 7. Bilan au 2026-12-16 15 h 00
 
 - **Vagues 11–16** : A180 fuzz JSONL Socle (8 tests, `SOCLE_CORROMPU`), A181 validation stricte snapshots Sessions (6 tests, 9 sous-cas corrigés), A183/A190 concurrence inter-processus promotions (verrou `flock` `.lock`, 2/2, 3 tests), A187 TLS+rôles+allowlist (6 tests), A199 cohérence catalogue/diagnostic (15 tests), A201 parcours complet TLS/6 formats/promotion/sessions/redémarrage (3,9 s), A204 CLI validation, A206 artefacts 0600 (6 tests), A207/A224 shell typé + socle mémoire partagé (5 tests), A209 sécurité XML (8 tests), A215 détection XML DOCTYPE, A221 API sidecar corrompu (3 tests), A222 fuzz validation, A223 serveur CLI bout en bout (5 tests), A225–A227 en cours.
 - **Derniers correctifs réels** : A190 verrou inter-processus (25/30 pertes silencieuses → 2/2), A181 refus `SESSIONS_ILLISIBLE` sur snapshots malformés, A215 détection `<!DOCTYPE document>` → xml, A224 socle mémoire partagé par processus (shell/serveur sans `--socle`), A172 shell survit aux JSON cassés, A150 bords routeur (entiers géants/format non textuel/TTL énorme).

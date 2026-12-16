@@ -119,6 +119,13 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A252/A254/A259 (16/12)** : `test_http_limites_corps.py` (6 tests, 1,08 s : Content-Length
+  absent/0/négatif/non numérique → 400, corps JSON invalide/liste → 400, corps > 1 Mio → 413
+  `CORPS_TROP_GRAND` sans blocage, santé après chaque groupe) ; `test_proprietes_formats_v2.py`
+  (6 tests, 0,26 s : 60 corps × 6 formats = 360 cas fidélité/miroir/empreinte/annotation/
+  détection/déterminisme + 18 négatifs + XML DOCTYPE, aucun bug) ; `test_charge_http_finale.py`
+  (5 tests, 0,96 s : **200 requêtes** 8 threads × 25 → 180×200, 20×404 nommés, 0×500,
+  p50 9,84 ms / p95 60,25 ms / max 87,59 ms, serveur sain, arrêt <2 s).
 - **A248/A251 (16/12)** : `test_api_enveloppes_valides.py` (5 tests, 0,69 s : GET sante/version/
   capacites/diagnostic/UI/404, 17 commandes POST, REST sessions, refus 401/403/400/422/404/JSON
   cassé ; toutes enveloppes `drave.reponse` valides, aucune 500) a révélé **2 schémas

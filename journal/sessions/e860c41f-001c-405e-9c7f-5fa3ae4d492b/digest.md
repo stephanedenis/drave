@@ -21468,3 +21468,209 @@ tests code=0 OK
 ⏵ Commit A248/A251 (enveloppes API + schémas info/dictionnaire)
 
 - **bash** `{"command": "git status --short | head -20; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/schemas/drave-info-v1.json tools/schemas/drave-dictionnaire-v1.json tools/tests/interactions/test_api_enveloppes_valides.py tools/tests/interactions/test_schemas_metadonnees.py t … [516 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M reports/rapport-i10-interfaces.md
+ M tools/tests/interactions/test_coherence_catalogue_diagnostic.py
+ M tools/tests/interactions/test_schemas_metadonnees.py
+?? tools/schemas/drave-dictionnaire-v1.json
+?? tools/schemas/drave-info-v1.json
+?? tools/tests/interactions/test_api_enveloppes_valides.py
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1057]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large finale de tous les tests d'interaction (nouveaux inclus) en arrière-plan
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $( … [283 caractères tronqués]`
+
+  ```
+started background job bash-1058
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 20 : 3 sous-agents compacts (limites HTTP/corps, propriétés 6 formats, charge mixte 200 requêtes)
+
+- **subagent** `{"description": "A252 limites corps HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A252 compacte : créer UNIQUEMENT `tools/tests/interactions/test_http_limites_corps.py` (unittest stdlib, français, <8 s). Ne modifie AUCUN autre fichier, ne commit pas. … [950 caractères tronqués]`
+- **subagent** `{"description": "A254 propriétés 6 formats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A254 compacte : créer UNIQUEMENT `tools/tests/interactions/test_proprietes_formats_v2.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fich … [1080 caractères tronqués]`
+- **subagent** `{"description": "A259 charge HTTP mixte", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A259 compacte : créer UNIQUEMENT `tools/tests/interactions/test_charge_http_finale.py` (unittest stdlib, français, <10 s). Ne modifie AUCUN autre fichier, ne commit pas. … [1072 caractères tronqués]`
+
+  ```
+started subagent d4a25f15-6589-4425-8335-032d8c12e634
+  ```
+
+
+  ```
+started subagent 94c115ce-2ecd-467a-ba4d-eacecb10eb5e
+  ```
+
+
+  ```
+started subagent 34ffd6df-eb0d-417f-a97d-01d6447cbc71
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe large finale (tous tests) pendant la vague 20
+
+- **job_output** `{"job_id": "bash-1058", "wait": true, "timeout_ms": 180000}`
+
+  ```
+broad_final code=0   serveur            : arrêt propre True (thread arrêté True, socket fermé True)   ✅ porte perf verte : nombres finis/positifs, p95 raisonnable, refus stable, serveur arrêté proprement   écrit : /tmp/tmps48ryded/perf.json 
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comptage des tests finaux et collecte du commit A248/A251
+
+- **job_output** `{"job_id": "bash-1057", "wait": true, "timeout_ms": 120000}`
+
+  ```
+26 files changed, 980 insertions(+), 47 deletions(-)
+ create mode 100644 journal/2026-12-16/moteur.md
+ create mode 100644 journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/rapport.md
+ create mode 100644 journal/sessions/94c115ce-2ecd-467a-ba4d-eacecb10eb5e/rapport.md
+ create mode 100644 journal/sessions/d4a25f15-6589-4425-8335-032d8c12e634/rapport.md
+ create mode 100644 tools/schemas/drave-dictionnaire-v1.json
+ create mode 100644 tools/schemas/drave-info-v1.json
+ create mode 100644 tools/tests/interactions/test_api_enveloppes_valides.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "grep -E \"^Ran |^OK|FAILED\" /tmp/broad_final.log | tail -5; git log -2 --oneline; git status --short | head -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Check broad test count and repository state"}`
+
+  ```
+Ran 427 tests in 99.409s
+OK
+573529403 Programme I — vague 19 : A248 enveloppes API validées (5 tests), A251 schémas drave.info et drave.dictionnaire (19 fichiers, 36 clés)
+336d1da0d Programme I — vague 19 : A227r fuzz HTTP 82 requêtes sans 500, A247/A250 cibles noyau + reference_git validée (6 tests)
+?? tools/tests/interactions/test_http_limites_corps.py
+2026-12-16 15:22 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale des 13 portes I après A251 (en arrière-plan) pendant la vague 20
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 240 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [125 caractères tronqués]`
+
+  ```
+started background job bash-1063
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe finale des 13 portes I et de la vague 20
+
+- **job_output** `{"job_id": "bash-1063", "wait": true, "timeout_ms": 240000}`
+
+  ```
+format code=0 (0s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (1s) ✅ porte modules verte
+interfaces code=0 (8s) ✅ porte interfaces verte
+executeur code=0 (0s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (1s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (100s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (20s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent d4a25f15-6589-4425-8335-032d8c12e634 sent a message: 
+A252 terminé. Fichier créé uniquement : tools/tests/interactions/test_http_limites_corps.py (aucun autre fichier modifié, pas de commit). 6 tests unittest stdlib français sur serveur éphémère 127.0.0.1:0 sans jeton via http.client/socket : CL absent/0/corps vide -> 400 REQUETE_INVALIDE ; JSON invalide/liste -> 400 REQUETE_INVALIDE ; corps valide {"commande":"sante","params":{}} -> 200 ; CL 1 Mio+1, 2 Mio, 10 Mio déclarés sans corps complet -> 413 CORPS_TROP_GRAND ; CL 999999999999 sans corps puis fermeture -> 413 ; CL négatif "abc"/12.5 -> 400 REQUETE_INVALIDE ; santé GET /api/v1/sante -> 200 après chaque groupe ; arrêt propre <2 s sans thread résiduel. Aucun 500/Traceback, aucun blocage, durée mesurée 1.083 s (temps total 1.30 s). Sortie exacte : "Ran 6 tests in 1.083s / OK". Bug rencontré : aucun côté serveur. Note : git status montre aussi un fichier non lié test_charge_http_finale.py déjà présent, non touché par moi.
+
+### 👤 Utilisateur
+
+Background subagent d4a25f15-6589-4425-8335-032d8c12e634 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A252.
+
+Cas : CL absent/0/corps vide, JSON invalide/liste, corps valide sante, CL 1 Mio+1/2 Mio/10 Mio déclarés sans envoi complet, CL énorme sans corps puis fermeture, CL négatif/non numérique (`abc`, `12.5`), santé après chaque groupe, arrêt propre.
+Codes : 400 `REQUETE_INVALIDE`, 413 `CORPS_TROP_GRAND`, 200 pour `sante` ; jamais 500/Traceback ni blocage.
+Temps : `Ran 6 tests in 1.083s` / `OK` (total 1.30 s), arrêt <2 s.
+Bugs : aucun bug serveur constaté ; `git status` montre un autre fichier non lié préexistant non modifié.
+Fichier créé uniquement : `tools/tests/interactions/test_http_limites_corps.py` — aucun autre fichier modifié, pas de commit.
+
+### 👤 Utilisateur
+
+Agent 34ffd6df-eb0d-417f-a97d-01d6447cbc71 sent a message: 
+A259 terminé : fichier créé `tools/tests/interactions/test_charge_http_finale.py` uniquement (aucun autre fichier modifié, pas de commit).
+200 requêtes HTTP (8 threads × 25, serveur éphémère 127.0.0.1:0 sans jeton, socle/sessions temporaires, queue 128) : 10 types × 20, déterministe 200/200 réponses.
+Codes : 180 × 200, 20 × 404 (CHEMIN_INCONNU nommé), 0 × 422, 0 × 500, 0 Traceback ; enveloppes JSON `schema`/`statut` valides ; santé après charge 200.
+Latences (1re exécution) : p50=9.840 ms, p95=60.246 ms, max=87.590 ms ; arrêt propre <2 s, 0 thread résiduel ; durée totale 0.963 s.
+Sortie unittest exacte : `Ran 5 tests in 0.963s` / `OK` (5 tests ok). Bugs : aucun.
+Contrôle négatif validé : 20 refus 404 nommés (≥10) et 0 réponse 500.
+
+### 👤 Utilisateur
+
+Background subagent 34ffd6df-eb0d-417f-a97d-01d6447cbc71 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final A259.
+
+- Fichier créé : `tools/tests/interactions/test_charge_http_finale.py` uniquement, aucun autre fichier modifié, pas de commit.
+- Requêtes : 200 HTTP (8 threads × 25, serveur éphémère `127.0.0.1:0` sans jeton, socle/sessions temporaires, queue 128), mélange déterministe 10 types × 20.
+- Codes : 180 × 200, 20 × 404 (`CHEMIN_INCONNU` nommé), 0 × 422, 0 × 500, 0 Traceback ; enveloppes JSON `schema`/`statut` valides ; santé après charge 200.
+- Latences : p50 = 9.840 ms, p95 = 60.246 ms, max = 87.590 ms ; arrêt propre < 2 s, 0 thread résiduel ; durée totale 0.963 s.
+- Sortie unittest exacte : `Ran 5 tests in 0.963s` / `OK` (5 tests ok). Bugs : aucun.
+- Contrôle négatif : 20 refus 404 nommés (≥ 10) et 0 réponse 500.
+
+### 👤 Utilisateur
+
+Agent 94c115ce-2ecd-467a-ba4d-eacecb10eb5e sent a message: 
+Mission A254 terminée. Fichier créé UNIQUEMENT : tools/tests/interactions/test_proprietes_formats_v2.py (aucun autre fichier modifié, aucun commit).
+Corpus : 60 corps `document`, seed 20261216 ; 360 cas (60×6 formats : fidélité lire/rendre, miroir exact + surface canonique, empreinte, annotations format/empreinte, détection, déterminisme 2 appels) + 18 contrôles négatifs (3/format, refus nommé, aucune exception) + 2 cas XML `<!DOCTYPE document>` (A215).
+Temps : Ran 6 tests in 0.256s ; /usr/bin/time 0.36 s (<8 s).
+Sortie exacte unittest : 6 tests OK — test_controles_negatifs_par_format, test_detecte_et_determinisme, test_miroir_exact_et_surface_canonique, test_registre_corpus_et_seed, test_rendre_lire_fidele_empreinte_et_annotations, test_xml_doctype_document_a215 ; `Ran 6 tests in 0.256s` / `OK`.
+Bugs : aucun détecté ; les 6 formats sont fidèles sur les 60 corps aléatoires et XML avec DOCTYPE est lu/détecté `xml`.
+Aucun commit effectué.
+
+### 👤 Utilisateur
+
+Background subagent 94c115ce-2ecd-467a-ba4d-eacecb10eb5e finished and will do no further work unless you send it more.
+Its closing message:
+Fichier créé : `tools/tests/interactions/test_proprietes_formats_v2.py` (aucun autre fichier modifié, aucun commit).
+Corpus : 60 corps `document`, seed `20261216` ; 360 cas fidélité/miroir/empreinte/annotation/détection/déterminisme + 18 contrôles négatifs (3/format) + 2 cas XML `<!DOCTYPE document>` (A215).
+Temps : 0,256 s (unittest) / 0,36 s (`/usr/bin/time`), < 8 s.
+Sortie exacte unittest : 6 tests `ok` ; `Ran 6 tests in 0.256s` / `OK`.
+Bugs : aucun détecté ; les 6 formats sont fidèles sur les 60 corps aléatoires, et le XML avec DOCTYPE est lu/détecté `xml`.
+Aucun commit effectué.
+
+### 🤖 Assistant
+
+⏵ Vague 21 : 3 sous-agents compacts (fuzz détection formats, fuzz actions, 12 actions via exécuteur) + intégration vague 20
+
+- **subagent** `{"description": "A269 fuzz détection formats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A269 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_detection_formats.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne com … [1020 caractères tronqués]`
+- **subagent** `{"description": "A270 fuzz actions détection", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A270 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_actions_detection.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne com … [1266 caractères tronqués]`
+- **subagent** `{"description": "A263 12 actions executeur", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A263 : créer UNIQUEMENT `tools/tests/interactions/test_executeur_12_actions.py` (unittest stdlib, français, <8 s). Ne modifie AUCUN autre fichier, ne commit  … [1536 caractères tronqués]`
+
+  ```
+started subagent af220fb8-e300-4565-a66e-2ac5604c62f6
+  ```
+
+
+  ```
+started subagent 95cc9a70-4d64-412e-a281-b10a0db44f88
+  ```
+
+
+  ```
+started subagent 099fab7a-65ee-4083-95dc-737083ac34d3
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A248/A2 … [2999 caractères tronqués]`
