@@ -9,10 +9,10 @@
 | Début | 2026-12-16 13:41 |
 | Durée | 0.0 h |
 | Tours | 1 |
-| Messages | 8 |
-| Appels d'outils | 10 |
-| Fichiers touchés | 0 |
-| Commandes | 8 |
+| Messages | 13 |
+| Appels d'outils | 14 |
+| Fichiers touchés | 1 |
+| Commandes | 10 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A44 : créer UNIQUEMENT `tools/tests/intera … [2224 caractères tronqués]
 
-*10 appels d'outils.* Actions notables :
+*14 appels d'outils.* Actions notables :
 
 - bash — Vérifier branche et état git
 - read
@@ -36,10 +36,20 @@
 - bash — Tester refus, inconnue et absence de jeton
 - bash — Tester actions, exec, shell/serve, shlex et socle
 - bash — Tester exec avec sortie JSON
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_shell_console.py`
+- bash — Lancer le test unittest du shell en mode verbeux
+- bash — Vérifier le fichier créé et l'état git
+- send_message
 
 **Synthèse produite :**
 
-⏵ Mesure du temps et test des commandes étendues restantes.
+A44 terminé.
+
+- **Fichier créé uniquement** : `tools/tests/interactions/test_shell_console.py` (non commité, non tracké).
+- **Commande de vérification** : `python3 -m unittest tools.tests.interactions.test_shell_console -v` → `Ran 6 tests in 1.247s` / `OK` (1,35 s mesuré).
+- **Couverture** : démarrage/ligne par ligne/`quitter` code 0 ; 9 commandes simples non vides (`sante`, `version`, `capacites`, `aide`, `format lire`, `action interpreter`, `module route`, `maths calculer`, `exec`) ; continuité après commande inconnue, refus métier et ligne `shlex` illisible ; groupes étendus `socle`/`promotion` et persistance en processus `session creer --json` → `session lister --json` (session `sess-1` visible, `n=1`) ; EOF/Ctrl-D et stdin vide sans blocage ; absence de fuite de `DRAVE_API_TOKEN` et aucun fichier écrit en répertoire temporaire.
+- **Limites/écarts** : aucun bug réel. Observation mineure : en mode humain `session creer`/`session lister` n'affichent que `session.creer : ok`/`session.lister : ok` ; `--json` sur la ligne est nécessaire pour voir le détail. `serve` et `shell` dans le shell sont refusés proprement.
+- **Aucun autre fichier modifié**, aucun commit.
 
 ## 3. Travail accompli
 
@@ -47,6 +57,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_shell_console.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -58,6 +69,8 @@
 - **T1** Tester refus, inconnue et absence de jeton
 - **T1** Tester actions, exec, shell/serve, shlex et socle
 - **T1** Tester exec avec sortie JSON
+- **T1** Lancer le test unittest du shell en mode verbeux
+- **T1** Vérifier le fichier créé et l'état git
 
 ## 5. Erreurs rencontrées
 

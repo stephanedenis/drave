@@ -109,6 +109,12 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A44/A46/A48 (16/12)** : `test_shell_console.py` (6 tests, 1,25 s : démarrage/ligne par
+  ligne/`quitter`, 9 commandes simples, continuité après commande inconnue/refus/ligne
+  illisible, groupes étendus `socle`/`promotion`/`session` persistants en processus, EOF sans
+  blocage, aucune fuite de `DRAVE_API_TOKEN` ni fichier écrit) ; **A46** `charger_schemas()`
+  charge tous les `drave-*.json` (annotation v1/v2 conservées sous `@1`/`@2`, v2 par défaut,
+  sélection par `version`) ; **A48** exemples complets Markdown/promotion/session dans le guide.
 - **A35 (16/12)** : `test_doc_exemples.py` (9 tests, 3,5 s) : 21 lignes console du guide parsées, 4 commandes JSON dans `C.COMMANDES`, 16 exemples console exécutés en sous-processus (statut `ok`), 1 refus documenté `TRADUCTION_NON_FIDELE`, 2 contrôles négatifs, 13 portes/3 modules/26 tests du guide présents.
 - **A36 (16/12)** : la console CLI lit `DRAVE_SESSIONS` et `DRAVE_SOCLE` : les sessions et le
   socle persistent entre processus (`test_cli_persistance.py` : 2 tests, 0,82 s ; création dans
@@ -138,7 +144,8 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   schémas intérieurs pour **33/34 commandes** en `ok` (les 7 `session.*` en processus ; seule
   `traduire` n'a pas de cas `ok` en un appel : refus honnête `TRADUCTION_NON_FIDELE` ou
   professeur indisponible, ce qui est exercé) + 6 contrôles négatifs + validateur cassé rejeté ;
-  note : `charger_schemas()` écrase `drave.annotation` (v1 puis v2, v2 gagne) — non bloquant,
-  les `rsn_source` de `traduire` portent v1 et ne sont pas des enveloppes de réponse.
+  **A46 (16/12)** : `charger_schemas()` conserve les deux versions sous `nom@version`
+  (`drave.annotation@1`, `@2`) et sélectionne par le champ `version` ; `drave.annotation` pointe
+  la v2 (test `test_validation_schemas`).
   `tools/interactions/diagnostic.py` : **15/15** contrôles (5 formats, 8 modules) (formats, modules, routes, schémas,
   34 commandes, dictionnaire valide, refus dictionnaire invalide), 3 tests, CLI `--porte`/`--json`.

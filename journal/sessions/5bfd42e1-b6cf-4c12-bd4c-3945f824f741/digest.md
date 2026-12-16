@@ -22135,3 +22135,17 @@ MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
 ⏵ Attente (9 min) des variantes naturelles finales
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -3", "description": " … [60 caractères tronqués]`
+
+  ```
+13:40:26
+pas 3200 · perte 0.2104 · 540s
+pas 3800 · perte 0.1519 · 534s
+  48242       09:13 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+  48243       09:13 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_mix_lr1e4_16000.pt --pas 16000 --lr 1e-4 --seed 1 --device cuda --maxlen 272
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — variantes finales (lr 1e-4, init gabarits)
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log", "description": "Check final natural training progress", "timeoutMs": 600000}`

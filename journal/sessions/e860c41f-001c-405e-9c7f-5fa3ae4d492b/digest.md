@@ -13859,3 +13859,157 @@ docs/pilotage/backlog/I05-modules.md:4:> **Lig
 ⏵ Commit A17 XML, A35 guide, A36 CLI et rapports I09 sur 5 formats
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('- **Heartbeat** : 2026-12-16 13:40 EST','- **Heartbeat** : 2026-12-16 13:50 EST')\ns += \"\\n## V … [2750 caractères tronqués]`
+
+  ```
+2026-12-16 13:39 EST
+  revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1974 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-493]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 3 : 4 sous-agents (audit sécurité, propriétés promotion, contrats API HTTP, shell) + guide/validation côté principal
+
+- **subagent** `{"description": "A39 audit sécurité", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A39 : créer UNIQUEMENT `tools/interfaces/audit_securite.py`, `tools/tests/interactions/test_audit_securite.py`, `reports/rapport-i10e-securite.md`, `reports/i10e-securite.js … [2629 caractères tronqués]`
+- **subagent** `{"description": "A40 propriétés promotion", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A40 : créer UNIQUEMENT `tools/tests/interactions/test_proprietes_promotion.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne com … [2027 caractères tronqués]`
+- **subagent** `{"description": "A42 contrats API HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A42 : créer UNIQUEMENT `tools/tests/interactions/test_api_contrats.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit pas, ne … [1962 caractères tronqués]`
+- **subagent** `{"description": "A44 shell console persistant", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A44 : créer UNIQUEMENT `tools/tests/interactions/test_shell_console.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit … [1677 caractères tronqués]`
+
+  ```
+started subagent bc0161d3-ba02-4419-bd8a-0dcb7fa884ea
+  ```
+
+
+  ```
+started subagent 6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98
+  ```
+
+
+  ```
+started subagent d25141e8-c9f9-43ed-bc13-023a0e451d60
+  ```
+
+
+  ```
+started subagent 78333d87-c544-44ea-be8f-710ec60a6705
+  ```
+
+### 🤖 Assistant
+
+⏵ A46 correction de la collision de schémas `drave.annotation` et A48 exemples complets du guide
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/validation.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def charger_schemas(dossier: pathlib.Path | str | None = None) -> dict[str, dict]:\n    \"\"\"Charge tous les `drave-*-v1.json` ; clé = `properties.sch … [4592 caractères tronqués]`
+
+  ```
+tests code=1 Ran 18 tests in 4.098s  FAILED (failures=2)
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des 2 échecs après A46/A48
+
+- **bash** `{"command": "grep -n -A12 \"FAIL\\|ERROR\" /tmp/tval.log | head -60", "description": "Inspect test failures after schema/guide changes"}`
+
+  ```
+3:FAIL: test_enveloppe_et_schema_inconnu (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_enveloppe_et_schema_inconnu)
+4-----------------------------------------------------------------------
+5-Traceback (most recent call last):
+6-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_validation_schemas.py", line 49, in test_enveloppe_et_schema_inconnu
+7-    self.assertIn("drave.annotation@2", schemas)
+8-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9-AssertionError: 'drave.annotation@2' not found in {'drave.action@1': {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'https://drave.local/schema/action-v1.json', 'title': 'drave.action v1', 'description': 'Une action RSN interprétée : corps typé (domaine, nature, verbe, cible, parametres) + enveloppe de capacité (préconditions, effets, permissions, confirmation, idempotence, annulation, statut, trace).', 'type': 'object', 'required': ['schema', 'version', 'operation', 'ok', 'format', 'refus'], 'additionalProperties': True, 'properties': {'schema': {'const': 'drave.action'}, 'version': {'const': 1}, 'operation': {'type': 'string', 'enum': ['interpreter', '
+… [35288 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A46 (inclure `drave-annotation-v2.json`) et A48 (exemple Markdown sans `$'...'`)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/validation.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('for p in sorted(base.glob(\"drave-*-v1.json\")):', 'for p in sorted(base.glob(\"drave-*.json\")):')\ns=s.replace('\"\"\"Charge tous les `drave-*-v1.json` … [891 caractères tronqués]`
+
+  ```
+tests code=0  OK   ✅ porte diagnostic verte : 15/15 contrôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A17/A35/A36 et point vague 3
+
+- **job_output** `{"job_id": "bash-493", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 d1390fde9] Programme I — A17 format XML (5 formats, 8 modules, I01 120/120, I05 8/8+13/13, I07 60 surfaces, robustesse 300, I09 DRVM 0,2/18 appels), A35 guide (9 tests), A36 CLI DRAVE_SESSIONS/DRAVE_SOCLE
+ 52 files changed, 1954 insertions(+), 203 deletions(-)
+ create mode 100644 journal/sessions/6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98/rapport.md
+ create mode 100644 journal/sessions/78333d87-c544-44ea-be8f-710ec60a6705/rapport.md
+ create mode 100644 journal/sessions/bc0161d3-ba02-4419-bd8a-0dcb7fa884ea/rapport.md
+ create mode 100644 journal/sessions/d25141e8-c9f9-43ed-bc13-023a0e451d60/rapport.md
+ create mode 100644 tools/tests/interactions/test_cli_persistance.py
+ create mode 100644 tools/tests/interactions/test_doc_exemples.py
+ create mode 100644 tools/tests/interactions/test_format_xml.py
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [running] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [running] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7fa
+… [36 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 78333d87-c544-44ea-be8f-710ec60a6705 sent a message: 
+A44 terminé — fichier créé UNIQUEMENT : `tools/tests/interactions/test_shell_console.py` (8275 octets, non tracké, non commité). Aucun autre fichier modifié par moi (git status conserve les modifications préexistantes d'autres sessions).
+
+Vérification : `python3 -m unittest tools.tests.interactions.test_shell_console -v`
+Résultat exact : `Ran 6 tests in 1.247s` / `OK` (TEMPS mesuré 1.35 s avec /usr/bin/time), très en dessous de 10 s.
+
+Tests et commandes couvertes (stdin scripté, sous-processus, timeout 10 s, env sans DRAVE_SOCLE/DRAVE_SESSIONS et sans secrets hérités, cwd racine sauf test secret en répertoire temporaire avec PYTHONPATH racine) :
+1. `test_demarre_lit_et_quitter_code_zero` : `sante`, `version`, `capacites`, `quitter` → sortie `sante : ok`, `version : ok`, `capacites : ok`, code 0, stderr vide.
+2. `test_commandes_simples_non_vides` : `sante`, `version`, `capacites`, `aide`, `format lire '<html>...' --format html`, `action interpreter 'jouer case:4' --format commande-console`, `module route --format html`, `maths calculer '2+2'`, `exec --requete '{"commande":"version","params":{}}'`, `quitter` → 9 lignes non vides, marqueurs attendus présents, code 0, stderr vide.
+3. `test_continue_apres_inconnue_refus_et_ligne_illisible` : `inconnue`, `format lire 'TITRE: x' --format inconnu`, `format lire "citation-non-fermee`, `serve`, `shell`, `sante`, `quitter` → code 0, dernière ligne stdout `sante : ok`, stderr contient `refus FORMAT_INCONNU`, `invalid choice: 'inconnue'`, `ligne illisible : No closing quotation`, et 2× `commande indisponible dans le shell`.
+4. `test_groupes_etendus_et_session_persistante_en_processus` : `socle version`, `promotion detecter --texte 'chat chat' --texte 'chat chat'`, `session creer --json`, `session lister --json`, `quitter` → `socle.version : ok`, `promotion.detecter : ok`; réponse JSON session.creer (statut ok, `session_id: "sess-1"`) puis session.lister (statut ok, `n: 1`, `sessions` contient `sess-1`) dans le MÊME processus. Le shell supporte donc bien les groupes étendus et la persistance inter-lignes en mémoire.
+5. `test_eof_et_quitter_sans_blocage` : `sante\nversion\n` sans `quitter` (EOF Ctrl-D) → code 0, stdout `sante : ok`/`version : ok`; stdin vide → code 0, stdout et stderr vides. Aucun blocage.
+6. `test_aucun_jeton_ni_secret_ecrit` : avec `DRAVE_API_TOKEN=jeton-secret-A44-ne-doit-pas-fuiter` et `DRAVE_JETONS_FICHIER` dans un TemporaryDirectory, script `sante`, `aide`, `serve`, `session creer`, `quitter` exécuté avec cwd=temp → code 0, marqueur absent de stdout/stderr, `Bearer` absent, répertoire temporaire vide (aucun fichier écrit).
+
+Limites/écarts : aucun bug réel (pas de crash, blocage ni code de sortie faux). Observation mineure : en mode humain, `session creer`/`session lister` n'affichent que `session.creer : ok` / `session.lister : ok` sans détail ; il faut `--json` sur la ligne pour voir le session_id et le listage. `serve` et `shell` tapés dans le shell sont refusés proprement (`commande indisponible dans le shell`). Le produit n'a pas été modifié.
+
+### 👤 Utilisateur
+
+Background subagent 78333d87-c544-44ea-be8f-710ec60a6705 finished and will do no further work unless you send it more.
+Its closing message:
+A44 terminé.
+
+- **Fichier créé uniquement** : `tools/tests/interactions/test_shell_console.py` (non commité, non tracké).
+- **Commande de vérification** : `python3 -m unittest tools.tests.interactions.test_shell_console -v` → `Ran 6 tests in 1.247s` / `OK` (1,35 s mesuré).
+- **Couverture** : démarrage/ligne par ligne/`quitter` code 0 ; 9 commandes simples non vides (`sante`, `version`, `capacites`, `aide`, `format lire`, `action interpreter`, `module route`, `maths calculer`, `exec`) ; continuité après commande inconnue, refus métier et ligne `shlex` illisible ; groupes étendus `socle`/`promotion` et persistance en processus `session creer --json` → `session lister --json` (session `sess-1` visible, `n=1`) ; EOF/Ctrl-D et stdin vide sans blocage ; absence de fuite de `DRAVE_API_TOKEN` et aucun fichier écrit en répertoire temporaire.
+- **Limites/écarts** : aucun bug réel. Observation mineure : en mode humain `session creer`/`session lister` n'affichent que `session.creer : ok`/`session.lister : ok` ; `--json` sur la ligne est nécessaire pour voir le détail. `serve` et `shell` dans le shell sont refusés proprement.
+- **Aucun autre fichier modifié**, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Intégration A44 (shell 6 tests), A46 (schémas annotation), A48 (exemples guide) et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"tools.tests.interactions.test_cli_persistance\", \"tools.tests.interactions.test_cli_persistance tools.tests.interactions.test_format_xml \\\\\\n  tools.tes … [2505 caractères tronqués]`

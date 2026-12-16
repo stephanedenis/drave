@@ -20,13 +20,27 @@ TYPES = {"object": dict, "array": list, "string": str, "boolean": bool,
 
 
 def charger_schemas(dossier: pathlib.Path | str | None = None) -> dict[str, dict]:
-    """Charge tous les `drave-*-v1.json` ; clé = `properties.schema.const` (ou stem)."""
+    """Charge tous les `drave-*.json`.
+
+    Clé principale = `properties.schema.const` (ou stem). En cas de versions multiples
+    (ex. `drave.annotation` v1/v2), les deux sont conservées sous `nom@version` et la version
+    la plus récente reste sous `nom` (A46).
+    """
     base = pathlib.Path(dossier) if dossier else SCHEMAS_DIR
     out: dict[str, dict] = {}
-    for p in sorted(base.glob("drave-*-v1.json")):
+    for p in sorted(base.glob("drave-*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
-        nom = d.get("properties", {}).get("schema", {}).get("const") or p.stem
-        out[str(nom)] = d
+        nom = str(d.get("properties", {}).get("schema", {}).get("const") or p.stem)
+        version = d.get("properties", {}).get("version", {}).get("const")
+        if version is not None:
+            out[f"{nom}@{version}"] = d
+        if nom in out:
+            actuel = out[nom]
+            va = actuel.get("properties", {}).get("version", {}).get("const")
+            if isinstance(version, (int, float)) and isinstance(va, (int, float)) and version >= va:
+                out[nom] = d
+        else:
+            out[nom] = d
     return out
 
 
@@ -87,7 +101,9 @@ def valider_enveloppe(instance: Any, schemas: dict[str, dict] | None = None) -> 
     nom = instance.get("schema") if isinstance(instance, dict) else None
     if nom not in schemas:
         return False, [f"schéma inconnu : {nom!r}"]
-    err = valider(instance, schemas[nom], str(nom))
+    version = instance.get("version") if isinstance(instance, dict) else None
+    cle = f"{nom}@{version}" if f"{nom}@{version}" in schemas else nom
+    err = valider(instance, schemas[cle], str(nom))
     return not err, err
 
 

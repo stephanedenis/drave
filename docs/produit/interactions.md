@@ -41,6 +41,11 @@ python3 -m tools.interfaces.console --json format lire '<html><body><h1>T</h1><p
 python3 -m tools.interfaces.console --json format rendre --corps '{"type":"document","titre":"T","paragraphes":["x"],"liste":[]}' --format console-texte
 python3 -m tools.interfaces.console --json format miroir 'TITRE: T\nPARAGRAPHE: x\n' --format console-texte
 python3 -m tools.interfaces.console --json format detecte 'TITRE: T\n'
+python3 -m tools.interfaces.console --json format lire '# Titre' --format markdown
+
+# A13/A48 — commandes typées étendues
+python3 -m tools.interfaces.console --json promotion detecter --texte 'Le dragon dort.' --texte 'Le dragon mange.'
+python3 -m tools.interfaces.console --json session creer
 
 # I02 — actions
 python3 -m tools.interfaces.console --json action interpreter 'jouer case:4' --format commande-console
@@ -174,7 +179,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_schemas_commandes tools.tests.interactions.test_diagnostic \
   tools.tests.interactions.test_invariants_registres tools.tests.interactions.test_ui_exemples \
   tools.tests.interactions.test_fuzz_adversarial tools.tests.interactions.test_concurrence \
-  tools.tests.interactions.test_cli_persistance
+  tools.tests.interactions.test_cli_persistance tools.tests.interactions.test_format_xml \
+  tools.tests.interactions.test_doc_exemples tools.tests.interactions.test_shell_console
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

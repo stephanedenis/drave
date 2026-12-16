@@ -44,6 +44,10 @@ class TestValidationSchemas(unittest.TestCase):
         ok, err = V.valider_enveloppe({"schema": "inconnu"}, schemas)
         self.assertFalse(ok)
         self.assertIn("inconnu", err[0])
+        # versions multiples conservées et sélectionnées par le champ version
+        self.assertIn("drave.annotation@1", schemas)
+        self.assertIn("drave.annotation@2", schemas)
+        self.assertEqual(schemas["drave.annotation"]["properties"]["version"]["const"], 2)
         # une enveloppe simple valide
         from tools.interactions import socle as S
         r = S.Socle().enregistrer("Le chat dort.", langue="fr")
