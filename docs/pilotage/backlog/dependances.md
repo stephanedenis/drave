@@ -45,7 +45,7 @@ Quatre chiffres se lisent sur le graphe.
 
 - **La profondeur est 5** : `R01 → R02 → R03 → R31 → R32 → R51`. C'est le chemin le plus long du
   backlog ; tout le reste est plus court.
-- **La frontière fait 7 items** : `A6.2`, `I04`, `I06`, `I07`, `I10`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
+- **La frontière fait 6 items** : `A6.2`, `I04`, `I06`, `I07`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
 - **Le chemin critique passe par le banc** (`R03`) : `R04`, `R05`, `R06`, `R31`, `R51` en dépendent.
   Le banc n'est pas un instrument parmi d'autres, c'est le nœud par lequel tout le reste se mesure.
 - **Le programme I entre par deux contrats libres** : `I01` (`BlocFormat`) et `I02` (`RSN-action`),
@@ -129,8 +129,8 @@ contrat, donc pas de porte ni de contrôle négatif.
 | **I07** | spécifiée | I01 (dure), I02 (dure) | — | I08, I09 | [I07-corpus-sondes.md](I07-corpus-sondes.md) |
 | **I08** | spécifiée | I05 (dure), I06 (dure), I07 (dure) | — | I09 | [I08-promotion.md](I08-promotion.md) |
 | **I09** | spécifiée | I07 (dure), I08 (dure), N1 (acquis) | — | — | [I09-natifs-multisurfaces.md](I09-natifs-multisurfaces.md) |
-| **I10** | spécifiée | I01 (dure), I02 (dure), I03 (dure) | — | I11, I12 | [I10-interfaces.md](I10-interfaces.md) |
-| **I11** | spécifiée | I01 (dure), I02 (dure), I03 (dure), I10 (dure) | — | — | [I11-cas-usage-pilotes.md](I11-cas-usage-pilotes.md) |
+| **I10** | mesurée | I01 (dure), I02 (dure), I03 (dure) | — | I11, I12 | [I10-interfaces.md](I10-interfaces.md) |
+| **I11** | mesurée | I01 (dure), I02 (dure), I03 (dure), I10 (dure) | — | — | [I11-cas-usage-pilotes.md](I11-cas-usage-pilotes.md) |
 | **I12** | spécifiée | I06 (dure), I10 (dure) | — | — | [I12-adaptateurs-lourds.md](I12-adaptateurs-lourds.md) |
 
 ## 4. Les défauts trouvés le 2026-10-29
@@ -172,7 +172,7 @@ l'avancement de la fiche (`spécifiée`, `prête`, `en cours`) et l'état de la 
 
 ## 5. La frontière : ce qui est réellement non bloqué
 
-**Sept items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
+**Six items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
 ou dont une dépendance dure n'est pas levée n'y figure pas ; les lignes `bloquée` (B10.3 par le
 négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie de
 `python3 tools/verifie_backlog.py` est la **source** de cette liste.
@@ -185,7 +185,6 @@ négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie 
 | **I04** | spécifiée | `I02` et `I03` mesurées ; l'exécuteur est libre | écrire exécuteur, permissions, effets et porte `porte-executeur` |
 | **I06** | spécifiée | `I05` mesurée ; le socle Panini-FS est libre | API registre, dictionnaire versionné, patchs, porte `porte-socle` |
 | **I07** | spécifiée | `I01` et `I02` mesurées ; le corpus est libre | écrire corpus, sondes et porte `porte-corpus-interactions` |
-| **I10** | spécifiée | `I01`, `I02`, `I03` mesurées ; les interfaces sont libres | routeur console/API/UI, parité, porte `porte-interfaces` |
 
 **Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource
 externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur qui

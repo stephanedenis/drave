@@ -1,0 +1,128 @@
+{
+ "schema": "drave.mesure.interfaces",
+ "version": 1,
+ "parite": [
+  {
+   "cas": "sante",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "version",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "capacites",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "format.lire",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "format.rendre",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "format.miroir",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "format.detecte",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "action.console",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "action.http",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "module.route",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "module.substituer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "interaction.rejouer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200
+  }
+ ],
+ "parite_ok": 12,
+ "parite_total": 12,
+ "refus": [
+  {
+   "cas": "usage_sans_cible",
+   "ok": true,
+   "cli_code": 5,
+   "http": 400
+  },
+  {
+   "cas": "format_inconnu",
+   "ok": true,
+   "cli_code": 3,
+   "http": 422
+  },
+  {
+   "cas": "hors_domaine",
+   "ok": true,
+   "cli_code": 3,
+   "http": 422
+  },
+  {
+   "cas": "commande_inconnue",
+   "ok": true,
+   "cli_code": 5,
+   "http": 400
+  }
+ ],
+ "refus_ok": 4,
+ "refus_total": 4,
+ "securite": {
+  "ui_200": true,
+  "ui_sans_externe": true,
+  "ui_appelle_api": true,
+  "cache_no_store": true,
+  "nosniff": true,
+  "csp_locale": true,
+  "js_ok": true,
+  "js_sans_innerhtml": true,
+  "sante_200": true,
+  "get_404": true,
+  "post_404": true,
+  "host_refuse": true,
+  "origine_refusee": true,
+  "corps_413": true,
+  "api_no_store": true
+ },
+ "securite_ok": 15,
+ "securite_total": 15,
+ "shell": true
+}

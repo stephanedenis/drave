@@ -5066,3 +5066,766 @@ Created file
 ⏵ Commit des résultats I03 et I05
 
 - **bash** `{"command": "git add tools/interactions/interaction.py tools/interactions/modules.py tools/interactions/modules.json tools/schemas/drave-interaction-v1.json tools/schemas/drave-module-v1.json tools/schemas/drave-modules-v1.json tools/tests/interactions/test_interaction.py tools/tests/interactions/te … [900 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-123]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook de commit I03–I05
+
+- **job_output** `{"job_id": "bash-123", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 e1c0adaea] Programme I — I03 interaction (36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu, 6/6 refus) et I05 modules (6 modules, routage 6/6, domaine D, substitution 6/6, 7/7 refus)
+ 34 files changed, 2121 insertions(+), 76 deletions(-)
+ create mode 100644 reports/i03-interaction.json
+ create mode 100644 reports/i05-modules.json
+ create mode 100644 reports/rapport-i03-interaction.md
+ create mode 100644 reports/rapport-i05-modules.md
+ create mode 100644 tools/interactions/interaction.py
+ create mode 100644 tools/interactions/modules.json
+ create mode 100644 tools/interactions/modules.py
+ create mode 100755 tools/porte-interaction.sh
+ create mode 100755 tools/porte-modules.sh
+ create mode 100644 tools/schemas/drave-interaction-v1.json
+ create mode 100644 tools/schemas/drave-module-v1.json
+ create mode 100644 tools/schemas/drave-modules-v1.json
+ create mode 100644 tools/tests/interactions/test_interaction.py
+ create mode 100644 tools/tests/interactions/test_modules.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I10 : routeur de commandes et enveloppe de réponse
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/__init__.py", "content": "\"\"\"interfaces — les adaptateurs du programme I : console, API HTTP, UI.\n\nTous les adaptateurs appellent le **même** routeur (`commandes.executer`) : la parité\nconsole/API est une propriété … [106 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/__init__.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/commandes.py", "content": "#!/usr/bin/env python3\n\"\"\"commandes.py — I10 : le routeur unique de commandes du programme I.\n\nUne requête JSON `{schema:\"drave.commande\", version:1, commande, params, trace}` est valid … [11851 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/commandes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-requete-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/requete-v1.json\",\n \"title\": \"drave.commande v1\",\n \"description\": \"Une  … [456 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-requete-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-reponse-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/reponse-v1.json\",\n \"title\": \"drave.reponse v1\",\n \"description\": \"La ré … [828 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-reponse-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la console, du serveur HTTP et de l'UI vanilla
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", "content": "#!/usr/bin/env python3\n\"\"\"console.py — I10 : l'adaptateur console (sous-commandes + REPL `shell`).\n\nLa console construit une requête `drave.commande`, l'envoie au **même routeur** que l'API … [11145 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "content": "#!/usr/bin/env python3\n\"\"\"serveur.py — I10 : l'API HTTP JSON et l'UI locale (bibliothèque standard).\n\nLe serveur expose `GET /` (UI), `GET /app.js`, `GET /style.css`, `GET /api/v1/{sante,ve … [7774 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/index.html", "content": "<!doctype html>\n<html lang=\"fr\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Drave — interfaces du programme I</tit … [1049 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/index.html</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/app.js", "content": "/* app.js — UI minimale : appelle l'API, affiche avec textContent, zéro logique métier. */\n\"use strict\";\n\nasync function envoyer(requete) {\n  const reponse = document.getElementById(\"repo … [1870 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/app.js</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/style.css", "content": ":root { color-scheme: light dark; }\nbody { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }\nh1 { font-size: 1.4rem; }\ntextarea { width: 100%; f … [399 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/style.css</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la commande `exec` et préparation des tests/mesure I10
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/console.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    sous.add_parser(\"shell\", help=\"REPL interactive\", parents=[commun])''',\n'''    ex = sous.add_parser(\"exec\", help=\"exécuter une requête drave.com … [1256 caractères tronqués]`
+
+  ```
+tools/interfaces/console.py:4:La console construit une requête `drave.commande`, l'envoie au **même routeur** que l'API
+tools/interfaces/console.py:5:(`commandes.executer`) et affiche la réponse. Codes de sortie : 0 succès, 3 refus métier,
+tools/interfaces/console.py:104:    ex = sous.add_parser("exec", help="exécuter une requête drave.commande JSON", parents=[commun])
+tools/interfaces/console.py:156:    if cmd == "exec":
+tools/interfaces/console.py:200:def _executer(args: argparse.Namespace) -> int:
+tools/interfaces/console.py:211:    rep = C.executer(req)
+tools/interfaces/console.py:216:    """REPL minimale : lit des lignes, les route vers le même parseur."""
+tools/interfaces/console.py:256:        rep = C.executer(req)
+tools/interfaces/console.py:268:    return _executer(args)
+tools/interfaces/vues/index.html:13:<code>interaction</code> (même routeur que la console et l'API).</p>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de `--version` sans sous-commande dans la console
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/console.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('    sous = ap.add_subparsers(dest=\"commande\", required=True)', '    sous = ap.add_subparsers(dest=\"commande\", required=False)')\ns=s.replace('''    if arg … [674 caractères tronqués]`
+
+  ```
+drave-interactions 0.1.0
+  ✅ porte commandes verte : 11 commandes, enveloppe et codes
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "sante",
+ "statut": "ok",
+ "resultat": {
+  "schema": "drave.info",
+  "version": 1,
+  "operation": "sante",
+  "ok": true,
+  "sante": "ok",
+  "formats": [
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la mesure, des tests et de la porte I10 (console + API + UI)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py", "content": "#!/usr/bin/env python3\n\"\"\"mesure_interfaces.py — I10 : parité console/API, refus, sécurité et UI.\n\nMesure le contrat de I10 par des appels **réels** : sous-processus de la console … [11575 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interfaces.py", "content": "#!/usr/bin/env python3\n\"\"\"test_interfaces.py — I10 : parité console/API, refus, sécurité, UI, shell.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\ni … [1952 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interfaces.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-interfaces.sh", "content": "#!/bin/bash\n# porte-interfaces.sh — I10 : un seul routeur, trois adaptateurs (console, API HTTP, UI).\n#\n# Ce qu'elle vérifie : parité console/API sur les commandes, refus 3↔422 et 5↔400, sécurit … [778 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-interfaces.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte I10 et mesure des interfaces
+
+- **bash** `{"command": "chmod +x tools/porte-interfaces.sh; bash tools/porte-interfaces.sh; echo \"=== mesure ===\"; python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.json", "description": "Run interfaces gate and measurement"}`
+
+  ```
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ❌ tests en échec (voir /tmp/porte-interfaces-tests.log)
+.E
+======================================================================
+ERROR: test_mesure_complete (tools.tests.interactions.test_interfaces.TestInterfaces.test_mesure_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interfaces.py", line 36, in test_mesure_complete
+    m = M.mesurer()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py", line 117, in mesurer
+    st, hs, brut = http(port, "POST", "/api/v1/commande", requete)
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py", line 35, in http
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+           ^^^^^^^^^^^
+AttributeError: 'function' object has no attribute 'client'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.508s
+
+FAILED (errors=1)
+=== mesure ===
+[stder
+… [980 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du nom de la fonction HTTP (collision avec `http.client`)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_interfaces.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('def http(port: int,', 'def http_req(port: int,')\ns=s.replace('http(port, \"', 'http_req(port, \"')\np.write_text(s,encoding='utf-8')\nPY\nbash tool … [177 caractères tronqués]`
+
+  ```
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 2 tests
+  ✅ porte commandes verte : 11 commandes, enveloppe et codes
+✅ porte interfaces verte
+  mesure interfaces : parité 12/12 · refus 4/4 · sécurité 15/15 · shell True
+  écrit : reports/i10-interfaces.json
+[stderr]
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53440)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53460)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 53476)
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/usr/lib64/python3.13/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/http/server.py", line 297, in parse_request
+    raise ValueError
+  File "/usr/lib64/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+… [3598 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'API morpion existante avant intégration I11
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.jeux.codecs.morpion import CodecMorpion\nfrom tools.jeux.regles import morpion as M\nfrom tools.jeux import pensee as P\nfrom tools.jeux.rsn import RSN\nc=CodecMorpion()\nfor s in [\"XOX/.../...\", \"A1\", \"haut gauche\", … [430 caractères tronqués]`
+
+  ```
+XOX/.../... -> True morpion etat {'cases': ['X', 'O', 'X', None, None, None, None, None, None], 'taille': 3, 'trait': 'O'} 
+A1 -> True morpion coup {'case': 0, 'symbole': None} 
+haut gauche -> True morpion coup {'case': 0, 'symbole': None} 
+XOX/XOX/... -> False morpion None None ['comptes impossibles : 4 X contre 2 O']
+initial {'jeu': 'morpion', 'nature': 'etat', 'corps': {'cases': [None, None, None, None, None, None, None, None, None], 'taille': 3, 'trait': 'X'}, 'annotation': {'langue': 'notation', 'format': 'canonique', 'confiance': 1.0, 'ambiguites': [], 'surface': '', 'niveau': 4}, 'empreinte': '7e1d554205e124142d5dc366a8efbf1238b824f42df204f204fbabf7bc55deee'}
+state dict {'jeu': 'morpion', 'nature': 'etat', 'corps': {'cases': ['X', 'O', 'X', None, None, None, None, None, None], 'taille': 3, 'trait': 'O'}, 'annotation': {'langue': 'notation', 'format': 'grille', 'confiance': 1.0, 'ambiguites': [], 'surface': 'XOX/.../...', 'niveau': 4}, 'empreinte': '7165289603e692a23694da7f4216ba5395100e5e4ece789ae3323fe3436a7692'}
+decision {'jeu': 'morpion', 'coup': {'case': 0, 'symbole': 'X'}, 'score': 0.0, 'profondeur': 9, 'noeuds': 0, 'secondes': 0.117, 'methode': 'minimax exact (mémoïsé)
+… [40 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'API du bloc maths et de la traduction pour I11
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nimport tools.bloc_maths as BM\nfor f in [r\"\\frac{1}{3}+\\frac{1}{6}\", \"2^{-3}\", \"x^2+3x\", r\"\\sqrt{144}\", r\"\\int x dx\"]:\n    try:\n        a=BM.analyse_latex(f)\n        print(f, 'AST=', a, 'latex=', BM.vers_latex(a), 'e … [508 caractères tronqués]`
+
+  ```
+\frac{1}{3}+\frac{1}{6} AST= ('n', Fraction(1, 2)) latex= \frac{1}{2} eval= 1/2 emp= 4a1dff0aa892
+2^{-3} AST= ('n', Fraction(1, 8)) latex= \frac{1}{8} eval= 1/8 emp= bc0527f7c459
+x^2+3x AST= ('+', ('^', ('v', 'x'), ('n', Fraction(2, 1))), ('*', ('n', Fraction(3, 1)), ('v', 'x'))) latex= ((x^{2}) + (3 \cdot x)) eval= n/a emp= 156baa0e32b2
+\sqrt{144} AST= ('fn', 'sqrt', ('n', Fraction(144, 1))) latex= \sqrt{144} eval= 12 emp= 2d915283b1be
+\int x dx REFUS Refus macro inconnue (position 4) : \int
+2x+3=7 res= 2
+x^2=4 REFUS Refus équation non linéaire : dérivée seconde 2
+derive ('+', ('*', ('*', ('n', Fraction(2, 1)), ('^', ('v', 'x'), ('n', Fraction(1, 1)))), ('n', Fraction(1, 1))), ('+', ('*', ('n', Fraction(0, 1)), ('v', 'x')), ('n', Fraction(3, 1)))) (((2 \cdot (x^{1})) \cdot 1) + ((0 \cdot x) + 3))
+  ```
+
+- **bash** `{"command": "sed -n 160,220p tools/jeux/rsn.py; echo \"=== morpion rend ===\"; sed -n 334,380p tools/jeux/codecs/morpion.py", "description": "Inspect game RSN reconstruction and morpion rendering"}`
+
+  ```
+def avec(self, *, corps: Mapping | None = None, annotation: Annotation | None = None) -> "RSN":
+        return RSN(self.jeu, self.nature, dict(self.corps) if corps is None else dict(corps),
+                   self.annotation if annotation is None else annotation)
+
+    def avec_annotation(self, **champs) -> "RSN":
+        return self.avec(annotation=self.annotation.avec(**champs))
+
+    # ---- l'encodage compact (RSNB) --------------------------------------
+    def octets_binaire(self) -> bytes:
+        return encode_binaire(self)
+
+    def octets_binaire_avec_annotation(self) -> bytes:
+        return encode_binaire(self, avec_annotation=True)
+
+    # ---- lisibilité ------------------------------------------------------
+    def resume(self) -> str:
+        return f"{self.jeu}/{self.nature}/{self.empreinte_courte(8)}"
+
+    def vers_dict(self) -> dict:
+        return {"jeu": self.jeu, "nature": self.nature, "corps": self.corps,
+                "annotation": self.annotation.vers_dict(), "empreinte": self.empreinte()}
+
+    @classmethod
+    def depuis_dict(cls, d: Mapping) -> "RSN":
+        ann = d.get("annotation") or {}
+        return cls(str(d["jeu"]), str(d["nature"]), dict(d["corps"])
+… [3806 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification rapide du bloc linguistique pour la RSN source de traduction
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\ntry:\n    import tools.bloc_linguistique as bl\n    h=bl.Heuristique(); a=h.analyser(\"Le chat dort.\",\"fr\"); j=a.json()\n    print('ok', j.get('langue'), len(j.get('etiquettes',[])))\nexcept Exception as e:\n    print('ERR', type( … [306 caractères tronqués]`
+
+  ```
+ok fr 20
+\pi 3.141592653589793 <class 'float'>
+\sqrt{2} 1.4142135623730951 <class 'float'>
+1.5+2.25 Fraction(15, 4) <class 'fractions.Fraction'>
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I11 : façades morpion, maths et traduction
+
+- **bash** `{"command": "mkdir -p tools/cas_usage tools/tests/interactions", "description": "Create cas_usage directory"}`
+
+  ```
+(no output)
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/__init__.py", "content": "\"\"\"cas_usage — les façades de cas d'usage du programme I (I11) : morpion, maths, traduction.\n\nChaque façade expose des fonctions pures (entrée typée → enveloppe `ok`/`refus`), sans I/O,\nsan … [169 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/__init__.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/morpion.py", "content": "#!/usr/bin/env python3\n\"\"\"morpion.py — I11 : la façade du morpion (codec, règles et minimax existants).\n\nLe noyau réutilise `tools/jeux/codecs/morpion.py`, `tools/jeux/regles/morpion.py` et\ … [9324 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/morpion.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/maths.py", "content": "#!/usr/bin/env python3\n\"\"\"maths.py — I11 : la façade du solveur mathématique (bloc `tools/bloc_maths.py`).\n\nSurface LaTeX sous-ensemble → AST exact (rationnels en `{num, den}`, aucun flottant  … [8096 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/maths.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/traduction.py", "content": "#!/usr/bin/env python3\n\"\"\"traduction.py — I11 : le contrat `BlocTraduction` honnête (mode déclaré, refus nommé).\n\nTrois modes, **jamais implicites** :\n\n- `natif-rsn` : la cible ; le déc … [8120 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/traduction.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Branchement des commandes I11 dans le routeur et la console
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# commandes.py\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('from tools.interactions.commun import Refus  # noqa: E402',\n'''from tools.interactions.commun import Refus  # noqa: E402\nfrom tools.cas_us … [11500 caractères tronqués]`
+
+  ```
+✅ porte commandes verte : 18 commandes, enveloppe et codes
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification rapide des trois cas d'usage I11 avant tests formels
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, json; sys.path.insert(0,'.')\nfrom tools.cas_usage import morpion as MO, maths as MA, traduction as TR\nr=MO.lire(\"XOX/.../...\")\nprint('morpion lire', r['ok'], r.get('resultat'), r.get('coups_legaux'), r.get('refus'))\nr2=MO.coup(r['etat'], 'B2')\nprint( … [1101 caractères tronqués]`
+
+  ```
+morpion lire True None [3, 4, 5, 6, 7, 8] None
+morpion coup True {'case': 4, 'symbole': None} None None
+morpion decision True {'coup': {'case': 4, 'symbole': 'O'}, 'methode': 'minimax exact (mémoïsé)', 'score': 0.0, 'profondeur': 9, 'noeuds': 0} None None
+maths calc {'regime': 'exact', 'valeur': '1/2'} None
+maths derive (((2 \cdot (x^{1})) \cdot 1) + ((0 \cdot x) + 3)) None
+maths res None {'code': 'FORMULE_REFUSEE', 'message': 'équation non linéaire : dérivée seconde 2'}
+trad natif {'code': 'TRADUCTION_NON_FIDELE', 'message': 'le décodeur natif RSN est sous le plancher chrF 39,6 : refus honnête'}
+trad prof The cat sleeps.
+=== console ===
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "maths.calculer",
+ "statut": "ok",
+ "resultat": {
+  "schema": "drave.maths",
+  "version": 1,
+  "operation": "calculer",
+  "ok": true,
+  "refus": null,
+  "trace": [
+   {
+    "etape": "analyse"
+   },
+   {
+    "etape": "evaluation"
+   }
+  ],
+  "cout": {
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "traduire",
+ "statut": "refus",
+ "resultat": {
+  "schema": "drave.traduction",
+  "version": 1,
+  "operation": "traduire",
+  "ok": false,
+  "refus": {
+   "code": "TRADUCTION_NON_FIDELE",
+ 
+… [7661 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du refus inattendu de `maths.resoudre("2x+3=7")`
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, json; sys.path.insert(0,'.')\nfrom tools.cas_usage import maths as MA\nprint(json.dumps(MA.resoudre(\"2x+3=7\"), ensure_ascii=False, indent=1))\nprint(json.dumps(MA.calculer(\"2x+3\", {\"x\": 4}), ensure_ascii=False, indent=1))\nPY", "description": "Inspect … [35 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.maths",
+ "version": 1,
+ "operation": "resoudre",
+ "ok": false,
+ "refus": {
+  "code": "FORMULE_REFUSEE",
+  "message": "restitution impossible : eq"
+ },
+ "trace": [],
+ "cout": {}
+}
+{
+ "schema": "drave.maths",
+ "version": 1,
+ "operation": "calculer",
+ "ok": true,
+ "refus": null,
+ "trace": [
+  {
+   "etape": "analyse"
+  },
+  {
+   "etape": "evaluation"
+  }
+ ],
+ "cout": {
+  "octets": 4
+ },
+ "formule": "2x+3",
+ "ast": [
+  "+",
+  [
+   "*",
+   [
+    "n",
+    {
+     "num": 2,
+     "den": 1
+    }
+   ],
+   [
+    "v",
+    "x"
+   ]
+  ],
+  [
+   "n",
+   {
+    "num": 3,
+    "den": 1
+   }
+  ]
+ ],
+ "ast_latex": "((2 \\cdot x) + 3)",
+ "resultat": {
+  "regime": "exact",
+  "valeur": "11"
+ },
+ "regime": "exact",
+ "empreinte": "a43efb74abf174746d74409edeb761027df164c6f8c190918a9fa2b77e30edce"
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la restitution LaTeX des équations dans le bloc maths I11
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/cas_usage/maths.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        solution = BM.resous(ast, variable)\n        val = _valeur(solution)\n        return _enveloppe(\"resoudre\", True, equation=equation, variable=variabl … [1059 caractères tronqués]`
+
+  ```
+{'regime': 'exact', 'valeur': '2'} ((2 \cdot x) + 3) = 7
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la mesure et des tests I11 (morpion, maths, traduction)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/mesure_cas_usage.py", "content": "#!/usr/bin/env python3\n\"\"\"mesure_cas_usage.py — I11 : mesure des trois cas d'usage pilotes et de leur parité.\n\nMorpion (RSN-jeu + minimax existant, stateless), maths (bloc exact, re … [12621 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/mesure_cas_usage.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_cas_usage.py", "content": "#!/usr/bin/env python3\n\"\"\"test_cas_usage.py — I11 : morpion, maths, traduction (contrat honnête) et parité.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport pat … [5313 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_cas_usage.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-interfaces.sh'); s=p.read_text(encoding='utf-8')\ns=s.replace('python3 -m unittest tools.tests.interactions.test_interfaces >/tmp/porte-interfaces-tests.log 2>&1',\n            'python3 -m unittest tools.tests.interactions. … [331 caractères tronqués]`
+
+  ```
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 7 tests
+  ✅ porte commandes verte : 18 commandes, enveloppe et codes
+✅ porte interfaces verte
+=== mesure I11 ===
+  morpion : grilles 2/2 · impossible True · illégal True · exact/hasard 12/12 · pertes 0
+  maths : calculs 6/6 · dérivées 2/2 · solutions 3/3 · refus 4/4
+  traduction : natif refus 4/4 · professeur 4/4 · cache True · auto/cascade/langue/vide True/True/True/True
+  parité interfaces 3/3
+  écrit : reports/i11-cas-usage.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des JSON I10/I11 pour rédiger les fiches de résultat
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor f in ['reports/i10-interfaces.json','reports/i11-cas-usage.json']:\n    d=json.load(open(f))\n    print('===',f)\n    print(json.dumps({k:v for k,v in d.items() if k not in ('parite','refus')}, ensure_ascii=False, indent=1)[:2000])\nPY\ndate '+%Y-%m-%d … [79 caractères tronqués]`
+
+  ```
+=== reports/i10-interfaces.json
+{
+ "schema": "drave.mesure.interfaces",
+ "version": 1,
+ "parite_ok": 12,
+ "parite_total": 12,
+ "refus_ok": 4,
+ "refus_total": 4,
+ "securite": {
+  "ui_200": true,
+  "ui_sans_externe": true,
+  "ui_appelle_api": true,
+  "cache_no_store": true,
+  "nosniff": true,
+  "csp_locale": true,
+  "js_ok": true,
+  "js_sans_innerhtml": true,
+  "sante_200": true,
+  "get_404": true,
+  "post_404": true,
+  "host_refuse": true,
+  "origine_refusee": true,
+  "corps_413": true,
+  "api_no_store": true
+ },
+ "securite_ok": 15,
+ "securite_total": 15,
+ "shell": true
+}
+=== reports/i11-cas-usage.json
+{
+ "schema": "drave.mesure.cas_usage",
+ "version": 1,
+ "morpion": {
+  "grilles_invariantes": 2,
+  "grilles_total": 2,
+  "grille_impossible_refusee": true,
+  "coup_illegal_refuse": true,
+  "coup_legal_ok": true,
+  "parties_exact_hasard": 12,
+  "parties_total": 12,
+  "pertes_exact": 0
+ },
+ "maths": {
+  "calculs_ok": 6,
+  "calculs_total": 6,
+  "derivations_ok": 2,
+  "derivations_total": 2,
+  "solutions_lineaires_ok": 3,
+  "solutions_total": 3,
+  "refus": {
+   "non_lineaire": true,
+   "macro_inconnue": true,
+   "formule_vide": true,
+   "formule_trop_longue": true
+  }
+ },
+ "traduction": {
+
+… [607 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction des fiches de résultat I10 et I11
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10-interfaces.md", "content": "# I10 — Interfaces : parité console/API 12/12, refus 4/4, sécurité 15/15, UI sans CDN\n\n> **Ligne de roadmap** : I0.5 · **Date** : 2026-12-16 · **Verdict** : ✅ **un routeur, trois\n> adapt … [5420 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10-interfaces.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i11-cas-usage.md", "content": "# I11 — Cas d'usage pilotes : morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête\n\n> **Ligne de roadmap** : I1.1 · **Date** : 2026-12-16 · **Verdict** : ✅ **trois tranches\ … [6322 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i11-cas-usage.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour backlog/roadmap/état pour I10 et I11
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# typo report\nrep('reports/ra … [12409 caractères tronqués]`
+
+  ```
+2005 docs/pilotage/en-cours.md
+=== GRAPHE DU BACKLOG ===
+  fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (6) : A6.2, I04, I06, I07, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  en-cours · 2005 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2005 mots > budget 2 000
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage de l'état, régénération des SVG et préparation du commit I10–I11
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I03** 36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu ([fiche](../../reports/rapport-i03-interaction.md)) ;\",\n            \ … [1819 caractères tronqués]`
+
+  ```
+2003 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2003 mots > budget 2 000
+  revue de documentation · 1085 fiche(s) · 1570 JSON · 154 doc(s) · 104 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     reports/rapport-i11-cas-usage.md:24 — 5 cellules ≠ 3 attendues
+  2355 fichier(s) examiné(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du tableau I11 et du budget d'état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I** : I01/I02/I03/I05/I10/I11 mesurés ; suite I04, I06, I07, I08.\",\n            \"**I** : six fiches mesurées ; suite I04, I06, I07, I08.\")\np.write_text( … [474 caractères tronqués]`
+
+  ```
+2004 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2004 mots > budget 2 000
+  ✅ 2355 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6369 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  revue de documentation · 1085 fiche(s) · 1570 JSON · 154 doc(s) · 104 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des lignes répétées/restantes dans l'état
+
+- **bash** `{"command": "grep -n \"six fiches\\|I01/I02/I03\\|suite I04\\|I : \" docs/pilotage/en-cours.md; tail -45 docs/pilotage/en-cours.md | head -35", "description": "Locate remaining verbosity in en-cours"}`
+
+  ```
+43:- **Ce qu'elle fait** : I01/I02/I03/I05/I10/I11 mesurés ; suite I04, I06, I07, I08.
+135:**I** : six fiches mesurées ; suite I04, I06, I07, I08.
+| dernière passe | **16/12 02 h 27** : passe complète **99/99**, 2 rouges **tolérées** (`indice` 851 s, `melange` 104 s), `porte-tableaux` (page datée du 15/12) **corrigée au 16/12** et rejouée verte ; `porte-trois-niveaux` verte dans la passe | `work/portes/nuit-1612/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+
+## Les chantiers et leurs bloquants
+
+**Dépendances** : [le graphe](backlog/dependances.md) ; cette table ne garde que les **bloquants
+externes** et la **prochaine action**.
+
+| chantier | ligne ouverte | bloquant (ressource) | prochaine action |
+|---|---|---|---|
+| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
+| **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
+| **N — l
+… [2482 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage final de l'état avant commit I10–I11
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I05** 6 modules, routage 6/6, domaines 6/6, substitution 6/6 ([fiche](../../reports/rapport-i05-modules.md)) ;\",\n            \"**I05** 6 modules, routage/d … [2316 caractères tronqués]`

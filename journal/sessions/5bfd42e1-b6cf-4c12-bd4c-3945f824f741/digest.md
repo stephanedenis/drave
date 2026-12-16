@@ -20889,3 +20889,24 @@ naturel pid 4065429
 ⏵ Lecture du contrôle de base sur naturel et attente du SFT
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nfor n in ('base_q28_naturel','base_q28_naturel_g1'):\n    d=json.load(open(f'work/n1-neural/evals/{n}.json')); print(n,{k:d.get(k) for k in ('n','exact','exact_taux','parse','parse_taux','f1_faits … [352 caractères tronqués]`
+
+  ```
+base_q28_naturel {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse': 0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+base_q28_naturel_g1 {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse': 0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+10:29:55
+[2026-12-16 10:18:35] naturel1 : début
+[2026-12-16 10:24:17] eval base_q28_naturel_g1 rc=0 }
+[2026-12-16 10:25:36] eval base_q28_naturel rc=0 }
+[2026-12-16 10:27:05] eval base_q28_reel64_g1 rc=0 }
+[2026-12-16 10:29:05] eval base_q28_reel64 rc=0 }
+pas 200 · perte 0.3101 · 34s
+pas 1100 · perte 0.1879 · 153s
+4072053       02:49  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_naturel/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_mix_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+4074114       00:50  106 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel/train.jsonl --sortie work/n1-neural/ckpt/q28_nat_continue_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) des SFT naturels (contrôles base 0/100)
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log; tail -1 work/n1-neural/logs/sft_q28_nat_mix.log", "description": "Check natural SFT progress", "timeoutMs": 600000}`

@@ -1,0 +1,20 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/reponse-v1.json",
+ "title": "drave.reponse v1",
+ "description": "La réponse canonique du routeur de commandes : statut (ok, refus, indisponible, erreur), résultat, RSN extraite, refus nommé, trace et coût. Identique en console et en API.",
+ "type": "object",
+ "required": ["schema", "version", "commande", "statut", "resultat", "rsn", "refus", "trace", "cout"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "drave.reponse"},
+  "version": {"const": 1},
+  "commande": {"type": "string"},
+  "statut": {"type": "string", "enum": ["ok", "refus", "indisponible", "erreur"]},
+  "resultat": {"type": ["object", "null"]},
+  "rsn": {"type": ["object", "null"]},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

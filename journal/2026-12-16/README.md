@@ -5,13 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**5 commits** · **4 session(s)** · **2 thème(s)**
+**6 commits** · **4 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | memoire | 2 | [memoire.md](memoire.md) |
+| mesures | 1 | [mesures.md](mesures.md) |
 | portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -19,9 +20,9 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `11f02c31-4065-40b6-bd24-e973433a94a3` | — | 2026-12-16 07:40 | 0.0 h | [rapport](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/rapport.md) · [digest](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 41.0 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 41.2 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `bc3c0b97-cae0-4773-921d-ef27c8285461` | Cohérence de la documentation et recommandations | 2026-10-27 08:56 | 1199.8 h | [rapport](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/rapport.md) · [digest](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 2.8 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 2.9 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -32,6 +33,7 @@
 | 07:29 | `f650c7164` | Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/400, hors gabarits 2/61 (riche 1–3/61), QA neural ~15 % vs N3 100 % ; passe complète 99 portes, 96 vertes |
 | 09:17 | `9a525cfd5` | Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des modules sémantiques |
 | 10:22 | `76ed8a9df` | Programme I — I01 BlocFormat (72/72 miroir, invariance 24/24, sonde format 0,3333) et I02 RSN-action (36/36, parité 12/12, idempotence 36/36, 8/8 refus) : codecs, capacités, schémas, tests et portes |
+| 10:28 | `e1c0adaea` | Programme I — I03 interaction (36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu, 6/6 refus) et I05 modules (6 modules, routage 6/6, domaine D, substitution 6/6, 7/7 refus) |
 
 ## Le récit de la journée (écrit à la main)
 

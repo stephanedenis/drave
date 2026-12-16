@@ -1,0 +1,90 @@
+# I10 — Interfaces : parité console/API 12/12, refus 4/4, sécurité 15/15, UI sans CDN
+
+> **Ligne de roadmap** : I0.5 · **Date** : 2026-12-16 · **Verdict** : ✅ **un routeur, trois
+> adaptateurs** — **12/12** commandes donnent la réponse canonique identique en console
+> (`--json`) et en API HTTP (`POST /api/v1/commande`), **4/4** refus sont mappés
+> (console 3↔422, 5↔400), **15/15** contrôles de sécurité et d'UI passent, le **shell** répond.
+>
+> **Dispositif** : CPU seul, bibliothèque standard (`http.server`, `urllib`, `http.client`),
+> aucun modèle, hors ligne ; routeur [`commandes.py`](../tools/interfaces/commandes.py), console
+> [`console.py`](../tools/interfaces/console.py), serveur [`serveur.py`](../tools/interfaces/serveur.py),
+> UI [`vues/`](../tools/interfaces/vues/), schémas
+> [`drave-requete-v1.json`](../tools/schemas/drave-requete-v1.json) et
+> [`drave-reponse-v1.json`](../tools/schemas/drave-reponse-v1.json), mesure
+> [`mesure_interfaces.py`](../tools/interfaces/mesure_interfaces.py), tests
+> [`test_interfaces.py`](../tools/tests/interactions/test_interfaces.py), porte
+> [`porte-interfaces.sh`](../tools/porte-interfaces.sh), JSON brut
+> [`i10-interfaces.json`](i10-interfaces.json). Fiche :
+> [`I10-interfaces.md`](../docs/pilotage/backlog/I10-interfaces.md).
+
+## Ce qui est mesuré
+
+| mesure | résultat | conditions |
+|---|---:|---|
+| **parité console ↔ API** | **12/12** | même requête : JSON CLI `--json` = réponse HTTP = réponse `exec` |
+| commandes couvertes | 12 | `sante`, `version`, `capacites`, `format.{lire,rendre,miroir,detecte}`, `action.interpreter` (2 surfaces), `module.{route,substituer}`, `interaction.rejouer` |
+| **refus** console ↔ HTTP | **4/4** | usage `module.route` vide : 5↔400 ; format inconnu : 3↔422 ; hors domaine : 3↔422 ; commande inconnue : 5↔400 |
+| **sécurité / UI** | **15/15** | voir ci-dessous |
+| shell | **ok** | `shell` avec `sante` puis `quitter` → code 0, `sante : ok` |
+
+**Les 15 contrôles de sécurité et d'UI** : UI 200 ; UI sans `http://`/`https://` externe ;
+UI charge `/app.js` ; `Cache-Control: no-store` (UI et API) ; `X-Content-Type-Options: nosniff` ;
+CSP `default-src 'self'` ; `/app.js` 200 et appelle `/api/v1/commande` ; JS sans `innerHTML`
+(utilise `textContent`) ; `GET /api/v1/sante` 200 ; `GET` inconnu 404 ; `POST` inconnu 404 ;
+`Host: evil.example` → 403 ; `Origin: http://evil.example` → 403 ; corps > 1 Mio → 413 ;
+`Cache-Control: no-store` sur la réponse d'API.
+
+**Le contrat.** Toute requête `{schema:"drave.commande", version:1, commande, params}` est
+validée (clés fermées, commande connue, params objet) puis routée vers un noyau ; la réponse
+`schema:"drave.reponse"` porte `statut`, `resultat`, `rsn` (extrait du corps/état), `refus`,
+`trace`, `cout`. Aucune durée n'entre dans la réponse : la parité est exacte, pas « à la
+latence près ».
+
+## Les contrôles négatifs
+
+- **commande inconnue** → `COMMANDE_INCONNUE`, console 5, HTTP 400 ;
+- **paramètre manquant** (`format.lire` sans `surface`) → `PARAMS_INVALIDE`, console 5, HTTP 400 ;
+- **refus métier** (format inconnu, module hors domaine) → console 3, HTTP 422 ;
+- **Host hors allowlist** → 403 `HOTE_REFUSE` ;
+- **Origin hors allowlist** → 403 `ORIGINE_REFUSEE` ;
+- **corps > 1 Mio** → 413 `CORPS_TROP_GRAND` ;
+- **chemin inconnu** → 404 `CHEMIN_INCONNU` ;
+- **UI sans logique** : le JS ne fait qu'afficher ; le test vérifie `textContent` et l'absence de
+  `innerHTML`, et la porte `Grep` interdit une ressource externe dans l'UI.
+
+## Ce qui pourrait le rendre faux
+
+- **parité mesurée sur le même processus** : le CLI est un sous-processus et le serveur un autre,
+  mais les deux importent le même code ; un adaptateur réécrit (par exemple une UI qui
+  post-traiterait la réponse) casserait le test — c'est le but.
+- **12 commandes** : la parité porte sur les commandes du programme I présentes au 16/12 ; I11
+  ajoute ses commandes et mesure sa propre parité (3/3).
+- **pas de TLS ni d'authentification** : le serveur est local (`127.0.0.1`), `Host`/`Origin` sont
+  les garde-fous ; l'exposition réseau est I12.
+- **CSP avec `'self'`** : les vues sont servies par le serveur ; pas de CDN, pas de police
+  externe ; une UI qui chargerait un script distant serait refusée.
+- **body 413** : le serveur répond sans lire le corps et ferme la connexion (`Connection: close`).
+
+## Limites nommées
+
+- Console : le REPL `shell` est minimal (lignes, pas d'historique ni d'édition) ; les commandes
+  typées et `exec --requete` couvrent le contrat.
+- UI : une seule page générique (textarea JSON + panneau RSN/trace) ; I11 fournit les exemples.
+- Pas de multi-utilisateur, pas de sessions serveur (l'interaction reste sans état ou rejouée).
+
+## Reproduire
+
+```bash
+bash tools/porte-interfaces.sh
+python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.json
+```
+
+## Fichiers
+
+- [`tools/interfaces/commandes.py`](../tools/interfaces/commandes.py) — routeur unique et enveloppe.
+- [`tools/interfaces/console.py`](../tools/interfaces/console.py) — sous-commandes, `exec`, `shell`.
+- [`tools/interfaces/serveur.py`](../tools/interfaces/serveur.py) — API HTTP et UI locale.
+- [`tools/interfaces/vues/`](../tools/interfaces/vues/) — `index.html`, `app.js`, `style.css`.
+- [`tools/interfaces/mesure_interfaces.py`](../tools/interfaces/mesure_interfaces.py) — mesure.
+- [`tools/tests/interactions/test_interfaces.py`](../tools/tests/interactions/test_interfaces.py) — tests.
+- [`tools/porte-interfaces.sh`](../tools/porte-interfaces.sh) — porte I10 (+ I11).

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drave — interfaces du programme I</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<h1>Drave — interfaces du programme I</h1>
+<p>Console de commandes : <code>format</code>, <code>action</code>, <code>module</code>,
+<code>interaction</code> (même routeur que la console et l'API).</p>
+<section>
+<label for="requete">Requête JSON (<code>drave.commande</code>)</label>
+<textarea id="requete" rows="8" spellcheck="false">{
+ "schema": "drave.commande",
+ "version": 1,
+ "commande": "sante",
+ "params": {}
+}</textarea>
+<button id="envoyer" type="button">Envoyer</button>
+<button id="exemple-format" type="button">Exemple format</button>
+<button id="exemple-action" type="button">Exemple action</button>
+</section>
+<section>
+<h2>Réponse</h2>
+<pre id="reponse"></pre>
+<h2>RSN</h2>
+<pre id="rsn"></pre>
+<h2>Trace</h2>
+<pre id="trace"></pre>
+</section>
+<p class="note">Hors ligne · aucune ressource externe · la logique métier reste dans l'API.</p>
+</body>
+</html>

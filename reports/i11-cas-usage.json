@@ -1,0 +1,64 @@
+{
+ "schema": "drave.mesure.cas_usage",
+ "version": 1,
+ "morpion": {
+  "grilles_invariantes": 2,
+  "grilles_total": 2,
+  "grille_impossible_refusee": true,
+  "coup_illegal_refuse": true,
+  "coup_legal_ok": true,
+  "parties_exact_hasard": 12,
+  "parties_total": 12,
+  "pertes_exact": 0
+ },
+ "maths": {
+  "calculs_ok": 6,
+  "calculs_total": 6,
+  "derivations_ok": 2,
+  "derivations_total": 2,
+  "solutions_lineaires_ok": 3,
+  "solutions_total": 3,
+  "refus": {
+   "non_lineaire": true,
+   "macro_inconnue": true,
+   "formule_vide": true,
+   "formule_trop_longue": true
+  }
+ },
+ "traduction": {
+  "natif_refus": 4,
+  "natif_total": 4,
+  "professeur_ok": 4,
+  "professeur_total": 4,
+  "cache_hit": true,
+  "auto_sans_client": true,
+  "cascade_refus": true,
+  "langue_non_supportee": true,
+  "texte_vide": true
+ },
+ "parite_interfaces": [
+  {
+   "cas": "morpion.lire",
+   "ok": true,
+   "cli_code": 0,
+   "exec_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "maths.calculer",
+   "ok": true,
+   "cli_code": 0,
+   "exec_code": 0,
+   "http": 200
+  },
+  {
+   "cas": "traduire",
+   "ok": true,
+   "cli_code": 3,
+   "exec_code": 3,
+   "http": 422
+  }
+ ],
+ "parite_ok": 3,
+ "parite_total": 3
+}

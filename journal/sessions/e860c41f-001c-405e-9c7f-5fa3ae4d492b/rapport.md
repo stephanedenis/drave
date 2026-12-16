@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 2.8 h |
+| Durée | 2.9 h |
 | Tours | 7 |
-| Messages | 126 |
-| Appels d'outils | 197 |
-| Fichiers touchés | 46 |
-| Commandes | 123 |
+| Messages | 151 |
+| Appels d'outils | 238 |
+| Fichiers touchés | 66 |
+| Commandes | 143 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -303,7 +303,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*62 appels d'outils.* Actions notables :
+*103 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +319,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 47 autres
+- … et 87 autres
 
 **Synthèse produite :**
 
-⏵ Attente du hook de commit I03–I05
+⏵ Attente du hook de commit I10–I11
 
 ## 3. Travail accompli
 
@@ -377,6 +377,26 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-modules.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i03-interaction.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i05-modules.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/__init__.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/commandes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-requete-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-reponse-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/index.html` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/app.js` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/style.css` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interfaces.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-interfaces.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/__init__.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/morpion.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/maths.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/traduction.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cas_usage/mesure_cas_usage.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_cas_usage.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10-interfaces.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i11-cas-usage.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -420,7 +440,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 83 autres
+- … et 103 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -548,7 +568,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ## 5. Erreurs rencontrées
 
-7 sorties en erreur ou divergentes. Les premières :
+8 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -557,10 +577,12 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T7** : === PORTE I03 — INTERACTION ===   ❌ tests en échec (voir /tmp/porte-interaction-tests.log) ......E. ====================================================================== ERROR: test_mesure (tools.tes
 - **T7** : === PORTE I03 — INTERACTION ===   ❌ tests en échec (voir /tmp/porte-interaction-tests.log)   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 38, in canon     
 - **T7** : === PORTE I05 — MODULES ===   ❌ tests en échec (voir /tmp/porte-modules-tests.log)   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", line 79, in test_m
+- **T7** : === PORTE I10 — INTERFACES (CONSOLE, API, UI) ===   ❌ tests en échec (voir /tmp/porte-interfaces-tests.log) .E ====================================================================== ERROR: test_mesure
 
 ## 6. Commits
 
 - Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des
 - Programme I — I01 BlocFormat (72/72 miroir, invariance 24/24, sonde format 0,3333) et I02 RSN-action (36/36, parité 12/12, idempotence 36/36, 8/8 refus) : codec
 - Programme I — I03 interaction (36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu, 6/6 refus) et I05 modules (6 modules, routage 6/
+- Programme I — I10 interfaces (parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell) et I11 cas d'usage (morpion 12/12 sans perte, maths 6/6 + refus 4/4
 

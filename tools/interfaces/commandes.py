@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""commandes.py — I10 : le routeur unique de commandes du programme I.
+
+Une requête JSON `{schema:"drave.commande", version:1, commande, params, trace}` est validée,
+routée vers un noyau (I01, I02, I03, I05, I11) et transformée en **réponse canonique**
+`schema:"drave.reponse"` : `statut` (`ok`, `refus`, `indisponible`, `erreur`), `resultat`, `rsn`,
+`refus`, `trace`, `cout`. La console et l'API HTTP appellent **cette** fonction ; aucune logique
+métier ne vit dans les adaptateurs. Contrat :
+[`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) ;
+fiche [`I10-interfaces.md`](../../docs/pilotage/backlog/I10-interfaces.md).
+
+Usage :
+  python3 -m tools.interfaces.commandes --porte
+  python3 -m tools.interfaces.commandes --requete '{"commande":"sante","params":{}}'
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+from typing import Any, Callable
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions import actions as A  # noqa: E402
+from tools.interactions import formats as F  # noqa: E402
+from tools.interactions import interaction as I  # noqa: E402
+from tools.interactions import modules as M  # noqa: E402
+from tools.interactions.commun import Refus  # noqa: E402
+from tools.cas_usage import maths as MATH  # noqa: E402
+from tools.cas_usage import morpion as MOR  # noqa: E402
+from tools.cas_usage import traduction as TRAD  # noqa: E402
+
+VERSION = "0.1.0"
+SCHEMA_REQUETE = "drave.commande"
+SCHEMA_REPONSE = "drave.reponse"
+CLES_REQUETE = {"schema", "version", "commande", "params", "trace"}
+CODES_USAGE = {"REQUETE_INVALIDE", "COMMANDE_INCONNUE", "PARAMS_INVALIDE"}
+CODES_DEPENDANCE = {"DEPENDANCE_ABSENTE", "PROFESSEUR_INDISPONIBLE", "CLE_ABSENTE"}
+STATUTS = ("ok", "refus", "indisponible", "erreur")
+
+
+def _params(params: Any, requis: tuple[str, ...] = (), optionnels: tuple[str, ...] = ()) -> dict:
+    if params is None:
+        params = {}
+    if not isinstance(params, dict):
+        raise Refus("PARAMS_INVALIDE", "params doit être un objet")
+    inconnues = set(params) - set(requis) - set(optionnels)
+    if inconnues:
+        raise Refus("PARAMS_INVALIDE", f"paramètre(s) inconnu(s) : {sorted(inconnues)}")
+    manquants = [k for k in requis if k not in params]
+    if manquants:
+        raise Refus("PARAMS_INVALIDE", f"paramètre(s) manquant(s) : {manquants}")
+    return params
+
+
+def _info(operation: str, **champs: Any) -> dict:
+    return {"schema": "drave.info", "version": 1, "operation": operation, "ok": True, **champs}
+
+
+# --------------------------------------------------------------------------- les commandes
+
+def _cmd_sante(p: dict) -> dict:
+    _params(p)
+    return _info("sante", sante="ok", formats=F.formats_ids(),
+                 capacites=A.capacites_ids(), modules=M.ids())
+
+
+def _cmd_version(p: dict) -> dict:
+    _params(p)
+    return _info("version", version=VERSION, programme="I")
+
+
+def _cmd_capacites(p: dict) -> dict:
+    _params(p)
+    return _info("capacites", formats=F.formats_ids(), capacites=A.capacites_ids(),
+                 modules=M.ids())
+
+
+def _cmd_format_lire(p: dict) -> dict:
+    _params(p, requis=("surface",), optionnels=("format", "niveau", "langue"))
+    return F.lire(p["surface"], p.get("format"), niveau=p.get("niveau", 4),
+                  langue=p.get("langue"))
+
+
+def _cmd_format_rendre(p: dict) -> dict:
+    _params(p, requis=("corps", "format"), optionnels=("langue", "annotation"))
+    return F.rendre(p["corps"], p["format"], langue=p.get("langue", "fr"),
+                    annotation=p.get("annotation"))
+
+
+def _cmd_format_miroir(p: dict) -> dict:
+    _params(p, requis=("surface",), optionnels=("format", "langue"))
+    return F.miroir(p["surface"], p.get("format"), langue=p.get("langue"))
+
+
+def _cmd_format_detecte(p: dict) -> dict:
+    _params(p, requis=("surface",))
+    return F.detecte(p["surface"])
+
+
+def _cmd_action_interpreter(p: dict) -> dict:
+    _params(p, requis=("surface", "format"), optionnels=("domaine",))
+    return A.interpreter(p["surface"], p["format"], domaine=p.get("domaine"))
+
+
+def _cmd_module_route(p: dict) -> dict:
+    _params(p, optionnels=("format", "action", "domaine", "regime"))
+    return M.route(dict(p))
+
+
+def _cmd_module_substituer(p: dict) -> dict:
+    _params(p, requis=("a", "b"))
+    return M.substituer(p["a"], p["b"])
+
+
+def _cmd_interaction_rejouer(p: dict) -> dict:
+    _params(p, requis=("evenements",), optionnels=("max_noeuds",))
+    evts = p["evenements"]
+    if not isinstance(evts, list):
+        raise Refus("PARAMS_INVALIDE", "evenements doit être une liste")
+    res = I.rejouer(evts, max_noeuds=p.get("max_noeuds", 50))
+    return {"schema": "drave.interaction.rejeu", "version": 1, "operation": "rejouer",
+            "ok": True, "resultats": res}
+
+
+def _cmd_morpion_lire(p: dict) -> dict:
+    _params(p, requis=("surface",), optionnels=("niveau", "langue"))
+    return MOR.lire(p["surface"], niveau=p.get("niveau", 4), langue=p.get("langue"))
+
+
+def _cmd_morpion_coup(p: dict) -> dict:
+    _params(p, requis=("etat", "coup"))
+    return MOR.coup(p["etat"], p["coup"])
+
+
+def _cmd_morpion_decision(p: dict) -> dict:
+    _params(p, requis=("etat",), optionnels=("mode", "graine"))
+    return MOR.decision(p["etat"], mode=p.get("mode", "exact"), graine=p.get("graine", 0))
+
+
+def _cmd_maths_calculer(p: dict) -> dict:
+    _params(p, requis=("formule",), optionnels=("variables",))
+    return MATH.calculer(p["formule"], variables=p.get("variables"))
+
+
+def _cmd_maths_deriver(p: dict) -> dict:
+    _params(p, requis=("formule",), optionnels=("variable",))
+    return MATH.deriver(p["formule"], variable=p.get("variable", "x"))
+
+
+def _cmd_maths_resoudre(p: dict) -> dict:
+    _params(p, requis=("equation",), optionnels=("variable",))
+    return MATH.resoudre(p["equation"], variable=p.get("variable", "x"))
+
+
+def _cmd_traduire(p: dict) -> dict:
+    _params(p, requis=("texte", "de", "vers"), optionnels=("mode",))
+    return TRAD.traduire(p["texte"], p["de"], p["vers"], mode=p.get("mode", "auto"))
+
+
+COMMANDES: dict[str, Callable[[dict], dict]] = {
+    "sante": _cmd_sante,
+    "version": _cmd_version,
+    "capacites": _cmd_capacites,
+    "format.lire": _cmd_format_lire,
+    "format.rendre": _cmd_format_rendre,
+    "format.miroir": _cmd_format_miroir,
+    "format.detecte": _cmd_format_detecte,
+    "action.interpreter": _cmd_action_interpreter,
+    "module.route": _cmd_module_route,
+    "module.substituer": _cmd_module_substituer,
+    "interaction.rejouer": _cmd_interaction_rejouer,
+    "morpion.lire": _cmd_morpion_lire,
+    "morpion.coup": _cmd_morpion_coup,
+    "morpion.decision": _cmd_morpion_decision,
+    "maths.calculer": _cmd_maths_calculer,
+    "maths.deriver": _cmd_maths_deriver,
+    "maths.resoudre": _cmd_maths_resoudre,
+    "traduire": _cmd_traduire,
+}
+
+
+def _extrait_rsn(inner: dict) -> dict | None:
+    if isinstance(inner, dict) and isinstance(inner.get("corps"), dict):
+        return {"corps": inner["corps"], "annotation": inner.get("annotation", {}),
+                "empreinte": inner.get("empreinte")}
+    if isinstance(inner, dict) and isinstance(inner.get("etat"), dict):
+        etat = inner["etat"]
+        if isinstance(etat.get("corps"), dict):
+            return {"jeu": etat.get("jeu"), "nature": etat.get("nature"),
+                    "corps": etat["corps"], "annotation": etat.get("annotation", {}),
+                    "empreinte": inner.get("empreinte") or etat.get("empreinte")}
+    return None
+
+
+def _reponse(commande: str, statut: str, *, resultat: dict | None = None,
+             rsn: dict | None = None, refus: dict | None = None,
+             trace: list | None = None, cout: dict | None = None) -> dict:
+    return {"schema": SCHEMA_REPONSE, "version": 1, "commande": commande,
+            "statut": statut, "resultat": resultat, "rsn": rsn,
+            "refus": refus, "trace": trace or [], "cout": cout or {}}
+
+
+def executer(requete: Any) -> dict:
+    """Exécute une requête de commande ; ne lève jamais, rend toujours une réponse."""
+    try:
+        if not isinstance(requete, dict):
+            raise Refus("REQUETE_INVALIDE", "requête : objet JSON attendu")
+        inconnues = set(requete) - CLES_REQUETE
+        if inconnues:
+            raise Refus("REQUETE_INVALIDE", f"clé(s) inconnue(s) : {sorted(inconnues)}")
+        if "schema" in requete and requete["schema"] != SCHEMA_REQUETE:
+            raise Refus("REQUETE_INVALIDE", f"schema inattendu : {requete['schema']!r}")
+        if "version" in requete and requete["version"] != 1:
+            raise Refus("REQUETE_INVALIDE", f"version inattendue : {requete['version']!r}")
+        commande = requete.get("commande")
+        if not isinstance(commande, str) or not commande:
+            raise Refus("REQUETE_INVALIDE", "commande manquante")
+        if commande not in COMMANDES:
+            raise Refus("COMMANDE_INCONNUE", f"commande inconnue : {commande!r}")
+        params = requete.get("params", {})
+        if not isinstance(params, dict):
+            raise Refus("PARAMS_INVALIDE", "params doit être un objet")
+        inner = COMMANDES[commande](params)
+        if not isinstance(inner, dict):
+            raise Refus("ERREUR_INTERNE", "le noyau n'a pas rendu d'objet")
+        trace = inner.get("trace", []) if isinstance(inner.get("trace"), list) else []
+        cout = inner.get("cout", {}) if isinstance(inner.get("cout"), dict) else {}
+        if inner.get("ok"):
+            return _reponse(commande, "ok", resultat=inner, rsn=_extrait_rsn(inner),
+                            trace=trace, cout=cout)
+        refus = inner.get("refus") or {"code": "REFUS", "message": "refus sans code"}
+        statut = "indisponible" if refus.get("code") in CODES_DEPENDANCE else "refus"
+        return _reponse(commande, statut, resultat=inner, refus=refus,
+                        trace=trace, cout=cout)
+    except Refus as exc:
+        commande = requete.get("commande") if isinstance(requete, dict) and isinstance(requete.get("commande"), str) else None
+        return _reponse(commande or "", "refus", refus=exc.vers_dict())
+    except Exception as exc:  # noqa: BLE001 — la commande rend une erreur, pas une trace
+        commande = requete.get("commande") if isinstance(requete, dict) and isinstance(requete.get("commande"), str) else None
+        return _reponse(commande or "", "erreur",
+                        refus={"code": "ERREUR_INTERNE",
+                               "message": f"{type(exc).__name__}: {exc}"})
+
+
+def code_http(reponse: dict) -> int:
+    """Le code HTTP d'une réponse de commande (200, 400, 422, 503, 500)."""
+    statut = reponse.get("statut")
+    if statut == "ok":
+        return 200
+    if statut == "indisponible":
+        return 503
+    if statut == "erreur":
+        return 500
+    refus = reponse.get("refus") or {}
+    if refus.get("code") in CODES_USAGE:
+        return 400
+    return 422
+
+
+def code_console(reponse: dict) -> int:
+    """Le code de sortie console : 0 ok, 3 refus, 4 dépendance, 5 usage, 1 autre."""
+    statut = reponse.get("statut")
+    if statut == "ok":
+        return 0
+    if statut == "indisponible":
+        return 4
+    if statut == "erreur":
+        return 1
+    refus = reponse.get("refus") or {}
+    return 5 if refus.get("code") in CODES_USAGE else 3
+
+
+def porte() -> int:
+    erreurs: list[str] = []
+    r = executer({"schema": SCHEMA_REQUETE, "version": 1, "commande": "sante", "params": {}})
+    if r["statut"] != "ok" or not r["resultat"].get("formats"):
+        erreurs.append(f"sante : {r}")
+    r = executer({"commande": "format.lire", "params": {"surface": "<html><body><h1>T</h1><p>x</p></body></html>", "format": "html"}})
+    if r["statut"] != "ok" or not r.get("rsn"):
+        erreurs.append(f"format.lire : {r}")
+    r = executer({"commande": "action.interpreter", "params": {"surface": "jouer case:4", "format": "commande-console"}})
+    if r["statut"] != "ok" or not r.get("rsn"):
+        erreurs.append(f"action.interpreter : {r}")
+    r = executer({"commande": "format.lire", "params": {"surface": "TITRE: x\n", "format": "inconnu"}})
+    if r["statut"] != "refus" or code_console(r) != 3 or code_http(r) != 422:
+        erreurs.append(f"refus métier : {r}")
+    r = executer({"commande": "inconnue", "params": {}})
+    if r["statut"] != "refus" or code_console(r) != 5 or code_http(r) != 400:
+        erreurs.append(f"commande inconnue : {r}")
+    if erreurs:
+        for e in erreurs:
+            print("  ❌", e)
+        return 1
+    print(f"  ✅ porte commandes verte : {len(COMMANDES)} commandes, enveloppe et codes")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--porte", action="store_true")
+    ap.add_argument("--requete", default=None, help="requête JSON à exécuter")
+    a = ap.parse_args(argv)
+    if a.porte:
+        return porte()
+    if a.requete:
+        try:
+            req = json.loads(a.requete)
+        except json.JSONDecodeError as exc:
+            print(f"requête JSON illisible : {exc}", file=sys.stderr)
+            return 5
+        rep = executer(req)
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        return code_console(rep)
+    print("usage : --porte | --requete JSON")
+    return 5
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

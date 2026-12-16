@@ -1,7 +1,7 @@
 # I10 — Routeur de commandes et interfaces console, API, UI
 
-> **Statut** : spécifiée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I01, I02, I03
-> **Ligne de roadmap** : I0.5 · **Fiche de résultat attendue** : `rapport-i10-interfaces.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I01, I02, I03
+> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell
 > **Résumé** : Un seul routeur de commandes derrière trois adaptateurs — console/REPL, API HTTP JSON et UI HTML/JS — avec parité stricte, refus nommés et zéro dépendance.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [trace](../../theorie/glossaire/entrees/trace.md)
 
@@ -23,6 +23,14 @@ et aucune logique ne doit fuir dans le client JS.
 | **UI** | HTML + JS vanilla sans CDN, appelle **uniquement** l'API ; panneau RSN/trace ; échappement des textes |
 | **refus** | console 3↔HTTP 422 ; dépendance 4↔503 ; usage 5↔400 ; charge 413 ; interne 500 ; `{statut, refus:{code, message}}` |
 | **sécurité** | `Host`/`Origin` allowlist, corps borné, `Cache-Control: no-store`, `nosniff`, aucune clé côté client |
+
+## L'état
+
+**Mesurée le 2026-12-16** — **parité console/API 12/12** (même réponse canonique),
+**refus 4/4** (console 3↔422, 5↔400), **sécurité/UI 15/15** (Host/Origin, 413, 404, `no-store`,
+`nosniff`, CSP, UI sans CDN, JS sans `innerHTML`), shell ok. Porte
+[`porte-interfaces.sh`](../../../tools/porte-interfaces.sh) verte ; JSON
+[`i10-interfaces.json`](../../../reports/i10-interfaces.json).
 
 ## Ce qui est mesuré
 

@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; }
+body { font: 15px/1.5 system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+h1 { font-size: 1.4rem; }
+textarea { width: 100%; font-family: ui-monospace, monospace; padding: .5rem; box-sizing: border-box; }
+button { padding: .4rem .8rem; margin: .3rem .3rem .3rem 0; }
+pre { background: rgba(127,127,127,.12); padding: .7rem; overflow: auto; border-radius: 6px; }
+label { display: block; margin-bottom: .3rem; font-weight: 600; }
+.note { opacity: .75; font-size: .9rem; }
+code { font-family: ui-monospace, monospace; }

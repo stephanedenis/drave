@@ -1,0 +1,16 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/requete-v1.json",
+ "title": "drave.commande v1",
+ "description": "Une requête de commande : schéma et version, nom de commande, paramètres typés. Le routeur unique la transforme en réponse drave.reponse.",
+ "type": "object",
+ "required": ["commande"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "drave.commande"},
+  "version": {"const": 1},
+  "commande": {"type": "string"},
+  "params": {"type": "object"},
+  "trace": {"type": "boolean"}
+ }
+}

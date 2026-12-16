@@ -1,7 +1,7 @@
 # I11 — Cas d'usage pilotes : morpion, maths, traduction honnête
 
-> **Statut** : spécifiée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I01, I02, I03, I10
-> **Ligne de roadmap** : I1.1 · **Fiche de résultat attendue** : `rapport-i11-cas-usage.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I01, I02, I03, I10
+> **Ligne de roadmap** : I1.1 · **Résultat** : [`rapport-i11-cas-usage.md`](../../../reports/rapport-i11-cas-usage.md) — morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4, parité 3/3
 > **Résumé** : Trois tranches verticales qui prouvent le système de modules de bout en bout — morpion (RSN-jeu), solveur mathématique (AST exact), traduction honnête (contrat + refus nommé) — en console, API et UI.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrat](../../theorie/glossaire/entrees/contrat.md)
 
@@ -19,6 +19,15 @@ révèle les manques réels de format, d'action et d'interaction avant I06/I09.
 | **morpion** | `tools/jeux/codecs/morpion.py`, `regles/morpion.py`, `pensee.decide_morpion` | état RSN → coup RSN → résultat ; stateless (l'état RSN est porté par le client et revalidé) | minimax exact ; grille impossible refusée ; difficulté dégradée étiquetée |
 | **maths** | `tools/bloc_maths.py` (`analyse_latex`, `evaluer`, `derive`, `resous`, `vers_latex`) | AST exact → résultat (Fraction/flottant), régime déclaré, refus nommé | aucune `eval`, bornes de taille ; sympy reste oracle de test |
 | **traduction** | `BlocTraduction` (nouveau contrat) | texte cible ou refus nommé ; RSN source publiée en observation | `professeur-api` **opt-in**, clé serveur, cache SHA-256 ; `natif-rsn` refuse tant que le décodeur est sous le plancher chrF |
+
+## L'état
+
+**Mesurée le 2026-12-16** — **morpion** : 2/2 grilles invariantes, impossible et illégal
+refusés, minimax exact **12/12** sans perte ; **maths** : 6/6 calculs, 2/2 dérivées, 3/3
+solutions, 4/4 refus ; **traduction** : natif refusé 4/4, professeur 4/4, cache, refus
+`auto`/`cascade`/langue/vide ; **parité interfaces 3/3**. Porte
+[`porte-interfaces.sh`](../../../tools/porte-interfaces.sh) verte ; JSON
+[`i11-cas-usage.json`](../../../reports/i11-cas-usage.json).
 
 ## Ce qui est mesuré
 
