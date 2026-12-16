@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 16 h 40 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 098 f. / 1 583 JSON**)**
+**Mis à jour : 2026-12-16, 16 h 50 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 098 f. / 1 583 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -40,7 +40,7 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A29 [200/200](../../reports/rapport-i10d-concurrence.md) · A39 [13/13](../../reports/rapport-i10e-securite.md) · A1–A250 faits.
+- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A29 [200/200](../../reports/rapport-i10d-concurrence.md) · A39 [13/13](../../reports/rapport-i10e-securite.md) · A1–A251 faits.
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
 - **Prochaine action** : A5 vérification finale et clôture (puis repli A6–A8 si temps).
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).

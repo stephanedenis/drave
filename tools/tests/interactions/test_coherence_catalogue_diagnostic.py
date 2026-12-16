@@ -116,7 +116,7 @@ class TestCoherenceCatalogueDiagnostic(unittest.TestCase):
     def test_schemas_coherents_et_presence(self) -> None:
         schemas = V.charger_schemas()
         resume = self.catalogue["resume"]
-        self.assertEqual(33, len(schemas))
+        self.assertEqual(36, len(schemas))
         self.assertEqual(len(schemas), resume["n_schemas"])
         self.assertEqual(sorted(schemas), self.catalogue["schemas"])
         for cle in ("drave.annotation@1", "drave.annotation@2", "drave.diagnostic"):
@@ -172,7 +172,7 @@ class TestCoherenceCatalogueDiagnostic(unittest.TestCase):
         self.assertEqual(0, r.returncode, r.stderr or r.stdout)
         self.assertIn("porte catalogue verte", r.stdout)
         for attendu in ("6 formats", "9 modules", "3 capacités", "34 commandes",
-                        "33 schémas", self.catalogue["versions"]["dictionnaire"][:16]):
+                        "36 schémas", self.catalogue["versions"]["dictionnaire"][:16]):
             self.assertIn(attendu, r.stdout)
 
         rj = self._cli("tools.interfaces.catalogue", "--json")
@@ -185,7 +185,7 @@ class TestCoherenceCatalogueDiagnostic(unittest.TestCase):
         self.assertEqual(9, cat["resume"]["n_modules"])
         self.assertEqual(3, cat["resume"]["n_capacites"])
         self.assertEqual(34, cat["resume"]["n_commandes"])
-        self.assertEqual(33, cat["resume"]["n_schemas"])
+        self.assertEqual(36, cat["resume"]["n_schemas"])
 
     # ------------------------------------------------------------------ API HTTP
 

@@ -21348,3 +21348,123 @@ self.assertTrue(
 … [3680 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Adaptation A242/A199 (drave.info polymorphe, 36 clés) et relance
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_schemas_metadonnees.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''                if \"version\" in props:\n                    bloc = props[\"version\"]\n                    const = bloc.get(\"con … [2410 caractères tronqués]`
+
+  ```
+tests code=1   ✅ porte diagnostic verte : 16/16 contrôles
+3:FAIL: test_verifier_schema_accepte_tous_les_schemas (tools.tests.interactions.test_schemas_metadonnees.TestSchemasMetadonnees.test_verifier_schema_accepte_tous_les_schemas) (fichier='drave-info-v1.json')
+4-----------------------------------------------------------------------
+5-Traceback (most recent call last):
+6-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_metadonnees.py", line 266, in test_verifier_schema_accepte_tous_les_schemas
+7-    self.assertEqual(verifier_schema(p), [], p.name)
+8-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9-AssertionError: Lists differ: ['drave-info-v1.json: properties.version.const doit être un entier >= 1'] != []
+10-
+11-First list contains 1 additional elements.
+--
+19:FAIL: test_cli_catalogue_porte_et_json (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_cli_catalogue_porte_et_json)
+20-----------------------------------------------------------------------
+21-Traceback (most recent call last):
+22-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_coheren
+… [292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de `verifier_schema` A242 et du dernier compteur A199
+
+- **bash** `{"command": "grep -n \"version.const doit\\|def verifier_schema\" -A80 tools/tests/interactions/test_schemas_metadonnees.py | head -100; grep -n \"33\" tools/tests/interactions/test_coherence_catalogue_diagnostic.py", "description": "Locate A242 verifier_schema version rule and A199 counts"}`
+
+  ```
+155:def verifier_schema(chemin) -> list[str]:
+156-    """Vérifie un schéma JSON ; rend la liste des écarts (vide si conforme)."""
+157-    chemin = pathlib.Path(chemin)
+158-    nom = chemin.name
+159-    erreurs: list[str] = []
+160-    try:
+161-        doc = json.loads(chemin.read_text(encoding="utf-8"))
+162-    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+163-        return [f"{nom}: lecture/JSON invalide ({exc})"]
+164-    if not isinstance(doc, dict):
+165-        return [f"{nom}: objet JSON attendu, reçu {type(doc).__name__}"]
+166-
+167-    schema_uri = doc.get("$schema")
+168-    if not isinstance(schema_uri, str) or "json-schema.org" not in schema_uri:
+169-        erreurs.append(f"{nom}: $schema absent ou sans json-schema.org")
+170-
+171-    titre = doc.get("title")
+172-    if not isinstance(titre, str) or not titre.strip():
+173-        erreurs.append(f"{nom}: title absent ou vide")
+174-
+175-    type_racine = doc.get("type")
+176-    if type_racine == "array":
+177-        justification = doc.get("description")
+178-        if not isinstance(justification, str) or not justification.strip():
+179-            erreurs.append(
+180-                f"{nom}: type array sa
+… [3566 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation A251 : `verifier_schema` tolère `drave.info` polymorphe et compteur 36
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_schemas_metadonnees.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        if \"version\" in props:\n            bloc = props[\"version\"]\n            const = bloc.get(\"const\") if isinstance(bloc … [1880 caractères tronqués]`
+
+  ```
+tests code=0   ✅ porte diagnostic verte : 16/16 contrôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A248/A251 et mise à jour des compteurs de schémas (36 clés)
+
+- **bash** `{"command": "grep -RIn \"33 schémas\\|33 clés\\|33, \\|33 clés\\|17 fichiers\" reports/rapport-i10-interfaces.md docs/pilotage/plan-interactions.md docs/produit/interactions.md docs/pilotage/en-cours.md reports/rapport-i10-*.md | head -30", "description": "Find schema count mentions to update"}`
+
+  ```
+reports/rapport-i10-interfaces.md:127:- **A242/A249 (16/12)** : `test_schemas_metadonnees.py` (8 tests, 0,016 s : 17 fichiers
+reports/rapport-i10-interfaces.md:128:  `drave-*.json`, 16 `schema.const` distincts, 33 clés `charger_schemas()`, `$schema`/`title`/
+reports/rapport-i10-interfaces.md:144:  instances × 33 schémas = 9 900 appels + 300 enveloppes, seed 20261216) a révélé **3 bugs réels
+reports/rapport-i10-interfaces.md:172:  33 schémas, dictionnaire `9379c6c6…`), CLI `--porte`/`--json` cohérents, API
+reports/rapport-i10-interfaces.md:236:  6 formats, 9 modules, 3 capacités, 34 commandes, 33 clés de schémas, dictionnaire `socle-v1`,
+reports/rapport-i10-interfaces.md:127:- **A242/A249 (16/12)** : `test_schemas_metadonnees.py` (8 tests, 0,016 s : 17 fichiers
+reports/rapport-i10-interfaces.md:128:  `drave-*.json`, 16 `schema.const` distincts, 33 clés `charger_schemas()`, `$schema`/`title`/
+reports/rapport-i10-interfaces.md:144:  instances × 33 schémas = 9 900 appels + 300 enveloppes, seed 20261216) a révélé **3 bugs réels
+reports/rapport-i10-interfaces.md:172:  33 schémas, dictionnaire `9379c6c6…`), CLI `--porte`/`--json` cohérents, API
+reports/rapport-i10-interfaces.md:236:  6 fo
+… [89 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A248/A251 (schémas info/dictionnaire, 36 clés) et attente du commit précédent
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A227r ( … [2436 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 15:18 EST
+  ```
+
+- **job_output** `{"job_id": "bash-1048", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 336d1da0d] Programme I — vague 19 : A227r fuzz HTTP 82 requêtes sans 500, A247/A250 cibles noyau + reference_git validée (6 tests)
+ 25 files changed, 1318 insertions(+), 44 deletions(-)
+ create mode 100644 tools/tests/interactions/test_fuzz_http_methodes.py
+ create mode 100644 tools/tests/interactions/test_promotion_cibles.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A248/A251 (enveloppes API + schémas info/dictionnaire)
+
+- **bash** `{"command": "git status --short | head -20; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/schemas/drave-info-v1.json tools/schemas/drave-dictionnaire-v1.json tools/tests/interactions/test_api_enveloppes_valides.py tools/tests/interactions/test_schemas_metadonnees.py t … [516 caractères tronqués]`

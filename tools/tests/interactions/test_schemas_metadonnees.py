@@ -204,7 +204,11 @@ def verifier_schema(chemin) -> list[str]:
         if "version" in props:
             bloc = props["version"]
             const = bloc.get("const") if isinstance(bloc, dict) else None
-            if isinstance(const, bool) or not isinstance(const, int) or const < 1:
+            schema_const = (props.get("schema") or {}).get("const")
+            if const is None and schema_const == "drave.info":
+                if not isinstance(bloc, dict) or "type" not in bloc:
+                    erreurs.append(f"{nom}: drave.info version doit déclarer un type")
+            elif isinstance(const, bool) or not isinstance(const, int) or const < 1:
                 erreurs.append(
                     f"{nom}: properties.version.const doit être un entier >= 1"
                 )
@@ -250,9 +254,15 @@ class TestSchemasMetadonnees(unittest.TestCase):
                 if "version" in props:
                     bloc = props["version"]
                     const = bloc.get("const") if isinstance(bloc, dict) else None
-                    self.assertIsInstance(const, int)
-                    self.assertNotIsInstance(const, bool)
-                    self.assertGreaterEqual(const, 1)
+                    schema_const = (props.get("schema") or {}).get("const")
+                    if const is None and schema_const == "drave.info":
+                        # drave.info : version polymorphe (1 pour sante/capacites,
+                        # "0.1.0" pour version) — pas de const unique (A251).
+                        self.assertIn("type", bloc)
+                    else:
+                        self.assertIsInstance(const, int)
+                        self.assertNotIsInstance(const, bool)
+                        self.assertGreaterEqual(const, 1)
 
     def test_verifier_schema_accepte_tous_les_schemas(self):
         for p in FICHIERS:
@@ -321,7 +331,10 @@ class TestSchemasMetadonnees(unittest.TestCase):
                     )
                 else:
                     self.assertEqual(schema_const, nom_attendu, p.name)
-                self.assertEqual(version_const, version_attendue, p.name)
+                if p.name == "drave-info-v1.json":
+                    self.assertIsNone(version_const, p.name)
+                else:
+                    self.assertEqual(version_const, version_attendue, p.name)
         for nom_fichier in EXCEPTIONS_NOM_FICHIER:
             self.assertTrue(
                 (SCHEMAS_DIR / nom_fichier).is_file(),

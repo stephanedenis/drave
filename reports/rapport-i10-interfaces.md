@@ -119,6 +119,14 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A248/A251 (16/12)** : `test_api_enveloppes_valides.py` (5 tests, 0,69 s : GET sante/version/
+  capacites/diagnostic/UI/404, 17 commandes POST, REST sessions, refus 401/403/400/422/404/JSON
+  cassé ; toutes enveloppes `drave.reponse` valides, aucune 500) a révélé **2 schémas
+  manquants** : `drave.info` et `drave.dictionnaire` ; **A251** ajoute
+  `tools/schemas/drave-info-v1.json` (version polymorphe `1` ou `"0.1.0"`) et
+  `tools/schemas/drave-dictionnaire-v1.json` (noyau/contenus/patchs) ; catalogue : **19
+  fichiers, 36 clés** `charger_schemas()` ; tests A242 (tolérance `drave.info`) et A199
+  (compteurs 36) adaptés ; validation/cohérence vertes.
 - **A227r (16/12)** : `test_fuzz_http_methodes.py` (1 test, 0,65 s, **82 requêtes** : méthodes
   GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS/inconnue, chemins `../`, `%2e%2e`, query, URL 2000
   car., Host/Origin invalides, JSON `null`/`[]`/`{`/invalide) : distribution
@@ -233,7 +241,7 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   404 ; quota 429 + `Retry-After` ; jeton absent des fichiers 0600), 3 tests, 0,24 s,
   aucune faille réelle ; limites : motifs statiques, pas de TLS/chunked/DELETE/quota reset.
 - **A61/A74/A78 (16/12)** : `tools/interfaces/catalogue.py` (CLI `--json`/`--porte`/`--mesure` :
-  6 formats, 9 modules, 3 capacités, 34 commandes, 33 clés de schémas, dictionnaire `socle-v1`,
+  6 formats, 9 modules, 3 capacités, 34 commandes, 36 clés de schémas, dictionnaire `socle-v1`,
   4 contrôles négatifs ; test 4 tests, 0,53 s) ; `test_drvm_modeles.py` (2 tests : modèle absent
   `MODELE_DRVM_ABSENT` + déterminisme) ; exemple XML ajouté au guide (A78).
 - **A42/A56 (16/12)** : `test_api_contrats.py` (**9 tests, 44 requêtes**, 1,69 s) couvre

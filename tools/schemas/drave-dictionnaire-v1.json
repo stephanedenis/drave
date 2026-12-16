@@ -1,0 +1,61 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/dictionnaire-v1.json",
+ "title": "drave.dictionnaire v1",
+ "description": "Dictionnaire du socle sémantique : nom, version SHA-256, structures du noyau, contenus Nipada et patchs restants.",
+ "type": "object",
+ "additionalProperties": true,
+ "required": [
+  "schema",
+  "version",
+  "nom",
+  "noyau",
+  "nipada",
+  "patchs"
+ ],
+ "properties": {
+  "schema": {
+   "const": "drave.dictionnaire"
+  },
+  "version": {
+   "const": 1
+  },
+  "nom": {
+   "type": "string",
+   "minLength": 1
+  },
+  "noyau": {
+   "type": "object",
+   "required": [
+    "structures"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "structures": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "nipada": {
+   "type": "object",
+   "required": [
+    "contenus"
+   ],
+   "additionalProperties": true,
+   "properties": {
+    "contenus": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "patchs": {
+   "type": "array"
+  }
+ }
+}

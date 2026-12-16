@@ -1,0 +1,63 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/info-v1.json",
+ "title": "drave.info v1",
+ "description": "Réponse d'information du programme I (sante, version, capacites) : champs communs schema/version/operation/ok et listes déclarées (formats, capacités, modules).",
+ "type": "object",
+ "additionalProperties": true,
+ "required": [
+  "schema",
+  "version",
+  "operation",
+  "ok"
+ ],
+ "properties": {
+  "schema": {
+   "const": "drave.info"
+  },
+  "version": {
+   "type": [
+    "integer",
+    "string"
+   ]
+  },
+  "operation": {
+   "type": "string",
+   "enum": [
+    "sante",
+    "version",
+    "capacites"
+   ]
+  },
+  "ok": {
+   "type": "boolean"
+  },
+  "sante": {
+   "type": "string",
+   "enum": [
+    "ok"
+   ]
+  },
+  "programme": {
+   "type": "string"
+  },
+  "formats": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "capacites": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "modules": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}
