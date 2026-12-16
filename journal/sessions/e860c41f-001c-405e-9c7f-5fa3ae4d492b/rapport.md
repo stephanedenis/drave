@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 3.7 h |
-| Tours | 7 |
-| Messages | 216 |
-| Appels d'outils | 329 |
-| Fichiers touchés | 92 |
-| Commandes | 194 |
+| Durée | 4.3 h |
+| Tours | 8 |
+| Messages | 224 |
+| Appels d'outils | 340 |
+| Fichiers touchés | 93 |
+| Commandes | 198 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -25,6 +25,10 @@
 … [61 caractères tronqués]
 - **create** — Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, test
 … [147 caractères tronqués]
+- **complete** — Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, test
+… [147 caractères tronqués]
+- **create** — Exécuter le plan de travail autonome de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1 : A1 I12 partiel (réseau, jeton, quota, sessions, persistance), A2 I09 renforcé (moteur DRVM/Rust si exploitable), A3 I07 robustesse (corpus élargi, folds multiples), A4 pari
+… [181 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -41,6 +45,8 @@
 **Tour 6** — fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.
 
 **Tour 7** — continue en autonomie jusqu'à 17h
+
+**Tour 8** — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
 ## 2. Déroulé, étape par étape
 
@@ -303,7 +309,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*194 appels d'outils.* Actions notables :
+*198 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +325,44 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 163 autres
+- … et 165 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit d'historique de session et clôture
+⏵ Bilan de l'exécution autonome : programme I livré et mesuré (8 fiches + I09 partiel)
+
+J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non bloquée (arrêt à **11 h 23** : il ne reste que I09 natif bloqué par `torch` et I12 différé par conception). **10 portes I vertes**, **3 portes existantes vertes** (`produit` 169 s, `jeux` 108 s, `bloc-maths` 1 s), **paquet 12/12**, arbre propre hors le fichier `tools/n1_neural_rsn.py` de l'autre session, non touché.
+
+\## Résultats mesurés
+
+| fiche | résultat | porte | fiche de résultat |
+|---|---|---|---|
+| **I01** `BlocFormat` | 3 formats, miroir **72/72**, invariance **24/24**, sonde format **0,3333** (hasard), classe **1,0**, refus **6/6** | `porte-format` ✅ | [`rapport-i01-formats.md`](reports/rapport-i01-formats.md) |
+| **I02** `RSN-action` | 3 capacités, 12 actions × 3 surfaces, **36/36**, parité **12/12**, idempotence **36/36**, refus **8/8** | `porte-action` ✅ | [`rapport-i02-actions.md`](reports/rapport-i02-actions.md) |
+| **I03** interaction | 36 demandes, 12 confirmations, invariance **12/12**, clarification, annulation, interruption, budget, rejeu, refus **6/6** | `porte-interaction` ✅ | [`rapport-i03-interaction.md`](reports/rapport-i03-interaction.md) |
+| **I04** exécuteur | **10/10** exécutions, effets **10/10** vérifiés, idempotence **10/10**, annulations **4/4**, refus **7/7** | `porte-executeur` ✅ | [`rapport-i04-executeur.md`](reports/rapport-i04-executeur.md) |
+| **I05** modules | 6 modules, routage **6/6**, domaines **6/6**, hors domaine **2/2**, substitution **6/6**, refus **7/7** | `porte-modules` ✅ | [`rapport-i05-modules.md`](reports/rapport-i05-modules.md) |
+| **I06** socle Panini-FS | dictionnaire `socle-v1` (29 structures, 8 contenus), fidélité **10/10**, déterminisme **10/10**, traçabilité **10/10**, **2** candidats, refus **7/7** | `porte-socle` ✅ | [`rapport-i06-socle.md`](reports/rapport-i06-socle.md) |
+| **I07** corpus/sondes | invariance **12/12**, sonde format **0,3333** (fuite **1,0**), classe **1,0** → mélangée **0,0**, actions **36/36** | `porte-corpus-interactions` ✅ | [`rapport-i07-corpus-interactions.md`](reports/rapport-i07-corpus-interactions.md) |
+| **I08** promotion | `dragon` 3 contenus promu, `à` refusé, patchs **4→1** (3 résorbés), ré-encodage **6/6 fidèle**, extension conservatrice, refus **8/8** | `porte-promotion` ✅ | [`rapport-i08-promotion.md`](reports/rapport-i08-promotion.md) |
+| **I09** ports natifs | **partiel** : ports N1/N2/N3 + domaine `D
+… [3621 caractères tronqués]
+
+### Tour 8 — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Check time, git status and Rust engine availability
+- bash — Inspect DRVM checkpoints and session status
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md`
+- bash — Write autonomous plan and commit session plan
+- create_goal
+- todo_write
+- job_output
+
+**Synthèse produite :**
+
+⏵ Attente du commit du plan autonome puis démarrage A1 (I12 partiel)
 
 ## 3. Travail accompli
 
@@ -423,6 +462,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-natif-multisurface.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-natifs-multisurfaces.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/interactions.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -466,7 +506,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 154 autres
+- … et 158 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -594,7 +634,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ## 5. Erreurs rencontrées
 
-10 sorties en erreur ou divergentes. Les premières :
+11 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -606,6 +646,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T7** : === PORTE I10 — INTERFACES (CONSOLE, API, UI) ===   ❌ tests en échec (voir /tmp/porte-interfaces-tests.log) .E ====================================================================== ERROR: test_mesure
 - **T7** : ✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions   mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']   promotion True 
 - **T7** : === PORTE I09 — NATIF MULTI-SURFACES (A/B) ===   ❌ tests en échec (voir /tmp/porte-natif-tests.log)         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^ IndexError: index 6 is out of bounds for axis 0 
+- **T8** : 2026-12-16 11:59 EST  M tools/n1_neural_rsn.py  M tools/tests/test_n1_neural_rsn.py -rwxr-xr-x. 2 stephane stephane 3415048 15 déc 11:14 drave-core/target/release/drave  thread 'main' (4140974) panick
 
 ## 6. Commits
 
@@ -622,4 +663,5 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - Programme I — interfaces complètes (26 commandes, exemples UI), guide produit interactions, plan d'exécution et paquet (dictionnaire.json)" 2>&1 | tail -12
 - Docs — cohérence programme I : roadmap (I01–I08, I10, I11 mesurés ; I09 partiel ; I12 différé), charte, théorie et état" 2>&1 | tail -10
 - Session programme I — vérification finale : 10 portes I vertes, produit/jeux/maths verts, guide et paquet ; I09 partiel, I12 différé" 2>&1 | tail -8
+- Session programme I — plan de travail autonome (A1–A5) indépendant de la session 5bfd42e1, jusqu'à 17 h" 2>&1 | tail -5
 

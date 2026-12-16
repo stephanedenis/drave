@@ -8735,3 +8735,172 @@ a79a784c9 Programme I — I06 socle sémantique neutre : dict
 ⏵ Journalisation de la vérification finale et clôture du goal autonome
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 11:15 EST','2026-12-16 11:22 EST')\ns += \"\"\"\n## Vérification finale (2026-12-16)\n … [1114 caractères tronqués]`
+
+  ```
+2026-12-16 11:23 EST
+[still running after 60000ms; moved to background job bash-194]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit d'historique de session et clôture
+
+- **job_output** `{"job_id": "bash-194", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 1dea8a7df] Session programme I — vérification finale : 10 portes I vertes, produit/jeux/maths verts, guide et paquet ; I09 partiel, I12 différé
+ 14 files changed, 165 insertions(+), 40 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état final et clôture du goal
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-c9e8dc71-0c0d-44a4-b6ec-394cb2561aab","revision":1,"objective":"Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, tests, portes, fiches de résultat, backlog/roadmap/en-cours et commits explicites, en autonomie et sans toucher aux territoires de la session 5bfd42e1.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "git status --short | head -20; git log -5 --oneline; python3 tools/verifie_etat_a_jour.py --head; python3 tools/verifie_en_cours.py | tail -2; python3 tools/sessions.py --check 2>&1 | head -6", "description": "Final check of repository state and active sessions"}`
+
+  ```
+M tools/n1_neural_rsn.py
+1dea8a7df Session programme I — vérification finale : 10 portes I vertes, produit/jeux/maths verts, guide et paquet ; I09 partiel, I12 différé
+a3fcc421b Docs — cohérence programme I : roadmap (I01–I08, I10, I11 mesurés ; I09 partiel ; I12 différé), charte, théorie et état
+781998833 Programme I — interfaces complètes (26 commandes, exemples UI), guide produit interactions, plan d'exécution et paquet (dictionnaire.json)
+0b1ab8dd8 Programme I — I09 partiel : ports natifs N1/N2/N3 et banc A/B, négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ invariant 12/12, refus 4/4 ; drave-n0 non entraîné (torch absent)
+3c1493dd0 Programme I — I08 promotion par le fait : candidats dragon/à, patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, versions et 8/8 refus
+  état · dernier fait a3fcc421b · dernier état a3fcc421b
+  ✅ aucun fait commité après le dernier état
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ⚠ mandat périmé (237 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal et bilan de l'exécution autonome du programme I
+
+- **update_goal** `{"goal_id": "goal-c9e8dc71-0c0d-44a4-b6ec-394cb2561aab", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, tests, portes, fiches de résultat, backlog/roadmap/en-cours et commits explicites, en autonomie et sans toucher aux territoires de la session 5bfd42e1.
+
+
+  ```
+{"goal":{"id":"goal-c9e8dc71-0c0d-44a4-b6ec-394cb2561aab","revision":2,"objective":"Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, tests, portes, fiches de résultat, backlog/roadmap/en-cours et commits explicites, en autonomie et sans toucher aux territoires de la session 5bfd42e1.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+- **todo_write** `{"todos": [{"content": "I01 — BlocFormat, registre, 3 formats pilotes, schéma, tests, porte, fiche", "status": "completed"}, {"content": "I02 — RSN-action, capacités, codecs d'action, schéma, tests, porte, fiche", "status": "completed"}, {"content": "I03 — protocole d'interaction, porte, fiche", "st … [1014 caractères tronqués]`
+
+  ```
+Updated todo list: 0 pending, 0 in progress, 12 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de l'exécution autonome : programme I livré et mesuré (8 fiches + I09 partiel)
+
+J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non bloquée (arrêt à **11 h 23** : il ne reste que I09 natif bloqué par `torch` et I12 différé par conception). **10 portes I vertes**, **3 portes existantes vertes** (`produit` 169 s, `jeux` 108 s, `bloc-maths` 1 s), **paquet 12/12**, arbre propre hors le fichier `tools/n1_neural_rsn.py` de l'autre session, non touché.
+
+## Résultats mesurés
+
+| fiche | résultat | porte | fiche de résultat |
+|---|---|---|---|
+| **I01** `BlocFormat` | 3 formats, miroir **72/72**, invariance **24/24**, sonde format **0,3333** (hasard), classe **1,0**, refus **6/6** | `porte-format` ✅ | [`rapport-i01-formats.md`](reports/rapport-i01-formats.md) |
+| **I02** `RSN-action` | 3 capacités, 12 actions × 3 surfaces, **36/36**, parité **12/12**, idempotence **36/36**, refus **8/8** | `porte-action` ✅ | [`rapport-i02-actions.md`](reports/rapport-i02-actions.md) |
+| **I03** interaction | 36 demandes, 12 confirmations, invariance **12/12**, clarification, annulation, interruption, budget, rejeu, refus **6/6** | `porte-interaction` ✅ | [`rapport-i03-interaction.md`](reports/rapport-i03-interaction.md) |
+| **I04** exécuteur | **10/10** exécutions, effets **10/10** vérifiés, idempotence **10/10**, annulations **4/4**, refus **7/7** | `porte-executeur` ✅ | [`rapport-i04-executeur.md`](reports/rapport-i04-executeur.md) |
+| **I05** modules | 6 modules, routage **6/6**, domaines **6/6**, hors domaine **2/2**, substitution **6/6**, refus **7/7** | `porte-modules` ✅ | [`rapport-i05-modules.md`](reports/rapport-i05-modules.md) |
+| **I06** socle Panini-FS | dictionnaire `socle-v1` (29 structures, 8 contenus), fidélité **10/10**, déterminisme **10/10**, traçabilité **10/10**, **2** candidats, refus **7/7** | `porte-socle` ✅ | [`rapport-i06-socle.md`](reports/rapport-i06-socle.md) |
+| **I07** corpus/sondes | invariance **12/12**, sonde format **0,3333** (fuite **1,0**), classe **1,0** → mélangée **0,0**, actions **36/36** | `porte-corpus-interactions` ✅ | [`rapport-i07-corpus-interactions.md`](reports/rapport-i07-corpus-interactions.md) |
+| **I08** promotion | `dragon` 3 contenus promu, `à` refusé, patchs **4→1** (3 résorbés), ré-encodage **6/6 fidèle**, extension conservatrice, refus **8/8** | `porte-promotion` ✅ | [`rapport-i08-promotion.md`](reports/rapport-i08-promotion.md) |
+| **I09** ports natifs | **partiel** : ports N1/N2/N3 + domaine `D`, A/B **négatif écrit** (classique 1,0 vs neuronal 1,0/1,0/**0,4**), φ **12/12**, refus **4/4** ; `drave-n0` non entraîné (`torch` absent) | `porte-natif-multisurface` ✅ (partielle) | [`rapport-i09-natifs-multisurfaces.md`](reports/rapport-i09-natifs-multisurfaces.md) |
+| **I10** interfaces | **26 commandes**, parité console/API **12/12**, refus **4/4**, sécurité/UI **15/15**, shell | `porte-interfaces` ✅ | [`rapport-i10-interfaces.md`](reports/rapport-i10-interfaces.md) |
+| **I11** cas d'usage | morpion **12/12** sans perte, maths **6/6** + refus **4/4**, traduction natif refusé **4/4** / professeur **4/4**, parité **3/3** | `porte-interfaces` ✅ | [`rapport-i11-cas-usage.md`](reports/rapport-i11-cas-usage.md) |
+
+## Ce qui a été ajouté
+
+- **Modules** : `tools/interactions/{commun,sondes,formats,actions,interaction,executeur,modules,socle,corpus_interactions,promotion,natif_multisurface}.py` + registres JSON `formats.json`, `capacites.json`, `modules.json`, `dictionnaire.json`.
+- **Interfaces** : `tools/interfaces/{commandes,console,serveur,mesure_interfaces}.py` + UI vanilla `vues/{index.html,app.js,style.css}` ; **26 commandes** dont `morpion.*`, `maths.*`, `traduire`, `executeur.executer`, `socle.*`, `promotion.*`.
+- **Cas d'usage** : `tools/cas_usage/{morpion,maths,traduction,mesure_cas_usage}.py` (morpion stateless, maths sans `eval`, traduction honnête avec refus `TRADUCTION_NON_FIDELE`).
+- **Schémas** : nouveaux schémas versionnés dans `tools/schemas/` (format, action, interaction, module, exécution, objet, socle, promotion, requête/réponse, etc.).
+- **Tests & portes** : 10 nouvelles portes `tools/porte-*.sh`, 59 tests I10/I11/I04/I06/I07/I08/I09 compris ; `pyproject.toml` embarque les paquets et données (`dictionnaire.json`, `vues/*`).
+- **Documentation** : guide [`docs/produit/interactions.md`](docs/produit/interactions.md), plan d'exécution [`plan-interactions.md`](docs/pilotage/plan-interactions.md) § 9, backlog I01–I09 mis à jour (I09 partiel), roadmap, charte, théorie, `en-cours` (1 994 mots, 109 portes).
+
+## Commits (tous locaux, non poussés)
+
+`9a525cfd5` plan initial → `76ed8a9df` I01–I02 → `e1c0adaea` I03+I05 → `1b3900225` I10+I11 → `70ac4c4f3` I04 → `a79a784c9` I06 (+ `2b61578c2` budget état) → `283248cb7` I07 → `3c1493dd0` I08 → `0b1ab8dd8` I09 partiel → `781998833` interfaces étendues/guide/paquet → `a3fcc421b` cohérence docs → `1dea8a7df` session.
+
+## Limites et alertes honnêtes
+
+- **I09 partiel** : `torch` absent, donc `drave-n0` non entraîné ; le port neuronal est une référence numpy (softmax linéaire) qui **ne bat pas** le classique (négatif écrit ; N3 0,4 contre 1,0). Le vrai natif reste à brancher quand `torch` + corpus/gold seront disponibles ; **N5 reste gelé**.
+- **I12 différé** : FUSE, OntoWave, réseau multi-utilisateur, TLS/jeton — pas d'usage réel mesuré.
+- Traduction : `natif-rsn` refuse (décodeur sous plancher chrF 39,6) ; professeur = client injecté, pas d'appel réseau réel. Maths : sous-ensemble LaTeX, pas d'intégrale/non linéaire. Morpion stateless, exécuteur à journal en mémoire. Corpus synthétique (12 docs, 12 actions).
+- **Autre session `5bfd42e1`** : son fichier `tools/n1_neural_rsn.py` reste modifié non commité (je n'y ai pas touché) ; son heartbeat est périmé (237 min) et `porte-sessions` le signalera à cette session.
+- La passe complète des 109 portes n'a **pas** été relancée (elle dure des heures) : les 10 portes I, 3 portes existantes clés et `test_empaquetage` ont été rejouées ; `revue_documentation`, `porte-tableaux`, `verifier_schemas`, `verifie_backlog`, `verifie_en_cours`, `verifie_etat_a_jour` sont verts.
+
+
+## Tour 8
+
+### 👤 Utilisateur
+
+Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
+
+### 🤖 Assistant
+
+⏵ Ouverture du plan de travail autonome et vérification de l'heure et des ressources
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -20; ls -l drave-core/target/release/drave 2>/dev/null; ./drave-core/target/release/drave --help 2>&1 | head -60", "description": "Check time, git status and Rust engine availability"}`
+
+  ```
+2026-12-16 11:59 EST
+ M tools/n1_neural_rsn.py
+ M tools/tests/test_n1_neural_rsn.py
+-rwxr-xr-x. 2 stephane stephane 3415048 15 déc 11:14 drave-core/target/release/drave
+
+thread 'main' (4140974) panicked at src/main.rs:827:35:
+ouverture du GGUF: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  ```
+
+- **bash** `{"command": "ls -lh work/n2h/base-propre.drvm work/n6*/*.drvm work/n2ac/*.drvm 2>/dev/null | head -10; python3 - <<'PY'\nimport pathlib\nfor d in ('work/n2h','work/n2i','work/n2j','work/n2k'):\n    p=pathlib.Path(d)\n    if p.exists():\n        f=sorted(p.glob('*.drvm'), key=lambda x: x.stat().st_si … [254 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 131M  2 nov 17:31 work/n2ac/absolu-pos1152.drvm
+-rw-r--r--. 1 stephane stephane  46M  3 nov 04:04 work/n2ac/cap-1147m-128.drvm
+-rw-r--r--. 1 stephane stephane  46M  3 nov 03:33 work/n2ac/cap-1147m-512.drvm
+-rw-r--r--. 1 stephane stephane  83M  3 nov 03:55 work/n2ac/cap-2165m-128.drvm
+-rw-r--r--. 1 stephane stephane  83M  3 nov 03:26 work/n2ac/cap-2165m-512.drvm
+-rw-r--r--. 1 stephane stephane 280M 21 nov 22:50 work/n2ac/mix1024-100m-30k.drvm
+-rw-r--r--. 1 stephane stephane 280M 17 nov 09:57 work/n2ac/mix1024-100m.drvm
+-rw-r--r--. 1 stephane stephane 280M 22 nov 05:17 work/n2ac/mix1024-100m-palier1-3k.drvm
+-rw-r--r--. 1 stephane stephane 280M 22 nov 04:40 work/n2ac/mix1024-100m-palier1.drvm
+-rw-r--r--. 1 stephane stephane 131M  3 nov 02:45 work/n2ac/mix1024-30k.drvm
+work/n2h 4 base-propre.drvm 47278428
+work/n2i 1 base-repo.drvm 47278428
+work/n2j 12 base-nonambigu.drvm 47278428
+work/n2k 7 base-multi.drvm 47278428
+=== session active status ===
+  ⏰ 5bfd42e1-b6cf-4c12 · actif    · 270 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.j
+… [659 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du plan de travail autonome et ouverture du goal jusqu'à 17 h
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md", "content": "# Plan de travail autonome — session `e860c41f` (programme I)\n\n> **Mandat humain (2026-12-16)** : « Fais-toi un plan de travail autonome et indépendan … [5447 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('- **Heartbeat** : 2026-12-16 11:22 EST','- **Heartbeat** : 2026-12-16 12:00 EST')\ns=s.replace('- **Prochaine action** : I09 … [972 caractères tronqués]`

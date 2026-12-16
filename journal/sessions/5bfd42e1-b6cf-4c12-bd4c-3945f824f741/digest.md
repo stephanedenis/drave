@@ -21135,3 +21135,273 @@ grand1 pid 4124220
 ⏵ Attente (4 min) — fin de continuation naturelle et lancement grand mixte
 
 - **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ls work/n1-neural/nat0.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_continue*.json')):\n    d= … [250 caractères tronqués]`
+
+  ```
+11:26:57
+[2026-12-16 11:12:23] eval q28_nat_mix_naturel rc=0 }
+[2026-12-16 11:13:10] eval q28_nat_mix_reel64 rc=0 }
+[2026-12-16 11:14:27] eval q28_nat_mix_template_random rc=0 }
+[2026-12-16 11:14:41] sft q28_nat_continue ok
+[2026-12-16 11:15:57] eval q28_nat_mix_template_lexical rc=0 }
+[2026-12-16 11:15:57] naturel1 : fin
+[2026-12-16 11:22:44] grand nat1 : début
+[2026-12-16 11:26:20] eval q28_nat_continue_naturel rc=0 }
+q28_nat_continue_naturel {'n': 300, 'exact': 4, 'exact_taux': 0.0133, 'parse_taux': 0.9933, 'f1_faits': 0.1723}
+4124228       04:12 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+4128311       00:36 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_continue_lr5e5_16000.pt --data work/n1-neural/test_reel_64.jsonl --json work/n1-neural/evals/q28_nat_continue_reel64.json --max-octets 280 --device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des erreurs naturelles (rôles, formes) avant la suite
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib,collections\nev=pathlib.Path('work/n1-neural/evals')\nfor nom in ('q28_nat_mix_reel64.json','q28_nat_continue_reel64.json'):\n    p=ev/nom\n    if not p.exists(): continue\n    d=json.load(open(p)) … [901 caractères tronqués]`
+
+  ```
+=== q28_nat_mix_reel64.json {'n': 61, 'exact': 3, 'exact_taux': 0.0492, 'parse_taux': 1.0, 'f1_faits': 0.2611}
+par template {'reel': {'n': 61, 'exact': 3, 'parse': 61, 'exact_taux': 0.0492, 'parse_taux': 1.0}}
+ KO: Le chat de la voisine qui dort sur le toit se réveille.
+   T: RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se 
+   O: RSN1|agent=le chat>se;lieu=sur le toit>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit se réveille>voisine
+ KO: J'ai vu l'homme avec le télescope.
+   T: RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu
+   O: RSN1|agent=j'ai vu>vu;agent=j'ai vu l'homme avec le télescope>vu;agent=vu>l'homme;groupe nominal=l'homme>vu
+ KO: La femme a vu l'homme dans le parc.
+   T: RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme
+   O: RSN1|agent=la femme>a;lieu=dans le parc>a;predicat=a>femme
+ KO: Il a couru pour attraper le bus.
+   T: RSN1|agent=il>couru;but=pour attraper le bus>couru
+   O: RSN1|agent=il>attraper;but=pour attraper>attraper;patient=le bus>attraper;predicat=attraper>attraper
+te
+… [631 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (4 min) — fin continuation et lancement grand mixte
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; ls work/n1-neural/nat0.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_continue_*.json')):\n    d … [278 caractères tronqués]`
+
+  ```
+11:31:09
+[2026-12-16 11:14:41] sft q28_nat_continue ok
+[2026-12-16 11:15:57] eval q28_nat_mix_template_lexical rc=0 }
+[2026-12-16 11:15:57] naturel1 : fin
+[2026-12-16 11:22:44] grand nat1 : début
+[2026-12-16 11:26:20] eval q28_nat_continue_naturel rc=0 }
+[2026-12-16 11:27:58] eval q28_nat_continue_reel64 rc=0 }
+q28_nat_continue_naturel {'n': 300, 'exact': 4, 'exact_taux': 0.0133, 'parse_taux': 0.9933, 'f1_faits': 0.1723}
+q28_nat_continue_reel64 {'n': 61, 'exact': 1, 'exact_taux': 0.0164, 'parse_taux': 0.9836, 'f1_faits': 0.2281}
+4124228       08:24 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+4129571       03:10 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_continue_lr5e5_16000.pt --data work/n1-neural/corpus_grand/test_random.jsonl --json work/n1-neural/evals/q28_nat_continue_template_random.json --max-octets 280 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) de la libération GPU 0 puis lancement grand mixte base
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -5 work/n1-neural/nuit.log; ls work/n1-neural/nat0.done 2>/dev/null; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -4", "description": "Wait for GPU0 availability", "timeoutMs": 360000}`
+
+  ```
+11:36:16
+[2026-12-16 11:27:58] eval q28_nat_continue_reel64 rc=0 }
+[2026-12-16 11:31:36] eval q28_nat_continue_template_random rc=0 }
+[2026-12-16 11:36:00] eval q28_nat_continue_template_lexical rc=0 }
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+work/n1-neural/nat0.done
+4124228       13:31 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement grand mixte (base q28) sur GPU 0 et lecture de la préservation des gabarits
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_continue_template_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n','exact','exact_taux','parse_taux', … [1921 caractères tronqués]`
+
+  ```
+q28_nat_continue_template_lexical {'n': 200, 'exact': 11, 'exact_taux': 0.055, 'parse_taux': 0.98, 'f1_faits': 0.2897}
+q28_nat_continue_template_random {'n': 200, 'exact': 25, 'exact_taux': 0.125, 'parse_taux': 1.0, 'f1_faits': 0.3766}
+grand0 pid 4132788
+4124228       13:42 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+4132796       00:05 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du test du générateur naturel pendant les runs grand corpus
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/tests/test_n1_neural_rsn.py'); t=p.read_text()\nold='''def main():\n    test_compact()\n    test_corpus_lexical()\n    test_questions_qa()\n    test_riche()\n    print(\"N1 … [1553 caractères tronqués]`
+
+  ```
+N1 neural RSN : 5/5 tests (sans torch)
+3n 0 PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — 
+11:36:42
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des contrôles de base sur les 61 phrases réelles et point d’étape
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nfor n in ('base_q28_reel64','base_q28_reel64_g1'):\n    d=json.load(open(f'work/n1-neural/evals/{n}.json')); print(n,{k:d.get(k) for k in ('n','exact','exact_taux','parse','parse_taux','f1_faits') … [219 caractères tronqués]`
+
+  ```
+base_q28_reel64 {'n': 61, 'exact': 0, 'exact_taux': 0.0, 'parse': 0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+base_q28_reel64_g1 {'n': 61, 'exact': 0, 'exact_taux': 0.0, 'parse': 0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+11:36:50
+pas 5900 · perte 0.1238 · 837s
+pas 100 · perte 0.2337 · 16s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) des entraînements naturels grand corpus
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_24000.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_16000.log", "description": "Wait and check grand training progress", "timeoutMs": 600000}`
+
+  ```
+11:45:53
+pas 9700 · perte 0.0884 · 1376s
+pas 3400 · perte 0.2402 · 554s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — entraînements grand naturels
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_24000.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_16000.log; tail -3 work/n1-neural/nuit.log", "description": "Check grand natural training  … [31 caractères tronqués]`
+
+  ```
+11:54:57
+pas 13500 · perte 0.0772 · 1916s
+pas 6800 · perte 0.0917 · 1109s
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration d’autres corpus/golds français disponibles pendant les runs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nfor f in ['tools/tests/linguistique/gold.json','tools/tests/linguistique/gold_reel.json','tools/tests/linguistique/gold_gele.json','tools/tests/linguistique/gold_restitution_v2.json','tools/struct … [618 caractères tronqués]`
+
+  ```
+tools/tests/linguistique/gold.json dict keys ['version', 'phrases', 'note'] {'version': '1', 'phrases': 20, 'note': 'Gold v0, écrit à la main ; spa'}
+tools/tests/linguistique/gold_reel.json dict keys ['version', 'source', 'note', 'phrases'] {'version': '1', 'source': 'reel', 'note': '200 phrases réelles.', 'phrases': 432}
+tools/tests/linguistique/gold_gele.json dict keys ['gele', 'phrases'] {'gele': '2026-11-02', 'phrases': 602}
+tools/tests/linguistique/gold_restitution_v2.json dict keys ['schema', 'version', 'date', 'ligne', 'tache', 'note'] {'schema': 'drave.restitution.v2.gold', 'version': '1', 'date': '2026-11-15', 'ligne': 'B13', 'tache': 'D2', 'note': 'Or **écrit à la main** sur les'}
+tools/structures/donnees/gold-analyseur.json dict keys ['version', 'note', 'segments', 'phrases'] {'version': '1', 'note': "Gold de l'analyseur. split=dev", 'segments': 3, 'phrases': 61}
+data/corpus_fr.txt
+data/corpus_fr_litterature.txt
+data/udhr/_fra.txt
+data/udhr/udhr_fra_train.txt
+data/udhr/udhr_fra_val.txt
+data/alignement/verne_fr_en.json
+data/ted2020/en-fr.tmx.gz
+data/ted2020/ted_fr_en.json
+data/wikimatrix/en-fr.tmx.gz
+data/wikimatrix/wikimatrix_fr_en.json
+data/opensubtitles/en-fr.tmx.gz
+da
+… [464 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sondage des golds réels (432/602 phrases) : recouvrement avec les 61 et encodage N1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,sys,time,pathlib\nsys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface, normaliser\nfrom tools.n1_neural_rsn import rendre_compact, _jeu_reel_exclu\nexcl=_jeu_reel_exclu( … [1333 caractères tronqués]`
+
+  ```
+== tools/tests/linguistique/gold_reel.json n 432 exemple ['id', 'langue', 'texte', 'mots', 'segments', 'pragma', 'source']
+  uniques 429 overlap_excl 2 ok<=256 398 refus 29 trop_long 0 interdits 0
+   EX Le chien mange une pomme. | RSN1|agent=le chien>mange;patient=une pomme>chien;predicat=mange>chien
+   EX La fille lit le journal. | RSN1|agent=la fille>lit;patient=le journal>fille;predicat=lit>fille
+== tools/tests/linguistique/gold_gele.json n 602 exemple ['id', 'langue', 'texte', 'mots', 'segments', 'pragma', 'source']
+  uniques 599 overlap_excl 7 ok<=256 548 refus 43 trop_long 1 interdits 0
+   EX Le chat dort. | RSN1|agent=le chat>dort;predicat=dort>chat
+   EX Le chat de la voisine dort. | RSN1|agent=le chat>dort;possession=de la voisine dort>dort;theme=de la voisine>chat
+== tools/tests/linguistique/gold.json n 20 exemple ['id', 'langue', 'texte', 'mots', 'segments', 'pragma']
+  uniques 20 overlap_excl 5 ok<=256 14 refus 1 trop_long 0 interdits 0
+   EX Le chat dort. | RSN1|agent=le chat>dort;predicat=dort>chat
+   EX Le chat de la voisine dort. | RSN1|agent=le chat>dort;possession=de la voisine dort>dort;theme=de la voisine>chat
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du corpus réel (gold_reel/gold_gele, hors 61) pour améliorer le domaine naturel
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nanchor='# --------------------------------------------------------------------------- SFT / eval'\ncode='''def construire_corpus_reel(s … [5401 caractères tronqués]`
+
+  ```
+{
+ "gold_reel.json": {
+  "exclus": 2,
+  "refus": 29,
+  "trop_long": 0,
+  "interdits": 0,
+  "n": 397
+ },
+ "gold_gele.json": {
+  "exclus": 9,
+  "refus": 72,
+  "trop_long": 1,
+  "interdits": 0,
+  "n": 556
+ },
+ "gold.json": {
+  "exclus": 14,
+  "refus": 73,
+  "trop_long": 1,
+  "interdits": 0,
+  "n": 556
+ }
+}
+reel 556 mix 2196
+N1 neural RSN : 5/5 tests (sans torch)
+11:55:30
+pas 13800 · perte 0.0430 · 1958s
+pas 7000 · perte 0.0955 · 1141s
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des stats du corpus réel et régénération des mélanges
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\nold='''    for f in fichiers:\n        if not f.exists(): continue\n        d = json.loads(f.read_text(encoding=\"utf-8\"))\n        fo … [3961 caractères tronqués]`
+
+  ```
+{
+ "gold_reel.json": {
+  "n_ajoutes": 397,
+  "exclus": 2,
+  "refus": 29,
+  "trop_long": 0,
+  "interdits": 0
+ },
+ "gold_gele.json": {
+  "n_ajoutes": 159,
+  "exclus": 7,
+  "refus": 43,
+  "trop_long": 1,
+  "interdits": 0
+ },
+ "gold.json": {
+  "n_ajoutes": 0,
+  "exclus": 5,
+  "refus": 1,
+  "trop_long": 0,
+  "interdits": 0
+ }
+}
+reel 556 mix 2196
+N1 neural RSN : 5/5 tests (sans torch)
+11:55:41
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) des SFT grand naturels
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -2 work/n1-neural/logs/sft_q28_nat_grand_continue_24000.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_16000.log; tail -4 work/n1-neural/nuit.log", "description": "Wait and check grand training … [34 caractères tronqués]`
