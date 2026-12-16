@@ -8,8 +8,9 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RACINE))
 
 from tools.modele_natif_3niveaux import N1Surface, RefusSurface, normaliser  # noqa: E402
-from tools.n1_neural_rsn import (construire_corpus, lire_compact, rendre_compact,  # noqa: E402
-                                 _split_vocab, _analyser, ROLES_ATTENDUS)
+from tools.n1_neural_rsn import (construire_corpus, construire_qa, lire_compact,  # noqa: E402
+                                 rendre_compact, question_depuis_corps, _split_vocab,
+                                 ROLES_ATTENDUS)
 
 
 def test_compact():
@@ -63,10 +64,38 @@ def test_corpus_lexical():
     print("OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides")
 
 
+def test_questions_qa():
+    corps_intr = [{"type": "predication", "role": "agent", "forme": "le chat", "cible": "dort"},
+                  {"type": "predication", "role": "predicat", "forme": "dort", "cible": "chat"}]
+    q, a = question_depuis_corps(corps_intr, graine=0)
+    assert q == "Que fait le chat ?" and a == "dort", (q, a)
+    corps_tr = [{"type": "predication", "role": "agent", "forme": "le chien", "cible": "mange"},
+                {"type": "predication", "role": "predicat", "forme": "mange", "cible": "chien"},
+                {"type": "predication", "role": "patient", "forme": "la souris", "cible": "chien"}]
+    q, a = question_depuis_corps(corps_tr, graine=0)
+    assert q == "Que mange le chien ?" and a == "la souris", (q, a)
+    q, a = question_depuis_corps(corps_tr, graine=1)
+    assert q == "Qui mange la souris ?" and a == "le chien", (q, a)
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        src = pathlib.Path(d) / "c"; dst = pathlib.Path(d) / "qa"
+        construire_corpus(src, seed=7, quotas={"train": {"intr": 2, "intr_lieu": 2, "trans": 2, "est_lieu": 2},
+                                               "val": {"intr": 1}, "test_random": {"intr": 2, "trans": 2},
+                                               "test_lexical": {"intr": 1}, "train_sans_est": {"intr": 1},
+                                               "test_template_est": {"est_lieu": 1}})
+        meta = construire_qa(str(src), str(dst))
+        assert meta["stats"]["train"] >= 1 and meta["stats"]["test_random"] >= 1
+        for l in (dst / "test_random.jsonl").read_text().splitlines():
+            r = json.loads(l)
+            assert r["texte"].endswith(" ?") and isinstance(r["attendu"], str) and r["attendu"]
+    print("OK questions/QA : 3 questions, construction QA")
+
+
 def main():
     test_compact()
     test_corpus_lexical()
-    print("N1 neural RSN : 2/2 tests (sans torch)")
+    test_questions_qa()
+    print("N1 neural RSN : 3/3 tests (sans torch)")
 
 
 if __name__ == "__main__":

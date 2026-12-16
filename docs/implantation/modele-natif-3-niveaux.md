@@ -131,9 +131,11 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
   niveaux, pas une mesure de langue générale.
 - **N1 naturel lossy** : le miroir exact est sur la notation canonique ; le texte source n'est
   pas reconstruit (28/64) et le format RSN v1 fuit la surface (fiche N1).
-- **Pas de modèle neural dans la boucle** : N1 est le bloc de langue heuristique, N2/N3 sont
-  symboliques ; le natif `drave-n0` q28 reste un bloc mesuré à part (porte propre 2,6835,
-  N4.9 exact 35/40). Prochaine étape : brancher q28 en N1 ou un plongement en N2.
+- **N1 neural mesuré à côté (16/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
+  99,28 % lexical 1382/1392 à lr 5e-5 16k ; 8k 99,2 / 96,4 % ; bout en bout N1 neural → N2/N3 400/400) ;
+  le N3 neural direct reste à ~15 %, donc N2/N3 restent symboliques ; voir
+  [`n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) et la fiche [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).
+  N1 classique reste le bloc par défaut ; le natif `drave-n0` q28 garde sa porte propre 2,6835.
 - **Questions naturelles** : quatre gabarits déterministes, pas une NLU générale.
 - **Noyau minimal** : égalité, ordre, différence, implication, modus ponens, négation ; pas
   d'arithmétique ni de quantification.
@@ -152,3 +154,5 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | [`../../tools/porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) | la porte (99ᵉ) |
 | [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (20/20 + 3/3 chaînes) |
 | [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |
+| [`../../tools/n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) · [`../../tools/tests/test_n1_neural_rsn.py`](../../tools/tests/test_n1_neural_rsn.py) | N1 neural (corpus `RSN1`, SFT, éval, bout en bout, QA) ; test 3/3 |
+| [`../../reports/rapport-n1-neural.md`](../../reports/rapport-n1-neural.md) | la fiche N1 neural (mesures, contrôles, limites) |

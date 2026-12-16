@@ -157,6 +157,18 @@ noyau 18/18, degré `None`, flou 0,40/0,55 jamais promu, 36/36 falsificateurs) ;
 3/29, sans prédicats 18/29, boucle fixpoint 54 pas). **22/22 critères**, porte
 [`porte-trois-niveaux.sh`](../../tools/porte-trois-niveaux.sh) verte (99ᵉ porte). **Limites** :
 gold 12 phrases / 29 requêtes (dont 4 chaînes multi-sauts) / 24 questions ; miroir texte réel N1 **28/64** et fuite de surface ; N3 lit des
-requêtes RSN, pas encore des questions naturelles ; N1/N2/N3 symboliques (q28 non branché).
+requêtes RSN, pas encore des questions naturelles ; N1/N2/N3 symboliques (q28 branché en N1 le 16/12, § 8).
 Fiches : [`rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) ·
 [`rapport-n1-surface.md`](../../reports/rapport-n1-surface.md).
+
+## 8. Résultat de la nuit 15→16/12 — N1 neural q28
+
+**q28 142 M, SFT surface → `RSN1`** sur corpus synthétique (4 gabarits, 3 200 / 9 639 paires) :
+**100 % exact (1000/1000)** en aléatoire et **99,28 % (1382/1392)** en lexical (mots tenus,
+lr 5e-5, 16 000 pas) ; lr 1e-4 8 000 pas : **992/1000 (99,2 %)** aléatoire et
+**1342/1392 (96,4 %)** lexical ; **gabarit `est_lieu` tenu : 83,5 %** ; **5ᵉ gabarit `trans_lieu`
+(4 faits) : 99,4 %** ; bout en bout **N1 neural → N2 → N3 : 400/400 (100 %)** ; sans SFT : 0/50.
+**N3 neural direct (question → réponse) : ~15 %** (q28/34 M) contre **100 %** pour le N3 symbolique :
+garder N2/N3 symboliques, brancher le neural en N1. Limites : corpus synthétique, lexical sensible
+au split (64,8–79,2 % sur `corpus_extra` seed 11), format compact `RSN1`, `tools/structures` requis
+pour les rôles classiques. Fiche : [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).

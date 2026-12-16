@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **6 session(s)** · **6 thème(s)**
+**17 commits** · **6 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
-| docs | 1 | [docs.md](docs.md) |
+| docs | 2 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | modele | 6 | [modele.md](modele.md) |
@@ -25,7 +25,7 @@
 | `37f448dc-8a74-4934-a28b-81e60c6982c5` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | [rapport](../sessions/37f448dc-8a74-4934-a28b-81e60c6982c5/rapport.md) · [digest](../sessions/37f448dc-8a74-4934-a28b-81e60c6982c5/digest.md) |
 | `4d291608-c11a-4f55-93f6-50448f421e4c` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | [rapport](../sessions/4d291608-c11a-4f55-93f6-50448f421e4c/rapport.md) · [digest](../sessions/4d291608-c11a-4f55-93f6-50448f421e4c/digest.md) |
 | `53ba4aab-1cdc-42ac-8187-3473d4807293` | Tu travailles dans le dépôt | 2026-12-15 14:50 | 0.1 h | [rapport](../sessions/53ba4aab-1cdc-42ac-8187-3473d4807293/rapport.md) · [digest](../sessions/53ba4aab-1cdc-42ac-8187-3473d4807293/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 24.8 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 28.8 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `641a6ad0-bcc0-4224-9b35-7e5a50cbca3c` | Tu travailles dans le dépôt | 2026-12-15 14:50 | 0.2 h | [rapport](../sessions/641a6ad0-bcc0-4224-9b35-7e5a50cbca3c/rapport.md) · [digest](../sessions/641a6ad0-bcc0-4224-9b35-7e5a50cbca3c/digest.md) |
 | `f766fbc5-dd13-464f-b3ef-9f06723d8344` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | [rapport](../sessions/f766fbc5-dd13-464f-b3ef-9f06723d8344/rapport.md) · [digest](../sessions/f766fbc5-dd13-464f-b3ef-9f06723d8344/digest.md) |
 
@@ -49,6 +49,7 @@
 | 17:36 | `8931989bb` | N — banc à trois niveaux robuste sans le sous-module tools/structures (corpus réel optionnel) |
 | 17:41 | `d4b8397ec` | N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module |
 | 17:47 | `496c33ead` | N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour |
+| 18:16 | `e3d13a445` | N1 neural — préparation : corpus synthétique surface→RSN1, SFT q28/34M, évaluations (exact, lexical, gabarit, bout en bout, QA) |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -7,15 +7,15 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 24.8 h |
+| Durée | 28.8 h |
 | Tours | 6 |
-| Messages | 566 |
-| Appels d'outils | 723 |
+| Messages | 659 |
+| Appels d'outils | 809 |
 | Fichiers touchés | 17 |
-| Commandes | 570 |
+| Commandes | 655 |
 | Sous-agents | 5 |
-| Commits | 30 |
-| Compactages de contexte | 1 |
+| Commits | 31 |
+| Compactages de contexte | 2 |
 
 ## Objectifs déclarés
 
@@ -259,7 +259,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*21 appels d'outils.* Actions notables :
+*107 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +275,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 7 autres
+- … et 89 autres
 
 **Synthèse produite :**
 
-⏵ Commit de préparation N1 neural et préparation de la phase QA/bout-en-bout
+⏵ Attente du commit principal
 
 ## 3. Travail accompli
 
@@ -355,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 530 autres
+- … et 615 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -483,7 +483,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ## 5. Erreurs rencontrées
 
-21 sorties en erreur ou divergentes. Les premières :
+27 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -533,4 +533,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module" 2>&1 | tail -3
 - N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour" 2>&1 | tail -3
 - N1 neural — préparation : corpus synthétique surface→RSN1, SFT q28/34M, évaluations (exact, lexical, gabarit, bout en bout, QA)" 2>&1 | tail -3
+- N — N1 neural q28 : surface→RSN1 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical à lr 5e-5 16k ; 5ᵉ gabarit 99,4 % ; gabarit tenu 83,5 % ; bout en bout
 

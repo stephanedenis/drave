@@ -28,6 +28,7 @@ python3 tools/tests/test_rsn_noyau.py || exit 1
 
 echo "=== N1 : tests surface (miroir, invariance, contrôles) ==="
 python3 tools/tests/test_n1_surface.py || exit 1
+python3 tools/tests/test_n1_neural_rsn.py || exit 1
 
 echo "=== N3 : tests du modèle à trois niveaux (banc 22 critères) ==="
 python3 tools/tests/test_modele_natif_3_niveaux.py || exit 1

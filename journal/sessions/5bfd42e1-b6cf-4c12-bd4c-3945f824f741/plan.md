@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-15 18:05 EST
+- **Heartbeat** : 2026-12-15 22:10 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -77,3 +77,22 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **15/12 — multi-saut N3** : chaîne toit→maison→colline, 4 requêtes profondeur 2/3/5 (3 réponses + 1 refus), degré min ; banc 22/22 critères, porte verte.
 - **15/12 — archive à froid** : sans le sous-module `tools/structures`, le bloc de langue rend des rôles génériques (groupe nominal/prédicat) et le banc échoue — prérequis documenté (guide + fiche), erreur claire dans `composer_flou`.
 - **15/12 — manifeste déclaratif** : `--manifeste` (N1 surface → N2 RSN → N3 pensée, invariants, prérequis, limites), vérifié par la porte ; sous-ensemble RSN/N3 final 23/23 vertes.
+
+## Campagne de nuit 15→16/12 (jusqu'à 8 h) — N1 neural q28
+
+- **But** : brancher le natif neural q28 dans N1 (surface → RSN1 compact) et mesurer la
+  généralisation (aléatoire, lexical, gabarit tenu, grand corpus), puis N3 neural (QA).
+- **Préparé** : `tools/n1_neural_rsn.py` (format compact, corpus, SFT, éval exacte/lexicale/
+  gabarit/bout-en-bout/QA), test `test_n1_neural_rsn.py` ; corpus `work/n1-neural/corpus`
+  (3 200 train, 400/400/400 test) et `corpus_grand` (9 639 train, 1 000/1 392 test) ;
+  QA `qa_small`/`qa_grand` (référence classique N3 : 400/400 et 1 000/1 392).
+- **Scripts de nuit** : `work/n1-neural/chaine-nuit.sh` (2 GPU : q28 lr 1e-4/2e-4 4k/8k/16k,
+  34 M, sans-est, grand corpus) puis `chaine-qa.sh` (q28 QA 4k/8k, 34 M QA) ; synthèse
+  `work/n1-neural/synthese.py`.
+- **Étapes** : 19 h 30 lancement GPU ; contrôle des logs ; résultats → fiche/JSON/état/commit ;
+  validation ciblée ; passe complète si le temps le permet avant 8 h.
+
+## N1 neural q28 — résultat (nuit 15→16/12)
+
+- **q28** SFT surface → `RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5 16k) ; lr 1e-4 8k **992/1000** / **1342/1392** ; gabarit tenu **83,5 %** ; 5ᵉ gabarit **99,4 %** ; bout en bout N1 neural→N2/N3 **400/400** ; base sans SFT **0/50**. **N3 neural direct ~15 %** vs N3 symbolique 100 % → garder N2/N3 symboliques.
+- Fiche `reports/rapport-n1-neural.md`, JSON `reports/n1-neural.json` ; docs/état/roadmap/plan natif/guide mis à jour ; test 3/3 dans `porte-trois-niveaux`.

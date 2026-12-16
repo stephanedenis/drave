@@ -1,0 +1,4049 @@
+{
+ "schema": "drave.n1-neural",
+ "version": 1,
+ "date": "2026-12-16",
+ "ligne": "N — N1 neural (q28 142 M / 34 M), surface française → RSN1",
+ "dispositif": {
+  "corpus": "10 phrases gabarits × 4 (intr, intr_lieu, trans, est_lieu), RSN neutre du bloc de langue classique",
+  "format": "Q: phrase\\nR: RSN1|role=forme>cible;...\\n",
+  "entrainement": "SFT drave-n0 (q28 142 M ou 34 M), lot 4, maxlen 224, AdamW",
+  "evaluation": "greedy batché (arrêt \\n), exact structurel + parse + F1 des faits ; lexical = un mot tenu par phrase ; gabarit tenu = est_lieu absent du train ; bout en bout = N1 neural → N2 → N3 ; QA = question naturelle → réponse",
+  "controles": "q28/34M sans SFT (parse 0/50), référence classique N3 (QA 100%)"
+ },
+ "corpus": {
+  "small": {
+   "stats": {
+    "train/intr": {
+     "trouves": 640,
+     "essais": 1833
+    },
+    "train/intr_lieu": {
+     "trouves": 800,
+     "essais": 1482
+    },
+    "train/trans": {
+     "trouves": 960,
+     "essais": 3419
+    },
+    "train/est_lieu": {
+     "trouves": 800,
+     "essais": 1138
+    },
+    "train/total": 3200,
+    "val/intr": {
+     "trouves": 100,
+     "essais": 171
+    },
+    "val/intr_lieu": {
+     "trouves": 100,
+     "essais": 182
+    },
+    "val/trans": {
+     "trouves": 100,
+     "essais": 376
+    },
+    "val/est_lieu": {
+     "trouves": 100,
+     "essais": 107
+    },
+    "val/total": 400,
+    "test_random/intr": {
+     "trouves": 100,
+     "essais": 161
+    },
+    "test_random/intr_lieu": {
+     "trouves": 100,
+     "essais": 196
+    },
+    "test_random/trans": {
+     "trouves": 100,
+     "essais": 343
+    },
+    "test_random/est_lieu": {
+     "trouves": 100,
+     "essais": 106
+    },
+    "test_random/total": 400,
+    "test_lexical/intr": {
+     "trouves": 100,
+     "essais": 525
+    },
+    "test_lexical/intr_lieu": {
+     "trouves": 100,
+     "essais": 268
+    },
+    "test_lexical/trans": {
+     "trouves": 100,
+     "essais": 470
+    },
+    "test_lexical/est_lieu": {
+     "trouves": 100,
+     "essais": 105
+    },
+    "test_lexical/total": 400,
+    "train_sans_est/intr": {
+     "trouves": 640,
+     "essais": 1808
+    },
+    "train_sans_est/intr_lieu": {
+     "trouves": 800,
+     "essais": 1546
+    },
+    "train_sans_est/trans": {
+     "trouves": 960,
+     "essais": 3354
+    },
+    "train_sans_est/total": 2400,
+    "test_template_est/est_lieu": {
+     "trouves": 200,
+     "essais": 220
+    },
+    "test_template_est/total": 200
+   },
+   "vocabulaire": {
+    "sujets": {
+     "train": 77,
+     "tenu": 19,
+     "tenu_exemples": [
+      "l'abeille",
+      "l'ours",
+      "l'étudiant",
+      "la fille",
+      "la serveuse",
+      "la sorcière"
+     ]
+    },
+    "intr": {
+     "train": 16,
+     "tenu": 4,
+     "tenu_exemples": [
+      "marche",
+      "pleure",
+      "saute",
+      "vole"
+     ]
+    },
+    "trans": {
+     "train": 44,
+     "tenu": 11,
+     "tenu_exemples": [
+      "apporte",
+      "cache",
+      "coupe",
+      "déteste",
+      "emmène",
+      "garde"
+     ]
+    },
+    "objets": {
+     "train": 47,
+     "tenu": 12,
+     "tenu_exemples": [
+      "l'école",
+      "la chaise",
+      "la voiture",
+      "le jardin",
+      "le vélo",
+      "un colis"
+     ]
+    },
+    "lieux": {
+     "train": 24,
+     "tenu": 6,
+     "tenu_exemples": [
+      "dans la rue",
+      "dans le pré",
+      "sur la table",
+      "sur le chemin",
+      "sur le toit",
+      "à l'école"
+     ]
+    }
+   },
+   "format": "Q: phrase\\nR: RSN1|role=forme>cible;...\\n"
+  },
+  "grand": {
+   "stats": {
+    "train/intr": {
+     "trouves": 828,
+     "essais": 512000
+    },
+    "train/intr_lieu": {
+     "trouves": 3200,
+     "essais": 6633
+    },
+    "train/trans": {
+     "trouves": 3840,
+     "essais": 13980
+    },
+    "train/est_lieu": {
+     "trouves": 1771,
+     "essais": 640000
+    },
+    "train/total": 9639,
+    "val/intr": {
+     "trouves": 250,
+     "essais": 473
+    },
+    "val/intr_lieu": {
+     "trouves": 250,
+     "essais": 454
+    },
+    "val/trans": {
+     "trouves": 250,
+     "essais": 902
+    },
+    "val/est_lieu": {
+     "trouves": 250,
+     "essais": 277
+    },
+    "val/total": 1000,
+    "test_random/intr": {
+     "trouves": 250,
+     "essais": 459
+    },
+    "test_random/intr_lieu": {
+     "trouves": 250,
+     "essais": 487
+    },
+    "test_random/trans": {
+     "trouves": 250,
+     "essais": 912
+    },
+    "test_random/est_lieu": {
+     "trouves": 250,
+     "essais": 292
+    },
+    "test_random/total": 1000,
+    "test_lexical/intr": {
+     "trouves": 192,
+     "essais": 80000
+    },
+    "test_lexical/intr_lieu": {
+     "trouves": 400,
+     "essais": 1129
+    },
+    "test_lexical/trans": {
+     "trouves": 400,
+     "essais": 1459
+    },
+    "test_lexical/est_lieu": {
+     "trouves": 400,
+     "essais": 538
+    },
+    "test_lexical/total": 1392,
+    "train_sans_est/intr": {
+     "trouves": 828,
+     "essais": 512000
+    },
+    "train_sans_est/intr_lieu": {
+     "trouves": 3200,
+     "essais": 6813
+    },
+    "train_sans_est/trans": {
+     "trouves": 3840,
+     "essais": 14059
+    },
+    "train_sans_est/total": 7868,
+    "test_template_est/est_lieu": {
+     "trouves": 400,
+     "essais": 475
+    },
+    "test_template_est/total": 400
+   },
+   "vocabulaire": {
+    "sujets": {
+     "train": 77,
+     "tenu": 19,
+     "tenu_exemples": [
+      "l'abeille",
+      "l'ours",
+      "l'étudiant",
+      "la fille",
+      "la serveuse",
+      "la sorcière"
+     ]
+    },
+    "intr": {
+     "train": 16,
+     "tenu": 4,
+     "tenu_exemples": [
+      "marche",
+      "pleure",
+      "saute",
+      "vole"
+     ]
+    },
+    "trans": {
+     "train": 44,
+     "tenu": 11,
+     "tenu_exemples": [
+      "apporte",
+      "cache",
+      "coupe",
+      "déteste",
+      "emmène",
+      "garde"
+     ]
+    },
+    "objets": {
+     "train": 47,
+     "tenu": 12,
+     "tenu_exemples": [
+      "l'école",
+      "la chaise",
+      "la voiture",
+      "le jardin",
+      "le vélo",
+      "un colis"
+     ]
+    },
+    "lieux": {
+     "train": 24,
+     "tenu": 6,
+     "tenu_exemples": [
+      "dans la rue",
+      "dans le pré",
+      "sur la table",
+      "sur le chemin",
+      "sur le toit",
+      "à l'école"
+     ]
+    }
+   },
+   "format": "Q: phrase\\nR: RSN1|role=forme>cible;...\\n"
+  },
+  "extra": {
+   "stats": {
+    "train/intr": {
+     "trouves": 480,
+     "essais": 2644
+    },
+    "train/intr_lieu": {
+     "trouves": 640,
+     "essais": 1855
+    },
+    "train/trans": {
+     "trouves": 800,
+     "essais": 2863
+    },
+    "train/est_lieu": {
+     "trouves": 640,
+     "essais": 796
+    },
+    "train/trans_lieu": {
+     "trouves": 800,
+     "essais": 4126
+    },
+    "train/total": 3360,
+    "val/intr": {
+     "trouves": 100,
+     "essais": 267
+    },
+    "val/intr_lieu": {
+     "trouves": 100,
+     "essais": 336
+    },
+    "val/trans": {
+     "trouves": 100,
+     "essais": 365
+    },
+    "val/est_lieu": {
+     "trouves": 100,
+     "essais": 111
+    },
+    "val/trans_lieu": {
+     "trouves": 100,
+     "essais": 495
+    },
+    "val/total": 500,
+    "test_random/intr": {
+     "trouves": 100,
+     "essais": 250
+    },
+    "test_random/intr_lieu": {
+     "trouves": 100,
+     "essais": 265
+    },
+    "test_random/trans": {
+     "trouves": 100,
+     "essais": 362
+    },
+    "test_random/est_lieu": {
+     "trouves": 100,
+     "essais": 111
+    },
+    "test_random/trans_lieu": {
+     "trouves": 100,
+     "essais": 464
+    },
+    "test_random/total": 500,
+    "test_lexical/intr": {
+     "trouves": 100,
+     "essais": 158
+    },
+    "test_lexical/intr_lieu": {
+     "trouves": 100,
+     "essais": 211
+    },
+    "test_lexical/trans": {
+     "trouves": 100,
+     "essais": 394
+    },
+    "test_lexical/est_lieu": {
+     "trouves": 100,
+     "essais": 108
+    },
+    "test_lexical/trans_lieu": {
+     "trouves": 100,
+     "essais": 492
+    },
+    "test_lexical/total": 500,
+    "train_sans_est/intr": {
+     "trouves": 480,
+     "essais": 2809
+    },
+    "train_sans_est/intr_lieu": {
+     "trouves": 640,
+     "essais": 1823
+    },
+    "train_sans_est/trans": {
+     "trouves": 800,
+     "essais": 2965
+    },
+    "train_sans_est/trans_lieu": {
+     "trouves": 800,
+     "essais": 3941
+    },
+    "train_sans_est/total": 2720,
+    "test_template_est/est_lieu": {
+     "trouves": 200,
+     "essais": 219
+    },
+    "test_template_est/total": 200
+   },
+   "vocabulaire": {
+    "sujets": {
+     "train": 77,
+     "tenu": 19,
+     "tenu_exemples": [
+      "l'étudiante",
+      "la cliente",
+      "la fleuriste",
+      "la passagère",
+      "la princesse",
+      "la reine"
+     ]
+    },
+    "intr": {
+     "train": 16,
+     "tenu": 4,
+     "tenu_exemples": [
+      "chante",
+      "court",
+      "joue",
+      "tombe"
+     ]
+    },
+    "trans": {
+     "train": 44,
+     "tenu": 11,
+     "tenu_exemples": [
+      "aime",
+      "apporte",
+      "arrose",
+      "cherche",
+      "déteste",
+      "garde"
+     ]
+    },
+    "objets": {
+     "train": 47,
+     "tenu": 12,
+     "tenu_exemples": [
+      "la colline",
+      "la fenêtre",
+      "la porte",
+      "la souris",
+      "le chocolat",
+      "le jardin"
+     ]
+    },
+    "lieux": {
+     "train": 24,
+     "tenu": 6,
+     "tenu_exemples": [
+      "au village",
+      "dans la maison",
+      "dans le jardin",
+      "dans le pré",
+      "derrière la maison",
+      "sur la chaise"
+     ]
+    }
+   },
+   "format": "Q: phrase\\nR: RSN1|role=forme>cible;...\\n"
+  }
+ },
+ "qa": {
+  "small": {
+   "schema": "drave.n1-neural.qa",
+   "version": 1,
+   "date": "2026-12-15",
+   "corpus": "work/n1-neural/corpus",
+   "stats": {
+    "train": 3200,
+    "val": 400,
+    "test_random": 400,
+    "test_lexical": 400
+   }
+  },
+  "grand": {
+   "schema": "drave.n1-neural.qa",
+   "version": 1,
+   "date": "2026-12-15",
+   "corpus": "work/n1-neural/corpus_grand",
+   "stats": {
+    "train": 9639,
+    "val": 1000,
+    "test_random": 1000,
+    "test_lexical": 1392
+   }
+  }
+ },
+ "runs": {
+  "34m_extra_l1_4000.pt": {
+   "init": "work/n2ac/mix1024-60k.pt",
+   "train": "work/n1-neural/corpus_extra/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3360,
+   "duree_s": 174.8,
+   "maxlen": 224
+  },
+  "34m_grand_l1_4000.pt": {
+   "init": "work/n2ac/mix1024-60k.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 165.0,
+   "maxlen": 224
+  },
+  "34m_l1_4000.pt": {
+   "init": "work/n2ac/mix1024-60k.pt",
+   "train": "work/n1-neural/corpus/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3200,
+   "duree_s": 185.4,
+   "maxlen": 224
+  },
+  "34m_qa_grand_l1_4000.pt": {
+   "init": "work/n2ac/mix1024-60k.pt",
+   "train": "work/n1-neural/qa_grand/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 248.9,
+   "maxlen": 128
+  },
+  "q28_extra_l1_4000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_extra/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3360,
+   "duree_s": 412.8,
+   "maxlen": 224
+  },
+  "q28_extra_l1_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_extra/train.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3360,
+   "duree_s": 948.7,
+   "maxlen": 224
+  },
+  "q28_grand_l1_16000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 1699.2,
+   "maxlen": 224
+  },
+  "q28_grand_l1_16000_s2.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 2,
+   "paires": 9639,
+   "duree_s": 1493.1,
+   "maxlen": 224
+  },
+  "q28_grand_l1_32000_s3.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 32000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 3,
+   "paires": 9639,
+   "duree_s": 3412.2,
+   "maxlen": 224
+  },
+  "q28_grand_l1_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 852.7,
+   "maxlen": 224
+  },
+  "q28_grand_l1_8000_s2.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 2,
+   "paires": 9639,
+   "duree_s": 748.4,
+   "maxlen": 224
+  },
+  "q28_grand_l2_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 0.0002,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 748.6,
+   "maxlen": 224
+  },
+  "q28_grand_lr5e5_16000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 1871.4,
+   "maxlen": 224
+  },
+  "q28_l1_4000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3200,
+   "duree_s": 422.8,
+   "maxlen": 224
+  },
+  "q28_l1_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus/train.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3200,
+   "duree_s": 743.8,
+   "maxlen": 224
+  },
+  "q28_l2_4000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0002,
+   "seed": 1,
+   "paires": 3200,
+   "duree_s": 372.9,
+   "maxlen": 224
+  },
+  "q28_qa_grand_l1_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/qa_grand/train.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 9639,
+   "duree_s": 623.1,
+   "maxlen": 128
+  },
+  "q28_qa_l1_4000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/qa_small/train.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 3200,
+   "duree_s": 256.5,
+   "maxlen": 128
+  },
+  "q28_sans_est_4000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus/train_sans_est.jsonl",
+   "pas": 4000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 2400,
+   "duree_s": 426.0,
+   "maxlen": 224
+  }
+ },
+ "evals": {
+  "34m_extra_l1_4000_test_lexical": {
+   "n": 500,
+   "exact": 396,
+   "exact_taux": 0.792,
+   "parse": 496,
+   "parse_taux": 0.992,
+   "f1_faits": 0.9066,
+   "par_template": {
+    "trans": {
+     "n": 100,
+     "exact": 90,
+     "exact_taux": 0.9
+    },
+    "trans_lieu": {
+     "n": 100,
+     "exact": 77,
+     "exact_taux": 0.77
+    },
+    "intr": {
+     "n": 100,
+     "exact": 88,
+     "exact_taux": 0.88
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 73,
+     "exact_taux": 0.73
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 68,
+     "exact_taux": 0.68
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00096",
+     "texte": "Le tailleur joue.",
+     "attendu": "RSN1|agent=le tailleur>joue;predicat=joue>tailleur",
+     "obtenu": "RSN1|agent=le tailleur>joue;patient=le tailleur>tailleur;predicat=joue>tailleur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00080",
+     "texte": "Le pêcheur part.",
+     "attendu": "RSN1|agent=le pêcheur>part;predicat=part>pêcheur",
+     "obtenu": "RSN1|agent=le pêcheur>part;predicat=part>pêpr",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00098",
+     "texte": "Le notaire court.",
+     "attendu": "RSN1|agent=le notaire>court;predicat=court>notaire",
+     "obtenu": "RSN1|agent=le notaire>court;patient=le notaire>notaire;predicat=court>notaire",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00130",
+     "texte": "La fée dort derrière la maison.",
+     "attendu": "RSN1|agent=la fée>dort;lieu=derrière la maison>dort;predicat=dort>fée",
+     "obtenu": "RSN1|agent=la fée>dort;lieu=derrière>dort;predicat=dort>fée",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00461",
+     "texte": "La grenouille cherche la musique vers la mer.",
+     "attendu": "RSN1|agent=la grenouille>cherche;lieu=vers la mer>cherche;patient=la musique>grenouille;predicat=cherche>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>chercherche;lieu=vers la mer>cherche;patient=la musique>chenouille;predicat=cherche>grenouille",
+     "parse": true
+    }
+   ]
+  },
+  "34m_extra_l1_4000_test_random": {
+   "n": 500,
+   "exact": 483,
+   "exact_taux": 0.966,
+   "parse": 498,
+   "parse_taux": 0.996,
+   "f1_faits": 0.988,
+   "par_template": {
+    "intr_lieu": {
+     "n": 100,
+     "exact": 95,
+     "exact_taux": 0.95
+    },
+    "intr": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    },
+    "trans_lieu": {
+     "n": 100,
+     "exact": 93,
+     "exact_taux": 0.93
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 96,
+     "exact_taux": 0.96
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00166",
+     "texte": "Le professeur travaille sur la colline.",
+     "attendu": "RSN1|agent=le professeur>travaille;lieu=sur la colline>travaille;predicat=travaille>professeur",
+     "obtenu": "RSN1|agent=le professeur>travaille;lieu=sur la colline>travaille;patient=la colline>professeur;predicat=travaille>professeur",
+     "parse": true
+    },
+    {
+     "id": "test_random-00421",
+     "texte": "Le canard montre la cuisine dans la cuisine.",
+     "attendu": "RSN1|agent=le canard>montre;lieu=dans la cuisine>montre;patient=la cuisine>canard;predicat=montre>canard",
+     "obtenu": "RSN1|agent=le canard>montre;lieu=dans la cuisine>manard;patient=la cuisine>canard;predicat=montre>canard",
+     "parse": true
+    },
+    {
+     "id": "test_random-00491",
+     "texte": "La filleule montre le toit sur la table.",
+     "attendu": "RSN1|agent=la filleule>montre;lieu=sur la table>montre;patient=le toit>filleule;predicat=montre>filleule",
+     "obtenu": "RSN1|agent=la filleule>montre;lieu=sur la table>montre;patient=le toit>filleuleule;predicat=montre>filleule",
+     "parse": true
+    },
+    {
+     "id": "test_random-00302",
+     "texte": "L'étudiant est dans la forêt.",
+     "attendu": "RSN1|agent=l'étudiant>est;lieu=dans la forêt>est;predicat=est>l'étudiant",
+     "obtenu": "RSN1|agent=l'étudiant>est;lieu=dans la forêt>est;predicat=est>trl'étudiant",
+     "parse": true
+    },
+    {
+     "id": "test_random-00181",
+     "texte": "Le chevalier travaille devant la porte.",
+     "attendu": "RSN1|agent=le chevalier>travaille;lieu=devant la porte>travaille;predicat=travaille>chevalier",
+     "obtenu": "RSN1|agent=le chevalier>travaille;lieu=devant la porte>travaille;patient=la porte>chevalier;predicat=travaille>chevalier",
+     "parse": true
+    }
+   ]
+  },
+  "34m_grand_l1_4000_full_lexical": {
+   "n": 1392,
+   "exact": 1291,
+   "exact_taux": 0.9274,
+   "parse": 1391,
+   "parse_taux": 0.9993,
+   "f1_faits": 0.9705,
+   "par_template": {
+    "intr_lieu": {
+     "n": 400,
+     "exact": 380,
+     "exact_taux": 0.95
+    },
+    "trans": {
+     "n": 400,
+     "exact": 350,
+     "exact_taux": 0.875
+    },
+    "est_lieu": {
+     "n": 400,
+     "exact": 379,
+     "exact_taux": 0.9475
+    },
+    "intr": {
+     "n": 192,
+     "exact": 182,
+     "exact_taux": 0.9479
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|agent=le chat>crie;lieu=vers la mer>vers;predicat=vers la mer>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00593",
+     "texte": "Le serpent regarde la maison.",
+     "attendu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=regarde>serpent",
+     "obtenu": "RSN1|agent=le serpent>regarde;lieu=re la maison>regarde;predicat=regarde>serpent",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00058",
+     "texte": "Le dentiste crie.",
+     "attendu": "RSN1|agent=le dentiste>crie;predicat=crie>dentiste",
+     "obtenu": "RSN1|agent=le de>crie;predicat=crie>dentiste",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00172",
+     "texte": "Le juge crie.",
+     "attendu": "RSN1|agent=le juge>crie;predicat=crie>juge",
+     "obtenu": "RSN1|agent=le juge>juge;predicat=crie>juge",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00680",
+     "texte": "Le papillon regarde le menu.",
+     "attendu": "RSN1|agent=le papillon>regarde;patient=le menu>papillon;predicat=regarde>papillon",
+     "obtenu": "RSN1|agent=le papillon>regarde;lieu=e menu>regarde;predicat=regarde>papillon",
+     "parse": true
+    }
+   ]
+  },
+  "34m_grand_l1_4000_full_random": {
+   "n": 1000,
+   "exact": 987,
+   "exact_taux": 0.987,
+   "parse": 1000,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9953,
+   "par_template": {
+    "est_lieu": {
+     "n": 250,
+     "exact": 246,
+     "exact_taux": 0.984
+    },
+    "trans": {
+     "n": 250,
+     "exact": 248,
+     "exact_taux": 0.992
+    },
+    "intr": {
+     "n": 250,
+     "exact": 249,
+     "exact_taux": 0.996
+    },
+    "intr_lieu": {
+     "n": 250,
+     "exact": 244,
+     "exact_taux": 0.976
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00779",
+     "texte": "Le cordonnier est au marché.",
+     "attendu": "RSN1|agent=le cordonnier>au;lieu=au marché>est;predicat=est>cordonnier",
+     "obtenu": "RSN1|agent=le cordonnier>est;lieu=au marché>est;predicat=est>cordonnier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00489",
+     "texte": "Le garçon part à Paris.",
+     "attendu": "RSN1|agent=le garçon>part;lieu=à paris>part;predicat=part>garçon",
+     "obtenu": "RSN1|agent=le garçon>part;lieu=à paris>paris>part;predicat=part>garçon",
+     "parse": true
+    },
+    {
+     "id": "test_random-00808",
+     "texte": "Le roi est au village.",
+     "attendu": "RSN1|agent=le roi>au;lieu=au village>est;predicat=est>roi",
+     "obtenu": "RSN1|agent=le roi>au;lieu=au village>au village;predicat=est>roi",
+     "parse": true
+    },
+    {
+     "id": "test_random-00365",
+     "texte": "Le professeur danse dans la grange.",
+     "attendu": "RSN1|agent=le professeur>danse;lieu=dans la grange>danse;predicat=danse>professeur",
+     "obtenu": "RSN1|agent=le professeur>danse;lieu=dans la grange>danse;predicat=danse>professe",
+     "parse": true
+    },
+    {
+     "id": "test_random-00455",
+     "texte": "Le pharmacien reste au marché.",
+     "attendu": "RSN1|agent=le pharmacien>reste;lieu=au marché>reste;predicat=reste>pharmacien",
+     "obtenu": "RSN1|agent=le pharmacien>reste;lieu=veu marché>reste;predicat=reste>pharmacien",
+     "parse": true
+    }
+   ]
+  },
+  "34m_grand_l1_4000_test_random": {
+   "n": 400,
+   "exact": 393,
+   "exact_taux": 0.9825,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9936,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 99,
+     "exact_taux": 0.9706
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 98,
+     "exact": 97,
+     "exact_taux": 0.9898
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 97,
+     "exact_taux": 0.97
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00779",
+     "texte": "Le cordonnier est au marché.",
+     "attendu": "RSN1|agent=le cordonnier>au;lieu=au marché>est;predicat=est>cordonnier",
+     "obtenu": "RSN1|agent=le cordonnier>est;lieu=au marché>est;predicat=est>cordonnier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00489",
+     "texte": "Le garçon part à Paris.",
+     "attendu": "RSN1|agent=le garçon>part;lieu=à paris>part;predicat=part>garçon",
+     "obtenu": "RSN1|agent=le garçon>part;lieu=à paris>paris>part;predicat=part>garçon",
+     "parse": true
+    },
+    {
+     "id": "test_random-00808",
+     "texte": "Le roi est au village.",
+     "attendu": "RSN1|agent=le roi>au;lieu=au village>est;predicat=est>roi",
+     "obtenu": "RSN1|agent=le roi>au;lieu=au village>au village;predicat=est>roi",
+     "parse": true
+    },
+    {
+     "id": "test_random-00365",
+     "texte": "Le professeur danse dans la grange.",
+     "attendu": "RSN1|agent=le professeur>danse;lieu=dans la grange>danse;predicat=danse>professeur",
+     "obtenu": "RSN1|agent=le professeur>danse;lieu=dans la grange>danse;predicat=danse>professe",
+     "parse": true
+    },
+    {
+     "id": "test_random-00455",
+     "texte": "Le pharmacien reste au marché.",
+     "attendu": "RSN1|agent=le pharmacien>reste;lieu=au marché>reste;predicat=reste>pharmacien",
+     "obtenu": "RSN1|agent=le pharmacien>reste;lieu=veu marché>reste;predicat=reste>pharmacien",
+     "parse": true
+    }
+   ]
+  },
+  "34m_l1_4000_full_lexical": {
+   "n": 400,
+   "exact": 383,
+   "exact_taux": 0.9575,
+   "parse": 399,
+   "parse_taux": 0.9975,
+   "f1_faits": 0.9822,
+   "par_template": {
+    "est_lieu": {
+     "n": 100,
+     "exact": 98,
+     "exact_taux": 0.98
+    },
+    "intr": {
+     "n": 100,
+     "exact": 96,
+     "exact_taux": 0.96
+    },
+    "trans": {
+     "n": 100,
+     "exact": 95,
+     "exact_taux": 0.95
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 94,
+     "exact_taux": 0.94
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00165",
+     "texte": "La sorcière danse sur le banc.",
+     "attendu": "RSN1|agent=la sorcière>danse;lieu=sur le banc>danse;predicat=danse>sorcière",
+     "obtenu": "RSN1|agent=la sorcière>danse;lieu=sur le banc>danc>danse;predicat=danse>sorcière",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00022",
+     "texte": "Le chat chante.",
+     "attendu": "RSN1|agent=le chat>chante;predicat=chante>chat",
+     "obtenu": "RSN1|agent=le chante>chante;predicat=chante>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00292",
+     "texte": "Le chat donne le pain.",
+     "attendu": "RSN1|agent=le chat>donne;patient=le pain>chat;predicat=donne>chat",
+     "obtenu": "RSN1|agent=le chat>donne;patient=le pain>chat;predicat=le>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00012",
+     "texte": "La touriste tombe.",
+     "attendu": "RSN1|agent=la touriste>tombe;predicat=tombe>touriste",
+     "obtenu": "RSN1|agent=la touriste>touriste;patient=le tombe>touriste;predicat=tombe>touriste",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00202",
+     "texte": "Le juge mange une pomme.",
+     "attendu": "RSN1|agent=le juge>mange;patient=une pomme>juge;predicat=mange>juge",
+     "obtenu": "RSN1|agent=le juge>juge;patient=une pomme>juge;predicat=mange>juge",
+     "parse": true
+    }
+   ]
+  },
+  "34m_l1_4000_full_random": {
+   "n": 400,
+   "exact": 393,
+   "exact_taux": 0.9825,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9927,
+   "par_template": {
+    "intr_lieu": {
+     "n": 100,
+     "exact": 97,
+     "exact_taux": 0.97
+    },
+    "intr": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 96,
+     "exact_taux": 0.96
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00255",
+     "texte": "Le géant mange la souris.",
+     "attendu": "RSN1|agent=le géant>mange;patient=la souris>géant;predicat=mange>géant",
+     "obtenu": "RSN1|agent=le géant>mange;patient=la souris>géant;predicat=la souris>géant",
+     "parse": true
+    },
+    {
+     "id": "test_random-00126",
+     "texte": "Le professeur arrive sur la colline.",
+     "attendu": "RSN1|agent=le professeur>arrive;lieu=sur la colline>arrive;predicat=arrive>professeur",
+     "obtenu": "RSN1|agent=le professeur>arrive;lieu=sur la colla colline>arrive;predicat=arrive>professeur",
+     "parse": true
+    },
+    {
+     "id": "test_random-00212",
+     "texte": "Le singe écoute le chocolat.",
+     "attendu": "RSN1|agent=le singe>écoute;patient=le chocolat>singe;predicat=écoute>singe",
+     "obtenu": "RSN1|agent=le singe>écoute;patient=le chocalat>singe;predicat=écoute>singe",
+     "parse": true
+    },
+    {
+     "id": "test_random-00180",
+     "texte": "Le papillon travaille dans la ville.",
+     "attendu": "RSN1|agent=le papillon>travaille;lieu=dans la ville>travaille;predicat=travaille>papillon",
+     "obtenu": "RSN1|agent=le papille>travaille;lieu=dans la ville>travaille;predicat=travaille>papille",
+     "parse": true
+    },
+    {
+     "id": "test_random-00248",
+     "texte": "Le pilote achète un livre.",
+     "attendu": "RSN1|agent=le pilote>achète;patient=un livre>pilote;predicat=achète>pilote",
+     "obtenu": "RSN1|agent=le pilote>achète;patient=un livre>pilote;predicat=achèachète>pilote",
+     "parse": true
+    }
+   ]
+  },
+  "34m_l1_4000_test_lexical": {
+   "n": 200,
+   "exact": 194,
+   "exact_taux": 0.97,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9871,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 54,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 56,
+     "exact": 54,
+     "exact_taux": 0.9643
+    },
+    "trans": {
+     "n": 49,
+     "exact": 46,
+     "exact_taux": 0.9388
+    },
+    "intr_lieu": {
+     "n": 41,
+     "exact": 40,
+     "exact_taux": 0.9756
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00165",
+     "texte": "La sorcière danse sur le banc.",
+     "attendu": "RSN1|agent=la sorcière>danse;lieu=sur le banc>danse;predicat=danse>sorcière",
+     "obtenu": "RSN1|agent=la sorcière>danse;lieu=sur le banc>danc>danse;predicat=danse>sorcière",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00022",
+     "texte": "Le chat chante.",
+     "attendu": "RSN1|agent=le chat>chante;predicat=chante>chat",
+     "obtenu": "RSN1|agent=le chante>chante;predicat=chante>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00292",
+     "texte": "Le chat donne le pain.",
+     "attendu": "RSN1|agent=le chat>donne;patient=le pain>chat;predicat=donne>chat",
+     "obtenu": "RSN1|agent=le chat>donne;patient=le pain>chat;predicat=le>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00012",
+     "texte": "La touriste tombe.",
+     "attendu": "RSN1|agent=la touriste>tombe;predicat=tombe>touriste",
+     "obtenu": "RSN1|agent=la touriste>touriste;patient=le tombe>touriste;predicat=tombe>touriste",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00202",
+     "texte": "Le juge mange une pomme.",
+     "attendu": "RSN1|agent=le juge>mange;patient=une pomme>juge;predicat=mange>juge",
+     "obtenu": "RSN1|agent=le juge>juge;patient=une pomme>juge;predicat=mange>juge",
+     "parse": true
+    }
+   ]
+  },
+  "34m_l1_4000_test_random": {
+   "n": 200,
+   "exact": 197,
+   "exact_taux": 0.985,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9946,
+   "par_template": {
+    "intr_lieu": {
+     "n": 48,
+     "exact": 47,
+     "exact_taux": 0.9792
+    },
+    "intr": {
+     "n": 49,
+     "exact": 49,
+     "exact_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 50,
+     "exact": 48,
+     "exact_taux": 0.96
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00255",
+     "texte": "Le géant mange la souris.",
+     "attendu": "RSN1|agent=le géant>mange;patient=la souris>géant;predicat=mange>géant",
+     "obtenu": "RSN1|agent=le géant>mange;patient=la souris>géant;predicat=la souris>géant",
+     "parse": true
+    },
+    {
+     "id": "test_random-00126",
+     "texte": "Le professeur arrive sur la colline.",
+     "attendu": "RSN1|agent=le professeur>arrive;lieu=sur la colline>arrive;predicat=arrive>professeur",
+     "obtenu": "RSN1|agent=le professeur>arrive;lieu=sur la colla colline>arrive;predicat=arrive>professeur",
+     "parse": true
+    },
+    {
+     "id": "test_random-00212",
+     "texte": "Le singe écoute le chocolat.",
+     "attendu": "RSN1|agent=le singe>écoute;patient=le chocolat>singe;predicat=écoute>singe",
+     "obtenu": "RSN1|agent=le singe>écoute;patient=le chocalat>singe;predicat=écoute>singe",
+     "parse": true
+    }
+   ]
+  },
+  "34m_qa_grand_4000_test_random": {
+   "n": 1000,
+   "exact": 148,
+   "exact_taux": 0.148,
+   "prefixe": 148,
+   "prefixe_taux": 0.148,
+   "echecs": [
+    {
+     "id": "test_random-00542",
+     "question": "Que prend le canard ?",
+     "attendu": "une assiette",
+     "obtenu": "la table"
+    },
+    {
+     "id": "test_random-00470",
+     "question": "Que fait le canard ?",
+     "attendu": "crie",
+     "obtenu": "est"
+    },
+    {
+     "id": "test_random-00252",
+     "question": "Où chante le directeur ?",
+     "attendu": "devant la porte",
+     "obtenu": "dans la forêt"
+    },
+    {
+     "id": "test_random-00572",
+     "question": "Que donne la cliente ?",
+     "attendu": "le village",
+     "obtenu": "la montagne"
+    },
+    {
+     "id": "test_random-00817",
+     "question": "Où est le plombier ?",
+     "attendu": "dans le parc",
+     "obtenu": "dans la grange"
+    }
+   ]
+  },
+  "base_34m_qa_random": {
+   "n": 100,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "prefixe": 0,
+   "prefixe_taux": 0.0,
+   "echecs": [
+    {
+     "id": "test_random-00006",
+     "question": "Que fait le pharmacien ?",
+     "attendu": "danse",
+     "obtenu": "en 20 20 20 201 201 20 2011 201020192019 201 2020 201 20101 201"
+    },
+    {
+     "id": "test_random-00226",
+     "question": "Qui voit la porte ?",
+     "attendu": "le musicien",
+     "obtenu": "1 1 de dr d por 20 de 1 dale 201 1 : 19 1 19 20 1 19 1 1 19 pri"
+    },
+    {
+     "id": "test_random-00230",
+     "question": "Qui achète le chocolat ?",
+     "attendu": "le plombier",
+     "obtenu": "le 20 da de 201 elena 20 e 2 e 201920 e de 2019 2019 per 20 201"
+    },
+    {
+     "id": "test_random-00146",
+     "question": "Que fait le médecin ?",
+     "attendu": "dort",
+     "obtenu": "le 201) 20 20 201 201 20 20120. 202019 2010 1 2 201 201 20 20 2"
+    },
+    {
+     "id": "test_random-00172",
+     "question": "Où danse le renard ?",
+     "attendu": "sur le banc",
+     "obtenu": "2 de la 20 20 201 20 1 20 na na e 19 2019 stra es 201 ece 20"
+    }
+   ]
+  },
+  "base_34m_test_random": {
+   "n": 50,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 0,
+   "parse_taux": 0.0,
+   "f1_faits": 0.0,
+   "par_template": {
+    "intr_lieu": {
+     "n": 12,
+     "exact": 0,
+     "exact_taux": 0.0
+    },
+    "intr": {
+     "n": 8,
+     "exact": 0,
+     "exact_taux": 0.0
+    },
+    "est_lieu": {
+     "n": 17,
+     "exact": 0,
+     "exact_taux": 0.0
+    },
+    "trans": {
+     "n": 13,
+     "exact": 0,
+     "exact_taux": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00123",
+     "texte": "Le fermier parle dans la cuisine.",
+     "attendu": "RSN1|agent=le fermier>parle;lieu=dans la cuisine>parle;predicat=parle>fermier",
+     "obtenu": "ffanata fana 20 11 anana ppa 19 sa 1 1 1 1 1 1 19 1 1 101911 111 11 1 11 119191 191 191911 1019191 199 19111919 199191 1919119 1 11 19 1 191 1 1191 11 191 191",
+     "parse": false
+    },
+    {
+     "id": "test_random-00161",
+     "texte": "Le vendeur tombe vers la mer.",
+     "attendu": "RSN1|agent=le vendeur>tombe;lieu=vers la mer>tombe;predicat=tombe>vendeur",
+     "obtenu": "lan -ca d 20 20 2019 a 2 20 a 2019 20 20 ena 201 2019201 190019201 20120201 20120201 201 201 2010201 2020101 201901 20 202019019 201 20201019 2019 20201 202020",
+     "parse": false
+    },
+    {
+     "id": "test_random-00010",
+     "texte": "Le peintre parle.",
+     "attendu": "RSN1|agent=le peintre>parle;predicat=parle>peintre",
+     "obtenu": "onint dan pr :  :  as) 20197 201919 1 1 1991919 sonen 1 19 191 191911 10191911 19111 191111191911119 19111 111111911 111111191911 11 11191111111 11111111111111",
+     "parse": false
+    },
+    {
+     "id": "test_random-00318",
+     "texte": "Le menuisier est au village.",
+     "attendu": "RSN1|agent=le menuisier>au;lieu=au village>est;predicat=est>menuisier",
+     "obtenu": "201 1 denden 1 201 2011 e 20 1911 201 1 1 11911 1 1 191 11 1019 201 19111 191 111919na 19191911 191191919 1911111919 11 199111 1119 1 11191 1 111 1 11 1 11 191",
+     "parse": false
+    },
+    {
+     "id": "test_random-00219",
+     "texte": "Le renard achète le courrier.",
+     "attendu": "RSN1|agent=le renard>achète;patient=le courrier>renard;predicat=achète>renard",
+     "obtenu": "la des 1 20 20 2 20 ananelest 2019 lin 19 1 201 de 20 10190. 201 1 190 20199101919 19 20 191 202019 201 190190 191 20 199 19 199 1 19 201 19 1 1919 19 20 19201",
+     "parse": false
+    }
+   ]
+  },
+  "base_q28_qa_random": {
+   "n": 100,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "prefixe": 0,
+   "prefixe_taux": 0.0,
+   "echecs": [
+    {
+     "id": "test_random-00006",
+     "question": "Que fait le pharmacien ?",
+     "attendu": "danse",
+     "obtenu": "que fait le pharmacien de la mer de la marine nationale de la r"
+    },
+    {
+     "id": "test_random-00226",
+     "question": "Qui voit la porte ?",
+     "attendu": "le musicien",
+     "obtenu": "qui voit le jour de l'année 1950 est un film américain réali"
+    },
+    {
+     "id": "test_random-00230",
+     "question": "Qui achète le chocolat ?",
+     "attendu": "le plombier",
+     "obtenu": "qui a tué le chocolat ? est un film d'animation américain ré"
+    },
+    {
+     "id": "test_random-00146",
+     "question": "Que fait le médecin ?",
+     "attendu": "dort",
+     "obtenu": "que fait le médecin de la famille de robert de marie de marie"
+    },
+    {
+     "id": "test_random-00172",
+     "question": "Où danse le renard ?",
+     "attendu": "sur le banc",
+     "obtenu": "the star wars est un film américain réalisé par john william"
+    }
+   ]
+  },
+  "base_q28_test_random": {
+   "n": 50,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 0,
+   "parse_taux": 0.0,
+   "f1_faits": 0.0,
+   "par_template": {
+    "intr_lieu": {
+     "n": 12,
+     "exact": 0,
+     "exact_taux": 0.0
+    },
+    "intr": {
+     "n": 8,
+     "exact": 0,
+     "exact_taux": 0.0
+    },
+    "est_lieu": {
+     "n": 17,
+     "exact": 0,
+     "exact_taux": 0.0
+    },
+    "trans": {
+     "n": 13,
+     "exact": 0,
+     "exact_taux": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00123",
+     "texte": "Le fermier parle dans la cuisine.",
+     "attendu": "RSN1|agent=le fermier>parle;lieu=dans la cuisine>parle;predicat=parle>fermier",
+     "obtenu": "The Star Wars (en anglais : Roy Star Wars) est un fermier américain de la compagnie aérienne des Aéroports de l'Alberta en Alberta. Il est situé à l'extr�",
+     "parse": false
+    },
+    {
+     "id": "test_random-00161",
+     "texte": "Le vendeur tombe vers la mer.",
+     "attendu": "RSN1|agent=le vendeur>tombe;lieu=vers la mer>tombe;predicat=tombe>vendeur",
+     "obtenu": "The Star Wars est un film américain réalisé par John Williams en 1999. Synopsis Le film a été nommé pour le réalisateur et le réalisateur John Williams",
+     "parse": false
+    },
+    {
+     "id": "test_random-00010",
+     "texte": "Le peintre parle.",
+     "attendu": "RSN1|agent=le peintre>parle;predicat=parle>peintre",
+     "obtenu": "Le peintre provincial est un peintre français né le à Saint-Martin-de-l'Hameau et mort le à Paris. Biographie Références Liens externes Catégorie:Peintr",
+     "parse": false
+    },
+    {
+     "id": "test_random-00318",
+     "texte": "Le menuisier est au village.",
+     "attendu": "RSN1|agent=le menuisier>au;lieu=au village>est;predicat=est>menuisier",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the S",
+     "parse": false
+    },
+    {
+     "id": "test_random-00219",
+     "texte": "Le renard achète le courrier.",
+     "attendu": "RSN1|agent=le renard>achète;patient=le courrier>renard;predicat=achète>renard",
+     "obtenu": "The Star Wars (né le à Los Angeles) est un joueur américain de basket-ball mesurant et de basket-ball. Il évolue au poste de demi de mêlée. Biographie Ca",
+     "parse": false
+    }
+   ]
+  },
+  "q28_extra_l1_4000_test_lexical": {
+   "n": 500,
+   "exact": 324,
+   "exact_taux": 0.648,
+   "parse": 495,
+   "parse_taux": 0.99,
+   "f1_faits": 0.9013,
+   "par_template": {
+    "trans": {
+     "n": 100,
+     "exact": 92,
+     "exact_taux": 0.92
+    },
+    "trans_lieu": {
+     "n": 100,
+     "exact": 89,
+     "exact_taux": 0.89
+    },
+    "intr": {
+     "n": 100,
+     "exact": 28,
+     "exact_taux": 0.28
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 70,
+     "exact_taux": 0.7
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 45,
+     "exact_taux": 0.45
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00259",
+     "texte": "Le pêcheur ouvre le ciel.",
+     "attendu": "RSN1|agent=le pêcheur>ouvre;patient=le ciel>pêcheur;predicat=ouvre>pêcheur",
+     "obtenu": "RSN1|agent=le pêcheur>ouvre;patient=le ciel>pècheur;predicat=ouvre>pêcheur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00096",
+     "texte": "Le tailleur joue.",
+     "attendu": "RSN1|agent=le tailleur>joue;predicat=joue>tailleur",
+     "obtenu": "RSN1|agent=le tailleur>joue;patient=le tailleur>tailleur;predicat=joue>tailleur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00083",
+     "texte": "Le pompier joue.",
+     "attendu": "RSN1|agent=le pompier>joue;predicat=joue>pompier",
+     "obtenu": "RSN1|agent=le pompier>joue;patient=le joue>pompier;predicat=joue>pompier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00080",
+     "texte": "Le pêcheur part.",
+     "attendu": "RSN1|agent=le pêcheur>part;predicat=part>pêcheur",
+     "obtenu": "RSN1|agent=le pêur>part;predicat=part>pèur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00065",
+     "texte": "La souris tombe.",
+     "attendu": "RSN1|agent=la souris>tombe;predicat=tombe>souris",
+     "obtenu": "RSN1|agent=la souris>tombe;patient=la souris>souris;predicat=tombe>souris",
+     "parse": true
+    }
+   ]
+  },
+  "q28_extra_l1_4000_test_random": {
+   "n": 500,
+   "exact": 496,
+   "exact_taux": 0.992,
+   "parse": 500,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9973,
+   "par_template": {
+    "intr_lieu": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    },
+    "intr": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans_lieu": {
+     "n": 100,
+     "exact": 97,
+     "exact_taux": 0.97
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00499",
+     "texte": "La tortue ferme un sac dans la salle.",
+     "attendu": "RSN1|agent=la tortue>ferme;lieu=dans la salle>ferme;patient=un sac>tortue;predicat=ferme>tortue",
+     "obtenu": "RSN1|agent=la tortue>ferme;lieu=dans la sac>ferme;patient=un sac>tortue;predicat=ferme>tortue",
+     "parse": true
+    },
+    {
+     "id": "test_random-00183",
+     "texte": "Le filleul arrive à Paris.",
+     "attendu": "RSN1|agent=le filleul>arrive;lieu=à paris>arrive;predicat=arrive>filleul",
+     "obtenu": "RSN1|agent=le filleul>arrive;lieu=à paris>arive;predicat=arrive>filleul",
+     "parse": true
+    },
+    {
+     "id": "test_random-00411",
+     "texte": "Le vendeur regarde un dessin devant la porte.",
+     "attendu": "RSN1|agent=le vendeur>regarde;lieu=devant la porte>regarde;patient=un dessin>vendeur;predicat=regarde>vendeur",
+     "obtenu": "RSN1|agent=le vendeur>regarde;lieu=des la porte>regarde;patient=un dessin>vendeur;predicat=regarde>vendeur",
+     "parse": true
+    },
+    {
+     "id": "test_random-00410",
+     "texte": "Le serveur mange le tapis dans la forêt.",
+     "attendu": "RSN1|agent=le serveur>mange;lieu=dans la forêt>mange;patient=le tapis>serveur;predicat=mange>serveur",
+     "obtenu": "RSN1|agent=le serveur>mange;lieu=dans la frêt>mange;patient=le tapis>serveur;predicat=mange>serveur",
+     "parse": true
+    }
+   ]
+  },
+  "q28_extra_l1_8000_bebe": {
+   "n": 250,
+   "n1_exact": 250,
+   "n1_exact_taux": 1.0,
+   "reponse_exacte": 250,
+   "reponse_exacte_taux": 1.0,
+   "reference_classique_exacte": 250,
+   "reference_taux": 1.0
+  },
+  "q28_extra_l1_8000_test_lexical": {
+   "n": 500,
+   "exact": 351,
+   "exact_taux": 0.702,
+   "parse": 487,
+   "parse_taux": 0.974,
+   "f1_faits": 0.8757,
+   "par_template": {
+    "trans": {
+     "n": 100,
+     "exact": 86,
+     "exact_taux": 0.86
+    },
+    "trans_lieu": {
+     "n": 100,
+     "exact": 88,
+     "exact_taux": 0.88
+    },
+    "intr": {
+     "n": 100,
+     "exact": 57,
+     "exact_taux": 0.57
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 60,
+     "exact_taux": 0.6
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 60,
+     "exact_taux": 0.6
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00259",
+     "texte": "Le pêcheur ouvre le ciel.",
+     "attendu": "RSN1|agent=le pêcheur>ouvre;patient=le ciel>pêcheur;predicat=ouvre>pêcheur",
+     "obtenu": "RSN1|agent=le pércheur>ouvre;patient=le ciel>pée;predicat=ouvre>pércheur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00096",
+     "texte": "Le tailleur joue.",
+     "attendu": "RSN1|agent=le tailleur>joue;predicat=joue>tailleur",
+     "obtenu": "RSN1|agent=le tailleur>joue;patient=l'iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii",
+     "parse": false
+    },
+    {
+     "id": "test_lexical-00083",
+     "texte": "Le pompier joue.",
+     "attendu": "RSN1|agent=le pompier>joue;predicat=joue>pompier",
+     "obtenu": "RSN1|agent=le pompier>joue;patient=l'ioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioioio",
+     "parse": false
+    },
+    {
+     "id": "test_lexical-00449",
+     "texte": "Le capitaine ouvre une image dans la maison.",
+     "attendu": "RSN1|agent=le capitaine>ouvre;lieu=dans la maison>ouvre;patient=une image>capitaine;predicat=ouvre>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>ouvre;lieu=dans la maisis>ouvre;patient=une image>capitaine;predicat=ouvre>capitaine",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00065",
+     "texte": "La souris tombe.",
+     "attendu": "RSN1|agent=la souris>tombe;predicat=tombe>souris",
+     "obtenu": "RSN1|agent=la souris>tombe;patient=le ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+     "parse": false
+    }
+   ]
+  },
+  "q28_extra_l1_8000_test_random": {
+   "n": 500,
+   "exact": 497,
+   "exact_taux": 0.994,
+   "parse": 500,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9973,
+   "par_template": {
+    "intr_lieu": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    },
+    "intr": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans_lieu": {
+     "n": 100,
+     "exact": 98,
+     "exact_taux": 0.98
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00431",
+     "texte": "Le dentiste ferme la salle dans la ville.",
+     "attendu": "RSN1|agent=le dentiste>ferme;lieu=dans la ville>ferme;patient=la salle>dentiste;predicat=ferme>dentiste",
+     "obtenu": "RSN1|agent=le dentiste>ferme;lieu=dans la ville>ferme;patient=la salleallealleal>dentiste;predicat=ferme>dentiste",
+     "parse": true
+    },
+    {
+     "id": "test_random-00476",
+     "texte": "La chèvre montre un panier sur le toit.",
+     "attendu": "RSN1|agent=la chèvre>montre;lieu=sur le toit>montre;patient=un panier>chèvre;predicat=montre>chèvre",
+     "obtenu": "RSN1|agent=la chèvre>montre;lieu=sur le toit>montrentrentre;patient=un panier>chèvre;predicat=montrentre>chèvre",
+     "parse": true
+    },
+    {
+     "id": "test_random-00173",
+     "texte": "Le robot part dans le lit.",
+     "attendu": "RSN1|agent=le robot>part;lieu=dans le lit>part;predicat=part>robot",
+     "obtenu": "RSN1|agent=le robot>part;lieu=dans le lit>part;predicat=part>bobot",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_16000_s2_lexical": {
+   "n": 400,
+   "exact": 378,
+   "exact_taux": 0.945,
+   "parse": 399,
+   "parse_taux": 0.9975,
+   "f1_faits": 0.9686,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 112,
+     "exact_taux": 0.9655
+    },
+    "trans": {
+     "n": 117,
+     "exact": 103,
+     "exact_taux": 0.8803
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 110,
+     "exact_taux": 0.9649
+    },
+    "intr": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00593",
+     "texte": "Le serpent regarde la maison.",
+     "attendu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=regarde>serpent",
+     "obtenu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=re>serpent",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00680",
+     "texte": "Le papillon regarde le menu.",
+     "attendu": "RSN1|agent=le papillon>regarde;patient=le menu>papillon;predicat=regarde>papillon",
+     "obtenu": "RSN1|agent=le papillon>resa;patient=le menu>papillon;predicat=resa>papillon",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00746",
+     "texte": "Le soldat regarde une image.",
+     "attendu": "RSN1|agent=le soldat>regarde;patient=une image>soldat;predicat=regarde>soldat",
+     "obtenu": "RSN1|agent=le soldat>resae;patient=une image>soldat;predicat=regarde>soldat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00978",
+     "texte": "La grenouille regarde une image.",
+     "attendu": "RSN1|agent=la grenouille>regarde;patient=une image>grenouille;predicat=regarde>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>resa;patient=une image>grenouille;predicat=regarde>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00662",
+     "texte": "Le renard regarde la balle.",
+     "attendu": "RSN1|agent=le renard>regarde;patient=la balle>renard;predicat=regarde>renard",
+     "obtenu": "RSN1|agent=le renard>reste;patient=la balle>renard;predicat=reste>renard",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_16000_s2_random": {
+   "n": 400,
+   "exact": 399,
+   "exact_taux": 0.9975,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9991,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 102,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    },
+    "intr": {
+     "n": 98,
+     "exact": 98,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00695",
+     "texte": "La princesse montre le menu.",
+     "attendu": "RSN1|agent=la princesse>montre;patient=le menu>princesse;predicat=montre>princesse",
+     "obtenu": "RSN1|agent=la princesse>montre;patient=la menu>princesse;predicat=montre>princesse",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_16000_test_lexical": {
+   "n": 400,
+   "exact": 378,
+   "exact_taux": 0.945,
+   "parse": 399,
+   "parse_taux": 0.9975,
+   "f1_faits": 0.9686,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 112,
+     "exact_taux": 0.9655
+    },
+    "trans": {
+     "n": 117,
+     "exact": 103,
+     "exact_taux": 0.8803
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 110,
+     "exact_taux": 0.9649
+    },
+    "intr": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00593",
+     "texte": "Le serpent regarde la maison.",
+     "attendu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=regarde>serpent",
+     "obtenu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=re>serpent",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00680",
+     "texte": "Le papillon regarde le menu.",
+     "attendu": "RSN1|agent=le papillon>regarde;patient=le menu>papillon;predicat=regarde>papillon",
+     "obtenu": "RSN1|agent=le papillon>resa;patient=le menu>papillon;predicat=resa>papillon",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00746",
+     "texte": "Le soldat regarde une image.",
+     "attendu": "RSN1|agent=le soldat>regarde;patient=une image>soldat;predicat=regarde>soldat",
+     "obtenu": "RSN1|agent=le soldat>resae;patient=une image>soldat;predicat=regarde>soldat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00978",
+     "texte": "La grenouille regarde une image.",
+     "attendu": "RSN1|agent=la grenouille>regarde;patient=une image>grenouille;predicat=regarde>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>resa;patient=une image>grenouille;predicat=regarde>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00662",
+     "texte": "Le renard regarde la balle.",
+     "attendu": "RSN1|agent=le renard>regarde;patient=la balle>renard;predicat=regarde>renard",
+     "obtenu": "RSN1|agent=le renard>reste;patient=la balle>renard;predicat=reste>renard",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_16000_test_random": {
+   "n": 400,
+   "exact": 399,
+   "exact_taux": 0.9975,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9991,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 102,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    },
+    "intr": {
+     "n": 98,
+     "exact": 98,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00695",
+     "texte": "La princesse montre le menu.",
+     "attendu": "RSN1|agent=la princesse>montre;patient=le menu>princesse;predicat=montre>princesse",
+     "obtenu": "RSN1|agent=la princesse>montre;patient=la menu>princesse;predicat=montre>princesse",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_32000_s3_lexical": {
+   "n": 1000,
+   "exact": 884,
+   "exact_taux": 0.884,
+   "parse": 997,
+   "parse_taux": 0.997,
+   "f1_faits": 0.9451,
+   "par_template": {
+    "intr_lieu": {
+     "n": 289,
+     "exact": 270,
+     "exact_taux": 0.9343
+    },
+    "trans": {
+     "n": 286,
+     "exact": 229,
+     "exact_taux": 0.8007
+    },
+    "est_lieu": {
+     "n": 299,
+     "exact": 259,
+     "exact_taux": 0.8662
+    },
+    "intr": {
+     "n": 126,
+     "exact": 126,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00593",
+     "texte": "Le serpent regarde la maison.",
+     "attendu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=regarde>serpent",
+     "obtenu": "RSN1|agent=le serpent>reste;patient=la maison>serpent;predicat=reste>serpent",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00680",
+     "texte": "Le papillon regarde le menu.",
+     "attendu": "RSN1|agent=le papillon>regarde;patient=le menu>papillon;predicat=regarde>papillon",
+     "obtenu": "RSN1|agent=le papillon>resse;patient=le menu>papillon;predicat=resse>papillon",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01125",
+     "texte": "Le pilote est à l'école.",
+     "attendu": "RSN1|agent=le pilote>est;lieu=à l'école>est;predicat=est>pilote",
+     "obtenu": "RSN1|agent=le pilote>est;lieu=à la pole>est;predicat=est>pilote",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01181",
+     "texte": "La poule est sur le chemin.",
+     "attendu": "RSN1|agent=la poule>est;lieu=sur le chemin>est;predicat=est>poule",
+     "obtenu": "RSN1|agent=la poule>est;lieu=sur le chevin>est;predicat=est>poule",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00583",
+     "texte": "Le tailleur reste à l'école.",
+     "attendu": "RSN1|agent=le tailleur>reste;lieu=à l'école>reste;predicat=reste>tailleur",
+     "obtenu": "RSN1|agent=le tailleur>reste;lieu=à la écollin>reste;predicat=reste>tailleur",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_32000_s3_random": {
+   "n": 1000,
+   "exact": 994,
+   "exact_taux": 0.994,
+   "parse": 1000,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9978,
+   "par_template": {
+    "est_lieu": {
+     "n": 250,
+     "exact": 248,
+     "exact_taux": 0.992
+    },
+    "trans": {
+     "n": 250,
+     "exact": 248,
+     "exact_taux": 0.992
+    },
+    "intr": {
+     "n": 250,
+     "exact": 250,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 250,
+     "exact": 248,
+     "exact_taux": 0.992
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00808",
+     "texte": "Le roi est au village.",
+     "attendu": "RSN1|agent=le roi>au;lieu=au village>est;predicat=est>roi",
+     "obtenu": "RSN1|agent=le roi>au;lieu=villa e>est;predicat=est>roi",
+     "parse": true
+    },
+    {
+     "id": "test_random-00893",
+     "texte": "Le dragon est à Paris.",
+     "attendu": "RSN1|agent=le dragon>est;lieu=à paris>est;predicat=est>dragon",
+     "obtenu": "RSN1|agent=le dragon>est;lieu=à pais>est;predicat=est>dragon",
+     "parse": true
+    },
+    {
+     "id": "test_random-00464",
+     "texte": "Le guide parle derrière la maison.",
+     "attendu": "RSN1|agent=le guide>parle;lieu=derrière la maison>parle;predicat=parle>guide",
+     "obtenu": "RSN1|agent=le guide>parle;lieu=derrière laison>parle;predicat=parle>guide",
+     "parse": true
+    },
+    {
+     "id": "test_random-00714",
+     "texte": "Le fermier cherche la balle.",
+     "attendu": "RSN1|agent=le fermier>cherche;patient=la balle>fermier;predicat=cherche>fermier",
+     "obtenu": "RSN1|agent=le fermier>cherche;patient=la balle>fermier;predicat=cherche>fermiercier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00415",
+     "texte": "Le lion travaille dans la salle.",
+     "attendu": "RSN1|agent=le lion>travaille;lieu=dans la salle>travaille;predicat=travaille>lion",
+     "obtenu": "RSN1|agent=le lion>travaille;lieu=dans la salle>trille;predicat=travaille>lion",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_8000_bebe_full": {
+   "n": 400,
+   "n1_exact": 400,
+   "n1_exact_taux": 1.0,
+   "reponse_exacte": 400,
+   "reponse_exacte_taux": 1.0,
+   "reference_classique_exacte": 400,
+   "reference_taux": 1.0
+  },
+  "q28_grand_l1_8000_bebe_random": {
+   "n": 200,
+   "n1_exact": 200,
+   "n1_exact_taux": 1.0,
+   "reponse_exacte": 200,
+   "reponse_exacte_taux": 1.0,
+   "reference_classique_exacte": 200,
+   "reference_taux": 1.0
+  },
+  "q28_grand_l1_8000_full_lexical": {
+   "n": 1392,
+   "exact": 1342,
+   "exact_taux": 0.9641,
+   "parse": 1389,
+   "parse_taux": 0.9978,
+   "f1_faits": 0.9845,
+   "par_template": {
+    "intr_lieu": {
+     "n": 400,
+     "exact": 386,
+     "exact_taux": 0.965
+    },
+    "trans": {
+     "n": 400,
+     "exact": 375,
+     "exact_taux": 0.9375
+    },
+    "est_lieu": {
+     "n": 400,
+     "exact": 392,
+     "exact_taux": 0.98
+    },
+    "intr": {
+     "n": 192,
+     "exact": 189,
+     "exact_taux": 0.9844
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00639",
+     "texte": "Le chevalier ferme un morceau.",
+     "attendu": "RSN1|agent=le chevalier>ferme;patient=un morceau>chevalier;predicat=ferme>chevalier",
+     "obtenu": "RSN1|agent=le cheval>ferme;patient=un morceau>cheval;predicat=ferme>chevalier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00662",
+     "texte": "Le renard regarde la balle.",
+     "attendu": "RSN1|agent=le renard>regarde;patient=la balle>renard;predicat=regarde>renard",
+     "obtenu": "RSN1|agent=le renard>regard;patient=la balle>renard;predicat=renard>renard",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00808",
+     "texte": "Le peintre ferme la voiture.",
+     "attendu": "RSN1|agent=le peintre>ferme;patient=la voiture>peintre;predicat=ferme>peintre",
+     "obtenu": "RSN1|agent=le peintre>ferme;patient=la voise>peintre;predicat=ferme>peintre",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00822",
+     "texte": "Le jardinier trouve la colline.",
+     "attendu": "RSN1|agent=le jardinier>trouve;patient=la colline>jardinier;predicat=trouve>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>trouve;patient=la colline>jardin;predicat=trouve>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00695",
+     "texte": "Le pompier ouvre la ville.",
+     "attendu": "RSN1|agent=le pompier>ouvre;patient=la ville>pompier;predicat=ouvre>pompier",
+     "obtenu": "RSN1|agent=le pomper>ouvre;patient=la ville>pomper;predicat=ouvre>pompier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_8000_full_random": {
+   "n": 1000,
+   "exact": 992,
+   "exact_taux": 0.992,
+   "parse": 999,
+   "parse_taux": 0.999,
+   "f1_faits": 0.9962,
+   "par_template": {
+    "est_lieu": {
+     "n": 250,
+     "exact": 248,
+     "exact_taux": 0.992
+    },
+    "trans": {
+     "n": 250,
+     "exact": 247,
+     "exact_taux": 0.988
+    },
+    "intr": {
+     "n": 250,
+     "exact": 249,
+     "exact_taux": 0.996
+    },
+    "intr_lieu": {
+     "n": 250,
+     "exact": 248,
+     "exact_taux": 0.992
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00361",
+     "texte": "Le directeur tombe dans le lit.",
+     "attendu": "RSN1|agent=le directeur>tombe;lieu=dans le lit>tombe;predicat=tombe>directeur",
+     "obtenu": "RSN1|agent=le directeur>tombe;lieur à le lit>tombe;predicat=tombe>directeur",
+     "parse": false
+    },
+    {
+     "id": "test_random-00265",
+     "texte": "La fourmi dort devant la porte.",
+     "attendu": "RSN1|agent=la fourmi>dort;lieu=devant la porte>dort;predicat=dort>fourmi",
+     "obtenu": "RSN1|agent=la fourm>dort;lieu=devant la porte>dort;predicat=dort>fourmi",
+     "parse": true
+    },
+    {
+     "id": "test_random-00103",
+     "texte": "La grenouille reste.",
+     "attendu": "RSN1|agent=la grenouille>reste;predicat=reste>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>renouille;predicat=renouille>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_random-00849",
+     "texte": "Le pompier est au village.",
+     "attendu": "RSN1|agent=le pompier>au;lieu=au village>est;predicat=est>pompier",
+     "obtenu": "RSN1|agent=le pomper>au;lieu=au village>est;predicat=est>pompier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00627",
+     "texte": "La grenouille mange la cuisine.",
+     "attendu": "RSN1|agent=la grenouille>mange;patient=la cuisine>grenouille;predicat=mange>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>mange;patient=lange>grenouille;predicat=mange>grenouille",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_8000_s2_test_lexical": {
+   "n": 400,
+   "exact": 388,
+   "exact_taux": 0.97,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9869,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 114,
+     "exact_taux": 0.9828
+    },
+    "trans": {
+     "n": 117,
+     "exact": 108,
+     "exact_taux": 0.9231
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 114,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 53,
+     "exact": 52,
+     "exact_taux": 0.9811
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00639",
+     "texte": "Le chevalier ferme un morceau.",
+     "attendu": "RSN1|agent=le chevalier>ferme;patient=un morceau>chevalier;predicat=ferme>chevalier",
+     "obtenu": "RSN1|agent=le cheval>ferme;patient=un morceau>cheval;predicat=ferme>chevalier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00662",
+     "texte": "Le renard regarde la balle.",
+     "attendu": "RSN1|agent=le renard>regarde;patient=la balle>renard;predicat=regarde>renard",
+     "obtenu": "RSN1|agent=le renard>regard;patient=la balle>renard;predicat=renard>renard",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00808",
+     "texte": "Le peintre ferme la voiture.",
+     "attendu": "RSN1|agent=le peintre>ferme;patient=la voiture>peintre;predicat=ferme>peintre",
+     "obtenu": "RSN1|agent=le peintre>ferme;patient=la voise>peintre;predicat=ferme>peintre",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00822",
+     "texte": "Le jardinier trouve la colline.",
+     "attendu": "RSN1|agent=le jardinier>trouve;patient=la colline>jardinier;predicat=trouve>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>trouve;patient=la colline>jardin;predicat=trouve>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00695",
+     "texte": "Le pompier ouvre la ville.",
+     "attendu": "RSN1|agent=le pompier>ouvre;patient=la ville>pompier;predicat=ouvre>pompier",
+     "obtenu": "RSN1|agent=le pomper>ouvre;patient=la ville>pomper;predicat=ouvre>pompier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_8000_s2_test_random": {
+   "n": 400,
+   "exact": 400,
+   "exact_taux": 1.0,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 1.0,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 102,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 98,
+     "exact": 98,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   }
+  },
+  "q28_grand_l1_8000_test_lexical": {
+   "n": 400,
+   "exact": 388,
+   "exact_taux": 0.97,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9869,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 114,
+     "exact_taux": 0.9828
+    },
+    "trans": {
+     "n": 117,
+     "exact": 108,
+     "exact_taux": 0.9231
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 114,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 53,
+     "exact": 52,
+     "exact_taux": 0.9811
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00639",
+     "texte": "Le chevalier ferme un morceau.",
+     "attendu": "RSN1|agent=le chevalier>ferme;patient=un morceau>chevalier;predicat=ferme>chevalier",
+     "obtenu": "RSN1|agent=le cheval>ferme;patient=un morceau>cheval;predicat=ferme>chevalier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00662",
+     "texte": "Le renard regarde la balle.",
+     "attendu": "RSN1|agent=le renard>regarde;patient=la balle>renard;predicat=regarde>renard",
+     "obtenu": "RSN1|agent=le renard>regard;patient=la balle>renard;predicat=renard>renard",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00808",
+     "texte": "Le peintre ferme la voiture.",
+     "attendu": "RSN1|agent=le peintre>ferme;patient=la voiture>peintre;predicat=ferme>peintre",
+     "obtenu": "RSN1|agent=le peintre>ferme;patient=la voise>peintre;predicat=ferme>peintre",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00822",
+     "texte": "Le jardinier trouve la colline.",
+     "attendu": "RSN1|agent=le jardinier>trouve;patient=la colline>jardinier;predicat=trouve>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>trouve;patient=la colline>jardin;predicat=trouve>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00695",
+     "texte": "Le pompier ouvre la ville.",
+     "attendu": "RSN1|agent=le pompier>ouvre;patient=la ville>pompier;predicat=ouvre>pompier",
+     "obtenu": "RSN1|agent=le pomper>ouvre;patient=la ville>pomper;predicat=ouvre>pompier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l1_8000_test_random": {
+   "n": 400,
+   "exact": 400,
+   "exact_taux": 1.0,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 1.0,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 102,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 98,
+     "exact": 98,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   }
+  },
+  "q28_grand_l2_8000_test_lexical": {
+   "n": 400,
+   "exact": 325,
+   "exact_taux": 0.8125,
+   "parse": 399,
+   "parse_taux": 0.9975,
+   "f1_faits": 0.9082,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 102,
+     "exact_taux": 0.8793
+    },
+    "trans": {
+     "n": 117,
+     "exact": 85,
+     "exact_taux": 0.7265
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 94,
+     "exact_taux": 0.8246
+    },
+    "intr": {
+     "n": 53,
+     "exact": 44,
+     "exact_taux": 0.8302
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00941",
+     "texte": "Le capitaine cherche un tableau.",
+     "attendu": "RSN1|agent=le capitaine>cherche;patient=un tableau>capitaine;predicat=cherche>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>cherche;patient=un tableau>capitaine;predicat=cherche>caine",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00928",
+     "texte": "Le juge voit le tapis.",
+     "attendu": "RSN1|agent=le juge>voit;patient=le tapis>juge;predicat=voit>juge",
+     "obtenu": "RSN1|agent=le juge>voit;patient=le tapis>juguge;predicat=voit>fuge",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00336",
+     "texte": "Le jardinier joue dans le parc.",
+     "attendu": "RSN1|agent=le jardinier>joue;lieu=dans le parc>joue;predicat=joue>jardinier",
+     "obtenu": "RSN1|agent=le jarcier>joue;lieu=dans le parc>joue;predicat=joue>jarcier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00593",
+     "texte": "Le serpent regarde la maison.",
+     "attendu": "RSN1|agent=le serpent>regarde;patient=la maison>serpent;predicat=regarde>serpent",
+     "obtenu": "RSN1|agent=le serpent>re;patient=la maison>serpent;predicat=re>serpent",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00172",
+     "texte": "Le juge crie.",
+     "attendu": "RSN1|agent=le juge>crie;predicat=crie>juge",
+     "obtenu": "RSN1|agent=le juge>crie;predicat=crie>fuge",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_l2_8000_test_random": {
+   "n": 400,
+   "exact": 389,
+   "exact_taux": 0.9725,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9891,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 97,
+     "exact_taux": 0.951
+    },
+    "trans": {
+     "n": 100,
+     "exact": 97,
+     "exact_taux": 0.97
+    },
+    "intr": {
+     "n": 98,
+     "exact": 96,
+     "exact_taux": 0.9796
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00938",
+     "texte": "Le chauffeur est à la maison.",
+     "attendu": "RSN1|agent=le chauffeur>est;lieu=à la maison>est;predicat=est>chauffeur",
+     "obtenu": "RSN1|agent=le chauffeur>est;lieu=à la maison>est;predicat=est>chaufffeur",
+     "parse": true
+    },
+    {
+     "id": "test_random-00903",
+     "texte": "Le capitaine est sous la table.",
+     "attendu": "RSN1|agent=le capitaine>est;lieu=sous la table>est;predicat=est>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>est;lieu=sous la table>est;predicat=est>caine",
+     "parse": true
+    },
+    {
+     "id": "test_random-00597",
+     "texte": "La tortue cherche la salle.",
+     "attendu": "RSN1|agent=la tortue>cherche;patient=la salle>tortue;predicat=cherche>tortue",
+     "obtenu": "RSN1|agent=la tortue>cherche;patient=la salle>tortue;predicat=cherche>torturturturturturturturturturturturturturturturturturturturturturturturturturturturturtu",
+     "parse": true
+    },
+    {
+     "id": "test_random-00073",
+     "texte": "Le canard crie.",
+     "attendu": "RSN1|agent=le canard>crie;predicat=crie>canard",
+     "obtenu": "RSN1|agent=le card>crie;predicat=crie>cart",
+     "parse": true
+    },
+    {
+     "id": "test_random-00762",
+     "texte": "Le canard est au marché.",
+     "attendu": "RSN1|agent=le canard>au;lieu=au marché>est;predicat=est>canard",
+     "obtenu": "RSN1|agent=le canard>au;lieu=au marché>est;predicat=est>cart",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_lr5e5_16000_bebe_full": {
+   "n": 400,
+   "n1_exact": 400,
+   "n1_exact_taux": 1.0,
+   "reponse_exacte": 400,
+   "reponse_exacte_taux": 1.0,
+   "reference_classique_exacte": 400,
+   "reference_taux": 1.0
+  },
+  "q28_grand_lr5e5_16000_full_lexical": {
+   "n": 1392,
+   "exact": 1382,
+   "exact_taux": 0.9928,
+   "parse": 1392,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9975,
+   "par_template": {
+    "intr_lieu": {
+     "n": 400,
+     "exact": 399,
+     "exact_taux": 0.9975
+    },
+    "trans": {
+     "n": 400,
+     "exact": 393,
+     "exact_taux": 0.9825
+    },
+    "est_lieu": {
+     "n": 400,
+     "exact": 399,
+     "exact_taux": 0.9975
+    },
+    "intr": {
+     "n": 192,
+     "exact": 191,
+     "exact_taux": 0.9948
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00294",
+     "texte": "Le jardinier part au village.",
+     "attendu": "RSN1|agent=le jardinier>part;lieu=au village>part;predicat=part>jardinier",
+     "obtenu": "RSN1|agent=le jardin>part;lieu=au village>part;predicat=part>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00599",
+     "texte": "Le capitaine donne l'école.",
+     "attendu": "RSN1|agent=le capitaine>donne;patient=l'école>capitaine;predicat=donne>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>donne;patient=l'école>capitaine;predicat=done>capitaine",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01230",
+     "texte": "Le jardinier est dans la grange.",
+     "attendu": "RSN1|agent=le jardinier>est;lieu=dans la grange>est;predicat=est>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>est;lieu=dans la grange>est;predicat=est>jardier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00851",
+     "texte": "La guide montre la voiture.",
+     "attendu": "RSN1|agent=la guide>montre;patient=la voiture>guide;predicat=montre>guide",
+     "obtenu": "RSN1|agent=la guide>montre;patient=la voitue>guide;predicat=montre>guide",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00181",
+     "texte": "Le jardinier dort.",
+     "attendu": "RSN1|agent=le jardinier>dort;predicat=dort>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>dort;predicat=dort>jardier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_lr5e5_16000_full_random": {
+   "n": 1000,
+   "exact": 1000,
+   "exact_taux": 1.0,
+   "parse": 1000,
+   "parse_taux": 1.0,
+   "f1_faits": 1.0,
+   "par_template": {
+    "est_lieu": {
+     "n": 250,
+     "exact": 250,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 250,
+     "exact": 250,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 250,
+     "exact": 250,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 250,
+     "exact": 250,
+     "exact_taux": 1.0
+    }
+   }
+  },
+  "q28_grand_lr5e5_16000_lexical": {
+   "n": 400,
+   "exact": 397,
+   "exact_taux": 0.9925,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9974,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 115,
+     "exact_taux": 0.9914
+    },
+    "trans": {
+     "n": 117,
+     "exact": 116,
+     "exact_taux": 0.9915
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 113,
+     "exact_taux": 0.9912
+    },
+    "intr": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00294",
+     "texte": "Le jardinier part au village.",
+     "attendu": "RSN1|agent=le jardinier>part;lieu=au village>part;predicat=part>jardinier",
+     "obtenu": "RSN1|agent=le jardin>part;lieu=au village>part;predicat=part>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00599",
+     "texte": "Le capitaine donne l'école.",
+     "attendu": "RSN1|agent=le capitaine>donne;patient=l'école>capitaine;predicat=donne>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>donne;patient=l'école>capitaine;predicat=done>capitaine",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01230",
+     "texte": "Le jardinier est dans la grange.",
+     "attendu": "RSN1|agent=le jardinier>est;lieu=dans la grange>est;predicat=est>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>est;lieu=dans la grange>est;predicat=est>jardier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_lr5e5_16000_random": {
+   "n": 400,
+   "exact": 400,
+   "exact_taux": 1.0,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 1.0,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 102,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 98,
+     "exact": 98,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   }
+  },
+  "q28_l1_4000_bebe_random": {
+   "n": 200,
+   "n1_exact": 194,
+   "n1_exact_taux": 0.97,
+   "reponse_exacte": 200,
+   "reponse_exacte_taux": 1.0,
+   "reference_classique_exacte": 200,
+   "reference_taux": 1.0
+  },
+  "q28_l1_4000_test_lexical": {
+   "n": 200,
+   "exact": 191,
+   "exact_taux": 0.955,
+   "parse": 199,
+   "parse_taux": 0.995,
+   "f1_faits": 0.9872,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 54,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 56,
+     "exact": 49,
+     "exact_taux": 0.875
+    },
+    "trans": {
+     "n": 49,
+     "exact": 48,
+     "exact_taux": 0.9796
+    },
+    "intr_lieu": {
+     "n": 41,
+     "exact": 40,
+     "exact_taux": 0.9756
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00003",
+     "texte": "Le jardinier travaille.",
+     "attendu": "RSN1|agent=le jardinier>travaille;predicat=travaille>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>travaille;patient=la travaille>jardinier;predicat=travaille>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00165",
+     "texte": "La sorcière danse sur le banc.",
+     "attendu": "RSN1|agent=la sorcière>danse;lieu=sur le banc>danse;predicat=danse>sorcière",
+     "obtenu": "RSN1|agent=la sorci�re>danse;lieu=sur le banc>danse;predicat=danse>sorci�re",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00228",
+     "texte": "La fleuriste écoute la voiture.",
+     "attendu": "RSN1|agent=la fleuriste>écoute;patient=la voiture>fleuriste;predicat=écoute>fleuriste",
+     "obtenu": "RSN1|agent=la fleuriste>écoute;patient=la voiture>fleuriste;predicat=écoute",
+     "parse": false
+    },
+    {
+     "id": "test_lexical-00030",
+     "texte": "La touriste travaille.",
+     "attendu": "RSN1|agent=la touriste>travaille;predicat=travaille>touriste",
+     "obtenu": "RSN1|agent=la touriste>travaille;patient=le travaille>touriste;predicat=travaille>touriste",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00058",
+     "texte": "Le touriste travaille.",
+     "attendu": "RSN1|agent=le touriste>travaille;predicat=travaille>touriste",
+     "obtenu": "RSN1|agent=le touriste>travaille;patient=le travaille>touriste;predicat=travaille>touriste",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_4000_test_random": {
+   "n": 200,
+   "exact": 194,
+   "exact_taux": 0.97,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9946,
+   "par_template": {
+    "intr_lieu": {
+     "n": 48,
+     "exact": 48,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 49,
+     "exact": 43,
+     "exact_taux": 0.8776
+    },
+    "est_lieu": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 50,
+     "exact": 50,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00019",
+     "texte": "Le papillon chante.",
+     "attendu": "RSN1|agent=le papillon>chante;predicat=chante>papillon",
+     "obtenu": "RSN1|agent=le papillon>chante;patient=le chante>papillon;predicat=chante>papillon",
+     "parse": true
+    },
+    {
+     "id": "test_random-00041",
+     "texte": "Le poissonnier chante.",
+     "attendu": "RSN1|agent=le poissonnier>chante;predicat=chante>poissonnier",
+     "obtenu": "RSN1|agent=le poissonnier>chante;patient=le chiissonnier>poissonnier;predicat=chante>poissonnier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00082",
+     "texte": "La grenouille chante.",
+     "attendu": "RSN1|agent=la grenouille>chante;predicat=chante>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>chante;patient=l'istrente>grenouille;predicat=chante>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_random-00021",
+     "texte": "La cuisinière parle.",
+     "attendu": "RSN1|agent=la cuisinière>parle;predicat=parle>cuisinière",
+     "obtenu": "RSN1|agent=la cuisinière>parle;patient=le parle>cuisinière;predicat=parle>cuisinière",
+     "parse": true
+    },
+    {
+     "id": "test_random-00015",
+     "texte": "La cuisinière travaille.",
+     "attendu": "RSN1|agent=la cuisinière>travaille;predicat=travaille>cuisinière",
+     "obtenu": "RSN1|agent=la cuisinière>travaille;patient=le travaille>cuisinière;predicat=travaille>cuisinière",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_4000_val": {
+   "n": 200,
+   "exact": 196,
+   "exact_taux": 0.98,
+   "parse": 199,
+   "parse_taux": 0.995,
+   "f1_faits": 0.9926,
+   "par_template": {
+    "est_lieu": {
+     "n": 46,
+     "exact": 46,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 62,
+     "exact": 61,
+     "exact_taux": 0.9839
+    },
+    "intr_lieu": {
+     "n": 46,
+     "exact": 45,
+     "exact_taux": 0.9783
+    },
+    "trans": {
+     "n": 46,
+     "exact": 44,
+     "exact_taux": 0.9565
+    }
+   },
+   "echecs": [
+    {
+     "id": "val-00218",
+     "texte": "La voyageuse mange la colline.",
+     "attendu": "RSN1|agent=la voyageuse>mange;patient=la colline>voyageuse;predicat=mange>voyageuse",
+     "obtenu": "RSN1|agent=la voyageuse>mange;patient=la colline>voyage;predicat=mange>voyageuse",
+     "parse": true
+    },
+    {
+     "id": "val-00202",
+     "texte": "Le boulanger écoute la cuisine.",
+     "attendu": "RSN1|agent=le boulanger>écoute;patient=la cuisine>boulanger;predicat=écoute>boulanger",
+     "obtenu": "RSN1|agent=le boulanger>écoute;patient=la cuisine>boulanger;predicat=écoute",
+     "parse": false
+    },
+    {
+     "id": "val-00012",
+     "texte": "La voyageuse travaille.",
+     "attendu": "RSN1|agent=la voyageuse>travaille;predicat=travaille>voyageuse",
+     "obtenu": "RSN1|agent=la voyageuse>travaille;patient=le travaille>voyageuse;predicat=travaille>voyageuse",
+     "parse": true
+    },
+    {
+     "id": "val-00152",
+     "texte": "Le chien danse derrière la maison.",
+     "attendu": "RSN1|agent=le chien>danse;lieu=derrière la maison>danse;predicat=danse>chien",
+     "obtenu": "RSN1|agent=le chien>danse;liè=la maison>danse;predicat=danse>chien",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_8000_bebe_full_lexical": {
+   "n": 400,
+   "n1_exact": 370,
+   "n1_exact_taux": 0.925,
+   "reponse_exacte": 383,
+   "reponse_exacte_taux": 0.9575,
+   "reference_classique_exacte": 400,
+   "reference_taux": 1.0,
+   "echecs": [
+    {
+     "id": "test_lexical-00282",
+     "question": "Que achète le peintre ?",
+     "attendu": "l'école",
+     "n1_exact": false,
+     "reponse": "le école",
+     "reference": "l'école",
+     "sortie": "RSN1|agent=le peintre>achète;patient=le école>peintre;predicat=achète>peintre"
+    },
+    {
+     "id": "test_lexical-00226",
+     "question": "Que prend le roi ?",
+     "attendu": "un fruit",
+     "n1_exact": false,
+     "reponse": "un fruiste",
+     "reference": "un fruit",
+     "sortie": "RSN1|agent=le roi>prend;patient=un fruiste>roi;predicat=prend>roi"
+    },
+    {
+     "id": "test_lexical-00244",
+     "question": "Que aime le fermier ?",
+     "attendu": "l'école",
+     "n1_exact": false,
+     "reponse": "le école",
+     "reference": "l'école",
+     "sortie": "RSN1|agent=le fermier>aime;patient=le école>fermier;predicat=aime>fermier"
+    },
+    {
+     "id": "test_lexical-00319",
+     "question": "Où est le médecin ?",
+     "attendu": "à l'école",
+     "n1_exact": false,
+     "reponse": "à lyole",
+     "reference": "à l'école",
+     "sortie": "RSN1|agent=le médecin>est;lieu=à lyole>est;predicat=est>médecin"
+    },
+    {
+     "id": "test_lexical-00308",
+     "question": "Que fait le loup ?",
+     "attendu": "est",
+     "n1_exact": false,
+     "reponse": null,
+     "reference": "est",
+     "sortie": "RSN1|agent=le loupant>est;lieu=dans la grange>est;predicat=est>loupant"
+    }
+   ]
+  },
+  "q28_l1_8000_bebe_full_random": {
+   "n": 400,
+   "n1_exact": 397,
+   "n1_exact_taux": 0.9925,
+   "reponse_exacte": 397,
+   "reponse_exacte_taux": 0.9925,
+   "reference_classique_exacte": 400,
+   "reference_taux": 1.0,
+   "echecs": [
+    {
+     "id": "test_random-00162",
+     "question": "Où court la couturière ?",
+     "attendu": "sous la table",
+     "n1_exact": false,
+     "reponse": "sour la table",
+     "reference": "sous la table",
+     "sortie": "RSN1|agent=la couturière>court;lieu=sour la table>court;predicat=court>couturière"
+    },
+    {
+     "id": "test_random-00266",
+     "question": "Qui achète une fourchette ?",
+     "attendu": "la vache",
+     "n1_exact": false,
+     "reponse": null,
+     "reference": "la vache",
+     "sortie": "RSN1|agent=la vache>achète;patient=une fourche>vache;predicat=achète>vache"
+    },
+    {
+     "id": "test_random-00195",
+     "question": "Que fait le canard ?",
+     "attendu": "danse",
+     "n1_exact": false,
+     "reponse": "danae",
+     "reference": "danse",
+     "sortie": "RSN1|agent=le canard>danse;lieu=dans la grange>danae;predicat=danae>canard"
+    }
+   ]
+  },
+  "q28_l1_8000_bebe_lexical": {
+   "n": 200,
+   "n1_exact": 185,
+   "n1_exact_taux": 0.925,
+   "reponse_exacte": 190,
+   "reponse_exacte_taux": 0.95,
+   "reference_classique_exacte": 200,
+   "reference_taux": 1.0,
+   "echecs": [
+    {
+     "id": "test_lexical-00282",
+     "question": "Que achète le peintre ?",
+     "attendu": "l'école",
+     "n1_exact": false,
+     "reponse": "le école",
+     "reference": "l'école",
+     "sortie": "RSN1|agent=le peintre>achète;patient=le école>peintre;predicat=achète>peintre"
+    },
+    {
+     "id": "test_lexical-00226",
+     "question": "Que prend le roi ?",
+     "attendu": "un fruit",
+     "n1_exact": false,
+     "reponse": "un fruiste",
+     "reference": "un fruit",
+     "sortie": "RSN1|agent=le roi>prend;patient=un fruiste>roi;predicat=prend>roi"
+    },
+    {
+     "id": "test_lexical-00244",
+     "question": "Que aime le fermier ?",
+     "attendu": "l'école",
+     "n1_exact": false,
+     "reponse": "le école",
+     "reference": "l'école",
+     "sortie": "RSN1|agent=le fermier>aime;patient=le école>fermier;predicat=aime>fermier"
+    },
+    {
+     "id": "test_lexical-00319",
+     "question": "Où est le médecin ?",
+     "attendu": "à l'école",
+     "n1_exact": false,
+     "reponse": "à lyole",
+     "reference": "à l'école",
+     "sortie": "RSN1|agent=le médecin>est;lieu=à lyole>est;predicat=est>médecin"
+    },
+    {
+     "id": "test_lexical-00308",
+     "question": "Que fait le loup ?",
+     "attendu": "est",
+     "n1_exact": false,
+     "reponse": null,
+     "reference": "est",
+     "sortie": "RSN1|agent=le loupant>est;lieu=dans la grange>est;predicat=est>loupant"
+    }
+   ]
+  },
+  "q28_l1_8000_bebe_random": {
+   "n": 200,
+   "n1_exact": 198,
+   "n1_exact_taux": 0.99,
+   "reponse_exacte": 198,
+   "reponse_exacte_taux": 0.99,
+   "reference_classique_exacte": 200,
+   "reference_taux": 1.0,
+   "echecs": [
+    {
+     "id": "test_random-00162",
+     "question": "Où court la couturière ?",
+     "attendu": "sous la table",
+     "n1_exact": false,
+     "reponse": "sour la table",
+     "reference": "sous la table",
+     "sortie": "RSN1|agent=la couturière>court;lieu=sour la table>court;predicat=court>couturière"
+    },
+    {
+     "id": "test_random-00266",
+     "question": "Qui achète une fourchette ?",
+     "attendu": "la vache",
+     "n1_exact": false,
+     "reponse": null,
+     "reference": "la vache",
+     "sortie": "RSN1|agent=la vache>achète;patient=une fourche>vache;predicat=achète>vache"
+    }
+   ]
+  },
+  "q28_l1_8000_full_lexical": {
+   "n": 400,
+   "exact": 370,
+   "exact_taux": 0.925,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9655,
+   "par_template": {
+    "est_lieu": {
+     "n": 100,
+     "exact": 91,
+     "exact_taux": 0.91
+    },
+    "intr": {
+     "n": 100,
+     "exact": 95,
+     "exact_taux": 0.95
+    },
+    "trans": {
+     "n": 100,
+     "exact": 90,
+     "exact_taux": 0.9
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 94,
+     "exact_taux": 0.94
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00240",
+     "texte": "La serveuse achète la salle.",
+     "attendu": "RSN1|agent=la serveuse>achète;patient=la salle>serveuse;predicat=achète>serveuse",
+     "obtenu": "RSN1|agent=la serveuse>achète;patient=la salle>serveure;predicat=achète>serveure",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00282",
+     "texte": "Le peintre achète l'école.",
+     "attendu": "RSN1|agent=le peintre>achète;patient=l'école>peintre;predicat=achète>peintre",
+     "obtenu": "RSN1|agent=le peintre>achète;patient=le école>peintre;predicat=achète>peintre",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00162",
+     "texte": "Le vendeur part à l'école.",
+     "attendu": "RSN1|agent=le vendeur>part;lieu=à l'école>part;predicat=part>vendeur",
+     "obtenu": "RSN1|agent=le vendeur>part;lieu=à lyone>part;predicat=part>vendeur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00226",
+     "texte": "Le roi prend un fruit.",
+     "attendu": "RSN1|agent=le roi>prend;patient=un fruit>roi;predicat=prend>roi",
+     "obtenu": "RSN1|agent=le roi>prend;patient=un fruiste>roi;predicat=prend>roi",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00244",
+     "texte": "Le fermier aime l'école.",
+     "attendu": "RSN1|agent=le fermier>aime;patient=l'école>fermier;predicat=aime>fermier",
+     "obtenu": "RSN1|agent=le fermier>aime;patient=le école>fermier;predicat=aime>fermier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_8000_full_random": {
+   "n": 400,
+   "exact": 397,
+   "exact_taux": 0.9925,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9964,
+   "par_template": {
+    "intr_lieu": {
+     "n": 100,
+     "exact": 98,
+     "exact_taux": 0.98
+    },
+    "intr": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 99,
+     "exact_taux": 0.99
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00162",
+     "texte": "La couturière court sous la table.",
+     "attendu": "RSN1|agent=la couturière>court;lieu=sous la table>court;predicat=court>couturière",
+     "obtenu": "RSN1|agent=la couturière>court;lieu=sour la table>court;predicat=court>couturière",
+     "parse": true
+    },
+    {
+     "id": "test_random-00266",
+     "texte": "La vache achète une fourchette.",
+     "attendu": "RSN1|agent=la vache>achète;patient=une fourchette>vache;predicat=achète>vache",
+     "obtenu": "RSN1|agent=la vache>achète;patient=une fourche>vache;predicat=achète>vache",
+     "parse": true
+    },
+    {
+     "id": "test_random-00195",
+     "texte": "Le canard danse dans la grange.",
+     "attendu": "RSN1|agent=le canard>danse;lieu=dans la grange>danse;predicat=danse>canard",
+     "obtenu": "RSN1|agent=le canard>danse;lieu=dans la grange>danae;predicat=danae>canard",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_8000_test_lexical": {
+   "n": 200,
+   "exact": 185,
+   "exact_taux": 0.925,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9651,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 47,
+     "exact_taux": 0.8704
+    },
+    "intr": {
+     "n": 56,
+     "exact": 56,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 49,
+     "exact": 42,
+     "exact_taux": 0.8571
+    },
+    "intr_lieu": {
+     "n": 41,
+     "exact": 40,
+     "exact_taux": 0.9756
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00240",
+     "texte": "La serveuse achète la salle.",
+     "attendu": "RSN1|agent=la serveuse>achète;patient=la salle>serveuse;predicat=achète>serveuse",
+     "obtenu": "RSN1|agent=la serveuse>achète;patient=la salle>serveure;predicat=achète>serveure",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00282",
+     "texte": "Le peintre achète l'école.",
+     "attendu": "RSN1|agent=le peintre>achète;patient=l'école>peintre;predicat=achète>peintre",
+     "obtenu": "RSN1|agent=le peintre>achète;patient=le école>peintre;predicat=achète>peintre",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00162",
+     "texte": "Le vendeur part à l'école.",
+     "attendu": "RSN1|agent=le vendeur>part;lieu=à l'école>part;predicat=part>vendeur",
+     "obtenu": "RSN1|agent=le vendeur>part;lieu=à lyone>part;predicat=part>vendeur",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00226",
+     "texte": "Le roi prend un fruit.",
+     "attendu": "RSN1|agent=le roi>prend;patient=un fruit>roi;predicat=prend>roi",
+     "obtenu": "RSN1|agent=le roi>prend;patient=un fruiste>roi;predicat=prend>roi",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00244",
+     "texte": "Le fermier aime l'école.",
+     "attendu": "RSN1|agent=le fermier>aime;patient=l'école>fermier;predicat=aime>fermier",
+     "obtenu": "RSN1|agent=le fermier>aime;patient=le école>fermier;predicat=aime>fermier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_8000_test_random": {
+   "n": 200,
+   "exact": 198,
+   "exact_taux": 0.99,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9964,
+   "par_template": {
+    "intr_lieu": {
+     "n": 48,
+     "exact": 47,
+     "exact_taux": 0.9792
+    },
+    "intr": {
+     "n": 49,
+     "exact": 49,
+     "exact_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 50,
+     "exact": 49,
+     "exact_taux": 0.98
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00162",
+     "texte": "La couturière court sous la table.",
+     "attendu": "RSN1|agent=la couturière>court;lieu=sous la table>court;predicat=court>couturière",
+     "obtenu": "RSN1|agent=la couturière>court;lieu=sour la table>court;predicat=court>couturière",
+     "parse": true
+    },
+    {
+     "id": "test_random-00266",
+     "texte": "La vache achète une fourchette.",
+     "attendu": "RSN1|agent=la vache>achète;patient=une fourchette>vache;predicat=achète>vache",
+     "obtenu": "RSN1|agent=la vache>achète;patient=une fourche>vache;predicat=achète>vache",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l1_8000_val": {
+   "n": 200,
+   "exact": 196,
+   "exact_taux": 0.98,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9907,
+   "par_template": {
+    "est_lieu": {
+     "n": 46,
+     "exact": 45,
+     "exact_taux": 0.9783
+    },
+    "intr": {
+     "n": 62,
+     "exact": 62,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 46,
+     "exact": 46,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 43,
+     "exact_taux": 0.9348
+    }
+   },
+   "echecs": [
+    {
+     "id": "val-00384",
+     "texte": "Le singe est sur la colline.",
+     "attendu": "RSN1|agent=le singe>est;lieu=sur la colline>est;predicat=est>singe",
+     "obtenu": "RSN1|agent=le sine>est;lieu=sur la colline>est;predicat=est>sine",
+     "parse": true
+    },
+    {
+     "id": "val-00258",
+     "texte": "Le lapin trouve une image.",
+     "attendu": "RSN1|agent=le lapin>trouve;patient=une image>lapin;predicat=trouve>lapin",
+     "obtenu": "RSN1|agent=le lapin>trouve;patient=une imae>lapin;predicat=trouve>lapin",
+     "parse": true
+    },
+    {
+     "id": "val-00231",
+     "texte": "Le serpent trouve une clé.",
+     "attendu": "RSN1|agent=le serpent>trouve;patient=une clé>serpent;predicat=trouve>serpent",
+     "obtenu": "RSN1|agent=le serpe>trouve;patient=une clé>serpent;predicat=trouve>serpent",
+     "parse": true
+    },
+    {
+     "id": "val-00276",
+     "texte": "Le facteur écoute un gâteau.",
+     "attendu": "RSN1|agent=le facteur>écoute;patient=un gâteau>facteur;predicat=écoute>facteur",
+     "obtenu": "RSN1|agent=le facteur>écoute;patient=un gâteau>facteur;predicat=écoute>facteaur",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l2_4000_test_lexical": {
+   "n": 200,
+   "exact": 175,
+   "exact_taux": 0.875,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9412,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 51,
+     "exact_taux": 0.9444
+    },
+    "intr": {
+     "n": 56,
+     "exact": 52,
+     "exact_taux": 0.9286
+    },
+    "trans": {
+     "n": 49,
+     "exact": 42,
+     "exact_taux": 0.8571
+    },
+    "intr_lieu": {
+     "n": 41,
+     "exact": 30,
+     "exact_taux": 0.7317
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00147",
+     "texte": "La touriste dort dans la cuisine.",
+     "attendu": "RSN1|agent=la touriste>dort;lieu=dans la cuisine>dort;predicat=dort>touriste",
+     "obtenu": "RSN1|agent=la touriste>dort;lieu=dort la cuisine>dort;predicat=dort>touriste",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00296",
+     "texte": "Le jardinier voit la souris.",
+     "attendu": "RSN1|agent=le jardinier>voit;patient=la souris>jardinier;predicat=voit>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>voit;patient=la souris>jardinier;predicat=voit>nardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00181",
+     "texte": "La touriste travaille sur le banc.",
+     "attendu": "RSN1|agent=la touriste>travaille;lieu=sur le banc>travaille;predicat=travaille>touriste",
+     "obtenu": "RSN1|agent=la touriste>travaille;lieu=sur le baille>travaille;predicat=traille>touriste",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00052",
+     "texte": "Le jardinier danse.",
+     "attendu": "RSN1|agent=le jardinier>danse;predicat=danse>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>danse;predicat=danse>nardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00143",
+     "texte": "Le chauffeur part dans le pré.",
+     "attendu": "RSN1|agent=le chauffeur>part;lieu=dans le pré>part;predicat=part>chauffeur",
+     "obtenu": "RSN1|agent=le chauffeur>part;lieu=dans le préns>part;predicat=part>chauffeur",
+     "parse": true
+    }
+   ]
+  },
+  "q28_l2_4000_test_random": {
+   "n": 200,
+   "exact": 192,
+   "exact_taux": 0.96,
+   "parse": 196,
+   "parse_taux": 0.98,
+   "f1_faits": 0.9817,
+   "par_template": {
+    "intr_lieu": {
+     "n": 48,
+     "exact": 44,
+     "exact_taux": 0.9167
+    },
+    "intr": {
+     "n": 49,
+     "exact": 49,
+     "exact_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 53,
+     "exact": 52,
+     "exact_taux": 0.9811
+    },
+    "trans": {
+     "n": 50,
+     "exact": 47,
+     "exact_taux": 0.94
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00232",
+     "texte": "Le directeur achète un gâteau.",
+     "attendu": "RSN1|agent=le directeur>achète;patient=un gâteau>directeur;predicat=achète>directeur",
+     "obtenu": "RSN1|agent=le directeur>achète;patient=un gâteauteauteauteauteauteur;predicat=achète>directeur",
+     "parse": false
+    },
+    {
+     "id": "test_random-00131",
+     "texte": "Le libraire travaille sur le tapis.",
+     "attendu": "RSN1|agent=le libraire>travaille;lieu=sur le tapis>travaille;predicat=travaille>libraire",
+     "obtenu": "RSN1|agent=le libraire>travaille;lieu=sur le tapis>travaille;predicat=traille>libraire",
+     "parse": true
+    },
+    {
+     "id": "test_random-00100",
+     "texte": "La vache court sur le banc.",
+     "attendu": "RSN1|agent=la vache>court;lieu=sur le banc>court;predicat=court>vache",
+     "obtenu": "RSN1|agent=la vache>court;lieu=surt;predicat=court>vache",
+     "parse": false
+    },
+    {
+     "id": "test_random-00179",
+     "texte": "Le voisin dort dans la cuisine.",
+     "attendu": "RSN1|agent=le voisin>dort;lieu=dans la cuisine>dort;predicat=dort>voisin",
+     "obtenu": "RSN1|agent=le voisin>dort;lieu=dort>dort;predicat=dort>voisin",
+     "parse": true
+    },
+    {
+     "id": "test_random-00226",
+     "texte": "Le musicien voit la porte.",
+     "attendu": "RSN1|agent=le musicien>voit;patient=la porte>musicien;predicat=voit>musicien",
+     "obtenu": "RSN1|agent=le musicien>voit;lieu=la porte>voit;predicat=voit>musicien",
+     "parse": true
+    }
+   ]
+  },
+  "q28_qa_4000_test_lexical": {
+   "n": 400,
+   "exact": 54,
+   "exact_taux": 0.135,
+   "prefixe": 54,
+   "prefixe_taux": 0.135,
+   "echecs": [
+    {
+     "id": "test_lexical-00207",
+     "question": "Qui prend un fruit ?",
+     "attendu": "le plombier",
+     "obtenu": "le professeur"
+    },
+    {
+     "id": "test_lexical-00025",
+     "question": "Qui part ?",
+     "attendu": "le dentiste",
+     "obtenu": "le professeur"
+    },
+    {
+     "id": "test_lexical-00022",
+     "question": "Qui chante ?",
+     "attendu": "le chat",
+     "obtenu": "le professeur"
+    },
+    {
+     "id": "test_lexical-00278",
+     "question": "Que voit le juge ?",
+     "attendu": "le courrier",
+     "obtenu": "la fenêtre"
+    },
+    {
+     "id": "test_lexical-00163",
+     "question": "Que fait la soldate ?",
+     "attendu": "tombe",
+     "obtenu": "est"
+    }
+   ]
+  },
+  "q28_qa_4000_test_random": {
+   "n": 400,
+   "exact": 56,
+   "exact_taux": 0.14,
+   "prefixe": 56,
+   "prefixe_taux": 0.14,
+   "echecs": [
+    {
+     "id": "test_random-00006",
+     "question": "Que fait le pharmacien ?",
+     "attendu": "danse",
+     "obtenu": "est"
+    },
+    {
+     "id": "test_random-00226",
+     "question": "Qui voit la porte ?",
+     "attendu": "le musicien",
+     "obtenu": "le passager"
+    },
+    {
+     "id": "test_random-00230",
+     "question": "Qui achète le chocolat ?",
+     "attendu": "le plombier",
+     "obtenu": "le professeur"
+    },
+    {
+     "id": "test_random-00146",
+     "question": "Que fait le médecin ?",
+     "attendu": "dort",
+     "obtenu": "est"
+    },
+    {
+     "id": "test_random-00172",
+     "question": "Où danse le renard ?",
+     "attendu": "sur le banc",
+     "obtenu": "dans la forêt"
+    }
+   ]
+  },
+  "q28_qa_4000_val": {
+   "n": 400,
+   "exact": 51,
+   "exact_taux": 0.1275,
+   "prefixe": 51,
+   "prefixe_taux": 0.1275,
+   "echecs": [
+    {
+     "id": "val-00138",
+     "question": "Où arrive la fleuriste ?",
+     "attendu": "au village",
+     "obtenu": "dans la forêt"
+    },
+    {
+     "id": "val-00112",
+     "question": "Où tombe le poissonnier ?",
+     "attendu": "dans le parc",
+     "obtenu": "dans la cuisine"
+    },
+    {
+     "id": "val-00027",
+     "question": "Qui part ?",
+     "attendu": "le capitaine",
+     "obtenu": "le professeur"
+    },
+    {
+     "id": "val-00272",
+     "question": "Que mange le fermier ?",
+     "attendu": "une carotte",
+     "obtenu": "la colline"
+    },
+    {
+     "id": "val-00090",
+     "question": "Que fait le soldat ?",
+     "attendu": "joue",
+     "obtenu": "est"
+    }
+   ]
+  },
+  "q28_qa_grand_8000_test_lexical": {
+   "n": 1392,
+   "exact": 229,
+   "exact_taux": 0.1645,
+   "prefixe": 229,
+   "prefixe_taux": 0.1645,
+   "echecs": [
+    {
+     "id": "test_lexical-00274",
+     "question": "Où joue le chevalier ?",
+     "attendu": "derrière la maison",
+     "obtenu": "dans la ville"
+    },
+    {
+     "id": "test_lexical-00201",
+     "question": "Où travaille la sorcière ?",
+     "attendu": "sur le banc",
+     "obtenu": "dans la forêt"
+    },
+    {
+     "id": "test_lexical-00822",
+     "question": "Qui trouve la colline ?",
+     "attendu": "le jardinier",
+     "obtenu": "le pompier"
+    },
+    {
+     "id": "test_lexical-00737",
+     "question": "Qui ouvre un ballon ?",
+     "attendu": "le plombier",
+     "obtenu": "le papillon"
+    },
+    {
+     "id": "test_lexical-00437",
+     "question": "Que fait le musicien ?",
+     "attendu": "court",
+     "obtenu": "est"
+    }
+   ]
+  },
+  "q28_qa_grand_8000_test_random": {
+   "n": 1000,
+   "exact": 146,
+   "exact_taux": 0.146,
+   "prefixe": 146,
+   "prefixe_taux": 0.146,
+   "echecs": [
+    {
+     "id": "test_random-00542",
+     "question": "Que prend le canard ?",
+     "attendu": "une assiette",
+     "obtenu": "la cuisine"
+    },
+    {
+     "id": "test_random-00470",
+     "question": "Que fait le canard ?",
+     "attendu": "crie",
+     "obtenu": "est"
+    },
+    {
+     "id": "test_random-00252",
+     "question": "Où chante le directeur ?",
+     "attendu": "devant la porte",
+     "obtenu": "dans la forêt"
+    },
+    {
+     "id": "test_random-00572",
+     "question": "Que donne la cliente ?",
+     "attendu": "le village",
+     "obtenu": "la ville"
+    },
+    {
+     "id": "test_random-00817",
+     "question": "Où est le plombier ?",
+     "attendu": "dans le parc",
+     "obtenu": "dans la forêt"
+    }
+   ]
+  },
+  "q28_qa_grand_8000_val": {
+   "n": 1000,
+   "exact": 148,
+   "exact_taux": 0.148,
+   "prefixe": 148,
+   "prefixe_taux": 0.148,
+   "echecs": [
+    {
+     "id": "val-00479",
+     "question": "Où chante le médecin ?",
+     "attendu": "sur le tapis",
+     "obtenu": "dans la ville"
+    },
+    {
+     "id": "val-00247",
+     "question": "Que fait le plombier ?",
+     "attendu": "danse",
+     "obtenu": "est"
+    },
+    {
+     "id": "val-00139",
+     "question": "Que fait le serpent ?",
+     "attendu": "reste",
+     "obtenu": "est"
+    },
+    {
+     "id": "val-00249",
+     "question": "Qui part ?",
+     "attendu": "le libraire",
+     "obtenu": "le pompier"
+    },
+    {
+     "id": "val-00222",
+     "question": "Que fait la fourmi ?",
+     "attendu": "part",
+     "obtenu": "est"
+    }
+   ]
+  },
+  "q28_sans_est_template": {
+   "n": 200,
+   "exact": 167,
+   "exact_taux": 0.835,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.915,
+   "par_template": {
+    "est_lieu": {
+     "n": 200,
+     "exact": 167,
+     "exact_taux": 0.835
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_template_est-00012",
+     "texte": "L'étudiante est dans la forêt.",
+     "attendu": "RSN1|agent=l'étudiante>est;lieu=dans la forêt>est;predicat=est>l'étudiante",
+     "obtenu": "RSN1|agent=le étudiante>est;lieu=dans la forêt>est;predicat=est>étudiante",
+     "parse": true
+    },
+    {
+     "id": "test_template_est-00022",
+     "texte": "La fée est au marché.",
+     "attendu": "RSN1|agent=la fée>au;lieu=au marché>est;predicat=est>fée",
+     "obtenu": "RSN1|agent=la fée>est;lieu=au marché>est;predicat=est>fée",
+     "parse": true
+    },
+    {
+     "id": "test_template_est-00192",
+     "texte": "Le tailleur est au marché.",
+     "attendu": "RSN1|agent=le tailleur>au;lieu=au marché>est;predicat=est>tailleur",
+     "obtenu": "RSN1|agent=le tailleur>est;lieu=au marché>est;predicat=est>tailleur",
+     "parse": true
+    },
+    {
+     "id": "test_template_est-00065",
+     "texte": "La princesse est au village.",
+     "attendu": "RSN1|agent=la princesse>au;lieu=au village>est;predicat=est>princesse",
+     "obtenu": "RSN1|agent=la princesse>est;lieu=au village>est;predicat=est>princesse",
+     "parse": true
+    },
+    {
+     "id": "test_template_est-00053",
+     "texte": "Le nain est à Lyon.",
+     "attendu": "RSN1|agent=le nain>est;lieu=à lyon>est;predicat=est>nain",
+     "obtenu": "RSN1|agent=le nain>est;patient=lyon>nain;predicat=est>nain",
+     "parse": true
+    }
+   ]
+  },
+  "q28_sans_est_test_random": {
+   "n": 200,
+   "exact": 187,
+   "exact_taux": 0.935,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9601,
+   "par_template": {
+    "intr_lieu": {
+     "n": 48,
+     "exact": 48,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 49,
+     "exact": 49,
+     "exact_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 53,
+     "exact": 40,
+     "exact_taux": 0.7547
+    },
+    "trans": {
+     "n": 50,
+     "exact": 50,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00318",
+     "texte": "Le menuisier est au village.",
+     "attendu": "RSN1|agent=le menuisier>au;lieu=au village>est;predicat=est>menuisier",
+     "obtenu": "RSN1|agent=le menuisier>est;lieu=au village>est;predicat=est>menuisier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00372",
+     "texte": "L'enfant est dans la salle.",
+     "attendu": "RSN1|agent=l'enfant>est;lieu=dans la salle>est;predicat=est>l'enfant",
+     "obtenu": "RSN1|agent=le noant>est;lieu=dans la salle>est;predicat=est>noant",
+     "parse": true
+    },
+    {
+     "id": "test_random-00353",
+     "texte": "Le renard est au village.",
+     "attendu": "RSN1|agent=le renard>au;lieu=au village>est;predicat=est>renard",
+     "obtenu": "RSN1|agent=le renard>est;lieu=au village>est;predicat=est>renard",
+     "parse": true
+    },
+    {
+     "id": "test_random-00301",
+     "texte": "L'astronaute est dans la maison.",
+     "attendu": "RSN1|agent=l'astronaute>est;lieu=dans la maison>est;predicat=est>l'astronaute",
+     "obtenu": "RSN1|agent=le stronaute>est;lieu=dans la maison>est;predicat=est>stronaute",
+     "parse": true
+    },
+    {
+     "id": "test_random-00380",
+     "texte": "L'astronaute est dans le lit.",
+     "attendu": "RSN1|agent=l'astronaute>est;lieu=dans le lit>est;predicat=est>l'astronaute",
+     "obtenu": "RSN1|agent=le stronaute>est;lieu=est>est;predicat=est>stronaute",
+     "parse": true
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "resume": "q28 142 M apprend N1 surface→RSN1 : 100 % (1000/1000) aléatoire et 99,28 % (1382/1392) lexical en évaluation complète à lr 5e-5 16k ; 99,2 % (992/1000) et 96,4 % (1342/1392) à lr 1e-4 8k ; 5e gabarit trans_lieu 99,4 % ; gabarit tenu 83,5 % ; bout en bout N3 100 % (400/400) ; QA neural direct ~15 % contre 100 % pour le N3 symbolique.",
+  "controles_negatifs": [
+   "q28 sans SFT : 0/50 exact, 0 parse",
+   "34M sans SFT : 0/50",
+   "QA sans SFT : 0/100",
+   "lexical : 64,8 à 99,28 % selon split",
+   "gabarit tenu est_lieu : 83,5 %",
+   "QA neural direct : 12,75 à 16,45 % vs N3 symbolique 100 %"
+  ],
+  "limites": [
+   "corpus synthétique à 4–5 gabarits, phrases simples",
+   "lexical sensible au split (64,8 % sur corpus_extra seed11 vs 99,25 % sur grand seed7)",
+   "le format neural est RSN1 compact, pas RSN-PREDICATIONS v1",
+   "q28 + N2/N3 symbolique reste supérieur à q28 QA direct",
+   "prérequis tools/structures pour les rôles classiques du corpus"
+  ]
+ },
+ "note": "Les tailles d'évaluation sont limitées (200/400/500/1000/1392) selon les runs ; voir n dans chaque entrée ; les évaluations complètes 'full' sont incluses."
+}

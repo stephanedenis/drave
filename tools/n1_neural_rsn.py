@@ -82,6 +82,7 @@ ROLES_ATTENDUS = {
     "intr_lieu": {"agent", "predicat", "lieu"},
     "trans": {"agent", "predicat", "patient"},
     "est_lieu": {"agent", "predicat", "lieu"},
+    "trans_lieu": {"agent", "predicat", "patient", "lieu"},
 }
 
 
@@ -168,6 +169,13 @@ def _candidat(template: str, rng: random.Random, voc: dict, lexical: bool = Fals
         s = rng.choice(voc["sujets"][1] if slot == "sujet" else voc["sujets"][0])
         l = rng.choice(voc["lieux"][1] if slot == "lieu" else voc["lieux"][0])
         return f"{s} est {l}."
+    if template == "trans_lieu":
+        slot = rng.choice(("sujet", "verbe", "objet", "lieu")) if lexical else "train"
+        s = rng.choice(voc["sujets"][1] if slot == "sujet" else voc["sujets"][0])
+        v = rng.choice(voc["trans"][1] if slot == "verbe" else voc["trans"][0])
+        o = rng.choice(voc["objets"][1] if slot == "objet" else voc["objets"][0])
+        l = rng.choice(voc["lieux"][1] if slot == "lieu" else voc["lieux"][0])
+        return f"{s} {v} {o} {l}."
     raise ValueError(template)
 
 
