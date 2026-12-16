@@ -1,0 +1,67 @@
+{
+ "schema": "drave.capacites",
+ "version": 1,
+ "capacites": [
+  {
+   "id": "morpion.jouer",
+   "domaine": "morpion",
+   "verbe": "jouer",
+   "synonymes": ["placer", "coup", "play", "joue"],
+   "cible": "^case:[0-8]$",
+   "parametres": {},
+   "preconditions": [
+    {"code": "partie_en_cours", "description": "la partie n'est pas terminée"},
+    {"code": "case_vide", "description": "la case cible est vide"}
+   ],
+   "effets": [
+    {"code": "pose_symbole", "verifiable": true}
+   ],
+   "permissions": ["partie.jouer"],
+   "confirmation": false,
+   "idempotente": false,
+   "annulable": true
+  },
+  {
+   "id": "maths.calculer",
+   "domaine": "maths",
+   "verbe": "calculer",
+   "synonymes": ["evaluer", "compute", "calc"],
+   "cible": "^formule:.+$",
+   "parametres": {},
+   "preconditions": [
+    {"code": "formule_valide", "description": "la formule est dans le sous-ensemble LaTeX lu"}
+   ],
+   "effets": [
+    {"code": "resultat_calcule", "verifiable": true}
+   ],
+   "permissions": ["maths.calculer"],
+   "confirmation": false,
+   "idempotente": true,
+   "annulable": false
+  },
+  {
+   "id": "traduction.traduire",
+   "domaine": "traduction",
+   "verbe": "traduire",
+   "synonymes": ["translate", "traduis"],
+   "cible": "^texte$",
+   "parametres": {
+    "de": {"type": "str", "required": true},
+    "vers": {"type": "str", "required": true},
+    "texte": {"type": "str", "required": true},
+    "mode": {"type": "str", "required": false, "enum": ["auto", "natif", "professeur"]}
+   },
+   "preconditions": [
+    {"code": "langues_supportees", "description": "les langues source et cible sont déclarées"},
+    {"code": "mode_disponible", "description": "le mode demandé est disponible"}
+   ],
+   "effets": [
+    {"code": "texte_cible", "verifiable": true}
+   ],
+   "permissions": ["traduction.traduire"],
+   "confirmation": true,
+   "idempotente": true,
+   "annulable": false
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # I02 — `RSN-action`, capacités et codecs d'action
 
-> **Statut** : prête · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
-> **Ligne de roadmap** : I0.2 · **Fiche de résultat attendue** : `rapport-i02-actions.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
+> **Ligne de roadmap** : I0.2 · **Résultat** : [`rapport-i02-actions.md`](../../../reports/rapport-i02-actions.md) — 3 capacités, 12 actions, 36 interprétations, parité 12/12, idempotence 36/36, 8/8 refus
 > **Résumé** : Interpréter une demande en **action RSN typée** — verbe, cible, paramètres, préconditions, effets, permissions, confirmation — au lieu d'un appel de fonction ad hoc.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrat](../../theorie/glossaire/entrees/contrat.md)
 
@@ -23,6 +23,15 @@ codecs qui transforment une surface (commande, requête, événement) en action 
 | **sortie** | une action RSN ou des candidats, ou un **refus nommé** (`ACTION_INCONNUE`, `CAPACITE_ABSENTE`, `PRECONDITION_FAUSSE`, `PERMISSION_REFUSEE`) |
 | **coût** | constant pour l'interprétation ; l'exécution est hors de cette fiche (I04) |
 | **trace** | codec utilisé, capacité retenue, préconditions vérifiées, empreinte de l'action |
+
+## L'état
+
+**Mesurée le 2026-12-16** — 3 capacités (`morpion.jouer`, `maths.calculer`,
+`traduction.traduire`) ; 12 actions × 3 surfaces = **36/36** interprétations ; **parité 12/12**
+entre `commande-console`, `requete-http`, `evenement-ui` ; **idempotence 36/36** ; **8/8**
+refus nommés ; **12/12** empreintes uniques. Porte
+[`porte-action.sh`](../../../tools/porte-action.sh) verte ; JSON
+[`i02-actions.json`](../../../reports/i02-actions.json).
 
 ## Ce qui est mesuré
 

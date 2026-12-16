@@ -1,7 +1,7 @@
 # I01 — Contrat `BlocFormat` et registre des formats
 
-> **Statut** : prête · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
-> **Ligne de roadmap** : I0.1 · **Fiche de résultat attendue** : `rapport-i01-formats.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
+> **Ligne de roadmap** : I0.1 · **Résultat** : [`rapport-i01-formats.md`](../../../reports/rapport-i01-formats.md) — 3 formats, miroir 72/72, invariance 24/24, sonde format 0,3333, sonde classe 1,0, 6/6 refus
 > **Résumé** : Faire d'un format de présentation une **surface** comme une langue : lire et rendre par un contrat unique, sans jamais mettre le format dans le corps de la RSN.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrat](../../theorie/glossaire/entrees/contrat.md)
 
@@ -22,6 +22,14 @@ résolu pour les langues.
 | **coût** | linéaire en taille de surface ; mesuré en octets, temps et étiquettes |
 | **trace** | format, niveau, candidats, refus, empreinte avant/après, version du codec |
 | **invariants** | canonique, séparable, typé, réversible ; le format vit dans l'**annotation**, jamais dans le corps |
+
+## L'état
+
+**Mesurée le 2026-12-16** — `console-texte`, `html`, `json-rsn` : **72/72** miroirs exacts,
+**24/24** invariants (même corps → même empreinte), **0** fuite de format dans le corps,
+**0** collision ; sonde de format **0,3333** (hasard 0,3333), sonde de classe **1,0**
+(hasard 0,5) ; **6/6** refus nommés. Porte [`porte-format.sh`](../../../tools/porte-format.sh)
+verte ; JSON [`i01-formats.json`](../../../reports/i01-formats.json).
 
 ## Ce qui est mesuré
 

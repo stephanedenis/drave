@@ -1,0 +1,81 @@
+{
+ "schema": "drave.mesure.formats",
+ "version": 1,
+ "n_documents": 24,
+ "n_formats": 3,
+ "formats": [
+  "console-texte",
+  "html",
+  "json-rsn"
+ ],
+ "rendus": 72,
+ "miroir_exacts": 72,
+ "invariance_exacte": 24,
+ "fuites_format": 0,
+ "collisions": 0,
+ "sonde_format": {
+  "n_train": 48,
+  "n_test": 24,
+  "classes": [
+   "console-texte",
+   "html",
+   "json-rsn"
+  ],
+  "exactitude": 0.3333,
+  "hasard": 0.3333,
+  "previsions": [
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte"
+  ]
+ },
+ "sonde_classe": {
+  "n_train": 16,
+  "n_test": 8,
+  "classes": [
+   "classe-a",
+   "classe-b"
+  ],
+  "exactitude": 1.0,
+  "hasard": 0.5,
+  "previsions": [
+   "classe-b",
+   "classe-b",
+   "classe-b",
+   "classe-b",
+   "classe-b",
+   "classe-b",
+   "classe-b",
+   "classe-b"
+  ]
+ },
+ "refus": {
+  "format_inconnu": true,
+  "surface_vide": true,
+  "html_balise_inconnue": true,
+  "json_flottant": true,
+  "corps_flottant": true,
+  "corps_cle_inconnue": true
+ }
+}

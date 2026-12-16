@@ -1,0 +1,25 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/format-v1.json",
+ "title": "drave.format v1",
+ "description": "Réponse d'un BlocFormat : lire, rendre, miroir ou détecter. Le format vit dans l'annotation, jamais dans le corps ; le corps est canonique et sans flottant.",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "format", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.format"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["lire", "rendre", "miroir", "detecte"]},
+  "ok": {"type": "boolean"},
+  "format": {"type": ["string", "null"]},
+  "surface": {"type": ["string", "null"]},
+  "corps": {"type": ["object", "null"]},
+  "annotation": {"type": "object"},
+  "empreinte": {"type": ["string", "null"]},
+  "candidats": {"type": "array"},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"},
+  "miroir": {"type": ["object", "null"]}
+ }
+}

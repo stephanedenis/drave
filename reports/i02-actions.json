@@ -1,0 +1,26 @@
+{
+ "schema": "drave.mesure.actions",
+ "version": 1,
+ "capacites": 3,
+ "formats": [
+  "commande-console",
+  "requete-http",
+  "evenement-ui"
+ ],
+ "n_actions": 12,
+ "interpretations": 36,
+ "interpretations_ok": 36,
+ "parite_actions": 12,
+ "idempotence": 36,
+ "refus": {
+  "verbe_inconnu": true,
+  "cible_invalide": true,
+  "parametre_manquant": true,
+  "parametre_invalide": true,
+  "parametre_inconnu": true,
+  "format_inconnu": true,
+  "format_illisible": true,
+  "cle_inconnue": true
+ },
+ "empreintes_uniques": 12
+}

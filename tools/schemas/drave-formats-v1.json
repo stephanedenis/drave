@@ -1,0 +1,38 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/formats-v1.json",
+ "title": "drave.formats v1",
+ "description": "Le registre des formats déclarés : clés fermées, capacités, refus ; un format inconnu est refusé au chargement.",
+ "type": "object",
+ "required": ["schema", "version", "formats"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "drave.formats"},
+  "version": {"const": 1},
+  "formats": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "version", "description", "capacites", "refus"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string"},
+     "version": {"type": "integer"},
+     "description": {"type": "string"},
+     "capacites": {
+      "type": "object",
+      "required": ["lire", "rendre", "detecte", "miroir"],
+      "additionalProperties": false,
+      "properties": {
+       "lire": {"type": "boolean"},
+       "rendre": {"type": "boolean"},
+       "detecte": {"type": "boolean"},
+       "miroir": {"type": "boolean"}
+      }
+     },
+     "refus": {"type": "array", "items": {"type": "string"}}
+    }
+   }
+  }
+ }
+}

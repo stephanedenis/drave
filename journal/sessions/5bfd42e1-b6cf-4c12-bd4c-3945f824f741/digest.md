@@ -20564,3 +20564,307 @@ ensuite?
 
 **Ma recommandation** : enchaîner tout de suite sur l’**étape 1** — extraction du corpus naturel et labels classiques, puis SFT et mesure sur les 61 phrases réelles. Je peux la lancer maintenant : la fenêtre locale est permise jusqu’à 11 h 30, et le run GPU prend environ 30 minutes.
 
+
+## Tour 8
+
+### 👤 Utilisateur
+
+continue en autonomie jusqu'à 17h
+
+### 🤖 Assistant
+
+⏵ Nouveau goal jusqu’à 17 h : N1 neural sur corpus français naturel
+
+- **create_goal** `{"objective": "Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.", " … [23 caractères tronqués]`
+
+> **Objectif** (create) : Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
+
+
+  ```
+{"goal":{"id":"goal-46b6e874-9c12-46c7-be32-9a4c3a9a110a","revision":1,"objective":"Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; echo \"--- data ---\"; find data -maxdepth 2 -type f | head -40; du -sh data/* 2>/dev/null | head -20; echo \"--- corpus/gold ---\"; find tools/tests -maxdepth 2 -type f | grep -E \"linguistique|gold|restitution|corpu … [72 caractères tronqués]`
+
+  ```
+2026-12-16 10:16:40 EST
+--- data ---
+data/wikitext2_test.txt
+data/wt2.json
+data/wikitext2_test.txt.ids
+data/corpus_en_val.txt
+data/corpus_en.txt
+data/corpus_fr.txt
+data/corpus_mixte.txt
+data/corpus_fr_litterature.txt
+data/corpus_mixte_litt.txt
+data/corpus_mixte_litt2.txt
+data/udhr/langues.jsonl
+data/udhr/articles.jsonl
+data/udhr/udhr_train.txt
+data/udhr/meta.json
+data/udhr/articles_propres.jsonl
+data/udhr/udhr_val.txt
+data/udhr/_fra.txt
+data/udhr/_eng.txt
+data/udhr/udhr_fra_train.txt
+data/udhr/udhr_fra_val.txt
+data/udhr/udhr_10_train.txt
+data/udhr/udhr_10_val.txt
+data/udhr/udhr_50_train.txt
+data/udhr/udhr_50_val.txt
+data/udhr/udhr_1_train.txt
+data/udhr/udhr_1_val.txt
+data/udhr/genealogie.json
+data/glottolog/languages.csv
+data/glottolog/values.csv
+data/eurlex/32025R1106.json
+data/eurlex/32025R2509.json
+data/eurlex/32025R1106-8.json
+data/eurlex/32025R1106-24.json
+data/alignement/verne_fr_en.json
+data/presse/presse_2026.json
+data/onu/onu_2026.json
+data/jw/jw_2026.json
+data/pensee-etats.npz
+data/pensee-etats-7b.npz
+data/composition-etats.npz
+170M	data/adaptateurs
+1,3M	data/alignement
+58M	data/composition-etats.npz
+30M	data/composition-verne-14b-etats.npz
+21M	data/composition-verne-7b-e
+… [1881 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Reconnaissance du corpus français naturel et taux d’encodage N1 classique
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"--- fr_train ---\"; head -c 400 data/corpus_fr_train.txt; echo; echo \"--- fr_val ---\"; head -c 400 data/corpus_fr_val.txt; echo; echo \"--- fra ---\"; head -c 400 data/udhr/_fra.txt; echo; echo \"--- lignes/phrases estimées -- … [1601 caractères tronqués]`
+
+  ```
+--- fr_train ---
+L'architecture du cerveau — et ce qui manque à Drave pour la porter
+9 octobre 2026. docs/biologie-pour-drave.md traitait de la brique (le
+neurone, la synapse, l'énergie). Ce document traite de l'édifice : les régions,
+les fibres, les noyaux, les organes — et fait l'inventaire de ce que Drave possède
+déjà, de ce qui lui manque comme moteur, et de ce qu'il ne faut pas copier.
+Le contraste
+--- fr_val ---
+e Drave — listes d'événements, streaming depuis le disque, répartition entre nœuds — vaut pour CHAQUE famille de tâches disponible sur la machine : langage, génération et latence, contexte long, code, raisonnement, MoE/routage d'experts, multilingue et sémantique, prérempl … [1197 caractères tronqués]
+Tour 27 — <goalround> Objective: "Pendant 24 h (et jusqu'à l'arrivée du nouv
+--- fra ---
+Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.
+Chacun peut se prévaloir de tous les droits et de toutes les libertés proclamés dans la présente Déclaration, sans distinction aucune, notamment de race, de couleur, de sexe, de langue, de religion, 
+… [477 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Choix du corpus naturel propre (littérature/UDHR) et gestion des caractères interdits
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"--- litt head ---\"; head -c 500 data/corpus_fr_litterature.txt; echo; echo \"--- litt_propre ---\"; find data/corpus_litt_propre -maxdepth 2 -type f | head -10; du -sh data/corpus_litt_propre 2>/dev/null; echo \"--- corpus_fr h … [327 caractères tronqués]`
+
+  ```
+--- litt head ---
+Au lecteur
+
+  Cette version électronique reproduit dans son intégralité
+  la version originale.
+
+  La ponctuation n'a pas été modifiée hormis quelques corrections
+  mineures.
+
+  L'orthographe a été conservée. Seuls quelques mots ont été modifiés.
+  La liste des modifications se trouve à la fin du texte.
+
+
+
+
+  AVENTURES D'ALICE
+
+  AU
+
+  PAYS DES MERVEILLES.
+
+
+
+
+  AVENTURES D'ALICE
+
+  _AU PAYS DES MERVEILLES_.
+
+
+  PAR
+
+  LEWIS CARROLL.
+
+
+  TRADUIT DE L'ANGLAIS PAR HENRI BUÉ.
+
+
+  _OUV
+--- litt_propre ---
+data/corpus_litt_propre/train.txt
+data/corpus_litt_propre/val.txt
+data/corpus_litt_propre/test.txt
+17M	data/corpus_litt_propre
+--- corpus_fr head ---
+L'architecture du cerveau — et ce qui manque à Drave pour la porter
+9 octobre 2026. docs/biologie-pour-drave.md traitait de la brique (le
+neurone, la synapse, l'énergie). Ce document traite de l'édifice : les régions,
+les fibres, les noyaux, les organes — et fait l'inventaire de ce que Drave
+--- udhr fra train ---
+Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.
+Chacun peut se prévalo
+… [574 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Sondage du corpus littéraire propre (format, rendement N1, longueurs de cibles)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; for f in data/corpus_litt_propre/train.txt data/corpus_litt_propre/val.txt data/corpus_litt_propre/test.txt; do echo \"== $f\"; wc -lc \"$f\"; head -c 350 \"$f\"; echo; done; python3 - <<'PY'\nimport sys,re,time,json,random\nsys.path.i … [1807 caractères tronqués]`
+
+  ```
+== data/corpus_litt_propre/train.txt
+  315528 15332926 data/corpus_litt_propre/train.txt
+Au lecteur
+
+  Cette version électronique reproduit dans son intégralité
+  la version originale.
+
+  La ponctuation n'a pas été modifiée hormis quelques corrections
+  mineures.
+
+  L'orthographe a été conservée. Seuls quelques mots ont été modifiés.
+  La liste des modifications se trouve à la fin du texte.
+
+
+
+
+  AVENTURES D'ALICE
+
+  AU
+
+ 
+== data/corpus_litt_propre/val.txt
+ 17374 843776 data/corpus_litt_propre/val.txt
+ long somme vous
+venez de faire!"
+
+"Oh! j'ai fait un si drôle de rêve," dit Alice; et elle raconta à sa
+sœur, autant qu'elle put s'en souvenir, toutes les étranges aventures
+que vous venez de lire; et, quand elle eut fini son récit, sa sœur
+lui dit en l'embrassant: "Certes, c'est un bien drôle de rêve; mais
+maintenant courez à la maison p
+== data/corpus_litt_propre/test.txt
+ 17370 843776 data/corpus_litt_propre/test.txt
+ eut
+retrouvé et qu'on leur eut rendu leurs ardoises et leurs crayons,
+ils se mirent fort diligemment à écrire l'histoire de l'accident, à
+l'exception du Lézard, qui paraissait trop accablé pour faire autre
+chose que demeurer la bouche ouverte, les yeux fixés sur le p
+… [667 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du générateur de corpus naturel (littérature + UDHR), exclusion des 61 phrases réelles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/n1_neural_rsn.py'); t=p.read_text()\n# insérer fonctions naturelles avant SFT/eval\nanchor='# --------------------------------------------------------------------------- SF … [7720 caractères tronqués]`
+
+  ```
+{
+ "train": {
+  "n": 4000,
+  "essais": 7589,
+  "refus": 128,
+  "trop_long": 3461,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/corpus_litt_propre/train.txt"
+ },
+ "val": {
+  "n": 300,
+  "essais": 570,
+  "refus": 9,
+  "trop_long": 261,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/corpus_litt_propre/val.txt"
+ },
+ "test": {
+  "n": 300,
+  "essais": 616,
+  "refus": 10,
+  "trop_long": 306,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/corpus_litt_propre/test.txt"
+ },
+ "test_udhr": {
+  "n": 7,
+  "essais": 60,
+  "refus": 0,
+  "trop_long": 53,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/udhr/_fra.txt"
+ }
+}
+code=0
+test.jsonl n 300 maxlen 256 roles_med 3.3066666666666666
+  ex: Je crois que la mienne est ainsi. -> RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>cr
+test_udhr.jsonl n 7 maxlen 225 roles_med 2.5714285714285716
+  ex: Nul ne peut être arbitrairement arrêté, détenu ni exilé. -> RSN1|agent=nul>peut;predicat=détenu>peut;predicat=exilé>détenu
+train.jsonl n 4000 maxlen 256 roles_med 3.27225
+  ex: Non, j'y renonce," répondit Alice; "quelle est la réponse? -> RSN1|groupe nominal=la répons
+… [249 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Construction du mélange naturel+synthétique et lancement des deux SFT N1 neural naturel (2 GPU)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,random,pathlib\nR=pathlib.Path('work/n1-neural'); nat=R/'corpus_naturel/train.jsonl'; syn=R/'corpus_grand/train.jsonl'\nnat_rows=[json.loads(l) for l in nat.read_text().splitlines() if l.strip()]\nsyn_rows … [3630 caractères tronqués]`
+
+  ```
+mix 4000 nat 3200 syn 800 sample syn Le filleul arrive.
+ok
+naturel pid 4065429
+4065429       00:05  0.0 bash work/n1-neural/chaine-naturel.sh
+4065435       00:05  0.0 bash work/n1-neural/chaine-naturel.sh
+4065436       00:04  0.0 bash work/n1-neural/chaine-naturel.sh
+4065443       00:04  160 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-26-11/q28.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/base_q28_naturel.json --max-octets 280 --device cuda --limite 100
+4065444       00:04  159 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-26-11/q28.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/base_q28_naturel_g1.json --max-octets 280 --device cuda --limite 100
+2026-12-16 10:18:40 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle du démarrage des runs naturels (contrôles puis SFT)
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural\" | grep -v grep | head -4; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log 2>/dev/null; tail -1 work/n1-neural/logs/sft … [108 caractères tronqués]`
+
+  ```
+10:21:46
+[2026-12-15 23:16:04] eval q28_riche_lr5e5_16000_random rc=0 }
+[2026-12-15 23:17:11] eval q28_riche_lr5e5_16000_reel64 rc=0 }
+[2026-12-15 23:19:18] eval-bebe q28_riche_lr5e5_16000_bebe rc=0 }
+[2026-12-15 23:19:18] riche0 : fin
+[2026-12-15 23:19:18] === chaîne riche : fin ===
+[2026-12-16 10:18:35] === chaîne naturelle : début ===
+[2026-12-16 10:18:35] naturel0 : début
+[2026-12-16 10:18:35] naturel1 : début
+4065443       03:10  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-26-11/q28.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/base_q28_naturel.json --max-octets 280 --device cuda --limite 100
+4065444       03:10  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-26-11/q28.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/base_q28_naturel_g1.json --max-octets 280 --device cuda --limite 100
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — contrôles de base et début des SFT naturels
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural\" | grep -v grep | head -4; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log 2>/dev/null; tail -1 work/n1-neural/logs/sft … [102 caractères tronqués]`

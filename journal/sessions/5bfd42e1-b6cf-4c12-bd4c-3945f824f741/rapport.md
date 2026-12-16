@@ -7,12 +7,12 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 39.2 h |
-| Tours | 7 |
-| Messages | 775 |
-| Appels d'outils | 918 |
+| Durée | 40.9 h |
+| Tours | 8 |
+| Messages | 784 |
+| Appels d'outils | 927 |
 | Fichiers touchés | 17 |
-| Commandes | 746 |
+| Commandes | 754 |
 | Sous-agents | 5 |
 | Commits | 37 |
 | Compactages de contexte | 2 |
@@ -27,6 +27,7 @@
 - **complete** — Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
 - **create** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
 - **complete** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
+- **create** — Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
 
 ## 1. Ce qui a été demandé
 
@@ -43,6 +44,8 @@
 **Tour 6** — continue jusqu'à demain 8h
 
 **Tour 7** — ensuite?
+
+**Tour 8** — continue en autonomie jusqu'à 17h
 
 ## 2. Déroulé, étape par étape
 
@@ -346,6 +349,24 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 **Ma recommandation** : enchaîner
 … [250 caractères tronqués]
 
+### Tour 8 — continue en autonomie jusqu'à 17h
+
+*9 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Inventory natural French data sources
+- bash — Probe natural French corpus format and N1 encoding rate
+- bash — Inspect literature and UDHR text sources
+- bash — Inspect literature corpus and probe N1 natural labels
+- bash — Add natural corpus generator and generate natural splits
+- bash — Launch natural N1 neural SFT runs on both GPUs
+- bash — Check natural run startup and controls
+- bash — Wait and check natural SFT start
+
+**Synthèse produite :**
+
+⏵ Attente (5 min) — contrôles de base et début des SFT naturels
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -420,7 +441,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 706 autres
+- … et 714 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -548,7 +569,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ## 5. Erreurs rencontrées
 
-34 sorties en erreur ou divergentes. Les premières :
+36 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]

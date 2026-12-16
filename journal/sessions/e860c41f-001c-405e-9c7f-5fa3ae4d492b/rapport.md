@@ -7,20 +7,24 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 1.6 h |
-| Tours | 6 |
-| Messages | 82 |
-| Appels d'outils | 131 |
-| Fichiers touchés | 16 |
-| Commandes | 94 |
+| Durée | 2.7 h |
+| Tours | 7 |
+| Messages | 107 |
+| Appels d'outils | 171 |
+| Fichiers touchés | 34 |
+| Commandes | 110 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
 
 - **create** — Établir le programme I — système complet de modules sémantiques (formats, actions, interactions, socle Panini-FS) — comme nouveau plan de travail à grande échelle de Drave, et en commencer la planification détaillée (théorie, charte, plan détaillé, fiches backlog, roadmap, état), tout en laissant la
 … [61 caractères tronqués]
+- **complete** — Établir le programme I — système complet de modules sémantiques (formats, actions, interactions, socle Panini-FS) — comme nouveau plan de travail à grande échelle de Drave, et en commencer la planification détaillée (théorie, charte, plan détaillé, fiches backlog, roadmap, état), tout en laissant la
+… [61 caractères tronqués]
+- **create** — Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, test
+… [147 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -35,6 +39,8 @@
 **Tour 5** — Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations d'interactions, de format de présentation et d'interprétation des actions ? L'idée étant de faire un système complet de modules permettant d'intéragir en plusieurs formats au même titre qu'on supporte plusieurs langues. Il y a un lien à faire avec Panini-FS dans le sens qu'on ne  … [145 caractères tronqués]
 
 **Tour 6** — fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.
+
+**Tour 7** — continue en autonomie jusqu'à 17h
 
 ## 2. Déroulé, étape par étape
 
@@ -247,7 +253,7 @@ Le système visé est donc : **Drave hôte + modules nombreux + contrats typés*
 
 ### Tour 6 — fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre sessio … [15 caractères tronqués]
 
-*83 appels d'outils.* Actions notables :
+*87 appels d'outils.* Actions notables :
 
 - bash — Check git state and active sessions
 - read
@@ -263,11 +269,61 @@ Le système visé est donc : **Drave hôte + modules nombreux + contrats typés*
 - bash — Read program charter and native plan formats
 - bash — Inspect state freshness check and backlog verifier
 - bash — Find hardcoded program letters and docs index
-- … et 67 autres
+- … et 70 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du hook de commit (archivage/journal)
+⏵ Programme I adopté comme nouveau plan de travail : charte, plan détaillé et 12 fiches livrés
+
+Le nouveau plan de travail à grande échelle est en place et committé : **programme I — les interactions (formats, actions, interaction, socle sémantique neutre / Panini-FS)**. La session `5bfd42e1` poursuit ses chantiers N/A/B/R sans que je touche à ses territoires.
+
+\## Ce qui a été créé
+
+| document | rôle |
+|---|---|
+| [`docs/theorie/interactions-modules.md`](docs/theorie/interactions-modules.md) | la **théorie** : six couches, contrats `BlocFormat` / `RSN-action` / interaction / module, lien Panini-FS (neutre, pas compression), les sept obligations de « sémantique pure » |
+| [`docs/pilotage/programme-i.md`](docs/pilotage/programme-i.md) | la **charte** : phases I0–I4, cinq lois, dépendances, ressources, risques |
+| [`docs/pilotage/plan-interactions.md`](docs/pilotage/plan-interactions.md) | le **plan détaillé** : vagues V0–V4, arborescence cible (`tools/interactions/`, `tools/cas_usage/`, `tools/interfaces/`), portes, parallélisation, coexistence des sessions |
+| [`docs/pilotage/backlog/I01…I12`](docs/pilotage/backlog/index.md) | **12 fiches** avec contrat, mesures, portes, contrôles négatifs, falsificateurs et étapes |
+
+Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction · **I04** exécuteur (permissions, effets, audit) · **I05** manifeste/domaine `D`/routage · **I06** socle Panini-FS (registre, dictionnaire, patchs) · **I07** corpus et sondes · **I08** promotion par le fait · **I09** natif multi-surfaces et A/B · **I10** routeur console/API/UI · **I11** cas d'usage pilotes (morpion, maths, traduction honnête) · **I12** adaptateurs lourds.
+
+\## Intégration dans le pilotage
+
+- **Roadmap** : nouveau bloc « Programme I », phases **I0–I4**, ligne dans « En un coup d'œil », ordre du jour et file « jamais en attente » mis à jour.
+- **Backlog** : **49 fiches**, **65 arêtes dures**, 1 ligne sans fiche ; frontière = **5 items** : `A6.2`, **`I01`**, **`I02`**, `N2`, `N4`.
+- **Graphes** régénérés : `backlog-dependances.svg` et `chantiers-decision.svg` (cinq couloirs).
+- **Outils** : `verifie_backlog.py` et `carte_decisions.py` acceptent le programme `I` ; `session_report.py` corrigé (un titre trop long cassait un tableau de `journal/README.md`).
+- **État** : session `e860c41f` ajoutée, compteur docs **154**, en-cours à **1 997 mots** (budget 2 000 respecté).
+
+\## Prochaine action
+
+**Ouvrir I01 (`BlocFormat`) et I02 (`RSN-action`)** en parallèle :
+… [963 caractères tronqués]
+
+### Tour 7 — continue en autonomie jusqu'à 17h
+
+*36 appels d'outils.* Actions notables :
+
+- get_goal
+- bash — Check time, repository status and active sessions
+- bash — Find existing neutrality probes and schema validator
+- bash — Inspect product schema validator and test layout
+- create_goal
+- todo_write
+- bash — Create interactions package and test directories
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/__init__.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-format-v1.json`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
+- … et 22 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la fin du hook de commit I01–I02
 
 ## 3. Travail accompli
 
@@ -291,6 +347,24 @@ Le système visé est donc : **Drave hôte + modules nombreux + contrats typés*
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I10-interfaces.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I11-cas-usage-pilotes.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I12-adaptateurs-lourds.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/__init__.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-format-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/__init__.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-format.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/capacites.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-action-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-capacites-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/actions.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_actions.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-action.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i01-formats.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i02-actions.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -334,7 +408,7 @@ Le système visé est donc : **Drave hôte + modules nombreux + contrats typés*
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 54 autres
+- … et 70 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -470,4 +544,5 @@ Le système visé est donc : **Drave hôte + modules nombreux + contrats typés*
 ## 6. Commits
 
 - Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des
+- Programme I — I01 BlocFormat (72/72 miroir, invariance 24/24, sonde format 0,3333) et I02 RSN-action (36/36, parité 12/12, idempotence 36/36, 8/8 refus) : codec
 

@@ -104,8 +104,8 @@ remplace ni A, ni B, ni N, ni R.
 
 | id | fiche | statut | prio | dépend de | ligne |
 |---|---|---|---|---|---|
-| I01 | [Contrat `BlocFormat` et registre des formats](I01-formats.md) | prête | P0 | — | I0.1 |
-| I02 | [`RSN-action`, capacités et codecs d'action](I02-actions.md) | prête | P0 | — | I0.2 |
+| I01 | [Contrat `BlocFormat` et registre des formats](I01-formats.md) | mesurée | P0 | — | I0.1 |
+| I02 | [`RSN-action`, capacités et codecs d'action](I02-actions.md) | mesurée | P0 | — | I0.2 |
 | I03 | [Protocole d'interaction : état, tours, clarification](I03-interaction.md) | spécifiée | P0 | I02 | I0.3 |
 | I04 | [Exécuteur d'actions : permissions, effets, audit](I04-executeur.md) | spécifiée | P1 | I02, I03 | I1.2 |
 | I05 | [Manifeste de module, domaine `D` et routage](I05-modules.md) | spécifiée | P1 | I01, I02 | I0.4 |

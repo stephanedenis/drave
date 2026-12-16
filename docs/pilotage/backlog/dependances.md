@@ -45,7 +45,7 @@ Quatre chiffres se lisent sur le graphe.
 
 - **La profondeur est 5** : `R01 → R02 → R03 → R31 → R32 → R51`. C'est le chemin le plus long du
   backlog ; tout le reste est plus court.
-- **La frontière fait 5 items** : `A6.2`, `I01`, `I02`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
+- **La frontière fait 6 items** : `A6.2`, `I03`, `I05`, `I07`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
 - **Le chemin critique passe par le banc** (`R03`) : `R04`, `R05`, `R06`, `R31`, `R51` en dépendent.
   Le banc n'est pas un instrument parmi d'autres, c'est le nœud par lequel tout le reste se mesure.
 - **Le programme I entre par deux contrats libres** : `I01` (`BlocFormat`) et `I02` (`RSN-action`),
@@ -120,8 +120,8 @@ contrat, donc pas de porte ni de contrôle négatif.
 
 | item | état | dépend de (dure) | plafond / contrainte | débloque | fiche |
 |---|---|---|---|---|---|
-| **I01** | prête | — | — | I05, I07, I10, I11 | [I01-formats.md](I01-formats.md) |
-| **I02** | prête | — | — | I03, I04, I05, I07, I10, I11 | [I02-actions.md](I02-actions.md) |
+| **I01** | mesurée | — | — | I05, I07, I10, I11 | [I01-formats.md](I01-formats.md) |
+| **I02** | mesurée | — | — | I03, I04, I05, I07, I10, I11 | [I02-actions.md](I02-actions.md) |
 | **I03** | spécifiée | I02 (dure) | — | I04, I10, I11 | [I03-interaction.md](I03-interaction.md) |
 | **I04** | spécifiée | I02 (dure), I03 (dure) | — | — | [I04-executeur.md](I04-executeur.md) |
 | **I05** | spécifiée | I01 (dure), I02 (dure) | — | I06, I08 | [I05-modules.md](I05-modules.md) |
@@ -172,7 +172,7 @@ l'avancement de la fiche (`spécifiée`, `prête`, `en cours`) et l'état de la 
 
 ## 5. La frontière : ce qui est réellement non bloqué
 
-**Cinq items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
+**Six items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
 ou dont une dépendance dure n'est pas levée n'y figure pas ; les lignes `bloquée` (B10.3 par le
 négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie de
 `python3 tools/verifie_backlog.py` est la **source** de cette liste.
@@ -182,8 +182,9 @@ négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie 
 | **A6.2** | partiel | `A6` est le programme, pas une arête ; le MoE 18,56 Go **tourne** (17,3 Go lus = le chargement) ; aucun blocage | le **flux** (le joint réel du graphe) |
 | **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
 | **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
-| **I01** | prête | contrat `BlocFormat`, aucune arête dure ; le programme I commence par là | écrire contrat, schéma et porte `porte-format` |
-| **I02** | prête | `RSN-action`, aucune arête dure ; parallèle à I01 | écrire contrat, schéma et porte `porte-action` |
+| **I03** | spécifiée | `I02` mesurée ; la porte d'interaction est libre | écrire protocole, schéma et porte `porte-interaction` |
+| **I05** | spécifiée | `I01` et `I02` mesurées ; le manifeste est libre | écrire manifeste, domaine `D` et porte `porte-modules` |
+| **I07** | spécifiée | `I01` et `I02` mesurées ; le corpus est libre | écrire corpus, sondes et porte `porte-corpus-interactions` |
 
 **Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource
 externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur qui

@@ -57,7 +57,7 @@ Les bloquants détaillés et ce qui les lève sont dans
 
 | phase | la question à laquelle elle répond | fiches | état |
 |---|---|---|---|
-| **I0 — les contrats** | un format, une action, une interaction et un module ont-ils un contrat typé, refusable et rejouable — sans modèle ? | I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | ⏳ **planification faite** (fiches I01–I12 écrites) |
+| **I0 — les contrats** | un format, une action, une interaction et un module ont-ils un contrat typé, refusable et rejouable — sans modèle ? | I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | 🔬 **I01 et I02 mesurés** (16/12) ; I03, I05, I10 à faire |
 | **I1 — les premiers modules** | trois cas d'usage réels (morpion, maths, traduction honnête) tiennent-ils de bout en bout en console, API et UI ? | I11 cas d'usage pilotes · I04 exécuteur · I07 corpus/sondes | ⏳ |
 | **I2 — le socle Panini-FS** | un registre d'objets neutres, un dictionnaire versionné et la boucle patch → candidat → module fonctionnent-ils, avec fidélité, déterminisme et traçabilité ? | I06 socle neutre · I08 promotion/versions | ⏳ |
 | **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ⏳ après I1 et I2 |

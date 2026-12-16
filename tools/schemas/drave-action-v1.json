@@ -1,0 +1,31 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/action-v1.json",
+ "title": "drave.action v1",
+ "description": "Une action RSN interprétée : corps typé (domaine, nature, verbe, cible, parametres) + enveloppe de capacité (préconditions, effets, permissions, confirmation, idempotence, annulation, statut, trace).",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "format", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.action"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["interpreter", "detecte"]},
+  "ok": {"type": "boolean"},
+  "format": {"type": ["string", "null"]},
+  "corps": {"type": ["object", "null"]},
+  "annotation": {"type": "object"},
+  "empreinte": {"type": ["string", "null"]},
+  "capacite": {"type": ["string", "null"]},
+  "statut": {"type": ["string", "null"]},
+  "preconditions": {"type": "array"},
+  "effets": {"type": "array"},
+  "permissions": {"type": "array"},
+  "confirmation": {"type": ["boolean", "null"]},
+  "idempotente": {"type": ["boolean", "null"]},
+  "annulable": {"type": ["boolean", "null"]},
+  "candidats": {"type": "array"},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

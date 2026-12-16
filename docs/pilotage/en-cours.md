@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 09 h 17 HNE (**programme I** planifié, 12 fiches ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
+**Mis à jour : 2026-12-16, 10 h 21 HNE (**programme I** I01+I02 mesurés ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 081 f. / 1 566 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -38,11 +38,11 @@
 - **Rôle** : **Programme I** — formats, actions, interactions, socle sémantique neutre (Panini-FS).
 - **Plan** : charte [`programme-i.md`](programme-i.md) · plan [`plan-interactions.md`](plan-interactions.md) · 12 fiches I01–I12.
 - **Ambition** : formats et actions = surfaces comme les langues.
-- **Stratégie** : contrats d'abord (I01, I02), classique, zéro dépendance ; Panini-FS = socle neutre, pas compression ; le natif après corpus et A/B.
+- **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : planification détaillée (théorie, charte, plan, 12 fiches).
+- **Ce qu'elle fait** : I01/I02 mesurés ; suite I03, I05, I07, I10, I11.
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
-- **Prochaine action** : **I01** `BlocFormat` et **I02** `RSN-action` — contrats, schémas et portes.
+- **Prochaine action** : **I03** interaction et **I10** interfaces (console/API/UI).
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
 - **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 
@@ -62,7 +62,7 @@
 
 ## Ce qui est en cours
 
-**Programme I — les interactions (16/12).** Nouveau plan à grande échelle : **formats, actions, interactions, socle sémantique neutre** (Panini-FS sans objectif de compression). **Charte** [`programme-i.md`](programme-i.md) · **plan détaillé** [`plan-interactions.md`](plan-interactions.md) · **12 fiches I01–I12** ([index](backlog/index.md)) · **théorie** [`interactions-modules.md`](../theorie/interactions-modules.md). Prochaine action : **I01** `BlocFormat` et **I02** `RSN-action` (P0, parallèles).
+**Programme I — les interactions (16/12).** **I01** `BlocFormat` : 3 formats (`console-texte`, `html`, `json-rsn`), miroir **72/72**, invariance **24/24**, sonde format **0,3333** (hasard), sonde classe **1,0**, **6/6** refus ([fiche](../../reports/rapport-i01-formats.md)). **I02** `RSN-action` : 3 capacités, 12 actions × 3 surfaces, parité **12/12**, idempotence **36/36**, **8/8** refus ([fiche](../../reports/rapport-i02-actions.md)). Suite : **I03** interaction, **I10** interfaces, **I05** modules, **I07** corpus, **I11** cas d'usage.
 
 **Modèle natif à 3 niveaux (15/12).** **N1** 12/12, miroir 12/12+20/20, questions 24/24, réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes et 24 questions, hors gold 20/20 + 3/3, sans surface ; `porte-trois-niveaux` verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
@@ -103,9 +103,9 @@
 
 | invariant | valeur | contrôle |
 |---|---|---|
-| portes | **99** (dont `porte-trois-niveaux` le 15/12) | `tools/porte-*.sh` |
+| portes | **101** (dont `porte-trois-niveaux` 15/12, `porte-format`, `porte-action` 16/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1079** / **1564** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1081** / **1566** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **154** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -122,9 +122,9 @@ externes** et la **prochaine action**.
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural q28** (100 % aléatoire / 99,28 % lexical ; bout en bout 400/400) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
-| **I — les interactions** | **I01, I02** | aucun | **I01** `BlocFormat` + **I02** `RSN-action` : contrats, schémas, portes ; puis I03, I10 |
+| **I — les interactions** | **I03, I05, I10** | aucun | **I03** interaction + **I10** interfaces ; puis I05 (modules), I07 (corpus), I11 (cas d'usage) |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
-| **Backlog — graphe** | **49 fiches, 65 arêtes, 5 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
+| **Backlog — graphe** | **49 fiches, 65 arêtes, 6 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
 
 
 ## Ce qui reste
@@ -132,7 +132,7 @@ externes** et la **prochaine action**.
 **N6.7** : table gelée ; reste la déclaration par un **tiers** et les OCR **français**. **Listes** : clos (le pas d'apprentissage décide ; le format vit par le bus).
 **N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** 100 % / 99,28 % ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** ; **A8.3e** défaut à trancher.
-**I** : programme I planifié (12 fiches) — **I01** `BlocFormat` et **I02** `RSN-action` (contrats, schémas, portes) ; I06–I08 socle Panini-FS ; I09 natif multi-surfaces après corpus/A-B.
+**I** : I01 format + I02 action mesurés ; suite I03, I10, I05, I07, I11.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 gold de pensée (à définir, T15) ; T132/T133 ; B10.3. **Panini** : 26 signatures V14. **L** : signature V14 des 21 langues.
 **D** : 3/4 traductions DE vérifiées à intégrer ; **Dracula FR bloquée**.

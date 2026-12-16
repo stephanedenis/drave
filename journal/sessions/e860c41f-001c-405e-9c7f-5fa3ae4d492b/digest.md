@@ -3993,3 +3993,627 @@ revue de documentation · 1079 fiche(s) · 1564 JSON · 154 doc(s) · 99 porte(s
 ⏵ Commit du nouveau plan de travail et du programme I
 
 - **bash** `{"command": "git commit -m \"Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des modules sémantiques\" 2>&1 | tail -40", "description": "Commit programme I planning deliverable"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-94]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du hook de commit (archivage/journal)
+
+- **job_output** `{"job_id": "bash-94", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 9a525cfd5] Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des modules sémantiques
+ 42 files changed, 6634 insertions(+), 278 deletions(-)
+ create mode 100644 docs/pilotage/backlog/I01-formats.md
+ create mode 100644 docs/pilotage/backlog/I02-actions.md
+ create mode 100644 docs/pilotage/backlog/I03-interaction.md
+ create mode 100644 docs/pilotage/backlog/I04-executeur.md
+ create mode 100644 docs/pilotage/backlog/I05-modules.md
+ create mode 100644 docs/pilotage/backlog/I06-socle-semantique.md
+ create mode 100644 docs/pilotage/backlog/I07-corpus-sondes.md
+ create mode 100644 docs/pilotage/backlog/I08-promotion.md
+ create mode 100644 docs/pilotage/backlog/I09-natifs-multisurfaces.md
+ create mode 100644 docs/pilotage/backlog/I10-interfaces.md
+ create mode 100644 docs/pilotage/backlog/I11-cas-usage-pilotes.md
+ create mode 100644 docs/pilotage/backlog/I12-adaptateurs-lourds.md
+ create mode 100644 docs/pilotage/plan-interactions.md
+ create mode 100644 docs/pilotage/programme-i.md
+ create mode 100644 docs/theorie/interactions-modules.md
+ cre
+… [449 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification post-commit des portes et de l'état
+
+- **bash** `{"command": "git status --short | head -40; echo \"=== log ===\"; git log -2 --oneline; echo \"=== etat ===\"; python3 tools/verifie_etat_a_jour.py --head; echo \"=== revue ===\"; python3 tools/revue_documentation.py 2>&1 | tail -5; echo \"=== tableaux ===\"; bash tools/porte-tableaux.sh 2>&1 | tail … [68 caractères tronqués]`
+
+  ```
+=== log ===
+9a525cfd5 Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des modules sémantiques
+f650c7164 Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/400, hors gabarits 2/61 (riche 1–3/61), QA neural ~15 % vs N3 100 % ; passe complète 99 portes, 96 vertes
+=== etat ===
+  état · dernier fait 9a525cfd5 · dernier état 9a525cfd5
+  ✅ aucun fait commité après le dernier état
+=== revue ===
+  revue de documentation · 1079 fiche(s) · 1564 JSON · 154 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== tableaux ===
+  ✅ 2349 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6285 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | tail -8; echo \"=== schemas ===\"; python3 tools/verifier_schemas.py 2>&1 | tail -5; echo \"=== en-cours ===\"; python3 tools/verifie_en_cours.py 2>&1 | tail -5; echo \"=== sessions ===\"; python3 tools/sessions.py --check 2>&1 | head -10; echo \" … [145 caractères tronqués]`
+
+  ```
+=== GRAPHE DU BACKLOG ===
+  fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I01, I02, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+=== schemas ===
+  schémas · 495 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+=== en-cours ===
+  en-cours · 1997 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+=== sessions ===
+  ⚠ mandat périmé (112 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+=== journal ===
+  journal · 74 jour(s) · 307 session(s) · 3799 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal et du plan de travail du programme I
+
+- **update_goal** `{"goal_id": "goal-6b900296-482a-41dc-ba63-d57b11265971", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Établir le programme I — système complet de modules sémantiques (formats, actions, interactions, socle Panini-FS) — comme nouveau plan de travail à grande échelle de Drave, et en commencer la planification détaillée (théorie, charte, plan détaillé, fiches backlog, roadmap, état), tout en laissant la session 5bfd42e1 poursuivre ses chantiers N/A/B/R existants.
+
+
+  ```
+{"goal":{"id":"goal-6b900296-482a-41dc-ba63-d57b11265971","revision":2,"objective":"Établir le programme I — système complet de modules sémantiques (formats, actions, interactions, socle Panini-FS) — comme nouveau plan de travail à grande échelle de Drave, et en commencer la planification détaillée (théorie, charte, plan détaillé, fiches backlog, roadmap, état), tout en laissant la session 5bfd42e1 poursuivre ses chantiers N/A/B/R existants.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+- **todo_write** `{"todos": [{"content": "Créer le plan de session e860c41f et ses réservations", "status": "completed"}, {"content": "Écrire la théorie des interactions/modules (docs/theorie/interactions-modules.md)", "status": "completed"}, {"content": "Écrire la charte du programme I (docs/pilotage/programme-i.md) … [568 caractères tronqués]`
+
+  ```
+Updated todo list: 0 pending, 0 in progress, 7 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Programme I adopté comme nouveau plan de travail : charte, plan détaillé et 12 fiches livrés
+
+Le nouveau plan de travail à grande échelle est en place et committé : **programme I — les interactions (formats, actions, interaction, socle sémantique neutre / Panini-FS)**. La session `5bfd42e1` poursuit ses chantiers N/A/B/R sans que je touche à ses territoires.
+
+## Ce qui a été créé
+
+| document | rôle |
+|---|---|
+| [`docs/theorie/interactions-modules.md`](docs/theorie/interactions-modules.md) | la **théorie** : six couches, contrats `BlocFormat` / `RSN-action` / interaction / module, lien Panini-FS (neutre, pas compression), les sept obligations de « sémantique pure » |
+| [`docs/pilotage/programme-i.md`](docs/pilotage/programme-i.md) | la **charte** : phases I0–I4, cinq lois, dépendances, ressources, risques |
+| [`docs/pilotage/plan-interactions.md`](docs/pilotage/plan-interactions.md) | le **plan détaillé** : vagues V0–V4, arborescence cible (`tools/interactions/`, `tools/cas_usage/`, `tools/interfaces/`), portes, parallélisation, coexistence des sessions |
+| [`docs/pilotage/backlog/I01…I12`](docs/pilotage/backlog/index.md) | **12 fiches** avec contrat, mesures, portes, contrôles négatifs, falsificateurs et étapes |
+
+Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction · **I04** exécuteur (permissions, effets, audit) · **I05** manifeste/domaine `D`/routage · **I06** socle Panini-FS (registre, dictionnaire, patchs) · **I07** corpus et sondes · **I08** promotion par le fait · **I09** natif multi-surfaces et A/B · **I10** routeur console/API/UI · **I11** cas d'usage pilotes (morpion, maths, traduction honnête) · **I12** adaptateurs lourds.
+
+## Intégration dans le pilotage
+
+- **Roadmap** : nouveau bloc « Programme I », phases **I0–I4**, ligne dans « En un coup d'œil », ordre du jour et file « jamais en attente » mis à jour.
+- **Backlog** : **49 fiches**, **65 arêtes dures**, 1 ligne sans fiche ; frontière = **5 items** : `A6.2`, **`I01`**, **`I02`**, `N2`, `N4`.
+- **Graphes** régénérés : `backlog-dependances.svg` et `chantiers-decision.svg` (cinq couloirs).
+- **Outils** : `verifie_backlog.py` et `carte_decisions.py` acceptent le programme `I` ; `session_report.py` corrigé (un titre trop long cassait un tableau de `journal/README.md`).
+- **État** : session `e860c41f` ajoutée, compteur docs **154**, en-cours à **1 997 mots** (budget 2 000 respecté).
+
+## Prochaine action
+
+**Ouvrir I01 (`BlocFormat`) et I02 (`RSN-action`)** en parallèle : écrire les contrats, les schémas JSON versionnés et les portes `porte-format.sh` / `porte-action.sh`, sans code de modèle — puis I03 (interaction) et I10 (interface console/API/UI).
+
+## Vérifications et limites
+
+- ✅ `verifie_backlog.py`, `verifier_liens.py` (6 285 liens), `verifier_schemas.py`, `porte-tableaux.sh`, `revue_documentation.py`, `verifie_en_cours.py`, `verifie_journal.py`, `verifie_etat_a_jour.py`.
+- Commit : **`9a525cfd5`** ; arbre de travail propre ; **non poussé** (décision humaine).
+- ⚠️ Seule alerte sessions : heartbeat de `5bfd42e1` périmé (112 min) — je ne l'ai pas modifié, c'est à cette session de le rafraîchir.
+- ⚠️ `taille_documents.py` conserve **5 violations préexistantes** (AGENTS 1212/1200, docs/README 1078/1000, carte 1117/1100, reports/README 4708/2800, T0 4405/4000) ; je les ai légèrement réduites, sans les masquer.
+- La **passe complète des portes** (~5 h) n'a pas été lancée ; seules les gardes ciblées ont été passées.
+
+
+## Tour 7
+
+### 👤 Utilisateur
+
+continue en autonomie jusqu'à 17h
+
+### 🤖 Assistant
+
+⏵ Reprise autonome : vérification de l'heure, du goal et de l'état du dépôt
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-6b900296-482a-41dc-ba63-d57b11265971","revision":2,"objective":"Établir le programme I — système complet de modules sémantiques (formats, actions, interactions, socle Panini-FS) — comme nouveau plan de travail à grande échelle de Drave, et en commencer la planification détaillée (théorie, charte, plan détaillé, fiches backlog, roadmap, état), tout en laissant la session 5bfd42e1 poursuivre ses chantiers N/A/B/R existants.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M:%S %Z'; git status --short | head -30; git log -2 --oneline; echo \"=== sessions ===\"; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|en pause|périmé|Session\" | head -20; echo \"=== en-cours head ===\"; sed -n 1,70p docs/pilotage/en-cours.md", "descrip … [59 caractères tronqués]`
+
+  ```
+2026-12-16 10:16:19 EST
+9a525cfd5 Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des modules sémantiques
+f650c7164 Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/400, hors gabarits 2/61 (riche 1–3/61), QA neural ~15 % vs N3 100 % ; passe complète 99 portes, 96 vertes
+=== sessions ===
+  ⏰ 5bfd42e1-b6cf-4c12 · actif    · 167 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+    a9775987-49a7-4c03 · en pause · 31761 min · tools/cout_api.py, reports/rapport-cout-deux-usages.md, reports/cout-api.json, docs/pilotage/plans-tarif.md, AGENTS.md` (règle 12), docs/methode/ressources.md, docs/pilotage/en-cours.md`.
+  ⏰ e860c41f-001c-405e · actif    ·  59 min · docs/theorie/interactions-modules.md, docs/pilotage/programme-i.md, docs/pilotage/plan-interactions.md, docs/pilotage/ba
+… [5987 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des sondes existantes (neutralité/informativité) et du validateur de schémas
+
+- **bash** `{"command": "ls tools | grep -i \"sonde\\|neutr\\|infor\\|probe\\|schema\" | head -40; grep -rln \"neutralit\\|informatif\\|sonde.*format\\|sonde_de\" tools --include=*.py | head -30", "description": "Find existing neutrality probes and schema validator"}`
+
+  ```
+c8_sonde_lineaire.py
+mesurer_schema_v2_doc.py
+schemas
+sonde_atomes.py
+sonde_atomes_qwen.py
+sonde-passe-k3.sh
+sonde_pont.py
+sonder_udhr.py
+verifier_schema_produit.py
+verifier_schemas.py
+tools/sonde_pont.py
+tools/langue_dans_etat.py
+tools/contenu_par_couche.py
+tools/penser_sans_langue.py
+tools/sonder_udhr.py
+tools/pensee_multilingue.py
+tools/porte_n2.py
+tools/n1_surface.py
+  ```
+
+- **bash** `{"command": "sed -n 1,160p tools/verifier_schema_produit.py; ls tools/tests | head -40", "description": "Inspect product schema validator and test layout"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifier_schema_produit.py — valide une annotation `drave.annotation` contre le schéma de sa version.
+
+Deux schémas sont publiés (Draft 2020-12) :
+
+- `tools/schemas/drave-annotation-v1.json` — le contrat d'origine (version 1) ;
+- `tools/schemas/drave-annotation-v2.json` — le contrat courant (version 2) : il ajoute
+  `meta.partition` et `meta.alternative`, les deux champs qui documentent les syntagmes qui se
+  chevauchent, les **candidats d'attachement structurés** (`meta.attachement.candidats`,
+  objets `{span, cible, source}`) et les **rôles normalisés** (vocabulaire fermé).
+
+Le vérificateur lit `version` dans l'annotation et choisit le schéma correspondant : une
+annotation v1 reste donc **lue** et validée par le schéma v1. Il compile les schémas une fois,
+puis valide les annotations de cas choisis : français, anglais, refus (texte vide), entrée non
+textuelle, texte très long, plus une annotation v1 de rétro-compatibilité. Il ne dépend que de
+`fastjsonschema` (sinon il se rabat sur une validation minimale des champs obligatoires et de la
+version). Un **contrôle négatif** vérifie que le schéma v2 refuse bien une annotation v1.
+
+Usage :
+    python3 tools/ve
+… [6888 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ouverture du goal d'exécution autonome du programme I jusqu'à 17 h
+
+- **create_goal** `{"objective": "Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), ave … [189 caractères tronqués]`
+
+> **Objectif** (create) : Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, tests, portes, fiches de résultat, backlog/roadmap/en-cours et commits explicites, en autonomie et sans toucher aux territoires de la session 5bfd42e1.
+
+
+  ```
+{"goal":{"id":"goal-c9e8dc71-0c0d-44a4-b6ec-394cb2561aab","revision":1,"objective":"Exécuter le programme I jusqu'à 17 h le 2026-12-16 : implémenter et mesurer les contrats et modules du système de modules sémantiques (I01 BlocFormat, I02 RSN-action, I03 interaction, I05 manifeste/routage, I10 interfaces, I11 cas d'usage pilotes, puis I07/I06/I08 selon le temps), avec schémas, tests, portes, fiches de résultat, backlog/roadmap/en-cours et commits explicites, en autonomie et sans toucher aux territoires de la session 5bfd42e1.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **todo_write** `{"todos": [{"content": "I01 — BlocFormat, registre, 3 formats pilotes, schéma, tests, porte, fiche", "status": "in_progress"}, {"content": "I02 — RSN-action, capacités, codecs d'action, schéma, tests, porte, fiche", "status": "pending"}, {"content": "I03 — protocole d'interaction (état, tours, clari … [705 caractères tronqués]`
+
+  ```
+Updated todo list: 8 pending, 1 in progress, 0 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I01 : socle commun, registre de formats, trois codecs
+
+- **bash** `{"command": "mkdir -p tools/interactions tools/tests/interactions", "description": "Create interactions package and test directories"}`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du socle commun et des schémas du format
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/__init__.py", "content": "\"\"\"interactions — les modules du programme I : formats, actions, interaction, socle.\n\nProgramme I (voir `docs/pilotage/programme-i.md`) : les formats de présentation sont des\nsurfaces co … [236 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/__init__.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", "content": "\"\"\"commun.py — le socle partagé des modules du programme I.\n\nLe contrat de base est celui de la RSN ([`format-rsn.md`](../../docs/implantation/format-rsn.md)) :\nun **corps** canonique, typ … [4415 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json", "content": "{\n \"schema\": \"drave.formats\",\n \"version\": 1,\n \"formats\": [\n  {\n   \"id\": \"console-texte\",\n   \"version\": 1,\n   \"description\": \"Une ligne par unité : TITRE:, PARAGRAPHE:, … [926 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-format-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/format-v1.json\",\n \"title\": \"drave.format v1\",\n \"description\": \"Réponse  … [1009 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-format-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/formats-v1.json\",\n \"title\": \"drave.formats v1\",\n \"description\": \"Le re … [1171 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture des sondes, des formats pilotes, des tests et de la porte I01
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py", "content": "\"\"\"sondes.py — les sondes déterministes du programme I (neutralité et informativité).\n\nUne sonde est un **petit classifieur** sans dépendance : un Naïve Bayes multinomial à lissage\nde Lapl … [3925 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "content": "#!/usr/bin/env python3\n\"\"\"formats.py — I01 : le contrat `BlocFormat`, le registre et trois formats pilotes.\n\nUn **format** est une **surface** comme une langue : il rend un corps neutre e … [28162 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests et porte du contrat de format (I01)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/__init__.py", "content": "\"\"\"Tests du programme I (formats, actions, interaction, interfaces).\"\"\"\n"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/__init__.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py", "content": "#!/usr/bin/env python3\n\"\"\"test_formats.py — I01 : contrat BlocFormat, registre, miroir, invariance, refus, sondes.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nim … [4325 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-format.sh", "content": "#!/bin/bash\n# porte-format.sh — I01 : un format est une surface ; le format ne fuit pas dans le corps.\n#\n# Ce qu'elle vérifie : le contrat BlocFormat et le registre (fermé), le miroir et l'invarianc … [714 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-format.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte I01 et mesure des formats
+
+- **bash** `{"command": "chmod +x tools/porte-format.sh; bash tools/porte-format.sh; echo \"=== mesure ===\"; python3 -m tools.interactions.formats --mesure reports/i01-formats.json", "description": "Run format gate and measurement"}`
+
+  ```
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ❌ refus corps flottant : attendu CORPS_INVALIDE, obtenu {'code': 'CORPS_FLOTTANT', 'message': 'flottant interdit dans corps.paragraphes[0]'}
+❌ porte format ROUGE (code 1)
+=== mesure ===
+  mesure formats : 24 documents × 3 formats
+  miroir 72/72 · invariance 24/24 · fuites 0 · collisions 0
+  sonde format 0.3333 (hasard 0.3333) · sonde classe 1.0 (hasard 0.5)
+  refus justes 6/6
+  écrit : reports/i01-formats.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du code de refus attendu par la porte I01
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('(\"corps flottant\", lambda: rendre({\"type\": \"document\", \"titre\": \"t\", \"paragraphes\": [1.5], \"liste\": []}, \"html\"), \"CORPS_INVALIDE\"),',\n   … [363 caractères tronqués]`
+
+  ```
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 3 formats (console-texte, html, json-rsn), miroir, invariance, refus nommés
+✅ porte format verte
+  mesure formats : 24 documents × 3 formats
+  miroir 72/72 · invariance 24/24 · fuites 0 · collisions 0
+  sonde format 0.3333 (hasard 0.3333) · sonde classe 1.0 (hasard 0.5)
+  refus justes 6/6
+  écrit : reports/i01-formats.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I02 : RSN-action, registre de capacités et codecs d'action
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/capacites.json", "content": "{\n \"schema\": \"drave.capacites\",\n \"version\": 1,\n \"capacites\": [\n  {\n   \"id\": \"morpion.jouer\",\n   \"domaine\": \"morpion\",\n   \"verbe\": \"jouer\",\n   \"synonymes\": [\"p … [1995 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/capacites.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-action-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/action-v1.json\",\n \"title\": \"drave.action v1\",\n \"description\": \"Une acti … [1332 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-action-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-capacites-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/capacites-v1.json\",\n \"title\": \"drave.capacites v1\",\n \"description\": \ … [1426 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-capacites-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module RSN-action et de sa porte
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/actions.py", "content": "#!/usr/bin/env python3\n\"\"\"actions.py — I02 : `RSN-action`, registre de capacités et codecs d'action.\n\nUne action est une **opération typée** : un corps `{domaine, nature, verbe, cible, pa … [24432 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/actions.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_actions.py", "content": "#!/usr/bin/env python3\n\"\"\"test_actions.py — I02 : RSN-action, capacités, surfaces, refus, idempotence.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nim … [3386 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_actions.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-action.sh", "content": "#!/bin/bash\n# porte-action.sh — I02 : une action est une opération typée, pas un appel de fonction.\n#\n# Ce qu'elle vérifie : le contrat RSN-action et le registre de capacités (fermé), la parité\n# d … [732 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-action.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte I02 et mesure des actions
+
+- **bash** `{"command": "chmod +x tools/porte-action.sh; bash tools/porte-action.sh; echo \"=== mesure ===\"; python3 -m tools.interactions.actions --mesure reports/i02-actions.json", "description": "Run action gate and measurement"}`
+
+  ```
+=== PORTE I02 — RSN-ACTION ===
+  ✅ tests Ran 5 tests
+  ✅ porte action verte : 3 capacités, 3 surfaces, parité et refus nommés
+✅ porte action verte
+=== mesure ===
+  mesure actions : 12 actions × 3 surfaces = 36 interprétations
+  ok 36/36 · parité 12/12 · idempotence 36/36
+  refus justes 8/8 · empreintes uniques 12/12
+  écrit : reports/i02-actions.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture d'un rapport récent pour aligner le format des fiches I01/I02
+
+- **bash** `{"command": "sed -n 1,100p reports/rapport-r43-bloc-maths.md; echo \"=== index reports usage ===\"; grep -n \"rapport-r43\\|i01\\|i02\" reports/README.md | head", "description": "Read report template and index conventions"}`
+
+  ```
+# R4.3 — le bloc maths : 32 formules exactes, 10/10 dérivées, l'oracle sympy d'accord
+
+> **Ligne de roadmap** : R4.3 · **Date** : 2026-10-29 · **Verdict** : ✅ **la formule est
+> évaluée, pas lue** — **32/32** formules exactes (fractions), **32/32** recoupées par
+> **sympy**, **10/10** dérivées justes sur 5 points, **6/6** équations (dont **1 refus
+> attendu** d'une non linéaire), **8/8** refus nommés, et le contrôle « surface » **échoue
+> 3/3** (`\frac{1}{3}+\frac{1}{6}` : surface « 1 », calcul `1/2`).
+>
+> **Dispositif** : CPU seul, aucun modèle ; sous-ensemble **LaTeX** ; arithmétique
+> **`fractions.Fraction`** (exacte) et flottant pour les irrationnels ; **oracle
+> indépendant = sympy** (évaluation, dérivée, solution) ; fixtures
+> `tools/tests/maths/formules.json` ; JSON brut [`r43-bloc-maths.json`](r43-bloc-maths.json) ;
+> spec [`bloc-maths.md`](../docs/implantation/bloc-maths.md) ; porte
+> [`porte-bloc-maths.sh`](../tools/porte-bloc-maths.sh).
+
+## La question
+
+Une formule mathématique n'est pas du texte : `\frac{1}{3}+\frac{1}{6}` vaut `1/2`, et cette
+valeur n'est écrite nulle part. R0.1 range les formules en région `maths` et le texte reste
+du texte ; un lecteur de surface peu
+… [4299 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction des fiches de résultat I01 et I02
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i01-formats.md", "content": "# I01 — BlocFormat : 3 formats, miroir 72/72, invariance 24/24, sonde de format au hasard\n\n> **Ligne de roadmap** : I0.1 · **Date** : 2026-12-16 · **Verdict** : ✅ **le format est une\n> surf … [5502 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i01-formats.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i02-actions.md", "content": "# I02 — RSN-action : 12 actions, 3 surfaces, parité 12/12, refus 8/8\n\n> **Ligne de roadmap** : I0.2 · **Date** : 2026-12-16 · **Verdict** : ✅ **une action est une\n> opération typée** — **36 … [5319 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i02-actions.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des fiches I01/I02, de l'index et du graphe après mesure
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# I01\np=Path('docs/pilotage/backlog/I01-formats.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"> **Statut** : prête · **Priorité** : P0 · **Programme** : I · **Dépend de** : —\\n> **Ligne de roadmap** : I0.1 · **Fiche de résultat attend … [4808 caractères tronqués]`
+
+  ```
+=== GRAPHE DU BACKLOG ===
+  fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (6) : A6.2, I03, I05, I07, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Régénération des SVG et mise à jour roadmap/état pour I01–I02
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\npython3 - <<'PY'\nfrom pathlib import Path\n# roadmap\np=Path('docs/pilotage/roadmap.md'); s=p.read_text(encodin … [6970 caractères tronqués]`
+
+  ```
+2022 docs/pilotage/en-cours.md
+  en-cours · 2022 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2022 mots > budget 2 000
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage de l'état pour rester sous 2 000 mots
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\" Charte [`programme-i.md`](programme-i.md) · plan [`plan-interactions.md`](plan-interactions.md) · 12 fiches ([index](backlog/index.md)).\", \"\")\ns=s.replace … [931 caractères tronqués]`
+
+  ```
+1987 docs/pilotage/en-cours.md
+  en-cours · 1987 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du commit I01–I02 : plan de session, portes et revue
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('- **Heartbeat** : 2026-12-16 09:17 EST','- **Heartbeat** : 2026-12-16 10:40 EST')\ns=s.replace('- … [1956 caractères tronqués]`
+
+  ```
+2026-12-16 10:21 EST
+I01:   ✅ porte format verte : 3 formats (console-texte, html, json-rsn), miroir, invariance, refus nommés ✅ porte format verte 
+I02:   ✅ porte action verte : 3 capacités, 3 surfaces, parité et refus nommés ✅ porte action verte 
+  frontière (6) : A6.2, I03, I05, I07, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  revue de documentation · 1081 fiche(s) · 1566 JSON · 154 doc(s) · 101 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 99 portes, le disque en a 101
+  ✅ 2351 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6314 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  schémas · 495 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement des compteurs (101 portes) et préparation du commit I01–I02
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16, 10 h 35 HNE','2026-12-16, 10 h 21 HNE')\ns=s.replace('| portes | **99** (dont `porte-trois-niveaux` le 15/12) | `tools/porte-*.sh` |',\n             … [1657 caractères tronqués]`
+
+  ```
+1989 docs/pilotage/en-cours.md
+  ✅ index : aucun fait stagé sans état
+  revue de documentation · 1081 fiche(s) · 1566 JSON · 154 doc(s) · 101 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2351 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6314 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  en-cours · 1989 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des résultats I01 et I02
+
+- **bash** `{"command": "git commit -m \"Programme I — I01 BlocFormat (72/72 miroir, invariance 24/24, sonde format 0,3333) et I02 RSN-action (36/36, parité 12/12, idempotence 36/36, 8/8 refus) : codecs, capacités, schémas, tests et portes\" 2>&1 | tail -30", "description": "Commit I01 and I02 results"}`
