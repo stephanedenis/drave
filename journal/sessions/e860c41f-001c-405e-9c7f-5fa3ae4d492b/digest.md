@@ -6280,3 +6280,75 @@ Created file
 ⏵ Compactage, régénération SVG et commit I06
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I03** 36 demandes, 12 confirmations, invariance 12/12, rejeu ([fiche](../../reports/rapport-i03-interaction.md)) ;\",\n            \"**I03** interaction (36  … [1651 caractères tronqués]`
+
+  ```
+2004 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2004 mots > budget 2 000
+  revue de documentation · 1087 fiche(s) · 1572 JSON · 154 doc(s) · 106 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2358 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6393 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-158]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit I06 puis correction du budget de l'état
+
+- **job_output** `{"job_id": "bash-158", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook de commit I06 (archivage/journal)
+
+- **job_output** `{"job_id": "bash-158", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 a79a784c9] Programme I — I06 socle sémantique neutre : dictionnaire socle-v1 versionné, registre d'objets, patchs traces d'échec ; fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7
+ 26 files changed, 1232 insertions(+), 54 deletions(-)
+ create mode 100644 reports/i06-socle.json
+ create mode 100644 reports/rapport-i06-socle.md
+ create mode 100644 tools/interactions/dictionnaire.json
+ create mode 100644 tools/interactions/socle.py
+ create mode 100755 tools/porte-socle.sh
+ create mode 100644 tools/schemas/drave-objet-v1.json
+ create mode 100644 tools/schemas/drave-socle-v1.json
+ create mode 100644 tools/tests/interactions/test_socle.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-158 (bash: python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=s.replace("**I03** 36 demandes, 12 confirmations, invariance 12/12, rejeu ([fiche](../../reports/rapport-i03-interaction.md)) ;",
+            "**I03** interaction (36 demandes, rejeu) ([fiche](../../reports/rapport-i03-interaction.md)) ;")
+s=s.replace("**I05** 6 modules, routage/domaines/substitution 6/6 ([fiche](../../reports/rapport-i05-modules.md)) ;",
+            "**I05** 6 modules, routage/substitution 6/6 ([fiche](../../reports/rapport-i05-modules.md)) ;")
+p.write_text(s,encoding='utf-8')
+PY
+wc -w docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py | tail -2
+python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null
+python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null
+python3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2
+git add tools/interactions/socle.py tools/interactions/dictionnaire.json tools/schemas/drave-objet-v1.json tools/schemas/drave-socle-v1.json tools/tests/interactions/test_socle.py tools/porte-socle.sh reports/rapport-i06-socle.md reports/i06-socle.json docs/pilotage/backlog/I06-socle-semantique.md docs/pilotage/backlog/index.md docs/pilotage/backlog/dependances.md docs/pilotage/roadmap.md docs/pilotage/programme-i.md docs/pilotage/en-cours.md docs/schemas/backlog-dependances.svg docs/schemas/chantiers-decision.svg journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — I06 socle sémantique neutre : dictionnaire socle-v1 versionné, registre d'objets, patchs traces d'échec ; fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7" 2>&1 | tail -15) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Correction du budget de l'état (2 004 → ≤ 2 000 mots) et commit d'état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I01** formats, miroir **72/72**, invariance **24/24**, sonde **0,3333**\", \"**I01** miroir **72/72**, invariance **24/24**, sonde **0,3333**\")\ns=s.replace … [991 caractères tronqués]`
