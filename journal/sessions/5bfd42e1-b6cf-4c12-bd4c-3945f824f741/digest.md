@@ -22520,3 +22520,15 @@ origin: d569fb366
 ⏵ Veille jusqu’à 17 h
 
 - **bash** `{"command": "sleep 572; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"local=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; echo \"ppt=$(ls reports/rapport-n1-neural*.md | wc -l) fiches N1\"", "description": "Veille horaire", "timeoutMs": 6 … [6 caractères tronqués]`
+
+  ```
+15:49:56
+local=6ca0a5856 remote=d569fb366
+ppt=2 fiches N1
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h
+
+- **bash** `{"command": "sleep 576; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"heure locale EST\"; echo \"en-cours=$(wc -w < docs/pilotage/en-cours.md) mots\"", "description": "Veille horaire", "timeoutMs": 600000}`

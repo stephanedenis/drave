@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 8.0 h |
+| Durée | 8.2 h |
 | Tours | 9 |
-| Messages | 764 |
-| Appels d'outils | 873 |
+| Messages | 790 |
+| Appels d'outils | 900 |
 | Fichiers touchés | 108 |
-| Commandes | 540 |
+| Commandes | 561 |
 | Sous-agents | 71 |
-| Commits | 56 |
+| Commits | 57 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*415 appels d'outils.* Actions notables :
+*442 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 323 autres
+- … et 343 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit vague 23 et de la vague 24 avant la passe finale
+⏵ Collecte du commit vague 24 puis lancement de la vérification finale (476 tests + 13 portes)
 
 ## 3. Travail accompli
 
@@ -654,7 +654,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 500 autres
+- … et 521 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -858,4 +858,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — vague 21 : A263 12 actions executeur (9 tests), A269 fuzz détection formats 400 chaînes, A270/A271 fuzz actions 300 surfaces + 2 correctifs (shlex
 - Programme I — vague 22 : A272 charge TLS multi-rôles 120 requêtes 0×500, A273 sessions concurrence 16 sessions/40 événements + redémarrage" 2>&1 | tail -8
 - Programme I — vague 23 : A275 fuzz interaction 300 séquences/3587 transitions, A276/A277 fuzz modules 200 combinaisons + 2 correctifs (substituer non textuel, c
+- Programme I — vague 24 : A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées, A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, 
 

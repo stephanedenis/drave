@@ -79,6 +79,17 @@ def _lire_fd(fd: int) -> bytes:
     return b"".join(morceaux)
 
 
+def _texte_utf8(valeur: Any, code: str, message: str) -> str:
+    """Valide une chaîne encodable UTF-8 (refuse les surrogates isolés)."""
+    if not isinstance(valeur, str):
+        raise Refus(code, message)
+    try:
+        valeur.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise Refus(code, message) from exc
+    return valeur
+
+
 def valide_dictionnaire(dico: Any) -> dict:
     """Registre fermé du dictionnaire : noyau, nipadа, patchs ; unique et typé."""
     if not isinstance(dico, dict) or set(dico) != CLES_DICO:
@@ -87,6 +98,7 @@ def valide_dictionnaire(dico: Any) -> dict:
         raise Refus("DICTIONNAIRE_INVALIDE", "dictionnaire : schema/version inconnus")
     if not isinstance(dico.get("nom"), str) or not dico["nom"]:
         raise Refus("DICTIONNAIRE_INVALIDE", "dictionnaire : nom non vide attendu")
+    _texte_utf8(dico["nom"], "DICTIONNAIRE_INVALIDE", "dictionnaire : nom non encodable UTF-8")
     for cle, sous_cles in (("noyau", CLES_NOYAU), ("nipada", CLES_NIPADA)):
         bloc = dico.get(cle)
         if not isinstance(bloc, dict) or set(bloc) != sous_cles:
@@ -95,6 +107,9 @@ def valide_dictionnaire(dico: Any) -> dict:
             valeurs = bloc[sc]
             if not isinstance(valeurs, list) or any(not isinstance(x, str) for x in valeurs):
                 raise Refus("DICTIONNAIRE_INVALIDE", f"dictionnaire : {cle}.{sc} = liste de chaînes")
+            for x in valeurs:
+                _texte_utf8(x, "DICTIONNAIRE_INVALIDE",
+                            f"dictionnaire : {cle}.{sc} contient un texte non encodable UTF-8")
     if not isinstance(dico.get("patchs"), list):
         raise Refus("DICTIONNAIRE_INVALIDE", "dictionnaire : patchs = liste attendue")
     vus: set[str] = set()
@@ -287,6 +302,10 @@ class Socle:
         """Construit l'objet neutre (corps canonique + annotation + provenance + dictionnaire)."""
         if not isinstance(texte, str) or not texte:
             raise Refus("TEXTE_INVALIDE", "texte vide ou non textuel")
+        try:
+            texte.encode("utf-8")
+        except UnicodeEncodeError as exc:
+            raise Refus("TEXTE_INVALIDE", "texte non encodable UTF-8") from exc
         tokens = tokeniser(texte)
         unites: list[dict] = []
         patchs: list[dict] = []
@@ -373,6 +392,8 @@ class Socle:
         dref = obj.get("dictionnaire")
         if not isinstance(dref, dict) or set(dref) != {"nom", "version"}:
             raise Refus("OBJET_INVALIDE", "objet : référence de dictionnaire fermée attendue")
+        if not isinstance(dref.get("nom"), str) or not isinstance(dref.get("version"), str):
+            raise Refus("OBJET_INVALIDE", "objet : référence de dictionnaire textuelle attendue")
         return obj
 
     def decoder(self, objet_ou_id: Any, dictionnaire: dict | None = None) -> dict:

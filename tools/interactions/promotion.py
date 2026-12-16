@@ -54,7 +54,7 @@ def _taille(corps: dict) -> int:
 
 def detecter_candidats(socle: Socle, min_contenus: int = 2) -> dict:
     """Détecte les candidats à partir des patchs des objets enregistrés."""
-    if not isinstance(min_contenus, int) or min_contenus < 1:
+    if not isinstance(min_contenus, int) or isinstance(min_contenus, bool) or min_contenus < 1:
         return _refus("detecter", "SEUIL_INVALIDE", "min_contenus doit être un entier >= 1")
     par_ecart: dict[str, dict] = {}
     for obj in socle.objets():
@@ -98,6 +98,9 @@ def promouvoir(socle: Socle, ecart: str, fait: dict, cible: str = "nipada",
                reference_git: str | None = None, min_contenus: int = 2) -> dict:
     """Promeut un candidat dans `D_{i+1}` si le fait et l'extension conservatrice le permettent."""
     try:
+        if not isinstance(min_contenus, int) or isinstance(min_contenus, bool) or min_contenus < 2:
+            return _refus("promouvoir", "SEUIL_INVALIDE",
+                          "min_contenus doit être un entier >= 2 pour promouvoir")
         if not isinstance(ecart, str) or not ecart:
             return _refus("promouvoir", "CANDIDAT_INCONNU", "écart vide ou non textuel")
         try:

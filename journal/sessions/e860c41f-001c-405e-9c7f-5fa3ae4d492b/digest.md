@@ -22286,3 +22286,593 @@ background job bash-1135 (bash: ls .git/index.lock 2>/dev/null && echo LOCK || e
 ⏵ Documentation A275/A276/A277 et commit vague 23
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A272/A2 … [3065 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+2026-12-16 15:40 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1143]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 24 : 2 sous-agents compacts (fuzz exécuteur, fuzz socle/promotion) avant la clôture
+
+- **subagent** `{"description": "A278 fuzz executeur", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A278 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_executeur.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne commit pas. Lis seu … [1072 caractères tronqués]`
+- **subagent** `{"description": "A279 fuzz socle promotion", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A279 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_socle_promotion.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne commit  … [1111 caractères tronqués]`
+
+  ```
+started subagent 67f133bd-8103-4e2f-a760-0c44226e95c2
+  ```
+
+
+  ```
+started subagent 470955db-6bf6-49a3-8194-c2e9666e88c5
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'", "description": "Record time while wave 24 runs"}`
+
+  ```
+2026-12-16 15:42 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la fiche de synthèse de la vague 2 (compteurs, résultats, correctifs, limites)
+
+- **bash** `{"command": "grep -n \"1098\\|1583\\|fiches\\|JSON\" docs/pilotage/en-cours.md | head -10; grep -n \"rapport-i10\\|I10\" docs/produit/interactions.md | head -10; ls reports/*.md | wc -l; ls reports/*.json | wc -l", "description": "Inspect state counters and report structure for synthesis"}`
+
+  ```
+3:**Mis à jour : 2026-12-16, 15 h 45 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 098 f. / 1 583 JSON**)**
+39:- **Plan** : charte [`programme-i.md`](programme-i.md) · plan [`plan-interactions.md`](plan-interactions.md) · 12 fiches I01–I12.
+110:| fichiers / JSON de résultats | **1098** / **1583** | `reports/*.md` / `reports/*.json` |
+129:| **Backlog — graphe** | **49 fiches, 65 arêtes, 5 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
+137:**I** : six fiches mesurées ; suite I04, I06, I07, I08.
+13:> **État au 2026-12-16** : I01–I08 et I10–I11 **mesurés**, I09 **partiel** (`drave-n0` non
+30:I10, 3/3 pour I11). Codes console : **0** succès, **3** refus métier, **4** dépendance absente,
+142:| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) ; **A19** performance ([rapport](../../report
+… [261 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,35p reports/rapport-i10-interfaces.md; sed -n 1,70p docs/methode/resultats.md | head -60", "description": "Inspect report format and result guidelines"}`
+
+  ```
+# I10 — Interfaces : parité console/API 12/12, refus 4/4, sécurité 15/15, UI sans CDN
+
+> **Ligne de roadmap** : I0.5 · **Date** : 2026-12-16 · **Verdict** : ✅ **un routeur, trois
+> adaptateurs** — **12/12** commandes donnent la réponse canonique identique en console
+> (`--json`) et en API HTTP (`POST /api/v1/commande`), **4/4** refus sont mappés
+> (console 3↔422, 5↔400), **15/15** contrôles de sécurité et d'UI passent, le **shell** répond.
+>
+> **Dispositif** : CPU seul, bibliothèque standard (`http.server`, `urllib`, `http.client`),
+> aucun modèle, hors ligne ; routeur [`commandes.py`](../tools/interfaces/commandes.py), console
+> [`console.py`](../tools/interfaces/console.py), serveur [`serveur.py`](../tools/interfaces/serveur.py),
+> UI [`vues/`](../tools/interfaces/vues/), schémas
+> [`drave-requete-v1.json`](../tools/schemas/drave-requete-v1.json) et
+> [`drave-reponse-v1.json`](../tools/schemas/drave-reponse-v1.json), mesure
+> [`mesure_interfaces.py`](../tools/interfaces/mesure_interfaces.py), tests
+> [`test_interfaces.py`](../tools/tests/interactions/test_interfaces.py), porte
+> [`porte-interfaces.sh`](../tools/porte-interfaces.sh), JSON brut
+> [`i10-interfaces.json`](i10-interfa
+… [4954 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 23 et de la vague 24 avant la passe finale
+
+- **job_output** `{"job_id": "bash-1143", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 6ca0a5856] Programme I — vague 23 : A275 fuzz interaction 300 séquences/3587 transitions, A276/A277 fuzz modules 200 combinaisons + 2 correctifs (substituer non textuel, clés mixtes route)
+ 27 files changed, 1564 insertions(+), 52 deletions(-)
+ create mode 100644 journal/sessions/470955db-6bf6-49a3-8194-c2e9666e88c5/rapport.md
+ create mode 100644 journal/sessions/67f133bd-8103-4e2f-a760-0c44226e95c2/rapport.md
+ create mode 100644 tools/tests/interactions/test_fuzz_machine_interaction_v2.py
+ create mode 100644 tools/tests/interactions/test_fuzz_modules_routage.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | head -15", "description": "Check commit and wave24 state"}`
+
+  ```
+2026-12-16 15:44 EST
+6ca0a5856 Programme I — vague 23 : A275 fuzz interaction 300 séquences/3587 transitions, A276/A277 fuzz modules 200 combinaisons + 2 correctifs (substituer non textuel, clés mixtes route)
+3e40d5cd9 Programme I — vague 22 : A272 charge TLS multi-rôles 120 requêtes 0×500, A273 sessions concurrence 16 sessions/40 événements + redémarrage
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A278/A279
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_executeur.py tools/tests/interactions/test_fuzz_socle_promotion.py 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 24 files"}`
+
+  ```
+2026-12-16 15:44 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4326 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de synthèse de la vague 2 (A13–A279) pendant A278/A279
+
+- **bash** `{"command": "cat > reports/rapport-vague2-programme-i.md <<'EOF'\n# Vague 2 — Programme I : synthèse autonome A13–A279\n\n> **Ligne de roadmap** : Programme I / Interfaces (I01–I12, A13–A279) · **Date** : 2026-12-16 ·\n> **Verdict** : ✅ **vague 2 autonome mesurée, corrigée et vérifiée** — 6 formats, … [8986 caractères tronqués]`
+
+  ```
+synthesis written 99 lines
+2026-12-16 15:45 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des compteurs d'état pour la nouvelle fiche de synthèse et revue documents
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"1 098 f. / 1 583 JSON\",\"1 099 f. / 1 583 JSON\")\ns=s.replace(\"| fichiers / JSON de résultats | **1098** / **1583** |\",\"| fichiers / JSON de résultats | * … [281 caractères tronqués]`
+
+  ```
+1986 docs/pilotage/en-cours.md
+  en-cours · 1986 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 15:45 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A278/A279 et test de la fiche de synthèse
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_executeur.py tools/tests/interactions/test_fuzz_socle_promotion.py 2>/dev/null || true; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 24 files"}`
+
+  ```
+2026-12-16 15:45 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4326 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large finale (2) de tous les tests d'interaction en arrière-plan pendant A278/A279
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final2.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $ … [287 caractères tronqués]`
+
+  ```
+started background job bash-1158
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe large (2) et de la vague 24
+
+- **job_output** `{"job_id": "bash-1158", "wait": true, "timeout_ms": 180000}`
+
+  ```
+broad_final2 code=0   serveur            : arrêt propre True (thread arrêté True, socket fermé True)   ✅ porte perf verte : nombres finis/positifs, p95 raisonnable, refus stable, serveur arrêté proprement   écrit : /tmp/tmpug_18zcm/perf.json 
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comptage passe large (2) et point A278/A279
+
+- **bash** `{"command": "grep -E \"^Ran |^OK|FAILED\" /tmp/broad_final2.log | tail -5; ls -l tools/tests/interactions/test_fuzz_executeur.py tools/tests/interactions/test_fuzz_socle_promotion.py 2>/dev/null || true; date '+%Y-%m-%d %H:%M %Z'", "description": "Check final broad count and wave24 files"}`
+
+  ```
+Ran 470 tests in 106.773s
+OK
+2026-12-16 15:47 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4326 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan final du plan autonome (vagues 17–23, 470 tests, 13 portes) pendant A278/A279
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md'); s=p.read_text(encoding='utf-8')\ns += \"\"\"\n\n## 8. Bilan final au 2026-12-16 15 h 50\n\n- **Vagues 17–23** : A222/A228 fuzz validateur 9 900 appels + 3 bugs … [1813 caractères tronqués]`
+
+  ```
+2026-12-16 15:47 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des fichiers A278/A279 (fuzz exécuteur et socle/promotion)
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_executeur.py tools/tests/interactions/test_fuzz_socle_promotion.py 2>/dev/null || echo \"pas encore de fichiers\"; date '+%Y-%m-%d %H:%M %Z'", "description": "Check A278/A279 files"}`
+
+  ```
+pas encore de fichiers
+2026-12-16 15:48 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale des 13 portes I (post A277) en arrière-plan pendant A278/A279
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 240 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [131 caractères tronqués]`
+
+  ```
+started background job bash-1163
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe finale des 13 portes et de A278/A279
+
+- **job_output** `{"job_id": "bash-1163", "wait": true, "timeout_ms": 300000}`
+
+  ```
+format code=0 (0s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (9s) ✅ porte interfaces verte
+executeur code=0 (0s) ✅ porte exécuteur verte
+socle code=0 (1s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (102s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (0s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (20s) ✅ porte I10b verte
+i12 code=0 (10s) ✅ porte I12 verte
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent 67f133bd-8103-4e2f-a760-0c44226e95c2 sent a message: 
+Fichier créé : `tools/tests/interactions/test_fuzz_executeur.py` (seul fichier touché par moi, non commité).
+Combinaisons : 200 avec `random.Random(20261216)` (56 ciblées + 144 aléatoires) ; temps 0.159 s (<5 s).
+Unittest : `test_controle_negatif_10_refus ... ok`, `test_controle_positif_morpion ... ok`, `test_fuzz_200_combinaisons ... FAIL` ; `Ran 3 tests in 0.159s` ; `FAILED (failures=1)` (33 échecs/200, tous exceptions non rattrapées ; aucun échec de mutation ni de déterminisme sur les retours).
+Bugs (attendu dict/refus nommé sans exception -> obtenu exception) : contexte str/list/int/10**5000 lève ValueError/TypeError dans `dict(contexte or {})` avant le try ; capacite=10**5000, cible=10**5000 sans capacite, empreinte=10**5000 et état dict avec 10**5000 lèvent ValueError (limite 4300 chiffres json/str) ; permissions action=int lève TypeError (`list(int)`), permissions action=[dict] lève TypeError (`join`), effet code=[...] lève TypeError (unhashable), permissions contexte=[dict] lève TypeError (`set` unhashable).
+Contrôles : négatif 10 refus nommés exacts (`ACTION_INVALIDE`, `BUDGET_DEPASSE`, `BUDGET_INVALIDE`, `PERMISSION_REFUSEE`, `CONFIRMATION_REQUISE`, `EFFET_NON_VERIFIABLE`, `PRECONDITION_FAUSSE`) ok ; positif morpion `case:0` ok avec effet `pose_symbole` vérifié et `cases[0]='X'` ok.
+
+### 👤 Utilisateur
+
+Background subagent 67f133bd-8103-4e2f-a760-0c44226e95c2 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final envoyé au parent.
+
+Fichier créé : `tools/tests/interactions/test_fuzz_executeur.py` (seul fichier touché, non commité).
+Combinaisons : 200 (`random.Random(20261216)`, 56 ciblées + 144 aléatoires) ; durée 0.159 s.
+Unittest : 2 tests ok, `test_fuzz_200_combinaisons` FAIL — `Ran 3 tests in 0.159s`, `FAILED (failures=1)` (33 exceptions non rattrapées/200 ; ni mutation ni non-déterminisme sur les retours).
+Bugs : contexte str/list/int/10**5000 → exception dans `dict(contexte or {})` ; entiers géants dans capacité/cible/empreinte/état → `ValueError` (limite 4300 chiffres json/str) ; permissions action=int, permissions [dict], effet `code` liste, permissions contexte=[dict] → `TypeError`.
+Contrôles : négatif 10 refus nommés exacts ok ; positif morpion `case:0` ok (`pose_symbole` vérifié, `cases[0]='X'`).
+
+### 🤖 Assistant
+
+⏵ A280 — Durcissement de l'exécuteur aux entrées malformées (33 exceptions fuzz A278)
+
+- **bash** `{"command": "grep -n \"def executer\\|contexte\\|json.dumps\\|str(\\|list(\\|\\.join(\\|set(\\|frozenset\\|hash\\|capacite\\|permissions\\|effet\" tools/interactions/executeur.py | head -80; sed -n 1,140p tools/interactions/executeur.py", "description": "Inspect executeur input handling"}`
+
+  ```
+2:"""executeur.py — I04 : l'exécuteur d'actions (permissions, effets vérifiés, audit, annulation).
+5:dans cet ordre : budget, permissions, confirmation, préconditions (dans le handler), effets
+6:déclarés **vérifiables** ; il applique alors le handler et **vérifie l'effet observé** ; en cas
+22:import hashlib
+29:if str(RACINE) not in sys.path:
+30:    sys.path.insert(0, str(RACINE))
+43:    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+48:    return hashlib.sha256(_canon_json_ann(etat).encode("utf-8")).hexdigest()
+53:            "capacite": action.get("capacite")}
+54:    return hashlib.sha256(_canon_json_ann(base).encode("utf-8")).hexdigest()
+59:def _handler_morpion(action: dict, etat: dict, contexte: dict) -> dict:
+61:    cible = str(corps.get("cible", ""))
+79:        "effets": [{"code": "pose_symbole", "verifie": True,
+85:def _handler_maths(action: dict, etat: dict, contexte: dict) -> dict:
+87:    cible = str(corps.get("cible", ""))
+100:        "effets": [{"code": "resultat_calcule", "verifie": True,
+106:def _handler_traduction(action: dict, etat: dict, contexte: dict) -> dict:
+107:    client = contexte.get("client")
+110:                    "traduc
+… [10753 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 140,290p tools/interactions/executeur.py", "description": "Read Executeur.executer implementation"}`
+
+  ```
+"""Exécuteur à journal en mémoire : audit, idempotence, annulation."""
+
+    def __init__(self, handlers: dict[str, Callable] | None = None) -> None:
+        self.handlers = dict(HANDLERS)
+        if handlers:
+            self.handlers.update(handlers)
+        self._journal: dict[str, dict] = {}
+        self._audit: list[dict] = []
+
+    def _action_complete(self, action: Any) -> dict:
+        if not isinstance(action, dict):
+            raise Refus("ACTION_INVALIDE", "action : objet RSN-action attendu")
+        if action.get("ok") is False or action.get("refus"):
+            raise Refus("ACTION_INVALIDE", "action : enveloppe en refus")
+        if not isinstance(action.get("corps"), dict):
+            raise Refus("ACTION_INVALIDE", "action : corps absent")
+        cap_id = action.get("capacite")
+        if cap_id is None:
+            corps = action["corps"]
+            cap = A.resoudre_capacite(str(corps.get("verbe", "")), str(corps.get("cible", "")),
+                                      domaine=corps.get("domaine"))
+            cap_id = cap["id"]
+        try:
+            cap = next(c for c in A.charger_capacites() if c["id"] == cap_id)
+        except StopIteration as exc:
+         
+… [7731 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def test_fuzz\\|anomal\\|refus\\|capacite\\|contexte\\|budget\\|permissions\\|effet\" tools/tests/interactions/test_fuzz_executeur.py | head -60", "description": "Inspect A278 fuzz test assertions"}`
+
+  ```
+76:        cls.perms_morpion = list(cls.act_morpion["permissions"])
+77:        cls.perms_maths = list(cls.act_maths["permissions"])
+78:        cls.perms_trad = list(cls.act_trad["permissions"])
+86:            ("action_none", None, etat_m, {"permissions": pm}),
+87:            ("action_chaine", "pas une action", etat_m, {"permissions": pm}),
+88:            ("action_liste", [1, 2], etat_m, {"permissions": pm}),
+94:            ("capacite_inconnue", _avec(act_m, capacite="capacite.inconnue"), etat_m,
+95:             {"permissions": pm}),
+96:            ("capacite_geant", {"corps": {}, "capacite": geant}, etat_m, {}),
+98:            ("action_enveloppe_refus", _avec(act_m, ok=False), etat_m, {"permissions": pm}),
+99:            ("action_refus_present", _avec(act_m, refus={"code": "X"}), etat_m,
+100:             {"permissions": pm}),
+101:            ("action_sans_corps", _avec(act_m, corps=_ABSENT), etat_m, {"permissions": pm}),
+102:            ("action_sans_permissions", _avec(act_m, permissions=_ABSENT), etat_m, {}),
+103:            ("action_permissions_chaine", _avec(act_m, permissions="partie.jouer"), etat_m,
+104:             {"permissions": ["partie.jouer"]}),
+105:            ("action
+… [3130 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 470955db-6bf6-49a3-8194-c2e9666e88c5 sent a message: 
+Fichier créé uniquement : tools/tests/interactions/test_fuzz_socle_promotion.py (unittest stdlib, français, 3 tests, aucun autre fichier touché, pas de commit).
+Appels : 200 appels fuzz déterministes (random.Random(20261216), rejoués ×2 sur 2 Socle() pour le déterminisme) + contrôle négatif 10 entrées invalides + contrôle positif fidélité/promotion dragon ; temps mesuré 0,23 s (<5 s).
+Sortie unittest exacte (python3 -m unittest tools.tests.interactions.test_fuzz_socle_promotion -v) : test_controle_negatif_10_entrees_invalides ok ; test_controle_positif_enregistrer_decoder_promotion_dragon ok ; test_fuzz_200_appels FAIL ; Ran 3 tests in 0.127s ; FAILED (failures=1).
+Bug : socle.decoder(objet valide muté avec dictionnaire={'nom':'x','version':5}) -> exception non rattrapée TypeError: 'int' object is not subscriptable (occurrences appels #90 et #161) ; attendu enveloppe dict ok=False + refus nommé ; obtenu exception (le f-string de VERSION_DICTIONNAIRE slicle dref['version'][:12] sans vérifier son type). Aucun autre écart : enveloppes/refus nommés, déterminisme, non-altération du socle/arguments par promotion tous OK.
+Observations hors fuzz : surrogate isolé lève UnicodeEncodeError dans enregistrer/versionner ; promouvoir avec min_contenus=0/-1/texte renvoie CANDIDAT_INCONNU au lieu de SEUIL_INVALIDE.
+
+### 🤖 Assistant
+
+⏵ A280 — Durcissement socle/promotion (dictionnaire malformé, surrogates, `min_contenus` invalide) et exécuteur (A278)
+
+- **bash** `{"command": "grep -n \"def decoder\\|VERSION_DICTIONNAIRE\\|def enregistrer\\|def versionner\\|encode(\\\"utf-8\\\")\\|def empreinte\\|def canon_json\" tools/interactions/socle.py tools/interactions/commun.py | head -50; grep -n \"min_contenus\\|SEUIL_INVALIDE\\|CANDIDAT_INCONNU\\|def detecter_candi … [291 caractères tronqués]`
+
+  ```
+tools/interactions/socle.py:113:    return hashlib.sha256(canon_json(dico).encode("utf-8")).hexdigest()
+tools/interactions/socle.py:233:                    charge = ligne.encode("utf-8")
+tools/interactions/socle.py:275:    def versionner(self, dictionnaire: dict | None = None) -> dict:
+tools/interactions/socle.py:323:    def enregistrer(self, texte: Any, langue: str | None = None,
+tools/interactions/socle.py:338:                             cout={"octets_source": len(texte.encode("utf-8")),
+tools/interactions/socle.py:378:    def decoder(self, objet_ou_id: Any, dictionnaire: dict | None = None) -> dict:
+tools/interactions/socle.py:396:                raise Refus("VERSION_DICTIONNAIRE",
+tools/interactions/socle.py:446:                             cout={"octets_source": len(texte.encode("utf-8"))})
+tools/interactions/socle.py:532:        tailles.append({"source": len(t.encode("utf-8")),
+tools/interactions/socle.py:533:                        "corps": len(canon_json(obj["corps"]).encode("utf-8")),
+tools/interactions/socle.py:576:                "version_dictionnaire": "VERSION_DICTIONNAIRE",
+tools/interactions/socle.py:625:    if socle.decoder(obj, alt).get("refus", {}).get("code") !=
+… [2126 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 470955db-6bf6-49a3-8194-c2e9666e88c5 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Transmission du compte rendu au parent effectuée
+
+Fichier créé : `tools/tests/interactions/test_fuzz_socle_promotion.py` (unittest stdlib, français, 0,23 s).  
+200 appels fuzz avec `random.Random(20261216)` + contrôle négatif (10 refus nommés) + contrôle positif (fidélité et promotion dragon) : contrôles OK, mais `test_fuzz_200_appels` échoue et révèle un bug : `socle.decoder` avec `dictionnaire={'nom':'x','version':5}` lève `TypeError: 'int' object is not subscriptable` au lieu d'une enveloppe `ok=False` avec refus nommé. Aucun autre fichier modifié, aucun commit.
+
+- **bash** `{"command": "sed -n 50,145p tools/interactions/promotion.py; sed -n 370,450p tools/interactions/socle.py; sed -n 35,55p tools/interactions/commun.py; grep -n \"min-contenus\\|min_contenus\" tools/tests/interactions/test_*.py | head -30", "description": "Inspect promotion threshold logic and socle de … [14 caractères tronqués]`
+
+  ```
+def _taille(corps: dict) -> int:
+    return len(canon_json(corps).encode("utf-8"))
+
+
+def detecter_candidats(socle: Socle, min_contenus: int = 2) -> dict:
+    """Détecte les candidats à partir des patchs des objets enregistrés."""
+    if not isinstance(min_contenus, int) or min_contenus < 1:
+        return _refus("detecter", "SEUIL_INVALIDE", "min_contenus doit être un entier >= 1")
+    par_ecart: dict[str, dict] = {}
+    for obj in socle.objets():
+        for p in obj["corps"]["patchs"]:
+            ecart = p.get("ecart")
+            if not isinstance(ecart, str):
+                continue
+            e = par_ecart.setdefault(ecart, {"ecart": ecart, "contenus": set(), "patchs": 0})
+            e["contenus"].add(obj["id"])
+            e["patchs"] += 1
+    candidats = []
+    for ecart in sorted(par_ecart):
+        e = par_ecart[ecart]
+        candidats.append({"ecart": ecart, "n_contenus": len(e["contenus"]),
+                          "n_patchs": e["patchs"],
+                          "contenus": sorted(e["contenus"]),
+                          "statut": "candidat",
+                          "eligible": len(e["contenus"]) >= min_contenus})
+    candidats.sort(key=lambda x: (-x["n_conte
+… [11711 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 225,245p tools/tests/interactions/test_console_etendue.py; sed -n 360,380p tools/tests/interactions/test_console_etendue.py; sed -n 300,360p tools/tests/interactions/test_fuzz_socle_promotion.py", "description": "Inspect min_contenus test expectations"}`
+
+  ```
+{"textes": textes, "ecart": "dragon", "fait": fait,
+             "cible": "noyau", "reference_git": "ref-test"},
+            lambda: self._socle_frais(), "promotion.promouvoir ok")
+        self.assertEqual(rep["statut"], "ok")
+        self.assertEqual(code, 0)
+        rep, code = self._parite(
+            ["--json", "promotion", "promouvoir", "--texte", *textes,
+             "--ecart", "dragon", "--fait", json.dumps(fait, ensure_ascii=False),
+             "--min-contenus", "3"],
+            "promotion.promouvoir",
+            {"textes": textes, "ecart": "dragon", "fait": fait, "min_contenus": 3},
+            lambda: self._socle_frais(), "promotion.promouvoir seuil refus")
+        self.assertEqual(rep["statut"], "refus")
+        self.assertEqual(code, 3)
+        rep, code = self._parite(
+            ["--json", "promotion", "promouvoir", "--texte", *textes,
+             "--ecart", "dragon", "--fait", '{"porte": true}'],
+            "promotion.promouvoir",
+            {"textes": textes, "ecart": "dragon", "fait": {"porte": True}},
+            lambda: self._socle_frais(), "promotion.promouvoir refus")
+        self.assertEqual(rep["statut"], "refus")
+            "session.fermer ok")
+   
+… [4292 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 265,355p tools/interactions/socle.py; sed -n 105,135p tools/interactions/socle.py; grep -n \"def valide_dictionnaire\\|def _valide_objet\\|def _valide_objet\" -A50 tools/interactions/socle.py | head -90", "description": "Inspect socle enregistrer/versionner/valide_dictionnaire"}`
+
+  ```
+"version_dictionnaire": self.version}
+        out.update(champs)
+        return out
+
+    def _refus(self, operation: str, code: str, message: str) -> dict:
+        return enveloppe_refus("drave.socle", 1, operation, None,
+                               Refus(code, message).vers_dict(),
+                               version_dictionnaire=self.version)
+
+    # -- dictionnaire ------------------------------------------------------
+    def versionner(self, dictionnaire: dict | None = None) -> dict:
+        try:
+            dico = valide_dictionnaire(copy.deepcopy(
+                dictionnaire if dictionnaire is not None else self.dictionnaire))
+            v = version_dictionnaire(dico)
+            return self._env("version", True, nom=dico["nom"], version_dictionnaire=v)
+        except Refus as exc:
+            return self._refus("version", exc.code, exc.message)
+
+    # -- encodage / registre ----------------------------------------------
+    def encoder(self, texte: Any, langue: str | None = None,
+                source: str | None = None) -> dict:
+        """Construit l'objet neutre (corps canonique + annotation + provenance + dictionnaire)."""
+        if not isinstance(texte, str) o
+… [9608 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"json.dumps\\|etat_avant\\|capacite\\|def _verifier\\|def test_fuzz\" tools/tests/interactions/test_fuzz_executeur.py | head -50; sed -n 200,280p tools/tests/interactions/test_fuzz_executeur.py", "description": "Inspect A278 fuzz verification details"}`
+
+  ```
+94:            ("capacite_inconnue", _avec(act_m, capacite="capacite.inconnue"), etat_m,
+96:            ("capacite_geant", {"corps": {}, "capacite": geant}, etat_m, {}),
+119:            ("action_cible_geant_sans_capacite",
+121:            ("action_cible_geant_avec_capacite",
+181:    def test_fuzz_200_combinaisons(self):
+198:            etat_avant = copy.deepcopy(etat1)
+208:                if etat1 != etat_avant:
+224:                if etat1 != etat_avant:
+248:            ({"corps": {}, "capacite": "inconnue"}, etat, {}, "ACTION_INVALIDE"),
+                r1 = EX.Executeur().executer(action, etat1, contexte)
+            except Exception as exc:  # noqa: BLE001
+                try:
+                    message = str(exc)
+                except Exception:  # noqa: BLE001
+                    message = "<message illisible>"
+                noter(nom, "résultat dict sans exception",
+                      f"{type(exc).__name__}: {message}")
+                if etat1 != etat_avant:
+                    noter(nom, "état d'entrée intact", "état muté après exception")
+                continue
+            if not isinstance(r1, dict):
+                noter(nom, "résultat dict", _court(r1))
+      
+… [3585 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A280 — Correctifs socle (`decoder` dictionnaire malformé, surrogates, `min_contenus`) et exécuteur (A278)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# ---- socle.py ----\np=Path('tools/interactions/socle.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def valide_dictionnaire(dico: Any) -> dict:\n    \"\"\"Registre fermé du dictionnaire : noyau, nipadа, patchs ; unique et typé.\"\"\"' … [11903 caractères tronqués]`
+
+  ```
+test_controle_positif_enregistrer_decoder_promotion_dragon (tools.tests.interactions.test_fuzz_socle_promotion.TestFuzzSoclePromotion.test_controle_positif_enregistrer_decoder_promotion_dragon) ... ok
+test_fuzz_200_appels (tools.tests.interactions.test_fuzz_socle_promotion.TestFuzzSoclePromotion.test_fuzz_200_appels) ... ok
+test_execution_et_effet (tools.tests.interactions.test_executeur.TestExecuteur.test_execution_et_effet) ... ok
+test_idempotence_et_annulation (tools.tests.interactions.test_executeur.TestExecuteur.test_idempotence_et_annulation) ... ok
+test_mesure (tools.tests.interactions.test_executeur.TestExecuteur.test_mesure) ... ok
+test_refus (tools.tests.interactions.test_executeur.TestExecuteur.test_refus) ... ok
+test_encode_decode_fidele (tools.tests.interactions.test_socle.TestSocle.test_encode_decode_fidele) ... ok
+test_mesure (tools.tests.interactions.test_socle.TestSocle.test_mesure) ... ok
+test_patch_trace_et_candidats (tools.tests.interactions.test_socle.TestSocle.test_patch_trace_et_candidats) ... ok
+test_refus (tools.tests.interactions.test_socle.TestSocle.test_refus) ... ok
+test_version_et_diff (tools.tests.interactions.test_socle.TestSocle.test_version_et_diff
+… [1069 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A278/A279/A280 et commit vague 24 (fuzz exécuteur/socle + correctifs)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A275/A2 … [3493 caractères tronqués]`

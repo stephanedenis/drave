@@ -119,6 +119,18 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A278/A279/A280 (16/12)** : `test_fuzz_executeur.py` (3 tests, 0,16 s, 200 combinaisons) a
+  révélé **33 exceptions/200** sur entrées malformées : contexte non dict (`dict(str)`),
+  capacité/cible/empreinte/état entiers géants (`ValueError` 4300 chiffres), permissions
+  action/contexte mal typées (`list(int)`, `set(dict)`), effet `code` liste (unhashable),
+  budget géant ; **A280** valide contexte/permissions/effets/budget/capacité et rend des refus
+  nommés (`CONFIG_INVALIDE`, `ACTION_INVALIDE`, `BUDGET_INVALIDE`, `EFFET_NON_VERIFIABLE`,
+  `PERMISSION_REFUSEE`) sans exception ; `test_fuzz_socle_promotion.py` (3 tests, 0,13 s,
+  200 appels) a révélé le `TypeError` de `socle.decoder` sur `dictionnaire.version` non
+  textuelle → **A280** `_valide_objet` exige des références textuelles (`OBJET_INVALIDE`),
+  surrogates isolés refusés (`TEXTE_INVALIDE`/`DICTIONNAIRE_INVALIDE`), `min_contenus` de
+  promotion <2 ou non entier/bool → `SEUIL_INVALIDE`, `annuler` id non textuel →
+  `ANNULATION_INCONNUE` ; 24 tests socle/promotion/exécuteur/console verts.
 - **A275/A276/A277 (16/12)** : `test_fuzz_machine_interaction_v2.py` (3 tests, 1,92 s :
   **300 séquences / 3 587 transitions**, seed 20261216, budgets 1–8 ; statuts ouvert 1249,
   interrompu 998, epuise 980, settled 445, clarification 123, confirmation 92 ; 0 violation,

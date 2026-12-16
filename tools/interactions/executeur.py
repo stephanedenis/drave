@@ -48,6 +48,20 @@ def _empreinte_etat(etat: Any) -> str:
     return hashlib.sha256(_canon_json_ann(etat).encode("utf-8")).hexdigest()
 
 
+def _court(valeur: Any, limite: int = 80) -> str:
+    try:
+        texte = repr(valeur)
+    except Exception:  # noqa: BLE001 — entier géant
+        return f"<{type(valeur).__name__}>"
+    return texte if len(texte) <= limite else texte[:limite - 3] + "..."
+
+
+def _capacite_sure(action: Any) -> str | None:
+    if isinstance(action, dict) and isinstance(action.get("capacite"), str):
+        return action["capacite"]
+    return None
+
+
 def _empreinte_execution(action: dict, etat: dict) -> str:
     base = {"action": action.get("empreinte"), "etat": _empreinte_etat(etat),
             "capacite": action.get("capacite")}
@@ -154,15 +168,22 @@ class Executeur:
         if not isinstance(action.get("corps"), dict):
             raise Refus("ACTION_INVALIDE", "action : corps absent")
         cap_id = action.get("capacite")
+        if cap_id is not None and not isinstance(cap_id, str):
+            raise Refus("ACTION_INVALIDE",
+                        f"capacité non textuelle : {_court(cap_id)}")
         if cap_id is None:
             corps = action["corps"]
-            cap = A.resoudre_capacite(str(corps.get("verbe", "")), str(corps.get("cible", "")),
-                                      domaine=corps.get("domaine"))
+            verbe, cible = corps.get("verbe"), corps.get("cible")
+            domaine = corps.get("domaine")
+            if (not isinstance(verbe, str) or not isinstance(cible, str)
+                    or (domaine is not None and not isinstance(domaine, str))):
+                raise Refus("ACTION_INVALIDE", "action : verbe/cible/domaine textuels attendus")
+            cap = A.resoudre_capacite(verbe, cible, domaine=domaine)
             cap_id = cap["id"]
         try:
             cap = next(c for c in A.charger_capacites() if c["id"] == cap_id)
         except StopIteration as exc:
-            raise Refus("ACTION_INVALIDE", f"capacité inconnue : {cap_id!r}") from exc
+            raise Refus("ACTION_INVALIDE", f"capacité inconnue : {_court(cap_id)}") from exc
         out = dict(action)
         out["capacite"] = cap_id
         for cle in ("preconditions", "effets", "permissions", "confirmation",
@@ -174,9 +195,13 @@ class Executeur:
                  contexte: dict | None = None) -> dict:
         """Exécute une action ; toute vérification échouée est un refus, l'état ne bouge pas."""
         etat = copy.deepcopy(etat) if isinstance(etat, dict) else {}
-        contexte = dict(contexte or {})
         trace: list[dict] = []
         try:
+            if contexte is None:
+                contexte = {}
+            if not isinstance(contexte, dict):
+                raise Refus("CONFIG_INVALIDE", "contexte : objet attendu")
+            contexte = dict(contexte)
             act = self._action_complete(action)
             cap_id = act["capacite"]
             if cap_id not in self.handlers:
@@ -187,9 +212,24 @@ class Executeur:
                 raise Refus("BUDGET_INVALIDE", "budget : entier attendu")
             if budget < 1:
                 raise Refus("BUDGET_DEPASSE", "budget d'exécution épuisé")
+            if budget > 1_000_000:
+                raise Refus("BUDGET_INVALIDE", "budget trop grand")
             # 2. permissions
-            requises = list(act.get("permissions") or [])
-            fournies = set(contexte.get("permissions") or [])
+            perms_act = act.get("permissions")
+            if perms_act is None:
+                perms_act = []
+            if (not isinstance(perms_act, list)
+                    or any(not isinstance(x, str) for x in perms_act)):
+                raise Refus("ACTION_INVALIDE", "permissions d'action : liste de chaînes attendue")
+            requises = list(perms_act)
+            perms_ctx = contexte.get("permissions")
+            if perms_ctx is None:
+                perms_ctx = []
+            if (not isinstance(perms_ctx, list)
+                    or any(not isinstance(x, str) for x in perms_ctx)):
+                raise Refus("CONFIG_INVALIDE",
+                            "permissions de contexte : liste de chaînes attendue")
+            fournies = set(perms_ctx)
             manquantes = [p for p in requises if p not in fournies]
             if manquantes:
                 raise Refus("PERMISSION_REFUSEE",
@@ -205,11 +245,16 @@ class Executeur:
             if not isinstance(effets, list) or not effets:
                 raise Refus("EFFET_NON_VERIFIABLE", "aucun effet déclaré : refus par défaut")
             for e in effets:
-                if not isinstance(e, dict) or not e.get("code") or not e.get("verifiable"):
+                if (not isinstance(e, dict) or not isinstance(e.get("code"), str)
+                        or not e.get("code") or not e.get("verifiable")):
                     raise Refus("EFFET_NON_VERIFIABLE",
-                                f"effet non vérifiable déclaré : {e!r}")
+                                f"effet non vérifiable déclaré : {_court(e)}")
             # 5. idempotence : même action sur le même état → même résultat
-            execution_id = _empreinte_execution(act, etat)
+            try:
+                execution_id = _empreinte_execution(act, etat)
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise Refus("ACTION_INVALIDE",
+                            "action ou état non sérialisable pour l'empreinte") from exc
             if execution_id in self._journal:
                 entree = self._journal[execution_id]
                 trace.append({"etape": "idempotence", "rejoue": True})
@@ -262,14 +307,19 @@ class Executeur:
                              rejoue=False, annulable=annulable,
                              trace=trace, cout={"etapes": 1, "budget_restant": budget - 1})
         except Refus as exc:
-            self._auditer({"capacite": (action or {}).get("capacite") if isinstance(action, dict) else None,
+            cap_aff = _capacite_sure(action)
+            self._auditer({"capacite": cap_aff,
                            "rejoue": False, "ok": False, "code": exc.code})
             return enveloppe_refus("drave.execution", 1, "executer", None, exc.vers_dict(),
                                    etat_avant=copy.deepcopy(etat), trace=trace,
-                                   capacite=(action or {}).get("capacite") if isinstance(action, dict) else None)
+                                   capacite=cap_aff)
 
     def annuler(self, execution_id: str) -> dict:
         """Annule une exécution annulable : rend l'état d'avant et trace l'annulation."""
+        if not isinstance(execution_id, str):
+            return enveloppe_refus("drave.execution", 1, "annuler", None,
+                                   Refus("ANNULATION_INCONNUE",
+                                         "exécution inconnue : id non textuel").vers_dict())
         entree = self._journal.get(execution_id)
         if entree is None:
             return enveloppe_refus("drave.execution", 1, "annuler", None,
