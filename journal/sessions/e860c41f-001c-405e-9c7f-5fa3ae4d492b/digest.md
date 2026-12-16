@@ -13462,3 +13462,400 @@ M	tools/interactions/socle
 ⏵ Mise à jour et indexation de `en-cours` pour satisfaire le hook, puis commit A29/A30
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 13 h 35 HNE\",\"**Mis à jour : 2026-12-16, 13 h 36 HNE\")\np.write_text(s,encoding='utf-8')\nPY\ngit add docs/pilotage/en-cours.md\n … [249 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-483]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 62ec670d-0849-4e73-bfe0-4245dec0dc27 sent a message: 
+A35 terminé — seul fichier créé : `tools/tests/interactions/test_doc_exemples.py` (unittest stdlib, français, aucun autre fichier modifié, aucun commit).
+
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_doc_exemples -v`
+
+Sortie exacte (stderr) :
+```
+test_commandes_de_verification_du_guide_existent (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_commandes_de_verification_du_guide_existent) ... ok
+test_commandes_json_du_guide_existent_dans_commandes (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_commandes_json_du_guide_existent_dans_commandes) ... ok
+test_controle_negatif_commande_json_inconnue (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_controle_negatif_commande_json_inconnue) ... ok
+test_controle_negatif_sous_commande_console_inexistante (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_controle_negatif_sous_commande_console_inexistante) ... ok
+test_exemple_traduire_natif_refuse_comme_documente (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_exemple_traduire_natif_refuse_comme_documente) ... ok
+test_exemples_console_json_surs_rendent_statut_ok (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_exemples_console_json_surs_rendent_statut_ok) ... ok
+test_guide_present_et_lignes_console_extraintes (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_guide_present_et_lignes_console_extraintes) ... ok
+test_help_console_liste_les_groupes_requis (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_help_console_liste_les_groupes_requis) ... ok
+test_sous_commandes_du_guide_existent_dans_le_parseur (tools.tests.interactions.test_doc_exemples.TestDocExemples.test_sous_commandes_du_guide_existent_dans_le_parseur) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.495s
+
+OK
+```
+Temps mesuré : 3,495 s (unittest) / 3,59 s réel avec `/usr/bin/time` (<10 s).
+
+Couverture :
+- 21 lignes de commandes console extraites du guide (lignes 22–25, 40–43, 46–47, 50–51, 54–57, 63–65, 73, 87), toutes parsées par `construire_parseur()` ; 12 groupes/sous-commandes requis présents (`exec`, `sante`, `format`, `action`, `module`, `morpion`, `maths`, `traduire`, `executeur`, `socle`, `promotion`, `session`) + sous-commandes imbriquées vérifiées par inspection des `choices` et `--help` console.
+- 4 commandes JSON extraites (`interaction.rejouer`, `socle.enregistrer`, `promotion.detecter`, `maths.calculer`), toutes dans `C.COMMANDES`.
+- 16 exemples console JSON sûrs exécutés en sous-processus (racine, timeout 10 s, env `DRAVE_SOCLE`/`DRAVE_SESSIONS` retiré) : code 0, `schema:"drave.reponse"`, `statut:"ok"` pour tous (sante, format lire html/rendre/miroir/detecte, action interpreter ×2, module route/substituer, morpion lire, maths calculer/resoudre, exec ×3, socle candidats). Aucun serveur/curl/shell exécuté.
+- 1 exemple `traduire ... --mode natif` (ligne 57) exécuté séparément : code 3, `statut:"refus"`, `refus.code=TRADUCTION_NON_FIDELE` — conforme au refus documenté §5, pas compté comme succès.
+- Vérification disque : 13 `tools/porte-*.sh`, 3 modules `--porte` (`mesure_perf`, `mesure_concurrence`, `diagnostic`), 26 modules unittest de la section 6 actuelle (dont `test_cli_persistance` présent dans le guide modifié en concurrence), tous présents.
+- Contrôles négatifs : `console --json inexistant` → code 5 + message d'usage/erreur d'usage ; `console --json exec --requete` avec commande inconnue → code 5, JSON `statut:"refus"`, `refus.code=COMMANDE_INCONNUE`.
+
+Écarts / observations (guide non modifié) :
+- Ligne 57 (`traduire ... --mode natif`) est un refus attendu documenté, pas un exemple à statut `ok`.
+- Le guide ne contient PAS d'exemple console complet `--json format lire ... --format markdown` ni de commande typée `--json promotion detecter --texte ...` (seulement `exec ... promotion.detecter` ligne 65 et `socle candidats --texte ...` ligne 73) : non inventés, conformément à la consigne d'adapter aux exemples réellement présents.
+- Note : `docs/produit/interactions.md` était déjà modifié dans l'arbre de travail par d'autres sessions (185 lignes au moment du test, ajout de `test_cli_persistance`) ; je n'y ai pas touché, et `git status` ne montre de ma part que `?? tools/tests/interactions/test_doc_exemples.py`.
+
+### 👤 Utilisateur
+
+Background subagent 62ec670d-0849-4e73-bfe0-4245dec0dc27 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résultat A35 transmis à l'agent parent
+
+- **Fichier créé** : `tools/tests/interactions/test_doc_exemples.py` (seul fichier modifié, aucun commit).
+- **Validation** : `python3 -m unittest tools.tests.interactions.test_doc_exemples -v` → **9 tests OK** en **3,495 s** (3,59 s réel).
+- **Exemples vérifiés/exécutés** : 21 lignes console extraites (parseur + `--help`), 4 commandes JSON contrôlées dans `C.COMMANDES`, 16 exemples console JSON sûrs exécutés (code 0, `statut:"ok"`), 1 refus documenté `TRADUCTION_NON_FIDELE` (ligne 57, code 3), 2 contrôles négatifs (code 5 et `COMMANDE_INCONNUE`), 13 scripts `porte-*`, 3 modules `--porte` et 26 modules unittest vérifiés sur disque.
+- **Écarts** : aucun exemple faux ou obsolète détecté ; le guide ne fournit pas d'exemple complet `format lire ... markdown` ni de commande typée `promotion detecter`, donc non inventés. Le guide était déjà modifié concurremment par d'autres sessions, sans intervention de ma part.
+
+### 👤 Utilisateur
+
+Agent 329e2c2b-74e7-4ed0-b094-d42c74b992dd sent a message: 
+A17 TERMINÉ — 5 formats / 8 modules, tout vert, aucun commit.
+
+FICHIERS MODIFIÉS (par moi) :
+- tools/interactions/formats.py : classe `Xml` (id `xml`), échappement strict `& < >` + `\r`→`&#13;`, lecture `ET.fromstring` schéma fermé (racine document sans attribut, enfants exactement titre/paragraphes/liste dans l'ordre, p/item uniquement, aucun attribut/texte inattendu/commentaire/PI/balise inconnue → `Refus("FORMAT_ILLISIBLE")`, ParseError/ValueError/LookupError/TypeError rattrapés), `score_detection` préfixe `<?xml` ou `<document` après `lstrip` → 0.9 sinon 0.0, `_CLASSES["xml"]`, docstrings de comptage mises à jour.
+- tools/interactions/formats.json : entrée `xml` ajoutée en 5e position (capacités toutes true, refus FORMAT_INCONNU/FORMAT_ILLISIBLE/CORPS_INVALIDE).
+- tools/interactions/modules.json : module `format.xml` ajouté (même contrat que format.markdown, domaine `presentation.xml`, formats `["xml"]`, actions [], refus identiques).
+- tools/interactions/modules.py : porte 7→8 modules + boucle formats ajoute `xml`. (Aucun texte doc ne contenait « 7 » ; rien d'autre à corriger dans ce fichier.)
+- tools/tests/interactions/test_formats.py : liste attendue = 5 formats avec `xml`.
+- tools/tests/interactions/test_modules.py : len 8 + boucle de routage avec `xml`.
+- tools/tests/interactions/test_proprietes_formats.py (autorisé) : FORMATS_ATTENDUS + `xml`, docstring 4→5.
+- tools/tests/interactions/test_invariants_registres.py (autorisé) : FORMATS_PILOTES + `xml`, `len(entrees)==5`, docstring 4→5, test renommé `test_cinq_formats_avec_toutes_capacites_true`.
+FICHIER CRÉÉ :
+- tools/tests/interactions/test_format_xml.py : 7 tests (rendu exact, éléments vides, lire/rendre/miroir/empreinte, échappement strict & roundtrip sans double échappement, détection, refus nommés, contrôle négatif).
+
+AUTRES TESTS VÉRIFIÉS : test_schemas_commandes, test_fuzz_adversarial, test_ui_exemples, test_diagnostic, test_interaction → 27 tests OK en 1.014s. Aucun autre test à corriger (fuzz adversarial passe sans ajout de xml à FIDS_ESSENCE ; je ne l'ai pas modifié).
+
+SORTIES EXACTES DES PORTES :
+1) bash tools/porte-format.sh
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 5 formats (console-texte, html, json-rsn, markdown, xml), miroir, invariance, refus nommés
+✅ porte format verte
+2) bash tools/porte-modules.sh
+=== PORTE I05 — MODULES ===
+  ✅ tests Ran 6 tests
+  ✅ porte modules verte : 8 modules, domaine D, routage et substitution
+✅ porte modules verte
+3) bash tools/porte-corpus-interactions.sh
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 5 formats, 12 actions × 3 surfaces, sondes format=0.2 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+4) bash tools/porte-i07-robustesse.sh
+=== PORTE I07 ROBUSTESSE — CORPUS ÉLARGI ET FOLDS ===
+  ✅ tests Ran 3 tests
+  ✅ porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.2 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60
+✅ porte robustesse I07 verte
+
+UNITTEST DEMANDÉ :
+python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_modules tools.tests.interactions.test_format_xml tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_invariants_registres -v
+→ Ran 45 tests in 0.419s / OK (test_formats 6, test_modules 6, test_format_xml 7, test_proprietes_formats 7, test_invariants_registres 19).
+
+SORTIES EXACTES DES MESURES :
+- formats --mesure /tmp/a17-i01.json :
+  mesure formats : 24 documents × 5 formats
+  miroir 120/120 · invariance 24/24 · fuites 0 · collisions 0
+  sonde format 0.2 (hasard 0.2) · sonde classe 1.0 (hasard 0.5)
+  refus justes 6/6
+  écrit : /tmp/a17-i01.json
+- modules --mesure /tmp/a17-i05.json :
+  mesure modules : 8 modules (5 formats, 3 actions)
+  routes 8/8 · domaines 8/8 · hors domaine 2/2
+  substituables 13/13 · contrat différent 1/1 · refus justes 7/7
+  écrit : /tmp/a17-i05.json
+- corpus_interactions --mesure /tmp/a17-i07.json :
+  corpus : 12 docs × 5 formats = 60 surfaces · invariance 12/12 · collisions 0
+  sondes : format 0.2 (hasard 0.2) · fuite 1.0 · classe 1.0 · mélangée 0.0
+  actions : 36/36 interprétations · parité 12/12 · refus 6/6
+  écrit : /tmp/a17-i07.json
+- corpus_interactions --mesure-robustesse /tmp/a17-i07r.json :
+  robustesse I07 : 60 docs × 3 classes × 5 folds
+  format moyen 0.2 (max 0.2) · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60 · collisions 0
+  contrôles 6/6 · actions 36/36 · parité 12/12
+  écrit : /tmp/a17-i07r.json
+
+CHIFFRES EXACTS DES 4 JSON /tmp :
+A) /tmp/a17-i01.json : schema drave.mesure.formats v1 ; n_documents 24 ; n_formats 5 ; formats [console-texte, html, json-rsn, markdown, xml] ; rendus 120 ; miroir_exacts 120 ; invariance_exacte 24 ; fuites_format 0 ; collisions 0 ; sonde_format {n_train 80, n_test 40, classes 5, exactitude 0.2, hasard 0.2, 40 prévisions toutes console-texte} ; sonde_classe {n_train 16, n_test 8, classes [classe-a, classe-b], exactitude 1.0, hasard 0.5, 8 prévisions classe-b} ; refus {format_inconnu true, surface_vide true, html_balise_inconnue true, json_flottant true, corps_flottant true, corps_cle_inconnue true}. Miroirs 120/120, invariance 24/24.
+B) /tmp/a17-i05.json : schema drave.mesure.modules v1 ; n_modules 8 ; n_formats 5 ; n_actions 3 ; routes_ok 8/8 ; domaines_ok 8/8 ; hors_domaine_ok 2/2 ; substituables_ok 13/13 ; contrat_different_ok 1 ; refus {module_inconnu, requete_cle_inconnue, requete_sans_cible, action_inconnue, regime_inconnu, domaine_hors_format, substitution_inconnue} tous true (7/7).
+C) /tmp/a17-i07.json : schema drave.mesure.corpus_interactions v1 ; formats {documents 12, formats 5, surfaces 60, paires_equivalentes_ok 12, paires_negatives 66, collisions 0} ; sondes {format: n_train 40, n_test 20, classes 5, exactitude 0.2, hasard 0.2, 20 prévisions console-texte ; format_fuite: n_train 40, n_test 20, classes 5, exactitude 1.0, hasard 0.2, 20 prévisions cycle console-texte/html/json-rsn/markdown/xml ×4 ; classe: n_train 8, n_test 4, classes 2, exactitude 1.0, hasard 0.5, 4 prévisions classe-b ; classe_melangee: n_train 8, n_test 4, classes 2, exactitude 0.0, hasard 0.5, 4 prévisions classe-a} ; actions {n 12, surfaces 36, interpretations_ok 36, parite_actions 12, empreintes_uniques 12, refus 6/6 tous true} ; controles {sonde_format_au_hasard true, sonde_format_fuite_attrapee true, sonde_classe_reussit true, sonde_classe_melangee_chute true}.
+D) /tmp/a17-i07r.json : schema drave.mesure.corpus_interactions.robustesse v1 ; n_docs 60 ; classes 3 [classe-a, classe-b, classe-c] ; folds 5 ; seuils {format_max 0.45, classe_min 0.85, melangee_max 0.5, fuite_min 0.9, chute_min 0.4} ; par_fold 0..4 identiques : n_test 12, format 0.2, format_fuite 1.0, classe 1.0, classe_melangee 0.0 ; agregats {format_moyen 0.2, format_max 0.2, format_fuite_moyen 1.0, format_fuite_min 1.0, classe_moyen 1.0, classe_min 1.0, classe_melangee_moyen 0.0, classe_melangee_max 0.0} ; invariance 60/60 ; collisions 0 ; actions {n 12, interpretations_ok 36, surfaces 36, parite 12} ; controles 6/6 tous true {format_au_hasard, format_fuite_attrapee, classe_reussit, melangee_chute, invariance_complete, aucune_collision}.
+
+LIMITES : pas de porte-natif-multisurface (non lancée, comme demandé) ; XML 1.0 ne peut pas représenter les caractères de contrôle interdits (NUL, etc.) dans le rendu — non requis/non testé ; le schéma strict refuse aussi le texte structurel/indentation et les commentaires/PI ; formats.py portait déjà des modifications indexées d'une autre session, mes ajouts sont non indexés ; aucun commit, docs/reports/journal/AGENTS/actions.py/commandes.py intacts.
+
+### 👤 Utilisateur
+
+Background subagent 329e2c2b-74e7-4ed0-b094-d42c74b992dd finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Clôture : synthèse A17 et résultats exacts
+
+Mission A17 terminée : **5 formats / 8 modules**, tout vert, **aucun commit**.
+
+## Fichiers modifiés / créés
+
+**Modifiés par moi**
+- `tools/interactions/formats.py` : classe `Xml` (`id="xml"`), échappement strict `& < >` + `\r` → `&#13;`, lecture `ET.fromstring` avec schéma fermé et refus `FORMAT_ILLISIBLE`, détection préfixe `<?xml` / `<document` → 0.9, `_CLASSES["xml"]`, docstrings de comptage à jour.
+- `tools/interactions/formats.json` : entrée `xml` (5ᵉ position), capacités toutes `true`, refus `FORMAT_INCONNU/FORMAT_ILLISIBLE/CORPS_INVALIDE`.
+- `tools/interactions/modules.json` : module `format.xml`, domaine `presentation.xml`, formats `["xml"]`, même contrat que `format.markdown`.
+- `tools/interactions/modules.py` : 7→8 modules dans `porte()`, boucle formats avec `xml`.
+- `tools/tests/interactions/test_formats.py` : liste attendue 5 formats avec `xml`.
+- `tools/tests/interactions/test_modules.py` : `len == 8`, routage avec `xml`.
+- `tools/tests/interactions/test_proprietes_formats.py` (autorisé) : `FORMATS_ATTENDUS` + `xml`, docstring 4→5.
+- `tools/tests/interactions/test_invariants_registres.py` (autorisé) : `FORMATS_PILOTES` + `xml`, `len(entrees)==5`, docstring 4→5, test renommé `test_cinq_formats_avec_toutes_capacites_true`.
+
+**Créé**
+- `tools/tests/interactions/test_format_xml.py` : 7 tests (rendu exact, éléments vides, lire/rendre/miroir/empreinte, échappement strict + roundtrip sans double échappement, détection, refus nommés, contrôle négatif).
+
+## Portes — sorties exactes
+
+```
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 5 formats (console-texte, html, json-rsn, markdown, xml), miroir, invariance, refus nommés
+✅ porte format verte
+```
+```
+=== PORTE I05 — MODULES ===
+  ✅ tests Ran 6 tests
+  ✅ porte modules verte : 8 modules, domaine D, routage et substitution
+✅ porte modules verte
+```
+```
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 5 formats, 12 actions × 3 surfaces, sondes format=0.2 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+```
+```
+=== PORTE I07 ROBUSTESSE — CORPUS ÉLARGI ET FOLDS ===
+  ✅ tests Ran 3 tests
+  ✅ porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.2 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60
+✅ porte robustesse I07 verte
+```
+
+## Unittest demandé
+
+`python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_modules tools.tests.interactions.test_format_xml tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_invariants_registres -v`
+
+→ **Ran 45 tests in 0.419s — OK** (6 + 6 + 7 + 7 + 19).
+
+Tests complémentaires vérifiés : `test_schemas_commandes`, `test_fuzz_adversarial`, `test_ui_exemples`, `test_diagnostic`, `test_interaction` → **Ran 27 tests in 1.014s — OK**. Aucun autre test à corriger.
+
+## Mesures — sorties et chiffres exacts
+
+**`/tmp/a17-i01.json`**
+- 24 documents × 5 formats ; 120 rendus ; **miroir 120/120**, **invariance 24/24**, fuites 0, collisions 0.
+- `sonde_format` : n_train 80, n_test 40, classes 5, exactitude **0.2**, hasard **0.2**, 40 prévisions `console-texte`.
+- `sonde_classe` : n_train 16, n_test 8, classes 2, exactitude **1.0**, hasard **0.5**, 8 prévisions `classe-b`.
+- `refus` : 6/6 `true` (`format_inconnu`, `surface_vide`, `html_balise_inconnue`, `json_flottant`, `corps_flottant`, `corps_cle_inconnue`).
+
+**`/tmp/a17-i05.json`**
+- n_modules **8**, n_formats **5**, n_actions **3**.
+- **routes 8/8**, **domaines 8/8**, hors domaine **2/2**, **substituables 13/13**, contrat différent **1/1**, refus **7/7** (tous `true`).
+
+**`/tmp/a17-i07.json`**
+- formats : documents 12, formats 5, **surfaces 60**, paires équivalentes 12, paires négatives 66, collisions 0.
+- sondes : format exactitude **0.2** (hasard 0.2, 20 prévisions) ; format_fuite **1.0** (hasard 0.2, cycle des 5 formats ×4) ; classe **1.0** (hasard 0.5) ; classe_mélangée **0.0** (hasard 0.5).
+- actions : n 12, surfaces 36, interprétations 36/36, parité 12/12, empreintes uniques 12, refus 6/6.
+- contrôles : 4/4 `true`.
+
+**`/tmp/a17-i07r.json`**
+- 60 docs, 3 classes, 5 folds ; chaque fold : n_test 12, format 0.2, format_fuite 1.0, classe 1.0, mélangée 0.0.
+- agrégats : format_moyen 0.2, format_max 0.2, fuite_moyen/min 1.0, classe_moyen/min 1.0, mélangée_moyen/max 0.0.
+- invariance **60/60**, collisions 0 ; actions 12, interprétations 36/36, parité 12/12 ; contrôles **6/6** `true`.
+
+## Limites
+- `porte-natif-multisurface` non lancée, comme demandé.
+- XML 1.0 ne peut pas représenter les caractères de contrôle interdits (NUL, etc.) au rendu ; non requis/non testé.
+- Le schéma strict refuse aussi le texte structurel/indentation et les commentaires/PI.
+- `formats.py` portait déjà des modifications indexées d'une autre session ; mes ajouts sont non indexés. Aucun fichier hors périmètre autorisé n'a été touché, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Attente du commit A29/A30 puis mesure I09/I09b sur 5 formats et 8 modules
+
+- **job_output** `{"job_id": "bash-483", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 ba687e208] Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres
+ 35 files changed, 4764 insertions(+), 87 deletions(-)
+ create mode 100644 journal/sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/digest.md
+ create mode 100644 journal/sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/digest.md
+ create mode 100644 reports/i10d-concurrence.json
+ create mode 100644 reports/rapport-i10d-concurrence.md
+ create mode 100644 tools/interfaces/mesure_concurrence.py
+ create mode 100644 tools/tests/interactions/test_concurrence.py
+ create mode 100644 tools/tests/interactions/test_fuzz_adversarial.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -3 --oneline; git status --short | head -30; date '+%Y-%m-%d %H:%M %Z'", "description": "Check commit status and working tree after A17/A35"}`
+
+  ```
+ba687e208 Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres
+91136238b N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3
+a800c02a8 Programme I — A31 invariants registres (19 tests, 0 anomalie), A32 UI exemples/sécurité (3 tests)
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M reports/rapport-i10-interfaces.md
+ M tools/interactions/formats.json
+ M tools/interactions/formats.py
+ M tools/interactions/modules.json
+ M tools/interactions/modules.py
+ M tools/interfaces/commandes.py
+ M tools/tests/interactions/test_formats.py
+ M tools/tests/interactions/test_invariants_registres.py
+ M tools/tests/interactions/test_modules.py
+ M tools/tests/interactions/test_proprietes_formats.py
+?? tools/tests/interactions/test_cli_persistance.py
+?? tools/tests/interactions/test_doc_exemples.py
+?? tools/tests/interactions/test_format_xml.py
+2026-12-16 13:34 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure I09/I09b sur 5 formats en arrière-plan et intégration A17 (XML, 8 modules) dans les rapports
+
+- **bash** `{"command": "python3 -m tools.interactions.natif_multisurface --mesure /tmp/i09_5f.json && python3 -m tools.interactions.drvm_modeles --mesure /tmp/i09c_5f.json", "description": "Measure I09 and DRVM models with five formats", "run_in_background": true}`
+
+  ```
+started background job bash-485
+  ```
+
+- **bash** `{"command": "cp /tmp/a17-i01.json reports/i01-formats.json; cp /tmp/a17-i05.json reports/i05-modules.json; cp /tmp/a17-i07.json reports/i07-corpus-interactions.json; cp /tmp/a17-i07r.json reports/i07-robustesse.json\npython3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new, count=0):\n    p=P … [8167 caractères tronqués]`
+
+  ```
+1974 docs/pilotage/en-cours.md
+  en-cours · 1974 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des portes et tests A17/A35/A36 pendant la mesure I09/I09b (5 formats)
+
+- **bash** `{"command": "for p in format modules corpus-interactions i07-robustesse interfaces i10b-parite i12; do out=$(bash tools/porte-$p.sh 2>&1); echo \"$p code=$? $(printf '%s\\n' \"$out\" | tail -1)\"; done\npython3 -m unittest tools.tests.interactions.test_format_xml tools.tests.interactions.test_doc_ex … [510 caractères tronqués]`
+
+  ```
+format code=0 ✅ porte format verte
+modules code=0 ✅ porte modules verte
+corpus-interactions code=0 ✅ porte corpus interactions verte
+i07-robustesse code=0 ✅ porte robustesse I07 verte
+interfaces code=0 ✅ porte interfaces verte
+i10b-parite code=0 ✅ porte I10b verte
+i12 code=0 ✅ porte I12 verte
+tests code=0  OK   ✅ porte diagnostic verte : 15/15 contrôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustements A17/A35/A36 dans les rapports et lecture des mesures I09 (5 formats)
+
+- **job_output** `{"job_id": "bash-485", "wait": false}`
+
+  ```
+N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  N1 format — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.2 → classique
+  N2 classe — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N3 politique — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : /tmp/i09_5f.json
+[status: running]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i01-formats.md',\"**A20a — propr … [2082 caractères tronqués]`
+
+  ```
+2026-12-16 13:35 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la comparaison DRVM (5 formats) et préparation des rapports I09/I09b
+
+- **job_output** `{"job_id": "bash-485", "wait": true, "timeout_ms": 120000}`
+
+  ```
+work/n2h/base-propre.drvm N1 format 1.0 vs 0.2→classique · N2 classe 1.0 vs 0.5→classique · N3 politique 1.0 vs 0.5→classique appels=18
+work/n2k/base-multi.drvm N1 format 1.0 vs 0.2→classique · N2 classe 1.0 vs 1.0→classique · N3 politique 1.0 vs 0.5→classique appels=18
+work/n2j/base-nonambigu.drvm N1 format 1.0 vs 0.6→classique · N2 classe 1.0 vs 0.5→classique · N3 politique 1.0 vs 1.0→classique appels=18
+contrôles {'aucun_ne_bat_classique': True, 'blocages_nommes': True}
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('/tmp/i09_5f.json'))\nprint('ref ab:', [(x['tache'],x['n'],x['classique'],x['neuronal']) for x in d['ab'] if 'DRVM' not in x['tache']])\nprint('drvm ab:', [(x['tache'],x['n'],x['classique'],x['neuronal']) for x in d['drvm']['ab']], 'appels … [236 caractères tronqués]`
+
+  ```
+ref ab: [('N1 format (surface→format)', 20, 1.0, 1.0), ('N2 classe (corps→classe)', 4, 1.0, 1.0), ('N3 politique (état→coup)', 10, 1.0, 0.4)]
+drvm ab: [('N1 format — DRVM réel (features top-5)', 5, 1.0, 0.2), ('N2 classe — DRVM réel (features top-5)', 2, 1.0, 0.5), ('N3 politique — DRVM réel (features top-5)', 2, 1.0, 0.5)] appels 18
+phi 12 12 drvm phi 2 2
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration A17 (XML), A35 (guide), A36 (CLI) et rapports I09/I09b sur 5 formats, puis commit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\na=json.load(open('/tmp/i09_5f.json')); b=json.load(open('/tmp/i09c_5f.json')); a['modeles']=b\nPath('reports/i09-drvm.json').write_text(json.dumps(a,ensure_ascii=False,indent=1)+'\\n',encoding='utf-8')\nPath('reports/i09-natifs-mu … [3586 caractères tronqués]`
+
+  ```
+MISSING docs/pilotage/backlog/I09-natifs-multisurfaces.md 0,5/0,5/0,5
+MISSING docs/produit/interactions.md classique 1,0 vs 0,5/0,5/0,5
+docs/produit/interactions.md:132:| **I06 socle** | `socle.*` | dictionnaire `socle-v1`, fidélité/déterminisme/traçabilité 10/10, 2 candidats, 7/7 refus ([rapport](../../reports/rapport-i06-socle.md)) | pilote local, pas de FUSE/POC E2 branché |
+docs/produit/interactions.md:135:| **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,5/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) | **partiel** : tête native hors DRVM, `torch` absent |
+docs/pilotage/roadmap.md:51:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossi
+… [7093 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage des dernières valeurs obsolètes (5 formats/8 modules) et vérification finale avant commit
+
+- **bash** `{"command": "grep -rn \"0,5/0,5/0,5\\|0,25\\|96/96\\|7 modules\\|7/7\\|240 surfaces\\|180 surfaces\\|48 surfaces\" reports/rapport-i0[1-9]*.md reports/rapport-i10*.md docs/pilotage/backlog/I0*.md docs/pilotage/backlog/I10*.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilot … [139 caractères tronqués]`
+
+  ```
+reports/rapport-i04-executeur.md:6:> `rejoue: true`), **4/4** annulations (actions annulables), **7/7** refus nommés, **rejeu**
+reports/rapport-i04-executeur.md:25:| refus nommés | **7/7** | permission, confirmation, effet non vérifiable, budget, précondition, annulation interdite, annulation inconnue |
+reports/rapport-i05-modules.md:6:> de même contrat, **1/1** refus de contrat différent, **7/7** refus nommés.
+reports/rapport-i05-modules.md:18:**A17 — module `format.xml` (16/12)** : 5ᵉ format XML ajouté au registre ; **8 modules** (5 formats, 3 actions), **8/8** routes, **8/8** domaines, **13/13** substitutions (10 paires de formats + 3 paires d'actions), refus 7/7.
+reports/rapport-i05-modules.md:30:| refus nommés | **7/7** | module inconnu, clé de requête inconnue, requête sans cible, action inconnue, régime inconnu, domaine hors format, substitution inconnue |
+reports/rapport-i07-corpus-interactions.md:1:# I07 — Corpus et sondes : invariance 12/12, sonde format 0,25 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0
+docs/pilotage/backlog/I04-executeur.md:28:idempotences, **4/4** annulations, **7/7** refus nommés, rejeu identique. Porte
+docs/pilotage/backlog/I05-modules.md:4:> **Lig
+… [4671 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage final des valeurs et porte native I09 sur 5 formats
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new),encoding='utf-8')\nrep('reports/rapport-i07-corpus-interactions.md',\"sond … [1903 caractères tronqués]`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+  ✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A17 XML, A35 guide, A36 CLI et rapports I09 sur 5 formats
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('- **Heartbeat** : 2026-12-16 13:40 EST','- **Heartbeat** : 2026-12-16 13:50 EST')\ns += \"\\n## V … [2750 caractères tronqués]`

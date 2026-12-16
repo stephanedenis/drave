@@ -49,7 +49,7 @@ CODES_DEPENDANCE = {"DEPENDANCE_ABSENTE", "PROFESSEUR_INDISPONIBLE", "CLE_ABSENT
 STATUTS = ("ok", "refus", "indisponible", "erreur")
 
 _SOCLE_PATH: str | None = os.environ.get("DRAVE_SOCLE") or None
-_STORE: SES.SessionStore = SES.SessionStore()
+_STORE: SES.SessionStore = SES.SessionStore(chemin=os.environ.get("DRAVE_SESSIONS") or None)
 _VERROU_SOCLE = threading.Lock()
 
 

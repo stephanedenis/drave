@@ -1,8 +1,8 @@
-# I07 — Corpus et sondes : invariance 12/12, sonde format 0,25 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0
+# I07 — Corpus et sondes : invariance 12/12, sonde format 0,2 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0
 
 > **Ligne de roadmap** : I1.3 · **Date** : 2026-12-16 · **Verdict** : ✅ **le corpus et les sondes
-> séparent le format du sens** — 12 documents neutres × 4 formats = 48 surfaces, **invariance
-> 12/12**, **0 collision** ; **sonde de format 0,25** (hasard 0,25), **fuite injectée
+> séparent le format du sens** — 12 documents neutres × 5 formats = 60 surfaces, **invariance
+> 12/12**, **0 collision** ; **sonde de format 0,2** (hasard 0,2), **fuite injectée
 > attrapée à 1,0** ; **sonde de classe 1,0**, **étiquettes mélangées 0,0** ; 12 actions ×
 > 3 surfaces : **36/36** interprétations, **parité 12/12**, **refus 6/6**.
 >
@@ -18,10 +18,10 @@
 
 | mesure | résultat | conditions |
 |---|---:|---|
-| corpus formats | 12 docs × 4 formats = **48** surfaces | documents construits par le code, deux classes lexicales |
-| paires équivalentes | **12/12** | même document dans 4 formats → même empreinte |
+| corpus formats | 12 docs × 5 formats = **60** surfaces | documents construits par le code, deux classes lexicales |
+| paires équivalentes | **12/12** | même document dans 5 formats → même empreinte |
 | collisions négatives | **0** | 12 corps distincts → 12 empreintes distinctes |
-| **sonde de format** (corps → format) | **0,25** | Naïve Bayes, découpage **par document** (8 train / 4 test) |
+| **sonde de format** (corps → format) | **0,2** | Naïve Bayes, découpage **par document** (8 train / 4 test) |
 | **sonde format avec fuite** (contrôle négatif) | **1,0** | format injecté dans le corps : la sonde **l'attrape** |
 | **sonde de classe** (corps → classe) | **1,0** | même features, même découpage |
 | **sonde de classe, étiquettes mélangées** | **0,0** | classes inversées côté train : la sonde chute |
@@ -48,10 +48,10 @@ déterministes (`corpus_deterministe`).
 ## Ce qui pourrait le rendre faux
 
 - **corpus synthétique** : 12 documents construits, deux classes lexicales volontairement
-  distinctes, quatre formats pilotes. Ce n'est pas un corpus de documents réels ; le succès de la
+  distinctes, cinq formats pilotes. Ce n'est pas un corpus de documents réels ; le succès de la
   sonde de classe mesure la séparation lexicale du corpus, pas la qualité d'un modèle.
 - **sonde Naïve Bayes** : une sonde plus puissante ou un corpus déséquilibré par format pourrait
-  changer les chiffres ; le découpage par document et l'équilibre 4 formats sont la garde.
+  changer les chiffres ; le découpage par document et l'équilibre 5 formats sont la garde.
 - **le contrôle « fuite » injecte le format dans le corps** comme une clé `_format_injecte` ;
   c'est un test de la sonde, pas une fuite du système réel.
 - **12 actions** : 3 capacités pilotes ; la couverture d'actions réelles reste à faire.

@@ -109,6 +109,11 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A35 (16/12)** : `test_doc_exemples.py` (9 tests, 3,5 s) : 21 lignes console du guide parsées, 4 commandes JSON dans `C.COMMANDES`, 16 exemples console exécutés en sous-processus (statut `ok`), 1 refus documenté `TRADUCTION_NON_FIDELE`, 2 contrôles négatifs, 13 portes/3 modules/26 tests du guide présents.
+- **A36 (16/12)** : la console CLI lit `DRAVE_SESSIONS` et `DRAVE_SOCLE` : les sessions et le
+  socle persistent entre processus (`test_cli_persistance.py` : 2 tests, 0,82 s ; création dans
+  un processus, lecture/audit dans un second ; fichier sessions `0600` ; contrôle négatif
+  `SESSION_INCONNUE` sans la variable).
 - **A29/A30 (16/12)** : `rapport-i10d-concurrence.md` / `i10d-concurrence.json` — 8 threads ×
   20 = **160/160** POST `maths.calculer` (p50 ~8 ms, p95 ~14 ms, 136–141 req/s), 8 × 5 =
   **40/40 sessions** (40 ids uniques, persistance + reprise 40/40), contrôle négatif **40/40**
@@ -135,5 +140,5 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   professeur indisponible, ce qui est exercé) + 6 contrôles négatifs + validateur cassé rejeté ;
   note : `charger_schemas()` écrase `drave.annotation` (v1 puis v2, v2 gagne) — non bloquant,
   les `rsn_source` de `traduire` portent v1 et ne sont pas des enveloppes de réponse.
-  `tools/interactions/diagnostic.py` : **14/14** contrôles (formats, modules, routes, schémas,
+  `tools/interactions/diagnostic.py` : **15/15** contrôles (5 formats, 8 modules) (formats, modules, routes, schémas,
   34 commandes, dictionnaire valide, refus dictionnaire invalide), 3 tests, CLI `--porte`/`--json`.

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""formats.py — I01 : le contrat `BlocFormat`, le registre et quatre formats pilotes.
+"""formats.py — I01 : le contrat `BlocFormat`, le registre et cinq formats pilotes.
 
 Un **format** est une **surface** comme une langue : il rend un corps neutre en surface et le
-relit ; le format vit dans l'**annotation**, jamais dans le corps. Quatre formats pilotes :
-`console-texte`, `html`, `json-rsn`, `markdown`. Le contrat est dans
+relit ; le format vit dans l'**annotation**, jamais dans le corps. Cinq formats pilotes :
+`console-texte`, `html`, `json-rsn`, `markdown`, `xml`. Le contrat est dans
 [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.1 et la
 fiche [`I01-formats.md`](../../docs/pilotage/backlog/I01-formats.md).
 
@@ -19,6 +19,7 @@ import html as _html
 import json
 import pathlib
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from typing import Any
 
@@ -306,11 +307,114 @@ class Markdown(FormatBase):
         return "\n".join(morceaux) + "\n"
 
 
+def _echappe_xml(s: str) -> str:
+    """Échappe strictement le texte XML ; `\\r` devient une référence pour survivre au parsing."""
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace("\r", "&#13;"))
+
+
+class Xml(FormatBase):
+    id = "xml"
+
+    def score_detection(self, surface: str) -> float:
+        t = surface.lstrip()
+        if t.startswith(("<?xml", "<document")):
+            return 0.9
+        return 0.0
+
+    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+        try:
+            parseur = ET.XMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+            racine = ET.fromstring(surface, parser=parseur)
+        except (ET.ParseError, ValueError, LookupError, TypeError) as exc:
+            raise Refus("FORMAT_ILLISIBLE", f"XML invalide : {exc}") from exc
+        titre, paragraphes, liste = _lire_document_xml(racine)
+        return {"type": "document", "titre": titre, "paragraphes": paragraphes,
+                "liste": liste}, langue
+
+    def rendre(self, corps: dict, langue: str | None = None) -> str:
+        titre = _echappe_xml(corps["titre"])
+        paragraphes = "".join(f"<p>{_echappe_xml(p)}</p>" for p in corps["paragraphes"])
+        liste = "".join(f"<item>{_echappe_xml(x)}</item>" for x in corps["liste"])
+        return (
+            '<?xml version="1.0" encoding="utf-8"?>\n'
+            f"<document><titre>{titre}</titre>"
+            f"<paragraphes>{paragraphes}</paragraphes>"
+            f"<liste>{liste}</liste></document>\n"
+        )
+
+
+def _refuse_xml(message: str) -> None:
+    raise Refus("FORMAT_ILLISIBLE", message)
+
+
+def _verifie_element_simple(el: ET.Element, role: str) -> str:
+    """Un élément feuille sans attribut ni enfant, dont seul le texte est permis."""
+    if not isinstance(el.tag, str):
+        _refuse_xml(f"balise XML inconnue dans <{role}>")
+    if el.attrib:
+        _refuse_xml(f"attribut interdit sur <{role}> : {sorted(el.attrib)}")
+    if len(el):
+        _refuse_xml(f"balise inconnue dans <{role}>")
+    return el.text or ""
+
+
+def _lire_document_xml(racine: ET.Element) -> tuple[str, list[str], list[str]]:
+    """Schéma XML fermé : `document` > `titre`, `paragraphes`/`p`, `liste`/`item`."""
+    if not isinstance(racine.tag, str) or racine.tag != "document":
+        _refuse_xml(f"racine XML attendue <document>, reçue <{racine.tag}>")
+    if racine.attrib:
+        _refuse_xml(f"attribut interdit sur <document> : {sorted(racine.attrib)}")
+    if racine.text:
+        _refuse_xml("texte inattendu dans <document>")
+    enfants = list(racine)
+    tags = [e.tag for e in enfants]
+    for tag in tags:
+        if not isinstance(tag, str) or tag not in {"titre", "paragraphes", "liste"}:
+            _refuse_xml(f"balise XML inconnue : {tag!r}")
+    if "titre" not in tags:
+        _refuse_xml("titre absent du XML")
+    for attendu in ("titre", "paragraphes", "liste"):
+        if tags.count(attendu) != 1:
+            _refuse_xml(f"<{attendu}> doit apparaître exactement une fois dans <document>")
+    if tags != ["titre", "paragraphes", "liste"]:
+        _refuse_xml(f"ordre des enfants de <document> invalide : {tags}")
+    for enfant in enfants:
+        if enfant.tail:
+            _refuse_xml("texte inattendu entre les enfants de <document>")
+    titre_el, paragraphes_el, liste_el = enfants
+    titre = _verifie_element_simple(titre_el, "titre")
+    paragraphes: list[str] = []
+    if paragraphes_el.attrib:
+        _refuse_xml(f"attribut interdit sur <paragraphes> : {sorted(paragraphes_el.attrib)}")
+    if paragraphes_el.text:
+        _refuse_xml("texte inattendu dans <paragraphes>")
+    for enfant in paragraphes_el:
+        if not isinstance(enfant.tag, str) or enfant.tag != "p":
+            _refuse_xml(f"balise XML inconnue dans <paragraphes> : {enfant.tag!r}")
+        if enfant.tail:
+            _refuse_xml("texte inattendu entre les <p>")
+        paragraphes.append(_verifie_element_simple(enfant, "p"))
+    liste: list[str] = []
+    if liste_el.attrib:
+        _refuse_xml(f"attribut interdit sur <liste> : {sorted(liste_el.attrib)}")
+    if liste_el.text:
+        _refuse_xml("texte inattendu dans <liste>")
+    for enfant in liste_el:
+        if not isinstance(enfant.tag, str) or enfant.tag != "item":
+            _refuse_xml(f"balise XML inconnue dans <liste> : {enfant.tag!r}")
+        if enfant.tail:
+            _refuse_xml("texte inattendu entre les <item>")
+        liste.append(_verifie_element_simple(enfant, "item"))
+    return titre, paragraphes, liste
+
+
 _CLASSES: dict[str, type[FormatBase]] = {
     "console-texte": ConsoleTexte,
     "html": Html,
     "json-rsn": JsonRsn,
     "markdown": Markdown,
+    "xml": Xml,
 }
 _REGISTRE: dict | None = None
 
@@ -474,7 +578,7 @@ def miroir(surface: str, format_id: str | None = None, langue: str | None = None
 # --------------------------------------------------------------------------- mesure et porte
 
 def _documents_mesure() -> list[dict]:
-    """Corpus synthétique déterministe : 24 documents, deux classes lexicales, 4 formats."""
+    """Corpus synthétique déterministe : 24 documents, deux classes lexicales, 5 formats."""
     vocab_a = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta"]
     vocab_b = ["etoile", "lune", "soleil", "riviere", "montagne", "foret"]
     docs = []
@@ -572,7 +676,7 @@ def mesurer() -> dict:
 
 
 def porte() -> int:
-    """La porte I01 : quatre formats, miroir, invariance, refus."""
+    """La porte I01 : cinq formats, miroir, invariance, refus."""
     docs = _documents_mesure()[:3]
     formats = formats_ids()
     erreurs: list[str] = []

@@ -1447,3 +1447,98 @@ A  tools/tests/interactions/test_fuzz_adversarial.py
 … [83 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Envoi du résultat complet au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A17 TERMINÉ — 5 formats / 8 modules, tout vert, aucun commit.\n\nFICHIERS MODIFIÉS (par moi) :\n- tools/interactions/formats.py : classe `Xml` (id `xml`), échappement strict `& < >` + `\\r`→`&#13;`, lecture `ET.fromstring` schéma fermé … [7557 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture : synthèse A17 et résultats exacts
+
+Mission A17 terminée : **5 formats / 8 modules**, tout vert, **aucun commit**.
+
+## Fichiers modifiés / créés
+
+**Modifiés par moi**
+- `tools/interactions/formats.py` : classe `Xml` (`id="xml"`), échappement strict `& < >` + `\r` → `&#13;`, lecture `ET.fromstring` avec schéma fermé et refus `FORMAT_ILLISIBLE`, détection préfixe `<?xml` / `<document` → 0.9, `_CLASSES["xml"]`, docstrings de comptage à jour.
+- `tools/interactions/formats.json` : entrée `xml` (5ᵉ position), capacités toutes `true`, refus `FORMAT_INCONNU/FORMAT_ILLISIBLE/CORPS_INVALIDE`.
+- `tools/interactions/modules.json` : module `format.xml`, domaine `presentation.xml`, formats `["xml"]`, même contrat que `format.markdown`.
+- `tools/interactions/modules.py` : 7→8 modules dans `porte()`, boucle formats avec `xml`.
+- `tools/tests/interactions/test_formats.py` : liste attendue 5 formats avec `xml`.
+- `tools/tests/interactions/test_modules.py` : `len == 8`, routage avec `xml`.
+- `tools/tests/interactions/test_proprietes_formats.py` (autorisé) : `FORMATS_ATTENDUS` + `xml`, docstring 4→5.
+- `tools/tests/interactions/test_invariants_registres.py` (autorisé) : `FORMATS_PILOTES` + `xml`, `len(entrees)==5`, docstring 4→5, test renommé `test_cinq_formats_avec_toutes_capacites_true`.
+
+**Créé**
+- `tools/tests/interactions/test_format_xml.py` : 7 tests (rendu exact, éléments vides, lire/rendre/miroir/empreinte, échappement strict + roundtrip sans double échappement, détection, refus nommés, contrôle négatif).
+
+## Portes — sorties exactes
+
+```
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 5 formats (console-texte, html, json-rsn, markdown, xml), miroir, invariance, refus nommés
+✅ porte format verte
+```
+```
+=== PORTE I05 — MODULES ===
+  ✅ tests Ran 6 tests
+  ✅ porte modules verte : 8 modules, domaine D, routage et substitution
+✅ porte modules verte
+```
+```
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 5 formats, 12 actions × 3 surfaces, sondes format=0.2 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+```
+```
+=== PORTE I07 ROBUSTESSE — CORPUS ÉLARGI ET FOLDS ===
+  ✅ tests Ran 3 tests
+  ✅ porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.2 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60
+✅ porte robustesse I07 verte
+```
+
+## Unittest demandé
+
+`python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_modules tools.tests.interactions.test_format_xml tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_invariants_registres -v`
+
+→ **Ran 45 tests in 0.419s — OK** (6 + 6 + 7 + 7 + 19).
+
+Tests complémentaires vérifiés : `test_schemas_commandes`, `test_fuzz_adversarial`, `test_ui_exemples`, `test_diagnostic`, `test_interaction` → **Ran 27 tests in 1.014s — OK**. Aucun autre test à corriger.
+
+## Mesures — sorties et chiffres exacts
+
+**`/tmp/a17-i01.json`**
+- 24 documents × 5 formats ; 120 rendus ; **miroir 120/120**, **invariance 24/24**, fuites 0, collisions 0.
+- `sonde_format` : n_train 80, n_test 40, classes 5, exactitude **0.2**, hasard **0.2**, 40 prévisions `console-texte`.
+- `sonde_classe` : n_train 16, n_test 8, classes 2, exactitude **1.0**, hasard **0.5**, 8 prévisions `classe-b`.
+- `refus` : 6/6 `true` (`format_inconnu`, `surface_vide`, `html_balise_inconnue`, `json_flottant`, `corps_flottant`, `corps_cle_inconnue`).
+
+**`/tmp/a17-i05.json`**
+- n_modules **8**, n_formats **5**, n_actions **3**.
+- **routes 8/8**, **domaines 8/8**, hors domaine **2/2**, **substituables 13/13**, contrat différent **1/1**, refus **7/7** (tous `true`).
+
+**`/tmp/a17-i07.json`**
+- formats : documents 12, formats 5, **surfaces 60**, paires équivalentes 12, paires négatives 66, collisions 0.
+- sondes : format exactitude **0.2** (hasard 0.2, 20 prévisions) ; format_fuite **1.0** (hasard 0.2, cycle des 5 formats ×4) ; classe **1.0** (hasard 0.5) ; classe_mélangée **0.0** (hasard 0.5).
+- actions : n 12, surfaces 36, interprétations 36/36, parité 12/12, empreintes uniques 12, refus 6/6.
+- contrôles : 4/4 `true`.
+
+**`/tmp/a17-i07r.json`**
+- 60 docs, 3 classes, 5 folds ; chaque fold : n_test 12, format 0.2, format_fuite 1.0, classe 1.0, mélangée 0.0.
+- agrégats : format_moyen 0.2, format_max 0.2, fuite_moyen/min 1.0, classe_moyen/min 1.0, mélangée_moyen/max 0.0.
+- invariance **60/60**, collisions 0 ; actions 12, interprétations 36/36, parité 12/12 ; contrôles **6/6** `true`.
+
+## Limites
+- `porte-natif-multisurface` non lancée, comme demandé.
+- XML 1.0 ne peut pas représenter les caractères de contrôle interdits (NUL, etc.) au rendu ; non requis/non testé.
+- Le schéma strict refuse aussi le texte structurel/indentation et les commentaires/PI.
+- `formats.py` portait déjà des modifications indexées d'une autre session ; mes ajouts sont non indexés. Aucun fichier hors périmètre autorisé n'a été touché, aucun commit.
+

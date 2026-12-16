@@ -1,8 +1,8 @@
-# I05 — Modules : 7 modules, routage 7/7, domaines 7/7, substitution 9/9
+# I05 — Modules : 8 modules, routage 8/8, domaines 8/8, substitution 13/13
 
 > **Ligne de roadmap** : I0.4 · **Date** : 2026-12-16 · **Verdict** : ✅ **le registre est fermé
-> et le routage par domaine `D` tient** — 7 modules (4 formats, 3 actions), **7/7** routes par
-> format/action, **7/7** routes par domaine, **2/2** refus hors domaine, **9/9** substitutions
+> et le routage par domaine `D` tient** — 8 modules (5 formats, 3 actions), **8/8** routes par
+> format/action, **8/8** routes par domaine, **2/2** refus hors domaine, **13/13** substitutions
 > de même contrat, **1/1** refus de contrat différent, **7/7** refus nommés.
 >
 > **Dispositif** : CPU seul, bibliothèque standard, sans modèle ; registre fermé
@@ -15,15 +15,17 @@
 > [`i05-modules.json`](i05-modules.json). Fiche :
 > [`I05-modules.md`](../docs/pilotage/backlog/I05-modules.md).
 
+**A17 — module `format.xml` (16/12)** : 5ᵉ format XML ajouté au registre ; **8 modules** (5 formats, 3 actions), **8/8** routes, **8/8** domaines, **13/13** substitutions (10 paires de formats + 3 paires d'actions), refus 7/7.
+
 ## Ce qui est mesuré
 
 | mesure | résultat | conditions |
 |---|---:|---|
 | modules déclarés | **6** | `format.console-texte`, `format.html`, `format.json-rsn`, `action.morpion`, `action.maths`, `action.traduction` |
-| routes par format/action | **7/7** | chaque format et chaque action route vers un module unique |
-| routes par domaine `D` | **7/7** | format + `domaine.id`, action + `domaine.id` |
+| routes par format/action | **8/8** | chaque format et chaque action route vers un module unique |
+| routes par domaine `D` | **8/8** | format + `domaine.id`, action + `domaine.id` |
 | refus hors domaine | **2/2** | `html` hors `presentation.console-texte` ; `morpion.jouer` hors `maths` → `HORS_DOMAINE` |
-| substitutions de même contrat | **9/9** | 6 paires de formats (surface→rsn, `drave.format`) + 3 paires d'actions (surface-action→rsn-action, `drave.action`) |
+| substitutions de même contrat | **13/13** | 10 paires de formats (surface→rsn, `drave.format`) + 3 paires d'actions (surface-action→rsn-action, `drave.action`) |
 | refus de contrat différent | **1/1** | format vs action → `CONTRAT_DIFFERENT` |
 | refus nommés | **7/7** | module inconnu, clé de requête inconnue, requête sans cible, action inconnue, régime inconnu, domaine hors format, substitution inconnue |
 
@@ -56,7 +58,7 @@ action ne le sont pas.
   vérifié par un fait mesuré (I08) ni par une distribution hors domaine.
 - **la substitution ne vérifie que ports + schémas** : la trace et le corps relèvent du test de
   contrat de chaque module (I01/I02), pas de ce routeur.
-- **7 modules pilotes** : pas de modules neuronaux, pas de modules flous ; le champ `regime` est
+- **8 modules pilotes** : pas de modules neuronaux, pas de modules flous ; le champ `regime` est
   présent mais seul `noyau` est exercé.
 - **cout** est déclaré (`unite`, `modele`) mais pas mesuré par module ici : I07/I11 le
   mesureront à l'appel.

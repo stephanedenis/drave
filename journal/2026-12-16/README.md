@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**32 commits** · **16 session(s)** · **6 thème(s)**
+**33 commits** · **20 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 4 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 9 | [memoire.md](memoire.md) |
-| mesures | 7 | [mesures.md](mesures.md) |
+| mesures | 8 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | portes | 7 | [portes.md](portes.md) |
 
@@ -27,17 +27,21 @@
 | `327fd9ef-2a20-4714-83cb-3e3d83bd9d9d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.0 h | [rapport](../sessions/327fd9ef-2a20-4714-83cb-3e3d83bd9d9d/rapport.md) · [digest](../sessions/327fd9ef-2a20-4714-83cb-3e3d83bd9d9d/digest.md) |
 | `329e2c2b-74e7-4ed0-b094-d42c74b992dd` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:28 | 0.1 h | [rapport](../sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/rapport.md) · [digest](../sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/digest.md) |
 | `566ca693-5b2a-4f0b-b492-ca643fb18fb8` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.1 h | [rapport](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md) · [digest](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 44.1 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 44.2 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `62ec670d-0849-4e73-bfe0-4245dec0dc27` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:28 | 0.1 h | [rapport](../sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md) · [digest](../sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/digest.md) |
 | `6321d734-b4fc-47eb-8bf0-b985b4c10b44` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.1 h | [rapport](../sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md) · [digest](../sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/digest.md) |
+| `6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:41 | 0.0 h | [rapport](../sessions/6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98/rapport.md) · [digest](../sessions/6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98/digest.md) |
+| `78333d87-c544-44ea-be8f-710ec60a6705` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:41 | 0.0 h | [rapport](../sessions/78333d87-c544-44ea-be8f-710ec60a6705/rapport.md) · [digest](../sessions/78333d87-c544-44ea-be8f-710ec60a6705/digest.md) |
 | `78ffe312-3346-40e6-a267-8252fb5c128f` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.1 h | [rapport](../sessions/78ffe312-3346-40e6-a267-8252fb5c128f/rapport.md) · [digest](../sessions/78ffe312-3346-40e6-a267-8252fb5c128f/digest.md) |
 | `7ff42ada-3e95-4bf3-a686-d97ec80115fc` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.0 h | [rapport](../sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/rapport.md) · [digest](../sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/digest.md) |
 | `b1967b55-aaa0-4f59-9130-e1bbd3064dbf` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.1 h | [rapport](../sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/rapport.md) · [digest](../sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md) |
+| `bc0161d3-ba02-4419-bd8a-0dcb7fa884ea` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:41 | 0.0 h | [rapport](../sessions/bc0161d3-ba02-4419-bd8a-0dcb7fa884ea/rapport.md) · [digest](../sessions/bc0161d3-ba02-4419-bd8a-0dcb7fa884ea/digest.md) |
 | `bc3c0b97-cae0-4773-921d-ef27c8285461` | Cohérence de la documentation et recommandations | 2026-10-27 08:56 | 1199.8 h | [rapport](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/rapport.md) · [digest](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md) |
 | `bdfe22e5-b3b4-4226-9712-22260491cce6` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.0 h | [rapport](../sessions/bdfe22e5-b3b4-4226-9712-22260491cce6/rapport.md) · [digest](../sessions/bdfe22e5-b3b4-4226-9712-22260491cce6/digest.md) |
+| `d25141e8-c9f9-43ed-bc13-023a0e451d60` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:41 | 0.0 h | [rapport](../sessions/d25141e8-c9f9-43ed-bc13-023a0e451d60/rapport.md) · [digest](../sessions/d25141e8-c9f9-43ed-bc13-023a0e451d60/digest.md) |
 | `d32a2556-e116-413f-9113-81a5217c62fe` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.1 h | [rapport](../sessions/d32a2556-e116-413f-9113-81a5217c62fe/rapport.md) · [digest](../sessions/d32a2556-e116-413f-9113-81a5217c62fe/digest.md) |
 | `d49fc0c4-5ecf-4d2a-a829-64381674bbde` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.1 h | [rapport](../sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/rapport.md) · [digest](../sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 5.8 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 6.0 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -75,6 +79,7 @@
 | 13:19 | `225c68634` | Programme I — vague 2 suite : A20a propriétés formats 320 cas, A20b propriétés actions/socle/interaction 11 tests, A24 schémas 33/34 commandes + 6 refus, A26 diagnostic 14/14 |
 | 13:22 | `a800c02a8` | Programme I — A31 invariants registres (19 tests, 0 anomalie), A32 UI exemples/sécurité (3 tests) |
 | 13:27 | `91136238b` | N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3 |
+| 13:31 | `ba687e208` | Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres |
 
 ## Le récit de la journée (écrit à la main)
 

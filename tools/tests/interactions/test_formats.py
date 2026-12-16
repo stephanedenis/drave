@@ -21,7 +21,8 @@ class TestFormats(unittest.TestCase):
                       for d in self.docs[:6]]
 
     def test_registre_ferme(self):
-        self.assertEqual(F.formats_ids(), ["console-texte", "html", "json-rsn", "markdown"])
+        self.assertEqual(F.formats_ids(),
+                         ["console-texte", "html", "json-rsn", "markdown", "xml"])
         r = F.lire("TITRE: x\n", "inconnu")
         self.assertFalse(r["ok"])
         self.assertEqual(r["refus"]["code"], "FORMAT_INCONNU")

@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 13:40 EST
+- **Heartbeat** : 2026-12-16 13:50 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -185,3 +185,9 @@
 
 - `commandes.py` lit `DRAVE_SESSIONS` à l'import (comme `DRAVE_SOCLE`) : persistance CLI inter-processus des sessions et du socle ; test `test_cli_persistance.py` 2 tests verts.
 - **En cours** : A17 format XML (5ᵉ format), A35 guide ; attente verrou Git de la session 5bfd.
+
+## Vague 2c — A17/A35/A36 intégrés (13:50)
+
+- **A17** format XML : 5 formats, 8 modules ; I01 120/120, sonde 0,2 ; I05 8/8 routes, 13/13 substitutions ; I07 60 surfaces, robustesse 300 surfaces (0,2) ; I09 φ 12/12 (5 formats), DRVM N1 0,2, A18 n2h/n2k/n2j = N1 0,2/0,2/0,6, 18 appels chacun.
+- **A35** test exemples du guide (9 tests, 3,5 s) ; **A36** CLI `DRAVE_SESSIONS`/`DRAVE_SOCLE` (2 tests, 0,82 s).
+- **Portes** : format, modules, corpus, robustesse, interfaces, i10b, i12, natif-multisurface vertes.

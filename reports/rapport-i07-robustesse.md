@@ -1,9 +1,9 @@
-# I07 robustesse (A3) — 60 documents, 3 classes, 5 folds : sonde format 0,25, classe 1,0 → mélangée 0,0
+# I07 robustesse (A3) — 60 documents, 3 classes, 5 folds : sonde format 0,2, classe 1,0 → mélangée 0,0
 
 > **Ligne de roadmap** : I1.3 · **Date** : 2026-12-16 · **Verdict** : ✅ **les contrôles de I07
 > tiennent sur un corpus élargi** — **60 documents** (3 classes équilibrées de 20, 5 folds
-> stratifiés de 12) × 4 formats = **240 surfaces** ; **invariance 60/60**, **0 collision** ;
-> sur les **5 folds** : sonde de format **0,25** partout (hasard 0,25), **fuite injectée
+> stratifiés de 12) × 5 formats = **300 surfaces** ; **invariance 60/60**, **0 collision** ;
+> sur les **5 folds** : sonde de format **0,2** partout (hasard 0,2), **fuite injectée
 > 1,0** (min 1,0), sonde de classe **1,0** (min 1,0), **étiquettes tournées 0,0** (max 0,0) ;
 > actions 12 × 3 surfaces : **36/36**, parité **12/12**.
 >
@@ -21,9 +21,9 @@
 | mesure | résultat | conditions |
 |---|---:|---|
 | corpus | **60** docs, **3** classes (A/B/C, 20 chacune), **5** folds (12 test/fold) | documents construits par le code, vocabulaires distincts |
-| invariance multi-formats | **60/60** | 60 docs × 4 formats → même empreinte |
+| invariance multi-formats | **60/60** | 60 docs × 5 formats → même empreinte |
 | collisions | **0** | 60 corps distincts → 60 empreintes |
-| **sonde de format** (corps → format) | **0,25** sur les 5 folds (max 0,25) | Naïve Bayes, découpage par fold stratifié |
+| **sonde de format** (corps → format) | **0,2** sur les 5 folds (max 0,2) | Naïve Bayes, découpage par fold stratifié |
 | **sonde format, fuite injectée** | **1,0** (min 1,0) | format injecté dans le corps : la sonde l'attrape |
 | **sonde de classe** (corps → classe) | **1,0** (min 1,0) | 3 classes, features du corps seul |
 | **sonde de classe, étiquettes tournées** | **0,0** (max 0,0) | rotation cyclique des classes côté train |
@@ -49,8 +49,8 @@ réussit, mélangée chute, invariance complète, aucune collision).
   le succès de la sonde de classe mesure la séparation lexicale du corpus, pas la qualité
   d'un modèle ou d'un texte réel.
 - **sonde Naïve Bayes** : une sonde plus puissante ou un corpus déséquilibré par format
-  pourrait changer les chiffres ; l'équilibre 4 formats et le découpage par fold sont la garde.
-- **quatre formats pilotes** : les conclusions ne portent pas sur des formats non testés.
+  pourrait changer les chiffres ; l'équilibre 5 formats et le découpage par fold sont la garde.
+- **cinq formats pilotes** : les conclusions ne portent pas sur des formats non testés.
 - **petit vocabulaire** : chaque classe a 6 mots ; le corpus ne teste pas la morphologie ni
   les ambiguïtés lexicales.
 
@@ -58,7 +58,7 @@ réussit, mélangée chute, invariance complète, aucune collision).
 
 - Le corpus reste **engendré par le code** ; pas de gold humain tenu à l'écart ici (le
   découpage est le fold, le contrôle négatif est l'injection/rotation).
-- La sonde de format suppose que le même corps existe dans les 4 formats (c'est le contrat
+- La sonde de format suppose que le même corps existe dans les 5 formats (c'est le contrat
   testé) ; un format qui ne serait pas rendu par le codec ne serait pas couvert.
 - 5 folds, 60 documents : un ordre de grandeur de robustesse, pas une preuve statistique.
 

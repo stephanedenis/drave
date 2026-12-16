@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""test_proprietes_formats.py — tests de propriétés des quatre formats (I01).
+"""test_proprietes_formats.py — tests de propriétés des cinq formats (I01/A17).
 
 Génère un corpus déterministe de 80 documents neutres variés avec
-`random.Random(20261216)`, puis vérifie pour chacun des quatre formats
-(`console-texte`, `html`, `json-rsn`, `markdown`) les propriétés du contrat
+`random.Random(20261216)`, puis vérifie pour chacun des cinq formats
+(`console-texte`, `html`, `json-rsn`, `markdown`, `xml`) les propriétés du contrat
 `drave.format` : rendu, relecture exacte, empreinte, miroir, annotation,
 corps neutre (sans clé de format ni flottant), détection et refus nommés.
 
@@ -28,7 +28,7 @@ from tools.interactions.commun import canon_json  # noqa: E402
 SEED = 20261216
 N_DOCUMENTS = 80
 CLES_DOCUMENT = {"type", "titre", "paragraphes", "liste"}
-FORMATS_ATTENDUS = ["console-texte", "html", "json-rsn", "markdown"]
+FORMATS_ATTENDUS = ["console-texte", "html", "json-rsn", "markdown", "xml"]
 
 # Fragments neutres couvrant accents, emoji simples, guillemets, échappements,
 # marqueurs de surface, séparateurs, chaînes vides et pièges de préfixes.

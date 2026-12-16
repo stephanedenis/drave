@@ -65,6 +65,22 @@
     "FORMAT_ILLISIBLE",
     "CORPS_INVALIDE"
    ]
+  },
+  {
+   "id": "xml",
+   "version": 1,
+   "description": "XML fermé : racine document, titre, paragraphes/p, liste/item ; échappement & < > et CR en &#13;, balises et attributs inconnus refusés.",
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ]
   }
  ]
 }

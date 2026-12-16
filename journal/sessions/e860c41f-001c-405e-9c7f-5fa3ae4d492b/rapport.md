@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 5.8 h |
+| Durée | 6.0 h |
 | Tours | 9 |
-| Messages | 405 |
-| Appels d'outils | 536 |
+| Messages | 418 |
+| Appels d'outils | 556 |
 | Fichiers touchés | 108 |
-| Commandes | 324 |
-| Sous-agents | 12 |
-| Commits | 32 |
+| Commandes | 337 |
+| Sous-agents | 16 |
+| Commits | 33 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*78 appels d'outils.* Actions notables :
+*98 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 48 autres
+- … et 65 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A29/A30 puis mesure I09/I09b sur 5 formats et 8 modules
+⏵ Attente du commit A17/A35/A36 et point vague 3
 
 ## 3. Travail accompli
 
@@ -552,6 +552,10 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A29 banc concurrence HTTP
 - tour 9 — A17 format XML pilote
 - tour 9 — A35 vérification exemples guide
+- tour 9 — A39 audit sécurité
+- tour 9 — A40 propriétés promotion
+- tour 9 — A42 contrats API HTTP
+- tour 9 — A44 shell console persistant
 
 ### Commandes exécutées (échantillon)
 
@@ -595,7 +599,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 284 autres
+- … et 297 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -775,4 +779,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - python3 - <<'PY' from pathlib import Path def rep(p, old, new):     p=Path(p); s=p.read_text(encoding='utf-8')     if old not in s: print("MISSING", p, old[:80]
 - Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres" 2>&1 | 
 - Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres" 2>&1 | 
+- Programme I — A17 format XML (5 formats, 8 modules, I01 120/120, I05 8/8+13/13, I07 60 surfaces, robustesse 300, I09 DRVM 0,2/18 appels), A35 guide (9 tests), A
 
