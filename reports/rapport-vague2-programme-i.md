@@ -4,7 +4,7 @@
 > **Verdict** : ✅ **vague 2 autonome mesurée, corrigée et vérifiée** — 6 formats, 9 modules,
 > 3 capacités, 34 commandes, 19 fichiers de schémas (36 clés), 13 portes I vertes, audit
 > sécurité 13/13, diagnostic 16/16, aucune erreur 500 sur les charges HTTP/TLS, tests
-> d'interaction complets verts ; **18 bugs réels** trouvés par propriétés/fuzz et corrigés.
+> d'interaction complets verts ; **21 bugs réels** trouvés par propriétés/fuzz et corrigés.
 >
 > **Dispositif** : CPU seul, bibliothèque standard (sauf `numpy` déjà requis par les ports
 > natifs), hors ligne ; branche `s/v7` ; routeur unique
@@ -35,7 +35,7 @@
 | charge TLS multi-rôles | **120/120** (90×200, 20×401 nommés, 10×404), 0×500 ; p50 46,6 ms / p95 57,6 ms | A272 |
 | sessions | 80 créations concurrentes, 32 événements, 8 exécutions ; 16 sessions/40 événements après redémarrage | A109, A273 |
 | relance / redémarrage | socle D1 + sidecar + sessions 0600 relus, jetons absents | A118/A201/A225/A226 |
-| tests interaction | **476** (hors porte native lente, couverte séparément) | `tools/tests/interactions/test_*.py` |
+| tests interaction | **494** (hors porte native lente, couverte séparément) | `tools/tests/interactions/test_*.py` |
 | portes | **13/13** I vertes ; produit, jeux, bloc-maths verts ; paquet vert | `bash tools/porte-*.sh`, `test_empaquetage.py` |
 
 **Contrôles négatifs permanents** : promouvoir un token unique (`CANDIDAT_UNIQUE`), sans fait
@@ -66,6 +66,9 @@ les réponses/fichiers.
 16. **A276/A277** — modules : `substituer` sur dict/list et `route` aux clés mixtes levaient `TypeError` → `MODULE_INCONNU`, clés formatées sûres.
 17. **A278/A280** — exécuteur : 33 exceptions/200 sur contexte non dict, capacité/cible/empreinte/état entiers géants, permissions/effets/budget mal typés → validation nommée (`CONFIG_INVALIDE`, `ACTION_INVALIDE`, `BUDGET_INVALIDE`, `EFFET_NON_VERIFIABLE`).
 18. **A279/A280** — socle/promotion : `decoder` sur `dictionnaire.version` non textuelle levait `TypeError`, surrogates isolés levaient `UnicodeEncodeError`, `promouvoir min_contenus<2` rendait `CANDIDAT_INCONNU` → `OBJET_INVALIDE`/`TEXTE_INVALIDE`/`DICTIONNAIRE_INVALIDE`/`SEUIL_INVALIDE`.
+19. **A282/A283/A285/A286** — formats/serveur : `formats.rendre` sur 150 corps malformés (surrogates UTF-8, `\x00` XML) et fermeture client sans lecture (`BrokenPipeError` non capturé) → `CORPS_INVALIDE`/refus nommés, `_send`/`handle_error` propres.
+20. **A291/A297** — sessions : `max_noeuds=10**5000` levait à la sauvegarde, contexte non dict d'`executer` levait `TypeError`, événement/état à entier géant levait à `_sauver()` après mutation, message `genre` géant levait → bornes, `_json_sur` avant mutation et `_court` (`CONFIG_INVALIDE`/`EVENEMENT_INVALIDE`/`ETAT_INVALIDE`/`GENRE_INCONNU`).
+21. **A294/A298** — socle : `patchs=['\ud800']` (dictionnaire) et `ecart='\ud800'` (objet) levaient `UnicodeEncodeError` dans `version_dictionnaire`/`empreinte` → validation JSON/UTF-8 du dictionnaire (`DICTIONNAIRE_INVALIDE`) et empreinte encadrée (`OBJET_INVALIDE`).
 
 ## Ce qui pourrait rendre ces résultats faux (limites nommées)
 

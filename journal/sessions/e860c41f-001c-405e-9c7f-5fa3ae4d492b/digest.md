@@ -24282,3 +24282,72 @@ create mode 100644 journal/sessions/3dcb4f26-9220-41dc-bcc1-ce817e3b59d7/rapport
 ⏵ Attente de la passe finale combinée (494 tests + 13 portes)
 
 - **job_output** `{"job_id": "bash-1268", "wait": true, "timeout_ms": 300000}`
+
+  ```
+broad_final5 code=0 Ran 494 tests in 106.846s OK 
+format code=0 (1s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (9s) ✅ porte interfaces verte
+executeur code=0 (0s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (1s) ✅ porte promotion verte
+natif-multisurface code=0 (97s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (19s) ✅ porte I10b verte
+i12 code=0 (10s) ✅ porte I12 verte
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture finale : plan, bilan et état à jour (494 tests, 13/13 portes, 21 bugs)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 16 h 30 HNE\",\"**Mis à jour : 2026-12-16, 16 h 35 HNE\")\ns=s.replace(\"A1–A298 faits.\",\"A1–A298 faits, [synthèse vague 2](../../ … [2853 caractères tronqués]`
+
+  ```
+1989 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 16:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de clôture finale (synthèse 494 tests/21 bugs, état, plans)
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git status --short | head -20; git add reports/rapport-vague2-programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan … [336 caractères tronqués]`
+
+  ```
+.git/index.lock
+LOCK
+ M docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/3d2812b8-9fbc-48b5-a8d7-77420a6e5498/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+M  journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M reports/rapport-vague2-programme-i.md
+  ✅ index : aucun fait stagé sans état
+fatal: Unable to create '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+[stderr]
+fatal: Unable to create '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du verrou Git de l'autre session puis commit de clôture
+
+- **bash** `{"command": "for i in $(seq 1 90); do if [ ! -e .git/index.lock ]; then echo \"lock libre après ${i}x2s\"; break; fi; sleep 2; done; ls -l .git/index.lock 2>/dev/null || true; git add reports/rapport-vague2-programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492 … [427 caractères tronqués]`

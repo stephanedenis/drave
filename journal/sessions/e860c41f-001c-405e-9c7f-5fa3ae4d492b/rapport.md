@@ -7,13 +7,13 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 8.8 h |
+| Durée | 8.9 h |
 | Tours | 9 |
-| Messages | 867 |
-| Appels d'outils | 976 |
+| Messages | 868 |
+| Appels d'outils | 979 |
 | Fichiers touchés | 108 |
 | Commandes | 618 |
-| Sous-agents | 77 |
+| Sous-agents | 79 |
 | Commits | 64 |
 | Compactages de contexte | 2 |
 
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*518 appels d'outils.* Actions notables :
+*521 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 406 autres
+- … et 408 autres
 
 **Synthèse produite :**
 
-⏵ Attente du verrou Git de l'autre session puis commit de clôture
+⏵ Dernière vérification indépendante en lecture seule (chiffres de synthèse, cohérence doc/état/Git)
 
 ## 3. Travail accompli
 
@@ -617,6 +617,8 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A294 fuzz diff lire socle
 - tour 9 — A295 fuzz routeur seed 2
 - tour 9 — A296 fuzz surfaces formats
+- tour 9 — A299 audit chiffres synthèse
+- tour 9 — A300 audit cohérence finale
 
 ### Commandes exécutées (échantillon)
 
