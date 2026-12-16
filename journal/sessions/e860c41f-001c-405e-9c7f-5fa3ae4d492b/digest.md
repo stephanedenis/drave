@@ -22876,3 +22876,230 @@ test_version_et_diff (tools.tests.interactions.test_socle.TestSocle.test_version
 ⏵ Documentation A278/A279/A280 et commit vague 24 (fuzz exécuteur/socle + correctifs)
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A275/A2 … [3493 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1986 docs/pilotage/en-cours.md
+lock_libre
+2026-12-16 15:52 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1179]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit vague 24 puis lancement de la vérification finale (476 tests + 13 portes)
+
+- **job_output** `{"job_id": "bash-1179", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -20", "description": "Check status after wave24 commit"}`
+
+  ```
+2026-12-16 15:55 EST
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/470955db-6bf6-49a3-8194-c2e9666e88c5/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/67f133bd-8103-4e2f-a760-0c44226e95c2/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/rapport-i10-interfaces.md
+M  tools/interactions/executeur.py
+M  tools/interactions/promotion.py
+M  tools/interactions/socle.py
+A  tools/tests/interactions/test_fuzz_executeur.py
+A  tools/tests/interactions/test_fuzz_socle_promotion.py
+?? journal/sessions/470955db-6bf6-49a3-8194-c2e9666e88c5/digest.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large finale (3) des 476 tests en arrière-plan
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final3.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $ … [344 caractères tronqués]`
+
+  ```
+started background job bash-1181
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe large finale (3) et du commit vague 24
+
+- **job_output** `{"job_id": "bash-1181", "wait": true, "timeout_ms": 180000}`
+
+  ```
+broad_final3 code=0   serveur            : arrêt propre True (thread arrêté True, socket fermé True)   ✅ porte perf verte : nombres finis/positifs, p95 raisonnable, refus stable, serveur arrêté proprement   écrit : /tmp/tmpptbsns07/perf.json 
+Ran 476 tests in 104.808s
+OK
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1179 (bash: python3 - <<'PY'
+from pathlib import Path
+def rep(p, old, new):
+    p=Path(p); s=p.read_text(encoding='utf-8')
+    if old not in s: print("MISSING", p, old[:80]); return
+    p.write_text(s.replace(old,new,1),encoding='utf-8')
+rep('reports/rapport-i10-interfaces.md',"- **A275/A276/A277 (16/12)**",
+"""- **A278/A279/A280 (16/12)** : `test_fuzz_executeur.py` (3 tests, 0,16 s, 200 combinaisons) a
+  révélé **33 exceptions/200** sur entrées malformées : contexte non dict (`dict(str)`),
+  capacité/cible/empreinte/état entiers géants (`ValueError` 4300 chiffres), permissions
+  action/contexte mal typées (`list(int)`, `set(dict)`), effet `code` liste (unhashable),
+  budget géant ; **A280** valide contexte/permissions/effets/budget/capacité et rend des refus
+  nommés (`CONFIG_INVALIDE`, `ACTION_INVALIDE`, `BUDGET_INVALIDE`, `EFFET_NON_VERIFIABLE`,
+  `PERMISSION_REFUSEE`) sans exception ; `test_fuzz_socle_promotion.py` (3 tests, 0,13 s,
+  200 appels) a révélé le `TypeError` de `socle.decoder` sur `dictionnaire.version` non
+  textuelle → **A280** `_valide_objet` exige des références textuelles (`OBJET_INVALIDE`),
+  surrogates isolés refusés (`TEXTE_INVALIDE`/`DICTIONNAIRE_INVALIDE`), `min_contenus` de
+  promotion <2 ou non entier/bool → `SEUIL_INVALIDE`, `annuler` id non textuel →
+  `ANNULATION_INCONNUE` ; 24 tests socle/promotion/exécuteur/console verts.
+- **A275/A276/A277 (16/12)**""")
+rep('docs/produit/interactions.md',"tools.tests.interactions.test_fuzz_modules_routage",
+    "tools.tests.interactions.test_fuzz_modules_routage tools.tests.interactions.test_fuzz_executeur \\\n  tools.tests.interactions.test_fuzz_socle_promotion")
+rep('docs/pilotage/plan-interactions.md',"**Vague 23 (16/12)** :","**Vague 24 (16/12)** : A278/A280 fuzz exécuteur 200 combinaisons + correctifs (33 exceptions) ; A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, surrogates, seuil) ; ")
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=s.replace("**Mis à jour : 2026-12-16, 15 h 45 HNE","**Mis à jour : 2026-12-16, 15 h 55 HNE")
+s=s.replace("A1–A277 faits.","A1–A280 faits.")
+p.write_text(s,encoding='utf-8')
+p=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')
+s=s.replace('- **Heartbeat** : 2026-12-16 15:45 EST','- **Heartbeat** : 2026-12-16 15:55 EST')
+s += "\n## Vague 24 — A278/A279/A280 intégrés (15:55)\n\n- A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées ; A279/A280 fuzz socle/promotion 200 appels + correctifs décodage/surrogates/seuil.\n"
+p.write_text(s,encoding='utf-8')
+PY
+python3 -m unittest tools.tests.interactions.test_fuzz_executeur tools.tests.interactions.test_fuzz_socle_promotion tools.tests.interactions.test_doc_exemples >/tmp/t35.log 2>&1; echo "tests code=$? $(tail -1 /tmp/t35.log)"; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; date '+%Y-%m-%d %H:%M %Z'
+git add tools/interactions/socle.py tools/interactions/promotion.py tools/interactions/executeur.py tools/tests/interactions/test_fuzz_executeur.py tools/tests/interactions/test_fuzz_socle_promotion.py reports/rapport-i10-interfaces.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — vague 24 : A278/A280 fuzz exécuteur 200 combinaisons + 33 exceptions corrigées, A279/A280 fuzz socle/promotion 200 appels + correctifs (décodage, surrogates, seuil)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Passe finale des 13 portes I (post A280) et mise à jour de la fiche de synthèse (476 tests, 18 bugs)
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 240 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [128 caractères tronqués]`
+
+  ```
+started background job bash-1182
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-vague2-programme-i.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**16 bugs réels** trouvés par propriétés/fuzz et corrigés.\",\"**18 bugs réels** trouvés par propriétés/fuzz et corrigés.\")\ns=s.replace(\"| tests … [1265 caractères tronqués]`
+
+  ```
+2026-12-16 15:57 EST
+7:> d'interaction complets verts ; **18 bugs réels** trouvés par propriétés/fuzz et corrigés.
+38:| tests interaction | **476** (hors porte native lente, couverte séparément) | `tools/tests/interactions/test_*.py` |
+67:17. **A278/A280** — exécuteur : 33 exceptions/200 sur contexte non dict, capacité/cible/empreinte/état entiers géants, permissions/effets/budget mal typés → validation nommée (`CONFIG_INVALIDE`, `ACTION_INVALIDE`, `BUDGET_INVALIDE`, `EFFET_NON_VERIFIABLE`).
+68:18. **A279/A280** — socle/promotion : `decoder` sur `dictionnaire.version` non textuelle levait `TypeError`, surrogates isolés levaient `UnicodeEncodeError`, `promouvoir min_contenus<2` rendait `CANDIDAT_INCONNU` → `OBJET_INVALIDE`/`TEXTE_INVALIDE`/`DICTIONNAIRE_INVALIDE`/`SEUIL_INVALIDE`.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la ligne de synthèse dans l'état (budget ≤2000 mots) pendant la passe des portes
+
+- **bash** `{"command": "sed -n 1,55p docs/pilotage/en-cours.md; wc -w docs/pilotage/en-cours.md", "description": "Inspect state programme I section for synthesis link"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-16, 15 h 55 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 099 f. / 1 583 JSON**)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepS
+… [2776 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lien de synthèse dans l'état et bilan final (476 tests, 18 bugs) pendant la passe des portes
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"A1–A280 faits.\",\"A1–A280 faits, [synthèse vague 2](../../reports/rapport-vague2-programme-i.md).\")\np.write_text(s,encoding='utf-8')\np=Path('journal/sessio … [957 caractères tronqués]`
+
+  ```
+1989 docs/pilotage/en-cours.md
+  en-cours · 1989 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-16 15:58 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe finale des 13 portes I (post A280)
+
+- **job_output** `{"job_id": "bash-1182", "wait": true, "timeout_ms": 300000}`
+
+  ```
+format code=0 (0s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (1s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (8s) ✅ porte interfaces verte
+executeur code=0 (1s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (99s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (0s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (21s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications de clôture (docs, journal, schémas, tableaux, état) et commit final de synthèse
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py | tail -1; python3 tools/verifie_backlog.py 2>&1 | tail -1; python3 tools/verifier_schemas.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail  … [231 caractères tronqués]`
+
+  ```
+revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ 6546 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  journal · 74 jour(s) · 378 session(s) · 4240 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+     · AGENTS.md : 1212 mots > budget 1200 (T0)
+     · docs/README.md : 1087 mots > budget 1000 (T1)
+     · docs/theorie/carte.md : 1117 mots > budget 1100 (T1)
+     · reports/README.md : 4758 mots > budget 2800 (T1)
+     · T0 : 4397 mots (AGENTS + en-cours + une tâche) > budget 4 000
+2026-12-16 16:00 EST
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de clôture : fiche de synthèse vague 2, état et plan finalisés
+
+- **bash** `{"command": "git status --short | head -25; date '+%Y-%m-%d %H:%M %Z'; git add reports/rapport-vague2-programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md; python3 tools/verifie … [319 caractères tronqués]`

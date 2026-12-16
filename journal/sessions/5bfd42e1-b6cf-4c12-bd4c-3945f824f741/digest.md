@@ -22532,3 +22532,15 @@ ppt=2 fiches N1
 ⏵ Veille jusqu’à 17 h
 
 - **bash** `{"command": "sleep 576; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"heure locale EST\"; echo \"en-cours=$(wc -w < docs/pilotage/en-cours.md) mots\"", "description": "Veille horaire", "timeoutMs": 600000}`
+
+  ```
+15:59:36
+heure locale EST
+en-cours=1989 mots
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h
+
+- **bash** `{"command": "sleep 574; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"check=$(git log --format=%h -1 -- reports/n1-neural-naturel.json)\"; echo \"tests=$(python3 tools/tests/test_n1_neural_rsn.py | tail -1)\"", "description": "Veille horaire et test", "timeoutMs": 6000 … [3 caractères tronqués]`
