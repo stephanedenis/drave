@@ -619,3 +619,333 @@ mesure perf : 7 commandes × 50 (échauffement 5) · HTTP GET 30 / POST 20 · co
 … [123 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification des références I10d/A29 et de l'état des tests.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"I10d\\|i10d\\|concurrence\" docs/pilotage/backlog/I10-interfaces.md docs/pilotage/roadmap.md 2>/dev/null | head -30; echo \"---\"; grep -n \"i10c\\|i10b\\|test_perf\" tools/toutes-les-portes.sh 2>/dev/null | head -20; echo … [87 caractères tronqués]`
+
+  ```
+---
+---
+Python 3.13.18
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du banc de mesure de concurrence HTTP avec ses invariants.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "content": "#!/usr/bin/env python3\n\"\"\"mesure_concurrence.py — I10d / A29 : concurrence HTTP locale du serveur d'interfaces.\n\nMesure par de vrais appels HTTP concurrents sur un serveur éphémè … [36531 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Premier essai du CLI --porte sur la mesure de concurrence.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m tools.interfaces.mesure_concurrence --porte", "description": "Exécuter la porte du banc de concurrence"}`
+
+  ```
+mesure concurrence : charge 160/160 (136.005 req/s, p50 8.11 · p95 11.497 · max 1037.53 ms (min 1.537, moy 20.519, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (414.67 créations/s, p50 16.226 · p95 26.255 · max 26.989 ms (min 5.871, moy 17.198, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.261 · p95 8.129 · max 1049.572 ms (min 1.476, moy 31.853, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ❌ controle_negatif.etablit absent ou mal formé
+[stderr]
+
+real	0m3,665s
+user	0m0,514s
+sys	0m0,171s
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"from tools.interfaces import commandes as C; import json; print(json.dumps(C.executer({'schema':C.SCHEMA_REQUETE,'version':1,'commande':'maths.calculer','params':{'formule':'2*x+3','variables':{'x':4}}}), ensure_ascii=Fa … [74 caractères tronqués]`
+
+  ```
+{"schema": "drave.reponse", "version": 1, "commande": "maths.calculer", "statut": "ok", "resultat": {"schema": "drave.maths", "version": 1, "operation": "calculer", "ok": true, "refus": null, "trace": [{"etape": "analyse"}, {"etape": "evaluation"}], "cout": {"octets": 5}, "formule": "2*x+3", "ast": ["+", ["*", ["n", {"num": 2, "den": 1}], ["v", "x"]], ["n", {"num": 3, "den": 1}]], "ast_latex": "((2 \\cdot x) + 3)", "resultat": {"regime": "exact", "valeur": "11"}, "regime": "exact", "empreinte": "a43efb74abf174746d74409edeb761027df164c6f8c190918a9fa2b77e30edce"}, "rsn": null, "refus": null, "trace": [{"etape": "analyse"}, {"etape": "evaluation"}], "cout": {"octets": 5}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du texte du contrôle, du poll serveur et nettoyage d'un doublon.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "CONTROLE_NEGATIF_ETABLIT = (\n    \"Sur le lot concurrent de requêtes invalides, le serveur rend 40/40 réponses HTTP 400 \"\n    \"avec une enveloppe canonique valide et le refus CO … [878 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "def _demarrer(srv: S.ThreadingHTTPServer) -> tuple[int, threading.Thread]:\n    port = srv.server_address[1]\n    fil = threading.Thread(target=srv.serve_forever, daemon=True)\n     … [373 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "        store = SES.SessionStore(max_sessions=MAX_SESSIONS, chemin=sessions_path)\n        C.configurer(socle_path=str(socle_path), store=store)\n        C.configurer(store=store)\n … [318 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification répétée de la porte et de la stabilité des durées.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in 1 2 3; do echo \"=== run $i ===\"; time python3 -m tools.interfaces.mesure_concurrence --porte; done", "description": "Exécuter trois fois la porte pour observer la stabilité"}`
+
+  ```
+=== run 1 ===
+  mesure concurrence : charge 160/160 (145.499 req/s, p50 6.413 · p95 11.107 · max 1029.01 ms (min 1.264, moy 18.816, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (273.405 créations/s, p50 27.093 · p95 33.811 · max 34.907 ms (min 6.969, moy 26.068, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.254 · p95 8.634 · max 1034.644 ms (min 1.677, moy 31.659, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : 200/200 attendus, 40 ids uniques, 40/40 refus, serveurs arrêtés
+=== run 2 ===
+  mesure concurrence : charge 160/160 (136.687 req/s, p50 7.872 · p95 11.416 · max 1035.553 ms (min 1.443, moy 20.158, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (273.851 créations/s, p50 26.427 · p95 33.883 · max 35.091 ms (min 6.274, moy 26.169, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 8.495 · p95 12.445 · max 1043.696 ms (min 1.72, moy 34.577, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : t
+… [954 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du pic ~1 s (file d'écoute HTTP vs barrière de départ).
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport threading, time, json\nfrom tools.interfaces import serveur as S, mesure_interfaces as MI\nsrv = S.creer_serveur(\"127.0.0.1\", 0)\nprint(\"request_queue_size =\", srv.request_queue_size)\nfil = threading.Thr … [1184 caractères tronqués]`
+
+  ```
+request_queue_size = 5
+sans_barriere duree=1.051 min=1.40 p50=9.72 p95=14.07 max=1005.19
+barriere duree=1.185 min=1.14 p50=8.99 p95=11.48 max=1052.48
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d'une limite nommée sur le pic de file d'écoute par défaut.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "    \"latences côté client avec une connexion HTTP neuve par requête (pas de keep-alive), donc indicatives\",\n    \"sessions persistées : 40 écritures JSON avec fsync sous verrou,  … [457 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture des tests unittest robustes et rapides de concurrence.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py", "content": "#!/usr/bin/env python3\n\"\"\"test_concurrence.py — I10d / A29 : invariants robustes de la mesure de concurrence HTTP.\"\"\"\nfrom __future__ import annotations\n\nimport context … [8549 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests de concurrence et chronométrage.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_concurrence -v", "description": "Exécuter les tests unittest de concurrence"}`
+
+  ```
+[stderr]
+test_charge_concurrente (tools.tests.interactions.test_concurrence.TestConcurrence.test_charge_concurrente) ... ok
+test_cli_mesure_json (tools.tests.interactions.test_concurrence.TestConcurrence.test_cli_mesure_json) ... ok
+test_cli_porte (tools.tests.interactions.test_concurrence.TestConcurrence.test_cli_porte) ... ok
+test_controle_negatif (tools.tests.interactions.test_concurrence.TestConcurrence.test_controle_negatif) ... ok
+test_limites_et_dispositif (tools.tests.interactions.test_concurrence.TestConcurrence.test_limites_et_dispositif) ... ok
+test_porte_verte (tools.tests.interactions.test_concurrence.TestConcurrence.test_porte_verte) ... ok
+test_preliminaire_sante_et_commande_simple (tools.tests.interactions.test_concurrence.TestConcurrence.test_preliminaire_sante_et_commande_simple) ... ok
+test_serveurs_arretes_proprement (tools.tests.interactions.test_concurrence.TestConcurrence.test_serveurs_arretes_proprement) ... ok
+test_sessions_concurrentes_et_persistance (tools.tests.interactions.test_concurrence.TestConcurrence.test_sessions_concurrentes_et_persistance) ... ok
+test_statistiques_robustes (tools.tests.interactions.test_concurrence.TestConcurrence.test_statistiq
+… [161 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : porte, tests unittest, puis génération du JSON.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interfaces.mesure_concurrence --porte", "description": "Exécuter la porte de concurrence"}`
+
+  ```
+mesure concurrence : charge 160/160 (135.169 req/s, p50 8.425 · p95 11.552 · max 1045.11 ms (min 1.462, moy 20.537, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (275.866 créations/s, p50 26.284 · p95 34.966 · max 36.618 ms (min 9.676, moy 25.751, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 10.503 · p95 15.064 · max 1055.672 ms (min 1.538, moy 35.724, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : 200/200 attendus, 40 ids uniques, 40/40 refus, serveurs arrêtés
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d'un bilan agrégé explicite 200/200 (160 charge + 40 sessions).
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "        sessions[\"persistance\"] = persistance\n        serveurs.append(_arreter_serveur(srv2, fil2, port2))\n        srv2 = None\n        fil2 = None\n        return {\n           … [498 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "            \"preliminaire\": preliminaire,\n            \"charge\": charge,\n            \"sessions\": sessions,\n            \"controle_negatif\": controle_negatif,\n            \ … [586 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "    # -- serveurs arrêtés proprement\n    serveurs = m.get(\"serveurs\")", "new_string": "    # -- bilan agrégé (160 charge + 40 sessions = 200 HTTP 200 attendus)\n    bilan = m.get … [907 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py", "old_string": "        else:\n            print(\"  ✅ porte concurrence verte : 200/200 attendus, 40 ids uniques, \"\n                  \"40/40 refus, serveurs arrêtés\")", "new_string": "         … [339 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des assertions sur le bilan agrégé 200/200 dans les tests.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py", "old_string": "    def test_porte_verte(self):\n        self.assertEqual(M.verifier(self.m), [])", "new_string": "    def test_bilan_agrege_200_sur_200(self):\n        b = self.m[\"bilan\"]\ … [413 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py", "old_string": "        self.assertEqual(rc, 0)\n        self.assertIn(\"porte concurrence verte\", sortie.getvalue())", "new_string": "        self.assertEqual(rc, 0)\n        self.assertIn( … [113 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : porte de concurrence.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interfaces.mesure_concurrence --porte", "description": "Exécuter la porte de concurrence finale"}`
+
+  ```
+mesure concurrence : charge 160/160 (141.01 req/s, p50 5.787 · p95 9.055 · max 1064.335 ms (min 2.312, moy 18.883, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (312.396 créations/s, p50 26.817 · p95 32.981 · max 34.943 ms (min 4.409, moy 23.401, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 5.891 · p95 8.176 · max 1011.124 ms (min 1.594, moy 30.872, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : tests unittest de concurrence.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m unittest tools.tests.interactions.test_concurrence -v", "description": "Exécuter les tests unittest de concurrence finaux"}`
+
+  ```
+[stderr]
+test_bilan_agrege_200_sur_200 (tools.tests.interactions.test_concurrence.TestConcurrence.test_bilan_agrege_200_sur_200) ... ok
+test_charge_concurrente (tools.tests.interactions.test_concurrence.TestConcurrence.test_charge_concurrente) ... ok
+test_cli_mesure_json (tools.tests.interactions.test_concurrence.TestConcurrence.test_cli_mesure_json) ... ok
+test_cli_porte (tools.tests.interactions.test_concurrence.TestConcurrence.test_cli_porte) ... ok
+test_controle_negatif (tools.tests.interactions.test_concurrence.TestConcurrence.test_controle_negatif) ... ok
+test_limites_et_dispositif (tools.tests.interactions.test_concurrence.TestConcurrence.test_limites_et_dispositif) ... ok
+test_porte_verte (tools.tests.interactions.test_concurrence.TestConcurrence.test_porte_verte) ... ok
+test_preliminaire_sante_et_commande_simple (tools.tests.interactions.test_concurrence.TestConcurrence.test_preliminaire_sante_et_commande_simple) ... ok
+test_serveurs_arretes_proprement (tools.tests.interactions.test_concurrence.TestConcurrence.test_serveurs_arretes_proprement) ... ok
+test_sessions_concurrentes_et_persistance (tools.tests.interactions.test_concurrence.TestConcurrence.test_sessions_concurren
+… [246 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : génération de reports/i10d-concurrence.json.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interfaces.mesure_concurrence --mesure reports/i10d-concurrence.json", "description": "Générer la mesure JSON finale de concurrence"}`
+
+  ```
+mesure concurrence : charge 160/160 (135.733 req/s, p50 7.971 · p95 14.231 · max 1044.435 ms (min 1.617, moy 20.505, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (36.812 créations/s, p50 20.055 · p95 26.507 · max 1066.003 ms (min 3.843, moy 44.449, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.875 · p95 10.5 · max 1063.758 ms (min 1.552, moy 32.98, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+  écrit : reports/i10d-concurrence.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du JSON final pour rédiger le rapport avec des chiffres exacts.
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/i10d-concurrence.json"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/i10d-concurrence.json</path>
+<type>file</type>
+<content>
+1: {
+2:  "schema": "drave.mesure.concurrence",
+3:  "version": 1,
+4:  "dispositif": {
+5:   "methode": "requêtes HTTP réelles http.client.HTTPConnection sur serveur éphémère 127.0.0.1:0, 8 threads Python synchronisés par barrière",
+6:   "hote": "127.0.0.1",
+7:   "port": 0,
+8:   "threads": 8,
+9:   "requetes_par_thread": {
+10:    "charge": 20,
+11:    "sessions": 5,
+12:    "controle_negatif": 5
+13:   },
+14:   "commande_charge": "maths.calculer",
+15:   "params_charge": {
+16:    "formule": "2*x+3",
+17:    "variables": {
+18:     "x": 4
+19:    }
+20:   },
+21:   "commande_simple": "sante",
+22:   "commande_negative": "commande.inconnue",
+23:   "requete_sessions": {
+24:    "genre": "interaction"
+25:   },
+26:   "max_sessions": 128,
+27:   "socle": "fichier JSONL temporaire (socle_path)",
+28:   "persistance_sessions": "fichier JSON temporaire (SessionStore chemin=..., max_sessions=128)",
+29:   "unite": "millisecondes (ms)",
+30:   "horloge": "time.perf_counter",
+31:   "percentiles": "p50/p95 par interpolation linéaire sur échantillons triés",
+32:   "connexion_http": "http.client.HT
+… [5093 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date -I && git status --short && ls -la reports/i10d-concurrence.json", "description": "Relever date, état git et taille du JSON"}`
+
+  ```
+2026-12-16
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/digest.md
+ M journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/INDEX.md
+M  reports/rapport-i10-interfaces.md
+ M tools/n1_neural_rsn.py
+A  tools/tests/interactions/test_invariants_registres.py
+A  tools/tests/interactions/test_ui_exemples.py
+ M tools/tests/test_n1_neural_rsn.py
+?? reports/i10d-concurrence.json
+?? reports/n1-neural-naturel.json
+?? reports/rapport-n1-neural-naturel.md
+?? tools/interfaces/mesure_concurrence.py
+?? tools/tests/interactions/test_concurrence.py
+-rw-r--r--. 1 stephane stephane 5321 16 déc 13:22 reports/i10d-concurrence.json
+  ```
+

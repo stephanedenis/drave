@@ -109,6 +109,12 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A31/A32 (16/12)** : `test_invariants_registres.py` (19 tests, 0,021 s) vérifie
+  l'appariement formats↔modules↔domaines↔capacités, la réciprocité et l'intégrité des 34
+  commandes/handlers, les manifestes fermés et les schémas référencés (0 anomalie) ;
+  `test_ui_exemples.py` (3 tests, 0,556 s) vérifie les 9 exemples UI, le champ jeton non
+  conservé, l'absence de ressource externe/danger (`innerHTML`/`eval`/`localStorage`), et les
+  en-têtes HTTP servis (nosniff, no-store, CSP self).
 - **A20b/A24/A26 (16/12)** : `test_proprietes_core.py` (actions/socle/interaction, 11 tests,
   0,062 s) ; `test_schemas_commandes.py` (4 tests, 0,216 s) valide `drave.reponse` et les
   schémas intérieurs pour **33/34 commandes** en `ok` (les 7 `session.*` en processus ; seule

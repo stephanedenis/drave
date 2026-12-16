@@ -12611,3 +12611,155 @@ Résultat envoyé à l'agent parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
 ⏵ Commit des tests de propriétés, schémas des commandes et diagnostic
 
 - **bash** `{"command": "git add tools/tests/interactions/test_proprietes_formats.py tools/tests/interactions/test_proprietes_core.py tools/tests/interactions/test_schemas_commandes.py tools/interactions/diagnostic.py tools/tests/interactions/test_diagnostic.py reports/rapport-i01-formats.md reports/rapport-i02 … [578 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-398]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit puis des sous-agents vague 2b
+
+- **job_output** `{"job_id": "bash-398", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/rapport.md
+ create mode 100644 journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md
+ create mode 100644 journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/rapport.md
+ create mode 100644 journal/sessions/d32a2556-e116-413f-9113-81a5217c62fe/digest.md
+ create mode 100644 journal/sessions/d32a2556-e116-413f-9113-81a5217c62fe/rapport.md
+ create mode 100644 tools/interactions/diagnostic.py
+ create mode 100644 tools/tests/interactions/test_diagnostic.py
+ create mode 100644 tools/tests/interactions/test_proprietes_core.py
+ create mode 100644 tools/tests/interactions/test_proprietes_formats.py
+ create mode 100644 tools/tests/interactions/test_schemas_commandes.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent 7ff42ada-3e95-4bf3-a686-d97ec80115fc sent a message: 
+Mission A31 terminée. Fichier créé uniquement : tools/tests/interactions/test_invariants_registres.py (aucun autre fichier modifié, aucun commit).
+
+Invariants vérifiés (19 tests, unittest stdlib, français) :
+1. chaque format de F.formats_ids() (console-texte, html, json-rsn, markdown) a son module format.<id> dans M.ids(), un domaine presentation.<id> contenant le format, route par M.route({"format": id}) sur format.<id>, route par domaine et M.verifier_domaine ok ;
+2. chaque capacité de A.capacites_ids() (morpion.jouer, maths.calculer, traduction.traduire) a son module action.<domaine>, domaine.id == domaine, action dans domaine.actions, route action ok, permissions du module == celles de la capacité, dépendance capacite:<id> présente, verifier_domaine ok ;
+3. réciprocité : modules format.* référencent des formats existants et sans orphelins, modules action.* des actions existantes, familles complètes et ids sans doublon ; module id format.<suffixe> == format existant, action.<domaine> == domaine.id ;
+4. C.COMMANDES : 34 commandes non vides, handlers callables, littéral AST sans doublon, noms source == runtime, tous les handlers _cmd_* enregistrés et réciproquement ; commande inconnue -> refus COMMANDE_INCONNUE ; schémas référencés dans formats.json (schema drave.formats) et modules.json (schema drave.modules, schemas drave.format/drave.action) présents dans charger_schemas()/tools/schemas ;
+5. manifestes : M.manifeste(id)["ok"] pour les 7 modules, manifeste runtime == modules.json, clés fermées (CLES_MODULE, CLES_PORTS, CLES_COUT, CLES_DOMAINE), regime dans M.REGIMES, domaine avec id/formats/actions valides ;
+6. 4 formats pilotes avec capacites exactes {lire, rendre, detecte, miroir} toutes true ; F.formats_ids() non vide sans doublon (= 4 formats) ; A.capacites_ids() non vide sans doublon, clés CLES_CAPACITE fermées, id préfixé par domaine + ".", FORMATS_ACTION non vide sans doublon.
+Contrôles négatifs : module inconnu refusé (MODULE_INCONNU via manifeste/route/verifier_domaine/substituer), clé de manifeste inconnue et clé manquante et régime inconnu refusés (MODULE_INVALIDE via M._valide_module), requête avec clé/régime inconnus refusée (REQUETE_INVALIDE), format inconnu refusé (FORMAT_INCONNU via F.lire/F.rendre/F.detecte), action inconnue refusée (ACTION_INCONNUE via resoudre_capacite/interpreter), format d'action inconnu refusé (FORMAT_ACTION_INCONNU).
+
+Commande : python3 -m unittest tools.tests.interactions.test_invariants_registres -v
+Sortie : 19 tests, tous "ok", final "Ran 19 tests in 0.021s\n\nOK" (temps mesuré /usr/bin/time : 0.19 s, <10 s).
+Incohérences éventuelles : AUCUNE détectée ; aucun produit modifié.
+
+### 👤 Utilisateur
+
+Background subagent 7ff42ada-3e95-4bf3-a686-d97ec80115fc finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A31 terminée et résultat transmis au parent.
+
+**Fichier créé** : `tools/tests/interactions/test_invariants_registres.py` (seul fichier ajouté, aucun autre fichier modifié, aucun commit).
+
+**Invariants vérifiés** (19 tests, `unittest` stdlib, français, ~0,2 s) :
+1. Chaque format de `F.formats_ids()` a son module `format.<id>`, son domaine `presentation.<id>` contenant le format, et route via `M.route({"format": id})` sur `format.<id>` (route par domaine et `M.verifier_domaine` ok).
+2. Chaque capacité de `A.capacites_ids()` a son module `action.<domaine>`, avec `domaine.id == domaine`, l'action dans `domaine.actions`, la route action ok, les permissions du module égales à celles de la capacité et la dépendance `capacite:<id>` présente.
+3. Réciprocité : chaque module `format.*` référence un format existant, chaque module `action.*` référence une action existante, familles complètes, sans orphelin ni doublon.
+4. `C.COMMANDES` : 34 commandes, handlers callables, noms uniques dans le littéral AST, source == runtime, chaque handler `_cmd_*` enregistré et réciproquement ; commande inconnue refusée (`COMMANDE_INCONNUE`) ; schémas référencés dans `formats.json`/`modules.json` présents dans `charger_schemas()` ou `tools/schemas/`.
+5. Manifestes valides : `M.manifeste(id)["ok"]` pour les 7 modules, clés fermées (`CLES_MODULE`, `CLES_PORTS`, `CLES_COUT`, `CLES_DOMAINE`), `regime` dans `M.REGIMES`, domaine avec `id`/`formats`/`actions`.
+6. 4 formats pilotes avec capacités `{lire, rendre, detecte, miroir}` toutes `true` ; `F.formats_ids()` non vide et sans doublon ; `A.capacites_ids()` non vide et cohérent avec `capacites.json`, clés fermées, id préfixé par le domaine ; `FORMATS_ACTION` non vide et sans doublon.
+- Contrôles négatifs : module inconnu refusé (`MODULE_INCONNU`), clé de manifeste inconnue/manquante et régime inconnu refusés (`MODULE_INVALIDE`), clé de requête/régime inconnus refusés (`REQUETE_INVALIDE`), format inconnu refusé (`FORMAT_INCONNU`), action inconnue refusée (`ACTION_INCONNUE`), format d'action inconnu refusé (`FORMAT_ACTION_INCONNU`).
+
+**Sortie exacte** :
+```text
+python3 -m unittest tools.tests.interactions.test_invariants_registres -v
+...
+Ran 19 tests in 0.021s
+
+OK
+```
+(tous les 19 tests affichent `... ok`).
+
+**Temps** : 0.021 s interne aux tests ; ~0.19 s processus complet (`/usr/bin/time`).
+
+**Incohérences éventuelles** : aucune détectée ; aucun fichier produit modifié.
+
+### 🤖 Assistant
+
+⏵ A31 intégré ; point sur A30/A29 et préparation du format XML (A17)
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [running] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [running] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+  ```
+
+- **bash** `{"command": "git status --short | head -25; ls tools/tests/interactions/test_fuzz_adversarial.py tools/tests/interactions/test_invariants_registres.py tools/interfaces/mesure_concurrence.py 2>/dev/null", "description": "Check wave 2b files and state"}`
+
+  ```
+M reports/INDEX.md
+ M tools/n1_neural_rsn.py
+ M tools/tests/test_n1_neural_rsn.py
+?? reports/n1-neural-naturel.json
+?? reports/rapport-n1-neural-naturel.md
+?? tools/interfaces/mesure_concurrence.py
+?? tools/tests/interactions/test_concurrence.py
+?? tools/tests/interactions/test_invariants_registres.py
+tools/interfaces/mesure_concurrence.py
+tools/tests/interactions/test_invariants_registres.py
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ A32 — Test statique et HTTP des exemples UI, du jeton et de l'absence de ressources externes
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_ui_exemples.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"test_ui_exemples.py — A32 : exemples UI, jeton non conservé, aucun externe, en-têtes sains.\"\"\"\nfrom __future__ import annotations\n\nimpo … [4377 caractères tronqués]`
+
+  ```
+test_aucune_ressource_externe_ni_danger (tools.tests.interactions.test_ui_exemples.TestUiExemples.test_aucune_ressource_externe_ni_danger) ... ok
+test_boutons_et_exemples (tools.tests.interactions.test_ui_exemples.TestUiExemples.test_boutons_et_exemples) ... ok
+test_service_http_ui (tools.tests.interactions.test_ui_exemples.TestUiExemples.test_service_http_ui) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.556s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A30/A29 avant lancement du format XML (A17)
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [running] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [running] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration/commit A31 (invariants 19 tests) et A32 (UI 3 tests) pendant A30/A29
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-i … [2234 caractères tronqués]`

@@ -569,3 +569,173 @@ tools/interactions/socle.py
 … [8272 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Prototypage rapide du fuzz pour repérer d'éventuels bugs réels
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport random, json, traceback\nfrom tools.interactions import formats as F, actions as A, interaction as I, socle as S\n\nGRAINE=20261216\nrng=random.Random(GRAINE)\ndef uni(rng,n):\n    out=[]\n    ranges=[(0,0xD7 … [6733 caractères tronqués]`
+
+  ```
+F ok 1008 fail 0
+A ok 168 fail 0
+I ok 20 fail 0
+FAIL S AssertionError AssertionError() 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+FAIL S AssertionError AssertionError() '𤱈\U000a4426\U0003e036\U000e17f0𨾱\U000ec489\U000ae0a5\U0010073c\U00018e66\U000702d3\U000331a7\U000c9626\U0008cc2c𨭢\U0010ab25\U000466ba\U00100d80\U00054722\U00086010\U000bf359\U0003a8df\U000f0e61\U00090f9f鹍\U00078661\U000c7a69\U000acabe\U000b68b8\U0003a7b5\U00082bf7\U000ed5f5\U000bbab8\U0005a92e\U0010bd7d\U000d9465\U000927d3\U00011259\U000d4348\U000137db𨐷\U0006880a\U00085419◆ᐃ𩣁\U0008eb39\U0005e360𫹊繁\U000fdc39𠕺\U000812bf\U000a21d3\U000b38ca\U0010e4ba𤟽\U000cd79e\U0004397a\U000a6649\U000eae79'
+FAIL S AssertionError AssertionError() '\x00\x01\x02'
+FAIL S AssertionError AssertionError() 'Le chat\x00 dort.'
+FAIL S AssertionError AssertionError() '\r\n\t\x0b\x0c'
+FAIL S AssertionError AssertionError() 'Le chat dort.'
+FAIL S AssertionError AssertionError() 'chatchatchatchatchatchatchatchatchatchatchatchatchatchatchat'
+FAIL S AssertionError AssertionError() 'éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé'
+FAIL S AssertionError AssertionError() '\u200f\u202é\u200f\u202é\u200f\u202é\u200f\u2
+… [227 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport random, json\nfrom tools.interactions import socle as S\nrng=random.Random(20261216)\ndef uni(rng,n):\n    out=[]\n    for _ in range(n):\n        while True:\n            cp=rng.randint(0,0x10FFFF)\n         … [1129 caractères tronqués]`
+
+  ```
+'aaaaaaaaaaaaaaaaaaaa' ok True same_fresh True fidelity True dec_det True refus None
+'𧀿\U000e0f81\U00068df8\U0010e164\U000fe323\U000f3ff3\U000510f0\U0008046a🪻\U00019f2f\U000ed6fb\U00101a90\U0009deb7\U000d2803\U000a0c0c\U00010b95\U000dcc60\U000df7d1\U00046c10\U000b0f2c' ok True same_fresh True fidelity True dec_det True refus None
+'\x00\x01\x02' ok True same_fresh True fidelity True dec_det True refus None
+'Le chat\x00 dort.' ok True same_fresh True fidelity True dec_det True refus None
+'\r\n\t\x0b\x0c' ok True same_fresh True fidelity True dec_det True refus None
+'Le chat dort.' ok True same_fresh True fidelity True dec_det True refus None
+'chatchatchatchatchat' ok True same_fresh True fidelity True dec_det True refus None
+'éééééééééééééééééééé' ok True same_fresh True fidelity True dec_det True refus None
+'\u200f\u202é\u200f\u202é\u200f\u202é\u200f\u202é\u200f\u202é\u200f\u202é\u200f\u202e' ok True same_fresh True fidelity True dec_det True refus None
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import formats as F, actions as A\nfor s in [\"[\"*100, \"[\"*2000, \"[\"*5000, '{\"a\":'*1500, \"{\"*5000]:\n    for name, fn in [(\"lire\", lambda: F.lire(s,\"json-rsn\")), (\"miroir\", lam … [386 caractères tronqués]`
+
+  ```
+lire 100 ok False FORMAT_ILLISIBLE
+miroir 100 ok False FORMAT_ILLISIBLE
+action-http 100 ok False FORMAT_ILLISIBLE
+lire 2000 ok False FORMAT_ILLISIBLE
+miroir 2000 ok False FORMAT_ILLISIBLE
+action-http 2000 ok False FORMAT_ILLISIBLE
+lire 5000 ok False FORMAT_ILLISIBLE
+miroir 5000 ok False FORMAT_ILLISIBLE
+action-http 5000 ok False FORMAT_ILLISIBLE
+lire 7500 ok False FORMAT_ILLISIBLE
+miroir 7500 ok False FORMAT_ILLISIBLE
+action-http 7500 ok False FORMAT_ILLISIBLE
+lire 5000 ok False FORMAT_ILLISIBLE
+miroir 5000 ok False FORMAT_ILLISIBLE
+action-http 5000 ok False FORMAT_ILLISIBLE
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import formats as F, actions as A\nfor n in (100, 500, 1000, 2000):\n    s=\"[\"*n + \"]\"*n\n    for name, fn in [(\"lire\", lambda: F.lire(s,\"json-rsn\")), (\"miroir\", lambda: F.miroir(s, … [400 caractères tronqués]`
+
+  ```
+lire 100 ok False FORMAT_ILLISIBLE
+miroir 100 ok False FORMAT_ILLISIBLE
+action-http 100 ok False FORMAT_ILLISIBLE
+detecte 100 ok True None
+lire 500 ok False FORMAT_ILLISIBLE
+miroir 500 ok False FORMAT_ILLISIBLE
+action-http 500 ok False FORMAT_ILLISIBLE
+detecte 500 ok True None
+lire 1000 ok False FORMAT_ILLISIBLE
+miroir 1000 ok False FORMAT_ILLISIBLE
+action-http 1000 ok False FORMAT_ILLISIBLE
+detecte 1000 ok True None
+lire 2000 ok False FORMAT_ILLISIBLE
+miroir 2000 ok False FORMAT_ILLISIBLE
+action-http 2000 ok False FORMAT_ILLISIBLE
+detecte 2000 ok True None
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import formats as F, actions as A\ns='{\"type\":\"document\",\"titre\":\"t\",\"paragraphes\":[' + '1'*5000 + '],\"liste\":[]}'\nfor name, fn in [(\"lire\", lambda: F.lire(s,\"json-rsn\")), (\ … [527 caractères tronqués]`
+
+  ```
+EXC lire ValueError Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() t
+EXC miroir ValueError Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() t
+EXC action-http ValueError Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits; use sys.set_int_max_str_digits() t
+detecte ok True None
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"4300\\|int_max_str\\|5000\\|MaxStrDigits\\|huge\" tools/tests/interactions tools/interactions | head -40", "description": "Search existing tests for huge integer handling"}`
+
+  ```
+tools/tests/interactions/test_perf.py:18:BORNE_MS = 5000.0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nfrom tools.interactions import formats as F, actions as A\nfor s in ['{\"type\":' + '9'*5000, '{\"type\":' + '9'*4992, '{\"a\":' + '1'*5000, '\"' + '9'*5000, '9'*5000, '[' + '9'*5000]:\n    try:\n       … [305 caractères tronqués]`
+
+  ```
+EXC lire 5008 '{"type":9999' ValueError Exceeds the limit (4300 digits) for integer string conversio
+EXC lire 5000 '{"type":9999' ValueError Exceeds the limit (4300 digits) for integer string conversio
+EXC lire 5005 '{"a":1111111' ValueError Exceeds the limit (4300 digits) for integer string conversio
+lire 5001 "9999999 ok False FORMAT_ILLISIBLE
+EXC lire 5000 '999999999999' ValueError Exceeds the limit (4300 digits) for integer string conversio
+EXC lire 5001 '[99999999999' ValueError Exceeds the limit (4300 digits) for integer string conversio
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i07_robustesse.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i07_robustesse.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_i07_robustesse.py — A3/I07 : 60 docs, 3 classes, 5 folds, seuils pré-enregistrés."""
+3: from __future__ import annotations
+4: 
+5: import pathlib
+6: import sys
+7: import unittest
+8: 
+9: RACINE = pathlib.Path(__file__).resolve().parents[3]
+10: if str(RACINE) not in sys.path:
+11:     sys.path.insert(0, str(RACINE))
+12: 
+13: from tools.interactions import corpus_interactions as C  # noqa: E402
+14: 
+15: 
+16: class TestRobustesseI07(unittest.TestCase):
+17:     def test_corpus_robuste_deterministe(self):
+18:         a = C.documents_formats_robustes(60)
+19:         b = C.documents_formats_robustes(60)
+20:         self.assertEqual(a, b)
+21:         self.assertEqual(len(a), 60)
+22:         self.assertEqual(len({d["_classe"] for d in a}), 3)
+23:         self.assertEqual(len({d["_fold"] for d in a}), 5)
+24:         for f in range(5):
+25:             self.assertEqual(sum(1 for d in a if d["_fold"] == f), 12)
+26: 
+27:     def test_mesure_robuste(self):
+28:         m = C.mesurer_robustesse()
+29:         self.assertEqual(m["n_
+… [1121 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_core.py", "offset": 125, "limit": 180}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_core.py</path>
+<type>file</type>
+<content>
+125:         "attendu": {
+126:             "domaine": "traduction", "verbe": "traduire", "cible": "texte",
+127:             "parametres": {"de": "en", "vers": "fr", "texte": "The cat sleeps."},
+128:         },
+129:     },
+130: ]
+131: 
+132: # 12 surfaces invalides : chacune doit rendre un refus nommé, sans exception.
+133: SURFACES_INVALIDES = [
+134:     ("verbe_inconnu", "voler case:0", "commande-console", "ACTION_INCONNUE"),
+135:     ("cible_morpion_hors_borne", "jouer case:9", "commande-console", "CIBLE_INVALIDE"),
+136:     ("cible_maths_vide", "calculer formule:", "commande-console", "CIBLE_INVALIDE"),
+137:     ("parametre_manquant", "traduire texte de=fr vers=en", "commande-console",
+138:      "PARAMETRE_MANQUANT"),
+139:     ("parametre_hors_enum",
+140:      "traduire texte de=fr vers=en texte=x mode=magique", "commande-console",
+141:      "PARAMETRE_INVALIDE"),
+142:     ("parametre_inconnu", "jouer case:4 foo=1", "commande-console", "PARAMETRE_INCONNU"),
+143:     ("format_action_inconnu", "jouer case:4", "inconnu", "FORMAT_ACTION_INCONNU"),
+1
+… [8141 caractères tronqués]
+  ```
+

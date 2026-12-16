@@ -21728,3 +21728,154 @@ q28_nat
 … [1025 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche et du JSON du N1 neural naturel (critère non atteint, limites nommées)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('work/n1-neural/rapport_json_naturel.py'); t=p.read_text()\nold='''    res = {\"schema\": \"drave.n1-neural-naturel\", \"version\": 1, \"date\": \"2026-12-16\",\n           \"lign … [7978 caractères tronqués]`
+
+  ```
+écrit reports/n1-neural-naturel.json 32 evals 6 runs
+  ✅ 6501 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+     · compteurs : en-cours.md dit 1095 fichiers, le disque en a 1096
+     · compteurs : en-cours.md dit 1580 JSON, le disque en a 1581
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des compteurs inattendus de rapports (1096/1581) et de l’arbre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git status --short | head -20; ls -lt reports | head -12; git log --oneline -3; grep -n \"Mis à jour\" docs/pilotage/en-cours.md | head -2; grep -n \"fichiers / JSON\" docs/pilotage/en-cours.md", "description": "Inspect  … [33 caractères tronqués]`
+
+  ```
+2026-12-16 13:19:33
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/digest.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md
+ M journal/sessions/MANIFEST.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M reports/INDEX.md
+M  reports/rapport-i01-formats.md
+M  reports/rapport-i02-actions.md
+M  reports/rapport-i03-interaction.md
+M  reports/rapport-i06-socle.md
+M  reports/rapport-i10-interfaces.md
+A  tools/interactions/diagnostic.py
+ M tools/n1_neural_rsn.py
+A  tools/tests/interactions/test_diagnostic.py
+total 43908
+-rw-r--r--. 1 stephane stephane  153743 16 déc 13:19 INDEX.md
+-rw-r--r--. 1 stephane stephane    5696 16 déc 13:19 rapport-n1-neural-naturel.md
+-rw-r--r--. 1 stephane stephane   75807 16 déc 13:19 n1-neural-naturel.json
+-rw-------. 1 stephane stephane    7935 16 déc 13:19 rapport-i10-interfaces.md
+-rw-------.
+… [1411 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Une autre session (« programme I ») est active : contrôle des fichiers stagés et de la propriété de l’état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; python3 tools/sessions.py --status 2>&1 | head -40; echo \"--- staged (autre session) ---\"; git diff --cached --stat | tail -20; echo \"--- unstaged (nous) ---\"; git diff --stat | tail -20; echo \"--- untracked ---\";  … [119 caractères tronqués]`
+
+  ```
+2026-12-16 13:19:52
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 59218 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 65085 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 67159 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 59725 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`
+… [6811 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rafraîchissement de notre heartbeat et attente de la session concurrente avant de partager `en-cours`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md'); t=p.read_text()\nif \"N1 neural naturel\" not in t:\n    t += \"\\n## N1 neural naturel —  … [739 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-996]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle statut concurrent et heartbeat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git log --oneline -3; git status --short | head -20; python3 tools/sessions.py --status 2>&1 | grep -E \"5bfd42e1|e860c41f|périmé\" | head -5", "description": "Check concurrent session commit and heartbeat status"}`
+
+  ```
+2026-12-16 13:21:27
+56a066b4e Programme I — vague 2 : A13 console typée étendue, A14 socle persist durable (flock/fsync/0600/dédup), A15 validation.py, A16 UI étendue, A18 3 modèles DRVM négatifs, A19 perf (p50 0,005–0,490 ms, HTTP 1,15/1,39 ms), A23 intégration + correctif détection HTML
+60f2e00e5 Session programme I — clôture A1–A12 : plans, vérification finale et bilan ; 13 portes I vertes
+5966dc7c0 Programme I — A12 TLS optionnel (--cert/--cle, TLS 1.2+, HTTPS, refus HTTP en clair, config incomplète refusée) ; TLS 3/3
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md
+ M journal/sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/digest.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae
+… [1088 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-996 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; python3 - <<'PY'
+from pathlib import Path
+p=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md'); t=p.read_text()
+if "N1 neural naturel" not in t:
+    t += "\n## N1 neural naturel — résultat (16/12)\n\n- **Critère non atteint** : F1 faits **0,295** (littérature 500) / **0,395** (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits préservés 96,5/98,5 % seulement avec mélange synthétique (sans mélange : oubli 10–13,5 %) ; données 4× améliorent F1 (.172→.295) mais loin du seuil 50 % / F1 0,5. **Décision : N1 classique reste défaut ; pas d'intégration.**\n- Fiche `reports/rapport-n1-neural-naturel.md`, JSON `reports/n1-neural-naturel.json` ; outil `tools/n1_neural_rsn.py` (`corpus-naturel`, `corpus-reel`), test 6/6.\n"
+p.write_text(t)
+PY
+sleep 60; date '+%F %T'; git log --oneline -2; git status --short | head -15) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture de l’état courant (session concurrente) avant notre ajout sans conflit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,8p' docs/pilotage/en-cours.md; echo \"---\"; grep -n \"N1 neural\\|N6.6f\\|dernière passe\\|N — le natif\\|Ce qui reste\" docs/pilotage/en-cours.md | head -20; echo \"---\"; sed -n '45,65p' docs/pilotage/en-cours.md; echo \"- … [170 caractères tronqués]`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-16, 13 h 35 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 095 f. / 1 580 JSON**)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+---
+3:**Mis à jour : 2026-12-16, 13 h 35 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 095 f. / 1 580 JSON**)**
+24:- **Rôle** : **N6.6f + nuit non-FPGA** — blocs RSN par le moteur, puis N2/N4.
+25:- **Plan** : N6.6f (fait) ; préparer la nuit non-FPGA.
+29:- **Ce qu'elle fait** : N6.6f livré (11/11, porte 8 cas) ; prépare la nuit.
+31:- **Prochaine action** : journée du 15/12 (plan dans `plan.md`) — N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f suite, A8.3, D.
+44:- **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
+69:**N1 neu
+… [3617 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation de notre porte pendant l’attente de la session concurrente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/tests/test_n1_neural_rsn.py | tail -1; bash tools/porte-trois-niveaux.sh >/tmp/g-3n.log 2>&1; echo \"3n $? $(tail -1 /tmp/g-3n.log | cut -c1-80)\"; sleep 90; date '+%F %T'; git log --oneline -1; git diff --cached --stat | … [172 caractères tronqués]`

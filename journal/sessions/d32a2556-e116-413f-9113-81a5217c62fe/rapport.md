@@ -9,10 +9,10 @@
 | Début | 2026-12-16 13:18 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 15 |
-| Appels d'outils | 25 |
-| Fichiers touchés | 1 |
-| Commandes | 8 |
+| Messages | 30 |
+| Appels d'outils | 44 |
+| Fichiers touchés | 3 |
+| Commandes | 16 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A29 : créer UNIQUEMENT `tools/inter … [2711 caractères tronqués]
 
-*25 appels d'outils.* Actions notables :
+*44 appels d'outils.* Actions notables :
 
 - bash — Lister les fichiers pertinents et l'état git
 - glob
@@ -41,10 +41,41 @@
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py`
 - bash — Exécuter trois fois la porte pour observer la stabilité
 - bash — Tester l'effet de la barrière et du backlog sur les latences
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ Diagnostic du pic ~1 s (file d'écoute HTTP vs barrière de départ).
+⏵ Mission A29 terminée, résultat transmis à l'agent parent.
+
+Mission A29 terminée : seuls les 4 fichiers demandés ont été créés, aucun autre fichier modifié, aucun commit.
+
+\## Fichiers créés
+
+- [`tools/interfaces/mesure_concurrence.py`](tools/interfaces/mesure_concurrence.py) — banc de concurrence HTTP et CLI `--porte` / `--mesure`
+- [`tools/tests/interactions/test_concurrence.py`](tools/tests/interactions/test_concurrence.py) — 11 tests unittest robustes (~2,5 s)
+- [`reports/rapport-i10d-concurrence.md`](reports/rapport-i10d-concurrence.md) — rapport complet
+- [`reports/i10d-concurrence.json`](reports/i10d-concurrence.json) — mesure brute (chiffres identiques au rapport)
+
+\## Chiffres (JSON final)
+
+| Lot (8 threads, serveur éphémère `127.0.0.1:0`) | Résultat | Durée | Débit | p50 / p95 / max |
+|---|---|---:|---:|---:|
+| Charge : 20 × `POST /api/v1/commande` `maths.calculer` (x=4) → 160 | **160/160** `ok`, HTTP `[200]`, 0 exception | 1,178789 s | **135,733 req/s** | 7,971 / 14,231 / 1044,435 ms |
+| Sessions : 5 × `session.creer` → 40 (`max_sessions=128`, JSON temporaire) | **40/40** HTTP 200, **40 ids uniques**, persistance + reprise HTTP **40/40** | 1,086603 s | **36,812 créations/s** | 20,055 / 26,507 / 1066,003 ms |
+| Contrôle négatif : 5 × `commande.inconnue` → 40 | **40/40** HTTP 400 `COMMANDE_INCONNUE`, enveloppes 40/40, **succès 0/40** (pas 160/160) | 1,074412 s | 37,23 req/s | 6,875 / 10,5 / 1063,758 ms |
+
+- Min/moyenne charge : 1,617 / 20,505 ms ; min/moyenne sessions : 3,843 / 44,449 ms ; min/moyenne contrôle négatif : 1,552 / 32,98 ms.
+- Bilan : **HTTP 200 200/200** (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, **2 serveurs arrêtés proprement** (thread arrêté, socket fermé).
+- Le **pic max ~1 s** est cohérent avec la file d'écoute par défaut du `ThreadingHTTPServer` (`request_queue_size=5`) quand 8 threads ouvrent simultanément des connexions neuves (retransmission TCP ~1 s) ; il affecte durée/débit/max, pas p50/p95. Expliqué dans le rapport.
+
+\## Sorties exactes
+
+**1) `python3 -m tools.interfaces.mesure_concurrence --porte`**
+```text
+  mesure concurrence : charge 160/160 (141.01 req/s, p50 5.787 · p95 9.055 · max 1064.335 ms (min 2.312, moy 18.883, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (312.396 créations/s, p50 26.817 · p95 32.981 · max 34.943 ms (min 4.409, moy 23.401, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 5.891 · p95 8.176 · max
+… [2086 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -52,7 +83,9 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_concurrence.py` | 1 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence.py` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10d-concurrence.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -64,6 +97,14 @@
 - **T1** Vérifier la forme de la réponse maths.calculer
 - **T1** Exécuter trois fois la porte pour observer la stabilité
 - **T1** Tester l'effet de la barrière et du backlog sur les latences
+- **T1** Exécuter les tests unittest de concurrence
+- **T1** Exécuter la porte de concurrence
+- **T1** Exécuter la porte de concurrence finale
+- **T1** Exécuter les tests unittest de concurrence finaux
+- **T1** Générer la mesure JSON finale de concurrence
+- **T1** Relever date, état git et taille du JSON
+- **T1** Vérifier la correspondance chiffres rapport/JSON
+- **T1** Confirmer que tous les chiffres du JSON figurent au rapport
 
 ## 4. Mesures et résultats marquants
 
@@ -90,6 +131,15 @@
 - **T1** `mesure concurrence : charge 160/160 (146.465 req/s, p50 8.172 · p95 12.242 · max 1032.208 ms (min 1.339, moy 20.25, n=160))`
 - **T1** `sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (283.431 créations/s, p50 27.437 · p95 36.608 · max 40.023 ms (min 5.634, moy 25.353, n=40))`
 - **T1** `contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 7.004 · p95 8.426 · max 1011.743 ms (min 1.723, moy 31.496, n=40)`
+- **T1** `mesure concurrence : charge 160/160 (135.169 req/s, p50 8.425 · p95 11.552 · max 1045.11 ms (min 1.462, moy 20.537, n=160))`
+- **T1** `sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (275.866 créations/s, p50 26.284 · p95 34.966 · max 36.618 ms (min 9.676, moy 25.751, n=40))`
+- **T1** `contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 10.503 · p95 15.064 · max 1055.672 ms (min 1.538, moy 35.724, n=40)`
+- **T1** `mesure concurrence : charge 160/160 (141.01 req/s, p50 5.787 · p95 9.055 · max 1064.335 ms (min 2.312, moy 18.883, n=160))`
+- **T1** `sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (312.396 créations/s, p50 26.817 · p95 32.981 · max 34.943 ms (min 4.409, moy 23.401, n=40))`
+- **T1** `contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 5.891 · p95 8.176 · max 1011.124 ms (min 1.594, moy 30.872, n=40)`
+- **T1** `mesure concurrence : charge 160/160 (135.733 req/s, p50 7.971 · p95 14.231 · max 1044.435 ms (min 1.617, moy 20.505, n=160))`
+- **T1** `sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (36.812 créations/s, p50 20.055 · p95 26.507 · max 1066.003 ms (min 3.843, moy 44.449, n=40))`
+- **T1** `contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.875 · p95 10.5 · max 1063.758 ms (min 1.552, moy 32.98, n=40)`
 
 ## 5. Erreurs rencontrées
 

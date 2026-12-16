@@ -818,3 +818,115 @@ route act maths.calculer True action.maths
 route act traduction.traduire True action.traduction
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport ast, pathlib, json\nfrom tools.interactions import formats as F, modules as M, actions as A\nfrom tools.interfaces import commandes as C\nfrom tools.interactions.validation import charger_schemas, SCHEMAS_DIR … [1788 caractères tronqués]`
+
+  ```
+keys 34 unique 34 runtime 34
+dups []
+ast vs runtime True
+vals vs defs True missing defs set() extra set()
+non callable []
+schema refs [('formats.json.schema', 'drave.formats'), ('modules.json.modules[0].schemas', 'drave.format'), ('modules.json.modules[1].schemas', 'drave.format'), ('modules.json.modules[2].schemas', 'drave.format'), ('modules.json.modules[3].schemas', 'drave.format'), ('modules.json.modules[4].schemas', 'drave.action'), ('modules.json.modules[5].schemas', 'drave.action'), ('modules.json.modules[6].schemas', 'drave.action'), ('modules.json.schema', 'drave.modules')]
+missing schemas []
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du test d'invariants inter-registres demandé.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py", "content": "#!/usr/bin/env python3\n\"\"\"test_invariants_registres.py — A31 : invariants inter-registres du programme I.\n\nContrôles de cohérence, sans modification du produit, en … [29490 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test et vérification des fichiers modifiés.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_invariants_registres -v", "description": "Run the new invariants test with timing"}`
+
+  ```
+[stderr]
+test_chaque_capacite_a_module_domaine_et_route (tools.tests.interactions.test_invariants_registres.TestCapacitesVersModules.test_chaque_capacite_a_module_domaine_et_route) ... ok
+test_capacites_ids_non_vide_sans_doublon_et_coherentes (tools.tests.interactions.test_invariants_registres.TestCoherenceFormatsCapacites.test_capacites_ids_non_vide_sans_doublon_et_coherentes) ... ok
+test_formats_ids_non_vide_et_sans_doublon (tools.tests.interactions.test_invariants_registres.TestCoherenceFormatsCapacites.test_formats_ids_non_vide_et_sans_doublon) ... ok
+test_quatre_formats_avec_toutes_capacites_true (tools.tests.interactions.test_invariants_registres.TestCoherenceFormatsCapacites.test_quatre_formats_avec_toutes_capacites_true) ... ok
+test_chaque_handler_cmd_est_enregistre (tools.tests.interactions.test_invariants_registres.TestCommandes.test_chaque_handler_cmd_est_enregistre) ... ok
+test_commande_inconnue_refusee (tools.tests.interactions.test_invariants_registres.TestCommandes.test_commande_inconnue_refusee) ... ok
+test_handlers_callables_et_dict_non_vide (tools.tests.interactions.test_invariants_registres.TestCommandes.test_handlers_callables_et_dict_non_vide) ... ok
+test_noms_
+… [2007 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && echo '---' && python3 -m unittest tools.tests.interactions.test_invariants_registres -v 2>&1 | tail -8", "description": "Confirm only test file added and rerun exact command"}`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md
+ M journal/sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/digest.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M reports/INDEX.md
+M  reports/rapport-i01-formats.md
+M  reports/rapport-i02-actions.md
+M  reports/rapport-i03-interaction.md
+M  reports/rapport-i06-socle.md
+M  reports/rapport-i10-interfaces.md
+A  tools/interactions/diagnostic.py
+ M tools/n1_neural_rsn.py
+A  tools/tests/interactions/test_diagnostic.py
+A  tools/tests/interactions/test_proprietes_core.py
+A  tools/tests/interac
+… [1039 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A31 terminée. Fichier créé uniquement : tools/tests/interactions/test_invariants_registres.py (aucun autre fichier modifié, aucun commit).\n\nInvariants vérifiés (19 tests, unittest stdlib, français) :\n1. chaque format de F.fo … [2460 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A31 terminée et résultat transmis au parent.
+
+**Fichier créé** : `tools/tests/interactions/test_invariants_registres.py` (seul fichier ajouté, aucun autre fichier modifié, aucun commit).
+
+**Invariants vérifiés** (19 tests, `unittest` stdlib, français, ~0,2 s) :
+1. Chaque format de `F.formats_ids()` a son module `format.<id>`, son domaine `presentation.<id>` contenant le format, et route via `M.route({"format": id})` sur `format.<id>` (route par domaine et `M.verifier_domaine` ok).
+2. Chaque capacité de `A.capacites_ids()` a son module `action.<domaine>`, avec `domaine.id == domaine`, l'action dans `domaine.actions`, la route action ok, les permissions du module égales à celles de la capacité et la dépendance `capacite:<id>` présente.
+3. Réciprocité : chaque module `format.*` référence un format existant, chaque module `action.*` référence une action existante, familles complètes, sans orphelin ni doublon.
+4. `C.COMMANDES` : 34 commandes, handlers callables, noms uniques dans le littéral AST, source == runtime, chaque handler `_cmd_*` enregistré et réciproquement ; commande inconnue refusée (`COMMANDE_INCONNUE`) ; schémas référencés dans `formats.json`/`modules.json` présents dans `charger_schemas()` ou `tools/schemas/`.
+5. Manifestes valides : `M.manifeste(id)["ok"]` pour les 7 modules, clés fermées (`CLES_MODULE`, `CLES_PORTS`, `CLES_COUT`, `CLES_DOMAINE`), `regime` dans `M.REGIMES`, domaine avec `id`/`formats`/`actions`.
+6. 4 formats pilotes avec capacités `{lire, rendre, detecte, miroir}` toutes `true` ; `F.formats_ids()` non vide et sans doublon ; `A.capacites_ids()` non vide et cohérent avec `capacites.json`, clés fermées, id préfixé par le domaine ; `FORMATS_ACTION` non vide et sans doublon.
+- Contrôles négatifs : module inconnu refusé (`MODULE_INCONNU`), clé de manifeste inconnue/manquante et régime inconnu refusés (`MODULE_INVALIDE`), clé de requête/régime inconnus refusés (`REQUETE_INVALIDE`), format inconnu refusé (`FORMAT_INCONNU`), action inconnue refusée (`ACTION_INCONNUE`), format d'action inconnu refusé (`FORMAT_ACTION_INCONNU`).
+
+**Sortie exacte** :
+```text
+python3 -m unittest tools.tests.interactions.test_invariants_registres -v
+...
+Ran 19 tests in 0.021s
+
+OK
+```
+(tous les 19 tests affichent `... ok`).
+
+**Temps** : 0.021 s interne aux tests ; ~0.19 s processus complet (`/usr/bin/time`).
+
+**Incohérences éventuelles** : aucune détectée ; aucun fichier produit modifié.
+

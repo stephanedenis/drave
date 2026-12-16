@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 5.6 h |
+| Durée | 5.7 h |
 | Tours | 9 |
-| Messages | 370 |
-| Appels d'outils | 507 |
+| Messages | 377 |
+| Appels d'outils | 513 |
 | Fichiers touchés | 108 |
-| Commandes | 304 |
+| Commandes | 307 |
 | Sous-agents | 10 |
-| Commits | 27 |
+| Commits | 28 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*49 appels d'outils.* Actions notables :
+*55 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 25 autres
+- … et 28 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit puis des sous-agents vague 2b
+⏵ Correction des compteurs d'état (fichiers de l'autre session + A29) après le commit en cours
 
 ## 3. Travail accompli
 
@@ -593,7 +593,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 264 autres
+- … et 267 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -721,7 +721,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ## 5. Erreurs rencontrées
 
-14 sorties en erreur ou divergentes. Les premières :
+15 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -737,6 +737,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T8** : === PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===   ✅ porte sessions verte : création, TTL, borne, genres   ❌ tests en échec (voir /tmp/porte-i12-tests.log) F. ========================================
 - **T8** : === PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===   ✅ porte sessions verte : création, TTL, borne, genres   ❌ tests en échec (voir /tmp/porte-i12-tests.log) F. ========================================
 - **T8** : DRVM v0 · 19 blocs · 126 tenseurs · payload 47259392 o   bloc input        input        impl=defaut  tol=0   bloc b0           local_mixer  impl=defaut  tol=0   bloc local0       early_head   impl=def
+- **T9** : M reports/INDEX.md  M tools/n1_neural_rsn.py  M tools/tests/test_n1_neural_rsn.py ?? reports/n1-neural-naturel.json ?? reports/rapport-n1-neural-naturel.md ?? tools/interfaces/mesure_concurrence.py ??
 
 ## 6. Commits
 
@@ -767,4 +768,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Session programme I — clôture A1–A12 : plans, vérification finale et bilan ; 13 portes I vertes" 2>&1 | tail -5
 - Programme I — vague 2 : A13 console typée étendue, A14 socle persist durable (flock/fsync/0600/dédup), A15 validation.py, A16 UI étendue, A18 3 modèles DRVM nég
 - Programme I — vague 2 suite : A20a propriétés formats 320 cas, A20b propriétés actions/socle/interaction 11 tests, A24 schémas 33/34 commandes + 6 refus, A26 di
+- Programme I — A31 invariants registres (19 tests, 0 anomalie), A32 UI exemples/sécurité (3 tests)" 2>&1 | tail -8
 
