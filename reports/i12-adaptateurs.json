@@ -73,5 +73,14 @@
  "multi_utilisateurs_ok": 8,
  "multi_utilisateurs_total": 8,
  "concurrence": true,
- "concurrence_socle": true
+ "concurrence_socle": true,
+ "tls": {
+  "disponible": true,
+  "blocage": null,
+  "https_ok": true,
+  "http_refuse": true,
+  "config_refusee": true
+ },
+ "tls_ok": 3,
+ "tls_total": 3
 }

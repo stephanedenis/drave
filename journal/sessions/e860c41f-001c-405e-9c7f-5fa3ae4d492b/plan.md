@@ -141,3 +141,8 @@
 ## A11 fait (2026-12-16 12:55)
 
 - **Concurrence I12** : 5 sessions concurrentes (rôles mêlés) et 5 écritures socle concurrentes via HTTP → 5 identifiants uniques, rechargement fidèle 5/5, 6 objets ; I12 multi-utilisateurs **8/8**, socle concurrent 5/5.
+
+## A12 fait (2026-12-16 12:55)
+
+- **TLS optionnel** : `--cert`/`--cle` (ou `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY`), TLS ≥ 1.2, HTTPS 200, HTTP en clair refusé, config incomplète refusée ; mesure TLS **3/3** ; UI champ jeton ; I12 total : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3, concurrence 5/5, socle concurrent 5/5.
+- **Reste** : FUSE/OntoWave/comptes persistants/révocation ; clôture finale.

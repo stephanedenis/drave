@@ -49,6 +49,12 @@ class TestI12(unittest.TestCase):
         self.assertTrue(m["multi_utilisateurs"]["escalade_refusee_403"])
         self.assertTrue(m["multi_utilisateurs"]["sessions_concurrentes"])
         self.assertTrue(m["concurrence_socle"])
+        if m["tls"].get("disponible"):
+            self.assertTrue(m["tls"]["https_ok"])
+            self.assertTrue(m["tls"]["http_refuse"])
+            self.assertTrue(m["tls"]["config_refusee"])
+        else:
+            self.assertEqual(m["tls"].get("blocage"), "OPENSSL_ABSENT")
 
 
 if __name__ == "__main__":

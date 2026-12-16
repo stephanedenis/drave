@@ -99,8 +99,9 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
   **quota** `--limite-requetes N --fenetre S` (429 + `Retry-After`), **socle persisté**
   `--socle JSONL` / `DRAVE_SOCLE`, `--sessions JSON` / `DRAVE_SESSIONS`, **rôles multi-jetons**
   `--jetons-fichier JSON` / `DRAVE_JETONS_FICHIER` (`{jeton: {nom, permissions}}` ; quota par
-  identité ; escalade de permissions refusée **403**). TLS et administration des rôles restent
-  délégués au reverse proxy (I12 partiel).
+  identité ; escalade de permissions refusée **403**), **TLS optionnel** `--cert/--cle` /
+  `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY` (TLS ≥ 1.2, HTTP en clair refusé) ; l'administration des
+  rôles reste hors produit (I12 partiel).
 - **Sessions** (`I12`) : `POST /api/v1/sessions` `{genre:"interaction"|"executeur",
   permissions?, etat?}` → `{session_id}` ; `POST /api/v1/sessions/{id}/evenement` (interaction),
   `/executer` `{action, contexte?}`, `/annuler` `{execution_id}` (exécuteur) ;
@@ -126,7 +127,7 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 | **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,5/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) | **partiel** : tête native hors DRVM, `torch` absent |
 | **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) | jeton/quota/sessions I12 partiel ; pas de TLS |
 | **I11 cas d'usage** | `morpion.*`, `maths.*`, `traduire` | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 ([rapport](../../reports/rapport-i11-cas-usage.md)) | traduction native refusée (plancher chrF 39,6) ; maths sous-ensemble LaTeX ; morpion stateless |
-| **I12 réseau/sessions** | `serve --jeton --limite-requetes --socle --sessions`, `/api/v1/sessions…` | jeton **5/5**, quota **4/4**, sessions **11/11**, persistance **5/5**, TTL **2/2**, sessions persistées **8/8**, multi-utilisateurs **8/8**, concurrence **5/5** ([rapport](../../reports/rapport-i12-adaptateurs.md)) | **partiel** : FUSE/OntoWave/TLS/comptes persistants différés ; un seul écrivain |
+| **I12 réseau/sessions** | `serve --jeton --limite-requetes --socle --sessions`, `/api/v1/sessions…` | jeton **5/5**, quota **4/4**, sessions **11/11**, persistance **5/5**, TTL **2/2**, sessions persistées **8/8**, multi-utilisateurs **8/8**, TLS **3/3**, concurrence **5/5** ([rapport](../../reports/rapport-i12-adaptateurs.md)) | **partiel** : FUSE/OntoWave/comptes persistants/révocation différés ; un seul écrivain |
 
 ## 5. Ce que ce produit ne fait pas
 
@@ -135,8 +136,9 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
   (non configuré par défaut). La RSN source est publiée en **observation** (`rsn_utilisee:
   false`).
 - **Solveur général** : pas d'intégrale, somme, matrice, équation non linéaire ; refus nommés.
-- **FUSE, OntoWave, TLS, comptes/rôles** : I12 partiel (le réseau/jeton/quota/sessions, la
-  persistance JSONL du socle et le snapshot JSON des sessions sont livrés ; FUSE/OntoWave/TLS/comptes restent différés).
+- **FUSE, OntoWave, comptes persistants, administration des rôles** : I12 partiel (réseau,
+  jetons/rôles, quota, sessions, persistance, snapshot JSON et TLS optionnel sont livrés ;
+  FUSE/OntoWave et comptes persistants restent différés).
 - **Modèle natif réel** : le banc I09 mesure le contrat des ports et l'A/B avec une référence
   numpy ; `drave-n0` reste à entraîner quand `torch` et un corpus/gold seront disponibles.
 

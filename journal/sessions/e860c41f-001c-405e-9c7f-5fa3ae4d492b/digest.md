@@ -11173,3 +11173,67 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ A11 — Mise à jour I12 (socle concurrent 5/5) et commit
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nr='reports/rapport-i12-ada … [3409 caractères tronqués]`
+
+  ```
+2026-12-16 12:50 EST
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-274]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A11 puis A12 (TLS optionnel cert/cle) si openssl disponible
+
+- **job_output** `{"job_id": "bash-274", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 d815e7b88] Programme I — A11 concurrence I12 : 5 sessions concurrentes et 5 écritures socle concurrentes fidèles ; multi-utilisateurs 8/8
+ 23 files changed, 153 insertions(+), 45 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "which openssl && openssl version", "description": "Check openssl availability for TLS test"}`
+
+  ```
+/usr/bin/openssl
+OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)
+  ```
+
+### 🤖 Assistant
+
+⏵ A12 — Ajout du TLS optionnel (`--cert`/`--cle`), test HTTPS et refus HTTP en clair
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\np=Path('tools/interfaces/serveur.py'); s=p.read_text( … [6894 caractères tronqués]`
+
+  ```
+https 200 b'{"schema": "drave.reponse", "version": 1, "commande": "sante'
+  ```
+
+### 🤖 Assistant
+
+⏵ A12 — Mesure TLS (HTTPS, refus HTTP en clair, config incomplète) et tests
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_i12.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''import argparse\nimport json\nimport pathlib\nimport sys\nimport tempfile\nimport threading\nimport time''','''import argparse\nimport http.client\nimpor … [4846 caractères tronqués]`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 11/11 · persistance 5/5 · TTL 2/2 · persistance sessions 8/8 · multi-utilisateurs 8/8 · concurrence True · socle concurrent True · TLS 3/3
+  écrit : reports/i12-adaptateurs.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A12 — Mise à jour fiche I12/guide/état pour TLS et commit
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nr='reports/rapport-i12-ada … [6142 caractères tronqués]`

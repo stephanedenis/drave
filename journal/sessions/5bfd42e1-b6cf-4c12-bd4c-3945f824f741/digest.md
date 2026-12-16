@@ -21582,3 +21582,19 @@ q28_nat_grand_mix_template_random {'n': 200, 'exact': 193, 'exact_taux': 0.965, 
 ⏵ Attente (9 min) des SFT réels (gold_reel/gold_gele)
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_reel_mix.log; tail -1 work/n1-neural/logs/sft_q28_reel_only.log; tail -4 work/n1-neural/nuit.log", "description": "Check real corpus training progress", "timeoutMs": 6000 … [3 caractères tronqués]`
+
+  ```
+12:51:54
+pas 3700 · perte 0.0693 · 549s
+pas 5500 · perte 0.0019 · 549s
+[2026-12-16 12:41:50] grand nat1 : fin
+[2026-12-16 12:42:33] === chaîne réelle : début ===
+[2026-12-16 12:42:33] reel0 : début
+[2026-12-16 12:42:33] reel1 : début
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (7 min) — fin du SFT réel seul et début des évaluations
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_reel_mix.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -4", "description": "Check real corpus eval start", "timeoutMs" … [9 caractères tronqués]`

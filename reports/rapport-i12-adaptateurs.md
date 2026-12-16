@@ -1,11 +1,11 @@
-# I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 8/8, persistance 5/5, sessions persistées 8/8
+# I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 8/8, TLS 3/3, persistance 5/5, sessions persistées 8/8
 
 > **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **partiel — la couche
 > réseau/multi-utilisateur est mesurée ; FUSE et OntoWave restent différés** — **jeton 5/5**
 > (401 sans, 403 faux, 200 vrai, non divulgué, UI statique sans jeton) ; **quota 4/4** (2 ok,
 > 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After`, reset de fenêtre) ; **sessions 11/11** (interaction,
 > exécuteur, isolation, permissions non élargies, rejeu, annulation, audit, fermeture) ;
-> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **multi-utilisateurs 8/8** (rôles par jeton, quota par identité, non-élévation 403, sessions concurrentes) ; **concurrence 5/5** ; **socle concurrent 5/5**.
+> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **multi-utilisateurs 8/8** (rôles par jeton, quota par identité, non-élévation 403, sessions concurrentes) ; **TLS 3/3** (HTTPS, refus HTTP en clair, config incomplète refusée) ; **concurrence 5/5** ; **socle concurrent 5/5**.
 >
 > **Dispositif** : CPU seul, bibliothèque standard, sans modèle ; sessions
 > [`sessions.py`](../tools/interactions/sessions.py), serveur
@@ -29,6 +29,7 @@
 | **sessions persistées** | **8/8** | snapshot JSON atomique (`--sessions` / `DRAVE_SESSIONS`, mode `0600`) : liste, audit interaction/exécuteur, événement continué, annulation après reprise, fichier 0600, création HTTP, reprise HTTP après redémarrage |
 | **multi-utilisateurs** | **8/8** | `--jetons-fichier` / `DRAVE_JETONS_FICHIER` : rôles `{jeton: {nom, permissions}}`, quota par identité (alice 429, bob 200), jeton inconnu 403, permissions par défaut du rôle, escalade 403 `PERMISSION_REFUSEE`, action hors rôle 422, jetons non divulgués, 5 sessions concurrentes |
 | **socle concurrent** | **5/5** | 5 écritures simultanées via HTTP (verrou), 5 identifiants uniques, rechargement fidèle des 5 textes, 6 objets au total |
+| **TLS** | **3/3** | `--cert`/`--cle` (ou `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY`), TLS ≥ 1.2, certificat auto-signé de test : HTTPS 200 `ok`, HTTP en clair refusé, config incomplète refusée |
 | **concurrence** | **5/5** | 5 requêtes HTTP simultanées sur `/api/v1/sante` → 200 |
 
 **Auth** : sans en-tête `Authorization` → **401 `JETON_MANQUANT`** ; mauvais jeton → **403
@@ -45,6 +46,11 @@ IP+nom) ; une session créée sans `permissions` reçoit celles du rôle, et une
 d'élargissement est refusée **403 `PERMISSION_REFUSEE`**. Un jeton seul (`--jeton` /
 `DRAVE_API_TOKEN`) reste un opérateur sans restriction de rôle (compatibilité). L'UI a un champ
 jeton `password` non conservé (en-tête `Authorization` seulement en mémoire de page).
+
+**TLS** : `--cert CERT.pem --cle CLE.pem` (ou `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY`) active HTTPS
+sur le serveur (TLS ≥ 1.2) ; fournir l'un sans l'autre est refusé ; le port TLS refuse le
+HTTP en clair. Le certificat et sa clé restent à la charge de l'exploitant (pas d'ACME, pas de
+renouvellement automatique).
 
 **Sessions** : `POST /api/v1/sessions` crée une session `interaction` ou `executeur` (état
 initial optionnel) ; `POST /api/v1/sessions/{id}/evenement` (interaction), `/executer`,
@@ -92,8 +98,10 @@ ajoute au JSONL, `socle.lire` retrouve par id (chaque appel recharge le fichier)
 ## Limites nommées (ce qui reste hors du partiel)
 
 - **FUSE** et **OntoWave** ne sont pas implémentés (ni installés) : différés.
-- **TLS**, comptes persistants, administration des rôles, rotation/révocation des jetons,
-  verrou inter-processus du fichier de sessions : non faits (I12 complet).
+- **TLS optionnel** livré (certificat/clé PEM, TLS ≥ 1.2) ; pas d'ACME/renouvellement, pas de
+  certificats clients, pas de révocation ; **comptes persistants**, administration des rôles,
+  rotation/révocation des jetons, verrou inter-processus du fichier de sessions : non faits
+  (I12 complet).
 - **Pas de stockage atomique** : le JSONL du socle est ajouté sous verrou, sans fichier
   temporaire ni fsync ; un crash pendant l'écriture peut laisser une ligne partielle.
 

@@ -1,7 +1,7 @@
 # I12 — Adaptateurs lourds : FUSE, OntoWave, réseau et multi-utilisateur
 
 > **Statut** : partiel · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
-> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; FUSE/OntoWave différés
+> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8, TLS 3/3** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; FUSE/OntoWave différés
 > **Résumé** : Brancher le socle sémantique sur des surfaces lourdes — système de fichiers FUSE, affichage OntoWave, exposition réseau et multi-utilisateur — seulement après un usage réel mesuré.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -27,7 +27,7 @@ d'affichage (D9). Les supposer acquises serait une promesse non mesurée.
 **Partiel le 2026-12-16** — réseau/multi-utilisateur livré : jeton Bearer optionnel
 (401/403/200, non divulgué), quota 429 + `Retry-After`, sessions isolées interaction/exécuteur
 (permissions non élargies, rejeu, annulation, audit, fermeture, TTL, borne), persistance JSONL du
-socle (rechargement fidèle, candidats), **sessions persistées** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP), **multi-utilisateurs** (jetons/rôles, quota par identité, non-élévation 403), concurrence 5/5. **FUSE et OntoWave restent différés**
+socle (rechargement fidèle, candidats), **sessions persistées** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP), **multi-utilisateurs** (jetons/rôles, quota par identité, non-élévation 403), **TLS** (certificat/clé PEM, HTTPS, HTTP en clair refusé), concurrence 5/5. **FUSE et OntoWave restent différés**
 (non installés) ; TLS/comptes/rôles/sessions persistées restent hors partiel. Porte
 [`porte-i12.sh`](../../../tools/porte-i12.sh) verte ; JSON
 [`i12-adaptateurs.json`](../../../reports/i12-adaptateurs.json).

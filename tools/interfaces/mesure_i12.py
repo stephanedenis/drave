@@ -14,8 +14,12 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import pathlib
+import shutil
+import ssl
+import subprocess
 import sys
 import tempfile
 import threading
@@ -367,6 +371,45 @@ def mesurer() -> dict:
         ps["http_reprise"] = bool(sth2 == 200 and sid_h in ids2)
     finally:
         srv_h2.shutdown(); srv_h2.server_close(); fil_h2.join(timeout=5)
+    # -- TLS optionnel (certificat + clé) si openssl est disponible
+    tls: dict = {"disponible": bool(shutil.which("openssl")), "blocage": None}
+    if tls["disponible"]:
+        cert = pathlib.Path(temp.name) / "cert.pem"
+        cle = pathlib.Path(temp.name) / "key.pem"
+        try:
+            subprocess.run(
+                ["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes",
+                 "-keyout", str(cle), "-out", str(cert), "-days", "1",
+                 "-subj", "/CN=localhost"],
+                capture_output=True, check=True, timeout=30)
+            srv_t = S.creer_serveur("127.0.0.1", 0, cert=str(cert), cle=str(cle))
+            port_t, fil_t = _demarrer(srv_t)
+            try:
+                ctx = ssl._create_unverified_context()
+                conn = http.client.HTTPSConnection("127.0.0.1", port_t, timeout=10, context=ctx)
+                conn.request("GET", "/api/v1/sante")
+                rep = conn.getresponse()
+                corps_t = rep.read()
+                conn.close()
+                tls["https_ok"] = bool(rep.status == 200
+                                       and json.loads(corps_t).get("statut") == "ok")
+                try:
+                    st_plain, _, _ = MI.http_req(port_t, "GET", "/api/v1/sante")
+                    tls["http_refuse"] = st_plain != 200
+                except Exception:  # noqa: BLE001 — connexion en clair tombée, attendu
+                    tls["http_refuse"] = True
+            finally:
+                srv_t.shutdown(); srv_t.server_close(); fil_t.join(timeout=5)
+            try:
+                S.creer_serveur("127.0.0.1", 0, cert=str(cert))
+                tls["config_refusee"] = False
+            except ValueError:
+                tls["config_refusee"] = True
+        except (OSError, subprocess.SubprocessError) as exc:
+            tls["disponible"] = False
+            tls["blocage"] = f"OPENSSL_ERREUR: {exc}"
+    else:
+        tls["blocage"] = "OPENSSL_ABSENT"
     C.configurer(socle_path="", reinitialiser_store=True)
     temp.cleanup()
     return {
@@ -391,6 +434,9 @@ def mesurer() -> dict:
         "multi_utilisateurs_total": len(multi),
         "concurrence": concurrence,
         "concurrence_socle": concurrence_socle,
+        "tls": tls,
+        "tls_ok": sum(1 for k in ("https_ok", "http_refuse", "config_refusee")
+                      if tls.get(k)), "tls_total": 3 if tls.get("disponible") else 0,
     }
 
 
@@ -405,6 +451,12 @@ def _porte(m: dict) -> tuple[bool, list[str]]:
         e.append("concurrence HTTP fausse")
     if not m.get("concurrence_socle"):
         e.append("concurrence socle fausse")
+    tls = m.get("tls", {})
+    if tls.get("disponible"):
+        if not all(tls.get(k) for k in ("https_ok", "http_refuse", "config_refusee")):
+            e.append(f"TLS incomplet : {tls}")
+    elif tls.get("blocage") != "OPENSSL_ABSENT":
+        e.append(f"TLS indisponible sans blocage nommé : {tls.get('blocage')}")
     return not e, e
 
 
@@ -428,7 +480,9 @@ def main(argv: list[str] | None = None) -> int:
               f" · TTL {m['ttl_ok']}/{m['ttl_total']}"
               f" · persistance sessions {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}"
               f" · multi-utilisateurs {m['multi_utilisateurs_ok']}/{m['multi_utilisateurs_total']}"
-              f" · concurrence {m['concurrence']} · socle concurrent {m.get('concurrence_socle')}")
+              f" · concurrence {m['concurrence']} · socle concurrent {m.get('concurrence_socle')}"
+              f" · TLS {m['tls_ok']}/{m['tls_total']}"
+              + ("" if m['tls'].get('disponible') else f" ({m['tls'].get('blocage')})"))
         print(f"  écrit : {p}")
     if a.porte:
         if ok:
@@ -436,7 +490,8 @@ def main(argv: list[str] | None = None) -> int:
                   f"quota {m['quota_ok']}/{m['quota_total']}, sessions {m['sessions_ok']}/{m['sessions_total']}, "
                   f"persistance {m['persistance_ok']}/{m['persistance_total']}, TTL {m['ttl_ok']}/{m['ttl_total']}, "
                   f"sessions persistées {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}, "
-                  f"multi-utilisateurs {m['multi_utilisateurs_ok']}/{m['multi_utilisateurs_total']}")
+                  f"multi-utilisateurs {m['multi_utilisateurs_ok']}/{m['multi_utilisateurs_total']}, "
+                  f"TLS {m['tls_ok']}/{m['tls_total']}")
         else:
             for x in erreurs:
                 print("  ❌", x)

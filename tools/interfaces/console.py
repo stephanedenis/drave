@@ -147,6 +147,8 @@ def construire_parseur() -> argparse.ArgumentParser:
                      help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
     srv.add_argument("--jetons-fichier", default=None,
                      help="JSON {jeton: {nom, permissions}} (ou DRAVE_JETONS_FICHIER)")
+    srv.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
+    srv.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
     return ap
 
 
@@ -299,7 +301,7 @@ def _executer(args: argparse.Namespace) -> int:
         S.servir(args.hote, args.port, jeton=args.jeton,
                  limite_requetes=args.limite_requetes, fenetre_s=args.fenetre,
                  socle_path=args.socle, sessions_path=args.sessions,
-                 jetons_fichier=args.jetons_fichier)
+                 jetons_fichier=args.jetons_fichier, cert=args.cert, cle=args.cle)
         return 0
     req = _construire_requete(args)
     rep = C.executer(req)

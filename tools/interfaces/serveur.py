@@ -24,6 +24,7 @@ import json
 import os
 import pathlib
 import re
+import ssl
 import threading
 import time
 import urllib.parse
@@ -303,14 +304,24 @@ class Handler(BaseHTTPRequestHandler):
 def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
                   limite_requetes: int = 0, fenetre_s: float = 60.0,
                   socle_path: str | None = None, sessions_path: str | None = None,
-                  jetons: dict | None = None,
+                  jetons: dict | None = None, cert: str | None = None,
+                  cle: str | None = None,
                   horloge: Any = None) -> ThreadingHTTPServer:
-    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions optionnels."""
+    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels."""
+    if (cert is None) != (cle is None):
+        raise ValueError("cert et cle doivent être fournis ensemble")
     if socle_path is not None:
         C.configurer(socle_path=socle_path)
     if sessions_path is not None:
         C.configurer(sessions_path=sessions_path)
     srv = ThreadingHTTPServer((hote, port), Handler)
+    srv.tls = False
+    if cert is not None and cle is not None:
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        ctx.load_cert_chain(certfile=str(cert), keyfile=str(cle))
+        srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+        srv.tls = True
     identites = None
     if jetons is not None:
         if not isinstance(jetons, dict):
@@ -342,7 +353,8 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
 def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
            limite_requetes: int = 0, fenetre_s: float = 60.0,
            socle_path: str | None = None, sessions_path: str | None = None,
-           jetons_fichier: str | None = None) -> None:
+           jetons_fichier: str | None = None, cert: str | None = None,
+           cle: str | None = None) -> None:
     if jeton is None:
         jeton = os.environ.get("DRAVE_API_TOKEN") or None
     if socle_path is None:
@@ -356,11 +368,17 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
         if jeton is not None:
             raise ValueError("--jeton et --jetons-fichier sont exclusifs")
         jetons = json.loads(pathlib.Path(jetons_fichier).read_text(encoding="utf-8"))
+    if cert is None:
+        cert = os.environ.get("DRAVE_TLS_CERT") or None
+    if cle is None:
+        cle = os.environ.get("DRAVE_TLS_KEY") or None
     s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
                       fenetre_s=fenetre_s, socle_path=socle_path,
-                      sessions_path=sessions_path, jetons=jetons)
-    print(f"drave-interfaces sur http://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
-          + (" · jeton requis" if jeton else ""), flush=True)
+                      sessions_path=sessions_path, jetons=jetons, cert=cert, cle=cle)
+    schema = "https" if s.tls else "http"
+    print(f"drave-interfaces sur {schema}://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
+          + (" · jeton requis" if (jeton or jetons) else "")
+          + (" · TLS" if s.tls else ""), flush=True)
     try:
         s.serve_forever()
     except KeyboardInterrupt:
@@ -382,10 +400,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
     ap.add_argument("--jetons-fichier", default=None,
                     help="JSON {jeton: {nom, permissions}} (ou DRAVE_JETONS_FICHIER)")
+    ap.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
+    ap.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
     a = ap.parse_args(argv)
     servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
            fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions,
-           jetons_fichier=a.jetons_fichier)
+           jetons_fichier=a.jetons_fichier, cert=a.cert, cle=a.cle)
     return 0
 
 

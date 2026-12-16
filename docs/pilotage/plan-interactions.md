@@ -198,7 +198,7 @@ roadmap/état, commit explicite. Un contrat sans porte ni contrôle négatif res
 | V1 | I11, I04, I07 | ✅ mesurées | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête, parité 3/3 ; 10/10 exécutions, effets/idempotence 10/10, annulations 4/4, refus 7/7 ; invariance 12/12, sonde format 0,25 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36 |
 | V2 | I06, I08 | ✅ mesurées | dictionnaire `socle-v1`, fidélité/déterminisme/traçabilité 10/10, 2 candidats, refus 7/7 ; `dragon` 3 contenus promu, patchs 4→1, ré-encodage 6/6 fidèle, extension conservatrice, refus 8/8 |
 | V3 | I09 | ⚠️ partiel | ports N1/N2/N3 + domaine `D` + banc A/B ; négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** DRVM réel (19 blocs, 126 tenseurs) en features top-5 : négatif (classique 1,0 vs 0,5/0,5/0,5), φ 2/2 ; tête numpy hors DRVM (`torch` absent) |
-| V4 | I12 | ⚠️ partiel | réseau/jeton/quota/sessions/persistance mesurés (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, concurrence 5/5) ; FUSE/OntoWave différés |
+| V4 | I12 | ⚠️ partiel | réseau/jeton/quota/sessions/persistance mesurés (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3, concurrence 5/5) ; FUSE/OntoWave différés |
 
 **Où lire** : les fiches de résultat sont dans [`reports/`](../../reports/) (`rapport-i01` à
 `rapport-i11`) ; l'état vivant est dans [`en-cours.md`](../pilotage/en-cours.md). La prochaine

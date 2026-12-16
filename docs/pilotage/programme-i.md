@@ -62,7 +62,7 @@ Les bloquants détaillés et ce qui les lève sont dans
 | **I1 — les premiers modules** | trois cas d'usage réels (morpion, maths, traduction honnête) tiennent-ils de bout en bout en console, API et UI ? | I11 cas d'usage pilotes · I04 exécuteur · I07 corpus/sondes | ✅ **clos (16/12)** : I11, I04, I07 mesurés |
 | **I2 — le socle Panini-FS** | un registre d'objets neutres, un dictionnaire versionné et la boucle patch → candidat → module fonctionnent-ils, avec fidélité, déterminisme et traçabilité ? | I06 socle neutre · I08 promotion/versions | ✅ **clos (16/12)** : I06 et I08 mesurés |
 | **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ⚠️ **partiel** : ports + A/B de référence et A/B DRVM réel négatifs ; tête hors DRVM, `torch` absent |
-| **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ⚠️ **partiel** : réseau/sessions/persistance mesurés (sessions persistées 8/8, multi-utilisateurs 8/8) ; FUSE/OntoWave différés |
+| **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ⚠️ **partiel** : réseau/sessions/persistance mesurés (sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3) ; FUSE/OntoWave différés |
 
 **Ordre arrêté** : I01 et I02 d'abord (parallèles, sans dépendance), puis I03 et I10 ; I05, I06,
 I07 ensuite ; I08 ; I09 ; I12 en dernier.
