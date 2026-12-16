@@ -38,6 +38,21 @@ GENRES = ("interaction", "executeur")
 OPERATIONS = ("creer", "lister", "evenement", "executer", "annuler", "audit", "fermer")
 
 
+def _court(valeur: Any, limite: int = 80) -> str:
+    try:
+        texte = repr(valeur)
+    except Exception:  # noqa: BLE001 — entier géant
+        return f"<{type(valeur).__name__}>"
+    return texte if len(texte) <= limite else texte[:limite - 3] + "..."
+
+
+def _json_sur(valeur: Any, code: str, message: str) -> None:
+    try:
+        json.dumps(valeur, ensure_ascii=False, allow_nan=False)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise Refus(code, message) from exc
+
+
 def _verrouille(fn):
     def enveloppe(self, *args, **kwargs):
         with self._verrou:
@@ -99,9 +114,13 @@ class SessionStore:
         if self.chemin is None:
             return
         try:
+            try:
+                texte = json.dumps(self._serialiser(), ensure_ascii=False, sort_keys=True,
+                                   separators=(",", ":"), allow_nan=False) + "\n"
+            except (TypeError, ValueError, OverflowError) as exc:
+                raise Refus("SESSIONS_ILLISIBLE",
+                            "sérialisation des sessions impossible") from exc
             self.chemin.parent.mkdir(parents=True, exist_ok=True)
-            texte = json.dumps(self._serialiser(), ensure_ascii=False, sort_keys=True,
-                               separators=(",", ":")) + "\n"
             tmp = self.chemin.with_name(self.chemin.name + f".tmp.{os.getpid()}")
             with open(tmp, "w", encoding="utf-8") as f:
                 f.write(texte)
@@ -261,7 +280,7 @@ class SessionStore:
               etat_initial: dict | None = None) -> dict:
         try:
             if genre not in GENRES:
-                raise Refus("GENRE_INCONNU", f"genre inconnu : {genre!r} ({', '.join(GENRES)})")
+                raise Refus("GENRE_INCONNU", f"genre inconnu : {_court(genre)} ({', '.join(GENRES)})")
             self._purger()
             if len(self._sessions) >= self.max_sessions:
                 raise Refus("TROP_DE_SESSIONS",
@@ -272,6 +291,8 @@ class SessionStore:
                 raise Refus("PERMISSIONS_INVALIDES", "permissions : liste de chaînes attendue")
             if not isinstance(max_noeuds, int) or isinstance(max_noeuds, bool) or max_noeuds < 1:
                 raise Refus("CONFIG_INVALIDE", "max_noeuds doit être un entier >= 1")
+            if max_noeuds > 1_000_000:
+                raise Refus("CONFIG_INVALIDE", "max_noeuds trop grand")
             if ttl_s is not None:
                 if not isinstance(ttl_s, (int, float)) or isinstance(ttl_s, bool):
                     raise Refus("CONFIG_INVALIDE", "ttl_s doit être un nombre > 0")
@@ -291,6 +312,9 @@ class SessionStore:
             else:
                 if etat_initial is not None and not isinstance(etat_initial, dict):
                     raise Refus("ETAT_INVALIDE", "etat initial : objet attendu")
+                if etat_initial:
+                    _json_sur(etat_initial, "ETAT_INVALIDE",
+                              "etat initial non sérialisable JSON")
                 etat = {"executeur": E.Executeur(),
                         "etat": copy.deepcopy(etat_initial) if etat_initial else {}}
             self._sessions[sid] = {
@@ -332,6 +356,8 @@ class SessionStore:
             s = self._get(session_id)
             if s["genre"] != "interaction":
                 raise Refus("MAUVAIS_GENRE", "session d'exécution : événement refusé")
+            _json_sur(evenement, "EVENEMENT_INVALIDE",
+                      "événement non sérialisable JSON")
             res = s["etat"].evenement(evenement)
             s["dernier"] = self._maintenant()
             s["evenements"].append(copy.deepcopy(evenement))
@@ -353,7 +379,11 @@ class SessionStore:
             s = self._get(session_id)
             if s["genre"] != "executeur":
                 raise Refus("MAUVAIS_GENRE", "session d'interaction : exécution refusée")
-            ctx = dict(contexte or {})
+            if contexte is None:
+                contexte = {}
+            if not isinstance(contexte, dict):
+                raise Refus("CONFIG_INVALIDE", "contexte : objet attendu")
+            ctx = dict(contexte)
             # les permissions sont celles de la session ; la requête ne peut pas les élargir
             ctx["permissions"] = list(s["permissions"])
             etat = s["etat"]["etat"]

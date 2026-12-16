@@ -23558,3 +23558,622 @@ OK
 ⏵ Documentation A285/A286 et commit (HTTP brut + fermeture propre)
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A278/A2 … [2917 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1989 docs/pilotage/en-cours.md
+lock_libre
+2026-12-16 16:09 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1213]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large finale (4) des ~484 tests en arrière-plan
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final4.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $ … [344 caractères tronqués]`
+
+  ```
+started background job bash-1214
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A285/A286 et de la passe large finale (4)
+
+- **job_output** `{"job_id": "bash-1213", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-1214", "wait": true, "timeout_ms": 180000}`
+
+  ```
+broad_final4 code=0   serveur            : arrêt propre True (thread arrêté True, socket fermé True)   ✅ porte perf verte : nombres finis/positifs, p95 raisonnable, refus stable, serveur arrêté proprement   écrit : /tmp/tmpld6gsl7i/perf.json 
+Ran 484 tests in 106.858s
+OK
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1214 (bash: python3 - <<'PY' >/tmp/test_list_final4.txt
+import pathlib
+files = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))
+print(' '.join('tools.tests.interactions.'+f for f in files))
+PY
+python3 -m unittest $(cat /tmp/test_list_final4.txt) >/tmp/broad_final4.log 2>&1; echo "broad_final4 code=$? $(tail -3 /tmp/broad_final4.log | tr '\n' ' ')"; grep -E "^Ran |^OK|FAILED" /tmp/broad_final4.log | tail -3; grep -n "FAIL:\|ERROR:" /tmp/broad_final4.log | head -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Passe finale des 13 portes I (post A286) et mise à jour de la synthèse (484 tests, 19 bugs)
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 240 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [120 caractères tronqués]`
+
+  ```
+started background job bash-1215
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-vague2-programme-i.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**18 bugs réels** trouvés par propriétés/fuzz et corrigés.\",\"**19 bugs réels** trouvés par propriétés/fuzz et corrigés.\")\ns=s.replace(\"| tests … [1288 caractères tronqués]`
+
+  ```
+✅ état court, structuré, multi-session et reprenable
+7:> d'interaction complets verts ; **19 bugs réels** trouvés par propriétés/fuzz et corrigés.
+38:| tests interaction | **484** (hors porte native lente, couverte séparément) | `tools/tests/interactions/test_*.py` |
+69:19. **A282/A283/A285/A286** — formats/serveur : `formats.rendre` sur 150 corps malformés (surrogates UTF-8, `\x00` XML) et fermeture client sans lecture (`BrokenPipeError` non capturé) → `CORPS_INVALIDE`/refus nommés, `_send`/`handle_error` propres.
+2026-12-16 16:12 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 26 : 2 sous-agents compacts (fuzz événements sessions, fuzz diff/lire socle) pendant les portes finales
+
+- **subagent** `{"description": "A291 fuzz événements sessions", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A291 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_sessions_evenements.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne … [1192 caractères tronqués]`
+- **subagent** `{"description": "A294 fuzz diff lire socle", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A294 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_socle_diff_lire.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne commit  … [1008 caractères tronqués]`
+
+  ```
+started subagent 64f41a3e-c48b-4af7-8c09-e3018b095cee
+  ```
+
+
+  ```
+started subagent 3dcb4f26-9220-41dc-bcc1-ce817e3b59d7
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1213 (bash: python3 - <<'PY'
+from pathlib import Path
+def rep(p, old, new):
+    p=Path(p); s=p.read_text(encoding='utf-8')
+    if old not in s: print("MISSING", p, old[:80]); return
+    p.write_text(s.replace(old,new,1),encoding='utf-8')
+rep('reports/rapport-i10-interfaces.md',"- **A278/A279/A280 (16/12)**",
+"""- **A285/A286 (16/12)** : `test_http_brut_malforme.py` (4 tests, 1,43 s : **21 requêtes HTTP
+  brutes** — ligne vide, méthode 10k, chemin 8000, requête 70k, HTTP/9.9, en-tête sans `:`,
+  CRLF/LF nus, Host absent/invalide, valeur 20k, chunked valide/invalide/tronqué, double
+  Content-Length, pipelining, octets non UTF-8/NUL, URI absolue, fermeture brutale — codes
+  observés {200,400,403,404,414,501,505}, fermeture propre, aucun 500/hang/Traceback, santé
+  200 après chaque cas, arrêt <2 s) ; sonde hors test : fermeture client après requête sans
+  lecture → `BrokenPipeError` non capturé (`serveur.py:_send`) ; **A286** avale proprement
+  `BrokenPipeError`/`ConnectionResetError`/`ConnectionAbortedError` dans `_send` et
+  `handle_error`, test dédié sans traceback dans stderr.
+- **A278/A279/A280 (16/12)**""")
+rep('docs/produit/interactions.md',"tools.tests.interactions.test_fuzz_formats_rendre",
+    "tools.tests.interactions.test_fuzz_formats_rendre tools.tests.interactions.test_http_brut_malforme")
+rep('docs/pilotage/plan-interactions.md',"**Vague 25 (16/12)** :","**Vague 25 (16/12)** : A285/A286 HTTP brut 21 requêtes + fermeture client sans traceback (4 tests) ; ")
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=s.replace("**Mis à jour : 2026-12-16, 16 h 10 HNE","**Mis à jour : 2026-12-16, 16 h 15 HNE")
+s=s.replace("A1–A283 faits.","A1–A286 faits.")
+p.write_text(s,encoding='utf-8')
+p=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')
+s=s.replace('- **Heartbeat** : 2026-12-16 16:10 EST','- **Heartbeat** : 2026-12-16 16:15 EST')
+s += "\n## Vague 25 suite — A285/A286 intégrés (16:15)\n\n- A285 HTTP brut 21 requêtes + A286 BrokenPipe/ConnectionReset dans _send/handle_error, test fermeture sans traceback.\n"
+p.write_text(s,encoding='utf-8')
+PY
+python3 -m unittest tools.tests.interactions.test_http_brut_malforme tools.tests.interactions.test_serveur_ameliorations tools.tests.interactions.test_doc_exemples >/tmp/t37.log 2>&1; echo "tests code=$? $(tail -1 /tmp/t37.log)"; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; date '+%Y-%m-%d %H:%M %Z'
+git add tools/interfaces/serveur.py tools/tests/interactions/test_http_brut_malforme.py reports/rapport-i10-interfaces.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — vague 25 : A285 HTTP brut 21 requêtes (codes 200/400/403/404/414/501/505, 0×500), A286 BrokenPipe/ConnectionReset propres dans _send et handle_error (4 tests)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente des portes finales et de la vague 26
+
+- **job_output** `{"job_id": "bash-1215", "wait": true, "timeout_ms": 300000}`
+
+  ```
+format code=0 (0s) ✅ porte format verte
+action code=0 (1s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (8s) ✅ porte interfaces verte
+executeur code=0 (1s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (102s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (0s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (19s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A291/A294 et temps
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/interactions/test_fuzz_socle_diff_lire.py 2>/dev/null || true; git status --short | head -20", "description": "Check wave26 files and status"}`
+
+  ```
+2026-12-16 16:14 EST
+ M reports/rapport-vague2-programme-i.md
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4640 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du bilan final (484 tests, 19 bugs) pendant A291/A294
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"- **Tests** : **476 tests interaction verts**\",\"- **Tests** : **484 tests interaction verts**\")\ns=s.replace( … [675 caractères tronqués]`
+
+  ```
+2026-12-16 16:15 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 27 : 2 sous-agents compacts (fuzz routeur nouveau seed, fuzz surfaces formats surrogates/NUL)
+
+- **subagent** `{"description": "A295 fuzz routeur seed 2", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A295 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_commandes_v2.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne commit pas. … [1010 caractères tronqués]`
+- **subagent** `{"description": "A296 fuzz surfaces formats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A296 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_formats_lire_surfaces.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne  … [1029 caractères tronqués]`
+
+  ```
+started subagent 85ec4e6a-fb2a-4266-b616-d367b6caf791
+  ```
+
+
+  ```
+started subagent 3d2812b8-9fbc-48b5-a8d7-77420a6e5498
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'", "description": "Record time while wave 26/27 runs"}`
+
+  ```
+2026-12-16 16:15 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la revue documentaire après mise à jour de la synthèse pendant A291/A294/A295/A296
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py | tail -1; date '+%Y-%m-%d %H:%M %Z'", "description": "Check docs review and state while wave 26/27 runs"}`
+
+  ```
+revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-16 16:15 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Pause courte pour collecter la vague 26/27
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/interactions/test_fuzz_socle_diff_lire.py tools/tests/interactions/test_fuzz_commandes_v2.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py 2>/dev/null || true", … [78 caractères tronqués]`
+
+  ```
+2026-12-16 16:16 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des quatre sous-agents (vagues 26–27)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/interactions/test_fuzz_socle_diff_lire.py tools/tests/interactions/test_fuzz_commandes_v2.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py 2>/dev/null || true", … [77 caractères tronqués]`
+
+  ```
+2026-12-16 16:17 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente complémentaire des sous-agents vague 26/27
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/interactions/test_fuzz_socle_diff_lire.py tools/tests/interactions/test_fuzz_commandes_v2.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py 2>/dev/null || true", … [74 caractères tronqués]`
+
+  ```
+2026-12-16 16:19 EST
+-rw-------. 1 stephane stephane 31670 16 déc 16:18 tools/tests/interactions/test_fuzz_commandes_v2.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 85ec4e6a-fb2a-4266-b616-d367b6caf791 sent a message: 
+A295 terminé — fichier créé : tools/tests/interactions/test_fuzz_commandes_v2.py (seed 20261217, 300 requêtes fuzz + 10 hostiles + 2 positives, aucun autre fichier modifié/commit).
+Temps : 0.073 s unittest (0.24 s processus), <5 s. Bugs : aucun (pas d'ERREUR_INTERNE, pas de Traceback, pas de fuite, déterminisme OK).
+Sortie exacte : « test_controle_negatif_10_requetes_hostiles (...TestFuzzCommandesV2.test_controle_negatif_10_requetes_hostiles) ... ok / test_controle_positif_sante_version (...) ... ok / test_fuzz_300_requetes_contrat_et_determinisme (...) ... ok / --- / Ran 3 tests in 0.073s / OK ».
+Contrôles : enveloppe drave.reponse v1 + validation.valider_enveloppe, refus nommés sur les 10 hostiles, sante/version ok.
+
+### 👤 Utilisateur
+
+Background subagent 85ec4e6a-fb2a-4266-b616-d367b6caf791 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Test fuzz v2 exécuté et rapport envoyé au parent
+Fichier créé : `tools/tests/interactions/test_fuzz_commandes_v2.py` (300 requêtes, seed 20261217, 10 hostiles, 2 positives ; aucun autre fichier modifié, pas de commit).
+Temps : 0,073 s (`Ran 3 tests in 0.073s`), processus 0,24 s. Bugs : aucun.
+Sortie exacte : les 3 tests `... ok`, puis `Ran 3 tests in 0.073s` / `OK`.
+Contrôles : `drave.reponse` v1 valide, refus nommés, pas d'`ERREUR_INTERNE`/`Traceback`/fuite, déterminisme et contrôles positif/négatif OK.
+
+### 🤖 Assistant
+
+⏵ Attente des trois derniers sous-agents vague 26/27
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/interactions/test_fuzz_socle_diff_lire.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py 2>/dev/null || true", "description": "Wait and check remaining wave26/27 … [28 caractères tronqués]`
+
+  ```
+2026-12-16 16:20 EST
+-rw-------. 1 stephane stephane 11201 16 déc 16:19 tools/tests/interactions/test_fuzz_sessions_evenements.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Test A291 (fuzz événements sessions) pendant A294/A296
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_fuzz_sessions_evenements tools.tests.interactions.test_fuzz_commandes_v2 -v 2>&1 | tail -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Run A291 and A295 tests", "timeoutMs": 60000}`
+
+  ```
+File "/usr/lib64/python3.13/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib64/python3.13/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_sessions_evenements.py", line 235, in test_store_fichier_temporaire_un_cas
+    self.fail("cas fichier (événement à entier géant) : exception "
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              f"non rattrapée {type(exc).__name__} : {str(exc)[:100]}")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: cas fichier (événement à entier géant) : exception non rattrapée ValueError : Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to i
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.087s
+
+FAILED (failur
+… [26 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic A291 (événements sessions, entiers géants en persistance)
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_fuzz_sessions_evenements -v >/tmp/t291.log 2>&1; echo \"code=$?\"; grep -n -A8 \"FAIL:\" /tmp/t291.log | head -40; grep -n \"AssertionError\" /tmp/t291.log | head -10", "description": "Inspect A291 failures"}`
+
+  ```
+code=1
+7:FAIL: test_fuzz_memoire_150_appels (tools.tests.interactions.test_fuzz_sessions_evenements.TestFuzzSessionsEvenements.test_fuzz_memoire_150_appels)
+8-----------------------------------------------------------------------
+9-Traceback (most recent call last):
+10-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_sessions_evenements.py", line 170, in test_fuzz_memoire_150_appels
+11-    self.fail("Anomalies fuzz :\n" + "\n".join(anomalies[:10]))
+12-    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+13-AssertionError: Anomalies fuzz :
+14-appel #5 creer: exception non rattrapée ValueError : Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to i
+15-appel #69 executer: exception non rattrapée TypeError : 'int' object is not iterable
+--
+19:FAIL: test_store_fichier_temporaire_un_cas (tools.tests.interactions.test_fuzz_sessions_evenements.TestFuzzSessionsEvenements.test_store_fichier_temporaire_un_cas)
+20-----------------------------------------------------------------------
+21-Traceback (most recent call last):
+22-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/inte
+… [685 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 160,360p tools/interactions/sessions.py", "description": "Read SessionStore.creer/evenement/executer implementations"}`
+
+  ```
+cree = item["cree"]
+                dernier = item["dernier"]
+                ttl_s = item["ttl_s"]
+                for nom, valeur in (("cree", cree), ("dernier", dernier), ("ttl_s", ttl_s)):
+                    if isinstance(valeur, bool) or not isinstance(valeur, (int, float)):
+                        raise ValueError(f"{nom} non numérique")
+                    try:
+                        f = float(valeur)
+                    except (OverflowError, ValueError) as exc:
+                        raise ValueError(f"{nom} hors bornes") from exc
+                    if not math.isfinite(f) or (nom == "ttl_s" and f <= 0):
+                        raise ValueError(f"{nom} non fini ou <= 0")
+                if genre == "interaction":
+                    ed = item.get("etat", {})
+                    if ed is None:
+                        ed = {}
+                    if not isinstance(ed, dict):
+                        raise ValueError("etat interaction non objet")
+                    etat: Any = I.Session(max_noeuds=max_noeuds)
+                    etat.__dict__.update(copy.deepcopy(ed))
+                    if (not isinstance(getattr(etat, "_etats", None), dict)
+                            or
+… [9170 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 360,430p tools/interactions/sessions.py; grep -n \"GEANT\\|creer(\\|executer(\\|evenement(\" tools/tests/interactions/test_fuzz_sessions_evenements.py | head -50", "description": "Read sessions executer/annuler and A291 cases"}`
+
+  ```
+res = s["etat"]["executeur"].executer(action, etat, ctx)
+            s["dernier"] = self._maintenant()
+            if res.get("ok"):
+                s["etat"]["etat"] = res.get("etat_apres")
+                s["executions"] += 1
+            self._sauver()
+            return self._env("executer", bool(res.get("ok")), session_id=session_id,
+                             etat=s["etat"]["etat"], resultat=res,
+                             refus=res.get("refus"),
+                             trace=[{"etape": "executer", "ok": bool(res.get("ok"))}])
+        except Refus as exc:
+            return self._refus("executer", exc.code, exc.message)
+
+    @_verrouille
+    def annuler(self, session_id: str, execution_id: str) -> dict:
+        try:
+            s = self._get(session_id)
+            if s["genre"] != "executeur":
+                raise Refus("MAUVAIS_GENRE", "session d'interaction : annulation refusée")
+            res = s["etat"]["executeur"].annuler(execution_id)
+            s["dernier"] = self._maintenant()
+            if res.get("ok"):
+                s["etat"]["etat"] = res.get("etat_apres")
+            self._sauver()
+            return self._env("annuler", bool(res.get("ok")), sess
+… [4636 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A297 — Correctifs sessions A291 : `max_noeuds`/états géants, contexte non dict, événement non sérialisable
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/sessions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def _verrouille(fn):''',\n'''def _json_sur(valeur: Any, code: str, message: str) -> None:\n    try:\n        json.dumps(valeur, ensure_ascii=False, allow … [3993 caractères tronqués]`
+
+  ```
+test_fichiers_invalides_refuses (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_fichiers_invalides_refuses) ... ok
+test_mode_0600_et_sauver_atomique (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_mode_0600_et_sauver_atomique) ... ok
+test_rechargement_snapshot_valide (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_rechargement_snapshot_valide) ... ok
+test_snapshot_corrompu_apres_coup_refuse (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_snapshot_corrompu_apres_coup_refuse) ... ok
+test_snapshot_valide_minimal_et_fichier_absent (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_snapshot_valide_minimal_et_fichier_absent) ... ok
+
+======================================================================
+FAIL: test_fuzz_memoire_150_appels (tools.tests.interactions.test_fuzz_sessions_evenements.TestFuzzSessionsEvenements.test_fuzz_memoire_150_appels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/inter
+… [515 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"!r\" tools/interactions/sessions.py", "description": "Locate unsafe repr messages in sessions"}`
+
+  ```
+261:            raise Refus("SESSION_INCONNUE", f"session inconnue : {session_id!r}")
+265:            raise Refus("SESSION_EXPIREE", f"session expirée : {session_id!r}")
+275:                raise Refus("GENRE_INCONNU", f"genre inconnu : {genre!r} ({', '.join(GENRES)})")
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du dernier cas A291 (`genre` non textuel dans le message) et test
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/sessions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def _json_sur(valeur: Any, code: str, message: str) -> None:''',\n'''def _court(valeur: Any, limite: int = 80) -> str:\n    try:\n        texte = repr(va … [884 caractères tronqués]`
+
+  ```
+code=0 OK
+2026-12-16 16:21 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A294/A296 et fichiers vague 26/27
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_socle_diff_lire.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py 2>/dev/null || true; date '+%Y-%m-%d %H:%M %Z'", "description": "Check remaining wave 26/27 files"}`
+
+  ```
+-rw-------. 1 stephane stephane 19889 16 déc 16:21 tools/tests/interactions/test_fuzz_socle_diff_lire.py
+2026-12-16 16:21 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4791 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A291/A295/A297 et attente de A294/A296
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i12-adaptateurs.md',\"**A181 (16 … [2688 caractères tronqués]`
+
+  ```
+2026-12-16 16:22 EST
+-rw-------. 1 stephane stephane 19889 16 déc 16:21 tools/tests/interactions/test_fuzz_socle_diff_lire.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 3dcb4f26-9220-41dc-bcc1-ce817e3b59d7 sent a message: 
+Appels: 150 fuzz (30 lire, 40 diff, 40 decoder, 25 versionner, 15 candidats) + 10 négatifs nommés + contrôle positif; temps 0.031 s; fichier créé `tools/tests/interactions/test_fuzz_socle_diff_lire.py` (aucun autre fichier touché, non commité).
+Sortie exacte unittest (`python3 -m unittest tools.tests.interactions.test_fuzz_socle_diff_lire -v`): negatif ok; positif ok; fuzz FAIL; `Ran 3 tests in 0.031s` / `FAILED (failures=1)` (4 appels fautifs sur 150, erreurs listées ci-dessous).
+Bug 1 (versionner appel 148, decoder appel 100): dictionnaire valide sauf `patchs=['\ud800']` (JSON-sérialisable) → attendu enveloppe `ok=False` + refus nommé `DICTIONNAIRE_INVALIDE`; obtenu `UnicodeEncodeError: 'utf-8' codec can't encode character '\ud800' ... surrogates not allowed` non rattrapée (canon_json(...).encode("utf-8") dans version_dictionnaire).
+Bug 2 (diff appel 48, decoder appel 101): objet valide sauf `corps.patchs[0].ecart='\ud800'` (JSON-sérialisable) → attendu enveloppe `ok=False` + refus nommé (`PATCH_INCONNU`/`HASH_INVALIDE`) ; obtenu `UnicodeEncodeError` non rattrapée (canon_json(...).encode("utf-8") dans empreinte via _valide_objet).
+
+### 👤 Utilisateur
+
+Background subagent 3dcb4f26-9220-41dc-bcc1-ce817e3b59d7 finished and will do no further work unless you send it more.
+Its closing message:
+Appels : 150 fuzz (30 lire, 40 diff, 40 decoder, 25 versionner, 15 candidats) + 10 négatifs nommés + positif ; temps 0.031 s ; fichier créé `tools/tests/interactions/test_fuzz_socle_diff_lire.py` (rien d'autre modifié, non commité).
+Sortie unittest exacte (`python3 -m unittest tools.tests.interactions.test_fuzz_socle_diff_lire -v`) : negatif ok, positif ok, fuzz FAIL → `Ran 3 tests in 0.031s` / `FAILED (failures=1)` (4 appels fautifs sur 150).
+Bug 1 (versionner 148, decoder 100) : dictionnaire valide sauf `patchs=['\ud800']` → attendu `ok=False` + refus nommé `DICTIONNAIRE_INVALIDE` ; obtenu `UnicodeEncodeError` non rattrapée via `version_dictionnaire`.
+Bug 2 (diff 48, decoder 101) : objet valide sauf `corps.patchs[0].ecart='\ud800'` → attendu `ok=False` + refus nommé (`PATCH_INCONNU`/`HASH_INVALIDE`) ; obtenu `UnicodeEncodeError` non rattrapée via `empreinte` dans `_valide_objet`.
+
+### 🤖 Assistant
+
+⏵ Diagnostic A294 (surrogates dans dictionnaire/patchs) et correctif A298
+
+- **bash** `{"command": "grep -n \"surrogate\\|ud800\\|PATCH_INCONNU\\|HASH_INVALIDE\\|_refus_nomme\\|anomal\" tools/tests/interactions/test_fuzz_socle_diff_lire.py | head -50; sed -n 40,80p tools/tests/interactions/test_fuzz_socle_diff_lire.py", "description": "Inspect A294 test expectations for surrogate refu … [6 caractères tronqués]`
+
+  ```
+31:SURROGATE = "\ud800"
+61:    """Objets malformés (clés manquantes, fausses valeurs, types faux), hors surrogate."""
+93:    """Dictionnaires malformés (clés/types/versions/listes), hors `patchs` surrogate."""
+156:    obj_surrogate = copy.deepcopy(o2)
+157:    obj_surrogate["corps"]["patchs"][0]["ecart"] = SURROGATE
+164:        (obj_surrogate, o1),
+178:    dico_patch_surrogate = _mute(dico, patchs=[SURROGATE])
+183:    # deux appels qui exposent les surrogates non contrôlés
+184:    appels.append(("decoder", (o1, dico_patch_surrogate)))
+185:    appels.append(("decoder", (obj_surrogate,)))
+197:    dico_jeton_surrogate = _mute(dico, noyau={"structures": [SURROGATE]})
+220:        dico_jeton_surrogate,
+225:        dico_patch_surrogate,
+374:        dico_surrogate = _mute(
+387:            ("versionner_token_surrogate",
+388:             lambda: self.socle.versionner(dico_surrogate), "DICTIONNAIRE_INVALIDE"),
+def _resume(valeur) -> str:
+    return _ascii(repr(valeur))
+
+
+def _canon(valeur) -> str:
+    return json.dumps(valeur, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
+
+
+def _sans(objet: dict, cle: str) -> dict:
+    out = copy.deepcopy(objet)
+    out.pop(cle, None)
+    return ou
+… [897 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 64f41a3e-c48b-4af7-8c09-e3018b095cee sent a message: 
+Fichier créé uniquement : tools/tests/interactions/test_fuzz_sessions_evenements.py (non commité) — 150 appels fuzz reproductibles (random.Random(20261216)) sur 2 magasins mémoire + 10 cas négatifs nommés + contrôle positif + 1 cas magasin fichier temporaire.
+Temps : 0.159 s réel (unittest 0.008 s).
+Sortie exacte unittest : 4 tests ... ok ; "Ran 4 tests in 0.008s" ; "OK".
+Bugs trouvés avant la correction concurrente de sessions.py (désormais verts) : creer(genre=10**5000) → ValueError (attendu GENRE_INCONNU nommé) ; executer(..., contexte=7/"abc"/[1]) → TypeError/ValueError (attendu refus nommé) ; magasin fichier evenement(..., {"x":10**5000}) et creer(max_noeuds=10**5000) → ValueError json.dumps (attendu enveloppe refus nommée).
+
+### 👤 Utilisateur
+
+Background subagent 64f41a3e-c48b-4af7-8c09-e3018b095cee finished and will do no further work unless you send it more.
+Its closing message:
+Fichier créé uniquement : `tools/tests/interactions/test_fuzz_sessions_evenements.py` (non commité) — 150 appels fuzz reproductibles + 10 cas négatifs nommés + positif + cas fichier temporaire.
+Temps : 0.159 s réel (unittest : 0.008 s) ; sortie unittest : 4 tests ok, `Ran 4 tests in 0.008s`, `OK`.
+Bugs détectés avant la correction concurrente de `sessions.py` (désormais couverts/verts) : `creer(genre=10**5000)` → `ValueError` ; `executer(..., contexte=7/"abc"/[1])` → `TypeError/ValueError` ; magasin fichier `evenement(..., {"x":10**5000})` et `creer(max_noeuds=10**5000)` → `ValueError` dans `json.dumps`.
+Attendu dans ces 3 scénarios : enveloppe dict avec refus nommé (`GENRE_INCONNU`, `CONFIG_INVALIDE`/`PARAMS_INVALIDE`, `EVENEMENT_INVALIDE`).
+
+- **bash** `{"command": "sed -n 320,400p tools/tests/interactions/test_fuzz_socle_diff_lire.py", "description": "Inspect A294 negative test expected codes"}`
+
+  ```
+res = getattr(self.socle, methode)(*args)
+            except Exception as exc:  # noqa: BLE001 — c'est précisément ce qu'on fuzz
+                erreurs.append(
+                    f"appel {index} {methode} entrée={_resume(args)} : exception non "
+                    f"rattrapée {type(exc).__name__}: {_ascii(str(exc))}")
+                signatures.append(("exc", type(exc).__name__, _ascii(str(exc), 400)))
+                continue
+            erreurs.extend(_erreurs_enveloppe(index, methode, args, res))
+            try:
+                signatures.append(("ok", _canon(res)))
+            except (TypeError, ValueError, OverflowError) as exc:
+                erreurs.append(f"appel {index} {methode} : résultat non JSON-sérialisable : "
+                               f"{type(exc).__name__}: {_ascii(str(exc))}")
+                signatures.append(("bad_res", index))
+
+        # Déterminisme : rejeu des 150 appels sur le même socle.
+        for index, (methode, args) in enumerate(appels):
+            args_rejoue = copy.deepcopy(args)
+            try:
+                res2 = getattr(self.socle, methode)(*args_rejoue)
+            except Exception as exc:  # noqa: BLE001
+                sig2 = ("
+… [3336 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A298 du socle (dictionnaire/patch surrogates, empreinte d'objet non encodable)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/socle.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''                vus.add(token)\n    return dico''',\n'''                vus.add(token)\n    try:\n        json.dumps(dico, ensure_ascii=False, allow_nan=Fal … [1335 caractères tronqués]`
+
+  ```
+test_encode_decode_fidele (tools.tests.interactions.test_socle.TestSocle.test_encode_decode_fidele) ... ok
+test_mesure (tools.tests.interactions.test_socle.TestSocle.test_mesure) ... ok
+test_patch_trace_et_candidats (tools.tests.interactions.test_socle.TestSocle.test_patch_trace_et_candidats) ... ok
+test_refus (tools.tests.interactions.test_socle.TestSocle.test_refus) ... ok
+test_version_et_diff (tools.tests.interactions.test_socle.TestSocle.test_version_et_diff) ... ok
+test_append_concurrent_deux_processus (tools.tests.interactions.test_socle_persistance.TestSoclePersistance.test_append_concurrent_deux_processus) ... ok
+test_doublon_sans_duplication_de_ligne (tools.tests.interactions.test_socle_persistance.TestSoclePersistance.test_doublon_sans_duplication_de_ligne) ... ok
+test_mode_0600_et_repertoire_cree (tools.tests.interactions.test_socle_persistance.TestSoclePersistance.test_mode_0600_et_repertoire_cree) ... ok
+test_refus_fichier_corrompu (tools.tests.interactions.test_socle_persistance.TestSoclePersistance.test_refus_fichier_corrompu) ... ok
+test_roundtrip_persistant (tools.tests.interactions.test_socle_persistance.TestSoclePersistance.test_roundtrip_persistant) ... ok
+
+----
+… [114 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A294/A298 et point A296
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_formats_lire_surfaces.py 2>/dev/null || true; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.repl … [2396 caractères tronqués]`
+
+  ```
+2026-12-16 16:23 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit vague 26/27 partiel (A291/A294/A295/A297/A298)
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; git add tools/interactions/sessions.py tools/interactions/socle.py tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/ … [653 caractères tronqués]`

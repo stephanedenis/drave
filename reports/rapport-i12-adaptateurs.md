@@ -32,6 +32,15 @@ valides) ; **8 exécutions concurrentes** morpion sur une session (succès/refus
 `max_sessions=3` avec 5 threads → 3 ok + 2 `TROP_DE_SESSIONS` ; session inconnue/fermée →
 `SESSION_INCONNUE` ; permission retirée → `PERMISSION_REFUSEE`. Aucun bug.
 
+**A291/A297 (16/12)** : `test_fuzz_sessions_evenements.py` (7 tests, 0,087 s : 150 appels
+malformés `creer`/`evenement`/`executer`/`annuler`/`audit`/`fermer` + cas fichier) a révélé
+**3 bugs réels** corrigés en A297 : `creer(max_noeuds=10**5000)` puis sauvegarde JSONL
+levaient `ValueError` (borne `max_noeuds ≤ 1 000 000`), contexte non dict d'`executer`
+levait `TypeError: int not iterable` (`CONFIG_INVALIDE`), événement à entier géant levait
+`ValueError` à `_sauver()` après mutation (validation `_json_sur` avant mutation :
+`EVENEMENT_INVALIDE`/`ETAT_INVALIDE`), `genre=10**5000` levait `ValueError` dans le message
+(`_court`) ; 24 tests sessions/persistance/I12 verts.
+
 **A181 (16/12)** : `test_fuzz_sessions_fichier.py` (6 tests, 0,018 s) : **9 sous-cas
 précédemment en échec corrigés** — `permissions` non liste, `_etats` interaction non dict,
 `journal` exécuteur non dict, `ttl_s`/`dernier` infinis (`1e400`), `seq` texte/objet,

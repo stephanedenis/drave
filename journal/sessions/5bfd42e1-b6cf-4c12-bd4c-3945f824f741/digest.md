@@ -22556,3 +22556,14 @@ tests=N1 neural RSN : 6/6 tests (sans torch)
 ⏵ Veille jusqu’à 17 h
 
 - **bash** `{"command": "sleep 570; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"origin=$(git rev-parse --short origin/s/v7) local=$(git rev-parse --short HEAD)\"", "description": "Veille horaire", "timeoutMs": 600000}`
+
+  ```
+16:18:46
+origin=d569fb366 local=7d439c892
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h
+
+- **bash** `{"command": "sleep 571; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"préparation clôture\"; echo \"modifs=$(git status --short | wc -l)\"", "description": "Veille horaire avant clôture", "timeoutMs": 600000}`

@@ -119,6 +119,11 @@ def valide_dictionnaire(dico: Any) -> dict:
                 if token in vus:
                     raise Refus("DICTIONNAIRE_INVALIDE", f"token dupliqué : {token!r}")
                 vus.add(token)
+    try:
+        json.dumps(dico, ensure_ascii=False, allow_nan=False).encode("utf-8")
+    except (TypeError, ValueError, OverflowError, UnicodeEncodeError) as exc:
+        raise Refus("DICTIONNAIRE_INVALIDE",
+                    "dictionnaire non sérialisable JSON/UTF-8") from exc
     return dico
 
 
@@ -385,7 +390,11 @@ class Socle:
         if corps.get("type") != "representation" or corps.get("codec") != "dictionnaire-v1":
             raise Refus("OBJET_INVALIDE", "objet : type/codec inconnus")
         valide_corps(corps)
-        sha = empreinte(corps)
+        try:
+            sha = empreinte(corps)
+        except (UnicodeEncodeError, TypeError, ValueError, OverflowError) as exc:
+            raise Refus("OBJET_INVALIDE",
+                        "objet : corps non sérialisable JSON/UTF-8") from exc
         if obj.get("sha256") != sha or obj.get("id") != "sha256:" + sha:
             raise Refus("HASH_INVALIDE", "objet : sha256/id ne correspondent pas au corps")
         valide_annotation(obj.get("annotation"))

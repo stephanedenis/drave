@@ -52,6 +52,14 @@ ponctuation, emoji, mots inconnus) : déterminisme id/sha/corps, décodage fidè
 `diff(x,x)` vide, cohérence patchs/candidats, refus nommés dictionnaire/version/objet ; 0,062 s,
 aucun bug produit.
 
+**A294/A298 — fuzz `lire`/`diff`/`decoder`/`versionner`/`candidats` (16/12)** :
+`test_fuzz_socle_diff_lire.py` (3 tests, 0,031 s, 150 appels + 10 négatifs + positif) a révélé
+**2 bugs réels** corrigés en A298 : dictionnaire avec `patchs=['\ud800']` et objet avec
+`corps.patchs[0].ecart='\ud800'` levaient `UnicodeEncodeError` dans `version_dictionnaire`/
+`empreinte` → `valide_dictionnaire` vérifie la sérialisation JSON/UTF-8
+(`DICTIONNAIRE_INVALIDE`) et `_valide_objet` encadre `empreinte` (`OBJET_INVALIDE`) ;
+16 tests socle/persistance/promotion verts.
+
 **A180 — fuzz des fichiers JSONL (16/12)** : `test_fuzz_socle_fichier.py` (8 tests, 0,06 s) :
 21 fichiers corrompus (JSON cassé, entier >4300 chiffres, UTF-8 invalide, non-objets, id
 absent/non textuel/vide, mélanges valide+corrompu) → `Refus SOCLE_CORROMPU`, jamais

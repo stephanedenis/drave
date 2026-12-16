@@ -119,6 +119,16 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A294/A295/A297/A298 (16/12)** : `test_fuzz_socle_diff_lire.py` (3 tests, 0,031 s : 150
+  appels + 10 négatifs + positif) a révélé 2 surrogates non encodés dans dictionnaire/objet
+  corrigés en A298 (I06) ; `test_fuzz_commandes_v2.py` (3 tests, 0,073 s, seed 20261217,
+  300 requêtes + 10 hostiles) aucun bug ; `test_fuzz_sessions_evenements.py` (4 tests,
+  0,008 s, 150 appels) + A297 : 3 bugs sessions corrigés (I12).
+- **A295/A297 (16/12)** : `test_fuzz_commandes_v2.py` (3 tests, 0,073 s, seed 20261217 :
+  300 requêtes + 10 hostiles + 2 positives, aucun `ERREUR_INTERNE`/Traceback/fuite,
+  déterminisme, enveloppes valides) ; `test_fuzz_sessions_evenements.py` a révélé 3 bords
+  sessions corrigés en A297 (ci-dessous I12) : `max_noeuds` géant, contexte non dict,
+  événement à entier géant, message `genre` géant → refus nommés.
 - **A285/A286 (16/12)** : `test_http_brut_malforme.py` (4 tests, 1,43 s : **21 requêtes HTTP
   brutes** — ligne vide, méthode 10k, chemin 8000, requête 70k, HTTP/9.9, en-tête sans `:`,
   CRLF/LF nus, Host absent/invalide, valeur 20k, chunked valide/invalide/tronqué, double
