@@ -1090,3 +1090,84 @@ sys	0m0,098s
 … [460 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Création du test statique du paquet programme I
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_paquet_programme_i.py", "content": "#!/usr/bin/env python3\n\"\"\"test_paquet_programme_i.py — A127 : le paquet du programme I est complet et cohérent.\n\nTest statique, sans construction de roue, sans résea … [19825 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_paquet_programme_i.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test et mesure du temps
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS_REEL=%es' python3 -m unittest tools.tests.interactions.test_paquet_programme_i -v 2>&1", "description": "Lancer le test unitaire en mode verbosity 2"}`
+
+  ```
+test_donnee_manquante_detectee (tools.tests.interactions.test_paquet_programme_i.TestControleNegatifPaquet.test_donnee_manquante_detectee) ... ok
+test_donnee_vide_detectee (tools.tests.interactions.test_paquet_programme_i.TestControleNegatifPaquet.test_donnee_vide_detectee) ... ok
+test_empaquetage_reste_vert (tools.tests.interactions.test_paquet_programme_i.TestControleNegatifPaquet.test_empaquetage_reste_vert) ... ok
+test_json_invalide_detecte (tools.tests.interactions.test_paquet_programme_i.TestControleNegatifPaquet.test_json_invalide_detecte) ... ok
+test_pyproject_ampute_detecte (tools.tests.interactions.test_paquet_programme_i.TestControleNegatifPaquet.test_pyproject_ampute_detecte) ... ok
+test_capacites_json (tools.tests.interactions.test_paquet_programme_i.TestDonneesProgrammeI.test_capacites_json) ... ok
+test_dictionnaire_json (tools.tests.interactions.test_paquet_programme_i.TestDonneesProgrammeI.test_dictionnaire_json) ... ok
+test_formats_json (tools.tests.interactions.test_paquet_programme_i.TestDonneesProgrammeI.test_formats_json) ... ok
+test_modules_json (tools.tests.interactions.test_paquet_programme_i.TestDonneesProgrammeI.test_modules_json) ... ok
+test_vues_existent
+… [1467 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short tools/tests/interactions/test_paquet_programme_i.py; git diff --stat; git diff --cached --stat | tail -5", "description": "Vérifier qu'aucun autre fichier n'a été modifié"}`
+
+  ```
+?? tools/tests/interactions/test_paquet_programme_i.py
+ journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+ tools/interfaces/serveur.py                        |  8 +++
+ tools/schemas/drave-diagnostic-v1.json             | 57 +++++++++++++++
+ tools/tests/interactions/test_api_diagnostic.py    | 84 ++++++++++++++++++++++
+ tools/tests/interactions/test_diagnostic.py        |  5 ++
+ 9 files changed, 170 insertions(+), 7 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat à l'agent parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A127 terminée. Fichier créé uniquement : tools/tests/interactions/test_paquet_programme_i.py (untracked, aucun commit, aucun autre fichier modifié par moi).\n\nContrôles couverts (19 tests unittest stdlib, français) :\n- pyproject.toml … [2063 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Compte rendu final
+
+Fichier créé : `tools/tests/interactions/test_paquet_programme_i.py` (seul fichier touché, non commité).
+
+**Contrôles couverts (19 tests, `unittest`, stdlib, français)**
+- `pyproject.toml` lu via `tomllib` : paquets `tools.interactions`, `tools.interfaces`, `tools.cas_usage` ; `package-data` JSON + `vues/*`.
+- Données valides et comptées : `formats.json` (6), `capacites.json` (3), `modules.json` (9), `dictionnaire.json` (29/8 + `valide_dictionnaire`), vues non vides.
+- 24 modules attendus présents et importables ; `COMMANDES` = 34 callables ; `formats_ids()` = 6, `M.ids()` = 9, `A.capacites_ids()` = 3.
+- Tous les `tools/schemas/drave-*.json` valides ; `drave-session-v1.json` et `drave-promotion-v1.json` présents ; tout `drave-diagnostic*.json` éventuel validé.
+- Contrôle négatif `verifier_paquet` : données manquante/vide/JSON invalide et `pyproject` amputé détectés.
+- `python3 tools/tests/test_empaquetage.py` vert en sous-processus (code 0).
+
+**Sortie exacte**
+```
+Ran 19 tests in 0.842s
+
+OK
+```
+Temps réel : `1.04 s` (dont `test_empaquetage` ~0,6 s).
+
+**Écarts signalés** : `natif_multisurface.py` importe `numpy` malgré `dependencies = []` ; `tools.jeux` et `tools.bloc_maths` ne figurent pas dans `packages` ; le schéma `drave-diagnostic-v1.json` est apparu via une autre session pendant le run et passe le test.
+

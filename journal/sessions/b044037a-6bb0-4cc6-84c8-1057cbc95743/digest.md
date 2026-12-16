@@ -670,3 +670,25 @@ OK
  1 file changed, 5 insertions(+)
   ```
 
+### 🤖 Assistant
+
+⏵ Je transmets le compte rendu au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A132 terminée — fichier unique créé : `tools/tests/interactions/test_socle_sidecar.py` (unittest stdlib, français, déterministe). Aucun autre fichier modifié, aucun commit.\n\nCommande : `python3 -m unittest tools.tests.interac … [3404 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission terminée, compte rendu transmis
+
+Fichier créé : `tools/tests/interactions/test_socle_sidecar.py` (seul changement, aucun commit).
+
+Résultat : `python3 -m unittest tools.tests.interactions.test_socle_sidecar -v` → **5 tests OK** en **0.044 s** (0.215 s process complet), code retour 0.
+
+Cas couverts : absence de sidecar sans `_SOCLE_PATH`, promotion D1 avec sidecar `0600` valide et refus `DEJA_PRESENT` / `VERSION_DICTIONNAIRE`, sidecar corrompu (JSON invalide, dictionnaire invalide, vide) avec repli silencieux D0, JSONL absent ou objets D0 avec sidecar D1 (`lire` ok, `decoder` refusé), réinitialisation via `configurer` et sidecar d'un autre répertoire ignoré.
+
+Risque signalé : le sidecar corrompu est ignoré silencieusement, masque la version D1 et laisse décoder les anciens objets D0 comme si la promotion n'avait pas eu lieu. Aucun bug bloquant constaté.
+

@@ -16580,3 +16580,389 @@ bc0161d3-ba02-4419-bd8a-0dcb7
 ⏵ Commit A141/A145 (route diagnostic + schéma) pendant la vague 8
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 14 h 35 HNE\",\"**Mis à jour : 2026-12-16, 14 h 42 HNE\")\ns=s.replace(\"A1–A123 faits.\",\"A1–A145 faits.\")\np.write_text(s,encodi … [1235 caractères tronqués]`
+
+  ```
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-704]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 00d455f6-dc02-4c75-aa56-df9dd15d6303 sent a message: 
+A127 terminée. Fichier créé uniquement : tools/tests/interactions/test_paquet_programme_i.py (untracked, aucun commit, aucun autre fichier modifié par moi).
+
+Contrôles couverts (19 tests unittest stdlib, français) :
+- pyproject.toml via tomllib : paquets tools.interactions, tools.interfaces, tools.cas_usage déclarés (liste explicite ou pattern find.include) ; package-data tools.interactions = formats.json, capacites.json, modules.json, dictionnaire.json ; tools.interfaces = vues/*.
+- Données JSON valides : formats.json (drave.formats, 6), capacites.json (drave.capacites, 3), modules.json (drave.modules, 9), dictionnaire.json (drave.dictionnaire, 29 structures / 8 contenus, validé par socle.valide_dictionnaire) ; vues/index.html, app.js, style.css existent et non vides.
+- Modules attendus présents et importables : 11 interactions, 10 interfaces, 3 cas_usage ; COMMANDES = 34 callables ; formats_ids() = 6, M.ids() = 9, A.capacites_ids() = 3.
+- Tous les schémas tools/schemas/drave-*.json se chargent (JSON valide) ; drave-session-v1.json et drave-promotion-v1.json présents ; un éventuel drave-diagnostic*.json est aussi validé (il existe désormais, ajouté par une autre session pendant mon run, et passe).
+- Fonction verifier_paquet(racine, pyproject=None) : contrôle positif réel = [] ; contrôles négatifs sur chemin temporaire : formats.json manquant, vide, JSON invalide détectés ; pyproject amputé (paquets retirés) détecté.
+- test_empaquetage.py lancé en sous-processus : vert (code 0).
+
+Commande exacte : python3 -m unittest tools.tests.interactions.test_paquet_programme_i -v
+Sortie : les 19 tests « ... ok », puis « Ran 19 tests in 0.842s / OK ». Temps réel mesuré : 1.04 s (<5 s). test_empaquetage seul ~0.6 s.
+
+Écarts / observations (non bloquants, tests verts) :
+1) tools/interactions/natif_multisurface.py importe numpy au niveau module, alors que [project].dependencies = [] ; l'import passe dans cet environnement (numpy 2.5.3) mais c'est une dépendance externe implicite.
+2) tools/cas_usage/{morpion,maths}.py importent tools.jeux et tools.bloc_maths, non listés dans packages de pyproject (hors périmètre demandé, non testé en échec).
+3) Aucun schéma drave-diagnostic n'était présent au premier glob ; il l'est maintenant (autre session) et est valide.
+
+### 👤 Utilisateur
+
+Background subagent 00d455f6-dc02-4c75-aa56-df9dd15d6303 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final
+
+Fichier créé : `tools/tests/interactions/test_paquet_programme_i.py` (seul fichier touché, non commité).
+
+**Contrôles couverts (19 tests, `unittest`, stdlib, français)**
+- `pyproject.toml` lu via `tomllib` : paquets `tools.interactions`, `tools.interfaces`, `tools.cas_usage` ; `package-data` JSON + `vues/*`.
+- Données valides et comptées : `formats.json` (6), `capacites.json` (3), `modules.json` (9), `dictionnaire.json` (29/8 + `valide_dictionnaire`), vues non vides.
+- 24 modules attendus présents et importables ; `COMMANDES` = 34 callables ; `formats_ids()` = 6, `M.ids()` = 9, `A.capacites_ids()` = 3.
+- Tous les `tools/schemas/drave-*.json` valides ; `drave-session-v1.json` et `drave-promotion-v1.json` présents ; tout `drave-diagnostic*.json` éventuel validé.
+- Contrôle négatif `verifier_paquet` : données manquante/vide/JSON invalide et `pyproject` amputé détectés.
+- `python3 tools/tests/test_empaquetage.py` vert en sous-processus (code 0).
+
+**Sortie exacte**
+```
+Ran 19 tests in 0.842s
+
+OK
+```
+Temps réel : `1.04 s` (dont `test_empaquetage` ~0,6 s).
+
+**Écarts signalés** : `natif_multisurface.py` importe `numpy` malgré `dependencies = []` ; `tools.jeux` et `tools.bloc_maths` ne figurent pas dans `packages` ; le schéma `drave-diagnostic-v1.json` est apparu via une autre session pendant le run et passe le test.
+
+### 👤 Utilisateur
+
+Agent b044037a-6bb0-4cc6-84c8-1057cbc95743 sent a message: 
+Mission A132 terminée — fichier unique créé : `tools/tests/interactions/test_socle_sidecar.py` (unittest stdlib, français, déterministe). Aucun autre fichier modifié, aucun commit.
+
+Commande : `python3 -m unittest tools.tests.interactions.test_socle_sidecar -v`
+Sortie exacte (stderr) :
+```
+test_01_sans_socle_path_aucun_sidecar (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_01_sans_socle_path_aucun_sidecar) ... ok
+test_02_promotion_avec_sidecar_d1 (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_02_promotion_avec_sidecar_d1) ... ok
+test_03_sidecar_corrompu_retombe_sur_d0 (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_03_sidecar_corrompu_retombe_sur_d0)
+Constat : le sidecar corrompu est ignoré sans erreur et D0 revient. ... ok
+test_04_jsonl_absent_et_objets_d0_avec_sidecar_d1 (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_04_jsonl_absent_et_objets_d0_avec_sidecar_d1) ... ok
+test_05_configurer_reinitialise_et_autre_repertoire (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_05_configurer_reinitialise_et_autre_repertoire) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.044s
+
+OK
+```
+Code retour 0. Temps : 0.044 s (unittest), ~0.215 s process complet.
+
+Cas testés (via routeur `C.executer`, `C._socle`, `C.configurer` en répertoires temporaires) :
+1. Sans `_SOCLE_PATH` (`configurer(socle_path="")`) : `_chemin_dictionnaire_actif()` None, `_lire_dictionnaire_actif()` None, `_ecrire_dictionnaire_actif(dico D0)` ne crée rien, `_socle()` = Socle() par défaut (`chemin` None, `socle-v1`), promotion de `dragon` réussie en mémoire (patchs_apres=1, patchs_resorbes=3), aucun sidecar.
+2. Avec `_SOCLE_PATH` : 3 textes `dragon` + 1 `à` enregistrés via `socle.enregistrer` (D0, JSONL écrit) ; promotion `dragon` via `promotion.promouvoir` → sidecar `socle.jsonl.dico.json` créé, mode `0600`, JSON valide via `valide_dictionnaire`, `dragon` dans `nipada.contenus`, version D1 ; `_lire_dictionnaire_actif()` rend D1 ; `_socle().version` D1 ; `socle.version` D1 ; re-promotion refusée `DEJA_PRESENT` (sidecar inchangé) ; décodage ancien objet D0 refusé `VERSION_DICTIONNAIRE`.
+3. Sidecar corrompu (`{`, `{"schema":"drave.dictionnaire"}`, vide) : comportement réel constaté et asserté — `_lire_dictionnaire_actif()` rend None, `_socle()` retombe sur `socle-v1` D0, `socle.version` rend D0, ancien objet D0 se décode encore `ok`.
+4. JSONL porteur d'objets D0 + sidecar D1 : `_socle()` charge sans crash, version D1, `socle.lire` d'un id D0 `ok`, `socle.decoder` refuse `VERSION_DICTIONNAIRE` ; JSONL supprimé + sidecar D1 : `_socle()` version D1, 0 objet, `socle.version` D1.
+5. `C.configurer(socle_path="", reinitialiser_store=True)` remet `_SOCLE_PATH` None, `_chemin`/`_lire` None, `_socle()` par défaut sans chemin ; un sidecar D1 présent dans un autre répertoire n'est pas lu quand `_SOCLE_PATH` pointe ailleurs (repli D0).
+
+Risques/limites constatés (sans modification produit) : un sidecar corrompu est ignoré silencieusement ; il masque la version promue D1 (`socle.version` rend D0) et permet un décodage silencieux des anciens objets D0 comme si la promotion n'avait pas eu lieu. Aucun crash, aucun sidecar non 0600, aucune incohérence de version dans le chemin nominal, aucune perte de données constatée. Observation annexe : lors d'une re-promotion refusée `DEJA_PRESENT`, les `textes` sont ré-enregistrés sous D1 avant le refus, donc le JSONL peut gagner des objets D1 (sidecar intact).
+
+### 👤 Utilisateur
+
+Background subagent b044037a-6bb0-4cc6-84c8-1057cbc95743 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission terminée, compte rendu transmis
+
+Fichier créé : `tools/tests/interactions/test_socle_sidecar.py` (seul changement, aucun commit).
+
+Résultat : `python3 -m unittest tools.tests.interactions.test_socle_sidecar -v` → **5 tests OK** en **0.044 s** (0.215 s process complet), code retour 0.
+
+Cas couverts : absence de sidecar sans `_SOCLE_PATH`, promotion D1 avec sidecar `0600` valide et refus `DEJA_PRESENT` / `VERSION_DICTIONNAIRE`, sidecar corrompu (JSON invalide, dictionnaire invalide, vide) avec repli silencieux D0, JSONL absent ou objets D0 avec sidecar D1 (`lire` ok, `decoder` refusé), réinitialisation via `configurer` et sidecar d'un autre répertoire ignoré.
+
+Risque signalé : le sidecar corrompu est ignoré silencieusement, masque la version D1 et laisse décoder les anciens objets D0 comme si la promotion n'avait pas eu lieu. Aucun bug bloquant constaté.
+
+### 🤖 Assistant
+
+⏵ A146 — Refus nommé si le sidecar du dictionnaire est corrompu (au lieu du repli silencieux D0)
+
+- **bash** `{"command": "grep -n \"def executer\\|except Refus\\|except Exception\\|DICTIONNAIRE_ACTIF\" tools/interfaces/commandes.py | head -30; sed -n 520,575p tools/interfaces/commandes.py; grep -n \"sidecar_corrompu\" -A40 tools/tests/interactions/test_socle_sidecar.py | head -50", "description": "Inspect  … [60 caractères tronqués]`
+
+  ```
+414:def executer(requete: Any) -> dict:
+446:    except Refus as exc:
+449:    except Exception as exc:  # noqa: BLE001 — la commande rend une erreur, pas une trace
+            print(f"requête JSON illisible : {exc}", file=sys.stderr)
+            return 5
+        rep = executer(req)
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        return code_console(rep)
+    print("usage : --porte | --requete JSON")
+    return 5
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+161:    def test_03_sidecar_corrompu_retombe_sur_d0(self) -> None:
+162-        """Constat : le sidecar corrompu est ignoré sans erreur et D0 revient.
+163-
+164-        Limite/risque signalé (sans modifier le produit) : la corruption du sidecar D1
+165-        masque la version promue (`socle.version` rend D0) et permet de décoder
+166-        silencieusement les anciens objets D0 comme si la promotion n'avait pas eu lieu.
+167-        """
+168-        with tempfile.TemporaryDirectory() as tmp:
+169-            chemin = pathlib.Path(tmp) / "socle.jsonl"
+170-            sidecar = pathlib.Path(str(chemin) + ".dico.json")
+171-            C.configurer(socle_path=str(chemin))
+172-            objets_d0 = _enreg
+… [1801 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 4558394f-6c97-48e9-97cc-4f4b80fbfd92 sent a message: 
+A124 terminé — fichier créé uniquement : `tools/tests/interactions/test_cli_promotion_sidecar.py` (aucun autre fichier modifié, aucun commit).
+
+Scénario testé (2 tests, 17 sous-processus CLI réels `python3 -m tools.interfaces.console --json ...`, DRAVE_SOCLE temporaire, env sans DRAVE_SESSIONS/DRAVE_API_TOKEN, timeout 20 s) :
+1) 3 textes `dragon` (« Le dragon dort. », « Le dragon mange. », « Le dragon est sur le toit. ») + 1 texte avec `à` (« Il est à Paris. ») enregistrés via `socle enregistrer` : JSONL créé en 0600 ; `socle version` -> `nom="socle-v1"`, `version_dictionnaire=D0` (sha256 64 car.), pas de sidecar avant promotion.
+2) `promotion detecter --textes ...` : `dragon` éligible (3 contenus), `à` non éligible ; puis `promotion promouvoir --ecart dragon --fait '{"porte":true,"controle_negatif":"temoin"}'` : `statut="ok"`, `ok=true`, `patchs_resorbes=3` (7->4), `dictionnaire_apres.version=D1 != D0` ; sidecar `socle.jsonl.dico.json` présent, mode 0600, contient `"dragon"` dans `nipada.contenus`.
+3) Nouveau processus même `DRAVE_SOCLE` : `socle version` -> D1 ; re-promouvoir `dragon` -> code 3, `refus.code="DEJA_PRESENT"`, message `'dragon' est déjà dans le dictionnaire` ; `socle decoder --objet <objet D0>` -> code 3, `refus.code="VERSION_DICTIONNAIRE"`, message `objet décodé avec socle-v1@9379c6c6ef23 ; fourni socle-v1@543201b97c12` ; `socle enregistrer "Le dragon est dans la maison."` -> `patchs=0`, `version_dictionnaire=D1`, aucun patch `dragon`.
+4) Sans `DRAVE_SOCLE` (cwd=temp vide, PYTHONPATH=racine) : `socle enregistrer` puis `promotion promouvoir --textes ... --ecart dragon --fait ...` -> `statut="ok"`, `ok=true`, `patchs_resorbes=3`, `dictionnaire_apres.version=D1` en mémoire, mais AUCUN fichier/sidecar écrit dans le répertoire courant ; nouveau processus `socle version` -> D0 (non persisté). Comportement nommé dans le test `test_sans_socle_promotion_en_memoire_sans_sidecar`.
+5) Contrôles négatifs : promotion d'un candidat éligible non promu `tigre` (2 textes) avec `--fait '{"porte":true}'` -> code 3, `refus.code="FAIT_INSUFFISANT"`, message `fait mesuré (porte + contrôle négatif) requis pour promouvoir` ; octets et mtime_ns du sidecar strictement inchangés, `socle version` reste D1 ; promotion du token unique `à` -> code 3, `refus.code="CANDIDAT_UNIQUE"`, message `'à' ne réduit qu'un contenu (1) : patch déguisé, pas une fonction de dictionnaire` ; sidecar toujours inchangé.
+
+Sortie exacte de vérification :
+```
+$ time python3 -m unittest tools.tests.interactions.test_cli_promotion_sidecar -v
+test_chaine_cli_promotion_et_sidecar (tools.tests.interactions.test_cli_promotion_sidecar.TestCliPromotionSidecar.test_chaine_cli_promotion_et_sidecar) ... ok
+test_sans_socle_promotion_en_memoire_sans_sidecar (tools.tests.interactions.test_cli_promotion_sidecar.TestCliPromotionSidecar.test_sans_socle_promotion_en_memoire_sans_sidecar) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.890s
+
+OK
+real 0m2,987s
+```
+
+Écarts / observations (aucune modification produit) :
+- `socle version` n'expose pas une chaîne combinée `socle-v1@D0` mais deux champs séparés `nom: "socle-v1"` et `version_dictionnaire: "<sha256>"` ; le format `socle-v1@<12 premiers car.>` apparaît dans les messages de refus. Le test vérifie `nom` + `version_dictionnaire` (D0 puis D1) et leur différence.
+- Cas in-memory : la promotion retourne `ok` avec un dictionnaire D1 éphémère mais n'écrit aucun sidecar ; un processus neuf revient à D0. Conforme à « aucun sidecar écrit / comportement nommé ».
+- Ordre observé des contrôles : avec `dragon` déjà promu ET un fait invalide, le produit renvoie `FAIT_INSUFFISANT` avant `DEJA_PRESENT` ; le test de contrôle négatif utilise un candidat neuf `tigre` pour rester indépendant de cet ordre.
+- Aucun sidecar ni fichier `socle.jsonl*` résiduel trouvé dans le dépôt ; `git status --short -- tools/tests/interactions/test_cli_promotion_sidecar.py` = `?? tools/tests/interactions/test_cli_promotion_sidecar.py`.
+
+### 🤖 Assistant
+
+⏵ A146 — Lecture de `commandes.executer` pour refuser un sidecar corrompu proprement
+
+- **bash** `{"command": "sed -n 405,460p tools/interfaces/commandes.py; sed -n 1,40p tools/tests/interactions/test_socle_sidecar.py", "description": "Inspect executer exception handling and sidecar test helpers"}`
+
+  ```
+def _reponse(commande: str, statut: str, *, resultat: dict | None = None,
+             rsn: dict | None = None, refus: dict | None = None,
+             trace: list | None = None, cout: dict | None = None) -> dict:
+    return {"schema": SCHEMA_REPONSE, "version": 1, "commande": commande,
+            "statut": statut, "resultat": resultat, "rsn": rsn,
+            "refus": refus, "trace": trace or [], "cout": cout or {}}
+
+
+def executer(requete: Any) -> dict:
+    """Exécute une requête de commande ; ne lève jamais, rend toujours une réponse."""
+    try:
+        if not isinstance(requete, dict):
+            raise Refus("REQUETE_INVALIDE", "requête : objet JSON attendu")
+        inconnues = set(requete) - CLES_REQUETE
+        if inconnues:
+            raise Refus("REQUETE_INVALIDE", f"clé(s) inconnue(s) : {sorted(inconnues)}")
+        if "schema" in requete and requete["schema"] != SCHEMA_REQUETE:
+            raise Refus("REQUETE_INVALIDE", f"schema inattendu : {requete['schema']!r}")
+        if "version" in requete and requete["version"] != 1:
+            raise Refus("REQUETE_INVALIDE", f"version inattendue : {requete['version']!r}")
+        commande = requete.get("commande")
+        if
+… [3710 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 4558394f-6c97-48e9-97cc-4f4b80fbfd92 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A124 terminée et rapport envoyé au parent.
+
+Fichier créé uniquement : `tools/tests/interactions/test_cli_promotion_sidecar.py` (aucun autre fichier modifié, aucun commit).
+
+**Scénario couvert**
+1. Enregistrement de 3 textes `dragon` + 1 texte avec `à` via la CLI réelle ; JSONL socle en `0600` ; `socle version` = `nom="socle-v1"` + `version_dictionnaire=D0`.
+2. `promotion detecter` puis `promotion promouvoir --ecart dragon --fait '{"porte":true,"controle_negatif":"temoin"}'` : `ok`, `patchs_resorbes=3` ; sidecar `socle.jsonl.dico.json` créé en `0600`, contient `dragon`, version `D1 != D0`.
+3. Nouveau processus : `socle version` rend `D1` ; re-promotion `dragon` → `DEJA_PRESENT` (code 3) ; décodage objet D0 → `VERSION_DICTIONNAIRE` (code 3) ; nouvel enregistrement avec `dragon` sous D1 → `0` patch et version D1.
+4. Sans `DRAVE_SOCLE` : enregistrement + promotion en mémoire, aucun sidecar/fichier écrit ; un processus neuf reste en D0.
+5. Contrôles négatifs : fait incomplet → `FAIT_INSUFFISANT` (code 3), sidecar inchangé (octets + mtime), version D1 inchangée ; token unique `à` → `CANDIDAT_UNIQUE` (code 3).
+
+**Vérification exacte**
+```
+$ python3 -m unittest tools.tests.interactions.test_cli_promotion_sidecar -v
+test_chaine_cli_promotion_et_sidecar ... ok
+test_sans_socle_promotion_en_memoire_sans_sidecar ... ok
+Ran 2 tests in 2.890s
+OK
+```
+Durée réelle : `2,987 s` (< 10 s).
+
+**Observations rapportées**
+- `socle version` expose `nom` et `version_dictionnaire` dans deux champs distincts plutôt qu’une chaîne `socle-v1@D0` ; le format `socle-v1@<12 car.>` apparaît dans les messages de refus.
+- En mode in-memory, la promotion retourne `ok`/D1 éphémère sans rien persister.
+- `FAIT_INSUFFISANT` est évalué avant `DEJA_PRESENT` sur un candidat déjà promu ; le test négatif utilise un candidat neuf `tigre`.
+- `git status` : seul `?? tools/tests/interactions/test_cli_promotion_sidecar.py` ajouté, aucun résidu sidecar.
+
+### 👤 Utilisateur
+
+Agent 347c9cea-3bb1-4db5-8b61-936b763f858f sent a message: 
+A121r terminé — fichier créé uniquement : tools/tests/interactions/test_fuzz_formats_nouveaux.py (aucun autre fichier modifié, aucun commit).
+
+- Surfaces adversariales : 120 par format × 3 formats (markdown, xml, csv) = 360 surfaces ; chacune appelle F.lire(s, fid), F.miroir(s, fid), F.detecte(s) deux fois (aucune exception, enveloppe dict à ok booléen, refus nommé si faux, déterminisme canonique JSON).
+- Roundtrip : 40 corps de documents aléatoires × 3 formats = 120 combinaisons ; rendre → lire exact, empreinte identique, miroir exact.
+- Contrôles négatifs : 3 surfaces invalides par format (lire et miroir → FORMAT_ILLISIBLE), et format inconnu refusé sur lire/miroir/rendre (FORMAT_INCONNU).
+- Seed : random.Random(20261216) — reproductible.
+- Temps mesuré : 0.282 s au total (unittest interne : 0.158 s pour 3 tests), < 8 s.
+- Bugs éventuels : aucun (tous les tests passent).
+
+Sortie exacte de `python3 -m unittest tools.tests.interactions.test_fuzz_formats_nouveaux -v` :
+test_controles_negatifs (tools.tests.interactions.test_fuzz_formats_nouveaux.TestFuzzFormatsNouveaux.test_controles_negatifs) ... ok
+test_roundtrip_rendre_lire_miroir (tools.tests.interactions.test_fuzz_formats_nouveaux.TestFuzzFormatsNouveaux.test_roundtrip_rendre_lire_miroir) ... ok
+test_surfaces_adversariales_deterministes (tools.tests.interactions.test_fuzz_formats_nouveaux.TestFuzzFormatsNouveaux.test_surfaces_adversariales_deterministes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.158s
+
+OK
+(rc=0)
+
+### 🤖 Assistant
+
+⏵ A146 — Refus nommé `DICTIONNAIRE_ACTIF_INVALIDE` sur sidecar corrompu et adaptation du test A132
+
+- **bash** `{"command": "sed -n 1,45p tools/interfaces/commandes.py", "description": "Inspect commandes imports for Refus"}`
+
+  ```
+#!/usr/bin/env python3
+"""commandes.py — I10 : le routeur unique de commandes du programme I.
+
+Une requête JSON `{schema:"drave.commande", version:1, commande, params, trace}` est validée,
+routée vers un noyau (I01, I02, I03, I05, I11) et transformée en **réponse canonique**
+`schema:"drave.reponse"` : `statut` (`ok`, `refus`, `indisponible`, `erreur`), `resultat`, `rsn`,
+`refus`, `trace`, `cout`. La console et l'API HTTP appellent **cette** fonction ; aucune logique
+métier ne vit dans les adaptateurs. Contrat :
+[`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) ;
+fiche [`I10-interfaces.md`](../../docs/pilotage/backlog/I10-interfaces.md).
+
+Usage :
+  python3 -m tools.interfaces.commandes --porte
+  python3 -m tools.interfaces.commandes --requete '{"commande":"sante","params":{}}'
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import sys
+import threading
+from typing import Any, Callable
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions import actions as A  # noqa: E402
+from tools.interactions import formats as F
+… [694 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A146 du sidecar corrompu et mise à jour des tests/docs ; intégration A121r/A124/A127/A132
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\np=Path('tools/interfaces/commandes.py'); s=p.read_tex … [9294 caractères tronqués]`
+
+  ```
+MISSING reports/rapport-i08-promotion.md JSONL toujours en `0600`. Sans `--socle`, la promotion reste sans persistance (l
+tests code=0 OK
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 347c9cea-3bb1-4db5-8b61-936b763f858f finished and will do no further work unless you send it more.
+Its closing message:
+Mission A121r terminée.
+
+- **Fichier créé** : `tools/tests/interactions/test_fuzz_formats_nouveaux.py`
+- **Seed** : `random.Random(20261216)`
+- **Surfaces** : 120 par format × 3 (`markdown`, `xml`, `csv`) = 360
+- **Corps roundtrip** : 40 × 3 formats = 120 combinaisons
+- **Contrôles négatifs** : 3 surfaces invalides par format + format inconnu
+- **Temps** : 0.282 s au total (0.158 s unittest interne)
+- **Bugs** : aucun
+- **Sortie** : 3 tests `ok`, `Ran 3 tests in 0.158s`, `OK` (rc=0)
+- Aucun autre fichier modifié, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Ajout de la note A146 dans le rapport I08 et préparation du commit
+
+- **bash** `{"command": "grep -n \"A123\\|sidecar\\|Sans\" reports/rapport-i08-promotion.md | head -10; sed -n 1,30p reports/rapport-i08-promotion.md | tail -12", "description": "Locate A123 section in I08 report"}`
+
+  ```
+41:## A123 — dictionnaire actif persisté côté routeur (16/12)
+43:`commandes.py` persiste le dictionnaire promu dans un **sidecar** `socle.jsonl.dico.json`
+49:toujours en `0600`. Sans `--socle`, la promotion reste sans persistance (limite nommée).
+## Ce qui est mesuré
+
+| mesure | résultat | conditions |
+|---|---:|---|
+| candidats détectés | 2 | `dragon` dans **3** contenus, `à` dans **1** contenu |
+| candidats éligibles (≥ 2 contenus) | **1** | `dragon` ; `à` reste un patch |
+| promotion de `dragon` avec fait | **oui** | fait `{porte: true, controle_negatif: "temoin", dispositif: "promotion-test"}` |
+| patchs avant → après | **4 → 1** | **3 patchs résorbés** (un par contenu portant `dragon`) |
+| ré-encodage des objets | **6/6 fidèles** | `décodage(nouveau) == texte` pour les 6 objets |
+| extension conservatrice | **oui** | listes anciennes = préfixes des nouvelles ; `patchs_apres ≤ patchs_avant` et `taille_apres ≤ taille_avant` pour chaque objet |
+| version du dictionnaire | **changée** | `dictionnaire_avant.version ≠ dictionnaire_apres.version` (SHA-256) |
+| référence git | **attachée** | `reference_git = "ref-test"` (le commit/tag réel est une étape de dépôt) |
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A141/A145 puis commit vague 8/A146
+
+- **job_output** `{"job_id": "bash-704", "wait": true, "timeout_ms": 120000}`
+
+  ```
+[s/v7 193d0c03d] Programme I — A141 route GET /api/v1/diagnostic (auth/quota, 3 tests), A145 schéma drave.diagnostic et validation 16/16
+ 29 files changed, 3184 insertions(+), 90 deletions(-)
+ create mode 100644 journal/sessions/00d455f6-dc02-4c75-aa56-df9dd15d6303/digest.md
+ create mode 100644 journal/sessions/347c9cea-3bb1-4db5-8b61-936b763f858f/digest.md
+ create mode 100644 journal/sessions/4558394f-6c97-48e9-97cc-4f4b80fbfd92/digest.md
+ create mode 100644 journal/sessions/b044037a-6bb0-4cc6-84c8-1057cbc95743/digest.md
+ create mode 100644 tools/schemas/drave-diagnostic-v1.json
+ create mode 100644 tools/tests/interactions/test_api_diagnostic.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-i08-promotion.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"toujours en `0600`. Sans `--socle`, la promotion reste sans persistance (limite nommée).\",\n\"\"\"toujours en `0600`. **A146** : un sidecar corrompu (J … [470 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M reports/rapport-i08-promotion.md
+ M reports/rapport-i10-interfaces.md
+ M tools/interfaces/commandes.py
+?? tools/tests/interactions/test_cli_promotion_sidecar.py
+?? tools/tests/interactions/test_fuzz_formats_nouveaux.py
+?? tools/tests/interactions/test_paquet_programme_i.py
+?? tools/tests/interactions/test_socle_sidecar.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit vague 8 : A121r, A124, A127, A132, A146 (sidecar refusé)
+
+- **bash** `{"command": "wc -w docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -2; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre\ngit add tools/interfaces/commandes.py tools/tests/interactions/test_cli_promotion_sidecar.py tools/tests/interactions/test_fuzz_formats_n … [662 caractères tronqués]`

@@ -82,8 +82,9 @@ def _lire_dictionnaire_actif() -> dict | None:
         d = json.loads(chemin.read_text(encoding="utf-8"))
         SOC.valide_dictionnaire(d)
         return d
-    except (OSError, json.JSONDecodeError, ValueError, SOC.Refus):
-        return None
+    except (OSError, json.JSONDecodeError, ValueError, SOC.Refus) as exc:
+        raise Refus("DICTIONNAIRE_ACTIF_INVALIDE",
+                    f"sidecar du dictionnaire illisible ou invalide : {exc}") from exc
 
 
 def _ecrire_dictionnaire_actif(dictionnaire: dict) -> None:

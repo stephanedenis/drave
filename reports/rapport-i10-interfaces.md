@@ -109,6 +109,15 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A121r/A124/A127/A132/A146 (16/12)** : `test_fuzz_formats_nouveaux.py` (3 tests, 0,16 s :
+  360 surfaces adversariales markdown/xml/csv + 120 roundtrips, aucun bug) ;
+  `test_cli_promotion_sidecar.py` (2 tests, 2,9 s, 17 sous-processus CLI : promotion
+  persistant D1, DEJA_PRESENT, VERSION_DICTIONNAIRE, fait incomplet sans écrire) ;
+  `test_socle_sidecar.py` (5 tests, 0,04 s : sidecar 0600, rechargement, JSONL absent, **A146**
+  sidecar corrompu → `DICTIONNAIRE_ACTIF_INVALIDE`, pas de repli D0) ;
+  `test_paquet_programme_i.py` (19 tests, 0,84 s : pyproject/package-data, 24 modules, 34
+  commandes, 6 formats, 9 modules, schémas, contrôle négatif `verifier_paquet` ; note
+  `natif_multisurface` importe numpy alors que `dependencies=[]`).
 - **A141 (16/12)** : route `GET /api/v1/diagnostic` (même auth/quota que l'API) rendant
   l'enveloppe `drave.reponse` du diagnostic 16/16 ; `test_api_diagnostic.py` (3 tests, 1,67 s) :
   401 sans jeton / 200 avec jeton non divulgué, serveur local sans jeton, quota 1 → 429.

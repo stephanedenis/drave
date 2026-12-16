@@ -202,3 +202,59 @@ A user may also invoke a skill directly; its <skill_content> block then appears 
 … [39457 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du test de fuzz déterministe pour markdown/xml/csv.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_formats_nouveaux.py", "content": "#!/usr/bin/env python3\n\"\"\"A121r — fuzz déterministe des formats markdown, xml et csv.\n\nLe test vérifie trois choses sur l'API publique de `tools.interactions.form … [24702 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_formats_nouveaux.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution unique du test unittest avec mesure de durée.
+
+- **bash** `{"command": "start=$(python3 -c 'import time; print(time.monotonic())'); python3 -m unittest tools.tests.interactions.test_fuzz_formats_nouveaux -v 2>&1; rc=$?; end=$(python3 -c 'import time; print(time.monotonic())'); python3 -c \"print(f'TEMPS={$end-$start:.3f}s RC=$rc')\"; exit $rc", "description … [132 caractères tronqués]`
+
+  ```
+test_controles_negatifs (tools.tests.interactions.test_fuzz_formats_nouveaux.TestFuzzFormatsNouveaux.test_controles_negatifs) ... ok
+test_roundtrip_rendre_lire_miroir (tools.tests.interactions.test_fuzz_formats_nouveaux.TestFuzzFormatsNouveaux.test_roundtrip_rendre_lire_miroir) ... ok
+test_surfaces_adversariales_deterministes (tools.tests.interactions.test_fuzz_formats_nouveaux.TestFuzzFormatsNouveaux.test_surfaces_adversariales_deterministes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.158s
+
+OK
+TEMPS=0.282s RC=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat complet à l'agent parent.
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A121r terminé — fichier créé uniquement : tools/tests/interactions/test_fuzz_formats_nouveaux.py (aucun autre fichier modifié, aucun commit).\n\n- Surfaces adversariales : 120 par format × 3 formats (markdown, xml, csv) = 360 surfaces  … [1327 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Mission A121r terminée.
+
+- **Fichier créé** : `tools/tests/interactions/test_fuzz_formats_nouveaux.py`
+- **Seed** : `random.Random(20261216)`
+- **Surfaces** : 120 par format × 3 (`markdown`, `xml`, `csv`) = 360
+- **Corps roundtrip** : 40 × 3 formats = 120 combinaisons
+- **Contrôles négatifs** : 3 surfaces invalides par format + format inconnu
+- **Temps** : 0.282 s au total (0.158 s unittest interne)
+- **Bugs** : aucun
+- **Sortie** : 3 tests `ok`, `Ran 3 tests in 0.158s`, `OK` (rc=0)
+- Aucun autre fichier modifié, aucun commit.
+

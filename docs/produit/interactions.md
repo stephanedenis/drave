@@ -193,7 +193,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_chaines_promotion tools.tests.interactions.test_fuzz_http \
   tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations \
   tools.tests.interactions.test_concurrence_sessions tools.tests.interactions.test_ui_exemples_http \
-  tools.tests.interactions.test_api_socle_promotion tools.tests.interactions.test_api_diagnostic
+  tools.tests.interactions.test_api_socle_promotion tools.tests.interactions.test_api_diagnostic tools.tests.interactions.test_cli_promotion_sidecar \
+  tools.tests.interactions.test_socle_sidecar tools.tests.interactions.test_fuzz_formats_nouveaux \
+  tools.tests.interactions.test_paquet_programme_i
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

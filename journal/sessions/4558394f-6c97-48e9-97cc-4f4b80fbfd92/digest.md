@@ -587,3 +587,88 @@ ARGS ['promotion', 'promouvoir', '--textes', '["Il est à Paris."]', '--ecart', 
 … [513 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du test `test_cli_promotion_sidecar.py` puis exécution ciblée.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_cli_promotion_sidecar.py", "content": "#!/usr/bin/env python3\n\"\"\"test_cli_promotion_sidecar.py — A124 : promotion CLI et sidecar `dico.json` inter-processus.\"\"\"\nfrom __future__ import annotations\n\n … [9189 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_cli_promotion_sidecar.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du nouveau test unitaire et mesure de sa durée.
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.interactions.test_cli_promotion_sidecar -v", "description": "Run new promotion sidecar CLI test verbosely", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_chaine_cli_promotion_et_sidecar (tools.tests.interactions.test_cli_promotion_sidecar.TestCliPromotionSidecar.test_chaine_cli_promotion_et_sidecar) ... ok
+test_sans_socle_promotion_en_memoire_sans_sidecar (tools.tests.interactions.test_cli_promotion_sidecar.TestCliPromotionSidecar.test_sans_socle_promotion_en_memoire_sans_sidecar) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.890s
+
+OK
+
+real	0m2,987s
+user	0m2,677s
+sys	0m0,312s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale de l'état Git et de l'absence de fichiers parasites.
+
+- **bash** `{"command": "git status --short -- tools/tests/interactions/test_cli_promotion_sidecar.py && find . -maxdepth 2 -name '*.dico.json' -o -name 'socle.jsonl' | head -20 && python3 -c 'import pathlib; p=pathlib.Path(\"tools/tests/interactions/test_cli_promotion_sidecar.py\"); print(p.resolve(), p.stat() … [151 caractères tronqués]`
+
+  ```
+?? tools/tests/interactions/test_cli_promotion_sidecar.py
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_cli_promotion_sidecar.py 8861
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat complet à l'agent parent.
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A124 terminé — fichier créé uniquement : `tools/tests/interactions/test_cli_promotion_sidecar.py` (aucun autre fichier modifié, aucun commit).\n\nScénario testé (2 tests, 17 sous-processus CLI réels `python3 -m tools.interfaces.console … [3840 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A124 terminée et rapport envoyé au parent.
+
+Fichier créé uniquement : `tools/tests/interactions/test_cli_promotion_sidecar.py` (aucun autre fichier modifié, aucun commit).
+
+**Scénario couvert**
+1. Enregistrement de 3 textes `dragon` + 1 texte avec `à` via la CLI réelle ; JSONL socle en `0600` ; `socle version` = `nom="socle-v1"` + `version_dictionnaire=D0`.
+2. `promotion detecter` puis `promotion promouvoir --ecart dragon --fait '{"porte":true,"controle_negatif":"temoin"}'` : `ok`, `patchs_resorbes=3` ; sidecar `socle.jsonl.dico.json` créé en `0600`, contient `dragon`, version `D1 != D0`.
+3. Nouveau processus : `socle version` rend `D1` ; re-promotion `dragon` → `DEJA_PRESENT` (code 3) ; décodage objet D0 → `VERSION_DICTIONNAIRE` (code 3) ; nouvel enregistrement avec `dragon` sous D1 → `0` patch et version D1.
+4. Sans `DRAVE_SOCLE` : enregistrement + promotion en mémoire, aucun sidecar/fichier écrit ; un processus neuf reste en D0.
+5. Contrôles négatifs : fait incomplet → `FAIT_INSUFFISANT` (code 3), sidecar inchangé (octets + mtime), version D1 inchangée ; token unique `à` → `CANDIDAT_UNIQUE` (code 3).
+
+**Vérification exacte**
+```
+$ python3 -m unittest tools.tests.interactions.test_cli_promotion_sidecar -v
+test_chaine_cli_promotion_et_sidecar ... ok
+test_sans_socle_promotion_en_memoire_sans_sidecar ... ok
+Ran 2 tests in 2.890s
+OK
+```
+Durée réelle : `2,987 s` (< 10 s).
+
+**Observations rapportées**
+- `socle version` expose `nom` et `version_dictionnaire` dans deux champs distincts plutôt qu’une chaîne `socle-v1@D0` ; le format `socle-v1@<12 car.>` apparaît dans les messages de refus.
+- En mode in-memory, la promotion retourne `ok`/D1 éphémère sans rien persister.
+- `FAIT_INSUFFISANT` est évalué avant `DEJA_PRESENT` sur un candidat déjà promu ; le test négatif utilise un candidat neuf `tigre`.
+- `git status` : seul `?? tools/tests/interactions/test_cli_promotion_sidecar.py` ajouté, aucun résidu sidecar.
+
