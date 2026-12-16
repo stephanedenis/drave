@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import hmac
 import json
+import sys
 import os
 import pathlib
 import re
@@ -110,6 +111,12 @@ def _refus_json(code: str, message: str) -> dict:
 
 
 class ServeurDrave(ThreadingHTTPServer):
+    def handle_error(self, request, client_address) -> None:  # noqa: ANN001
+        exc = sys.exc_info()[1]
+        if isinstance(exc, (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
+            return
+        super().handle_error(request, client_address)
+
     """Serveur HTTP/1.1 multi-thread avec file d'écoute large (A110).
 
     `request_queue_size=5` par défaut (socketserver) provoquait un pic ~1 s sous
@@ -216,23 +223,26 @@ class Handler(BaseHTTPRequestHandler):
             data = bytes(corps)
         if code >= 400:
             self.close_connection = True
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(data)))
-        self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Referrer-Policy", "no-referrer")
-        self.send_header("Cache-Control", "no-store")
-        self.send_header("Content-Security-Policy",
-                         "default-src 'self'; script-src 'self'; style-src 'self'; "
-                         "img-src 'self'; connect-src 'self'")
-        if extra:
-            for k, v in extra.items():
-                self.send_header(str(k), str(v))
-        if code >= 400:
-            self.send_header("Connection", "close")
-        self.end_headers()
-        if self.command != "HEAD":
-            self.wfile.write(data)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Length", str(len(data)))
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Referrer-Policy", "no-referrer")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Security-Policy",
+                             "default-src 'self'; script-src 'self'; style-src 'self'; "
+                             "img-src 'self'; connect-src 'self'")
+            if extra:
+                for k, v in extra.items():
+                    self.send_header(str(k), str(v))
+            if code >= 400:
+                self.send_header("Connection", "close")
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(data)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError, OSError):
+            self.close_connection = True
 
     def _lire_json(self) -> tuple[dict | None, tuple[int, dict] | None]:
         try:

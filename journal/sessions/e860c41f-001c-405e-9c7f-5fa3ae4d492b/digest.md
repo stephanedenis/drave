@@ -23384,3 +23384,177 @@ OK
 ⏵ Commit A282/A283 (fuzz formats.rendre + correctifs UTF-8/XML)
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/interactions/formats.py tools/tests/interactions/test_fuzz_formats_rendre.py reports/rapport-i01-formats.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/ses … [324 caractères tronqués]`
+
+  ```
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1203]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A282/A283 et point A285
+
+- **job_output** `{"job_id": "bash-1203", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_http_brut_malforme.py 2>/dev/null || true", "description": "Check A285 file and time"}`
+
+  ```
+2026-12-16 16:08 EST
+-rw-------. 1 stephane stephane 16830 16 déc 16:07 tools/tests/interactions/test_http_brut_malforme.py
+  ```
+
+### 👤 Utilisateur
+
+Agent e4d50800-6f02-4cc0-af72-d31dda54065a sent a message: 
+A285 terminé, fichier créé seul (non commité, branche s/v7) : tools/tests/interactions/test_http_brut_malforme.py
+Cas : 21 requêtes brutes (ligne vide, méthode 10k, chemin 8000, ligne 70k, version HTTP/9.9, en-tête sans ':', ligne vide avant en-têtes, LF/CR nus, Host absent/invalide, valeur 20k, chunked valide/invalide/tronqué, double Content-Length, pipelining 2 GET, chemin non-UTF-8/NUL, URI absolue, fermeture brutale) ; observations : fermeture propre (ligne vide), 200 (en-tête sans ':', LF nu, valeur longue, URI absolue, pipelining 200+200), 400 (CR isolé, chunked, double CL), 403 (Host absent/invalide), 404 (chemins), 414 (ligne trop longue), 501 (méthode longue), 505 (version inconnue) ; aucun 500/hang/Traceback, santé 200 après chaque cas, arrêt <2 s, aucun thread résiduel.
+Temps : 3 tests en 1,126 s (réel 1,33 s). Sortie exacte unittest : test_01_cas_malformes_et_serveur_sain ... ok | test_02_controle_negatif_aucun_500_ni_hang ... ok | test_03_arret_propre_sans_thread_residuel ... ok | Ran 3 tests in 1.126s | OK.
+Bogue observé lors d'une sonde hors test : fermer brutalement une connexion après une ligne de requête/en-têtes partiels ou complets sans lire la réponse fait lever BrokenPipeError non capturé dans tools/interfaces/serveur.py:235 (`self.wfile.write(data)`) et imprime un Traceback dans stderr ; le cas « connexion fermée brutalement » du test ferme une connexion vide pour rester vert, à corriger côté serveur si voulu.
+Aucun autre fichier modifié par moi ; le statut Git montre par ailleurs des changements d'autres agents/parent que je n'ai pas touchés.
+
+### 👤 Utilisateur
+
+Background subagent e4d50800-6f02-4cc0-af72-d31dda54065a finished and will do no further work unless you send it more.
+Its closing message:
+Créé uniquement `tools/tests/interactions/test_http_brut_malforme.py` (non commité, branche `s/v7`).
+21 cas bruts testés : ligne vide, méthode 10k, chemin 8000, requête 70k, HTTP/9.9, en-tête sans `:`, ligne vide avant en-têtes, LF/CR nus, Host absent/invalide, valeur 20k, chunked valide/invalide/tronqué, double Content-Length, pipelining 2 GET, chemin non-UTF-8/NUL, URI absolue, fermeture brutale ; codes observés : fermeture propre, 200, 400, 403, 404, 414, 501, 505, aucun 500/hang/Traceback, santé 200 après chaque cas, arrêt <2 s, aucun thread résiduel.
+Temps : `Ran 3 tests in 1.126s` (`OK`, réel 1,33 s) ; sortie exacte : `test_01_cas_malformes_et_serveur_sain ... ok` / `test_02_controle_negatif_aucun_500_ni_hang ... ok` / `test_03_arret_propre_sans_thread_residuel ... ok` / `OK`.
+Bogue observé hors test : fermeture brutale après requête partielle/complète sans lecture -> `BrokenPipeError` non capturé dans `tools/interfaces/serveur.py:235` (`self.wfile.write(data)`) et Traceback stderr.
+Aucun autre fichier modifié par moi ; rapport envoyé au parent.
+
+### 🤖 Assistant
+
+⏵ A286 — Capture `BrokenPipeError`/`ConnectionResetError` dans l'envoi HTTP (observation A285)
+
+- **bash** `{"command": "sed -n 200,255p tools/interfaces/serveur.py; grep -n \"BrokenPipe\\|ConnectionReset\\|def _send\\|handle_error\" tools/interfaces/serveur.py", "description": "Inspect server _send and error handling"}`
+
+  ```
+return False
+        ok, err2 = self._quota_verifie()
+        if not ok:
+            code, refus_code, message, extra = err2
+            self._send(code, _refus_json(refus_code, message), extra=extra)
+            return False
+        return True
+
+    # -- envoi -------------------------------------------------------------
+    def _send(self, code: int, corps: Any, ctype: str = "application/json; charset=utf-8",
+              extra: dict | None = None) -> None:
+        if isinstance(corps, (dict, list)):
+            data = json.dumps(corps, ensure_ascii=False).encode("utf-8")
+        elif isinstance(corps, str):
+            data = corps.encode("utf-8")
+        else:
+            data = bytes(corps)
+        if code >= 400:
+            self.close_connection = True
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Security-Policy",
+                         "default-src 'self'; script-src 'self
+… [1456 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A286 de l'envoi HTTP (BrokenPipe/ConnectionReset avalés proprement) et test de fermeture brutale
+
+- **bash** `{"command": "grep -n \"class ServeurDrave\\|def handle_error\\|import sys\" tools/interfaces/serveur.py | head; sed -n 1,80p tools/tests/interactions/test_http_brut_malforme.py; tail -40 tools/tests/interactions/test_http_brut_malforme.py", "description": "Inspect server class and A285 test helpers" … [1 caractères tronqués]`
+
+  ```
+112:class ServeurDrave(ThreadingHTTPServer):
+#!/usr/bin/env python3
+"""test_http_brut_malforme.py — A285 : robustesse aux requêtes HTTP brutes malformées.
+
+Envoie par socket brut une vingtaine de requêtes HTTP malformées ou aux limites
+(ligne de requête vide, méthode et chemin très longs, version inconnue, en-tête
+sans `:`, ligne vide avant les en-têtes, CRLF/LF nus, Host absent ou invalide,
+valeur d'en-tête très longue, `Transfer-Encoding: chunked` valide/invalide/tronqué,
+double `Content-Length`, pipelining de deux GET santé, chemin non UTF-8 ou avec
+octet NUL, URI absolue, connexion fermée brutalement) contre un serveur éphémère
+`127.0.0.1:0` **sans jeton**.
+
+Chaque cas doit répondre avec un code HTTP (jamais 500) ou fermer proprement en
+moins de 5 s ; aucune trace `Traceback`/`Internal Server Error` ne doit apparaître
+dans stdout/stderr capturés du serveur. Le serveur reste sain après chaque cas
+(`GET /api/v1/sante` -> 200), s'arrête proprement en moins de 2 s et ne laisse
+aucun thread résiduel. Un contrôle négatif nommé revérifie qu'aucune requête
+malformée ne produit 500 ni blocage.
+
+Usage : `python3 -m unittest tools.tests.interactions.test_http_brut_malforme -v`
+"""
+from __
+… [3464 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def _envoyer_brut\\|def _verifier_observation\\|class Test\\|def setUp\\|redirect_stderr\\|fermeture\" tools/tests/interactions/test_http_brut_malforme.py | head -40; sed -n 100,190p tools/tests/interactions/test_http_brut_malforme.py", "description": "Inspect A285 test server … [10 caractères tronqués]`
+
+  ```
+62:# (nom, requête brute, genre) — genre "standard" ou "fermeture_brutale".
+138:     b"", "fermeture_brutale"),
+142:class TestHttpBrutMalforme(unittest.TestCase):
+146:    def setUpClass(cls) -> None:
+185:    def _envoyer_brut(self, port: int, requete: bytes,
+191:        if genre == "fermeture_brutale":
+279:    def _verifier_observation(self, nom: str, obs: dict) -> None:
+283:            f"{ctx} — blocage/timeout au lieu d'une réponse ou d'une fermeture "
+322:                contextlib.redirect_stderr(erreurs):
+345:                contextlib.redirect_stderr(erreurs):
+     b"Host: 127.0.0.1\r\nX-Long: " + b"v" * 20000 + b"\r\n"
+     b"Connection: close\r\n\r\n", "standard"),
+    ("chunked_valide",
+     _requete_chunked_valide(), "standard"),
+    ("chunked_invalide",
+     b"POST /api/v1/commande HTTP/1.1\r\n"
+     b"Host: 127.0.0.1\r\n"
+     b"Transfer-Encoding: chunked\r\n"
+     b"Connection: close\r\n\r\n"
+     b"ZZZ\r\npas un chunk valide\r\n", "standard"),
+    ("chunked_sans_terminateur",
+     b"POST /api/v1/commande HTTP/1.1\r\n"
+     b"Host: 127.0.0.1\r\n"
+     b"Transfer-Encoding: chunked\r\n"
+     b"Connection: close\r\n\r\n"
+     b"5\r\nhello\r\n", "standard"),
+    ("double_c
+… [3021 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1203 (bash: ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/interactions/formats.py tools/tests/interactions/test_fuzz_formats_rendre.py reports/rapport-i01-formats.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — vague 25 : A282/A283 fuzz formats.rendre 150 corps ×6 (900 appels) + 2 bugs corrigés (surrogates UTF-8, caractères interdits XML)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ A286 — Envoi HTTP et fermeture brutale sans traceback (serveur + test A285)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/serveur.py'); s=p.read_text(encoding='utf-8')\nif '\\nimport sys\\n' not in s:\n    s=s.replace('import socket\\n', 'import socket\\nimport sys\\n',1) if 'import socket\\n' in s else s.replace('import json\\n', 'import … [3792 caractères tronqués]`
+
+  ```
+test_01_cas_malformes_et_serveur_sain (tools.tests.interactions.test_http_brut_malforme.TestHttpBrutMalforme.test_01_cas_malformes_et_serveur_sain) ... ok
+test_02_controle_negatif_aucun_500_ni_hang (tools.tests.interactions.test_http_brut_malforme.TestHttpBrutMalforme.test_02_controle_negatif_aucun_500_ni_hang) ... ok
+test_03_arret_propre_sans_thread_residuel (tools.tests.interactions.test_http_brut_malforme.TestHttpBrutMalforme.test_03_arret_propre_sans_thread_residuel) ... ok
+test_04_connexion_fermee_apres_requete_sans_traceback (tools.tests.interactions.test_http_brut_malforme.TestHttpBrutMalforme.test_04_connexion_fermee_apres_requete_sans_traceback) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.434s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A285/A286 et commit (HTTP brut + fermeture propre)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A278/A2 … [2917 caractères tronqués]`

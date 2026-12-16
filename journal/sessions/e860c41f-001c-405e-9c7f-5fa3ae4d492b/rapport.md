@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 8.4 h |
+| Durée | 8.5 h |
 | Tours | 9 |
-| Messages | 817 |
-| Appels d'outils | 927 |
+| Messages | 826 |
+| Appels d'outils | 935 |
 | Fichiers touchés | 108 |
-| Commandes | 581 |
+| Commandes | 587 |
 | Sous-agents | 73 |
-| Commits | 60 |
+| Commits | 61 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*469 appels d'outils.* Actions notables :
+*477 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 365 autres
+- … et 371 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A282/A283 et point A285
+⏵ Attente du commit A285/A286 et de la passe large finale (4)
 
 ## 3. Travail accompli
 
@@ -656,7 +656,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 541 autres
+- … et 547 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -864,4 +864,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — clôture vague 2 : synthèse A13–A280 (476 tests verts, 13/13 portes I, 18 bugs réels corrigés, 6 formats/9 modules/3 capacités/34 commandes/36 clés
 - ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|archive_sessions|journal_auto" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev
 - Programme I — vague 25 : A282/A283 fuzz formats.rendre 150 corps ×6 (900 appels) + 2 bugs corrigés (surrogates UTF-8, caractères interdits XML)" 2>&1 | tail -8
+- Programme I — vague 25 : A285 HTTP brut 21 requêtes (codes 200/400/403/404/414/501/505, 0×500), A286 BrokenPipe/ConnectionReset propres dans _send et handle_err
 

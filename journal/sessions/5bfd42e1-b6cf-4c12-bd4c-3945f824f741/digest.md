@@ -22544,3 +22544,15 @@ en-cours=1989 mots
 ⏵ Veille jusqu’à 17 h
 
 - **bash** `{"command": "sleep 574; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"check=$(git log --format=%h -1 -- reports/n1-neural-naturel.json)\"; echo \"tests=$(python3 tools/tests/test_n1_neural_rsn.py | tail -1)\"", "description": "Veille horaire et test", "timeoutMs": 6000 … [3 caractères tronqués]`
+
+  ```
+16:09:12
+check=d569fb366
+tests=N1 neural RSN : 6/6 tests (sans torch)
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h
+
+- **bash** `{"command": "sleep 570; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"origin=$(git rev-parse --short origin/s/v7) local=$(git rev-parse --short HEAD)\"", "description": "Veille horaire", "timeoutMs": 600000}`

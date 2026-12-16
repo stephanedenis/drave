@@ -119,6 +119,15 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A285/A286 (16/12)** : `test_http_brut_malforme.py` (4 tests, 1,43 s : **21 requêtes HTTP
+  brutes** — ligne vide, méthode 10k, chemin 8000, requête 70k, HTTP/9.9, en-tête sans `:`,
+  CRLF/LF nus, Host absent/invalide, valeur 20k, chunked valide/invalide/tronqué, double
+  Content-Length, pipelining, octets non UTF-8/NUL, URI absolue, fermeture brutale — codes
+  observés {200,400,403,404,414,501,505}, fermeture propre, aucun 500/hang/Traceback, santé
+  200 après chaque cas, arrêt <2 s) ; sonde hors test : fermeture client après requête sans
+  lecture → `BrokenPipeError` non capturé (`serveur.py:_send`) ; **A286** avale proprement
+  `BrokenPipeError`/`ConnectionResetError`/`ConnectionAbortedError` dans `_send` et
+  `handle_error`, test dédié sans traceback dans stderr.
 - **A278/A279/A280 (16/12)** : `test_fuzz_executeur.py` (3 tests, 0,16 s, 200 combinaisons) a
   révélé **33 exceptions/200** sur entrées malformées : contexte non dict (`dict(str)`),
   capacité/cible/empreinte/état entiers géants (`ValueError` 4300 chiffres), permissions
