@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-16 13:35 EST
+- **Heartbeat** : 2026-12-16 14:45 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -103,3 +103,4 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **Critère non atteint** : F1 faits **0,295** (littérature 500) / **0,395** (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits préservés 96,5/98,5 % seulement avec mélange synthétique (sans mélange : oubli 10–13,5 %) ; données 4× améliorent F1 (.172→.295) mais loin du seuil 50 % / F1 0,5. **Décision : N1 classique reste défaut ; pas d'intégration.**
 - Fiche `reports/rapport-n1-neural-naturel.md`, JSON `reports/n1-neural-naturel.json` ; outil `tools/n1_neural_rsn.py` (`corpus-naturel`, `corpus-reel`), test 6/6.
 - **16/12 — sous-ensemble `rsn n3`** : **23/23 vertes** après le N1 neural naturel ; `porte-trois-niveaux` verte (test N1 neural 6/6), docs/état/tableaux/sessions verts.
+- **16/12 — variantes finales naturelles** : init gabarits + mélange = **9/61 exact (14,75 %)**, F1 0,431, gabarits **97,5/97,5 %** ; lr 1e-4 base mix : F1 0,4375, exact 9,84 %, gabarits 94,5/94,5 % ; littérature max F1 0,295/0,252 ; **critère 50 %/0,5 toujours non atteint, N1 classique reste défaut**.

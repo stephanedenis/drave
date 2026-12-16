@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 15 h 25 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 098 f. / 1 583 JSON**)**
+**Mis à jour : 2026-12-16, 15 h 35 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 098 f. / 1 583 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -40,7 +40,7 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A29 [200/200](../../reports/rapport-i10d-concurrence.md) · A39 [13/13](../../reports/rapport-i10e-securite.md) · A1–A178 faits.
+- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A29 [200/200](../../reports/rapport-i10d-concurrence.md) · A39 [13/13](../../reports/rapport-i10e-securite.md) · A1–A181 faits.
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
 - **Prochaine action** : A5 vérification finale et clôture (puis repli A6–A8 si temps).
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
@@ -70,7 +70,7 @@
 
 **N1 surface réelle (15/12).** 64 phrases : neutre 61/64, **miroir 28/64** (négatif), fuite langue 100 % ([fiche](../../reports/rapport-n1-surface.md)).
 
-**N1 neural naturel (16/12).** Critère **non atteint** : F1 **0,295** (littérature 500) / **0,395** (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange (sinon 10–13,5 %) ; **N1 classique reste défaut** ([fiche](../../reports/rapport-n1-neural-naturel.md)).
+**N1 neural naturel (16/12).** Critère **non atteint** : F1 **0,295** (littérature 500) / **0,4375** (61 réelles), exact 5,2–14,75 %, parse 95–99,6 % ; meilleur compromis init gabarits+mélange : 9/61, F1 0,431, gabarits 97,5/97,5 % ; **N1 classique reste défaut** ([fiche](../../reports/rapport-n1-neural-naturel.md)).
 
 **N6.6f (15/12).** `--rsn-entree` = document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` **167** ([fiche](../../reports/rapport-rsn-manifeste-rust.md)).
 
@@ -122,7 +122,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural** (gabarits 100 % / 99,28 % ; naturel F1 0,295/0,395, critère non atteint) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural** (gabarits 100 % / 99,28 % ; naturel F1 0,295/0,4375, exact ≤14,75 %, critère non atteint) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **I — les interactions** | **I09, I12 (partiels)** | `torch` absent pour une tête native DRVM ; FUSE/OntoWave/TLS différés | A5 clôture (repli A6–A8) |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
@@ -132,7 +132,7 @@ externes** et la **prochaine action**.
 ## Ce qui reste
 
 **N6.7** : table gelée ; reste la déclaration par un **tiers** et les OCR **français**. **Listes** : clos (le pas d'apprentissage décide ; le format vit par le bus).
-**N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** gabarits 100 % / 99,28 % ; naturel F1 0,295/0,395 (critère non atteint) ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
+**N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** gabarits 100 % / 99,28 % ; naturel F1 0,295/0,4375, exact ≤14,75 % (critère non atteint) ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** ; **A8.3e** défaut à trancher.
 **I** : six fiches mesurées ; suite I04, I06, I07, I08.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).

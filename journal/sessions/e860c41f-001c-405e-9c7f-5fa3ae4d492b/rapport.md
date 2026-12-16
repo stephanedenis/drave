@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 6.8 h |
+| Durée | 7.0 h |
 | Tours | 9 |
-| Messages | 571 |
-| Appels d'outils | 697 |
+| Messages | 595 |
+| Appels d'outils | 716 |
 | Fichiers touchés | 108 |
-| Commandes | 425 |
-| Sous-agents | 42 |
-| Commits | 44 |
+| Commandes | 438 |
+| Sous-agents | 44 |
+| Commits | 46 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*239 appels d'outils.* Actions notables :
+*258 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 179 autres
+- … et 194 autres
 
 **Synthèse produite :**
 
-⏵ Mise à jour du bilan intermédiaire du plan autonome (vagues 4–10) pendant A180/A181/A183
+⏵ Attente du commit/push de l'autre session (verrou Git) puis commit A180/A181/A183/A187/A190/A199
 
 ## 3. Travail accompli
 
@@ -582,6 +582,8 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A180 fuzz fichiers Socle
 - tour 9 — A181 fuzz snapshots Sessions
 - tour 9 — A183 concurrence inter-processus promotions
+- tour 9 — A187 API TLS reseau jetons
+- tour 9 — A199 cohérence catalogue diagnostic
 
 ### Commandes exécutées (échantillon)
 
@@ -625,7 +627,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 385 autres
+- … et 398 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -817,4 +819,6 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — vague 8 : A121r fuzz formats 360 surfaces, A124 CLI promotion sidecar (17 sous-processus), A127 paquet 19 tests, A132/A146 sidecar corrompu refusé
 - Programme I — vague 9 : A148 CLI sessions typées persistantes (3 tests), A149/A150 fuzz routeur 250 requêtes + 3 bords corrigés, A168 exécuteur HTTP 3 capacités
 - Programme I — vague 10 : A171 fuzz CLI 80 invocations, A172 fuzz shell 98 lignes + correctif JSON cassé tuait le shell, A173 test A24 réordonné" 2>&1 | tail -8
+- Programme I — vague 11 : A180 fuzz JSONL Socle (8 tests, SOCLE_CORROMPU), A181 fuzz snapshots Sessions (6 tests, validation stricte des permissions/états/seq/ev
+- sed -n 225,290p tools/tests/interactions/test_concurrence_promotion_processus.py; ls -l .git/index.lock 2>/dev/null; ps -eo pid,ppid,etime,cmd | grep -E "git co
 

@@ -166,6 +166,17 @@
    "duree_s": 3409.5,
    "maxlen": 272
   },
+  "q28_nat_grand_continue_mix_16000.pt": {
+   "init": "work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt",
+   "train": "work/n1-neural/corpus_naturel_grand/train_mix.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 16000,
+   "duree_s": 2255.5,
+   "maxlen": 272
+  },
   "q28_nat_grand_mix_16000.pt": {
    "init": "work/nuit-26-11/q28.pt",
    "train": "work/n1-neural/corpus_naturel_grand/train_mix.jsonl",
@@ -175,6 +186,17 @@
    "seed": 1,
    "paires": 16000,
    "duree_s": 2642.2,
+   "maxlen": 272
+  },
+  "q28_nat_grand_mix_lr1e4_16000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_naturel_grand/train_mix.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 0.0001,
+   "seed": 1,
+   "paires": 16000,
+   "duree_s": 2728.2,
    "maxlen": 272
   },
   "q28_nat_mix_lr5e5_16000.pt": {
@@ -794,6 +816,264 @@
     }
    ]
   },
+  "q28_nat_grand_continue_mix_naturel": {
+   "n": 500,
+   "exact": 22,
+   "exact_taux": 0.044,
+   "parse": 496,
+   "parse_taux": 0.992,
+   "f1_faits": 0.2469,
+   "par_template": {
+    "naturel": {
+     "n": 500,
+     "exact": 22,
+     "parse": 496,
+     "exact_taux": 0.044,
+     "parse_taux": 0.992
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00437",
+     "texte": "mendiant n'est point un mot qu'on puisse appliquer à Polacco.",
+     "attendu": "RSN1|destinataire=à polacco>appliquer;groupe nominal=un mot qu'on puisse>point;patient=un mot>point;qualite=qu'on puisse appliquer à polacco>mot",
+     "obtenu": "RSN1|agent=puisse>point;complément=qu'on puisse appliquer à polacco>mot;contenu=qu'on puisse appliquer>point;patient=un mot>point;predicat=point>point",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00180",
+     "texte": "— Sancho, Sancho —respondió don Quijote—, tiempos hay de burlar, y tiempos donde caen y parecen mal las burlas.",
+     "attendu": "RSN1|theme=de burlar>burlas",
+     "obtenu": "RSN1|theme=de burlar>mal",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00129",
+     "texte": "Sauté comme si Ayrton eût mis le feu aux poudres!",
+     "attendu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>sauté",
+     "obtenu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>feu;destinataire=aux poudres>feu;hypothese=sauté comme si ayrton eût mis le feu aux poudres>feu",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00318",
+     "texte": "Godeau, évêque de Vence; car ils sont originairement de M.",
+     "attendu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>évêque;predicat=évêque>godeau;theme=de m>originairement;theme=de vence>évêque",
+     "obtenu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>évêque;theme=de vence>évêque",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00278",
+     "texte": "On était aux premiers jours d’octobre.",
+     "attendu": "RSN1|agent=on>jours;destinataire=aux premiers>jours;lieu=aux premiers jours>était",
+     "obtenu": "RSN1|agent=on>était;destinataire=aux premiers jours>était;destinataire=aux premiers jours d’octobre>était;predicat=était>octobre",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_mix_reel64": {
+   "n": 61,
+   "exact": 9,
+   "exact_taux": 0.1475,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4308,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 9,
+     "parse": 61,
+     "exact_taux": 0.1475,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;qualite=qui dort sur le toit se réveille>la",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai>vu;moyen=avec le télescope>vu;patient=l'homme>vu;predicat=avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>couru;patient=le bus>couru",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie>parlé;theme=de son projet>parlé",
+     "parse": true
+    },
+    {
+     "id": "reel-05",
+     "texte": "Elle a dit qu'elle viendrait hier.",
+     "attendu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;contenu=qu'elle viendrait>dit;temps=hier>dit",
+     "obtenu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;contenu=qu'elle viendrait hier>dit",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_mix_template_lexical": {
+   "n": 200,
+   "exact": 195,
+   "exact_taux": 0.975,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9843,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 55,
+     "parse": 57,
+     "exact_taux": 0.9649,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 62,
+     "parse": 64,
+     "exact_taux": 0.9688,
+     "parse_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 50,
+     "parse": 51,
+     "exact_taux": 0.9804,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 28,
+     "parse": 28,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|agent=le chat>vers;lieu=vers la mer>vers;predicat=crie vers>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00646",
+     "texte": "La serveuse montre un morceau.",
+     "attendu": "RSN1|agent=la serveuse>montre;patient=un morceau>serveuse;predicat=montre>serveuse",
+     "obtenu": "RSN1|agent=la serveuse montre>montre;patient=un morceau>serveuse;predicat=montre>serveuse",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00925",
+     "texte": "Le cheval regarde le parc.",
+     "attendu": "RSN1|agent=le cheval>regarde;patient=le parc>cheval;predicat=regarde>cheval",
+     "obtenu": "RSN1|agent=le cheval>regarde;patient=le parc>cheval;predicat=regarde le parc>cheval",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00323",
+     "texte": "Le nain parle dans le pré.",
+     "attendu": "RSN1|agent=le nain>parle;lieu=dans le pré>parle;predicat=parle>nain",
+     "obtenu": "RSN1|agent=le dans le pré>parle;lieu=dans le pré>parle;predicat=parle>dans",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01078",
+     "texte": "L'abeille est derrière la maison.",
+     "attendu": "RSN1|agent=l'abeille>est;lieu=derrière la maison>est;predicat=est>l'abeille",
+     "obtenu": "RSN1|agent=l'abeille>derrière;lieu=derrière la maison>derrière;predicat=est>l'abeille",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_mix_template_random": {
+   "n": 200,
+   "exact": 195,
+   "exact_taux": 0.975,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9853,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 52,
+     "parse": 54,
+     "exact_taux": 0.963,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 45,
+     "parse": 46,
+     "exact_taux": 0.9783,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 54,
+     "parse": 55,
+     "exact_taux": 0.9818,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 44,
+     "parse": 45,
+     "exact_taux": 0.9778,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00803",
+     "texte": "Le géant est dans la ville.",
+     "attendu": "RSN1|agent=le géant>est;lieu=dans la ville>est;predicat=est>géant",
+     "obtenu": "RSN1|agent=le géant>est;lieu=dans la ville>géant;predicat=est>géant",
+     "parse": true
+    },
+    {
+     "id": "test_random-00808",
+     "texte": "Le roi est au village.",
+     "attendu": "RSN1|agent=le roi>au;lieu=au village>est;predicat=est>roi",
+     "obtenu": "RSN1|agent=le roi>au;lieu=au village>au;predicat=est au village>roi",
+     "parse": true
+    },
+    {
+     "id": "test_random-00541",
+     "texte": "La guide mange une histoire.",
+     "attendu": "RSN1|agent=la guide>mange;patient=une histoire>guide;predicat=mange>guide",
+     "obtenu": "RSN1|agent=la guide>mange;patient=une histoire>guide;predicat=mange>histoire",
+     "parse": true
+    },
+    {
+     "id": "test_random-00366",
+     "texte": "La grenouille danse sur la colline.",
+     "attendu": "RSN1|agent=la grenouille>danse;lieu=sur la colline>danse;predicat=danse>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>sur;lieu=sur la colline>sur;predicat=sur>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_random-00163",
+     "texte": "La princesse danse.",
+     "attendu": "RSN1|agent=la princesse>danse;predicat=danse>princesse",
+     "obtenu": "RSN1|agent=la princesse>danse;predicat=princesse>princesse",
+     "parse": true
+    }
+   ]
+  },
   "q28_nat_grand_continue_naturel": {
    "n": 500,
    "exact": 26,
@@ -1048,6 +1328,264 @@
      "texte": "Le musicien est dans le parc.",
      "attendu": "RSN1|agent=le musicien>est;lieu=dans le parc>est;predicat=est>musicien",
      "obtenu": "RSN1|agent=le musicien>parc;lieu=dans le parc>parc;predicat=est>musicien",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_lr1e4_naturel": {
+   "n": 500,
+   "exact": 26,
+   "exact_taux": 0.052,
+   "parse": 498,
+   "parse_taux": 0.996,
+   "f1_faits": 0.2518,
+   "par_template": {
+    "naturel": {
+     "n": 500,
+     "exact": 26,
+     "parse": 498,
+     "exact_taux": 0.052,
+     "parse_taux": 0.996
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00437",
+     "texte": "mendiant n'est point un mot qu'on puisse appliquer à Polacco.",
+     "attendu": "RSN1|destinataire=à polacco>appliquer;groupe nominal=un mot qu'on puisse>point;patient=un mot>point;qualite=qu'on puisse appliquer à polacco>mot",
+     "obtenu": "RSN1|patient=un mot>point;patient=un mot>mot;patient=un mot>mot;predicat=mendiant>mot;predicat=point>mot",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00180",
+     "texte": "— Sancho, Sancho —respondió don Quijote—, tiempos hay de burlar, y tiempos donde caen y parecen mal las burlas.",
+     "attendu": "RSN1|theme=de burlar>burlas",
+     "obtenu": "RSN1|groupe nominal=las burlas>parecen;theme=de burlar>parecen",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00129",
+     "texte": "Sauté comme si Ayrton eût mis le feu aux poudres!",
+     "attendu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>sauté",
+     "obtenu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>si;complément=sauté comme si ayrton eût mis le feu aux poudres>si",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00318",
+     "texte": "Godeau, évêque de Vence; car ils sont originairement de M.",
+     "attendu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>évêque;predicat=évêque>godeau;theme=de m>originairement;theme=de vence>évêque",
+     "obtenu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>évêque;possession=de m>vence;predicat=car ils sont originairement de m>vence",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00278",
+     "texte": "On était aux premiers jours d’octobre.",
+     "attendu": "RSN1|agent=on>jours;destinataire=aux premiers>jours;lieu=aux premiers jours>était",
+     "obtenu": "RSN1|agent=on>était;destinataire=à premiers jours>était;destinataire=à premiers jours d’octobre>jours",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_lr1e4_reel64": {
+   "n": 61,
+   "exact": 6,
+   "exact_taux": 0.0984,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4375,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 6,
+     "parse": 61,
+     "exact_taux": 0.0984,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;possession=de la voisine>chat;predicat=se réveille>voisine;qualite=qui dort sur le toit se réveille>la;qualité=qui dort sur l",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai>vu;agent=j'ai>vu;moyen=avec le télescope>vu;patient=l'homme>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;predicat=a vu>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>pouru;but=pour attraper le bus>pouru",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;theme=de son projet>parlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_lr1e4_template_lexical": {
+   "n": 200,
+   "exact": 189,
+   "exact_taux": 0.945,
+   "parse": 199,
+   "parse_taux": 0.995,
+   "f1_faits": 0.9703,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 53,
+     "parse": 57,
+     "exact_taux": 0.9298,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 63,
+     "parse": 64,
+     "exact_taux": 0.9844,
+     "parse_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 47,
+     "parse": 51,
+     "exact_taux": 0.9216,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 26,
+     "parse": 27,
+     "exact_taux": 0.9286,
+     "parse_taux": 0.9643
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|agent=le chat>vers;lieu=vers la mer>vers;patient=la mer>chat;predicat=crie vers>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00928",
+     "texte": "Le juge voit le tapis.",
+     "attendu": "RSN1|agent=le juge>voit;patient=le tapis>juge;predicat=voit>juge",
+     "obtenu": "RSN1|agent=le juge>voit;patient=le tapis>juge;predicat=voit>le",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00061",
+     "texte": "Le pirate danse.",
+     "attendu": "RSN1|agent=le pirate>danse;predicat=danse>pirate",
+     "obtenu": "RSN1|agent=le pirate>danse;lieu=dans le pirate>danse;predicat=danse>pirate",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01076",
+     "texte": "La sorcière est au village.",
+     "attendu": "RSN1|agent=la sorcière>au;lieu=au village>est;predicat=est>sorcière",
+     "obtenu": "RSN1|agent=la sorcière>au;lieu=au village>au;predicat=est>sorcière",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00554",
+     "texte": "Le cheval court dans la rue.",
+     "attendu": "RSN1|agent=le cheval>court;lieu=dans la rue>court;predicat=court>cheval",
+     "obtenu": "RSN1|agent=le court>court;lieu=dans la rue>court;predicat=court>cheval",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_lr1e4_template_random": {
+   "n": 200,
+   "exact": 189,
+   "exact_taux": 0.945,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9725,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 50,
+     "parse": 54,
+     "exact_taux": 0.9259,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 43,
+     "parse": 46,
+     "exact_taux": 0.9348,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 52,
+     "parse": 55,
+     "exact_taux": 0.9455,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 44,
+     "parse": 45,
+     "exact_taux": 0.9778,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00132",
+     "texte": "Le pharmacien danse.",
+     "attendu": "RSN1|agent=le pharmacien>danse;predicat=danse>pharmacien",
+     "obtenu": "RSN1|agent=le pharmacien>danse;lieu=dans e>danse;predicat=danse>pharmacien",
+     "parse": true
+    },
+    {
+     "id": "test_random-00582",
+     "texte": "La passagère prend une carotte.",
+     "attendu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=prend>passagère",
+     "obtenu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=passagère>passagère",
+     "parse": true
+    },
+    {
+     "id": "test_random-00747",
+     "texte": "Le vendeur prend la rivière.",
+     "attendu": "RSN1|agent=le vendeur>prend;patient=la rivière>vendeur;predicat=prend>vendeur",
+     "obtenu": "RSN1|agent=le vendeur>prend;patient=la rivière>vendeur;predicat=prend>rend",
+     "parse": true
+    },
+    {
+     "id": "test_random-00337",
+     "texte": "La couturière tombe devant la porte.",
+     "attendu": "RSN1|agent=la couturière>tombe;lieu=devant la porte>tombe;predicat=tombe>couturière",
+     "obtenu": "RSN1|agent=la couturière tombe>tombe;lieu=devant la porte>tombe;predicat=tombe>couturière",
+     "parse": true
+    },
+    {
+     "id": "test_random-00779",
+     "texte": "Le cordonnier est au marché.",
+     "attendu": "RSN1|agent=le cordonnier>au;lieu=au marché>est;predicat=est>cordonnier",
+     "obtenu": "RSN1|agent=le cordonnier>est;lieu=au marché>est;predicat=est>cordonnier",
      "parse": true
     }
    ]
@@ -2187,12 +2725,13 @@
   "atteint": false
  },
  "verdict": {
-  "resume": "N1 neural q28 sur texte naturel : F1 faits 0,295 (littérature, 500) / 0,395 (61 réelles), exact 5,2 % / 6,6 % (meilleur F1) ou 8,2 % (mélange qui préserve les gabarits 96,5 / 98,5 %) ; 9,84 % exact sur les 61 réelles avec les golds réels ; parse 95–99,6 %. Critère 50 % exact / F1 0,5 NON atteint : le N1 classique reste le défaut, pas d'intégration.",
+  "resume": "N1 neural q28 sur texte naturel : meilleur exact 14,75 % (9/61) et F1 0,4375 sur les 61 réelles (init gabarits + mélange 16k : 9/61, F1 0,4308, gabarits 97,5/97,5 %) ; littérature : F1 max 0,295 (500 phrases), exact 5,2 % ; golds réels seuls : exact 6/61 (9,84 %). Parse 95–99,6 %. Critère 50 % exact / F1 0,5 NON atteint : le N1 classique reste le défaut, pas d'intégration.",
   "controles_negatifs": [
    "q28 sans SFT : 0/100 naturel, 0/61 réel",
    "sans mélange synthétique : gabarits oubliés (10–13,5 %)",
    "données 4× : F1 litt .172→.295, réel61 .228→.395 (progrès mais loin du seuil)",
-   "plafond golds réels seuls : litt .053, réel61 .303, gabarits 10–13,5 %"
+   "plafond golds réels seuls : litt .053, réel61 .303, gabarits 10–13,5 %",
+   "lr 1e-4 (mix base) : F1 réel61 .4375 mais exact 9,84 %, gabarits 94,5/94,5 % ; init gabarits + mix : exact 14,75 %, F1 .4308, gabarits 97,5/97,5 %"
   ],
   "limites": [
    "corpus littéraire/golds réels étiquetés par le N1 classique (cibles bruitées, rôles idiosyncrasiques)",

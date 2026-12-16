@@ -2,10 +2,11 @@
 
 **Ligne N** · **Verdict** : ⚠️ le N1 neural q28 apprend le **format** sur texte naturel
 (parse **95–99,6 %**) et progresse nettement avec les données, mais le **critère pré-enregistré
-n'est pas atteint** : meilleur **F1 des faits 0,295** sur la littérature (500 phrases) et **0,395**
-sur les 61 phrases réelles ; **exact** 5,2 % / 6,6 % (ou 8,2 % / 9,84 % sur le domaine des golds
-réels), contre un seuil de **50 % exact et F1 ≥ 0,5**. **Décision : le N1 classique reste le N1
-par défaut ; pas d'intégration du neural dans le modèle à trois niveaux.**
+n'est pas atteint** : meilleur **F1 des faits 0,295** sur la littérature (500 phrases), **0,4375** sur les 61 phrases
+réelles et **14,75 % exact (9/61)** avec le meilleur compromis (init gabarits + mélange : F1 0,4308,
+gabarits 97,5 / 97,5 %) ; **exact** littérature 5,2 %, réel61 9,84 % sur les golds réels seuls,
+contre un seuil de **50 % exact et F1 ≥ 0,5**. **Décision : le N1 classique reste le N1 par défaut ;
+pas d'intégration du neural dans le modèle à trois niveaux.**
 
 ## Dispositif
 
@@ -38,6 +39,8 @@ par défaut ; pas d'intégration du neural dans le modèle à trois niveaux.**
 | **q28 nat_grand_mix** (base · 16 000 mix · 16k) | 26/500 · 5,2 % · 99,6 % · 0,245 | 5/61 · 8,2 % · 100 % · **0,387** | **96,5 % / 98,5 %** |
 | q28 reel_only (base · 556 réels · 8k) | 0/300 · 0 % · 95,0 % · 0,053 | **6/61 · 9,84 %** · 96,72 % · 0,303 | 13,5 % / 10,0 % |
 | q28 reel_mix (base · 2 196 mix · 8k) | 1/300 · 0,33 % · 97,67 % · 0,115 | **6/61 · 9,84 %** · 98,36 % · 0,343 | 94,5 % / 92,0 % |
+| **q28 nat_grand_continue_mix** (gab · 16 000 mix · 16k) | 22/500 · 4,4 % · 99,2 % · 0,247 | **9/61 · 14,75 %** · 100 % · **0,431** | **97,5 % / 97,5 %** |
+| q28 nat_grand_mix_lr1e4 (base · 16 000 mix · 16k) | 26/500 · 5,2 % · 99,6 % · 0,252 | 6/61 · 9,84 % · 100 % · **0,4375** | 94,5 % / 94,5 % |
 
 - **Effet des données** (littérature seule, continuation 4k → 16k, 16k → 24k pas) : F1 naturel
   **0,172 → 0,295**, F1 réel61 **0,228 → 0,395**, exact naturel 1,33 → 5,2 %, réel61 1,64 → 6,56 % :
@@ -46,6 +49,7 @@ par défaut ; pas d'intégration du neural dans le modèle à trois niveaux.**
   avec mélange, ils restent à **96,5 % / 98,5 %** (mixte grand) ou 94,5 / 92 (réel mix).
 - **Domaine des golds réels** : l'exact sur les 61 réelles monte à **9,84 %** (6/61) mais la
   littérature s'effondre (F1 0,05–0,12) : c'est un gain de domaine, pas une compétence générale.
+- **Meilleur compromis final** : `q28_nat_grand_continue_mix_16000` (init gabarits + mélange) : exact réel61 **14,75 %** (9/61), F1 **0,431**, gabarits **97,5 / 97,5 %**, littérature F1 0,247 ; `lr=1e-4` mix base : F1 réel61 **0,4375**, exact 9,84 %, gabarits 94,5 / 94,5 %, littérature F1 0,252. Le seuil **50 % exact / F1 0,5** reste hors d'atteinte.
 - **Qualité des cibles** : les cibles sont les sorties du N1 classique (rôles idiosyncrasiques,
   `qualité`/`qualite`, cibles partielles) ; le modèle produit des analyses valides mais différentes
   (F1 partiel 0,25–0,40), ce qui minore l'exact stricte. Le parse est quasi parfait après SFT.
@@ -54,8 +58,8 @@ par défaut ; pas d'intégration du neural dans le modèle à trois niveaux.**
 
 **Ne pas brancher le N1 neural naturel par défaut** : critère non atteint, oubli des gabarits sans
 mélange, et le N1 classique reste la référence (cible du corpus). Le meilleur compromis mesuré est
-`q28_nat_grand_mix_16000` (gabarits 96,5/98,5 %, naturel F1 0,245, 61 réelles F1 0,387, parse 99,6 %),
-à garder comme **candidat** et non comme défaut. Suite : corpus naturel **10× plus grand et divers**
+`q28_nat_grand_continue_mix_16000` (gabarits 97,5/97,5 %, naturel F1 0,247, 61 réelles exact
+14,75 % / F1 0,431, parse 99,2–100 %), à garder comme **candidat** et non comme défaut. Suite : corpus naturel **10× plus grand et divers**
 (wiki/presse/UDHR/littérature, découpage par document), **décodage structuré par rôles** ou
 étiquetage jeton par jeton au lieu de la ligne `RSN1` complète, puis seule intégration avec repli
 classique si exact ≥ 50 % et F1 ≥ 0,5 sont tenus.

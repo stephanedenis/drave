@@ -17743,3 +17743,593 @@ Aucun `Traceback` ni timeout.
 ⏵ Intégration A171/A172/A173 (fuzz CLI et shell, correctif shell) et commit
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A148/A1 … [3161 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-783]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 11 : 3 sous-agents (fuzz fichiers Socle, fuzz snapshots Sessions, concurrence inter-processus promotions)
+
+- **subagent** `{"description": "A180 fuzz fichiers Socle", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A180 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_socle_fichier.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, ne commi … [2011 caractères tronqués]`
+- **subagent** `{"description": "A181 fuzz snapshots Sessions", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A181 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_sessions_fichier.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, n … [2092 caractères tronqués]`
+- **subagent** `{"description": "A183 concurrence inter-processus promotions", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A183 : créer UNIQUEMENT `tools/tests/interactions/test_concurrence_promotion_processus.py` (unittest stdlib, français, déterministe, <10 s). Ne modi … [2200 caractères tronqués]`
+
+  ```
+started subagent b77ab61b-e9c5-49b1-9268-4bc54a270c4d
+  ```
+
+
+  ```
+started subagent 7f4ad517-4b8b-4927-92c9-6dc97d8e7f20
+  ```
+
+
+  ```
+started subagent 3c168dca-f02b-44d6-880b-0b08ef6c33f7
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du bilan intermédiaire du plan autonome (vagues 4–10) pendant A180/A181/A183
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md'); s=p.read_text(encoding='utf-8')\ns += \"\"\"\n\n## 6. Bilan au 2026-12-16 15 h 20\n\n- **Vagues 4–10** : A94 (chaînes promotion), A109 (concurrence sessions, 8 … [1491 caractères tronqués]`
+
+  ```
+2026-12-16 14:33 EST
+  ```
+
+- **job_output** `{"job_id": "bash-783", "wait": true, "timeout_ms": 120000}`
+
+  ```
+30 files changed, 2834 insertions(+), 76 deletions(-)
+ create mode 100644 journal/sessions/204d383f-123e-4fea-ab71-f1a299c82f92/digest.md
+ create mode 100644 journal/sessions/3c168dca-f02b-44d6-880b-0b08ef6c33f7/rapport.md
+ create mode 100644 journal/sessions/7f4ad517-4b8b-4927-92c9-6dc97d8e7f20/rapport.md
+ create mode 100644 journal/sessions/86de3d08-3b33-4796-a38e-eb3f2e74c117/digest.md
+ create mode 100644 journal/sessions/b77ab61b-e9c5-49b1-9268-4bc54a270c4d/rapport.md
+ create mode 100644 tools/tests/interactions/test_fuzz_cli_argv.py
+ create mode 100644 tools/tests/interactions/test_fuzz_shell.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Note dépendance numpy (A127) dans le rapport I09 et point vague 11
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-i09b-drvm.md'); s=p.read_text(encoding='utf-8')\nif \"numpy\" not in s.split(\"## Limites nommées\")[-1]:\n    s=s.replace(\"## Limites nommées\\n\", \"## Limites nommées\\n\\n- **dépendance numpy implicite** : `natif_m … [331 caractères tronqués]`
+
+  ```
+2026-12-16 14:35 EST
+ M reports/rapport-i09b-drvm.md
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2064 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Porte native I09 finale (6 formats) en arrière-plan pendant la vague 11
+
+- **bash** `{"command": "bash tools/porte-natif-multisurface.sh", "description": "Run final I09 native gate with six formats", "run_in_background": true}`
+
+  ```
+started background job bash-801
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la porte native finale et de la vague 11
+
+- **job_output** `{"job_id": "bash-801", "wait": true, "timeout_ms": 180000}`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+  ✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent b77ab61b-e9c5-49b1-9268-4bc54a270c4d sent a message: 
+A180 terminé — fichier créé uniquement : `tools/tests/interactions/test_fuzz_socle_fichier.py` (unittest stdlib, français, déterministe, répertoire temporaire). Aucun autre fichier touché (ni docs/journal/roadmap/en-cours/AGENTS), aucun commit.
+
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_fuzz_socle_fichier -v`
+Sortie exacte :
+```
+test_controle_negatif_aucune_acceptation_silencieuse (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_controle_negatif_aucune_acceptation_silencieuse) ... ok
+test_controle_positif_fichier_valide_accepte (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_controle_positif_fichier_valide_accepte) ... ok
+test_doublons_id_dernier_gagnant_sans_crash (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_doublons_id_dernier_gagnant_sans_crash) ... ok
+test_enregistrer_sur_fichier_corrompu_entre_temps (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_enregistrer_sur_fichier_corrompu_entre_temps) ... ok
+test_fichier_2_objets_0644_resserre_en_0600_par_enregistrer (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_fichier_2_objets_0644_resserre_en_0600_par_enregistrer) ... ok
+test_fichier_corrompu_leve_refus_socle_corrompu (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_fichier_corrompu_leve_refus_socle_corrompu) ... ok
+test_fichier_vide_et_fichier_absent (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_fichier_vide_et_fichier_absent) ... ok
+test_lignes_vides_et_espaces_ignorees (tools.tests.interactions.test_fuzz_socle_fichier.TestFuzzSocleFichier.test_lignes_vides_et_espaces_ignorees) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.061s
+
+OK
+```
+Temps : 0,061 s (unittest), 0,15 s réel avec `/usr/bin/time`.
+
+Cas testés :
+1. 21 contenus corrompus : JSON cassé (accolade, texte), entier >4300 chiffres (`{"x":`+`9`*5000+`}`), UTF-8 invalide (`b"\xff\xfe"`), non-objets (`[]`, `"x"`, `42`, `null`), sans `id`, `id` non textuel (int/null/bool/liste/objet) ou vide, et 6 mélanges valide+corrompu (corrompu avant/après, UTF-8 invalide, géant, non-objet, sans id). Tous → `Refus` code `SOCLE_CORROMPU`, jamais d'exception non rattrapée (ValueError/UnicodeDecodeError/JSONDecodeError), fichier non modifié.
+2. Lignes vides/espaces : ignorées (0 objet, pas de crash), y compris mélange valide+lignes blanches.
+3. Doublons : même objet deux fois → 1 entrée, dédup sans réécriture ; même id/contenu différent → dernier gagnant, 1 entrée, `decoder` rend refus nommé `HASH_INVALIDE`, pas de crash.
+4. Permissions : fichier 2 objets en 0644 → reste 0644 après `Socle(chemin=...)` seul (lecture seule), puis passe à 0600 après `enregistrer` (nouvel objet ET doublon dédupliqué, contenu inchangé).
+5. Fichier vide → 0 objet ; absent → 0 objet, non créé.
+6. Corruption entre ouverture et `enregistrer` (21 variantes) → enveloppe `ok:false`, refus `SOCLE_CORROMPU`, aucune exception, octets du fichier strictement inchangés, mode 0600, état mémoire inchangé.
+7. Contrôle négatif (aucune acceptation silencieuse) et contrôle positif (fichier valide 2 objets accepté puis 3e ajouté).
+
+Bugs produit : aucun. Deux écarts de libellé mission vs comportement réel, documentés dans le test, non bloquants :
+- code réel = `SOCLE_CORROMPU` (et non `SOCLE_CORRUPTE`), conforme à `socle.py` et `test_socle_persistance.py` ;
+- lignes vide/espaces ignorées silencieusement (0 objet) par `_lire_lignes_jsonl` (`if not ligne.strip(): continue`), donc pas de `Refus` pour ce cas précis ; cohérent avec le fichier vide.
+Fichier créé : `tools/tests/interactions/test_fuzz_socle_fichier.py` (20 156 octets, non commité).
+
+### 👤 Utilisateur
+
+Background subagent b77ab61b-e9c5-49b1-9268-4bc54a270c4d finished and will do no further work unless you send it more.
+Its closing message:
+Mission A180 terminée.
+
+**Fichier créé (seul fichier touché, non commité)** : `tools/tests/interactions/test_fuzz_socle_fichier.py`
+
+**Commande** : `python3 -m unittest tools.tests.interactions.test_fuzz_socle_fichier -v`
+**Résultat** : `Ran 8 tests in 0.061s` — **OK** (0,15 s réel).
+
+**Cas couverts**
+1. 21 fichiers corrompus (JSON cassé, entier >4 300 chiffres, UTF-8 invalide, non-objets `[]`/`"x"`/`42`/`null`, `id` absent/non textuel/vide, 6 mélanges valide+corrompu) → `Refus` nommé `SOCLE_CORROMPU`, aucune exception non rattrapée, fichier inchangé.
+2. Lignes vides/espaces → ignorées, 0 objet, pas de crash.
+3. Doublons d'id (identique ou contenu différent) → dernier gagnant, 1 entrée, dédup sans réécriture, `decoder` rend `HASH_INVALIDE` si contenu incohérent, pas de crash.
+4. Permissions 0644 : reste 0644 au chargement seul, resserré en 0600 par `enregistrer` (nouvel objet et doublon, contenu inchangé).
+5. Fichier vide → 0 objet ; absent → 0 objet, non créé.
+6. Corruption entre ouverture et `enregistrer` (21 variantes) → enveloppe `ok:false`, refus `SOCLE_CORROMPU`, fichier strictement inchangé, aucune exception.
+7. Contrôle négatif (aucune acceptation silencieuse) et contrôle positif (fichier valide accepté puis enrichi).
+
+**Bugs produit** : aucun. Deux écarts de libellé mission vs comportement réel, documentés dans le test : le code réel est `SOCLE_CORROMPU` (pas `SOCLE_CORRUPTE`), et les lignes vides/espaces sont ignorées (0 objet) sans `Refus`, conformément au code et cohérent avec le fichier vide.
+
+### 🤖 Assistant
+
+⏵ Vague 12 : 2 sous-agents (TLS+allowlist+jetons combinés, cohérence catalogue/diagnostic) + guide
+
+- **subagent** `{"description": "A187 API TLS reseau jetons", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A187 : créer UNIQUEMENT `tools/tests/interactions/test_api_tls_reseau.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit … [2210 caractères tronqués]`
+- **subagent** `{"description": "A199 cohérence catalogue diagnostic", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A199 : créer UNIQUEMENT `tools/tests/interactions/test_coherence_catalogue_diagnostic.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN  … [2340 caractères tronqués]`
+
+  ```
+started subagent 6bc48a78-65e2-4315-8f2e-498b9e2c7e6e
+  ```
+
+
+  ```
+started subagent 31dbd130-b376-42c0-9d3d-faaafcd20615
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\nold=\"| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27,  … [942 caractères tronqués]`
+
+  ```
+guide I10 updated
+2026-12-16 14:37 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent 7f4ad517-4b8b-4927-92c9-6dc97d8e7f20 sent a message: 
+Mission A181 terminée. Fichier créé UNIQUE : `tools/tests/interactions/test_fuzz_sessions_fichier.py` (non committé ; aucun autre fichier modifié).
+
+CAS TESTÉS (6 méthodes unittest, français, stdlib, déterministe) :
+1. `test_fichiers_invalides_refuses` (subtests) : JSON cassé ; entier >4300 chiffres `{"seq":` + `9`*5000 + `}` ; UTF-8 invalide ; racine `[]` ; schéma erroné ; version erronée ; `sessions` non liste ; session sans `id`/`genre`/`cree`/`dernier`/`ttl_s` ; genre inconnu ; permissions chaîne/objet ; `etat` interaction `_etats` non dict ; `etat` executeur `journal` non dict ; `ttl_s`/`dernier` texte/null ; `ttl_s`/`dernier` = `10**5000` (brut JSON) ; `ttl_s`/`dernier` = `1e400` (infini) ; `seq` texte/objet ; `evenements` non liste. Attendu : `Refus` code `SESSIONS_ILLISIBLE`, jamais d'exception non rattrapée.
+2. `test_snapshot_valide_minimal_et_fichier_absent` : snapshot minimal/empty → 0 session ; fichier absent → 0 session et non créé.
+3. `test_rechargement_snapshot_valide` : création 1 interaction + 1 executeur, 1 événement interaction (`settled`) + 1 exécution mopion, rechargement → 2 sessions, permissions, compteurs, audit, nouvelle exécution OK.
+4. `test_snapshot_corrompu_apres_coup_refuse` : snapshot valide rechargé, puis JSON tronqué et champ `genre` retiré → `Refus SESSIONS_ILLISIBLE`.
+5. `test_mode_0600_et_sauver_atomique` : fichier préexistant 0644 → 0600 après écriture ; aucun `.tmp.*` après deux écritures.
+6. `test_controle_negatif_session_malformee_et_ttl` : session sans `id` refusée ; TTL non numérique refusé ; session expirée → `SESSION_EXPIREE` puis purgée et absente après rechargement.
+
+SORTIE EXACTE :
+```
+python3 -m unittest tools.tests.interactions.test_fuzz_sessions_fichier -v
+
+test_controle_negatif_session_malformee_et_ttl (...) ... ok
+test_fichiers_invalides_refuses (...) ... 
+  ... (cas='permissions_chaine') ... FAIL
+  ... (cas='permissions_objet') ... FAIL
+  ... (cas='etat_interaction_etats_non_dict') ... FAIL
+  ... (cas='etat_executeur_journal_non_dict') ... FAIL
+  ... (cas='ttl_s_infini_1e400') ... FAIL
+  ... (cas='dernier_infini_1e400') ... FAIL
+  ... (cas='seq_texte_non_numerique') ... FAIL
+  ... (cas='seq_objet') ... FAIL
+  ... (cas='evenements_non_liste') ... FAIL
+test_mode_0600_et_sauver_atomique (...) ... ok
+test_rechargement_snapshot_valide (...) ... ok
+test_snapshot_corrompu_apres_coup_refuse (...) ... ok
+test_snapshot_valide_minimal_et_fichier_absent (...) ... ok
+
+FAIL: ... (cas='permissions_chaine') : AssertionError: snapshot invalide accepté silencieusement (Refus SESSIONS_ILLISIBLE attendu)
+FAIL: ... (cas='permissions_objet') : AssertionError: snapshot invalide accepté silencieusement (Refus SESSIONS_ILLISIBLE attendu)
+FAIL: ... (cas='etat_interaction_etats_non_dict') : AssertionError: snapshot invalide accepté silencieusement (Refus SESSIONS_ILLISIBLE attendu)
+FAIL: ... (cas='etat_executeur_journal_non_dict') : AssertionError: snapshot invalide accepté silencieusement (Refus SESSIONS_ILLISIBLE attendu)
+FAIL: ... (cas='ttl_s_infini_1e400') : AssertionError: snapshot invalide accepté silencieusement (Refus SESSIONS_ILLISIBLE attendu)
+FAIL: ... (cas='dernier_infini_1e400') : AssertionError: snapshot invalide accepté silencieusement (Refus SESSIONS_ILLISIBLE attendu)
+FAIL: ... (cas='seq_texte_non_numerique') : AssertionError: exception non rattrapée au chargement : ValueError : invalid literal for int() with base 10: 'abc'  (sessions.py:125 self._seq = int(data.get("seq", 0) or 0))
+FAIL: ... (cas='seq_objet') : AssertionError: exception non rattrapée au chargement : TypeError : int() argument must be a string, a bytes-like object or a real number, not 'dict'  (sessions.py:125)
+FAIL: ... (cas='evenements_non_liste') : AssertionError: snapshot invalide accepté puis exception non rattrapée : TypeError : object of type 'int' has no len()  (sessions.py:254 len(s["evenements"]))
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.028s
+
+FAILED (failures=9)
+Command exited with non-zero status 1
+TEMPS_REELLE=0.19s
+[code=1]
+```
+(Sortie complète verbatim dans /tmp/a181_sortie.txt ; temps 0,028 s unittest / 0,19 s réel, < 8 s.)
+
+BUGS/ÉCARTS PRODUIT (non corrigés, laissés en échec comme demandé) :
+- `permissions` non liste : chaîne `"p.x"` acceptée et découpée en `['.', 'p', 'x']` ; objet `{"p.x": true}` accepté → `['p.x']` (sessions.py:146 `sorted(set(...))`). Attendu `Refus SESSIONS_ILLISIBLE`.
+- `etat` interaction `_etats` non dict (`{"_etats":"corrompu"}`) accepté au chargement ; un `evenement()` ultérieur lève `TypeError: string indices must be integers, not 'str'` (sessions.py:134). Attendu refus au chargement.
+- `etat` executeur `journal` non dict (`{"journal":"corrompu"}`) accepté silencieusement, journal ignoré (sessions.py:138). Attendu refus.
+- `ttl_s`/`dernier` infinis (`1e400` en JSON) acceptés (`inf`) sans contrôle `isfinite` (sessions.py:145). Attendu refus.
+- `seq` non numérique : `"abc"` → `ValueError` non rattrapée ; `{"x":1}` → `TypeError` non rattrapée, car `int(data.get("seq",0) or 0)` est hors du `try/except` (sessions.py:125). Attendu `Refus SESSIONS_ILLISIBLE`.
+- `evenements` non liste (`42`) accepté au chargement puis `lister()` lève `TypeError: object of type 'int' has no len()` (sessions.py:254). Attendu refus.
+Tous les autres cas exigés (JSON cassé, entier >4300 chiffres, UTF-8 invalide, racine `[]`, schéma/version, `sessions` non liste, champs obligatoires manquants, genre inconnu, `ttl_s`/`dernier` non numériques ou `10**5000`, minimal/absent, rechargement, corruption après coup, 0600 atomique, contrôle négatif expiration/TTL) passent.
+Note : `git status` montre aussi `M reports/rapport-i09b-drvm.md` et `?? tools/tests/interactions/test_fuzz_socle_fichier.py` préexistants d'autres sessions, non touchés par moi.
+
+### 👤 Utilisateur
+
+Background subagent 7f4ad517-4b8b-4927-92c9-6dc97d8e7f20 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Récapitulatif final de la mission A181
+
+Fichier créé uniquement : `tools/tests/interactions/test_fuzz_sessions_fichier.py` (non committé, aucun autre fichier modifié).
+
+**Cas testés** (6 méthodes, stdlib, français, déterministe) :
+- `test_fichiers_invalides_refuses` : JSON cassé ; `{"seq":` + `9`*5000 + `}` ; UTF-8 invalide ; racine `[]` ; schéma/version erronés ; `sessions` non liste ; session sans `id`/`genre`/`cree`/`dernier`/`ttl_s` ; genre inconnu ; permissions chaîne/objet ; `etat` interaction `_etats` non dict ; `etat` executeur `journal` non dict ; `ttl_s`/`dernier` texte, null, `10**5000`, `1e400` ; `seq` texte/objet ; `evenements` non liste.
+- `test_snapshot_valide_minimal_et_fichier_absent` : snapshot vide → 0 session ; fichier absent → 0 session et non créé.
+- `test_rechargement_snapshot_valide` : 1 session interaction + 1 exécuteur, événement `settled` + exécution mopion, rechargement, audit et nouvelle exécution.
+- `test_snapshot_corrompu_apres_coup_refuse` : validité initiale puis JSON tronqué et `genre` retiré → `Refus SESSIONS_ILLISIBLE`.
+- `test_mode_0600_et_sauver_atomique` : 0644 → 0600 après écriture, aucun `.tmp.*` laissé.
+- `test_controle_negatif_session_malformee_et_ttl` : session malformée refusée, TTL non numérique refusé, session expirée → `SESSION_EXPIREE` puis purgée et absente au rechargement.
+
+**Sortie exacte (résumé verbatim)** :
+```
+Ran 6 tests in 0.028s
+FAILED (failures=9)
+Command exited with non-zero status 1
+TEMPS_REELLE=0.19s
+[code=1]
+```
+9 sous-cas en échec (laissés en échec, produit non corrigé) :
+- `permissions_chaine`, `permissions_objet` : acceptées silencieusement au lieu de `Refus SESSIONS_ILLISIBLE`.
+- `etat_interaction_etats_non_dict` : accepté ; un `evenement()` ultérieur lève `TypeError` non rattrapée.
+- `etat_executeur_journal_non_dict` : accepté silencieusement (journal ignoré).
+- `ttl_s_infini_1e400`, `dernier_infini_1e400` : `inf` accepté sans contrôle `isfinite`.
+- `seq_texte_non_numerique` : `ValueError` non rattrapée (`sessions.py:125`).
+- `seq_objet` : `TypeError` non rattrapée (`sessions.py:125`).
+- `evenements_non_liste` : accepté puis `lister()` lève `TypeError: object of type 'int' has no len()` (`sessions.py:254`).
+
+Tous les autres cas exigés passent. Sortie complète dans `/tmp/a181_sortie.txt`. `git status` conserve intacts les changements préexistants d'autres sessions (`reports/rapport-i09b-drvm.md`, `tools/tests/interactions/test_fuzz_socle_fichier.py`).
+
+### 🤖 Assistant
+
+⏵ A181 — Validation stricte des snapshots de sessions (permissions, seq, états, TTL fini, événements) et correctif
+
+- **bash** `{"command": "sed -n 100,160p tools/interactions/sessions.py", "description": "Read current sessions snapshot loader"}`
+
+  ```
+return
+        try:
+            self.chemin.parent.mkdir(parents=True, exist_ok=True)
+            texte = json.dumps(self._serialiser(), ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":")) + "\n"
+            tmp = self.chemin.with_name(self.chemin.name + f".tmp.{os.getpid()}")
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write(texte)
+                f.flush()
+                os.fsync(f.fileno())
+            os.chmod(tmp, 0o600)
+            os.replace(tmp, self.chemin)
+        except OSError as exc:
+            raise Refus("SESSIONS_ILLISIBLE", f"écriture des sessions impossible : {exc}") from exc
+
+    def _charger(self) -> None:
+        if self.chemin is None or not self.chemin.exists():
+            return
+        try:
+            data = json.loads(self.chemin.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            raise Refus("SESSIONS_ILLISIBLE", f"fichier de sessions illisible : {exc}") from exc
+        if (not isinstance(data, dict) or data.get("schema") != "drave.sessions"
+                or data.get("version") != 1 or not isinstance(data.get("sessions"), list
+… [2032 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A181 : validation stricte des snapshots de sessions et refus `SESSIONS_ILLISIBLE`
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/sessions.py'); s=p.read_text(encoding='utf-8')\nstart=s.index('    def _charger(self) -> None:')\nend=s.index('\\n    # -- enveloppe', start)\nnew='''    def _charger(self) -> None:\n        if self.chemin is None or … [6280 caractères tronqués]`
+
+  ```
+test_controle_negatif_session_malformee_et_ttl (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_controle_negatif_session_malformee_et_ttl) ... ok
+test_fichiers_invalides_refuses (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_fichiers_invalides_refuses) ... ok
+test_mode_0600_et_sauver_atomique (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_mode_0600_et_sauver_atomique) ... ok
+test_rechargement_snapshot_valide (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_rechargement_snapshot_valide) ... ok
+test_snapshot_corrompu_apres_coup_refuse (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_snapshot_corrompu_apres_coup_refuse) ... ok
+test_snapshot_valide_minimal_et_fichier_absent (tools.tests.interactions.test_fuzz_sessions_fichier.TestFuzzSessionsFichier.test_snapshot_valide_minimal_et_fichier_absent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.018s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A183/A187/A199 et état de l'arbre après A181
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -35; git log -3 --oneline", "description": "Check git status after A181 fix"}`
+
+  ```
+2026-12-16 14:38 EST
+ M docs/produit/interactions.md
+ M reports/rapport-i09b-drvm.md
+ M tools/interactions/sessions.py
+?? tools/tests/interactions/test_fuzz_sessions_fichier.py
+?? tools/tests/interactions/test_fuzz_socle_fichier.py
+e52697a15 Programme I — vague 10 : A171 fuzz CLI 80 invocations, A172 fuzz shell 98 lignes + correctif JSON cassé tuait le shell, A173 test A24 réordonné
+a8a822d2c Programme I — vague 9 : A148 CLI sessions typées persistantes (3 tests), A149/A150 fuzz routeur 250 requêtes + 3 bords corrigés, A168 exécuteur HTTP 3 capacités (8 tests), A175/A177 promotions concurrentes 4/4 + JSONL réécrit atomiquement sous D1
+31a779649 Programme I — vague 8 : A121r fuzz formats 360 surfaces, A124 CLI promotion sidecar (17 sous-processus), A127 paquet 19 tests, A132/A146 sidecar corrompu refusé DICTIONNAIRE_ACTIF_INVALIDE
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2227 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A180/A181 (fuzz fichiers Socle/Sessions + correctif validation stricte)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i06-socle.md',\"## A14 — persist … [3432 caractères tronqués]`
+
+  ```
+tests code=0 OK
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A180/A181 (fuzz fichiers Socle/Sessions + validation stricte)
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/interactions/sessions.py tools/tests/interactions/test_fuzz_socle_fichier.py tools/tests/interactions/test_fuzz_sessions_fichier.py reports/rapport-i06-socle.md reports/rapport-i12-adaptateurs.md reports/rappo … [484 caractères tronqués]`
+
+  ```
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-824]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 3c168dca-f02b-44d6-880b-0b08ef6c33f7 sent a message: 
+A183 terminée (branche s/v7, aucun commit, aucun autre fichier modifié).
+
+FICHIER CRÉÉ (seul) : tools/tests/interactions/test_concurrence_promotion_processus.py (unittest stdlib, français, 4 tests/méthodes : concurrence, séquentiel, négatif). Corpus 9 textes (zorgon/plimbluk/vrakthar ×3) enregistré via le routeur ; promotions lancées en sous-processus CLI `python3 -m tools.interfaces.console --json promotion promouvoir ...` avec même DRAVE_SOCLE.
+
+COMMANDE VÉRIFIÉE : `python3 -m unittest tools.tests.interactions.test_concurrence_promotion_processus -v`
+SORTIE EXACTE :
+test_deux_processus_promotion_concurrente (tools.tests.interactions.test_concurrence_promotion_processus.TestConcurrencePromotionProcessus.test_deux_processus_promotion_concurrente) ... ok
+test_negatif_fait_vide_concurrent_refus_sans_modification (tools.tests.interactions.test_concurrence_promotion_processus.TestConcurrencePromotionProcessus.test_negatif_fait_vide_concurrent_refus_sans_modification) ... ok
+test_sequentiel_deux_processus_deux_succes (tools.tests.interactions.test_concurrence_promotion_processus.TestConcurrencePromotionProcessus.test_sequentiel_deux_processus_deux_succes) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 0.741s
+OK
+TEMPS : 0.741 s (unittest), 0.93 s réel avec /usr/bin/time ; 15/15 répétitions vertes (<1 s chacune).
+
+COMPORTEMENT OBSERVÉ :
+- Concurrence (30 essais complémentaires + test) : jamais 0 ok ; 2 ok le plus souvent, 1 ok + 1 refus nommé parfois. Détail 30 essais : 16 fois 2 ok avec seul plimbluk survivant, 9 fois 2 ok avec seul zorgon survivant (=> 25/30 pertes silencieuses : les deux processus rendent `ok` mais une seule promotion survit dans sidecar+JSONL), 4 fois 2 ok avec les deux tokens persistés, 1 fois 1 ok + 1 refus `REENCODAGE_NON_VERIFIE` (code 3).
+- Cohérence : dans tous les cas observés, sidecar JSON valide (`valide_dictionnaire`), JSONL lisible (9 objets), version sidecar == version active == version des objets, tous les objets décodables sous le dictionnaire actif final avec textes fidèles au corpus. Aucun `ERREUR_INTERNE`, aucune traceback, aucune erreur de verrou, aucune corruption d'état.
+- Séquentiel (témoin positif) : 2/2 promotions `ok` (3 patchs résorbés chacune), sidecar valide contenant zorgon et plimbluk (pas vrakthar), état cohérent/décodable.
+- Contrôle négatif concurrent : deux processus avec `--fait '{}'` => code 3, statut `refus`, code nommé `FAIT_INSUFFISANT` pour les deux ; sidecar non créé, JSONL inchangé (octets + mtime), version inchangée.
+
+LIMITES/RISQUES SIGNALÉS : `_VERROU_SOCLE` est un `threading.Lock` intra-processus ; la séquence promotion -> `_reecrire_objets_promus` -> `_ecrire_dictionnaire_actif` n'est pas sérialisée entre processus. Les écritures atomiques individuelles (tmp+replace, flock JSONL) évitent la corruption mais pas la **perte silencieuse** (mise à jour perdue : 2 ok, 1 seul token conservé) ni le refus nommé `REENCODAGE_NON_VERIFIE`. Le test n'exige pas 2/2 en concurrence : il asserte 1..2 ok, aucun ERREUR_INTERNE/corruption, et fait échouer si sidecar invalide, JSONL illisible, objet non décodable, version incohérente ou textes altérés. BUGS RÉELS OBSERVÉS : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 3c168dca-f02b-44d6-880b-0b08ef6c33f7 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résumé final de la mission A183
+
+Fichier créé uniquement : `tools/tests/interactions/test_concurrence_promotion_processus.py` (aucun autre fichier modifié, aucun commit).
+
+**Test vérifié**
+`python3 -m unittest tools.tests.interactions.test_concurrence_promotion_processus -v`
+
+**Sortie exacte**
+```
+test_deux_processus_promotion_concurrente (...test_deux_processus_promotion_concurrente) ... ok
+test_negatif_fait_vide_concurrent_refus_sans_modification (...test_negatif_fait_vide_concurrent_refus_sans_modification) ... ok
+test_sequentiel_deux_processus_deux_succes (...test_sequentiel_deux_processus_deux_succes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.741s
+
+OK
+```
+Temps : **0,741 s** (unittest), **0,93 s** réel via `/usr/bin/time` ; 15/15 répétitions vertes.
+
+**Comportement observé**
+- **Concurrence** : jamais 0 ok. Sur 30 essais complémentaires : 16 avec 2 `ok` mais seul `plimbluk` survit, 9 avec 2 `ok` mais seul `zorgon` survit (soit **25/30 pertes silencieuses**), 4 avec 2 `ok` et les deux tokens persistés, 1 avec 1 `ok` + 1 refus nommé `REENCODAGE_NON_VERIFIE`.
+- **Cohérence** : dans tous les cas, sidecar valide, JSONL lisible (9 objets), versions sidecar/active/objets identiques, tous les objets décodables sous le dictionnaire actif final avec textes fidèles. Aucun `ERREUR_INTERNE`, aucune exception, aucune erreur de verrou, aucune corruption.
+- **Témoin séquentiel** : 2/2 `ok`, sidecar valide avec `zorgon` et `plimbluk` (pas `vrakthar`).
+- **Contrôle négatif concurrent** (`--fait '{}'`) : les deux processus retournent code 3, `refus`, `FAIT_INSUFFISANT` ; sidecar non créé, JSONL inchangé (octets + mtime), version inchangée.
+
+**Risques/limites** : `_VERROU_SOCLE` est un verrou intra-processus (`threading.Lock`) ; la séquence promotion → réécriture JSONL → écriture sidecar n’est pas sérialisée entre processus. Les écritures atomiques évitent la corruption mais autorisent la **perte silencieuse** (2 `ok`, un seul token conservé) ou le refus `REENCODAGE_NON_VERIFIE`. **Aucun bug réel de corruption observé** ; le test échoue si sidecar/JSONL/version/décodage/textes deviennent incohérents.
+
+### 🤖 Assistant
+
+⏵ A190 — Verrou inter-processus pour les promotions/socle du routeur (corrige la perte d'update A183)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('import argparse\\nimport json\\nimport os\\nimport pathlib\\nimport sys\\nimport threading',\n            'import argparse\\nimport fcntl\\nimport json\\nim … [4075 caractères tronqués]`
+
+  ```
+test_deux_processus_promotion_concurrente (tools.tests.interactions.test_concurrence_promotion_processus.TestConcurrencePromotionProcessus.test_deux_processus_promotion_concurrente) ... ok
+test_negatif_fait_vide_concurrent_refus_sans_modification (tools.tests.interactions.test_concurrence_promotion_processus.TestConcurrencePromotionProcessus.test_negatif_fait_vide_concurrent_refus_sans_modification) ... ok
+test_sequentiel_deux_processus_deux_succes (tools.tests.interactions.test_concurrence_promotion_processus.TestConcurrencePromotionProcessus.test_sequentiel_deux_processus_deux_succes) ... ok
+test_promotions_concurrentes_sidecar (tools.tests.interactions.test_concurrence_promotion.TestConcurrencePromotion.test_promotions_concurrentes_sidecar) ... ok
+test_controles_negatifs (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_controles_negatifs) ... ok
+test_persistance_jsonl_et_redemarrage (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_persistance_jsonl_et_redemarrage) ... ok
+test_sequence_socle_et_promotion (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_sequence_socle_et_promotion) ... ok
+test_c
+… [1335 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 6bc48a78-65e2-4315-8f2e-498b9e2c7e6e sent a message: 
+Mission A187 terminée. Fichier créé uniquement : tools/tests/interactions/test_api_tls_reseau.py (aucun autre fichier modifié, pas de commit).
+
+Contrôles testés (6 tests, serveur éphémère 127.0.0.1:0 TLS auto-signé openssl, contexte client non vérifié, jetons tok-a/alice partie.jouer et tok-b/bob maths.calculer, hotes_supplementaires=["exemple.local"], socle/sessions temporaires) :
+1. HTTPS auth/diagnostic/UI : GET /api/v1/sante sans jeton → 401 JETON_MANQUANT ; mauvais jeton → 403 JETON_REFUSE ; jeton alice → 200 ok ; GET /api/v1/diagnostic avec alice → 200, schéma drave.reponse/drave.diagnostic, version 1, ok true, n_total=16, n_ok=16, 16 contrôles tous ok ; GET / sans jeton → 200 HTML non vide.
+2. Host/Origin TLS : Host exemple.local + alice → 200 ; Host evil.example → 403 HOTE_REFUSE ; POST /api/v1/commande sante Origin https://exemple.local + alice → 200 ; Origin https://evil.example → 403 ORIGINE_REFUSEE.
+3. Rôles : alice crée session executeur sans permissions → 200 permissions ["partie.jouer"] ; demande ["partie.jouer","maths.calculer"] → 403 PERMISSION_REFUSEE ; bob crée session avec ["maths.calculer"] → 200 permissions ["maths.calculer"]. Quota : serveur dédié limite_requetes=2, alice 2 GET sante → 200 puis 3e → 429 QUOTA_DEPASSE avec Retry-After >=1 ; bob 1 GET sante → 200.
+4. Négatifs : HTTP en clair sur le port TLS échoue (exception réseau ou statut != 200, jamais 200) ; HTTPSConnection Host evil.example → 403 HOTE_REFUSE ; aucun jeton tok-a/tok-b dans corps ni en-têtes des réponses (y compris refus et sessions) ; arrêt propre du serveur TLS <2 s, thread serveur arrêté, aucun thread résiduel.
+
+Sortie exacte de `python3 -m unittest tools.tests.interactions.test_api_tls_reseau -v` :
+test_01_https_auth_diagnostic_ui (tools.tests.interactions.test_api_tls_reseau.TestApiTlsReseau.test_01_https_auth_diagnostic_ui) ... ok
+test_02_tls_host_et_origin_allowlist (tools.tests.interactions.test_api_tls_reseau.TestApiTlsReseau.test_02_tls_host_et_origin_allowlist) ... ok
+test_03_roles_permissions_sessions (tools.tests.interactions.test_api_tls_reseau.TestApiTlsReseau.test_03_roles_permissions_sessions) ... ok
+test_04_quota_par_identite (tools.tests.interactions.test_api_tls_reseau.TestApiTlsReseau.test_04_quota_par_identite) ... ok
+test_05_http_clair_sur_port_tls_echoue_et_mauvais_host (tools.tests.interactions.test_api_tls_reseau.TestApiTlsReseau.test_05_http_clair_sur_port_tls_echoue_et_mauvais_host) ... ok
+test_06_arret_propre_serveur_tls (tools.tests.interactions.test_api_tls_reseau.TestApiTlsReseau.test_06_arret_propre_serveur_tls) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.339s
+
+OK
+Temps total mesuré (/usr/bin/time) : 4.56 s (< 10 s).
+Écarts : aucun bug produit détecté, tous les comportements attendus sont conformes.
+
+### 👤 Utilisateur
+
+Background subagent 6bc48a78-65e2-4315-8f2e-498b9e2c7e6e finished and will do no further work unless you send it more.
+Its closing message:
+Mission A187 terminée.
+
+- **Fichier créé uniquement** : `tools/tests/interactions/test_api_tls_reseau.py` (aucun autre fichier modifié, aucun commit).
+- **Contrôles testés** : 6 tests couvrant HTTPS/auth/diagnostic 16/16/UI, `Host`/`Origin` via TLS avec allowlist, rôles multi-jetons et permissions de session, quota par identité (`limite_requetes=2`, 429 + `Retry-After`), contrôles négatifs (HTTP clair sur port TLS, mauvais Host, absence des jetons, arrêt propre < 2 s sans thread résiduel).
+- **Sortie** : `Ran 6 tests in 4.339s` — `OK` (temps total mesuré : 4.56 s).
+- **Écarts** : aucun bug produit détecté.
+- **Résultat transmis à l'agent parent** `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+
+### 👤 Utilisateur
+
+Agent 31dbd130-b376-42c0-9d3d-faaafcd20615 sent a message: 
+A199 terminé — fichier créé UNIQUEMENT : `tools/tests/interactions/test_coherence_catalogue_diagnostic.py` (15 tests, stdlib unittest, français, déterministe). Aucun autre fichier modifié, aucun commit.
+
+Invariants vérifiés (tous verts) :
+- Catalogue == diagnostic : `resume.n_formats` = 6 = `len(F.formats_ids())` = contrôles `route_format:*` (6, chacun ok et module `format.<id>`) ; `n_modules` = 9 = `len(M.ids())`, chaque module catalogue a un manifeste valide (`M.manifeste` ok, régime/ports valides) et route chacun de ses formats/actions vers son id ; `n_capacites` = 3 = `len(A.capacites_ids())` = contrôles `route_action:*` (3, ok) ; `n_commandes` = 34 = `len(C.COMMANDES)`, toutes callables, liste triée identique ; `n_schemas` = 33 = `len(V.charger_schemas())`, clés identiques, présence de `drave.annotation@1`, `drave.annotation@2`, `drave.diagnostic`.
+- Versions/santé : `versions.dictionnaire` == `Socle().version` == `S.version_dictionnaire(S.charger_dictionnaire())` = `9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf` ; `nom_dictionnaire` == `socle-v1` ; diagnostic `ok:true`, `16/16` (`n_ok == n_total`, total 16) ; contrôle `dictionnaire_valide` ok avec le préfixe `9379c6c6ef23d3b4` ; catalogue vérifié sans erreur.
+- CLI sous-processus (timeout 10 s) : `diagnostic --porte` code 0, sortie contient `porte diagnostic verte` et `16/16` ; `diagnostic --json` code 0, JSON strictement égal à `D.diagnostic()` ; `catalogue --porte` code 0, sortie contient `6 formats`, `9 modules`, `3 capacités`, `34 commandes`, `33 schémas` et le préfixe du dictionnaire ; `catalogue --json` code 0, JSON strictement égal à `CAT.construire()` (compteurs 6/9/3/34/33 revérifiés).
+- API HTTP : serveur éphémère `127.0.0.1:0` (`serveur.creer_serveur`), `GET /api/v1/diagnostic` → 200, `drave.reponse`/`commande=diagnostic`/`statut=ok`, `resultat` `drave.diagnostic` avec exactement les mêmes `n_ok`, `n_total`, `ok` que `D.diagnostic()`.
+- Contrôles négatifs : format retiré → `CAT.verifier` détecte `formats absents du catalogue` ; commande remplacée par un nom inconnu ET `C.COMMANDES["sante"]=None` → détecte `commande absente ou non callable` ; version dictionnaire fausse (64 hex faux + malformé) → `versions.dictionnaire` en erreur ; doublons formats/modules/commandes détectés ; `D._controle(..., False)` rend l'agrégat faux (`n_ok < n_total`) ; diagnostic de bout en bout avec `F.formats_ids` patché à `[]` → `ok:false`, `formats_registre` faux et aucun `route_format:*` ; `D.porte()` avec diagnostic faux → code 1 et `❌ faux` (pas de faux vert).
+
+Écart signalé (API réelle, non corrigé côté produit) : `CAT.verifier(catalogue)` rend en réalité `list[str]` (liste d'erreurs, vide si valide), pas un dict avec `["ok"]` ; le test utilise l'équivalent demandé `self.assertEqual([], CAT.verifier(self.catalogue))`. Aucune incohérence produit par ailleurs.
+
+Sortie exacte de `time python3 -m unittest tools.tests.interactions.test_coherence_catalogue_diagnostic -v` :
+```
+test_api_diagnostic_meme_n_ok_n_total (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_api_diagnostic_meme_n_ok_n_total) ... ok
+test_capacites_coherentes (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_capacites_coherentes) ... ok
+test_catalogue_modifie_detecte_commande_non_callable (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_catalogue_modifie_detecte_commande_non_callable) ... ok
+test_catalogue_modifie_detecte_doublon (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_catalogue_modifie_detecte_doublon) ... ok
+test_catalogue_modifie_detecte_format_retire (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_catalogue_modifie_detecte_format_retire) ... ok
+test_catalogue_modifie_detecte_version_dictionnaire_fausse (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_catalogue_modifie_detecte_version_dictionnaire_fausse) ... ok
+test_cli_catalogue_porte_et_json (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_cli_catalogue_porte_et_json) ... ok
+test_cli_diagnostic_porte_et_json (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_cli_diagnostic_porte_et_json) ... ok
+test_commandes_coherentes_et_callables (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_commandes_coherentes_et_callables) ... ok
+test_diagnostic_controle_faux_rend_ok_false (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_diagnostic_controle_faux_rend_ok_false) ... ok
+test_diagnostic_porte_ne_fait_pas_de_faux_vert (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_diagnostic_porte_ne_fait_pas_de_faux_vert) ... ok
+test_formats_coherents (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_formats_coherents) ... ok
+test_modules_coherents_et_manifestes_valides (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_modules_coherents_et_manifestes_valides) ... ok
+test_schemas_coherents_et_presence (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_schemas_coherents_et_presence) ... ok
+test_versions_et_diagnostic_coherents (tools.tests.interactions.test_coherence_catalogue_diagnostic.TestCoherenceCatalogueDiagnostic.test_versions_et_diagnostic_coherents) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.207s
+
+OK
+
+real	0m1,444s
+user	0m0,798s
+sys	0m0,100s
+```
+Temps : 1,207 s (unittest), 1,444 s mur — < 8 s. Note : `git status` montre des modifications préexistantes d'autres sessions (docs/journal/reports/autres tests) que je n'ai pas touchées ; seul ajout de ma part : `tools/tests/interactions/test_coherence_catalogue_diagnostic.py`.
+
+### 👤 Utilisateur
+
+Background subagent 31dbd130-b376-42c0-9d3d-faaafcd20615 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport transmis à l'agent parent.
+
+Mission A199 terminée.
+
+- **Fichier créé** (unique) : `tools/tests/interactions/test_coherence_catalogue_diagnostic.py` — 15 tests stdlib, français, déterministe, aucun autre fichier modifié, aucun commit.
+- **Invariants vérifiés** : 6 formats, 9 modules (manifestes valides + routage), 3 capacités, 34 commandes callables, 33 schémas (`drave.annotation@1`, `drave.annotation@2`, `drave.diagnostic` présents), version dictionnaire cohérente `9379c6c6…40bf`, diagnostic `16/16` `ok:true`, `CAT.verifier` vide, CLI `--porte`/`--json` des deux modules cohérents (codes 0), API `GET /api/v1/diagnostic` même `n_ok/n_total` que `D.diagnostic()`, et tous les contrôles négatifs sans faux vert.
+- **Écart d'API signalé** : `CAT.verifier` rend une `list[str]` (et non un dict avec `["ok"]`) ; le test utilise l'équivalent `CAT.verifier(catalogue) == []`. Aucune incohérence produit.
+- **Temps** : 1,207 s (unittest), 1,444 s mur.
+- **Résultat** : `Ran 15 tests in 1.207s — OK`, rapport exact envoyé à l'agent parent.
+
+### 🤖 Assistant
+
+⏵ Vérification de A183 après verrou inter-processus et collecte du commit A180/A181
+
+- **job_output** `{"job_id": "bash-824", "wait": true, "timeout_ms": 120000}`

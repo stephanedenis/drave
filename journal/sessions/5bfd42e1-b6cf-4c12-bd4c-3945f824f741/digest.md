@@ -22264,3 +22264,145 @@ q28_nat_grand_continue_mix_template_random {'n': 200, 'exact': 195, 'exact_taux'
 ⏵ Nouveau meilleur compromis (init gabarits+mélange : 9/61 exact, F1 0,431, gabarits 97,5 %) — attente lr 1e-4
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*mix*.json')):\n    if 'lr1e4' in p.stem or 'continue_mix' in … [270 caractères tronqués]`
+
+  ```
+14:31:56
+[2026-12-16 14:16:47] sft q28_nat_grand_mix_lr1e4 ok
+[2026-12-16 14:23:34] eval q28_nat_grand_continue_mix_naturel rc=0 }
+[2026-12-16 14:24:17] eval q28_nat_grand_continue_mix_reel64 rc=0 }
+[2026-12-16 14:25:34] eval q28_nat_grand_continue_mix_template_random rc=0 }
+[2026-12-16 14:26:57] eval q28_nat_grand_continue_mix_template_lexical rc=0 }
+[2026-12-16 14:26:57] final1 : fin
+q28_nat_grand_continue_mix_naturel {'n': 500, 'exact': 22, 'exact_taux': 0.044, 'parse_taux': 0.992, 'f1_faits': 0.2469}
+q28_nat_grand_continue_mix_reel64 {'n': 61, 'exact': 9, 'exact_taux': 0.1475, 'parse_taux': 1.0, 'f1_faits': 0.4308}
+q28_nat_grand_continue_mix_template_lexical {'n': 200, 'exact': 195, 'exact_taux': 0.975, 'parse_taux': 1.0, 'f1_faits': 0.9843}
+q28_nat_grand_continue_mix_template_random {'n': 200, 'exact': 195, 'exact_taux': 0.975, 'parse_taux': 1.0, 'f1_faits': 0.9853}
+  98054       15:08 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_mix_lr1e4_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_mix_lr1e4_naturel.json --max-octets 280 --device cuda --limite 500
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin de la variante lr 1e-4
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*lr1e4*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d … [210 caractères tronqués]`
+
+  ```
+14:37:00
+[2026-12-16 14:25:34] eval q28_nat_grand_continue_mix_template_random rc=0 }
+[2026-12-16 14:26:57] eval q28_nat_grand_continue_mix_template_lexical rc=0 }
+[2026-12-16 14:26:57] final1 : fin
+[2026-12-16 14:34:03] eval q28_nat_grand_mix_lr1e4_naturel rc=0 }
+[2026-12-16 14:35:17] eval q28_nat_grand_mix_lr1e4_reel64 rc=0 }
+[2026-12-16 14:36:53] eval q28_nat_grand_mix_lr1e4_template_random rc=0 }
+q28_nat_grand_mix_lr1e4_naturel {'n': 500, 'exact': 26, 'exact_taux': 0.052, 'parse_taux': 0.996, 'f1_faits': 0.2518}
+q28_nat_grand_mix_lr1e4_reel64 {'n': 61, 'exact': 6, 'exact_taux': 0.0984, 'parse_taux': 1.0, 'f1_faits': 0.4375}
+q28_nat_grand_mix_lr1e4_template_random {'n': 200, 'exact': 189, 'exact_taux': 0.945, 'parse_taux': 1.0, 'f1_faits': 0.9725}
+ 125178       00:07 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_mix_lr1e4_16000.pt --data work/n1-neural/corpus_grand/test_lexical.jsonl --json work/n1-neural/evals/q28_nat_grand_mix_lr1e4_template_lexical.json --max-octets 280 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des variantes finales au bilan naturel (meilleur : init gabarits+mélange 9/61, F1 0,431)
+
+- **bash** `{"command": "sleep 45; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*lr1e4*lexical.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n','exac … [154 caractères tronqués]`
+
+  ```
+14:37:53
+[2026-12-16 14:26:57] final1 : fin
+[2026-12-16 14:34:03] eval q28_nat_grand_mix_lr1e4_naturel rc=0 }
+[2026-12-16 14:35:17] eval q28_nat_grand_mix_lr1e4_reel64 rc=0 }
+[2026-12-16 14:36:53] eval q28_nat_grand_mix_lr1e4_template_random rc=0 }
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte du lexical lr 1e-4
+
+- **bash** `{"command": "sleep 75; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -3 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*lr1e4*lexical.json')):\n    d=json.load(open(p)); print(p.ste … [154 caractères tronqués]`
+
+  ```
+14:39:11
+[2026-12-16 14:34:03] eval q28_nat_grand_mix_lr1e4_naturel rc=0 }
+[2026-12-16 14:35:17] eval q28_nat_grand_mix_lr1e4_reel64 rc=0 }
+[2026-12-16 14:36:53] eval q28_nat_grand_mix_lr1e4_template_random rc=0 }
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la dernière évaluation lexicale
+
+- **bash** `{"command": "sleep 65; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/n1-neural/evals/q28_nat_grand_mix_lr1e4_template_lexical.json')\nif p.exists():\n    d=json.load(open(p)); print(p … [239 caractères tronqués]`
+
+  ```
+14:40:20
+[2026-12-16 14:36:53] eval q28_nat_grand_mix_lr1e4_template_random rc=0 }
+[2026-12-16 14:39:13] eval q28_nat_grand_mix_lr1e4_template_lexical rc=0 }
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+q28_nat_grand_mix_lr1e4_template_lexical {'n': 200, 'exact': 189, 'exact_taux': 0.945, 'parse_taux': 0.995, 'f1_faits': 0.9703}
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour finale fiche/JSON/état avec les variantes (N1 classique reste défaut)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\n# JSON builder\np=Path('work/n1-neural/rapport_json_naturel.py'); t=p.read_text()\nold_resume='\"resume\": \"N1 neural q28 sur texte naturel : F1 faits 0,295 (littérature, 500) / 0,395 ( … [6700 caractères tronqués]`
+
+  ```
+roadmap 1596
+écrit reports/n1-neural-naturel.json 40 evals 8 runs
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1986 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+✅ porte lecteur verte
+  ✅ 6520 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux puis commit/push de l’extension des variantes naturelles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md'); t=p.read_text(); t=re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat**  … [780 caractères tronqués]`
+
+  ```
+porte-trois-niveaux code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, m
+porte-tableaux code=0 ::   ✅ la page vivante date du dernier commit (2026-12-16)
+porte-document code=0 :: ✅ porte document verte
+porte-etat code=0 :: ✅ porte état verte : aucun fait commité après le dernier état
+porte-sessions code=0 :: PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+N1 neural RSN : 6/6 tests (sans torch)
+On branch s/v7
+Your branch is ahead of 'origin/s/v7' by 13 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   docs/implantation/modele-natif-3-niveaux.md
+	modified:   docs/pilotage/en-cours.md
+	modified:   docs/pilotage/natif-plan.md
+	modified:   docs/pilotage/roadmap.md
+	modified:   journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+	modified:   reports/INDEX.md
+	modified:   reports/n1-neural-naturel.json
+	modified:   reports/rapport-n1-neural-naturel.md
+
+Changes not staged for commit:
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push de la mise à jour finale des variantes naturelles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; PATHS=\"reports/rapport-n1-neural-naturel.md reports/n1-neural-naturel.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/natif-plan.md docs/implantation/modele-natif-3-niveaux.md journal/sessions/5b … [495 caractères tronqués]`
+
+  ```
+started background job bash-1024
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit/push final des variantes
+
+- **job_output** `{"job_id": "bash-1024", "timeout_ms": 180000, "wait": true}`
