@@ -17409,3 +17409,337 @@ lock_libre
 ⏵ Commit vague 9 (A148/A149/A150/A168/A175/A177)
 
 - **bash** `{"command": "git add tools/interactions/actions.py tools/interactions/sessions.py tools/interfaces/commandes.py tools/tests/interactions/test_drvm_modeles.py tools/tests/interactions/test_socle_sidecar.py tools/tests/interactions/test_api_executeur.py tools/tests/interactions/test_cli_sessions_typed … [699 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-753]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 10 : 2 sous-agents (fuzz CLI argv, fuzz shell) pendant le commit vague 9
+
+- **subagent** `{"description": "A171 fuzz CLI argv", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A171 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_cli_argv.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit pas, ne  … [1975 caractères tronqués]`
+- **subagent** `{"description": "A172 fuzz shell stdin", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A172 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_shell.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit pas, ne  … [2101 caractères tronqués]`
+
+  ```
+started subagent 86de3d08-3b33-4796-a38e-eb3f2e74c117
+  ```
+
+
+  ```
+started subagent 204d383f-123e-4fea-ab71-f1a299c82f92
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 9 et vérification des portes après A150/A177
+
+- **job_output** `{"job_id": "bash-753", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/6bdad588-dcf0-4407-96f3-31d586dcae96/digest.md
+ create mode 100644 journal/sessions/86de3d08-3b33-4796-a38e-eb3f2e74c117/rapport.md
+ create mode 100644 journal/sessions/c806b1b8-40ee-436c-8a01-34c619eca8ae/digest.md
+ create mode 100644 journal/sessions/fd773894-d169-4379-a18f-985c416e1004/digest.md
+ create mode 100644 tools/tests/interactions/test_api_executeur.py
+ create mode 100644 tools/tests/interactions/test_cli_sessions_typed.py
+ create mode 100644 tools/tests/interactions/test_concurrence_promotion.py
+ create mode 100644 tools/tests/interactions/test_fuzz_commandes.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion i07-robustesse i10b-parite i12; do out=$(bash tools/porte-$p.sh 2>&1); echo \"$p code=$? $(printf '%s\\n' \"$out\" | tail -1)\"; done", "description": "Run fast gates after latest fixes", … [21 caractères tronqués]`
+
+  ```
+format code=0 ✅ porte format verte
+action code=0 ✅ porte action verte
+interaction code=0 ✅ porte interaction verte
+modules code=0 ✅ porte modules verte
+interfaces code=0 ✅ porte interfaces verte
+executeur code=0 ✅ porte exécuteur verte
+socle code=0 ✅ porte socle verte
+corpus-interactions code=0 ✅ porte corpus interactions verte
+promotion code=0 ✅ porte promotion verte
+i07-robustesse code=0 ✅ porte robustesse I07 verte
+i10b-parite code=0 ✅ porte I10b verte
+i12 code=0 ✅ porte I12 verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large des tests d'interaction (hors DRVM lent) après les correctifs A150/A177
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions tools.tests.interactions.test_interaction tools.tests.interactions.test_modules tools.tests.interactions.test_interfaces tools.tests.interactions.test_cas_usage tools.tests.interactions.test_ … [2391 caractères tronqués]`
+
+  ```
+broad code=1 Ran 287 tests in 64.045s  FAILED (failures=1) 
+5:FAIL: test_requetes_valides_et_schemas_des_34_commandes (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_requetes_valides_et_schemas_des_34_commandes)
+  ```
+
+### 👤 Utilisateur
+
+Agent 86de3d08-3b33-4796-a38e-eb3f2e74c117 sent a message: 
+Mission A171 terminée.
+
+Fichier créé (seul fichier modifié/ajouté, aucun commit) : tools/tests/interactions/test_fuzz_cli_argv.py
+
+- Invocations : 80 (70 cas fixes + 10 cas à nombre aléatoire d'arguments)
+- Seed : random.Random(20261216)
+- Temps : 3,37 s réels (unittest : 3,261 s pour 8 tests) — sous-processus parallélisés (8 travailleurs), timeout 10 s par invocation.
+- Contrôles négatifs : sous-commande inconnue → 5 ; exec --requete commande inconnue → 5 + COMMANDE_INCONNUE ; format lire format inconnu → 3 + FORMAT_INCONNU ; --help → 0 ; jeton DRAVE_API_TOKEN=secret-A171 non divulgué ; déterminisme codes/stdout/stderr.
+- Bugs produits : AUCUN (pas de Traceback, codes tous dans {0,1,3,4,5}, JSON valide schema/statut, aucune fuite).
+
+Sortie exacte de `python3 -m unittest tools.tests.interactions.test_fuzz_cli_argv -v` :
+test_controle_negatif_exec_commande_inconnue_code_5 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_exec_commande_inconnue_code_5) ... ok
+test_controle_negatif_format_lire_format_inconnu_code_3 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_format_lire_format_inconnu_code_3) ... ok
+test_controle_negatif_help_code_0 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_help_code_0) ... ok
+test_controle_negatif_sous_commande_inconnue_code_5 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_sous_commande_inconnue_code_5) ... ok
+test_determinisme_codes_et_json (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_determinisme_codes_et_json) ... ok
+test_generation_deterministe_sans_shell_ni_serve (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_generation_deterministe_sans_shell_ni_serve) ... ok
+test_invocations_aleatoires_robustes (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_invocations_aleatoires_robustes) ... ok
+test_jeton_api_non_divulgue (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_jeton_api_non_divulgue) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.261s
+
+OK
+
+git status : seul `?? tools/tests/interactions/test_fuzz_cli_argv.py`.
+
+### 👤 Utilisateur
+
+Background subagent 86de3d08-3b33-4796-a38e-eb3f2e74c117 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rédaction du rapport final
+
+Mission A171 terminée.
+
+**Fichier créé** : `tools/tests/interactions/test_fuzz_cli_argv.py` (seul fichier ajouté, aucun commit, `git status` = `?? tools/tests/interactions/test_fuzz_cli_argv.py`).
+
+**Métriques**
+- Invocations : 80 (70 cas fixes + 10 cas à nombre aléatoire d'arguments)
+- Seed : `random.Random(20261216)`
+- Temps : **3,37 s** réels (3,261 s pour 8 tests) ; timeout 10 s par sous-processus, parallélisation à 8 travailleurs
+- Bugs produit : **aucun** (aucun `Traceback`, codes tous dans `{0,1,3,4,5}`, JSON `drave.reponse` valide, aucune fuite du jeton `secret-A171`)
+
+**Sortie exacte** de `python3 -m unittest tools.tests.interactions.test_fuzz_cli_argv -v` :
+```text
+test_controle_negatif_exec_commande_inconnue_code_5 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_exec_commande_inconnue_code_5) ... ok
+test_controle_negatif_format_lire_format_inconnu_code_3 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_format_lire_format_inconnu_code_3) ... ok
+test_controle_negatif_help_code_0 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_help_code_0) ... ok
+test_controle_negatif_sous_commande_inconnue_code_5 (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_controle_negatif_sous_commande_inconnue_code_5) ... ok
+test_determinisme_codes_et_json (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_determinisme_codes_et_json) ... ok
+test_generation_deterministe_sans_shell_ni_serve (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_generation_deterministe_sans_shell_ni_serve) ... ok
+test_invocations_aleatoires_robustes (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_invocations_aleatoires_robustes) ... ok
+test_jeton_api_non_divulgue (tools.tests.interactions.test_fuzz_cli_argv.TestFuzzCliArgv.test_jeton_api_non_divulgue) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.261s
+
+OK
+```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de l'échec `test_schemas_commandes` après A177/A150
+
+- **bash** `{"command": "grep -n -A30 \"FAIL: test_requetes_valides\" /tmp/broad.log | head -40", "description": "Inspect schema command test failure detail"}`
+
+  ```
+5:FAIL: test_requetes_valides_et_schemas_des_34_commandes (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_requetes_valides_et_schemas_des_34_commandes)
+6-----------------------------------------------------------------------
+7-Traceback (most recent call last):
+8-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_commandes.py", line 162, in test_requetes_valides_et_schemas_des_34_commandes
+9-    self._executer_ok(commande, params, couvertes, vus)
+10-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+11-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_commandes.py", line 89, in _executer_ok
+12-    self.assertEqual(rep.get("statut"), "ok",
+13-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+14-                     f"{commande} : statut inattendu : {rep.get('refus')}")
+15-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+16-AssertionError: 'refus' != 'ok'
+17-- refus
+18-+ ok
+19- : socle.lire : statut inattendu : {'code': 'OBJET_INCONNU', 'message': "objet inconnu : 'sha256:23cfae5c8204d60cab91cda758d96046d4b4c621d6ce3d1627f74719d23a31f3'"}
+20-
+2
+… [127 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,110p tools/tests/interactions/test_schemas_commandes.py; sed -n 110,190p tools/tests/interactions/test_schemas_commandes.py", "description": "Inspect test_schemas_commandes fixture/order"}`
+
+  ```
+#!/usr/bin/env python3
+"""test_schemas_commandes.py — A24 : les réponses de `commandes.executer` valident `drave.reponse`.
+
+Construit une requête valide (cas `ok`) pour le maximum des 34 commandes de
+`tools.interfaces.commandes.executer` — y compris les 7 `session.*` dans le même processus
+avec un magasin et un socle configurables — et vérifie que :
+
+- l'enveloppe extérieure `drave.reponse` valide le schéma `drave.reponse` ;
+- les réponses intérieures qui portent un champ `schema` valident leur propre schéma quand il
+  existe dans `charger_schemas()` (`drave.format`, `drave.action`, `drave.module`,
+  `drave.socle`, `drave.promotion`, `drave.session`, `drave.execution`, `drave.interaction`,
+  `drave.objet`) ;
+- les contrôles négatifs (commande inconnue, params manquants, format inconnu, mauvais
+  schéma/version, session inconnue, dépendance professeur) rendent une enveloppe valide avec
+  `statut` refus/indisponible et `refus.code` nommé ;
+- le validateur rejette une enveloppe volontairement cassée.
+
+Couverture : 33/34 commandes en `ok`. `traduire` est exercée en refus honnête (mode `natif`,
+`TRADUCTION_NON_FIDELE`), car aucun décodeur natif fidèle n'existe et le client professeur
+n'
+… [8531 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'ordre du test A24 (`socle.lire` avant la promotion qui réécrit les ids)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_schemas_commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''            (\"promotion.detecter\", {\"textes\": [\"Le dragon dort.\", \"Le dragon mange.\"]}),\n            (\"promotion.promouvoir … [813 caractères tronqués]`
+
+  ```
+test_requetes_valides_et_schemas_des_34_commandes (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_requetes_valides_et_schemas_des_34_commandes) ... ok
+test_traduire_refus_honnete_sans_ok_en_un_appel (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_traduire_refus_honnete_sans_ok_en_un_appel) ... ok
+test_validateur_rejette_enveloppe_cassee (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_validateur_rejette_enveloppe_cassee) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.199s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ État de l'arbre après commit vague 9 et point A172
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -30; git log -3 --oneline", "description": "Check git status after wave 9 commit"}`
+
+  ```
+2026-12-16 14:31 EST
+ M tools/tests/interactions/test_schemas_commandes.py
+?? tools/tests/interactions/test_fuzz_cli_argv.py
+?? tools/tests/interactions/test_fuzz_shell.py
+a8a822d2c Programme I — vague 9 : A148 CLI sessions typées persistantes (3 tests), A149/A150 fuzz routeur 250 requêtes + 3 bords corrigés, A168 exécuteur HTTP 3 capacités (8 tests), A175/A177 promotions concurrentes 4/4 + JSONL réécrit atomiquement sous D1
+31a779649 Programme I — vague 8 : A121r fuzz formats 360 surfaces, A124 CLI promotion sidecar (17 sous-processus), A127 paquet 19 tests, A132/A146 sidecar corrompu refusé DICTIONNAIRE_ACTIF_INVALIDE
+193d0c03d Programme I — A141 route GET /api/v1/diagnostic (auth/quota, 3 tests), A145 schéma drave.diagnostic et validation 16/16
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1818 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 204d383f-123e-4fea-ab71-f1a299c82f92 sent a message: 
+A172 terminé (partiel volontaire : bug produit réel laissé en échec, aucun correctif produit).
+
+Fichier créé uniquement : `tools/tests/interactions/test_fuzz_shell.py` (13 270 octets, unittest stdlib, français). Aucun autre fichier modifié, aucun commit, docs/journal/roadmap/en-cours/AGENTS intacts. Cache .pyc de test supprimé après vérification.
+
+Vérification parseur : `--json` EST accepté avant `shell` (`python3 -m tools.interfaces.console --json shell` → code 0, `sante : ok`, `[json] sante` sur stderr). Les tests utilisent donc `python3 -m tools.interfaces.console --json shell`.
+
+Génération : seed `random.Random(20261216)` ; 4 scripts de 26, 24, 22, 26 lignes = 98 lignes au total (20–30/script, 80–100 total). Couverture : commandes valides (`sante`, `version`, `format lire`, `maths calculer`, `exec --requete`), inconnues, groupes sans sous-commande, options inconnues, JSON cassé, guillemets non fermés, lignes vides/espaces, Unicode, lignes de 500 car., `quitter`/`exit`/`q`, `aide`/`help`, `serve`, `shell`, terminaison et sentinelle `sante`. Env assaini (sans DRAVE_SOCLE/DRAVE_SESSIONS/etc.), jeton factice `DRAVE_API_TOKEN=secret-A172` et vérification d'absence de fuite. Timeout subprocess 10 s.
+
+Commande : `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.interactions.test_fuzz_shell -v`
+Temps : 1,816 s (unittest) / 1,918 ms (wall).
+Sortie exacte résumée :
+- ok : test_controle_negatif_inconnue_puis_quitter (code 0, stderr `erreur d'usage` + `inconnue`, pas de crash)
+- ok : test_determinisme_meme_script_memes_sorties (même code/stdout/stderr)
+- ok : test_generation_calibrage_couverture_et_determinisme (4 scripts, 98 lignes, reproductible)
+- ok : test_sans_quitter_eof_code_zero (EOF → code 0)
+- ok : test_stdin_vide_code_zero (stdin vide → code 0, stdout/stderr vides)
+- FAIL : test_json_casse_signale_sans_quitter_le_shell
+- FAIL : test_scripts_fuzz_robustesse (script=1, script=2, script=3, script=4)
+`Ran 7 tests in 1.816s` ; `FAILED (failures=5)`. Aucun Traceback ni timeout observé.
+
+BUG PRODUIT RÉEL (5 échecs, même cause) : un JSON invalide/cassé sur une ligne du shell tue le REPL avec code 5 au lieu de signaler l'erreur et continuer.
+Script minimal : `"exec --requete '{json casse'\nsante\nquitter\n"`
+Attendu : code 0, stderr `requête JSON illisible ...`, shell continue et affiche `sante : ok`.
+Obtenu : code 5, stdout `''`, stderr :
+`"  [json] exec --requete '{json casse'\nrequête JSON illisible : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n"`
+Cause probable (lue dans `tools/interfaces/console.py`) : `_construire_requete(args)` / `_json_arg` lève `SystemExit(5)` hors du `try/except SystemExit` qui n'entoure que `parse_args` dans `shell()` (lignes ~541-556). Donc la ligne invalide interrompt le shell et abandonne les lignes suivantes (y compris la sentinelle `sante` et `quitter`). Aucun correctif produit appliqué, conformément à la consigne : les tests restent rouges.
+
+### 🤖 Assistant
+
+⏵ Correction A173 : le shell console survit à un JSON invalide (SystemExit de `_construire_requete` rattrapé)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/console.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        if args.commande == \"diagnostic\":\n            _sortir(args, _reponse_diagnostic())\n            continue\n        req = _construire_requete(args) … [671 caractères tronqués]`
+
+  ```
+test_generation_calibrage_couverture_et_determinisme (tools.tests.interactions.test_fuzz_shell.TestFuzzShell.test_generation_calibrage_couverture_et_determinisme)
+La génération est déterministe, calibrée (4 scripts, 80–100 lignes) et couvrante. ... ok
+test_json_casse_signale_sans_quitter_le_shell (tools.tests.interactions.test_fuzz_shell.TestFuzzShell.test_json_casse_signale_sans_quitter_le_shell)
+Contrôle ciblé : un JSON cassé doit être signalé et le shell doit continuer. ... ok
+test_sans_quitter_eof_code_zero (tools.tests.interactions.test_fuzz_shell.TestFuzzShell.test_sans_quitter_eof_code_zero)
+Un script sans `quitter` se termine proprement sur EOF (code 0). ... ok
+test_scripts_fuzz_robustesse (tools.tests.interactions.test_fuzz_shell.TestFuzzShell.test_scripts_fuzz_robustesse)
+Chaque script généré rend 0, continue, signale ses erreurs et ne fuit rien. ... ok
+test_stdin_vide_code_zero (tools.tests.interactions.test_fuzz_shell.TestFuzzShell.test_stdin_vide_code_zero)
+Un stdin vide rend 0 sans sortie ni erreur. ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.925s
+
+OK
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 204d383f-123e-4fea-ab71-f1a299c82f92 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final A172 : test créé, bug produit laissé en échec
+
+**Fichier créé** : `tools/tests/interactions/test_fuzz_shell.py` (seul fichier modifié ; aucun commit, aucun autre fichier touché, cache `.pyc` de test nettoyé).
+
+**Vérification parseur** : `--json` est bien accepté avant `shell` (`python3 -m tools.interfaces.console --json shell` → code 0, `sante : ok`, et `[json] sante` sur stderr). Les tests utilisent donc `--json shell`.
+
+**Génération** : `random.Random(20261216)` ; 4 scripts de `[26, 24, 22, 26]` lignes = **98 lignes** (20–30 par script, 80–100 au total). Couverture : commandes valides (`sante`, `version`, `format lire`, `maths calculer`, `exec --requete`), inconnues, groupes sans sous-commande, options inconnues, JSON cassé, guillemets non fermés, lignes vides/espaces, Unicode, lignes de 500 caractères, `quitter`/`exit`/`q`, `aide`/`help`, `serve`, `shell`. Env assaini, jeton factice `secret-A172` vérifié sans fuite, timeout 10 s.
+
+**Commande et temps** :
+`python3 -m unittest tools.tests.interactions.test_fuzz_shell -v`
+→ `Ran 7 tests in 1.816s` ; `FAILED (failures=5)` (1,918 ms wall).
+
+**Sortie exacte (résumé)** :
+- ok : `test_controle_negatif_inconnue_puis_quitter` (code 0, stderr `erreur d'usage` + `inconnue`)
+- ok : `test_determinisme_meme_script_memes_sorties`
+- ok : `test_generation_calibrage_couverture_et_determinisme`
+- ok : `test_sans_quitter_eof_code_zero`
+- ok : `test_stdin_vide_code_zero`
+- FAIL : `test_json_casse_signale_sans_quitter_le_shell`
+- FAIL : `test_scripts_fuzz_robustesse` (script=1, 2, 3, 4)
+
+Aucun `Traceback` ni timeout.
+
+**Bug produit réel (cause des 5 échecs)** : un JSON cassé tue le REPL avec code 5 au lieu de continuer.
+- Script : `exec --requete '{json casse'\nsante\nquitter\n`
+- Attendu : code 0, stderr `requête JSON illisible ...`, puis `sante : ok`.
+- Obtenu : code 5, stdout `''`, stderr :
+  `  [json] exec --requete '{json casse'`
+  `requête JSON illisible : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)`
+- Cause : dans `shell()` de `tools/interfaces/console.py`, seuls `parse_args` sont sous `try/except SystemExit` ; `_construire_requete`/`_json_arg` lèvent `SystemExit(5)` hors capture et interrompent le shell (lignes suivantes non exécutées). Aucun correctif produit appliqué, conformément à la consigne.
+
+### 🤖 Assistant
+
+⏵ Intégration A171/A172/A173 (fuzz CLI et shell, correctif shell) et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A148/A1 … [3161 caractères tronqués]`

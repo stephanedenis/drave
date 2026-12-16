@@ -64,3 +64,11 @@ seul le principal commite après relecture et portes.
 | 4 | en cours A109/A110/A113 | concurrence sessions, améliorations serveur (queue 128 + Origin TLS), intégration CLI 6 formats |
 
 **État** : 13 portes I vertes ; paquet 12/12 ; docs 1098 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours ≤ 2000 mots ; commits fréquents ; aucun fichier de l'autre session touché.
+
+
+## 6. Bilan au 2026-12-16 15 h 20
+
+- **Vagues 4–10** : A94 (chaînes promotion), A109 (concurrence sessions, 80/32/8), A110 (serveur queue 128, Origin https), A113 (CLI 6 formats, 33 appels), A116 (UI exemples HTTP), A118/A123/A177 (promotion HTTP + sidecar + JSONL réécrit sous D1), A121r (360 surfaces fuzz + 120 roundtrips), A124 (CLI sidecar, 17 sous-processus), A127 (paquet 19 tests), A132/A146 (sidecar corrompu → `DICTIONNAIRE_ACTIF_INVALIDE`), A141 (route diagnostic), A145 (schéma diagnostic), A148 (CLI sessions typées), A149/A150 (fuzz routeur 250 requêtes + 3 bords), A168 (exécuteur HTTP 3 capacités), A171 (fuzz CLI 80 invocations), A172/A173 (fuzz shell + correctif JSON cassé), A175 (promotions concurrentes 4/4).
+- **Correctifs réels trouvés par le fuzz/propriétés** : détection HTML par préfixe ; `ValueError` JSON entiers >4300 chiffres ; `budget.noeuds > max_noeuds` ; sidecar actif non persisté/réécrit ; sidecar corrompu silencieux ; shell tué par JSON cassé ; entiers géants/format non textuel/TTL énorme dans le routeur ; CSV vs console.
+- **Vagues en cours** : A180 fuzz fichiers Socle, A181 fuzz snapshots Sessions, A183 concurrence inter-processus promotions ; A177/A171/A172 déjà commités ou en passe de l'être.
+- **État** : 13 portes I vertes (dernière passe large : 287 tests interactions OK hors natif DRVM), produit/jeux/bloc-maths verts, paquet 12/12, docs 1098 fiches / 1583 JSON / 155 docs / 112 portes, en-cours 1977 mots.

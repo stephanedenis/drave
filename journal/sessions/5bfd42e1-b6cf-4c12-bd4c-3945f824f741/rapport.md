@@ -7,12 +7,12 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 45.0 h |
+| Durée | 45.1 h |
 | Tours | 8 |
-| Messages | 853 |
-| Appels d'outils | 995 |
+| Messages | 854 |
+| Appels d'outils | 996 |
 | Fichiers touchés | 17 |
-| Commandes | 820 |
+| Commandes | 821 |
 | Sous-agents | 5 |
 | Commits | 40 |
 | Compactages de contexte | 2 |
@@ -351,7 +351,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 8 — continue en autonomie jusqu'à 17h
 
-*77 appels d'outils.* Actions notables :
+*78 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inventory natural French data sources
@@ -367,11 +367,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Check natural SFT and eval progress
 - bash — Check first natural/mix results
 - bash — Check natural eval outcome
-- … et 59 autres
+- … et 60 autres
 
 **Synthèse produite :**
 
-⏵ Nouveau meilleur compromis (init gabarits+mélange : 9/61 exact, F1 0,431, gabarits 97,5 %) — attente lr 1e-4
+⏵ Attente (5 min) — fin de la variante lr 1e-4
 
 ## 3. Travail accompli
 
@@ -447,7 +447,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 780 autres
+- … et 781 autres
 
 ## 4. Mesures et résultats marquants
 

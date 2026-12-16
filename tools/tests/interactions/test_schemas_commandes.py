@@ -151,11 +151,11 @@ class TestSchemasCommandes(unittest.TestCase):
             ("socle.diff", {"a": obj, "b": obj2}),
             ("socle.version", {}),
             ("socle.candidats", {"textes": ["Le dragon dort.", "Le dragon mange."]}),
+            ("socle.lire", {"id": obj["id"]}),
             ("promotion.detecter", {"textes": ["Le dragon dort.", "Le dragon mange."]}),
             ("promotion.promouvoir",
              {"textes": ["Le dragon dort.", "Le dragon mange."], "ecart": "dragon",
               "fait": {"porte": True, "controle_negatif": "temoin"}}),
-            ("socle.lire", {"id": obj["id"]}),
         ]
         self.assertEqual(len(cas), 26)
         for commande, params in cas:

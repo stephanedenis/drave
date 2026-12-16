@@ -552,7 +552,12 @@ def shell(json_mode: bool = False) -> int:
         if args.commande == "diagnostic":
             _sortir(args, _reponse_diagnostic())
             continue
-        req = _construire_requete(args)
+        try:
+            req = _construire_requete(args)
+        except SystemExit as exc:
+            if exc.code not in (0, 5):
+                print(f"erreur d'usage (code {exc.code})", file=sys.stderr)
+            continue
         rep = C.executer(req)
         _sortir(args, rep)
     return 0

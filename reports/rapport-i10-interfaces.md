@@ -119,6 +119,13 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A171/A172/A173 (16/12)** : `test_fuzz_cli_argv.py` (8 tests, 3,26 s, **80 invocations**
+  CLI, seed 20261216 : codes {0,1,3,4,5}, aucun `Traceback`, JSON valide, jeton non divulgué,
+  4 contrôles négatifs) ; `test_fuzz_shell.py` (7 tests, 1,9 s, 4 scripts / **98 lignes**,
+  seed 20261216) : a révélé un **bug réel** — un JSON invalide dans `exec --requete` tuait le
+  shell (SystemExit 5 hors capture) ; **corrigé** dans `shell()` (`SystemExit` de
+  `_construire_requete` rattrapé, le shell continue) ; 7/7 verts après correctif ; `A24`
+  `test_schemas_commandes` réordonné (`socle.lire` avant la promotion qui réécrit les ids).
 - **A148/A175/A177 (16/12)** : `test_cli_sessions_typed.py` (3 tests, 3,3 s, 4 processus CLI :
   sessions typées persistantes `DRAVE_SESSIONS` 0600, cycle interaction complet, cycle exécuteur
   avec rejeu `PRECONDITION_FAUSSE`, annulation, audit relu, refus) ; **A175/A177**

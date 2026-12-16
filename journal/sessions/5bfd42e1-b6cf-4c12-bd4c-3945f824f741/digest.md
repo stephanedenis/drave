@@ -22242,3 +22242,25 @@ q28_nat_grand_mix_template_random {'n': 200, 'exact': 193, 'exact_taux': 0.965, 
 ⏵ Attente (5 min) — évaluations naturelles finales
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*mix*.json')):\n    if 'lr1e4' in p.stem or 'continue_mix' in … [263 caractères tronqués]`
+
+  ```
+14:26:48
+[2026-12-16 13:31:13] final0 : début
+[2026-12-16 14:08:55] sft q28_nat_grand_continue_mix ok
+[2026-12-16 14:16:47] sft q28_nat_grand_mix_lr1e4 ok
+[2026-12-16 14:23:34] eval q28_nat_grand_continue_mix_naturel rc=0 }
+[2026-12-16 14:24:17] eval q28_nat_grand_continue_mix_reel64 rc=0 }
+[2026-12-16 14:25:34] eval q28_nat_grand_continue_mix_template_random rc=0 }
+q28_nat_grand_continue_mix_naturel {'n': 500, 'exact': 22, 'exact_taux': 0.044, 'parse_taux': 0.992, 'f1_faits': 0.2469}
+q28_nat_grand_continue_mix_reel64 {'n': 61, 'exact': 9, 'exact_taux': 0.1475, 'parse_taux': 1.0, 'f1_faits': 0.4308}
+q28_nat_grand_continue_mix_template_random {'n': 200, 'exact': 195, 'exact_taux': 0.975, 'parse_taux': 1.0, 'f1_faits': 0.9853}
+  98054       10:01 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_mix_lr1e4_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_mix_lr1e4_naturel.json --max-octets 280 --device cuda --limite 500
+ 111016       01:14 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work
+… [163 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nouveau meilleur compromis (init gabarits+mélange : 9/61 exact, F1 0,431, gabarits 97,5 %) — attente lr 1e-4
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*mix*.json')):\n    if 'lr1e4' in p.stem or 'continue_mix' in … [270 caractères tronqués]`

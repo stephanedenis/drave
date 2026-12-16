@@ -206,7 +206,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_socle_sidecar tools.tests.interactions.test_fuzz_formats_nouveaux \
   tools.tests.interactions.test_paquet_programme_i tools.tests.interactions.test_cli_sessions_typed \
   tools.tests.interactions.test_concurrence_promotion tools.tests.interactions.test_fuzz_commandes \
-  tools.tests.interactions.test_api_executeur
+  tools.tests.interactions.test_api_executeur tools.tests.interactions.test_fuzz_cli_argv \
+  tools.tests.interactions.test_fuzz_shell
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou
