@@ -149,6 +149,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3144cf23` | Tu travailles dans le dépôt | 2026-11-05 14:47 | 1.3 h | 1 | 83 | 6 | 0 | [rapport](sessions/3144cf23-6004-46ef-bc3d-f05d81c0cff6/rapport.md) |
 | `31f26a6e` | Tu es un relecteur ADVERSARIAL | 2026-10-02 19:26 | 0.4 h | 1 | 111 | 1 | 0 | [rapport](sessions/31f26a6e-65f5-480d-be32-36b9f425b3dd/rapport.md) |
 | `327fd9ef` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.0 h | 1 | 11 | 1 | 0 | [rapport](sessions/327fd9ef-2a20-4714-83cb-3e3d83bd9d9d/rapport.md) |
+| `329e2c2b` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:28 | 0.0 h | 1 | 25 | 4 | 0 | [rapport](sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/rapport.md) |
 | `33313e24` | Améliorer la police pour aller plus loin | 2026-12-03 22:33 | 17.7 h | 7 | 159 | 10 | 0 | [rapport](sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) |
 | `338f8b55` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.1 h | 1 | 101 | 0 | 0 | [rapport](sessions/338f8b55-bcd5-464a-a63e-b97381eff55d/rapport.md) |
 | `34e1d4be` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 53 | 0 | 0 | [rapport](sessions/34e1d4be-3708-4065-ae77-eca21f86e857/rapport.md) |
@@ -192,9 +193,10 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `56f3ba0f` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 10:30 | 0.9 h | 1 | 144 | 7 | 0 | [rapport](sessions/56f3ba0f-66b3-4728-a4cd-201951538ed1/rapport.md) |
 | `5871d785` | Tu es un NOUVEL AGENT | 2026-11-25 22:16 | 0.0 h | 1 | 11 | 0 | 0 | [rapport](sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md) |
 | `599e9c0e` | Tu travailles dans /home/stephane/Data13 | 2026-11-06 21:13 | 1.1 h | 1 | 107 | 2 | 0 | [rapport](sessions/599e9c0e-4252-43ca-a89a-3886d723c379/rapport.md) |
-| `5bfd42e1` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 44.0 h | 8 | 979 | 17 | 37 | [rapport](sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) |
+| `5bfd42e1` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 44.0 h | 8 | 984 | 17 | 40 | [rapport](sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) |
 | `5c1bbea7` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 52 | 0 | 0 | [rapport](sessions/5c1bbea7-1d14-47b6-a48c-fea15f2b857e/rapport.md) |
 | `5ce3f080` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 15:32 | 0.3 h | 1 | 77 | 9 | 0 | [rapport](sessions/5ce3f080-2d3d-467a-8ee1-df697f3f3e68/rapport.md) |
+| `62ec670d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:28 | 0.0 h | 1 | 9 | 0 | 0 | [rapport](sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md) |
 | `6321d734` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.1 h | 1 | 21 | 1 | 0 | [rapport](sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md) |
 | `633dfc38` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 16.5 h | 4 | 782 | 19 | 35 | [rapport](sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) |
 | `63d4c619` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 0.6 h | 1 | 70 | 1 | 0 | [rapport](sessions/63d4c619-63e8-41b9-a183-5c6f1ac05a21/rapport.md) |
@@ -317,7 +319,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `e14c26ae` | Tu es relecteur ADVERSARIAL, en | 2026-10-02 21:15 | 0.2 h | 1 | 76 | 1 | 0 | [rapport](sessions/e14c26ae-6d52-41f9-a72f-6ebdcef172d5/rapport.md) |
 | `e181ce02` | Documentation Drave avec diagrammes et implémentation | 2026-10-31 17:40 | 516.9 h | 251 | 4242 | 25 | 565 | [rapport](sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) |
 | `e7dfe34f` | Tu travailles dans un dépôt | 2026-09-28 14:56 | 0.1 h | 1 | 21 | 2 | 0 | [rapport](sessions/e7dfe34f-d596-4f98-93c2-cad5a92d3b1e/rapport.md) |
-| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 5.7 h | 9 | 513 | 108 | 28 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
+| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 5.8 h | 9 | 529 | 108 | 30 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
 | `e93eca51` | Tu es un sous-agent du | 2026-12-01 14:50 | 0.7 h | 1 | 107 | 5 | 0 | [rapport](sessions/e93eca51-064c-46a4-a1bd-f819b574a421/rapport.md) |
 | `ea169cb1` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.3 h | 1 | 136 | 1 | 0 | [rapport](sessions/ea169cb1-75d7-43fa-b69d-5e2a210f6c38/rapport.md) |
 | `ebd3d5a2` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 14 | 0 | 0 | [rapport](sessions/ebd3d5a2-7099-469e-b46d-dafe807d1a06/rapport.md) |

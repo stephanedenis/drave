@@ -21879,3 +21879,172 @@ sleep 60; date '+%F %T'; git log --oneline -2; git status --short | head -15) fi
 ⏵ Validation de notre porte pendant l’attente de la session concurrente
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/tests/test_n1_neural_rsn.py | tail -1; bash tools/porte-trois-niveaux.sh >/tmp/g-3n.log 2>&1; echo \"3n $? $(tail -1 /tmp/g-3n.log | cut -c1-80)\"; sleep 90; date '+%F %T'; git log --oneline -1; git diff --cached --stat | … [172 caractères tronqués]`
+
+  ```
+N1 neural RSN : 6/6 tests (sans torch)
+3n 0 PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — 
+2026-12-16 13:23:29
+225c68634 Programme I — vague 2 suite : A20a propriétés formats 320 cas, A20b propriétés actions/socle/interaction 11 tests, A24 schémas 33/34 commandes + 6 refus, A26 diagnostic 14/14
+ .../interactions/test_invariants_registres.py      | 500 +++++++++++++++++++++
+ tools/tests/interactions/test_ui_exemples.py       |  86 ++++
+ 7 files changed, 603 insertions(+), 4 deletions(-)
+M  docs/pilotage/en-cours.md
+ M tools/n1_neural_rsn.py
+ M tools/tests/test_n1_neural_rsn.py
+?? reports/n1-neural-naturel.json
+?? reports/rapport-n1-neural-naturel.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du résultat naturel à l’état, roadmap, plan natif, guide et index (en préservant la session concurrente)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\n# 1) reports README\np=Path('reports/README.md'); t=p.read_text()\nanchor=\"| [`rapport-n2-porte-propre-142m.md`](rapport-n2-porte-propre-142m.md)\"\nif 'rapport-n1-neural-naturel.md' no … [6455 caractères tronqués]`
+
+  ```
+roadmap len 1593 avant 1592
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1096 fichiers, le disque en a 1097
+     · compteurs : en-cours.md dit 1581 JSON, le disque en a 1582
+  ❌ 1 anomalie(s) :
+     · 2047 mots > budget 2 000
+✅ porte lecteur verte
+  ✅ 6518 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 🤖 Assistant
+
+⏵ Réduction de l’état (2 047 → ≤2 000 mots) et compteurs au disque
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '65,80p' docs/pilotage/en-cours.md; echo \"---\"; sed -n '128,136p' docs/pilotage/en-cours.md; ls reports/*.md | wc -l; ls reports/*.json | wc -l", "description": "Inspect state text for trimming"}`
+
+  ```
+**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [96/96](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [7/7](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [I07 60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
+
+**Modèle natif à 3 niveaux (15/12).** **N1** 12/12, miroir 12/12+20/20, questions 24/24, réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes et 24 questions, hors gold 20/20 + 3/3, sans surface ; `porte-trois-niveaux` verte ([fiche](../../reports/rapport
+… [2298 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression de l’état à ≤2 000 mots et compteurs 1097/1582
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**1 096 f. / 1 581 JSON**\",\"**1 097 f. / 1 582 JSON**\")\nt=t.replace(\"| fichiers / JSON de résultats | **1096** /  … [3169 caractères tronqués]`
+
+  ```
+revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1974 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+1097
+1582
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles ciblés (porte 3 niveaux, docs, état, sessions) avant commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; python3 /tmp/refresh_hb.py; for g in porte-trois-niveaux porte-tableaux porte-document porte-etat porte-sessions; do timeout 300 bash tools/$g.sh >/tmp/g-$g.log 2>&1; echo \"$g code=$? :: $(tail -1 /tmp/g-$g.log | cut -c … [344 caractères tronqués]`
+
+  ```
+2026-12-16 13:24:33
+porte-trois-niveaux code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, miroir 12/12+20/20, 2
+porte-tableaux code=0 ::   ✅ la page vivante date du dernier commit (2026-12-16)
+porte-document code=0 :: ✅ porte document verte
+porte-etat code=0 :: ✅ porte état verte : aucun fait commité après le dernier état
+porte-sessions code=0 :: PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1974 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+N1 neural RSN : 6/6 tests (sans torch)
+  ```
+
+### 🤖 Assistant
+
+⏵ Sous-ensemble RSN/N3 après le naturel, puis mise à jour des références
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; rm -rf work/portes/nat-rsn-1612; PORTES=\"rsn n3\" JOURNAUX=work/portes/nat-rsn-1612 bash tools/toutes-les-portes.sh > /tmp/subset-nat.log 2>&1; echo \"subset code=$?\"; if [ -f work/portes/nat-rsn-1612/registre.txt ]; then awk '$1 ~ / … [343 caractères tronqués]`
+
+  ```
+subset code=0
+23 portes, 23 vertes,  rouges
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes/nat-rsn-1612
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des références, préparation du commit isolé (paths) sans toucher aux fichiers stagés d’une autre session
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nif 'Sous-ensemble du 16/12 (après N1 neural naturel)' not in t:\n    anchor=\"> **Sous-ensemble du 15/12 :**\"\n    … [1912 caractères tronqués]`
+
+  ```
+revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ la page vivante date du dernier commit (2026-12-16)
+--- dry-run --only ---
+error: pathspec 'reports/rapport-n1-neural-naturel.md' did not match any file(s) known to git
+error: pathspec 'reports/n1-neural-naturel.json' did not match any file(s) known to git
+--- staged other ---
+18
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout explicite de nos fichiers et aperçu du commit isolé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add tools/n1_neural_rsn.py tools/tests/test_n1_neural_rsn.py reports/rapport-n1-neural-naturel.md reports/n1-neural-naturel.json reports/rapport-n1-neural.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotag … [823 caractères tronqués]`
+
+  ```
+On branch s/v7
+Your branch is ahead of 'origin/s/v7' by 28 commits.
+  (use "git push" to publish your local commits)
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   docs/implantation/modele-natif-3-niveaux.md
+	modified:   docs/pilotage/en-cours.md
+	modified:   docs/pilotage/natif-plan.md
+	modified:   docs/pilotage/references-non-regression.md
+	modified:   docs/pilotage/roadmap.md
+	modified:   journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+	modified:   reports/INDEX.md
+	modified:   reports/README.md
+	new file:   reports/n1-neural-naturel.json
+	new file:   reports/rapport-n1-neural-naturel.md
+	modified:   reports/rapport-n1-neural.md
+	modified:   tools/n1_neural_rsn.py
+	modified:   tools/tests/test_n1_neural_rsn.py
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   docs/pilotage/plan-interactions.md
+	modified:   docs/produit/interactions.md
+	modified:   journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+	modified:   journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md
+	modified:
+… [242 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push isolé du résultat N1 neural naturel (paths explicites)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; PATHS=\"tools/n1_neural_rsn.py tools/tests/test_n1_neural_rsn.py reports/rapport-n1-neural-naturel.md reports/n1-neural-naturel.json reports/rapport-n1-neural.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotag … [630 caractères tronqués]`
+
+  ```
+started background job bash-1007
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit isolé du résultat naturel
+
+- **job_output** `{"job_id": "bash-1007", "timeout_ms": 180000, "wait": true}`

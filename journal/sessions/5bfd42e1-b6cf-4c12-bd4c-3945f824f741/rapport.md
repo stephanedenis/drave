@@ -9,12 +9,12 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 44.0 h |
 | Tours | 8 |
-| Messages | 837 |
-| Appels d'outils | 979 |
+| Messages | 842 |
+| Appels d'outils | 984 |
 | Fichiers touchés | 17 |
-| Commandes | 806 |
+| Commandes | 810 |
 | Sous-agents | 5 |
-| Commits | 37 |
+| Commits | 40 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -351,7 +351,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 8 — continue en autonomie jusqu'à 17h
 
-*61 appels d'outils.* Actions notables :
+*66 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inventory natural French data sources
@@ -367,11 +367,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Check natural SFT and eval progress
 - bash — Check first natural/mix results
 - bash — Check natural eval outcome
-- … et 45 autres
+- … et 50 autres
 
 **Synthèse produite :**
 
-⏵ Contrôles ciblés (porte 3 niveaux, docs, état, sessions) avant commit
+⏵ Attente du commit isolé du résultat naturel
 
 ## 3. Travail accompli
 
@@ -447,7 +447,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 766 autres
+- … et 770 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -632,4 +632,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99" 2>&1 | tail -3; git push origin s/v7 2>&1 | tail -2; git status --short | head -10
 - Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, melange 104 s) ; porte-tableaux corrigée au 16/12 et rejouée verte ; port
 - Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/4
+- test" $PATHS 2>&1 | head -25; echo "--- staged other ---"; git diff --cached --name-only | wc -l
+- dry" $PATHS 2>&1 | head -30; echo "--- staged total ---"; git diff --cached --name-only | wc -l
+- N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 1
 

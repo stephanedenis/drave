@@ -12763,3 +12763,433 @@ d32a2556-e116-413f-9113-81a5217c62fe [running] — A29 banc concurrence HTTP
 ⏵ Intégration/commit A31 (invariants 19 tests) et A32 (UI 3 tests) pendant A30/A29
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-i … [2234 caractères tronqués]`
+
+  ```
+2026-12-16 13:22 EST
+     · compteurs : en-cours.md dit 1095 fichiers, le disque en a 1096
+     · compteurs : en-cours.md dit 1580 JSON, le disque en a 1581
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-418]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des compteurs d'état (fichiers de l'autre session + A29) après le commit en cours
+
+- **job_output** `{"job_id": "bash-418", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 a800c02a8] Programme I — A31 invariants registres (19 tests, 0 anomalie), A32 UI exemples/sécurité (3 tests)
+ 26 files changed, 1693 insertions(+), 71 deletions(-)
+ create mode 100644 tools/tests/interactions/test_invariants_registres.py
+ create mode 100644 tools/tests/interactions/test_ui_exemples.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; git status --short | head -25; ls reports/rapport-i10d* reports/i10d* tools/interfaces/mesure_concurrence.py tools/tests/interactions/test_fuzz_adversarial.py 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Count reports on di … [28 caractères tronqués]`
+
+  ```
+1097
+1582
+ M docs/implantation/modele-natif-3-niveaux.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/README.md
+ M reports/rapport-n1-neural.md
+ M tools/n1_neural_rsn.py
+ M tools/tests/test_n1_neural_rsn.py
+?? reports/i10d-concurrence.json
+?? reports/n1-neural-naturel.json
+?? reports/rapport-i10d-concurrence.md
+?? reports/rapport-n1-neural-naturel.md
+?? tools/interfaces/mesure_concurrence.py
+?? tools/tests/interactions/test_concurrence.py
+?? tools/tests/interactions/test_fuzz_adversarial.py
+reports/i10d-concurrence.json
+reports/rapport-i10d-concurrence.md
+tools/interfaces/mesure_concurrence.py
+tools/tests/interactions/test_fuzz_adversarial.py
+2026-12-16 13:25 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent d32a2556-e116-413f-9113-81a5217c62fe sent a message: 
+Mission A29 terminée. Seuls les 4 fichiers demandés ont été créés, aucun autre fichier modifié, aucun commit.
+Fichiers : tools/interfaces/mesure_concurrence.py ; tools/tests/interactions/test_concurrence.py ; reports/rapport-i10d-concurrence.md ; reports/i10d-concurrence.json.
+
+Chiffres (JSON final, identiques au rapport) :
+- Charge concurrente 8 threads × 20 = 160 POST /api/v1/commande (maths.calculer 2*x+3, x=4) : 160/160 ok, HTTP [200], 0 exception, durée 1,178789 s, débit 135,733 req/s, min 1,617 / moy 20,505 / p50 7,971 / p95 14,231 / max 1044,435 ms.
+- Sessions concurrentes 8 × 5 = 40 session.creer (SessionStore max_sessions=128 + JSON temporaire) : 40/40 HTTP 200, 40 ids uniques, durée 1,086603 s, 36,812 créations/s, p50 20,055 / p95 26,507 / max 1066,003 ms ; persistance directe 40/40 + reprise HTTP second serveur 40/40 (fichier 0600).
+- Contrôle négatif 8 × 5 = 40 commande.inconnue : 40/40 refus HTTP 400 COMMANDE_INCONNUE, enveloppes valides 40/40, 0 exception, succès 0/40 (succes_est_160_sur_160=false), durée 1,074412 s, débit 37,23 req/s, p50 6,875 / p95 10,5 / max 1063,758 ms.
+- Bilan : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, 2 serveurs éphémères arrêtés proprement (thread arrêté, socket fermé).
+- Pic max ~1 s sur les 3 lots : cohérent avec request_queue_size=5 du ThreadingHTTPServer quand 8 threads ouvrent simultanément des connexions neuves (retransmission TCP ~1 s) ; expliqué dans le rapport.
+
+Sorties exactes :
+1) python3 -m tools.interfaces.mesure_concurrence --porte
+  mesure concurrence : charge 160/160 (141.01 req/s, p50 5.787 · p95 9.055 · max 1064.335 ms (min 2.312, moy 18.883, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (312.396 créations/s, p50 26.817 · p95 32.981 · max 34.943 ms (min 4.409, moy 23.401, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 5.891 · p95 8.176 · max 1011.124 ms (min 1.594, moy 30.872, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+
+2) python3 -m unittest tools.tests.interactions.test_concurrence -v
+test_bilan_agrege_200_sur_200 ... ok
+test_charge_concurrente ... ok
+test_cli_mesure_json ... ok
+test_cli_porte ... ok
+test_controle_negatif ... ok
+test_limites_et_dispositif ... ok
+test_porte_verte ... ok
+test_preliminaire_sante_et_commande_simple ... ok
+test_serveurs_arretes_proprement ... ok
+test_sessions_concurrentes_et_persistance ... ok
+test_statistiques_robustes ... ok
+----------------------------------------------------------------------
+Ran 11 tests in 2.486s
+OK
+
+3) python3 -m tools.interfaces.mesure_concurrence --mesure reports/i10d-concurrence.json
+  mesure concurrence : charge 160/160 (135.733 req/s, p50 7.971 · p95 14.231 · max 1044.435 ms (min 1.617, moy 20.505, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (36.812 créations/s, p50 20.055 · p95 26.507 · max 1066.003 ms (min 3.843, moy 44.449, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.875 · p95 10.5 · max 1063.758 ms (min 1.552, moy 32.98, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+  écrit : reports/i10d-concurrence.json
+
+Limites explicitées dans rapport/JSON : machine partagée, 8 threads Python un seul processus (GIL), test court (160+40+40), 127.0.0.1 uniquement, latences indicatives côté client avec connexion neuve par requête, pic max ~1 s lié à la file d'écoute par défaut, persistance sessions avec fsync inclus, CPU seul stdlib. Test ~2,5 s (<10 s), mesure ~2,7 s (<20 s).
+
+### 👤 Utilisateur
+
+Background subagent d32a2556-e116-413f-9113-81a5217c62fe finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A29 terminée, résultat transmis à l'agent parent.
+
+Mission A29 terminée : seuls les 4 fichiers demandés ont été créés, aucun autre fichier modifié, aucun commit.
+
+## Fichiers créés
+
+- [`tools/interfaces/mesure_concurrence.py`](tools/interfaces/mesure_concurrence.py) — banc de concurrence HTTP et CLI `--porte` / `--mesure`
+- [`tools/tests/interactions/test_concurrence.py`](tools/tests/interactions/test_concurrence.py) — 11 tests unittest robustes (~2,5 s)
+- [`reports/rapport-i10d-concurrence.md`](reports/rapport-i10d-concurrence.md) — rapport complet
+- [`reports/i10d-concurrence.json`](reports/i10d-concurrence.json) — mesure brute (chiffres identiques au rapport)
+
+## Chiffres (JSON final)
+
+| Lot (8 threads, serveur éphémère `127.0.0.1:0`) | Résultat | Durée | Débit | p50 / p95 / max |
+|---|---|---:|---:|---:|
+| Charge : 20 × `POST /api/v1/commande` `maths.calculer` (x=4) → 160 | **160/160** `ok`, HTTP `[200]`, 0 exception | 1,178789 s | **135,733 req/s** | 7,971 / 14,231 / 1044,435 ms |
+| Sessions : 5 × `session.creer` → 40 (`max_sessions=128`, JSON temporaire) | **40/40** HTTP 200, **40 ids uniques**, persistance + reprise HTTP **40/40** | 1,086603 s | **36,812 créations/s** | 20,055 / 26,507 / 1066,003 ms |
+| Contrôle négatif : 5 × `commande.inconnue` → 40 | **40/40** HTTP 400 `COMMANDE_INCONNUE`, enveloppes 40/40, **succès 0/40** (pas 160/160) | 1,074412 s | 37,23 req/s | 6,875 / 10,5 / 1063,758 ms |
+
+- Min/moyenne charge : 1,617 / 20,505 ms ; min/moyenne sessions : 3,843 / 44,449 ms ; min/moyenne contrôle négatif : 1,552 / 32,98 ms.
+- Bilan : **HTTP 200 200/200** (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, **2 serveurs arrêtés proprement** (thread arrêté, socket fermé).
+- Le **pic max ~1 s** est cohérent avec la file d'écoute par défaut du `ThreadingHTTPServer` (`request_queue_size=5`) quand 8 threads ouvrent simultanément des connexions neuves (retransmission TCP ~1 s) ; il affecte durée/débit/max, pas p50/p95. Expliqué dans le rapport.
+
+## Sorties exactes
+
+**1) `python3 -m tools.interfaces.mesure_concurrence --porte`**
+```text
+  mesure concurrence : charge 160/160 (141.01 req/s, p50 5.787 · p95 9.055 · max 1064.335 ms (min 2.312, moy 18.883, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (312.396 créations/s, p50 26.817 · p95 32.981 · max 34.943 ms (min 4.409, moy 23.401, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 5.891 · p95 8.176 · max 1011.124 ms (min 1.594, moy 30.872, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+```
+
+**2) `python3 -m unittest tools.tests.interactions.test_concurrence -v`**
+```text
+test_bilan_agrege_200_sur_200 ... ok
+test_charge_concurrente ... ok
+test_cli_mesure_json ... ok
+test_cli_porte ... ok
+test_controle_negatif ... ok
+test_limites_et_dispositif ... ok
+test_porte_verte ... ok
+test_preliminaire_sante_et_commande_simple ... ok
+test_serveurs_arretes_proprement ... ok
+test_sessions_concurrentes_et_persistance ... ok
+test_statistiques_robustes ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.486s
+
+OK
+```
+
+**3) `python3 -m tools.interfaces.mesure_concurrence --mesure reports/i10d-concurrence.json`**
+```text
+  mesure concurrence : charge 160/160 (135.733 req/s, p50 7.971 · p95 14.231 · max 1044.435 ms (min 1.617, moy 20.505, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (36.812 créations/s, p50 20.055 · p95 26.507 · max 1066.003 ms (min 3.843, moy 44.449, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.875 · p95 10.5 · max 1063.758 ms (min 1.552, moy 32.98, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+  écrit : reports/i10d-concurrence.json
+```
+
+## Limites
+
+Machine partagée (latences/débits indicatifs, non comparables entre runs), 8 threads Python dans un seul processus (GIL), pas de charge longue (160+40+40 requêtes), `127.0.0.1` uniquement, latences côté client avec connexion neuve par requête, pic max ~1 s lié à la file d'écoute par défaut, persistance sessions avec `fsync` incluse, CPU seul stdlib. Test ~2,5 s (<10 s), mesure ~2,7 s (<20 s).
+
+### 👤 Utilisateur
+
+Agent b1967b55-aaa0-4f59-9130-e1bbd3064dbf sent a message: 
+Mission A30 terminée. Fichier créé : tools/tests/interactions/test_fuzz_adversarial.py (seul fichier touché par moi ; aucun commit).
+
+Seed : random.Random(20261216) (générateur neuf par test).
+Cas générés :
+- formats : 300 surfaces adversariales (exactement 300), testées sur F.lire(s, fid), F.miroir(s, fid), F.detecte(s) ×2 appels (fid cyclé : None, console-texte, html, json-rsn, markdown, inconnu, "", xml-rsn ; catégories vide/espaces, 7 très longues 5000 car., 20 \x00, 20 \r\n, 20 guillemets, 30 JSON tronqué, 30 HTML malformé, 30 Markdown malformé, 10 console malformée, 20 formats inconnus, 110 Unicode aléatoire) ;
+- actions : 100 surfaces aléatoires/invalides (24 explicites + 25 console + 25 HTTP + 26 UI), ×2 appels ;
+- interaction : 20 séquences aléatoires, 138 événements au total, rejouées sur 2 Session() fraîches ;
+- socle : 10 textes adverses (dont longueur 300, Unicode, contrôles) ;
+- 11 contrôles négatifs explicites (refus nommé au code attendu) et contrôles positifs formats/actions/interaction/socle.
+
+Temps : 0.261 s (unittest, 9 tests ; 0.37 s réel).
+Commande : python3 -m unittest tools.tests.interactions.test_fuzz_adversarial -v
+Résultat : 6 tests ok, 3 FAIL — échec volontairement laissé explicite conformément à la consigne « vrai bug : ne pas corriger le produit ».
+
+BUG RÉEL TROUVÉ (même racine, 3 manifestations) :
+Cause : json.loads() de Python 3.11+ lève un ValueError nu (« Exceeds the limit (4300 digits) for integer string conversion ») et non JSONDecodeError pour un littéral entier de >4300 chiffres. formats.JsonRsn.lire (tools/interactions/formats.py:254-258) et actions._json_objet (tools/interactions/actions.py:196-200) ne rattrapent que json.JSONDecodeError ; interaction.py (Session.evenement/_demande, tools/interactions/interaction.py:199 et 127-182) ne rattrape que Refus → ValueError non rattrapée.
+
+1) tools/tests/interactions/test_fuzz_adversarial.py::TestFuzzFormats::test_300_surfaces_adversariales (2 anomalies)
+Entrée exacte : surface = '{"type":' + '9' * 4992 (len=5000), fid='json-rsn', seed=20261216, cas=long_5000_json_tronque_entier_geant.
+Attendu : F.lire et F.miroir rendent une enveloppe dict (ok booléen, refus nommé si ok faux), aucune exception.
+Obtenu : ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4992 digits (pour lire ET miroir).
+
+2) tools/tests/interactions/test_fuzz_adversarial.py::TestFuzzActions::test_100_surfaces_action_adversariales (1 anomalie)
+Entrée exacte : surface = '{"verbe":"jouer","cible":' + '9' * 5000 + '}' (len=5026), format='requete-http', seed=20261216, cas=http_aleatoire_24.
+Attendu : A.interpreter rend une enveloppe avec refus nommé (cible non textuelle), aucune exception.
+Obtenu : ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits.
+
+3) tools/tests/interactions/test_fuzz_adversarial.py::TestFuzzInteraction::test_20_sequences_evenements_adversariaux (1 anomalie)
+Entrée exacte : séquence=11, position=8, evt = {'type': 'demande', 'surface': '{"verbe":"jouer","cible":' + '9' * 4479 + '}', 'format': 'requete-http', 'domaine': 'traduction'} (surface len=4505), seed=20261216.
+Attendu : Session.evenement ne lève jamais et rend une enveloppe avec refus nommé.
+Obtenu : ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4479 digits (propagation de A.interpreter, non rattrapée par Session.evenement).
+
+Tous les autres cas passent (aucun autre bug détecté : pas d'état modifié après refus, empreinte d'état inchangée après tous les refus, déterminisme OK, 10 textes Socle fidèles et déterministes, 11 contrôles négatifs OK).
+
+### 👤 Utilisateur
+
+Background subagent b1967b55-aaa0-4f59-9130-e1bbd3064dbf finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Synthèse finale de la mission A30
+
+## Fichier créé
+`tools/tests/interactions/test_fuzz_adversarial.py` — seul fichier créé/modifié par moi, aucun commit, aucun autre fichier touché.
+
+## Volumétrie et seed
+- **Seed** : `random.Random(20261216)` (générateur neuf par test, déterministe).
+- **Formats** : 300 surfaces adversariales exactement (7 très longues 5 000 caractères, 110 Unicode aléatoire valide, 20 `\x00`, 20 `\r\n`, 20 guillemets/échappements, 30 JSON tronqué, 30 HTML malformé, 30 Markdown malformé, 10 console malformée, 20 formats inconnus, 3 vides/espaces) ; `F.lire`, `F.miroir`, `F.detecte` × 2 appels chacune.
+- **Actions** : 100 surfaces aléatoires/invalides (24 explicites + 25 console + 25 HTTP + 26 UI), × 2 appels.
+- **Interaction** : 20 séquences aléatoires, **138 événements**, rejouées sur deux `Session()` fraîches.
+- **Socle** : 10 textes adverses (Unicode, longueur 300, contrôles, patchs).
+- **Contrôles négatifs** : 11 cas avec code de refus attendu ; contrôles positifs formats/actions/interaction/socle.
+
+## Temps
+`Ran 9 tests in 0.261s` (0,37 s réel).
+
+## Sortie exacte (résumé fidèle de la commande)
+`python3 -m unittest tools.tests.interactions.test_fuzz_adversarial -v` → **6 ok, 3 FAIL**, code retour 1 :
+
+- `TestControlesNegatifs...` : ok
+- `TestFuzzActions::test_100_surfaces_action_adversariales` : **FAIL** — 1 anomalie / 100
+- `TestFuzzActions::test_controle_positif_action` : ok
+- `TestFuzzFormats::test_300_surfaces_adversariales` : **FAIL** — 2 anomalies / 300
+- `TestFuzzFormats::test_controles_positifs_formats` : ok
+- `TestFuzzInteraction::test_20_sequences_evenements_adversariaux` : **FAIL** — 1 anomalie / 20
+- `TestFuzzInteraction::test_controle_positif_interaction` : ok
+- `TestFuzzSocle::test_10_textes_adverses` : ok
+- `TestFuzzSocle::test_controle_positif_socle` : ok
+
+## Bug réel trouvé (non corrigé, conformément à la consigne)
+Cause unique : `json.loads()` lève un `ValueError` nu (limite Python de 4 300 chiffres pour `int(str)`) et non `JSONDecodeError` sur un entier de plus de 4 300 chiffres. `formats.JsonRsn.lire` et `actions._json_objet` ne rattrapent que `JSONDecodeError` ; `Session.evenement` ne rattrape que `Refus` → l'exception remonte.
+
+1. **Formats** — `lire` ET `miroir` :
+   - Entrée exacte : `'{"type":' + '9' * 4992` (longueur 5 000), `fid='json-rsn'`, seed `20261216`, cas `long_5000_json_tronque_entier_geant`
+   - Attendu : enveloppe dict, `ok` booléen, refus nommé si faux, aucune exception
+   - Obtenu : `ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4992 digits`
+
+2. **Actions** — `A.interpreter` :
+   - Entrée exacte : `'{"verbe":"jouer","cible":' + '9' * 5000 + '}'` (longueur 5 026), `format='requete-http'`, seed `20261216`, cas `http_aleatoire_24`
+   - Attendu : enveloppe avec refus nommé (cible non textuelle), aucune exception
+   - Obtenu : `ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits`
+
+3. **Interaction** — `Session.evenement` :
+   - Entrée exacte : séquence 11, position 8, `{'type': 'demande', 'surface': '{"verbe":"jouer","cible":' + '9' * 4479 + '}', 'format': 'requete-http', 'domaine': 'traduction'}`, seed `20261216`
+   - Attendu : aucune exception, enveloppe avec refus nommé
+   - Obtenu : `ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4479 digits`
+
+Aucun autre bug détecté : déterminisme OK partout, empreinte d'état inchangée après tous les refus, état complet inchangé hors transitions explicites du contrat (`CONFIRMATION_REFUSEE`, `BUDGET_DEPASSE`), fidélité et déterminisme du `Socle` OK.
+
+### 🤖 Assistant
+
+⏵ Correction du bug réel A30 : `ValueError` de `json.loads` sur entiers géants (>4300 chiffres)
+
+- **bash** `{"command": "grep -n \"json.loads\\|JSONDecodeError\\|except Refus\\|except (\" tools/interactions/formats.py tools/interactions/actions.py tools/interactions/interaction.py tools/interactions/socle.py tools/interactions/sessions.py tools/interfaces/serveur.py tools/interfaces/console.py | head -80; … [244 caractères tronqués]`
+
+  ```
+tools/interactions/formats.py:219:        except Refus:
+tools/interactions/formats.py:256:            corps = json.loads(surface)
+tools/interactions/formats.py:257:        except json.JSONDecodeError as exc:
+tools/interactions/formats.py:326:        data = json.loads(FORMATS_PATH.read_text(encoding="utf-8"))
+tools/interactions/formats.py:327:    except (OSError, json.JSONDecodeError) as exc:
+tools/interactions/formats.py:371:    except Refus as exc:
+tools/interactions/formats.py:417:    except Refus as exc:
+tools/interactions/formats.py:441:    except Refus as exc:
+tools/interactions/actions.py:59:        data = json.loads(CAPACITES_PATH.read_text(encoding="utf-8"))
+tools/interactions/actions.py:60:    except (OSError, json.JSONDecodeError) as exc:
+tools/interactions/actions.py:141:            except (TypeError, ValueError) as exc:
+tools/interactions/actions.py:198:        obj = json.loads(surface)
+tools/interactions/actions.py:199:    except json.JSONDecodeError as exc:
+tools/interactions/actions.py:281:    except Refus as exc:
+tools/interactions/interaction.py:117:        return json.loads(json.dumps(self._etats[self._courant], ensure_ascii=False))
+tools/interactions/interaction.
+… [7989 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correctifs du bug A30 (JSON entiers géants) dans formats, actions, socle, sessions, serveur, console
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# formats.py\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"except json.JSONDecodeError as exc:\\n            raise Refus(\\\"FORMAT_ILLISIBLE\\\", f\\\"JSON invalide : {exc.msg}\\\") from exc\",\n     … [3352 caractères tronqués]`
+
+  ```
+=== residual ValueError catches check ===
+tools/interfaces/commandes.py:475:        except json.JSONDecodeError as exc:
+tools/interfaces/mesure_concurrence.py:188:                except json.JSONDecodeError:
+tools/interfaces/mesure_concurrence.py:405:        except json.JSONDecodeError:
+tools/interfaces/mesure_concurrence.py:411:        except json.JSONDecodeError:
+tools/interfaces/mesure_concurrence.py:442:        except json.JSONDecodeError:
+tools/interfaces/mesure_i10b.py:52:    except json.JSONDecodeError:
+tools/interfaces/mesure_i10b.py:79:    except json.JSONDecodeError:
+tools/interfaces/mesure_i12.py:319:            except json.JSONDecodeError:
+tools/interfaces/mesure_interfaces.py:116:            except json.JSONDecodeError:
+tools/interfaces/mesure_interfaces.py:121:            except json.JSONDecodeError:
+test_10_textes_adverses (tools.tests.interactions.test_fuzz_adversarial.TestFuzzSocle.test_10_textes_adverses) ... ok
+test_controle_positif_socle (tools.tests.interactions.test_fuzz_adversarial.TestFuzzSocle.test_controle_positif_socle) ... ok
+test_controles_negatifs (tools.tests.interactions.test_proprietes_formats.TestProprietesFormats.test_controles_negatifs) ... ok
+te
+… [2845 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Durcissement défensif de `Session.evenement` et du parseur de commandes
+
+- **bash** `{"command": "sed -n 455,485p tools/interfaces/commandes.py; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/interaction.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        except Refus as exc:\n            return self._refus(exc.code, exc.message, trace)\n\n    def _ … [1150 caractères tronqués]`
+
+  ```
+if r["statut"] != "refus" or code_console(r) != 5 or code_http(r) != 400:
+        erreurs.append(f"commande inconnue : {r}")
+    if erreurs:
+        for e in erreurs:
+            print("  ❌", e)
+        return 1
+    print(f"  ✅ porte commandes verte : {len(COMMANDES)} commandes, enveloppe et codes")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--porte", action="store_true")
+    ap.add_argument("--requete", default=None, help="requête JSON à exécuter")
+    a = ap.parse_args(argv)
+    if a.porte:
+        return porte()
+    if a.requete:
+        try:
+            req = json.loads(a.requete)
+        except json.JSONDecodeError as exc:
+            print(f"requête JSON illisible : {exc}", file=sys.stderr)
+            return 5
+        rep = executer(req)
+        print(json.dumps(rep, ensure_ascii=False, indent=1))
+        return code_console(rep)
+    print("usage : --porte | --requete JSON")
+    return 5
+
+
+if __name__ == "__main__":
+fuzz+interaction code=0 OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation A29/A30/A31/A32, correctifs JSON, état et commit
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# commandes fix\nrep('tool … [4740 caractères tronqués]`
+
+  ```
+2026-12-16 13:26 EST
+MISSING docs/pilotage/backlog/I10-interfaces.md **A31** invariants registres
+1974 docs/pilotage/en-cours.md
+  en-cours · 1974 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+✅ porte format verte
+✅ porte action verte
+✅ porte interaction verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A29/A30 (concurrence, fuzz, correctif entiers géants)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/backlog/I10-interfaces.md'); s=p.read_text(encoding='utf-8')\nlines=s.splitlines(keepends=True)\nfor i,l in enumerate(lines[:6]):\n    if 'Résultats' in l and 'rapport-i10-interfaces' in l:\n        lines[i]=l.rstrip('\\n … [1532 caractères tronqués]`
+
+  ```
+M docs/implantation/modele-natif-3-niveaux.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/plan-interactions.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/INDEX.md
+ M reports/README.md
+ M reports/rapport-i10-interfaces.md
+ M reports/rapport-n1-neural.md
+ M tools/interactions/actions.py
+ M tools/interactions/formats.py
+ M tools/interactions/interaction.py
+ M tools/interactions/sessions.py
+ M tools/interactions/socle.py
+ M tools/interfaces/commandes.py
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+ M tools/n1_neural_rsn.py
+ M tools/tests/test_n1_neural_rsn.py
+?? reports/i10d-concurrence.json
+?? reports/n1-neural-naturel.json
+?? reports/rapport-i10d-concurrence.md
+?? reports/rapport-n1-neural-naturel.md
+?? tools/interfaces/mesure_concurrence.py
+?? tools/tests/interactions/test_concurrence.py
+?? tools/tests/interactions/test_fuzz_adversarial.py
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-435]
+The command keeps running in the background. You will be notified when it finishes; read newer output w
+… [38 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 2c : sous-agent format XML (5ᵉ format) + sous-agent vérification des exemples du guide
+
+- **subagent** `{"description": "A17 format XML pilote", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A17 : ajouter un 5ᵉ format pilote `xml` (même corps neutre `document` : `{type, titre, paragraphes, liste}`), avec module `format.xml`, en gardant tout le reste vert.\n\n … [3815 caractères tronqués]`
+- **subagent** `{"description": "A35 vérification exemples guide", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A35 : créer UNIQUEMENT `tools/tests/interactions/test_doc_exemples.py` (unittest stdlib, français, rapide <10 s). Ne modifie AUCUN autre fichier, ne comm … [2393 caractères tronqués]`
+
+  ```
+started subagent 329e2c2b-74e7-4ed0-b094-d42c74b992dd
+  ```
+
+
+  ```
+started subagent 62ec670d-0849-4e73-bfe0-4245dec0dc27
+  ```
+

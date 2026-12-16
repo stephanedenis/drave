@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 13 h 40 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 095 f. / 1 580 JSON**)**
+**Mis à jour : 2026-12-16, 13 h 35 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 097 f. / 1 582 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -40,7 +40,7 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A1–A24, A26 faits.
+- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A29 [200/200](../../reports/rapport-i10d-concurrence.md) · A1–A32 faits.
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
 - **Prochaine action** : A5 vérification finale et clôture (puis repli A6–A8 si temps).
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
@@ -62,19 +62,21 @@
 
 ## Ce qui est en cours
 
-**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [96/96](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [7/7](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [I07 60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
+**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [96/96](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [7/7](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
 
-**Modèle natif à 3 niveaux (15/12).** **N1** 12/12, miroir 12/12+20/20, questions 24/24, réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes et 24 questions, hors gold 20/20 + 3/3, sans surface ; `porte-trois-niveaux` verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Modèle natif à 3 niveaux (15/12).** N1/N2/N3 fonctionnels : 22/22, porte 99, miroir réel 28/64 ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
-**N1 neural q28.** SFT surface→`RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; 8k 992/1000, 1342/1392 ; gabarit tenu 83,5 % ; bout en bout **400/400** ; hors gabarits 1–3/61 ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+**N1 neural q28 (15/12).** Gabarits : **100 %** aléatoire (1000/1000), **99,28 %** lexical (1382/1392), bout en bout 400/400, gabarit tenu 83,5 %, hors gabarits 1–3/61 ; QA neural 15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
 
-**N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64, décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61, fuite langue 100 % ([fiche](../../reports/rapport-n1-surface.md)).
+**N1 surface réelle (15/12).** 64 phrases : neutre 61/64, **miroir 28/64** (négatif), fuite langue 100 % ([fiche](../../reports/rapport-n1-surface.md)).
 
-**N6.6f — manifeste + Rust (15/12).** `--rsn-entree` rend le document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` **167 verts** ([fiche](../../reports/rapport-rsn-manifeste-rust.md)).
+**N1 neural naturel (16/12).** Critère **non atteint** : F1 **0,295** (littérature 500) / **0,395** (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange (sinon 10–13,5 %) ; **N1 classique reste défaut** ([fiche](../../reports/rapport-n1-neural-naturel.md)).
 
-**A8.3e — lot aligné (15/12).** Lots 1/2/4/8 = **61,9920** (Q8_0), **47,3769** (Q4_0), écart **0,00 %** ; `porte-flux` unifié ; A8.3 opt-in ([fiche](../../reports/rapport-a83e-lot.md)).
+**N6.6f (15/12).** `--rsn-entree` = document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` **167** ([fiche](../../reports/rapport-rsn-manifeste-rust.md)).
 
-**D — traductions restantes (15/12).** **3/4** vérifiées : Métamorphose DE (19 158 mots), Orgueil DE (98 951), Frankenstein DE (66 481) ; **Dracula FR bloquée** (aucune source libre) ; candidates sous `work/`, à intégrer par le propriétaire ([fiche](../../reports/rapport-livres-traductions-restantes.md)).
+**A8.3e (15/12).** Lots 1/2/4/8 = **61,9920** (Q8_0), **47,3769** (Q4_0), écart **0,00 %** ; A8.3 opt-in ([fiche](../../reports/rapport-a83e-lot.md)).
+
+**D — traductions (15/12).** 3/4 vérifiées (DE : Métamorphose, Orgueil, Frankenstein) ; **Dracula FR bloquée** ; candidates sous `work/` ([fiche](../../reports/rapport-livres-traductions-restantes.md)).
 
 **N4.10 — split par règle (15/12).** 2 règles vues (1 000 paires) : **20/20** et **98/98 exacts** sur elles ; **2 règles tenues : 0/20 et 0/98** (zéro-shot) ; toutes règles 16/20, 19/20, 98/98 ([fiche](../../reports/rapport-n4-10-split-regles.md)).
 
@@ -105,7 +107,7 @@
 |---|---|---|
 | portes | **112** (dont les portes I01–I12 + robustesse I07 + parité I10b 16/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1095** / **1580** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1097** / **1582** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **155** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -120,7 +122,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural q28** (100 % aléatoire / 99,28 % lexical ; bout en bout 400/400) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural** (gabarits 100 % / 99,28 % ; naturel F1 0,295/0,395, critère non atteint) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **I — les interactions** | **I09, I12 (partiels)** | `torch` absent pour une tête native DRVM ; FUSE/OntoWave/TLS différés | A5 clôture (repli A6–A8) |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
@@ -130,7 +132,7 @@ externes** et la **prochaine action**.
 ## Ce qui reste
 
 **N6.7** : table gelée ; reste la déclaration par un **tiers** et les OCR **français**. **Listes** : clos (le pas d'apprentissage décide ; le format vit par le bus).
-**N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** 100 % / 99,28 % ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
+**N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** gabarits 100 % / 99,28 % ; naturel F1 0,295/0,395 (critère non atteint) ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** ; **A8.3e** défaut à trancher.
 **I** : six fiches mesurées ; suite I04, I06, I07, I08.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).

@@ -23,6 +23,7 @@ import hashlib
 import json
 import pathlib
 import random
+import re
 import sys
 import time
 
@@ -358,6 +359,171 @@ def construire_corpus_riche(sortie: str | pathlib.Path, seed: int = 7):
     return meta
 
 
+# --------------------------------------------------------------------------- naturel
+
+def _phrases_litteraires(chemin: str | pathlib.Path, rng: random.Random):
+    """Phrases du corpus littéraire propre : paragraphes recollés, phrases ponctuées."""
+    texte = pathlib.Path(chemin).read_text(encoding="utf-8", errors="ignore")
+    paras = re.split(r"\n\s*\n", texte)
+    rng.shuffle(paras)
+    for para in paras:
+        p = " ".join(para.split())
+        for s in re.split(r"(?<=[.!?…])\s+", p):
+            s = s.strip().strip('"').strip("'")
+            if len(s) < 30 or len(s) > 140 or len(s.split()) < 5:
+                continue
+            if sum(ch.isalpha() for ch in s) / max(1, len(s)) < 0.65:
+                continue
+            if sum(ch.isdigit() for ch in s) > 3:
+                continue
+            if any(ch in s for ch in "\t{}[]<>|_`"):
+                continue
+            yield s
+
+
+def _jeu_reel_exclu() -> set[str]:
+    """Les 61 phrases réelles (gold-analyseur + 5 EN) : jamais dans l'entraînement."""
+    out = set()
+    g = RACINE / "tools/structures/donnees/gold-analyseur.json"
+    v2 = RACINE / "tools/tests/linguistique/gold_restitution_v2.json"
+    if g.exists():
+        out |= {normaliser(p["texte"]) for p in json.loads(g.read_text(encoding="utf-8"))["phrases"]}
+    if v2.exists():
+        out |= {normaliser(t["texte"]) for t in json.loads(v2.read_text(encoding="utf-8"))["textes"]
+                 if t.get("id") in ("f07", "f08", "f09", "f35", "f36")}
+    return out
+
+
+def construire_corpus_naturel(sortie: str | pathlib.Path, seed: int = 7,
+                              quotas: dict | None = None):
+    """Corpus naturel français : littérature propre (train/val/test par document) + UDHR.
+    Cibles = RSN neutre du N1 classique ; phrases des 61 réelles exclues ; longueur
+    totale Q+R <= 256 octets."""
+    sortie = pathlib.Path(sortie); sortie.mkdir(parents=True, exist_ok=True)
+    q = {"train": 4000, "val": 300, "test": 300, "test_udhr": 80}
+    if quotas:
+        q.update(quotas)
+    n1 = N1Surface(); rng = random.Random(seed)
+    exclus = _jeu_reel_exclu()
+    stats = {}; vus = set()
+    sources = {
+        "train": RACINE / "data/corpus_litt_propre/train.txt",
+        "val": RACINE / "data/corpus_litt_propre/val.txt",
+        "test": RACINE / "data/corpus_litt_propre/test.txt",
+    }
+    for jeu, cible_n in q.items():
+        if jeu == "test_udhr":
+            lignes_u = (RACINE / "data/udhr/_fra.txt").read_text(encoding="utf-8", errors="ignore").splitlines()
+            candidats = []
+            for ligne in lignes_u:
+                for s in re.split(r"(?<=[.!?…])\s+", ligne.strip()):
+                    s = s.strip()
+                    if s:
+                        candidats.append(s)
+            source = "data/udhr/_fra.txt"
+            gen = iter(candidats)
+        else:
+            source = str(sources[jeu].relative_to(RACINE))
+            gen = _phrases_litteraires(sources[jeu], rng)
+        lignes = []; essais = 0; refus = 0; trop_long = 0; interdits = 0; exclus_n = 0
+        cible_tot = 0
+        for s in gen:
+            if len(lignes) >= cible_n:
+                break
+            essais += 1
+            if essais > 200000:
+                break
+            cle = normaliser(s)
+            if cle in exclus:
+                exclus_n += 1; continue
+            if cle in vus:
+                continue
+            try:
+                occ = n1.encoder_texte(s, "naturel")
+            except RefusSurface:
+                refus += 1; continue
+            corps = [o["corps"] for o in occ]
+            try:
+                compact = rendre_compact(corps)
+            except ValueError:
+                interdits += 1; continue
+            longueur = len(("Q: " + s + "\nR: " + compact + "\n").encode("utf-8"))
+            if longueur > 256:
+                trop_long += 1; continue
+            vus.add(cle)
+            lignes.append({"id": f"nat-{jeu}-{len(lignes):05d}", "texte": s, "compact": compact,
+                           "corps": corps, "roles": sorted({c["role"] for c in corps}),
+                           "template": "naturel", "split": jeu, "longueur": longueur,
+                           "source": source})
+            cible_tot += 1
+        if jeu != "test_udhr":
+            rng.shuffle(lignes)
+        with (sortie / f"{jeu}.jsonl").open("w", encoding="utf-8") as f:
+            for item in lignes:
+                f.write(json.dumps(item, ensure_ascii=False) + "\n")
+        stats[jeu] = {"n": len(lignes), "essais": essais, "refus": refus,
+                      "trop_long": trop_long, "interdits": interdits,
+                      "exclus_reel": exclus_n, "source": source}
+    meta = {"schema": "drave.n1-neural.corpus-naturel", "version": 1, "date": "2026-12-16",
+            "seed": seed, "quotas": q, "stats": stats,
+            "format": "Q: phrase\nR: RSN1|role=forme>cible;...\n",
+            "exclusion": "les 61 phrases réelles (gold-analyseur + 5 EN) sont exclues du train",
+            "maxlen": 256}
+    (sortie / "corpus.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return meta
+
+
+def construire_corpus_reel(sortie: str | pathlib.Path, seed: int = 7):
+    """Corpus réel : phrases des golds réels (gold_reel, gold_gele, gold_json), hors les
+    61 phrases d'évaluation, cibles = RSN neutre du N1 classique, longueur <= 256."""
+    sortie = pathlib.Path(sortie); sortie.mkdir(parents=True, exist_ok=True)
+    n1 = N1Surface(); rng = random.Random(seed)
+    exclus = _jeu_reel_exclu(); vus = set(); lignes = []
+    stats = {}; refus = 0; trop_long = 0; interdits = 0; exclus_n = 0
+    fichiers = [
+        RACINE / "tools/tests/linguistique/gold_reel.json",
+        RACINE / "tools/tests/linguistique/gold_gele.json",
+        RACINE / "tools/tests/linguistique/gold.json",
+    ]
+    for f in fichiers:
+        if not f.exists(): continue
+        n0, e0, r0, l0, i0 = len(lignes), exclus_n, refus, trop_long, interdits
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for p in d.get("phrases", []):
+            s = p.get("texte") if isinstance(p, dict) else p
+            if not isinstance(s, str): continue
+            s = " ".join(s.split())
+            if not s: continue
+            cle = normaliser(s)
+            if cle in exclus: exclus_n += 1; continue
+            if cle in vus: continue
+            try: occ = n1.encoder_texte(s, "reel")
+            except RefusSurface: refus += 1; continue
+            corps = [o["corps"] for o in occ]
+            try: compact = rendre_compact(corps)
+            except ValueError: interdits += 1; continue
+            L = len(("Q: " + s + "\nR: " + compact + "\n").encode("utf-8"))
+            if L > 256: trop_long += 1; continue
+            vus.add(cle)
+            lignes.append({"id": f"reel-train-{len(lignes):05d}", "texte": s, "compact": compact,
+                           "corps": corps, "roles": sorted({c["role"] for c in corps}),
+                           "template": "reel_gold", "split": "train", "longueur": L,
+                           "source": str(f.relative_to(RACINE))})
+        stats[f.name] = {"n_ajoutes": len(lignes) - n0, "exclus": exclus_n - e0,
+                         "refus": refus - r0, "trop_long": trop_long - l0,
+                         "interdits": interdits - i0}
+    rng.shuffle(lignes)
+    with (sortie / "train.jsonl").open("w", encoding="utf-8") as f:
+        for r in lignes:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    meta = {"schema": "drave.n1-neural.corpus-reel", "version": 1, "date": "2026-12-16",
+            "seed": seed, "n": len(lignes), "stats": stats,
+            "exclusion": "les 61 phrases réelles d'évaluation sont exclues",
+            "format": "Q: phrase\nR: RSN1|role=forme>cible;...\n"}
+    (sortie / "corpus.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return meta
+
+
 # --------------------------------------------------------------------------- SFT / eval
 
 
@@ -675,6 +841,10 @@ def main():
     c.add_argument("--seed", type=int, default=7)
     cr = sp.add_parser("corpus-riche"); cr.add_argument("--sortie", default="work/n1-neural/corpus_riche")
     cr.add_argument("--seed", type=int, default=7)
+    cn = sp.add_parser("corpus-naturel"); cn.add_argument("--sortie", default="work/n1-neural/corpus_naturel")
+    cn.add_argument("--seed", type=int, default=7)
+    crel = sp.add_parser("corpus-reel"); crel.add_argument("--sortie", default="work/n1-neural/corpus_reel")
+    crel.add_argument("--seed", type=int, default=7)
     s = sp.add_parser("sft")
     s.add_argument("--init", required=True); s.add_argument("--train", required=True)
     s.add_argument("--sortie", required=True); s.add_argument("--pas", type=int, default=4000)
@@ -702,6 +872,12 @@ def main():
     elif a.cmd == "corpus-riche":
         meta = construire_corpus_riche(a.sortie, a.seed)
         print(json.dumps({k: v for k, v in meta["stats"].items() if k.endswith("/total")}, ensure_ascii=False, indent=1))
+    elif a.cmd == "corpus-naturel":
+        meta = construire_corpus_naturel(a.sortie, a.seed)
+        print(json.dumps(meta["stats"], ensure_ascii=False, indent=1))
+    elif a.cmd == "corpus-reel":
+        meta = construire_corpus_reel(a.sortie, a.seed)
+        print(json.dumps(meta["stats"], ensure_ascii=False, indent=1))
     elif a.cmd == "sft":
         meta = sft(a.train, a.init, a.sortie, a.pas, a.lot, a.lr, a.maxlen, a.seed,
                    a.device, a.eval_tous, a.val)

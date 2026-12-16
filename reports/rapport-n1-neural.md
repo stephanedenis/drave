@@ -118,6 +118,8 @@ un corpus naturel. Bout en bout rich (q28 16k, 200 phrases) : N1 199/200 (99,5 %
 174/200 (87 %) = référence classique 174/200 (87 %, les gabarits de question N1 ne couvrent pas
 les prédicats riches) : aucune perte due au neural.
 
+**Suite naturelle (16/12)** : [`rapport-n1-neural-naturel.md`](rapport-n1-neural-naturel.md) — F1 0,295 littérature / 0,395 réel61, exact 5,2–9,8 %, critère non atteint, N1 classique reste le défaut.
+
 ## Fichiers et reproduction
 
 - Code : [`../tools/n1_neural_rsn.py`](../tools/n1_neural_rsn.py) (corpus, `RSN1`, SFT, évaluations

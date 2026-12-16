@@ -1,0 +1,2211 @@
+{
+ "schema": "drave.n1-neural-naturel",
+ "version": 1,
+ "date": "2026-12-16",
+ "ligne": "N — N1 neural sur texte naturel (corpus littéraire + golds réels)",
+ "corpus": {
+  "corpus_naturel": {
+   "schema": "drave.n1-neural.corpus-naturel",
+   "version": 1,
+   "date": "2026-12-16",
+   "seed": 7,
+   "quotas": {
+    "train": 4000,
+    "val": 300,
+    "test": 300,
+    "test_udhr": 80
+   },
+   "stats": {
+    "train": {
+     "n": 4000,
+     "essais": 7589,
+     "refus": 128,
+     "trop_long": 3461,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/corpus_litt_propre/train.txt"
+    },
+    "val": {
+     "n": 300,
+     "essais": 570,
+     "refus": 9,
+     "trop_long": 261,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/corpus_litt_propre/val.txt"
+    },
+    "test": {
+     "n": 300,
+     "essais": 616,
+     "refus": 10,
+     "trop_long": 306,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/corpus_litt_propre/test.txt"
+    },
+    "test_udhr": {
+     "n": 7,
+     "essais": 60,
+     "refus": 0,
+     "trop_long": 53,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/udhr/_fra.txt"
+    }
+   },
+   "format": "Q: phrase\nR: RSN1|role=forme>cible;...\n",
+   "exclusion": "les 61 phrases réelles (gold-analyseur + 5 EN) sont exclues du train",
+   "maxlen": 256
+  },
+  "corpus_naturel_grand": {
+   "schema": "drave.n1-neural.corpus-naturel",
+   "version": 1,
+   "date": "2026-12-16",
+   "seed": 7,
+   "quotas": {
+    "train": 16000,
+    "val": 500,
+    "test": 500,
+    "test_udhr": 7
+   },
+   "stats": {
+    "train": {
+     "n": 16000,
+     "essais": 30356,
+     "refus": 522,
+     "trop_long": 13766,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/corpus_litt_propre/train.txt"
+    },
+    "val": {
+     "n": 500,
+     "essais": 953,
+     "refus": 19,
+     "trop_long": 433,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/corpus_litt_propre/val.txt"
+    },
+    "test": {
+     "n": 500,
+     "essais": 1042,
+     "refus": 24,
+     "trop_long": 513,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/corpus_litt_propre/test.txt"
+    },
+    "test_udhr": {
+     "n": 7,
+     "essais": 49,
+     "refus": 0,
+     "trop_long": 42,
+     "interdits": 0,
+     "exclus_reel": 0,
+     "source": "data/udhr/_fra.txt"
+    }
+   },
+   "format": "Q: phrase\nR: RSN1|role=forme>cible;...\n",
+   "exclusion": "les 61 phrases réelles (gold-analyseur + 5 EN) sont exclues du train",
+   "maxlen": 256
+  },
+  "corpus_reel": {
+   "schema": "drave.n1-neural.corpus-reel",
+   "version": 1,
+   "date": "2026-12-16",
+   "seed": 7,
+   "n": 556,
+   "stats": {
+    "gold_reel.json": {
+     "n_ajoutes": 397,
+     "exclus": 2,
+     "refus": 29,
+     "trop_long": 0,
+     "interdits": 0
+    },
+    "gold_gele.json": {
+     "n_ajoutes": 159,
+     "exclus": 7,
+     "refus": 43,
+     "trop_long": 1,
+     "interdits": 0
+    },
+    "gold.json": {
+     "n_ajoutes": 0,
+     "exclus": 5,
+     "refus": 1,
+     "trop_long": 0,
+     "interdits": 0
+    }
+   },
+   "exclusion": "les 61 phrases réelles d'évaluation sont exclues",
+   "format": "Q: phrase\nR: RSN1|role=forme>cible;...\n"
+  }
+ },
+ "runs": {
+  "q28_nat_continue_lr5e5_16000.pt": {
+   "init": "work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt",
+   "train": "work/n1-neural/corpus_naturel/train.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 4000,
+   "duree_s": 2731.4,
+   "maxlen": 272
+  },
+  "q28_nat_grand_continue_24000.pt": {
+   "init": "work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt",
+   "train": "work/n1-neural/corpus_naturel_grand/train.jsonl",
+   "pas": 24000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 16000,
+   "duree_s": 3409.5,
+   "maxlen": 272
+  },
+  "q28_nat_grand_mix_16000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_naturel_grand/train_mix.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 16000,
+   "duree_s": 2642.2,
+   "maxlen": 272
+  },
+  "q28_nat_mix_lr5e5_16000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_naturel/train_mix.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 4000,
+   "duree_s": 2219.7,
+   "maxlen": 272
+  },
+  "q28_reel_mix_lr5e5_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_reel/train_mix.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 2196,
+   "duree_s": 1191.7,
+   "maxlen": 264
+  },
+  "q28_reel_only_lr5e5_8000.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_reel/train_only.jsonl",
+   "pas": 8000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 1,
+   "paires": 556,
+   "duree_s": 798.0,
+   "maxlen": 264
+  }
+ },
+ "evals": {
+  "34m_riche_l1_4000_reel64": {
+   "n": 61,
+   "exact": 3,
+   "exact_taux": 0.0492,
+   "parse": 58,
+   "parse_taux": 0.9508,
+   "f1_faits": 0.0958,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 3,
+     "parse": 58,
+     "exact_taux": 0.0492,
+     "parse_taux": 0.9508
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>de;lieu=dort sur le toit>de;predicat=de>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=l'ai>vu;patient=l'homme>l'homme;predicat=avec>l'homme",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;patient=le parc>femme;predicat=a vu>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=la couru>pour;aite;lieu=bus le bus>couru;predicat=a trape>couru",
+     "parse": false
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=lon a parlé>à de;lieu=son projet>à parlé;predicat=à marie>parlé",
+     "parse": true
+    }
+   ]
+  },
+  "base_q28_naturel": {
+   "n": 100,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 0,
+   "parse_taux": 0.0,
+   "f1_faits": 0.0,
+   "par_template": {
+    "naturel": {
+     "n": 100,
+     "exact": 0,
+     "parse": 0,
+     "exact_taux": 0.0,
+     "parse_taux": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00019",
+     "texte": "Je crois que la mienne est ainsi.",
+     "attendu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>crois",
+     "obtenu": "Je crois de corde est un film américain réalisé par John Williams et sorti en 1993. Synopsis Le film est un film américain réalisé par John Williams et sorti en",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00142",
+     "texte": "Et puis, la maladie s'aggravait, il fallait une garde.",
+     "attendu": "RSN1|agent=il>fallait;patient=la maladie s'aggravait>fallait;patient=une garde>s'aggravait",
+     "obtenu": "Et the Beat () est un film américain réalisé par David Barrett, sorti en 1996. Synopsis En 1996, le film a été remplacé par un coup de foudre de la maladie de l",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00272",
+     "texte": "Les hommes peuvent fatiguer de leur constance, les femmes jamais.",
+     "attendu": "RSN1|agent=les hommes>peuvent;patient=les femmes jamais>constance;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes",
+     "obtenu": "Andrew Martin (né le à San Francisco) est un joueur professionnel de hockey sur glace. Il évolue au poste d'ailier droit au centre de formation de l'Arkansas Ch",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00058",
+     "texte": "Milady bondit hors de son lit et alla ouvrir.",
+     "attendu": "RSN1|predicat=alla ouvrir>lit;theme=de son lit>hors;theme=de son lit et alla>ouvrir",
+     "obtenu": "Milady (en ) est un village du Cameroun situé dans la province du Sandar, dans le département de Maubourge. Il fait partie de la commune de Saint-Pétersbourg de",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00130",
+     "texte": "La consigne était absolue, on redoutait les accidents les plus graves.",
+     "attendu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents les plus graves>consigne;predicat=était absolue>consigne",
+     "obtenu": "The Star Wars est un film américain réalisé par John Williams et sorti en 1969. Synopsis Le film est un film américain réalisé par John Williams et sorti en 196",
+     "parse": false
+    }
+   ]
+  },
+  "base_q28_naturel_g1": {
+   "n": 100,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 0,
+   "parse_taux": 0.0,
+   "f1_faits": 0.0,
+   "par_template": {
+    "naturel": {
+     "n": 100,
+     "exact": 0,
+     "parse": 0,
+     "exact_taux": 0.0,
+     "parse_taux": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00019",
+     "texte": "Je crois que la mienne est ainsi.",
+     "attendu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>crois",
+     "obtenu": "Je crois de corde est un film américain réalisé par John Williams et sorti en 1993. Synopsis Le film est un film américain réalisé par John Williams et sorti en",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00142",
+     "texte": "Et puis, la maladie s'aggravait, il fallait une garde.",
+     "attendu": "RSN1|agent=il>fallait;patient=la maladie s'aggravait>fallait;patient=une garde>s'aggravait",
+     "obtenu": "Et the Beat () est un film américain réalisé par David Barrett, sorti en 1996. Synopsis En 1996, le film a été remplacé par un coup de foudre de la maladie de l",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00272",
+     "texte": "Les hommes peuvent fatiguer de leur constance, les femmes jamais.",
+     "attendu": "RSN1|agent=les hommes>peuvent;patient=les femmes jamais>constance;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes",
+     "obtenu": "Andrew Martin (né le à San Francisco) est un joueur professionnel de hockey sur glace. Il évolue au poste d'ailier droit au centre de formation de l'Arkansas Ch",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00058",
+     "texte": "Milady bondit hors de son lit et alla ouvrir.",
+     "attendu": "RSN1|predicat=alla ouvrir>lit;theme=de son lit>hors;theme=de son lit et alla>ouvrir",
+     "obtenu": "Milady (en ) est un village du Cameroun situé dans la province du Sandar, dans le département de Maubourge. Il fait partie de la commune de Saint-Pétersbourg de",
+     "parse": false
+    },
+    {
+     "id": "nat-test-00130",
+     "texte": "La consigne était absolue, on redoutait les accidents les plus graves.",
+     "attendu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents les plus graves>consigne;predicat=était absolue>consigne",
+     "obtenu": "The Star Wars est un film américain réalisé par John Williams et sorti en 1969. Synopsis Le film est un film américain réalisé par John Williams et sorti en 196",
+     "parse": false
+    }
+   ]
+  },
+  "base_q28_reel64": {
+   "n": 61,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 0,
+   "parse_taux": 0.0,
+   "f1_faits": 0.0,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 0,
+     "parse": 0,
+     "exact_taux": 0.0,
+     "parse_taux": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the St",
+     "parse": false
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "Je ne suis pas de change de nom et de change de nom et de change de nom et de change de nom et de change de nom et de change de nom et de change de nom et de ch",
+     "parse": false
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the St",
+     "parse": false
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "The Star Wars (né le à San Francisco en Californie) est un joueur américain de basket-ball des moins de 20 ans au Canada. Il a été le premier joueur de basket-b",
+     "parse": false
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the St",
+     "parse": false
+    }
+   ]
+  },
+  "base_q28_reel64_g1": {
+   "n": 61,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 0,
+   "parse_taux": 0.0,
+   "f1_faits": 0.0,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 0,
+     "parse": 0,
+     "exact_taux": 0.0,
+     "parse_taux": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the St",
+     "parse": false
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "Je ne suis pas de change de nom et de change de nom et de change de nom et de change de nom et de change de nom et de change de nom et de change de nom et de ch",
+     "parse": false
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the St",
+     "parse": false
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "The Star Wars (né le à San Francisco en Californie) est un joueur américain de basket-ball des moins de 20 ans au Canada. Il a été le premier joueur de basket-b",
+     "parse": false
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "The Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the Street of the St",
+     "parse": false
+    }
+   ]
+  },
+  "q28_grand_lr5e5_16000_reel64": {
+   "n": 61,
+   "exact": 2,
+   "exact_taux": 0.0328,
+   "parse": 52,
+   "parse_taux": 0.8525,
+   "f1_faits": 0.075,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 2,
+     "parse": 52,
+     "exact_taux": 0.0328,
+     "parse_taux": 0.8525
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>de;lieu=serveille>de;predicat=de>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=l'ai>vu;lieu=au l'homme>avec;predicat=vu>l'ai",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>aaaaaaaaaaaalllllle;lieu=dans le parc>aaaalllle;predicat=aalle>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=le agent=le agent>pour;lieu=atraperterre le bus>pour;predicat=pour>agent",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=le la larlé>à larie;lieu=de son projet>à larie;predicat=à larie>larlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_continue_naturel": {
+   "n": 300,
+   "exact": 4,
+   "exact_taux": 0.0133,
+   "parse": 298,
+   "parse_taux": 0.9933,
+   "f1_faits": 0.1723,
+   "par_template": {
+    "naturel": {
+     "n": 300,
+     "exact": 4,
+     "parse": 298,
+     "exact_taux": 0.0133,
+     "parse_taux": 0.9933
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00019",
+     "texte": "Je crois que la mienne est ainsi.",
+     "attendu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>crois",
+     "obtenu": "RSN1|agent=je>crois;contenu=que la mienne est ainsi>crois;predicat=est ainsi>crois",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00142",
+     "texte": "Et puis, la maladie s'aggravait, il fallait une garde.",
+     "attendu": "RSN1|agent=il>fallait;patient=la maladie s'aggravait>fallait;patient=une garde>s'aggravait",
+     "obtenu": "RSN1|agent=il>fallait;agent=la maladie>fallait;groupe nominal=la maladie s'aggravait>fallait;patient=la maladie s'aggravait>fallait;predicat=s'aggravait>s'aggra",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00272",
+     "texte": "Les hommes peuvent fatiguer de leur constance, les femmes jamais.",
+     "attendu": "RSN1|agent=les hommes>peuvent;patient=les femmes jamais>constance;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes",
+     "obtenu": "RSN1|agent=les hommes>peuvent;patient=les femmes>hommes;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes;theme=de leur>fatiguer",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00058",
+     "texte": "Milady bondit hors de son lit et alla ouvrir.",
+     "attendu": "RSN1|predicat=alla ouvrir>lit;theme=de son lit>hors;theme=de son lit et alla>ouvrir",
+     "obtenu": "RSN1|predicat=alla ouvrir>bondit;theme=de son lit et alla ouvrir>bondit;theme=de son lit et alla ouvrir>bondit",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00130",
+     "texte": "La consigne était absolue, on redoutait les accidents les plus graves.",
+     "attendu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents les plus graves>consigne;predicat=était absolue>consigne",
+     "obtenu": "RSN1|agent=on>redoutait;patient=les accidents les plus graves>absolue;patient=les accidents les plus graves>absolue;patient=les accidents les plus graves>absolu",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_continue_reel64": {
+   "n": 61,
+   "exact": 1,
+   "exact_taux": 0.0164,
+   "parse": 60,
+   "parse_taux": 0.9836,
+   "f1_faits": 0.2281,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 1,
+     "parse": 60,
+     "exact_taux": 0.0164,
+     "parse_taux": 0.9836
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>voisine;lieu=sur le toit se réveille>voisine;qualite=qui dort sur le toit se réveille>voisine;theme=de la voisine qui dort sur le toit>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|attribut=avec le télescope>vu;patient=l'homme>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;lieu=dans le parc>a;patient=l'homme>femme;predicat=a>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>couru;patient=le bus>attraper",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_continue_template_lexical": {
+   "n": 200,
+   "exact": 11,
+   "exact_taux": 0.055,
+   "parse": 196,
+   "parse_taux": 0.98,
+   "f1_faits": 0.2897,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 5,
+     "parse": 57,
+     "exact_taux": 0.0877,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 1,
+     "parse": 62,
+     "exact_taux": 0.0156,
+     "parse_taux": 0.9688
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 3,
+     "parse": 50,
+     "exact_taux": 0.0588,
+     "parse_taux": 0.9804
+    },
+    "intr": {
+     "n": 28,
+     "exact": 2,
+     "parse": 27,
+     "exact_taux": 0.0714,
+     "parse_taux": 0.9643
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00346",
+     "texte": "La couturière danse sur le chemin.",
+     "attendu": "RSN1|agent=la couturière>danse;lieu=sur le chemin>danse;predicat=danse>couturière",
+     "obtenu": "RSN1|lieu=sur le chemin>la couturière;qualite=sur le chemin>couturière",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00941",
+     "texte": "Le capitaine cherche un tableau.",
+     "attendu": "RSN1|agent=le capitaine>cherche;patient=un tableau>capitaine;predicat=cherche>capitaine",
+     "obtenu": "RSN1|agent=le capitaine cherche>cherche;groupe nominal=le capitaine cherche>cherche;patient=un tableau>cherche",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|lieu=vers la mer>crie;patient=la mer>chat;predicat=crie>mer",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00928",
+     "texte": "Le juge voit le tapis.",
+     "attendu": "RSN1|agent=le juge>voit;patient=le tapis>juge;predicat=voit>juge",
+     "obtenu": "RSN1|agent=le juge voit>le;patient=le tapis>le",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00459",
+     "texte": "Le voyageur reste à la maison.",
+     "attendu": "RSN1|agent=le voyageur>reste;lieu=à la maison>reste;predicat=reste>voyageur",
+     "obtenu": "RSN1|agent=le voyageur>au;destinataire=à la maison>au;destinataire=à la maison>au;destinataire=à la maison>au;destinataire=à la maison>au;destinataire=à la mais",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_continue_template_random": {
+   "n": 200,
+   "exact": 25,
+   "exact_taux": 0.125,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3766,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 2,
+     "parse": 54,
+     "exact_taux": 0.037,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 3,
+     "parse": 46,
+     "exact_taux": 0.0652,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 18,
+     "parse": 55,
+     "exact_taux": 0.3273,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 2,
+     "parse": 45,
+     "exact_taux": 0.0444,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00874",
+     "texte": "Le lion est dans le lit.",
+     "attendu": "RSN1|agent=le lion>est;lieu=dans le lit>est;predicat=est>lion",
+     "obtenu": "RSN1|agent=le lion>est;lieu=dans le lit>est;predicat=est>lit;temps=dans le lit>est;theme=dans le lit>est",
+     "parse": true
+    },
+    {
+     "id": "test_random-00630",
+     "texte": "La cliente montre une lettre.",
+     "attendu": "RSN1|agent=la cliente>montre;patient=une lettre>cliente;predicat=montre>cliente",
+     "obtenu": "RSN1|agent=la cliente>montre;patient=une lettre>cliente",
+     "parse": true
+    },
+    {
+     "id": "test_random-00132",
+     "texte": "Le pharmacien danse.",
+     "attendu": "RSN1|agent=le pharmacien>danse;predicat=danse>pharmacien",
+     "obtenu": "RSN1|agent=le pharmacien>danse;predicat=danse>pharmacien;predicat=pharmacien>pharmacien;predicat=danse>pharmacien",
+     "parse": true
+    },
+    {
+     "id": "test_random-00582",
+     "texte": "La passagère prend une carotte.",
+     "attendu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=prend>passagère",
+     "obtenu": "RSN1|agent=la passagère prend>carotte;groupe nominal=une carotte>carotte;patient=une carotte>passagère;predicat=prend>prend",
+     "parse": true
+    },
+    {
+     "id": "test_random-00843",
+     "texte": "Le musicien est dans le parc.",
+     "attendu": "RSN1|agent=le musicien>est;lieu=dans le parc>est;predicat=est>musicien",
+     "obtenu": "RSN1|agent=le musicien est dans le parc>est;lieu=dans le parc>est;predicat=est>musicien;qualite=parc>musicien;temps=est>est",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_naturel": {
+   "n": 500,
+   "exact": 26,
+   "exact_taux": 0.052,
+   "parse": 498,
+   "parse_taux": 0.996,
+   "f1_faits": 0.2949,
+   "par_template": {
+    "naturel": {
+     "n": 500,
+     "exact": 26,
+     "parse": 498,
+     "exact_taux": 0.052,
+     "parse_taux": 0.996
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00437",
+     "texte": "mendiant n'est point un mot qu'on puisse appliquer à Polacco.",
+     "attendu": "RSN1|destinataire=à polacco>appliquer;groupe nominal=un mot qu'on puisse>point;patient=un mot>point;qualite=qu'on puisse appliquer à polacco>mot",
+     "obtenu": "RSN1|agent=mendiant>point;patient=un mot>point;predicat=appliquer à polacco>mot;qualite=qu'on puisse appliquer à polacco>mot;qualite=que on puisse appliquer à p",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00180",
+     "texte": "— Sancho, Sancho —respondió don Quijote—, tiempos hay de burlar, y tiempos donde caen y parecen mal las burlas.",
+     "attendu": "RSN1|theme=de burlar>burlas",
+     "obtenu": "RSN1|theme=de burlar>las",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00129",
+     "texte": "Sauté comme si Ayrton eût mis le feu aux poudres!",
+     "attendu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>sauté",
+     "obtenu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>sauté;complément=comme si ayrton eût>mis",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00318",
+     "texte": "Godeau, évêque de Vence; car ils sont originairement de M.",
+     "attendu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>évêque;predicat=évêque>godeau;theme=de m>originairement;theme=de vence>évêque",
+     "obtenu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>originairement;theme=de vence>ils;theme=de m>originairement",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00278",
+     "texte": "On était aux premiers jours d’octobre.",
+     "attendu": "RSN1|agent=on>jours;destinataire=aux premiers>jours;lieu=aux premiers jours>était",
+     "obtenu": "RSN1|agent=on>était;lieu=aux premiers jours>était;lieu=aux premiers jours>était",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_reel64": {
+   "n": 61,
+   "exact": 4,
+   "exact_taux": 0.0656,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3953,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 4,
+     "parse": 61,
+     "exact_taux": 0.0656,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>réveille;qualite=qui dort sur le toit se réveille>voisine;qualité=qui dort sur le toit se>réveille",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|attribut=avec le télescope>vu;moyen=avec le télescope>vu;patient=l'homme>vu;predicat=avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a>l'homme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>attraper;but=pour attraper le bus>attraper;patient=le bus>attraper",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;but=à marie de son projet>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_template_lexical": {
+   "n": 200,
+   "exact": 12,
+   "exact_taux": 0.06,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.2937,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 0,
+     "parse": 57,
+     "exact_taux": 0.0,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 1,
+     "parse": 64,
+     "exact_taux": 0.0156,
+     "parse_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 7,
+     "parse": 51,
+     "exact_taux": 0.1373,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 4,
+     "parse": 28,
+     "exact_taux": 0.1429,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00346",
+     "texte": "La couturière danse sur le chemin.",
+     "attendu": "RSN1|agent=la couturière>danse;lieu=sur le chemin>danse;predicat=danse>couturière",
+     "obtenu": "RSN1|lieu=sur le chemin>couturière",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00941",
+     "texte": "Le capitaine cherche un tableau.",
+     "attendu": "RSN1|agent=le capitaine>cherche;patient=un tableau>capitaine;predicat=cherche>capitaine",
+     "obtenu": "RSN1|agent=le capitaine cherche un tableau>cherche;predicat=cherche>tableau",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|agent=le chat crie vers la mer>vers;lieu=vers la mer>vers;lieu=vers la mer>vers;predicat=crie vers>mer",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00928",
+     "texte": "Le juge voit le tapis.",
+     "attendu": "RSN1|agent=le juge>voit;patient=le tapis>juge;predicat=voit>juge",
+     "obtenu": "RSN1|agent=le juge>voit;patient=le tapis>voit;predicat=voit>tapis",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00459",
+     "texte": "Le voyageur reste à la maison.",
+     "attendu": "RSN1|agent=le voyageur>reste;lieu=à la maison>reste;predicat=reste>voyageur",
+     "obtenu": "RSN1|agent=le voyageur reste>reste;destinataire=à la maison>reste;predicat=reste>maison",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_continue_template_random": {
+   "n": 200,
+   "exact": 20,
+   "exact_taux": 0.1,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3303,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 10,
+     "parse": 54,
+     "exact_taux": 0.1852,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 1,
+     "parse": 46,
+     "exact_taux": 0.0217,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 7,
+     "parse": 55,
+     "exact_taux": 0.1273,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 2,
+     "parse": 45,
+     "exact_taux": 0.0444,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00874",
+     "texte": "Le lion est dans le lit.",
+     "attendu": "RSN1|agent=le lion>est;lieu=dans le lit>est;predicat=est>lion",
+     "obtenu": "RSN1|agent=le lion>lit;lieu=dans le lit>lit;predicat=est>lion",
+     "parse": true
+    },
+    {
+     "id": "test_random-00630",
+     "texte": "La cliente montre une lettre.",
+     "attendu": "RSN1|agent=la cliente>montre;patient=une lettre>cliente;predicat=montre>cliente",
+     "obtenu": "RSN1|agent=la cliente montre une lettre>montre;agent=montre une lettre>montre;groupe nominal=la cliente>montre;patient=une lettre>montre;predicat=montre>lettre",
+     "parse": true
+    },
+    {
+     "id": "test_random-00575",
+     "texte": "La princesse prend la rue.",
+     "attendu": "RSN1|agent=la princesse>prend;patient=la rue>princesse;predicat=prend>princesse",
+     "obtenu": "RSN1|agent=la princesse prend la rue>prend;groupe nominal=la princesse prend>prend;patient=la rue>princesse;predicat=prend>princesse",
+     "parse": true
+    },
+    {
+     "id": "test_random-00582",
+     "texte": "La passagère prend une carotte.",
+     "attendu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=prend>passagère",
+     "obtenu": "RSN1|agent=la passagère prend une carotte>prend;groupe nominal=la passagère prend>prend;patient=une carotte>prend;predicat=prend>carotte",
+     "parse": true
+    },
+    {
+     "id": "test_random-00843",
+     "texte": "Le musicien est dans le parc.",
+     "attendu": "RSN1|agent=le musicien>est;lieu=dans le parc>est;predicat=est>musicien",
+     "obtenu": "RSN1|agent=le musicien>parc;lieu=dans le parc>parc;predicat=est>musicien",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_naturel": {
+   "n": 500,
+   "exact": 26,
+   "exact_taux": 0.052,
+   "parse": 498,
+   "parse_taux": 0.996,
+   "f1_faits": 0.2453,
+   "par_template": {
+    "naturel": {
+     "n": 500,
+     "exact": 26,
+     "parse": 498,
+     "exact_taux": 0.052,
+     "parse_taux": 0.996
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00437",
+     "texte": "mendiant n'est point un mot qu'on puisse appliquer à Polacco.",
+     "attendu": "RSN1|destinataire=à polacco>appliquer;groupe nominal=un mot qu'on puisse>point;patient=un mot>point;qualite=qu'on puisse appliquer à polacco>mot",
+     "obtenu": "RSN1|agent=mendiant>point;groupe nominal=un mot qu'on puisse>appliquer;patient=un mot>point;predicat=appliquer>mot;qualité=qu'on puisse appliquer à polacco>appl",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00180",
+     "texte": "— Sancho, Sancho —respondió don Quijote—, tiempos hay de burlar, y tiempos donde caen y parecen mal las burlas.",
+     "attendu": "RSN1|theme=de burlar>burlas",
+     "obtenu": "RSN1|groupe nominal=la quijote>hay;theme=de burlar>tiempos",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00129",
+     "texte": "Sauté comme si Ayrton eût mis le feu aux poudres!",
+     "attendu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>sauté",
+     "obtenu": "RSN1|cause=comme si ayrton eût mis le feu aux poudres>feu",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00318",
+     "texte": "Godeau, évêque de Vence; car ils sont originairement de M.",
+     "attendu": "RSN1|agent=ils>originairement;complément=car ils sont originairement de m>évêque;predicat=évêque>godeau;theme=de m>originairement;theme=de vence>évêque",
+     "obtenu": "RSN1|agent=ils>originairement;complément=car ils sont originaire de vence>originairement;theme=de vence>originairement",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00278",
+     "texte": "On était aux premiers jours d’octobre.",
+     "attendu": "RSN1|agent=on>jours;destinataire=aux premiers>jours;lieu=aux premiers jours>était",
+     "obtenu": "RSN1|agent=on>jours;destinataire=aux premiers>jours;destinataire=aux premiers>jours;destinataire=à jours>jours",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_reel64": {
+   "n": 61,
+   "exact": 5,
+   "exact_taux": 0.082,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3867,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 5,
+     "parse": 61,
+     "exact_taux": 0.082,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>voisine;possession=de la voisine>réveille;qualite=qui dort sur le toit se réveille>voisine;theme=de la voisine>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai>vu;agent=le télescope>vu;complement=d'homme avec le télescope>vu;groupe nominal=l'homme>vu;moyen=avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;predicat=a vu>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>couru;patient=le bus>couru",
+     "parse": true
+    },
+    {
+     "id": "reel-05",
+     "texte": "Elle a dit qu'elle viendrait hier.",
+     "attendu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;contenu=qu'elle viendrait>dit;temps=hier>dit",
+     "obtenu": "RSN1|agent=elle>dit;complément=qu'elle viendrait hier>dit;groupe nominal=qu'elle viendrait>dit;predicat=viendrait hier>viendrait",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_template_lexical": {
+   "n": 200,
+   "exact": 197,
+   "exact_taux": 0.985,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9913,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 55,
+     "parse": 57,
+     "exact_taux": 0.9649,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 64,
+     "parse": 64,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 50,
+     "parse": 51,
+     "exact_taux": 0.9804,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 28,
+     "parse": 28,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|agent=le chat>vers;lieu=vers la mer>vers;predicat=crie vers>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01076",
+     "texte": "La sorcière est au village.",
+     "attendu": "RSN1|agent=la sorcière>au;lieu=au village>est;predicat=est>sorcière",
+     "obtenu": "RSN1|agent=la sorcière>est;lieu=au village>est;predicat=est>sorcière",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00375",
+     "texte": "Le dragon arrive sur le chemin.",
+     "attendu": "RSN1|agent=le dragon>arrive;lieu=sur le chemin>arrive;predicat=arrive>dragon",
+     "obtenu": "RSN1|agent=le dragon>arrive;lieu=sur le chemin>arrive;predicat=arrive sur le chemin>dragon",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_grand_mix_template_random": {
+   "n": 200,
+   "exact": 193,
+   "exact_taux": 0.965,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9835,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 52,
+     "parse": 54,
+     "exact_taux": 0.963,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 44,
+     "parse": 46,
+     "exact_taux": 0.9565,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 55,
+     "parse": 55,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 42,
+     "parse": 45,
+     "exact_taux": 0.9333,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00582",
+     "texte": "La passagère prend une carotte.",
+     "attendu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=prend>passagère",
+     "obtenu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=prend>carotte",
+     "parse": true
+    },
+    {
+     "id": "test_random-00261",
+     "texte": "Le singe arrive dans le jardin.",
+     "attendu": "RSN1|agent=le singe>arrive;lieu=dans le jardin>arrive;predicat=arrive>singe",
+     "obtenu": "RSN1|agent=le singe>arrive;lieu=dans le jardin>arrive;predicat=arrive dans le jardin>singe",
+     "parse": true
+    },
+    {
+     "id": "test_random-00445",
+     "texte": "Le pompier reste vers la mer.",
+     "attendu": "RSN1|agent=le pompier>reste;lieu=vers la mer>reste;predicat=reste>pompier",
+     "obtenu": "RSN1|agent=le pompier>vers;lieu=vers la mer>vers;predicat=vers>pompier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00584",
+     "texte": "La grenouille mange un verre.",
+     "attendu": "RSN1|agent=la grenouille>mange;patient=un verre>grenouille;predicat=mange>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>mange;patient=un verre>grenouille;predicat=un verre>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_random-00808",
+     "texte": "Le roi est au village.",
+     "attendu": "RSN1|agent=le roi>au;lieu=au village>est;predicat=est>roi",
+     "obtenu": "RSN1|agent=le roi>est;lieu=au village>est;predicat=est>roi",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_mix_naturel": {
+   "n": 300,
+   "exact": 4,
+   "exact_taux": 0.0133,
+   "parse": 296,
+   "parse_taux": 0.9867,
+   "f1_faits": 0.1596,
+   "par_template": {
+    "naturel": {
+     "n": 300,
+     "exact": 4,
+     "parse": 296,
+     "exact_taux": 0.0133,
+     "parse_taux": 0.9867
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00019",
+     "texte": "Je crois que la mienne est ainsi.",
+     "attendu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>crois",
+     "obtenu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00142",
+     "texte": "Et puis, la maladie s'aggravait, il fallait une garde.",
+     "attendu": "RSN1|agent=il>fallait;patient=la maladie s'aggravait>fallait;patient=une garde>s'aggravait",
+     "obtenu": "RSN1|agent=et puis>fallait;patient=la maladie>fallait;patient=une garde>fallait;predicat=il fallait>s'aggravait",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00272",
+     "texte": "Les hommes peuvent fatiguer de leur constance, les femmes jamais.",
+     "attendu": "RSN1|agent=les hommes>peuvent;patient=les femmes jamais>constance;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes",
+     "obtenu": "RSN1|agent=les hommes>peuvent;patient=les femmes>peuvent;possession=de leur constance>peuvent;predicat=fatiguer>peuvent;theme=de leur constance>euvent",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00058",
+     "texte": "Milady bondit hors de son lit et alla ouvrir.",
+     "attendu": "RSN1|predicat=alla ouvrir>lit;theme=de son lit>hors;theme=de son lit et alla>ouvrir",
+     "obtenu": "RSN1|theme=de son lit et alla ouvrir>hors",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00130",
+     "texte": "La consigne était absolue, on redoutait les accidents les plus graves.",
+     "attendu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents les plus graves>consigne;predicat=était absolue>consigne",
+     "obtenu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents>consigne;predicat=on>consigne;predicat=était absolue>consigne",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_mix_reel64": {
+   "n": 61,
+   "exact": 3,
+   "exact_taux": 0.0492,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.2611,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 3,
+     "parse": 61,
+     "exact_taux": 0.0492,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>se;lieu=sur le toit>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit se réveille>voisine",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai vu>vu;agent=j'ai vu l'homme avec le télescope>vu;agent=vu>l'homme;groupe nominal=l'homme>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>a;lieu=dans le parc>a;predicat=a>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>attraper;but=pour attraper>attraper;patient=le bus>attraper;predicat=attraper>attraper",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;theme=de son projet>parlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_mix_template_lexical": {
+   "n": 200,
+   "exact": 191,
+   "exact_taux": 0.955,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9825,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 54,
+     "parse": 57,
+     "exact_taux": 0.9474,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 61,
+     "parse": 64,
+     "exact_taux": 0.9531,
+     "parse_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 51,
+     "parse": 51,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 25,
+     "parse": 28,
+     "exact_taux": 0.8929,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00016",
+     "texte": "Le chevalier chante.",
+     "attendu": "RSN1|agent=le chevalier>chante;predicat=chante>chevalier",
+     "obtenu": "RSN1|agent=le cheval>chante;predicat=chante>chevalier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00912",
+     "texte": "La grenouille regarde le fromage.",
+     "attendu": "RSN1|agent=la grenouille>regarde;patient=le fromage>grenouille;predicat=regarde>grenouille",
+     "obtenu": "RSN1|agent=la grenouille>regarde;groupe nominal=le fromage>grenouille;patient=le fromage>grenouille;predicat=regarde>grenouille",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00640",
+     "texte": "La voyageuse regarde une carotte.",
+     "attendu": "RSN1|agent=la voyageuse>regarde;patient=une carotte>voyageuse;predicat=regarde>voyageuse",
+     "obtenu": "RSN1|agent=la voyageuse>regarde;groupe nominal=une carotte>regarde;patient=une carotte>voyageuse;predicat=regarde>voyageuse",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00225",
+     "texte": "Le client travaille derrière la maison.",
+     "attendu": "RSN1|agent=le client>travaille;lieu=derrière la maison>travaille;predicat=travaille>client",
+     "obtenu": "RSN1|agent=le client travaille>travaille;predicat=travaille>client",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00302",
+     "texte": "Le client danse devant la porte.",
+     "attendu": "RSN1|agent=le client>danse;lieu=devant la porte>danse;predicat=danse>client",
+     "obtenu": "RSN1|agent=le client>danse;lieu=dans la porte>danse;predicat=danse>client",
+     "parse": true
+    }
+   ]
+  },
+  "q28_nat_mix_template_random": {
+   "n": 200,
+   "exact": 193,
+   "exact_taux": 0.965,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.989,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 50,
+     "parse": 54,
+     "exact_taux": 0.9259,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 45,
+     "parse": 46,
+     "exact_taux": 0.9783,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 54,
+     "parse": 55,
+     "exact_taux": 0.9818,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 44,
+     "parse": 45,
+     "exact_taux": 0.9778,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00369",
+     "texte": "La chèvre chante dans le jardin.",
+     "attendu": "RSN1|agent=la chèvre>chante;lieu=dans le jardin>chante;predicat=chante>chèvre",
+     "obtenu": "RSN1|agent=la chèvre>chante;lieu=dans le jardin>chante;predicat=chèvre>chèvre",
+     "parse": true
+    },
+    {
+     "id": "test_random-00187",
+     "texte": "Le fantôme reste.",
+     "attendu": "RSN1|agent=le fantôme>reste;predicat=reste>fantôme",
+     "obtenu": "RSN1|agent=le fantôme>reste;predicat=reste>reste;predicat=reste>fantôme",
+     "parse": true
+    },
+    {
+     "id": "test_random-00779",
+     "texte": "Le cordonnier est au marché.",
+     "attendu": "RSN1|agent=le cordonnier>au;lieu=au marché>est;predicat=est>cordonnier",
+     "obtenu": "RSN1|agent=le cordonnier>est;lieu=au marché>est;predicat=est>cordonnier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00591",
+     "texte": "Le renard lit une assiette.",
+     "attendu": "RSN1|agent=le renard>lit;patient=une assiette>renard;predicat=lit>renard",
+     "obtenu": "RSN1|agent=le renard>lit;patient=une assiette>renard",
+     "parse": true
+    },
+    {
+     "id": "test_random-00784",
+     "texte": "Le marin est au village.",
+     "attendu": "RSN1|agent=le marin>au;lieu=au village>est;predicat=est>marin",
+     "obtenu": "RSN1|agent=le marin>est;lieu=au village>est;predicat=est>marin",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_mix_naturel": {
+   "n": 300,
+   "exact": 1,
+   "exact_taux": 0.0033,
+   "parse": 293,
+   "parse_taux": 0.9767,
+   "f1_faits": 0.1153,
+   "par_template": {
+    "naturel": {
+     "n": 300,
+     "exact": 1,
+     "parse": 293,
+     "exact_taux": 0.0033,
+     "parse_taux": 0.9767
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00019",
+     "texte": "Je crois que la mienne est ainsi.",
+     "attendu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>crois",
+     "obtenu": "RSN1|agent=je>crois;concession=be que la mienne est ainsi>crois;contenu=que la mienne est ainsi>crois",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00142",
+     "texte": "Et puis, la maladie s'aggravait, il fallait une garde.",
+     "attendu": "RSN1|agent=il>fallait;patient=la maladie s'aggravait>fallait;patient=une garde>s'aggravait",
+     "obtenu": "RSN1|agent=puis>fallait;complément=en garde>fallait;patient=une garde>puis;predicat=il fallait il fallait il fallait>maladie;predicat=fallait>maladie",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00272",
+     "texte": "Les hommes peuvent fatiguer de leur constance, les femmes jamais.",
+     "attendu": "RSN1|agent=les hommes>peuvent;patient=les femmes jamais>constance;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes",
+     "obtenu": "RSN1|agent=les hommes>peuvent;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes;predicat=peuvent fatiguer de leur constance>lommes",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00058",
+     "texte": "Milady bondit hors de son lit et alla ouvrir.",
+     "attendu": "RSN1|predicat=alla ouvrir>lit;theme=de son lit>hors;theme=de son lit et alla>ouvrir",
+     "obtenu": "RSN1|patient=lla ouvrir>bondit;predicat=alla ouvrir>bondit;predicat=alla ouvrir>bondit",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00130",
+     "texte": "La consigne était absolue, on redoutait les accidents les plus graves.",
+     "attendu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents les plus graves>consigne;predicat=était absolue>consigne",
+     "obtenu": "RSN1|agent=la consigne>absolue;patient=les accidents>consigne;predicat=absolue>consigne;predicat=on redoutait les accidents les accidents>consigne;predicat=on r",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_mix_reel64": {
+   "n": 61,
+   "exact": 6,
+   "exact_taux": 0.0984,
+   "parse": 60,
+   "parse_taux": 0.9836,
+   "f1_faits": 0.3427,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 6,
+     "parse": 60,
+     "exact_taux": 0.0984,
+     "parse_taux": 0.9836
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>de;lieu=qui dort sur le toit>réveille;predicat=sur le toit>chat;predicat=sur le toit se>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=m'>vu;but=l'homme>avec;patient=le télescope>vu;predicat=avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>a;lieu=l'homme>a;predicat=a vu>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>couru;but=pour attraper le bus>couru;but=pour attraper le bus>couru;groupe nominal=le bus>couru",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie>parlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_mix_template_lexical": {
+   "n": 200,
+   "exact": 184,
+   "exact_taux": 0.92,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9484,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 54,
+     "parse": 57,
+     "exact_taux": 0.9474,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 64,
+     "exact": 64,
+     "parse": 64,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 40,
+     "parse": 51,
+     "exact_taux": 0.7843,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 26,
+     "parse": 28,
+     "exact_taux": 0.9286,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-01014",
+     "texte": "Le lion est sur le chemin.",
+     "attendu": "RSN1|agent=le lion>est;lieu=sur le chemin>est;predicat=est>lion",
+     "obtenu": "RSN1|agent=le lion>sur le chemin>sur;lieu=sur le chemin>sur;predicat=est>lion",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01062",
+     "texte": "L'abeille est sur le tapis.",
+     "attendu": "RSN1|agent=l'abeille>est;lieu=sur le tapis>est;predicat=est>l'abeille",
+     "obtenu": "RSN1|agent=l'abeille>sur;lieu=sur le tapis>sur;predicat=est>l'abeille",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01124",
+     "texte": "La poule est sur la table.",
+     "attendu": "RSN1|agent=la poule>est;lieu=sur la table>est;predicat=est>poule",
+     "obtenu": "RSN1|agent=la poule>sur;lieu=sur la table>sur;predicat=est>poule",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01057",
+     "texte": "Le chien est sur le chemin.",
+     "attendu": "RSN1|agent=le chien>est;lieu=sur le chemin>est;predicat=est>chien",
+     "obtenu": "RSN1|agent=le chemin>est;lieu=sur le chemin>est;predicat=est>chemin",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01076",
+     "texte": "La sorcière est au village.",
+     "attendu": "RSN1|agent=la sorcière>au;lieu=au village>est;predicat=est>sorcière",
+     "obtenu": "RSN1|agent=la sorcière>au;lieu=au village>au;predicat=est au village>sorcière",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_mix_template_random": {
+   "n": 200,
+   "exact": 189,
+   "exact_taux": 0.945,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9596,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 45,
+     "parse": 54,
+     "exact_taux": 0.8333,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 45,
+     "parse": 46,
+     "exact_taux": 0.9783,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 55,
+     "exact": 54,
+     "parse": 55,
+     "exact_taux": 0.9818,
+     "parse_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 45,
+     "parse": 45,
+     "exact_taux": 1.0,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00575",
+     "texte": "La princesse prend la rue.",
+     "attendu": "RSN1|agent=la princesse>prend;patient=la rue>princesse;predicat=prend>princesse",
+     "obtenu": "RSN1|agent=la princesse>prend;patient=la rue>princesse;predicat=prend>prend",
+     "parse": true
+    },
+    {
+     "id": "test_random-00764",
+     "texte": "Le lion est sur la chaise.",
+     "attendu": "RSN1|agent=le lion>est;lieu=sur la chaise>est;predicat=est>lion",
+     "obtenu": "RSN1|agent=le lion>sur;lieu=sur la chaise>sur;predicat=est>lion",
+     "parse": true
+    },
+    {
+     "id": "test_random-00839",
+     "texte": "Le soldat est au village.",
+     "attendu": "RSN1|agent=le soldat>au;lieu=au village>est;predicat=est>soldat",
+     "obtenu": "RSN1|agent=le soldat>au;lieu=au village>au;predicat=est au village>soldat",
+     "parse": true
+    },
+    {
+     "id": "test_random-00779",
+     "texte": "Le cordonnier est au marché.",
+     "attendu": "RSN1|agent=le cordonnier>au;lieu=au marché>est;predicat=est>cordonnier",
+     "obtenu": "RSN1|agent=le cordonnier>au;lieu=au marché>au;predicat=est au marché>cordonnier",
+     "parse": true
+    },
+    {
+     "id": "test_random-00787",
+     "texte": "La princesse est sur le tapis.",
+     "attendu": "RSN1|agent=la princesse>est;lieu=sur le tapis>est;predicat=est>princesse",
+     "obtenu": "RSN1|agent=la princesse>sur;lieu=sur le tapis>sur;predicat=est sur le tapis>princesse",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_only_naturel": {
+   "n": 300,
+   "exact": 0,
+   "exact_taux": 0.0,
+   "parse": 285,
+   "parse_taux": 0.95,
+   "f1_faits": 0.0529,
+   "par_template": {
+    "naturel": {
+     "n": 300,
+     "exact": 0,
+     "parse": 285,
+     "exact_taux": 0.0,
+     "parse_taux": 0.95
+    }
+   },
+   "echecs": [
+    {
+     "id": "nat-test-00019",
+     "texte": "Je crois que la mienne est ainsi.",
+     "attendu": "RSN1|agent=je>crois;complément=que la mienne est ainsi>crois;contenu=que la mienne>crois;predicat=est ainsi>crois",
+     "obtenu": "RSN1|agent=je>crois;contenu=que la mienne est ainsi>crois;qualité=que la mienne>crois",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00142",
+     "texte": "Et puis, la maladie s'aggravait, il fallait une garde.",
+     "attendu": "RSN1|agent=il>fallait;patient=la maladie s'aggravait>fallait;patient=une garde>s'aggravait",
+     "obtenu": "RSN1|agent=il>fallait;agent=il>fallait;patient=une garde>fallait",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00272",
+     "texte": "Les hommes peuvent fatiguer de leur constance, les femmes jamais.",
+     "attendu": "RSN1|agent=les hommes>peuvent;patient=les femmes jamais>constance;possession=de leur constance>peuvent;predicat=peuvent fatiguer>hommes",
+     "obtenu": "RSN1|agent=les hommes>commes;predicat=de leur constance>femmes",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00058",
+     "texte": "Milady bondit hors de son lit et alla ouvrir.",
+     "attendu": "RSN1|predicat=alla ouvrir>lit;theme=de son lit>hors;theme=de son lit et alla>ouvrir",
+     "obtenu": "RSN1|agent=milady>bondit;patient=hors de son lit>et;predicat=et alla ouvrir>destin",
+     "parse": true
+    },
+    {
+     "id": "nat-test-00130",
+     "texte": "La consigne était absolue, on redoutait les accidents les plus graves.",
+     "attendu": "RSN1|agent=la consigne>absolue;agent=on>redoutait;patient=les accidents les plus graves>consigne;predicat=était absolue>consigne",
+     "obtenu": "RSN1|agent=on>redoutait;lieu=absolue>redoutait;predicat=était absolue>consigne",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_only_reel64": {
+   "n": 61,
+   "exact": 6,
+   "exact_taux": 0.0984,
+   "parse": 59,
+   "parse_taux": 0.9672,
+   "f1_faits": 0.3028,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 6,
+     "parse": 59,
+     "exact_taux": 0.0984,
+     "parse_taux": 0.9672
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>dort;lieu=qui dort sur le toit>dort;predicat=dort>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai vu l'homme>avec;predicat=; RSN1|agent=j'ai vu>l'homme;predicat=redicat=et lescope>vu",
+     "parse": false
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme dans le parc>femme;attribut=l'homme dans le parc>femme;groupe nominal=la femme dans le parc>femme;predicat=femme>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>a;complément=il a couru>attraper",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=il>a parléade;destinataire=de son projet>a parléade;predicat=de son projet>parléade",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_only_template_lexical": {
+   "n": 200,
+   "exact": 20,
+   "exact_taux": 0.1,
+   "parse": 197,
+   "parse_taux": 0.985,
+   "f1_faits": 0.3192,
+   "par_template": {
+    "intr_lieu": {
+     "n": 57,
+     "exact": 2,
+     "parse": 55,
+     "exact_taux": 0.0351,
+     "parse_taux": 0.9649
+    },
+    "trans": {
+     "n": 64,
+     "exact": 5,
+     "parse": 63,
+     "exact_taux": 0.0781,
+     "parse_taux": 0.9844
+    },
+    "est_lieu": {
+     "n": 51,
+     "exact": 0,
+     "parse": 51,
+     "exact_taux": 0.0,
+     "parse_taux": 1.0
+    },
+    "intr": {
+     "n": 28,
+     "exact": 13,
+     "parse": 28,
+     "exact_taux": 0.4643,
+     "parse_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00346",
+     "texte": "La couturière danse sur le chemin.",
+     "attendu": "RSN1|agent=la couturière>danse;lieu=sur le chemin>danse;predicat=danse>couturière",
+     "obtenu": "RSN1|groupe nominal=la couturière danse>sur;lieu=sur le chemin>sur;predicat=sur le chemin>chemin",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00941",
+     "texte": "Le capitaine cherche un tableau.",
+     "attendu": "RSN1|agent=le capitaine>cherche;patient=un tableau>capitaine;predicat=cherche>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>cherche;predicat=cherche un tableau>cherche",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00499",
+     "texte": "Le chat crie vers la mer.",
+     "attendu": "RSN1|agent=le chat>crie;lieu=vers la mer>crie;predicat=crie>chat",
+     "obtenu": "RSN1|agent=le chat>crie;predicat=da mer>chat",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00928",
+     "texte": "Le juge voit le tapis.",
+     "attendu": "RSN1|agent=le juge>voit;patient=le tapis>juge;predicat=voit>juge",
+     "obtenu": "RSN1|agent=le tapis>le;predicat=de juge>juge",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00459",
+     "texte": "Le voyageur reste à la maison.",
+     "attendu": "RSN1|agent=le voyageur>reste;lieu=à la maison>reste;predicat=reste>voyageur",
+     "obtenu": "RSN1|agent=le voyageur>reste;destinataire=à la maison>voyageur;predicat=reste>voyageur",
+     "parse": true
+    }
+   ]
+  },
+  "q28_reel_only_template_random": {
+   "n": 200,
+   "exact": 27,
+   "exact_taux": 0.135,
+   "parse": 196,
+   "parse_taux": 0.98,
+   "f1_faits": 0.3383,
+   "par_template": {
+    "est_lieu": {
+     "n": 54,
+     "exact": 0,
+     "parse": 54,
+     "exact_taux": 0.0,
+     "parse_taux": 1.0
+    },
+    "trans": {
+     "n": 46,
+     "exact": 0,
+     "parse": 44,
+     "exact_taux": 0.0,
+     "parse_taux": 0.9565
+    },
+    "intr": {
+     "n": 55,
+     "exact": 26,
+     "parse": 54,
+     "exact_taux": 0.4727,
+     "parse_taux": 0.9818
+    },
+    "intr_lieu": {
+     "n": 45,
+     "exact": 1,
+     "parse": 44,
+     "exact_taux": 0.0222,
+     "parse_taux": 0.9778
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_random-00874",
+     "texte": "Le lion est dans le lit.",
+     "attendu": "RSN1|agent=le lion>est;lieu=dans le lit>est;predicat=est>lion",
+     "obtenu": "RSN1|agent=le lion>est;predicat=est dans le lit>lion;qualite=dans le lit>lion",
+     "parse": true
+    },
+    {
+     "id": "test_random-00630",
+     "texte": "La cliente montre une lettre.",
+     "attendu": "RSN1|agent=la cliente>montre;patient=une lettre>cliente;predicat=montre>cliente",
+     "obtenu": "RSN1|agent=la cliente montre>une;groupe nominal=la cliente>une;predicat=montre>cliente",
+     "parse": true
+    },
+    {
+     "id": "test_random-00575",
+     "texte": "La princesse prend la rue.",
+     "attendu": "RSN1|agent=la princesse>prend;patient=la rue>princesse;predicat=prend>princesse",
+     "obtenu": "RSN1|agent=la princesse prend la rue>prend;groupe nominal=la prend>princesse",
+     "parse": true
+    },
+    {
+     "id": "test_random-00132",
+     "texte": "Le pharmacien danse.",
+     "attendu": "RSN1|agent=le pharmacien>danse;predicat=danse>pharmacien",
+     "obtenu": "RSN1|agent=le pharmacien danse>danse;groupe nominal=le pharmacien>danse",
+     "parse": true
+    },
+    {
+     "id": "test_random-00582",
+     "texte": "La passagère prend une carotte.",
+     "attendu": "RSN1|agent=la passagère>prend;patient=une carotte>passagère;predicat=prend>passagère",
+     "obtenu": "RSN1|agent=la passagère prend une carotte>prend;predicat=predicat=predicat=predicat=predicat=predicat>passagère",
+     "parse": true
+    }
+   ]
+  },
+  "q28_riche_l1_8000_reel64": {
+   "n": 61,
+   "exact": 1,
+   "exact_taux": 0.0164,
+   "parse": 54,
+   "parse_taux": 0.8852,
+   "f1_faits": 0.0862,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 1,
+     "parse": 54,
+     "exact_taux": 0.0164,
+     "parse_taux": 0.8852
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>est;lieu=sur le toit>est;predicat=est>chat;qualite=qui dort>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=l'ai>vu;patient=le télescope>l'ai;predicat=avec>vu",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;predicat=a vu>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=le couru>pour;patient=le bus>couru;predicat=a cour>couru",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=le a parlé>é;lieu=son;predicat=é>parlé",
+     "parse": false
+    }
+   ]
+  },
+  "q28_riche_lr5e5_16000_reel64": {
+   "n": 61,
+   "exact": 2,
+   "exact_taux": 0.0328,
+   "parse": 55,
+   "parse_taux": 0.9016,
+   "f1_faits": 0.094,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 2,
+     "parse": 55,
+     "exact_taux": 0.0328,
+     "parse_taux": 0.9016
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>derrive;lieu=sur le toit>derrive;predicat=dorrive>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=l'ai>vu;lieu=vu le télescope>avec;predicat=avec>tai",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>vu;lieu=vu l'homme>vu;predicat=a vu>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=la couru>cour;lieu=sur le bus>cour;predicat=a couru>bus",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=la aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "parse": false
+    }
+   ]
+  }
+ },
+ "critere_pre_enregistre": {
+  "exact_reel": ">= 50 %",
+  "parse": ">= 95 %",
+  "f1": ">= 0.5",
+  "sans_perte_trois_niveaux": true,
+  "atteint": false
+ },
+ "verdict": {
+  "resume": "N1 neural q28 sur texte naturel : F1 faits 0,295 (littérature, 500) / 0,395 (61 réelles), exact 5,2 % / 6,6 % (meilleur F1) ou 8,2 % (mélange qui préserve les gabarits 96,5 / 98,5 %) ; 9,84 % exact sur les 61 réelles avec les golds réels ; parse 95–99,6 %. Critère 50 % exact / F1 0,5 NON atteint : le N1 classique reste le défaut, pas d'intégration.",
+  "controles_negatifs": [
+   "q28 sans SFT : 0/100 naturel, 0/61 réel",
+   "sans mélange synthétique : gabarits oubliés (10–13,5 %)",
+   "données 4× : F1 litt .172→.295, réel61 .228→.395 (progrès mais loin du seuil)",
+   "plafond golds réels seuls : litt .053, réel61 .303, gabarits 10–13,5 %"
+  ],
+  "limites": [
+   "corpus littéraire/golds réels étiquetés par le N1 classique (cibles bruitées, rôles idiosyncrasiques)",
+   "exact stricte très sensible aux formes/cibles ; F1 partiel .25–.40",
+   "phrase longue >256 octets exclue (~45 % des candidates)",
+   "N1 neural toujours dépendant de tools/structures pour les cibles classiques",
+   "pas d'intégration par défaut ; le N1 classique reste la référence"
+  ]
+ },
+ "fichiers": {
+  "fiche": "reports/rapport-n1-neural-naturel.md",
+  "outil": "tools/n1_neural_rsn.py",
+  "test": "tools/tests/test_n1_neural_rsn.py",
+  "corpus_local": "work/n1-neural/corpus_naturel*"
+ }
+}

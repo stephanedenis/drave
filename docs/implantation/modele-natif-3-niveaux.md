@@ -133,7 +133,7 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
   pas reconstruit (28/64) et le format RSN v1 fuit la surface (fiche N1).
 - **N1 neural mesuré à côté (16/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
   99,28 % lexical 1382/1392 à lr 5e-5 16k ; 8k 99,2 / 96,4 % ; bout en bout N1 neural → N2/N3 400/400) ;
-  le N3 neural direct reste à ~15 % et le **corpus riche** (adjectifs, passé composé, relatives, pluriel, négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %), donc N2/N3 restent symboliques et il faudra un corpus naturel ; voir
+  le N3 neural direct reste à ~15 % ; sur **texte naturel** (littérature 4k/16k, golds réels), le N1 neural plafonne à **F1 0,295 / 0,395** et **5,2–9,8 % exact** (critère non atteint, N1 classique reste défaut) et le **corpus riche** (adjectifs, passé composé, relatives, pluriel, négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %), donc N2/N3 restent symboliques et il faudra un corpus naturel ; voir
   [`n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) et la fiche [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).
   N1 classique reste le bloc par défaut ; le natif `drave-n0` q28 garde sa porte propre 2,6835.
 - **Questions naturelles** : quatre gabarits déterministes, pas une NLU générale.
@@ -155,4 +155,4 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (20/20 + 3/3 chaînes) |
 | [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |
 | [`../../tools/n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) · [`../../tools/tests/test_n1_neural_rsn.py`](../../tools/tests/test_n1_neural_rsn.py) | N1 neural (corpus `RSN1`, SFT, éval, bout en bout, QA) ; test 3/3 |
-| [`../../reports/rapport-n1-neural.md`](../../reports/rapport-n1-neural.md) | la fiche N1 neural (mesures, contrôles, limites) |
+| [`../../reports/rapport-n1-neural.md`](../../reports/rapport-n1-neural.md) · [`../../reports/rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel.md) | la fiche N1 neural (gabarits) · la fiche N1 neural sur texte naturel (critère non atteint) |

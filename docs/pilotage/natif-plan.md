@@ -172,3 +172,14 @@ lr 5e-5, 16 000 pas ; graine 2 : 400/400 et 397/400) ; lr 1e-4 8 000 pas : **992
 garder N2/N3 symboliques, brancher le neural en N1. Limites : corpus synthétique, lexical sensible
 au split (64,8–79,2 % sur `corpus_extra` seed 11), format compact `RSN1`, `tools/structures` requis
 pour les rôles classiques. Fiche : [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).
+
+## 9. Résultat du 16/12 — N1 neural sur texte naturel
+
+**Critère pré-enregistré NON atteint** (exact ≥ 50 %, F1 ≥ 0,5) : corpus littéraire propre
+(4 000 / 16 000 phrases, cibles N1 classique) → **F1 faits 0,295** sur 500 phrases tenues,
+**0,395** sur les 61 phrases réelles ; **exact 5,2 % / 6,6 %** (ou 8,2 / 9,84 % sur le domaine des
+golds réels) ; parse **95–99,6 %**. Les données 4× améliorent le F1 (0,172 → 0,295) mais restent
+loin du seuil ; sans mélange synthétique les gabarits sont **oubliés** (10–13,5 %), avec mélange
+ils tiennent à **96,5 / 98,5 %**. **Décision : N1 classique reste le défaut, pas d'intégration** ;
+prochaine étape : corpus naturel 10× plus divers et décodage structuré par rôles.
+Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel.md).

@@ -173,3 +173,15 @@
 - **A31** invariants registres : 19 tests, 0,021 s, 0 anomalie (formats↔modules↔capacités, 34 commandes, manifestes, schémas).
 - **A32** UI : 3 tests, 0,556 s (9 exemples, jeton non conservé, aucun externe/danger, en-têtes HTTP).
 - **En cours** : A30 fuzz adversarial, A29 concurrence HTTP.
+
+## Vague 2 — A29/A30 intégrés et bug corrigé (13:35)
+
+- **A29** concurrence HTTP : 160/160 charge, 40/40 sessions (40 ids uniques, reprise 40/40), 40/40 refus, 2 serveurs arrêtés ; rapport `i10d-concurrence`.
+- **A30** fuzz adversarial : 300 surfaces, 100 actions, 20 séquences (138 evts), 10 textes ; bug réel `ValueError` json.loads entiers >4300 chiffres corrigé dans formats/actions/interaction + socle/sessions/serveur/console/commandes ; tests verts 27/27.
+- **A31** invariants 19 tests, **A32** UI 3 tests.
+- **Ensuite** : A17 format XML (5ᵉ format) en sous-agent + A35 exemples doc.
+
+## A36 fait (13:35)
+
+- `commandes.py` lit `DRAVE_SESSIONS` à l'import (comme `DRAVE_SOCLE`) : persistance CLI inter-processus des sessions et du socle ; test `test_cli_persistance.py` 2 tests verts.
+- **En cours** : A17 format XML (5ᵉ format), A35 guide ; attente verrou Git de la session 5bfd.

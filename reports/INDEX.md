@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1076 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1094 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -333,6 +333,23 @@
 | [rapport-hub-vjtag.md](rapport-hub-vjtag.md) | Le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3 = `00/01/04/08`) |
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |
 | [rapport-hypothese-e01400.md](rapport-hypothese-e01400.md) | Hypothèse : `0x00E01400` = la valeur du bus status sur 1-3.3/1-3.4 |
+| [rapport-i01-formats.md](rapport-i01-formats.md) | I01 — BlocFormat : 4 formats, miroir 96/96, invariance 24/24, sonde de format au hasard |
+| [rapport-i02-actions.md](rapport-i02-actions.md) | I02 — RSN-action : 12 actions, 3 surfaces, parité 12/12, refus 8/8 |
+| [rapport-i03-interaction.md](rapport-i03-interaction.md) | I03 — Interaction : 36 demandes, 12 confirmations, clarification et rejeu |
+| [rapport-i04-executeur.md](rapport-i04-executeur.md) | I04 — Exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4 |
+| [rapport-i05-modules.md](rapport-i05-modules.md) | I05 — Modules : 7 modules, routage 7/7, domaines 7/7, substitution 9/9 |
+| [rapport-i06-socle.md](rapport-i06-socle.md) | I06 — Socle neutre : fidélité 10/10, déterminisme 10/10, traçabilité 10/10, refus 7/7 |
+| [rapport-i07-corpus-interactions.md](rapport-i07-corpus-interactions.md) | I07 — Corpus et sondes : invariance 12/12, sonde format 0,25 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0 |
+| [rapport-i07-robustesse.md](rapport-i07-robustesse.md) | I07 robustesse (A3) — 60 documents, 3 classes, 5 folds : sonde format 0,25, classe 1,0 → mélangée 0,0 |
+| [rapport-i08-promotion.md](rapport-i08-promotion.md) | I08 — Promotion par le fait : `dragon` résorbe 3 patchs, 6/6 ré-encodages fidèles, extension conservatrice, 8/8 refus |
+| [rapport-i09-natifs-multisurfaces.md](rapport-i09-natifs-multisurfaces.md) | I09 — Ports natifs multi-surfaces (partiel) : A/B négatif écrit, classique conservé, φ invariant 12/12 |
+| [rapport-i09b-drvm.md](rapport-i09b-drvm.md) | I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,5 / 0,5 / 0,5) |
+| [rapport-i10-interfaces.md](rapport-i10-interfaces.md) | I10 — Interfaces : parité console/API 12/12, refus 4/4, sécurité 15/15, UI sans CDN |
+| [rapport-i10b-parite-etendue.md](rapport-i10b-parite-etendue.md) | I10b (A4) — Parité étendue console/API : 27/27 commandes, refus/dépendances 9/9, sécurité 15/15 |
+| [rapport-i10c-performance.md](rapport-i10c-performance.md) | I10c — Performance des interfaces du programme I : p50 de 0,005 à 0,490 ms en processus, 1,147/1,392 ms en HTTP local |
+| [rapport-i10d-concurrence.md](rapport-i10d-concurrence.md) | I10d — Concurrence HTTP locale : 160/160 commandes, 40 sessions uniques, 40/40 refus, pics max ~1 s |
+| [rapport-i11-cas-usage.md](rapport-i11-cas-usage.md) | I11 — Cas d'usage pilotes : morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête |
+| [rapport-i12-adaptateurs.md](rapport-i12-adaptateurs.md) | I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 8/8, TLS 3/3, persistance 5/5, sessions persistées 8/8 |
 | [rapport-i2c-qsfp.md](rapport-i2c-qsfp.md) | Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA |
 | [rapport-id-registre.md](rapport-id-registre.md) | `0x2840 & 0x1F = 0` — ce n'est pas un registre ID |
 | [rapport-idcode-cartes.md](rapport-idcode-cartes.md) | Les trois cartes répondent le même IDCODE (`0x029070dd`) |
@@ -440,6 +457,7 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-neural-naturel.md](rapport-n1-neural-naturel.md) | N1 neural sur texte naturel — corpus littéraire, golds réels et critère non atteint |
 | [rapport-n1-neural.md](rapport-n1-neural.md) | N1 neural — le natif q28 apprend surface → RSN (nuit 15→16/12) |
 | [rapport-n1-surface.md](rapport-n1-surface.md) | N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste |
 | [rapport-n2-200k.md](rapport-n2-200k.md) | N2.ae — 200 000 pas sur le mélange 1 Go : −0,33 en domaine, −1,06 en largeur, et la porte 2,5 à un million de pas |

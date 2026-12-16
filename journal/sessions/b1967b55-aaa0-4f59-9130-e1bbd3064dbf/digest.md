@@ -739,3 +739,198 @@ EXC lire 5001 '[99999999999' ValueError Exceeds the limit (4300 digits) for inte
 … [8141 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Création du test fuzz adversarial dans un nouveau fichier
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_adversarial.py", "content": "#!/usr/bin/env python3\n\"\"\"test_fuzz_adversarial.py — A30 : fuzz adversarial déterministe des interactions.\n\nGraine unique et fixe : ``random.Random(20261216)``. Chaque … [39389 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_adversarial.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la suite de tests avec chronométrage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f \"\\nTEMPS_REEL=%es\" python3 -m unittest tools.tests.interactions.test_fuzz_adversarial -v 2>&1", "description": "Run new adversarial fuzz test suite", "timeoutMs": 120000}`
+
+  ```
+test_entrees_invalides_refus_nommes_et_non_silencieux (tools.tests.interactions.test_fuzz_adversarial.TestControlesNegatifs.test_entrees_invalides_refus_nommes_et_non_silencieux) ... ok
+test_100_surfaces_action_adversariales (tools.tests.interactions.test_fuzz_adversarial.TestFuzzActions.test_100_surfaces_action_adversariales) ... FAIL
+test_controle_positif_action (tools.tests.interactions.test_fuzz_adversarial.TestFuzzActions.test_controle_positif_action) ... ok
+test_300_surfaces_adversariales (tools.tests.interactions.test_fuzz_adversarial.TestFuzzFormats.test_300_surfaces_adversariales) ... FAIL
+test_controles_positifs_formats (tools.tests.interactions.test_fuzz_adversarial.TestFuzzFormats.test_controles_positifs_formats) ... ok
+test_20_sequences_evenements_adversariaux (tools.tests.interactions.test_fuzz_adversarial.TestFuzzInteraction.test_20_sequences_evenements_adversariaux) ... FAIL
+test_controle_positif_interaction (tools.tests.interactions.test_fuzz_adversarial.TestFuzzInteraction.test_controle_positif_interaction) ... ok
+test_10_textes_adverses (tools.tests.interactions.test_fuzz_adversarial.TestFuzzSocle.test_10_textes_adverses) ... ok
+test_controle_positif_socle (tools
+… [4356 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des compteurs et de l'entrée exacte de la séquence fautive
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport random\nfrom tools.tests.interactions import test_fuzz_adversarial as T\nrng=random.Random(T.GRAINE)\ncas_f=T._surfaces_adverses(rng)\nrng=random.Random(T.GRAINE)\ncas_a=T._surfaces_action_adverses(rng)\nrng= … [1133 caractères tronqués]`
+
+  ```
+surfaces formats: 300
+surfaces actions: 100
+sequences: 20 evenements total: 138
+textes socle: 10
+seq11 evt8 keys: dict_keys(['type', 'surface', 'format', 'domaine'])
+seq11 evt8 type: demande format: requete-http domaine: traduction
+seq11 evt8 surface len: 4505
+prefix: '{"verbe":"jouer","cible":' queue: '9999}'
+is expected construction: True
+seq11 events:
+0 {'type': 'inconnu'}
+1 {'type': ''}
+2 {'type': 'interruption'}
+3 {'type': 'confirmation', 'confirme': False}
+4 {'type': 'inconnu'}
+5 demande requete-http 2 '# '
+6 {'type': 'inconnu'}
+7 {'type': 'annulation'}
+8 demande requete-http 4505 '{"verbe":"jouer","ci'
+  ```
+
+### 🤖 Assistant
+
+⏵ Amélioration des messages d'échec pour rendre l'entrée exacte
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_adversarial.py", "old_string": "def _apercu(texte: str, limite: int = 140) -> str:\n    \"\"\"Représentation lisible d'une entrée, complète si elle est courte.\"\"\"\n    if len(texte) <= limite:\n      … [1343 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_adversarial.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/tests/interactions/test_fuzz_adversarial.py\")\ns = p.read_text(encoding=\"utf-8\")\nremplacements = [\n    (\n        '''                    erreurs.append(\n                … [6600 caractères tronqués]`
+
+  ```
+ok 12 remplacements
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de la suite pour capturer la sortie exacte finale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f \"\\nTEMPS_REEL=%es\" python3 -m unittest tools.tests.interactions.test_fuzz_adversarial -v 2>&1", "description": "Run final adversarial fuzz test suite", "timeoutMs": 120000}`
+
+  ```
+test_entrees_invalides_refus_nommes_et_non_silencieux (tools.tests.interactions.test_fuzz_adversarial.TestControlesNegatifs.test_entrees_invalides_refus_nommes_et_non_silencieux) ... ok
+test_100_surfaces_action_adversariales (tools.tests.interactions.test_fuzz_adversarial.TestFuzzActions.test_100_surfaces_action_adversariales) ... FAIL
+test_controle_positif_action (tools.tests.interactions.test_fuzz_adversarial.TestFuzzActions.test_controle_positif_action) ... ok
+test_300_surfaces_adversariales (tools.tests.interactions.test_fuzz_adversarial.TestFuzzFormats.test_300_surfaces_adversariales) ... FAIL
+test_controles_positifs_formats (tools.tests.interactions.test_fuzz_adversarial.TestFuzzFormats.test_controles_positifs_formats) ... ok
+test_20_sequences_evenements_adversariaux (tools.tests.interactions.test_fuzz_adversarial.TestFuzzInteraction.test_20_sequences_evenements_adversariaux) ... FAIL
+test_controle_positif_interaction (tools.tests.interactions.test_fuzz_adversarial.TestFuzzInteraction.test_controle_positif_interaction) ... ok
+test_10_textes_adverses (tools.tests.interactions.test_fuzz_adversarial.TestFuzzSocle.test_10_textes_adverses) ... ok
+test_controle_positif_socle (tools
+… [4918 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état Git et des fichiers touchés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && git diff --stat", "description": "Check working tree changes and untracked test file"}`
+
+  ```
+M docs/implantation/modele-natif-3-niveaux.md
+MM docs/pilotage/en-cours.md
+ M docs/pilotage/natif-plan.md
+M  docs/pilotage/plan-interactions.md
+ M docs/pilotage/roadmap.md
+M  docs/produit/interactions.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md
+ M journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/rapport.md
+ M journal/sessions/d32a2556-e116-413f-9113-81a5217c62fe/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/INDEX.md
+ M reports/README.md
+M  reports/rapport-i10-interfaces.md
+ M reports/rapport-n1-neural.md
+ M tools/n1_neural_rsn.py
+A  tools/tests/interactions/test_invariants_registres.py
+A  tools/tests/interactions/test_ui_exemples.py
+ M tools/tests/test_n1_neural_rsn.py
+?? reports/i10d-concurrence.json
+?? reports/n1-neural-naturel.json
+?? reports/rapport-i10d-concurrence.md
+?? reports/rapport-n1-neural-naturel.md
+?? t
+… [1286 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat au parent puis synthèse finale
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A30 terminée. Fichier créé : tools/tests/interactions/test_fuzz_adversarial.py (seul fichier touché par moi ; aucun commit).\n\nSeed : random.Random(20261216) (générateur neuf par test).\nCas générés :\n- formats : 300 surfaces … [3464 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse finale de la mission A30
+
+## Fichier créé
+`tools/tests/interactions/test_fuzz_adversarial.py` — seul fichier créé/modifié par moi, aucun commit, aucun autre fichier touché.
+
+## Volumétrie et seed
+- **Seed** : `random.Random(20261216)` (générateur neuf par test, déterministe).
+- **Formats** : 300 surfaces adversariales exactement (7 très longues 5 000 caractères, 110 Unicode aléatoire valide, 20 `\x00`, 20 `\r\n`, 20 guillemets/échappements, 30 JSON tronqué, 30 HTML malformé, 30 Markdown malformé, 10 console malformée, 20 formats inconnus, 3 vides/espaces) ; `F.lire`, `F.miroir`, `F.detecte` × 2 appels chacune.
+- **Actions** : 100 surfaces aléatoires/invalides (24 explicites + 25 console + 25 HTTP + 26 UI), × 2 appels.
+- **Interaction** : 20 séquences aléatoires, **138 événements**, rejouées sur deux `Session()` fraîches.
+- **Socle** : 10 textes adverses (Unicode, longueur 300, contrôles, patchs).
+- **Contrôles négatifs** : 11 cas avec code de refus attendu ; contrôles positifs formats/actions/interaction/socle.
+
+## Temps
+`Ran 9 tests in 0.261s` (0,37 s réel).
+
+## Sortie exacte (résumé fidèle de la commande)
+`python3 -m unittest tools.tests.interactions.test_fuzz_adversarial -v` → **6 ok, 3 FAIL**, code retour 1 :
+
+- `TestControlesNegatifs...` : ok
+- `TestFuzzActions::test_100_surfaces_action_adversariales` : **FAIL** — 1 anomalie / 100
+- `TestFuzzActions::test_controle_positif_action` : ok
+- `TestFuzzFormats::test_300_surfaces_adversariales` : **FAIL** — 2 anomalies / 300
+- `TestFuzzFormats::test_controles_positifs_formats` : ok
+- `TestFuzzInteraction::test_20_sequences_evenements_adversariaux` : **FAIL** — 1 anomalie / 20
+- `TestFuzzInteraction::test_controle_positif_interaction` : ok
+- `TestFuzzSocle::test_10_textes_adverses` : ok
+- `TestFuzzSocle::test_controle_positif_socle` : ok
+
+## Bug réel trouvé (non corrigé, conformément à la consigne)
+Cause unique : `json.loads()` lève un `ValueError` nu (limite Python de 4 300 chiffres pour `int(str)`) et non `JSONDecodeError` sur un entier de plus de 4 300 chiffres. `formats.JsonRsn.lire` et `actions._json_objet` ne rattrapent que `JSONDecodeError` ; `Session.evenement` ne rattrape que `Refus` → l'exception remonte.
+
+1. **Formats** — `lire` ET `miroir` :
+   - Entrée exacte : `'{"type":' + '9' * 4992` (longueur 5 000), `fid='json-rsn'`, seed `20261216`, cas `long_5000_json_tronque_entier_geant`
+   - Attendu : enveloppe dict, `ok` booléen, refus nommé si faux, aucune exception
+   - Obtenu : `ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4992 digits`
+
+2. **Actions** — `A.interpreter` :
+   - Entrée exacte : `'{"verbe":"jouer","cible":' + '9' * 5000 + '}'` (longueur 5 026), `format='requete-http'`, seed `20261216`, cas `http_aleatoire_24`
+   - Attendu : enveloppe avec refus nommé (cible non textuelle), aucune exception
+   - Obtenu : `ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 5000 digits`
+
+3. **Interaction** — `Session.evenement` :
+   - Entrée exacte : séquence 11, position 8, `{'type': 'demande', 'surface': '{"verbe":"jouer","cible":' + '9' * 4479 + '}', 'format': 'requete-http', 'domaine': 'traduction'}`, seed `20261216`
+   - Attendu : aucune exception, enveloppe avec refus nommé
+   - Obtenu : `ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4479 digits`
+
+Aucun autre bug détecté : déterminisme OK partout, empreinte d'état inchangée après tous les refus, état complet inchangé hors transitions explicites du contrat (`CONFIRMATION_REFUSEE`, `BUDGET_DEPASSE`), fidélité et déterminisme du `Socle` OK.
+

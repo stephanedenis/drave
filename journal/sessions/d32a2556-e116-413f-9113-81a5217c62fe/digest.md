@@ -949,3 +949,170 @@ A  tools/tests/interactions/test_ui_exemples.py
 -rw-r--r--. 1 stephane stephane 5321 16 déc 13:22 reports/i10d-concurrence.json
   ```
 
+### 🤖 Assistant
+
+⏵ Rédaction du rapport de concurrence avec les chiffres exacts du JSON.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10d-concurrence.md", "content": "# I10d — Concurrence HTTP locale : 160/160 commandes, 40 sessions uniques, 40/40 refus, pics max ~1 s\n\n> **Mission** : A29 · **Ligne** : I10d (concurrence HTTP) · **Date** : 2026-12-16  … [11736 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10d-concurrence.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de cohérence rapport/JSON et des fichiers modifiés.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\nm = json.loads(pathlib.Path(\"reports/i10d-concurrence.json\").read_text(encoding=\"utf-8\"))\nr = pathlib.Path(\"reports/rapport-i10d-concurrence.md\").read_text(encoding=\"utf-8\")\ndef fr(x) … [1404 caractères tronqués]`
+
+  ```
+OK charge.n 160
+OK charge.min 1,617
+OK charge.moyenne 20,505
+OK charge.p50 7,971
+OK charge.p95 14,231
+OK charge.max 1044,435
+OK sessions.n 40
+OK sessions.min 3,843
+OK sessions.moyenne 44,449
+OK sessions.p50 20,055
+OK sessions.p95 26,507
+OK sessions.max 1066,003
+OK controle_negatif.n 40
+OK controle_negatif.min 1,552
+OK controle_negatif.moyenne 32,98
+OK controle_negatif.p50 6,875
+OK controle_negatif.p95 10,5
+OK controle_negatif.max 1063,758
+--- fichiers de la mission ---
+?? reports/i10d-concurrence.json
+?? reports/rapport-i10d-concurrence.md
+?? tools/interfaces/mesure_concurrence.py
+?? tools/tests/interactions/test_concurrence.py
+[stderr]
+MISSING charge.duree: 1.178789
+  ```
+
+### 🤖 Assistant
+
+⏵ Nouvelle vérification de cohérence (format brut des durées/débits).
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\nm = json.loads(pathlib.Path(\"reports/i10d-concurrence.json\").read_text(encoding=\"utf-8\"))\nr = pathlib.Path(\"reports/rapport-i10d-concurrence.md\").read_text(encoding=\"utf-8\")\ndef candi … [1343 caractères tronqués]`
+
+  ```
+OK charge.n 160
+OK charge.min 1,617
+OK charge.moyenne 20,505
+OK charge.p50 7,971
+OK charge.p95 14,231
+OK charge.max 1044,435
+OK sessions.n 40
+OK sessions.min 3,843
+OK sessions.moyenne 44,449
+OK sessions.p50 20,055
+OK sessions.p95 26,507
+OK sessions.max 1066,003
+OK controle_negatif.n 40
+OK controle_negatif.min 1,552
+OK controle_negatif.moyenne 32,98
+OK controle_negatif.p50 6,875
+OK controle_negatif.p95 10,5
+OK controle_negatif.max 1063,758
+OK charge.duree 1,178789
+OK sessions.duree 1,086603
+OK negatif.duree 1,074
+OK charge.debit 135,733
+OK sessions.debit 36,812
+OK negatif.debit 37,23
+OK bilan.http_200_ok 200
+OK bilan.http_200_attendus 200
+OK bilan.ids_uniques 40
+OK bilan.refus 40
+OK bilan.refus_attendus 40
+Tous les chiffres clés du JSON sont présents dans le rapport.
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat complet à l'agent parent.
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A29 terminée. Seuls les 4 fichiers demandés ont été créés, aucun autre fichier modifié, aucun commit.\nFichiers : tools/interfaces/mesure_concurrence.py ; tools/tests/interactions/test_concurrence.py ; reports/rapport-i10d-conc … [3758 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A29 terminée, résultat transmis à l'agent parent.
+
+Mission A29 terminée : seuls les 4 fichiers demandés ont été créés, aucun autre fichier modifié, aucun commit.
+
+## Fichiers créés
+
+- [`tools/interfaces/mesure_concurrence.py`](tools/interfaces/mesure_concurrence.py) — banc de concurrence HTTP et CLI `--porte` / `--mesure`
+- [`tools/tests/interactions/test_concurrence.py`](tools/tests/interactions/test_concurrence.py) — 11 tests unittest robustes (~2,5 s)
+- [`reports/rapport-i10d-concurrence.md`](reports/rapport-i10d-concurrence.md) — rapport complet
+- [`reports/i10d-concurrence.json`](reports/i10d-concurrence.json) — mesure brute (chiffres identiques au rapport)
+
+## Chiffres (JSON final)
+
+| Lot (8 threads, serveur éphémère `127.0.0.1:0`) | Résultat | Durée | Débit | p50 / p95 / max |
+|---|---|---:|---:|---:|
+| Charge : 20 × `POST /api/v1/commande` `maths.calculer` (x=4) → 160 | **160/160** `ok`, HTTP `[200]`, 0 exception | 1,178789 s | **135,733 req/s** | 7,971 / 14,231 / 1044,435 ms |
+| Sessions : 5 × `session.creer` → 40 (`max_sessions=128`, JSON temporaire) | **40/40** HTTP 200, **40 ids uniques**, persistance + reprise HTTP **40/40** | 1,086603 s | **36,812 créations/s** | 20,055 / 26,507 / 1066,003 ms |
+| Contrôle négatif : 5 × `commande.inconnue` → 40 | **40/40** HTTP 400 `COMMANDE_INCONNUE`, enveloppes 40/40, **succès 0/40** (pas 160/160) | 1,074412 s | 37,23 req/s | 6,875 / 10,5 / 1063,758 ms |
+
+- Min/moyenne charge : 1,617 / 20,505 ms ; min/moyenne sessions : 3,843 / 44,449 ms ; min/moyenne contrôle négatif : 1,552 / 32,98 ms.
+- Bilan : **HTTP 200 200/200** (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, **2 serveurs arrêtés proprement** (thread arrêté, socket fermé).
+- Le **pic max ~1 s** est cohérent avec la file d'écoute par défaut du `ThreadingHTTPServer` (`request_queue_size=5`) quand 8 threads ouvrent simultanément des connexions neuves (retransmission TCP ~1 s) ; il affecte durée/débit/max, pas p50/p95. Expliqué dans le rapport.
+
+## Sorties exactes
+
+**1) `python3 -m tools.interfaces.mesure_concurrence --porte`**
+```text
+  mesure concurrence : charge 160/160 (141.01 req/s, p50 5.787 · p95 9.055 · max 1064.335 ms (min 2.312, moy 18.883, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (312.396 créations/s, p50 26.817 · p95 32.981 · max 34.943 ms (min 4.409, moy 23.401, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 5.891 · p95 8.176 · max 1011.124 ms (min 1.594, moy 30.872, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+```
+
+**2) `python3 -m unittest tools.tests.interactions.test_concurrence -v`**
+```text
+test_bilan_agrege_200_sur_200 ... ok
+test_charge_concurrente ... ok
+test_cli_mesure_json ... ok
+test_cli_porte ... ok
+test_controle_negatif ... ok
+test_limites_et_dispositif ... ok
+test_porte_verte ... ok
+test_preliminaire_sante_et_commande_simple ... ok
+test_serveurs_arretes_proprement ... ok
+test_sessions_concurrentes_et_persistance ... ok
+test_statistiques_robustes ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.486s
+
+OK
+```
+
+**3) `python3 -m tools.interfaces.mesure_concurrence --mesure reports/i10d-concurrence.json`**
+```text
+  mesure concurrence : charge 160/160 (135.733 req/s, p50 7.971 · p95 14.231 · max 1044.435 ms (min 1.617, moy 20.505, n=160))
+  sessions           : 40/40 · 40 ids uniques · reprise HTTP 40 (36.812 créations/s, p50 20.055 · p95 26.507 · max 1066.003 ms (min 3.843, moy 44.449, n=40))
+  contrôle négatif   : 40/40 refus HTTP [400] ['COMMANDE_INCONNUE'], succès 0/40 (160/160 ? False), p50 6.875 · p95 10.5 · max 1063.758 ms (min 1.552, moy 32.98, n=40)
+  serveurs           : arrêtés propres True (2 serveurs : thread True / socket True, thread True / socket True)
+  ✅ porte concurrence verte : HTTP 200 200/200 (160 charge + 40 sessions), 40 ids uniques, 40/40 refus, serveurs arrêtés
+  écrit : reports/i10d-concurrence.json
+```
+
+## Limites
+
+Machine partagée (latences/débits indicatifs, non comparables entre runs), 8 threads Python dans un seul processus (GIL), pas de charge longue (160+40+40 requêtes), `127.0.0.1` uniquement, latences côté client avec connexion neuve par requête, pic max ~1 s lié à la file d'écoute par défaut, persistance sessions avec `fsync` incluse, CPU seul stdlib. Test ~2,5 s (<10 s), mesure ~2,7 s (<20 s).
+
