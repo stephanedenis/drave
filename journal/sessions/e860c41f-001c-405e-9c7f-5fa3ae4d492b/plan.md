@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 14:55 EST
+- **Heartbeat** : 2026-12-16 15:15 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -242,3 +242,11 @@
 ## Vague 8 — A121r/A124/A127/A132/A146 intégrés (14:55)
 
 - A121r fuzz formats (360 surfaces, 120 roundtrips, 3 tests) ; A124 CLI sidecar (2 tests, 17 sous-processus) ; A127 paquet (19 tests) ; A132/A146 sidecar corrompu refusé DICTIONNAIRE_ACTIF_INVALIDE (5 tests).
+
+## Vague 9 — A148/A175/A177 intégrés (15:05)
+
+- A148 CLI sessions typées persistantes (3 tests, 4 processus) ; A175/A177 promotions concurrentes 4/4, JSONL réécrit atomiquement sous D1 (bug ré-encodage D0 corrigé), sidecar 0600, re-promotion DEJA_PRESENT.
+
+## Vague 9 — A149/A150/A168 intégrés (15:15)
+
+- A149 fuzz routeur 250 requêtes + A150 correctifs entiers géants/format dict/TTL énorme ; A168 exécuteur HTTP 3 capacités + session cycle (8 tests).

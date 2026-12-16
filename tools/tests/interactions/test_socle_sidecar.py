@@ -209,17 +209,24 @@ class TestSidecarDictionnaireActif(unittest.TestCase):
             self.assertEqual(rep["statut"], "ok", rep)
             d1 = rep["resultat"]["dictionnaire_apres"]["version"]
             self.assertTrue(sidecar.exists())
-            # La promotion n'a pas réécrit le JSONL : il reste porteur des objets D0.
-            self.assertEqual(len(chemin.read_text(encoding="utf-8").splitlines()),
-                             len(TEXTES))
-
+            # A177 : le JSONL est réécrit atomiquement avec les objets ré-encodés sous D1.
+            lignes = chemin.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lignes), len(TEXTES))
             socle = C._socle()
             self.assertEqual(socle.version, d1)
             self.assertEqual(len(socle.objets()), len(TEXTES))
+            textes_decodes = set()
+            for o in socle.objets():
+                d = socle.decoder(o["id"])
+                self.assertTrue(d["ok"], (o["id"], d))
+                textes_decodes.add(d["texte"])
+            self.assertEqual(textes_decodes, set(TEXTES))
+            # l'ancien id D0 (objets avec patch ré-encodés) n'est plus dans le JSONL
             r_lire = _requete("socle.lire", id=id_d0)
-            self.assertEqual(r_lire["statut"], "ok", r_lire)
-            self.assertEqual(r_lire["resultat"]["objet"]["id"], id_d0)
-            r_dec = _requete("socle.decoder", objet=id_d0)
+            self.assertEqual(r_lire["statut"], "refus", r_lire)
+            self.assertEqual(r_lire["refus"]["code"], "OBJET_INCONNU")
+            # un objet D0 fourni explicitement est refusé par le dictionnaire actif D1
+            r_dec = _requete("socle.decoder", objet=objets_d0[TEXTES[0]])
             self.assertEqual(r_dec["statut"], "refus")
             self.assertEqual(r_dec["refus"]["code"], "VERSION_DICTIONNAIRE")
             r_version = _requete("socle.version")

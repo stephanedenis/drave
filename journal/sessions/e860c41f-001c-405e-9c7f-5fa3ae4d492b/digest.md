@@ -16966,3 +16966,446 @@ M docs/pilotage/en-cours.md
 ⏵ Commit vague 8 : A121r, A124, A127, A132, A146 (sidecar refusé)
 
 - **bash** `{"command": "wc -w docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -2; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre\ngit add tools/interfaces/commandes.py tools/tests/interactions/test_cli_promotion_sidecar.py tools/tests/interactions/test_fuzz_formats_n … [662 caractères tronqués]`
+
+  ```
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-718]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 9 : 3 sous-agents (CLI sessions typées persistantes, fuzz routeur, exécuteur HTTP)
+
+- **subagent** `{"description": "A148 CLI sessions persistantes", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A148 : créer UNIQUEMENT `tools/tests/interactions/test_cli_sessions_typed.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, n … [2270 caractères tronqués]`
+- **subagent** `{"description": "A149 fuzz routeur commandes", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A149 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_commandes.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, ne commit … [2319 caractères tronqués]`
+- **subagent** `{"description": "A168 executeur HTTP complet", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A168 : créer UNIQUEMENT `tools/tests/interactions/test_api_executeur.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit … [2183 caractères tronqués]`
+
+  ```
+started subagent fd773894-d169-4379-a18f-985c416e1004
+  ```
+
+
+  ```
+started subagent c806b1b8-40ee-436c-8a01-34c619eca8ae
+  ```
+
+
+  ```
+started subagent 6bdad588-dcf0-4407-96f3-31d586dcae96
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation sidecar et nettoyage mineur pendant la vague 9
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\nkey=\"## 5. Ce que ce produit ne fait pas\"\nadd=\"\"\"### Socle, promotion et dictionnaire actif\n\nAvec `--socle` / `DRAVE_SOCLE`, `promotion.promouvoir` persiste le di … [1264 caractères tronqués]`
+
+  ```
+guide sidecar added
+tests code=0 OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 8 et point vague 9
+
+- **job_output** `{"job_id": "bash-718", "wait": true, "timeout_ms": 120000}`
+
+  ```
+29 files changed, 2344 insertions(+), 50 deletions(-)
+ create mode 100644 journal/sessions/6bdad588-dcf0-4407-96f3-31d586dcae96/rapport.md
+ create mode 100644 journal/sessions/c806b1b8-40ee-436c-8a01-34c619eca8ae/rapport.md
+ create mode 100644 journal/sessions/fd773894-d169-4379-a18f-985c416e1004/rapport.md
+ create mode 100644 tools/tests/interactions/test_cli_promotion_sidecar.py
+ create mode 100644 tools/tests/interactions/test_fuzz_formats_nouveaux.py
+ create mode 100644 tools/tests/interactions/test_paquet_programme_i.py
+ create mode 100644 tools/tests/interactions/test_socle_sidecar.py
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1675 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A175 — Test de concurrence promotions/sidecar via le routeur (verrou, versions, JSONL)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_concurrence_promotion.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"test_concurrence_promotion.py — A175 : promotions/socle concurrents via le routeur.\"\"\"\nfrom __future__ import annotations\n\nim … [4472 caractères tronqués]`
+
+  ```
+test_promotions_concurrentes_sidecar (tools.tests.interactions.test_concurrence_promotion.TestConcurrencePromotion.test_promotions_concurrentes_sidecar) ... FAIL
+
+======================================================================
+FAIL: test_promotions_concurrentes_sidecar (tools.tests.interactions.test_concurrence_promotion.TestConcurrencePromotion.test_promotions_concurrentes_sidecar)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_concurrence_promotion.py", line 66, in test_promotions_concurrentes_sidecar
+    self.assertGreaterEqual(len(ok), 2, res)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: 1 not greater than or equal to 2 : [('zorgon', {'schema': 'drave.reponse', 'version': 1, 'commande': 'promotion.promouvoir', 'statut': 'ok', 'resultat': {'schema': 'drave.promotion', 'version': 1, 'operation': 'promouvoir', 'ok': True, 'refus': None, 'trace': [{'etape': 'detecter', 'n_contenus': 3}, {'etape': 'fait', 'porte': True, 'controle_negatif': 'present'}, {'etape': 'extension', 'cible': 'nipada', 'ajout': 'zorgon'}, {'eta
+… [6628 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du flux de promotion persistée : ré-écriture atomique des objets ré-encodés sous D1 (A177)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def _socle() -> SOC.Socle:''',\n'''def _reecrire_objets_promus(ancien: SOC.Socle, dictionnaire: dict) -> None:\n    \"\"\"Ré-encode tous les objets avec l … [2288 caractères tronqués]`
+
+  ```
+test_chaine_cli_promotion_et_sidecar (tools.tests.interactions.test_cli_promotion_sidecar.TestCliPromotionSidecar.test_chaine_cli_promotion_et_sidecar) ... ok
+test_sans_socle_promotion_en_memoire_sans_sidecar (tools.tests.interactions.test_cli_promotion_sidecar.TestCliPromotionSidecar.test_sans_socle_promotion_en_memoire_sans_sidecar) ... ok
+test_01_sans_socle_path_aucun_sidecar (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_01_sans_socle_path_aucun_sidecar) ... ok
+test_02_promotion_avec_sidecar_d1 (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_02_promotion_avec_sidecar_d1) ... ok
+test_03_sidecar_corrompu_refuse (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_03_sidecar_corrompu_refuse)
+A146 : un sidecar corrompu est refusé nommément, pas de repli silencieux D0. ... ok
+test_04_jsonl_absent_et_objets_d0_avec_sidecar_d1 (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_04_jsonl_absent_et_objets_d0_avec_sidecar_d1) ... FAIL
+test_05_configurer_reinitialise_et_autre_repertoire (tools.tests.interactions.test_socle_sidecar.TestSidecarDictionnaireActif.test_05_configu
+… [1552 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du test A132 `test_04` après la réécriture des objets promus
+
+- **bash** `{"command": "sed -n 200,275p tools/tests/interactions/test_socle_sidecar.py", "description": "Read A132 test 04 setup"}`
+
+  ```
+with tempfile.TemporaryDirectory() as tmp:
+            chemin = pathlib.Path(tmp) / "socle.jsonl"
+            sidecar = pathlib.Path(str(chemin) + ".dico.json")
+            C.configurer(socle_path=str(chemin))
+            objets_d0 = _enregistrer_d0(TEXTES)
+            id_d0 = objets_d0[TEXTES[0]]["id"]
+            self.assertEqual(len(chemin.read_text(encoding="utf-8").splitlines()),
+                             len(TEXTES))
+            rep = _promouvoir_dragon()
+            self.assertEqual(rep["statut"], "ok", rep)
+            d1 = rep["resultat"]["dictionnaire_apres"]["version"]
+            self.assertTrue(sidecar.exists())
+            # La promotion n'a pas réécrit le JSONL : il reste porteur des objets D0.
+            self.assertEqual(len(chemin.read_text(encoding="utf-8").splitlines()),
+                             len(TEXTES))
+
+            socle = C._socle()
+            self.assertEqual(socle.version, d1)
+            self.assertEqual(len(socle.objets()), len(TEXTES))
+            r_lire = _requete("socle.lire", id=id_d0)
+            self.assertEqual(r_lire["statut"], "ok", r_lire)
+            self.assertEqual(r_lire["resultat"]["objet"]["id"], id_d0)
+            r_dec = _req
+… [2975 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour A132/A123/A177 : JSONL réécrit sous D1 et anciens ids remplacés
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_socle_sidecar.py'); s=p.read_text(encoding='utf-8')\nold='''            self.assertTrue(sidecar.exists())\n            # La promotion n'a pas réécrit le JSONL : il reste porteur des objets D0.\n            … [3262 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  ```
+
+### 👤 Utilisateur
+
+Agent fd773894-d169-4379-a18f-985c416e1004 sent a message: 
+A148 terminée — fichier créé uniquement : tools/tests/interactions/test_cli_sessions_typed.py (non commité, aucun autre fichier modifié par moi). Branche s/v7.
+
+Contenu testé (3 méthodes unittest stdlib, sous-processus `python3 -m tools.interfaces.console --json ...`, timeout 20 s, env sans DRAVE_SOCLE/DRAVE_SESSIONS/DRAVE_API_TOKEN sauf DRAVE_SESSIONS temporaire) :
+1) test_session_interaction_cycle_complet : p1 `session creer` → ok/session_id, fichier créé en 0600 ; p2 `session lister` voit la session, `session audit --session-id` rend `evenements: []`, `session evenement --evenement '{"type":"demande","surface":"jouer case:4","format":"commande-console"}'` → ok, état `settled` ; p3 `session audit` contient 1 événement identique, `session lister` voit la session, `session fermer` → ok ; p4 `session audit` → code 3, `SESSION_INCONNUE`.
+2) test_session_executeur_execution_puis_annulation : p1 `session creer --genre executeur --permission partie.jouer --etat '<morpion JSON cases [null]*9, taille 3, trait X>'` → ok ; p2 `session executer --session-id ... --action '<action jouer case:0>'` → ok, effets `pose_symbole` vérifié (preuve case 0, symbole X), état après case 0 = X / trait O, `execution_id` ; même action rejouée → code 3 refus nommé `PRECONDITION_FAUSSE` (statut refus, pas erreur) ; `session annuler --execution-id ...` → ok, case 0 restaurée à null ; `session audit` journal de 3 entrées cohérentes (succès morpion.jouer + refus PRECONDITION_FAUSSE + annulation) ; p3 `session audit` relit un journal identique.
+3) test_controles_negatifs_sessions_typees : `session lister` avec fichier inexistant → code 0, sessions [] ; session créée dans un processus avec DRAVE_SESSIONS puis `session evenement` sans DRAVE_SESSIONS (processus neuf, in-memory) → code 3 `SESSION_INCONNUE` ; `session creer --genre inconnu` → code 5 usage (stdout vide, stderr choix invalide) ; `session executer` sans permission → code 3 refus nommé `PERMISSION_REFUSEE`.
+
+Commande de vérification : `python3 -m unittest tools.tests.interactions.test_cli_sessions_typed -v`
+Sortie exacte :
+test_controles_negatifs_sessions_typees (...TestCliSessionsTypees...) ... ok
+test_session_executeur_execution_puis_annulation (...TestCliSessionsTypees...) ... ok
+test_session_interaction_cycle_complet (...TestCliSessionsTypees...) ... ok
+----------------------------------------------------------------------
+Ran 3 tests in 3.327s
+OK
+Temps réel total ~3,43 s (<10 s).
+
+Écarts : aucun bug produit rencontré ; comportement conforme. Note : `session creer --genre inconnu` est rejeté par argparse en code 5 (usage), sans réponse JSON, ce qui correspond au contrat console (code 5). Fichier créé : tools/tests/interactions/test_cli_sessions_typed.py.
+
+### 👤 Utilisateur
+
+Background subagent fd773894-d169-4379-a18f-985c416e1004 finished and will do no further work unless you send it more.
+Its closing message:
+A148 terminée.
+
+- **Fichier créé** : `tools/tests/interactions/test_cli_sessions_typed.py` uniquement, sans commit ni autre modification.
+- **Processus/commandes testés** : cycle interaction complet (`creer`, `lister`, `audit`, `evenement`, `fermer`, `SESSION_INCONNUE`), cycle exécuteur (`creer`, `executer`, rejeu `PRECONDITION_FAUSSE`, `annuler`, `audit` relu), contrôles négatifs (`evenement` sans `DRAVE_SESSIONS`, `--genre inconnu`, exécution sans permission, fichier absent).
+- **Vérification** :
+  ```
+  Ran 3 tests in 3.327s
+  OK
+  ```
+  Temps réel ~3,43 s.
+- **Écarts** : aucun bug réel ; seul point conforme au contrat : `--genre inconnu` sort en code 5 sans JSON.
+- **Rapport transmis** au parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+
+### 🤖 Assistant
+
+⏵ Documentation A148/A175/A177 et point A149/A168
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A121r/A … [2590 caractères tronqués]`
+
+  ```
+tests code=0 OK
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 14:24 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1677 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent c806b1b8-40ee-436c-8a01-34c619eca8ae sent a message: 
+Mission A149 terminée — fichier créé uniquement : `tools/tests/interactions/test_fuzz_commandes.py` (aucun autre fichier modifié par moi, aucun commit).
+
+Paramètres : 250 requêtes, seed `20261216`, in-process sans serveur, français, unittest stdlib. Temps : `Ran 2 tests in 0.033s` (0.21 s wall < 8 s).
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_fuzz_commandes -v`
+Résultat : `FAILED (failures=1)` — le contrôle négatif (9 refus nommés attendus : REQUETE_INVALIDE, COMMANDE_INCONNUE, PARAMS_INVALIDE, FORMAT_INCONNU) passe ; le fuzz échoue volontairement sur 7 ERREUR_INTERNE réels signalés ci-dessous (produit non corrigé, comme demandé).
+
+Sortie exacte (extrait utile) :
+```
+test_controle_negatif_refus_nommes ... ok
+test_fuzz_250_requetes_contrat_et_determinisme ... FAIL
+AssertionError: Lists differ: ... != []
+First list contains 7 additional elements.
+... : 7 écart(s) sur 250 requêtes (seed=20261216) :
+```
+Bugs candidats (requête exacte → attendu / obtenu), seed=20261216 :
+1. #17 `{"schema":"drave.commande","version":10**5000,"commande":"sante","params":{}}` → attendu refus REQUETE_INVALIDE / obtenu statut erreur, `ERREUR_INTERNE`, `ValueError: Exceeds the limit (4300 digits) for integer string conversion` (repr de `version` dans `commandes.py:426`).
+2. #20 `{"commande":"session.creer","params":{"ttl_s":10**5000}}` → attendu refus PARAMS_INVALIDE (ou refus nommé) / obtenu statut erreur, `ERREUR_INTERNE`, `OverflowError: int too large to convert to float`.
+3. #76 `{"commande":"version","params":{},"schema":10**5000}` → attendu REQUETE_INVALIDE / obtenu `ERREUR_INTERNE` (même cause : repr d'un entier >4300 chiffres dans `commandes.py:424`).
+4. #165 `{"commande":"sante","params":{},"version":10**5000}` → attendu REQUETE_INVALIDE / obtenu `ERREUR_INTERNE` (même cause).
+5. #219 `{"commande":"action.interpreter","params":{"surface":"x","format":{"a":[1]}}}` → attendu refus nommé (PARAMS_INVALIDE/FORMAT_INCONNU) / obtenu statut erreur, `ERREUR_INTERNE`, `TypeError: unhashable type: 'dict'`.
+6. #232 `{"commande":"format.lire","params":{},"version":10**5000}` → attendu REQUETE_INVALIDE / obtenu `ERREUR_INTERNE` (même cause).
+7. #236 `{"commande":"sante","params":{},"schema":10**5000}` → attendu REQUETE_INVALIDE / obtenu `ERREUR_INTERNE` (même cause).
+
+Aucune exception levée par `executer`, aucune trace de `Traceback` dans les messages, enveloppes validées pour toutes les réponses, déterminisme vérifié sur les 250 requêtes (2 appels identiques → même enveloppe canonique). Note : `git status` montre des modifications concurrentes (`tools/interfaces/commandes.py`, `docs/produit/interactions.md`, `test_drvm_modeles.py` et deux nouveaux tests) que je n'ai pas faites ; mon seul ajout est `?? tools/tests/interactions/test_fuzz_commandes.py`.
+
+### 👤 Utilisateur
+
+Background subagent c806b1b8-40ee-436c-8a01-34c619eca8ae finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport envoyé, prêt à conclure
+
+Fichier créé : `tools/tests/interactions/test_fuzz_commandes.py` (seul fichier touché, aucun commit).
+
+- **Requêtes** : 250
+- **Seed** : `20261216`
+- **Temps** : `Ran 2 tests in 0.033s` (≈ 0.21 s réel, < 8 s)
+- **Sortie** : `FAILED (failures=1)` — contrôle négatif OK (9 refus nommés), échec volontaire sur 7 `ERREUR_INTERNE` réels.
+- **Bugs signalés (non corrigés)** :
+  1. Entiers > 4300 chiffres dans `version`/`schema` → `ValueError` de conversion en chaîne dans le message de refus (`commandes.py:423-426`), transformé en `ERREUR_INTERNE` (requêtes #17, #76, #165, #232, #236).
+  2. `session.creer` avec `ttl_s = 10**5000` → `OverflowError: int too large to convert to float` → `ERREUR_INTERNE` (#20).
+  3. `action.interpreter` avec `format` dict → `TypeError: unhashable type: 'dict'` → `ERREUR_INTERNE` (#219).
+- Aucune exception levée par `executer`, aucun `Traceback`, enveloppes valides, déterminisme vérifié sur les 250 requêtes.
+- Rapport complet transmis au parent (`e860c41f-001c-405e-9c7f-5fa3ae4d492b`).
+
+### 🤖 Assistant
+
+⏵ A150 — Correction des 3 bords fuzz du routeur : entiers géants, format non textuel, TTL énorme
+
+- **bash** `{"command": "grep -n \"def interpreter\\|format_action\\|FORMATS_ACTION\\|format in\\|format\\b\" tools/interactions/actions.py | head -40; sed -n 260,315p tools/interactions/actions.py; sed -n 414,432p tools/interfaces/commandes.py; grep -n \"ttl_s\" tools/interactions/sessions.py | head -20", "des … [88 caractères tronqués]`
+
+  ```
+36:FORMATS_ACTION = ("commande-console", "requete-http", "evenement-ui")
+251:def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
+259:            raise Refus("FORMAT_ACTION_INCONNU", f"format d'action inconnu : {format_id!r}")
+261:        trace.append({"etape": "codec", "format": format_id})
+268:        annotation = {"format": format_id, "source": "codec-action", "confiance": 1.0,
+293:    """Détecte un format d'action de surface (commande console ou JSON)."""
+300:        candidats.append({"format": "requete-http", "confiance": 0.6})
+301:        candidats.append({"format": "evenement-ui", "confiance": 0.5})
+303:        candidats.append({"format": "commande-console", "confiance": 0.8})
+306:                               Refus("FORMAT_ACTION_INCONNU", "aucun format d'action reconnu").vers_dict())
+307:    return enveloppe("drave.action", 1, "detecte", candidats[0]["format"], True,
+393:        "formats": list(FORMATS_ACTION),
+430:        ("format inconnu", "jouer case:4", "inconnu", "FORMAT_ACTION_INCONNU"),
+442:          f"{len(FORMATS_ACTION)} surfaces, parité et refus nommés")
+        verbe, cible, params, dom_surface = _CODECS[format_id](surface)
+      
+… [4792 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 245,266p tools/interactions/actions.py; grep -n \"schema inattendu\\|version inattendue\" -B4 -A3 tools/interfaces/commandes.py", "description": "Inspect action format check and request version messages"}`
+
+  ```
+"evenement-ui": _codec_ui,
+}
+
+
+# --------------------------------------------------------------------------- API publique
+
+def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
+    """Interprète une surface d'action → action RSN + enveloppe de capacité, ou refus nommé."""
+    if not isinstance(surface, str):
+        return enveloppe_refus("drave.action", 1, "interpreter", format_id,
+                               Refus("FORMAT_ILLISIBLE", "surface non textuelle").vers_dict())
+    trace: list[dict] = []
+    try:
+        if format_id not in _CODECS:
+            raise Refus("FORMAT_ACTION_INCONNU", f"format d'action inconnu : {format_id!r}")
+        verbe, cible, params, dom_surface = _CODECS[format_id](surface)
+        trace.append({"etape": "codec", "format": format_id})
+        cap = resoudre_capacite(verbe, cible, domaine or dom_surface)
+        trace.append({"etape": "capacite", "id": cap["id"]})
+        params_valides = valide_parametres(cap, params)
+        corps = {"domaine": cap["domaine"], "nature": "action", "verbe": cap["verbe"],
+                 "cible": cible, "parametres": params_valides}
+446-        inconnues = set(requete) - CLES_REQUETE
+4
+… [626 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 6bdad588-dcf0-4407-96f3-31d586dcae96 sent a message: 
+Mission A168 terminée. Fichier créé UNIQUEMENT : `tools/tests/interactions/test_api_executeur.py` (untracked, `??`). Aucun autre fichier modifié, aucun commit.
+
+CAPACITÉS / CHEMINS TESTÉS (8 tests, serveur éphémère 127.0.0.1:0, jeton `tok-a168`, socle/sessions temporaires) :
+- `morpion.jouer` : `jouer case:0` et `case:4` via `POST /api/v1/commande` `executeur.executer` ; permission `partie.jouer` → ok, effet `pose_symbole` vérifié (preuve case/symbole/empreinte), état après (`cases[0]="X"`, `trait="O"`, 8 cases vides) ; sans permission → 422 `PERMISSION_REFUSEE` ; case déjà occupée → 422 `PRECONDITION_FAUSSE` ; actions invalides (non-objet, sans corps, capacité inconnue, enveloppe en refus) → 422 `ACTION_INVALIDE`.
+- `maths.calculer` : `formule:1+1` via `executeur.executer` avec `maths.calculer` et état `{"jeu":"maths","nature":"etat","corps":{}}` → ok, effet `resultat_calcule` vérifié (`{"regime":"exact","valeur":"2"}`), état après `maths.formule="1+1"` ; sans permission → `PERMISSION_REFUSEE` ; formule invalide `2+*` → 422 `PRECONDITION_FAUSSE`.
+- `traduction.traduire` : `traduire texte de=fr vers=en texte='Le chat dort.'` via `executeur.executer` ; sans permission → `PERMISSION_REFUSEE` ; sans confirmation et avec `confirmation:false` → 422 `CONFIRMATION_REQUISE` ; avec `confirmation:true` → 422 `EFFET_NON_VERIFIABLE` (message « aucun client pour vérifier l'effet texte_cible »).
+- Sessions exécuteur HTTP : `POST /api/v1/sessions` (genre executeur, permissions, état initial), `POST /api/v1/sessions/{sid}/executer` ok, `GET /api/v1/sessions/{sid}/audit` journal cohérent (3 entrées : exécution, annulation, rejeu), `POST /api/v1/sessions/{sid}/annuler` ok avec état restauré à l'état initial, rejeu de la même action sur état restauré → `rejoue: true` avec même `execution_id` et même `etat_apres`, session sans permission (même avec tentative d'élargissement via `contexte.permissions`) → 422 `PERMISSION_REFUSEE`, annulation inconnue → 422 `ANNULATION_INCONNUE`, `DELETE` ok.
+- Contrôles négatifs : budget 0 → 422 `BUDGET_DEPASSE` ; effet déclaré `verifiable:false` → 422 `EFFET_NON_VERIFIABLE` ; capacité inconnue → `ACTION_INVALIDE` ; aucune HTTP 500 ni `Traceback`/`Internal Server Error` (vérifié sur chaque réponse par invariant) ; jeton absent sur `POST /api/v1/commande` et `/sessions/{sid}/executer` → 401 `JETON_MANQUANT` ; mauvais jeton → 403 `JETON_REFUSE` ; fuite du jeton contrôlée corps + en-têtes.
+
+ÉCARTS OBSERVÉS (produit non modifié) :
+1. `executeur.executer` via `POST /api/v1/commande` instancie un `Executeur()` éphémère à chaque requête (`commandes._cmd_executeur_executer`) : rejouer la même action sur le même état en HTTP direct rend `rejoue: false` (pas `rejoue: true`). L'idempotence `rejoue: true` est vérifiée via la session exécuteur (journal persistant), après annulation restaurant l'état identique.
+2. Aucune commande `executeur.annuler` : elle rend 400 `COMMANDE_INCONNUE`. L'annulation passe par `session.annuler` (session exécuteur), couverte.
+3. La traduction ne peut pas réussir via HTTP : `_handler_traduction` exige un `client` Python pour vérifier l'effet `texte_cible`, non injectable par le contexte JSON HTTP. Le refus est nommé `EFFET_NON_VERIFIABLE`, jamais forcé.
+
+SORTIE EXACTE (`python3 -m unittest tools.tests.interactions.test_api_executeur -v`) :
+```
+test_01_execution_directe_morpion (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_01_execution_directe_morpion) ... ok
+test_02_execution_directe_refus (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_02_execution_directe_refus) ... ok
+test_03_idempotence_et_annulation_directe (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_03_idempotence_et_annulation_directe) ... ok
+test_04_maths_calculer_direct (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_04_maths_calculer_direct) ... ok
+test_05_traduction_directe (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_05_traduction_directe) ... ok
+test_06_session_executeur_cycle (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_06_session_executeur_cycle) ... ok
+test_07_controles_negatifs (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_07_controles_negatifs) ... ok
+test_08_jeton_requis_et_refuse (tools.tests.interactions.test_api_executeur.TestApiExecuteur.test_08_jeton_requis_et_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.657s
+
+OK
+```
+TEMPS : 0,657 s (unittest), 0,87 s chrono `time` incluant Python ; seconde exécution 0,636 s → < 10 s, déterministe.
+
+### 🤖 Assistant
+
+⏵ Correction A150 des bords fuzz (`schema`/`version` entiers géants, format dict, TTL énorme)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# commandes safe repr\nrep('tools/interfaces/commande … [5510 caractères tronqués]`
+
+  ```
+test_controle_negatif_refus_nommes (tools.tests.interactions.test_fuzz_commandes.TestFuzzCommandes.test_controle_negatif_refus_nommes) ... ok
+test_fuzz_250_requetes_contrat_et_determinisme (tools.tests.interactions.test_fuzz_commandes.TestFuzzCommandes.test_fuzz_250_requetes_contrat_et_determinisme) ... ok
+test_mesure_complete (tools.tests.interactions.test_i12.TestI12.test_mesure_complete) ... ok
+test_sessions_direct (tools.tests.interactions.test_i12.TestI12.test_sessions_direct) ... ok
+test_sans_fichier_et_ttl_borne (tools.tests.interactions.test_sessions_persistance.TestSessionsPersistance.test_sans_fichier_et_ttl_borne) ... ok
+test_snapshot_corrompu_refuse (tools.tests.interactions.test_sessions_persistance.TestSessionsPersistance.test_snapshot_corrompu_refuse) ... ok
+test_ttl_ids_permissions_et_suppression (tools.tests.interactions.test_sessions_persistance.TestSessionsPersistance.test_ttl_ids_permissions_et_suppression) ... ok
+test_creations_concurrentes_80_sessions (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_creations_concurrentes_80_sessions) ... ok
+test_evenements_concurrents_session_interaction (tools.tests.interactions.test_concurren
+… [790 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 6bdad588-dcf0-4407-96f3-31d586dcae96 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A168 terminée, résultat transmis au parent
+
+Fichier créé uniquement : `tools/tests/interactions/test_api_executeur.py` (`??`, aucun commit, aucun autre fichier modifié).
+
+- **Capacités/chemins couverts** : `morpion.jouer`, `maths.calculer`, `traduction.traduire` via `POST /api/v1/commande` `executeur.executer` ; cycle session exécuteur HTTP (`création`, `session.executer`, `session.annuler`, `session.audit`, `DELETE`) ; contrôles négatifs (budget 0, effet non vérifiable, jeton 401/403, aucune 500/Traceback).
+- **Résultat** : 8 tests OK, 0,657 s (0,87 s temps total mesuré), seconde exécution 0,636 s.
+- **Écarts observés** : instanciation éphémère de `Executeur` par requête directe → `rejoue: false` en HTTP direct (idempotence `rejoue: true` vérifiée en session après annulation) ; pas de commande `executeur.annuler` (400 `COMMANDE_INCONNUE`, annulation via session) ; traduction HTTP refusée en `EFFET_NON_VERIFIABLE` après confirmation faute de `client` Python injectable.
+
+### 🤖 Assistant
+
+⏵ Intégration finale vague 9 (A148/A149/A150/A168/A175/A177) et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A148/A1 … [2741 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1977 docs/pilotage/en-cours.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/rapport-i08-promotion.md
+ M reports/rapport-i10-interfaces.md
+ M tools/interactions/actions.py
+ M tools/interactions/sessions.py
+ M tools/interfaces/commandes.py
+ M tools/tests/interactions/test_drvm_modeles.py
+ M tools/tests/interactions/test_socle_sidecar.py
+?? tools/tests/interactions/test_api_executeur.py
+?? tools/tests/interactions/test_cli_sessions_typed.py
+?? tools/tests/interactions/test_concurrence_promotion.py
+?? tools/tests/interactions/test_fuzz_commandes.py
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit vague 9 (A148/A149/A150/A168/A175/A177)
+
+- **bash** `{"command": "git add tools/interactions/actions.py tools/interactions/sessions.py tools/interfaces/commandes.py tools/tests/interactions/test_drvm_modeles.py tools/tests/interactions/test_socle_sidecar.py tools/tests/interactions/test_api_executeur.py tools/tests/interactions/test_cli_sessions_typed … [699 caractères tronqués]`

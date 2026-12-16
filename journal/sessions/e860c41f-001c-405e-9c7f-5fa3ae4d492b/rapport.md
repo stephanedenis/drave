@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 6.7 h |
 | Tours | 9 |
-| Messages | 540 |
-| Appels d'outils | 668 |
+| Messages | 558 |
+| Appels d'outils | 683 |
 | Fichiers touchés | 108 |
-| Commandes | 406 |
-| Sous-agents | 37 |
-| Commits | 42 |
+| Commandes | 416 |
+| Sous-agents | 39 |
+| Commits | 43 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*210 appels d'outils.* Actions notables :
+*225 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 155 autres
+- … et 167 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit vague 8 et point vague 9
+⏵ Attente du commit vague 9 et vérification des portes après A150/A177
 
 ## 3. Travail accompli
 
@@ -577,6 +577,8 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A148 CLI sessions persistantes
 - tour 9 — A149 fuzz routeur commandes
 - tour 9 — A168 executeur HTTP complet
+- tour 9 — A171 fuzz CLI argv
+- tour 9 — A172 fuzz shell stdin
 
 ### Commandes exécutées (échantillon)
 
@@ -620,7 +622,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 366 autres
+- … et 376 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -810,4 +812,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — A116 exemples UI via HTTP (9 exemples, 5 tests), A118/A123 socle+promotion HTTP avec dictionnaire actif persisté (sidecar 0600, DEJA_PRESENT/VERSI
 - Programme I — A141 route GET /api/v1/diagnostic (auth/quota, 3 tests), A145 schéma drave.diagnostic et validation 16/16" 2>&1 | tail -8
 - Programme I — vague 8 : A121r fuzz formats 360 surfaces, A124 CLI promotion sidecar (17 sous-processus), A127 paquet 19 tests, A132/A146 sidecar corrompu refusé
+- Programme I — vague 9 : A148 CLI sessions typées persistantes (3 tests), A149/A150 fuzz routeur 250 requêtes + 3 bords corrigés, A168 exécuteur HTTP 3 capacités
 

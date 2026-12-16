@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import os
 import pathlib
 import sys
@@ -54,10 +55,16 @@ class SessionStore:
                  chemin: pathlib.Path | str | None = None) -> None:
         if not isinstance(max_sessions, int) or max_sessions < 1:
             raise Refus("CONFIG_INVALIDE", "max_sessions doit être un entier >= 1")
-        if not isinstance(ttl_s, (int, float)) or ttl_s <= 0:
-            raise Refus("CONFIG_INVALIDE", "ttl_s doit être > 0")
+        if not isinstance(ttl_s, (int, float)) or isinstance(ttl_s, bool):
+            raise Refus("CONFIG_INVALIDE", "ttl_s doit être un nombre > 0")
+        try:
+            ttl_val = float(ttl_s)
+        except (OverflowError, ValueError) as exc:
+            raise Refus("CONFIG_INVALIDE", "ttl_s hors bornes") from exc
+        if not math.isfinite(ttl_val) or ttl_val <= 0:
+            raise Refus("CONFIG_INVALIDE", "ttl_s doit être fini et > 0")
         self.horloge = horloge or time.time
-        self.ttl_s = float(ttl_s)
+        self.ttl_s = ttl_val
         self.max_sessions = int(max_sessions)
         self.chemin = pathlib.Path(chemin) if chemin else None
         self._verrou = threading.RLock()
@@ -195,8 +202,17 @@ class SessionStore:
                 raise Refus("PERMISSIONS_INVALIDES", "permissions : liste de chaînes attendue")
             if not isinstance(max_noeuds, int) or isinstance(max_noeuds, bool) or max_noeuds < 1:
                 raise Refus("CONFIG_INVALIDE", "max_noeuds doit être un entier >= 1")
-            if ttl_s is not None and (not isinstance(ttl_s, (int, float)) or ttl_s <= 0):
-                raise Refus("CONFIG_INVALIDE", "ttl_s doit être > 0")
+            if ttl_s is not None:
+                if not isinstance(ttl_s, (int, float)) or isinstance(ttl_s, bool):
+                    raise Refus("CONFIG_INVALIDE", "ttl_s doit être un nombre > 0")
+                try:
+                    ttl_val = float(ttl_s)
+                except (OverflowError, ValueError) as exc:
+                    raise Refus("CONFIG_INVALIDE", "ttl_s hors bornes") from exc
+                if not math.isfinite(ttl_val) or ttl_val <= 0:
+                    raise Refus("CONFIG_INVALIDE", "ttl_s doit être fini et > 0")
+            else:
+                ttl_val = self.ttl_s
             self._seq += 1
             sid = f"sess-{self._seq}"
             maintenant = self._maintenant()
@@ -209,7 +225,7 @@ class SessionStore:
                         "etat": copy.deepcopy(etat_initial) if etat_initial else {}}
             self._sessions[sid] = {
                 "id": sid, "genre": genre, "cree": maintenant, "dernier": maintenant,
-                "ttl_s": float(ttl_s if ttl_s is not None else self.ttl_s),
+                "ttl_s": ttl_val,
                 "permissions": sorted(set(permissions)),
                 "max_noeuds": int(max_noeuds),
                 "etat": etat, "evenements": [], "executions": 0,

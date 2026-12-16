@@ -104,6 +104,31 @@ def _ecrire_dictionnaire_actif(dictionnaire: dict) -> None:
     os.replace(tmp, chemin)
 
 
+def _reecrire_objets_promus(ancien: SOC.Socle, dictionnaire: dict) -> None:
+    """Ré-encode tous les objets avec le nouveau dictionnaire et remplace le JSONL atomiquement."""
+    if not _SOCLE_PATH:
+        return
+    nouveau = SOC.Socle(dictionnaire=dictionnaire)
+    for obj in ancien.objets():
+        d = ancien.decoder(obj)
+        if not d.get("ok"):
+            raise Refus("REENCODAGE_NON_VERIFIE", f"décodage impossible pour {obj['id']}")
+        r = nouveau.enregistrer(d["texte"], langue=obj.get("annotation", {}).get("langue"))
+        if not r.get("ok"):
+            raise Refus("REENCODAGE_NON_VERIFIE", f"ré-encodage impossible pour {obj['id']}")
+    chemin = pathlib.Path(_SOCLE_PATH)
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    tmp = chemin.with_name(chemin.name + f".tmp.{os.getpid()}")
+    with open(tmp, "w", encoding="utf-8") as f:
+        for obj in nouveau.objets():
+            f.write(json.dumps(obj, ensure_ascii=False, sort_keys=True,
+                               separators=(",", ":")) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, chemin)
+
+
 def _socle() -> SOC.Socle:
     if not _SOCLE_PATH:
         return SOC.Socle()
@@ -304,6 +329,7 @@ def _cmd_promotion_promouvoir(p: dict) -> dict:
                              reference_git=p.get("reference_git"),
                              min_contenus=p.get("min_contenus", 2))
         if res.get("ok") and isinstance(res.get("dictionnaire"), dict):
+            _reecrire_objets_promus(s, res["dictionnaire"])
             _ecrire_dictionnaire_actif(res["dictionnaire"])
         return res
 
@@ -404,6 +430,14 @@ def _extrait_rsn(inner: dict) -> dict | None:
     return None
 
 
+def _court(valeur: Any, limite: int = 80) -> str:
+    try:
+        texte = repr(valeur)
+    except Exception:  # noqa: BLE001 — repr d'un entier géant, etc.
+        return f"<{type(valeur).__name__}>"
+    return texte if len(texte) <= limite else texte[:limite - 3] + "..."
+
+
 def _reponse(commande: str, statut: str, *, resultat: dict | None = None,
              rsn: dict | None = None, refus: dict | None = None,
              trace: list | None = None, cout: dict | None = None) -> dict:
@@ -421,9 +455,9 @@ def executer(requete: Any) -> dict:
         if inconnues:
             raise Refus("REQUETE_INVALIDE", f"clé(s) inconnue(s) : {sorted(inconnues)}")
         if "schema" in requete and requete["schema"] != SCHEMA_REQUETE:
-            raise Refus("REQUETE_INVALIDE", f"schema inattendu : {requete['schema']!r}")
+            raise Refus("REQUETE_INVALIDE", f"schema inattendu : {_court(requete['schema'])}")
         if "version" in requete and requete["version"] != 1:
-            raise Refus("REQUETE_INVALIDE", f"version inattendue : {requete['version']!r}")
+            raise Refus("REQUETE_INVALIDE", f"version inattendue : {_court(requete['version'])}")
         commande = requete.get("commande")
         if not isinstance(commande, str) or not commande:
             raise Refus("REQUETE_INVALIDE", "commande manquante")

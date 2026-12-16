@@ -250,11 +250,15 @@ _CODECS = {
 
 def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
     """Interprète une surface d'action → action RSN + enveloppe de capacité, ou refus nommé."""
+    format_aff = format_id if isinstance(format_id, str) else None
     if not isinstance(surface, str):
-        return enveloppe_refus("drave.action", 1, "interpreter", format_id,
+        return enveloppe_refus("drave.action", 1, "interpreter", format_aff,
                                Refus("FORMAT_ILLISIBLE", "surface non textuelle").vers_dict())
     trace: list[dict] = []
     try:
+        if not isinstance(format_id, str):
+            raise Refus("FORMAT_ACTION_INCONNU",
+                        f"format d'action non textuel ({type(format_id).__name__})")
         if format_id not in _CODECS:
             raise Refus("FORMAT_ACTION_INCONNU", f"format d'action inconnu : {format_id!r}")
         verbe, cible, params, dom_surface = _CODECS[format_id](surface)
@@ -279,7 +283,7 @@ def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dic
                          idempotente=bool(cap["idempotente"]),
                          annulable=bool(cap["annulable"]))
     except Refus as exc:
-        return enveloppe_refus("drave.action", 1, "interpreter", format_id, exc.vers_dict(),
+        return enveloppe_refus("drave.action", 1, "interpreter", format_aff, exc.vers_dict(),
                                trace=trace, cout={"octets": len(surface.encode("utf-8"))})
 
 

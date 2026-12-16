@@ -109,6 +109,24 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A149/A150/A168 (16/12)** : `test_fuzz_commandes.py` (2 tests, 0,03 s, **250 requêtes**
+  aléatoires) : le routeur ne lève jamais, enveloppes valides, 9 refus négatifs nommés ;
+  il a révélé 3 bords **corrigés en A150** : entiers >4300 chiffres dans `schema`/`version`
+  (`_court` tronqué), format d'action non textuel (`FORMAT_ACTION_INCONNU` au lieu de
+  `TypeError`), `ttl_s=10**5000` (`CONFIG_INVALIDE` au lieu de `OverflowError`) ;
+  `test_api_executeur.py` (8 tests, 0,66 s) : les 3 capacités via l'API (morpion ok/refus,
+  maths ok/refus, traduction `PERMISSION_REFUSEE`/`CONFIRMATION_REQUISE`/`EFFET_NON_VERIFIABLE`),
+  cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
+  jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
+  (`rejoue:false`), annulation via session uniquement.
+- **A148/A175/A177 (16/12)** : `test_cli_sessions_typed.py` (3 tests, 3,3 s, 4 processus CLI :
+  sessions typées persistantes `DRAVE_SESSIONS` 0600, cycle interaction complet, cycle exécuteur
+  avec rejeu `PRECONDITION_FAUSSE`, annulation, audit relu, refus) ; **A175/A177**
+  `test_concurrence_promotion.py` (4 promotions concurrentes via le routeur : **4/4 ok**,
+  JSONL réécrit atomiquement sous D1, sidecar valide 0600, 12 objets décodables, re-promotion
+  `DEJA_PRESENT`) — a révélé et corrigé le bug de ré-encodage des objets D0 après promotion
+  persistée (A177) ; `test_socle_sidecar.py` adapté (ancien id D0 → `OBJET_INCONNU`, objet D0
+  fourni → `VERSION_DICTIONNAIRE`, JSONL réécrit sous D1).
 - **A121r/A124/A127/A132/A146 (16/12)** : `test_fuzz_formats_nouveaux.py` (3 tests, 0,16 s :
   360 surfaces adversariales markdown/xml/csv + 120 roundtrips, aucun bug) ;
   `test_cli_promotion_sidecar.py` (2 tests, 2,9 s, 17 sous-processus CLI : promotion

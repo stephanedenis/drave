@@ -22217,3 +22217,28 @@ sft_q28_nat_grand_mix_lr1e4.log: pas 14500 · perte 0.0784 · 2470s
 ⏵ Attente (9 min) — évaluations finales (init gabarits + mélange)
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*mix*.json')):\n    if p.stem in ('q28_nat_grand_mix_naturel' … [363 caractères tronqués]`
+
+  ```
+14:21:44
+[2026-12-16 13:17:49] eval q28_reel_mix_template_lexical rc=0 }
+[2026-12-16 13:17:49] reel0 : fin
+[2026-12-16 13:17:49] === chaîne réelle : fin ===
+[2026-12-16 13:31:13] === chaîne naturelle finale : début ===
+[2026-12-16 13:31:13] final1 : début
+[2026-12-16 13:31:13] final0 : début
+[2026-12-16 14:08:55] sft q28_nat_grand_continue_mix ok
+[2026-12-16 14:16:47] sft q28_nat_grand_mix_lr1e4 ok
+q28_nat_grand_mix_naturel {'n': 500, 'exact': 26, 'exact_taux': 0.052, 'parse_taux': 0.996, 'f1_faits': 0.2453}
+q28_nat_grand_mix_reel64 {'n': 61, 'exact': 5, 'exact_taux': 0.082, 'parse_taux': 1.0, 'f1_faits': 0.3867}
+q28_nat_grand_mix_template_lexical {'n': 200, 'exact': 197, 'exact_taux': 0.985, 'parse_taux': 1.0, 'f1_faits': 0.9913}
+q28_nat_grand_mix_template_random {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse_taux': 1.0, 'f1_faits': 0.9835}
+  87726       12:49 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_continue_mix_naturel.json --max-octets 280 --device cuda --limite 500
+  98054       04:57 /home/s
+… [279 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — évaluations naturelles finales
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*mix*.json')):\n    if 'lr1e4' in p.stem or 'continue_mix' in … [263 caractères tronqués]`

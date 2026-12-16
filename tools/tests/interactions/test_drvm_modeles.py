@@ -3,10 +3,7 @@
 from __future__ import annotations
 
 import pathlib
-import stat
 import sys
-import tempfile
-import textwrap
 import unittest
 
 RACINE = pathlib.Path(__file__).resolve().parents[3]

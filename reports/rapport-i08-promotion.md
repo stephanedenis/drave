@@ -46,7 +46,11 @@ utilisé ; `_socle()` le recharge ensuite à chaque commande. Conséquences vér
 `test_api_socle_promotion.py` (3 tests, 2,3 s) : après `promotion.promouvoir dragon`,
 `socle.version` rend la version D1 ; re-promouvoir `dragon` → **`DEJA_PRESENT`** ; décoder un
 objet D0 avec D1 → **`VERSION_DICTIONNAIRE`** ; redémarrage serveur → D1 conservé ; JSONL
-toujours en `0600`. **A146** : un sidecar corrompu (JSON invalide, dictionnaire invalide, vide)
+toujours en `0600`. **A177** : le JSONL est réécrit atomiquement (tmp+fsync+replace, `0600`) avec
+tous les objets ré-encodés sous D1 (leurs ids changent si des patchs sont résorbés ; un ancien
+id D0 rend `OBJET_INCONNU`) ; deux promotions successives sur le même `--socle` fonctionnent
+(`test_concurrence_promotion.py` : 4 promotions concurrentes via le routeur, 4/4 ok, sidecar
+valide, JSONL décodable sous D1, re-promotion `DEJA_PRESENT`). **A146** : un sidecar corrompu (JSON invalide, dictionnaire invalide, vide)
 est **refusé nommé `DICTIONNAIRE_ACTIF_INVALIDE`** au lieu de retomber silencieusement sur D0
 (`test_socle_sidecar.py`, 5 tests, 0,04 s ; `test_cli_promotion_sidecar.py`, 2 tests, 2,9 s,
 17 sous-processus CLI). Sans `--socle`, la promotion reste sans persistance (limite nommée).

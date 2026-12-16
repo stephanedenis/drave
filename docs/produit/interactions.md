@@ -143,6 +143,15 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 | **I11 cas d'usage** | `morpion.*`, `maths.*`, `traduire` | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 ([rapport](../../reports/rapport-i11-cas-usage.md)) | traduction native refusée (plancher chrF 39,6) ; maths sous-ensemble LaTeX ; morpion stateless |
 | **I12 réseau/sessions** | `serve --jeton --limite-requetes --socle --sessions`, `/api/v1/sessions…` | jeton **5/5**, quota **4/4**, sessions **11/11**, persistance **5/5**, TTL **2/2**, sessions persistées **8/8**, multi-utilisateurs **8/8**, TLS **3/3**, concurrence **5/5** ([rapport](../../reports/rapport-i12-adaptateurs.md)) | **partiel** : FUSE/OntoWave/comptes persistants/révocation différés ; un seul écrivain |
 
+### Socle, promotion et dictionnaire actif
+
+Avec `--socle` / `DRAVE_SOCLE`, `promotion.promouvoir` persiste le dictionnaire promu dans le
+**sidecar** `socle.jsonl.dico.json` (écriture atomique, mode `0600`) : `socle.version` rend
+alors la version promue, re-promouvoir le même token rend `DEJA_PRESENT`, décoder un objet
+encodé sous l'ancienne version rend `VERSION_DICTIONNAIRE` ; un sidecar corrompu est refusé
+`DICTIONNAIRE_ACTIF_INVALIDE` (pas de repli silencieux). Sans `--socle`, la promotion reste en
+mémoire et n'est pas persistée. `GET /api/v1/diagnostic` (auth/quota) rend le diagnostic 16/16.
+
 ## 5. Ce que ce produit ne fait pas
 
 - **Traduction native** : le décodeur RSN est sous le plancher chrF 39,6 ; `natif-rsn` rend un
@@ -195,7 +204,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_concurrence_sessions tools.tests.interactions.test_ui_exemples_http \
   tools.tests.interactions.test_api_socle_promotion tools.tests.interactions.test_api_diagnostic tools.tests.interactions.test_cli_promotion_sidecar \
   tools.tests.interactions.test_socle_sidecar tools.tests.interactions.test_fuzz_formats_nouveaux \
-  tools.tests.interactions.test_paquet_programme_i
+  tools.tests.interactions.test_paquet_programme_i tools.tests.interactions.test_cli_sessions_typed \
+  tools.tests.interactions.test_concurrence_promotion tools.tests.interactions.test_fuzz_commandes \
+  tools.tests.interactions.test_api_executeur
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou
