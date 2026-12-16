@@ -71,6 +71,18 @@ mémoire ré-encode les objets sous le dictionnaire promu : `socle.version` rend
 re-promotion `DEJA_PRESENT`, `socle.lire` d'un nouvel objet ok ; toujours non persisté
 (perdu à l'arrêt), testé dans `test_shell_typed_etendu.py` (5 tests, 0,7 s).
 
+## A247/A250 — cibles, référence git et validation (16/12)
+
+`test_promotion_cibles.py` (6 tests, 6,3 s) : `--cible noyau --reference-git ref-a247` via CLI
+et HTTP → `noyau.structures` contient `dragon`, `reference_git` restituée, extension
+conservatrice, sidecar 0600 D1, re-promotion `DEJA_PRESENT` ; cibles invalides →
+`CIBLE_INVALIDE` (CLI 3 / HTTP 422) sans écriture ; deux promotions successives
+(`dragon` noyau + `renard` nipadа) en processus séparés persistent et restent décodables ;
+**A250** : `reference_git` non textuelle (objet/liste/entier) → refus nommé `PARAMS_INVALIDE`
+(avant : acceptée 200 et stockée telle quelle) ; `dictionnaire_apres` est un résumé
+`{nom, version}`, le dictionnaire complet est sous `resultat.dictionnaire` (attente A247
+corrigée en conséquence).
+
 ## A94 — chaîne de promotions D0→D3 (16/12)
 
 `test_chaines_promotion.py` (**3 tests, 0,34 s**) : corpus déterministe de **14 textes**,

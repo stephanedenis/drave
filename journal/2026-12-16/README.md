@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**49 commits** · **63 session(s)** · **6 thème(s)**
+**50 commits** · **63 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -16,7 +16,7 @@
 | memoire | 13 | [memoire.md](memoire.md) |
 | mesures | 10 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
-| portes | 16 | [portes.md](portes.md) |
+| portes | 17 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -82,7 +82,7 @@
 | `da92c962-7778-4d5d-b28d-f90e6ded486a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:51 | 0.0 h | [rapport](../sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/rapport.md) · [digest](../sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/digest.md) |
 | `e03719fb-def5-484c-a2c3-daefe8bf4d69` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:11 | 0.0 h | [rapport](../sessions/e03719fb-def5-484c-a2c3-daefe8bf4d69/rapport.md) · [digest](../sessions/e03719fb-def5-484c-a2c3-daefe8bf4d69/digest.md) |
 | `e3e4d00f-3136-4c4e-be42-034d3709b4d1` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:04 | 0.0 h | [rapport](../sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/rapport.md) · [digest](../sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 7.5 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 7.6 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:08 | 0.1 h | [rapport](../sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/rapport.md) · [digest](../sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/digest.md) |
 | `fd773894-d169-4379-a18f-985c416e1004` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:21 | 0.0 h | [rapport](../sessions/fd773894-d169-4379-a18f-985c416e1004/rapport.md) · [digest](../sessions/fd773894-d169-4379-a18f-985c416e1004/digest.md) |
 
@@ -139,6 +139,7 @@
 | 14:44 | `7f6df70c9` | Programme I — vagues 11/12 : A180 fuzz JSONL Socle, A181 validation stricte snapshots Sessions, A183/A190 verrou inter-processus promotions (2/2), A187 TLS+rôles+allowlist, A199 cohérence catalogue/diagnostic |
 | 14:58 | `0b68fcb84` | Programme I — vagues 13–16 : A201 parcours complet TLS/rôles/promotion/sessions (3,9 s), A204 CLI validation, A206 artefacts 0600, A207/A224 shell typé + socle mémoire partagé, A209 sécurité XML, A215 détection XML DOCTYPE, A221 API sidecar corrompu |
 | 15:03 | `e31693e18` | Programme I — vague 17 : A222/A228 fuzz validateur 9 900 appels + 3 bugs corrigés (bool/int, entiers géants, schéma non hachable), A223 serveur CLI 5 tests |
+| 15:11 | `6f9a09929` | Programme I — vagues 18/19 : A225 CLI serveur TLS+rôles (5 tests), A226 TTL/quota HTTP (5 tests), A241 santé 1583 JSON rapports, A242 métadonnées schémas (8 tests), A249 paquet tools.jeux/lexique |
 
 ## Le récit de la journée (écrit à la main)
 

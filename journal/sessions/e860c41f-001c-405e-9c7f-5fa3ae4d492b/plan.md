@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 16:30 EST
+- **Heartbeat** : 2026-12-16 16:50 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -278,3 +278,11 @@
 ## Vague 18 — A225/A226/A241 intégrés (16:30)
 
 - A225 CLI TLS+rôles 5 tests ; A226 TTL/quota 5 tests ; A241 JSON rapports 1583 fichiers (3 NaN hérités documentés) ; A242/A227 en cours.
+
+## Vague 19 — A227r/A247/A250 intégrés (16:40)
+
+- A227r fuzz HTTP 82 requêtes ; A247/A250 cibles noyau + validation reference_git (6 tests) ; A248 en cours.
+
+## Vague 19 suite — A248/A251 intégrés (16:50)
+
+- A248 enveloppes API valides (5 tests) a révélé 2 schémas manquants ; A251 ajoute drave.info et drave.dictionnaire (19 fichiers, 36 clés), A242/A199 adaptés.

@@ -109,6 +109,9 @@ def promouvoir(socle: Socle, ecart: str, fait: dict, cible: str = "nipada",
             return _refus("promouvoir", code,
                           "fait mesuré (porte + contrôle négatif) requis pour promouvoir",
                           candidat=cand)
+        if reference_git is not None and not isinstance(reference_git, str):
+            return _refus("promouvoir", "PARAMS_INVALIDE",
+                          "reference_git doit être une chaîne de caractères ou null")
         if cible not in ("noyau", "nipada"):
             return _refus("promouvoir", "CIBLE_INVALIDE", f"cible inconnue : {cible!r}")
         dico_avant = copy.deepcopy(socle.dictionnaire)

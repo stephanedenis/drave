@@ -119,6 +119,11 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A227r (16/12)** : `test_fuzz_http_methodes.py` (1 test, 0,65 s, **82 requêtes** : méthodes
+  GET/POST/PUT/PATCH/DELETE/HEAD/OPTIONS/inconnue, chemins `../`, `%2e%2e`, query, URL 2000
+  car., Host/Origin invalides, JSON `null`/`[]`/`{`/invalide) : distribution
+  `{200:4, 400:24, 403:5, 404:11, 422:1, 501:37}`, aucune 500/Traceback, serveur sain après
+  la série, arrêt <2 s, méthode inconnue → 501, JSON cassé → 400.
 - **A242/A249 (16/12)** : `test_schemas_metadonnees.py` (8 tests, 0,016 s : 17 fichiers
   `drave-*.json`, 16 `schema.const` distincts, 33 clés `charger_schemas()`, `$schema`/`title`/
   `required`/`$ref`/types/unicité `$id` et couples, contrôle positif/négatif

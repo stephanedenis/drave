@@ -520,3 +520,121 @@ refus cle retiree (False, ["drave.reponse: clé requise absente 'refu
 … [104 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification récursive des schémas imbriqués dans toutes les réponses
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, tempfile, pathlib, threading, time, http.client\nfrom tools.interfaces import commandes as C, serveur as S\nfrom tools.interactions import validation as V, actions as A\nschemas=V.charger_schemas()\ntmp=tempfile.TemporaryDirectory(); socle=pathlib.Path(tmp … [3007 caractères tronqués]`
+
+  ```
+done
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du fichier de test A248 avec validation stricte des enveloppes
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_enveloppes_valides.py", "content": "#!/usr/bin/env python3\n\"\"\"test_api_enveloppes_valides.py — A248 : toutes les réponses HTTP JSON sont conformes.\n\nSur un serveur éphémère (`127.0.0.1:0`, jeton `t … [20304 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_enveloppes_valides.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test unittest A248 et mesure du temps
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_api_enveloppes_valides -v", "description": "Run the new A248 unittest suite verbosely", "timeoutMs": 30000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) ... 
+  test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) (route='/api/v1/sante') ... FAIL
+  test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) (route='/api/v1/version') ... FAIL
+  test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) (route='/api/v1/capacites') ... FAIL
+test_02_post_commandes_enveloppes (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_02_post_commandes_enveloppes) ... FAIL
+test_03_routes_sessions_rest_enveloppes (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_03_routes_sessions_rest_enveloppes) ... ok
+test_04_controles_negatifs_http (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_04_controles_negatifs_http) ... ok
+test_05_validateur_contr
+… [11374 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Isolation des échecs par sous-test pour couvrir toutes les commandes malgré l'écart
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_enveloppes_valides.py", "old_string": "            schema = valeur.get(\"schema\")\n            if isinstance(schema, str) and schema.startswith(\"drave.\"):\n                ok, erreurs = V.valider_enve … [716 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_enveloppes_valides.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Nouvelle exécution de la suite pour vérifier la couverture complète
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_api_enveloppes_valides -v 2>&1 | tail -n 30", "description": "Re-run unittest suite and capture concise output", "timeoutMs": 30000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+~~~~~~~~~~~~~~~^
+        ok,
+        ^^^
+        f"{ctx} — objet imbriqué {chemin} (schema={schema!r}) "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"invalide : {' ; '.join(erreurs)}")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : REQUÊTE POST http://127.0.0.1:20221/api/v1/commande entetes={'Authorization': 'Bearer tok-a248', 'Content-Type': 'application/json'} corps={'schema': 'drave.commande', 'version': 1, 'commande': 'version', 'params': {}} | RÉPONSE HTTP 200 entetes={'server': 'drave-interfaces/0.1.0 Python/3.13.18', 'date': 'Wed, 16 Dec 2026 20:14:59 GMT', 'content-type': 'application/json; charset=utf-8', 'content-length': '245', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cache-control': 'no-store', 'content-security-policy': "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'"} corps='{"schema": "drave.reponse", "version": 1, "commande": "version", "statut": "ok", "resultat": {"schema": "drave.info", "version": "0.1.0", "operation": "version", "ok": true, "programme": "I"}, "rsn": null, "refus": null, "trace": [], "cout": {}}' — objet imbriq
+… [2495 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inventaire des schémas imbriqués inconnus signalés par la validation récursive
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_api_enveloppes_valides -v 2>&1 | grep -E '^(FAIL|ERROR|Ran|OK|FAILED)|schema=' | head -n 40", "description": "List all failure subtests and schema names", "timeoutMs": 30000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) (schema='drave.info', chemin='$.resultat', route='/api/v1/sante') ... FAIL
+  test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) (schema='drave.info', chemin='$.resultat', route='/api/v1/version') ... FAIL
+  test_01_get_routes_json_et_html (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_01_get_routes_json_et_html) (schema='drave.info', chemin='$.resultat', route='/api/v1/capacites') ... FAIL
+  test_02_post_commandes_enveloppes (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_02_post_commandes_enveloppes) (schema='drave.info', chemin='$.resultat') ... FAIL
+  test_02_post_commandes_enveloppes (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_02_post_commandes_enveloppes) (schema='drave.info', chemin='$.resultat') ... FAIL
+  test_02_post_commandes_enveloppes (tools.tests.interactions.test_api_enveloppes_valides.TestApiEnveloppesValides.test_02_post_c
+… [8718 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des fichiers de schémas présents et de l'état git ciblé
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\nprint(sorted(p.name for p in pathlib.Path('tools/schemas').glob('drave-*.json')))\nPY\ngit status --short -- tools/tests/interactions/test_api_enveloppes_valides.py", "description": "List schema filenames and check git status of new test", "workdir": "/ … [48 caractères tronqués]`
+
+  ```
+['drave-action-v1.json', 'drave-annotation-v1.json', 'drave-annotation-v2.json', 'drave-capacites-v1.json', 'drave-diagnostic-v1.json', 'drave-execution-v1.json', 'drave-format-v1.json', 'drave-formats-v1.json', 'drave-interaction-v1.json', 'drave-module-v1.json', 'drave-modules-v1.json', 'drave-objet-v1.json', 'drave-promotion-v1.json', 'drave-reponse-v1.json', 'drave-requete-v1.json', 'drave-session-v1.json', 'drave-socle-v1.json']
+?? tools/tests/interactions/test_api_enveloppes_valides.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu au parent puis conclusion
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A248 terminé. Fichier créé (seul fichier touché, non commité) : `tools/tests/interactions/test_api_enveloppes_valides.py`.\nCouverture : GET `/api/v1/{sante,version,capacites,diagnostic}`, `/` HTML non JSON, `/inconnu` 404 ; POST `/api … [1509 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Fichier créé : `tools/tests/interactions/test_api_enveloppes_valides.py` (seul fichier modifié, non commité).
+Routes testées : GET sante/version/capacites/diagnostic + `/` HTML + `/inconnu` ; 17 commandes POST demandées ; REST sessions POST/evenement/executer/annuler/audit/DELETE ; négatifs 401/403/400/422/404/JSON cassé ; validateur corrompu + A228 `version:true`.
+Sortie exacte : `Ran 5 tests in 0.689s` / `FAILED (failures=6)` ; temps mesuré 0.89 s.
+Écarts réels (produit non corrigé, tests en échec) :
+1. `drave.info` absent de `tools/schemas` : GET `/api/v1/{sante,version,capacites}` et POST commande `sante`/`version` → HTTP 200, `resultat.schema="drave.info"` ; `valider_enveloppe` rend `schéma inconnu : 'drave.info'`.
+2. `drave.dictionnaire` absent : POST commande `promotion.promouvoir` (textes dragon/le dragon, ecart dragon, fait valide) → HTTP 200, `resultat.dictionnaire.schema="drave.dictionnaire"` ; `valider_enveloppe` rend `schéma inconnu : 'drave.dictionnaire'`.
+Tout le reste est valide (enveloppes, refus nommés, REST sessions, négatifs, aucune 500/Traceback).
+

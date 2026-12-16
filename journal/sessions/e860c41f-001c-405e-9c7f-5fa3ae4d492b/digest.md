@@ -21064,3 +21064,287 @@ started subagent e03719fb-def5-484c-a2c3-daefe8bf4d69
 ⏵ Commit vague 18/19 (A225/A226/A241/A242/A249) pendant A247/A248/A227r
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git status --short | head -30; git add pyproject.toml tools/tests/interactions/test_paquet_programme_i.py tools/tests/interactions/test_cli_serveur_tls_roles.py tools/tests/interactions/test_api_ttl_quota.py tools/tests/int … [607 caractères tronqués]`
+
+  ```
+lock_libre
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M pyproject.toml
+ M reports/rapport-i10-interfaces.md
+ M tools/tests/interactions/test_paquet_programme_i.py
+?? tools/tests/interactions/test_api_ttl_quota.py
+?? tools/tests/interactions/test_cli_serveur_tls_roles.py
+?? tools/tests/interactions/test_reports_json_valides.py
+?? tools/tests/interactions/test_schemas_metadonnees.py
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1027]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 18/19 et de A247/A248/A227r
+
+- **job_output** `{"job_id": "bash-1027", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/791a9665-94a5-458b-a44e-1edafd8c163f/digest.md
+ create mode 100644 journal/sessions/791a9665-94a5-458b-a44e-1edafd8c163f/rapport.md
+ create mode 100644 journal/sessions/e03719fb-def5-484c-a2c3-daefe8bf4d69/digest.md
+ create mode 100644 journal/sessions/e03719fb-def5-484c-a2c3-daefe8bf4d69/rapport.md
+ create mode 100644 tools/tests/interactions/test_api_ttl_quota.py
+ create mode 100644 tools/tests/interactions/test_cli_serveur_tls_roles.py
+ create mode 100644 tools/tests/interactions/test_reports_json_valides.py
+ create mode 100644 tools/tests/interactions/test_schemas_metadonnees.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; git status --short | head -15", "description": "Check commit and status"}`
+
+  ```
+2026-12-16 15:15 EST
+6f9a09929 Programme I — vagues 18/19 : A225 CLI serveur TLS+rôles (5 tests), A226 TTL/quota HTTP (5 tests), A241 santé 1583 JSON rapports, A242 métadonnées schémas (8 tests), A249 paquet tools.jeux/lexique
+?? tools/tests/interactions/test_api_enveloppes_valides.py
+?? tools/tests/interactions/test_fuzz_http_methodes.py
+?? tools/tests/interactions/test_promotion_cibles.py
+  ```
+
+### 👤 Utilisateur
+
+Agent e03719fb-def5-484c-a2c3-daefe8bf4d69 sent a message: 
+A227r terminé : `tools/tests/interactions/test_fuzz_http_methodes.py` créé (119 lignes, unittest stdlib, français, aucun autre fichier touché, pas de commit).
+Exécution : `python3 -m unittest tools.tests.interactions.test_fuzz_http_methodes -v` → 1 test OK en 0,654 s (réel 0,877 s).
+82 requêtes (80 fuzz + 2 contrôles négatifs) ; distribution : {200: 4, 400: 24, 403: 5, 404: 11, 422: 1, 501: 37}.
+Serveur sain (`GET /api/v1/sante` → 200), arrêt propre <2 s, aucun thread résiduel ; méthode inconnue FROBNICATE → 501 (jamais 500) et JSON `{` → 400.
+Aucun bug serveur détecté.
+Sortie exacte unittest : `test_fuzz_methodes_chemins (...) ... ok / Ran 1 test in 0.654s / OK` puis `[A227r] requetes=82 distribution={200: 4, 400: 24, 403: 5, 404: 11, 422: 1, 501: 37}`.
+
+### 👤 Utilisateur
+
+Background subagent e03719fb-def5-484c-a2c3-daefe8bf4d69 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Test A227r écrit et validé, résultat transmis au parent
+
+Fichier créé : `tools/tests/interactions/test_fuzz_http_methodes.py` (119 lignes, unittest stdlib, français, aucun autre fichier modifié, pas de commit).
+Lancement unique : 1 test OK en 0,654 s (réel 0,877 s), 82 requêtes (80 + 2 contrôles négatifs).
+Distribution : `{200: 4, 400: 24, 403: 5, 404: 11, 422: 1, 501: 37}`.
+Contrôles : serveur sain après série (200), arrêt propre <2 s, aucun thread résiduel, méthode inconnue → 501 et JSON `{` → 400 (jamais 500). Aucun bug détecté.
+Sortie exacte : `test_fuzz_methodes_chemins (...) ... ok` / `Ran 1 test in 0.654s` / `OK` / `[A227r] requetes=82 distribution={200: 4, 400: 24, 403: 5, 404: 11, 422: 1, 501: 37}`.
+
+### 👤 Utilisateur
+
+Agent 791a9665-94a5-458b-a44e-1edafd8c163f sent a message: 
+A247 terminé — fichier créé uniquement : tools/tests/interactions/test_promotion_cibles.py (aucun autre fichier modifié, aucun commit).
+Scénarios testés via CLI réelle + HTTP local : noyau/ref-a247/extension conservatrice/sidecar 0600/D1/re-promotion DEJA_PRESENT ; cibles invalides inconnue/vide/None (CIBLE_INVALIDE, CLI code 3, HTTP 422, état fichiers/octets/modes inchangé) ; reference_git absente=None, non textuelle, longue 100k ; cible par défaut nipadа ; deux promotions successives dragon(noyau)+renard(nipadа) en processus séparés (JSONL cohérent, sidecar valide, 7 objets décodés) ; contrôle négatif fait invalide → FAIT_INSUFFISANT sans écriture.
+Commande : python3 -m unittest tools.tests.interactions.test_promotion_cibles -v (exit 1, temps mesuré 6.45 s, 6 tests).
+Sortie exacte finale : « Ran 6 tests in 6.303s » / « FAILED (failures=4) ».
+Écart 1 (réel, laissé en échec) : promo --cible noyau → resultat.dictionnaire_apres ne contient que {nom, version} ; 'noyau' absent (dico complet sous resultat.dictionnaire). Attendu mission : dictionnaire_apres.noyau.structures contient dragon et pas nipadа.contenus ; obtenu AssertionError 'noyau' not found in {'nom':'socle-v1','version':'f3e5…'}.
+Écart 2 (réel, laissé en échec) : reference_git non textuelle acceptée au lieu d'un refus nommé PARAMS_INVALIDE/REFERENCE_INVALIDE. Commande : POST /api/v1/commande {"commande":"promotion.promouvoir","params":{...,"ecart":"renard","reference_git":{"commit":"ref-a247"}}} (idem liste ["ref-a247"], entier 12345) ; attendu statut refus + code nommé, obtenu HTTP 200 statut='ok' avec reference_git renvoyé tel quel. Aucune exception.
+Tous les autres contrôles passent ; la référence 100000 caractères est acceptée (HTTP/CLI non testé HTTP pour longue mais CLI code 0, ref longue restituée).
+
+### 👤 Utilisateur
+
+Background subagent 791a9665-94a5-458b-a44e-1edafd8c163f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Transmission du compte rendu final A247.
+
+Fichier créé uniquement : `tools/tests/interactions/test_promotion_cibles.py` (aucun autre fichier modifié, aucun commit).
+Scénarios couverts via CLI réelle et HTTP : noyau/ref-a247/extension conservatrice/sidecar 0600/D1/re-promotion `DEJA_PRESENT` ; cibles invalides (`CIBLE_INVALIDE`, CLI code 3, HTTP 422, état inchangé) ; `reference_git` absente, non textuelle, très longue ; défaut `nipada` ; deux promotions successives en processus séparés ; contrôle négatif `FAIT_INSUFFISANT`.
+Commande : `python3 -m unittest tools.tests.interactions.test_promotion_cibles -v` → exit 1, temps 6,45 s.
+Sortie exacte finale : `Ran 6 tests in 6.303s` / `FAILED (failures=4)`.
+Écart 1 : `resultat.dictionnaire_apres` n'expose que `{nom, version}` ; `noyau.structures` absent (dictionnaire complet sous `resultat.dictionnaire`).
+Écart 2 : `reference_git` objet/liste/entier acceptée HTTP 200 `statut=ok` au lieu d'un refus nommé `PARAMS_INVALIDE`/`REFERENCE_INVALIDE`, sans exception.
+Résultat envoyé au parent ; aucun serveur résiduel.
+
+### 🤖 Assistant
+
+⏵ A250 — Validation de `reference_git` textuelle et correction du test A247 (dictionnaire complet vs résumé)
+
+- **bash** `{"command": "grep -n \"reference_git\\|dictionnaire_avant\\|dictionnaire_apres\" tools/interactions/promotion.py | head -30; grep -n \"reference_git\\|dictionnaire_apres\\|noyau\" tools/tests/interactions/test_promotion_cibles.py | head -40", "description": "Inspect promotion reference_git handling  … [28 caractères tronqués]`
+
+  ```
+98:               reference_git: str | None = None, min_contenus: int = 2) -> dict:
+182:                    dictionnaire_avant={"nom": dico_avant["nom"], "version": version_avant},
+183:                    dictionnaire_apres={"nom": dico_apres["nom"], "version": version_apres},
+188:                    reference_git=reference_git,
+199:def verifier_version(dico: Any, version: Any, reference_git: str | None = None) -> dict:
+212:                reference_git=reference_git, trace=[{"etape": "version", "ok": True}])
+252:    r = promouvoir(socle, "dragon", fait, cible="nipada", reference_git="ref-test")
+259:    version_changee = bool(promu and r["dictionnaire_avant"]["version"]
+260:                           != r["dictionnaire_apres"]["version"])
+275:                                           r["dictionnaire_apres"]["version"],
+276:                                           reference_git="ref-test")["ok"])
+296:        "reference_git": r.get("reference_git") if promu else None,
+312:    r = promouvoir(socle, "dragon", fait, reference_git="test")
+120:    def test_noyau_reference_git_extension_sidecar_et_re_promotion(self):
+121:        with tempfile.TemporaryDirectory(prefix="drave_a247_noyau_
+… [2135 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 92,112p tools/interactions/promotion.py; sed -n 262,296p tools/tests/interactions/test_promotion_cibles.py; sed -n 145,165p tools/tests/interactions/test_promotion_cibles.py", "description": "Inspect promotion start and A247 assertions for patch"}`
+
+  ```
+if cn is False or cn is None or cn == "" or cn == {} or cn == []:
+        raise ValueError("FAIT_INSUFFISANT")
+    return fait
+
+
+def promouvoir(socle: Socle, ecart: str, fait: dict, cible: str = "nipada",
+               reference_git: str | None = None, min_contenus: int = 2) -> dict:
+    """Promeut un candidat dans `D_{i+1}` si le fait et l'extension conservatrice le permettent."""
+    try:
+        if not isinstance(ecart, str) or not ecart:
+            return _refus("promouvoir", "CANDIDAT_INCONNU", "écart vide ou non textuel")
+        try:
+            fait_valide = _valide_fait(fait)
+        except ValueError as exc:
+            code = str(exc)
+            det = detecter_candidats(socle, min_contenus=min_contenus)
+            cand = next((c for c in det.get("candidats", []) if c["ecart"] == ecart), None)
+            return _refus("promouvoir", code,
+                          "fait mesuré (porte + contrôle négatif) requis pour promouvoir",
+                          candidat=cand)
+        if cible not in ("noyau", "nipada"):
+            # 2) types non textuels : refus nommé, jamais d'exception.
+            srv, port = self._demarrer_serveur(chemin, env)
+            try:
+          
+… [2771 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A250 (validation `reference_git`) et adaptation A247 (dictionnaire_apres résumé)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/promotion.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        if cible not in (\"noyau\", \"nipada\"):''',\n'''        if reference_git is not None and not isinstance(reference_git, str):\n            retur … [2190 caractères tronqués]`
+
+  ```
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+test_chaine_reference (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_chaine_reference) ... ok
+test_controle_negatif_sans_fait_ni_alteration (tools.tests.interactions.test_chaines_promotion.TestChainesPromotion.test_controle_negatif_sans_fait_ni_alteration) ... ok
+test_determinisme_et_autre_ordre (tools.tests.interactions.test_chaines_promotion.TestChaines
+… [541 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A227r/A247/A250 et commit vague 19 (A227r/A247/A250)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i08-promotion.md',\"## A94 — cha … [3525 caractères tronqués]`
+
+  ```
+tests code=0 [A227r] requetes=82 distribution={200: 4, 400: 24, 403: 5, 404: 11, 422: 1, 501: 37}
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1048]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca sent a message: 
+A248 terminé. Fichier créé (seul fichier touché, non commité) : `tools/tests/interactions/test_api_enveloppes_valides.py`.
+Couverture : GET `/api/v1/{sante,version,capacites,diagnostic}`, `/` HTML non JSON, `/inconnu` 404 ; POST `/api/v1/commande` : sante, version, format.lire (markdown), format.rendre, action.interpreter, module.route, socle.enregistrer x2 (dragon), promotion.detecter, promotion.promouvoir (fait {porte:true,controle_negatif:true}), session.creer/evenement/lister/executer/annuler/audit/fermer, executeur.executer (morpion ok) ; REST sessions POST/evenement/executer/annuler/audit/DELETE ; négatifs 401/403/400/422/404/JSON cassé ; validateur corrompu + A228 `version:true`.
+Sortie exacte : `Ran 5 tests in 0.689s` puis `FAILED (failures=6)` (wall 0.89 s, commande unitaire).
+Écarts réels, produit non modifié, tests laissés en échec :
+1) `drave.info` absent de `tools/schemas` : GET `/api/v1/sante|version|capacites` et POST commande `sante`/`version` -> HTTP 200, `resultat={"schema":"drave.info",...}` ; attendu schéma `drave.info` défini et valide ; `valider_enveloppe` rend `schéma inconnu : 'drave.info'` (5 sous-échecs).
+2) `drave.dictionnaire` absent : POST `/api/v1/commande` `promotion.promouvoir` params `{"textes":["dragon","le dragon"],"ecart":"dragon","fait":{"porte":true,"controle_negatif":true}}` -> HTTP 200, `resultat.dictionnaire.schema="drave.dictionnaire"` ; attendu schéma défini ; `valider_enveloppe` rend `schéma inconnu : 'drave.dictionnaire'` (1 sous-échec).
+Le reste est vert : toutes les enveloppes `drave.reponse` valides, refus nommés (code+message), aucune 500/Traceback, REST sessions ok, contrôles négatifs du validateur ok (dont A228 rejette `version:true`).
+
+### 👤 Utilisateur
+
+Background subagent 4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca finished and will do no further work unless you send it more.
+Its closing message:
+Fichier créé : `tools/tests/interactions/test_api_enveloppes_valides.py` (seul fichier modifié, non commité).
+Routes testées : GET sante/version/capacites/diagnostic + `/` HTML + `/inconnu` ; 17 commandes POST demandées ; REST sessions POST/evenement/executer/annuler/audit/DELETE ; négatifs 401/403/400/422/404/JSON cassé ; validateur corrompu + A228 `version:true`.
+Sortie exacte : `Ran 5 tests in 0.689s` / `FAILED (failures=6)` ; temps mesuré 0.89 s.
+Écarts réels (produit non corrigé, tests en échec) :
+1. `drave.info` absent de `tools/schemas` : GET `/api/v1/{sante,version,capacites}` et POST commande `sante`/`version` → HTTP 200, `resultat.schema="drave.info"` ; `valider_enveloppe` rend `schéma inconnu : 'drave.info'`.
+2. `drave.dictionnaire` absent : POST commande `promotion.promouvoir` (textes dragon/le dragon, ecart dragon, fait valide) → HTTP 200, `resultat.dictionnaire.schema="drave.dictionnaire"` ; `valider_enveloppe` rend `schéma inconnu : 'drave.dictionnaire'`.
+Tout le reste est valide (enveloppes, refus nommés, REST sessions, négatifs, aucune 500/Traceback).
+
+### 🤖 Assistant
+
+⏵ A251 — Ajout des schémas manquants `drave.info` et `drave.dictionnaire` (révélés par A248)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfrom tools.interfaces import commandes as C\nfor cmd in (\"sante\",\"version\",\"capacites\"):\n    r=C.executer({\"commande\":cmd,\"params\":{}})\n    print(cmd, json.dumps(r[\"resultat\"],ensure_ascii=False)[:500])\n# dictionnaire via promotion? direct c … [459 caractères tronqués]`
+
+  ```
+sante {"schema": "drave.info", "version": 1, "operation": "sante", "ok": true, "sante": "ok", "formats": ["console-texte", "html", "json-rsn", "markdown", "xml", "csv"], "capacites": ["morpion.jouer", "maths.calculer", "traduction.traduire"], "modules": ["format.console-texte", "format.html", "format.json-rsn", "format.markdown", "format.xml", "format.csv", "action.morpion", "action.maths", "action.traduction"]}
+version {"schema": "drave.info", "version": "0.1.0", "operation": "version", "ok": true, "programme": "I"}
+capacites {"schema": "drave.info", "version": 1, "operation": "capacites", "ok": true, "formats": ["console-texte", "html", "json-rsn", "markdown", "xml", "csv"], "capacites": ["morpion.jouer", "maths.calculer", "traduction.traduire"], "modules": ["format.console-texte", "format.html", "format.json-rsn", "format.markdown", "format.xml", "format.csv", "action.morpion", "action.maths", "action.traduction"]}
+dico {"schema": "drave.dictionnaire", "version": 1, "nom": "socle-v1", "noyau": {"structures": ["Le", "le", "La", "la", "Les", "les", "Il", "il", "Elle", "elle", "de", "du", "des", "et", "sur", "dans", "avec", "est", "sont", "un", "une", " ", ",", ".", ";", ":", "!", 
+… [2652 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des schémas `drave.info` et `drave.dictionnaire` puis vérification des tests de cohérence
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\ninfo={\n \"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\n \"$id\":\"https://drave.local/schema/info-v1.json\",\n \"title\":\"drave.info v1\",\n \"description\":\"Réponse d'information du programme I (sante, version, … [2650 caractères tronqués]`
+
+  ```
+tests code=1   ✅ porte diagnostic verte : 16/16 contrôles
+3:FAIL: test_coherence_nom_fichier_et_schema_const (tools.tests.interactions.test_schemas_metadonnees.TestSchemasMetadonnees.test_coherence_nom_fichier_et_schema_const) (fichier='drave-info-v1.json')
+4-----------------------------------------------------------------------
+5-Traceback (most recent call last):
+6-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_metadonnees.py", line 324, in test_coherence_nom_fichier_et_schema_const
+7-    self.assertEqual(version_const, version_attendue, p.name)
+8-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9-AssertionError: None != 1 : drave-info-v1.json
+10-
+11-======================================================================
+12:FAIL: test_parse_objet_et_champs_racine (tools.tests.interactions.test_schemas_metadonnees.TestSchemasMetadonnees.test_parse_objet_et_champs_racine) (fichier='drave-info-v1.json')
+13-----------------------------------------------------------------------
+14-Traceback (most recent call last):
+15-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_metadonnees.py",
+… [2468 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des tests A242/A199 pour les schémas `drave.info` (version non constante) et 36 clés
+
+- **bash** `{"command": "sed -n 235,270p tools/tests/interactions/test_schemas_metadonnees.py; sed -n 305,335p tools/tests/interactions/test_schemas_metadonnees.py; sed -n 110,125p tools/tests/interactions/test_coherence_catalogue_diagnostic.py; sed -n 165,182p tools/tests/interactions/test_coherence_catalogue_ … [167 caractères tronqués]`
+
+  ```
+self.assertTrue(
+                        isinstance(d.get("description"), str)
+                        and d["description"].strip()
+                    )
+                self.assertIsInstance(d.get("required"), list)
+                self.assertTrue(
+                    all(isinstance(x, str) for x in d["required"])
+                )
+                props = d.get("properties", {})
+                self.assertIsInstance(props, dict)
+                if "schema" in props:
+                    bloc = props["schema"]
+                    const = bloc.get("const") if isinstance(bloc, dict) else None
+                    self.assertIsInstance(const, str)
+                    self.assertTrue(const.startswith("drave."))
+                if "version" in props:
+                    bloc = props["version"]
+                    const = bloc.get("const") if isinstance(bloc, dict) else None
+                    self.assertIsInstance(const, int)
+                    self.assertNotIsInstance(const, bool)
+                    self.assertGreaterEqual(const, 1)
+
+    def test_verifier_schema_accepte_tous_les_schemas(self):
+        for p in FICHIERS:
+            with self.subTest(fichier=p.name):
+                se
+… [3680 caractères tronqués]
+  ```
+

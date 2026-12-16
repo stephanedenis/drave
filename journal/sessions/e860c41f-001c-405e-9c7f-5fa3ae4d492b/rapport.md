@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 7.5 h |
+| Durée | 7.6 h |
 | Tours | 9 |
-| Messages | 692 |
-| Appels d'outils | 809 |
+| Messages | 710 |
+| Appels d'outils | 823 |
 | Fichiers touchés | 108 |
-| Commandes | 500 |
+| Commandes | 513 |
 | Sous-agents | 59 |
-| Commits | 50 |
+| Commits | 51 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*351 appels d'outils.* Actions notables :
+*365 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 271 autres
+- … et 284 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit vague 18/19 et de A247/A248/A227r
+⏵ Documentation A248/A251 (schémas info/dictionnaire, 36 clés) et attente du commit précédent
 
 ## 3. Travail accompli
 
@@ -642,7 +642,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 460 autres
+- … et 473 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -840,4 +840,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — vagues 13–16 : A201 parcours complet TLS/rôles/promotion/sessions (3,9 s), A204 CLI validation, A206 artefacts 0600, A207/A224 shell typé + socle 
 - Programme I — vague 17 : A222/A228 fuzz validateur 9 900 appels + 3 bugs corrigés (bool/int, entiers géants, schéma non hachable), A223 serveur CLI 5 tests" 2>&
 - Programme I — vagues 18/19 : A225 CLI serveur TLS+rôles (5 tests), A226 TTL/quota HTTP (5 tests), A241 santé 1583 JSON rapports, A242 métadonnées schémas (8 tes
+- Programme I — vague 19 : A227r fuzz HTTP 82 requêtes sans 500, A247/A250 cibles noyau + reference_git validée (6 tests)" 2>&1 | tail -8
 

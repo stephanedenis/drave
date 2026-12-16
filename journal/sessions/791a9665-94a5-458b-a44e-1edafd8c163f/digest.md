@@ -493,3 +493,110 @@ statut ok refus None
 socle lines 3
   ```
 
+- **bash** `{"command": "python3 - <<'PY'\nimport json, os, pathlib, subprocess, sys, tempfile\nR='/home/stephane/Data13TB/stephane/GitHub/Qtrinet'\ntextes=[\"Le dragon dort.\",\"Le dragon mange.\",\"Le dragon est sur le toit.\",\"Le renard dort.\",\"Le renard mange.\",\"Le renard est sur le toit.\",\"Il est à  … [2380 caractères tronqués]`
+
+  ```
+promo1 0 ok None
+after1 sidecar exists True socle lines 7
+side1 noyau dragon? True
+promo2 0 ok None
+after2 lines 7 lock exists True
+dico2 noyau dragon? True nipada renard? True
+dico2 keys ['nipada', 'nom', 'noyau', 'patchs', 'schema', 'version']
+n lines 7 dict versions Counter({'e8002741': 7})
+patch ecarts {'à'}
+socle version result {'schema': 'drave.socle', 'version': 1, 'operation': 'version', 'ok': True, 'refus': None, 'trace': [], 'cout': {}, 'version_dictionnaire': 'e80027418b8dc95db7c24561d95011869828a1bb0b5512f387ea45e7485623a3', 'nom': 'socle-v1'}
+decode 0 ok None Le dragon mange.
+decode 0 ok None Le renard dort.
+decode 0 ok None Le dragon est sur le toit.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, os, pathlib, subprocess, sys, tempfile\nR='/home/stephane/Data13TB/stephane/GitHub/Qtrinet'\ntextes=[\"Le dragon dort.\",\"Le dragon mange.\",\"Le dragon est sur le toit.\",\"Il est à Paris.\"]\nwith tempfile.TemporaryDirectory() as d:\n    env=dict(os.env … [1007 caractères tronqués]`
+
+  ```
+after enreg ['socle.jsonl', 'socle.jsonl.lock']
+after invalid 3 {'code': 'CIBLE_INVALIDE', 'message': "cible inconnue : 'inconnue'"} ['socle.jsonl', 'socle.jsonl.lock']
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du test unittest couvrant toutes les options de promotion.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_promotion_cibles.py", "content": "#!/usr/bin/env python3\n\"\"\"test_promotion_cibles.py — A247 : options de promotion (`--cible`, `--reference-git`).\"\"\"\nfrom __future__ import annotations\n\nimport json … [20880 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_promotion_cibles.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la vérification unittest demandée et mesure du temps.
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_promotion_cibles -v 2>&1; echo \"EXIT=$?\"", "description": "Run the new promotion options unittest suite", "timeoutMs": 30000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+test_cible_par_defaut_nipada (tools.tests.interactions.test_promotion_cibles.TestPromotionCibles.test_cible_par_defaut_nipada) ... ok
+test_cibles_invalides_refusees_sans_ecriture_cli_et_http (tools.tests.interactions.test_promotion_cibles.TestPromotionCibles.test_cibles_invalides_refusees_sans_ecriture_cli_et_http) ... ok
+test_controle_negatif_fait_invalide_sans_ecriture (tools.tests.interactions.test_promotion_cibles.TestPromotionCibles.test_controle_negatif_fait_invalide_sans_ecriture) ... ok
+test_deux_promotions_successives_processus_separes (tools.tests.interactions.test_promotion_cibles.TestPromotionCibles.test_deux_promotions_successives_processus_separes) ... ok
+test_noyau_reference_git_extension_sidecar_et_re_promotion (tools.tests.interactions.test_promotion_cibles.TestPromotionCibles.test_noyau_reference_git_extension_sidecar_et_re_promotion) ... 
+  test_noyau_reference_git_extension_sidecar_et_re_promotion (tools.tests.interactions.test_promotion_cibles.TestPromotionCibles.test_noyau_reference_git_extension_sidecar_et_re_promotion) [dictionnaire_apres expose noyau.structures] ... FAIL
+test_reference_git_absente_non_textuelle_et_tres_longue (tools.tests.interactions.test_
+… [5435 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état git et de l'absence de fichiers parasites.
+
+- **bash** `{"command": "git status --short && pgrep -af 'tools.interfaces.console serve' || true", "description": "Check git status and leftover server processes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/14b1c5cc-81b4-46a0-895f-f8a9ba25d247/digest.md
+ M journal/sessions/14b1c5cc-81b4-46a0-895f-f8a9ba25d247/rapport.md
+ M journal/sessions/395388c9-685b-4024-9552-cddf41a67023/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/5c5afa17-316b-4d7f-bed5-bc70e07b9f07/rapport.md
+ M journal/sessions/746cc83e-2784-42ec-a24e-cfc1f745b61b/rapport.md
+ M journal/sessions/7d07b5ba-25f1-489f-98fd-5954d9fe805a/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  pyproject.toml
+M  reports/rapport-i10-interfaces.md
+A  tools/tests/interactions/test_api_ttl_quota.py
+A  tools/tests/interactions/test_cli_serveur_tls_roles.py
+M  tools/tests/interactions/test_paquet_programme_i.py
+A  tools/tests/interactions/test_reports_json_valides.py
+A  tools/tests/interactions/test_
+… [585 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A247 terminé — fichier créé uniquement : tools/tests/interactions/test_promotion_cibles.py (aucun autre fichier modifié, aucun commit).\nScénarios testés via CLI réelle + HTTP local : noyau/ref-a247/extension conservatrice/sidecar 0600 … [1585 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Transmission du compte rendu final A247.
+
+Fichier créé uniquement : `tools/tests/interactions/test_promotion_cibles.py` (aucun autre fichier modifié, aucun commit).
+Scénarios couverts via CLI réelle et HTTP : noyau/ref-a247/extension conservatrice/sidecar 0600/D1/re-promotion `DEJA_PRESENT` ; cibles invalides (`CIBLE_INVALIDE`, CLI code 3, HTTP 422, état inchangé) ; `reference_git` absente, non textuelle, très longue ; défaut `nipada` ; deux promotions successives en processus séparés ; contrôle négatif `FAIT_INSUFFISANT`.
+Commande : `python3 -m unittest tools.tests.interactions.test_promotion_cibles -v` → exit 1, temps 6,45 s.
+Sortie exacte finale : `Ran 6 tests in 6.303s` / `FAILED (failures=4)`.
+Écart 1 : `resultat.dictionnaire_apres` n'expose que `{nom, version}` ; `noyau.structures` absent (dictionnaire complet sous `resultat.dictionnaire`).
+Écart 2 : `reference_git` objet/liste/entier acceptée HTTP 200 `statut=ok` au lieu d'un refus nommé `PARAMS_INVALIDE`/`REFERENCE_INVALIDE`, sans exception.
+Résultat envoyé au parent ; aucun serveur résiduel.
+
