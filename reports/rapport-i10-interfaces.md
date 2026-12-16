@@ -119,6 +119,15 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A263/A269/A270/A271 (16/12)** : `test_executeur_12_actions.py` (9 tests, 0,095 s : les 12
+  actions canoniques → 10 ok + 2 refus nommés `PRECONDITION_FAUSSE` sur les 2 formules maths
+  (`x^2+3x`, `sqrt(144)` : variable absente) ; refus permission/confirmation/effet non
+  vérifiable/budget/action invalide/verbe inconnu ; idempotence `rejoue:true`) ;
+  `test_fuzz_detection_formats.py` (4 tests, 0,22 s, 400 chaînes : aucun bug) ;
+  `test_fuzz_actions_detection.py` (3 tests, 0,19 s, 300 surfaces) a révélé **2 bugs réels**
+  corrigés en A271 : `shlex.split` non protégé dans `detecte`/codec console (guillemets cassés →
+  `ValueError`), `encode("utf-8")` sur surrogate isolé (`UnicodeEncodeError`) → refus
+  `FORMAT_ILLISIBLE` nommé et comptage d'octets sûr `_octets`.
 - **A252/A254/A259 (16/12)** : `test_http_limites_corps.py` (6 tests, 1,08 s : Content-Length
   absent/0/négatif/non numérique → 400, corps JSON invalide/liste → 400, corps > 1 Mio → 413
   `CORPS_TROP_GRAND` sans blocage, santé après chaque groupe) ; `test_proprietes_formats_v2.py`

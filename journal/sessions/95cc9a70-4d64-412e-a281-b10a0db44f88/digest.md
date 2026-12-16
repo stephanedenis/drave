@@ -255,3 +255,206 @@ tes
 … [817 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification d'un cas limite de `detecte` avant d'écrire le fuzz.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import actions as A\nfor s in ['\"abc', \"'abc\", 'jouer \"case:4', 'jouer\\x00 case:4', '{\"a\":' + '1'*5000 + '}']:\n    try:\n        r = A.detecte(s)\n        print('OK', repr(s[:25]), r. … [188 caractères tronqués]`
+
+  ```
+EXC '"abc' ValueError No closing quotation
+EXC "'abc" ValueError No closing quotation
+EXC 'jouer "case:4' ValueError No closing quotation
+OK 'jouer\x00 case:4' True None
+OK '{"a":11111111111111111111' True None
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la forme exacte des enveloppes pour cadrer les assertions.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import actions as A\nfor f, s in [('commande-console','jouer case:4'),('commande-console','x'),('inconnu','jouer case:4')]:\n    r = A.interpreter(s, f)\n    print(f, sorted(r), {k: type(v)._ … [298 caractères tronqués]`
+
+  ```
+commande-console ['annotation', 'annulable', 'candidats', 'capacite', 'confirmation', 'corps', 'cout', 'effets', 'empreinte', 'format', 'idempotente', 'ok', 'operation', 'permissions', 'preconditions', 'refus', 'schema', 'statut', 'surface', 'trace', 'version'] {'schema': 'str', 'version': 'int', 'operation': 'str', 'ok': 'bool', 'format': 'str', 'surface': 'str', 'corps': 'dict', 'annotation': 'dict', 'empreinte': 'str', 'candidats': 'list', 'refus': 'NoneType', 'trace': 'list', 'cout': 'dict', 'capacite': 'str', 'statut': 'str', 'preconditions': 'list', 'effets': 'list', 'permissions': 'list', 'confirmation': 'bool', 'idempotente': 'bool', 'annulable': 'bool'}
+commande-console ['annotation', 'candidats', 'corps', 'cout', 'empreinte', 'format', 'ok', 'operation', 'refus', 'schema', 'surface', 'trace', 'version'] {'schema': 'str', 'version': 'int', 'operation': 'str', 'ok': 'bool', 'format': 'str', 'surface': 'NoneType', 'corps': 'NoneType', 'annotation': 'dict', 'empreinte': 'NoneType', 'candidats': 'list', 'refus': 'dict', 'trace': 'list', 'cout': 'dict'}
+inconnu ['annotation', 'candidats', 'corps', 'cout', 'empreinte', 'format', 'ok', 'operation', 'refus', 'schema', 'surface', '
+… [589 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du test fuzz `test_fuzz_actions_detection.py`.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", "content": "#!/usr/bin/env python3\n\"\"\"A270 — fuzz déterministe des surfaces de `detecte` et `interpreter`.\n\nGénère ~300 surfaces aléatoires et adversariales (Unicode, comman … [20384 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test fuzz avec chronométrage.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_fuzz_actions_detection -v 2>&1", "description": "Run the new fuzz test with timing"}`
+
+  ```
+setUpClass (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection) ... ERROR
+
+======================================================================
+ERROR: setUpClass (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", line 230, in setUpClass
+    cls.surfaces = _surfaces_fuzz()
+                   ~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", line 87, in _surfaces_fuzz
+    geant = str(10 ** 5000)
+ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)
+Command exited with non-zero status 1
+TEMPS=0.09 s
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la génération de `10**5000` (limite Python d'int→str).
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", "old_string": "    geant = str(10 ** 5000)", "new_string": "    # littéral JSON exact de 10**5000 sans conversion int → str (limitée par Python)\n    geant = \"1\" + \"0\" * 5000" … [1 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_fuzz_actions_detection -v 2>&1", "description": "Run the fuzz test with timing again"}`
+
+  ```
+test_controles_negatifs (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_controles_negatifs)
+Format dict/None et surface non str → refus nommé, jamais d'exception. ... ok
+test_controles_positifs_12_actions_canoniques (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_controles_positifs_12_actions_canoniques)
+Les 12 actions canoniques passent ok sur les 3 formats, corps/annotation valides. ... ok
+test_fuzz_300_surfaces (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_fuzz_300_surfaces)
+300 surfaces × détection et interprétation (3 formats + formats invalides). ... FAIL
+
+======================================================================
+FAIL: test_fuzz_300_surfaces (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_fuzz_300_surfaces)
+300 surfaces × détection et interprétation (3 formats + formats invalides).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", line 328, in test_fuzz
+… [1100 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Distinction des champs `detecte` vs `interpreter` dans la vérification d'enveloppe.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", "old_string": "    def _verifier_enveloppe(self, r: object, contexte: str, anomalies: list[str]) -> None:\n        if not isinstance(r, dict):\n            anomalies.append(f\"{co … [1255 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", "old_string": "            if d1 is not None:\n                self._verifier_enveloppe(d1, f\"{etiquette} detecte\", anomalies)", "new_string": "            if d1 is not None:\n  … [143 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance du test pour isoler les vraies anomalies.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_fuzz_actions_detection -v 2>&1", "description": "Run fuzz test after envelope fix"}`
+
+  ```
+test_controles_negatifs (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_controles_negatifs)
+Format dict/None et surface non str → refus nommé, jamais d'exception. ... ok
+test_controles_positifs_12_actions_canoniques (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_controles_positifs_12_actions_canoniques)
+Les 12 actions canoniques passent ok sur les 3 formats, corps/annotation valides. ... ok
+test_fuzz_300_surfaces (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_fuzz_300_surfaces)
+300 surfaces × détection et interprétation (3 formats + formats invalides). ... FAIL
+
+======================================================================
+FAIL: test_fuzz_300_surfaces (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_fuzz_300_surfaces)
+300 surfaces × détection et interprétation (3 formats + formats invalides).
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_actions_detection.py", line 334, in test_fuzz
+… [1181 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inventaire complet des anomalies par type pour le compte rendu.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport collections, json\nfrom tools.tests.interactions import test_fuzz_actions_detection as T\nfrom tools.interactions import actions as A\n\nsurfaces = T._surfaces_fuzz()\nexc = collections.Counter()\nexemples =  … [901 caractères tronqués]`
+
+  ```
+71 detecte ValueError -> (26, '\'"\'', 'No closing quotation')
+2 interpreter/commande-console UnicodeEncodeError -> (68, "'jouer \\ud800 case:4'", "'utf-8' codec can't encode character '\\ud800' in position 6: surrogates not allo")
+2 interpreter/requete-http UnicodeEncodeError -> (68, "'jouer \\ud800 case:4'", "'utf-8' codec can't encode character '\\ud800' in position 6: surrogates not allo")
+2 interpreter/evenement-ui UnicodeEncodeError -> (68, "'jouer \\ud800 case:4'", "'utf-8' codec can't encode character '\\ud800' in position 6: surrogates not allo")
+2 interpreter/format-inconnu UnicodeEncodeError -> (68, "'jouer \\ud800 case:4'", "'utf-8' codec can't encode character '\\ud800' in position 6: surrogates not allo")
+2 interpreter/{'format': 1} UnicodeEncodeError -> (68, "'jouer \\ud800 case:4'", "'utf-8' codec can't encode character '\\ud800' in position 6: surrogates not allo")
+2 interpreter/None UnicodeEncodeError -> (68, "'jouer \\ud800 case:4'", "'utf-8' codec can't encode character '\\ud800' in position 6: surrogates not allo")
+total surfaces 300
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification git et capture de la sortie unittest finale.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && echo '---' && /usr/bin/time -f 'TEMPS=%e s' python3 -m unittest tools.tests.interactions.test_fuzz_actions_detection 2>&1", "description": "Check git status and final unittest output"}`
+
+  ```
+MM docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/94c115ce-2ecd-467a-ba4d-eacecb10eb5e/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/d4a25f15-6589-4425-8335-032d8c12e634/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/rapport-i10-interfaces.md
+A  tools/tests/interactions/test_charge_http_finale.py
+A  tools/tests/interactions/test_http_limites_corps.py
+A  tools/tests/interactions/test_proprietes_formats_v2.py
+?? journal/sessions/099fab7a-65ee-4083-95dc-737083ac34d3/
+?? journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/digest.md
+?? journal/sessions/94c115ce-2ecd-467a-ba4d-eacecb10eb5e/digest.md
+?? journal/sessions/95cc9a70-4d64-412e-a281-b10a0db44f88/
+?? journal/sessions/af220fb8-e300-4565-a66e-2a
+… [1964 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A270 terminé — créé uniquement tools/tests/interactions/test_fuzz_actions_detection.py (non committé, aucun autre fichier modifié par moi).\n300 surfaces (random.Random(20261216), Unicode, NUL, JSON cassé/objets/valeurs arbitraires, gu … [892 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A270 terminée, compte rendu envoyé au parent.
+
+- **Fichier créé** : `tools/tests/interactions/test_fuzz_actions_detection.py`, seul fichier touché ; aucun commit.
+- **Surfaces** : 300 (`random.Random(20261216)`), **temps** ~0.19–0.28 s.
+- **Sortie unittest exacte** : `..F` → `FAIL: test_fuzz_300_surfaces` (`AssertionError: 83 anomalie(s) sur 300 surfaces`) → `Ran 3 tests in 0.187s` / `FAILED (failures=1)`.
+- **Bugs** : `detecte` (l.306) `shlex.split` non protégé → `ValueError` sur guillemets cassés (71 cas) ; `interpreter` (l.287/278) `surface.encode("utf-8")` → `UnicodeEncodeError` sur surrogate isolé `\ud800` (12 cas).
+- **Contrôles** : négatifs (format dict/None, surface non str) et positifs (12 actions canoniques × 3 formats) passent.
+

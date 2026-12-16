@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 7.8 h |
 | Tours | 9 |
-| Messages | 727 |
-| Appels d'outils | 840 |
+| Messages | 739 |
+| Appels d'outils | 851 |
 | Fichiers touchés | 108 |
-| Commandes | 520 |
-| Sous-agents | 65 |
-| Commits | 53 |
+| Commandes | 527 |
+| Sous-agents | 67 |
+| Commits | 54 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*382 appels d'outils.* Actions notables :
+*393 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 297 autres
+- … et 306 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit vague 20 puis préparation correction horodatage
+⏵ Portes produit/jeux/bloc-maths finales (post A271) en arrière-plan pendant la vague 22
 
 ## 3. Travail accompli
 
@@ -605,6 +605,8 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A269 fuzz détection formats
 - tour 9 — A270 fuzz actions détection
 - tour 9 — A263 12 actions executeur
+- tour 9 — A272 charge TLS multi-rôles
+- tour 9 — A273 sessions concurrence redémarrage
 
 ### Commandes exécutées (échantillon)
 
@@ -648,7 +650,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 480 autres
+- … et 487 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -849,4 +851,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — vague 19 : A227r fuzz HTTP 82 requêtes sans 500, A247/A250 cibles noyau + reference_git validée (6 tests)" 2>&1 | tail -8
 - Programme I — vague 19 : A248 enveloppes API validées (5 tests), A251 schémas drave.info et drave.dictionnaire (19 fichiers, 36 clés)" 2>&1 | tail -8
 - Programme I — vague 20 : A252 limites corps HTTP (6 tests), A254 propriétés 6 formats 360 cas (6 tests), A259 charge mixte 200 requêtes 0×500 (5 tests)" 2>&1 | 
+- Programme I — vague 21 : A263 12 actions executeur (9 tests), A269 fuzz détection formats 400 chaînes, A270/A271 fuzz actions 300 surfaces + 2 correctifs (shlex
 

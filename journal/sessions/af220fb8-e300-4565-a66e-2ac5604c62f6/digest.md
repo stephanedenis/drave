@@ -239,3 +239,79 @@ s/v7
 dict_keys(['schema', 'version', 'operation', 'ok', 'format', 'surface', 'corps', 'annotation', 'empreinte', 'candidats', 'refus', 'trace', 'cout']) True console-texte None
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nfrom tools.interactions import formats as F\nfor s in ['['*1000, '{'*1000, '[{\\\"a\\\":'*200, '&#999999999999999;', '<!doctype html>'+'<p>'*400]:\n    try:\n        d=F.detecte(s); print('det ok', len(s), d['ok'], d[' … [273 caractères tronqués]`
+
+  ```
+det ok 1000 True json-rsn
+lire False FORMAT_ILLISIBLE
+det ok 1000 True json-rsn
+lire False FORMAT_ILLISIBLE
+det ok 1200 True json-rsn
+lire False FORMAT_ILLISIBLE
+det ok 18 False None
+lire False FORMAT_INCONNU
+det ok 1215 True html
+lire False FORMAT_ILLISIBLE
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du fichier de fuzz déterministe pour les formats.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_detection_formats.py", "content": "#!/usr/bin/env python3\n\"\"\"A269 — fuzz déterministe de la détection et de la lecture des formats.\n\nGénère 400 chaînes aléatoires et adversariales avec ``random.Ra … [16316 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_detection_formats.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test et vérification du temps et de la sortie.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f \"TEMPS=%e s\" python3 -m unittest tools.tests.interactions.test_fuzz_detection_formats -v; git status --short", "description": "Run new unittest and check git status"}`
+
+  ```
+MM docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/94c115ce-2ecd-467a-ba4d-eacecb10eb5e/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/d4a25f15-6589-4425-8335-032d8c12e634/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/rapport-i10-interfaces.md
+A  tools/tests/interactions/test_charge_http_finale.py
+A  tools/tests/interactions/test_http_limites_corps.py
+A  tools/tests/interactions/test_proprietes_formats_v2.py
+?? journal/sessions/099fab7a-65ee-4083-95dc-737083ac34d3/
+?? journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/digest.md
+?? journal/sessions/94c115ce-2ecd-467a-ba4d-eacecb10eb5e/digest.md
+?? journal/sessions/95cc9a70-4d64-412e-a281-b10a0db44f88/
+?? journal/sessions/af220fb8-e300-4565-a66e-2a
+… [1359 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A269 : 400 chaînes générées avec random.Random(20261216) (0–2000 car., Unicode, marqueurs, JSON cassé, \\x00, \\r\\n, cas limites vides/longs).\nTemps : 0.217 s unittest (0.32 s mural), <5 s. Aucun bug détecté.\nSortie exacte : « Ran 4 … [273 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Compte rendu final de la mission A269.
+
+- 400 chaînes générées avec `random.Random(20261216)` (0–2000 caractères, Unicode, marqueurs, JSON cassé, `\x00`, `\r\n`, cas limites).
+- Temps : 0.217 s unittest (0.32 s mural), aucun bug détecté.
+- Sortie exacte : `Ran 4 tests in 0.217s` / `OK`.
+- Fichier créé uniquement : `tools/tests/interactions/test_fuzz_detection_formats.py` ; aucun autre fichier modifié, aucun commit.
+

@@ -9,10 +9,10 @@
 | Début | 2026-12-16 15:25 |
 | Durée | 0.0 h |
 | Tours | 1 |
-| Messages | 8 |
-| Appels d'outils | 5 |
+| Messages | 11 |
+| Appels d'outils | 7 |
 | Fichiers touchés | 1 |
-| Commandes | 3 |
+| Commandes | 4 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,17 +25,24 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A269 : créer UNIQUEMENT `tools/te … [1567 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - read
 - bash — List test directory and current branch
 - bash — Inspect detecte and lire envelope keys
 - bash — Probe adversarial nesting and charrefs
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_detection_formats.py`
+- bash — Run new unittest and check git status
+- send_message
 
 **Synthèse produite :**
 
-⏵ Création du fichier de fuzz déterministe pour les formats.
+⏵ Compte rendu final de la mission A269.
+
+- 400 chaînes générées avec `random.Random(20261216)` (0–2000 caractères, Unicode, marqueurs, JSON cassé, `\x00`, `\r\n`, cas limites).
+- Temps : 0.217 s unittest (0.32 s mural), aucun bug détecté.
+- Sortie exacte : `Ran 4 tests in 0.217s` / `OK`.
+- Fichier créé uniquement : `tools/tests/interactions/test_fuzz_detection_formats.py` ; aucun autre fichier modifié, aucun commit.
 
 ## 3. Travail accompli
 
@@ -50,4 +57,5 @@
 - **T1** List test directory and current branch
 - **T1** Inspect detecte and lire envelope keys
 - **T1** Probe adversarial nesting and charrefs
+- **T1** Run new unittest and check git status
 

@@ -308,3 +308,143 @@ A user may also invoke a skill directly; its <skill_content> block then appears 
 … [3093 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Probing real API behavior for morpion state and refusal codes
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, sys, pathlib\nR = pathlib.Path('/home/stephane/Data13TB/stephane/GitHub/Qtrinet')\nsys.path.insert(0, str(R))\nfrom tools.interactions import actions as A\nfrom tools.interactions import executeur as E\nfrom tools.cas_usage import morpion as MO\n\netat_lir … [842 caractères tronqués]`
+
+  ```
+etat_lire keys: ['annotation', 'corps', 'empreinte', 'jeu', 'nature']
+corps keys: ['cases', 'taille', 'trait']
+etat_lire: {"jeu": "morpion", "nature": "etat", "corps": {"cases": [null, null, null, null, null, null, null, null, null], "taille": 3, "trait": "X"}, "annotation": {"langue": "notation", "format": "grille", "confiance": 1.0, "ambiguites": [], "surface": ".../.../...", "niveau": 4}, "empreinte": "7e1d554205e124142d5dc366a8efbf1238b824f42df204f204fbabf7bc55deee"}
+construit ok: False refus: {'code': 'PRECONDITION_FAUSSE', 'message': 'état : RSN de jeu morpion, nature etat attendue'}
+  ```
+
+- **bash** `{"command": "ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/ && git -C /home/stephane/Data13TB/stephane/GitHub/Qtrinet branch --show-current && git -C /home/stephane/Data13TB/stephane/GitHub/Qtrinet status --porcelain", "description": "List test directory and git sta … [5 caractères tronqués]`
+
+  ```
+total 1272
+drwxr-xr-x. 1 stephane stephane  3858 16 déc 15:23 .
+drwxr-xr-x. 1 stephane stephane  1634 16 déc 10:18 ..
+-rw-------. 1 stephane stephane    72 16 déc 10:19 __init__.py
+drwxr-xr-x. 1 stephane stephane  5994 16 déc 15:24 __pycache__
+-rw-------. 1 stephane stephane  3327 16 déc 10:20 test_actions.py
+-rw-------. 1 stephane stephane 25662 16 déc 13:44 test_api_contrats.py
+-rw-r--r--. 1 stephane stephane  3139 16 déc 14:16 test_api_diagnostic.py
+-rw-------. 1 stephane stephane 19543 16 déc 15:14 test_api_enveloppes_valides.py
+-rw-------. 1 stephane stephane 33545 16 déc 14:24 test_api_executeur.py
+-rw-------. 1 stephane stephane 15471 16 déc 14:55 test_api_socle_corrompu.py
+-rw-------. 1 stephane stephane 19024 16 déc 14:11 test_api_socle_promotion.py
+-rw-------. 1 stephane stephane 14801 16 déc 14:39 test_api_tls_reseau.py
+-rw-------. 1 stephane stephane 22141 16 déc 15:05 test_api_ttl_quota.py
+-rw-------. 1 stephane stephane 16359 16 déc 14:52 test_artefacts_socle.py
+-rw-------. 1 stephane stephane  1785 16 déc 13:48 test_audit_securite.py
+-rw-------. 1 stephane stephane  5053 16 déc 10:37 test_cas_usage.py
+-rw-------. 1 stephane stephane  9023 16 déc 14:03 test_catalogue.
+… [6197 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Probing the minimal valid morpion state and all 12 action outcomes
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, sys, pathlib, time, copy\nR = pathlib.Path('/home/stephane/Data13TB/stephane/GitHub/Qtrinet')\nsys.path.insert(0, str(R))\nfrom tools.interactions import actions as A\nfrom tools.interactions import executeur as E\nfrom tools.cas_usage import morpion as MO … [3263 caractères tronqués]`
+
+  ```
+jeu+nature+corps -> True None
++annotation -> True None
++empreinte -> True None
+1 morpion jouer case:0 OK ['pose_symbole'] etat_apres True eid True
+2 morpion jouer case:4 OK ['pose_symbole'] etat_apres True eid True
+3 morpion placer case:8 OK ['pose_symbole'] etat_apres True eid True
+4 morpion play case:2 OK ['pose_symbole'] etat_apres True eid True
+5 maths calculer formule:1/3+1/6 OK ['resultat_calcule'] etat_apres True eid True
+6 maths calculer formule:2^3 OK ['resultat_calcule'] etat_apres True eid True
+7 maths evaluer formule:x^2+3x REFUS {'code': 'PRECONDITION_FAUSSE', 'message': 'variable absente : x'}
+8 maths compute formule:sqrt(144) REFUS {'code': 'PRECONDITION_FAUSSE', 'message': 'variable absente : s'}
+9 traduction traduire texte OK ['texte_cible'] etat_apres True eid True
+10 traduction traduire texte OK ['texte_cible'] etat_apres True eid True
+11 traduction translate texte OK ['texte_cible'] etat_apres True eid True
+12 traduction traduire texte OK ['texte_cible'] etat_apres True eid True
+total ok/ref 10 2 temps 0.0619
+sans perms -> False PERMISSION_REFUSEE
+budget0 -> False BUDGET_DEPASSE
+effets vides -> False EFFET_NON_VERIFIABLE
+non dict -> False ACTION_INVALIDE
+sans co
+… [110 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the new unittest file for the 12 canonical actions
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur_12_actions.py", "content": "#!/usr/bin/env python3\n\"\"\"test_executeur_12_actions.py — A263 : les 12 actions canoniques dans l'exécuteur (I04).\n\nPour chacune des 12 actions canoniques de ``acti … [12635 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur_12_actions.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the new unittest and measuring runtime
+
+- **bash** `{"command": "python3 - <<'PY'\nimport subprocess, time, sys\ncmd = [sys.executable, \"-m\", \"unittest\", \"tools.tests.interactions.test_executeur_12_actions\", \"-v\"]\nt0 = time.perf_counter()\np = subprocess.run(cmd, cwd=\"/home/stephane/Data13TB/stephane/GitHub/Qtrinet\", capture_output=True, t … [264 caractères tronqués]`
+
+  ```
+EXIT: 0
+DUREE: 0.250 s
+--- STDOUT ---
+--- STDERR ---
+test_12_actions_canoniques_execution_ou_refus_nomme (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_12_actions_canoniques_execution_ou_refus_nomme) ... ok
+test_12_actions_effet_non_fourni_refuse (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_12_actions_effet_non_fourni_refuse) ... ok
+test_12_actions_sans_permission_permission_refusee (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_12_actions_sans_permission_permission_refusee) ... ok
+test_budget_zero_budget_depasse (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_budget_zero_budget_depasse) ... ok
+test_controle_negatif_action_invalide_sans_exception (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_controle_negatif_action_invalide_sans_exception) ... ok
+test_controle_negatif_verbe_inconnu_refus_nomme_sans_exception (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_controle_negatif_verbe_inconnu_refus_nomme_sans_exception) ... ok
+test_idempotence_rejoue_apres_succes (tools.tests.interactions.test
+… [527 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git -C /home/stephane/Data13TB/stephane/GitHub/Qtrinet status --porcelain -- tools/tests/interactions/test_executeur_12_actions.py && git -C /home/stephane/Data13TB/stephane/GitHub/Qtrinet diff --stat", "description": "Confirm only the new test file changed"}`
+
+  ```
+?? tools/tests/interactions/test_executeur_12_actions.py
+ docs/pilotage/en-cours.md                          |   2 +-
+ journal/README.md                                  |  13 +-
+ .../rapport.md                                     |  35 +++-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md |  12 ++
+ .../rapport.md                                     |  26 ++-
+ journal/sessions/MANIFEST.md                       |  12 +-
+ .../rapport.md                                     |  28 ++-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 206 +++++++++++++++++++++
+ .../plan-autonome-2.md                             |   4 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md   |   2 +-
+ .../rapport.md                                     |  22 ++-
+ 11 files changed, 322 insertions(+), 40 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Sending the mission report to the parent agent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Fichier créé : `tools/tests/interactions/test_executeur_12_actions.py` (seul fichier ajouté, aucun commit, branche s/v7).\n12 actions canoniques : 10 ok (4 morpion, 2 maths, 4 traduction) / 2 refus nommés PRECONDITION_FAUSSE (maths `fo … [1000 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Fichier créé : `tools/tests/interactions/test_executeur_12_actions.py` (seul fichier ajouté, aucun commit).
+12 actions canoniques : 10 ok (4 morpion, 2 maths, 4 traduction) / 2 refus PRECONDITION_FAUSSE (maths `x^2+3x` → variable absente : x ; `sqrt(144)` → variable absente : s).
+Refus couverts : PERMISSION_REFUSEE, CONFIRMATION_REQUISE, EFFET_NON_VERIFIABLE, BUDGET_DEPASSE, idempotence `rejoue:true`, ACTION_INVALIDE, ACTION_INCONNUE, sans exception.
+Temps : 0,250 s (sous-processus), 0,095 s unittest ; sortie exacte : `Ran 9 tests in 0.095s` puis `OK` (exit 0).
+Écarts : API réelle `Executeur().executer(action, etat, contexte)` (permissions/confirmation/budget/client dans le dict contexte) ; verbe inconnu sans capacité → ACTION_INCONNUE.
+Écart canonique : les 2 actions maths `x^2+3x` et `sqrt(144)` de `_actions_mesure()` sont refusées par le parseur maths (« variable absente »).
+

@@ -21674,3 +21674,232 @@ started subagent 099fab7a-65ee-4083-95dc-737083ac34d3
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A248/A2 … [2999 caractères tronqués]`
+
+  ```
+tests code=0 [A259] n=200 p50=6.843 ms p95=35.345 ms max=53.016 ms
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1986 docs/pilotage/en-cours.md
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1070]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'horodatage (heure réelle) dans l'état et le plan
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'", "description": "Check actual current time"}`
+
+  ```
+2026-12-16 15:26 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des horodatages erronés (état, plan, bilan) à l'heure réelle 15 h 26
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 17 h 00 HNE\",\"**Mis à jour : 2026-12-16, 15 h 26 HNE\")\np.write_text(s,encoding='utf-8')\np=Path('journal/sessions/e860c41f-001c- … [835 caractères tronqués]`
+
+  ```
+2026-12-16 15:27 EST
+MM docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M  reports/rapport-i10-interfaces.md
+A  tools/tests/interactions/test_charge_http_finale.py
+A  tools/tests/interactions/test_http_limites_corps.py
+A  tools/tests/interactions/test_proprietes_formats_v2.py
+?? journal/sessions/099fab7a-65ee-4083-95dc-737083ac34d3/
+?? journal/sessions/34ffd6df-eb0d-417f-a97d-01d6447cbc71/digest.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit vague 20 puis préparation correction horodatage
+
+- **job_output** `{"job_id": "bash-1070", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/95cc9a70-4d64-412e-a281-b10a0db44f88/digest.md
+ create mode 100644 journal/sessions/95cc9a70-4d64-412e-a281-b10a0db44f88/rapport.md
+ create mode 100644 journal/sessions/af220fb8-e300-4565-a66e-2ac5604c62f6/digest.md
+ create mode 100644 journal/sessions/af220fb8-e300-4565-a66e-2ac5604c62f6/rapport.md
+ create mode 100644 journal/sessions/d4a25f15-6589-4425-8335-032d8c12e634/digest.md
+ create mode 100644 tools/tests/interactions/test_charge_http_finale.py
+ create mode 100644 tools/tests/interactions/test_http_limites_corps.py
+ create mode 100644 tools/tests/interactions/test_proprietes_formats_v2.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_detection_formats.py tools/tests/interactions/test_fuzz_actions_detection.py tools/tests/interactions/test_executeur_12_actions.py 2>/dev/null", "description": "Check wave 21 files"}`
+
+  ```
+2026-12-16 15:29 EST
+-rw-------. 1 stephane stephane 12157 16 déc 15:28 tools/tests/interactions/test_executeur_12_actions.py
+-rw-------. 1 stephane stephane 19563 16 déc 15:28 tools/tests/interactions/test_fuzz_actions_detection.py
+-rw-------. 1 stephane stephane 15384 16 déc 15:28 tools/tests/interactions/test_fuzz_detection_formats.py
+  ```
+
+### 👤 Utilisateur
+
+Agent af220fb8-e300-4565-a66e-2ac5604c62f6 sent a message: 
+A269 : 400 chaînes générées avec random.Random(20261216) (0–2000 car., Unicode, marqueurs, JSON cassé, \x00, \r\n, cas limites vides/longs).
+Temps : 0.217 s unittest (0.32 s mural), <5 s. Aucun bug détecté.
+Sortie exacte : « Ran 4 tests in 0.217s / OK » (4 méthodes : fuzz 400, detecte("")+lire(""), contrôle négatif 20 chaînes, contrôle positif 6 surfaces canoniques).
+Fichier créé uniquement : tools/tests/interactions/test_fuzz_detection_formats.py ; aucun autre fichier modifié, aucun commit.
+
+### 👤 Utilisateur
+
+Background subagent af220fb8-e300-4565-a66e-2ac5604c62f6 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A269.
+
+- 400 chaînes générées avec `random.Random(20261216)` (0–2000 caractères, Unicode, marqueurs, JSON cassé, `\x00`, `\r\n`, cas limites).
+- Temps : 0.217 s unittest (0.32 s mural), aucun bug détecté.
+- Sortie exacte : `Ran 4 tests in 0.217s` / `OK`.
+- Fichier créé uniquement : `tools/tests/interactions/test_fuzz_detection_formats.py` ; aucun autre fichier modifié, aucun commit.
+
+### 👤 Utilisateur
+
+Agent 099fab7a-65ee-4083-95dc-737083ac34d3 sent a message: 
+Fichier créé : `tools/tests/interactions/test_executeur_12_actions.py` (seul fichier ajouté, aucun commit, branche s/v7).
+12 actions canoniques : 10 ok (4 morpion, 2 maths, 4 traduction) / 2 refus nommés PRECONDITION_FAUSSE (maths `formule:x^2+3x` → « variable absente : x » ; `formule:sqrt(144)` → « variable absente : s »).
+Refus testés : sans permission → PERMISSION_REFUSEE (12/12), sans confirmation → CONFIRMATION_REQUISE (4 traduction), effets vides → EFFET_NON_VERIFIABLE (12/12), traduction sans client → EFFET_NON_VERIFIABLE (4/4), budget 0 → BUDGET_DEPASSE (12/12), idempotence → `rejoue:true`, négatifs → ACTION_INVALIDE (capacité inconnue/corps invalide) et ACTION_INCONNUE (verbe inconnu), aucune exception.
+Temps : 0.250 s en sous-processus (0.095 s unittest, <8 s) ; sortie exacte : `Ran 9 tests in 0.095s` puis `OK` (exit 0, 9/9 ok).
+Écarts/API : signature réelle `Executeur().executer(action, etat, contexte)` (permissions/confirmation/budget/client dans le dict contexte, pas en kwargs) ; verbe inconnu sans capacité → ACTION_INCONNUE et non ACTION_INVALIDE.
+Bug/écart canonique : 2 des 12 actions de `_actions_mesure()` (maths `x^2+3x`, `sqrt(144)`) sont refusées par le parseur maths (« variable absente »).
+
+### 👤 Utilisateur
+
+Background subagent 099fab7a-65ee-4083-95dc-737083ac34d3 finished and will do no further work unless you send it more.
+Its closing message:
+Fichier créé : `tools/tests/interactions/test_executeur_12_actions.py` (seul fichier ajouté, aucun commit).
+12 actions canoniques : 10 ok (4 morpion, 2 maths, 4 traduction) / 2 refus PRECONDITION_FAUSSE (maths `x^2+3x` → variable absente : x ; `sqrt(144)` → variable absente : s).
+Refus couverts : PERMISSION_REFUSEE, CONFIRMATION_REQUISE, EFFET_NON_VERIFIABLE, BUDGET_DEPASSE, idempotence `rejoue:true`, ACTION_INVALIDE, ACTION_INCONNUE, sans exception.
+Temps : 0,250 s (sous-processus), 0,095 s unittest ; sortie exacte : `Ran 9 tests in 0.095s` puis `OK` (exit 0).
+Écarts : API réelle `Executeur().executer(action, etat, contexte)` (permissions/confirmation/budget/client dans le dict contexte) ; verbe inconnu sans capacité → ACTION_INCONNUE.
+Écart canonique : les 2 actions maths `x^2+3x` et `sqrt(144)` de `_actions_mesure()` sont refusées par le parseur maths (« variable absente »).
+
+### 🤖 Assistant
+
+⏵ Tests A263/A269 et point A270 pendant l'intégration vague 21
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_fuzz_detection_formats tools.tests.interactions.test_executeur_12_actions -v 2>&1 | tail -10; date '+%Y-%m-%d %H:%M %Z'", "description": "Run A269/A263 tests"}`
+
+  ```
+test_controle_negatif_action_invalide_sans_exception (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_controle_negatif_action_invalide_sans_exception) ... ok
+test_controle_negatif_verbe_inconnu_refus_nomme_sans_exception (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_controle_negatif_verbe_inconnu_refus_nomme_sans_exception) ... ok
+test_idempotence_rejoue_apres_succes (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_idempotence_rejoue_apres_succes) ... ok
+test_sans_confirmation_si_capacite_lexige (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_sans_confirmation_si_capacite_lexige) ... ok
+test_traduction_sans_client_refus_nomme_reel (tools.tests.interactions.test_executeur_12_actions.TestExecuteur12Actions.test_traduction_sans_client_refus_nomme_reel) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.294s
+
+OK
+2026-12-16 15:29 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [3860 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 95cc9a70-4d64-412e-a281-b10a0db44f88 sent a message: 
+A270 terminé — créé uniquement tools/tests/interactions/test_fuzz_actions_detection.py (non committé, aucun autre fichier modifié par moi).
+300 surfaces (random.Random(20261216), Unicode, NUL, JSON cassé/objets/valeurs arbitraires, guillemets cassés, littéral JSON de 10**5000 — construit "1"+"0"*5000 car str(10**5000) lève ValueError en Python 3.11). Durée ~0.19-0.28 s.
+Sortie unittest exacte : `..F` puis `FAIL: test_fuzz_300_surfaces` → `AssertionError: 83 anomalie(s) sur 300 surfaces` puis `Ran 3 tests in 0.187s` / `FAILED (failures=1)` (test_controles_negatifs et test_controles_positifs_12_actions_canoniques passent).
+2 bugs réels détectés (test rouge volontairement, à corriger dans actions.py) : (1) `detecte` l.306 appelle `shlex.split(surface)` sans try/except → `ValueError: No closing quotation` / `No escaped character` sur guillemets/antislash non fermés (71 occurrences) ; (2) `interpreter` l.287 `len(surface.encode("utf-8"))` du chemin `except Refus` (et l.278 en succès) lève `UnicodeEncodeError` sur surfaces contenant un surrogate isolé (`\ud800`) (2 surfaces × 6 formats = 12 occurrences).
+
+### 🤖 Assistant
+
+⏵ A271 — Correction des 2 bugs fuzz actions : `shlex.split` non protégé et surrogates isolés dans `encode`
+
+- **bash** `{"command": "grep -n \"shlex.split\\|encode(\\\"utf-8\\\")\\|def detecte\\|def interpreter\" tools/interactions/actions.py; grep -n \"FORMAT_ILLISIBLE\\|FORMAT_ACTION_INCONNU\\|shlex\\|surrogate\\|anomal\" tools/tests/interactions/test_fuzz_actions_detection.py | head -40", "description": "Inspect a … [49 caractères tronqués]`
+
+  ```
+177:        jetons = shlex.split(surface)
+251:def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
+278:                         cout={"octets": len(surface.encode("utf-8"))},
+287:                               trace=trace, cout={"octets": len(surface.encode("utf-8"))})
+296:def detecte(surface: str) -> dict:
+306:    elif shlex.split(surface)[:1]:
+18:import shlex
+64:        f"{k}={shlex.quote(str(action['parametres'][k]))}"
+233:    def _verifier_enveloppe(self, r: object, contexte: str, anomalies: list[str],
+236:            anomalies.append(f"{contexte} : enveloppe non dict ({type(r).__name__})")
+239:            anomalies.append(f"{contexte} : ok non booléen ({r.get('ok')!r})")
+242:            anomalies.append(f"{contexte} : clés d'enveloppe fuitées/inconnues {sorted(cles)}")
+245:                anomalies.append(f"{contexte} : format détecté hors formats {r.get('format')!r}")
+252:                anomalies.append(f"{contexte} : corps non dict quand ok true")
+257:                        anomalies.append(f"{contexte} : empreinte incohérente avec le corps")
+259:                    anomalies.append(f"{contexte} : corps invalide ({type(exc).__name__}: {exc})")
+… [2052 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 95cc9a70-4d64-412e-a281-b10a0db44f88 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A270 terminée, compte rendu envoyé au parent.
+
+- **Fichier créé** : `tools/tests/interactions/test_fuzz_actions_detection.py`, seul fichier touché ; aucun commit.
+- **Surfaces** : 300 (`random.Random(20261216)`), **temps** ~0.19–0.28 s.
+- **Sortie unittest exacte** : `..F` → `FAIL: test_fuzz_300_surfaces` (`AssertionError: 83 anomalie(s) sur 300 surfaces`) → `Ran 3 tests in 0.187s` / `FAILED (failures=1)`.
+- **Bugs** : `detecte` (l.306) `shlex.split` non protégé → `ValueError` sur guillemets cassés (71 cas) ; `interpreter` (l.287/278) `surface.encode("utf-8")` → `UnicodeEncodeError` sur surrogate isolé `\ud800` (12 cas).
+- **Contrôles** : négatifs (format dict/None, surface non str) et positifs (12 actions canoniques × 3 formats) passent.
+
+### 🤖 Assistant
+
+⏵ Correction A271 des surfaces illisibles console et du comptage d'octets UTF-8 (surrogates)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/actions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        jetons = shlex.split(surface)''',\n'''        try:\n            jetons = shlex.split(surface)\n        except ValueError as exc:\n            rais … [1704 caractères tronqués]`
+
+  ```
+test_controles_negatifs (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_controles_negatifs)
+Format dict/None et surface non str → refus nommé, jamais d'exception. ... ok
+test_controles_positifs_12_actions_canoniques (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_controles_positifs_12_actions_canoniques)
+Les 12 actions canoniques passent ok sur les 3 formats, corps/annotation valides. ... ok
+test_fuzz_300_surfaces (tools.tests.interactions.test_fuzz_actions_detection.TestFuzzActionsDetection.test_fuzz_300_surfaces)
+300 surfaces × détection et interprétation (3 formats + formats invalides). ... ok
+test_capacite_et_enveloppe (tools.tests.interactions.test_actions.TestActions.test_capacite_et_enveloppe) ... ok
+test_mesure (tools.tests.interactions.test_actions.TestActions.test_mesure) ... ok
+test_refus_nommes (tools.tests.interactions.test_actions.TestActions.test_refus_nommes) ... ok
+test_surfaces_meme_action (tools.tests.interactions.test_actions.TestActions.test_surfaces_meme_action) ... ok
+test_synonymes_et_assert (tools.tests.interactions.test_actions.TestActions.test_synonymes_et_assert) ... ok
+test_corpus_d
+… [349 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation vague 21 (A263/A269/A270/A271) et commit avec correction d'horodatage
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A252/A2 … [3431 caractères tronqués]`

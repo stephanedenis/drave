@@ -174,7 +174,10 @@ def identifiant(corps: dict) -> str:
 
 def _codec_console(surface: str) -> tuple[str, str, dict, str | None]:
     try:
-        jetons = shlex.split(surface)
+        try:
+            jetons = shlex.split(surface)
+        except ValueError as exc:
+            raise Refus("FORMAT_ILLISIBLE", f"surface console illisible : {exc}") from exc
     except ValueError as exc:
         raise Refus("FORMAT_ILLISIBLE", f"commande console illisible : {exc}") from exc
     if len(jetons) < 2:
@@ -248,6 +251,13 @@ _CODECS = {
 
 # --------------------------------------------------------------------------- API publique
 
+def _octets(texte: str) -> int:
+    try:
+        return len(texte.encode("utf-8"))
+    except UnicodeEncodeError:
+        return len(texte.encode("utf-8", "replace"))
+
+
 def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
     """Interprète une surface d'action → action RSN + enveloppe de capacité, ou refus nommé."""
     format_aff = format_id if isinstance(format_id, str) else None
@@ -275,7 +285,7 @@ def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dic
         return enveloppe("drave.action", 1, "interpreter", format_id, True,
                          corps=corps, annotation=annotation, empreinte_=identifiant(corps),
                          surface=surface, trace=trace,
-                         cout={"octets": len(surface.encode("utf-8"))},
+                         cout={"octets": _octets(surface)},
                          capacite=cap["id"], statut="hypothese",
                          preconditions=list(cap["preconditions"]),
                          effets=list(cap["effets"]), permissions=list(cap["permissions"]),
@@ -284,7 +294,7 @@ def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dic
                          annulable=bool(cap["annulable"]))
     except Refus as exc:
         return enveloppe_refus("drave.action", 1, "interpreter", format_aff, exc.vers_dict(),
-                               trace=trace, cout={"octets": len(surface.encode("utf-8"))})
+                               trace=trace, cout={"octets": _octets(surface)})
 
 
 def assserer(corps: dict) -> str:
@@ -303,8 +313,15 @@ def detecte(surface: str) -> dict:
     if t.startswith("{"):
         candidats.append({"format": "requete-http", "confiance": 0.6})
         candidats.append({"format": "evenement-ui", "confiance": 0.5})
-    elif shlex.split(surface)[:1]:
-        candidats.append({"format": "commande-console", "confiance": 0.8})
+    else:
+        try:
+            jetons = shlex.split(surface)
+        except ValueError:
+            return enveloppe_refus("drave.action", 1, "detecte", None,
+                                   Refus("FORMAT_ILLISIBLE",
+                                         "surface console illisible").vers_dict())
+        if jetons[:1]:
+            candidats.append({"format": "commande-console", "confiance": 0.8})
     if not candidats:
         return enveloppe_refus("drave.action", 1, "detecte", None,
                                Refus("FORMAT_ACTION_INCONNU", "aucun format d'action reconnu").vers_dict())
