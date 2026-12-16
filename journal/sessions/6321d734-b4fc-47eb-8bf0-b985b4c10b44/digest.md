@@ -726,3 +726,103 @@ tools/schemas/drave-annotation-v2.json {'const': 'drave.annotation'} {'const': 2
 tools/bloc_linguistique.py:120:SCHEMA_ANNOTATION = "drave.annotation"
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du fichier de test A24
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_commandes.py", "content": "#!/usr/bin/env python3\n\"\"\"test_schemas_commandes.py — A24 : les réponses de `commandes.executer` valident `drave.reponse`.\n\nConstruit une requête valide (cas `ok`) po … [15633 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_commandes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test et chronométrage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_schemas_commandes -v; code=$?; echo \"EXIT=$code\"; git status --short", "description": "Run new test suite and check git status"}`
+
+  ```
+EXIT=0
+M  docs/pilotage/backlog/I06-socle-semantique.md
+M  docs/pilotage/backlog/I09-natifs-multisurfaces.md
+M  docs/pilotage/backlog/I10-interfaces.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/pilotage/roadmap.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+A  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/i09-drvm.json
+A  reports/i10c-performance.json
+M  reports/rapport-i01-formats.md
+M  reports/rapport-i06-socle.md
+M  reports/rapport-i09b-drvm.md
+M  reports/rapport-i10-interfaces.md
+A  reports/rapport-i10c-performance.md
+A  tools/interactions/drvm_modeles.py
+M  tools/interactions/formats.py
+M  tools/interactions/socle.py
+A  tools/interactions/validation.py
+M  tools/interfaces/console.py
+A  tools/interfaces/mesure_perf.py
+M  tools/interfaces/v
+… [1709 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu exact au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A24 terminée — aucun autre fichier modifié, aucun commit.\n\nFichier créé : tools/tests/interactions/test_schemas_commandes.py\n\nCommandes couvertes : 33/34 en statut `ok` (26 commandes sans session + 7 `session.*` dans le mêm … [2727 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Compte rendu final de la mission A24
+
+Mission A24 terminée : seul `tools/tests/interactions/test_schemas_commandes.py` a été créé, aucun autre fichier modifié, aucun commit.
+
+**Couverture** : 33/34 commandes en statut `ok` (26 commandes sans session + 7 `session.*` dans le même processus, avec socle temporaire et `SessionStore` réinitialisé).
+**Non couverte en `ok`** : `traduire` — aucune requête `ok` possible en un appel : décodeur natif RSN sous le plancher chrF 39,6 (`TRADUCTION_NON_FIDELE`), client professeur non injectable via `commandes.executer` (mode auto/professeur → `indisponible`, code `PROFESSEUR_INDISPONIBLE` ou `CLE_ABSENTE`). Elle reste exercée en refus honnête avec enveloppe validée.
+
+**Contrôles inclus** :
+- enveloppe extérieure `drave.reponse` validée via `V.valider_enveloppe` et `V.valider(rep, schemas["drave.reponse"])` ;
+- schémas intérieurs connus validés : `drave.format`, `drave.action`, `drave.module`, `drave.socle`, `drave.promotion`, `drave.session`, `drave.execution`, `drave.interaction`, `drave.objet` ;
+- 6 contrôles négatifs : `COMMANDE_INCONNUE`, `PARAMS_INVALIDE`, `FORMAT_INCONNU`, `REQUETE_INVALIDE`, `SESSION_INCONNUE`, dépendance professeur (`indisponible`, `PROFESSEUR_INDISPONIBLE`/`CLE_ABSENTE`) ;
+- validateur : enveloppe cassée rejetée (champ requis retiré, schéma inconnu, mauvaise version, clé supplémentaire interdite).
+
+**Aucun schéma/enveloppe réel en échec** sur les requêtes testées.
+
+**Sortie exacte** :
+```
+$ python3 -m unittest tools.tests.interactions.test_schemas_commandes -v
+test_controles_negatifs (...) ... ok
+test_requetes_valides_et_schemas_des_34_commandes (...) ... ok
+test_traduire_refus_honnete_sans_ok_en_un_appel (...) ... ok
+test_validateur_rejette_enveloppe_cassee (...) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.216s
+
+OK
+```
+Durée processus complète : ~0,4 s (<10 s).
+
+**Fichier créé** : `tools/tests/interactions/test_schemas_commandes.py`.
+
+Note annexe (non modifiée) : `charger_schemas()` écrase la clé `drave.annotation` (v1 puis v2, tri alphabétique), donc v2 gagne ; les `rsn_source` de `traduire` portent version 1. Ce ne sont pas des enveloppes de réponse et le test ne les valide pas.
+

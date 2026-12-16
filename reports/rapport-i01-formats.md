@@ -93,4 +93,11 @@ python3 -m tools.interactions.formats --mesure reports/i01-formats.json
 - [`tools/tests/interactions/test_formats.py`](../tools/tests/interactions/test_formats.py) — 6 tests.
 - [`tools/porte-format.sh`](../tools/porte-format.sh) — porte I01.
 
+**A20a — propriétés formats (16/12)** : `test_proprietes_formats.py` (seed 20261216, **80
+documents** de bord + aléatoires × 4 formats = **320 cas**, 7 tests, 0,28 s) vérifie rendre/lire
+exact, empreinte, miroir, annotation, absence de clé de format et de flottant, détection,
+refus nommés (`CORPS_FLOTTANT`, `FORMAT_INCONNU`, `FORMAT_ILLISIBLE`) ; aucun bug produit, deux
+points de bord documentés (HTMLParser permissif sur balises non fermées ; test de fuite évite
+le faux positif de sous-chaîne `<html>` dans un contenu).
+
 **Correctif A23 (16/12)** : `Html.score_detection` regarde désormais le **préfixe** de la surface (`<!doctype`, `<html`, `<h1`, `<p`) au lieu de chercher `<html` n'importe où ; un JSON contenant la chaîne `<html>` était auparavant détecté comme HTML (0,9 > 0,85). Test d'intégration et `test_formats` verts.

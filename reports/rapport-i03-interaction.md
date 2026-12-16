@@ -59,6 +59,12 @@
   (par contrat, l'empreinte d'état est le hash des candidats triés) ; l'identité du nœud reste
   son `id` et sa position dans l'arbre.
 
+**A20b — propriétés interaction (16/12)** : `test_proprietes_core.py` couvre 10 séquences
+rejouées, 18 scénarios de refus sans effet sur l'état courant, 2 refus-transitions du contrat
+(`CONFIRMATION_REFUSEE`, `BUDGET_DEPASSE` créent un nouvel état comme attesté par
+`test_interaction.py`), parents/statuts/empreintes, statuts terminaux, invariance d'empreinte
+finale malgré des refus intercalés ; 0,062 s, aucun bug produit.
+
 ## Limites nommées
 
 - Pas de session multi-utilisateur ni de persistance (I12 plus tard).

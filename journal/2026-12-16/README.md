@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**28 commits** · **11 session(s)** · **6 thème(s)**
+**29 commits** · **14 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 3 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
-| memoire | 7 | [memoire.md](memoire.md) |
+| memoire | 8 | [memoire.md](memoire.md) |
 | mesures | 7 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | portes | 6 | [portes.md](portes.md) |
@@ -25,12 +25,15 @@
 | `11f02c31-4065-40b6-bd24-e973433a94a3` | — | 2026-12-16 07:40 | 0.0 h | [rapport](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/rapport.md) · [digest](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/digest.md) |
 | `30df7382-e062-45fd-a238-673c84591357` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.1 h | [rapport](../sessions/30df7382-e062-45fd-a238-673c84591357/rapport.md) · [digest](../sessions/30df7382-e062-45fd-a238-673c84591357/digest.md) |
 | `327fd9ef-2a20-4714-83cb-3e3d83bd9d9d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.0 h | [rapport](../sessions/327fd9ef-2a20-4714-83cb-3e3d83bd9d9d/rapport.md) · [digest](../sessions/327fd9ef-2a20-4714-83cb-3e3d83bd9d9d/digest.md) |
-| `566ca693-5b2a-4f0b-b492-ca643fb18fb8` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.0 h | [rapport](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md) · [digest](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 43.8 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
-| `6321d734-b4fc-47eb-8bf0-b985b4c10b44` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.0 h | [rapport](../sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md) · [digest](../sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/digest.md) |
+| `566ca693-5b2a-4f0b-b492-ca643fb18fb8` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.1 h | [rapport](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md) · [digest](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 43.9 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `6321d734-b4fc-47eb-8bf0-b985b4c10b44` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.1 h | [rapport](../sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md) · [digest](../sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/digest.md) |
 | `78ffe312-3346-40e6-a267-8252fb5c128f` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.1 h | [rapport](../sessions/78ffe312-3346-40e6-a267-8252fb5c128f/rapport.md) · [digest](../sessions/78ffe312-3346-40e6-a267-8252fb5c128f/digest.md) |
+| `7ff42ada-3e95-4bf3-a686-d97ec80115fc` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.0 h | [rapport](../sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/rapport.md) · [digest](../sessions/7ff42ada-3e95-4bf3-a686-d97ec80115fc/digest.md) |
+| `b1967b55-aaa0-4f59-9130-e1bbd3064dbf` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.0 h | [rapport](../sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/rapport.md) · [digest](../sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md) |
 | `bc3c0b97-cae0-4773-921d-ef27c8285461` | Cohérence de la documentation et recommandations | 2026-10-27 08:56 | 1199.8 h | [rapport](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/rapport.md) · [digest](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md) |
 | `bdfe22e5-b3b4-4226-9712-22260491cce6` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.0 h | [rapport](../sessions/bdfe22e5-b3b4-4226-9712-22260491cce6/rapport.md) · [digest](../sessions/bdfe22e5-b3b4-4226-9712-22260491cce6/digest.md) |
+| `d32a2556-e116-413f-9113-81a5217c62fe` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:18 | 0.1 h | [rapport](../sessions/d32a2556-e116-413f-9113-81a5217c62fe/rapport.md) · [digest](../sessions/d32a2556-e116-413f-9113-81a5217c62fe/digest.md) |
 | `d49fc0c4-5ecf-4d2a-a829-64381674bbde` | Tu travailles dans le dépôt | 2026-12-16 13:09 | 0.1 h | [rapport](../sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/rapport.md) · [digest](../sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/digest.md) |
 | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 5.6 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 
@@ -66,6 +69,7 @@
 | 12:50 | `d815e7b88` | Programme I — A11 concurrence I12 : 5 sessions concurrentes et 5 écritures socle concurrentes fidèles ; multi-utilisateurs 8/8 |
 | 12:54 | `5966dc7c0` | Programme I — A12 TLS optionnel (--cert/--cle, TLS 1.2+, HTTPS, refus HTTP en clair, config incomplète refusée) ; TLS 3/3 |
 | 12:59 | `60f2e00e5` | Session programme I — clôture A1–A12 : plans, vérification finale et bilan ; 13 portes I vertes |
+| 13:14 | `56a066b4e` | Programme I — vague 2 : A13 console typée étendue, A14 socle persist durable (flock/fsync/0600/dédup), A15 validation.py, A16 UI étendue, A18 3 modèles DRVM négatifs, A19 perf (p50 0,005–0,490 ms, HTTP 1,15/1,39 ms), A23 intégration + correctif détection HTML |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -47,6 +47,11 @@ d'API** lisible, pas un codec de compression. La compression n'est qu'une consé
 couverture sémantique ; ici, on mesure **fidélité, déterminisme et traçabilité** — le taux reste
 un instrument, jamais un critère (I1–I5 de l'écosystème Panini).
 
+**A20b — propriétés socle (16/12)** : `test_proprietes_core.py` vérifie 25 textes (Unicode,
+ponctuation, emoji, mots inconnus) : déterminisme id/sha/corps, décodage fidèle par objet/id,
+`diff(x,x)` vide, cohérence patchs/candidats, refus nommés dictionnaire/version/objet ; 0,062 s,
+aucun bug produit.
+
 ## A14 — persistance JSONL durcie (16/12)
 
 La persistance sur disque du socle a été durcie (sans changer l'API publique) :

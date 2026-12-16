@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 5.6 h |
 | Tours | 9 |
-| Messages | 357 |
-| Appels d'outils | 496 |
+| Messages | 370 |
+| Appels d'outils | 507 |
 | Fichiers touchés | 108 |
-| Commandes | 299 |
-| Sous-agents | 7 |
-| Commits | 26 |
+| Commandes | 304 |
+| Sous-agents | 10 |
+| Commits | 27 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*38 appels d'outils.* Actions notables :
+*49 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 17 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit de la vague 2 et des 3 sous-agents ciblés
+⏵ Attente du commit puis des sous-agents vague 2b
 
 ## 3. Travail accompli
 
@@ -547,6 +547,9 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A20a propriétés formats
 - tour 9 — A20b propriétés noyau
 - tour 9 — A24 schémas de toutes les commandes
+- tour 9 — A30 fuzz adversarial entrées
+- tour 9 — A31 invariants registres contrats
+- tour 9 — A29 banc concurrence HTTP
 
 ### Commandes exécutées (échantillon)
 
@@ -590,7 +593,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 259 autres
+- … et 264 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -763,4 +766,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — A12 TLS optionnel (--cert/--cle, TLS 1.2+, HTTPS, refus HTTP en clair, config incomplète refusée) ; TLS 3/3" 2>&1 | tail -8
 - Session programme I — clôture A1–A12 : plans, vérification finale et bilan ; 13 portes I vertes" 2>&1 | tail -5
 - Programme I — vague 2 : A13 console typée étendue, A14 socle persist durable (flock/fsync/0600/dédup), A15 validation.py, A16 UI étendue, A18 3 modèles DRVM nég
+- Programme I — vague 2 suite : A20a propriétés formats 320 cas, A20b propriétés actions/socle/interaction 11 tests, A24 schémas 33/34 commandes + 6 refus, A26 di
 

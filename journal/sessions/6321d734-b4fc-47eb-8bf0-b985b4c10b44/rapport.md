@@ -7,12 +7,12 @@
 | Identifiant | `6321d734-b4fc-47eb-8bf0-b985b4c10b44` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 13:14 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 17 |
-| Appels d'outils | 18 |
-| Fichiers touchés | 0 |
-| Commandes | 15 |
+| Messages | 21 |
+| Appels d'outils | 21 |
+| Fichiers touchés | 1 |
+| Commandes | 16 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A24 : créer UNIQUEMENT le fichier ` … [2785 caractères tronqués]
 
-*18 appels d'outils.* Actions notables :
+*21 appels d'outils.* Actions notables :
 
 - bash — Check branch and target file sizes
 - read
@@ -41,11 +41,43 @@
 - bash — Walk nested schemas and check negative controls
 - bash — Validate all nested schemas across all commands
 - bash — Read traduction implementation for deterministic success path
-- … et 2 autres
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ Inspection des schémas d'annotation v1/v2 et de la RSN
+⏵ Compte rendu final de la mission A24
+
+Mission A24 terminée : seul `tools/tests/interactions/test_schemas_commandes.py` a été créé, aucun autre fichier modifié, aucun commit.
+
+**Couverture** : 33/34 commandes en statut `ok` (26 commandes sans session + 7 `session.*` dans le même processus, avec socle temporaire et `SessionStore` réinitialisé).
+**Non couverte en `ok`** : `traduire` — aucune requête `ok` possible en un appel : décodeur natif RSN sous le plancher chrF 39,6 (`TRADUCTION_NON_FIDELE`), client professeur non injectable via `commandes.executer` (mode auto/professeur → `indisponible`, code `PROFESSEUR_INDISPONIBLE` ou `CLE_ABSENTE`). Elle reste exercée en refus honnête avec enveloppe validée.
+
+**Contrôles inclus** :
+- enveloppe extérieure `drave.reponse` validée via `V.valider_enveloppe` et `V.valider(rep, schemas["drave.reponse"])` ;
+- schémas intérieurs connus validés : `drave.format`, `drave.action`, `drave.module`, `drave.socle`, `drave.promotion`, `drave.session`, `drave.execution`, `drave.interaction`, `drave.objet` ;
+- 6 contrôles négatifs : `COMMANDE_INCONNUE`, `PARAMS_INVALIDE`, `FORMAT_INCONNU`, `REQUETE_INVALIDE`, `SESSION_INCONNUE`, dépendance professeur (`indisponible`, `PROFESSEUR_INDISPONIBLE`/`CLE_ABSENTE`) ;
+- validateur : enveloppe cassée rejetée (champ requis retiré, schéma inconnu, mauvaise version, clé supplémentaire interdite).
+
+**Aucun schéma/enveloppe réel en échec** sur les requêtes testées.
+
+**Sortie exacte** :
+```
+$ python3 -m unittest tools.tests.interactions.test_schemas_commandes -v
+test_controles_negatifs (...) ... ok
+test_requetes_valides_et_schemas_des_34_commandes (...) ... ok
+test_traduire_refus_honnete_sans_ok_en_un_appel (...) ... ok
+test_validateur_rejette_enveloppe_cassee (...) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.216s
+
+OK
+```
+Durée processus complète : ~0,4 s (<10 s).
+
+**Fichier créé** : `tools/tests/interactions/test_schemas_commandes.py`.
+
+Note annexe (non modifiée) : `charger_schemas()` écrase la clé `drave.annotation` (v1 puis v2, tri alphabétique), donc v2 gagne ; les `rsn_source` de `traduire` portent version 1. Ce ne sont pas des enveloppes de réponse et le test ne les valide pas.
 
 ## 3. Travail accompli
 
@@ -53,6 +85,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_commandes.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -71,6 +104,7 @@
 - **T1** Read traduction implementation for deterministic success path
 - **T1** Validate inner schemas on negative responses
 - **T1** Check annotation schema versions
+- **T1** Run new test suite and check git status
 
 ## 4. Mesures et résultats marquants
 

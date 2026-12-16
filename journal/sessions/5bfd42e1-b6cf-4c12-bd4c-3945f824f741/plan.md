@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-16 07:29 EST
+- **Heartbeat** : 2026-12-16 13:20 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -97,3 +97,8 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **q28** SFT surface → `RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5 16k ; graine 2 : 400/400, 397/400) ; lr 1e-4 8k **992/1000** / **1342/1392** ; gabarit tenu **83,5 %** ; 5ᵉ gabarit **99,4 %** ; bout en bout N1 neural→N2/N3 **400/400** ; base sans SFT **0/50** ; hors gabarits **2/61** ; corpus riche (adjectifs, passé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, **1–3/61** hors gabarits (parse 88–95 %). **N3 neural direct ~15 %** vs N3 symbolique 100 % → garder N2/N3 symboliques.
 - Fiche `reports/rapport-n1-neural.md`, JSON `reports/n1-neural.json` ; docs/état/roadmap/plan natif/guide mis à jour ; test 3/3 dans `porte-trois-niveaux`.
 - **16/12 02 h 27 — passe complète** : **99 portes, 96 vertes, 3 rouges** (`indice` 851 s, `melange` 104 s tolérées ; `porte-tableaux` date corrigée au 16/12 et rejouée verte) ; porte 99 verte (test N1 neural 4/4).
+
+## N1 neural naturel — résultat (16/12)
+
+- **Critère non atteint** : F1 faits **0,295** (littérature 500) / **0,395** (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits préservés 96,5/98,5 % seulement avec mélange synthétique (sans mélange : oubli 10–13,5 %) ; données 4× améliorent F1 (.172→.295) mais loin du seuil 50 % / F1 0,5. **Décision : N1 classique reste défaut ; pas d'intégration.**
+- Fiche `reports/rapport-n1-neural-naturel.md`, JSON `reports/n1-neural-naturel.json` ; outil `tools/n1_neural_rsn.py` (`corpus-naturel`, `corpus-reel`), test 6/6.

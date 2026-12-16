@@ -21681,3 +21681,50 @@ q28_reel_only_template_random {'n': 200, 'exact': 27, 'exact_taux': 0.135, 'pars
 ⏵ Attente (5 min) — résultats finaux du modèle réel mixte
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_reel_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for … [196 caractères tronqués]`
+
+  ```
+13:18:19
+[2026-12-16 13:08:24] eval q28_reel_only_template_lexical rc=0 }
+[2026-12-16 13:08:24] reel1 : fin
+[2026-12-16 13:13:40] eval q28_reel_mix_naturel rc=0 }
+[2026-12-16 13:14:37] eval q28_reel_mix_reel64 rc=0 }
+[2026-12-16 13:16:11] eval q28_reel_mix_template_random rc=0 }
+[2026-12-16 13:17:49] eval q28_reel_mix_template_lexical rc=0 }
+[2026-12-16 13:17:49] reel0 : fin
+[2026-12-16 13:17:49] === chaîne réelle : fin ===
+q28_reel_mix_naturel {'n': 300, 'exact': 1, 'exact_taux': 0.0033, 'parse_taux': 0.9767, 'f1_faits': 0.1153}
+q28_reel_mix_reel64 {'n': 61, 'exact': 6, 'exact_taux': 0.0984, 'parse_taux': 0.9836, 'f1_faits': 0.3427}
+q28_reel_mix_template_lexical {'n': 200, 'exact': 184, 'exact_taux': 0.92, 'parse_taux': 1.0, 'f1_faits': 0.9484}
+q28_reel_mix_template_random {'n': 200, 'exact': 189, 'exact_taux': 0.945, 'parse_taux': 1.0, 'f1_faits': 0.9596}
+q28_reel_only_naturel {'n': 300, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.95, 'f1_faits': 0.0529}
+q28_reel_only_reel64 {'n': 61, 'exact': 6, 'exact_taux': 0.0984, 'parse_taux': 0.9672, 'f1_faits': 0.3028}
+q28_reel_only_template_lexical {'n': 200, 'exact': 20, 'exact_taux': 0.1, 'parse_taux': 0.985, 'f1_faits': 0.3192}
+q28_
+… [110 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fin des runs naturels — synthèse chiffrée pour la fiche et l’état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nev=pathlib.Path('work/n1-neural/evals')\nkeys=['base_q28_naturel','base_q28_reel64','q28_nat_mix_naturel','q28_nat_mix_reel64','q28_nat_mix_template_random','q28_nat_mix_template_lexical','q28_nat … [908 caractères tronqués]`
+
+  ```
+base_q28_naturel                              n= 100 exact=0.0 parse=0.0 f1=0.0
+base_q28_reel64                               n=  61 exact=0.0 parse=0.0 f1=0.0
+q28_nat_mix_naturel                           n= 300 exact=0.0133 parse=0.9867 f1=0.1596
+q28_nat_mix_reel64                            n=  61 exact=0.0492 parse=1.0 f1=0.2611
+q28_nat_mix_template_random                   n= 200 exact=0.965 parse=1.0 f1=0.989
+q28_nat_mix_template_lexical                  n= 200 exact=0.955 parse=1.0 f1=0.9825
+q28_nat_continue_naturel                      n= 300 exact=0.0133 parse=0.9933 f1=0.1723
+q28_nat_continue_reel64                       n=  61 exact=0.0164 parse=0.9836 f1=0.2281
+q28_nat_continue_template_random              n= 200 exact=0.125 parse=1.0 f1=0.3766
+q28_nat_continue_template_lexical             n= 200 exact=0.055 parse=0.98 f1=0.2897
+q28_nat_grand_continue_naturel                n= 500 exact=0.052 parse=0.996 f1=0.2949
+q28_nat_grand_continue_reel64                 n=  61 exact=0.0656 parse=1.0 f1=0.3953
+q28_nat_grand_continue_template_random        n= 200 exact=0.1 parse=1.0 f1=0.3303
+q28_nat_grand_continue_template_lexical       n= 200 exact=0.06 parse=1.0 f1=0.2937
+q28_nat
+… [1025 caractères tronqués]
+  ```
+

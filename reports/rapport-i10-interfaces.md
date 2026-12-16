@@ -108,3 +108,13 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   `test_integration_bout_en_bout.py` (3 tests : formats→action→module→schémas ; socle→promotion
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
+
+- **A20b/A24/A26 (16/12)** : `test_proprietes_core.py` (actions/socle/interaction, 11 tests,
+  0,062 s) ; `test_schemas_commandes.py` (4 tests, 0,216 s) valide `drave.reponse` et les
+  schémas intérieurs pour **33/34 commandes** en `ok` (les 7 `session.*` en processus ; seule
+  `traduire` n'a pas de cas `ok` en un appel : refus honnête `TRADUCTION_NON_FIDELE` ou
+  professeur indisponible, ce qui est exercé) + 6 contrôles négatifs + validateur cassé rejeté ;
+  note : `charger_schemas()` écrase `drave.annotation` (v1 puis v2, v2 gagne) — non bloquant,
+  les `rsn_source` de `traduire` portent v1 et ne sont pas des enveloppes de réponse.
+  `tools/interactions/diagnostic.py` : **14/14** contrôles (formats, modules, routes, schémas,
+  34 commandes, dictionnaire valide, refus dictionnaire invalide), 3 tests, CLI `--porte`/`--json`.

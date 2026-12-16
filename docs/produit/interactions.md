@@ -153,16 +153,24 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 ## 6. Vérifier
 
 ```bash
-for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface; do
+for p in format action interaction modules interfaces executeur socle corpus-interactions promotion \
+         natif-multisurface i07-robustesse i10b-parite i12; do
   bash tools/porte-$p.sh || echo "ROUGE : $p"
 done
+python3 -m tools.interfaces.mesure_perf --porte
+python3 -m tools.interactions.diagnostic --porte
 # ou les tests seuls
 python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions \
   tools.tests.interactions.test_interaction tools.tests.interactions.test_modules \
   tools.tests.interactions.test_interfaces tools.tests.interactions.test_cas_usage \
   tools.tests.interactions.test_executeur tools.tests.interactions.test_socle \
   tools.tests.interactions.test_corpus_interactions tools.tests.interactions.test_promotion \
-  tools.tests.interactions.test_natif_multisurface
+  tools.tests.interactions.test_natif_multisurface tools.tests.interactions.test_console_etendue \
+  tools.tests.interactions.test_socle_persistance tools.tests.interactions.test_perf \
+  tools.tests.interactions.test_validation_schemas tools.tests.interactions.test_schemas_json \
+  tools.tests.interactions.test_integration_bout_en_bout \
+  tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_proprietes_core \
+  tools.tests.interactions.test_schemas_commandes tools.tests.interactions.test_diagnostic
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

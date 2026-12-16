@@ -550,3 +550,79 @@ valid requete-http True 14fe67a82f93f721c07ff195f0f2799dbbdf316eeafb23f
 … [1024 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du fichier de tests de propriétés (actions, socle, interaction)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_core.py", "content": "#!/usr/bin/env python3\n\"\"\"test_proprietes_core.py — A20b : tests de propriétés du noyau interactions.\n\nPropriétés visées (contrat réel des modules, sans dépendance exte … [38726 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_core.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests de propriétés avec chronométrage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f '\\nTEMPS_REEL=%e s' python3 -m unittest tools.tests.interactions.test_proprietes_core -v", "description": "Exécuter les tests de propriétés"}`
+
+  ```
+[stderr]
+test_surfaces_invalides_refus_nommes_sans_exception (tools.tests.interactions.test_proprietes_core.TestProprietesActions.test_surfaces_invalides_refus_nommes_sans_exception) ... ok
+test_surfaces_valides_coherentes_et_parite (tools.tests.interactions.test_proprietes_core.TestProprietesActions.test_surfaces_valides_coherentes_et_parite) ... ok
+test_synonymes_meme_empreinte_sur_trois_formats (tools.tests.interactions.test_proprietes_core.TestProprietesActions.test_synonymes_meme_empreinte_sur_trois_formats) ... ok
+test_etats_parents_statuts_et_empreintes (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_etats_parents_statuts_et_empreintes) ... ok
+test_refus_au_milieu_ne_change_pas_empreinte_finale (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_refus_au_milieu_ne_change_pas_empreinte_finale) ... ok
+test_refus_sans_effet_sur_etat_courant (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_refus_sans_effet_sur_etat_courant) ... ok
+test_refus_transitions_explicites_du_contrat (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_refus_transitions_explicites_du_contrat) ...
+… [823 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification déterminisme (hash seed) et propreté du dépôt
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONHASHSEED=1 python3 -m unittest tools.tests.interactions.test_proprietes_core -q && PYTHONHASHSEED=999 python3 -m unittest tools.tests.interactions.test_proprietes_core -q && git status --short tools/tests/interactions/test_prop … [173 caractères tronqués]`
+
+  ```
+?? tools/tests/interactions/test_proprietes_core.py
+[stderr]
+----------------------------------------------------------------------
+Ran 11 tests in 0.057s
+
+OK
+----------------------------------------------------------------------
+Ran 11 tests in 0.061s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat à l'agent parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A20b terminée — fichier créé UNIQUEMENT : `tools/tests/interactions/test_proprietes_core.py` (aucun autre fichier modifié, aucun commit).\n\nSeed : `GRAINE = 20261216` (`random.Random(20261216)` recréé par test, ordre des cas d … [3726 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A20b terminée
+
+Fichier créé uniquement : `tools/tests/interactions/test_proprietes_core.py` (aucun autre fichier modifié, aucun commit).
+
+- **Seed** : `20261216` (`random.Random(20261216)`, recréé par test)
+- **Cas** : 8 actions valides × 3 surfaces = 24 surfaces valides + 12 surfaces invalides + 3 paires de synonymes ; 25 textes socle ; 10 séquences d'interaction, 18 scénarios de refus sans effet, 2 transitions-refus explicites du contrat, 4 scénarios d'états, statuts terminaux et invariance d'empreinte.
+- **Temps** : 0,062 s pour 11 tests (0,16 s réels avec `/usr/bin/time`).
+- **Vérification** : `python3 -m unittest tools.tests.interactions.test_proprietes_core -v` → `Ran 11 tests in 0.062s` / `OK`. Déterminisme confirmé aussi avec `PYTHONHASHSEED=1` et `999`.
+- **Bugs produit** : aucun. Deux nuances du contrat réel sont testées explicitement plutôt que contredites : `CONFIRMATION_REFUSEE` et `BUDGET_DEPASSE` créent un nouvel état (`ouvert` / `epuise`), et sur `epuise` une annulation reste refusée en `BUDGET_DEPASSE` sans réouverture.
+- **Sortie exacte** : les 11 tests `... ok`, puis `----------------------------------------------------------------------`, `Ran 11 tests in 0.062s`, `OK`.
+
+Résultat envoyé à l'agent parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+

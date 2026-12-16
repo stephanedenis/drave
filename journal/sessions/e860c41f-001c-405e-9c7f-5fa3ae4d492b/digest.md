@@ -12300,3 +12300,314 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ Attente du commit de la vague 2 et des 3 sous-agents ciblés
 
 - **job_output** `{"job_id": "bash-354", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/rapport.md
+ create mode 100644 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+ create mode 100644 reports/i10c-performance.json
+ create mode 100644 reports/rapport-i10c-performance.md
+ create mode 100644 tools/interactions/drvm_modeles.py
+ create mode 100644 tools/interactions/validation.py
+ create mode 100644 tools/interfaces/mesure_perf.py
+ create mode 100644 tools/tests/interactions/test_console_etendue.py
+ create mode 100644 tools/tests/interactions/test_integration_bout_en_bout.py
+ create mode 100644 tools/tests/interactions/test_perf.py
+ create mode 100644 tools/tests/interactions/test_socle_persistance.py
+ create mode 100644 tools/tests/interactions/test_validation_schemas.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent 327fd9ef-2a20-4714-83cb-3e3d83bd9d9d sent a message: 
+Mission A20a terminée — fichier créé uniquement : tools/tests/interactions/test_proprietes_formats.py (aucun autre fichier modifié, aucun commit).
+
+Corpus : 80 documents neutres déterministes (6 cas de bord explicites + 74 tirés par random.Random(20261216)), × 4 formats = 320 cas de propriétés, plus 7 méthodes de test (dont contrôles négatifs). Couverture : accents, emoji simples, guillemets, backslash, \n, \r, \r\n, <html>, # , > , - , |, chaînes vides/espaces, listes et paragraphes vides, textes longs >200 caractères.
+
+Commande : python3 -m unittest tools.tests.interactions.test_proprietes_formats -v
+Résultat : vert, 7 tests, 0.280 s (0.38 s avec /usr/bin/time). Sortie exacte :
+test_controles_negatifs (...) ... ok
+test_corps_neutre_sans_cle_de_format_ni_flottant (...) ... ok
+test_detection_du_format (...) ... ok
+test_empreinte_et_annotation (...) ... ok
+test_miroir_exact (...) ... ok
+test_registre_et_corpus (...) ... ok
+test_rendre_ok_et_lire_restitue_le_corps (...) ... ok
+----------------------------------------------------------------------
+Ran 7 tests in 0.280s
+OK
+
+Aucun bug produit constaté sur les propriétés demandées : rendre/lire/miroir/empreinte/annotation/détection/refus passent pour les 320 cas, y compris titres vides ou espaces (détection stable : console "TITRE: ", markdown "# ", json "{" , html "<!doctype").
+Points de bord relevés :
+1) « aucune clé de format dans le corps » testé comme : clés du corps exactement {type,titre,paragraphes,liste}, aucune clé contenant "format" nulle part, et pour un document neutre sans identifiant de format, l'id n'apparaît pas dans canon_json(corps). Le test naïf `fid not in canon_json(corps)` serait un faux positif avec "<html>" dans le contenu (sous-chaîne "html"), donc pas appliqué aux documents contenant ce littéral.
+2) HTML : le codec tolère des balises html/body non fermées (ex. "<html><body><h1>T</h1>" est lu ok) ; comportement HTMLParser permissif, pas retenu comme bug. Le contrôle négatif HTML utilise donc balise inconnue, titre absent et balises imbriquées, qui renvoient bien FORMAT_ILLISIBLE.
+Contrôles négatifs couverts : CORPS_FLOTTANT (flottant dans titre/paragraphes/liste, tous formats), FORMAT_INCONNU (format inconnu, surface vide sans format, texte non reconnu), FORMAT_ILLISIBLE (surfaces corrompues des 4 formats, surface non textuelle None/int/bytes/liste via lire/detecte/miroir, lire("") dans chaque format), avec refus nommé et message non vide.
+
+### 👤 Utilisateur
+
+Background subagent 327fd9ef-2a20-4714-83cb-3e3d83bd9d9d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A20a terminée, rapport envoyé au parent
+
+Fichier créé (seul changement) : `tools/tests/interactions/test_proprietes_formats.py`
+
+- **Seed** : `20261216` · **80 documents** × 4 formats = **320 cas**, 7 méthodes de test.
+- **Temps** : `0.280 s` (commande unittest), `0.38 s` avec `/usr/bin/time`.
+- **Sortie** : `Ran 7 tests in 0.280s` → `OK`, tous les tests `... ok`.
+- **Bugs produit** : aucun sur les propriétés demandées. Deux points de bord notés dans le rapport au parent : `fid not in canon_json(corps)` serait un faux positif avec le littéral `<html>` (propriété testée via clés fermées/aucune clé « format » + test de fuite sur document neutre), et le codec HTML tolère des balises `html`/`body` non fermées (permissivité HTMLParser, pas retenu comme bug).
+
+### 👤 Utilisateur
+
+Agent 6321d734-b4fc-47eb-8bf0-b985b4c10b44 sent a message: 
+Mission A24 terminée — aucun autre fichier modifié, aucun commit.
+
+Fichier créé : tools/tests/interactions/test_schemas_commandes.py
+
+Commandes couvertes : 33/34 en statut `ok` (26 commandes sans session + 7 `session.*` dans le même processus avec socle temporaire et SessionStore réinitialisé via `C.configurer(socle_path=..., reinitialiser_store=True)`).
+Commande non couverte en `ok` : `traduire` — aucune requête `ok` possible en un appel : le décodeur natif RSN est sous le plancher chrF 39,6 (`TRADUCTION_NON_FIDELE`) et le client professeur n'est pas injectable via `commandes.executer` (mode auto/professeur → `indisponible`, code `PROFESSEUR_INDISPONIBLE` ou `CLE_ABSENTE` selon la présence de clé). Elle est tout de même exercée en refus honnête et son enveloppe `drave.reponse` validée ; `drave.traduction` n'existe pas dans `charger_schemas()`.
+
+Contrôles présents :
+- enveloppe extérieure `drave.reponse` validée via `V.valider_enveloppe` + `V.valider(rep, schemas["drave.reponse"])` pour chaque réponse ;
+- schémas intérieurs validés quand connus (vus : drave.format, drave.action, drave.module, drave.socle, drave.promotion, drave.session, drave.execution, drave.interaction, drave.objet) ;
+- 6 contrôles négatifs : commande inconnue (`COMMANDE_INCONNUE`), params manquants (`PARAMS_INVALIDE`), format inconnu (`FORMAT_INCONNU`), mauvais schéma/version (`REQUETE_INVALIDE`), session inconnue (`SESSION_INCONNUE`), dépendance professeur (`indisponible`, `PROFESSEUR_INDISPONIBLE`/`CLE_ABSENTE`) ;
+- validateur : enveloppe cassée rejetée (champ requis retiré, schéma inconnu, mauvaise version, clé supplémentaire interdite).
+
+Aucun schéma/enveloppe réel en échec sur les requêtes testées.
+
+Commande et sortie exacte :
+$ python3 -m unittest tools.tests.interactions.test_schemas_commandes -v
+test_controles_negatifs (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_controles_negatifs) ... ok
+test_requetes_valides_et_schemas_des_34_commandes (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_requetes_valides_et_schemas_des_34_commandes) ... ok
+test_traduire_refus_honnete_sans_ok_en_un_appel (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_traduire_refus_honnete_sans_ok_en_un_appel) ... ok
+test_validateur_rejette_enveloppe_cassee (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_validateur_rejette_enveloppe_cassee) ... ok
+----------------------------------------------------------------------
+Ran 4 tests in 0.216s
+OK
+(processus complet ~0,4 s)
+
+Constat annexe non modifié : `V.charger_schemas()` écrase la clé `drave.annotation` (v1 puis v2, tri alphabétique), donc v2 gagne ; les champs `rsn_source` de `traduire` portent `drave.annotation` version 1 et ne valideraient pas contre cette clé. Ce ne sont pas des enveloppes de réponse ; le test évite de valider ces données internes et ne modifie pas le produit.
+
+### 🤖 Assistant
+
+⏵ A20a/A24 intégrés : mise à jour du guide et préparation du commit des tests de propriétés
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\nold=\"\"\"for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface; do\n  bash tools/porte-$p.sh || echo \"R … [2151 caractères tronqués]`
+
+  ```
+guide updated
+test_miroir_exact (tools.tests.interactions.test_proprietes_formats.TestProprietesFormats.test_miroir_exact) ... ok
+test_registre_et_corpus (tools.tests.interactions.test_proprietes_formats.TestProprietesFormats.test_registre_et_corpus) ... ok
+test_rendre_ok_et_lire_restitue_le_corps (tools.tests.interactions.test_proprietes_formats.TestProprietesFormats.test_rendre_ok_et_lire_restitue_le_corps) ... ok
+test_controles_negatifs (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_controles_negatifs) ... ok
+test_requetes_valides_et_schemas_des_34_commandes (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_requetes_valides_et_schemas_des_34_commandes) ... ok
+test_traduire_refus_honnete_sans_ok_en_un_appel (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_traduire_refus_honnete_sans_ok_en_un_appel) ... ok
+test_validateur_rejette_enveloppe_cassee (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_validateur_rejette_enveloppe_cassee) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.457s
+
+OK
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [running] — A20b propriétés noyau
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 6321d734-b4fc-47eb-8bf0-b985b4c10b44 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A24
+
+Mission A24 terminée : seul `tools/tests/interactions/test_schemas_commandes.py` a été créé, aucun autre fichier modifié, aucun commit.
+
+**Couverture** : 33/34 commandes en statut `ok` (26 commandes sans session + 7 `session.*` dans le même processus, avec socle temporaire et `SessionStore` réinitialisé).
+**Non couverte en `ok`** : `traduire` — aucune requête `ok` possible en un appel : décodeur natif RSN sous le plancher chrF 39,6 (`TRADUCTION_NON_FIDELE`), client professeur non injectable via `commandes.executer` (mode auto/professeur → `indisponible`, code `PROFESSEUR_INDISPONIBLE` ou `CLE_ABSENTE`). Elle reste exercée en refus honnête avec enveloppe validée.
+
+**Contrôles inclus** :
+- enveloppe extérieure `drave.reponse` validée via `V.valider_enveloppe` et `V.valider(rep, schemas["drave.reponse"])` ;
+- schémas intérieurs connus validés : `drave.format`, `drave.action`, `drave.module`, `drave.socle`, `drave.promotion`, `drave.session`, `drave.execution`, `drave.interaction`, `drave.objet` ;
+- 6 contrôles négatifs : `COMMANDE_INCONNUE`, `PARAMS_INVALIDE`, `FORMAT_INCONNU`, `REQUETE_INVALIDE`, `SESSION_INCONNUE`, dépendance professeur (`indisponible`, `PROFESSEUR_INDISPONIBLE`/`CLE_ABSENTE`) ;
+- validateur : enveloppe cassée rejetée (champ requis retiré, schéma inconnu, mauvaise version, clé supplémentaire interdite).
+
+**Aucun schéma/enveloppe réel en échec** sur les requêtes testées.
+
+**Sortie exacte** :
+```
+$ python3 -m unittest tools.tests.interactions.test_schemas_commandes -v
+test_controles_negatifs (...) ... ok
+test_requetes_valides_et_schemas_des_34_commandes (...) ... ok
+test_traduire_refus_honnete_sans_ok_en_un_appel (...) ... ok
+test_validateur_rejette_enveloppe_cassee (...) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.216s
+
+OK
+```
+Durée processus complète : ~0,4 s (<10 s).
+
+**Fichier créé** : `tools/tests/interactions/test_schemas_commandes.py`.
+
+Note annexe (non modifiée) : `charger_schemas()` écrase la clé `drave.annotation` (v1 puis v2, tri alphabétique), donc v2 gagne ; les `rsn_source` de `traduire` portent version 1. Ce ne sont pas des enveloppes de réponse et le test ne les valide pas.
+
+### 🤖 Assistant
+
+⏵ Vague 2b : 3 nouveaux sous-agents (fuzz adversarial, invariants registres, concurrence HTTP) + diagnostic côté principal
+
+- **subagent** `{"description": "A30 fuzz adversarial entrées", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A30 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_adversarial.py` (unittest stdlib, français, déterministe, rapide <10 s). Ne modifie AUCUN autre f … [1962 caractères tronqués]`
+- **subagent** `{"description": "A31 invariants registres contrats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A31 : créer UNIQUEMENT `tools/tests/interactions/test_invariants_registres.py` (unittest stdlib, français, rapide <10 s). Ne modifie AUCUN autre fichie … [1872 caractères tronqués]`
+- **subagent** `{"description": "A29 banc concurrence HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A29 : créer UNIQUEMENT `tools/interfaces/mesure_concurrence.py`, `tools/tests/interactions/test_concurrence.py`, `reports/rapport-i10d-concurrence.md`, `report … [2164 caractères tronqués]`
+
+  ```
+started subagent b1967b55-aaa0-4f59-9130-e1bbd3064dbf
+  ```
+
+
+  ```
+started subagent 7ff42ada-3e95-4bf3-a686-d97ec80115fc
+  ```
+
+
+  ```
+started subagent d32a2556-e116-413f-9113-81a5217c62fe
+  ```
+
+### 🤖 Assistant
+
+⏵ A26 — Module de diagnostic / santé du système (pendant la vague 2b)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/diagnostic.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"diagnostic.py — A26 : diagnostic de santé du système de modules du programme I.\n\nAgrège les invariants vérifiables sans réseau ni modèle : registre des … [6114 caractères tronqués]`
+
+  ```
+✅ porte diagnostic verte : 14/14 contrôles
+test_dictionnaire_invalide_refuse (tools.tests.interactions.test_diagnostic.TestDiagnostic.test_dictionnaire_invalide_refuse) ... ok
+test_porte (tools.tests.interactions.test_diagnostic.TestDiagnostic.test_porte) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+OK
+  ✅ porte diagnostic verte : 14/14 contrôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents de la vague 2b et A20b
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [running] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [running] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [running] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [running] — A31 invariants registres contrats
+  ```
+
+- **bash** `{"command": "git status --short | head -30; date '+%Y-%m-%d %H:%M %Z'", "description": "Check status and time during subagent wave"}`
+
+  ```
+M docs/produit/interactions.md
+ M journal/sessions/6321d734-b4fc-47eb-8bf0-b985b4c10b44/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M tools/n1_neural_rsn.py
+ M tools/tests/test_n1_neural_rsn.py
+?? tools/interactions/diagnostic.py
+?? tools/tests/interactions/test_diagnostic.py
+?? tools/tests/interactions/test_proprietes_core.py
+?? tools/tests/interactions/test_proprietes_formats.py
+?? tools/tests/interactions/test_schemas_commandes.py
+2026-12-16 13:18 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent 566ca693-5b2a-4f0b-b492-ca643fb18fb8 sent a message: 
+Mission A20b terminée — fichier créé UNIQUEMENT : `tools/tests/interactions/test_proprietes_core.py` (aucun autre fichier modifié, aucun commit).
+
+Seed : `GRAINE = 20261216` (`random.Random(20261216)` recréé par test, ordre des cas déterministe indépendant de l'ordre d'exécution ; vérifié aussi avec `PYTHONHASHSEED=1` et `999`).
+
+Cas couverts :
+- Actions : 8 actions valides × 3 surfaces = 24 surfaces valides + 12 surfaces invalides + 3 paires de synonymes (parité d'empreinte entre `commande-console`, `requete-http`, `evenement-ui`, y compris synonymes et idempotence).
+- Socle : 25 textes (Unicode, ponctuation, espaces, mots inconnus, combinaison, emoji) avec déterminisme id/sha/corps (y compris changement de langue), décodage fidèle par objet et par id, `diff(x,x)` vide, cohérence patchs/candidats, refus nommés dictionnaire/version/objet inconnu.
+- Interaction : 10 séquences rejouées (demande → choix/confirmation/interruption/annulation, refus), 18 scénarios de refus sans effet sur l'état courant, 2 transitions-refus explicites du contrat (`CONFIRMATION_REFUSEE`, `BUDGET_DEPASSE`), 4 scénarios de validation parents/statuts/empreintes, statuts terminaux (`interrompu`, `epuise`), invariance d'empreinte finale malgré refus intercalés.
+
+Commande : `python3 -m unittest tools.tests.interactions.test_proprietes_core -v`
+Temps : 0.062 s pour les 11 tests (0.16 s réels avec `/usr/bin/time`).
+Sortie exacte :
+```
+test_surfaces_invalides_refus_nommes_sans_exception (tools.tests.interactions.test_proprietes_core.TestProprietesActions.test_surfaces_invalides_refus_nommes_sans_exception) ... ok
+test_surfaces_valides_coherentes_et_parite (tools.tests.interactions.test_proprietes_core.TestProprietesActions.test_surfaces_valides_coherentes_et_parite) ... ok
+test_synonymes_meme_empreinte_sur_trois_formats (tools.tests.interactions.test_proprietes_core.TestProprietesActions.test_synonymes_meme_empreinte_sur_trois_formats) ... ok
+test_etats_parents_statuts_et_empreintes (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_etats_parents_statuts_et_empreintes) ... ok
+test_refus_au_milieu_ne_change_pas_empreinte_finale (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_refus_au_milieu_ne_change_pas_empreinte_finale) ... ok
+test_refus_sans_effet_sur_etat_courant (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_refus_sans_effet_sur_etat_courant) ... ok
+test_refus_transitions_explicites_du_contrat (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_refus_transitions_explicites_du_contrat) ... ok
+test_rejeu_deterministe_et_meme_empreinte_finale (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_rejeu_deterministe_et_meme_empreinte_finale) ... ok
+test_statuts_terminaux_ne_repartent_pas_sans_evenement_valide (tools.tests.interactions.test_proprietes_core.TestProprietesInteraction.test_statuts_terminaux_ne_repartent_pas_sans_evenement_valide) ... ok
+test_determinisme_fidelite_diff_et_patchs (tools.tests.interactions.test_proprietes_core.TestProprietesSocle.test_determinisme_fidelite_diff_et_patchs) ... ok
+test_refus_dictionnaire_et_version_nommes (tools.tests.interactions.test_proprietes_core.TestProprietesSocle.test_refus_dictionnaire_et_version_nommes) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.062s
+
+OK
+```
+
+Bugs produit : aucun bug réel trouvé. Nuances de contrat intégrées aux tests (pas forcées) : (1) `CONFIRMATION_REFUSEE` et `BUDGET_DEPASSE` renvoient `ok=False` mais créent un nouvel état (`ouvert` / `epuise`), comme l'attestent `test_interaction.py` ; (2) sur état `epuise` avec `max_noeuds=1`, une annulation renvoie `BUDGET_DEPASSE` et reste en statut `epuise` (pas de réouverture). Les refus purement sans effet sont listés séparément et vérifiés avec égalité stricte de `s.courant()` avant/après.
+
+### 🤖 Assistant
+
+⏵ Intégration A20a/A20b/A24/A26 : tests de propriétés, schémas des 34 commandes, diagnostic 14/14
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# add sections\nrep('repor … [5490 caractères tronqués]`
+
+  ```
+2026-12-16 13:19 EST
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+new tests code=0   ✅ porte diagnostic verte : 14/14 contrôles
+  revue de documentation · 1095 fiche(s) · 1580 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6481 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 566ca693-5b2a-4f0b-b492-ca643fb18fb8 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A20b terminée
+
+Fichier créé uniquement : `tools/tests/interactions/test_proprietes_core.py` (aucun autre fichier modifié, aucun commit).
+
+- **Seed** : `20261216` (`random.Random(20261216)`, recréé par test)
+- **Cas** : 8 actions valides × 3 surfaces = 24 surfaces valides + 12 surfaces invalides + 3 paires de synonymes ; 25 textes socle ; 10 séquences d'interaction, 18 scénarios de refus sans effet, 2 transitions-refus explicites du contrat, 4 scénarios d'états, statuts terminaux et invariance d'empreinte.
+- **Temps** : 0,062 s pour 11 tests (0,16 s réels avec `/usr/bin/time`).
+- **Vérification** : `python3 -m unittest tools.tests.interactions.test_proprietes_core -v` → `Ran 11 tests in 0.062s` / `OK`. Déterminisme confirmé aussi avec `PYTHONHASHSEED=1` et `999`.
+- **Bugs produit** : aucun. Deux nuances du contrat réel sont testées explicitement plutôt que contredites : `CONFIRMATION_REFUSEE` et `BUDGET_DEPASSE` créent un nouvel état (`ouvert` / `epuise`), et sur `epuise` une annulation reste refusée en `BUDGET_DEPASSE` sans réouverture.
+- **Sortie exacte** : les 11 tests `... ok`, puis `----------------------------------------------------------------------`, `Ran 11 tests in 0.062s`, `OK`.
+
+Résultat envoyé à l'agent parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+
+### 🤖 Assistant
+
+⏵ Commit des tests de propriétés, schémas des commandes et diagnostic
+
+- **bash** `{"command": "git add tools/tests/interactions/test_proprietes_formats.py tools/tests/interactions/test_proprietes_core.py tools/tests/interactions/test_schemas_commandes.py tools/interactions/diagnostic.py tools/tests/interactions/test_diagnostic.py reports/rapport-i01-formats.md reports/rapport-i02 … [578 caractères tronqués]`

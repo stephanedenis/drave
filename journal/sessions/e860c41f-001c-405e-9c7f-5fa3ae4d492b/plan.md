@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 13:20 EST
+- **Heartbeat** : 2026-12-16 13:35 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -162,3 +162,8 @@
 
 - **A13** console typée étendue : executeur, socle (6), promotion (2), session (7) ; 5 tests de parité ; `porte-interfaces` et `porte-i10b-parite` vertes ; guide mis à jour.
 - **A20** relancé en 3 sous-agents ciblés : A20a propriétés formats, A20b propriétés noyau, A24 schémas de toutes les commandes.
+
+## Vague 2 — A20a/A20b/A24/A26 intégrés (13:35)
+
+- **A20a** 80 docs ×4 = 320 cas, 7 tests 0,28 s ; **A20b** actions/socle/interaction, 11 tests 0,062 s ; **A24** 33/34 commandes + 6 refus, 4 tests 0,216 s ; **A26** diagnostic 14/14, 3 tests.
+- **En cours** : vague 2b — A30 fuzz adversarial, A31 invariants registres, A29 concurrence HTTP.

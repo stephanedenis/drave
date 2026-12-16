@@ -71,6 +71,11 @@ annulation ; l'exécution n'est **pas** cette fiche (I04).
 - **la traduction exige une confirmation** : le contrat le déclare, mais rien ne l'impose
   encore à l'exécution (I04).
 
+**A20b — propriétés actions (16/12)** : `test_proprietes_core.py` (seed 20261216, 11 tests,
+0,062 s) couvre 8 actions × 3 surfaces = 24 surfaces valides + 12 invalides + 3 paires de
+synonymes : refus nommés sans exception, parité d'empreinte entre surfaces (y compris
+synonymes/idempotence) ; aucun bug produit.
+
 ## Limites nommées
 
 - Trois surfaces, trois capacités pilotes ; pas d'annulation ni d'exécution réelle ici.
