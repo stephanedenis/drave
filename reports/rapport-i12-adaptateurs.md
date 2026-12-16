@@ -1,11 +1,11 @@
-# I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 7/7, persistance 5/5, sessions persistées 8/8
+# I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 8/8, persistance 5/5, sessions persistées 8/8
 
 > **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **partiel — la couche
 > réseau/multi-utilisateur est mesurée ; FUSE et OntoWave restent différés** — **jeton 5/5**
 > (401 sans, 403 faux, 200 vrai, non divulgué, UI statique sans jeton) ; **quota 4/4** (2 ok,
 > 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After`, reset de fenêtre) ; **sessions 11/11** (interaction,
 > exécuteur, isolation, permissions non élargies, rejeu, annulation, audit, fermeture) ;
-> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **multi-utilisateurs 7/7** (rôles par jeton, quota par identité, non-élévation 403) ; **concurrence 5/5**.
+> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **multi-utilisateurs 8/8** (rôles par jeton, quota par identité, non-élévation 403, sessions concurrentes) ; **concurrence 5/5** ; **socle concurrent 5/5**.
 >
 > **Dispositif** : CPU seul, bibliothèque standard, sans modèle ; sessions
 > [`sessions.py`](../tools/interactions/sessions.py), serveur
@@ -27,7 +27,8 @@
 | **persistance** | **5/5** | `--socle` JSONL : enregistrer, lire par HTTP, recharger dans un `Socle(chemin)`, décoder fidèle, candidats |
 | **TTL / borne** | **2/2** | `SessionStore(horloge injectée, ttl=10, max=2)` : expirée, `TROP_DE_SESSIONS` |
 | **sessions persistées** | **8/8** | snapshot JSON atomique (`--sessions` / `DRAVE_SESSIONS`, mode `0600`) : liste, audit interaction/exécuteur, événement continué, annulation après reprise, fichier 0600, création HTTP, reprise HTTP après redémarrage |
-| **multi-utilisateurs** | **7/7** | `--jetons-fichier` / `DRAVE_JETONS_FICHIER` : rôles `{jeton: {nom, permissions}}`, quota par identité (alice 429, bob 200), jeton inconnu 403, permissions par défaut du rôle, escalade 403 `PERMISSION_REFUSEE`, action hors rôle 422, jetons non divulgués |
+| **multi-utilisateurs** | **8/8** | `--jetons-fichier` / `DRAVE_JETONS_FICHIER` : rôles `{jeton: {nom, permissions}}`, quota par identité (alice 429, bob 200), jeton inconnu 403, permissions par défaut du rôle, escalade 403 `PERMISSION_REFUSEE`, action hors rôle 422, jetons non divulgués, 5 sessions concurrentes |
+| **socle concurrent** | **5/5** | 5 écritures simultanées via HTTP (verrou), 5 identifiants uniques, rechargement fidèle des 5 textes, 6 objets au total |
 | **concurrence** | **5/5** | 5 requêtes HTTP simultanées sur `/api/v1/sante` → 200 |
 
 **Auth** : sans en-tête `Authorization` → **401 `JETON_MANQUANT`** ; mauvais jeton → **403
@@ -84,8 +85,9 @@ ajoute au JSONL, `socle.lire` retrouve par id (chaque appel recharge le fichier)
   quota devrait inclure le jeton ou un `X-Forwarded-For` de confiance (non fait).
 - **UI** : le champ jeton `password` n'est pas conservé (ni `localStorage` ni cookie) ; il
   faut le ressaisir à chaque chargement ; la page statique reste servie sans jeton.
-- **concurrence** : 5 requêtes simultanées seulement ; le socle est sérialisé par un verrou,
-  ce qui évite les écritures concurrentes mais limite le débit.
+- **concurrence** : 5 requêtes simultanées, 5 sessions concurrentes et 5 écritures concurrentes
+  du socle vérifiées ; le socle est sérialisé par un verrou (pas de débit parallèle) ; pas de
+  test de charge long.
 
 ## Limites nommées (ce qui reste hors du partiel)
 

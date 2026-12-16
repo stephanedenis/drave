@@ -1,7 +1,7 @@
 # I12 — Adaptateurs lourds : FUSE, OntoWave, réseau et multi-utilisateur
 
 > **Statut** : partiel · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
-> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 7/7** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; FUSE/OntoWave différés
+> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; FUSE/OntoWave différés
 > **Résumé** : Brancher le socle sémantique sur des surfaces lourdes — système de fichiers FUSE, affichage OntoWave, exposition réseau et multi-utilisateur — seulement après un usage réel mesuré.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 

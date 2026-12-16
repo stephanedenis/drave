@@ -137,3 +137,7 @@
 
 - **Multi-utilisateurs** : `--jetons-fichier`/`DRAVE_JETONS_FICHIER` (`{jeton:{nom,permissions}}`), rôles par jeton, quota par identité (IP+nom), permissions par défaut du rôle, escalade 403, action hors rôle 422, jetons non divulgués ; UI champ jeton `password` non conservé ; mesure I12 multi-utilisateurs **7/7** (total : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, concurrence 5/5).
 - **Reste** : FUSE/OntoWave/TLS/comptes persistants ; clôture finale à 17 h ou avant.
+
+## A11 fait (2026-12-16 12:55)
+
+- **Concurrence I12** : 5 sessions concurrentes (rôles mêlés) et 5 écritures socle concurrentes via HTTP → 5 identifiants uniques, rechargement fidèle 5/5, 6 objets ; I12 multi-utilisateurs **8/8**, socle concurrent 5/5.

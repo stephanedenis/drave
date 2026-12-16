@@ -47,6 +47,8 @@ class TestI12(unittest.TestCase):
         self.assertEqual(m["multi_utilisateurs_ok"], m["multi_utilisateurs_total"])
         self.assertGreaterEqual(m["multi_utilisateurs_total"], 5)
         self.assertTrue(m["multi_utilisateurs"]["escalade_refusee_403"])
+        self.assertTrue(m["multi_utilisateurs"]["sessions_concurrentes"])
+        self.assertTrue(m["concurrence_socle"])
 
 
 if __name__ == "__main__":

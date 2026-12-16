@@ -11132,3 +11132,44 @@ porte-interfaces code=0 ✅ porte interfaces verte
 ⏵ A10 — Commit du multi-utilisateur (rôles, quota par identité, jeton UI)
 
 - **bash** `{"command": "git add tools/interfaces/serveur.py tools/interfaces/console.py tools/interfaces/vues/index.html tools/interfaces/vues/app.js tools/interfaces/mesure_i12.py tools/tests/interactions/test_i12.py reports/rapport-i12-adaptateurs.md reports/i12-adaptateurs.json docs/pilotage/backlog/I12-ada … [506 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-272]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A10 puis A11 (concurrence multi-utilisateur et écritures socle)
+
+- **job_output** `{"job_id": "bash-272", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 df5866c34] Programme I — A10 multi-utilisateurs : jetons/rôles (--jetons-fichier), quota par identité, non-élévation 403, jeton UI ; I12 multi-utilisateurs 7/7
+ 27 files changed, 322 insertions(+), 55 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A11 — Mesure de la concurrence des sessions et des écritures concurrentes du socle
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_i12.py'); s=p.read_text(encoding='utf-8')\n# add concurrent socle after primary server's persistance checks (before concurrency sante block)\nold='''        # -- concurrence : 5 requêtes simultanées\n        res … [4773 caractères tronqués]`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8
+✅ porte I12 verte
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 11/11 · persistance 5/5 · TTL 2/2 · persistance sessions 8/8 · multi-utilisateurs 8/8 · concurrence True · socle concurrent True
+  écrit : reports/i12-adaptateurs.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A11 — Mise à jour I12 (socle concurrent 5/5) et commit
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nr='reports/rapport-i12-ada … [3409 caractères tronqués]`

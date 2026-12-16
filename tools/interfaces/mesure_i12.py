@@ -165,6 +165,36 @@ def mesurer() -> dict:
             c = socle2.candidats()
             persistance["candidats_recharges"] = c["n"] == 1 and c["candidats"][0]["id"] == oid
             persistance["fichier_non_vide"] = bool(socle_path.exists() and socle_path.stat().st_size > 0)
+        # -- concurrence du socle : 5 écritures simultanées (verrou), rechargement fidèle
+        socle_rep: list[tuple[int, str | None, str]] = []
+        textes_conc = [f"Le dragon mange {i}." for i in range(5)]
+        def _ecrire_socle(t: str) -> None:
+            st_, _, br_ = MI.http_req(
+                port, "POST", "/api/v1/commande",
+                _req("socle.enregistrer", {"texte": t, "langue": "fr"}), entetes=h)
+            try:
+                oid_ = json.loads(br_).get("resultat", {}).get("objet", {}).get("id")
+            except (json.JSONDecodeError, AttributeError):
+                oid_ = None
+            socle_rep.append((st_, oid_, t))
+        fils_s = [threading.Thread(target=_ecrire_socle, args=(t,)) for t in textes_conc]
+        for f in fils_s:
+            f.start()
+        for f in fils_s:
+            f.join(timeout=15)
+        ids_conc = [x[1] for x in socle_rep]
+        socle_re = SOC.Socle(chemin=socle_path)
+        decode_ok = 0
+        for st_, oid_, t in socle_rep:
+            if oid_ is None:
+                continue
+            d_ = socle_re.decoder(oid_)
+            if d_["ok"] and d_["texte"] == t:
+                decode_ok += 1
+        concurrence_socle = bool(
+            len(socle_rep) == 5 and all(x[0] == 200 for x in socle_rep)
+            and len(set(ids_conc)) == 5 and None not in ids_conc
+            and decode_ok == 5 and len(socle_re.objets()) == 6)
         # -- concurrence : 5 requêtes simultanées
         resultats = []
         def _appel():
@@ -272,6 +302,27 @@ def mesurer() -> dict:
             and json.loads(br_exec).get("refus", {}).get("code") == "PERMISSION_REFUSEE")
         multi["jetons_non_divulgues"] = ("tok-alice" not in br_b
                                          and "tok-bob" not in br_a)
+        # sessions concurrentes (rôles mêlés)
+        sessions_conc: list[tuple[int, str | None, list | None]] = []
+        def _creer_sess(i: int) -> None:
+            ent = ha if i % 2 == 0 else hb
+            st_, _, br_ = MI.http_req(port_mr, "POST", "/api/v1/sessions",
+                                      {"genre": "interaction"}, entetes=ent)
+            try:
+                rr_ = json.loads(br_)
+                sessions_conc.append((st_, rr_.get("resultat", {}).get("session_id"),
+                                     rr_.get("resultat", {}).get("permissions")))
+            except json.JSONDecodeError:
+                sessions_conc.append((st_, None, None))
+        fils_c = [threading.Thread(target=_creer_sess, args=(i,)) for i in range(5)]
+        for f in fils_c:
+            f.start()
+        for f in fils_c:
+            f.join(timeout=15)
+        multi["sessions_concurrentes"] = bool(
+            len(sessions_conc) == 5
+            and all(x[0] == 200 and x[1] for x in sessions_conc)
+            and len({x[1] for x in sessions_conc}) == 5)
     finally:
         srv_mr.shutdown(); srv_mr.server_close(); fil_mr.join(timeout=5)
     # -- persistance des sessions : snapshot JSON atomique + reprise HTTP
@@ -339,6 +390,7 @@ def mesurer() -> dict:
         "multi_utilisateurs_ok": sum(1 for v in multi.values() if v),
         "multi_utilisateurs_total": len(multi),
         "concurrence": concurrence,
+        "concurrence_socle": concurrence_socle,
     }
 
 
@@ -351,6 +403,8 @@ def _porte(m: dict) -> tuple[bool, list[str]]:
                 e.append(f"{cle}.{nom} faux")
     if not m["concurrence"]:
         e.append("concurrence HTTP fausse")
+    if not m.get("concurrence_socle"):
+        e.append("concurrence socle fausse")
     return not e, e
 
 
@@ -374,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
               f" · TTL {m['ttl_ok']}/{m['ttl_total']}"
               f" · persistance sessions {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}"
               f" · multi-utilisateurs {m['multi_utilisateurs_ok']}/{m['multi_utilisateurs_total']}"
-              f" · concurrence {m['concurrence']}")
+              f" · concurrence {m['concurrence']} · socle concurrent {m.get('concurrence_socle')}")
         print(f"  écrit : {p}")
     if a.porte:
         if ok:
