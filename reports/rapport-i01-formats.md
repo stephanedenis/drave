@@ -1,9 +1,9 @@
-# I01 — BlocFormat : 5 formats, miroir 120/120, invariance 24/24, sonde de format au hasard
+# I01 — BlocFormat : 6 formats, miroir 144/144, invariance 24/24, sonde de format au hasard
 
 > **Ligne de roadmap** : I0.1 · **Date** : 2026-12-16 · **Verdict** : ✅ **le format est une
-> surface, pas un corps** — **120/120** miroirs exacts (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`),
+> surface, pas un corps** — **144/144** miroirs exacts (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`),
 > **24/24** invariants (même corps → même empreinte), **0** fuite de format dans le corps,
-> **0** collision ; la **sonde de format** est au **hasard (0,2)** et la **sonde de classe**
+> **0** collision ; la **sonde de format** est au **hasard (0,1667)** et la **sonde de classe**
 > réussit (**1,0**, hasard 0,5) ; **6/6** refus nommés.
 >
 > **Dispositif** : CPU seul, bibliothèque standard, aucun modèle, hors ligne ; registre fermé
@@ -21,7 +21,7 @@
 
 Un **format de présentation** peut-il être traité comme une **langue** : une surface qui se
 lit et se rend par un contrat unique, sans que le format entre dans le corps sémantique ? Trois
-formats pilotes (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`) portent le même corps neutre
+formats pilotes (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`) portent le même corps neutre
 `{type:"document", titre, paragraphes, liste}` (clés fermées, aucun flottant).
 
 ## Ce qui est mesuré
@@ -29,26 +29,26 @@ formats pilotes (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`) portent
 | mesure | résultat | conditions |
 |---|---:|---|
 | documents × formats | **24 × 3 = 72** | corpus synthétique déterministe, deux classes lexicales |
-| miroirs exacts `c(d(c(s))) = c(s)` | **120/120** | `rendre` puis `lire` : corps identique, empreinte identique |
-| invariance multi-formats | **24/24** | même corps rendu dans les 5 formats → même empreinte |
+| miroirs exacts `c(d(c(s))) = c(s)` | **144/144** | `rendre` puis `lire` : corps identique, empreinte identique |
+| invariance multi-formats | **24/24** | même corps rendu dans les 6 formats → même empreinte |
 | fuites de format dans le corps | **0** | l'identifiant du format n'apparaît jamais dans le corps canonique |
 | collisions d'empreinte | **0** | 24 corps distincts → 24 empreintes distinctes |
-| **sonde de format** (corps → format) | **0,2** (hasard 0,2) | Naïve Bayes, découpage **par document** (16 train / 8 test) |
+| **sonde de format** (corps → format) | **0,1667** (hasard 0,1667) | Naïve Bayes, découpage **par document** (16 train / 8 test) |
 | **sonde de classe** (corps → classe) | **1,0** (hasard 0,5) | mêmes features, même découpage |
 | refus nommés | **6/6** | format inconnu, surface vide, balise HTML inconnue, flottant JSON, flottant de corps, clé de corps inconnue |
 
 **Lecture des sondes.** La sonde de format ne voit que le **corps** ; le même document existe
-dans les cinq formats, donc pour un corps donné elle rend **une** prédiction, qui ne peut
-correspondre qu'à un format sur cinq : **8/40 = 0,2 exactement**, soit le hasard. La sonde
+dans les six formats, donc pour un corps donné elle rend **une** prédiction, qui ne peut
+correspondre qu'à un format sur six : **8/48 = 0,1667 exactement**, soit le hasard. La sonde
 de classe, elle, récupère la classe lexicale du document (0,5 → **1,0**) : le corps porte bien
 le sens. C'est le couple *neutre + informatif*.
 
 ## Les contrôles négatifs
 
 - **format injecté dans le corps** : la sonde de format réussirait et l'invariance tomberait ;
-  ici, `fuites_format = 0` et la sonde reste à 0,2.
+  ici, `fuites_format = 0` et la sonde reste à 0,1667.
 - **même corps dans deux formats** : une prédiction unique par corps interdirait une exactitude
-  supérieure à 1/5 ; mesurée à 0,2.
+  supérieure à 1/6 ; mesurée à 0,1667.
 - **corps invalide** (flottant, clé inconnue) : refus `CORPS_FLOTTANT` / `CORPS_INVALIDE` ;
   la mesure des refus est 6/6.
 - **collision** : 24 corps distincts donnent 24 empreintes uniques.
@@ -63,8 +63,8 @@ le sens. C'est le couple *neutre + informatif*.
   titre, html, head, meta, title, body) ; un HTML réel avec d'autres balises sera refusé.
 - **la sonde de format est un Naïve Bayes sur des mots** ; une sonde plus puissante (ou un
   corpus déséquilibré par format) pourrait changer le chiffre — le découpage par document et
-  l'équilibre 5 formats sont la garde.
-- **le corps neutre pilote est petit** : un seul schéma (`document`) ; cinq formats seulement.
+  l'équilibre 6 formats sont la garde.
+- **le corps neutre pilote est petit** : un seul schéma (`document`) ; six formats seulement.
 - **l'invariance porte sur le corps et l'empreinte**, pas sur une décision aval : la décision
   est mesurée par I11 (cas d'usage).
 
@@ -92,6 +92,8 @@ python3 -m tools.interactions.formats --mesure reports/i01-formats.json
 - [`tools/interactions/sondes.py`](../tools/interactions/sondes.py) — sondes Naïve Bayes.
 - [`tools/tests/interactions/test_formats.py`](../tools/tests/interactions/test_formats.py) — 6 tests.
 - [`tools/porte-format.sh`](../tools/porte-format.sh) — porte I01.
+
+**A62 — format CSV (16/12)** : 6ᵉ format `csv` (RFC 4180 strict, `type,valeur`, `TITRE/PARAGRAPHE/ITEM`, `csv.reader` strict, `StringIO(newline="")`) + module `format.csv` (9 modules) ; I01 **144/144** miroirs, sonde format **0,1667**.
 
 **A17 — format XML (16/12)** : 5ᵉ format pilote `xml` (schéma fermé `document`/`titre`/`paragraphes`/`liste`, échappement strict `& < >` et `\r` → `&#13;`, détection par préfixe `<?xml`/`<document`) + module `format.xml` (8 modules). I01 **120/120** miroirs, invariance 24/24, sonde format **0,2** (hasard 0,2), refus 6/6.
 

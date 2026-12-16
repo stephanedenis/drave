@@ -141,7 +141,7 @@ donc par sept obligations falsifiables :
 
 | bloquant | état au 16/12 | ce qui le lève |
 |---|---|---|
-| contrat de format | formats ad hoc (grilles de jeux, notation canonique, HTML écrit à la main) ; pas de `BlocFormat` | I01 : contrat, registre, cinq formats pilotes |
+| contrat de format | formats ad hoc (grilles de jeux, notation canonique, HTML écrit à la main) ; pas de `BlocFormat` | I01 : contrat, registre, six formats pilotes |
 | contrat d'action | fonctions ad hoc (`coup`, `calculer`, `traduire`) | I02 : RSN-action, capacités, codecs ; I04 : exécuteur, permissions, effets |
 | protocole d'interaction | pas de session ni de tour | I03 : état + événement → état/action |
 | manifeste de module | pas de registre commun (ports, `D`, permissions, coût, refus) | I05 : manifeste et routage |

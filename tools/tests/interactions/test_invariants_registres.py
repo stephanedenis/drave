@@ -19,7 +19,7 @@ Invariants vérifiés :
    `formats.json` existent dans `charger_schemas()` ou `tools/schemas/` ;
 5. les manifestes de modules sont valides (`M.manifeste(id)["ok"]`, clés
    fermées, `regime` dans `M.REGIMES`, `domaine` avec id/formats/actions) ;
-6. les 5 formats pilotes ont toutes leurs `capacites` à true, `F.formats_ids()`
+6. les 6 formats pilotes ont toutes leurs `capacites` à true, `F.formats_ids()`
    est non vide et sans doublon, et les actions/capacités déclarées sont
    cohérentes avec leurs modules.
 
@@ -46,7 +46,7 @@ from tools.interactions.commun import Refus  # noqa: E402
 from tools.interactions.validation import SCHEMAS_DIR, charger_schemas  # noqa: E402
 from tools.interfaces import commandes as C  # noqa: E402
 
-FORMATS_PILOTES = ("console-texte", "html", "json-rsn", "markdown", "xml")
+FORMATS_PILOTES = ("console-texte", "html", "json-rsn", "markdown", "xml", "csv")
 CLES_CAPACITES_FORMAT = {"lire", "rendre", "detecte", "miroir"}
 
 
@@ -354,11 +354,11 @@ class TestManifestes(unittest.TestCase):
 class TestCoherenceFormatsCapacites(unittest.TestCase):
     """Invariant 6 : formats pilotes, ids uniques et capacités/actions cohérentes."""
 
-    def test_cinq_formats_avec_toutes_capacites_true(self):
+    def test_six_formats_avec_toutes_capacites_true(self):
         data = _formats_json()
         entrees = data.get("formats", [])
-        self.assertEqual(len(entrees), 5,
-                         f"formats.json : 5 formats attendus, obtenu {len(entrees)}")
+        self.assertEqual(len(entrees), 6,
+                         f"formats.json : 6 formats attendus, obtenu {len(entrees)}")
         ids = [e.get("id") for e in entrees]
         self.assertEqual(set(ids), set(FORMATS_PILOTES),
                          f"formats.json : formats attendus {sorted(FORMATS_PILOTES)}, "

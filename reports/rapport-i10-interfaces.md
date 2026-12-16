@@ -109,6 +109,10 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A65 (16/12)** : allowlist d'hôtes supplémentaires (`creer_serveur(..., hotes_supplementaires=...)`,
+  `--hotes` / `DRAVE_HOTES`) : Host/Origin supplémentaires acceptés (nom, port, Origin http),
+  `evil.example` toujours 403, entrées invalides `ValueError`, 10 tests dédiés ; 127.0.0.1 et
+  localhost toujours acceptés. Limites : Origin limité au schéma http, IPv6 non crocheté inchangé.
 - **A39 (16/12)** : `tools/interfaces/audit_securite.py` + `rapport-i10e-securite.md` /
   `i10e-securite.json` : **13/13** contrôles (statique serveur/vues/0600 ; HTTP `/` 200 +
   en-têtes ; Host/Origin 403 ; jeton 401/403/200 non divulgué ; JSON invalide 400 ; 413 ;

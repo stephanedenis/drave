@@ -173,6 +173,40 @@
    "dependances": []
   },
   {
+   "id": "format.csv",
+   "version": 1,
+   "ports": {
+    "entree": [
+     "surface"
+    ],
+    "sortie": [
+     "rsn"
+    ]
+   },
+   "schemas": [
+    "drave.format"
+   ],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "presentation.csv",
+    "formats": [
+     "csv"
+    ],
+    "actions": []
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ],
+   "dependances": []
+  },
+  {
    "id": "action.morpion",
    "version": 1,
    "ports": {

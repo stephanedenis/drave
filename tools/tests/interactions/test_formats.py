@@ -22,7 +22,7 @@ class TestFormats(unittest.TestCase):
 
     def test_registre_ferme(self):
         self.assertEqual(F.formats_ids(),
-                         ["console-texte", "html", "json-rsn", "markdown", "xml"])
+                         ["console-texte", "html", "json-rsn", "markdown", "xml", "csv"])
         r = F.lire("TITRE: x\n", "inconnu")
         self.assertFalse(r["ok"])
         self.assertEqual(r["refus"]["code"], "FORMAT_INCONNU")

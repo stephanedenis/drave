@@ -19,13 +19,13 @@
    "payload_octets": 47259392
   },
   "blocage": null,
-  "appels": 18,
+  "appels": 20,
   "ab": [
    {
     "tache": "N1 format — DRVM réel (features top-5)",
-    "n": 5,
+    "n": 6,
     "classique": 1.0,
-    "neuronal": 0.2,
+    "neuronal": 0.3333,
     "gagnant": "classique",
     "verdict": "négatif écrit : le classique reste"
    },
@@ -52,7 +52,7 @@
  "ab": [
   {
    "tache": "N1 format (surface→format)",
-   "n": 20,
+   "n": 24,
    "classique": 1.0,
    "neuronal": 1.0,
    "gagnant": "classique",
@@ -76,9 +76,9 @@
   },
   {
    "tache": "N1 format — DRVM réel (features top-5)",
-   "n": 5,
+   "n": 6,
    "classique": 1.0,
-   "neuronal": 0.2,
+   "neuronal": 0.3333,
    "gagnant": "classique",
    "verdict": "négatif écrit : le classique reste"
   },
@@ -125,9 +125,9 @@
     "ab": [
      {
       "tache": "N1 format",
-      "n": 5,
+      "n": 6,
       "classique": 1.0,
-      "neuronal": 0.2,
+      "neuronal": 0.3333,
       "gagnant": "classique",
       "verdict": "négatif écrit : le classique reste"
      },
@@ -148,7 +148,7 @@
       "verdict": "négatif écrit : le classique reste"
      }
     ],
-    "appels": 18,
+    "appels": 20,
     "phi_invariant": true
    },
    {
@@ -163,9 +163,9 @@
     "ab": [
      {
       "tache": "N1 format",
-      "n": 5,
+      "n": 6,
       "classique": 1.0,
-      "neuronal": 0.2,
+      "neuronal": 0.1667,
       "gagnant": "classique",
       "verdict": "négatif écrit : le classique reste"
      },
@@ -186,7 +186,7 @@
       "verdict": "négatif écrit : le classique reste"
      }
     ],
-    "appels": 18,
+    "appels": 20,
     "phi_invariant": true
    },
    {
@@ -201,9 +201,9 @@
     "ab": [
      {
       "tache": "N1 format",
-      "n": 5,
+      "n": 6,
       "classique": 1.0,
-      "neuronal": 0.6,
+      "neuronal": 0.3333,
       "gagnant": "classique",
       "verdict": "négatif écrit : le classique reste"
      },
@@ -224,7 +224,7 @@
       "verdict": "négatif écrit : le classique reste"
      }
     ],
-    "appels": 18,
+    "appels": 20,
     "phi_invariant": true
    }
   ],

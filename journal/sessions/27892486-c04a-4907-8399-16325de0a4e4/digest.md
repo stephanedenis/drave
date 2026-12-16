@@ -381,3 +381,799 @@ A  tools/tests/interactions/test_drvm_modeles.py
 … [17913 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Lecture des tests existants (formats, modules, propriétés, invariants)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_formats.py — I01 : contrat BlocFormat, registre, miroir, invariance, refus, sondes."""
+3: from __future__ import annotations
+4: 
+5: import pathlib
+6: import sys
+7: import unittest
+8: 
+9: RACINE = pathlib.Path(__file__).resolve().parents[3]
+10: if str(RACINE) not in sys.path:
+11:     sys.path.insert(0, str(RACINE))
+12: 
+13: from tools.interactions import formats as F  # noqa: E402
+14: from tools.interactions.commun import canon_json, empreinte  # noqa: E402
+15: 
+16: 
+17: class TestFormats(unittest.TestCase):
+18:     def setUp(self):
+19:         self.docs = F._documents_mesure()
+20:         self.corps = [{k: v for k, v in d.items() if not k.startswith("_")}
+21:                       for d in self.docs[:6]]
+22: 
+23:     def test_registre_ferme(self):
+24:         self.assertEqual(F.formats_ids(),
+25:                          ["console-texte", "html", "json-rsn", "markdown", "xml"])
+26:         r = F.lire("TITRE: x\n", "inconnu")
+27:         self.assertFalse(r["ok"])
+28:         self.assertEqual(r["refus"]["code"], "FORMAT
+… [3611 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_modules.py — I05 : manifeste fermé, domaine D, routage, substitution, refus."""
+3: from __future__ import annotations
+4: 
+5: import pathlib
+6: import sys
+7: import unittest
+8: 
+9: RACINE = pathlib.Path(__file__).resolve().parents[3]
+10: if str(RACINE) not in sys.path:
+11:     sys.path.insert(0, str(RACINE))
+12: 
+13: from tools.interactions import modules as M  # noqa: E402
+14: 
+15: 
+16: class TestModules(unittest.TestCase):
+17:     def test_registre_et_manifestes(self):
+18:         self.assertEqual(len(M.ids()), 8)
+19:         for mid in M.ids():
+20:             r = M.manifeste(mid)
+21:             self.assertTrue(r["ok"], mid)
+22:             self.assertEqual(r["manifeste"]["id"], mid)
+23:             self.assertIn(r["manifeste"]["regime"], M.REGIMES)
+24:             self.assertIn("domaine", r["manifeste"])
+25: 
+26:     def test_routage(self):
+27:         for fid in ("console-texte", "html", "json-rsn", "markdown", "xml"):
+28:             r = M.route({"format": fid})
+29:             self.assertTrue(r["ok"], (fid, r))
+… [3073 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_proprietes_formats.py — tests de propriétés des cinq formats (I01/A17).
+3: 
+4: Génère un corpus déterministe de 80 documents neutres variés avec
+5: `random.Random(20261216)`, puis vérifie pour chacun des cinq formats
+6: (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`) les propriétés du contrat
+7: `drave.format` : rendu, relecture exacte, empreinte, miroir, annotation,
+8: corps neutre (sans clé de format ni flottant), détection et refus nommés.
+9: 
+10: Contrôles négatifs : corps avec flottant (`CORPS_FLOTTANT`), surface
+11: corrompue ou format inconnu (`FORMAT_ILLISIBLE` / `FORMAT_INCONNU`), surface
+12: non textuelle (`FORMAT_ILLISIBLE`), `lire("")` refusé.
+13: """
+14: from __future__ import annotations
+15: 
+16: import pathlib
+17: import random
+18: import sys
+19: import unittest
+20: 
+21: RACINE = pathlib.Path(__file__).resolve().parents[3]
+22: if str(RACINE) not in sys.path:
+23:     sys.path.insert(0, str(RACINE))
+24: 
+25: from tools.interactions import formats as F  # noqa: E402
+26: from tools.inter
+… [17041 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_invariants_registres.py — A31 : invariants inter-registres du programme I.
+3: 
+4: Contrôles de cohérence, sans modification du produit, entre les registres
+5: `formats.json`/`formats.py`, `modules.json`/`modules.py`,
+6: `capacites.json`/`actions.py`, le routeur `commandes.py`, le validateur
+7: `validation.py` et les schémas de `tools/schemas/`.
+8: 
+9: Invariants vérifiés :
+10: 1. chaque format de `F.formats_ids()` a son module `format.<id>`, son domaine
+11:    `presentation.<id>` avec le format, et route par `M.route({"format": id})` ;
+12: 2. chaque capacité de `A.capacites_ids()` a son module `action.<domaine>` dont
+13:    le domaine contient l'action, et route par `M.route({"action": id})` ;
+14: 3. réciproquement, chaque module `format.*`/`action.*` référence un format ou
+15:    une action existant(e) ;
+16: 4. les commandes de `C.COMMANDES` ont un handler callable, des noms uniques,
+17:    chaque commande déclarée apparaît dans `C.COMMANDES` (et chaque handler
+18:    `_cmd_*` y est enregistré) ; les sch
+… [29807 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/tests/interactions/ && ls tools/porte-*.sh | head -50", "description": "List interaction tests and porte scripts"}`
+
+  ```
+__init__.py
+__pycache__
+test_actions.py
+test_api_contrats.py
+test_audit_securite.py
+test_cas_usage.py
+test_catalogue.py
+test_cli_persistance.py
+test_concurrence.py
+test_console_etendue.py
+test_corpus_interactions.py
+test_diagnostic.py
+test_doc_exemples.py
+test_drvm_erreurs.py
+test_drvm_modeles.py
+test_executeur.py
+test_formats.py
+test_format_xml.py
+test_fuzz_adversarial.py
+test_i07_robustesse.py
+test_i10b.py
+test_i12.py
+test_integration_bout_en_bout.py
+test_interaction.py
+test_interfaces.py
+test_invariants_registres.py
+test_modules.py
+test_natif_multisurface.py
+test_perf.py
+test_promotion.py
+test_proprietes_core.py
+test_proprietes_formats.py
+test_proprietes_promotion.py
+test_schemas_commandes.py
+test_schemas_json.py
+test_shell_console.py
+test_socle_persistance.py
+test_socle.py
+test_ui_exemples.py
+test_validation_schemas.py
+tools/porte-a2.6-experts.sh
+tools/porte-action.sh
+tools/porte-adaptateur-sortie.sh
+tools/porte-audit-drapeaux.sh
+tools/porte-b1110-hybride.sh
+tools/porte-balayage.sh
+tools/porte-banc-performance.sh
+tools/porte-bloc-code.sh
+tools/porte-bloc-linguistique.sh
+tools/porte-bloc-maths.sh
+tools/porte-bloc-tableaux.sh
+tools/porte-budget.sh
+tools/porte-bus.sh
+tools/porte-b
+… [906 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du test XML modèle et des portes/tests dépendants (corpus, robustesse, fuzz)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_xml.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_xml.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_format_xml.py — A17 : cinquième format pilote `xml`.
+3: 
+4: Vérifie le rendu fermé, la lecture par `xml.etree.ElementTree` avec schéma
+5: fermé, l'échappement strict (& < > et CR en &#13;), le miroir, l'empreinte,
+6: la détection par préfixe, les refus nommés et un contrôle négatif.
+7: """
+8: from __future__ import annotations
+9: 
+10: import pathlib
+11: import sys
+12: import unittest
+13: 
+14: RACINE = pathlib.Path(__file__).resolve().parents[3]
+15: if str(RACINE) not in sys.path:
+16:     sys.path.insert(0, str(RACINE))
+17: 
+18: from tools.interactions import formats as F  # noqa: E402
+19: from tools.interactions.commun import empreinte  # noqa: E402
+20: 
+21: TEXTE_LONG = (
+22:     "Texte long avec accents éàü et emoji simple 😀, guillemets « », "
+23:     "symboles < & > et retours \\n littéraux. " * 4
+24: )
+25: 
+26: 
+27: class TestFormatXml(unittest.TestCase):
+28:     def test_rendu_exact(self):
+29:         corps = {"type": "document", "titre": "Titre",
+30:                  "paragraphes": ["Un", "Deux"], "liste": ["
+… [12407 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat tools/porte-format.sh tools/porte-modules.sh tools/porte-corpus-interactions.sh tools/porte-i07-robustesse.sh", "description": "Read the four porte shell scripts"}`
+
+  ```
+#!/bin/bash
+# porte-format.sh — I01 : un format est une surface ; le format ne fuit pas dans le corps.
+#
+# Ce qu'elle vérifie : le contrat BlocFormat et le registre (fermé), le miroir et l'invariance
+# des trois formats pilotes (console-texte, html, json-rsn), les refus nommés, et les sondes
+# (format = hasard, classe = réussite).
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE I01 — BLOC FORMAT ==="
+python3 -m unittest tools.tests.interactions.test_formats >/tmp/porte-format-tests.log 2>&1
+if [ $? -ne 0 ]; then
+  echo "  ❌ tests en échec (voir /tmp/porte-format-tests.log)"
+  tail -20 /tmp/porte-format-tests.log
+  exit 1
+fi
+echo "  ✅ tests $(grep -oE 'Ran [0-9]+ tests' /tmp/porte-format-tests.log | head -1)"
+python3 -m tools.interactions.formats --porte
+CODE=$?
+[ "$CODE" = 0 ] && echo "✅ porte format verte" || echo "❌ porte format ROUGE (code $CODE)"
+exit "$CODE"
+#!/bin/bash
+# porte-modules.sh — I05 : manifeste fermé, domaine D, routage, substitution.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE I05 — MODULES ==="
+python3 -m unittest tools.tests.interactions.test_modules >/tmp/porte-modules-tests.log 2>&1
+if [ $? -ne 0 ]; then
+  echo "  ❌ tests en échec (voir /tmp/porte-modules-te
+… [1747 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"formats_ids\\|console-texte\\|format\\.xml\\|n_formats\\|n_modules\\|len(.*ids())\" tools/interactions/corpus_interactions.py tools/interactions/*.py tools/tests/interactions/test_fuzz_adversarial.py tools/tests/interactio … [220 caractères tronqués]`
+
+  ```
+tools/interactions/corpus_interactions.py:5:(`console-texte`, `html`, `json-rsn`), 12 actions × 3 surfaces (`commande-console`,
+tools/interactions/corpus_interactions.py:67:        for fid in F.formats_ids():
+tools/interactions/corpus_interactions.py:117:        tr_f = [(_corps(d), fid) for d in train for fid in F.formats_ids()]
+tools/interactions/corpus_interactions.py:118:        te_f = [(_corps(d), fid) for d in test for fid in F.formats_ids()]
+tools/interactions/corpus_interactions.py:121:                    for d in train for fid in F.formats_ids()]
+tools/interactions/corpus_interactions.py:123:                    for d in test for fid in F.formats_ids()]
+tools/interactions/corpus_interactions.py:144:        for fid in F.formats_ids():
+tools/interactions/corpus_interactions.py:147:        if ok == len(F.formats_ids()):
+tools/interactions/corpus_interactions.py:230:        for fid in F.formats_ids():
+tools/interactions/corpus_interactions.py:235:        if len(emps) == len(F.formats_ids()):
+tools/interactions/corpus_interactions.py:244:        for fid in F.formats_ids():
+tools/interactions/corpus_interactions.py:248:        for fid in F.formats_ids():
+tools/interactions/corpus_
+… [3632 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_interactions.py"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_interactions.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_interactions.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """corpus_interactions.py — I07 : corpus multi-formats/actions et sondes de neutralité.
+3: 
+4: Le corpus est **construit par le code** (reproductible) : 12 documents neutres × 3 formats
+5: (`console-texte`, `html`, `json-rsn`), 12 actions × 3 surfaces (`commande-console`,
+6: `requete-http`, `evenement-ui`), des paires équivalentes et des paires négatives. Les sondes
+7: sont des Naïve Bayes déterministes (`sondes.py`) sur des features du **corps** ; le découpage
+8: est **par document** (8 train / 4 test) pour ne pas mesurer la mémorisation.
+9: 
+10: - **sonde de format** (corps → format) : doit être au **hasard** ;
+11: - **sonde de classe** (corps → classe lexicale) : doit **réussir** ;
+12: - **contrôles négatifs** : étiquettes de classe inversées → la sonde de classe chute ;
+13:   format injecté dans le corps → la sonde de format réussit (le contrôle attrape la fuite).
+14: Fiche : [`I07-corpus-sondes.md`](../../docs/pilotage/backlog/I07-corpus-sondes.md).
+15: 
+16: Usage :
+17:   python3 -m tools.interactions.corpus_interaction
+… [19837 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_interactions.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """test_corpus_interactions.py — I07 : corpus, sondes, contrôles négatifs, refus."""
+3: from __future__ import annotations
+4: 
+5: import pathlib
+6: import sys
+7: import unittest
+8: 
+9: RACINE = pathlib.Path(__file__).resolve().parents[3]
+10: if str(RACINE) not in sys.path:
+11:     sys.path.insert(0, str(RACINE))
+12: 
+13: from tools.interactions import corpus_interactions as C  # noqa: E402
+14: from tools.interactions import formats as F  # noqa: E402
+15: 
+16: 
+17: class TestCorpusInteractions(unittest.TestCase):
+18:     def test_mesure_et_controles(self):
+19:         m = C.mesurer()
+20:         f, s, a = m["formats"], m["sondes"], m["actions"]
+21:         self.assertEqual(f["paires_equivalentes_ok"], f["documents"])
+22:         self.assertEqual(f["collisions"], 0)
+23:         self.assertTrue(m["controles"]["sonde_format_au_hasard"],
+24:                         s["format"])
+25:         self.assertTrue(m["controles"]["sonde_format_fuite_attrapee"],
+26:                         s["format_fuite"])
+27:         self.asse
+… [895 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,130p' tools/tests/interactions/test_fuzz_adversarial.py && sed -n '500,620p' tools/tests/interactions/test_fuzz_adversarial.py && sed -n '760,860p' tools/tests/interactions/test_fuzz_adversarial.py", "description": "Inspect … [42 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""test_fuzz_adversarial.py — A30 : fuzz adversarial déterministe des interactions.
+
+Graine unique et fixe : ``random.Random(20261216)``. Chaque test recrée sa propre
+instance de générateur pour être indépendant de l'ordre d'exécution.
+
+Couvre :
+- formats : 300 chaînes/surfaces adversariales (très longues 5 000 caractères,
+  Unicode aléatoire hors substituts, octets nuls ``\\x00``, ``\\r\\n``, guillemets,
+  JSON tronqué ``{"type":``, HTML malformé ``<script>``, Markdown malformé
+  ``#`` / ``> `` / ``- ``, chaînes vides, espaces seuls, formats inconnus) ;
+  ``F.lire``, ``F.miroir`` et ``F.detecte`` ne doivent jamais lever, doivent rendre
+  une enveloppe dict avec ``ok`` booléen et un refus nommé (code non vide) si
+  ``ok`` est faux, et être déterministes sur deux appels ;
+- actions : 100 surfaces aléatoires/invalides sur les trois formats
+  (``commande-console``, ``requete-http``, ``evenement-ui``) ; ``A.interpreter``
+  ne lève jamais, refuse nommément l'invalide, est déterministe ;
+- interaction : 20 séquences aléatoires d'événements (types valides, inconnus et
+  quelques formes malformées, surfaces aléatoires) sur deux ``Session()``
+  fraîches ; ``evenement`
+… [14328 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de conflits potentiels de détection et du comportement csv sur les cas limites
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.tests.interactions import test_proprietes_formats as T\nimport csv, io\ndocs = T.generer_documents()\ndef rend(c):\n    b=io.StringIO(newline=\"\")\n    w=csv.writer(b, lineterminator=\"\\n\", quoting=csv … [1210 caractères tronqués]`
+
+  ```
+roundtrip ok for 80
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport csv, io\nvals = [\"\", \" \", \"a,b\", 'a\"b', \"a\\\\b\", \"ligne\\nsuivante\", \"retour\\rligne\", \"fin\\r\\nligne\", \"\\r\", \"\\n\", \"\\r\\n\", \"\\t\", \"  x  \", \"😀\", \"<html>\", \"TITRE: faux\"]\n … [825 caractères tronqués]`
+
+  ```
+True '' -> 'type,valeur\nTITRE,\n'
+True ' ' -> 'type,valeur\nTITRE, \n'
+True 'a,b' -> 'type,valeur\nTITRE,"a,b"\n'
+True 'a"b' -> 'type,valeur\nTITRE,"a""b"\n'
+True 'a\\b' -> 'type,valeur\nTITRE,a\\b\n'
+True 'ligne\nsuivante' -> 'type,valeur\nTITRE,"ligne\nsuivante"\n'
+True 'retour\rligne' -> 'type,valeur\nTITRE,"retour\rligne"\n'
+True 'fin\r\nligne' -> 'type,valeur\nTITRE,"fin\r\nligne"\n'
+True '\r' -> 'type,valeur\nTITRE,"\r"\n'
+True '\n' -> 'type,valeur\nTITRE,"\n"\n'
+True '\r\n' -> 'type,valeur\nTITRE,"\r\n"\n'
+True '\t' -> 'type,valeur\nTITRE,\t\n'
+True '  x  ' -> 'type,valeur\nTITRE,  x  \n'
+True '😀' -> 'type,valeur\nTITRE,😀\n'
+True '<html>' -> 'type,valeur\nTITRE,<html>\n'
+True 'TITRE: faux' -> 'type,valeur\nTITRE,TITRE: faux\n'
+exc Error 'unexpected end of data' 'type,valeur\nTITRE,"a\n'
+parsed 'type,valeur\nTITRE,a\x00b\n' -> [['type', 'valeur'], ['TITRE', 'a\x00b']]
+parsed 'type,valeur\nTITRE\n' -> [['type', 'valeur'], ['TITRE']]
+parsed 'type,valeur\nTITRE,a,b\n' -> [['type', 'valeur'], ['TITRE', 'a', 'b']]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation de la classe Csv, du registre et du module format.csv
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "old_string": "\"\"\"formats.py — I01 : le contrat `BlocFormat`, le registre et cinq formats pilotes.\n\nUn **format** est une **surface** comme une langue : il rend un corps neutre en surface et le\nrelit … [537 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "old_string": "import argparse\nimport html as _html\nimport json\nimport pathlib\nimport sys\nimport xml.etree.ElementTree as ET", "new_string": "import argparse\nimport csv\nimport html as _html\nimport  … [81 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "old_string": "_CLASSES: dict[str, type[FormatBase]] = {\n    \"console-texte\": ConsoleTexte,\n    \"html\": Html,\n    \"json-rsn\": JsonRsn,\n    \"markdown\": Markdown,\n    \"xml\": Xml,\n}", "new_str … [3287 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "old_string": "    \"\"\"Corpus synthétique déterministe : 24 documents, deux classes lexicales, 5 formats.\"\"\"", "new_string": "    \"\"\"Corpus synthétique déterministe : 24 documents, deux classes lex … [40 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "old_string": "    \"\"\"La porte I01 : cinq formats, miroir, invariance, refus.\"\"\"", "new_string": "    \"\"\"La porte I01 : six formats, miroir, invariance, refus.\"\"\""}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json", "old_string": "   \"refus\": [\n    \"FORMAT_INCONNU\",\n    \"FORMAT_ILLISIBLE\",\n    \"CORPS_INVALIDE\"\n   ]\n  }\n ]\n}", "new_string": "   \"refus\": [\n     \"FORMAT_INCONNU\",\n     \"FORMAT_ILLI … [484 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.json", "old_string": "   \"refus\": [\n    \"FORMAT_INCONNU\",\n    \"FORMAT_ILLISIBLE\",\n    \"CORPS_INVALIDE\"\n   ],\n   \"dependances\": []\n  },\n  {\n   \"id\": \"action.morpion\",", "new_string": "   \" … [759 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.json has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m json.tool tools/interactions/formats.json >/dev/null && python3 -m json.tool tools/interactions/modules.json >/dev/null && echo JSON_OK && sed -n '68,115p' tools/interactions/formats.json", "description": "Validate JSON an … [29 caractères tronqués]`
+
+  ```
+JSON_OK
+  },
+  {
+   "id": "xml",
+   "version": 1,
+   "description": "XML fermé : racine document, titre, paragraphes/p, liste/item ; échappement & < > et CR en &#13;, balises et attributs inconnus refusés.",
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+     "FORMAT_INCONNU",
+     "FORMAT_ILLISIBLE",
+     "CORPS_INVALIDE"
+    ]
+   },
+   {
+    "id": "csv",
+    "version": 1,
+    "description": "CSV RFC 4180 strict : en-tête type,valeur, lignes TITRE/PARAGRAPHE/ITEM en deux colonnes, quoting minimal standard.",
+    "capacites": {
+     "lire": true,
+     "rendre": true,
+     "detecte": true,
+     "miroir": true
+    },
+    "refus": [
+     "FORMAT_INCONNU",
+     "FORMAT_ILLISIBLE",
+     "CORPS_INVALIDE"
+    ]
+   }
+  ]
+ }
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.py", "old_string": "    if len(ids()) != 8:\n        erreurs.append(f\"8 modules attendus, obtenu {len(ids())}\")\n    for fid in (\"console-texte\", \"html\", \"json-rsn\", \"markdown\", \"xml\"):", "new_strin … [193 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json", "old_string": "   \"refus\": [\n     \"FORMAT_INCONNU\",\n     \"FORMAT_ILLISIBLE\",\n     \"CORPS_INVALIDE\"\n    ]\n   },\n   {\n    \"id\": \"csv\",\n    \"version\": 1,\n    \"description\": \"CSV RF … [879 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des tests existants et création de test_format_csv.py
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py", "old_string": "        self.assertEqual(F.formats_ids(),\n                         [\"console-texte\", \"html\", \"json-rsn\", \"markdown\", \"xml\"])", "new_string": "        self.assertEqual(F … [120 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", "old_string": "        self.assertEqual(len(M.ids()), 8)", "new_string": "        self.assertEqual(len(M.ids()), 9)"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", "old_string": "        for fid in (\"console-texte\", \"html\", \"json-rsn\", \"markdown\", \"xml\"):", "new_string": "        for fid in (\"console-texte\", \"html\", \"json-rsn\", \"markdown\" … [22 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", "old_string": "        r = M.substituer(\"format.html\", \"format.json-rsn\")\n        self.assertTrue(r[\"ok\"])\n        r = M.substituer(\"format.html\", \"action.morpion\")", "new_string": " … [306 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py", "old_string": "\"\"\"test_proprietes_formats.py — tests de propriétés des cinq formats (I01/A17).\n\nGénère un corpus déterministe de 80 documents neutres variés avec\n`random.Random( … [471 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py", "old_string": "FORMATS_ATTENDUS = [\"console-texte\", \"html\", \"json-rsn\", \"markdown\", \"xml\"]", "new_string": "FORMATS_ATTENDUS = [\"console-texte\", \"html\", \"json-rsn\", \" … [31 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py", "old_string": "            (\"markdown\", \"# T\\nligne non reconnue\\n\"),\n            (\"markdown\", \"> paragraphe sans titre\\n\"),\n            (\"markdown\", \"# a\\n# b\\n\"), … [555 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py", "old_string": "        r_vide_json = F.lire(\"\", \"json-rsn\")\n        self.assertFalse(r_vide_json[\"ok\"])\n        self.assertEqual(r_vide_json[\"refus\"][\"code\"], \"FORMAT_ILL … [377 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_formats.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py", "old_string": "6. les 5 formats pilotes ont toutes leurs `capacites` à true, `F.formats_ids()`", "new_string": "6. les 6 formats pilotes ont toutes leurs `capacites` à true, `F.form … [12 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py", "old_string": "FORMATS_PILOTES = (\"console-texte\", \"html\", \"json-rsn\", \"markdown\", \"xml\")", "new_string": "FORMATS_PILOTES = (\"console-texte\", \"html\", \"json-rsn\", \" … [31 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py", "old_string": "    def test_cinq_formats_avec_toutes_capacites_true(self):\n        data = _formats_json()\n        entrees = data.get(\"formats\", [])\n        self.assertEqual(len … [389 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_invariants_registres.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_csv.py", "content": "#!/usr/bin/env python3\n\"\"\"test_format_csv.py — A62 : sixième format pilote `csv`.\n\nVérifie le rendu RFC 4180 strict (en-tête `type,valeur`, lignes `TITRE`,\n`PARAGRAPHE`, `I … [13146 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_csv.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des quatre portes et de la suite unittest demandée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_modules tools.tests.interactions.test_format_csv tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_invariants_regist … [139 caractères tronqués]`
+
+  ```
+test_annotation_hors_empreinte (tools.tests.interactions.test_formats.TestFormats.test_annotation_hors_empreinte) ... ok
+test_detection (tools.tests.interactions.test_formats.TestFormats.test_detection) ... ok
+test_miroir_et_invariance (tools.tests.interactions.test_formats.TestFormats.test_miroir_et_invariance) ... ok
+test_refus_nommes (tools.tests.interactions.test_formats.TestFormats.test_refus_nommes) ... ok
+test_registre_ferme (tools.tests.interactions.test_formats.TestFormats.test_registre_ferme) ... ok
+test_sondes (tools.tests.interactions.test_formats.TestFormats.test_sondes) ... ok
+test_hors_domaine (tools.tests.interactions.test_modules.TestModules.test_hors_domaine) ... ok
+test_mesure (tools.tests.interactions.test_modules.TestModules.test_mesure) ... ok
+test_refus_nommes (tools.tests.interactions.test_modules.TestModules.test_refus_nommes) ... ok
+test_registre_et_manifestes (tools.tests.interactions.test_modules.TestModules.test_registre_et_manifestes) ... ok
+test_routage (tools.tests.interactions.test_modules.TestModules.test_routage) ... ok
+test_substitution (tools.tests.interactions.test_modules.TestModules.test_substitution) ... ok
+test_controle_negatif (tools.tests
+… [6185 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-format.sh; echo \"EXIT_FORMAT=$?\"; bash tools/porte-modules.sh; echo \"EXIT_MODULES=$?\"; bash tools/porte-corpus-interactions.sh; echo \"EXIT_CORPUS=$?\"; bash tools/porte-i07-robustesse.sh; echo \"EXIT_I07=$?\"",  … [67 caractères tronqués]`
+
+  ```
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés
+✅ porte format verte
+EXIT_FORMAT=0
+=== PORTE I05 — MODULES ===
+  ✅ tests Ran 6 tests
+  ✅ porte modules verte : 9 modules, domaine D, routage et substitution
+✅ porte modules verte
+EXIT_MODULES=0
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+EXIT_CORPUS=0
+=== PORTE I07 ROBUSTESSE — CORPUS ÉLARGI ET FOLDS ===
+  ✅ tests Ran 3 tests
+  ✅ porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.1667 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60
+✅ porte robustesse I07 verte
+EXIT_I07=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des quatre mesures vers /tmp et vérification du diff
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interactions.formats --mesure /tmp/a62-i01.json; echo \"EXIT_I01=$?\"; python3 -m tools.interactions.modules --mesure /tmp/a62-i05.json; echo \"EXIT_I05=$?\"; python3 -m tools.interactions.corpus_interactions --mesur … [244 caractères tronqués]`
+
+  ```
+mesure formats : 24 documents × 6 formats
+  miroir 144/144 · invariance 24/24 · fuites 0 · collisions 0
+  sonde format 0.1667 (hasard 0.1667) · sonde classe 1.0 (hasard 0.5)
+  refus justes 6/6
+  écrit : /tmp/a62-i01.json
+EXIT_I01=0
+  mesure modules : 9 modules (6 formats, 3 actions)
+  routes 9/9 · domaines 9/9 · hors domaine 2/2
+  substituables 18/18 · contrat différent 1/1 · refus justes 7/7
+  écrit : /tmp/a62-i05.json
+EXIT_I05=0
+  corpus : 12 docs × 6 formats = 72 surfaces · invariance 12/12 · collisions 0
+  sondes : format 0.1667 (hasard 0.1667) · fuite 1.0 · classe 1.0 · mélangée 0.0
+  actions : 36/36 interprétations · parité 12/12 · refus 6/6
+  écrit : /tmp/a62-i07.json
+EXIT_I07=0
+  robustesse I07 : 60 docs × 3 classes × 5 folds
+  format moyen 0.1667 (max 0.1667) · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60 · collisions 0
+  contrôles 6/6 · actions 36/36 · parité 12/12
+  écrit : /tmp/a62-i07r.json
+EXIT_I07R=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && git diff --stat -- tools/interactions/formats.py tools/interactions/formats.json tools/interactions/modules.json tools/interactions/modules.py tools/tests/interactions/test_formats.py tools/tests/interactions/te … [526 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/89d5748e-3e0e-4a77-abbd-33ccc48bec9f/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/caa1d860-f7e4-449f-8f49-4def4ab86dab/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+A  reports/i10e-securite.json
+M  reports/rapport-i10-interfaces.md
+A  reports/rapport-i10e-securite.md
+ M tools/interactions/formats.json
+ M tools/interactions/formats.py
+ M tools/interactions/modules.json
+ M tools/interactions/modules.py
+A  tools/interfaces/audit_securite.py
+A  tools/interfaces/catalogue.py
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+A  tools/tests/interactions/test_audit_securite.py
+A  tools/tests/interactions/test_catalogue.py
+A  tools/tests/interactions/test_drvm_modeles.py
+ M tools/tests/interactions/test_formats.py
+ M tools/tests/interactions/test_invariants_registres.py
+ M tools/tests/interactions/test_modules.py
+ M tools/tests/interactions/test_proprietes_forma
+… [7926 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Restauration de l'indentation finale de formats.json et validation finale
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json", "old_string": "   ]\n  }\n  ]\n }\n", "new_string": "   ]\n  }\n ]\n}\n"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.json has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m json.tool tools/interactions/formats.json >/dev/null && python3 -m json.tool tools/interactions/modules.json >/dev/null && echo JSON_OK && python3 -m py_compile tools/interactions/formats.py tools/interactions/modules.py t … [500 caractères tronqués]`
+
+  ```
+JSON_OK
+COMPILE_OK
+DIFF_CHECK_OK
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_modules tools.tests.interactions.test_format_csv tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_invariants_regist … [617 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 54 tests in 0.749s
+
+OK
+=== PORTE I01 — BLOC FORMAT ===
+  ✅ tests Ran 6 tests
+  ✅ porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés
+✅ porte format verte
+=== PORTE I05 — MODULES ===
+  ✅ tests Ran 6 tests
+  ✅ porte modules verte : 9 modules, domaine D, routage et substitution
+✅ porte modules verte
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+=== PORTE I07 ROBUSTESSE — CORPUS ÉLARGI ET FOLDS ===
+  ✅ tests Ran 3 tests
+  ✅ porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.1667 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60
+✅ porte robustesse I07 verte
+  mesure formats : 24 documents × 6 formats
+  miroir 144/144 · invariance 24/24 · fuites 0 · collisions 0
+  sonde format 0.1667 (hasard 0.1667) · sonde classe 1.0 (hasard 0.5)
+  refus justes 6/6
+  écrit : /tmp/a62-i01.json
+  mesure modules : 9 modules (6 formats
+… [647 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A62 terminée, tout vert, aucun commit.\n\nRésultat : 6 formats / 9 modules.\nFormats : console-texte, html, json-rsn, markdown, xml, csv.\nModules : format.console-texte, format.html, format.json-rsn, format.markdown, format.xm … [5568 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Réponse finale et rapport de mission A62
+
+Mission A62 terminée — **6 formats / 9 modules**, tout vert, aucun commit.
+
+## Chiffres exacts des 4 JSON
+- `/tmp/a62-i01.json` : 24 documents × 6 formats, miroir 144/144, invariance 24/24, fuites 0, collisions 0, sonde format 0.1667 (hasard 0.1667), sonde classe 1.0 (hasard 0.5), refus justes 6/6.
+- `/tmp/a62-i05.json` : 9 modules (6 formats, 3 actions), routes 9/9, domaines 9/9, hors domaine 2/2, substituables 18/18, contrat différent 1/1, refus justes 7/7.
+- `/tmp/a62-i07.json` : 12 docs × 6 formats = 72 surfaces, invariance 12/12, collisions 0, sonde format 0.1667 (hasard 0.1667), fuite 1.0, classe 1.0, mélangée 0.0, actions 36/36, parité 12/12, refus 6/6.
+- `/tmp/a62-i07r.json` : 60 docs × 3 classes × 5 folds, format moyen 0.1667 (max 0.1667), fuite min 1.0, classe min 1.0, mélangée max 0.0, invariance 60/60, collisions 0, contrôles 6/6, actions 36/36, parité 12/12.
+
+## Sorties exactes
+- `unittest` demandé : **Ran 54 tests in 0.749s — OK**.
+- `porte-format.sh` : `porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés` — tests Ran 6.
+- `porte-modules.sh` : `porte modules verte : 9 modules, domaine D, routage et substitution` — tests Ran 6.
+- `porte-corpus-interactions.sh` : `porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)` — tests Ran 2.
+- `porte-i07-robustesse.sh` : `porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.1667 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60` — tests Ran 3.
+
+## Fichiers modifiés / créé
+Modifiés : `formats.py`, `formats.json`, `modules.json`, `modules.py`, `test_formats.py`, `test_modules.py`, `test_proprietes_formats.py`, `test_invariants_registres.py`.
+Créé : `tools/tests/interactions/test_format_csv.py`.
+Aucun autre fichier touché, aucun commit, `porte-natif-multisurface` non lancée.
+
+## Limites
+- Score CSV fixé à 0.9 ; un CSV multi-ligne dont un champ quoté contient une ligne commençant `TITRE: ` reste détecté `console-texte` (0.95) en mode auto — non rencontré sur le corpus de propriétés, autres détecteurs inchangés.
+- `csv.reader(strict=True)` refuse les guillemets non fermés, mais conserve la permissivité Python sur certains guillemets en champ non quoté, conformément à la spec.
+- Écriture en `lineterminator="\n"` ; lecture accepte aussi `\r\n` tout en préservant `\r`, `\n`, `\r\n` dans les champs quotés.
+

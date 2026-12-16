@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 14:05 EST
+- **Heartbeat** : 2026-12-16 14:20 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -204,3 +204,8 @@
 ## Vague 3 — A39 intégré (14:18)
 
 - Audit sécurité 13/13, 3 tests 0,24 s, rapport i10e ; A61 catalogue ; A74 test DRVM modèles ; A78 exemple XML guide.
+
+## Vague 4 — A62/A65/A85/A89 intégrés (14:20)
+
+- A62 CSV : 6 formats, 9 modules ; I01 144/144, I05 9/9+18/18, I07 72 surfaces, robustesse 360 (0,1667) ; I09 φ 12/12 (6 formats), DRVM N1 0,3333/20 appels, A18 0,3333/0,1667/0,3333.
+- A65 allowlist hôtes (10 tests) ; A85 persistance sessions TTL/ids/corruption (3 tests) ; A89 machine interaction 60 séquences/1160 transitions + bug `budget.noeuds > max_noeuds` corrigé.

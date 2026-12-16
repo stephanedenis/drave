@@ -105,7 +105,7 @@ class Session:
         sid = f"s{self._seq}"
         self._etats[sid] = {
             "id": sid, "parent": parent, "profondeur": int(profondeur),
-            "budget": {"noeuds": self._seq - 1, "max": self.max_noeuds},
+            "budget": {"noeuds": min(self._seq - 1, self.max_noeuds), "max": self.max_noeuds},
             "statut": statut, "candidats": candidats,
             "frontiere": [sid], "justification": list(justification),
             "empreinte": empreinte_etat(candidats),

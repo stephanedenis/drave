@@ -113,7 +113,7 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
   **quota** `--limite-requetes N --fenetre S` (429 + `Retry-After`), **socle persisté**
   `--socle JSONL` / `DRAVE_SOCLE`, `--sessions JSON` / `DRAVE_SESSIONS` (aussi lus par la console CLI : persistance inter-processus des sessions et du socle), **rôles multi-jetons**
   `--jetons-fichier JSON` / `DRAVE_JETONS_FICHIER` (`{jeton: {nom, permissions}}` ; quota par
-  identité ; escalade de permissions refusée **403**), **TLS optionnel** `--cert/--cle` /
+  identité ; escalade de permissions refusée **403**), **allowlist d'hôtes** `--hotes "a.local,b.local"` / `DRAVE_HOTES` pour exposer le serveur (Host/Origin acceptés en plus de 127.0.0.1/localhost) ; entrées invalides refusées ; **TLS optionnel** `--cert/--cle` /
   `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY` (TLS ≥ 1.2, HTTP en clair refusé) ; l'administration des
   rôles reste hors produit (I12 partiel).
 - **Sessions** (`I12`) : `POST /api/v1/sessions` `{genre:"interaction"|"executeur",
@@ -130,15 +130,15 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 
 | brique | commande / doc | résultat mesuré | limite nommée |
 |---|---|---|---|
-| **I01 formats** | `format.*` ([fiche](../theorie/interactions-modules.md)) | 5 formats, miroir 120/120, invariance 24/24, sonde format 0,2 ([rapport](../../reports/rapport-i01-formats.md)) | 5 formats pilotes (dont `markdown`, `xml`), corps `document` |
+| **I01 formats** | `format.*` ([fiche](../theorie/interactions-modules.md)) | 6 formats, miroir 144/144, invariance 24/24, sonde format 0,1667 ([rapport](../../reports/rapport-i01-formats.md)) | 6 formats pilotes (dont `markdown`, `xml`, `csv`), corps `document` |
 | **I02 actions** | `action.interpreter` | 12 actions × 3 surfaces, parité 12/12, 8/8 refus ([rapport](../../reports/rapport-i02-actions.md)) | 3 capacités, interprétation sans exécution |
 | **I03 interaction** | `interaction.rejouer` | 36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu ([rapport](../../reports/rapport-i03-interaction.md)) | en mémoire, transport-agnostique |
 | **I04 exécuteur** | `executeur.executer` | 10/10 exécutions, effets 10/10, idempotence 10/10, annulations 4/4 ([rapport](../../reports/rapport-i04-executeur.md)) | journal en mémoire, 3 handlers |
-| **I05 modules** | `module.route`, `module.substituer` | 8 modules, routage 8/8, domaines 8/8, substitution 13/13 ([rapport](../../reports/rapport-i05-modules.md)) | registre statique |
+| **I05 modules** | `module.route`, `module.substituer` | 9 modules, routage 9/9, domaines 9/9, substitution 18/18 ([rapport](../../reports/rapport-i05-modules.md)) | registre statique |
 | **I06 socle** | `socle.*` | dictionnaire `socle-v1`, fidélité/déterminisme/traçabilité 10/10, 2 candidats, 7/7 refus ([rapport](../../reports/rapport-i06-socle.md)) | pilote local, pas de FUSE/POC E2 branché |
-| **I07 corpus** | (banc) | invariance 12/12, sonde format 0,2 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36 ([rapport](../../reports/rapport-i07-corpus-interactions.md)) ; **A3** 60 docs, 3 classes, 5 folds : format 0,2, classe 1,0, mélangée 0,0, invariance 60/60 ([rapport](../../reports/rapport-i07-robustesse.md)) | corpus synthétique |
+| **I07 corpus** | (banc) | invariance 12/12, sonde format 0,1667 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36 ([rapport](../../reports/rapport-i07-corpus-interactions.md)) ; **A3** 60 docs, 3 classes, 5 folds : format 0,1667, classe 1,0, mélangée 0,0, invariance 60/60 ([rapport](../../reports/rapport-i07-robustesse.md)) | corpus synthétique |
 | **I08 promotion** | `promotion.*` | `dragon` 3 contenus promu, `à` refusé, patchs 4→1, ré-encodage 6/6 fidèle, 8/8 refus ([rapport](../../reports/rapport-i08-promotion.md)) | fait passé en paramètre, version SHA-256 |
-| **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,2/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) | **partiel** : tête native hors DRVM, `torch` absent |
+| **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,3333/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) | **partiel** : tête native hors DRVM, `torch` absent |
 | **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) | jeton/quota/sessions I12 partiel ; pas de TLS |
 | **I11 cas d'usage** | `morpion.*`, `maths.*`, `traduire` | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 ([rapport](../../reports/rapport-i11-cas-usage.md)) | traduction native refusée (plancher chrF 39,6) ; maths sous-ensemble LaTeX ; morpion stateless |
 | **I12 réseau/sessions** | `serve --jeton --limite-requetes --socle --sessions`, `/api/v1/sessions…` | jeton **5/5**, quota **4/4**, sessions **11/11**, persistance **5/5**, TTL **2/2**, sessions persistées **8/8**, multi-utilisateurs **8/8**, TLS **3/3**, concurrence **5/5** ([rapport](../../reports/rapport-i12-adaptateurs.md)) | **partiel** : FUSE/OntoWave/comptes persistants/révocation différés ; un seul écrivain |
@@ -186,7 +186,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_doc_exemples tools.tests.interactions.test_shell_console \
   tools.tests.interactions.test_api_contrats tools.tests.interactions.test_proprietes_promotion \
   tools.tests.interactions.test_drvm_erreurs tools.tests.interactions.test_drvm_modeles \
-  tools.tests.interactions.test_catalogue tools.tests.interactions.test_audit_securite
+  tools.tests.interactions.test_catalogue tools.tests.interactions.test_audit_securite tools.tests.interactions.test_hotes_reseau \
+  tools.tests.interactions.test_sessions_persistance tools.tests.interactions.test_format_csv \
+  tools.tests.interactions.test_machine_interaction tools.tests.interactions.test_hotes_reseau
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

@@ -17,6 +17,12 @@
 > [`i12-adaptateurs.json`](i12-adaptateurs.json). Fiche :
 > [`I12-adaptateurs-lourds.md`](../docs/pilotage/backlog/I12-adaptateurs-lourds.md).
 
+**A85 (16/12)** : `test_sessions_persistance.py` (3 tests, 0,01 s) : TTL après rechargement
+(`SESSION_EXPIREE` persistée, session retirée du snapshot), ids qui continuent (`sess-3` après
+rechargement), permissions et genres conservés, exécuteur/annulation après reload, fermeture
+persistée, snapshot corrompu → `SESSIONS_ILLISIBLE` (JSON invalide, mauvais schéma, session
+sans champ requis), fichier absent non créé avant le premier enregistrement, mode `0600`.
+
 ## Ce qui est mesuré
 
 | famille | résultat | conditions |

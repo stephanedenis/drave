@@ -53,6 +53,55 @@ def _nom_hote(valeur: str) -> str:
     return v.rsplit(":", 1)[0] if ":" in v else v
 
 
+def _hote_supplementaire(valeur: Any) -> str:
+    """Valide et normalise un hôte supplémentaire (nom, IP ou `[::1]`, `:port` retiré)."""
+    if not isinstance(valeur, str):
+        raise ValueError(f"hôte supplémentaire invalide : chaîne attendue, reçu {valeur!r}")
+    if not valeur or any(c.isspace() for c in valeur):
+        raise ValueError(f"hôte supplémentaire invalide : {valeur!r}")
+    v = valeur.strip().lower()
+    if not v:
+        raise ValueError("hôte supplémentaire vide")
+    if "://" in v or "/" in v:
+        raise ValueError(f"hôte supplémentaire invalide : {valeur!r}")
+    if v.startswith("["):
+        if "]" not in v:
+            raise ValueError(f"hôte supplémentaire invalide : {valeur!r}")
+        apres = v.split("]", 1)[1]
+        if apres and not (apres.startswith(":") and apres[1:].isdigit()):
+            raise ValueError(f"hôte supplémentaire invalide : {valeur!r}")
+        nom = _nom_hote(v)
+    elif v.count(":") > 1:
+        # IPv6 nu (sans crochets) : pas de port à retirer.
+        nom = v
+    else:
+        if ":" in v:
+            _, _, port = v.partition(":")
+            if not port.isdigit():
+                raise ValueError(f"port invalide dans l'hôte supplémentaire : {valeur!r}")
+        nom = _nom_hote(v)
+    if not nom or nom == ":":
+        raise ValueError(f"hôte supplémentaire invalide : {valeur!r}")
+    return nom
+
+
+def _normaliser_hotes_supplementaires(
+        hotes: list[str] | None) -> frozenset[str]:
+    if hotes is None:
+        return HOSTS_AUTORISES
+    if isinstance(hotes, str) or not isinstance(hotes, (list, tuple, set, frozenset)):
+        raise ValueError("hotes_supplementaires doit être une liste de chaînes")
+    normalises = {_hote_supplementaire(h) for h in hotes}
+    return frozenset(HOSTS_AUTORISES | normalises)
+
+
+def _decouper_hotes(valeur: str | None) -> list[str] | None:
+    """Découpe une liste d'hôtes séparée par des virgules (entrées vides ignorées)."""
+    if valeur is None:
+        return None
+    return [h.strip() for h in valeur.split(",") if h.strip()]
+
+
 def _refus_json(code: str, message: str) -> dict:
     return {"schema": C.SCHEMA_REPONSE, "version": 1, "commande": "",
             "statut": "refus", "resultat": None, "rsn": None,
@@ -71,7 +120,8 @@ class Handler(BaseHTTPRequestHandler):
         hote = self.headers.get("Host")
         if not hote:
             return False
-        return _nom_hote(hote) in HOSTS_AUTORISES
+        autorises = getattr(self.server, "hotes_autorises", HOSTS_AUTORISES)
+        return _nom_hote(hote) in autorises
 
     def _origine_ok(self) -> bool:
         origine = self.headers.get("Origin")
@@ -81,7 +131,8 @@ class Handler(BaseHTTPRequestHandler):
             u = urllib.parse.urlparse(origine)
         except ValueError:
             return False
-        return u.scheme == "http" and (u.hostname or "").lower() in HOSTS_AUTORISES
+        autorises = getattr(self.server, "hotes_autorises", HOSTS_AUTORISES)
+        return u.scheme == "http" and (u.hostname or "").lower() in autorises
 
     def _jeton_verifie(self) -> tuple[bool, tuple[int, str, str] | None]:
         identites = getattr(self.server, "identites", None)
@@ -306,15 +357,22 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
                   socle_path: str | None = None, sessions_path: str | None = None,
                   jetons: dict | None = None, cert: str | None = None,
                   cle: str | None = None,
-                  horloge: Any = None) -> ThreadingHTTPServer:
-    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels."""
+                  horloge: Any = None,
+                  hotes_supplementaires: list[str] | None = None) -> ThreadingHTTPServer:
+    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
+
+    `hotes_supplementaires` enrichit l'allowlist `Host`/`Origin` (noms, IP ou `[::1]`) ;
+    `None` laisse exactement `HOSTS_AUTORISES`.
+    """
     if (cert is None) != (cle is None):
         raise ValueError("cert et cle doivent être fournis ensemble")
+    hotes_autorises = _normaliser_hotes_supplementaires(hotes_supplementaires)
     if socle_path is not None:
         C.configurer(socle_path=socle_path)
     if sessions_path is not None:
         C.configurer(sessions_path=sessions_path)
     srv = ThreadingHTTPServer((hote, port), Handler)
+    srv.hotes_autorises = hotes_autorises
     srv.tls = False
     if cert is not None and cle is not None:
         ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -354,7 +412,8 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
            limite_requetes: int = 0, fenetre_s: float = 60.0,
            socle_path: str | None = None, sessions_path: str | None = None,
            jetons_fichier: str | None = None, cert: str | None = None,
-           cle: str | None = None) -> None:
+           cle: str | None = None,
+           hotes_supplementaires: list[str] | None = None) -> None:
     if jeton is None:
         jeton = os.environ.get("DRAVE_API_TOKEN") or None
     if socle_path is None:
@@ -363,6 +422,8 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
         sessions_path = os.environ.get("DRAVE_SESSIONS") or None
     if jetons_fichier is None:
         jetons_fichier = os.environ.get("DRAVE_JETONS_FICHIER") or None
+    if hotes_supplementaires is None:
+        hotes_supplementaires = _decouper_hotes(os.environ.get("DRAVE_HOTES"))
     jetons = None
     if jetons_fichier:
         if jeton is not None:
@@ -377,11 +438,15 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
         cle = os.environ.get("DRAVE_TLS_KEY") or None
     s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
                       fenetre_s=fenetre_s, socle_path=socle_path,
-                      sessions_path=sessions_path, jetons=jetons, cert=cert, cle=cle)
+                      sessions_path=sessions_path, jetons=jetons, cert=cert, cle=cle,
+                      hotes_supplementaires=hotes_supplementaires)
     schema = "https" if s.tls else "http"
+    hotes_actifs = getattr(s, "hotes_autorises", HOSTS_AUTORISES)
     print(f"drave-interfaces sur {schema}://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
           + (" · jeton requis" if (jeton or jetons) else "")
-          + (" · TLS" if s.tls else ""), flush=True)
+          + (" · TLS" if s.tls else "")
+          + (" · hôtes+" + ",".join(sorted(hotes_actifs - HOSTS_AUTORISES))
+             if hotes_actifs - HOSTS_AUTORISES else ""), flush=True)
     try:
         s.serve_forever()
     except KeyboardInterrupt:
@@ -392,8 +457,12 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--hote", default="127.0.0.1")
+    ap.add_argument("--hote", default="127.0.0.1",
+                    help="adresse d'écoute (défaut 127.0.0.1)")
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--hotes", default=None,
+                    help="hôtes supplémentaires acceptés dans Host/Origin, séparés par des "
+                         "virgules (ex. « a.local,b.local ») ; ou DRAVE_HOTES")
     ap.add_argument("--jeton", default=None, help="jeton Bearer (ou DRAVE_API_TOKEN)")
     ap.add_argument("--limite-requetes", type=int, default=0,
                     help="quota par fenêtre et par client (0 = illimité)")
@@ -406,9 +475,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
     ap.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
     a = ap.parse_args(argv)
+    hotes = _decouper_hotes(a.hotes)
     servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
            fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions,
-           jetons_fichier=a.jetons_fichier, cert=a.cert, cle=a.cle)
+           jetons_fichier=a.jetons_fichier, cert=a.cert, cle=a.cle,
+           hotes_supplementaires=hotes)
     return 0
 
 

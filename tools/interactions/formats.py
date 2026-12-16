@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""formats.py — I01 : le contrat `BlocFormat`, le registre et cinq formats pilotes.
+"""formats.py — I01 : le contrat `BlocFormat`, le registre et six formats pilotes.
 
 Un **format** est une **surface** comme une langue : il rend un corps neutre en surface et le
-relit ; le format vit dans l'**annotation**, jamais dans le corps. Cinq formats pilotes :
-`console-texte`, `html`, `json-rsn`, `markdown`, `xml`. Le contrat est dans
+relit ; le format vit dans l'**annotation**, jamais dans le corps. Six formats pilotes :
+`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`. Le contrat est dans
 [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.1 et la
 fiche [`I01-formats.md`](../../docs/pilotage/backlog/I01-formats.md).
 
@@ -15,7 +15,9 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import csv
 import html as _html
+import io
 import json
 import pathlib
 import sys
@@ -107,9 +109,13 @@ class ConsoleTexte(FormatBase):
     id = "console-texte"
 
     def score_detection(self, surface: str) -> float:
-        lignes = surface.splitlines()
-        if any(l.startswith(("TITRE: ", "PARAGRAPHE: ", "ITEM: ")) for l in lignes):
-            return 0.95
+        # Le format console commence toujours par `TITRE: ` : ne regarder que la
+        # première ligne non vide, sinon un champ CSV quoté multi-ligne contenant
+        # une ligne `TITRE: x` était pris pour du console (0.95 > 0.9) — A91.
+        for ligne in surface.splitlines():
+            if not ligne.strip():
+                continue
+            return 0.95 if ligne.startswith("TITRE: ") else 0.0
         return 0.0
 
     def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
@@ -409,12 +415,78 @@ def _lire_document_xml(racine: ET.Element) -> tuple[str, list[str], list[str]]:
     return titre, paragraphes, liste
 
 
+class Csv(FormatBase):
+    """CSV RFC 4180 strict : en-tête `type,valeur`, lignes `TITRE`, `PARAGRAPHE`, `ITEM`."""
+
+    id = "csv"
+
+    def score_detection(self, surface: str) -> float:
+        t = surface.lstrip()
+        if not t:
+            return 0.0
+        lignes = t.splitlines()
+        return 0.9 if lignes and lignes[0] == "type,valeur" else 0.0
+
+    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+        titre: str | None = None
+        paragraphes: list[str] = []
+        liste: list[str] = []
+        try:
+            lecteur = csv.reader(io.StringIO(surface, newline=""), strict=True)
+            lignes = list(lecteur)
+        except csv.Error as exc:
+            raise Refus("FORMAT_ILLISIBLE", f"CSV invalide : {exc}") from exc
+        except (ValueError, TypeError) as exc:
+            raise Refus("FORMAT_ILLISIBLE", f"CSV illisible : {exc}") from exc
+        if not lignes:
+            raise Refus("FORMAT_ILLISIBLE", "en-tête CSV absent (attendu type,valeur)")
+        if lignes[0] != ["type", "valeur"]:
+            raise Refus("FORMAT_ILLISIBLE",
+                        f"en-tête CSV invalide : {lignes[0]!r} (attendu ['type', 'valeur'])")
+        for numero, ligne in enumerate(lignes[1:], start=2):
+            if len(ligne) != 2:
+                raise Refus("FORMAT_ILLISIBLE",
+                            f"ligne CSV {numero} de largeur {len(ligne)} (2 colonnes attendues)")
+            type_ligne, valeur = ligne
+            if type_ligne == "TITRE":
+                if titre is not None:
+                    raise Refus("FORMAT_ILLISIBLE", "deux titres dans le format CSV")
+                if paragraphes or liste:
+                    raise Refus("FORMAT_ILLISIBLE",
+                                "titre CSV invalide : il doit précéder les autres lignes")
+                titre = valeur
+            elif type_ligne == "PARAGRAPHE":
+                paragraphes.append(valeur)
+            elif type_ligne == "ITEM":
+                liste.append(valeur)
+            else:
+                raise Refus("FORMAT_ILLISIBLE",
+                            f"type de ligne CSV inconnu : {type_ligne!r}")
+        if titre is None:
+            raise Refus("FORMAT_ILLISIBLE", "titre CSV absent")
+        return {"type": "document", "titre": titre, "paragraphes": paragraphes,
+                "liste": liste}, langue
+
+    def rendre(self, corps: dict, langue: str | None = None) -> str:
+        flux = io.StringIO(newline="")
+        ecrivain = csv.writer(flux, delimiter=",", quotechar='"', quoting=csv.QUOTE_MINIMAL,
+                              lineterminator="\n")
+        ecrivain.writerow(["type", "valeur"])
+        ecrivain.writerow(["TITRE", corps["titre"]])
+        for p in corps["paragraphes"]:
+            ecrivain.writerow(["PARAGRAPHE", p])
+        for x in corps["liste"]:
+            ecrivain.writerow(["ITEM", x])
+        return flux.getvalue()
+
+
 _CLASSES: dict[str, type[FormatBase]] = {
     "console-texte": ConsoleTexte,
     "html": Html,
     "json-rsn": JsonRsn,
     "markdown": Markdown,
     "xml": Xml,
+    "csv": Csv,
 }
 _REGISTRE: dict | None = None
 
@@ -578,7 +650,7 @@ def miroir(surface: str, format_id: str | None = None, langue: str | None = None
 # --------------------------------------------------------------------------- mesure et porte
 
 def _documents_mesure() -> list[dict]:
-    """Corpus synthétique déterministe : 24 documents, deux classes lexicales, 5 formats."""
+    """Corpus synthétique déterministe : 24 documents, deux classes lexicales, les formats du registre."""
     vocab_a = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta"]
     vocab_b = ["etoile", "lune", "soleil", "riviere", "montagne", "foret"]
     docs = []
@@ -676,7 +748,7 @@ def mesurer() -> dict:
 
 
 def porte() -> int:
-    """La porte I01 : cinq formats, miroir, invariance, refus."""
+    """La porte I01 : six formats, miroir, invariance, refus."""
     docs = _documents_mesure()[:3]
     formats = formats_ids()
     erreurs: list[str] = []

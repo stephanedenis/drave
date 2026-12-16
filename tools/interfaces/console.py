@@ -231,8 +231,12 @@ def construire_parseur() -> argparse.ArgumentParser:
     ex.add_argument("--requete", required=True, help="requête JSON")
     sous.add_parser("shell", help="REPL interactive", parents=[commun])
     srv = sous.add_parser("serve", help="serveur HTTP local (API + UI)", parents=[commun])
-    srv.add_argument("--hote", default="127.0.0.1")
+    srv.add_argument("--hote", default="127.0.0.1",
+                     help="adresse d'écoute (défaut 127.0.0.1)")
     srv.add_argument("--port", type=int, default=8765)
+    srv.add_argument("--hotes", default=None,
+                     help="hôtes supplémentaires acceptés dans Host/Origin, séparés par des "
+                          "virgules (ex. « a.local,b.local ») ; ou DRAVE_HOTES")
     srv.add_argument("--jeton", default=None, help="jeton Bearer (ou DRAVE_API_TOKEN)")
     srv.add_argument("--limite-requetes", type=int, default=0)
     srv.add_argument("--fenetre", type=float, default=60.0)
@@ -478,10 +482,12 @@ def _executer(args: argparse.Namespace) -> int:
         return shell(json_mode=bool(getattr(args, "json", False)))
     if args.commande == "serve":
         from tools.interfaces import serveur as S
+        hotes = S._decouper_hotes(getattr(args, "hotes", None))
         S.servir(args.hote, args.port, jeton=args.jeton,
                  limite_requetes=args.limite_requetes, fenetre_s=args.fenetre,
                  socle_path=args.socle, sessions_path=args.sessions,
-                 jetons_fichier=args.jetons_fichier, cert=args.cert, cle=args.cle)
+                 jetons_fichier=args.jetons_fichier, cert=args.cert, cle=args.cle,
+                 hotes_supplementaires=hotes)
         return 0
     req = _construire_requete(args)
     rep = C.executer(req)

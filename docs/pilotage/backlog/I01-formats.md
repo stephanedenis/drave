@@ -1,7 +1,7 @@
 # I01 — Contrat `BlocFormat` et registre des formats
 
 > **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : —
-> **Ligne de roadmap** : I0.1 · **Résultat** : [`rapport-i01-formats.md`](../../../reports/rapport-i01-formats.md) — **5 formats** (Markdown A6, XML A17), miroir **120/120**, invariance 24/24, sonde format 0,2, sonde classe 1,0, 6/6 refus
+> **Ligne de roadmap** : I0.1 · **Résultat** : [`rapport-i01-formats.md`](../../../reports/rapport-i01-formats.md) — **6 formats** (Markdown A6, XML A17, CSV A62), miroir **144/144**, invariance 24/24, sonde format 0,1667, sonde classe 1,0, 6/6 refus
 > **Résumé** : Faire d'un format de présentation une **surface** comme une langue : lire et rendre par un contrat unique, sans jamais mettre le format dans le corps de la RSN.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrat](../../theorie/glossaire/entrees/contrat.md)
 
@@ -25,9 +25,9 @@ résolu pour les langues.
 
 ## L'état
 
-**Mesurée le 2026-12-16** — `console-texte`, `html`, `json-rsn`, `markdown`, `xml` : **120/120** miroirs exacts,
+**Mesurée le 2026-12-16** — `console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv` : **144/144** miroirs exacts,
 **24/24** invariants (même corps → même empreinte), **0** fuite de format dans le corps,
-**0** collision ; sonde de format **0,2** (hasard 0,2), sonde de classe **1,0**
+**0** collision ; sonde de format **0,1667** (hasard 0,1667), sonde de classe **1,0**
 (hasard 0,5) ; **6/6** refus nommés. Porte [`porte-format.sh`](../../../tools/porte-format.sh)
 verte ; JSON [`i01-formats.json`](../../../reports/i01-formats.json).
 
@@ -63,7 +63,7 @@ verte ; JSON [`i01-formats.json`](../../../reports/i01-formats.json).
 ## Étapes
 
 1. écrire le contrat et le schéma `drave.format` v1, le registre `formats` et le test de conformité ;
-2. implémenter cinq formats pilotes : `console-texte`, `html`, `json-rsn`, `markdown`, `xml` ;
+2. implémenter six formats pilotes : `console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv` ;
 3. mesurer invariance, miroir, sondes ; écrire la fiche de résultat ;
 4. brancher la porte `porte-format.sh` et mettre à jour roadmap/état.
 

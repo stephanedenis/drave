@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""test_proprietes_formats.py — tests de propriétés des cinq formats (I01/A17).
+"""test_proprietes_formats.py — tests de propriétés des six formats (I01/A17/A62).
 
 Génère un corpus déterministe de 80 documents neutres variés avec
-`random.Random(20261216)`, puis vérifie pour chacun des cinq formats
-(`console-texte`, `html`, `json-rsn`, `markdown`, `xml`) les propriétés du contrat
+`random.Random(20261216)`, puis vérifie pour chacun des six formats
+(`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`) les propriétés du contrat
 `drave.format` : rendu, relecture exacte, empreinte, miroir, annotation,
 corps neutre (sans clé de format ni flottant), détection et refus nommés.
 
@@ -28,7 +28,7 @@ from tools.interactions.commun import canon_json  # noqa: E402
 SEED = 20261216
 N_DOCUMENTS = 80
 CLES_DOCUMENT = {"type", "titre", "paragraphes", "liste"}
-FORMATS_ATTENDUS = ["console-texte", "html", "json-rsn", "markdown", "xml"]
+FORMATS_ATTENDUS = ["console-texte", "html", "json-rsn", "markdown", "xml", "csv"]
 
 # Fragments neutres couvrant accents, emoji simples, guillemets, échappements,
 # marqueurs de surface, séparateurs, chaînes vides et pièges de préfixes.
@@ -315,6 +315,12 @@ class TestProprietesFormats(unittest.TestCase):
             ("markdown", "# T\nligne non reconnue\n"),
             ("markdown", "> paragraphe sans titre\n"),
             ("markdown", "# a\n# b\n"),
+            ("csv", "TITRE,x\n"),
+            ("csv", "type,valeur\nTITRE\n"),
+            ("csv", "type,valeur\nINCONNU,x\nTITRE,t\n"),
+            ("csv", "type,valeur\nPARAGRAPHE,p\nTITRE,t\n"),
+            ("csv", "type,valeur\nTITRE,a\nTITRE,b\n"),
+            ("csv", 'type,valeur\nTITRE,"a\n'),
         ]
         for fid, surface in surfaces_corrompues:
             r = F.lire(surface, fid)
@@ -356,6 +362,9 @@ class TestProprietesFormats(unittest.TestCase):
         r_vide_json = F.lire("", "json-rsn")
         self.assertFalse(r_vide_json["ok"])
         self.assertEqual(r_vide_json["refus"]["code"], "FORMAT_ILLISIBLE")
+        r_vide_csv = F.lire("", "csv")
+        self.assertFalse(r_vide_csv["ok"])
+        self.assertEqual(r_vide_csv["refus"]["code"], "FORMAT_ILLISIBLE")
         r_vide_auto = F.lire("")
         self.assertFalse(r_vide_auto["ok"])
         self.assertEqual(r_vide_auto["refus"]["code"], "FORMAT_INCONNU")

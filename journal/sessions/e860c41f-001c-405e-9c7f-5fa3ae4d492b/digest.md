@@ -14629,3 +14629,492 @@ started subagent da92c962-7778-4d5d-b28d-f90e6ded486a
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 14 h 18 HNE\",\"**Mis à jour : 2026-12-16, 13 h 55 HNE\")\np.write_text(s,encoding='utf-8')\nPY\nls .git/index.lock 2>/dev/null && e … [823 caractères tronqués]`
+
+  ```
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-569]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ A85 — Tests de persistance des sessions : TTL, ids, permissions, snapshot corrompu, suppression
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_sessions_persistance.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"test_sessions_persistance.py — A85 : snapshots de sessions (TTL, ids, permissions, corruption).\"\"\"\nfrom __future__ import annota … [4650 caractères tronqués]`
+
+  ```
+test_sans_fichier_et_ttl_borne (tools.tests.interactions.test_sessions_persistance.TestSessionsPersistance.test_sans_fichier_et_ttl_borne) ... ok
+test_snapshot_corrompu_refuse (tools.tests.interactions.test_sessions_persistance.TestSessionsPersistance.test_snapshot_corrompu_refuse) ... ok
+test_ttl_ids_permissions_et_suppression (tools.tests.interactions.test_sessions_persistance.TestSessionsPersistance.test_ttl_ids_permissions_et_suppression) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.009s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ A89 — Sous-agent machine d'interaction aléatoire ; attente du commit A39/A61/A74/A78
+
+- **subagent** `{"description": "A89 machine interaction aléatoire", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A89 : créer UNIQUEMENT `tools/tests/interactions/test_machine_interaction.py` (unittest stdlib, français, déterministe, rapide <8 s). Ne modifie AUCUN autre f … [2300 caractères tronqués]`
+
+  ```
+started subagent 7252db5e-a5e4-4bde-94d3-9cb9f6f1b485
+  ```
+
+- **job_output** `{"job_id": "bash-569", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/rapport.md
+ create mode 100644 reports/i10e-securite.json
+ create mode 100644 reports/rapport-i10e-securite.md
+ create mode 100644 tools/interfaces/audit_securite.py
+ create mode 100644 tools/interfaces/catalogue.py
+ create mode 100644 tools/tests/interactions/test_audit_securite.py
+ create mode 100644 tools/tests/interactions/test_catalogue.py
+ create mode 100644 tools/tests/interactions/test_drvm_modeles.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent da92c962-7778-4d5d-b28d-f90e6ded486a sent a message: 
+Mission A65 terminée (aucun commit).
+
+Fichiers modifiés/créés (uniquement autorisés) :
+- MODIFIÉ tools/interfaces/serveur.py
+- MODIFIÉ tools/interfaces/console.py
+- CRÉÉ tools/tests/interactions/test_hotes_reseau.py
+
+Implémentation :
+- creer_serveur(..., hotes_supplementaires: list[str] | None = None) valide/normalise chaque entrée avant toute ouverture de socket : chaîne non vide, sans espace, sans « :// », sans « / » ; accepte nom d'hôte, IP, IPv6 crochetée `[::1]` (et son `:port`), retire un éventuel `:port` via `_nom_hote`, passe en minuscules. ValueError sur entrée invalide. Défaut None ⇒ `srv.hotes_autorises` exactement `HOSTS_AUTORISES` ; sinon `frozenset(HOSTS_AUTORISES | normalisés)`.
+- Handler : `_hote_ok` (Host comparé via `_nom_hote`) et `_origine_ok` (Origin `urlparse.hostname`) lisent `getattr(self.server, "hotes_autorises", HOSTS_AUTORISES)`.
+- servir(..., hotes_supplementaires=None) lit `DRAVE_HOTES` (virgules, entrées vides ignorées) si None, puis transmet à creer_serveur. Le message de démarrage liste les hôtes ajoutés (`hôtes+...`).
+- CLI serveur et `console serve` : option `--hotes "a.local,b.local"` (split virgules), `--hote` bind inchangé défaut 127.0.0.1, aide claire mentionnant `DRAVE_HOTES`. `S._decouper_hotes` partagé.
+
+Comportement vérifié par test_hotes_reseau.py (10 tests) :
+- défaut : Host evil.example → 403 HOTE_REFUSE ; Origin http://evil.example POST → 403 ORIGINE_REFUSEE ; allowlist = HOSTS_AUTORISES.
+- avec ["exemple.local","10.0.0.5"] : Host exemple.local / exemple.local:8765 / 10.0.0.5 → 200 ; Origin http://exemple.local et http://exemple.local:8080 POST → 200 ; Host evil.example(:8765) → 403 ; Origin http://evil.example → 403 ; 127.0.0.1/localhost(:port) → 200.
+- valeurs invalides "", "http://x", "a/b", "a b" → ValueError.
+- `DRAVE_HOTES="a.local, ,b.local,"` capté comme ["a.local","b.local"].
+- `python3 -m tools.interfaces.serveur --help` et `console serve --help` mentionnent `--hotes` ; parseur console expose `--hotes`.
+
+Sorties exactes :
+`python3 -m unittest tools.tests.interactions.test_hotes_reseau tools.tests.interactions.test_api_contrats tools.tests.interactions.test_interfaces tools.tests.interactions.test_audit_securite tools.tests.interactions.test_ui_exemples -v`
+→ Ran 28 tests in 6.964s / OK (les 10 test_hotes_reseau ok, api_contrats 9 ok, interfaces 3 ok, audit_securite 3 ok, ui_exemples 3 ok).
+`bash tools/porte-interfaces.sh`
+→
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 8 tests
+  ✅ porte commandes verte : 34 commandes, enveloppe et codes
+✅ porte interfaces verte
+
+Limites : `Origin` reste limité au schéma http (comportement existant non changé) ; IPv6 non crocheté sans port conservé tel quel ; aucune modification docs/journal/roadmap/AGENTS/tests existants ; autres fichiers modifiés dans le dépôt appartiennent aux autres sessions et n'ont pas été touchés.
+
+### 👤 Utilisateur
+
+Background subagent da92c962-7778-4d5d-b28d-f90e6ded486a finished and will do no further work unless you send it more.
+Its closing message:
+Mission A65 terminée, sans commit.
+
+**Fichiers modifiés/créés**
+- Modifié `tools/interfaces/serveur.py`
+- Modifié `tools/interfaces/console.py`
+- Créé `tools/tests/interactions/test_hotes_reseau.py`
+
+**Comportement**
+- `creer_serveur(..., hotes_supplementaires=None)` valide les entrées (`ValueError` sur `""`, `http://x`, `a/b`, `a b`, etc.), normalise en minuscules via `_nom_hote` (retire un `:port`), accepte noms, IP et `[::1]`, et fixe `srv.hotes_autorises = frozenset(HOSTS_AUTORISES | normalisés)` ; `None` laisse exactement `HOSTS_AUTORISES`.
+- `_hote_ok` et `_origine_ok` lisent `getattr(self.server, "hotes_autorises", HOSTS_AUTORISES)`.
+- `servir(..., hotes_supplementaires=None)` lit `DRAVE_HOTES` (virgules, entrées vides ignorées) puis transmet.
+- CLI serveur et `console serve` : `--hotes "a.local,b.local"`, aide claire ; `--hote` bind inchangé à `127.0.0.1`.
+
+**Sorties exactes**
+```
+python3 -m unittest tools.tests.interactions.test_hotes_reseau \
+  tools.tests.interactions.test_api_contrats \
+  tools.tests.interactions.test_interfaces \
+  tools.tests.interactions.test_audit_securite \
+  tools.tests.interactions.test_ui_exemples -v
+----------------------------------------------------------------------
+Ran 28 tests in 6.964s
+
+OK
+```
+```
+bash tools/porte-interfaces.sh
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 8 tests
+  ✅ porte commandes verte : 34 commandes, enveloppe et codes
+✅ porte interfaces verte
+```
+
+**Limites**
+- `Origin` reste limité au schéma `http` (comportement existant).
+- IPv6 non crocheté sans port est conservé tel quel.
+- Aucun autre fichier touché ; les autres modifications du dépôt appartiennent aux autres sessions.
+
+### 👤 Utilisateur
+
+Agent 27892486-c04a-4907-8399-16325de0a4e4 sent a message: 
+Mission A62 terminée, tout vert, aucun commit.
+
+Résultat : 6 formats / 9 modules.
+Formats : console-texte, html, json-rsn, markdown, xml, csv.
+Modules : format.console-texte, format.html, format.json-rsn, format.markdown, format.xml, format.csv, action.morpion, action.maths, action.traduction.
+
+Implémentation :
+- tools/interactions/formats.py : ajout class Csv(FormatBase) id "csv" (csv.reader strict + csv.writer QUOTE_MINIMAL, io.StringIO(newline="") en lecture et écriture, lineterminator="\n", en-tête exact type,valeur, lignes TITRE/PARAGRAPHE/ITEM en 2 colonnes, TITRE unique en premier, refus nommés FORMAT_ILLISIBLE pour en-tête invalide/largeur/type inconnu/titre absent/dupliqué/ordre invalide/csv cassé, csv.Error/ValueError/TypeError rattrapés). score_detection = 0.9 si première ligne non vide après lstrip == "type,valeur", sinon 0.0. Ajout "csv": Csv dans _CLASSES ; docstrings 5→6 formats.
+- tools/interactions/formats.json : entrée csv (description RFC 4180, capacités true, refus habituels).
+- tools/interactions/modules.json : module format.csv, domaine presentation.csv, formats ["csv"].
+- tools/interactions/modules.py : porte attend 9 modules et boucle formats inclut csv.
+- Tests mis à jour : test_formats.py (liste 6 formats), test_modules.py (9 modules + route csv + substitution format.csv/format.xml), test_proprietes_formats.py (FORMATS_ATTENDUS + csv, surfaces corrompues csv, surface vide csv), test_invariants_registres.py (FORMATS_PILOTES + csv, 6 formats).
+- Nouveau : tools/tests/interactions/test_format_csv.py (rendu exact, vide, lecture/miroir/empreinte, échappement virgule/guillemet/\n/\r/\r\n, chaînes vides, détection et non-régression console/xml/html/markdown/json, refus nommés, contrôle négatif).
+
+Sorties exactes (dernier run final) :
+1) python3 -m unittest tools.tests.interactions.test_formats test_modules test_format_csv test_proprietes_formats test_invariants_registres test_fuzz_adversarial -v
+   -> Ran 54 tests in 0.749s / OK
+2) bash tools/porte-format.sh
+   === PORTE I01 — BLOC FORMAT ===
+     ✅ tests Ran 6 tests
+     ✅ porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés
+   ✅ porte format verte
+3) bash tools/porte-modules.sh
+   === PORTE I05 — MODULES ===
+     ✅ tests Ran 6 tests
+     ✅ porte modules verte : 9 modules, domaine D, routage et substitution
+   ✅ porte modules verte
+4) bash tools/porte-corpus-interactions.sh
+   === PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+     ✅ tests Ran 2 tests
+     ✅ porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)
+   ✅ porte corpus interactions verte
+5) bash tools/porte-i07-robustesse.sh
+   === PORTE I07 ROBUSTESSE — CORPUS ÉLARGI ET FOLDS ===
+     ✅ tests Ran 3 tests
+     ✅ porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.1667 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60
+   ✅ porte robustesse I07 verte
+6) python3 -m tools.interactions.formats --mesure /tmp/a62-i01.json
+     mesure formats : 24 documents × 6 formats
+     miroir 144/144 · invariance 24/24 · fuites 0 · collisions 0
+     sonde format 0.1667 (hasard 0.1667) · sonde classe 1.0 (hasard 0.5)
+     refus justes 6/6
+     écrit : /tmp/a62-i01.json
+7) python3 -m tools.interactions.modules --mesure /tmp/a62-i05.json
+     mesure modules : 9 modules (6 formats, 3 actions)
+     routes 9/9 · domaines 9/9 · hors domaine 2/2
+     substituables 18/18 · contrat différent 1/1 · refus justes 7/7
+     écrit : /tmp/a62-i05.json
+8) python3 -m tools.interactions.corpus_interactions --mesure /tmp/a62-i07.json
+     corpus : 12 docs × 6 formats = 72 surfaces · invariance 12/12 · collisions 0
+     sondes : format 0.1667 (hasard 0.1667) · fuite 1.0 · classe 1.0 · mélangée 0.0
+     actions : 36/36 interprétations · parité 12/12 · refus 6/6
+     écrit : /tmp/a62-i07.json
+9) python3 -m tools.interactions.corpus_interactions --mesure-robustesse /tmp/a62-i07r.json
+     robustesse I07 : 60 docs × 3 classes × 5 folds
+     format moyen 0.1667 (max 0.1667) · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60 · collisions 0
+     contrôles 6/6 · actions 36/36 · parité 12/12
+     écrit : /tmp/a62-i07r.json
+
+Fichiers modifiés (8) : tools/interactions/formats.py, tools/interactions/formats.json, tools/interactions/modules.json, tools/interactions/modules.py, tools/tests/interactions/test_formats.py, tools/tests/interactions/test_modules.py, tools/tests/interactions/test_proprietes_formats.py, tools/tests/interactions/test_invariants_registres.py. Fichier créé : tools/tests/interactions/test_format_csv.py. Aucun autre fichier touché (les modifications préexistantes d'autres sessions dans docs/journal/reports/tools/interfaces/tests restent hors de mon diff). Aucun commit. porte-natif-multisurface non lancée comme demandé.
+
+Limites / remarques :
+- La détection CSV est fixée à 0.9 par spec ; ConsoleTexte reste à 0.95 sur toute ligne commençant « TITRE: », donc un CSV multi-ligne dont un champ quoté contient une ligne commençant « TITRE: », « PARAGRAPHE: » ou « ITEM: » serait détecté console-texte en mode auto. Le corpus de propriétés (graine 20261216) n'est pas concerné et tous les tests de détection passent. Je n'ai pas modifié les autres détecteurs.
+- csv.reader strict=True attrape les guillemets non fermés (csv.Error) mais reste permissif de Python csv sur certains guillemets en champ non quoté ; non renforcé au-delà de la spec « csv.reader strict ».
+- Les surfaces CSV écrites utilisent \n comme lineterminator ; la lecture accepte aussi \r\n comme fins de ligne tout en préservant \r,\n,\r\n dans les champs quotés.
+
+### 👤 Utilisateur
+
+Background subagent 27892486-c04a-4907-8399-16325de0a4e4 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Réponse finale et rapport de mission A62
+
+Mission A62 terminée — **6 formats / 9 modules**, tout vert, aucun commit.
+
+## Chiffres exacts des 4 JSON
+- `/tmp/a62-i01.json` : 24 documents × 6 formats, miroir 144/144, invariance 24/24, fuites 0, collisions 0, sonde format 0.1667 (hasard 0.1667), sonde classe 1.0 (hasard 0.5), refus justes 6/6.
+- `/tmp/a62-i05.json` : 9 modules (6 formats, 3 actions), routes 9/9, domaines 9/9, hors domaine 2/2, substituables 18/18, contrat différent 1/1, refus justes 7/7.
+- `/tmp/a62-i07.json` : 12 docs × 6 formats = 72 surfaces, invariance 12/12, collisions 0, sonde format 0.1667 (hasard 0.1667), fuite 1.0, classe 1.0, mélangée 0.0, actions 36/36, parité 12/12, refus 6/6.
+- `/tmp/a62-i07r.json` : 60 docs × 3 classes × 5 folds, format moyen 0.1667 (max 0.1667), fuite min 1.0, classe min 1.0, mélangée max 0.0, invariance 60/60, collisions 0, contrôles 6/6, actions 36/36, parité 12/12.
+
+## Sorties exactes
+- `unittest` demandé : **Ran 54 tests in 0.749s — OK**.
+- `porte-format.sh` : `porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés` — tests Ran 6.
+- `porte-modules.sh` : `porte modules verte : 9 modules, domaine D, routage et substitution` — tests Ran 6.
+- `porte-corpus-interactions.sh` : `porte corpus verte : 12 docs × 6 formats, 12 actions × 3 surfaces, sondes format=0.1667 / classe=1.0 (fuite attrapée 1.0)` — tests Ran 2.
+- `porte-i07-robustesse.sh` : `porte robustesse I07 verte : 60 docs, 3 classes, 5 folds · format max 0.1667 · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60` — tests Ran 3.
+
+## Fichiers modifiés / créé
+Modifiés : `formats.py`, `formats.json`, `modules.json`, `modules.py`, `test_formats.py`, `test_modules.py`, `test_proprietes_formats.py`, `test_invariants_registres.py`.
+Créé : `tools/tests/interactions/test_format_csv.py`.
+Aucun autre fichier touché, aucun commit, `porte-natif-multisurface` non lancée.
+
+## Limites
+- Score CSV fixé à 0.9 ; un CSV multi-ligne dont un champ quoté contient une ligne commençant `TITRE: ` reste détecté `console-texte` (0.95) en mode auto — non rencontré sur le corpus de propriétés, autres détecteurs inchangés.
+- `csv.reader(strict=True)` refuse les guillemets non fermés, mais conserve la permissivité Python sur certains guillemets en champ non quoté, conformément à la spec.
+- Écriture en `lineterminator="\n"` ; lecture accepte aussi `\r\n` tout en préservant `\r`, `\n`, `\r\n` dans les champs quotés.
+
+### 🤖 Assistant
+
+⏵ Intégration A62 (CSV, 6 formats/9 modules), A65 (allowlist hôtes), A85 (tests sessions) et mesure I09 6 formats
+
+- **bash** `{"command": "python3 -m tools.interactions.natif_multisurface --mesure /tmp/i09_6f.json && python3 -m tools.interactions.drvm_modeles --mesure /tmp/i09c_6f.json", "description": "Measure I09 and DRVM models with six formats", "run_in_background": true}`
+
+  ```
+started background job bash-594
+  ```
+
+- **bash** `{"command": "cp /tmp/a62-i01.json reports/i01-formats.json; cp /tmp/a62-i05.json reports/i05-modules.json; cp /tmp/a62-i07.json reports/i07-corpus-interactions.json; cp /tmp/a62-i07r.json reports/i07-robustesse.json\npython3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s … [8519 caractères tronqués]`
+
+  ```
+reports/rapport-i01-formats.md:98:**A17 — format XML (16/12)** : 5ᵉ format pilote `xml` (schéma fermé `document`/`titre`/`paragraphes`/`liste`, échappement strict `& < >` et `\r` → `&#13;`, détection par préfixe `<?xml`/`<document`) + module `format.xml` (8 modules). I01 **120/120** miroirs, invariance 24/24, sonde format **0,2** (hasard 0,2), refus 6/6.
+reports/rapport-i05-modules.md:18:**A17 — module `format.xml` (16/12)** : 5ᵉ format XML ajouté au registre ; **8 modules** (5 formats, 3 actions), **8/8** routes, **8/8** domaines, **18/18** substitutions (10 paires de formats + 3 paires d'actions), refus 7/7.
+reports/rapport-i07-corpus-interactions.md:1:# I07 — Corpus et sondes : invariance 12/12, sonde format 0,2 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0
+reports/rapport-i07-robustesse.md:5:> stratifiés de 12) × 6 formats = **360 surfaces** ; **invariance 60/60**, **0 collision** ;
+docs/pilotage/backlog/I07-corpus-sondes.md:30:0 collision ; sonde format **0,2** (fuite injectée **1,0**), sonde classe **1,0** (mélangée
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage A62 et documentation A65/A85 ; attente mesure I09 6 formats
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: return False\n    p.write_text(s.replace(old,new),encoding='utf-8'); return True\nrep('reports/rapport-i07-corpus-interactions.md',\"sonde format 0,2 ( … [3226 caractères tronqués]`
+
+  ```
+2026-12-16 13:54 EST
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la mesure I09/I09b sur 6 formats et de A89
+
+- **job_output** `{"job_id": "bash-594", "wait": true, "timeout_ms": 180000}`
+
+  ```
+N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  N1 format — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.3333 → classique
+  N2 classe — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N3 politique — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : /tmp/i09_6f.json
+work/n2h/base-propre.drvm N1 format 1.0 vs 0.3333→classique · N2 classe 1.0 vs 0.5→classique · N3 politique 1.0 vs 0.5→classique appels=20
+work/n2k/base-multi.drvm N1 format 1.0 vs 0.1667→classique · N2 classe 1.0 vs 1.0→classique · N3 politique 1.0 vs 0.5→classique appels=20
+work/n2j/base-nonambigu.drvm N1 format 1.0 vs 0.3333→classique · N2 classe 1.0 vs 0.5→classique · N3 politique 1.0 vs 1.0→classique appels=20
+contrôles {'aucun_ne_bat_classique': True, 'blocages_nommes': True}
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [422 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 7252db5e-a5e4-4bde-94d3-9cb9f6f1b485 sent a message: 
+Mission A89 terminée — aucun commit, seul fichier créé : `tools/tests/interactions/test_machine_interaction.py`.
+
+**Fichier créé** : `tools/tests/interactions/test_machine_interaction.py` (unittest stdlib, français, déterministe).
+**Seed** : 20261216.
+**Séquences / transitions** : 60 séquences de 15–25 événements (budgets : 3×15, 7×16, 20×9, 50×20) ; 1160 événements/transitions évalués (367 créations d'état : 323 ok, 837 refus), + 2 rejeux canoniques par séquence.
+**Temps** : 0,783 s au total en shell (unittest : 0,683 s) — < 8 s.
+**Contrôles exigés** : enveloppe/schema/ok/etat/refus nommés, graphe interne (parent, statut, empreinte, id unique, budget.noeuds), états terminaux (non-annulation refusée), déterminisme via `json.dumps(sort_keys=True)` sur deux sessions fraîches, séquences vide et 1 événement, contrôle négatif explicite événement sans `type` → `EVENEMENT_INVALIDE`.
+
+**Commande** : `python3 -m unittest tools.tests.interactions.test_machine_interaction -v`
+
+**Sortie exacte** :
+```
+test_controle_negatif_evenement_sans_type (tools.tests.interactions.test_machine_interaction.TestMachineInteraction.test_controle_negatif_evenement_sans_type) ... ok
+test_determinisme_deux_sessions_fraiches (tools.tests.interactions.test_machine_interaction.TestMachineInteraction.test_determinisme_deux_sessions_fraiches) ... ok
+test_machine_aleatoire (tools.tests.interactions.test_machine_interaction.TestMachineInteraction.test_machine_aleatoire) ... FAIL
+test_sequences_vides_et_un_evenement (tools.tests.interactions.test_machine_interaction.TestMachineInteraction.test_sequences_vides_et_un_evenement) ... ok
+
+======================================================================
+FAIL: test_machine_aleatoire (tools.tests.interactions.test_machine_interaction.TestMachineInteraction.test_machine_aleatoire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_machine_interaction.py", line 419, in test_machine_aleatoire
+    self.fail(violations.resume())
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 327 violation(s) — 60 séquences, seed=20261216 :
+  - budget_noeuds (327 occurrence(s)) : seed=20261216 séquence=0 max_noeuds=3 position=9 événement={"format": "commande-console", "surface": "jouer case:1", "type": "demande"} : état='s5' statut='epuise' budget.noeuds=4 max_noeuds=3 (attendu <= 3)
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.683s
+
+FAILED (failures=1)
+```
+
+**Bug réel détecté (produit non corrigé, test laissé en échec comme demandé)** :
+- `budget_noeuds` : `_nouvel_etat` fixe `budget.noeuds = self._seq - 1` ; lorsque le budget est atteint, l'état `epuise` créé dépasse `max_noeuds` (327 occurrences dans la campagne, toutes même cause).
+  - Campagne : seed=20261216, séquence=0 (0-based), max_noeuds=3, position=9 (1-based), événement `{"format": "commande-console", "surface": "jouer case:1", "type": "demande"}` ; attendu `budget.noeuds <= 3`, obtenu `état='s5' statut='epuise' budget.noeuds=4 max_noeuds=3`.
+  - Repro minimale : `Session(max_noeuds=3)` + 4 demandes valides successives (`jouer case:0` … `jouer case:3`, format `commande-console`) → à la 4e : refus `BUDGET_DEPASSE`, état `s5` `epuise` avec `budget.noeuds=4 > 3`.
+- Aucun autre bug : pas d'exception, pas d'état sans parent, pas d'empreinte modifiée après refus sans transition, pas de non-déterminisme ; statuts, ids, parents et états terminaux conformes.
+
+Aucun autre fichier modifié par moi (`git status` montre par ailleurs des fichiers déjà modifiés/untracked par d'autres sessions, non touchés), aucun commit.
+
+### 👤 Utilisateur
+
+Background subagent 7252db5e-a5e4-4bde-94d3-9cb9f6f1b485 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A89 terminée, résultat transmis à l'agent parent.
+
+- **Fichier créé** : `tools/tests/interactions/test_machine_interaction.py` (aucun autre fichier modifié, aucun commit).
+- **Seed** : `20261216`.
+- **Séquences / transitions** : 60 séquences de 15–25 événements (budgets 3, 7, 20, 50), soit 1160 événements/transitions évalués.
+- **Temps** : 0,783 s au total (unittest : 0,683 s).
+- **Contrôle négatif** : événement sans `type` → `EVENEMENT_INVALIDE`, empreinte et id inchangés.
+- **Bug produit détecté, non corrigé, test laissé en échec** : `budget.noeuds > max_noeuds` sur l'état `epuise` créé quand le budget est atteint (ex. `max_noeuds=3` → `budget.noeuds=4`, `s5 epuise`). 327 occurrences, même cause.
+- **Sortie exacte** : 3 tests OK (`controle_negatif`, `determinisme`, `sequences_vides_et_un_evenement`), `test_machine_aleatoire` en `FAIL` avec le détail du bug `budget_noeuds` (seed=20261216, séquence=0, position=9, attendu `<= 3`, obtenu `4`).
+- **Aucun autre bug** : pas d'exception, pas d'état sans parent, pas d'empreinte modifiée après refus sans transition, pas de non-déterminisme.
+
+### 🤖 Assistant
+
+⏵ Correction du bug réel A89 : l'état `epuise` dépasse `max_noeuds`
+
+- **bash** `{"command": "sed -n 88,125p tools/interactions/interaction.py; grep -n \"budget\\|epuise\\|max_noeuds\" tools/tests/interactions/test_interaction.py tools/tests/interactions/test_proprietes_core.py | head -30", "description": "Inspect interaction state creation and budget handling"}`
+
+  ```
+class Session:
+    """Une session d'interaction : un état courant, une pile d'états, un budget."""
+
+    def __init__(self, max_noeuds: int = 50) -> None:
+        if not isinstance(max_noeuds, int) or max_noeuds < 1:
+            raise Refus("BUDGET_INVALIDE", "max_noeuds doit être un entier >= 1")
+        self.max_noeuds = int(max_noeuds)
+        self._seq = 0
+        self._etats: dict[str, dict] = {}
+        self._pile: list[str] = []
+        etat = self._nouvel_etat(None, [], "ouvert", 0, [], "racine")
+        self._courant = etat["id"]
+        self._pile.append(self._courant)
+
+    def _nouvel_etat(self, parent: str | None, candidats: list[dict], statut: str,
+                     profondeur: int, justification: list[str], origine: str) -> dict:
+        self._seq += 1
+        sid = f"s{self._seq}"
+        self._etats[sid] = {
+            "id": sid, "parent": parent, "profondeur": int(profondeur),
+            "budget": {"noeuds": self._seq - 1, "max": self.max_noeuds},
+            "statut": statut, "candidats": candidats,
+            "frontiere": [sid], "justification": list(justification),
+            "empreinte": empreinte_etat(candidats),
+            "origine": origine,
+        }
+… [2344 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 78,92p tools/tests/interactions/test_interaction.py; sed -n 745,775p tools/tests/interactions/test_proprietes_core.py", "description": "Inspect existing budget/epuise expectations"}`
+
+  ```
+self.assertFalse(r3["ok"])
+        self.assertEqual(r3["refus"]["code"], "SESSION_ARRETEE")
+
+    def test_budget(self):
+        s = I.Session(max_noeuds=1)
+        s.evenement({"type": "demande", "surface": "jouer case:0", "format": "commande-console"})
+        r = s.evenement({"type": "demande", "surface": "jouer case:1", "format": "commande-console"})
+        self.assertFalse(r["ok"])
+        self.assertEqual(r["refus"]["code"], "BUDGET_DEPASSE")
+        self.assertEqual(r["etat"]["statut"], "epuise")
+
+    def test_refus_et_rejeu(self):
+        cas = [
+            (I.Session(), {"type": "confirmation", "confirme": True}, "CONFIRMATION_SANS_ATTENTE"),
+            (I.Session(), {"type": "choix", "choix": "c1"}, "CHOIX_SANS_ATTENTE"),
+        self.assertEqual(r_ann["etat"]["parent"], etat_interrompu["parent"])
+        self.assertEqual(r_ann["etat"]["candidats"], [])
+
+        # epuise : budget dépassé ; aucun retour silencieux à un état actif
+        sb = I.Session(max_noeuds=1)
+        self.assertTrue(sb.evenement(_demande_morpion(0))["ok"])
+        rb = sb.evenement(_demande_morpion(1))
+        self.assertFalse(rb["ok"], rb)
+        self.assertEqual(rb["refus"]["code"], "BUDGET_DEP
+… [1111 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A89 (`budget.noeuds` borné), rapports I09 6 formats, puis vérifications
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfrom pathlib import Path\n# fix budget clamp\np=Path('tools/interactions/interaction.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('\"budget\": {\"noeuds\": self._seq - 1, \"max\": self.max_noeuds},',\n            '\"budget\": {\"noeuds\": min(self._s … [5498 caractères tronqués]`
+
+  ```
+tests code=0 OK
+extra code=0 OK
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 5 : 3 sous-agents (détection CSV, fuzz HTTP, chaîne de promotions) + portes
+
+- **subagent** `{"description": "A91 detection CSV prioritaire", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A91 : corriger l'ambiguïté de détection CSV vs console-texte signalée en A62, avec tests.\n\nCONTRAINTES STRICTES :\n- Fichiers que tu peux MODIFIER/CRÉER  … [2275 caractères tronqués]`
+- **subagent** `{"description": "A92 fuzz HTTP robustesse", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A92 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_http.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit  … [1999 caractères tronqués]`
+- **subagent** `{"description": "A94 chaine promotions versionnée", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A94 : créer UNIQUEMENT `tools/tests/interactions/test_chaines_promotion.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fic … [2423 caractères tronqués]`
+
+  ```
+started subagent 5fc55d93-42d3-4b27-85b1-e61458a0fd31
+  ```
+
+
+  ```
+started subagent b68b9cee-c3d1-4e83-9043-d5058b949f0d
+  ```
+
+
+  ```
+started subagent a770d9a9-a563-4375-a182-055959be2456
+  ```
+
+- **bash** `{"command": "bash tools/porte-natif-multisurface.sh", "description": "Run I09 native gate with six formats", "run_in_background": true}`
+
+  ```
+started background job bash-605
+  ```
+
+- **bash** `{"command": "for p in format modules corpus-interactions i07-robustesse interfaces i10b-parite i12 action interaction; do out=$(bash tools/porte-$p.sh 2>&1); echo \"$p code=$? $(printf '%s\\n' \"$out\" | tail -1)\"; done", "description": "Run fast programme I gates with six formats", "timeoutMs": 24 … [5 caractères tronqués]`
+
+  ```
+format code=0 ✅ porte format verte
+modules code=0 ✅ porte modules verte
+corpus-interactions code=0 ✅ porte corpus interactions verte
+i07-robustesse code=0 ✅ porte robustesse I07 verte
+interfaces code=0 ✅ porte interfaces verte
+i10b-parite code=0 ✅ porte I10b verte
+i12 code=0 ✅ porte I12 verte
+action code=0 ✅ porte action verte
+interaction code=0 ✅ porte interaction verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A62 CSV, A65 hôtes, A85 sessions, A89 interaction + correctif budget
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; python3 tools/revue_documentation.py 2>&1 | tail -2; git add tools/interactions/formats.py tools/interactions/formats.json tools/interactions/modules.py tools/interactions/modules.json tools/interactions/interaction.py tool … [1708 caractères tronqués]`

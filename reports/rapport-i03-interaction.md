@@ -65,6 +65,15 @@ rejouées, 18 scénarios de refus sans effet sur l'état courant, 2 refus-transi
 `test_interaction.py`), parents/statuts/empreintes, statuts terminaux, invariance d'empreinte
 finale malgré des refus intercalés ; 0,062 s, aucun bug produit.
 
+**A89 — machine d'interaction aléatoire (16/12)** : `test_machine_interaction.py` (seed
+20261216, 60 séquences de 15–25 événements, **1 160 transitions** dont 367 créations d'état et
+837 refus, budgets 3/7/20/50) vérifie enveloppes/refus nommés, graphe (parent, statut, empreinte,
+id unique, budget), états terminaux, déterminisme de rejeu et contrôle négatif
+(`EVENEMENT_INVALIDE`). Il a révélé un **bug réel** : à budget atteint, l'état `epuise` créé
+avait `budget.noeuds = max_noeuds + 1` (ex. `max_noeuds=3` → `noeuds=4`, 327 occurrences) ;
+**corrigé** dans `interaction.py` par `budget.noeuds = min(seq - 1, max_noeuds)` ; 4 tests
+A89 + `test_interaction` + `test_proprietes_core` verts après correctif.
+
 ## Limites nommées
 
 - Pas de session multi-utilisateur ni de persistance (I12 plus tard).

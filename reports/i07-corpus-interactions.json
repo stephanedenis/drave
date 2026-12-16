@@ -8,27 +8,33 @@
    "html",
    "json-rsn",
    "markdown",
-   "xml"
+   "xml",
+   "csv"
   ],
-  "surfaces": 60,
+  "surfaces": 72,
   "paires_equivalentes_ok": 12,
   "paires_negatives": 66,
   "collisions": 0
  },
  "sondes": {
   "format": {
-   "n_train": 40,
-   "n_test": 20,
+   "n_train": 48,
+   "n_test": 24,
    "classes": [
     "console-texte",
+    "csv",
     "html",
     "json-rsn",
     "markdown",
     "xml"
    ],
-   "exactitude": 0.2,
-   "hasard": 0.2,
+   "exactitude": 0.1667,
+   "hasard": 0.1667,
    "previsions": [
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
     "console-texte",
     "console-texte",
     "console-texte",
@@ -52,38 +58,43 @@
    ]
   },
   "format_fuite": {
-   "n_train": 40,
-   "n_test": 20,
+   "n_train": 48,
+   "n_test": 24,
    "classes": [
     "console-texte",
+    "csv",
     "html",
     "json-rsn",
     "markdown",
     "xml"
    ],
    "exactitude": 1.0,
-   "hasard": 0.2,
+   "hasard": 0.1667,
    "previsions": [
     "console-texte",
     "html",
     "json-rsn",
     "markdown",
     "xml",
+    "csv",
     "console-texte",
     "html",
     "json-rsn",
     "markdown",
     "xml",
+    "csv",
     "console-texte",
     "html",
     "json-rsn",
     "markdown",
     "xml",
+    "csv",
     "console-texte",
     "html",
     "json-rsn",
     "markdown",
-    "xml"
+    "xml",
+    "csv"
    ]
   },
   "classe": {

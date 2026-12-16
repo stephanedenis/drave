@@ -81,6 +81,22 @@
     "FORMAT_ILLISIBLE",
     "CORPS_INVALIDE"
    ]
+  },
+  {
+   "id": "csv",
+   "version": 1,
+   "description": "CSV RFC 4180 strict : en-tête type,valeur, lignes TITRE/PARAGRAPHE/ITEM en deux colonnes, quoting minimal standard.",
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ]
   }
  ]
 }

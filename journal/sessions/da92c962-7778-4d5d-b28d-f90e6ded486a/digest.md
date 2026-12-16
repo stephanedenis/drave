@@ -447,3 +447,192 @@ CODE=$?
 exit "$CODE"
   ```
 
+### 🤖 Assistant
+
+⏵ Implémentation de l'allowlist d'hôtes dans serveur.py et console.py
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "old_string": "def _nom_hote(valeur: str) -> str:\n    v = (valeur or \"\").strip().lower()\n    if not v:\n        return \"\"\n    if v.startswith(\"[\"):\n        return v.split(\"]\", 1)[0] + \"]\"\n     … [2465 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "old_string": "    def _hote_ok(self) -> bool:\n        hote = self.headers.get(\"Host\")\n        if not hote:\n            return False\n        return _nom_hote(hote) in HOSTS_AUTORISES\n\n    def _origin … [1004 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "old_string": "def creer_serveur(hote: str = \"127.0.0.1\", port: int = 0, jeton: str | None = None,\n                  limite_requetes: int = 0, fenetre_s: float = 60.0,\n                  socle_path: str | … [1907 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "old_string": "def servir(hote: str = \"127.0.0.1\", port: int = 8765, jeton: str | None = None,\n           limite_requetes: int = 0, fenetre_s: float = 60.0,\n           socle_path: str | None = None, sess … [3805 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "old_string": "def main(argv: list[str] | None = None) -> int:\n    ap = argparse.ArgumentParser(description=__doc__)\n    ap.add_argument(\"--hote\", default=\"127.0.0.1\")\n    ap.add_argument(\"--port\",  … [2975 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de --hotes au serveur de la console
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "old_string": "    schema = \"https\" if s.tls else \"http\"\n    print(f\"drave-interfaces sur {schema}://{hote}:{s.server_address[1]} · API /api/v1 · UI /\"\n          + (\" · jeton requis\" if (jeton or j … [721 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", "old_string": "    srv = sous.add_parser(\"serve\", help=\"serveur HTTP local (API + UI)\", parents=[commun])\n    srv.add_argument(\"--hote\", default=\"127.0.0.1\")\n    srv.add_argument(\"--port\", type=i … [730 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", "old_string": "    if args.commande == \"serve\":\n        from tools.interfaces import serveur as S\n        S.servir(args.hote, args.port, jeton=args.jeton,\n                 limite_requetes=args.limite_re … [732 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du test unittest dédié aux hôtes réseau
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_hotes_reseau.py", "content": "#!/usr/bin/env python3\n\"\"\"test_hotes_reseau.py — A65 : allowlist d'hôtes supplémentaires (Host/Origin).\n\nVérifie que l'allowlist par défaut reste stricte (`127.0.0.1`, `lo … [11445 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_hotes_reseau.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests demandés et de la porte interfaces
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_hotes_reseau tools.tests.interactions.test_api_contrats tools.tests.interactions.test_interfaces tools.tests.interactions.test_audit_securite tools.tests.interactions.test_ui_exemples -v", "description": "Run targeted interaction tests v … [31 caractères tronqués]`
+
+  ```
+drave-interfaces sur http://127.0.0.1:12345 · API /api/v1 · UI /
+  audit sécurité : 13/13
+  écrit : /tmp/tmpia_uevyv/mesure.json
+[stderr]
+test_01_defaut_refuse_hote_et_origine_inconnus (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_01_defaut_refuse_hote_et_origine_inconnus) ... ok
+test_02_allowlist_accepte_hotes_declares (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_02_allowlist_accepte_hotes_declares) ... ok
+test_03_allowlist_accepte_origines_declarees (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_03_allowlist_accepte_origines_declarees) ... ok
+test_04_allowlist_garde_les_refus (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_04_allowlist_garde_les_refus) ... ok
+test_05_loopback_toujours_accepte (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_05_loopback_toujours_accepte) ... ok
+test_06_entrees_invalides_levent_valueerror (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_06_entrees_invalides_levent_valueerror) ... ok
+test_07_normalisation_et_fusion (tools.tests.interactions.test_hotes_reseau.TestHotesReseau.test_07_normalisation_et_fusion) ... ok
+test_08_env_drave_hotes_est_lu (
+… [2813 caractères tronqués]
+  ```
+
+- **bash** `{"command": "bash tools/porte-interfaces.sh", "description": "Run interfaces gate script", "timeoutMs": 300000}`
+
+  ```
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 8 tests
+  ✅ porte commandes verte : 34 commandes, enveloppe et codes
+✅ porte interfaces verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du diff et des fichiers touchés
+
+- **bash** `{"command": "git status --short; git diff --stat -- tools/interfaces/serveur.py tools/interfaces/console.py; git diff -- tools/interfaces/serveur.py tools/interfaces/console.py", "description": "Review diff of modified interface files"}`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/89d5748e-3e0e-4a77-abbd-33ccc48bec9f/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/caa1d860-f7e4-449f-8f49-4def4ab86dab/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+A  reports/i10e-securite.json
+M  reports/rapport-i10-interfaces.md
+A  reports/rapport-i10e-securite.md
+ M tools/interactions/formats.json
+ M tools/interactions/formats.py
+ M tools/interactions/modules.json
+ M tools/interactions/modules.py
+A  tools/interfaces/audit_securite.py
+A  tools/interfaces/catalogue.py
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+A  tools/tests/interactions/test_audit_securite.py
+A  tools/tests/interactions/test_catalogue.py
+A  tools/tests/interactions/test_drvm_modeles.py
+ M tools/tests/interactions/test_formats.py
+ M tools/tests/interactions/test_invariants_registres.py
+ M tools/tests/interactions/test_modules.py
+ M tools/tests/interactions/test_proprietes_forma
+… [11011 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat au parent et synthèse finale
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A65 terminée (aucun commit).\n\nFichiers modifiés/créés (uniquement autorisés) :\n- MODIFIÉ tools/interfaces/serveur.py\n- MODIFIÉ tools/interfaces/console.py\n- CRÉÉ tools/tests/interactions/test_hotes_reseau.py\n\nImplémentat … [2697 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Mission A65 terminée, sans commit.
+
+**Fichiers modifiés/créés**
+- Modifié `tools/interfaces/serveur.py`
+- Modifié `tools/interfaces/console.py`
+- Créé `tools/tests/interactions/test_hotes_reseau.py`
+
+**Comportement**
+- `creer_serveur(..., hotes_supplementaires=None)` valide les entrées (`ValueError` sur `""`, `http://x`, `a/b`, `a b`, etc.), normalise en minuscules via `_nom_hote` (retire un `:port`), accepte noms, IP et `[::1]`, et fixe `srv.hotes_autorises = frozenset(HOSTS_AUTORISES | normalisés)` ; `None` laisse exactement `HOSTS_AUTORISES`.
+- `_hote_ok` et `_origine_ok` lisent `getattr(self.server, "hotes_autorises", HOSTS_AUTORISES)`.
+- `servir(..., hotes_supplementaires=None)` lit `DRAVE_HOTES` (virgules, entrées vides ignorées) puis transmet.
+- CLI serveur et `console serve` : `--hotes "a.local,b.local"`, aide claire ; `--hote` bind inchangé à `127.0.0.1`.
+
+**Sorties exactes**
+```
+python3 -m unittest tools.tests.interactions.test_hotes_reseau \
+  tools.tests.interactions.test_api_contrats \
+  tools.tests.interactions.test_interfaces \
+  tools.tests.interactions.test_audit_securite \
+  tools.tests.interactions.test_ui_exemples -v
+----------------------------------------------------------------------
+Ran 28 tests in 6.964s
+
+OK
+```
+```
+bash tools/porte-interfaces.sh
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 8 tests
+  ✅ porte commandes verte : 34 commandes, enveloppe et codes
+✅ porte interfaces verte
+```
+
+**Limites**
+- `Origin` reste limité au schéma `http` (comportement existant).
+- IPv6 non crocheté sans port est conservé tel quel.
+- Aucun autre fichier touché ; les autres modifications du dépôt appartiennent aux autres sessions.
+

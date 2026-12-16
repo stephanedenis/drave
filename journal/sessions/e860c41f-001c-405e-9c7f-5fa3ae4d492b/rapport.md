@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 6.2 h |
+| Durée | 6.3 h |
 | Tours | 9 |
-| Messages | 450 |
-| Appels d'outils | 584 |
+| Messages | 468 |
+| Appels d'outils | 600 |
 | Fichiers touchés | 108 |
-| Commandes | 355 |
-| Sous-agents | 21 |
-| Commits | 36 |
+| Commandes | 364 |
+| Sous-agents | 24 |
+| Commits | 37 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*126 appels d'outils.* Actions notables :
+*142 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 88 autres
+- … et 100 autres
 
 **Synthèse produite :**
 
-⏵ A89 — Sous-agent machine d'interaction aléatoire ; attente du commit A39/A61/A74/A78
+⏵ Lecture porte native I09 6 formats et état du commit A62/A65/A85/A89
 
 ## 3. Travail accompli
 
@@ -561,6 +561,9 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A62 format CSV pilote
 - tour 9 — A65 allowlist hotes reseau
 - tour 9 — A89 machine interaction aléatoire
+- tour 9 — A91 detection CSV prioritaire
+- tour 9 — A92 fuzz HTTP robustesse
+- tour 9 — A94 chaine promotions versionnée
 
 ### Commandes exécutées (échantillon)
 
@@ -604,7 +607,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 315 autres
+- … et 324 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -788,4 +791,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — A44 shell console 6 tests, A46 schémas annotation v1/v2 (@version), A48 exemples Markdown/promotion/session du guide" 2>&1 | tail -8
 - Programme I — A40 propriétés promotion (20 corpus, 60 promotions), A42 contrats API HTTP (9 tests, 44 requêtes), A54 erreurs DRVM (4 tests), A56 --min-contenus 
 - Programme I — A39 audit sécurité 13/13 (3 tests), A61 catalogue 5/8/3/34/31, A74 test comparateur DRVM, A78 exemple XML guide" 2>&1 | tail -8
+- Programme I — A62 CSV (6 formats, 9 modules, I01 144/144, I05 9/9+18/18, I07 72 surfaces, robustesse 360), A65 allowlist hôtes (--hotes/DRAVE_HOTES), A85 sessio
 
