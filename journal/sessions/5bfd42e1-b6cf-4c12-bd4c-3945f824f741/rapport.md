@@ -9,12 +9,12 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 29.9 h |
 | Tours | 6 |
-| Messages | 686 |
-| Appels d'outils | 836 |
+| Messages | 689 |
+| Appels d'outils | 839 |
 | Fichiers touchés | 17 |
-| Commandes | 680 |
+| Commandes | 681 |
 | Sous-agents | 5 |
-| Commits | 33 |
+| Commits | 34 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -259,7 +259,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*134 appels d'outils.* Actions notables :
+*137 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +275,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 113 autres
+- … et 114 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit riche
+⏵ Attente du commit final de l’état
 
 ## 3. Travail accompli
 
@@ -355,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 640 autres
+- … et 641 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -536,4 +536,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — N1 neural q28 : surface→RSN1 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical à lr 5e-5 16k ; 5ᵉ gabarit 99,4 % ; gabarit tenu 83,5 % ; bout en bout
 - N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour" 2>&1 | tail -3
 - N1 neural — corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, mais 1–3/61 exact hors gabarits (parse 88–95 %
+- État — budget 2 000 mots après le résultat N1 neural" 2>&1 | tail -2 && git push origin s/v7 2>&1 | tail -1; ps -p $(cat work/portes/lancer_passe_nuit.pid) -o p
 

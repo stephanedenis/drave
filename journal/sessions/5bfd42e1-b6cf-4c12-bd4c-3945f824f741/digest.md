@@ -19326,3 +19326,44 @@ started background job bash-877
 ⏵ Attente du commit riche
 
 - **job_output** `{"job_id": "bash-877", "timeout_ms": 180000, "wait": true}`
+
+  ```
+écrit /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n1-neural.json evals: 73 runs: 23
+  revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 anomalie(s) :
+     · 2001 mots > budget 2 000
+  ✅ 6282 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+3n 0 PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, m
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit riche
+
+- **job_output** `{"job_id": "bash-877", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 64224f670] N1 neural — corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, mais 1–3/61 exact hors gabarits (parse 88–95 %) ; négatif naturel documenté
+ 17 files changed, 1246 insertions(+), 34 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Trim final d’un mot, commit/push, vérification du planificateur de passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**N1 neural q28 (nuit 15→16/12).**\",\"**N1 neural q28 (16/12).**\")\np.write_text(t)\nPY\npython3 tools/verifie_en_cours.p … [403 caractères tronqués]`
+
+  ```
+started background job bash-878
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit final de l’état
+
+- **job_output** `{"job_id": "bash-878", "timeout_ms": 180000, "wait": true}`

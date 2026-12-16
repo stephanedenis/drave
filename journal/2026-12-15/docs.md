@@ -4,13 +4,20 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 17:41 | `d4b8397ec` | N — prérequis tools/structures documenté (rôles), erreur claire de composition sans le sous-module | `modele-natif-3-niveaux.md`, `en-cours.md`, `README.md` (+12) |
 | 18:16 | `e3d13a445` | N1 neural — préparation : corpus synthétique surface→RSN1, SFT q28/34M, évaluations (exact, lexical, gabarit, bout en bout, QA) | `README.md`, `distribue.md`, `docs.md` (+10) |
 | 22:35 | `f15b56e15` | N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour | `modele-natif-3-niveaux.md`, `en-cours.md`, `natif-plan.md` (+17) |
+| 23:21 | `64224f670` | N1 neural — corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, mais 1–3/61 exact hors gabarits (parse 88–95 %) ; négatif naturel documenté | `modele-natif-3-niveaux.md`, `en-cours.md`, `README.md` (+14) |
+
+## Chiffres du jour
+
+`99,17 %` · `95 %`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
