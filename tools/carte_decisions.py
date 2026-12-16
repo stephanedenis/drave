@@ -24,10 +24,10 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import verifie_backlog as vb  # noqa: E402
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
-LARGEUR, HAUTEUR = 1240, 760
-COULOIRS = (("A", "le moteur"), ("B", "l'intelligence"), ("N", "le natif"), ("R", "le lecteur"))
-COULEUR = {"A": "#24558f", "B": "#b26a00", "N": "#2e7d32", "R": "#6a1b9a"}
-FOND = {"A": "#eaf1fb", "B": "#fdf3e3", "N": "#eaf5ea", "R": "#f3e8f8"}
+LARGEUR, HAUTEUR = 1560, 760
+COULOIRS = (("A", "le moteur"), ("B", "l'intelligence"), ("N", "le natif"), ("R", "le lecteur"), ("I", "les interactions"))
+COULEUR = {"A": "#24558f", "B": "#b26a00", "N": "#2e7d32", "R": "#6a1b9a", "I": "#176b6b"}
+FOND = {"A": "#eaf1fb", "B": "#fdf3e3", "N": "#eaf5ea", "R": "#f3e8f8", "I": "#e9f6f6"}
 STATUT = {"mesurée": ("#eeeeee", "#555555"), "prête": ("#c8e6c9", "#2e7d32"),
           "en cours": ("#ffe0b2", "#b26a00"), "partiel": ("#ffe0b2", "#b26a00"),
           "spécifiée": ("#f5f5f5", "#666666"), "bloquée": ("#ffcdd2", "#b03a2e"),
@@ -138,7 +138,7 @@ def carte(noeuds: dict, niveau: dict, frontier: list[str], chemin: list[str]) ->
     elements.insert(0, f'<text x="24" y="30" font-family="{POLICE}" font-size="15" '
                        f'font-weight="bold" fill="#1a1a1a">La carte de décision des chantiers</text>')
     elements.insert(1, f'<text x="24" y="48" font-family="{POLICE}" font-size="9" fill="#555555">'
-                       f'quatre couloirs · la verticale est la PROFONDEUR DE DÉPENDANCE, pas le '
+                       f'cinq couloirs · la verticale est la PROFONDEUR DE DÉPENDANCE, pas le '
                        f'temps · vert = peut démarrer (frontière) · orange = en cours · '
                        f'gris = mesuré · rouge = bloqué · pointillé rouge = dépendance entre '
                        f'chantiers · encadré rouge = chemin critique</text>')
@@ -148,7 +148,7 @@ def carte(noeuds: dict, niveau: dict, frontier: list[str], chemin: list[str]) ->
                        f'chemin critique : {" → ".join(chemin)}</text>')
     titre = ("La carte de décision des chantiers — la profondeur de dépendance comme axe, "
              "les sources de blocage nommées")
-    desc = (f"Quatre couloirs (A le moteur, B l'intelligence, N le natif, R le lecteur) ; les "
+    desc = (f"Cinq couloirs (A le moteur, B l'intelligence, N le natif, R le lecteur, I les interactions) ; les "
             f"{len(noeuds)} items du backlog y sont placés par leur profondeur de dépendance, "
             f"pas par une date. La frontière ({len(frontier)} items) est encadrée en vert : ce "
             f"qui peut démarrer maintenant. Les sources de blocage externes sont nommées en bas. "

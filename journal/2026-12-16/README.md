@@ -5,20 +5,23 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**2 commits** · **1 session(s)** · **2 thème(s)**
+**3 commits** · **4 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | memoire | 1 | [memoire.md](memoire.md) |
-| portes | 1 | [portes.md](portes.md) |
+| portes | 2 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 38.0 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `11f02c31-4065-40b6-bd24-e973433a94a3` | — | 2026-12-16 07:40 | 0.0 h | [rapport](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/rapport.md) · [digest](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 39.2 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `bc3c0b97-cae0-4773-921d-ef27c8285461` | Cohérence de la documentation et recommandations | 2026-10-27 08:56 | 1199.8 h | [rapport](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/rapport.md) · [digest](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 1.6 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -26,6 +29,7 @@
 |---|---|---|
 | 00:28 | `634d9b1fb` | N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99 |
 | 02:28 | `114af41ee` | Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, melange 104 s) ; porte-tableaux corrigée au 16/12 et rejouée verte ; porte-trois-niveaux verte (test N1 neural 4/4) |
+| 07:29 | `f650c7164` | Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/400, hors gabarits 2/61 (riche 1–3/61), QA neural ~15 % vs N3 100 % ; passe complète 99 portes, 96 vertes |
 
 ## Le récit de la journée (écrit à la main)
 

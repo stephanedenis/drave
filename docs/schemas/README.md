@@ -20,7 +20,7 @@
 | [jeux-symboliques.svg](jeux-symboliques.svg) | surface → RSN-jeu → décision, l'étage 2 ne voit jamais la surface | [les jeux](../theorie/jeux-symboliques.md) |
 | [arbre-referents.svg](arbre-referents.svg) | l'arbre syntaxique d'une phrase d'Alice et les liens référents-référés en pointillés | [la fiche S](../../reports/rapport-s-arbre-referents.md) |
 | [format-flux.svg](format-flux.svg) | l'en-tête DRVF de 79 octets et le contrat d'activation | [le format](../implantation/format-flux.md) |
-| [backlog-dependances.svg](backlog-dependances.svg) | le graphe des dépendances du backlog A/B/N/R, par couche | [le graphe](../pilotage/backlog/dependances.md) |
+| [backlog-dependances.svg](backlog-dependances.svg) | le graphe des dépendances du backlog A/B/N/R/I, par couche | [le graphe](../pilotage/backlog/dependances.md) |
 
 ## Les schémas de la couche heuristique
 

@@ -1,7 +1,7 @@
-# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, cinq programmes et trois lignes
 
-> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
-> lignes **S** (structures), **L** (bloc langue), **D** (données).
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R), les
+> **interactions** (I) — et les lignes **S** (structures), **L** (bloc langue), **D** (données).
 > L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
 > contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
 >
@@ -18,18 +18,19 @@
   **committé** ; tant qu'il ne l'est pas, il reste dans la liste.
 - **DSH ne reste jamais en attente** : chaque ligne a une **prochaine action** ; si elle est bloquée, on prend la
   suivante. La file d'attente n'existe pas : il y a toujours un chantier non bloqué à faire avancer.
-- **Un seul plan, quatre programmes** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
-  **A** (moteur), **B** (intelligence), **N** (natif) et **R** (lecteur). A et B sont l'existant ; N est la ligne
-  native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
+- **Un seul plan, cinq programmes** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
+  **A** (moteur), **B** (intelligence), **N** (natif), **R** (lecteur) et **I** (interactions : formats, actions,
+  socle sémantique). A et B sont l'existant ; N est la ligne native ; R donne une cible mesurable aux deux autres ;
+  I étend la neutralité de la RSN aux formats, actions et interactions. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
   chantier, pas le document entier.
 
 ### Lire les identifiants (nouveau lecteur)
 
 | ce que vous lisez | ce que ça veut dire |
 |---|---|
-| **A, B, N, R** | les quatre **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur |
+| **A, B, N, R, I** | les cinq **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur, I les interactions (formats, actions, socle sémantique) |
 | **S, L, D** | les trois **lignes rattachées** : S les structures, L le bloc langue, D les données |
-| **A6.2, B13, R0.7** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 |
+| **A6.2, B13, R0.7, I0.1** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 ; I0.1 = l'item 1 de la phase I0 |
 | **J4** | l'**or de rôles** (semaine 2) : la référence annotée des rôles, second annotateur **0,71 (F1)**, **arbitrage des désaccords** à faire ; les identifiants `J…` sont des **tâches de session**, propres à une semaine |
 | **W2, T132** | des **tâches de session** (tagger, pensée) ; une fiche dans le backlog ou le journal, pas un chantier |
 | **palier 1** | le premier barreau d'échelle du natif : un modèle de **100–150 M**, **3–6 Go** de données ; le critère est le **banc** (« 50 octets cohérents sur 3 prompts », répétition ≤ 3), pas la PPL ([le plan natif](natif-plan.md)) |
@@ -51,6 +52,7 @@ dans [`reports/README.md`](../../reports/README.md).
 | **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est levé (32,5 ; JW 26,7) mais le `z` ne porte que 1,5–2,6 points ; **B13** : **183/183 portes** (T0–T178 ; T132/T133 2/5), gold neuronal POS **0,9415**, cascade **0,6130/0,7574/1,0**, gold réel 432 **0,9065/0,4598/0,5633/0,9954** ([en-cours](en-cours.md)) | **B13** : le **gold de pensée** (à définir, T15) ; **T132/T133** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or de rôles) |
 | **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28 ; 15/12 : aléatoire 2,9612, lr 2e-4 2,8170 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consignes courtes **exact 35/40** avec terminateur `\n` (142 M ; 34 M 28/40 ; vus 40/40), règles inédites 0/20 ; **N4.10** règles vues 20/20, 98/98, tenues 0/20, 0/98 ; **N6.6f numpy+Rust** (16/16, 11 cas) ; **modèle 3 niveaux** (22/22, porte 99 ; N1 réel 28/64) ; **N1 neural q28** : 100 % aléa (1000/1000) / 99,28 % lexical (1382/1392) à 5e-5 16k, 5ᵉ gabarit 99,4 %, gabarit tenu 83,5 %, bout en bout 400/400, hors gabarits 2/61 ; QA neural 15 % ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)) ; **N5 est gelé** ; **session Mémoire & pont close le 13/12** (`9a4f27c3` : N5-k, pont FR, sonde 3B — trois fiches, trois JSON) | **le critère du palier 1 à réécrire** (banc mesuré : 0,715/0,539 contre 0,188/0,067 ; 0/3 de cohérence) ; la **porte propre** : reste **0,1835** (corpus plus large) ; **N6.6f numpy+Rust** (11 cas, 16/16 ; reste `v14`, `preuve`) ; **critère palier 1 v3 mesuré** : q28 **PASSE 2/3 graines** (73 M/34 M 0/3) ; **N4.9** arrêt **35/40 exact**, règles inédites 0/20 ; **N4.10** split règle 0/20 zéro-shot ; **N1 neural** branché (q28) ; garder N2/N3 symboliques ; **N1 neural sur texte réel** |
 | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5 familles ≥ 90 %) ; **R0.7** : 398 langues, 0,9687 ; **W2** tagger 402 **0,9643**, H50 **0,8607** ; **W5** restitution v3 : gold S 144/144, rôles 18/18 ([fiche](../../reports/rapport-restitution-v3.md)) ; **T1–T6** produit exploitable ([bilan](../../reports/rapport-bilan-exploitable.md)) | **J4 — l'or de rôles** ; **Panini** (26 signatures) ; R2/R3 attendent N5/N4 |
+| **I — les interactions** | formats, actions, interaction, socle neutre (Panini-FS), interfaces console/API/UI | 🔬 **planification (16/12)** : 12 fiches I01–I12, 2 contrats P0 prêts (I01 `BlocFormat`, I02 `RSN-action`), graphe 49 fiches ; charte [programme I](programme-i.md) | **I01 et I02** : contrats, schémas et portes (parallèle) ; puis I03 (interaction) et I10 (interfaces) |
 | **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types, 56 tests ; **19/19 verdicts `/paragraphes`** (11 acceptés, 8 exclus) ; **migration `/` faite** (324/369 à profondeur) ; **rétro-traduction** 9/9 | les **référents** ; l'alignement de la rétro-traduction |
 | **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309/0,8226/0,8784**, fusion réparée **0,9954** ; **UDHR 418/438** ; **J3.2** Panini 5/21 langues, Glottolog 21/21 ; **J7.1** famille 66,1 %, sœurs 0,619 vs 0,0445 ([fiche](../../reports/rapport-retrieval-familles.md)) ; pragmatique neuronale et r353 **faits** (04/11) | la **signature V14 des 21 langues** |
 | **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81,2 Go, **8 Ko 0**) ; **PDF** (1 927 doc., 322 Mo) ; **documents** (3 384 doc., 8 Ko 2,07 %) ; **OCR** (20 livres, 8 Ko 0 ; [CEGEP](../theorie/glossaire/entrees/cegep.md) 91 scans, 60 doc.) ; **genres** ; **3/4 traductions restantes** vérifiées (Métamorphose DE, Orgueil DE, Frankenstein DE ; candidates sous `work/`) ([fiche](../../reports/rapport-livres-traductions-restantes.md)) | **l'OCR est clos** (seuil 50) ; **intégrer les 3 candidats DE dans `data/`** (propriétaire) ; **Dracula FR bloquée** (aucune source libre) ; Les Misérables et Vingt mille lieues |
@@ -67,6 +69,11 @@ dans [`reports/README.md`](../../reports/README.md).
 
 L'ordre est **la valeur / le coût**, pas la date. L'**état courant** est dans [`en-cours.md`](en-cours.md) ;
 la file « jamais en attente » est plus bas.
+
+- **I — les interactions (nouveau, 16/12)** : **I01** `BlocFormat` et **I02** `RSN-action`
+  (P0, libres, parallèles) mènent le programme ; puis I03 (interaction), I10 (interfaces),
+  I05 (modules), I11 (morpion, maths, traduction), I06–I08 (socle Panini-FS), I09 (natif
+  multi-surfaces), I12 (adaptateurs lourds). Charte : [`programme-i.md`](programme-i.md).
 
 1. **A — A6.2 : clos pour le matériel actuel** — le flux (**16,6 Mo**), le **chronomètre par couche**, le **compteur d'octets** (**1,097 Go/jeton**), les **frontières** (**3 584 o/jeton**) et la **trace v3** (**2,12 %**, +0,12 % de PPL) sont mesurés ; reste le **HC** (négatif nommé : pas de V4.1 local) ; **A5.4** :
    M0/M1 faits, **NIC installée (10/12, x8, 2 × 40G)** ; **G3 (PHY 40G)** puis le ring. **Listes** : clos — le pas décide, le format vit par le bus.
@@ -329,6 +336,32 @@ rapide, graphe de document, gist, mesures et blocs structurels.
 
 ---
 
+## Programme I — Les interactions (formats, actions, socle sémantique)
+
+**Charte : [le programme I](programme-i.md)** — phases I0–I4, lois, dépendances, risques ; **théorie :
+[`interactions-modules.md`](../theorie/interactions-modules.md)** ; **plan détaillé :
+[`plan-interactions.md`](plan-interactions.md)** ; **contrats : [`backlog/index.md`](backlog/index.md)
+§ programme I**.
+
+**La cible** : étendre la neutralité déjà acquise par la RSN (langues, jeux) aux **formats de
+présentation**, aux **actions** et à l'**interaction**, et brancher le **socle sémantique neutre**
+(Panini-FS : noyau + NIPADA + patchs, **sans** objectif de compression) sur l'hôte Drave. I ne
+remplace ni A, ni B, ni N, ni R : il les compose.
+
+| # | chantier | état | prochaine action |
+|---|---|---|---|
+| **I0** | les contrats : I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | 🔬 **planification faite** (fiches écrites ; I01, I02 prêtes, P0) | **I01 et I02** : contrat, schéma, porte `porte-format` / `porte-action` ; puis I03, I10, I05 |
+| **I1** | les premiers modules : I11 cas d'usage pilotes (morpion, maths, traduction honnête) · I04 exécuteur · I07 corpus et sondes | ⏳ | après I0 : trois tranches verticales en console/API/UI ; permissions et effets ; corpus et sondes |
+| **I2** | le socle Panini-FS : I06 registre d'objets neutres, dictionnaire versionné, patchs · I08 promotion par le fait et versions | ⏳ | API de registre (pas FUSE) ; fidélité, déterminisme, traçabilité ; patch → candidat → version |
+| **I3** | le natif multi-surfaces : I09 ports N1/N2/N3 par format et action, A/B classique vs neuronal | ⏳ | après I1/I2 : corpus + A/B sur la même RSN ; N5 gelé |
+| **I4** | les adaptateurs lourds : I12 FUSE, OntoWave, réseau, multi-utilisateur | ⏳ | plus tard, seulement sur un usage réel mesuré |
+
+**Ce que I ne fait pas** : pas de modèle monolithique, pas de course au taux de compression, pas de
+logique dans l'UI, aucun GPU avant I09. Les cinq lois (format = surface ; action jamais exécutée
+sans vérification ; refus nommé ; rejeu ; la compression n'est pas le critère) sont dans la charte.
+
+---
+
 ## Ce que les deux entropies changent (22-23/11)
 
 > Théorie : [`docs/theorie/deux-entropies.md`](../theorie/deux-entropies.md). L'entropie **alignée** (support, blocs,
@@ -351,7 +384,7 @@ poids ; confondre coût d'exécution et coût de stockage.
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
 
-- **non bloqué, à faire** : **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
+- **non bloqué, à faire** : **I01**, **I02** (le programme I) ; **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
   **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
   **L** (la pragmatique, r353) ;
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;
@@ -388,7 +421,7 @@ Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante �
 - **N — détail mesuré** : [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md) (176 lignes,
   archive).
 - **Les fiches** : [`reports/README.md`](../../reports/README.md) et [`reports/INDEX.md`](../../reports/INDEX.md).
-- **Le graphe des dépendances** : [`backlog/dependances.md`](backlog/dependances.md) — 43 arêtes dures,
+- **Le graphe des dépendances** : [`backlog/dependances.md`](backlog/dependances.md) — 65 arêtes dures,
   3 plafonds, la [frontière](../theorie/glossaire/entrees/frontiere.md) et les sous-items.
 - **Le récit daté** : [`journal/`](../../journal/README.md) ; le journal des décisions de la roadmap est dans
   [`journal/2026-10-27/decisions-roadmap.md`](../../journal/2026-10-27/decisions-roadmap.md).

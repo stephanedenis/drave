@@ -8,13 +8,14 @@
 
 | | |
 |---|---|
-| [la vision](vision.md) — le bus d'événements, les blocs, l'hybridation, ce qu'elle refuse | |
+| [la vision](vision.md) — le bus, les blocs, l'hybridation | |
 | [la RSN à trois niveaux](rsn-3-niveaux.md) — le noyau, les faits, les affirmations | [le rapport](../../reports/rapport-rsn.md) |
 | [l'interface de la RSN](rsn-interface.md) — cinq verbes, six paradigmes, la substitution | [les comparables](../../reports/rapport-rsn-comparables.md) |
 | [la mission](../methode/mission.md) — les deux programmes, l'ordre des priorités | |
 | [l'état](../pilotage/en-cours.md) — ce qui est en cours, les chiffres qui comptent, les questions | |
-| [la roadmap](../pilotage/roadmap.md) — programmes A, B, N, R, lignes S, L, D, file « jamais en attente » | |
-| [la lecture rapide](lecture-rapide.md) · [le backlog](../pilotage/backlog/index.md) — 14 techniques, 5 couches, une fiche par fonctionnalité | |
+| [la roadmap](../pilotage/roadmap.md) — programmes A, B, N, R, I, lignes S, L, D | |
+| [le programme I](interactions-modules.md) — formats, actions, interaction, socle neutre (Panini-FS) | |
+| [la lecture rapide](lecture-rapide.md) · [le backlog](../pilotage/backlog/index.md) — une fiche par fonctionnalité | |
 | [la mémoire de travail](memoire-de-travail.md) — écho, structure, filtre ; ce que « retenir » veut dire | [les fiches](../../reports/rapport-r21-gist.md) |
 | [les portes](../pilotage/references-non-regression.md) — les passes complètes, les repères | |
 | [le glossaire](glossaire.md) — le vocabulaire non négociable | |

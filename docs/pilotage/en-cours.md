@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 07 h 30 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
+**Mis à jour : 2026-12-16, 09 h 17 HNE (**programme I** planifié, 12 fiches ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -27,10 +27,24 @@
 - **Objectif final** : un run de nuit non-FPGA lancé.
 - **Stratégie** : une seule implémentation (`rsn_blocs`), porte, fiche.
 - **Ce qu'elle fait** : N6.6f livré (11/11, porte 8 cas) ; prépare la nuit.
-- **Ce que font les autres** : rien (session unique).
+- **Ce que font les autres** : `e860c41f` (programme I), territoires disjoints.
 - **Prochaine action** : journée du 15/12 (plan dans `plan.md`) — N2 contrôles 142 M, N4 arrêt, critère v3, N6.6f suite, A8.3, D.
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/).
+
+### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(active)*
+
+- **Id** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — [`plan.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md).
+- **Rôle** : **Programme I** — formats, actions, interactions, socle sémantique neutre (Panini-FS).
+- **Plan** : charte [`programme-i.md`](programme-i.md) · plan [`plan-interactions.md`](plan-interactions.md) · 12 fiches I01–I12.
+- **Ambition** : formats et actions = surfaces comme les langues.
+- **Stratégie** : contrats d'abord (I01, I02), classique, zéro dépendance ; Panini-FS = socle neutre, pas compression ; le natif après corpus et A/B.
+- **Objectif final** : I0–I3 livrés et mesurés.
+- **Ce qu'elle fait** : planification détaillée (théorie, charte, plan, 12 fiches).
+- **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
+- **Prochaine action** : **I01** `BlocFormat` et **I02** `RSN-action` — contrats, schémas et portes.
+- **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
+- **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 
 ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)*
 
@@ -48,11 +62,13 @@
 
 ## Ce qui est en cours
 
-**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir 12/12+20/20 + 25/25 variantes + questions 24/24 + réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes multi-sauts, 24 questions, **hors gold 20/20 + 3/3**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` verte ; manifeste ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Programme I — les interactions (16/12).** Nouveau plan à grande échelle : **formats, actions, interactions, socle sémantique neutre** (Panini-FS sans objectif de compression). **Charte** [`programme-i.md`](programme-i.md) · **plan détaillé** [`plan-interactions.md`](plan-interactions.md) · **12 fiches I01–I12** ([index](backlog/index.md)) · **théorie** [`interactions-modules.md`](../theorie/interactions-modules.md). Prochaine action : **I01** `BlocFormat` et **I02** `RSN-action` (P0, parallèles).
 
-**N1 neural q28.** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; hors gabarits 1–3/61 (riche 99,17 %) ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+**Modèle natif à 3 niveaux (15/12).** **N1** 12/12, miroir 12/12+20/20, questions 24/24, réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes et 24 questions, hors gold 20/20 + 3/3, sans surface ; `porte-trois-niveaux` verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
-**N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
+**N1 neural q28.** SFT surface→`RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; 8k 992/1000, 1342/1392 ; gabarit tenu 83,5 % ; bout en bout **400/400** ; hors gabarits 1–3/61 ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+
+**N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64, décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61, fuite langue 100 % ([fiche](../../reports/rapport-n1-surface.md)).
 
 **N6.6f — manifeste + Rust (15/12).** `--rsn-entree` rend le document Python **octet pour octet** (3 articles, **16/16**), `porte-rsn` **11 cas**, `cargo test` **167 verts** ([fiche](../../reports/rapport-rsn-manifeste-rust.md)).
 
@@ -62,26 +78,24 @@
 
 **N4.10 — split par règle (15/12).** 2 règles vues (1 000 paires) : **20/20** et **98/98 exacts** sur elles ; **2 règles tenues : 0/20 et 0/98** (zéro-shot) ; toutes règles 16/20, 19/20, 98/98 ([fiche](../../reports/rapport-n4-10-split-regles.md)).
 
-**N2 — porte propre (15/12).** **2,6835** (test 2,7368 ; reste **0,1835**) ; contrôles : **142 M aléatoire 2,9612**, **lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M palier 1 2,9303 ; le **prior q28** porte le gain ([fiche](../../reports/rapport-n2-porte-propre-142m.md)).
+**N2 — porte propre (15/12).** **2,6835** (test 2,7368 ; reste **0,1835**) ; contrôles : 142 M aléatoire 2,9612, lr 2e-4 2,8170, 34 M 2,7551, 73 M 2,8533/2,9303 ; le **prior q28** porte le gain ([fiche](../../reports/rapport-n2-porte-propre-142m.md)).
 
-**N4.9 — consignes courtes (15/12).** Terminateur `\n` : **exact 35/40** au 142 M (0/40 sans), **28/40** au 34 M ; 40/40 vus ; **règles inédites 0/20** ; 5 échecs accentués ([fiche](../../reports/rapport-n4-9-terminateur.md)).
+**N4.9 — consignes courtes (15/12).** Terminateur `\n` : **exact 35/40** au 142 M (0/40 sans), 28/40 au 34 M ; vus 40/40 ; **règles inédites 0/20** ([fiche](../../reports/rapport-n4-9-terminateur.md)).
 
 **N — critère palier 1 v3 (15/12).** Pré-enregistré ; **q28 142 M PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle), **73 M et 34 M refusés 0/3**, contrôles refusés ([fiche](../../reports/rapport-palier1-critere-v3.md)).
 
-**A5.4 — 3/4 JTAG, 3 cartes saines, lien down (14/12).** **3/4** FT232H (`1-3.1`, `1-3.3`, `1-3.4`) ; `1-3.2` échoue sur le port 2 du hub (« câble ? »). Les **3 cartes joignables sont saines** : `1-3.1`, `1-3.3`, `1-3.4` = **0xA5A501E6** (TX stable ; `1-3.1` débloquée). NIC **carrier 0** (down/up, forçage 40G : rien) ; optique `p6p1` **2/4**, `p6p2` **3/4**. Reste : câble `1-3.2`, sens **NIC→FPGA**, **DAC/CDR**. [USB](../../reports/rapport-usb-4-liens.md) · [NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+**A5.4 — 3/4 JTAG, 3 cartes saines, lien down (14/12).** `1-3.1`, `1-3.3`, `1-3.4` = **0xA5A501E6** (`1-3.2` : port 2 du hub, « câble ? »). NIC **carrier 0** ; optique `p6p1` 2/4, `p6p2` 3/4. Reste : câble `1-3.2`, sens **NIC→FPGA**, **DAC/CDR** ([NIC](../../reports/rapport-nic-40g-hauru.md) · [40G](../../reports/rapport-ring-40g-phy.md)).
 
-**R2.1 (04/12).** Concurrents adjacents **100 %**, absents **94,4 %**, séparés **4,4 %** ; filtre d'entités **88,3 %** à 118 jetons contre **10,0 %** document ([fiche](../../reports/rapport-r21-gist.md)).
+**R2.1 (04/12).** Adjacents **100 %**, absents 94,4 %, séparés 4,4 % ; filtre **88,3 %** à 118 jetons contre 10,0 % document ([fiche](../../reports/rapport-r21-gist.md)).
 
-**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
-
-**A6.2 — clos (14/12).** Chronomètre par couche, experts 1,097 Go/jeton, coupe 12+12 +0,4 %, trace v3 +0,12 % PPL, lot 32 ÷4,4 de flux ([fiche](../../reports/rapport-chrono-couches.md)).
+**A6.2 — clos (14/12).** Flux : 16,6 Mo écrits et 502,7 Mio lus (0,53 Go), trace sans effet PPL ; experts 1,097 Go/jeton en RAM, coupe 12+12 +0,4 %, trace v3 +0,12 % PPL, lot 32 ÷4,4 ([flux](../../reports/rapport-flux-a6.2.md) · [chrono](../../reports/rapport-chrono-couches.md)).
 
 **Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres.
 
-**Phase D — le RAG (30/11).** 50 questions : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; contenu : **100/84/96 %**, maillon faible le **passage** (22/25) ; FR/DE non acquis, 14 B instable ([fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de.md)).
+**Phase D — le RAG (30/11).** 50 questions : retrieval@3 **70 %**, réponse@1 60 %, citation@1 58 %, fidélité@1 98 % ; maillon faible le **passage** (22/25) ([fiche](../../reports/rapport-banc-rag.md)).
 
 
-**N6.7 (29/11).** Table 14 → 7 : anglais **0,403** (p 0,0008), 7 textes OCR **0,511** (p 0,0005), **gelée** (`737a72d6…`) ([fiche](../../reports/rapport-pont-dhatu-v14.md)).
+**N6.7 (29/11).** Table 14 → 7 : anglais **0,403**, OCR 7 textes **0,511** (p 0,0005), **gelée** ([fiche](../../reports/rapport-pont-dhatu-v14.md)).
 
 ## Les chiffres de l'état
 
@@ -92,7 +106,7 @@
 | portes | **99** (dont `porte-trois-niveaux` le 15/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **1079** / **1564** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **139** (hors archive et README) | `docs/**/*.md` |
+| documents de `docs/` | **154** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
 | dernière passe | **16/12 02 h 27** : passe complète **99/99**, 2 rouges **tolérées** (`indice` 851 s, `melange` 104 s), `porte-tableaux` (page datée du 15/12) **corrigée au 16/12** et rejouée verte ; `porte-trois-niveaux` verte dans la passe | `work/portes/nuit-1612/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
@@ -108,32 +122,31 @@ externes** et la **prochaine action**.
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural q28** (100 % aléatoire / 99,28 % lexical ; bout en bout 400/400) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
+| **I — les interactions** | **I01, I02** | aucun | **I01** `BlocFormat` + **I02** `RSN-action` : contrats, schémas, portes ; puis I03, I10 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
-| **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
+| **Backlog — graphe** | **49 fiches, 65 arêtes, 5 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
 
 
 ## Ce qui reste
 
-**N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
-mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
-OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
-**N** : modèle natif **3 niveaux fonctionnels** (22/22) ; **N1 neural q28** : 100 % aléatoire, 99,28 % lexical, 8k 99,2 / 96,4 %, gabarit tenu 83,5 %, bout en bout 400/400, hors gabarits 2/61 ; QA neural ~15 % vs N3 100 % ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; **critère v3** q28 **2/3** ; N1 réel **28/64**, neutre **61/64**.
-**A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local) ; **A8.3e** lot aligné (0,00 %), défaut à trancher.
+**N6.7** : table gelée ; reste la déclaration par un **tiers** et les OCR **français**. **Listes** : clos (le pas d'apprentissage décide ; le format vit par le bus).
+**N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** 100 % / 99,28 % ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
+**A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** ; **A8.3e** défaut à trancher.
+**I** : programme I planifié (12 fiches) — **I01** `BlocFormat` et **I02** `RSN-action` (contrats, schémas, portes) ; I06–I08 socle Panini-FS ; I09 natif multi-surfaces après corpus/A-B.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 gold de pensée (à définir, T15) ; T132/T133 ; B10.3. **Panini** : 26 signatures V14. **L** : signature V14 des 21 langues.
-**D** : **3/4 traductions restantes** vérifiées (DE) à intégrer dans `data/` ; **Dracula FR bloquée** ; livres Wikisource, Gutenberg.
-**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; **pousser** (décision humaine).
-**Sessions** : **Listes et Mémoire & pont closes les 13-14/12** ; **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
-**Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).
-**Agent local** : Windows (test, ufw, BYOK 4.1), Inkling 2 Mini, session longue, routeur, préemption.
+**D** : 3/4 traductions DE vérifiées à intégrer ; **Dracula FR bloquée**.
+**Publication** : `s/v7` en avance sur `origin/s/v7` ; **pousser** (décision humaine).
+**Sessions** : Listes et Mémoire & pont closes (13–14/12) ; **5/5** clos le 22/11.
+**Coût** : plein agent **89,35 $** (remise week-end **169,41 $**). **Agent local** : Windows (ufw, BYOK 4.1), session longue, routeur, préemption.
 
 ## Les questions ouvertes
 
 - **R1** : **1 024 octets** ? → **R1.2** (3,0107 à octets constants).
 - **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à **2,6835** (142 M q28 ; manque **0,1835**). **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; N6.3a **fait** (lexique consolidé), N6.3b4 **négatif** ; la suite : le **palier 1**, la **porte propre**.
 - **A5.4** : **3/4 JTAG** ; la **voie 1** du design et le **sens NIC→FPGA** tiennent-ils ? → le **DAC/CDR** tranche ; le **sens A/B** des AOC et **Slot2_CPU2** pour la labo.
-- **Coût** : la **remise du week-end** est-elle réelle ? → sans elle, la borne est **169,41 $** au lieu de **149,03 $**.
-- **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; la v3 sépare les cinq rôles (**18/18**) mais le gold v2 reste à **20/46** ; J4 suit.
+- **Coût** : la **remise du week-end** est-elle réelle ? → sinon la borne est **169,41 $** (au lieu de 149,03 $).
+- **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; gold v2 à **20/46** ; J4 suit.
 
 ## La carte
 

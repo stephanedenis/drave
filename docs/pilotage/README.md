@@ -17,7 +17,7 @@
 |---|---|---|---|
 | 1 | [`en-cours.md`](en-cours.md) | que se passe-t-il **maintenant** ? | au début de chaque session |
 | 2 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? | pour choisir la tâche |
-| 3 | [`programme-r.md`](programme-r.md) | le **lecteur** (R0–R5), ses phases et ses lois | pour une tâche du programme R |
+| 3 | [`programme-r.md`](programme-r.md) · [`programme-i.md`](programme-i.md) · [`plan-interactions.md`](plan-interactions.md) | le **lecteur** (R0–R5) · le **programme I** (formats, actions, interactions) et son plan | pour une tâche R ou I |
 | 4 | [`backlog/index.md`](backlog/index.md) | les **contrats** par fonctionnalité | pour coder une fonctionnalité |
 | 5 | [`backlog/dependances.md`](backlog/dependances.md) | le **graphe** des dépendances du backlog | avant de déclarer une dépendance |
 
@@ -40,7 +40,7 @@ qu'une porte est rouge** (les rouges tolérées).
 | `plan-travail.md` | le **hub** | les quatre sessions, les territoires, la cadence, la surveillance |
 | `roadmap.md` | le **hub** | l'ordre des chantiers, les états, la prochaine action |
 | `chantiers.md` | le **hub** | les relations, la vision à jour, la capacité |
-| `programme-r.md` | le **hub** | la charte du programme R |
+| `programme-r.md` · `programme-i.md` · `plan-interactions.md` | le **hub** | la charte du lecteur · la charte et le plan du programme I |
 | `manques.md`, `utilisation.md` | le **hub** | les documents datés |
 | `references-non-regression.md` | le **hub** | les portes rouges tolérées |
 | `backlog/` | la session qui ouvre le chantier | une fiche par fonctionnalité |

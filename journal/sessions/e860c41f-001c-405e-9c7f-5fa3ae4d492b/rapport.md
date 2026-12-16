@@ -1,0 +1,473 @@
+# Session e860c41f — Comment le Cerveau de Drave allie logique symbolique et réseaux de neurones
+
+> **Journaux :** [le jour](../../2026-12-16/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-16 07:42 |
+| Durée | 1.6 h |
+| Tours | 6 |
+| Messages | 82 |
+| Appels d'outils | 131 |
+| Fichiers touchés | 16 |
+| Commandes | 94 |
+| Sous-agents | 0 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Établir le programme I — système complet de modules sémantiques (formats, actions, interactions, socle Panini-FS) — comme nouveau plan de travail à grande échelle de Drave, et en commencer la planification détaillée (théorie, charte, plan détaillé, fiches backlog, roadmap, état), tout en laissant la
+… [61 caractères tronqués]
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — Comment drave interface la logique symbolique et les réseaux de neurones
+
+**Tour 2** — Le RSN est-il l'adaptateur ou bien on doit avoir des adaptateurs pour différents contenus RSN hétérogènes
+
+**Tour 3** — Élabore des architectures pour différents types de cas d'usage de Drave. e.g. un jeu de tia-tac-toe interactif, un traducteur de texte en ligne de commande, un solveur mathématique, le tout avec interface console (shell) et web (site UI et api)
+
+**Tour 4** — tools/apps/ seraient des facades RSN? pourquoi du python au lieu d'un format natif
+
+**Tour 5** — Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations d'interactions, de format de présentation et d'interprétation des actions ? L'idée étant de faire un système complet de modules permettant d'intéragir en plusieurs formats au même titre qu'on supporte plusieurs langues. Il y a un lien à faire avec Panini-FS dans le sens qu'on ne  … [145 caractères tronqués]
+
+**Tour 6** — fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — Comment drave interface la logique symbolique et les réseaux de neurones
+
+*12 appels d'outils.* Actions notables :
+
+- bash — List repository and docs structure
+- read
+- grep
+
+**Synthèse produite :**
+
+⏵ Synthèse de l'interface symbolique/neuronal de Drave
+
+Drave n'interface pas la logique symbolique et les réseaux de neurones par un modèle hybride unique, mais par **un bus de blocs typés** et **un contrat de sens neutre, la RSN**. Le principe est simple : la technologie est privée au bloc, seul le contrat (signature typée + corps canonique + trace) est public. « Le bus ne voit pas des neurones ; il voit des types » ([`modele-natif.md`](docs/theorie/modele-natif.md) § 4).
+
+\## 1. Le contrat central : la RSN
+
+La RSN (**représentation sémantique neutre**) est ce qui circule entre le symbolique et le neuronal. Ce n'est pas un vecteur latent de plus, c'est un **quotient** : un objet **canonique**, **typé** (pas de flottant dans le corps), **séparable** (l'annotation — langue, confiance, provenance — est hors de l'empreinte) et **réversible**. Deux surfaces qui disent la même chose donnent le même corps et la même empreinte ; c'est ce qui rend l'invariance **mesurable** ([`modele-natif.md`](docs/theorie/modele-natif.md) § 2).
+
+Sa structure interne est à trois étages ([`rsn-3-niveaux.md`](docs/theorie/rsn-3-niveaux.md)) :
+
+| étage | contenu | qui l'utilise |
+|---|---|---|
+| **noyau formel** | égalité, ordre, implication, modus ponens ; tri-état `prouve` / `refute` / `inconnu` ; **jamais de degré** | logique symbolique exacte |
+| **faits flous** | degré [0,1], statut, `ce_qui_le_refuterait`, composition de Zadeh | jugement, hypothèses révisables |
+| **affirmations candidates** | contexte source `{texte, span, langue, version, source_id}`, provenance | traçabilité, rejeu |
+
+La règle de passage entre les deux mondes est la **promotion** : seule une affirmation **dérivée avec une preuve vérifiée** entre dans le noyau ; le flou ne prouve jamais, il reste une hypothèse ([`rsn-3-niveaux.md`](docs/theorie/rsn-3-niveaux.md)).
+
+\## 2. L'interface substituable : cinq verbes
+
+Pour qu'un paradigme symbolique (Lean, Prolog, PSL, ProbLog, TMS, Dung…) soit branchable comme un bloc, il n'expose que cinq verbes : `assert`, `query`, `promote`, `explain`, `context` (plus `compose` et `replay` en service). Chaque verbe rend et accepte du **JSON** ; aucun objet du paradigme ne traverse l'interface. Les adaptateurs conformes implémentent la même chose et passent le même test de conformité ([`rsn-interface.md`](docs/theorie/rsn-interface.md)).
+
+Côté neuronal, le même contrat s'applique : un réseau peut être **N1** (encodeur surface → RSN), **N2** (mémoire RSN → RSN) ou **N3** (lecture 
+… [4460 caractères tronqués]
+
+### Tour 2 — Le RSN est-il l'adaptateur ou bien on doit avoir des adaptateurs pour différents contenus RSN hétérogènes
+
+*7 appels d'outils.* Actions notables :
+
+- grep
+- bash — Inspect RSN interface and RSN contract code
+- read
+- bash — Read glossary entries on RSN and contracts
+- bash — Inspect RSN interface classes, game codecs, and RSN1
+- bash — Check RSN usage in architecture and format docs
+
+**Synthèse produite :**
+
+⏵ Réponse sur RSN comme contrat vs adaptateurs par contenu
+
+Non : **la RSN n'est pas l'adaptateur**, c'est le **contrat (le type) qui circule**. En revanche, il faut bien des adaptateurs pour les contenus hétérogènes — mais ce sont des **codecs/canoniseurs/schémas de corps par famille de contenu**, pas des variantes de l'interface RSN elle-même. Drave sépare deux couches d'adaptation.
+
+\## 1. Ce qu'est la RSN : le contrat, pas l'implémentation
+
+- La RSN est le **type échangé** : « La RSN n'est pas un bloc. C'est le **type** qui circule. Les blocs qui la produisent ou la consomment sont, eux, technologiquement libres » ([`modele-natif.md`](docs/theorie/modele-natif.md) § 4).
+- Son enveloppe générique est JSON (`schema: drave.rsn`, `version: 1`) avec `corps`, `contexte`, `statut`, `degre`, `provenance` ([`rsn-interface.md`](docs/theorie/rsn-interface.md)).
+- Côté code, `RSN` est un `Protocol` de **cinq verbes** (`assert`, `query`, `promote`, `explain`, `context`). `RSNBase` ne valide le `corps` que **génériquement** : arbre JSON `null/bool/int/str/liste/dict`, **sans flottant** ; l'id est `sha256(corps)` ([`tools/rsn_interface.py`](tools/rsn_interface.py)). L'interface est donc **aveugle au contenu** : elle ne sait pas ce qu'est une prédication, une position d'échecs ou une requête.
+
+\## 2. Les adaptateurs de paradigme (verticaux, indépendants du contenu)
+
+Derrière les cinq verbes se branchent les **paradigmes de raisonnement/qualification** : `RSNFormel` (noyau tri-état avec preuves), `RSNFlou` (degrés [0,1], Zadeh), `RSNProvenance` (contexte, `explain`), et `RSNNatif` qui compose les trois ; les adaptateurs lourds (PSL, ProbLog, Dung) restent à écrire ([`rsn-interface.md`](docs/theorie/rsn-interface.md), [`rsn-3-niveaux.md`](docs/theorie/rsn-3-niveaux.md)). Ceux-là adaptent une **logique** au contrat ; ils ne dépendent pas de la famille de contenu.
+
+\## 3. Les adaptateurs de contenu (horizontaux, un par famille hétérogène)
+
+Oui, il en faut — parce que le `corps` est ouvert et que chaque famille a sa grammaire, son canoniseur et ses opérations. La théorie le dit explicitement : le coût de la séparation inclut « **un canoniseur par modalité** : le corps n'est pas donné, il se construit et se maintient » ([`modele-natif.md`](docs/theorie/modele-natif.md) § 2).
+
+| famille de RSN | codec / canoniseur | schéma de corps | opérations / lecteurs |
+|---|---|---|---|
+| **Langue — prédications** | `N1Surface` : `Heuristique().analyser` → prédications ; notation `RSN-PRED
+… [3397 caractères tronqués]
+
+### Tour 3 — Élabore des architectures pour différents types de cas d'usage de Drave. e.g. un jeu de tia-tac-toe interactif, un tradu … [124 caractères tronqués]
+
+*18 appels d'outils.* Actions notables :
+
+- bash — List project entry points and tools directories
+- bash — List implementation and product docs
+- bash — Find existing web, API, CLI and console code/docs
+- bash — Inspect math solver and proof block docs/code
+- bash — Inspect drave CLI, games entry points, translation tools
+- bash — Find translation status and reports
+- bash — Inspect morpion codec, rules, and thinking APIs
+- bash — Inspect CLI exit codes, docwatch server, RSN format
+- bash — Read product CLI contract and getting-started docs
+- bash — Inspect game codec base and decision API
+- bash — Inspect JSON schemas and games package layout
+- bash — Inspect games corpus and measurement entry point
+- bash — Inspect drave CLI subcommands and dispatch
+- bash — Check existing portes and test assets
+- … et 4 autres
+
+**Synthèse produite :**
+
+⏵ Conception des architectures console + web pour trois cas d'usage
+
+Voici une architecture cohérente pour les trois cas d'usage, alignée sur les contrats Drave existants : **surface → RSN → pensée/opération**, blocs substituables, refus nommés, déterminisme, rejeu, zéro dépendance par défaut. Le principe commun : **un noyau de cas d'usage, trois adaptateurs d'interface** (console/REPL, API HTTP, UI web), le même routeur de commandes derrière les trois.
+
+\## 1. Architecture commune
+
+\### 1.1 Les quatre couches
+
+| couche | rôle | ne fait jamais |
+|---|---|---|
+| **Noyau de cas d'usage** | logique pure, déterministe : `(entrée typée) → (résultat typé \| refus)` | d'I/O, d'affichage, de session |
+| **Contrat & schémas JSON** | enveloppe commune, `schema`/`version`, RSN canonique, refus, trace, coût | de logique métier |
+| **Routeur de commandes** | `commande + params → résultat` unique, partagé console/API/UI | de formatage spécifique |
+| **Adaptateurs d'interface** | console (CLI/REPL), API HTTP, UI HTML/JS | de règles, de calcul, de décision |
+
+C'est la version « ports et adaptateurs » de la vision : *« Un bloc a des entrées et des sorties typées, un coût mesurable et une trace […] le bus ne fait pas la différence »* ([`vision.md`](docs/theorie/vision.md)). Console et web sont deux **blocs d'interface**, pas deux produits.
+
+\### 1.2 Arborescence proposée (réutilise l'existant, sans déplacer les modules mesurés)
+
+```text
+tools/apps/                  # noyaux par cas d'usage (façades fines)
+  commun.py                  # enveloppe, refus, empreintes, trace
+  morpion.py                 # sur tools/jeux/{codecs,regles,pensee}
+  traduction.py              # contrat BlocTraduction + modes
+  maths.py                   # sur tools/bloc_maths.py
+tools/interfaces/
+  commandes.py               # routeur unique (partagé console + HTTP)
+  console.py                 # sous-commandes drave + REPL `drave shell`
+  serveur.py                 # ThreadingHTTPServer stdlib, /api/v1 + UI
+  vues/                      # HTML + JS vanilla, sans CDN
+tools/schemas/               # drave-requete-v1.json, drave-reponse-v1.json, …
+tools/tests/interfaces/      # parité, refus, schémas, sécurité
+tools/porte-interfaces.sh    # nouvelle porte
+```
+
+`pyproject.toml` garde **`dependencies = []`** : serveur et UI en bibliothèque standard (modèle déjà utilisé par [`tools/serve_recherche.py`](tools/serve_recherche.py) et [`docwatch/server.py`](tools/docwatch/src/docwatch/server.py)). Les paquets et 
+… [16028 caractères tronqués]
+
+### Tour 4 — tools/apps/ seraient des facades RSN? pourquoi du python au lieu d'un format natif
+
+**Synthèse produite :**
+
+⏵ Clarification façade de cas d'usage vs façade RSN, et format natif vs Python
+
+Deux questions distinctes, et la réponse change selon ce qu'on entend par « natif ».
+
+\## 1. `tools/apps/` : façade de cas d'usage, pas façade RSN
+
+J'ai proposé `tools/apps/` comme **couche application** (services applicatifs), pas comme façade RSN. Il faut séparer quatre rôles que le mot « façade » recouvre :
+
+| rôle | qui | ce qu'il fait |
+|---|---|---|
+| **blocs métier** | `tools/jeux/regles/`, `tools/bloc_maths.py`, `tools/jeux/pensee.py`, `tools/bloc_linguistique.py` | les règles, le calcul, la décision — déjà mesurés |
+| **codecs / adaptateurs de contenu** | `tools/jeux/codecs/*`, `n1_surface.py`, `restitution*.py` | surface ↔ RSN ; c'est **là** que se fait la conversion RSN |
+| **façade de cas d'usage** (`tools/apps/`) | `morpion.py`, `maths.py`, `traduction.py` | orchestrer : lire l'entrée, appeler le codec, valider, appeler le bloc, emballer résultat/refus/trace/coût/mode |
+| **adaptateurs d'interface** | console, API HTTP, UI | sérialiser la même réponse ; zéro logique |
+
+Donc `tools/apps/` **n'est pas une façade RSN** au sens « tout passe par la RSN ». C'est une façade de **contrats** :
+
+- elle ne convertit rien en RSN — c'est le codec qui le fait ;
+- elle n'implémente aucune règle — un coup illégal est refusé par `tools/jeux/regles/morpion.py`, pas par la façade ;
+- tous les cas d'usage n'ont pas la même rapport à la RSN : le morpion **est** une RSN d'état ; les maths sont un AST exact qu'on peut *envelopper* en RSN (`Fraction` en `{num, den}`, zéro flottant dans le corps) ; la traduction utilise la RSN comme **pivot** uniquement en mode `natif-rsn`, et doit déclarer `rsn_utilisee: false` en mode professeur au lieu de fabriquer une fausse RSN ;
+- si tu cherches la **façade RSN** au sens interface, elle existe déjà : `tools/rsn_interface.py` (`assert`, `query`, `promote`, `explain`, `context` + `RSNFormel`, `RSNFlou`, `RSNProvenance`, `RSNNatif`), documentée dans [`rsn-interface.md`](docs/theorie/rsn-interface.md).
+
+Pour lever l'ambiguïté, mieux vaut renommer `tools/apps/` en **`tools/cas_usage/`** (ou `tools/application/`) : c'est la couche des cas d'usage, au-dessus des blocs, en dessous des interfaces.
+
+\## 2. Pourquoi Python et pas un format natif
+
+Il faut distinguer trois choses : **format**, **moteur d'exécution**, **langage d'implémentation**.
+
+\### Un format ne fait pas de la politique
+
+Les formats natifs existent déjà, et ils ont chacun un rôle :
+
+| format | po
+… [5977 caractères tronqués]
+
+### Tour 5 — Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations  … [425 caractères tronqués]
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Search for Panini-FS and neutral representation references
+- bash — Inspect parent Panini project ecosystem file
+- bash — Read Panini/Nipada method and language genealogy docs
+- bash — Read rest of Panini ecosystem map
+- bash — Explore Panini repo docs for Panini-FS and neutral formats
+- bash — Search Drave docs for actions, presentation, interaction concepts
+- bash — Read three-worlds and brain modules theory
+- bash — Read semantic protocol and iterative thinking contract
+- bash — Read native architecture and theory map
+- bash — Read synthesis chapters on operations and neutral representation
+- bash — Read rapid reading and roadmap on N/B items
+
+**Synthèse produite :**
+
+⏵ Analyse des verrous et architecture du système de modules sémantiques
+
+Rien, dans la thèse de Drave, n'interdit ce système complet de modules. Ce qui bloque aujourd'hui n'est pas un verrou unique, mais **une confusion de cible** (un modèle natif n'est pas un système) et **une série de contrats, de mesures et de pièces manquants**. Bonne nouvelle : étendre « plusieurs langues » à « plusieurs formats et plusieurs actions » réutilise exactement la même mécanique — **la surface est un paramètre, la RSN est le neutre, les modules sont aux bords, l'hôte route**.
+
+\## 1. D'abord, clarifier « natif » et « modèle »
+
+Le modèle natif `drave-n0` est un **modèle** (poids + graphe DRVM + flux), pas un système complet. Le projet ne cherche pas un réseau monolithique qui serait à la fois ouvert, exact et prouvable — la théorie dit explicitement que c'est impossible, et que **la composition des trois mondes** (neuronal qui propose, flou qui qualifie, noyau qui prouve) est la seule voie ([`trois-mondes.md`](docs/theorie/trois-mondes.md) § 2–3). « Natif » est une **qualité de modèle** — stocké en DRVM, optimal sur les flux — pas « un seul modèle fait tout » ([`ECOSYSTEME.md`](../Panini/ECOSYSTEME.md) D19).
+
+Le système visé est donc : **Drave hôte + modules nombreux + contrats typés**. La boucle de promotion reste : un module ne monte que par le **fait** qui le justifie (D23), et le routage se justifie par le **domaine de validité `D`** des faits (D25) — autrement dit, un expert par format, par action ou par domaine, comme on a déjà un module par langue.
+
+\## 2. Ce qui existe déjà et sert de modèle
+
+- **RSN comme quotient** : corps canonique, annotation hors empreinte, deux identités exactes (sac / hash), 12 refus ([`format-rsn.md`](docs/implantation/format-rsn.md), [`trois-mondes.md`](docs/theorie/trois-mondes.md)).
+- **Trois niveaux N1/N2/N3** et **RSN plurielle** : état, arbre d'états, provenance, arrêt explicite, anytime ([`modele-natif.md`](docs/theorie/modele-natif.md), [`pensee-iterative.md`](docs/theorie/pensee-iterative.md)).
+- **Interface RSN substituable** : 5 verbes + adaptateurs formel/flou/provenance ([`rsn-interface.md`](docs/theorie/rsn-interface.md)).
+- **Un précédent directement transposable** : les **jeux symboliques** — un codec par jeu (surface → RSN), une logique exacte par jeu, invariance mesurée sur surfaces différentes ([`jeux-symboliques.md`](docs/theorie/jeux-symboliques.md)). C'est déjà « un format, un module, un contrat ».
+- **Le bloc de langue** 
+… [10051 caractères tronqués]
+
+### Tour 6 — fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre sessio … [15 caractères tronqués]
+
+*83 appels d'outils.* Actions notables :
+
+- bash — Check git state and active sessions
+- read
+- bash — Inspect session tooling and session plans
+- bash — Read work plan and backlog index
+- bash — Inspect backlog fiche format and dependency graph
+- bash — Check session conflicts, moving files, environment session id
+- bash — Inspect sessions.py implementation and format
+- bash — Inspect backlog template and verifier expectations
+- bash — Check current time and recent journal activity
+- bash — Find hardcoded program lists and doc review checks
+- bash — Inspect documentation review and pre-commit hook
+- bash — Read program charter and native plan formats
+- bash — Inspect state freshness check and backlog verifier
+- bash — Find hardcoded program letters and docs index
+- … et 67 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la fin du hook de commit (archivage/journal)
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/interactions-modules.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/programme-i.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/plan-interactions.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I01-formats.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I02-actions.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I03-interaction.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I04-executeur.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I05-modules.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I06-socle-semantique.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I07-corpus-sondes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I08-promotion.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I09-natifs-multisurfaces.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I10-interfaces.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I11-cas-usage-pilotes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/I12-adaptateurs-lourds.md` | 1 | 0 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** List repository and docs structure
+- **T2** Inspect RSN interface and RSN contract code
+- **T2** Read glossary entries on RSN and contracts
+- **T2** Inspect RSN interface classes, game codecs, and RSN1
+- **T2** Check RSN usage in architecture and format docs
+- **T3** List project entry points and tools directories
+- **T3** List implementation and product docs
+- **T3** Find existing web, API, CLI and console code/docs
+- **T3** Inspect math solver and proof block docs/code
+- **T3** Inspect drave CLI, games entry points, translation tools
+- **T3** Find translation status and reports
+- **T3** Inspect morpion codec, rules, and thinking APIs
+- **T3** Inspect CLI exit codes, docwatch server, RSN format
+- **T3** Read product CLI contract and getting-started docs
+- **T3** Inspect game codec base and decision API
+- **T3** Inspect JSON schemas and games package layout
+- **T3** Inspect games corpus and measurement entry point
+- **T3** Inspect drave CLI subcommands and dispatch
+- **T3** Check existing portes and test assets
+- **T3** Inspect existing server prototypes and batch CLI
+- **T3** Check product docs on generation and HTTP
+- **T3** Read utilisation roadmap and HTTP/open items
+- **T3** List public functions of bloc_maths
+- **T5** Search for Panini-FS and neutral representation references
+- **T5** Inspect parent Panini project ecosystem file
+- **T5** Read Panini/Nipada method and language genealogy docs
+- **T5** Read rest of Panini ecosystem map
+- **T5** Explore Panini repo docs for Panini-FS and neutral formats
+- **T5** Search Drave docs for actions, presentation, interaction concepts
+- **T5** Read three-worlds and brain modules theory
+- **T5** Read semantic protocol and iterative thinking contract
+- **T5** Read native architecture and theory map
+- **T5** Read synthesis chapters on operations and neutral representation
+- **T5** Read rapid reading and roadmap on N/B items
+- **T6** Check git state and active sessions
+- **T6** Inspect session tooling and session plans
+- **T6** Read work plan and backlog index
+- **T6** Inspect backlog fiche format and dependency graph
+- **T6** Check session conflicts, moving files, environment session id
+- **T6** Inspect sessions.py implementation and format
+- … et 54 autres
+
+## 4. Mesures et résultats marquants
+
+- **T2** `27:| **M1 hub** | surface → code RSN, retour canonique | **528/528** exact ; sans contexte **70,8 %** ; canonique **100 %** ; invariance **100 %** | ✅ **tient** |`
+- **T3** `| **unités sémantiques** | les spans candidats à la RSN et la fraction du texte | **55,4 %** du texte en moyenne |`
+- **T3** `1,67 %** (graine 0, 239 cibles). L'audit v10 publie un contrôle plus dur — un **candidat`
+- **T3** `aléatoire** dans les listes donne **42,14 %** de top-1 — et la **permutation des cibles**`
+- **T3** `**1,997/220 = 0,908 %** ; les deux donnent p = 0. Un chiffre sans sa contre-épreuve n'est pas un`
+- **T3** `attachement 99,46 %). Les chiffres de la fiche v12 (0,6511/0,6482, 235/236) sont **datés** : ils`
+- **T3** `langue=fr script=Latn source=heuristique · 20 étiquettes · unités sémantiques=2 (61.5% du texte)`
+- **T3** `| **coût** | linéaire en jetons — **×4,1** de temps pour ×4 termes |`
+- **T3** `docs/theorie/glossaire/06-repartition-materiel-et-energie.md:103:**Grandes pages · TLB · alignement 2 Mo** — Le *TLB* est le cache des traductions`
+- **T3** `docs/theorie/glossaire/entrees/grandes-pages-tlb-alignement-2-mo.md:4:> **TL;DR — Grandes pages · TLB · alignement 2 Mo.** Le *TLB* est le cache des traductions d'adresses mémoire ; chaque page manqué`
+- **T3** `docs/theorie/glossaire/index.json:1346:      "resume": "Le *TLB* est le cache des traductions d'adresses mémoire ; chaque page manquée coûte une marche de table. Des pages de 2 Mo au lieu de 4 ko divi`
+- **T3** `docs/theorie/synthese/07-modeles-alternatifs-entree-sortie.md:67:- **la hiérarchie des surfaces** : langues **96 %** > dialectes **52-97 %** > styles (traducteurs) **24 %** — et les`
+- **T3** `docs/theorie/genealogie-des-langues.md:138:- **styles / traducteurs** : 87-100 % lisibles ; contenu **6-24 %** — *et ce chiffre est encore confondu`
+- **T3** `"""Lit une grille 3×3 ; rend (cases, trait explicite, ambiguïtés)."""`
+- **T3** `"""regles.morpion — le morpion 3×3 : règles, terminalité, utilité.`
+- **T3** `**La mesure.** Sur les **20 langues stratifiées** de l'échantillon UDHR (5 familles × 4,`
+- **T3** `| **cache du chunker** | **×138,7** à 160 répétitions (9 817,7 → 70,8 ms) | banc de texte **répété**, chemin chunker |`
+- **T3** `| **cache, chemin par défaut** | ×5,8 à 20 répétitions, puis **×1,0** à 80 et 160 | S domine le coût |`
+- **T3** `| **cache, corpus réel** | **×1,2** | phrases réelles, 6,1 tokens/phrase |`
+- **T3** `**Ce que le ×139 veut dire — et ne veut pas dire.** C'est la suppression du **O(n²)** du chunker`
+- **T3** `réel, le gain est **×1,2** ; sur le chemin par défaut, **×1,0** à 80 et 160 répétitions. Annoncer`
+- **T3** `« ×139 plus rapide » sans la condition serait faux. Ce que le cache garantit, c'est que les`
+- **T3** `> pour `evaluer` F1 **79,02 %** / attachement **99,58 %** (voir [`README.md`](README.md) § 3.1`
+- **T3** `requête coûte ~0,4 ms.`
+- **T3** `input[type=search]{width:70%;padding:.5rem;font-size:1rem}`
+- **T3** `| **chercher dans la bibliothèque** | `python3 tools/drave_quotidien.py search-livre "requête"` | ✅ **7 335** textes, **MRR 0,8917**, **0,3 ms** |`
+- **T3** `| la **recherche BM25** + métadonnées + extrait | ✅ `tools/recherche.py` ; `drave search-livre` | **MRR 0,8917**, **P@5 0,95**, **0,3 ms** |`
+- **T3** `- ✅ **Le 3–7 B est mesuré** : Qwen2.5-3B-Instruct **23/24 (95,8 %) à 123 tok/s**, le 7B **23/24**`
+- **T3** `à 71 tok/s, le 0,5 B **17/24** (hallucinations) — **le 3 B est recommandé** (2,1 Go, 0 $, GPU`
+- **T3** `2× RTX 5000). Le lexique (0,86 Mo) reste la couverture ; le natif plus grand **seulement si** le`
+- **T5** `docs/archive/verification-kimi-k3.md:203:`File system inputs: 232` — **119 Ko lus en 47 s**. Tout était en cache, et tout`
+- **T5** `docs/pilotage/roadmap.md:342:| **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes,`
+- **T5** `docs/implantation/plan-4-fpga-40g.md:181:jetons**. À 40 k tok/s, cela fait **5,2 Go/s**, au-dessus d'un lien 40G : il faut **compresser**`
+- **T5** `docs/implantation/plan-4-fpga-40g.md:334:| **Débit de la trace** | 5,2 Go/s > 4,8 Go/s à 40 k tok/s | compresser (`liste-h` ×2,10) ou répartir sur 2 ports |`
+- **T5** `journal/sessions/22bcae27-254b-47b2-acda-87467dab060c/digest.md:7647:  → meilleur : 1.85 b/poids contre 4,00 pour le code dense = ×2.17 de compression, SANS perte de qualité`
+- **T5** `journal/sessions/bbd6969f-0f70-42b2-8951-64d1f2f36d2e/rapport.md:2642:Mesures qui justifient la répartition : mécanique **~210 Mo/s** en écriture soutenue (mesuré sur 81 Go ; les 1,3 Go/s de pointe ét`
+- **T5** `journal/sessions/bbd6969f-0f70-42b2-8951-64d1f2f36d2e/rapport.md:11524:- K3 : la passe tournait sur UN CŒUR SUR 40 — parallélisée, et une question laissée ouverte  /usr/bin/time -v sur 8 couches : Per`
+- **T5** `journal/sessions/bbd6969f-0f70-42b2-8951-64d1f2f36d2e/digest.md:26063:5. Meilleure variante sans compression : « blocs, échelles f16 », 19 401 510 o, **−63,5 %**.`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:634:meilleure variante sans compression : f16 (19 401 510 octets, 2.21 o/actif, −63.5 %)`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:662:meilleure variante sans compression : f16 (45 836 190 octets, 2.08 o/actif, −65.4 %)`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:760:meilleure variante sans compression : f16 (19 401 510 octets, 2.21 o/actif, −63.5 %)`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:794:meilleure variante sans compression : f16 (45 836 190 octets, 2.08 o/actif, −65.4 %)`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:904:meilleure variante sans compression : f16 (19 401 510 octets, 2.21 o/actif, −63.5 %)`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:983:meilleure variante sans compression : f16 (19 401 510 octets, 2,21 o/actif, −63,5 %)`
+- **T5** `journal/sessions/15fd322f-7e9e-48c0-a970-f36335eb622a/digest.md:1186:5. Meilleure variante sans compression : « blocs, échelles f16 », 19 401 510 o, **−63,5 %**.`
+- **T5** `de sens. C'est le « WER 0 % » de `CONTEXTE-IA.md` §9 : un contrôle de compilation.`
+- **T5** `| `.github/copilot-instructions.md` §« 4 projets » | août 2026 | NIPADA « NP-complet », WER 0 %, Pensine dans le périmètre | **retiré** le 2026-12-11 |`
+- **T5** `docs/theorie/glossaire/04-le-moteur-drave-execution-structures-out.md:153:| `tools/profil_flux.py` | densité par couche, part des 10 % les plus forts, export CSV | `docs/pilotage/roadmap.md:129-149` |`
+- **T5** ``pipeline.py` : surface → M1 → M4 → M8. Mesure : **528/528** perçues, **7** prototypes, **96,33 %** de`
+- **T5** `| **M1 hub** | surface → code RSN, retour canonique | **528/528** exact ; sans contexte **70,8 %** ; canonique **100 %** ; invariance **100 %** | ✅ **tient** |`
+- **T5** `| **M2 voies** | ventrale (`action`) / dorsale (`de`) | `action` global **86,4 %** ; `de` **93,6 %** (3 graines) = **126/126 vus + 10,7/20 inédits** ; lésions croisées sur les vus | ⚠️ **vu seulement*`
+- **T5** `| **M5 prédictif** | cible `action`/`source`/`cible`, ordres 0/1/2 | `action` **97,5 % = majoritaire** ; `source` +6,1 pts mécanique ; `cible` surprisal −0,04 | ❌ **négatif** |`
+- **T5** `| **M6 gating** | conflit langue/tâche, inhibition, commutation | conjonction **94,3 %** mais base **75 %** ; commutation **0,000** ; 2 surfaces fr/en identiques | ❌ **négatif** |`
+- **T5** `| **M7 neuromodulation** | mémoire bornée (16), 30 permutations | 3,64 % = plafond 16/439 ; LFU +23,1 pts, nouveauté −19,6, incertitude −38,7, récompense −53,3 | ❌ **négatif** |`
+- **T5** `| **M8 sommeil** | prototypes par (jeu, action), test **non stocké** | **96,48 %** sur 106 épisodes non stockés ; baseline épisodique **0 %** | ✅ **généralise** |`
+- **T5** `| **M9 lésion** | privations déclarées | contexte **29,2 %** ; mémoire **0** ; prédictif **1,1 %** | ✅ **table de dépendances** |`
+- **T5** `- **M1 sans contexte** : 70,8 % → le contexte est nécessaire.`
+- **T5** `- **M2 lésion ventrale** : `action` 98,6 → 9,6 % ; `de` reste 93,2 %.`
+- **T5** `- **M2 lésion dorsale** : `de` 93,2 → 0,7 % ; `action` reste 98,6 %.`
+- **T5** `- **M5 sans transitions** : 1,1 %.`
+- **T5** `- **M6 sans porte** : 30 %.`
+- **T5** `- **M8 sans sommeil** : les 106 épisodes de test ne sont pas dans la mémoire → **0 %** ; les prototypes`
+- **T5** `consolidés donnent **96,48 %**.`
+- **T5** `généralise pas ; le natif normalisé reste à **59,8 %**.`
+- **T5** `4. **M4 est un plus proche voisin exact** : le rappel 1,0 est attendu ; la complétion 97,9 % est réelle,`
+- **T5** `5. **M5 n'apprend rien** : l'action suivante est déjà majoritaire à 98,9 % ; le prédicteur ne fait pas mieux.`
+- **T5** `6. **M6 est une détection de langue**, pas un contrôle exécutif ; 70 % est faible.`
+- **T5** `8. **M8 généralise** : sur les 106 épisodes **non stockés**, les prototypes donnent **96,48 %** contre`
+- **T5** `**0 %** pour la mémoire épisodique seule ; la consolidation ne remplace pas les épisodes, elle les résume.`
+- **T5** `- **M7** : la modulation ne sauve pas une mémoire de 16 places (3,64 % dans les deux cas).`
+- **T5** `écart relatif réel (4,40 %) mais **transitoire** : à 1 000 pas, le contrôle repasse, et à 30 langues l'effet se`
+- **T5** `- **batch 16, seq 384** : le GPU est à ~95 %, la mémoire à ~15 Go par carte ; le CPU ne fait qu'un fil par`
+- **T5** `one-hot déterministe, codec classique pour la surface. Le codec lit **100 %** des coups B5/B7 ; le parseur`
+- **T5** `natif typé **surapprend** (48,3 % train / 0 % validation). Fond : [`semantique-universaux.md`](semantique-universaux.md) ;`
+- **T5** `| **bloc** | attention locale (fenêtre 256) + **FFN creux routé** (8 experts, top-2, k-WTA 25 %) + **état récurrent** | le régime Drave : peu d'activations, routes explicites, contexte long |`
+- **T5** `7. **budget de sparsité** : k-WTA 25 %, pas plus.`
+- **T5** `| **N2.1** | la distillation paie-t-elle ? | écart au professeur ≤ **4,40 %** (B9) |`
+- **T5** `| **A7** la [grappe](../theorie/glossaire/entrees/grappe.md) déportée | **[fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md)** — relais 42,5477, grappe 21 %, transport 4,22× | [la road`
+- **T5** `| **B5/B6** les jeux symboliques | **faits** — 112 items, 100 % au niveau 4, pensée 5/5 | [le concept](jeux-symboliques.md) · [la fiche](../../reports/rapport-jeux-symboliques.md) |`
+- **T5** `| **B9** le [banc externe](../theorie/glossaire/entrees/banc-externe.md) | **mesuré** — seuil 9,23–9,96 M, 31,63 M/610 4,40 %, fenêtre, négatif 30 langues | [le concept](../implantation/llm-externe.md`
+- **T5** `| **B11** la base typée | **mesuré** — codec **100 %** ; natif **55,7 %**, suffixé **59,8 %** ; restitution **100 %**, surface **33/79** | [la note](semantique-universaux.md) · [la fiche](../../report`
+- **T5** `| **C3.2e** sous-familles autres | **mesuré** — uralic 46,7→100 %, benue 88 %, austro 60,3 %, afro ouest 53,5 % | [la fiche](../../reports/rapport-sous-familles-autres.md) |`
+- **T5** `| **C3.2d** sous-familles IE | **mesuré** — 54,6–100 % ; l'IE à 14,7 % est un effet de composition | [la fiche](../../reports/rapport-ie-sous-familles.md) |`
+- **T5** `| **C3.2c** 9 familles | **mesuré** — 7/9 > 30 %, moyenne 69,5 %, contrôle 0 ; indo-européen 14,7 %, uralic 46,7 % | [la fiche](../../reports/rapport-familles-9.md) |`
+- **T5** `| **B23** routeur M1→M2 | **partiel** — espaces 41,8 % vs 11,6 % ; typo 56,2 % < M2 68,3 % ; collision de lexique | [la fiche](../../reports/rapport-routeur-m1-m2.md) |`
+- **T5** `| **B22** M2 typos | **niche robuste** — M2 62–80 % contre M1 24–45 % sur 4 types de typos | [la fiche](../../reports/rapport-m2-typo.md) |`
+- **T5** `| **B17** mémoire LFU | **filtre** — LFU 9,28 % suffixe vs FIFO 5,03 % ; M8 couverture 70,75 %, lookup 100 %, généralisation 0 | [la fiche](../../reports/rapport-pipeline-memoire.md) |`
+- **T5** `| **B14** M2 dans la chaîne | **rameau** — M1 100 %, M2 93,4/93,6 %, aucun étage ne consomme M2 ; M5 plateau 18,70 % vs 12,60 % | [la fiche](../../reports/rapport-pipeline-m2.md) |`
+- **T5** `| **B15** M1 multilingue | **66 langues** — 528/528 ; 26/26 variantes et 15/15 interlangues invariantes ; contrôle permuté 0/90 % | [la fiche](../../reports/rapport-multilingue.md) |`
+- **T5** `| **B12** les modules cerveau-langage | **premier passage** — M2 **98,6 / 93,2** (double dissociation) ; M8 **96,48 %** hors stock ; M5/M6/M7 négatifs ; M9 lésions | [les modules](modules-cerveau-lang`
+- **T5** `> (21 % des 4 864 FFN) rend la même perplexité (30,7286).`
+- **T5** `## La grappe : le moteur peut ne calculer que 21 %`
+- **T5** `| 64 | 1,3 % | 446 (effondrement) |`
+- **T5** `| 256 | 5,3 % | 6 918 (effondrement) |`
+- **T5** `| **1 024** | **21 %** | **30,7286 — la même** |`
+- **T5** `**La grappe exacte existe à 21 %** : 79 % des neurones FFN ne changent rien sur ce corpus. C'est la **densité`
+- **T5** `0,62, la grappe 21 %.`
+- **T5** `plate dès le 1,5 B, et la grappe exacte est à 21 %.`
+- **T5** `- **la langue est lisible partout** dans l'état d'un modèle entraîné (80 à 100 % dès la couche 1, sur 5 modèles`
+- **T5** `- **le sens est aligné malgré la langue** : le même article UDHR se retrouve d'une langue à l'autre à **96 %** sur`
+- **T5** `les paires bien couvertes, **16 %** sur un échantillon stratifié de 100 langues, et **3,5×** le hasard dans un`
+- **T5** `- **la restitution exacte** (même langue, à l'identique) est **parfaite pour un modèle spécialisé** (85 % de`
+- **T5** `fragments exacts) et **s'effondre quand il partage 448 langues** (0,6 %) : la capacité ne se partage pas`
+- **T5** `- **la hiérarchie des surfaces** : langues **96 %** > dialectes **52-97 %** > styles (traducteurs) **24 %** — et les`
+- **T5** `trois sont **lues à 100 %**. *L'étage entrée-sortie n'efface aucune surface : il en aligne le sens.*`
+- **T5** `- **le bruit d'entrée est signalable** (fautes et langues mêlées : détection 100 %, AUC 1,00) **mais pas`
+- **T5** `- **La langue est un petit paramètre** : **1,33 %** des poids (32 768 au dernier étage), bascule **5 ms**,`
+- **T5** `**530 Ko** (mesures 3 et 7). Un module de langue peut donc être **petit** et **chargé à la demande**.`
+- **T5** `- **Le partage détruit la restitution** : **85 %** de fragments exacts pour un modèle spécialisé, **4 %** quand il`
+- **T5** `- **Mais l'espace sémantique est partagé** : **96 %** de retrieval croisé sur les paires couvertes (mesure 39) ; le`
+- **T5** `**Ce que cela autorise** : un **noyau partagé** (le sens, 96 %) + des **modules de surface par langue** (entrée et`
+- **T5** `sortie : embeddings, tête, adaptateurs), **routés par segment** et **chargés à la demande** (5 ms / 530 Ko). C'est`
+- **T5** `| **Sortie précoce** | 4 blocs **5,978 ms** vs 6 blocs **7,871 ms** (−24,05 %), coût **−1,61 point** | c'est un saut de **calcul**, pas un saut de **contenu** : la décision est la confiance du prochai`
+- **T5** `| **Têtes précoces** | **57,6 / 61,6 / 62,1 %** vs **62,7 %** ; témoin **0,39 %** | ce sont des lectures rapides de jetons, pas des stratégies |`
+- **T5** `5,97 s à la demande), **cache [KV](../theorie/glossaire/entrees/kv.md) 19,25×**, **codec classique 100 %**, **[trace](../theorie/glossaire/entrees/trace.md) et [rejeu](../theorie/glossaire/entrees/rej`
+- **T5** `52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/`
+- **T5** `53:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024`
+- **T5** `110:[N4] lasts 2 days and is 50% complete and is colored in #b26a00`
+- **T5** `169:| **B6** | la logique dans la pensée : règles, recherche, cartes, invariance | ✅ | aucune — perft, **3/3** mats, dames **20/20**, cartes **79,7 %** |`
+- **T5** `194:| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ | aucune — PPL **3,465** avec [pont](../theorie/glossaire/entrees/pont.md) (**4,080** sans) ; têtes **57,6 / 61,6 `
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
+- **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
+
+## 6. Commits
+
+- Plan — programme I (interactions, formats, actions, socle Panini-FS) : charte, plan détaillé et 12 fiches I01–I12 ; backlog 49 fiches, frontière 5 ; théorie des
+

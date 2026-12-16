@@ -46,7 +46,7 @@ STATUTS = {
     "bloquée", "abandonnée",
 }
 PRIORITES = {"P0", "P1", "P2", "P3"}
-PROGRAMMES = {"A", "B", "N", "R"}
+PROGRAMMES = {"A", "B", "N", "R", "I"}
 
 # Les lignes mesurées ou closes de la roadmap. Une fiche peut en dépendre : elles ne
 # demandent aucun travail, elles sont le socle. (Relevé le 2026-10-29, roadmap § A/B/N.)
@@ -296,6 +296,7 @@ COULEURS = {
     "B": ("#f5ecfd", "#6a2c91"),
     "N": ("#e8f7ee", "#1e6b46"),
     "R": ("#fff3e2", "#96550a"),
+    "I": ("#e9f6f6", "#176b6b"),
 }
 BOITE_L, BOITE_H, ECART, MARGE_G = 174, 52, 30, 54
 PAR_LIGNE = 6
@@ -329,7 +330,7 @@ def echapper(texte: str) -> str:
 
 def dessiner(noeuds: dict, niveau: dict, chemin: pathlib.Path) -> None:
     couche: dict[int, list[str]] = {}
-    ordre_prog = "ABNR"
+    ordre_prog = "ABNRI"
     for n, d in noeuds.items():
         couche.setdefault(niveau[n], []).append(n)
     for c in couche.values():
@@ -461,7 +462,7 @@ def dessiner(noeuds: dict, niveau: dict, chemin: pathlib.Path) -> None:
         f'font-size="10" font-weight="bold" fill="#1a1a1a">Légende</text>'
     )
     x = 16
-    for prog, nom in (("A", "moteur"), ("B", "intelligence"), ("N", "natif"), ("R", "lecteur")):
+    for prog, nom in (("A", "moteur"), ("B", "intelligence"), ("N", "natif"), ("R", "lecteur"), ("I", "interactions")):
         fill, trait = COULEURS[prog]
         sortie.append(
             f'  <rect x="{x}" y="{y0 + 10}" width="11" height="11" rx="2" fill="{fill}" '
@@ -504,12 +505,12 @@ def dessiner(noeuds: dict, niveau: dict, chemin: pathlib.Path) -> None:
 
 
 def tables(noeuds: dict) -> str:
-    """Les quatre tables du graphe, dans l'ordre des chantiers. Générees, jamais recopiees :
+    """Les cinq tables du graphe, dans l'ordre des chantiers. Générees, jamais recopiees :
     une table ecrite a la main diverge de la fiche au premier ajout."""
     sortie = []
     noms = {"A": "A — le moteur", "B": "B — l'intelligence", "N": "N — le natif",
-            "R": "R — le lecteur"}
-    for prog in "ABNR":
+            "R": "R — le lecteur", "I": "I — les interactions"}
+    for prog in "ABNRI":
         sortie.append(f"### {noms[prog]}\n")
         sortie.append("| item | état | dépend de (dure) | plafond / contrainte | débloque | fiche |")
         sortie.append("|---|---|---|---|---|---|")

@@ -1,14 +1,15 @@
 # Le backlog des fonctionnalités — index
 
 > **Ce que ce dossier est.** Une **fiche par fonctionnalité** à documenter et à implémenter : le programme
-> **R (le lecteur)** et les lignes ouvertes des programmes A, B et N. Une fiche n'est **pas** un résultat :
+> **R (le lecteur)**, les lignes ouvertes des programmes A, B et N, et le **programme I** (formats, actions,
+> interactions, socle sémantique). Une fiche n'est **pas** un résultat :
 > elle porte le besoin, le contrat, la porte, les contrôles négatifs et ce qui pourrait la rendre fausse. Le
 > résultat, quand il existe, vit dans `reports/`.
 >
 > **La roadmap** est [`../roadmap.md`](../roadmap.md) ; l'**analyse** qui a ouvert le programme R est
 > [`../../theorie/lecture-rapide.md`](../../theorie/lecture-rapide.md) ; l'**état courant** est
-> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **37 fiches** : 20 pour R, 17 pour les lignes
-> ouvertes A/B/N ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
+> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **49 fiches** : 20 pour R, 17 pour les lignes
+> ouvertes A/B/N, 12 pour le **programme I** ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
 
 ## Comment utiliser une fiche
 
@@ -92,6 +93,29 @@ prochaine action. Les mesures sont dans `reports/` et dans l'archive de la roadm
 | A3.3 | [Seuil de rentabilité](A3.3-seuil.md) | mesurée | P2 | A3.2 | A3.3 |
 | A8.0 | [Portes PPL épinglées](A8.0-portes-ppl.md) | mesurée | P2 | A8 | A8.0 |
 | A8.3 | [Passer la règle place+perte par défaut](A8.3-defaut.md) | mesurée | P3 | A8.0 | A8.3 |
+
+## Le programme I (interactions, formats, actions)
+
+**12 fiches.** La charte est [`../programme-i.md`](../programme-i.md), le plan détaillé
+[`../plan-interactions.md`](../plan-interactions.md), la théorie
+[`../../theorie/interactions-modules.md`](../../theorie/interactions-modules.md). Le programme I étend
+la neutralité de la langue aux formats de présentation, aux actions et à l'interaction ; il ne
+remplace ni A, ni B, ni N, ni R.
+
+| id | fiche | statut | prio | dépend de | ligne |
+|---|---|---|---|---|---|
+| I01 | [Contrat `BlocFormat` et registre des formats](I01-formats.md) | prête | P0 | — | I0.1 |
+| I02 | [`RSN-action`, capacités et codecs d'action](I02-actions.md) | prête | P0 | — | I0.2 |
+| I03 | [Protocole d'interaction : état, tours, clarification](I03-interaction.md) | spécifiée | P0 | I02 | I0.3 |
+| I04 | [Exécuteur d'actions : permissions, effets, audit](I04-executeur.md) | spécifiée | P1 | I02, I03 | I1.2 |
+| I05 | [Manifeste de module, domaine `D` et routage](I05-modules.md) | spécifiée | P1 | I01, I02 | I0.4 |
+| I06 | [Socle sémantique neutre (Panini-FS)](I06-socle-semantique.md) | spécifiée | P1 | I05 | I2.1 |
+| I07 | [Corpus et sondes multi-formats / actions](I07-corpus-sondes.md) | spécifiée | P1 | I01, I02 | I1.3 |
+| I08 | [Promotion par le fait, domaines `D` et versions](I08-promotion.md) | spécifiée | P2 | I05, I06, I07 | I2.2 |
+| I09 | [Ports natifs multi-surfaces et A/B](I09-natifs-multisurfaces.md) | spécifiée | P2 | I07, I08, N1 | I3.1 |
+| I10 | [Routeur de commandes et interfaces console, API, UI](I10-interfaces.md) | spécifiée | P0 | I01, I02, I03 | I0.5 |
+| I11 | [Cas d'usage pilotes : morpion, maths, traduction](I11-cas-usage-pilotes.md) | spécifiée | P1 | I01, I02, I03, I10 | I1.1 |
+| I12 | [Adaptateurs lourds : FUSE, OntoWave, réseau](I12-adaptateurs-lourds.md) | spécifiée | P3 | I06, I10 | I4.1 |
 
 ## Le modèle de fiche
 

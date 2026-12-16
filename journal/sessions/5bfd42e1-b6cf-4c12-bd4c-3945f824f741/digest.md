@@ -20390,3 +20390,177 @@ started background job bash-939
 ⏵ Attente du commit de clôture
 
 - **job_output** `{"job_id": "bash-939", "timeout_ms": 180000, "wait": true}`
+
+  ```
+revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 6282 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+✅ porte document verte
+✅ porte état verte : aucun fait commité après le dernier état
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+3n 0 PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — 
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-908 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; t=$(date -d '2026-12-16 07:30:00' +%s); n=$(date +%s); d=$((t-n)); echo "réveil dans $((d/60)) min"; sleep "$d"; date '+%F %T'; echo "reveil-0730" > work/portes/reveil.txt) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit de clôture
+
+- **job_output** `{"job_id": "bash-939", "timeout_ms": 180000, "wait": true}`
+
+  ```
+[s/v7 f650c7164] Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/400, hors gabarits 2/61 (riche 1–3/61), QA neural ~15 % vs N3 100 % ; passe complète 99 portes, 96 vertes
+ 10 files changed, 502 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-16/memoire.md
+To github.com:stephanedenis/drave.git
+   114af41ee..f650c7164  s/v7 -> s/v7
+2026-12-16 07:32:37 EST
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l’arbre propre et des jobs restants
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | head -5; git log --oneline -3; date '+%F %T %Z'; ps -eo pid,cmd | grep -E \"chaine-|n1_neural|toutes-les-portes|porte-\" | grep -v grep | head -5", "description": "Final clean tree and process check"}`
+
+  ```
+f650c7164 Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/400, hors gabarits 2/61 (riche 1–3/61), QA neural ~15 % vs N3 100 % ; passe complète 99 portes, 96 vertes
+114af41ee Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, melange 104 s) ; porte-tableaux corrigée au 16/12 et rejouée verte ; porte-trois-niveaux verte (test N1 neural 4/4)
+634d9b1fb N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99
+2026-12-16 07:32:43 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille finale (07 h 33 → 08 h)
+
+- **bash** `{"command": "sleep 570; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"arbre=$(git status --short | wc -l) head=$(git rev-parse --short HEAD)\"", "description": "Veille finale avant 8 h", "timeoutMs": 600000}`
+
+  ```
+07:42:16
+arbre=0 head=f650c7164
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille finale avant 8 h
+
+- **bash** `{"command": "sleep 580; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"prêt: $(git log -1 --format=%h)\"", "description": "Veille finale avant 8 h", "timeoutMs": 600000}`
+
+  ```
+07:51:59
+prêt: f650c7164
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière attente avant la clôture à 08 h
+
+- **bash** `{"command": "sleep 420; date '+%F %T %Z'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | wc -l; git log -1 --oneline | cut -c1-90", "description": "Wait until 08:00 closure", "timeoutMs": 480000}`
+
+  ```
+2026-12-16 07:59:02 EST
+0
+f650c7164 Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q2
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-c7fcefc6-1d32-449e-831c-32be59ca1710","revision":1,"objective":"Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-c7fcefc6-1d32-449e-831c-32be59ca1710", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
+
+
+  ```
+{"goal":{"id":"goal-c7fcefc6-1d32-449e-831c-32be59ca1710","revision":2,"objective":"Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Campagne de nuit terminée à 08 h : N1 neural q28, passe complète verte, tout est committé et poussé
+
+**Nuit 15 → 16/12 : model natif à trois niveaux — le neural est branché en N1.** Tout est mesuré, écrit, committé et poussé sur `s/v7` jusqu’à `f650c7164` ; arbre propre, `origin/s/v7` à jour.
+
+## Résultat principal — N1 neural q28 (surface française → `RSN1`)
+
+SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 puis 5 gabarits, cible RSN neutre du bloc classique) :
+
+| run | aléatoire | lexical (mots tenus) | F1 faits |
+|---|---:|---:|---:|
+| **q28 lr 5e-5 · 16k pas (grand)** | **1000/1000 · 100 %** | **1382/1392 · 99,28 %** | 1,0 / 0,9975 |
+| q28 graine 2 · lr 5e-5 · 16k | 400/400 · 100 % | 397/400 · 99,25 % | 1,0 / 0,9974 |
+| q28 lr 1e-4 · 8k (grand) | 992/1000 · 99,2 % | 1342/1392 · 96,4 % | 0,9962 / 0,9845 |
+| 34 M lr 1e-4 · 4k (grand) | 987/1000 · 98,7 % | 1291/1392 · 92,74 % | 0,9953 / 0,9705 |
+| q28 lr 1e-4 · 8k (petit) | 397/400 · 99,25 % | 370/400 · 92,5 % | 0,9964 / 0,9655 |
+| q28 lr 2e-4 · 8k (grand) | 389/400 · 97,25 % | 325/400 · 81,25 % | 0,9891 / 0,9082 |
+| q28 lr 1e-4 · 32k seed 3 | 994/1000 · 99,4 % | 884/1000 · 88,4 % | 0,9978 / 0,9451 |
+
+- **Bout en bout N1 neural → N2 → N3** : **400/400 (100 %)** réponses exactes (meilleur modèle) ; 34 M / lr 1e-4 : 397/400 (99,25 %) et 95,75 % sur le lexical complet ; **5ᵉ gabarit `trans_lieu` (4 faits)** : 99,4 % aléatoire, **250/250 bout en bout**.
+- **Gabarit tenu** (`est_lieu` jamais vu à l’entraînement) : **83,5 %** exact, parse 100 %, F1 0,915.
+- **Contrôles négatifs** : q28/34 M sans SFT **0/50** exact et 0 parse ; QA sans SFT **0/100** ; `lr 2e-4` et 32k dégradent le lexical (81,25 % / 88,4 %) ; lexical complet à 99,28 % (pas 100 %).
+- **Négatif naturel nommé** : sur les **61 phrases réelles** riches, le meilleur modèle N1 neural ne fait que **2/61 exact** (parse 85,25 %, F1 0,075). Un **corpus riche** (adjectifs, passé composé, relatives, pluriel, négation, adverbes) atteint **99,17 % (476/480)** en gabarit mais reste **1–3/61** exact hors gabarits (parse 88–95 %, F1 0,086–0,096) : enrichir les gabarits ne remplace pas un corpus naturel.
+- **N3 neural direct (question → réponse)** : ~**15 %** (q28 14,6–16,45 %, 34 M 14,8 %) contre **100 %** pour le N3 symbolique → **garder N2/N3 symboliques** et brancher le neural en N1.
+
+## Validation finale
+
+- **Passe complète du 16/12 (00 h 32 → 02 h 27)** : **99 portes, 96 vertes, 3 rouges** — `porte-indice` (851 s) et `porte-melange` (104 s) **tolérées** ; `porte-tableaux` rouge de circonstance (page datée du 15/12, dernier commit daté du 16/12), **corrigée au 16/12 et rejouée verte** ; `porte-trois-niveaux` (**99ᵉ porte**) **verte**, test N1 neural **4/4** inclus.
+- **Contrôles de clôture** : `revue_documentation`, `en-cours` (2 000 mots), `porte-tableaux`, `porte-document`, `porte-etat`, `porte-sessions`, `verifie_journal`, `verifier_schemas`, `porte-trois-niveaux` : **tous verts**.
+- **Commits de la nuit** : `76921c79e` (résultat principal), `f15b56e15` (hors gabarits 2/61 + graine 2), `64224f670` (corpus riche), `18aaee70f` (état), `634d9b1fb` (test riche 4/4), `114af41ee` (passe complète), `f650c7164` (clôture journal/heartbeat).
+- **Livrables** : `tools/n1_neural_rsn.py` (corpus, `RSN1`, SFT, éval exacte/lexicale/gabarit/bout-en-bout/QA), `tools/tests/test_n1_neural_rsn.py` (4/4), `reports/rapport-n1-neural.md` + `reports/n1-neural.json`, guide `docs/implantation/modele-natif-3-niveaux.md`, état, roadmap, plan natif et journal à jour. Données/checkpoints dans `work/n1-neural/` (non versionnés : 23 checkpoints, 73 évaluations).
+
+**Limites** : N1 neural = domaine des gabarits synthétiques, **pas** la langue générale (2/61 hors gabarits) ; sortie `RSN1` compacte ; dépendance `tools/structures` pour les rôles classiques du corpus ; N3 neural direct faible. **Prochaine étape** : corpus naturel riche pour N1 neural (ou N1 classique conservé par défaut), puis plongement en N2.
+
+
+## Tour 7
+
+### 👤 Utilisateur
+
+ensuite?
+
+### 🤖 Assistant
+
+⏵ Proposition de la suite : N1 neural sur texte naturel, puis intégration et N2
+
+**La priorité évidente** : le N1 neural est très bon **dans les gabarits** (100 % aléatoire, 99,28 % lexical) mais faible **hors gabarits** (2/61 phrases réelles). Donc la suite utile n’est pas un énième réglage de lr/seeds, c’est un **corpus naturel**.
+
+## 1. N1 neural sur texte naturel (le chantier principal)
+
+- **Constituer un corpus français naturel** à partir des données déjà présentes (`data/udhr/…`, textes disponibles) ; le passer dans le **N1 classique** pour obtenir les cibles RSN neutres ; dédupliquer, garder les phrases encodables, viser **2 000–5 000 phrases**.
+- **Découper par document** (pas par phrase) et garder les **61 phrases réelles** comme test hors gabarits, strictement disjointes.
+- Mélanger un peu de corpus synthétique pour ne pas oublier les gabarits ; SFT q28 `lr=5e-5`, 16k pas, + contrôle 34 M et q28 sans SFT.
+- **Mesurer** : exact/parse/F1 sur les 61 phrases réelles, sur le test aléatoire naturel, sur le lexical et sur les gabarits ; bout en bout N1 neural → N2 → N3.
+- **Critère de succès à fixer avant le run** : par exemple exact réel ≥ 50 %, parse ≥ 95 %, F1 ≥ 0,5, sans perte sur le banc à trois niveaux. Si ça reste bas, faire l’analyse des erreurs (relatives, possessifs, pronoms, coordination) avant d’entraîner davantage.
+
+## 2. Intégration propre dans le modèle à trois niveaux
+
+- Ajouter un `N1Neural` chargeable (checkpoint q28) et une option `--n1-neural` dans `ModeleNatif3Niveaux`, avec **repli sur le N1 classique** si la sortie est malformée.
+- Vérifier le contrat : N3 toujours sans surface, N2/N3 inchangés, déterminisme, refus `inconnu` ; ajouter le contrôle à `porte-trois-niveaux` et une fiche/JSON.
+- Garder le N1 classique comme **défaut** tant que le neural naturel n’a pas prouvé sa supériorité.
+
+## 3. Ensuite seulement : N2 neuronal
+
+- Plongement des faits/affirmations ou sonde sur les états cachés de q28, entraînée sur les paires RSN déjà mesurées ; comparer au noyau symbolique sans le remplacer.
+- Préalable : le N1 neural naturel doit être stable et mesuré.
+
+## 4. File d’attente / hygiène
+
+- Nettoyer les dépassements de budget de contexte (`reports/README.md` 4 708 mots, T0 4 407/4 000, `AGENTS.md` 1 212/1 200) — sans toucher au contenu utile.
+- Décisions humaines en attente : J4 (adjudication des rôles), 26 signatures V14 Panini, gold de pensée B13, scans R4.4, re-pin `porte-n2.sh` (2,7856 vs 2,6835).
+
+**Ma recommandation** : enchaîner tout de suite sur l’**étape 1** — extraction du corpus naturel et labels classiques, puis SFT et mesure sur les 61 phrases réelles. Je peux la lancer maintenant : la fenêtre locale est permise jusqu’à 11 h 30, et le run GPU prend environ 30 minutes.
+

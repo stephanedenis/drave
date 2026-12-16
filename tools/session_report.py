@@ -380,7 +380,7 @@ def main() -> int:
         (dest / sess.name / "rapport.md").write_text(md, encoding="utf-8")
         debut = (a["debut"] or 0) / 1000
         duree = ((a["fin"] or 0) - (a["debut"] or 0)) / 3.6e6
-        titre = tronque(a["titre"] or "—", 60).replace("|", "/")
+        titre = tronque(a["titre"] or "—", 60).replace("|", "/").replace("\n", " ")
         index.append(f"| `{sess.name[:8]}` | {titre} | "
                      f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(debut))} | "
                      f"{duree:.1f} h | {len(a['tours'])} | {a['n_outils']} | "

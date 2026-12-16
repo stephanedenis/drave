@@ -7,12 +7,12 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 38.0 h |
-| Tours | 6 |
-| Messages | 764 |
-| Appels d'outils | 911 |
+| Durée | 39.2 h |
+| Tours | 7 |
+| Messages | 775 |
+| Appels d'outils | 918 |
 | Fichiers touchés | 17 |
-| Commandes | 742 |
+| Commandes | 746 |
 | Sous-agents | 5 |
 | Commits | 37 |
 | Compactages de contexte | 2 |
@@ -26,6 +26,7 @@
 - **create** — Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
 - **complete** — Construire, mesurer, écrire, committer et pousser un modèle natif à 3 niveaux fonctionnels (N1 surface ↔ RSN, N2 RSN à trois niveaux noyau/faits/affirmations, N3 pensée sur RSN) avec contrôles négatifs et porte, en autonomie jusqu'à 19 h le 15/12/2026.
 - **create** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
+- **complete** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
 
 ## 1. Ce qui a été demandé
 
@@ -40,6 +41,8 @@
 **Tour 5** — concentre-toi d'abord sur le natif. On doit avoir un modèle à 3 niveaux fonctionnels continue jusqu'à 19h en autonomie
 
 **Tour 6** — continue jusqu'à demain 8h
+
+**Tour 7** — ensuite?
 
 ## 2. Déroulé, étape par étape
 
@@ -259,7 +262,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*209 appels d'outils.* Actions notables :
+*216 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +278,73 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 172 autres
+- … et 177 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit de clôture
+⏵ Campagne de nuit terminée à 08 h : N1 neural q28, passe complète verte, tout est committé et poussé
+
+**Nuit 15 → 16/12 : model natif à trois niveaux — le neural est branché en N1.** Tout est mesuré, écrit, committé et poussé sur `s/v7` jusqu’à `f650c7164` ; arbre propre, `origin/s/v7` à jour.
+
+\## Résultat principal — N1 neural q28 (surface française → `RSN1`)
+
+SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 puis 5 gabarits, cible RSN neutre du bloc classique) :
+
+| run | aléatoire | lexical (mots tenus) | F1 faits |
+|---|---:|---:|---:|
+| **q28 lr 5e-5 · 16k pas (grand)** | **1000/1000 · 100 %** | **1382/1392 · 99,28 %** | 1,0 / 0,9975 |
+| q28 graine 2 · lr 5e-5 · 16k | 400/400 · 100 % | 397/400 · 99,25 % | 1,0 / 0,9974 |
+| q28 lr 1e-4 · 8k (grand) | 992/1000 · 99,2 % | 1342/1392 · 96,4 % | 0,9962 / 0,9845 |
+| 34 M lr 1e-4 · 4k (grand) | 987/1000 · 98,7 % | 1291/1392 · 92,74 % | 0,9953 / 0,9705 |
+| q28 lr 1e-4 · 8k (petit) | 397/400 · 99,25 % | 370/400 · 92,5 % | 0,9964 / 0,9655 |
+| q28 lr 2e-4 · 8k (grand) | 389/400 · 97,25 % | 325/400 · 81,25 % | 0,9891 / 0,9082 |
+| q28 lr 1e-4 · 32k seed 3 | 994/1000 · 99,4 % | 884/1000 · 88,4 % | 0,9978 / 0,9451 |
+
+- **Bout en bout N1 neural → N2 → N3** : **400/400 (100 %)** réponses exactes (meilleur modèle) ; 34 M / lr 1e-4 : 397/400 (99,25 %) et 95,75 % sur le lexical complet ; **5ᵉ gabarit `trans_lieu` (4 faits)** : 99,4 % aléatoire, **250/250 bout en bout**.
+- **Gabarit tenu** (`est_lieu` jamais vu à l’entraînement) : **83,5 %** exact, parse 100 %, F1 0,915.
+- **Contrôles négatifs** : q28/34 M sans SFT **0/50** exact et 0 parse ; QA sans SFT **0/100** ; `lr 2e-4` et 32k dégradent le lexical (81,25 % / 88,4 %) ; lexical complet à 99,28 % (pas 100 %).
+- **Négatif naturel nommé** : sur les **61 phrases réelles** riches, le meilleur modèle N1 neural ne fait que **2/61 exact** (parse 85,25 %, F1 0,075). Un **corpus riche** (adjectifs, passé composé, relatives, pluriel, négation, adverbes) atteint **99,17 % (476/480)** en gabarit mais reste **1–3/61** exact hors gabarits (parse 88–95 %, F1 0,086–0,096) : enrichir les gabarits ne remplace pas un corpus naturel.
+- **N3 neural direct (question → réponse)** : ~**15 %** (q28 14,6–16,45 %, 34 M 14,8 %) contre **100 %** pour le N3 symbolique → **garder N2/N3 symboliques** et brancher le neural en N1.
+
+\## Validation finale
+
+- **Passe complète du 16/12 (00 h 32 → 02 h 27)** : **99 portes, 96 vertes, 3 rouges** — `porte-indice` (851 s) et `porte-melan
+… [1474 caractères tronqués]
+
+### Tour 7 — ensuite?
+
+**Synthèse produite :**
+
+⏵ Proposition de la suite : N1 neural sur texte naturel, puis intégration et N2
+
+**La priorité évidente** : le N1 neural est très bon **dans les gabarits** (100 % aléatoire, 99,28 % lexical) mais faible **hors gabarits** (2/61 phrases réelles). Donc la suite utile n’est pas un énième réglage de lr/seeds, c’est un **corpus naturel**.
+
+\## 1. N1 neural sur texte naturel (le chantier principal)
+
+- **Constituer un corpus français naturel** à partir des données déjà présentes (`data/udhr/…`, textes disponibles) ; le passer dans le **N1 classique** pour obtenir les cibles RSN neutres ; dédupliquer, garder les phrases encodables, viser **2 000–5 000 phrases**.
+- **Découper par document** (pas par phrase) et garder les **61 phrases réelles** comme test hors gabarits, strictement disjointes.
+- Mélanger un peu de corpus synthétique pour ne pas oublier les gabarits ; SFT q28 `lr=5e-5`, 16k pas, + contrôle 34 M et q28 sans SFT.
+- **Mesurer** : exact/parse/F1 sur les 61 phrases réelles, sur le test aléatoire naturel, sur le lexical et sur les gabarits ; bout en bout N1 neural → N2 → N3.
+- **Critère de succès à fixer avant le run** : par exemple exact réel ≥ 50 %, parse ≥ 95 %, F1 ≥ 0,5, sans perte sur le banc à trois niveaux. Si ça reste bas, faire l’analyse des erreurs (relatives, possessifs, pronoms, coordination) avant d’entraîner davantage.
+
+\## 2. Intégration propre dans le modèle à trois niveaux
+
+- Ajouter un `N1Neural` chargeable (checkpoint q28) et une option `--n1-neural` dans `ModeleNatif3Niveaux`, avec **repli sur le N1 classique** si la sortie est malformée.
+- Vérifier le contrat : N3 toujours sans surface, N2/N3 inchangés, déterminisme, refus `inconnu` ; ajouter le contrôle à `porte-trois-niveaux` et une fiche/JSON.
+- Garder le N1 classique comme **défaut** tant que le neural naturel n’a pas prouvé sa supériorité.
+
+\## 3. Ensuite seulement : N2 neuronal
+
+- Plongement des faits/affirmations ou sonde sur les états cachés de q28, entraînée sur les paires RSN déjà mesurées ; comparer au noyau symbolique sans le remplacer.
+- Préalable : le N1 neural naturel doit être stable et mesuré.
+
+\## 4. File d’attente / hygiène
+
+- Nettoyer les dépassements de budget de contexte (`reports/README.md` 4 708 mots, T0 4 407/4 000, `AGENTS.md` 1 212/1 200) — sans toucher au contenu utile.
+- Décisions humaines en attente : J4 (adjudication des rôles), 26 signatures V14 Panini, gold de pensée B13, scans R4.4, re-pin `porte-n2.sh` (2,7856 vs 2,6835).
+
+**Ma recommandation** : enchaîner
+… [250 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -355,7 +420,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 702 autres
+- … et 706 autres
 
 ## 4. Mesures et résultats marquants
 

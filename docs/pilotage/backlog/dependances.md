@@ -1,12 +1,12 @@
 # Le graphe des dépendances du backlog
 
 > **Ce que ce document est.** Le **graphe** que l'index ne peut pas porter : pour chaque item des
-> quatre chantiers (A, B, N, R), ce qu'il attend, ce qu'il débloque, et de **quel type** est
+> cinq chantiers (A, B, N, R, I), ce qu'il attend, ce qu'il débloque, et de **quel type** est
 > l'arête. Il est **vérifié** par `tools/verifie_backlog.py` (arêtes mortes, cycles, priorités
 > inversées, frontière) et **dessiné** dans
 > [`backlog-dependances.svg`](../../schemas/backlog-dependances.svg).
 >
-> **Relevé du 2026-11-25.** 37 fiches, 1 ligne ouverte **sans fiche**, 43 arêtes dures,
+> **Relevé du 2026-12-16.** 49 fiches, 1 ligne ouverte **sans fiche**, 65 arêtes dures,
 > 3 plafonds. La roadmap donne l'ordre, l'index donne le statut, ce document donne le graphe ;
 > les trois se contredisent s'ils sont écrits trois fois — d'où l'outil.
 
@@ -30,24 +30,26 @@ peut-il être bon ?* (douce), *qu'est-ce qui est déjà interdit ?* (fait).
 ## 2. Le graphe
 
 **La vue de décision** est la [carte des chantiers](../../schemas/chantiers-decision.svg) :
-quatre couloirs (A, B, N, R), la **profondeur de dépendance** comme axe vertical — pas une date —
+cinq couloirs (A, B, N, R, I), la **profondeur de dépendance** comme axe vertical — pas une date —
 la frontière encadrée en vert et les **sources de blocage** nommées en bas. Elle se régénère par
 `python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg`. Le graphe d'items
 qui suit reste la vue de détail.
 
-![Le graphe des dépendances du backlog : quatre chantiers, arêtes dures et plafonds](../../schemas/backlog-dependances.svg)
+![Le graphe des dépendances du backlog : cinq chantiers, arêtes dures et plafonds](../../schemas/backlog-dependances.svg)
 
 *Lecture de haut en bas ; trait plein = arête dure, pointillé = plafond, bord interrompu = bloquée
 ou sans fiche. La marge de gauche est un rail : les arêtes longues y descendent pour ne traverser
 aucune boîte.*
 
-Trois chiffres se lisent sur le graphe.
+Quatre chiffres se lisent sur le graphe.
 
 - **La profondeur est 5** : `R01 → R02 → R03 → R31 → R32 → R51`. C'est le chemin le plus long du
   backlog ; tout le reste est plus court.
-- **La frontière fait 3 items** : le « jamais en attente » n'est pas une file d'un seul élément.
+- **La frontière fait 5 items** : `A6.2`, `I01`, `I02`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
 - **Le chemin critique passe par le banc** (`R03`) : `R04`, `R05`, `R06`, `R31`, `R51` en dépendent.
   Le banc n'est pas un instrument parmi d'autres, c'est le nœud par lequel tout le reste se mesure.
+- **Le programme I entre par deux contrats libres** : `I01` (`BlocFormat`) et `I02` (`RSN-action`),
+  de priorité P0 ; le reste du programme I en dépend.
 
 ## 3. Le graphe, par chantier
 
@@ -64,8 +66,8 @@ contrat, donc pas de porte ni de contrôle négatif.
 | **A3.2** | mesurée | A3 (acquis) | — | A3.3 | [A3.2-granularite.md](A3.2-granularite.md) |
 | **A3.3** | mesurée | A3.2 (dure) | — | — | [A3.3-seuil.md](A3.3-seuil.md) |
 | **A3.4** | bloquée | A3 (acquis) | bloqué : le compte et le runtime Colab | — | [A3.4-colab.md](A3.4-colab.md) |
-| **A5.4** | bloquée | A5 (acquis) | bloqué : la carte Stratix V | — | [A5.4-fpga.md](A5.4-fpga.md) |
-| **A6.2** | partiel | — | — (le MoE 18,56 Go **tourne** ; le **flux** manque) | — | [A6.2-moe-local.md](A6.2-moe-local.md) |
+| **A5.4** | bloquée | A5 (acquis) | bloqué : le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel | — | [A5.4-fpga.md](A5.4-fpga.md) |
+| **A6.2** | partiel | — | — | — | [A6.2-moe-local.md](A6.2-moe-local.md) |
 | **A8.0** | mesurée | A8 (acquis) | — | A8.3 | [A8.0-portes-ppl.md](A8.0-portes-ppl.md) |
 | **A8.3** | mesurée | A8.0 (dure) | — | — | [A8.3-defaut.md](A8.3-defaut.md) |
 
@@ -85,7 +87,7 @@ contrat, donc pas de porte ni de contrôle négatif.
 |---|---|---|---|---|---|
 | **N0.3b** | mesurée | N0 (acquis) | — | — | [N0.3b-parite-ppl.md](N0.3b-parite-ppl.md) |
 | **N2** | en cours | N1 (acquis) | — | N5, R11 | [N2-distillation.md](N2-distillation.md) |
-| **N3** | partiel | N1 (acquis) | — | — | [N3-operations-natives.md](N3-operations-natives.md) |
+| **N3** | mesurée | N1 (acquis) | — | — | [N3-operations-natives.md](N3-operations-natives.md) |
 | **N4** | partiel | — | N2 (plafond) | N5 | [N4-usage-sft.md](N4-usage-sft.md) |
 | **N5** | sans fiche | N2 (dure), N4 (dure) | — | — | — |
 
@@ -110,9 +112,26 @@ contrat, donc pas de porte ni de contrôle négatif.
 | **R41** | mesurée | R01 (dure) | — | R44 | [R41-bloc-tableaux.md](R41-bloc-tableaux.md) |
 | **R42** | mesurée | R01 (dure) | — | R44 | [R42-bloc-code.md](R42-bloc-code.md) |
 | **R43** | mesurée | R01 (dure) | — | R44 | [R43-bloc-maths.md](R43-bloc-maths.md) |
-| **R44** | bloquée | R41 (dure), R42 (dure), R43 (dure) | bloqué : aucun OCR installé (ni tesseract ni pytesseract) | — | [R44-encodeur-visuel.md](R44-encodeur-visuel.md) |
+| **R44** | partiel | R41 (dure), R42 (dure), R43 (dure) | bloqué : — (l'OCR est installé ; restent les scans réels, le layout et les exposants) | — | [R44-encodeur-visuel.md](R44-encodeur-visuel.md) |
 | **R51** | spécifiée | R31 (dure), R32 (dure), R03 (dure), R01 (dure) | le manque M4 (aucun encodeur exécutable) | — | [R51-lecture-croisee.md](R51-lecture-croisee.md) |
 | **R52** | spécifiée | B10.3 (dure), R31 (dure), R32 (dure) | — | — | [R52-multilingue-decodeur.md](R52-multilingue-decodeur.md) |
+
+### I — les interactions
+
+| item | état | dépend de (dure) | plafond / contrainte | débloque | fiche |
+|---|---|---|---|---|---|
+| **I01** | prête | — | — | I05, I07, I10, I11 | [I01-formats.md](I01-formats.md) |
+| **I02** | prête | — | — | I03, I04, I05, I07, I10, I11 | [I02-actions.md](I02-actions.md) |
+| **I03** | spécifiée | I02 (dure) | — | I04, I10, I11 | [I03-interaction.md](I03-interaction.md) |
+| **I04** | spécifiée | I02 (dure), I03 (dure) | — | — | [I04-executeur.md](I04-executeur.md) |
+| **I05** | spécifiée | I01 (dure), I02 (dure) | — | I06, I08 | [I05-modules.md](I05-modules.md) |
+| **I06** | spécifiée | I05 (dure) | — | I08, I12 | [I06-socle-semantique.md](I06-socle-semantique.md) |
+| **I07** | spécifiée | I01 (dure), I02 (dure) | — | I08, I09 | [I07-corpus-sondes.md](I07-corpus-sondes.md) |
+| **I08** | spécifiée | I05 (dure), I06 (dure), I07 (dure) | — | I09 | [I08-promotion.md](I08-promotion.md) |
+| **I09** | spécifiée | I07 (dure), I08 (dure), N1 (acquis) | — | — | [I09-natifs-multisurfaces.md](I09-natifs-multisurfaces.md) |
+| **I10** | spécifiée | I01 (dure), I02 (dure), I03 (dure) | — | I11, I12 | [I10-interfaces.md](I10-interfaces.md) |
+| **I11** | spécifiée | I01 (dure), I02 (dure), I03 (dure), I10 (dure) | — | — | [I11-cas-usage-pilotes.md](I11-cas-usage-pilotes.md) |
+| **I12** | spécifiée | I06 (dure), I10 (dure) | — | — | [I12-adaptateurs-lourds.md](I12-adaptateurs-lourds.md) |
 
 ## 4. Les défauts trouvés le 2026-10-29
 
@@ -153,7 +172,7 @@ l'avancement de la fiche (`spécifiée`, `prête`, `en cours`) et l'état de la 
 
 ## 5. La frontière : ce qui est réellement non bloqué
 
-**Trois items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
+**Cinq items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
 ou dont une dépendance dure n'est pas levée n'y figure pas ; les lignes `bloquée` (B10.3 par le
 négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie de
 `python3 tools/verifie_backlog.py` est la **source** de cette liste.
@@ -163,6 +182,8 @@ négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie 
 | **A6.2** | partiel | `A6` est le programme, pas une arête ; le MoE 18,56 Go **tourne** (17,3 Go lus = le chargement) ; aucun blocage | le **flux** (le joint réel du graphe) |
 | **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
 | **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
+| **I01** | prête | contrat `BlocFormat`, aucune arête dure ; le programme I commence par là | écrire contrat, schéma et porte `porte-format` |
+| **I02** | prête | `RSN-action`, aucune arête dure ; parallèle à I01 | écrire contrat, schéma et porte `porte-action` |
 
 **Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource
 externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur qui
