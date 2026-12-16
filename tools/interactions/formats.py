@@ -254,8 +254,8 @@ class JsonRsn(FormatBase):
     def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
         try:
             corps = json.loads(surface)
-        except json.JSONDecodeError as exc:
-            raise Refus("FORMAT_ILLISIBLE", f"JSON invalide : {exc.msg}") from exc
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise Refus("FORMAT_ILLISIBLE", f"JSON invalide : {getattr(exc, 'msg', str(exc))}") from exc
         if not isinstance(corps, dict):
             raise Refus("FORMAT_ILLISIBLE", "le JSON-RSN doit être un objet")
         return corps, langue
@@ -324,7 +324,7 @@ def charger_registre() -> dict:
         return _REGISTRE
     try:
         data = json.loads(FORMATS_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
         raise Refus("FORMAT_INCONNU", f"registre des formats illisible : {exc}") from exc
     if not isinstance(data, dict) or set(data) != {"schema", "version", "formats"}:
         raise Refus("FORMAT_INCONNU", "registre des formats : clés fermées attendues")

@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 5.8 h |
 | Tours | 9 |
-| Messages | 394 |
-| Appels d'outils | 529 |
+| Messages | 405 |
+| Appels d'outils | 536 |
 | Fichiers touchés | 108 |
-| Commandes | 318 |
+| Commandes | 324 |
 | Sous-agents | 12 |
-| Commits | 30 |
+| Commits | 32 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*71 appels d'outils.* Actions notables :
+*78 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 42 autres
+- … et 48 autres
 
 **Synthèse produite :**
 
-⏵ Intégration A36 dans les docs pendant l'attente du sous-agent A17 et du verrou Git de l'autre session
+⏵ Attente du commit A29/A30 puis mesure I09/I09b sur 5 formats et 8 modules
 
 ## 3. Travail accompli
 
@@ -595,7 +595,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 278 autres
+- … et 284 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -773,4 +773,6 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — A31 invariants registres (19 tests, 0 anomalie), A32 UI exemples/sécurité (3 tests)" 2>&1 | tail -8
 - Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres" 2>&1 | 
 - python3 - <<'PY' from pathlib import Path def rep(p, old, new):     p=Path(p); s=p.read_text(encoding='utf-8')     if old not in s: print("MISSING", p, old[:80]
+- Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres" 2>&1 | 
+- Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres" 2>&1 | 
 

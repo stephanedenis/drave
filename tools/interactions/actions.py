@@ -57,7 +57,7 @@ def charger_capacites() -> list[dict]:
         return _CAPACITES
     try:
         data = json.loads(CAPACITES_PATH.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
         raise Refus("CAPACITE_ABSENTE", f"registre des capacités illisible : {exc}") from exc
     if not isinstance(data, dict) or set(data) != {"schema", "version", "capacites"}:
         raise Refus("CAPACITE_ABSENTE", "registre des capacités : clés fermées attendues")
@@ -196,8 +196,8 @@ def _codec_console(surface: str) -> tuple[str, str, dict, str | None]:
 def _json_objet(surface: str) -> dict:
     try:
         obj = json.loads(surface)
-    except json.JSONDecodeError as exc:
-        raise Refus("FORMAT_ILLISIBLE", f"JSON invalide : {exc.msg}") from exc
+    except (json.JSONDecodeError, ValueError) as exc:
+        raise Refus("FORMAT_ILLISIBLE", f"JSON invalide : {getattr(exc, 'msg', str(exc))}") from exc
     if not isinstance(obj, dict):
         raise Refus("FORMAT_ILLISIBLE", "surface d'action : objet JSON attendu")
     return obj

@@ -472,7 +472,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.requete:
         try:
             req = json.loads(a.requete)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, ValueError) as exc:
             print(f"requête JSON illisible : {exc}", file=sys.stderr)
             return 5
         rep = executer(req)

@@ -180,7 +180,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             brut = self.rfile.read(longueur).decode("utf-8")
             payload = json.loads(brut)
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
             return None, (400, _refus_json("REQUETE_INVALIDE", f"JSON illisible : {exc}"))
         if not isinstance(payload, dict):
             return None, (400, _refus_json("REQUETE_INVALIDE", "objet JSON attendu"))
@@ -367,7 +367,10 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
     if jetons_fichier:
         if jeton is not None:
             raise ValueError("--jeton et --jetons-fichier sont exclusifs")
-        jetons = json.loads(pathlib.Path(jetons_fichier).read_text(encoding="utf-8"))
+        try:
+            jetons = json.loads(pathlib.Path(jetons_fichier).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
+            raise ValueError(f"fichier de jetons illisible : {exc}") from exc
     if cert is None:
         cert = os.environ.get("DRAVE_TLS_CERT") or None
     if cle is None:

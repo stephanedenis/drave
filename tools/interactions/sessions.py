@@ -110,7 +110,7 @@ class SessionStore:
             return
         try:
             data = json.loads(self.chemin.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
+        except (OSError, json.JSONDecodeError, ValueError) as exc:
             raise Refus("SESSIONS_ILLISIBLE", f"fichier de sessions illisible : {exc}") from exc
         if (not isinstance(data, dict) or data.get("schema") != "drave.sessions"
                 or data.get("version") != 1 or not isinstance(data.get("sessions"), list)):

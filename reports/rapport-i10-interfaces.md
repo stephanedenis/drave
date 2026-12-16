@@ -109,6 +109,19 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A29/A30 (16/12)** : `rapport-i10d-concurrence.md` / `i10d-concurrence.json` — 8 threads ×
+  20 = **160/160** POST `maths.calculer` (p50 ~8 ms, p95 ~14 ms, 136–141 req/s), 8 × 5 =
+  **40/40 sessions** (40 ids uniques, persistance + reprise 40/40), contrôle négatif **40/40**
+  refus HTTP 400 `COMMANDE_INCONNUE` (0 succès), 2 serveurs arrêtés proprement ; pic max ~1 s
+  attribué à `request_queue_size=5` de `ThreadingHTTPServer` avec connexions neuves.
+  `test_fuzz_adversarial.py` (seed 20261216) : 300 surfaces adversariales, 100 actions,
+  20 séquences (138 événements), 10 textes socle → a trouvé un **bug réel** :
+  `json.loads()` lève un `ValueError` nu sur un entier de >4 300 chiffres (Python ≥3.11), non
+  rattrapé par `JSONDecodeError` dans `formats.JsonRsn.lire` et `actions._json_objet` (et
+  propageait hors de `Session.evenement`). **Corrigé** : `(json.JSONDecodeError, ValueError)`
+  rattrapé dans formats/actions/socle/sessions/serveur/console/commandes, et `Session.evenement`
+  rend un refus nommé sur `(ValueError, TypeError, KeyError)`. Tests fuzz 9/9 et propriétés
+  27/27 verts après correctif.
 - **A31/A32 (16/12)** : `test_invariants_registres.py` (19 tests, 0,021 s) vérifie
   l'appariement formats↔modules↔domaines↔capacités, la réciprocité et l'intégrité des 34
   commandes/handlers, les manifestes fermés et les schémas référencés (0 anomalie) ;

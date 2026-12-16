@@ -158,6 +158,7 @@ for p in format action interaction modules interfaces executeur socle corpus-int
   bash tools/porte-$p.sh || echo "ROUGE : $p"
 done
 python3 -m tools.interfaces.mesure_perf --porte
+python3 -m tools.interfaces.mesure_concurrence --porte
 python3 -m tools.interactions.diagnostic --porte
 # ou les tests seuls
 python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions \
@@ -171,7 +172,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_integration_bout_en_bout \
   tools.tests.interactions.test_proprietes_formats tools.tests.interactions.test_proprietes_core \
   tools.tests.interactions.test_schemas_commandes tools.tests.interactions.test_diagnostic \
-  tools.tests.interactions.test_invariants_registres tools.tests.interactions.test_ui_exemples
+  tools.tests.interactions.test_invariants_registres tools.tests.interactions.test_ui_exemples \
+  tools.tests.interactions.test_fuzz_adversarial tools.tests.interactions.test_concurrence
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

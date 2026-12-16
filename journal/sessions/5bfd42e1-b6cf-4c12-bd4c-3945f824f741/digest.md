@@ -22048,3 +22048,90 @@ started background job bash-1007
 ⏵ Attente du commit isolé du résultat naturel
 
 - **job_output** `{"job_id": "bash-1007", "timeout_ms": 180000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit naturel
+
+- **job_output** `{"job_id": "bash-1007", "timeout_ms": 180000, "wait": true}`
+
+  ```
+create mode 100644 journal/sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/rapport.md
+ create mode 100644 journal/sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md
+ create mode 100644 reports/n1-neural-naturel.json
+ create mode 100644 reports/rapport-n1-neural-naturel.md
+91136238b N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3
+ docs/implantation/modele-natif-3-niveaux.md        |    4 +-
+ docs/pilotage/en-cours.md                          |   26 +-
+ docs/pilotage/natif-plan.md                        |   11 +
+ docs/pilotage/references-non-regression.md         |    2 +
+ docs/pilotage/roadmap.md                           |    2 +-
+ journal/2026-12-16/README.md                       |    9 +-
+ journal/2026-12-16/distribue.md                    |    8 +-
+ journal/2026-12-16/docs.md                         |    4 +-
+ journal/2026-12-16/memoire.md                      |    4 +-
+ journal/2026-12-16/mesures.md                      |    4 +-
+ journal/2026-12-16/modele.md       
+… [864 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push du commit naturel et contrôle de l’arbre / de la session concurrente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git push origin s/v7 2>&1 | tail -4; echo \"--- status ---\"; git status --short | head -20; echo \"--- log ---\"; git log --oneline -3", "description": "Push natural result commit", "timeoutMs": 180000}`
+
+  ```
+2026-12-16 13:30:41
+To github.com:stephanedenis/drave.git
+   f650c7164..91136238b  s/v7 -> s/v7
+--- status ---
+MM docs/pilotage/plan-interactions.md
+MM docs/produit/interactions.md
+MM journal/2026-12-16/README.md
+MM journal/2026-12-16/distribue.md
+MM journal/2026-12-16/docs.md
+MM journal/2026-12-16/memoire.md
+MM journal/2026-12-16/mesures.md
+MM journal/2026-12-16/modele.md
+MM journal/2026-12-16/portes.md
+MM journal/README.md
+D  journal/sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/rapport.md
+MM journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+MM journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+D  journal/sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md
+MM journal/sessions/MANIFEST.md
+MM journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md
+MM journal/sessions/d32a2556-e116-413f-9113-81a5217c62fe/digest.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+--- log ---
+91136238b N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,
+… [439 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Deux variantes finales (lr 1e-4 base · init gabarits + mélange) pour compléter la courbe naturelle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat-final.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; N=$R/corpus_naturel_grand; T=$R/corpus_ … [2923 caractères tronqués]`
+
+  ```
+48229       00:05  0.0 bash work/n1-neural/chaine-nat-final.sh
+  48234       00:05  0.0 bash work/n1-neural/chaine-nat-final.sh
+  48235       00:05  0.0 bash work/n1-neural/chaine-nat-final.sh
+  48242       00:05  137 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+2026-12-16 13:31:18 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) des variantes naturelles finales
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -3", "description": " … [60 caractères tronqués]`

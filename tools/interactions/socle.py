@@ -56,7 +56,7 @@ def _lire_lignes_jsonl(texte: str, origine: str) -> dict[str, dict]:
             continue
         try:
             obj = json.loads(ligne)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, ValueError) as exc:
             raise Refus("SOCLE_CORROMPU",
                         f"{origine} ligne {numero} illisible : {exc}") from exc
         if not isinstance(obj, dict) or not isinstance(obj.get("id"), str) or not obj["id"]:
@@ -117,7 +117,7 @@ def charger_dictionnaire(chemin: pathlib.Path | None = None) -> dict:
     p = pathlib.Path(chemin) if chemin else DICO_PATH
     try:
         dico = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
         raise Refus("DICTIONNAIRE_INVALIDE", f"dictionnaire illisible : {exc}") from exc
     return valide_dictionnaire(dico)
 

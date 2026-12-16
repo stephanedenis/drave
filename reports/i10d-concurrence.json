@@ -1,0 +1,192 @@
+{
+ "schema": "drave.mesure.concurrence",
+ "version": 1,
+ "dispositif": {
+  "methode": "requêtes HTTP réelles http.client.HTTPConnection sur serveur éphémère 127.0.0.1:0, 8 threads Python synchronisés par barrière",
+  "hote": "127.0.0.1",
+  "port": 0,
+  "threads": 8,
+  "requetes_par_thread": {
+   "charge": 20,
+   "sessions": 5,
+   "controle_negatif": 5
+  },
+  "commande_charge": "maths.calculer",
+  "params_charge": {
+   "formule": "2*x+3",
+   "variables": {
+    "x": 4
+   }
+  },
+  "commande_simple": "sante",
+  "commande_negative": "commande.inconnue",
+  "requete_sessions": {
+   "genre": "interaction"
+  },
+  "max_sessions": 128,
+  "socle": "fichier JSONL temporaire (socle_path)",
+  "persistance_sessions": "fichier JSON temporaire (SessionStore chemin=..., max_sessions=128)",
+  "unite": "millisecondes (ms)",
+  "horloge": "time.perf_counter",
+  "percentiles": "p50/p95 par interpolation linéaire sur échantillons triés",
+  "connexion_http": "http.client.HTTPConnection neuve par requête (pas de keep-alive)",
+  "cpu_seul": true,
+  "dependances": "bibliothèque standard uniquement (sans numpy)",
+  "python": "3.13.18",
+  "plateforme": "linux",
+  "machine": "x86_64"
+ },
+ "preliminaire": {
+  "get_sante_200": true,
+  "post_commande_sante_200": true
+ },
+ "charge": {
+  "commande": "maths.calculer",
+  "params": {
+   "formule": "2*x+3",
+   "variables": {
+    "x": 4
+   }
+  },
+  "threads": 8,
+  "requetes_par_thread": 20,
+  "requetes_attendues": 160,
+  "reponses": 160,
+  "ok": 160,
+  "echecs": 0,
+  "codes_http": [
+   200
+  ],
+  "statuts": [
+   "ok"
+  ],
+  "enveloppes_valides": 160,
+  "sans_exception": true,
+  "threads_restants": 0,
+  "duree_totale_s": 1.178789,
+  "debit_req_s": 135.733,
+  "latence_ms": {
+   "n": 160,
+   "min": 1.617,
+   "moyenne": 20.505,
+   "p50": 7.971,
+   "p95": 14.231,
+   "max": 1044.435
+  }
+ },
+ "sessions": {
+  "commande": "session.creer",
+  "params": {
+   "genre": "interaction"
+  },
+  "threads": 8,
+  "creations_par_thread": 5,
+  "sessions_attendues": 40,
+  "reponses": 40,
+  "ok": 40,
+  "echecs": 0,
+  "codes_http": [
+   200
+  ],
+  "statuts": [
+   "ok"
+  ],
+  "enveloppes_valides": 40,
+  "ids_uniques": 40,
+  "sans_exception": true,
+  "threads_restants": 0,
+  "duree_totale_s": 1.086603,
+  "debit_creations_s": 36.812,
+  "latence_ms": {
+   "n": 40,
+   "min": 3.843,
+   "moyenne": 44.449,
+   "p50": 20.055,
+   "p95": 26.507,
+   "max": 1066.003
+  },
+  "persistance": {
+   "chemin_fourni": true,
+   "fichier_existe": true,
+   "fichier_non_vide": true,
+   "rechargement_direct_n": 40,
+   "ids_recharges_identiques": true,
+   "fichier_0600": true,
+   "reprise_http_200": true,
+   "reprise_http_n": 40,
+   "reprise_http_ids_inclus": true
+  }
+ },
+ "controle_negatif": {
+  "description": "POST /api/v1/commande avec la commande inconnue 'commande.inconnue' : refus attendu, aucune exception",
+  "commande": "commande.inconnue",
+  "params": {},
+  "threads": 8,
+  "requetes_par_thread": 5,
+  "requetes_attendues": 40,
+  "reponses": 40,
+  "refus_attendus": 40,
+  "refus": 40,
+  "codes_http": [
+   400
+  ],
+  "statuts": [
+   "refus"
+  ],
+  "codes_refus": [
+   "COMMANDE_INCONNUE"
+  ],
+  "enveloppes_valides": 40,
+  "sans_exception": true,
+  "threads_restants": 0,
+  "succes": 0,
+  "succes_total": 40,
+  "succes_nominal_reference": 160,
+  "succes_est_160_sur_160": false,
+  "duree_totale_s": 1.074412,
+  "debit_req_s": 37.23,
+  "latence_ms": {
+   "n": 40,
+   "min": 1.552,
+   "moyenne": 32.98,
+   "p50": 6.875,
+   "p95": 10.5,
+   "max": 1063.758
+  },
+  "etablit": "Le contrôle négatif établit que, sur le lot concurrent de requêtes invalides, le serveur rend 40/40 réponses HTTP 400 avec une enveloppe canonique valide et le refus COMMANDE_INCONNUE, sans exception. Le compteur de succès (HTTP 200 + statut ok) vaut 0/40 et n'est donc pas 160/160 : le critère de succès nominal de la charge ne peut pas passer à tort sur ce lot, et le chemin de refus reste stable et distinguable du chemin nominal sous concurrence."
+ },
+ "bilan": {
+  "http_200_ok": 200,
+  "http_200_attendus": 200,
+  "ids_uniques": 40,
+  "refus": 40,
+  "refus_attendus": 40
+ },
+ "serveurs": [
+  {
+   "hote": "127.0.0.1",
+   "port": 36903,
+   "thread_arrete": true,
+   "socket_ferme": true,
+   "arret_propre": true
+  },
+  {
+   "hote": "127.0.0.1",
+   "port": 24933,
+   "thread_arrete": true,
+   "socket_ferme": true,
+   "arret_propre": true
+  }
+ ],
+ "serveurs_arretes": true,
+ "limites_nommees": [
+  "machine partagée : latences et débits indicatifs, non comparables entre machines ni entre runs",
+  "8 threads Python dans un seul processus : le GIL sérialise une partie du travail CPU, ce n'est pas un test multi-processus",
+  "pas de test de charge longue : rafales courtes (160 requêtes de charge, 40 créations, 40 refus)",
+  "réseau local uniquement : serveur éphémère sur 127.0.0.1 (port 0), pas de réseau réel",
+  "latences côté client avec une connexion HTTP neuve par requête (pas de keep-alive), donc indicatives",
+  "pic de latence max possible (~1 s) quand 8 threads ouvrent simultanément des connexions et saturent la file d'écoute par défaut (request_queue_size=5) du ThreadingHTTPServer",
+  "sessions persistées : 40 écritures JSON avec fsync sous verrou, coût disque inclus dans la mesure",
+  "pas de GPU : mesure CPU seul, bibliothèque standard uniquement (sans numpy)"
+ ]
+}

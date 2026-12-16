@@ -13193,3 +13193,272 @@ started subagent 329e2c2b-74e7-4ed0-b094-d42c74b992dd
 started subagent 62ec670d-0849-4e73-bfe0-4245dec0dc27
   ```
 
+### 🤖 Assistant
+
+⏵ A36 — Support `DRAVE_SESSIONS`/`DRAVE_SOCLE` en CLI et test de persistance inter-processus
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"_SOCLE_PATH: str | None = os.environ.get(\\\"DRAVE_SOCLE\\\") or None\\n_STORE: SES.SessionStore = SES.SessionStore()\",\n            \"_SOCLE_PATH: str |  … [3591 caractères tronqués]`
+
+  ```
+self.assertEqual(rep2["resultat"]["id"], oid)
+                     ~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'id'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.840s
+
+FAILED (errors=1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la forme de `socle.lire` pour le test CLI
+
+- **bash** `{"command": "python3 - <<'PY'\nimport tempfile, pathlib, os, subprocess, sys, json\nRACINE=pathlib.Path('.').resolve()\nwith tempfile.TemporaryDirectory() as d:\n    env=dict(os.environ); env['DRAVE_SOCLE']=str(pathlib.Path(d)/'s.jsonl')\n    r=subprocess.run([sys.executable,'-m','tools.interfaces.c … [561 caractères tronqués]`
+
+  ```
+oid sha256:23cfae5c8204d60cab91cda758d96046d4b4c621d6ce3d1627f74719d23a31f3
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "socle.lire",
+ "statut": "ok",
+ "resultat": {
+  "schema": "drave.socle",
+  "version": 1,
+  "operation": "lire",
+  "ok": true,
+  "refus": null,
+  "trace": [],
+  "cout": {},
+  "version_dictionnaire": "9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf",
+  "objet": {
+   "annotation": {
+    "couverture": 0.833333,
+    "langue": "fr",
+    "longueur_source": 15,
+    "patchs": 1,
+    "source": "socle",
+    "unites": 6
+   },
+   "corps": {
+    "codec": "dictionnaire-v1",
+    "patchs": [
+     {
+      "contenu": {
+       "position":
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test CLI (`resultat.objet.id`) et relance
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_cli_persistance.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('self.assertEqual(rep2[\"resultat\"][\"id\"], oid)\\n            self.assertIn(\"dragon\", json.dumps(rep2[\"resultat\"], ensure_ascii=Fal … [841 caractères tronqués]`
+
+  ```
+test_sessions_cli_deux_processus (tools.tests.interactions.test_cli_persistance.TestCliPersistance.test_sessions_cli_deux_processus) ... ok
+test_socle_cli_deux_processus (tools.tests.interactions.test_cli_persistance.TestCliPersistance.test_socle_cli_deux_processus) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.821s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A29/A30 et point sur A17/A35
+
+- **job_output** `{"job_id": "bash-435", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+fatal: Unable to create '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+  ⛔ journal non ajouté à l'index
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [running] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [running] — A17 format XML pilote
+  ```
+
+### 👤 Utilisateur
+
+Agent 329e2c2b-74e7-4ed0-b094-d42c74b992dd sent a message: 
+Mission A17 — alerte de périmètre : l'ajout du 5e format `xml` va faire échouer deux tests existants qui codent en dur « 4 formats » et qui ne figurent PAS dans la liste des fichiers que je suis autorisé à modifier : `tools/tests/interactions/test_proprietes_formats.py` (FORMATS_ATTENDUS = 4 éléments, ligne 31, assertion ligne 181) et `tools/tests/interactions/test_invariants_registres.py` (FORMATS_PILOTES = 4, ligne 49 ; `len(entrees) == 4` ligne 360 ; assertions set == 4 lignes 363/384). Je respecte la contrainte stricte : je ne les modifierai pas et je te rapporterai leur échec exact. Si tu veux qu'ils passent au vert, il faudra soit m'y autoriser explicitement, soit les mettre à jour de ton côté (ajout de `xml` et passage à 5 / 8). Je poursuis l'implémentation des 6 fichiers autorisés.
+
+### 🤖 Assistant
+
+⏵ Autorisation A17 de mettre à jour les 2 tests à 5 formats/8 modules, puis vérification du verrou Git
+
+- **send_message** `{"agent_id": "329e2c2b-74e7-4ed0-b094-d42c74b992dd", "message": "Autorisation explicite : tu peux aussi modifier `tools/tests/interactions/test_proprietes_formats.py` et `tools/tests/interactions/test_invariants_registres.py` pour y ajouter le format `xml` et passer les attentes de 4 formats → 5 et  … [432 caractères tronqués]`
+
+  ```
+message delivered to agent 329e2c2b-74e7-4ed0-b094-d42c74b992dd
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l .git/index.lock 2>/dev/null; ps -ef | grep -E \"git (commit|add)|verifie_etat_a_jour|archive_sessions\" | grep -v grep | head -10; git status --short | head -30", "description": "Check git lock/processes and staged status"}`
+
+  ```
+2026-12-16 13:29 EST
+-rw-r--r--. 1 stephane stephane 638164 16 déc 13:27 .git/index.lock
+stephane   40984 1408358  0 13:27 ?        00:00:00 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; PATHS="tools/n1_neural_rsn.py tools/tests/test_n1_neural_rsn.py reports/rapport-n1-neural-naturel.md reports/n1-neural-naturel.json reports/rapport-n1-neural.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/natif-plan.md docs/implantation/modele-natif-3-niveaux.md docs/pilotage/references-non-regression.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md"; git commit --only -m "N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3" $PATHS 2>&1 | tail -4; git show --stat --oneline HEAD | head -25
+stephane   40999   40984  0 13:27 ?        00:00:00 git commit --only -m N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, 
+… [1771 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration A36 dans les docs pendant l'attente du sous-agent A17 et du verrou Git de l'autre session
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A29/A30 … [1560 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 638164 16 déc 13:27 .git/index.lock
+2
+2026-12-16 13:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des processus du hook Git de l'autre session
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"40984|40999|pre-commit|post-commit|archive_sessions|session_report|journal_auto|verifie_etat\" | grep -v grep | head -20", "description": "Inspect other session git commit hook processes"}`
+
+  ```
+40984 1408358       02:47 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; PATHS="tools/n1_neural_rsn.py tools/tests/test_n1_neural_rsn.py reports/rapport-n1-neural-naturel.md reports/n1-neural-naturel.json reports/rapport-n1-neural.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/natif-plan.md docs/implantation/modele-natif-3-niveaux.md docs/pilotage/references-non-regression.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md"; git commit --only -m "N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3" $PATHS 2>&1 | tail -4; git show --stat --oneline HEAD | head -25
+  40999   40984       02:47 git commit --only -m N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3 tools/n1_neural_rsn.py tools/test
+… [545 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit de l'autre session (verrou Git) avant de reprendre les commits
+
+- **bash** `{"command": "for i in $(seq 1 60); do if [ ! -e .git/index.lock ]; then echo \"lock libre après ${i}x2s\"; break; fi; sleep 2; done; ls -l .git/index.lock 2>/dev/null || true; git log -3 --oneline; git status --short | head -30; date '+%Y-%m-%d %H:%M %Z'", "description": "Wait for other session git  … [53 caractères tronqués]`
+
+  ```
+lock libre après 4x2s
+91136238b N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3
+a800c02a8 Programme I — A31 invariants registres (19 tests, 0 anomalie), A32 UI exemples/sécurité (3 tests)
+225c68634 Programme I — vague 2 suite : A20a propriétés formats 320 cas, A20b propriétés actions/socle/interaction 11 tests, A24 schémas 33/34 commandes + 6 refus, A26 diagnostic 14/14
+MM docs/pilotage/plan-interactions.md
+MM docs/produit/interactions.md
+MM journal/2026-12-16/README.md
+MM journal/2026-12-16/distribue.md
+MM journal/2026-12-16/docs.md
+MM journal/2026-12-16/memoire.md
+MM journal/2026-12-16/mesures.md
+MM journal/2026-12-16/modele.md
+MM journal/2026-12-16/portes.md
+MM journal/README.md
+D  journal/sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/rapport.md
+MM journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+MM journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+D  journal/sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md
+MM journal/sessions/MANIFES
+… [708 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'index après le commit concurrent de l'autre session
+
+- **bash** `{"command": "git diff --cached --name-status | head -50; echo \"=== unstaged ===\"; git diff --name-status | head -50", "description": "Inspect staged and unstaged changes after lock release"}`
+
+  ```
+M	docs/pilotage/plan-interactions.md
+M	docs/produit/interactions.md
+M	journal/2026-12-16/README.md
+M	journal/2026-12-16/distribue.md
+M	journal/2026-12-16/docs.md
+M	journal/2026-12-16/memoire.md
+M	journal/2026-12-16/mesures.md
+M	journal/2026-12-16/modele.md
+M	journal/2026-12-16/portes.md
+M	journal/README.md
+D	journal/sessions/329e2c2b-74e7-4ed0-b094-d42c74b992dd/rapport.md
+M	journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+M	journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+D	journal/sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md
+M	journal/sessions/MANIFEST.md
+M	journal/sessions/b1967b55-aaa0-4f59-9130-e1bbd3064dbf/digest.md
+M	journal/sessions/d32a2556-e116-413f-9113-81a5217c62fe/digest.md
+M	journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M	journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M	journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+A	reports/i10d-concurrence.json
+M	reports/rapport-i10-interfaces.md
+A	reports/rapport-i10d-concurrence.md
+M	tools/interactions/actions.py
+M	tools/interactions/formats.py
+M	tools/interactions/interaction.py
+M	tools/interactions/sessions.py
+M	tools/interactions/socle
+… [1449 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état de `en-cours` et du commit de l'autre session avant de committer
+
+- **bash** `{"command": "git show --stat --oneline 91136238b | head -30; echo \"=== en-cours diff ===\"; git diff HEAD -- docs/pilotage/en-cours.md | head -40; echo \"=== en-cours counts ===\"; grep -n \"fichiers / JSON\\|portes\\|Mis à jour\\|A1–\\|A29\" docs/pilotage/en-cours.md | head -10; echo \"=== formats … [193 caractères tronqués]`
+
+  ```
+91136238b N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 10–13,5 % sans ; critère 50 % / F1 0,5 NON atteint, N1 classique reste défaut ; 23/23 portes rsn n3
+ docs/implantation/modele-natif-3-niveaux.md        |    4 +-
+ docs/pilotage/en-cours.md                          |   26 +-
+ docs/pilotage/natif-plan.md                        |   11 +
+ docs/pilotage/references-non-regression.md         |    2 +
+ docs/pilotage/roadmap.md                           |    2 +-
+ journal/2026-12-16/README.md                       |    9 +-
+ journal/2026-12-16/distribue.md                    |    8 +-
+ journal/2026-12-16/docs.md                         |    4 +-
+ journal/2026-12-16/memoire.md                      |    4 +-
+ journal/2026-12-16/mesures.md                      |    4 +-
+ journal/2026-12-16/modele.md                       |    4 +-
+ journal/2026-12-16/portes.md                       |    4 +-
+ journal/README.md                                  |    6 +-
+ .../rapport.md                                     |   75 +
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md |  169 ++
+ ...
+… [2271 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit indexé A29/A30 (les changements A17 en cours restent hors index)
+
+- **bash** `{"command": "git commit -m \"Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres\" 2>&1 | tail -10", "description": "Commit staged A29/A30 fixes while A17 runs"}`
+
+  ```
+❌ commit refusé : 3 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/i10d-concurrence.json
+     · reports/rapport-i10-interfaces.md
+     · reports/rapport-i10d-concurrence.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour et indexation de `en-cours` pour satisfaire le hook, puis commit A29/A30
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 13 h 35 HNE\",\"**Mis à jour : 2026-12-16, 13 h 36 HNE\")\np.write_text(s,encoding='utf-8')\nPY\ngit add docs/pilotage/en-cours.md\n … [249 caractères tronqués]`

@@ -180,6 +180,8 @@ class Session:
             raise Refus("EVENEMENT_INCONNU", f"type d'événement inconnu : {typ!r}")
         except Refus as exc:
             return self._refus(exc.code, exc.message, trace)
+        except (ValueError, TypeError, KeyError) as exc:
+            return self._refus("EVENEMENT_INVALIDE", f"événement invalide : {exc}", trace)
 
     def _demande(self, evt: dict, trace: list[dict]) -> dict:
         courant = self._etats[self._courant]

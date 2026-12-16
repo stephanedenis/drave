@@ -48,7 +48,7 @@ def _commun() -> ParserUsage:
 def _json_arg(valeur: str, nom: str) -> Any:
     try:
         return json.loads(valeur)
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, ValueError) as exc:
         print(f"{nom} JSON illisible : {exc}", file=sys.stderr)
         raise SystemExit(5) from exc
 
@@ -261,7 +261,7 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
         if sf == "rendre":
             try:
                 corps = json.loads(args.corps)
-            except json.JSONDecodeError as exc:
+            except (json.JSONDecodeError, ValueError) as exc:
                 print(f"corps JSON illisible : {exc}", file=sys.stderr)
                 raise SystemExit(5) from exc
             return _requete("format.rendre", {"corps": corps, "format": args.format,
@@ -296,7 +296,7 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
             return _requete("morpion.lire", p)
         try:
             etat = json.loads(args.etat)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, ValueError) as exc:
             print(f"état JSON illisible : {exc}", file=sys.stderr)
             raise SystemExit(5) from exc
         if args.sous_morpion == "coup":
@@ -304,7 +304,7 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
             if coup.lstrip().startswith("{"):
                 try:
                     coup = json.loads(coup)
-                except json.JSONDecodeError as exc:
+                except (json.JSONDecodeError, ValueError) as exc:
                     print(f"coup JSON illisible : {exc}", file=sys.stderr)
                     raise SystemExit(5) from exc
             return _requete("morpion.coup", {"etat": etat, "coup": coup})
@@ -317,7 +317,7 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
             if args.variables is not None:
                 try:
                     p["variables"] = json.loads(args.variables)
-                except json.JSONDecodeError as exc:
+                except (json.JSONDecodeError, ValueError) as exc:
                     print(f"variables JSON illisibles : {exc}", file=sys.stderr)
                     raise SystemExit(5) from exc
             return _requete("maths.calculer", p)
@@ -417,13 +417,13 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
     if cmd == "exec":
         try:
             return json.loads(args.requete)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, ValueError) as exc:
             print(f"requête JSON illisible : {exc}", file=sys.stderr)
             raise SystemExit(5) from exc
     if cmd == "interaction" and args.sous_interaction == "rejouer":
         try:
             evts = json.loads(args.evenements)
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, ValueError) as exc:
             print(f"événements JSON illisibles : {exc}", file=sys.stderr)
             raise SystemExit(5) from exc
         return _requete("interaction.rejouer", {"evenements": evts,
