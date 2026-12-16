@@ -19935,3 +19935,458 @@ started background job bash-905
 ⏵ Attente du commit de passe
 
 - **job_output** `{"job_id": "bash-905", "timeout_ms": 180000, "wait": true}`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+✅ porte état verte : aucun fait commité après le dernier état
+  ✅ 6282 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+✅ porte document verte
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+[s/v7 114af41ee] Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, melange 104 s) ; porte-tableaux corrigée au 16/12 et rejouée verte ; porte-trois-niveaux verte (test N1 neural 4/4)
+ 10 files changed, 470 insertions(+), 20 deletions(-)
+ create mode 100644 journal/2026-12-16/portes.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push du commit final et vérification de l’arbre propre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; git status --short | head -5; git log --oneline -5; date '+%F %T %Z'", "description": "Push final pass commit and verify clean status", "timeoutMs": 180000}`
+
+  ```
+To github.com:stephanedenis/drave.git
+   634d9b1fb..114af41ee  s/v7 -> s/v7
+114af41ee Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, melange 104 s) ; porte-tableaux corrigée au 16/12 et rejouée verte ; porte-trois-niveaux verte (test N1 neural 4/4)
+634d9b1fb N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99
+18aaee70f État — budget 2 000 mots après le résultat N1 neural
+64224f670 N1 neural — corpus riche (adjectifs, passé composé, relatives, pluriel, négation, adverbes) : 99,17 % en gabarit, mais 1–3/61 exact hors gabarits (parse 88–95 %) ; négatif naturel documenté
+f15b56e15 N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour
+2026-12-16 02:31:21 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente jusqu’à 08 h — veille légère (02 h 31)
+
+- **bash** `{"command": "sleep 530; date '+%F %T'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | wc -l; git log -1 --format='%h %s' | cut -c1-100", "description": "Veille horaire et état Git", "timeoutMs": 590000}`
+
+  ```
+2026-12-16 02:40:24
+0
+114af41ee Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, mel
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise en place d’un réveil à 07 h 30 (veille sans modification du dépôt)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; t=$(date -d '2026-12-16 07:30:00' +%s); n=$(date +%s); d=$((t-n)); echo \"réveil dans $((d/60)) min\"; sleep \"$d\"; date '+%F %T'; echo \"reveil-0730\" > work/portes/reveil.txt", "description": "Background wake-up job at 07:30", "run_ … [21 caractères tronqués]`
+
+  ```
+started background job bash-908
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’au réveil 07 h 30
+
+- **job_output** `{"job_id": "bash-908", "timeout_ms": 560000, "wait": true}`
+
+  ```
+réveil dans 289 min
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l’heure après le veilleur
+
+- **bash** `{"command": "date '+%F %T %Z'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ps -p $(pgrep -f \"reveil-0730\\|date -d '2026-12-16 07:30\" | head -1) -o pid,etime,cmd 2>/dev/null; sleep 520; date '+%F %T %Z'", "description": "Veille par sommeil et contrôle horaire", "timeoutMs": 580000}`
+
+  ```
+2026-12-16 02:49:59 EST
+2026-12-16 02:58:39 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille légère jusqu’à 07 h 30
+
+- **bash** `{"command": "sleep 540; date '+%F %T'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"arbre=$(git status --short | wc -l) commit=$(git rev-parse --short HEAD)\"; df -h . | tail -1 | awk '{print \"disque libre:\",$4}'", "description": "Veille horaire (état, disque)", "timeoutMs": 600000}`
+
+  ```
+2026-12-16 03:07:42
+arbre=0 commit=114af41ee
+disque libre: 1,7T
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille légère jusqu’à 07 h 30
+
+- **bash** `{"command": "sleep 545; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"portes=$(ls tools/porte-*.sh | wc -l) fiches=$(ls reports/*.md | wc -l)\"; grep -c \"^|\" reports/README.md", "description": "Veille horaire (compteurs)", "timeoutMs": 600000}`
+
+  ```
+03:16:50
+portes=99 fiches=1079
+246
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (03 h 16)
+
+- **bash** `{"command": "sleep 580; date '+%H:%M:%S'; uptime | sed 's/.*load average/load/'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"branche=$(git branch --show-current) ahead=$(git rev-list --count origin/s/v7..HEAD)\"", "description": "Veille horaire (charge, branche)", "timeoutMs": 600000}`
+
+  ```
+03:26:40
+load: 2,03, 2,02, 2,19
+branche=s/v7 ahead=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (03 h 26)
+
+- **bash** `{"command": "sleep 585; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; free -h | awk '/Mem:/ {print \"RAM:\",$3\"/\"$2}'; echo \"journal=$(find journal/2026-12-16 -type f 2>/dev/null | wc -l) fichiers\"", "description": "Veille horaire (mémoire, journal)", "timeoutMs": 600000}`
+
+  ```
+03:36:28
+RAM: 24Gi/125Gi
+journal=2 fichiers
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (03 h 36)
+
+- **bash** `{"command": "sleep 578; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"dernier=$(git log -1 --format='%h %ad' --date=format:'%d/%m %H:%M')\"; wc -w docs/pilotage/en-cours.md | awk '{print \"en-cours:\",$1,\"mots\"}'", "description": "Veille horaire (dernier commit, état … [24 caractères tronqués]`
+
+  ```
+03:46:09
+dernier=114af41ee 16/12 02:28
+en-cours: 2000 mots
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (03 h 46)
+
+- **bash** `{"command": "sleep 582; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls reports/n1-neural.json reports/rapport-n1-neural.md | wc -l; grep -c \"N1 neural\" docs/pilotage/en-cours.md", "description": "Veille horaire (livrables N1 neural)", "timeoutMs": 600000}`
+
+  ```
+03:55:54
+2
+4
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (03 h 55)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"checkpoints=$(ls work/n1-neural/ckpt/*.pt 2>/dev/null | wc -l)\"", "description": "Veille horaire (GPU, checkpoints)",  … [20 caractères tronqués]`
+
+  ```
+04:05:45
+0, 2 %, 1054 MiB
+1, 0 %, 2 MiB
+checkpoints=23
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (04 h 05)
+
+- **bash** `{"command": "sleep 586; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"evals=$(ls work/n1-neural/evals/*.json | wc -l)\"; git status --porcelain | wc -l", "description": "Veille horaire (évaluations, arbre)", "timeoutMs": 600000}`
+
+  ```
+04:15:33
+evals=73
+4
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des 4 fichiers modifiés inattendus
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short; git diff --stat; ls -lt journal/ | head -5; ps -eo pid,etime,cmd | grep -E \"python|drave|porte\" | grep -v grep | head -10", "description": "Inspect unexpected working tree changes"}`
+
+  ```
+M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ journal/README.md                                  |   4 +-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 109 +++++++++++++++++++++
+ .../rapport.md                                     |  16 +--
+ journal/sessions/MANIFEST.md                       |   2 +-
+ 4 files changed, 120 insertions(+), 11 deletions(-)
+total 120
+-rw-r--r--. 1 stephane stephane 74702 16 déc 03:18 README.md
+-rw-r--r--. 1 stephane stephane 43520 16 déc 02:31 THEMES.md
+drwxr-xr-x. 1 stephane stephane    36 16 déc 02:31 2026-12-16
+drwxr-xr-x. 1 stephane stephane   132 15 déc 17:50 2026-12-15
+   2277  6-05:04:49 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   2478  6-05:04:49 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+   3352  6-05:04:42 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ 208625  5-17:09:03 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+ 235097  5-15:25
+… [2747 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire — journal auto en attente de commit final (04 h 17)
+
+- **bash** `{"command": "sleep 586; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff work/n1-neural 2>/dev/null | wc -l; du -sh work/n1-neural 2>/dev/null", "description": "Veille horaire (taille travaux N1)", "timeoutMs": 600000}`
+
+  ```
+04:25:32
+0
+11G	work/n1-neural
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (04 h 25)
+
+- **bash** `{"command": "sleep 584; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls work/portes/nuit-1612/registre.txt | xargs wc -l | awk '{print \"registre:\",$1}'", "description": "Veille horaire (registre de passe)", "timeoutMs": 600000}`
+
+  ```
+04:35:20
+registre: 100
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (04 h 35)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls reports/*.json reports/*.md | wc -l | awk '{print \"rapports:\",$1}'; echo \"passe=$(grep -c 'PASSE_FINIE' work/portes/nuit-1612.log)\"", "description": "Veille horaire (rapports, passe)", "timeoutMs": 6 … [6 caractères tronqués]`
+
+  ```
+04:45:12
+rapports: 2643
+passe=1
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (04 h 45)
+
+- **bash** `{"command": "sleep 587; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"branche=$(git branch --show-current) head=$(git rev-parse --short HEAD)\"; ls -l work/portes/reveil.txt 2>/dev/null || echo \"réveil pas encore\"", "description": "Veille horaire (branche, réveil)",  … [20 caractères tronqués]`
+
+  ```
+04:55:06
+branche=s/v7 head=114af41ee
+réveil pas encore
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (04 h 55)
+
+- **bash** `{"command": "sleep 589; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"journal modifiés=$(git status --short | wc -l)\"; nvidia-smi --query-gpu=index --format=csv,noheader | wc -l | awk '{print \"GPU:\",$1}'", "description": "Veille horaire (journal, GPU)", "timeoutMs": … [8 caractères tronqués]`
+
+  ```
+05:04:58
+journal modifiés=4
+GPU: 2
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (05 h 05)
+
+- **bash** `{"command": "sleep 585; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"docs=$(find docs -name '*.md' | wc -l) portes=$(ls tools/porte-*.sh | wc -l)\"; grep -c \"PASSE_FINIE\" work/portes/nuit-1612.log", "description": "Veille horaire (docs, portes)", "timeoutMs": 600000 … [1 caractères tronqués]`
+
+  ```
+05:14:47
+docs=522 portes=99
+1
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (05 h 15)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"reports_md=$(ls reports/*.md | wc -l) reports_json=$(ls reports/*.json | wc -l)\"; uptime | sed 's/.*load average/load/'", "description": "Veille horaire (rapports, charge)", "timeoutMs": 600000}`
+
+  ```
+05:24:37
+reports_md=1079 reports_json=1564
+load: 2,16, 2,28, 2,25
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (05 h 24)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; tail -1 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md | cut -c1-80; echo \"réveil=$(ls work/portes/reveil.txt 2>/dev/null || echo non)\"", "description": "Veille horaire (plan, réveil)", "ti … [17 caractères tronqués]`
+
+  ```
+05:34:28
+- **16/12 02 h 27 — passe complète** : **99 portes, 96 vertes, 3 rouges** (`indi
+réveil=non
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (05 h 34)
+
+- **bash** `{"command": "sleep 590; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"dernier commit: $(git log -1 --format='%h %s' | cut -c1-70)\"; df -h . | tail -1 | awk '{print $5\" utilisé\"}'", "description": "Veille horaire (commit, disque)", "timeoutMs": 600000}`
+
+  ```
+05:44:21
+dernier commit: 114af41ee Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 roug
+85% utilisé
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (05 h 44)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"modifs=$(git status --short | wc -l)\"; test -f work/portes/nuit-1612.done && echo \"passe: terminée\"", "description": "Veille horaire (état, passe)", "timeoutMs": 600000}`
+
+  ```
+05:54:12
+modifs=4
+passe: terminée
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (05 h 54)
+
+- **bash** `{"command": "sleep 586; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"head=$(git rev-parse --short HEAD) ahead=$(git rev-list --count origin/s/v7..HEAD)\"; ls reports/rapport-n1-neural.md reports/n1-neural.json | wc -l", "description": "Veille horaire (sync, livrables) … [23 caractères tronqués]`
+
+  ```
+06:04:02
+head=114af41ee ahead=0
+2
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (06 h 04)
+
+- **bash** `{"command": "sleep 589; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"registre_lignes=$(wc -l < work/portes/nuit-1612/registre.txt)\"; echo \"pas de GPU occupé: $(nvidia-smi --query-gpu=memory.used --format=csv,noheader | tr '\\n' ' ')\"", "description": "Veille horair … [40 caractères tronqués]`
+
+  ```
+06:13:53
+registre_lignes=100
+pas de GPU occupé: 1049 MiB 2 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (06 h 13)
+
+- **bash** `{"command": "sleep 587; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff --stat journal/ | tail -1", "description": "Veille horaire (journal auto)", "timeoutMs": 600000}`
+
+  ```
+06:23:44
+ 4 files changed, 365 insertions(+), 11 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (06 h 23)
+
+- **bash** `{"command": "sleep 590; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"prochain: commit journal auto + contrôles à 07h30\"; ls -l work/portes/reveil.txt 2>/dev/null || true", "description": "Veille horaire (préparation clôture)", "timeoutMs": 600000}`
+
+  ```
+06:33:37
+prochain: commit journal auto + contrôles à 07h30
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (06 h 33)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"branche=$(git branch --show-current)\"; echo \"jobs_réveil=$(ls work/portes/reveil.txt 2>/dev/null | wc -l)\"", "description": "Veille horaire (branche, réveil)", "timeoutMs": 600000}`
+
+  ```
+06:43:28
+branche=s/v7
+jobs_réveil=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (06 h 43)
+
+- **bash** `{"command": "sleep 589; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"arbre=$(git status --short | wc -l) head=$(git rev-parse --short HEAD)\"", "description": "Veille horaire (arbre, head)", "timeoutMs": 600000}`
+
+  ```
+06:53:20
+arbre=4 head=114af41ee
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (06 h 53)
+
+- **bash** `{"command": "sleep 590; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"journal=$(git status --short | grep -c journal) docs=$(git status --short | grep -vc journal || true)\"", "description": "Veille horaire (journal vs docs)", "timeoutMs": 600000}`
+
+  ```
+07:03:13
+journal=4 docs=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille horaire (07 h 03)
+
+- **bash** `{"command": "sleep 588; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"prêt pour contrôles: $(git log -1 --format=%h)\"", "description": "Veille horaire (préparation clôture)", "timeoutMs": 600000}`
+
+  ```
+07:13:03
+prêt pour contrôles: 114af41ee
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille finale avant clôture (07 h 13)
+
+- **bash** `{"command": "sleep 540; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short | head -6", "description": "Veille finale avant clôture", "timeoutMs": 600000}`
+
+  ```
+07:22:07
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale (7 min) avant la clôture de 08 h
+
+- **bash** `{"command": "sleep 420; date '+%F %T %Z'", "description": "Attente finale avant clôture", "timeoutMs": 480000}`
+
+  ```
+2026-12-16 07:29:16 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture : heartbeat, journal auto, contrôles finaux, commit/push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**Mis à jour : 2026-12-16, 02 h 30 HNE\",\"**Mis à jour : 2026-12-16, 07 h 30 HNE\")\np.write_t … [1298 caractères tronqués]`
+
+  ```
+started background job bash-939
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit de clôture
+
+- **job_output** `{"job_id": "bash-939", "timeout_ms": 180000, "wait": true}`

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 02 h 30 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
+**Mis à jour : 2026-12-16, 07 h 30 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >

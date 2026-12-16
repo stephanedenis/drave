@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 33.0 h |
+| Durée | 38.0 h |
 | Tours | 6 |
-| Messages | 728 |
-| Appels d'outils | 875 |
+| Messages | 764 |
+| Appels d'outils | 911 |
 | Fichiers touchés | 17 |
-| Commandes | 708 |
+| Commandes | 742 |
 | Sous-agents | 5 |
-| Commits | 36 |
+| Commits | 37 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -259,7 +259,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*173 appels d'outils.* Actions notables :
+*209 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +275,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 140 autres
+- … et 172 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit de passe
+⏵ Attente du commit de clôture
 
 ## 3. Travail accompli
 
@@ -355,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 668 autres
+- … et 702 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -539,4 +539,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - État — budget 2 000 mots après le résultat N1 neural" 2>&1 | tail -2 && git push origin s/v7 2>&1 | tail -1; ps -p $(cat work/portes/lancer_passe_nuit.pid) -o p
 - N1 neural — test du générateur riche (4/4 tests sans torch) dans la porte 99" 2>&1 | tail -3; git push origin s/v7 2>&1 | tail -2; git status --short | head -10
 - Portes — passe complète 16/12 : 99 portes, 96 vertes, 2 rouges tolérées (indice 851 s, melange 104 s) ; porte-tableaux corrigée au 16/12 et rejouée verte ; port
+- Clôture nuit 15→16/12 — journal auto, heartbeat et état à 07 h 30 ; N1 neural q28 : 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical, bout en bout 400/4
 
