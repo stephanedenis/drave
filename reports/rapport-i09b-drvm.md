@@ -99,6 +99,10 @@ sortie illisible (`MOTEUR_DRVM_ERREUR`), timeout (`MOTEUR_DRVM_TIMEOUT`), prompt
 
 ## Limites nommées
 
+- **dépendance numpy implicite** : `natif_multisurface.py` importe `numpy` (présent dans
+  l'environnement, non déclaré dans `[project].dependencies = []`) ; signalé par
+  `test_paquet_programme_i` (A127).
+
 - **I09 reste partiel** : pas de tête native entraînée dans le DRVM, pas de `torch` ; N1/N2/N3
   restent servis par les blocs classiques. Le branchement d'une tête native (N1 par format,
   N2 plongement `φ`, N3 politique) est la suite quand l'entraînement natif sera possible.

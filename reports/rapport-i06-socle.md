@@ -52,6 +52,15 @@ ponctuation, emoji, mots inconnus) : déterminisme id/sha/corps, décodage fidè
 `diff(x,x)` vide, cohérence patchs/candidats, refus nommés dictionnaire/version/objet ; 0,062 s,
 aucun bug produit.
 
+**A180 — fuzz des fichiers JSONL (16/12)** : `test_fuzz_socle_fichier.py` (8 tests, 0,06 s) :
+21 fichiers corrompus (JSON cassé, entier >4300 chiffres, UTF-8 invalide, non-objets, id
+absent/non textuel/vide, mélanges valide+corrompu) → `Refus SOCLE_CORROMPU`, jamais
+d'exception non rattrapée ; doublons d'id → dernier gagnant, `HASH_INVALIDE` si contenu
+incohérent ; lignes vides ignorées ; fichier 0644 resserré `0600` à l'écriture ; corruption
+entre ouverture et `enregistrer` → `ok:false`/`SOCLE_CORROMPU`, fichier inchangé ; fichier
+vide/absent → 0 objet. Limites : le chargement seul laisse un fichier 0644 existant tel quel
+(resserrement à la première écriture), doublon = dernier gagnant silencieux.
+
 ## A14 — persistance JSONL durcie (16/12)
 
 La persistance sur disque du socle a été durcie (sans changer l'API publique) :

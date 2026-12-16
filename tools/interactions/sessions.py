@@ -122,34 +122,104 @@ class SessionStore:
         if (not isinstance(data, dict) or data.get("schema") != "drave.sessions"
                 or data.get("version") != 1 or not isinstance(data.get("sessions"), list)):
             raise Refus("SESSIONS_ILLISIBLE", "snapshot de sessions invalide")
-        self._seq = int(data.get("seq", 0) or 0)
-        for item in data["sessions"]:
-            try:
-                sid = str(item["id"])
-                genre = item["genre"]
+        try:
+            seq = data.get("seq", 0)
+            if not isinstance(seq, int) or isinstance(seq, bool) or seq < 0:
+                raise ValueError("seq invalide")
+            self._seq = seq
+            max_suffix = 0
+            for item in data["sessions"]:
+                if not isinstance(item, dict):
+                    raise ValueError("session non objet")
+                sid = item.get("id")
+                if not isinstance(sid, str) or not sid:
+                    raise ValueError("id de session invalide")
+                genre = item.get("genre")
                 if genre not in GENRES:
-                    raise ValueError("genre")
+                    raise ValueError("genre inconnu")
+                max_noeuds = item.get("max_noeuds", 50)
+                if (not isinstance(max_noeuds, int) or isinstance(max_noeuds, bool)
+                        or max_noeuds < 1):
+                    raise ValueError("max_noeuds invalide")
+                permissions = item.get("permissions", [])
+                if permissions is None:
+                    permissions = []
+                if (not isinstance(permissions, list)
+                        or any(not isinstance(x, str) for x in permissions)):
+                    raise ValueError("permissions invalides")
+                evenements = item.get("evenements", [])
+                if evenements is None:
+                    evenements = []
+                if (not isinstance(evenements, list)
+                        or any(not isinstance(x, dict) for x in evenements)):
+                    raise ValueError("evenements invalides")
+                executions = item.get("executions", 0)
+                if (not isinstance(executions, int) or isinstance(executions, bool)
+                        or executions < 0):
+                    raise ValueError("executions invalides")
+                cree = item["cree"]
+                dernier = item["dernier"]
+                ttl_s = item["ttl_s"]
+                for nom, valeur in (("cree", cree), ("dernier", dernier), ("ttl_s", ttl_s)):
+                    if isinstance(valeur, bool) or not isinstance(valeur, (int, float)):
+                        raise ValueError(f"{nom} non numérique")
+                    try:
+                        f = float(valeur)
+                    except (OverflowError, ValueError) as exc:
+                        raise ValueError(f"{nom} hors bornes") from exc
+                    if not math.isfinite(f) or (nom == "ttl_s" and f <= 0):
+                        raise ValueError(f"{nom} non fini ou <= 0")
                 if genre == "interaction":
-                    etat: Any = I.Session(max_noeuds=int(item.get("max_noeuds", 50)))
-                    etat.__dict__.update(copy.deepcopy(item.get("etat") or {}))
+                    ed = item.get("etat", {})
+                    if ed is None:
+                        ed = {}
+                    if not isinstance(ed, dict):
+                        raise ValueError("etat interaction non objet")
+                    etat: Any = I.Session(max_noeuds=max_noeuds)
+                    etat.__dict__.update(copy.deepcopy(ed))
+                    if (not isinstance(getattr(etat, "_etats", None), dict)
+                            or not etat._etats
+                            or etat._courant not in etat._etats
+                            or not isinstance(getattr(etat, "_pile", None), list)):
+                        raise ValueError("etat interaction incohérent")
                 else:
                     ex = E.Executeur()
-                    ed = item.get("etat") or {}
-                    if isinstance(ed.get("journal"), dict):
+                    ed = item.get("etat", {})
+                    if ed is None:
+                        ed = {}
+                    if not isinstance(ed, dict):
+                        raise ValueError("etat executeur non objet")
+                    if "journal" in ed:
+                        if not isinstance(ed["journal"], dict):
+                            raise ValueError("journal executeur non objet")
                         ex._journal = copy.deepcopy(ed["journal"])
-                    if isinstance(ed.get("audit"), list):
+                    if "audit" in ed:
+                        if not isinstance(ed["audit"], list):
+                            raise ValueError("audit executeur non liste")
                         ex._audit = copy.deepcopy(ed["audit"])
-                    etat = {"executeur": ex, "etat": copy.deepcopy(item.get("etat_courant") or {})}
+                    courant = item.get("etat_courant", {})
+                    if courant is None:
+                        courant = {}
+                    if not isinstance(courant, dict):
+                        raise ValueError("etat courant executeur non objet")
+                    etat = {"executeur": ex, "etat": copy.deepcopy(courant)}
                 self._sessions[sid] = {
-                    "id": sid, "genre": genre, "cree": float(item["cree"]),
-                    "dernier": float(item["dernier"]), "ttl_s": float(item["ttl_s"]),
-                    "permissions": sorted(set(item.get("permissions") or [])),
-                    "max_noeuds": int(item.get("max_noeuds", 50)), "etat": etat,
-                    "evenements": copy.deepcopy(item.get("evenements") or []),
-                    "executions": int(item.get("executions", 0)),
+                    "id": sid, "genre": genre, "cree": float(cree),
+                    "dernier": float(dernier), "ttl_s": float(ttl_s),
+                    "permissions": sorted(set(permissions)),
+                    "max_noeuds": max_noeuds, "etat": etat,
+                    "evenements": copy.deepcopy(evenements),
+                    "executions": executions,
                 }
-            except (KeyError, TypeError, ValueError) as exc:
-                raise Refus("SESSIONS_ILLISIBLE", f"session invalide : {exc}") from exc
+                if sid.startswith("sess-"):
+                    try:
+                        max_suffix = max(max_suffix, int(sid[5:]))
+                    except ValueError:
+                        pass
+            self._seq = max(self._seq, max_suffix)
+        except (KeyError, TypeError, ValueError, OverflowError) as exc:
+            self._sessions.clear()
+            raise Refus("SESSIONS_ILLISIBLE", f"session invalide : {exc}") from exc
 
     # -- enveloppe ---------------------------------------------------------
     def _env(self, operation: str, ok: bool, **champs: Any) -> dict:

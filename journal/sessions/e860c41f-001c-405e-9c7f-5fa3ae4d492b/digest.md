@@ -18333,3 +18333,144 @@ Mission A199 terminée.
 ⏵ Vérification de A183 après verrou inter-processus et collecte du commit A180/A181
 
 - **job_output** `{"job_id": "bash-824", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+fatal: Unable to create '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+  ⛔ journal non ajouté à l'index
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "grep -n \"ok\\|persist\\|assert\" tools/tests/interactions/test_concurrence_promotion_processus.py | head -50", "description": "Inspect A183 cross-process test assertions"}`
+
+  ```
+11:  * les deux processus peuvent rendre `ok` alors qu'un seul des deux écarts survit dans le
+15:Le test n'exige donc pas 2/2 en concurrence : il exige 1 ou 2 `ok`, aucun `ERREUR_INTERNE`
+42:    token: (
+43:        f"Le {token} dort.",
+44:        f"Le {token} mange.",
+45:        f"Le {token} est sur le toit.",
+47:    for token in TOKENS
+49:TEXTES = [texte for token in TOKENS for texte in TEXTES_PAR_TOKEN[token]]
+79:            if rep.get("statut") != "ok":
+137:        self.assertTrue(sidecar.is_file(), "sidecar du dictionnaire attendu après promotion")
+138:        self.assertEqual(sidecar.stat().st_mode & 0o777, 0o600)
+153:            self.assertEqual(
+154:                rep_version.get("statut"), "ok",
+158:            self.assertEqual(
+169:            self.assertEqual(
+179:                self.assertIsInstance(obj, dict,
+182:                self.assertEqual(
+190:            self.assertEqual(len(ids), len(set(ids)),
+196:                self.assertEqual(
+197:                    rep.get("statut"), "ok",
+201:                self.assertTrue(rep["resultat"].get("ok"))
+204:        self.assertEqual(
+217:            self.assertFalse(sidecar.exists())
+227:            n_ok = 0
+228:         
+… [1698 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du verrou Git, renforcement du test A183 après sérialisation A190
+
+- **bash** `{"command": "sed -n 225,290p tools/tests/interactions/test_concurrence_promotion_processus.py; ls -l .git/index.lock 2>/dev/null; ps -eo pid,ppid,etime,cmd | grep -E \"git commit|pre-commit|session_report|archive_sessions\" | grep -v grep | head -10", "description": "Inspect A183 assertions and git  … [13 caractères tronqués]`
+
+  ```
+}
+
+            n_ok = 0
+            promus_ok: set[str] = set()
+            for ecart in ECARTS_CONCURRENTS:
+                code, rep, stdout, stderr = resultats[ecart]
+                with self.subTest(ecart=ecart):
+                    self.assertNotIn("Traceback", stderr,
+                                     f"exception Python dans le processus {ecart} : {stderr}")
+                    self.assertIsNotNone(
+                        rep, f"réponse JSON illisible pour {ecart} : {stdout!r} ; stderr={stderr!r}")
+                    statut = rep.get("statut")
+                    if statut == "ok":
+                        self.assertEqual(code, 0, f"code console attendu 0 pour {ecart}")
+                        self.assertTrue((rep.get("resultat") or {}).get("ok"))
+                        n_ok += 1
+                        promus_ok.add(ecart)
+                    else:
+                        self.assertEqual(
+                            statut, "refus",
+                            f"BUG statut inattendu pour {ecart} : {rep}",
+                        )
+                        self.assertEqual(code, 3,
+                                         f"code console attendu 3 pour un refus ({ecart}
+… [3875 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Renforcement A183 (2/2 et deux tokens après verrou A190) et documentation A187/A190/A199
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\np=Path('tools/tests/interactions/test_concurrence_pro … [5536 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 652348 16 déc 14:41 .git/index.lock
+2026-12-16 14:42 EST
+tests code=0 OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit/push de l'autre session (verrou Git) puis commit A180/A181/A183/A187/A190/A199
+
+- **bash** `{"command": "for i in $(seq 1 60); do if [ ! -e .git/index.lock ]; then echo \"lock libre après ${i}x2s\"; break; fi; sleep 2; done; ls -l .git/index.lock 2>/dev/null || true; git log -3 --oneline; date '+%Y-%m-%d %H:%M %Z'", "description": "Wait for other session git lock to clear", "timeoutMs": 15 … [5 caractères tronqués]`
+
+  ```
+lock libre après 53x2s
+d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 9,84 % ; littérature F1 max 0,295 ; seuil 50 % / F1 0,5 non atteint, N1 classique reste défaut
+e52697a15 Programme I — vague 10 : A171 fuzz CLI 80 invocations, A172 fuzz shell 98 lignes + correctif JSON cassé tuait le shell, A173 test A24 réordonné
+a8a822d2c Programme I — vague 9 : A148 CLI sessions typées persistantes (3 tests), A149/A150 fuzz routeur 250 requêtes + 3 bords corrigés, A168 exécuteur HTTP 3 capacités (8 tests), A175/A177 promotions concurrentes 4/4 + JSONL réécrit atomiquement sous D1
+2026-12-16 14:44 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit groupé A180/A181/A183/A187/A190/A199 après libération du verrou
+
+- **bash** `{"command": "git status --short | head -40; wc -w docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -2", "description": "Check status and docs before committing wave 11/12"}`
+
+  ```
+M docs/pilotage/en-cours.md
+MM docs/pilotage/plan-interactions.md
+MM docs/produit/interactions.md
+MM journal/2026-12-16/README.md
+MM journal/2026-12-16/distribue.md
+MM journal/2026-12-16/docs.md
+MM journal/2026-12-16/memoire.md
+MM journal/2026-12-16/mesures.md
+MM journal/2026-12-16/modele.md
+MM journal/2026-12-16/portes.md
+MM journal/README.md
+D  journal/sessions/31dbd130-b376-42c0-9d3d-faaafcd20615/digest.md
+D  journal/sessions/31dbd130-b376-42c0-9d3d-faaafcd20615/rapport.md
+D  journal/sessions/3c168dca-f02b-44d6-880b-0b08ef6c33f7/digest.md
+MM journal/sessions/3c168dca-f02b-44d6-880b-0b08ef6c33f7/rapport.md
+MM journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+MM journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+D  journal/sessions/6bc48a78-65e2-4315-8f2e-498b9e2c7e6e/digest.md
+D  journal/sessions/6bc48a78-65e2-4315-8f2e-498b9e2c7e6e/rapport.md
+D  journal/sessions/7f4ad517-4b8b-4927-92c9-6dc97d8e7f20/digest.md
+MM journal/sessions/7f4ad517-4b8b-4927-92c9-6dc97d8e7f20/rapport.md
+MM journal/sessions/MANIFEST.md
+D  journal/sessions/b77ab61b-e9c5-49b1-9268-4bc54a270c4d/digest.md
+MM journal/sessions/b77ab61b-e9c5-49b1-9268-4bc54a270c4d/rapport.md
+MM journal/s
+… [1029 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit vague 11/12 : A180/A181/A183/A187/A190/A199
+
+- **bash** `{"command": "git add tools/interactions/sessions.py tools/interfaces/commandes.py tools/tests/interactions/test_fuzz_sessions_fichier.py tools/tests/interactions/test_fuzz_socle_fichier.py tools/tests/interactions/test_concurrence_promotion_processus.py tools/tests/interactions/test_api_tls_reseau.p … [721 caractères tronqués]`

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (9)
+## Commits du jour (10)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -17,16 +17,18 @@
 | 12:46 | `df5866c34` | Programme I — A10 multi-utilisateurs : jetons/rôles (--jetons-fichier), quota par identité, non-élévation 403, jeton UI ; I12 multi-utilisateurs 7/7 | `I12-adaptateurs-lourds.md`, `en-cours.md`, `plan-interactions.md` (+24) |
 | 13:31 | `ba687e208` | Programme I — A29 concurrence HTTP 200/200 + 40 sessions + 40/40 refus, A30 fuzz adversarial 300 surfaces + correctif ValueError entiers >4300 chiffres | `en-cours.md`, `plan-interactions.md`, `interactions.md` (+32) |
 | 14:31 | `e52697a15` | Programme I — vague 10 : A171 fuzz CLI 80 invocations, A172 fuzz shell 98 lignes + correctif JSON cassé tuait le shell, A173 test A24 réordonné | `en-cours.md`, `plan-interactions.md`, `interactions.md` (+27) |
+| 14:41 | `d569fb366` | N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 9,84 % ; littérature F1 max 0,295 ; seuil 50 % / F1 0,5 non atteint, N1 classique reste défaut | `modele-natif-3-niveaux.md`, `en-cours.md`, `natif-plan.md` (+29) |
 
 ## Chiffres du jour
 
-`0,3333`
+`14,75 %` · `97,5 %` · `9,84 %` · `50 %` · `0,431` · `0,4375` · `0,295` · `0,3333`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `00d455f6-dc02-4c75-aa56-df9dd15d6303` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:14, 0.1 h) → [rapport](../sessions/00d455f6-dc02-4c75-aa56-df9dd15d6303/rapport.md) · [digest](../sessions/00d455f6-dc02-4c75-aa56-df9dd15d6303/digest.md)
+- `0124af69-7cbe-4330-8c32-7dfea1ae54f1` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:45, 0.0 h) → [rapport](../sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/rapport.md) · [digest](../sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/digest.md)
 - `11f02c31-4065-40b6-bd24-e973433a94a3` — — (début 2026-12-16 07:40, 0.0 h) → [rapport](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/rapport.md) · [digest](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/digest.md)
 - `1ee3e863-1d0f-42c7-b46e-a3af52a9863c` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:07, 0.0 h) → [rapport](../sessions/1ee3e863-1d0f-42c7-b46e-a3af52a9863c/rapport.md) · [digest](../sessions/1ee3e863-1d0f-42c7-b46e-a3af52a9863c/digest.md)
 - `204d383f-123e-4fea-ab71-f1a299c82f92` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:26, 0.1 h) → [rapport](../sessions/204d383f-123e-4fea-ab71-f1a299c82f92/rapport.md) · [digest](../sessions/204d383f-123e-4fea-ab71-f1a299c82f92/digest.md)
@@ -39,7 +41,7 @@
 - `3c168dca-f02b-44d6-880b-0b08ef6c33f7` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:32, 0.1 h) → [rapport](../sessions/3c168dca-f02b-44d6-880b-0b08ef6c33f7/rapport.md) · [digest](../sessions/3c168dca-f02b-44d6-880b-0b08ef6c33f7/digest.md)
 - `4558394f-6c97-48e9-97cc-4f4b80fbfd92` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:14, 0.1 h) → [rapport](../sessions/4558394f-6c97-48e9-97cc-4f4b80fbfd92/rapport.md) · [digest](../sessions/4558394f-6c97-48e9-97cc-4f4b80fbfd92/digest.md)
 - `566ca693-5b2a-4f0b-b492-ca643fb18fb8` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 13:14, 0.1 h) → [rapport](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md) · [digest](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md)
-- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 45.2 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
+- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 45.3 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
 - `5fc55d93-42d3-4b27-85b1-e61458a0fd31` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 13:58, 0.0 h) → [rapport](../sessions/5fc55d93-42d3-4b27-85b1-e61458a0fd31/rapport.md) · [digest](../sessions/5fc55d93-42d3-4b27-85b1-e61458a0fd31/digest.md)
 - `6024af30-8450-46b8-861f-924674e43124` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:04, 0.0 h) → [rapport](../sessions/6024af30-8450-46b8-861f-924674e43124/rapport.md) · [digest](../sessions/6024af30-8450-46b8-861f-924674e43124/digest.md)
 - `62ec670d-0849-4e73-bfe0-4245dec0dc27` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 13:28, 0.1 h) → [rapport](../sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/rapport.md) · [digest](../sessions/62ec670d-0849-4e73-bfe0-4245dec0dc27/digest.md)
@@ -71,12 +73,13 @@
 - `d49fc0c4-5ecf-4d2a-a829-64381674bbde` — Tu travailles dans le dépôt (début 2026-12-16 13:09, 0.1 h) → [rapport](../sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/rapport.md) · [digest](../sessions/d49fc0c4-5ecf-4d2a-a829-64381674bbde/digest.md)
 - `da92c962-7778-4d5d-b28d-f90e6ded486a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 13:51, 0.0 h) → [rapport](../sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/rapport.md) · [digest](../sessions/da92c962-7778-4d5d-b28d-f90e6ded486a/digest.md)
 - `e3e4d00f-3136-4c4e-be42-034d3709b4d1` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:04, 0.0 h) → [rapport](../sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/rapport.md) · [digest](../sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/digest.md)
-- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 7.0 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 7.1 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
 - `f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:08, 0.1 h) → [rapport](../sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/rapport.md) · [digest](../sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/digest.md)
 - `fd773894-d169-4379-a18f-985c416e1004` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-16 14:21, 0.0 h) → [rapport](../sessions/fd773894-d169-4379-a18f-985c416e1004/rapport.md) · [digest](../sessions/fd773894-d169-4379-a18f-985c416e1004/digest.md)
 
 ## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-i03-interaction.md](../../reports/rapport-i03-interaction.md)
 - [reports/rapport-i04-executeur.md](../../reports/rapport-i04-executeur.md)
 - [reports/rapport-i05-modules.md](../../reports/rapport-i05-modules.md)
@@ -86,6 +89,7 @@
 - [reports/rapport-i10d-concurrence.md](../../reports/rapport-i10d-concurrence.md)
 - [reports/rapport-i11-cas-usage.md](../../reports/rapport-i11-cas-usage.md)
 - [reports/rapport-i12-adaptateurs.md](../../reports/rapport-i12-adaptateurs.md)
+- [reports/rapport-n1-neural-naturel.md](../../reports/rapport-n1-neural-naturel.md)
 
 <!-- notes -->
 

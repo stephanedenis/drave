@@ -119,6 +119,14 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A187/A199 (16/12)** : `test_api_tls_reseau.py` (6 tests, 4,34 s) : combinaison TLS
+  auto-signé + rôles multi-jetons + allowlist `exemple.local` + quota/identité + diagnostic
+  16/16 ; Host/Origin https ok, evil 403, HTTP en clair échoue sur port TLS, rôles et
+  non-élvation, jetons non divulgués, arrêt propre <2 s. `test_coherence_catalogue_diagnostic.py`
+  (15 tests, 1,21 s) : catalogue == diagnostic (6 formats, 9 modules, 3 capacités, 34 commandes,
+  33 schémas, dictionnaire `9379c6c6…`), CLI `--porte`/`--json` cohérents, API
+  `/api/v1/diagnostic` mêmes `n_ok/n_total`, 7 contrôles négatifs sans faux vert ; note :
+  `CAT.verifier(catalogue)` rend une `list[str]` (vide si valide).
 - **A171/A172/A173 (16/12)** : `test_fuzz_cli_argv.py` (8 tests, 3,26 s, **80 invocations**
   CLI, seed 20261216 : codes {0,1,3,4,5}, aucun `Traceback`, JSON valide, jeton non divulgué,
   4 contrôles négatifs) ; `test_fuzz_shell.py` (7 tests, 1,9 s, 4 scripts / **98 lignes**,

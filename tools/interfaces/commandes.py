@@ -16,11 +16,13 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import os
 import pathlib
 import sys
 import threading
+from contextlib import contextmanager
 from typing import Any, Callable
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
@@ -51,6 +53,33 @@ STATUTS = ("ok", "refus", "indisponible", "erreur")
 _SOCLE_PATH: str | None = os.environ.get("DRAVE_SOCLE") or None
 _STORE: SES.SessionStore = SES.SessionStore(chemin=os.environ.get("DRAVE_SESSIONS") or None)
 _VERROU_SOCLE = threading.Lock()
+
+
+@contextmanager
+def _verrou_processus_socle():
+    """Sérialise les mutations du socle entre processus (fichier .lock, 0600)."""
+    if not _SOCLE_PATH:
+        yield
+        return
+    chemin = pathlib.Path(_SOCLE_PATH)
+    try:
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        verrou = chemin.with_name(chemin.name + ".lock")
+        fd = os.open(verrou, os.O_CREAT | os.O_RDWR, 0o600)
+    except OSError as exc:
+        raise Refus("SOCLE_ECRITURE", f"verrou du socle impossible : {exc}") from exc
+    try:
+        try:
+            os.fchmod(fd, 0o600)
+        except OSError:
+            pass
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
 
 
 def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None = None,
@@ -267,7 +296,7 @@ def _cmd_executeur_executer(p: dict) -> dict:
 
 def _cmd_socle_enregistrer(p: dict) -> dict:
     _params(p, requis=("texte",), optionnels=("langue", "source"))
-    with _VERROU_SOCLE:
+    with _verrou_processus_socle(), _VERROU_SOCLE:
         return _socle().enregistrer(p["texte"], langue=p.get("langue"), source=p.get("source"))
 
 
@@ -293,7 +322,7 @@ def _cmd_socle_candidats(p: dict) -> dict:
     _params(p, requis=("textes",))
     if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
         raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
-    with _VERROU_SOCLE:
+    with _verrou_processus_socle(), _VERROU_SOCLE:
         s = _socle()
         for t in p["textes"]:
             r = s.enregistrer(t)
@@ -306,7 +335,7 @@ def _cmd_promotion_detecter(p: dict) -> dict:
     _params(p, requis=("textes",), optionnels=("min_contenus",))
     if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
         raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
-    with _VERROU_SOCLE:
+    with _verrou_processus_socle(), _VERROU_SOCLE:
         s = _socle()
         for t in p["textes"]:
             r = s.enregistrer(t)
@@ -319,7 +348,7 @@ def _cmd_promotion_promouvoir(p: dict) -> dict:
     _params(p, requis=("textes", "ecart", "fait"), optionnels=("cible", "reference_git", "min_contenus"))
     if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
         raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
-    with _VERROU_SOCLE:
+    with _verrou_processus_socle(), _VERROU_SOCLE:
         s = _socle()
         for t in p["textes"]:
             r = s.enregistrer(t)

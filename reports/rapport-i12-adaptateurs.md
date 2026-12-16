@@ -32,6 +32,16 @@ valides) ; **8 exécutions concurrentes** morpion sur une session (succès/refus
 `max_sessions=3` avec 5 threads → 3 ok + 2 `TROP_DE_SESSIONS` ; session inconnue/fermée →
 `SESSION_INCONNUE` ; permission retirée → `PERMISSION_REFUSEE`. Aucun bug.
 
+**A181 (16/12)** : `test_fuzz_sessions_fichier.py` (6 tests, 0,018 s) : **9 sous-cas
+précédemment en échec corrigés** — `permissions` non liste, `_etats` interaction non dict,
+`journal` exécuteur non dict, `ttl_s`/`dernier` infinis (`1e400`), `seq` texte/objet,
+`evenements` non liste ; `_charger()` valide désormais strictement types/structures/valeurs
+finies et rend `Refus SESSIONS_ILLISIBLE` (jamais `ValueError`/`TypeError` non rattrapée),
+`seq` suit le plus grand suffixe `sess-N`, snapshot valide minimal/absent, rechargement valide,
+corruption après coup refusée, mode `0600` atomique sans `.tmp.*` résiduels, expiration TTL.
+Autres cas valides : JSON cassé, entier >4300 chiffres, UTF-8 invalide, racine `[]`, schéma/
+version, sessions non liste, champs manquants, genre inconnu, TTL non numérique/`10**5000`.
+
 ## Ce qui est mesuré
 
 | famille | résultat | conditions |

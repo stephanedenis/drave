@@ -139,7 +139,7 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 | **I07 corpus** | (banc) | invariance 12/12, sonde format 0,1667 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36 ([rapport](../../reports/rapport-i07-corpus-interactions.md)) ; **A3** 60 docs, 3 classes, 5 folds : format 0,1667, classe 1,0, mélangée 0,0, invariance 60/60 ([rapport](../../reports/rapport-i07-robustesse.md)) | corpus synthétique |
 | **I08 promotion** | `promotion.*` | `dragon` 3 contenus promu, `à` refusé, patchs 4→1, ré-encodage 6/6 fidèle, 8/8 refus ([rapport](../../reports/rapport-i08-promotion.md)) | fait passé en paramètre, version SHA-256 |
 | **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,3333/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) | **partiel** : tête native hors DRVM, `torch` absent |
-| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) | jeton/quota/sessions I12 partiel ; pas de TLS |
+| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) ; **A4** parité étendue 27/27, refus/dépendances 9/9 ([rapport](../../reports/rapport-i10b-parite-etendue.md)) ; **A19** performance ([rapport](../../reports/rapport-i10c-performance.md)) ; **A29** concurrence ([rapport](../../reports/rapport-i10d-concurrence.md)) ; **A39** audit sécurité 13/13 ([rapport](../../reports/rapport-i10e-securite.md)) | jeton/quota/sessions/TLS I12 partiel ; un seul écrivain |
 | **I11 cas d'usage** | `morpion.*`, `maths.*`, `traduire` | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 ([rapport](../../reports/rapport-i11-cas-usage.md)) | traduction native refusée (plancher chrF 39,6) ; maths sous-ensemble LaTeX ; morpion stateless |
 | **I12 réseau/sessions** | `serve --jeton --limite-requetes --socle --sessions`, `/api/v1/sessions…` | jeton **5/5**, quota **4/4**, sessions **11/11**, persistance **5/5**, TTL **2/2**, sessions persistées **8/8**, multi-utilisateurs **8/8**, TLS **3/3**, concurrence **5/5** ([rapport](../../reports/rapport-i12-adaptateurs.md)) | **partiel** : FUSE/OntoWave/comptes persistants/révocation différés ; un seul écrivain |
 
@@ -207,7 +207,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_paquet_programme_i tools.tests.interactions.test_cli_sessions_typed \
   tools.tests.interactions.test_concurrence_promotion tools.tests.interactions.test_fuzz_commandes \
   tools.tests.interactions.test_api_executeur tools.tests.interactions.test_fuzz_cli_argv \
-  tools.tests.interactions.test_fuzz_shell
+  tools.tests.interactions.test_fuzz_shell tools.tests.interactions.test_fuzz_socle_fichier \
+  tools.tests.interactions.test_fuzz_sessions_fichier tools.tests.interactions.test_concurrence_promotion_processus \
+  tools.tests.interactions.test_api_tls_reseau tools.tests.interactions.test_coherence_catalogue_diagnostic
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

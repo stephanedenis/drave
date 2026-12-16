@@ -55,6 +55,18 @@ est **refusé nommé `DICTIONNAIRE_ACTIF_INVALIDE`** au lieu de retomber silenci
 (`test_socle_sidecar.py`, 5 tests, 0,04 s ; `test_cli_promotion_sidecar.py`, 2 tests, 2,9 s,
 17 sous-processus CLI). Sans `--socle`, la promotion reste sans persistance (limite nommée).
 
+## A183/A190 — concurrence inter-processus et verrou (16/12)
+
+`test_concurrence_promotion_processus.py` (3 tests, 0,74 s) : deux processus CLI lancent
+des promotions concurrentes sur le même `DRAVE_SOCLE`. Avant A190 : écritures atomiques mais
+**25/30 pertes silencieuses** (2 `ok`, un seul token persisté) ou 1 `ok` + `REENCODAGE_NON_VERIFIE`,
+sans corruption ; séquentiel 2/2 ; négatif `FAIT_INSUFFISANT` sans modification. **A190** :
+verrou `fcntl.flock` inter-processus sur `socle.jsonl.lock` (0600) autour des mutations du
+socle (enregistrer, candidats, promotion) → les deux promotions concurrentes réussissent
+**2/2** et les deux tokens persistent ; test renforcé (`presents == {zorgon, plimbluk}`) ;
+l'état reste cohérent/décodable. Limite : les appels directs `Socle(chemin)` hors routeur ne
+prennent pas ce verrou (seul le JSONL a son flock par ajout).
+
 ## A94 — chaîne de promotions D0→D3 (16/12)
 
 `test_chaines_promotion.py` (**3 tests, 0,34 s**) : corpus déterministe de **14 textes**,
