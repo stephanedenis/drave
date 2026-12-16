@@ -38,6 +38,16 @@ le token **en suffixe** (`noyau.structures` ou `nipada.contenus`) : tous les ind
 restent valides, donc les objets de `D_i` se décodent encore avec `D_i`, et le ré-encodage sur
 `D_{i+1}` est vérifié avant toute promotion.
 
+## A40 — propriétés de promotion (16/12)
+
+`test_proprietes_promotion.py` (seed 20261216, **5 tests, 2,44 s**) : **20 corpus** déterministes
+(8–15 phrases, accents, 3 inconnus partagés + 2 uniques), **60 promotions** de candidats
+éligibles + **20 promotions cible `noyau`** ; vérifie listes préfixes, aucun objet ne grossit,
+aucun patch n'augmente, token promu résorbé partout, ré-encodage fidèle, version changée,
+`patchs_resorbes` exact, `reference_git` tracée, déterminisme et rejeu fidèle ; contrôles
+négatifs `FAIT_ABSENT`, `FAIT_INSUFFISANT`, `CANDIDAT_UNIQUE`, `CIBLE_INVALIDE`,
+`VERSION_ABSENTE`, `VERSION_INVALIDE`, `DEJA_PRESENT`. Aucun bug produit.
+
 ## Les contrôles négatifs
 
 - **sans fait** → `FAIT_ABSENT`, le dictionnaire n'est pas touché ;

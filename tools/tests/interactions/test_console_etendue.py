@@ -229,6 +229,15 @@ class TestConsoleEtendue(unittest.TestCase):
         self.assertEqual(code, 0)
         rep, code = self._parite(
             ["--json", "promotion", "promouvoir", "--texte", *textes,
+             "--ecart", "dragon", "--fait", json.dumps(fait, ensure_ascii=False),
+             "--min-contenus", "3"],
+            "promotion.promouvoir",
+            {"textes": textes, "ecart": "dragon", "fait": fait, "min_contenus": 3},
+            lambda: self._socle_frais(), "promotion.promouvoir seuil refus")
+        self.assertEqual(rep["statut"], "refus")
+        self.assertEqual(code, 3)
+        rep, code = self._parite(
+            ["--json", "promotion", "promouvoir", "--texte", *textes,
              "--ecart", "dragon", "--fait", '{"porte": true}'],
             "promotion.promouvoir",
             {"textes": textes, "ecart": "dragon", "fait": {"porte": True}},

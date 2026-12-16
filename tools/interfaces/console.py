@@ -199,6 +199,7 @@ def construire_parseur() -> argparse.ArgumentParser:
     p.add_argument("--fait", required=True, help="fait mesuré en JSON")
     p.add_argument("--cible", choices=("noyau", "nipada"), default=None)
     p.add_argument("--reference-git", default=None)
+    p.add_argument("--min-contenus", type=int, default=None)
 
     ses = sous.add_parser("session", help="sessions multi-utilisateur (interaction/executeur)",
                           parents=[commun])
@@ -384,6 +385,8 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
                 p["cible"] = args.cible
             if args.reference_git is not None:
                 p["reference_git"] = args.reference_git
+            if args.min_contenus is not None:
+                p["min_contenus"] = args.min_contenus
             return _requete("promotion.promouvoir", p)
     if cmd == "session":
         ss = args.sous_session

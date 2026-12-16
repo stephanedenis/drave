@@ -109,6 +109,13 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A42/A56 (16/12)** : `test_api_contrats.py` (**9 tests, 44 requêtes**, 1,69 s) couvre
+  17 couples méthode+chemin : 7 routes GET (statut, Content-Type, Content-Length, nosniff,
+  no-store, CSP), jeton 401/403/200 et serveur sans jeton, cycles complets interaction (6
+  étapes) et exécuteur (4 étapes), 4 erreurs de chemin (422/404), 5 corps/méthodes invalides
+  (400), sérialisation UTF-8/`schema`/`statut`/refus nommés, absence de `Traceback`/fuite de
+  jeton, arrêt propre sans thread bloquant ; aucun écart. **A56** : `--min-contenus` ajouté à
+  la console typée `promotion promouvoir` (parité testée, refus au seuil).
 - **A44/A46/A48 (16/12)** : `test_shell_console.py` (6 tests, 1,25 s : démarrage/ligne par
   ligne/`quitter`, 9 commandes simples, continuité après commande inconnue/refus/ligne
   illisible, groupes étendus `socle`/`promotion`/`session` persistants en processus, EOF sans

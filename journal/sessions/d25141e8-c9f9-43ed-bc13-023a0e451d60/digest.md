@@ -439,3 +439,93 @@ GET /api/v1/version 200 application/json; charset=utf-8 245 245 nosniff no-store
 … [3378 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification de la réinitialisation propre de la configuration globale
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom tools.interfaces import commandes as C\nC.configurer(socle_path='', sessions_path='', reinitialiser_store=True)\nprint('configurer reset ok')\nPY", "description": "Tester la réinitialisation de configurer", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrin … [4 caractères tronqués]`
+
+  ```
+configurer reset ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du fichier de tests de contrat HTTP A42
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_contrats.py", "content": "#!/usr/bin/env python3\n\"\"\"test_api_contrats.py — A42 : contrats HTTP exhaustifs de l'API locale Drave.\n\nTests de contrat sur un serveur éphémère (`127.0.0.1:0`) avec jeton … [26591 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_contrats.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la suite de tests A42 et chronométrage
+
+- **bash** `{"command": "/usr/bin/time -f '\\nTEMPS=%e s' python3 -m unittest tools.tests.interactions.test_api_contrats -v; rc=$?; echo \"EXIT=$rc\"; git status --short -- tools/tests/interactions/test_api_contrats.py tools/interfaces/serveur.py; exit $rc", "description": "Lancer les tests de contrat A42 avec  … [75 caractères tronqués]`
+
+  ```
+EXIT=0
+?? tools/tests/interactions/test_api_contrats.py
+[stderr]
+test_01_get_routes_et_entetes (tools.tests.interactions.test_api_contrats.TestApiContrats.test_01_get_routes_et_entetes) ... ok
+test_02_jeton_obligatoire_et_refus (tools.tests.interactions.test_api_contrats.TestApiContrats.test_02_jeton_obligatoire_et_refus) ... ok
+test_03_serveur_sans_jeton (tools.tests.interactions.test_api_contrats.TestApiContrats.test_03_serveur_sans_jeton) ... ok
+test_04_session_interaction_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_04_session_interaction_cycle_complet) ... ok
+test_05_session_executeur_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_05_session_executeur_cycle_complet) ... ok
+test_06_erreurs_de_chemin (tools.tests.interactions.test_api_contrats.TestApiContrats.test_06_erreurs_de_chemin) ... ok
+test_07_corps_et_methodes_invalides (tools.tests.interactions.test_api_contrats.TestApiContrats.test_07_corps_et_methodes_invalides) ... ok
+test_08_serialisation_et_absence_de_fuite (tools.tests.interactions.test_api_contrats.TestApiContrats.test_08_serialisation_et_absence_de_fuite) ... ok
+test_09_arret_propre_sans_thread_bl
+… [228 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat autoporteur au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A42 terminée — résultat autoporteur.\n\nFichier créé (seul fichier touché, non commité) : `tools/tests/interactions/test_api_contrats.py` (unittest stdlib, français, serveur éphémère `127.0.0.1:0`, jeton optionnel testé avec et … [2464 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Résumé final de la mission A42
+
+- **Fichier créé** : `tools/tests/interactions/test_api_contrats.py` (seul fichier touché, non commité).
+- **Couverture** : 9 tests, 17 couples méthode+chemin distincts, 44 requêtes/scénarios.
+  - 7 routes GET avec statut + `Content-Type` + `Content-Length` exact + `nosniff` + `no-store` + CSP.
+  - Jeton : 401 `JETON_MANQUANT`, 403 `JETON_REFUSE`, 200 avec jeton, serveur sans jeton.
+  - Sessions interaction et exécuteur complètes (création, événement, exécution, annulation, audit, liste, suppression puis 422 `SESSION_INCONNUE`).
+  - Erreurs de chemin 422/404, corps invalides 400, sérialisation UTF-8/`schema`/`statut`/refus nommés, absence de trace d'exception et de fuite du jeton.
+  - Arrêt propre `shutdown` + `server_close` vérifié sans thread résiduel.
+- **Sortie exacte** :
+
+```
+test_01_get_routes_et_entetes (tools.tests.interactions.test_api_contrats.TestApiContrats.test_01_get_routes_et_entetes) ... ok
+test_02_jeton_obligatoire_et_refus (tools.tests.interactions.test_api_contrats.TestApiContrats.test_02_jeton_obligatoire_et_refus) ... ok
+test_03_serveur_sans_jeton (tools.tests.interactions.test_api_contrats.TestApiContrats.test_03_serveur_sans_jeton) ... ok
+test_04_session_interaction_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_04_session_interaction_cycle_complet) ... ok
+test_05_session_executeur_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_05_session_executeur_cycle_complet) ... ok
+test_06_erreurs_de_chemin (tools.tests.interactions.test_api_contrats.TestApiContrats.test_06_erreurs_de_chemin) ... ok
+test_07_corps_et_methodes_invalides (tools.tests.interactions.test_api_contrats.TestApiContrats.test_07_corps_et_methodes_invalides) ... ok
+test_08_serialisation_et_absence_de_fuite (tools.tests.interactions.test_api_contrats.TestApiContrats.test_08_serialisation_et_absence_de_fuite) ... ok
+test_09_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_api_contrats.TestApiContrats.test_09_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.694s
+
+OK
+```
+
+- **Temps** : 1,694 s (1,92 s process complet), sous la limite de 10 s.
+- **Écarts éventuels** : aucun.
+- **Commit** : aucun.
+

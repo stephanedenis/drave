@@ -63,6 +63,14 @@ docs / 3+2 états), les features sont les top-5 logits seulement, et aucune têt
 dans le DRVM ; `torch` absent. Les modèles plus gros/plus récents ne changent pas le verdict
 sur ce banc ; le fichier JSON [`i09-drvm.json`](i09-drvm.json) porte la section `modeles`.
 
+## A54 — robustesse du port DRVM (16/12)
+
+`test_drvm_erreurs.py` (**4 tests, 0,24 s**) avec binaires factices en répertoire temporaire :
+port absent (`MOTEUR_DRVM_ABSENT`, `inspecter()` None), code non nul (`MOTEUR_DRVM_ERREUR`),
+sortie illisible (`MOTEUR_DRVM_ERREUR`), timeout (`MOTEUR_DRVM_TIMEOUT`), prompt non textuel
+(`PROMPT_INVALIDE`), sortie valide parsée + **cache** (2ᵉ appel = 1 seul appel sous-processus),
+`_ab` égalité → classique, neuronal > classique → neuronal, inférieur → classique.
+
 ## Les contrôles négatifs
 
 - **binaire ou modèle absent** → `MOTEUR_DRVM_ABSENT` nommé dans le JSON (la porte reste verte

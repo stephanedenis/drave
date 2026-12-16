@@ -255,3 +255,239 @@ A user may also invoke a skill directly; its <skill_content> block then appears 
 … [3711 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Création du fichier de tests de propriétés avec seed fixe
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py", "content": "#!/usr/bin/env python3\n\"\"\"test_proprietes_promotion.py — I08/A40 : propriétés déterministes de la promotion.\n\nTests de propriétés avec une graine fixe (20261216) : … [27312 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests de propriétés et mesure du temps
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS=%e s' env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.interactions.test_proprietes_promotion -v", "description": "Run property tests with timing", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_controles_negatifs (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_controles_negatifs)
+Refus nommés : fait, candidat unique, cible, version, déjà présent. ... ok
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 7.892s
+
+OK
+TEMPS=7.99 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Comptage des promotions et vérification de l’état Git
+
+- **bash** `{"command": "env PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'\nfrom tools.tests.interactions import test_proprietes_promotion as T\nc = T._construire_corpus()\nn = sum(len(T.P.detecter_candidats(e['socle'])['eligibles']) for e in c)\nprint('corpus=', len(c))\nprint('promotions_eligibles=', n)\nprint(' … [467 caractères tronqués]`
+
+  ```
+corpus= 20
+promotions_eligibles= 252
+phrases_min_max= 8 15
+eligibles_par_corpus= [12, 8, 10, 15, 10, 8, 16, 13, 14, 13, 11, 19, 15, 10, 16, 14, 9, 15, 11, 13]
+unis_par_corpus= [13, 21, 20, 13, 15, 16, 16, 17, 15, 15, 18, 12, 12, 20, 14, 21, 19, 19, 10, 10]
+  ```
+
+- **bash** `{"command": "git status --short -- tools/tests/interactions/test_proprietes_promotion.py tools/interactions/promotion.py tools/interactions/socle.py tools/tests/interactions/test_promotion.py", "description": "Check git status for touched files", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Q … [8 caractères tronqués]`
+
+  ```
+?? tools/tests/interactions/test_proprietes_promotion.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des mots du vocabulaire connus du dictionnaire
+
+- **bash** `{"command": "env PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'\nimport re\nfrom tools.interactions.socle import Socle\nfrom tools.tests.interactions import test_proprietes_promotion as T\ns=Socle(); connus=set(s.dictionnaire['noyau']['structures'])|set(s.dictionnaire['nipada']['contenus'])\nfor nom in  … [710 caractères tronqués]`
+
+  ```
+ARTICLES connus= ['Le', 'La', 'Les'] inconnus= []
+NOMS connus= ['chat', 'chien', 'maison'] inconnus= ['oiseau', 'renard', 'jardin', 'livre', 'soleil', 'lune', 'étoile', 'rivière', 'montagne', 'forêt', 'école', 'fleur', 'arbre', 'pont', 'bateau', 'fromage', 'nuage', 'vent', 'matin', 'soir']
+ADJECTIFS connus= [] inconnus= ['petit', 'grand', 'rouge', 'bleu', 'doux', 'calme', 'fier', 'léger', 'sombre', 'brillant']
+VERBES connus= ['dort', 'mange'] inconnus= ['court', 'chante', 'regarde', 'écoute', 'saute', 'nage', 'rêve', 'travaille']
+COMPLEMENTS connus= ['sur le toit']
+COMPLEMENTS inconnus= ['dans le jardin', 'près de la rivière', 'avec le vent', 'sous une étoile', 'vers la montagne', 'vers Paris', 'dans la forêt', 'sur le pont', 'devant une école']
+inconnus_dispo n= 45 accents= ['mélopée', 'chéchia', 'yéti', 'comète', 'pétarade', 'crépuscule', 'câlinerie', 'émeraude', 'pétrichor', 'tralalère']
+  ```
+
+### 🤖 Assistant
+
+⏵ Filtrage du vocabulaire aux mots connus pour accélérer et cibler les inconnus
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py", "old_string": "NOMS = (\n    \"chat\", \"chien\", \"oiseau\", \"renard\", \"maison\", \"jardin\", \"livre\", \"soleil\",\n    \"lune\", \"étoile\", \"rivière\", \"montagne\", \"forê … [1569 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py", "old_string": "def _inconnus_disponibles(connus: set[str]) -> list[str]:\n    \"\"\"Mots candidats absents du dictionnaire et du vocabulaire contrôlé.\"\"\"\n    interdits = connus  … [7830 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance des tests après filtrage du vocabulaire
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS=%e s' env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.interactions.test_proprietes_promotion -v", "description": "Rerun property tests with timing", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_controles_negatifs (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_controles_negatifs)
+Refus nommés : fait, candidat unique, cible, version, déjà présent. ... ok
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.457s
+
+OK
+TEMPS=2.55 s
+  ```
+
+- **bash** `{"command": "env PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'\nfrom tools.tests.interactions import test_proprietes_promotion as T\nc = T._construire_corpus()\nn = sum(len(T.P.detecter_candidats(e['socle'])['eligibles']) for e in c)\nprint('corpus=', len(c))\nprint('promotions_eligibles=', n)\nprint(' … [382 caractères tronqués]`
+
+  ```
+corpus= 20
+promotions_eligibles= 60
+phrases_min_max= 8 15
+eligibles_par_corpus= [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+exemple_corpus_0= ['Les Paris mange avec le chien comète émeraude.', 'Le souris mange sur le toit de la maison.', 'Le toit mange sur le toit de la maison.', 'Les Paris est avec le chien.', 'Le chat dort avec le chien passerelle émeraude.', 'Le souris dort avec le chien tornade.', 'Le maison dort sur le toit sarabande.', 'Les chat mange sur le toit de la maison comète.', 'La Paris mange sur le toit de la maison passerelle.']
+  ```
+
+### 🤖 Assistant
+
+⏵ Amélioration de la génération de phrases françaises simples et naturelles
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py", "old_string": "ARTICLES = (\"Le\", \"La\", \"Les\")\nNOMS = (\n    \"chat\", \"chien\", \"oiseau\", \"renard\", \"maison\", \"jardin\", \"livre\", \"soleil\",\n    \"lune\", \"étoil … [1620 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py", "old_string": "def _vocabulaire_tokens() -> set[str]:\n    mots = set(ARTICLES) | set(NOMS) | set(ADJECTIFS) | set(VERBES)\n    for complement in COMPLEMENTS:\n        mots |= _toke … [219 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py", "old_string": "def _vocabulaire_connu(connus: set[str]) -> dict[str, object]:\n    \"\"\"Ne garde du vocabulaire français que les tokens déjà connus du dictionnaire.\n\n    Seuls le … [2759 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_proprietes_promotion.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des tests et du fichier créé
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS=%e s' env PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.interactions.test_proprietes_promotion -v", "description": "Run final property tests with timing", "timeoutMs": 120000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_controles_negatifs (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_controles_negatifs)
+Refus nommés : fait, candidat unique, cible, version, déjà présent. ... ok
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.444s
+
+OK
+TEMPS=2.54 s
+  ```
+
+- **bash** `{"command": "env PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'\nfrom tools.tests.interactions import test_proprietes_promotion as T\nc = T._construire_corpus()\nn = sum(len(T.P.detecter_candidats(e['socle'])['eligibles']) for e in c)\nprint('corpus=', len(c))\nprint('promotions_eligibles=', n)\nprint(' … [504 caractères tronqués]`
+
+  ```
+corpus= 20
+promotions_eligibles= 60
+phrases_min_max= 8 15
+eligibles_par_corpus= [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+unis_par_corpus= [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+exemple_corpus_0= ['Le chien mange avec le chat comète émeraude.', 'Le chat dort sur le toit de la maison.', 'Le chien mange avec le chat.', 'Le chien mange sur le toit.', 'Le chien mange sur le toit de la maison passerelle émeraude.', 'Le chien dort avec le chat tornade.', 'Le chien mange sur le toit sarabande.', 'Le chien mange sur le toit comète.', 'La souris est avec le chat passerelle.']
+  ```
+
+- **bash** `{"command": "git status --short -- tools/tests/interactions/test_proprietes_promotion.py tools/interactions/promotion.py tools/interactions/socle.py tools/tests/interactions/test_promotion.py && wc -l tools/tests/interactions/test_proprietes_promotion.py", "description": "Verify only target file is  … [67 caractères tronqués]`
+
+  ```
+?? tools/tests/interactions/test_proprietes_promotion.py
+548 tools/tests/interactions/test_proprietes_promotion.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Transmission du résultat final à l’agent parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A40 terminée.\n\nFichier créé uniquement : `tools/tests/interactions/test_proprietes_promotion.py` (548 lignes, unittest stdlib, français, déterministe, aucun autre fichier modifié, aucun commit).\nSeed : `random.Random(2026121 … [1978 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Mission A40 terminée.
+
+- Fichier créé uniquement : `tools/tests/interactions/test_proprietes_promotion.py` (548 lignes)
+- Seed : `20261216`
+- Corpus : 20 corpus déterministes (8–15 phrases uniques, accents, 3 inconnus partagés + 2 inconnus uniques par corpus)
+- Promotions de propriétés : 60 (tous les candidats éligibles), plus contrôles négatifs, promotions `noyau`, déterminisme et rejeu
+- Temps : **2,444 s** (5 tests, 2,54 s au total)
+- Bugs : aucun
+- Aucun autre fichier modifié, aucun commit
+
+Sortie exacte :
+
+```text
+test_controles_negatifs (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_controles_negatifs)
+Refus nommés : fait, candidat unique, cible, version, déjà présent. ... ok
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.444s
+
+OK
+```
+

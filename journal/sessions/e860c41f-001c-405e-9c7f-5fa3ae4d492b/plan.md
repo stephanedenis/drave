@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 13:50 EST
+- **Heartbeat** : 2026-12-16 14:05 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -191,3 +191,16 @@
 - **A17** format XML : 5 formats, 8 modules ; I01 120/120, sonde 0,2 ; I05 8/8 routes, 13/13 substitutions ; I07 60 surfaces, robustesse 300 surfaces (0,2) ; I09 φ 12/12 (5 formats), DRVM N1 0,2, A18 n2h/n2k/n2j = N1 0,2/0,2/0,6, 18 appels chacun.
 - **A35** test exemples du guide (9 tests, 3,5 s) ; **A36** CLI `DRAVE_SESSIONS`/`DRAVE_SOCLE` (2 tests, 0,82 s).
 - **Portes** : format, modules, corpus, robustesse, interfaces, i10b, i12, natif-multisurface vertes.
+
+## Vague 3 — A40/A42/A54/A56 intégrés (14:05)
+
+- A40 propriétés promotion 5 tests ; A42 contrats API 9 tests/44 req ; A54 erreurs DRVM 4 tests ; A56 `--min-contenus` console + test parité.
+- **En cours** : A39 audit sécurité ciblé, A61 catalogue interfaces.
+
+## Vague 3 — A61/A74/A78 intégrés (14:12)
+
+- A61 catalogue (5 formats, 8 modules, 3 capacités, 34 commandes, 31 schémas) ; A74 test DRVM modèles (2 tests) ; A78 exemple XML guide.
+
+## Vague 3 — A39 intégré (14:18)
+
+- Audit sécurité 13/13, 3 tests 0,24 s, rapport i10e ; A61 catalogue ; A74 test DRVM modèles ; A78 exemple XML guide.

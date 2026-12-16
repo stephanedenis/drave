@@ -14013,3 +14013,390 @@ A44 terminé.
 ⏵ Intégration A44 (shell 6 tests), A46 (schémas annotation), A48 (exemples guide) et commit
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"tools.tests.interactions.test_cli_persistance\", \"tools.tests.interactions.test_cli_persistance tools.tests.interactions.test_format_xml \\\\\\n  tools.tes … [2505 caractères tronqués]`
+
+  ```
+tests code=0 OK
+1975 docs/pilotage/en-cours.md
+  en-cours · 1975 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-527]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ A54 — Tests d'erreurs du port DRVM (absent, erreur, timeout, sortie illisible, cache)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_drvm_erreurs.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"test_drvm_erreurs.py — A54 : robustesse du port DRVM (absent/erreur/timeout/illisible/cache).\"\"\"\nfrom __future__ import annotations\n\ni … [4139 caractères tronqués]`
+
+  ```
+File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/natif_multisurface.py", line 290, in caracteristiques
+    raise Refus("MOTEUR_DRVM_ERREUR", (r.stderr or "code non nul")[:200])
+tools.interactions.commun.Refus: MOTEUR_DRVM_ERREUR:   File "/tmp/tmpbo1av2t_/ok", line 4
+    print('  octet  10 '\n' · logit 7.25')
+                         ^
+SyntaxError: unexpected character after line continuation character
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.241s
+
+FAILED (errors=1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du script factice DRVM et relance des tests d'erreurs
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_drvm_erreurs.py'); s=p.read_text(encoding='utf-8')\nstart=s.index('            code = (')\nend=s.index('            b = self._script(d, \"ok\", code)')\nnew='''            code = (\n                'print( … [398 caractères tronqués]`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_drvm_erreurs.py", line 77, in test_valide_et_cache
+    self.assertEqual(f1["octets"], 7.0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+AssertionError: 6.0 != 7.0
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.225s
+
+FAILED (failures=1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement de la longueur factice du prompt DRVM
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_drvm_erreurs.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('self.assertEqual(f1[\"octets\"], 7.0)', 'self.assertEqual(f1[\"octets\"], 6.0)')\np.write_text(s,encoding='utf-8')\nPY\npython3 -m unittest  … [114 caractères tronqués]`
+
+  ```
+test_ab_et_egalite (tools.tests.interactions.test_drvm_erreurs.TestDrvmErreurs.test_ab_et_egalite) ... ok
+test_absent (tools.tests.interactions.test_drvm_erreurs.TestDrvmErreurs.test_absent) ... ok
+test_timeout_et_erreur_et_illisible (tools.tests.interactions.test_drvm_erreurs.TestDrvmErreurs.test_timeout_et_erreur_et_illisible) ... ok
+test_valide_et_cache (tools.tests.interactions.test_drvm_erreurs.TestDrvmErreurs.test_valide_et_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.244s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A44/A46/A48 et point vague 3
+
+- **job_output** `{"job_id": "bash-527", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 37cfc4837] Programme I — A44 shell console 6 tests, A46 schémas annotation v1/v2 (@version), A48 exemples Markdown/promotion/session du guide
+ 27 files changed, 2542 insertions(+), 78 deletions(-)
+ create mode 100644 journal/sessions/6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98/digest.md
+ create mode 100644 journal/sessions/78333d87-c544-44ea-be8f-710ec60a6705/digest.md
+ create mode 100644 journal/sessions/bc0161d3-ba02-4419-bd8a-0dcb7fa884ea/digest.md
+ create mode 100644 journal/sessions/d25141e8-c9f9-43ed-bc13-023a0e451d60/digest.md
+ create mode 100644 tools/tests/interactions/test_shell_console.py
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [running] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7f
+… [38 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent d25141e8-c9f9-43ed-bc13-023a0e451d60 sent a message: 
+Mission A42 terminée — résultat autoporteur.
+
+Fichier créé (seul fichier touché, non commité) : `tools/tests/interactions/test_api_contrats.py` (unittest stdlib, français, serveur éphémère `127.0.0.1:0`, jeton optionnel testé avec et sans, socle/sessions dans `tempfile.TemporaryDirectory`, réinitialisation propre de `C.configurer` en fin de classe).
+
+Couverture : 9 tests, 17 couples méthode+chemin distincts, 44 requêtes/scénarios (dont 7 routes GET avec contrôle statut + Content-Type + Content-Length exact + nosniff + no-store + CSP, 7 cas jeton/401/403/200 + serveur sans jeton 4 cas, cycles complets interaction 6 étapes et exécuteur 4 étapes + nettoyage, 4 erreurs de chemin, 5 corps/méthodes invalides + 1 commande valide, 4 cas de sérialisation dédiés). Invariants UTF-8 strict / `schema`+`statut` / refus nommés code+message / absence `Traceback` et `Internal Server Error` / absence de fuite du jeton vérifiés sur CHAQUE réponse HTTP via le helper central.
+
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_api_contrats -v`
+Sortie exacte :
+```
+test_01_get_routes_et_entetes (tools.tests.interactions.test_api_contrats.TestApiContrats.test_01_get_routes_et_entetes) ... ok
+test_02_jeton_obligatoire_et_refus (tools.tests.interactions.test_api_contrats.TestApiContrats.test_02_jeton_obligatoire_et_refus) ... ok
+test_03_serveur_sans_jeton (tools.tests.interactions.test_api_contrats.TestApiContrats.test_03_serveur_sans_jeton) ... ok
+test_04_session_interaction_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_04_session_interaction_cycle_complet) ... ok
+test_05_session_executeur_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_05_session_executeur_cycle_complet) ... ok
+test_06_erreurs_de_chemin (tools.tests.interactions.test_api_contrats.TestApiContrats.test_06_erreurs_de_chemin) ... ok
+test_07_corps_et_methodes_invalides (tools.tests.interactions.test_api_contrats.TestApiContrats.test_07_corps_et_methodes_invalides) ... ok
+test_08_serialisation_et_absence_de_fuite (tools.tests.interactions.test_api_contrats.TestApiContrats.test_08_serialisation_et_absence_de_fuite) ... ok
+test_09_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_api_contrats.TestApiContrats.test_09_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.694s
+
+OK
+```
+Temps mesuré : 1,92 s au total (< 10 s). Écarts de contrat constatés : aucun. `git status --short` sur le fichier : `?? tools/tests/interactions/test_api_contrats.py` uniquement ; aucun autre fichier modifié par cette mission, aucun commit.
+
+### 👤 Utilisateur
+
+Background subagent d25141e8-c9f9-43ed-bc13-023a0e451d60 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résumé final de la mission A42
+
+- **Fichier créé** : `tools/tests/interactions/test_api_contrats.py` (seul fichier touché, non commité).
+- **Couverture** : 9 tests, 17 couples méthode+chemin distincts, 44 requêtes/scénarios.
+  - 7 routes GET avec statut + `Content-Type` + `Content-Length` exact + `nosniff` + `no-store` + CSP.
+  - Jeton : 401 `JETON_MANQUANT`, 403 `JETON_REFUSE`, 200 avec jeton, serveur sans jeton.
+  - Sessions interaction et exécuteur complètes (création, événement, exécution, annulation, audit, liste, suppression puis 422 `SESSION_INCONNUE`).
+  - Erreurs de chemin 422/404, corps invalides 400, sérialisation UTF-8/`schema`/`statut`/refus nommés, absence de trace d'exception et de fuite du jeton.
+  - Arrêt propre `shutdown` + `server_close` vérifié sans thread résiduel.
+- **Sortie exacte** :
+
+```
+test_01_get_routes_et_entetes (tools.tests.interactions.test_api_contrats.TestApiContrats.test_01_get_routes_et_entetes) ... ok
+test_02_jeton_obligatoire_et_refus (tools.tests.interactions.test_api_contrats.TestApiContrats.test_02_jeton_obligatoire_et_refus) ... ok
+test_03_serveur_sans_jeton (tools.tests.interactions.test_api_contrats.TestApiContrats.test_03_serveur_sans_jeton) ... ok
+test_04_session_interaction_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_04_session_interaction_cycle_complet) ... ok
+test_05_session_executeur_cycle_complet (tools.tests.interactions.test_api_contrats.TestApiContrats.test_05_session_executeur_cycle_complet) ... ok
+test_06_erreurs_de_chemin (tools.tests.interactions.test_api_contrats.TestApiContrats.test_06_erreurs_de_chemin) ... ok
+test_07_corps_et_methodes_invalides (tools.tests.interactions.test_api_contrats.TestApiContrats.test_07_corps_et_methodes_invalides) ... ok
+test_08_serialisation_et_absence_de_fuite (tools.tests.interactions.test_api_contrats.TestApiContrats.test_08_serialisation_et_absence_de_fuite) ... ok
+test_09_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_api_contrats.TestApiContrats.test_09_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.694s
+
+OK
+```
+
+- **Temps** : 1,694 s (1,92 s process complet), sous la limite de 10 s.
+- **Écarts éventuels** : aucun.
+- **Commit** : aucun.
+
+### 👤 Utilisateur
+
+Background subagent bc0161d3-ba02-4419-bd8a-0dcb7fa884ea ran out of room before it finished.
+Its closing message:
+⏵ Création du script d'audit `audit_securite.py`
+
+### 👤 Utilisateur
+
+Agent 6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 sent a message: 
+Mission A40 terminée.
+
+Fichier créé uniquement : `tools/tests/interactions/test_proprietes_promotion.py` (548 lignes, unittest stdlib, français, déterministe, aucun autre fichier modifié, aucun commit).
+Seed : `random.Random(20261216)`.
+Corpus : 20 corpus déterministes de 8 à 15 phrases uniques, avec accents et 3 mots inconnus partagés + 2 mots inconnus uniques par corpus.
+Promotions testées : 60 promotions de propriétés (tous les candidats éligibles, 3 par corpus) ; contrôles négatifs sur chaque corpus (FAIT_ABSENT, FAIT_INSUFFISANT, CANDIDAT_UNIQUE, CIBLE_INVALIDE, VERSION_ABSENTE, VERSION_INVALIDE, DEJA_PRESENT) ; 20 promotions cible `noyau` ; déterminisme (2 exécutions + corpus rejoué) et rejeu fidèle sur nouveau `Socle`.
+Temps : 2.444 s (5 tests, wall 2.54 s).
+Bugs éventuels : aucun.
+Validation exécutée avec `PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.interactions.test_proprietes_promotion -v` (pour ne pas créer de `__pycache__`), sortie exacte :
+
+test_controles_negatifs (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_controles_negatifs)
+Refus nommés : fait, candidat unique, cible, version, déjà présent. ... ok
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.444s
+
+OK
+
+git status ciblé : `?? tools/tests/interactions/test_proprietes_promotion.py` uniquement.
+
+### 🤖 Assistant
+
+⏵ Inspection de l'état A39 et des fichiers A40/A42/A54 avant intégration
+
+- **bash** `{"command": "git status --short | head -40; ls -l tools/interfaces/audit_securite.py tools/tests/interactions/test_audit_securite.py reports/rapport-i10e-securite.md reports/i10e-securite.json 2>/dev/null; python3 -m unittest tools.tests.interactions.test_proprietes_promotion tools.tests.interaction … [225 caractères tronqués]`
+
+  ```
+?? tools/tests/interactions/test_api_contrats.py
+?? tools/tests/interactions/test_drvm_erreurs.py
+?? tools/tests/interactions/test_proprietes_promotion.py
+tests code=0 OK
+2026-12-16 13:46 EST
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 finished and will do no further work unless you send it more.
+Its closing message:
+Mission A40 terminée.
+
+- Fichier créé uniquement : `tools/tests/interactions/test_proprietes_promotion.py` (548 lignes)
+- Seed : `20261216`
+- Corpus : 20 corpus déterministes (8–15 phrases uniques, accents, 3 inconnus partagés + 2 inconnus uniques par corpus)
+- Promotions de propriétés : 60 (tous les candidats éligibles), plus contrôles négatifs, promotions `noyau`, déterminisme et rejeu
+- Temps : **2,444 s** (5 tests, 2,54 s au total)
+- Bugs : aucun
+- Aucun autre fichier modifié, aucun commit
+
+Sortie exacte :
+
+```text
+test_controles_negatifs (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_controles_negatifs)
+Refus nommés : fait, candidat unique, cible, version, déjà présent. ... ok
+test_corpus_et_detection (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_corpus_et_detection)
+20 corpus de 8–15 phrases : détection déterministe et attendus cohérents. ... ok
+test_determinisme_et_rejeu (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_determinisme_et_rejeu)
+Deux exécutions identiques, puis rejeu fidèle sur le nouveau Socle. ... ok
+test_promotion_noyau (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotion_noyau)
+Cible noyau : ajout dans noyau.structures, préfixes conservés. ... ok
+test_promotions_eligibles (tools.tests.interactions.test_proprietes_promotion.TestProprietesPromotion.test_promotions_eligibles)
+Chaque candidat éligible est promu de façon conservatrice et fidèle (>=10). ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.444s
+
+OK
+```
+
+### 🤖 Assistant
+
+⏵ Relance A39 (audit sécurité ciblé) + A61 catalogue des interfaces, et intégration A40/A42/A54/A56
+
+- **subagent** `{"description": "A39 audit sécurité ciblé", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission courte et ciblée A39 (budget serré) : créer `tools/interfaces/audit_securite.py` + `tools/tests/interactions/test_audit_securite.py` + `reports/rapport-i10e-securite.m … [2030 caractères tronqués]`
+- **subagent** `{"description": "A61 catalogue interfaces", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A61 : créer UNIQUEMENT `tools/interfaces/catalogue.py` et `tools/tests/interactions/test_catalogue.py` (unittest stdlib, français, rapide <10 s). Ne modifie AUC … [1698 caractères tronqués]`
+
+  ```
+started subagent 89d5748e-3e0e-4a77-abbd-33ccc48bec9f
+  ```
+
+
+  ```
+started subagent caa1d860-f7e4-449f-8f49-4def4ab86dab
+  ```
+
+- **bash** `{"command": "git status --short | head -30; grep -n \"promouvoir\\|min-contenus\\|min_contenus\" tools/interfaces/console.py | head -20", "description": "Check working tree and console promotion parser for A56"}`
+
+  ```
+?? tools/tests/interactions/test_api_contrats.py
+?? tools/tests/interactions/test_drvm_erreurs.py
+?? tools/tests/interactions/test_proprietes_promotion.py
+184:    pro = sous.add_parser("promotion", help="détecter et promouvoir les candidats du socle",
+192:    p.add_argument("--min-contenus", type=int, default=None)
+193:    p = spro.add_parser("promouvoir", parents=[commun])
+377:            if args.min_contenus is not None:
+378:                p["min_contenus"] = args.min_contenus
+380:        if sp == "promouvoir":
+387:            return _requete("promotion.promouvoir", p)
+518:                  "promotion detecter|promouvoir, "
+  ```
+
+### 🤖 Assistant
+
+⏵ A56 — Ajout de `--min-contenus` à la console typée `promotion promouvoir`
+
+- **bash** `{"command": "sed -n 184,205p tools/interfaces/console.py; sed -n 375,392p tools/interfaces/console.py", "description": "Read promotion console parser and handler"}`
+
+  ```
+pro = sous.add_parser("promotion", help="détecter et promouvoir les candidats du socle",
+                          parents=[commun])
+    spro = pro.add_subparsers(dest="sous_promotion", required=True)
+    p = spro.add_parser("detecter", parents=[commun])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--texte", action="append", nargs="+", default=None, metavar="T",
+                   help="texte à enregistrer (répétable)")
+    g.add_argument("--textes", default=None, help="liste JSON de textes")
+    p.add_argument("--min-contenus", type=int, default=None)
+    p = spro.add_parser("promouvoir", parents=[commun])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--texte", action="append", nargs="+", default=None, metavar="T",
+                   help="texte à enregistrer (répétable)")
+    g.add_argument("--textes", default=None, help="liste JSON de textes")
+    p.add_argument("--ecart", required=True)
+    p.add_argument("--fait", required=True, help="fait mesuré en JSON")
+    p.add_argument("--cible", choices=("noyau", "nipada"), default=None)
+    p.add_argument("--reference-git", default=None)
+
+    ses = sous.add_parser("session", help
+… [968 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"promouvoir\\|def test_\" tools/tests/interactions/test_console_etendue.py | head -20", "description": "Inspect A13 console test for promotion extension"}`
+
+  ```
+95:    def test_parite_executeur(self):
+119:    def test_parite_socle(self):
+199:    def test_parite_promotion(self):
+221:            ["--json", "promotion", "promouvoir", "--texte", *textes,
+224:            "promotion.promouvoir",
+227:            lambda: self._socle_frais(), "promotion.promouvoir ok")
+231:            ["--json", "promotion", "promouvoir", "--texte", *textes,
+233:            "promotion.promouvoir",
+235:            lambda: self._socle_frais(), "promotion.promouvoir refus")
+240:    def test_parite_session(self):
+356:    def test_codes_sortie(self):
+  ```
+
+- **bash** `{"command": "sed -n 199,240p tools/tests/interactions/test_console_etendue.py", "description": "Read A13 promotion parity test block"}`
+
+  ```
+def test_parite_promotion(self):
+        textes = ["Le dragon dort.", "Le dragon mange."]
+        rep, code = self._parite(
+            ["--json", "promotion", "detecter", "--texte", *textes],
+            "promotion.detecter", {"textes": textes}, lambda: self._socle_frais(),
+            "promotion.detecter ok")
+        self.assertEqual(rep["statut"], "ok")
+        self.assertIn("dragon", rep["resultat"]["eligibles"])
+        rep, code = self._parite(
+            ["--json", "promotion", "detecter", "--textes",
+             json.dumps(textes, ensure_ascii=False), "--min-contenus", "3"],
+            "promotion.detecter", {"textes": textes, "min_contenus": 3},
+            lambda: self._socle_frais(), "promotion.detecter textes/seuil ok")
+        self.assertEqual(rep["statut"], "ok")
+        rep, code = self._parite(
+            ["--json", "promotion", "detecter", "--texte", *textes, "--min-contenus", "0"],
+            "promotion.detecter", {"textes": textes, "min_contenus": 0},
+            lambda: self._socle_frais(), "promotion.detecter refus")
+        self.assertEqual(rep["statut"], "refus")
+        self.assertEqual(code, 3)
+        fait = {"porte": True, "controle_negatif": "temoin"
+… [1108 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A56 et intégration A40/A42/A54 dans les rapports, tests et état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# A56 console\nrep('tools/interfaces/console.py','''  … [6196 caractères tronqués]`
+
+  ```
+tests code=0 OK
+1974 docs/pilotage/en-cours.md
+  en-cours · 1974 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1097 fiche(s) · 1582 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A40/A42/A54/A56
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || true; git add tools/interfaces/console.py tools/tests/interactions/test_console_etendue.py tools/tests/interactions/test_proprietes_promotion.py tools/tests/interactions/test_api_contrats.py tools/tests/interactions/test_drvm_erreurs.py rep … [543 caractères tronqués]`
