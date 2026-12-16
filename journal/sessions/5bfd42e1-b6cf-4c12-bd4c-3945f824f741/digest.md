@@ -21435,3 +21435,19 @@ pas 10600 · perte 0.1269 · 1740s
 ⏵ Attente (9 min) — fin des SFT grand naturels
 
 - **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_24000.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_16000.log; tail -4 work/n1-neural/nuit.log", "description": "Check grand natural SFT compl … [28 caractères tronqués]`
+
+  ```
+12:15:22
+pas 22100 · perte 0.0185 · 3139s
+pas 14100 · perte 0.0446 · 2326s
+[2026-12-16 11:36:00] eval q28_nat_continue_template_lexical rc=0 }
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin des entraînements et début des évaluations grand
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -4", "description": "Check grand natural eval start", "timeoutMs": 360000}`

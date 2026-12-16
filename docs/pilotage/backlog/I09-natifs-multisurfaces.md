@@ -1,7 +1,7 @@
 # I09 — Ports natifs multi-surfaces et A/B classique contre neuronal
 
 > **Statut** : partiel · **Priorité** : P2 · **Programme** : I · **Dépend de** : I07, I08, N1
-> **Ligne de roadmap** : I3.1 · **Résultat** : [`rapport-i09-natifs-multisurfaces.md`](../../../reports/rapport-i09-natifs-multisurfaces.md) — ports N1/N2/N3 et A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; `drave-n0` non entraîné (torch absent)
+> **Ligne de roadmap** : I3.1 · **Résultats** : [`rapport-i09-natifs-multisurfaces.md`](../../../reports/rapport-i09-natifs-multisurfaces.md) — ports N1/N2/N3 et A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** [`rapport-i09b-drvm.md`](../../../reports/rapport-i09b-drvm.md) — DRVM réel (19 blocs, 126 tenseurs) en extraction top-5 logits : classique 1,0 vs DRVM 0,667/0,5/0,5, négatif écrit, φ 2/2 ; tête hors DRVM, `torch` absent
 > **Résumé** : Étendre le modèle natif à plusieurs surfaces et actions par des ports typés (N1 par format, N2 plongement RSN, N3 politique d'action) et ne le garder que s'il bat le classique sur son domaine.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -32,6 +32,11 @@ classique conservé ; φ(RSN) invariant au format **12/12** ; refus de port **4/
 n'est pas entraîné** (`torch` absent) : le port neuronal est une référence numpy. Porte
 [`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON
 [`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json).
+
+## L'état
+
+**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
+classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**, classique conservé ; φ(RSN) invariant au format **12/12** ; refus de port **4/4**. **A2** : le modèle natif **DRVM** réel (`work/n2h/base-propre.drvm`, 19 blocs, 126 tenseurs, 47,3 Mo) est utilisé via le binaire Rust `--drvm-forward` (top-5 logits) comme extraction de caractéristiques ; A/B **négatif** (classique 1,0 vs DRVM 0,667/0,5/0,5), φ 2/2, 14 appels ; la tête est un softmax numpy **hors** DRVM, `torch` absent. Porte [`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON [`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json) et [`i09-drvm.json`](../../../reports/i09-drvm.json).
 
 ## Ce qui est mesuré
 

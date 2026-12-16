@@ -152,9 +152,9 @@ donc par sept obligations falsifiables :
 | « pureté » | neutralité relative, universaux candidats | opérationnaliser par les sept obligations ci-dessus |
 
 > **Mise à jour 16/12** : I01–I08, I10 et I11 sont mesurés (voir les fiches `reports/rapport-i01`
-> à `rapport-i11`) ; I09 est partiel (ports et A/B négatif ; `drave-n0` non entraîné, `torch`
-> absent) ; I12 est partiel (réseau/jeton/quota/sessions/persistance mesurés ; FUSE/OntoWave
-> différés).
+> à `rapport-i11`) ; I09 est partiel (ports et A/B négatif ; DRVM réel en features top-5
+> testé, A/B négatif ; tête hors DRVM, `torch` absent) ; I12 est partiel
+> (réseau/jeton/quota/sessions/persistance mesurés ; FUSE/OntoWave différés).
 
 ## 7. Ce qui pourrait rendre cette théorie fausse
 

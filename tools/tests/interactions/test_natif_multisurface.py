@@ -31,7 +31,7 @@ class TestNatifMultisurface(unittest.TestCase):
 
     def test_mesure_et_ab(self):
         m = N.mesurer()
-        self.assertEqual(len(m["ab"]), 3)
+        self.assertGreaterEqual(len(m["ab"]), 3)
         self.assertEqual(m["phi_invariant_format"], m["phi_total"])
         self.assertTrue(all(m["refus"].values()), m["refus"])
         self.assertFalse(m["port_natif_reel"]["entraine"])
@@ -39,8 +39,26 @@ class TestNatifMultisurface(unittest.TestCase):
             self.assertGreaterEqual(x["classique"], 0.9, x)
             self.assertIn(x["gagnant"], ("classique", "neuronal"))
             self.assertTrue(x["verdict"])
-        # sur ces trois tâches, le classique atteint 1,0 : le neuronal ne peut pas le battre.
+        # sur ces tâches, le classique atteint 1,0 : le neuronal ne peut pas le battre.
         self.assertTrue(m["classique_gagne_partout"])
+        if m["drvm"]["disponible"]:
+            self.assertIsNone(m["drvm"]["blocage"])
+            self.assertEqual(len(m["drvm"]["ab"]), 3)
+            self.assertEqual(m["drvm"]["phi_invariant_format"], m["drvm"]["phi_total"])
+            self.assertTrue(all(x["gagnant"] in ("classique", "neuronal")
+                                for x in m["drvm"]["ab"]))
+        else:
+            self.assertEqual(m["drvm"]["blocage"], "MOTEUR_DRVM_ABSENT")
+        # le port DRVM réel : une extraction déterministe si le binaire/modèle existe
+        d = N.PortDRVM()
+        if d.disponible():
+            f1 = d.caracteristiques("Le chat dort.")
+            f2 = d.caracteristiques("Le chat dort.")
+            self.assertEqual(f1, f2)
+            self.assertIn("l0", f1)
+            info = d.inspecter()
+            self.assertIsNotNone(info)
+            self.assertGreaterEqual(info.get("blocs", 0), 1)
 
 
 if __name__ == "__main__":

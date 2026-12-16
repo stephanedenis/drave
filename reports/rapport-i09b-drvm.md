@@ -1,0 +1,93 @@
+# I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,667 / 0,5 / 0,5)
+
+> **Ligne de roadmap** : I3.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **le modèle natif
+> DRVM réel est branché dans le banc A/B ; le classique reste** — modèle
+> `work/n2h/base-propre.drvm` (**19 blocs, 126 tenseurs, 47 259 392 o**) lu par le binaire Rust
+> `drave-core/target/release/drave` en mode `--drvm-forward` (top-5 logits) : **14 appels** ;
+> N1 format **classique 1,0 vs DRVM 0,667** (3 test), N2 classe **1,0 vs 0,5** (2 test),
+> N3 politique **1,0 vs 0,5** (2 test) → **négatif écrit, classique conservé** ; φ invariant au
+> format **2/2**.
+>
+> **Dispositif** : CPU seul, sans `torch`, sans GPU, sans réseau ; port
+> [`PortDRVM`](../tools/interactions/natif_multisurface.py), mesure
+> [`i09-drvm.json`](i09-drvm.json), test
+> [`test_natif_multisurface.py`](../tools/tests/interactions/test_natif_multisurface.py), porte
+> [`porte-natif-multisurface.sh`](../tools/porte-natif-multisurface.sh). Contexte :
+> [`rapport-i09-natifs-multisurfaces.md`](rapport-i09-natifs-multisurfaces.md) ; fiche
+> [`I09-natifs-multisurfaces.md`](../docs/pilotage/backlog/I09-natifs-multisurfaces.md).
+
+## Ce qui a été fait (A2)
+
+- `torch` est absent de la machine ; le modèle natif ne peut pas être entraîné ni chargé par
+  `tools/native_model.py`. Mais le dépôt contient le **moteur Rust** `drave-core` et des
+  modèles **DRVM** dans `work/`.
+- `PortDRVM` invoque `drave --drvm-forward MODELE PROMPT` (lecture seule, timeout 20 s) et
+  extrait les **5 octets les plus probables et leurs logits** + la longueur du prompt ; ce sont
+  les caractéristiques d'un **modèle natif réel**. Une petite tête **softmax numpy** est
+  ajustée hors DRVM pour chaque tâche (N1, N2, N3).
+- `drave --drvm-inspect` confirme le modèle : **DRVM v0, 19 blocs, 126 tenseurs, payload
+  47 259 392 o** (47,3 Mo).
+- `drave --drvm-ppl` **échoue** sur ce DRVM (`DRVM invalide : tenseur __gguf_kv absent`) : le
+  mode perplexité GGUF n'est pas utilisable ; `--drvm-forward` l'est.
+
+## Ce qui est mesuré
+
+| tâche | classique | DRVM réel (tête softmax numpy sur top-5) | verdict |
+|---|---:|---:|---|
+| **N1 — surface → format** (3 test) | **1,0** | **0,6667** | négatif → classique |
+| **N2 — corps → classe** (2 test) | **1,0** | **0,5** | négatif → classique |
+| **N3 — état → coup** (2 test) | **1,0** | **0,5** | négatif → classique |
+| **φ invariant au format** | — | **2/2** | même corps canonique → mêmes caractéristiques |
+| appels DRVM | — | **14** | cache des prompts, ~2,7 s/appel (chargement du modèle) |
+
+**Lecture.** Le modèle natif réel **sait** produire des caractéristiques (top-5 logits) sur un
+prompt ; mais **sans tête entraînée dans le DRVM**, ces caractéristiques ne battent pas le
+classique exact (détecteur de format, Naïve Bayes, minimax) sur ces petites tâches. C'est un
+**négatif honnête** : le classique reste, et le banc A/B est prêt pour une vraie tête native.
+
+## Les contrôles négatifs
+
+- **binaire ou modèle absent** → `MOTEUR_DRVM_ABSENT` nommé dans le JSON (la porte reste verte
+  si le blocage est nommé et aucun résultat n'est prétendu) ;
+- **sortie illisible** → `MOTEUR_DRVM_ERREUR` ;
+- **timeout** → `MOTEUR_DRVM_TIMEOUT` ;
+- **DRVM déclaré entraîné** : `port_natif_reel.entraine = false` ; la porte échoue si on le
+  déclare entraîné ;
+- **égalité** (classique 1,0 = neuronal 1,0) → `gagnant = classique`, jamais `neuronal` ;
+- **φ** : le prompt du corps est le JSON canonique du corps seul (sans annotation/format) ;
+  2/2 identiques.
+
+## Ce qui pourrait le rendre faux
+
+- **tête hors DRVM** : les poids du softmax sont ajustés par numpy, pas dans le modèle natif ;
+  ce n'est pas « `drave-n0` a appris le format/la classe/l'action ». C'est un test d'interface
+  et de features du modèle natif réel.
+- **petits N** : 1 document train/1 test pour N1 (3+3 surfaces), 2+2 documents pour N2, 3+2
+  états pour N3 ; les chiffres ne généralisent pas.
+- **features pauvres** : `--drvm-forward` n'imprime que le **top-5** ; les 256 logits complets
+  (ou les états cachés) donneraient peut-être plus, non mesuré ici.
+- **coût** : ~2,7 s/appel (chargement du DRVM à chaque sous-processus) ; 14 appels ≈ 41 s ;
+  une tête native dans le moteur éviterait ce coût.
+- **`--drvm-ppl`** n'est pas utilisable sur ce DRVM (tenseur `__gguf_kv` absent) ; la mesure
+  repose sur `--drvm-forward`.
+
+## Limites nommées
+
+- **I09 reste partiel** : pas de tête native entraînée dans le DRVM, pas de `torch` ; N1/N2/N3
+  restent servis par les blocs classiques. Le branchement d'une tête native (N1 par format,
+  N2 plongement `φ`, N3 politique) est la suite quand l'entraînement natif sera possible.
+- Pas de plongement dense entraîné sur RSN ; φ DRVM = features top-5 du prompt corps.
+
+## Reproduire
+
+```bash
+bash tools/porte-natif-multisurface.sh
+python3 -m tools.interactions.natif_multisurface --mesure reports/i09-drvm.json
+```
+
+## Fichiers
+
+- [`tools/interactions/natif_multisurface.py`](../tools/interactions/natif_multisurface.py) — `PortDRVM` + banc A/B.
+- [`tools/tests/interactions/test_natif_multisurface.py`](../tools/tests/interactions/test_natif_multisurface.py) — tests DRVM (port, déterminisme, inspection).
+- [`tools/porte-natif-multisurface.sh`](../tools/porte-natif-multisurface.sh) — porte I09 (partielle).
+- [`reports/i09-drvm.json`](i09-drvm.json) — JSON brut (14 appels DRVM).

@@ -22,8 +22,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import random
+import re
+import subprocess
 import sys
 from typing import Any
 
@@ -230,6 +233,74 @@ class PortN3(Port):
         return int(self.cases[i])
 
 
+class PortDRVM:
+    """Port natif réel : caractéristiques = top-5 logits de `drave --drvm-forward` (DRVM).
+
+    Le binaire Rust `drave-core/target/release/drave` charge un modèle `.drvm` (drapeau
+    `--drvm-forward MODELE PROMPT`) et rend les 5 octets les plus probables avec leurs
+    logits. Ce n'est pas une tête entraînée dans le DRVM : c'est une **extraction de
+    caractéristiques** du modèle natif pré-entraîné, sur laquelle une petite tête softmax
+    numpy est ajustée pour la mesure A/B. Si le binaire ou le modèle manque, le port le
+    déclare (`MOTEUR_DRVM_ABSENT`) au lieu d'inventer.
+    """
+
+    def __init__(self, binaire: pathlib.Path | str | None = None,
+                 modele: pathlib.Path | str | None = None, timeout: float = 20.0) -> None:
+        self.binaire = pathlib.Path(binaire or (RACINE / "drave-core/target/release/drave"))
+        self.modele = pathlib.Path(modele or (RACINE / "work/n2h/base-propre.drvm"))
+        self.timeout = float(timeout)
+        self._cache: dict[str, dict] = {}
+        self.appels = 0
+
+    def disponible(self) -> bool:
+        return (self.binaire.is_file() and os.access(self.binaire, os.X_OK)
+                and self.modele.is_file())
+
+    def inspecter(self) -> dict | None:
+        if not self.disponible():
+            return None
+        try:
+            r = subprocess.run([str(self.binaire), "--drvm-inspect", str(self.modele)],
+                               capture_output=True, text=True, timeout=self.timeout)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        if r.returncode != 0:
+            return None
+        m = re.search(r"DRVM v(\d+) · (\d+) blocs · (\d+) tenseurs · payload (\d+) o", r.stdout)
+        if not m:
+            return {"resume": r.stdout.splitlines()[0] if r.stdout else ""}
+        return {"version": int(m.group(1)), "blocs": int(m.group(2)),
+                "tenseurs": int(m.group(3)), "payload_octets": int(m.group(4))}
+
+    def caracteristiques(self, prompt: str) -> dict[str, float]:
+        if not self.disponible():
+            raise Refus("MOTEUR_DRVM_ABSENT", "binaire ou modele DRVM absent")
+        if not isinstance(prompt, str):
+            raise Refus("PROMPT_INVALIDE", "prompt non textuel")
+        if prompt in self._cache:
+            return dict(self._cache[prompt])
+        try:
+            r = subprocess.run([str(self.binaire), "--drvm-forward", str(self.modele), prompt],
+                               capture_output=True, text=True, timeout=self.timeout)
+        except subprocess.TimeoutExpired as exc:
+            raise Refus("MOTEUR_DRVM_TIMEOUT", "drave --drvm-forward trop lent") from exc
+        except OSError as exc:
+            raise Refus("MOTEUR_DRVM_ABSENT", str(exc)) from exc
+        if r.returncode != 0:
+            raise Refus("MOTEUR_DRVM_ERREUR", (r.stderr or "code non nul")[:200])
+        self.appels += 1
+        entete = re.search(r"· (\d+) octets", r.stdout)
+        lignes = re.findall(r"octet\s+(\d+).*?logit\s+(-?[0-9.]+)", r.stdout)
+        if not lignes:
+            raise Refus("MOTEUR_DRVM_ERREUR", "sortie --drvm-forward illisible")
+        feats: dict[str, float] = {"octets": float(entete.group(1)) if entete else float(len(prompt.encode()))}
+        for i, (octet, logit) in enumerate(lignes[:5]):
+            feats[f"b{i}"] = float(int(octet))
+            feats[f"l{i}"] = float(logit)
+        self._cache[prompt] = dict(feats)
+        return feats
+
+
 # --------------------------------------------------------------------------- banc A/B
 
 def _positions_morpion(n: int = 40, seed: int = 3) -> list[dict]:
@@ -336,16 +407,98 @@ def mesurer() -> dict:
         refus_cas["hors_domaine_n3"] = False
     except Refus as exc:
         refus_cas["hors_domaine_n3"] = exc.code == "HORS_DOMAINE"
+    # --- A2 : port natif réel DRVM (top-5 logits de drave --drvm-forward) ---
+    drvm = PortDRVM()
+    drvm_dispo = drvm.disponible()
+    drvm_ab: list[dict] = []
+    drvm_info: dict = {"disponible": drvm_dispo, "binaire": str(drvm.binaire),
+                       "modele": str(drvm.modele), "inspect": drvm.inspecter() if drvm_dispo else None,
+                       "blocage": None if drvm_dispo else "MOTEUR_DRVM_ABSENT"}
+    drvm_phi_ok = 0
+    drvm_phi_total = 2
+    if drvm_dispo:
+        try:
+            # N1 : surface → format (1 doc train × 3 formats, 1 doc test × 3 formats)
+            d1_tr, d1_te = docs[0], docs[1]
+            c_tr = {k: v for k, v in d1_tr.items() if not k.startswith("_")}
+            c_te = {k: v for k, v in d1_te.items() if not k.startswith("_")}
+            Xtr = [drvm.caracteristiques(F.rendre(c_tr, fid)["surface"]) for fid in F.formats_ids()]
+            Xte = [drvm.caracteristiques(F.rendre(c_te, fid)["surface"]) for fid in F.formats_ids()]
+            ytr = list(range(len(F.formats_ids())))
+            m1 = SoftmaxNumpy(len(F.formats_ids()), seed=17).fit(
+                [{k: float(v) for k, v in x.items()} for x in Xtr], ytr)
+            pred = m1.predict([{k: float(v) for k, v in x.items()} for x in Xte])
+            ne = sum(1 for i, fid in enumerate(F.formats_ids())
+                     if F.formats_ids()[pred[i]] == fid)
+            cl = sum(1 for fid in F.formats_ids()
+                     if F.detecte(F.rendre(c_te, fid)["surface"]).get("format") == fid)
+            drvm_ab.append(_ab("N1 format — DRVM réel (features top-5)", cl / 3, ne / 3, 3))
+            # N2 : corps → classe (2 docs train, 2 docs test), φ invariant au format
+            corps_tr = [({k: v for k, v in docs[i].items() if not k.startswith("_")},
+                         docs[i]["_classe"]) for i in (0, 6)]
+            corps_te = [({k: v for k, v in docs[i].items() if not k.startswith("_")},
+                         docs[i]["_classe"]) for i in (1, 7)]
+            def _prompt(c: dict) -> str:
+                return json.dumps(c, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            f_tr = [drvm.caracteristiques(_prompt(c)) for c, _ in corps_tr]
+            f_te = [drvm.caracteristiques(_prompt(c)) for c, _ in corps_te]
+            classes2 = ["classe-a", "classe-b"]
+            y2 = [classes2.index(y) for _, y in corps_tr]
+            m2 = SoftmaxNumpy(len(classes2), seed=19).fit(
+                [{k: float(v) for k, v in x.items()} for x in f_tr], y2)
+            p2d = m2.predict([{k: float(v) for k, v in x.items()} for x in f_te])
+            ne2d = sum(1 for i, (_, y) in enumerate(corps_te) if classes2[p2d[i]] == y)
+            from tools.interactions.sondes import sonde as _sonde
+            cl2d = _sonde(corps_tr, corps_te, lambda c: features_texte(aplatir(c)))
+            drvm_ab.append(_ab("N2 classe — DRVM réel (features top-5)",
+                               cl2d["exactitude"], ne2d / 2, 2))
+            # φ invariant au format : le prompt est le corps canonique seul (même pour 3 formats)
+            for i in (0, 1):
+                corps = {k: v for k, v in docs[i].items() if not k.startswith("_")}
+                vecs = []
+                for fid in F.formats_ids():
+                    obj = F.lire(F.rendre(corps, fid)["surface"], fid)
+                    vecs.append(tuple(sorted(drvm.caracteristiques(_prompt(obj["corps"])).items())))
+                if len(set(vecs)) == 1:
+                    drvm_phi_ok += 1
+            # N3 : état → coup (3 états train, 2 test)
+            pos_d = _positions_morpion(5, seed=7)
+            if len(pos_d) < 3:
+                raise Refus("CORPUS_INSUFFISANT", "positions morpion DRVM insuffisantes")
+            p_tr = pos_d[:3]
+            p_te = pos_d[3:5] or pos_d[:1]
+            def _etat_prompt(e: dict) -> str:
+                return json.dumps(e, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+            fe_tr = [drvm.caracteristiques(_etat_prompt(e)) for e, _ in p_tr]
+            fe_te = [drvm.caracteristiques(_etat_prompt(e)) for e, _ in p_te]
+            lab = sorted({c for _, c in p_tr})
+            y3 = [lab.index(c) for _, c in p_tr]
+            m3 = SoftmaxNumpy(len(lab), seed=23).fit(
+                [{k: float(v) for k, v in x.items()} for x in fe_tr], y3)
+            pred3 = m3.predict([{k: float(v) for k, v in x.items()} for x in fe_te])
+            ne3d = sum(1 for i, (_, c) in enumerate(p_te) if lab[pred3[i]] == c)
+            cl3d = sum(1 for e, c in p_te
+                       if MO.decision(e, "exact").get("decision", {}).get("coup", {}).get("case") == c)
+            drvm_ab.append(_ab("N3 politique — DRVM réel (features top-5)",
+                               cl3d / max(1, len(p_te)), ne3d / max(1, len(p_te)), len(p_te)))
+            drvm_info["appels"] = drvm.appels
+        except Refus as exc:
+            drvm_info["blocage"] = exc.code
+            drvm_info["message"] = exc.message
     return {
         "schema": "drave.mesure.natifs_multisurfaces",
         "version": 1,
-        "port_natif_reel": {"modele": "drave-n0", "entraine": False,
-                            "raison": "torch absent ; le banc utilise un port neuronal de reference numpy"},
-        "ab": [ab1, ab2, ab3],
+        "port_natif_reel": {"modele": "drave-n0 (DRVM)", "entraine": False,
+                            "modele_pretrained": drvm_dispo,
+                            "tete": "softmax numpy sur top-5 logits (hors DRVM)",
+                            "raison": "torch absent ; DRVM utilisée en extraction de caractéristiques" if drvm_dispo else "torch absent ; port de reference numpy"},
+        "drvm": {**drvm_info, "ab": drvm_ab,
+                 "phi_invariant_format": drvm_phi_ok, "phi_total": drvm_phi_total},
+        "ab": [ab1, ab2, ab3] + drvm_ab,
         "regle": "le neuronal ne remplace le classique que s'il le bat ; sinon le negatif est ecrit",
         "phi_invariant_format": phi_ok, "phi_total": len(docs),
         "refus": refus_cas,
-        "classique_gagne_partout": all(x["gagnant"] == "classique" for x in (ab1, ab2, ab3)),
+        "classique_gagne_partout": all(x["gagnant"] == "classique" for x in [ab1, ab2, ab3] + drvm_ab),
     }
 
 
@@ -363,6 +516,17 @@ def porte() -> int:
         erreurs.append(f"refus de port : {m['refus']}")
     if m["port_natif_reel"]["entraine"]:
         erreurs.append("drave-n0 déclaré entraîné sans mesure")
+    drvm = m.get("drvm", {})
+    if drvm.get("disponible"):
+        if drvm.get("blocage") or len(drvm.get("ab", [])) != 3:
+            erreurs.append(f"DRVM disponible mais A/B incomplet : {drvm.get('blocage')}")
+        if drvm.get("phi_invariant_format") != drvm.get("phi_total"):
+            erreurs.append("φ DRVM varierait selon le format")
+        for x in drvm.get("ab", []):
+            if not x.get("verdict"):
+                erreurs.append(f"DRVM A/B sans verdict : {x}")
+    elif drvm.get("blocage") != "MOTEUR_DRVM_ABSENT":
+        erreurs.append("DRVM indisponible sans blocage nommé")
     if erreurs:
         for e in erreurs:
             print("  ❌", e)

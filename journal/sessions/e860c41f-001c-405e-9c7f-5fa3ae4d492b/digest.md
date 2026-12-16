@@ -9207,3 +9207,334 @@ I10: ✅ porte interfaces verte
 ⏵ Commit A1 — I12 partiel (réseau, sessions, jeton, quota, persistance)
 
 - **bash** `{"command": "git add tools/interactions/sessions.py tools/schemas/drave-session-v1.json tools/interfaces/mesure_i12.py tools/interfaces/serveur.py tools/interfaces/commandes.py tools/interfaces/console.py tools/tests/interactions/test_i12.py tools/porte-i12.sh reports/rapport-i12-adaptateurs.md repo … [793 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-207]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A1 puis exploration A2 (moteur DRVM)
+
+- **job_output** `{"job_id": "bash-207", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 bf0f1d8d1] Programme I — A1/I12 partiel : jeton Bearer, quota 429, sessions isolées (interaction/exécuteur), persistance JSONL du socle ; 5/5 jeton, 4/4 quota, 11/11 sessions, 5/5 persistance, 2/2 TTL, concurrence 5/5
+ 34 files changed, 1521 insertions(+), 137 deletions(-)
+ create mode 100644 reports/i12-adaptateurs.json
+ create mode 100644 reports/rapport-i12-adaptateurs.md
+ create mode 100644 tools/interactions/sessions.py
+ create mode 100644 tools/interfaces/mesure_i12.py
+ create mode 100755 tools/porte-i12.sh
+ create mode 100644 tools/schemas/drave-session-v1.json
+ create mode 100644 tools/tests/interactions/test_i12.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Inspection des options DRVM du moteur natif Rust
+
+- **bash** `{"command": "grep -n \"drvm\\|drvm-inspect\\|--ppl\\|usage\\|args()\\|fn main\" drave-core/src/main.rs | head -60", "description": "Find DRVM options in Rust engine"}`
+
+  ```
+77:mod drvm;
+110:/// Il était posé dans `run_infer` seulement : en `--ppl` il ne s'imprimait pas,
+126:fn main() {
+127:    let mut args: Vec<String> = std::env::args().collect();
+137:                eprintln!("usage: drave --rsn-entree ENTREE.json [--rsn-blocs identite,flou]");
+162:            None => { eprintln!("usage: drave --rsn-doc DOCUMENT.json"); std::process::exit(2); }
+181:            None => { eprintln!("usage: drave --rsn-corps FICHIER [--canonique]"); std::process::exit(2); }
+233:                None => { eprintln!("usage: drave --sha256 FICHIER | --sha256 --texte TEXTE"); std::process::exit(2); }
+242:        eprintln!("usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]");
+243:        eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
+246:        eprintln!("       drave <modele> --ppl FICHIER-IDS [--ctx N] [--limit N] [--dense]");
+296:    if args[1] == "--drvm-serve" {
+302:    if args[1] == "--drvm-native-ppl" {
+310:        let d = drvm::Drvm::open(&f).expect("DRVM");
+316:    if args[1] == "--drvm-generate-full" {
+320:        let d = drvm::Drvm::open(&f).expect("DRVM");
+324:        eprintln!("[drvm-generate-fu
+… [2956 caractères tronqués]
+  ```
+
+- **bash** `{"command": "./drave-core/target/release/drave --drvm-inspect work/n2h/base-propre.drvm 2>&1 | head -30; echo \"code=$?\"; ./drave-core/target/release/drave work/n2h/base-propre.drvm --help 2>&1 | head -30", "description": "Test DRVM inspect and CLI options"}`
+
+  ```
+DRVM v0 · 19 blocs · 126 tenseurs · payload 47259392 o
+  bloc input        input        impl=defaut  tol=0
+  bloc b0           local_mixer  impl=defaut  tol=0
+  bloc local0       early_head   impl=defaut  tol=0
+  bloc b1           local_mixer  impl=defaut  tol=0
+  bloc local1       early_head   impl=defaut  tol=0
+  bloc b2           local_mixer  impl=defaut  tol=0
+  bloc local2       early_head   impl=defaut  tol=0
+  bloc b3           local_mixer  impl=defaut  tol=0
+  bloc local3       early_head   impl=defaut  tol=0
+  bloc b4           local_mixer  impl=defaut  tol=0
+  bloc local4       early_head   impl=defaut  tol=0
+  bloc b5           local_mixer  impl=defaut  tol=0
+  bloc local5       early_head   impl=defaut  tol=0
+  bloc early0       early_head   impl=defaut  tol=0
+  bloc early1       early_head   impl=defaut  tol=0
+  bloc early2       early_head   impl=defaut  tol=0
+  bloc bridge       bridge       impl=defaut  tol=0
+  bloc thought      thought      impl=defaut  tol=0
+  bloc output       output       impl=defaut  tol=0
+  tenseur blocks.0.ffn.down.bias   bloc b0         896 o  f32
+  tenseur blocks.0.ffn.down.weight bloc b0         2064384 o  f32
+  tenseur blocks.0.ffn.gate.b
+… [866 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Lecture des modes DRVM (ppl/forward) du moteur Rust
+
+- **bash** `{"command": "sed -n 629,700p drave-core/src/main.rs; sed -n 1560,1620p drave-core/src/main.rs", "description": "Read DRVM ppl/forward usage in Rust engine"}`
+
+  ```
+if args[1] == "--drvm-forward" {
+        let f = match args.get(2) { Some(f) => f.clone(), None => { eprintln!("--drvm-forward attend un DRVM"); std::process::exit(2); } };
+        let prompt = args.get(3).cloned().unwrap_or_else(|| "La France est un pays".into());
+        let d = match drvm::Drvm::open(&f) { Ok(d)=>d, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+        let n = match native::Native::open(&d) { Ok(n)=>n, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+        let ids: Vec<u32> = prompt.bytes().map(|b| b as u32).collect();
+        let logits = n.forward(&ids);
+        let mut top: Vec<(usize, f32)> = logits.iter().cloned().enumerate().collect();
+        top.sort_by(|a,b| b.1.partial_cmp(&a.1).unwrap()); top.truncate(5);
+        println!("DRVM natif · prompt {:?} · {} octets", prompt, ids.len());
+        for (i, v) in &top { println!("  octet {:>3} {:?} · logit {:.4}", i, *i as u8 as char, v); }
+        return;
+    }
+    if args[1] == "--drvm-ppl" {
+        let f = match args.get(2) {
+            Some(f) => f.clone(),
+            None => { eprintln!("--drvm-ppl attend un fichier DRVM"); std::process::exit(2); }
+        };
+        let d = match drvm::Dr
+… [6554 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Test des modes DRVM réels (forward/ppl) sur un petit texte
+
+- **bash** `{"command": "printf 'Le chat dort.' > /tmp/drave_t.txt\necho \"=== forward ===\"; timeout 30 ./drave-core/target/release/drave --drvm-forward work/n2h/base-propre.drvm \"Le chat dort.\" 2>&1 | head -20\necho \"=== ppl-texte ===\"; timeout 60 ./drave-core/target/release/drave --drvm-ppl work/n2h/base … [127 caractères tronqués]`
+
+  ```
+=== forward ===
+DRVM natif · prompt "Le chat dort." · 13 octets
+  octet  10 '\n' · logit 10.4150
+  octet  32 ' ' · logit 9.3588
+  octet  92 '\\' · logit 4.6314
+  octet  34 '"' · logit 4.2671
+  octet  41 ')' · logit 3.9199
+=== ppl-texte ===
+DRVM invalide : tenseur __gguf_kv absent
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Test de `--drvm-forward` sur un corps RSN et mesure du temps
+
+- **bash** `{"command": "python3 - <<'PY'\nimport subprocess, time, json, sys\nsys.path.insert(0,'.')\nbin='drave-core/target/release/drave'; model='work/n2h/base-propre.drvm'\nbody={\"type\":\"document\",\"titre\":\"Document 0 alpha\",\"paragraphes\":[\"alpha beta gamma delta epsilon zeta\",\"alpha beta gamma  … [410 caractères tronqués]`
+
+  ```
+ms 1656 rc 0
+DRVM natif · prompt "{\"liste\":[\"gamma\"],\"paragraphes\":[\"alpha beta gamma delta epsilon zeta\",\"alpha beta gamma delta epsilon\"],\"titre\":\"Document 0 alpha\",\"type\":\"document\"}" · 151 octets
+  octet  32 ' ' · logit 8.8683
+  octet  10 '\n' · logit 8.8509
+  octet  41 ')' · logit 8.1533
+  octet  44 ',' · logit 7.8360
+  octet  34 '"' · logit 6.5483
+
+err
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Inspection d'un mode DRVM persistant (serve) pour éviter 1,6 s/appel
+
+- **bash** `{"command": "sed -n 290,340p drave-core/src/main.rs", "description": "Inspect DRVM serve mode in Rust engine"}`
+
+  ```
+eprintln!("                                     calcule que les tokens de F. Change la");
+        eprintln!("                                     sortie — refusé en perplexité.");
+        eprintln!("       (un dossier contenant commun.gguf EST un modèle ; DRAVE_CLUSTERS=0,3");
+        eprintln!("        ne charge que certains clusters ; DRAVE_MMAP=0 lit au lieu de mapper)");
+        std::process::exit(1);
+    }
+    if args[1] == "--drvm-serve" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let port: u16 = args.get(3).and_then(|x| x.parse().ok()).unwrap_or(8766);
+        if let Err(e) = native::servir(&f, port) { eprintln!("serveur : {e}"); std::process::exit(3); }
+        return;
+    }
+    if args[1] == "--drvm-native-ppl" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let mut texte = args.get(3).cloned().unwrap_or_else(|| "La France est un pays de la couche".into());
+        if let Some(f) = texte.strip_prefix('@') {
+            texte = std::fs::read_to_string(f).expect("fichier de texte illisible");
+        }
+        let limite: usize = args.get(4).and_then(|x| x.parse().ok()).unwrap_or(1024);
+        texte = texte.chars().take(limite).co
+… [1764 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Ajout du port DRVM réel (top-5 logits via `drave --drvm-forward`) au banc A/B
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/natif_multisurface.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''import argparse\nimport json\nimport pathlib\nimport random\nimport sys''','''import argparse\nimport json\nimport os\nimport pathlib\nimport r … [10835 caractères tronqués]`
+
+  ```
+patched
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Correction du calcul classique N3 et essai du banc DRVM réel
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/natif_multisurface.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''            cl3d = sum(1 for _, c in p_te if c == _) if False else sum(\n                1 for _, c in p_te if c is not None)''',\n'''          … [826 caractères tronqués]`
+
+  ```
+236:class PortDRVM:
+269:        m = re.search(r"DRVM v(\d+) · (\d+) blocs · (\d+) tenseurs · payload (\d+) o", r.stdout)
+293:        lignes = re.findall(r"octet\s+(\d+).*?logit\s+(-?[0-9.]+)", r.stdout)
+297:        for i, (octet, logit) in enumerate(lignes[:5]):
+411:    drvm = PortDRVM()
+480:            cl3d = sum(1 for e, c in p_te
+483:                               cl3d / max(1, len(p_te)), ne3d / max(1, len(p_te)), len(p_te)))
+  N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  N1 format — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.6667 → classique
+  N2 classe — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N3 politique — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : /tmp/i09-drvm.json
+[stderr]
+
+real	0m41,324s
+user	0m40,576s
+sys	0m0,731s
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Inspection du JSON DRVM et préparation de la fiche/porte
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('/tmp/i09-drvm.json'))\nprint(json.dumps({k:v for k,v in d.items() if k in ('port_natif_reel','drvm','ab','phi_invariant_format','phi_total','refus','classique_gagne_partout')}, ensure_ascii=False, indent=1)[:3000])\nPY\ndate '+%Y-%m-%d %H … [74 caractères tronqués]`
+
+  ```
+{
+ "port_natif_reel": {
+  "modele": "drave-n0 (DRVM)",
+  "entraine": false,
+  "modele_pretrained": true,
+  "tete": "softmax numpy sur top-5 logits (hors DRVM)",
+  "raison": "torch absent ; DRVM utilisée en extraction de caractéristiques"
+ },
+ "drvm": {
+  "disponible": true,
+  "binaire": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/target/release/drave",
+  "modele": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm",
+  "inspect": {
+   "version": 0,
+   "blocs": 19,
+   "tenseurs": 126,
+   "payload_octets": 47259392
+  },
+  "blocage": null,
+  "appels": 14,
+  "ab": [
+   {
+    "tache": "N1 format — DRVM réel (features top-5)",
+    "n": 3,
+    "classique": 1.0,
+    "neuronal": 0.6667,
+    "gagnant": "classique",
+    "verdict": "négatif écrit : le classique reste"
+   },
+   {
+    "tache": "N2 classe — DRVM réel (features top-5)",
+    "n": 2,
+    "classique": 1.0,
+    "neuronal": 0.5,
+    "gagnant": "classique",
+    "verdict": "négatif écrit : le classique reste"
+   },
+   {
+    "tache": "N3 politique — DRVM réel (features top-5)",
+    "n": 2,
+    "classique": 1.0,
+    "neuronal": 0.5,
+    "gagnant": "classique",
+    "verdict": "négatif écrit : le classi
+… [1434 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Tests/porte DRVM, fiche de résultat et intégration
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_natif_multisurface.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def test_mesure_et_ab(self):\n        m = N.mesurer()\n        self.assertEqual(len(m[\"ab\"]), 3)''',\n'''    def test_mesure_e … [2618 caractères tronqués]`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+[still running after 60000ms; moved to background job bash-217]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la porte I09 avec DRVM réel
+
+- **job_output** `{"job_id": "bash-217", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+  N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  N1 format — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.6667 → classique
+  N2 classe — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N3 politique — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : reports/i09-drvm.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Fiche de résultat DRVM réel et intégration backlog/état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/backlog/I09-natifs-mult … [6984 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09b-drvm.md", "content": "# I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,667 / 0,5 / 0,5)\n\n> **Ligne de roadmap** : I3.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **le modèle natif\n> DRVM réel  … [5271 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09b-drvm.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ A2 — Cohérence guide/plan puis commit DRVM réel
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"| **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md … [2239 caractères tronqués]`

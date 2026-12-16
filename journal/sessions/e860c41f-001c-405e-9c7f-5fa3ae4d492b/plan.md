@@ -100,3 +100,8 @@
 
 - **I12 partiel mesuré** (`porte-i12` verte) : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, concurrence 5/5 ; `reports/rapport-i12-adaptateurs.md` + JSON.
 - **Suite** : A2 I09 DRVM réel, A3 I07 robustesse, A4 parité étendue, A5 clôture.
+
+## A2 fait (2026-12-16 12:11)
+
+- **I09 renforcé** : DRVM réel `work/n2h/base-propre.drvm` (19 blocs, 126 tenseurs, 47,3 Mo) via `drave --drvm-forward` (top-5 logits) ; A/B négatif N1 0,667/N2 0,5/N3 0,5 vs classique 1,0 ; φ 2/2 ; 14 appels ; tête numpy hors DRVM (`torch` absent). `reports/rapport-i09b-drvm.md` + JSON ; porte `natif-multisurface` verte (partielle).
+- **Suite** : A3 I07 robustesse, A4 parité étendue, A5 clôture.
