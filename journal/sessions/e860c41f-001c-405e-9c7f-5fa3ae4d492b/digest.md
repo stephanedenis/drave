@@ -24351,3 +24351,165 @@ Another git process seems to be running in this repository, or the lock file may
 ⏵ Attente du verrou Git de l'autre session puis commit de clôture
 
 - **bash** `{"command": "for i in $(seq 1 90); do if [ ! -e .git/index.lock ]; then echo \"lock libre après ${i}x2s\"; break; fi; sleep 2; done; ls -l .git/index.lock 2>/dev/null || true; git add reports/rapport-vague2-programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492 … [427 caractères tronqués]`
+
+  ```
+lock libre après 36x2s
+  ✅ index : aucun fait stagé sans état
+[still running after 240000ms; moved to background job bash-1272]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière vérification indépendante en lecture seule (chiffres de synthèse, cohérence doc/état/Git)
+
+- **subagent** `{"description": "A299 audit chiffres synthèse", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission STRICTEMENT LECTURE SEULE (ne crée/modifie AUCUN fichier, ne commit pas) : auditer la fiche `reports/rapport-vague2-programme-i.md` contre les faits du dépôt : vér … [732 caractères tronqués]`
+- **subagent** `{"description": "A300 audit cohérence finale", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission STRICTEMENT LECTURE SEULE (ne crée/modifie AUCUN fichier, ne commit pas) : vérifier la cohérence finale : `docs/pilotage/en-cours.md` (≤2000 mots ; lien synthèse va … [948 caractères tronqués]`
+
+  ```
+started subagent 17d6da27-9f66-4a5b-a18b-a705f11d8cac
+  ```
+
+
+  ```
+started subagent 85dc69d6-3636-43d2-a55c-e88f902764ea
+  ```
+
+- **job_output** `{"job_id": "bash-1272", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 6ef4841d9] Programme I — clôture finale vague 2 : 494 tests interaction verts, 13/13 portes I, 21 bugs réels corrigés, synthèse A13–A298 (6 formats/9 modules/3 capacités/34 commandes/36 clés)
+ 17 files changed, 146 insertions(+), 43 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point final : commit 6ef4841d9 et audits indépendants en cours
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -3 --oneline; git status --short | head -20; wc -w docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py | tail -1", "description": "Check final commit, status, state"}`
+
+  ```
+2026-12-16 16:35 EST
+6ef4841d9 Programme I — clôture finale vague 2 : 494 tests interaction verts, 13/13 portes I, 21 bugs réels corrigés, synthèse A13–A298 (6 formats/9 modules/3 capacités/34 commandes/36 clés)
+50d359178 Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; N1 classique reste défaut
+112944d27 Programme I — vagues 26/27 : A291/A297 fuzz sessions 150 appels + 3 bugs corrigés, A294/A298 fuzz socle 150 appels + 2 surrogates corrigés, A295 routeur seed 2 300 requêtes
+1989 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des audits finaux (A299/A300)
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | head -10", "description": "Wait briefly for final read-only audits", "timeoutMs": 60000}`
+
+  ```
+2026-12-16 16:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente complémentaire des audits finaux
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | head -10", "description": "Wait for final audit reports", "timeoutMs": 75000}`
+
+  ```
+2026-12-16 16:37 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent 85dc69d6-3636-43d2-a55c-e88f902764ea sent a message: 
+Conforme : verifie_en_cours (1989 mots), revue_documentation (1099/1583/155/112), verifie_journal (4276 liens), verifie_backlog, verifier_schemas, porte-tableaux.
+Écart outil : taille_documents EXIT=1 — 5 dépassements pré-existants : AGENTS.md 1212/1200, docs/README 1087/1000, carte.md 1117/1100, reports/README 4758/2800, T0 4397/4000.
+en-cours.md : lien synthèse OK ; écarts de comptage : « 8 mesurées » (l.3, 65) alors que 10 fiches mesurées (I01–I08, I10, I11) ; « Ce qui reste » l.137 cite encore « suite I04, I06, I07, I08 » et l.127 « A5 clôture » alors que ces items sont livrés.
+interactions.md : 96 références tools.tests.interactions.test_* toutes existantes, 0 lien relatif mort ; doublon test_hotes_reseau (l.201 et 203).
+plan-interactions.md : §9 conserve des chiffres antérieurs (I01 120/120, sonde 0,2, I05 8 modules, I07 60 surfaces) vs final 144/144, 0,1667, 9 modules, 72 surfaces ; en-tête encore « v0 ».
+plan.md et plan-autonome-2.md : cohérents sur 494 tests / 13 portes I / 21 bugs.
+journal/README.md : 0 lien mort ; git status --short vide (arbre propre, aucune untracked) ; HEAD 6ef4841d9 (git log -5 : 6ef4841d9, 50d359178, 112944d27, 7d439c892, f3a2f6fae).
+Note git : avant le commit 6ef4841d9 (fait pendant le contrôle), modifs en-cours/rapport-vague2 = e860c41f ; journal auto-régénéré = 5bfd42e1/3d2812b8.
+
+### 👤 Utilisateur
+
+Background subagent 85dc69d6-3636-43d2-a55c-e88f902764ea finished and will do no further work unless you send it more.
+Its closing message:
+Conforme : verifie_en_cours (1989 mots), revue_documentation (1099/1583/155/112), verifie_journal (4276 liens), verifie_backlog, verifier_schemas, porte-tableaux.
+Écart outil : taille_documents EXIT=1 — 5 dépassements pré-existants : AGENTS.md 1212/1200, docs/README 1087/1000, carte.md 1117/1100, reports/README 4758/2800, T0 4397/4000.
+en-cours.md : lien synthèse OK ; écarts de comptage : « 8 mesurées » (l.3, 65) alors que 10 fiches mesurées (I01–I08, I10, I11) ; « Ce qui reste » l.137 cite encore « suite I04, I06, I07, I08 » et l.127 « A5 clôture » alors que ces items sont livrés.
+interactions.md : 96 références tools.tests.interactions.test_* toutes existantes, 0 lien relatif mort ; doublon test_hotes_reseau (l.201 et 203).
+plan-interactions.md : §9 conserve des chiffres antérieurs (I01 120/120, sonde 0,2, I05 8 modules, I07 60 surfaces) vs final 144/144, 0,1667, 9 modules, 72 surfaces ; en-tête encore « v0 ».
+plan.md et plan-autonome-2.md : cohérents sur 494 tests / 13 portes I / 21 bugs.
+journal/README.md : 0 lien mort ; git status --short vide (arbre propre, aucune untracked) ; HEAD 6ef4841d9 (git log -5 : 6ef4841d9, 50d359178, 112944d27, 7d439c892, f3a2f6fae).
+Note git : avant le commit 6ef4841d9 (fait pendant le contrôle), modifs en-cours/rapport-vague2 = e860c41f ; journal auto-régénéré = 5bfd42e1/3d2812b8.
+
+### 🤖 Assistant
+
+⏵ Corrections des écarts documentaires signalés par l'audit A300 (en-cours, plan, doublon guide)
+
+- **bash** `{"command": "sed -n 55,75p docs/pilotage/en-cours.md; sed -n 118,145p docs/pilotage/en-cours.md; grep -n \"v0\\|120/120\\|8 modules\\|60 surfaces\\|0,2\\|I01\\|I05\\|I07\" docs/pilotage/plan-interactions.md | tail -25; grep -n \"test_hotes_reseau\" docs/produit/interactions.md", "description": "Insp … [45 caractères tronqués]`
+
+  ```
+- **Stratégie** : mesurer, corriger la règle, porter l'agent local sur Windows.
+- **Objectif final** : deux compteurs, une règle de nuit explicite, une fiche chiffrée avec contrôle.
+- **Ce qu'elle fait** : rien — **en pause** (Windows manque).
+- **Ce que font les autres** : N (le palier 1) ; R (J4).
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1) ; session longue, routeur, préemption.
+- **Bloquants** : une machine Windows.
+- **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
+
+## Ce qui est en cours
+
+**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../..
+… [13072 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des écarts A300 (en-cours 10 mesurées, plan-interactions final, doublon guide)
+
+- **bash** `{"command": "sed -n 1,18p docs/pilotage/plan-interactions.md; sed -n 190,220p docs/pilotage/plan-interactions.md; sed -n 198,206p docs/produit/interactions.md", "description": "Inspect exact lines to fix from A300 audit"}`
+
+  ```
+# Le plan détaillé du programme I — vagues, fichiers, portes
+
+> **Ce que ce document est.** Le **plan d'exécution** du programme I : vagues de travail, fichiers
+> et dossiers à créer, portes d'acceptation, contrôles négatifs, parallélisation et
+> **coexistence** avec la session `5bfd42e1`. **État au 2026-12-16 : planification détaillée v0.**
+> La théorie est [`interactions-modules.md`](../theorie/interactions-modules.md), la charte
+> [`programme-i.md`](programme-i.md), les contrats [`backlog/index.md`](backlog/index.md).
+> **Ne pas charger par défaut** : on charge la fiche de la vague en cours.
+
+## 1. Principes d'exécution
+
+1. **Contrats d'abord** : aucune implémentation avant le contrat, le schéma et la porte (vague 0).
+2. **Classique d'abord, natif ensuite** : I1–I2 sont classiques, déterministes, hors ligne ; le
+   natif (I09) ne vient qu'avec un corpus et un A/B sur la même RSN.
+3. **Zéro dépendance** : bibliothèque standard Python, pas de framework web, pas de clé, pas de
+   réseau par défaut ; sympy reste un oracle de test, jamais une dépendance d'exécution.
+4. **Un seul noyau, trois interfaces** : console, API HTTP et UI appellent le **même routeur de
+   commandes** ; aucune
+… [9238 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application des corrections A300 (en-cours, plan-interactions, guide) et vérification
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"8 mesurées + I09/I12 partiels\",\"10 mesurées + I09/I12 partiels\")\ns=s.replace(\"**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel\",\"**P … [2978 caractères tronqués]`
+
+  ```
+1998 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+doc_exemples code=0 OK
+2026-12-16 16:38 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des corrections documentaires A300 et attente de l'audit A299
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git status --short | head -15; git add docs/pilotage/en-cours.md docs/pilotage/plan-interactions.md docs/produit/interactions.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m \"Programme I — clôture : correct … [208 caractères tronqués]`

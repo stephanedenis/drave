@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 16 h 35 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 099 f. / 1 583 JSON**)**
+**Mis à jour : 2026-12-16, 16 h 35 HNE (**programme I** 10 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 099 f. / 1 583 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -62,7 +62,7 @@
 
 ## Ce qui est en cours
 
-**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
+**Programme I — les interactions (16/12).** 10 mesurées + I09/I12 partiels : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
 
 **Modèle natif à 3 niveaux (15/12).** N1/N2/N3 fonctionnels : 22/22, porte 99, miroir réel 28/64 ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
@@ -124,7 +124,7 @@ externes** et la **prochaine action**.
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural** (gabarits 100 % / 99,28 % ; naturel F1 0,295/0,4375, exact ≤14,75 %, critère non atteint) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
-| **I — les interactions** | **I09, I12 (partiels)** | `torch` absent pour une tête native DRVM ; FUSE/OntoWave/TLS différés | A5 clôture (repli A6–A8) |
+| **I — les interactions** | **I09, I12 (partiels)** | `torch` absent pour une tête native DRVM ; FUSE/OntoWave/TLS différés | clôture faite 16/12 (repli A6–A8) |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **49 fiches, 65 arêtes, 5 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
 
@@ -134,7 +134,7 @@ externes** et la **prochaine action**.
 **N6.7** : table gelée ; reste la déclaration par un **tiers** et les OCR **français**. **Listes** : clos (le pas d'apprentissage décide ; le format vit par le bus).
 **N** : modèle natif **3 niveaux** (22/22) ; **N1 neural** gabarits 100 % / 99,28 % ; naturel F1 0,295/0,4375, exact ≤14,75 % (critère non atteint) ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; critère v3 **2/3** ; N1 réel **28/64**.
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** ; **A8.3e** défaut à trancher.
-**I** : six fiches mesurées ; suite I04, I06, I07, I08.
+**I** : dix fiches mesurées (I01–I08, I10, I11), I09/I12 partiels ; 494 tests, 13/13 portes I, synthèse vague 2.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 gold de pensée (à définir, T15) ; T132/T133 ; B10.3. **Panini** : 26 signatures V14. **L** : signature V14 des 21 langues.
 **D** : 3/4 traductions DE vérifiées à intégrer ; **Dracula FR bloquée**.
