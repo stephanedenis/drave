@@ -9,10 +9,10 @@
 | Début | 2026-12-16 15:00 |
 | Durée | 0.0 h |
 | Tours | 1 |
-| Messages | 5 |
-| Appels d'outils | 4 |
+| Messages | 10 |
+| Appels d'outils | 9 |
 | Fichiers touchés | 0 |
-| Commandes | 1 |
+| Commandes | 6 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,14 +25,19 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A227 : créer UNIQUEMENT `tools/tests/inter … [2705 caractères tronqués]
 
-*4 appels d'outils.* Actions notables :
+*9 appels d'outils.* Actions notables :
 
 - bash — Check repo state and test directory
 - read
+- bash — Probe server responses for methods and paths
+- bash — Check urlsplit behavior on double slash
+- bash — Probe raw double slash request
+- bash — Log self.path for double slash request
+- bash — Inspect stdlib request path handling
 
 **Synthèse produite :**
 
-⏵ Lecture des fichiers serveur et tests de style
+⏵ Sondage du comportement réel du serveur éphémère
 
 ## 3. Travail accompli
 
@@ -44,4 +49,13 @@
 ### Commandes exécutées (échantillon)
 
 - **T1** Check repo state and test directory
+- **T1** Probe server responses for methods and paths
+- **T1** Check urlsplit behavior on double slash
+- **T1** Probe raw double slash request
+- **T1** Log self.path for double slash request
+- **T1** Inspect stdlib request path handling
+
+## 4. Mesures et résultats marquants
+
+- **T1** `GET      /api/v1/sant%C3%A9                                 -> 404 ct=application/json; charset=utf-8 body=b'{"schema": "drave.reponse", "version": 1, "commande": "", "statut": "refus", "resultat": nu`
 

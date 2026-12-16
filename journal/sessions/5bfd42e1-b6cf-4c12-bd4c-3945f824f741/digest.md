@@ -22460,3 +22460,15 @@ d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange 
 ⏵ Veille jusqu’à 17 h (résultat naturel committé/poussé)
 
 - **bash** `{"command": "sleep 560; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"head=$(git log -1 --format='%h %s' | cut -c1-60)\"; git log --oneline -1 -- reports/n1-neural-naturel.json", "description": "Veille horaire jusqu’à 17 h", "timeoutMs": 600000}`
+
+  ```
+15:02:00
+head=0b68fcb84 Programme I — vagues 13–16 : A201 parcours complet
+d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 9,84 % ; littérature F1 max 0,295 ; seuil 50 % / F1 0,5 non atteint, N1 classique reste défaut
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h
+
+- **bash** `{"command": "sleep 565; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"notre fiche: $(ls reports/rapport-n1-neural-naturel.md reports/n1-neural-naturel.json | wc -l) fichiers\"; echo \"tests: $(python3 tools/tests/test_n1_neural_rsn.py | tail -1)\"", "description": "Vei … [50 caractères tronqués]`

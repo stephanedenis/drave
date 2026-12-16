@@ -119,6 +119,14 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A222/A223/A228 (16/12)** : `test_fuzz_validation_schemas.py` (8 tests, 0,12 s : 300
+  instances × 33 schémas = 9 900 appels + 300 enveloppes, seed 20261216) a révélé **3 bugs réels
+  du validateur**, corrigés en A228 : `const`/`enum` confondaient `true`/`1` (`_egal_json`),
+  `repr` d'un entier >4300 chiffres levait `ValueError` (`_court`), champ `schema` non
+  hachable/liste/dict levait `TypeError` (garde type) ; 18 tests validation/schémas verts.
+  `test_cli_serveur.py` (5 tests, 1,33 s) : serveur CLI `console serve --port 0` réel, arrêt
+  propre, jeton + `/api/v1/diagnostic` 16/16 sans fuite, `DRAVE_HOTES`, persistance
+  `DRAVE_SOCLE`/`DRAVE_SESSIONS` 0600 + redémarrage, port occupé → code 1 rapide sans orphelin.
 - **A206/A207/A221/A224 (16/12)** : `test_artefacts_socle.py` (6 tests, 0,04 s : JSONL,
   sidecar et `.lock` en 0600, aucun `.tmp.*`, autre répertoire isolé, refus sans écriture) ;
   `test_shell_typed_etendu.py` (5 tests, 0,7 s : diagnostic, socle/promotion, exécuteur,

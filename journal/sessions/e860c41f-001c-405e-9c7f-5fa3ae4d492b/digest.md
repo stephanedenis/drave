@@ -20025,3 +20025,352 @@ lock_libre
 ⏵ Commit vague 13–16 : A201/A204/A206/A207/A209/A215/A221/A224
 
 - **bash** `{"command": "git add tools/interactions/formats.py tools/interfaces/commandes.py tools/tests/interactions/test_validation_schemas.py tools/tests/interactions/test_parcours_complet.py tools/tests/interactions/test_format_xml_securite.py tools/tests/interactions/test_artefacts_socle.py tools/tests/int … [751 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-951]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 37a1b490-ba9d-4631-b20d-be6debfff5a6 sent a message: 
+Mission A223 terminée. Fichier créé UNIQUEMENT : tools/tests/interactions/test_cli_serveur.py (aucun autre fichier modifié par moi, aucun commit).
+
+Scénarios implémentés (unittest stdlib, français, sous-processus CLI `python3 -m tools.interfaces.console serve --hote 127.0.0.1 --port 0`, env explicite minimal sans héritage DRAVE_*, port lu sur stdout avec timeout select 10 s, nettoyage try/finally + addCleanup/tearDown) :
+1) test_01_serveur_sans_jeton : démarrage, GET /api/v1/sante 200 ok, GET / 200 HTML, POST /api/v1/commande sante 200 ok, arrêt terminate+wait(timeout=5) sans kill ni blocage, fichiers temp présents vérifiés 0600.
+2) test_02_serveur_avec_jeton_et_diagnostic : DRAVE_API_TOKEN=jeton-cli-a223 ; sans jeton 401 JETON_MANQUANT, avec jeton 200 ; GET /api/v1/diagnostic avec jeton 200, resultat.schema=drave.diagnostic, ok=true, n_ok=16, n_total=16, 16 contrôles ok ; jeton absent des corps/en-têtes HTTP et de stdout/stderr complets.
+3) test_03_hotes_supplementaires : DRAVE_HOTES=exemple.local ; Host exemple.local → 200 ok ; Host evil.example → 403 HOTE_REFUSE.
+4) test_04_persistance_socle_sessions_redemarrage : socle.enregistrer via HTTP → socle.jsonl 0600 non vide ; session.creer via HTTP → sessions.json 0600 ; tous fichiers temp (dont .lock) en 0600 ; arrêt ; 2e processus CLI même env/fichiers : socle.version même version_dictionnaire, socle.lire retrouve l'objet id, session.lister retrouve session_id ; 2e serveur arrêté proprement.
+5) test_05_port_occupe_second_processus_echoue_vite : 1er serveur CLI sur port éphémère, 2e CLI --port <port occupé> échoue en <5 s avec code=1 et stderr non vide (traceback OSError address in use) ; aucun orphelin, 1er serveur toujours OK puis arrêté proprement.
+
+Sortie exacte (`/usr/bin/time -f ... python3 -m unittest tools.tests.interactions.test_cli_serveur -v`) :
+test_01_serveur_sans_jeton ... ok
+test_02_serveur_avec_jeton_et_diagnostic ... ok
+test_03_hotes_supplementaires ... ok
+test_04_persistance_socle_sessions_redemarrage ... ok
+test_05_port_occupe_second_processus_echoue_vite ... ok
+Ran 5 tests in 1.332s
+OK
+TEMPS=1.47 s
+
+Écarts / remarques : aucun bug produit détecté. Point mineur : en scénario 1, les requêtes demande/sante ne créent aucun fichier de persistance ; le contrôle 0600 y porte donc sur tout fichier présent (aucun), et la vérification effective 0600 des fichiers créés est faite en scénario 4 (socle.jsonl, sessions.json, lock tous 0600). Contrôle négatif port occupé : échec par traceback Python (code 1 + OSError lisible) — conforme au critère « code non nul ou message lisible ». Aucun processus résiduel (`pgrep -af 'tools.interfaces.console serve'` vide).
+
+### 👤 Utilisateur
+
+Background subagent 37a1b490-ba9d-4631-b20d-be6debfff5a6 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Clôture de la mission A223
+
+Mission A223 terminée.
+
+- **Fichier créé** : `tools/tests/interactions/test_cli_serveur.py` (seul fichier touché, aucun commit).
+- **5 tests** couvrant les scénarios 1 à 5, tous verts.
+- **Commande** : `python3 -m unittest tools.tests.interactions.test_cli_serveur -v`
+- **Résultat exact** : `Ran 5 tests in 1.332s` / `OK` (temps total mesuré : `1.47 s`).
+- **Écarts** : aucun bug produit détecté. En scénario 1, aucune persistance n’est créée par les requêtes `sante`/UI ; le contrôle 0600 effectif des fichiers créés est couvert en scénario 4 (`socle.jsonl`, `sessions.json`, `.lock` en 0600). L’échec sur port occupé renvoie bien un code non nul (1) avec un message lisible.
+- **Processus résiduels** : aucun.
+- **Rapport envoyé au parent** : oui.
+
+### 🤖 Assistant
+
+⏵ Vague 17 : 3 sous-agents (serveur CLI TLS+rôles, TTL/quota HTTP, fuzz méthodes/chemins HTTP)
+
+- **subagent** `{"description": "A225 serveur CLI TLS roles", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A225 : créer UNIQUEMENT `tools/tests/interactions/test_cli_serveur_tls_roles.py` (unittest stdlib, français, déterministe, <15 s). Ne modifie AUCUN autre fichier, ne … [2094 caractères tronqués]`
+- **subagent** `{"description": "A226 TTL sessions et quota HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A226 : créer UNIQUEMENT `tools/tests/interactions/test_api_ttl_quota.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne co … [2149 caractères tronqués]`
+- **subagent** `{"description": "A227 fuzz méthodes chemins HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A227 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_http_methodes.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier,  … [2161 caractères tronqués]`
+
+  ```
+started subagent 395388c9-685b-4024-9552-cddf41a67023
+  ```
+
+
+  ```
+started subagent 7d07b5ba-25f1-489f-98fd-5954d9fe805a
+  ```
+
+
+  ```
+started subagent 14b1c5cc-81b4-46a0-895f-f8a9ba25d247
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 13–16 et point A222/vague 17
+
+- **job_output** `{"job_id": "bash-951", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/8f719e63-9336-4508-a8ba-5d00b43098cb/rapport.md
+ create mode 100644 journal/sessions/ac3c78f0-dbe5-4827-8316-4f6337bce5dc/digest.md
+ create mode 100644 journal/sessions/ac3c78f0-dbe5-4827-8316-4f6337bce5dc/rapport.md
+ create mode 100644 journal/sessions/d8aef111-28a9-42bc-8433-8a9d90eade92/digest.md
+ create mode 100644 journal/sessions/d8aef111-28a9-42bc-8433-8a9d90eade92/rapport.md
+ create mode 100644 tools/tests/interactions/test_api_socle_corrompu.py
+ create mode 100644 tools/tests/interactions/test_artefacts_socle.py
+ create mode 100644 tools/tests/interactions/test_format_xml_securite.py
+ create mode 100644 tools/tests/interactions/test_parcours_complet.py
+ create mode 100644 tools/tests/interactions/test_shell_typed_etendu.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -2 --oneline; git status --short | head -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Check commit and worktree state"}`
+
+  ```
+0b68fcb84 Programme I — vagues 13–16 : A201 parcours complet TLS/rôles/promotion/sessions (3,9 s), A204 CLI validation, A206 artefacts 0600, A207/A224 shell typé + socle mémoire partagé, A209 sécurité XML, A215 détection XML DOCTYPE, A221 API sidecar corrompu
+7f6df70c9 Programme I — vagues 11/12 : A180 fuzz JSONL Socle, A181 validation stricte snapshots Sessions, A183/A190 verrou inter-processus promotions (2/2), A187 TLS+rôles+allowlist, A199 cohérence catalogue/diagnostic
+?? tools/tests/interactions/test_cli_serveur.py
+2026-12-16 15:01 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications journal/liens/budget de contexte après le commit 0b68fcb84
+
+- **bash** `{"command": "python3 tools/verifie_journal.py 2>&1 | tail -4; python3 tools/taille_documents.py 2>&1 | tail -4; python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; date '+%Y-%m-%d %H:%M %Z'", "description": "Check journal links, context budget, backlog, tabl … [25 caractères tronqués]`
+
+  ```
+❌ 3 anomalie(s) :
+     · lien mort : journal/2026-12-16/README.md → ../sessions/14b1c5cc-81b4-46a0-895f-f8a9ba25d247/digest.md
+     · lien mort : journal/2026-12-16/README.md → ../sessions/395388c9-685b-4024-9552-cddf41a67023/digest.md
+     · lien mort : journal/2026-12-16/README.md → ../sessions/7d07b5ba-25f1-489f-98fd-5954d9fe805a/digest.md
+     · docs/README.md : 1087 mots > budget 1000 (T1)
+     · docs/theorie/carte.md : 1117 mots > budget 1100 (T1)
+     · reports/README.md : 4758 mots > budget 2800 (T1)
+     · T0 : 4394 mots (AGENTS + en-cours + une tâche) > budget 4 000
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ 6520 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+2026-12-16 15:01 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du bilan intermédiaire (vagues 13–16) pendant A222/A225/A226/A227
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md'); s=p.read_text(encoding='utf-8')\ns += \"\"\"\n\n## 7. Bilan au 2026-12-16 16 h 00\n\n- **Vagues 11–16** : A180 fuzz JSONL Socle (8 tests, `SOCLE_CORROMPU`), A1 … [1526 caractères tronqués]`
+
+  ```
+2026-12-16 15:02 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A222 et la vague 17
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_validation_schemas.py tools/tests/interactions/test_cli_serveur_tls_roles.py tools/tests/interactions/test_api_ttl_quota.py tools/tests/interactions/test_fuzz_http_methodes.py 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 17 … [15 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 35184 16 déc 15:02 tools/tests/interactions/test_fuzz_validation_schemas.py
+2026-12-16 15:02 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [3011 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Portes produit/jeux/bloc-maths finales en arrière-plan pendant la vague 17
+
+- **bash** `{"command": "for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $(printf '%s\\n' \"$out\" | tail -1)\"; done", "description": "Run final product, games, maths gates", "run_in_backgro … [11 caractères tronqués]`
+
+  ```
+started background job bash-969
+  ```
+
+### 🤖 Assistant
+
+⏵ Test du fuzz validateur A222 (fichier déjà écrit) en attendant son rapport
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_fuzz_validation_schemas -v 2>&1 | tail -15; date '+%Y-%m-%d %H:%M %Z'", "description": "Run A222 validation fuzz test", "timeoutMs": 60000}`
+
+  ```
+self.fail(
+    ~~~~~~~~~^
+        f"fuzz valider (graine={GRAINE}, {len(instances)} instances, "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        + " || ".join(exemples_exceptions + exemples_retours)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: fuzz valider (graine=20261216, 300 instances, 9900 appels) : 33 exception(s), 0 retour(s) invalide(s) ; exemples : instance#28={'schema': 'drave.reponse', 'version': <int 16610 bits>} | schema=drave.action | attendu=list[str] sans exception | obtenu=ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit || instance#28={'schema': 'drave.reponse', 'version': <int 16610 bits>} | schema=drave.action@1 | attendu=list[str] sans exception | obtenu=ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit || instance#28={'schema': 'drave.reponse', 'version': <int 16610 bits>} | schema=drave.annotation | attendu=list[str] sans exception | obtenu=ValueError: Exceeds the limit (4300 digits) for integer string conve
+… [1560 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A228 — Correction du validateur de schémas : messages sûrs pour entiers géants (fuzz A222)
+
+- **bash** `{"command": "sed -n 1,260p tools/interactions/validation.py", "description": "Read validation.py validator implementation"}`
+
+  ```
+#!/usr/bin/env python3
+"""validation.py — A15 : mini-validateur JSON Schema (stdlib) des enveloppes du programme I.
+
+Valide un sous-ensemble volontairement borné de JSON Schema 2020-12 : type, const, enum,
+required, properties, additionalProperties, items, pattern, minimum, maximum, oneOf. Aucune
+dépendance externe. Sert à vérifier que les enveloppes réelles respectent les schémas
+`tools/schemas/drave-*-v1.json` et que les schémas sont bien formés.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+from typing import Any
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+SCHEMAS_DIR = RACINE / "tools/schemas"
+TYPES = {"object": dict, "array": list, "string": str, "boolean": bool,
+         "integer": int, "number": (int, float), "null": type(None)}
+
+
+def charger_schemas(dossier: pathlib.Path | str | None = None) -> dict[str, dict]:
+    """Charge tous les `drave-*.json`.
+
+    Clé principale = `properties.schema.const` (ou stem). En cas de versions multiples
+    (ex. `drave.annotation` v1/v2), les deux sont conservées sous `nom@version` et la version
+    la plus récente reste sous `nom` (A46).
+    """
+    base = pathlib.Path(dossier) if dossier else SCHEMA
+… [4804 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A228 des messages du validateur (représentations sûres, schéma non textuel)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/validation.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def charger_schemas(dossier: pathlib.Path | str | None = None) -> dict[str, dict]:''',\n'''def _court(valeur: Any, limite: int = 100) -> str:\n    \"\" … [3333 caractères tronqués]`
+
+  ```
+^
+AssertionError: [] is not true : enum [False] refuse 0 : instance=0 schema={'enum': [False]} attendu=rejeté, obtenu=[]
+
+======================================================================
+FAIL: test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum)
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_validation_schemas.py", line 622, in test_booleens_distincts_des_entiers_const_enum
+    self.assertFalse(
+    ~~~~~~~~~~~~~~~~^
+        ok,
+        ^^^
+        f"enveloppe drave.reponse avec version=True : attendu rejetée, obtenu ok={ok} "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        f"erreurs={_decrire(err)}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: True is not false : enveloppe drave.reponse avec version=True : attendu rejetée, obtenu ok=True erreurs=[]
+
+--------------------
+… [93 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 2f5b6e04-898a-47c0-9289-1321f8d32f26 sent a message: 
+Mission A222 terminée — fichier créé UNIQUEMENT : tools/tests/interactions/test_fuzz_validation_schemas.py (unittest stdlib, français, déterministe). Aucun autre fichier touché, aucun commit, produit non corrigé.
+
+CONFIG / VOLUMÉTRIE
+- Seed : random.Random(20261216) ; GRAINE=20261216.
+- 300 instances exactement (36 cas limites déterministes + 264 tirées aléatoirement ; couvre None, bool, 10**5000, inf/-inf/nan, str unicode longue, listes, dicts imbriqués, clés manquantes/en trop, valeurs enum/const/pattern/min/max inverses).
+- Fuzz : 300 × 33 schémas = 9 900 appels V.valider + 300 appels V.valider_enveloppe = 10 200 appels fuzz.
+- Autres appels : cohérence sur les 33 schémas (33 V.valider + 33 V.valider_enveloppe), ~120 cas synthétiques par mot-clé, 33×14=462 contrôles négatifs réels, enveloppe sante valide + 4 modifications.
+- Commande vérifiée : python3 -m unittest tools.tests.interactions.test_fuzz_validation_schemas -v (cwd racine).
+- Temps : ~0.22 s au total (unittest : « Ran 8 tests in 0.118s »), bien < 8 s.
+
+SORTIE EXACTE (code 1)
+- 8 tests : 5 OK, 3 FAIL, 11 failures.
+- OK : test_coherence_valider_et_enveloppe ; test_controle_negatif_schemas_reels ; test_enveloppe_sante_valide_et_modifications_rejetees ; test_mots_cles_schemas_synthetiques ; test_schemas_circulaires_et_one_of_non_trivial.
+- FAIL : test_booleens_distincts_des_entiers_const_enum (9 sous-échecs) ; test_fuzz_valider_enveloppe_robustesse ; test_fuzz_valider_robustesse.
+- Pied exact : « Ran 8 tests in 0.118s » / « FAILED (failures=11) ».
+
+BUGS RÉELS TROUVÉS (laissés en échec volontairement, aucun correctif produit)
+
+BUG 1 — const/enum confondent booléens et entiers (JSON Schema : true ≠ 1, false ≠ 0), seed 20261216 :
+- V.valider(True, {"const": 1}) -> [] ; attendu : message non vide. Obtenu : [].
+- V.valider(1, {"const": True}) -> [] ; attendu : rejet.
+- V.valider(False, {"const": 0}) -> [] ; V.valider(0, {"const": False}) -> [].
+- V.valider(True, {"enum": [1, 2]}) -> [] ; V.valider(1, {"enum": [True]}) -> [] ; V.valider(False, {"enum": [0]}) -> [] ; V.valider(0, {"enum": [False]}) -> [].
+- Impact enveloppe réelle : env sante via commandes.executer({"commande":"sante","params":{}}) avec version=True (au lieu de 1) -> V.valider_enveloppe(env_mod, schemas) rend (True, []) ; attendu (False, message). Cause : lignes 62-65 de tools/interactions/validation.py (`instance != schema["const"]` / `instance not in schema["enum"]`), l'égalité Python assimile bool et int.
+
+BUG 2 — exception ValueError sur entier géant 10**5000 dans le formatage des messages (repr), seed 20261216 :
+- Instance #28 : {"schema": "drave.reponse", "version": 10**5000}.
+- Schéma : chacun des 33 schémas réels (ex. schemas["drave.action"]) ; sous-schéma fautif properties.version.const = 1.
+- Appel : V.valider(instance, schema) ; attendu list[str] sans exception ; obtenu ValueError: Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit.
+- Bilan fuzz valider : 33 exceptions / 9 900 appels (1 par schéma).
+- Bilan fuzz enveloppe : V.valider_enveloppe(instance, schemas) lève aussi ValueError (1 des 3 exceptions) ; même cause ligne 63/65 (`{instance!r}`).
+- Note : 10**5000 est explicitement demandé par la mission ; Python 3.13 refuse repr/str au-delà de 4300 chiffres.
+
+BUG 3 — valider_enveloppe lève TypeError si le champ « schema » est non hachable (liste/dict), seed 20261216 :
+- V.valider_enveloppe({"schema": [], "version": 1}, schemas) -> TypeError: unhashable type: 'list' ; attendu (False, list[str]).
+- V.valider_enveloppe({"schema": {"nom": "drave.reponse"}, "version": 1}, schemas) -> TypeError: unhashable type: 'dict'.
+- Bilan fuzz enveloppe : 3 exceptions au total (instance#28 ValueError, instance#30 liste, instance#31 dict), 0 retour de mauvais type.
+- Cause : ligne 102 de validation.py (`if nom not in schemas` teste une clé non hachable).
+
+FICHIER CRÉÉ : tools/tests/interactions/test_fuzz_validation_schemas.py (git status confirme seul ajout de ma part ; les modifications journal/... et test_cli_serveur.py présentes au status préexistaient/autres sessions, non touchées).
+
+### 🤖 Assistant
+
+⏵ Correction A228 (suite) : égalité JSON stricte booléen ≠ entier pour `const`/`enum`
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/validation.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def valider(instance: Any, schema: dict, chemin: str = \"$\") -> list[str]:''',\n'''def _egal_json(a: Any, b: Any) -> bool:\n    \"\"\"Égalité JSON : ` … [1356 caractères tronqués]`
+
+  ```
+Cas valides/invalides pour chaque mot-clé supporté. ... ok
+test_schemas_circulaires_et_one_of_non_trivial (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_schemas_circulaires_et_one_of_non_trivial)
+Schéma circulaire + oneOf imbriqué : terminaison à profondeur bornée. ... ok
+test_chargement_et_metadata (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_chargement_et_metadata) ... ok
+test_cli_liste_et_fichier (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_cli_liste_et_fichier) ... ok
+test_enveloppe_et_schema_inconnu (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_enveloppe_et_schema_inconnu) ... ok
+test_validateur_reel (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_validateur_reel) ... ok
+test_enveloppes_reelles_valides (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_enveloppes_reelles_valides) ... ok
+test_tous_les_schemas (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_tous_les_schemas) ... ok
+test_controles_negatifs (tools.tests.interactions.test_schemas_commandes.TestSchemasCommandes.test_controles
+… [628 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 2f5b6e04-898a-47c0-9289-1321f8d32f26 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A222 terminée, rapport envoyé au parent
+
+Fichier créé uniquement : `tools/tests/interactions/test_fuzz_validation_schemas.py` (aucun autre fichier modifié, aucun commit).
+
+- Seed : `20261216` — 300 instances ; fuzz : 9 900 appels `V.valider` (300 × 33 schémas) + 300 appels `V.valider_enveloppe`.
+- Temps : ~0,22 s (`Ran 8 tests in 0.118s`), bien sous 8 s.
+- Sortie : code 1, 5 tests OK, 3 FAIL (11 failures), conformément à la consigne de laisser échouer les vrais bugs.
+- Bugs réels laissés en échec :
+  1. `const`/`enum` confondent `bool` et `int` (`V.valider(True, {"const": 1}) == []`, `V.valider(1, {"enum": [True]}) == []`, enveloppe `drave.reponse` avec `version=True` acceptée).
+  2. `ValueError` de conversion d'entier géant (`10**5000`) dans le formatage `!r` des messages `const`/`enum` : 33 exceptions / 9 900 appels sur `{"schema": "drave.reponse", "version": 10**5000}`.
+  3. `TypeError: unhashable type` dans `valider_enveloppe` si le champ `schema` est une liste ou un dict (`instance#30`, `instance#31`).
+
+### 🤖 Assistant
+
+⏵ Documentation A222/A223/A228 et commit du fuzz validateur + serveur CLI
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A206/A2 … [2869 caractères tronqués]`

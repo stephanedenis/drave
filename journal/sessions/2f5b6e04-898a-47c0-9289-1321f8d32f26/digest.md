@@ -477,3 +477,136 @@ drave.interaction direct OK env True [] schema_field drave.interactio
 … [958 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Checking target directory and file existence
+
+- **bash** `{"command": "ls -la tools/tests/interactions/ | head -30; test -e tools/tests/interactions/test_fuzz_validation_schemas.py && echo EXISTS || echo ABSENT", "description": "Check test directory and target file absence"}`
+
+  ```
+total 1048
+drwxr-xr-x. 1 stephane stephane  3264 16 déc 14:58 .
+drwxr-xr-x. 1 stephane stephane  1634 16 déc 10:18 ..
+-rw-------. 1 stephane stephane    72 16 déc 10:19 __init__.py
+drwxr-xr-x. 1 stephane stephane  5114 16 déc 14:58 __pycache__
+-rw-------. 1 stephane stephane  3327 16 déc 10:20 test_actions.py
+-rw-------. 1 stephane stephane 25662 16 déc 13:44 test_api_contrats.py
+-rw-r--r--. 1 stephane stephane  3139 16 déc 14:16 test_api_diagnostic.py
+-rw-------. 1 stephane stephane 33545 16 déc 14:24 test_api_executeur.py
+-rw-------. 1 stephane stephane 15471 16 déc 14:55 test_api_socle_corrompu.py
+-rw-------. 1 stephane stephane 19024 16 déc 14:11 test_api_socle_promotion.py
+-rw-------. 1 stephane stephane 14801 16 déc 14:39 test_api_tls_reseau.py
+-rw-------. 1 stephane stephane 16359 16 déc 14:52 test_artefacts_socle.py
+-rw-------. 1 stephane stephane  1785 16 déc 13:48 test_audit_securite.py
+-rw-------. 1 stephane stephane  5053 16 déc 10:37 test_cas_usage.py
+-rw-------. 1 stephane stephane  9023 16 déc 14:03 test_catalogue.py
+-rw-------. 1 stephane stephane 29367 16 déc 14:02 test_chaines_promotion.py
+-rw-r--r--. 1 stephane stephane  2968 16 déc 13:28 test_cli_persistance.py
+
+… [945 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the fuzz test file for validation schemas
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_validation_schemas.py", "content": "#!/usr/bin/env python3\n\"\"\"test_fuzz_validation_schemas.py — A222 : fuzzing déterministe du mini-validateur.\n\nTeste `tools.interactions.validation.valider` et `v … [37600 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_validation_schemas.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the new unittest suite with timing
+
+- **bash** `{"command": "start=$(date +%s.%N)\npython3 -m unittest tools.tests.interactions.test_fuzz_validation_schemas -v\nrc=$?\nend=$(date +%s.%N)\nelapsed=$(python3 -c \"print(f'{$end - $start:.3f}')\")\necho \"---EXIT=$rc ELAPSED=${elapsed}s---\"\nexit $rc", "description": "Run new fuzz validation test su … [25 caractères tronqués]`
+
+  ```
+---EXIT=1 ELAPSED=0.251s---
+[stderr]
+test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum)
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... 
+  test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum) (etiquette='const 1 refuse True')
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... FAIL
+  test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum) (etiquette='const True refuse 1')
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... FAIL
+  test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum) (etiquette='const 0 refuse False')
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... FAIL
+  test_booleens_distincts_des_
+… [20022 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fixing the oneOf synthetic expectation and rerunning tests
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_validation_schemas.py", "old_string": "            ({\"oneOf\": [{\"type\": \"integer\"}, {\"minimum\": 0}]}, \"x\", False,\n             \"oneOf non trivial zero branche\"),", "new_string": "           … [126 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_validation_schemas.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Rerunning full test suite after expectation fix
+
+- **bash** `{"command": "start=$(date +%s.%N)\npython3 -m unittest tools.tests.interactions.test_fuzz_validation_schemas -v\nrc=$?\nend=$(date +%s.%N)\nelapsed=$(python3 -c \"print(f'{$end - $start:.3f}')\")\necho \"---EXIT=$rc ELAPSED=${elapsed}s---\"\nexit $rc", "description": "Run full fuzz test suite again" … [21 caractères tronqués]`
+
+  ```
+---EXIT=1 ELAPSED=0.216s---
+[stderr]
+test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum)
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... 
+  test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum) (etiquette='const 1 refuse True')
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... FAIL
+  test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum) (etiquette='const True refuse 1')
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... FAIL
+  test_booleens_distincts_des_entiers_const_enum (tools.tests.interactions.test_fuzz_validation_schemas.TestFuzzValidationSchemas.test_booleens_distincts_des_entiers_const_enum) (etiquette='const 0 refuse False')
+JSON Schema : true/false ne sont jamais égaux à 1/0 dans const et enum. ... FAIL
+  test_booleens_distincts_des_
+… [18408 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying git status shows only the new test file
+
+- **bash** `{"command": "git status --short --untracked-files=all | head -50; echo '---'; ls -l tools/tests/interactions/__pycache__/test_fuzz_validation_schemas* 2>/dev/null || true", "description": "Inspect working tree status and generated pyc"}`
+
+  ```
+M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+?? tools/tests/interactions/test_cli_serveur.py
+?? tools/tests/interactions/test_fuzz_validation_schemas.py
+---
+-rw-------. 1 stephane stephane 45512 16 déc 15:02 tools/tests/interactions/__pycache__/test_fuzz_validation_schemas.cpython-313.pyc
+  ```
+
+### 🤖 Assistant
+
+⏵ Sending the complete mission result to the parent agent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A222 terminée — fichier créé UNIQUEMENT : tools/tests/interactions/test_fuzz_validation_schemas.py (unittest stdlib, français, déterministe). Aucun autre fichier touché, aucun commit, produit non corrigé.\n\nCONFIG / VOLUMÉTRIE … [3993 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission A222 terminée, rapport envoyé au parent
+
+Fichier créé uniquement : `tools/tests/interactions/test_fuzz_validation_schemas.py` (aucun autre fichier modifié, aucun commit).
+
+- Seed : `20261216` — 300 instances ; fuzz : 9 900 appels `V.valider` (300 × 33 schémas) + 300 appels `V.valider_enveloppe`.
+- Temps : ~0,22 s (`Ran 8 tests in 0.118s`), bien sous 8 s.
+- Sortie : code 1, 5 tests OK, 3 FAIL (11 failures), conformément à la consigne de laisser échouer les vrais bugs.
+- Bugs réels laissés en échec :
+  1. `const`/`enum` confondent `bool` et `int` (`V.valider(True, {"const": 1}) == []`, `V.valider(1, {"enum": [True]}) == []`, enveloppe `drave.reponse` avec `version=True` acceptée).
+  2. `ValueError` de conversion d'entier géant (`10**5000`) dans le formatage `!r` des messages `const`/`enum` : 33 exceptions / 9 900 appels sur `{"schema": "drave.reponse", "version": 10**5000}`.
+  3. `TypeError: unhashable type` dans `valider_enveloppe` si le champ `schema` est une liste ou un dict (`instance#30`, `instance#31`).
+

@@ -72,3 +72,11 @@ seul le principal commite après relecture et portes.
 - **Correctifs réels trouvés par le fuzz/propriétés** : détection HTML par préfixe ; `ValueError` JSON entiers >4300 chiffres ; `budget.noeuds > max_noeuds` ; sidecar actif non persisté/réécrit ; sidecar corrompu silencieux ; shell tué par JSON cassé ; entiers géants/format non textuel/TTL énorme dans le routeur ; CSV vs console.
 - **Vagues en cours** : A180 fuzz fichiers Socle, A181 fuzz snapshots Sessions, A183 concurrence inter-processus promotions ; A177/A171/A172 déjà commités ou en passe de l'être.
 - **État** : 13 portes I vertes (dernière passe large : 287 tests interactions OK hors natif DRVM), produit/jeux/bloc-maths verts, paquet 12/12, docs 1098 fiches / 1583 JSON / 155 docs / 112 portes, en-cours 1977 mots.
+
+
+## 7. Bilan au 2026-12-16 16 h 00
+
+- **Vagues 11–16** : A180 fuzz JSONL Socle (8 tests, `SOCLE_CORROMPU`), A181 validation stricte snapshots Sessions (6 tests, 9 sous-cas corrigés), A183/A190 concurrence inter-processus promotions (verrou `flock` `.lock`, 2/2, 3 tests), A187 TLS+rôles+allowlist (6 tests), A199 cohérence catalogue/diagnostic (15 tests), A201 parcours complet TLS/6 formats/promotion/sessions/redémarrage (3,9 s), A204 CLI validation, A206 artefacts 0600 (6 tests), A207/A224 shell typé + socle mémoire partagé (5 tests), A209 sécurité XML (8 tests), A215 détection XML DOCTYPE, A221 API sidecar corrompu (3 tests), A222 fuzz validation, A223 serveur CLI bout en bout (5 tests), A225–A227 en cours.
+- **Derniers correctifs réels** : A190 verrou inter-processus (25/30 pertes silencieuses → 2/2), A181 refus `SESSIONS_ILLISIBLE` sur snapshots malformés, A215 détection `<!DOCTYPE document>` → xml, A224 socle mémoire partagé par processus (shell/serveur sans `--socle`), A172 shell survit aux JSON cassés, A150 bords routeur (entiers géants/format non textuel/TTL énorme).
+- **Tests** : 336 tests interactions verts hors DRVM lent (passe large avant vagues 14–16) ; 65+ fichiers de tests interaction ; 13 portes I vertes (passe après vagues 11–12) ; produit/jeux/bloc-maths verts ; audit 13/13 ; docs 1098 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours 1986 mots.
+- **Reste** : intégrer A222/A225–A227, passe finale toutes portes + tests + docs, clôture à 17 h.

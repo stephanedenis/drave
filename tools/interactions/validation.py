@@ -19,6 +19,15 @@ TYPES = {"object": dict, "array": list, "string": str, "boolean": bool,
          "integer": int, "number": (int, float), "null": type(None)}
 
 
+def _court(valeur: Any, limite: int = 100) -> str:
+    """Représentation bornée et sûre (un entier géant ne doit pas lever)."""
+    try:
+        texte = repr(valeur)
+    except Exception:  # noqa: BLE001 — ex. entier >4300 chiffres
+        return f"<{type(valeur).__name__}>"
+    return texte if len(texte) <= limite else texte[:limite - 3] + "..."
+
+
 def charger_schemas(dossier: pathlib.Path | str | None = None) -> dict[str, dict]:
     """Charge tous les `drave-*.json`.
 
@@ -52,6 +61,13 @@ def _type_ok(instance: Any, t: str) -> bool:
     return isinstance(instance, TYPES.get(t, ()))
 
 
+def _egal_json(a: Any, b: Any) -> bool:
+    """Égalité JSON : `true`/`false` ne sont jamais égaux à `1`/`0`."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    return a == b
+
+
 def valider(instance: Any, schema: dict, chemin: str = "$") -> list[str]:
     """Rend la liste des violations (vide si l'instance est valide)."""
     erreurs: list[str] = []
@@ -59,13 +75,14 @@ def valider(instance: Any, schema: dict, chemin: str = "$") -> list[str]:
         autorises = schema["type"] if isinstance(schema["type"], list) else [schema["type"]]
         if not any(_type_ok(instance, t) for t in autorises):
             return [f"{chemin}: type {autorises} attendu, reçu {type(instance).__name__}"]
-    if "const" in schema and instance != schema["const"]:
-        erreurs.append(f"{chemin}: const {schema['const']!r} attendu, reçu {instance!r}")
-    if "enum" in schema and instance not in schema["enum"]:
-        erreurs.append(f"{chemin}: {instance!r} hors enum")
+    if "const" in schema and not _egal_json(instance, schema["const"]):
+        erreurs.append(f"{chemin}: const {_court(schema['const'])} attendu, "
+                       f"reçu {_court(instance)}")
+    if "enum" in schema and not any(_egal_json(instance, e) for e in schema["enum"]):
+        erreurs.append(f"{chemin}: {_court(instance)} hors enum")
     if isinstance(instance, str):
         if "pattern" in schema and not re.search(schema["pattern"], instance):
-            erreurs.append(f"{chemin}: motif {schema['pattern']!r} non respecté")
+            erreurs.append(f"{chemin}: motif {_court(schema['pattern'])} non respecté")
         if "minLength" in schema and len(instance) < schema["minLength"]:
             erreurs.append(f"{chemin}: longueur < {schema['minLength']}")
         if "maxLength" in schema and len(instance) > schema["maxLength"]:
@@ -78,13 +95,13 @@ def valider(instance: Any, schema: dict, chemin: str = "$") -> list[str]:
     if isinstance(instance, dict):
         for req in schema.get("required", []):
             if req not in instance:
-                erreurs.append(f"{chemin}: clé requise absente {req!r}")
+                erreurs.append(f"{chemin}: clé requise absente {_court(req)}")
         props = schema.get("properties", {})
         for k, v in instance.items():
             if k in props:
                 erreurs += valider(v, props[k], f"{chemin}.{k}")
             elif schema.get("additionalProperties") is False:
-                erreurs.append(f"{chemin}: clé supplémentaire interdite {k!r}")
+                erreurs.append(f"{chemin}: clé supplémentaire interdite {_court(k)}")
     if isinstance(instance, list) and "items" in schema:
         for i, v in enumerate(instance):
             erreurs += valider(v, schema["items"], f"{chemin}[{i}]")
@@ -98,12 +115,17 @@ def valider(instance: Any, schema: dict, chemin: str = "$") -> list[str]:
 def valider_enveloppe(instance: Any, schemas: dict[str, dict] | None = None) -> tuple[bool, list[str]]:
     """Valide une enveloppe d'après son champ `schema` (refus si schéma inconnu)."""
     schemas = schemas if schemas is not None else charger_schemas()
-    nom = instance.get("schema") if isinstance(instance, dict) else None
-    if nom not in schemas:
-        return False, [f"schéma inconnu : {nom!r}"]
-    version = instance.get("version") if isinstance(instance, dict) else None
-    cle = f"{nom}@{version}" if f"{nom}@{version}" in schemas else nom
-    err = valider(instance, schemas[cle], str(nom))
+    if not isinstance(instance, dict):
+        return False, ["enveloppe : objet JSON attendu"]
+    nom = instance.get("schema")
+    if not isinstance(nom, str) or nom not in schemas:
+        return False, [f"schéma inconnu : {_court(nom)}"]
+    version = instance.get("version")
+    try:
+        cle = f"{nom}@{version}" if f"{nom}@{version}" in schemas else nom
+    except Exception:  # noqa: BLE001 — version non représentable (entier géant)
+        cle = nom
+    err = valider(instance, schemas[cle], nom)
     return not err, err
 
 
