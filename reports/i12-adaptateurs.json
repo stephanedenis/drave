@@ -1,0 +1,52 @@
+{
+ "schema": "drave.mesure.i12",
+ "version": 1,
+ "jeton": {
+  "sans_jeton_401": true,
+  "mauvais_jeton_403": true,
+  "bon_jeton_200": true,
+  "jeton_non_divulgue": true,
+  "ui_statique_sans_jeton": true
+ },
+ "jeton_ok": 5,
+ "jeton_total": 5,
+ "quota": {
+  "deux_ok": true,
+  "troisieme_429": true,
+  "retry_after": true,
+  "reset_fenetre": true
+ },
+ "quota_ok": 4,
+ "quota_total": 4,
+ "sessions": {
+  "creation": true,
+  "evenement_settled": true,
+  "isolation_2": true,
+  "audit_isole": true,
+  "fermeture": true,
+  "fermee_refusee": true,
+  "executeur_ok": true,
+  "executeur_rejoue": true,
+  "annulation": true,
+  "audit_executeur": true,
+  "permissions_non_elargies": true
+ },
+ "sessions_ok": 11,
+ "sessions_total": 11,
+ "persistance": {
+  "enregistrer": true,
+  "lire_http": true,
+  "rechargement_fidele": true,
+  "candidats_recharges": true,
+  "fichier_non_vide": true
+ },
+ "persistance_ok": 5,
+ "persistance_total": 5,
+ "ttl": {
+  "expiree": true,
+  "borne_sessions": true
+ },
+ "ttl_ok": 2,
+ "ttl_total": 2,
+ "concurrence": true
+}

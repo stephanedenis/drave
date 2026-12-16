@@ -139,6 +139,10 @@ def construire_parseur() -> argparse.ArgumentParser:
     srv = sous.add_parser("serve", help="serveur HTTP local (API + UI)", parents=[commun])
     srv.add_argument("--hote", default="127.0.0.1")
     srv.add_argument("--port", type=int, default=8765)
+    srv.add_argument("--jeton", default=None, help="jeton Bearer (ou DRAVE_API_TOKEN)")
+    srv.add_argument("--limite-requetes", type=int, default=0)
+    srv.add_argument("--fenetre", type=float, default=60.0)
+    srv.add_argument("--socle", default=None, help="fichier JSONL du socle (ou DRAVE_SOCLE)")
     return ap
 
 
@@ -288,7 +292,9 @@ def _executer(args: argparse.Namespace) -> int:
         return shell(json_mode=bool(getattr(args, "json", False)))
     if args.commande == "serve":
         from tools.interfaces import serveur as S
-        S.servir(args.hote, args.port)
+        S.servir(args.hote, args.port, jeton=args.jeton,
+                 limite_requetes=args.limite_requetes, fenetre_s=args.fenetre,
+                 socle_path=args.socle)
         return 0
     req = _construire_requete(args)
     rep = C.executer(req)

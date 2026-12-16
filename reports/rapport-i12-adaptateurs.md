@@ -1,0 +1,101 @@
+# I12 (partiel) — Réseau, sessions et persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5
+
+> **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **partiel — la couche
+> réseau/multi-utilisateur est mesurée ; FUSE et OntoWave restent différés** — **jeton 5/5**
+> (401 sans, 403 faux, 200 vrai, non divulgué, UI statique sans jeton) ; **quota 4/4** (2 ok,
+> 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After`, reset de fenêtre) ; **sessions 11/11** (interaction,
+> exécuteur, isolation, permissions non élargies, rejeu, annulation, audit, fermeture) ;
+> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **concurrence 5/5**.
+>
+> **Dispositif** : CPU seul, bibliothèque standard, sans modèle ; sessions
+> [`sessions.py`](../tools/interactions/sessions.py), serveur
+> [`serveur.py`](../tools/interfaces/serveur.py), routeur
+> [`commandes.py`](../tools/interfaces/commandes.py), mesure
+> [`mesure_i12.py`](../tools/interfaces/mesure_i12.py), tests
+> [`test_i12.py`](../tools/tests/interactions/test_i12.py), porte
+> [`porte-i12.sh`](../tools/porte-i12.sh), JSON brut
+> [`i12-adaptateurs.json`](i12-adaptateurs.json). Fiche :
+> [`I12-adaptateurs-lourds.md`](../docs/pilotage/backlog/I12-adaptateurs-lourds.md).
+
+## Ce qui est mesuré
+
+| famille | résultat | conditions |
+|---|---:|---|
+| **jeton** | **5/5** | serveur avec `jeton="jeton-test-123"` ; `GET /api/v1/sante` |
+| **quota** | **4/4** | `limite_requetes=2`, `fenetre_s=60`, horloge injectée ; 3ᵉ → 429, `Retry-After`, puis reset à +61 s |
+| **sessions** | **11/11** | 2 sessions d'interaction + 3 d'exécution (permissions, état initial, fermeture) |
+| **persistance** | **5/5** | `--socle` JSONL : enregistrer, lire par HTTP, recharger dans un `Socle(chemin)`, décoder fidèle, candidats |
+| **TTL / borne** | **2/2** | `SessionStore(horloge injectée, ttl=10, max=2)` : expirée, `TROP_DE_SESSIONS` |
+| **concurrence** | **5/5** | 5 requêtes HTTP simultanées sur `/api/v1/sante` → 200 |
+
+**Auth** : sans en-tête `Authorization` → **401 `JETON_MANQUANT`** ; mauvais jeton → **403
+`JETON_REFUSE`** ; bon jeton → **200** ; le jeton n'apparaît pas dans la réponse ; la **page
+statique** `/` reste servie sans jeton (l'UI ne contient aucun secret ; l'API est protégée).
+`DRAVE_API_TOKEN` est lu si `--jeton` n'est pas fourni.
+
+**Quota** : fenêtre fixe par client (IP), `429 QUOTA_DEPASSE` avec `Retry-After` ;
+`--limite-requetes 0` (défaut) = illimité pour l'usage local.
+
+**Sessions** : `POST /api/v1/sessions` crée une session `interaction` ou `executeur` (état
+initial optionnel) ; `POST /api/v1/sessions/{id}/evenement` (interaction), `/executer`,
+`/annuler` (exécuteur), `GET /api/v1/sessions`, `/audit`, `DELETE /api/v1/sessions/{id}`.
+Les **permissions sont accordées à la création** et **ne peuvent pas être élargies** par une
+requête (test : session sans permission + `contexte.permissions` → `PERMISSION_REFUSEE`).
+Deux sessions d'interaction gardent des audits séparés ; une session d'exécution réexécute la
+même action sur le même état initial avec le même `execution_id` dans une seconde session ;
+l'annulation restaure l'état ; une session fermée rend `SESSION_INCONNUE`.
+
+**Persistance du socle** : `--socle work/socle.jsonl` (ou `DRAVE_SOCLE`) ; `socle.enregistrer`
+ajoute au JSONL, `socle.lire` retrouve par id (chaque appel recharge le fichier), un
+`Socle(chemin)` neuf décode le texte à l'identique et retrouve le candidat porteur de patch.
+
+## Les contrôles négatifs
+
+- **sans jeton** → 401 `JETON_MANQUANT` ; **mauvais jeton** → 403 `JETON_REFUSE` ;
+- **quota dépassé** → 429 + `Retry-After` ; fenêtre avancée de 61 s → 200 ;
+- **session sans permission** avec permissions demandées dans le corps → `PERMISSION_REFUSEE` ;
+- **session fermée** → `SESSION_INCONNUE` ;
+- **session expirée** → `SESSION_EXPIREE` ; **borne de sessions** → `TROP_DE_SESSIONS` ;
+- **audit isolé** : la session 1 n'a qu'un événement, la session 2 un autre ;
+- **persistance** : un rechargement neuf décode sans perte et garde les candidats.
+
+## Ce qui pourrait le rendre faux
+
+- **magasin en mémoire** : les sessions (interaction/exécution) ne survivent pas au redémarrage
+  du processus ; seul le **socle** est persisté en JSONL (pas les sessions). Un redémarrage
+  ferme toutes les sessions (`SESSION_INCONNUE`), ce qui est un comportement nommé.
+- **un seul processus** : `--limite-requetes` et les sessions ne sont pas partagés entre
+  plusieurs instances ; il faudrait un magasin externe (I12 complet, non fait).
+- **jeton unique** : pas de comptes par utilisateur ni de rôles ; le jeton est global et
+  comparé en clair (pas de HMAC/TLS). TLS et authentification forte sont délégués au reverse
+  proxy ; pas de rotation ni de révocation.
+- **quota par IP** : derrière un proxy, tous les clients partagent l'IP du proxy ; la clé de
+  quota devrait inclure le jeton ou un `X-Forwarded-For` de confiance (non fait).
+- **UI statique** : servie sans jeton ; elle ne contient aucun secret, mais ses appels API
+  échouent en 401 si un jeton est exigé (pas de champ de saisie du jeton dans l'UI à ce stade).
+- **concurrence** : 5 requêtes simultanées seulement ; le socle est sérialisé par un verrou,
+  ce qui évite les écritures concurrentes mais limite le débit.
+
+## Limites nommées (ce qui reste hors du partiel)
+
+- **FUSE** et **OntoWave** ne sont pas implémentés (ni installés) : différés.
+- **TLS**, comptes multi-utilisateurs, rôles, quotas par utilisateur, sessions persistées :
+  non faits (I12 complet).
+- **Pas de stockage atomique** : le JSONL du socle est ajouté sous verrou, sans fichier
+  temporaire ni fsync ; un crash pendant l'écriture peut laisser une ligne partielle.
+
+## Reproduire
+
+```bash
+bash tools/porte-i12.sh
+python3 -m tools.interfaces.mesure_i12 --mesure reports/i12-adaptateurs.json
+```
+
+## Fichiers
+
+- [`tools/interactions/sessions.py`](../tools/interactions/sessions.py) — `SessionStore` (interaction/exécuteur, TTL, borne).
+- [`tools/interfaces/serveur.py`](../tools/interfaces/serveur.py) — jeton, quota, routes sessions, `--socle`.
+- [`tools/interfaces/commandes.py`](../tools/interfaces/commandes.py) — 34 commandes, socle persisté, sessions.
+- [`tools/interfaces/mesure_i12.py`](../tools/interfaces/mesure_i12.py) — mesure.
+- [`tools/tests/interactions/test_i12.py`](../tools/tests/interactions/test_i12.py) — 2 tests.
+- [`tools/porte-i12.sh`](../tools/porte-i12.sh) — porte I12 (partielle).

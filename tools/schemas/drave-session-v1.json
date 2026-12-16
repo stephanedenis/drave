@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/session-v1.json",
+ "title": "drave.session v1",
+ "description": "Une session d'interaction ou d'exécution : création, listing, événement, exécution, annulation, audit, fermeture. Isolation par session, permissions de session, TTL logique, borne du nombre de sessions.",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.session"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["creer", "lister", "evenement", "executer", "annuler", "audit", "fermer"]},
+  "ok": {"type": "boolean"},
+  "session_id": {"type": ["string", "null"]},
+  "genre": {"type": ["string", "null"]},
+  "sessions": {"type": "array"},
+  "etat": {"type": ["object", "null"]},
+  "resultat": {"type": ["object", "null"]},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

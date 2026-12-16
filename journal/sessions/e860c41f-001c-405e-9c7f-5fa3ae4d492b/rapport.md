@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 4.3 h |
+| Durée | 4.4 h |
 | Tours | 8 |
-| Messages | 224 |
-| Appels d'outils | 340 |
-| Fichiers touchés | 93 |
-| Commandes | 198 |
+| Messages | 238 |
+| Appels d'outils | 359 |
+| Fichiers touchés | 99 |
+| Commandes | 207 |
 | Sous-agents | 0 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -350,7 +350,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 
 ### Tour 8 — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
-*7 appels d'outils.* Actions notables :
+*26 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and Rust engine availability
 - bash — Inspect DRVM checkpoints and session status
@@ -359,10 +359,18 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - create_goal
 - todo_write
 - job_output
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-session-v1.json`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sessions.py`
+- bash — Wire session/socle persistence commands into router
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py`
+- read
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py`
+- bash — Pass new server options through console and test sessions gate
+- … et 11 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit du plan autonome puis démarrage A1 (I12 partiel)
+⏵ Attente du commit A1 puis exploration A2 (moteur DRVM)
 
 ## 3. Travail accompli
 
@@ -421,7 +429,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-requete-v1.json` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-reponse-v1.json` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/index.html` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/app.js` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/vues/style.css` | 1 | 0 |
@@ -463,6 +471,12 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-natifs-multisurfaces.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/interactions.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-session-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sessions.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_i12.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i12.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i12.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-adaptateurs.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -506,7 +520,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 158 autres
+- … et 167 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -634,7 +648,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 
 ## 5. Erreurs rencontrées
 
-11 sorties en erreur ou divergentes. Les premières :
+13 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -647,6 +661,8 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - **T7** : ✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions   mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']   promotion True 
 - **T7** : === PORTE I09 — NATIF MULTI-SURFACES (A/B) ===   ❌ tests en échec (voir /tmp/porte-natif-tests.log)         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^ IndexError: index 6 is out of bounds for axis 0 
 - **T8** : 2026-12-16 11:59 EST  M tools/n1_neural_rsn.py  M tools/tests/test_n1_neural_rsn.py -rwxr-xr-x. 2 stephane stephane 3415048 15 déc 11:14 drave-core/target/release/drave  thread 'main' (4140974) panick
+- **T8** : === PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===   ✅ porte sessions verte : création, TTL, borne, genres   ❌ tests en échec (voir /tmp/porte-i12-tests.log) F. ========================================
+- **T8** : === PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===   ✅ porte sessions verte : création, TTL, borne, genres   ❌ tests en échec (voir /tmp/porte-i12-tests.log) F. ========================================
 
 ## 6. Commits
 
@@ -664,4 +680,5 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - Docs — cohérence programme I : roadmap (I01–I08, I10, I11 mesurés ; I09 partiel ; I12 différé), charte, théorie et état" 2>&1 | tail -10
 - Session programme I — vérification finale : 10 portes I vertes, produit/jeux/maths verts, guide et paquet ; I09 partiel, I12 différé" 2>&1 | tail -8
 - Session programme I — plan de travail autonome (A1–A5) indépendant de la session 5bfd42e1, jusqu'à 17 h" 2>&1 | tail -5
+- Programme I — A1/I12 partiel : jeton Bearer, quota 429, sessions isolées (interaction/exécuteur), persistance JSONL du socle ; 5/5 jeton, 4/4 quota, 11/11 sessi
 

@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""sessions.py — A1/I12 : sessions multi-utilisateur (interaction et exécution).
+
+Un **magasin de sessions** isole les états par utilisateur : une session d'interaction porte
+un `Session` de I03 ; une session d'exécution porte un `Executeur` de I04 et son état courant.
+Les **permissions** sont accordées à la création de la session ; une requête ne peut pas les
+élargir. Chaque session a un TTL (horloge injectable pour les tests), le magasin a une borne
+(`max_sessions`) et un compteur d'événements. Une session expirée ou fermée est refusée
+(`SESSION_EXPIREE`, `SESSION_INCONNUE`). Contrat :
+[`docs/produit/interactions.md`](../../docs/produit/interactions.md) ; fiche
+[`I12-adaptateurs-lourds.md`](../../docs/pilotage/backlog/I12-adaptateurs-lourds.md).
+
+Usage :
+  python3 -m tools.interactions.sessions --porte
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import pathlib
+import sys
+import time
+from typing import Any, Callable
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions import executeur as E  # noqa: E402
+from tools.interactions import interaction as I  # noqa: E402
+from tools.interactions.commun import Refus, enveloppe, enveloppe_refus  # noqa: E402
+
+GENRES = ("interaction", "executeur")
+OPERATIONS = ("creer", "lister", "evenement", "executer", "annuler", "audit", "fermer")
+
+
+class SessionStore:
+    """Magasin borné de sessions isolées, avec TTL logique (horloge injectable)."""
+
+    def __init__(self, horloge: Callable[[], float] | None = None,
+                 ttl_s: float = 3600.0, max_sessions: int = 32) -> None:
+        if not isinstance(max_sessions, int) or max_sessions < 1:
+            raise Refus("CONFIG_INVALIDE", "max_sessions doit être un entier >= 1")
+        if not isinstance(ttl_s, (int, float)) or ttl_s <= 0:
+            raise Refus("CONFIG_INVALIDE", "ttl_s doit être > 0")
+        self.horloge = horloge or time.time
+        self.ttl_s = float(ttl_s)
+        self.max_sessions = int(max_sessions)
+        self._seq = 0
+        self._sessions: dict[str, dict] = {}
+
+    # -- enveloppe ---------------------------------------------------------
+    def _env(self, operation: str, ok: bool, **champs: Any) -> dict:
+        out = {"schema": "drave.session", "version": 1, "operation": operation,
+               "ok": bool(ok), "refus": None, "trace": [], "cout": {}}
+        out.update(champs)
+        return out
+
+    def _refus(self, operation: str, code: str, message: str) -> dict:
+        return enveloppe_refus("drave.session", 1, operation, None,
+                               Refus(code, message).vers_dict())
+
+    def _maintenant(self) -> float:
+        return float(self.horloge())
+
+    def _purger(self) -> None:
+        maintenant = self._maintenant()
+        expires = [sid for sid, s in self._sessions.items()
+                   if maintenant - s["dernier"] > s["ttl_s"]]
+        for sid in expires:
+            self._sessions.pop(sid, None)
+
+    def _get(self, session_id: Any) -> dict:
+        if not isinstance(session_id, str) or not session_id:
+            raise Refus("SESSION_INCONNUE", "session_id manquant ou non textuel")
+        s = self._sessions.get(session_id)
+        if s is None:
+            raise Refus("SESSION_INCONNUE", f"session inconnue : {session_id!r}")
+        if self._maintenant() - s["dernier"] > s["ttl_s"]:
+            self._sessions.pop(session_id, None)
+            raise Refus("SESSION_EXPIREE", f"session expirée : {session_id!r}")
+        return s
+
+    # -- opérations --------------------------------------------------------
+    def creer(self, genre: str = "interaction", permissions: list[str] | None = None,
+              max_noeuds: int = 50, ttl_s: float | None = None,
+              etat_initial: dict | None = None) -> dict:
+        try:
+            if genre not in GENRES:
+                raise Refus("GENRE_INCONNU", f"genre inconnu : {genre!r} ({', '.join(GENRES)})")
+            self._purger()
+            if len(self._sessions) >= self.max_sessions:
+                raise Refus("TROP_DE_SESSIONS",
+                            f"limite de {self.max_sessions} sessions atteinte")
+            if permissions is None:
+                permissions = []
+            if not isinstance(permissions, list) or any(not isinstance(p, str) for p in permissions):
+                raise Refus("PERMISSIONS_INVALIDES", "permissions : liste de chaînes attendue")
+            if not isinstance(max_noeuds, int) or isinstance(max_noeuds, bool) or max_noeuds < 1:
+                raise Refus("CONFIG_INVALIDE", "max_noeuds doit être un entier >= 1")
+            if ttl_s is not None and (not isinstance(ttl_s, (int, float)) or ttl_s <= 0):
+                raise Refus("CONFIG_INVALIDE", "ttl_s doit être > 0")
+            self._seq += 1
+            sid = f"sess-{self._seq}"
+            maintenant = self._maintenant()
+            if genre == "interaction":
+                etat: Any = I.Session(max_noeuds=max_noeuds)
+            else:
+                if etat_initial is not None and not isinstance(etat_initial, dict):
+                    raise Refus("ETAT_INVALIDE", "etat initial : objet attendu")
+                etat = {"executeur": E.Executeur(),
+                        "etat": copy.deepcopy(etat_initial) if etat_initial else {}}
+            self._sessions[sid] = {
+                "id": sid, "genre": genre, "cree": maintenant, "dernier": maintenant,
+                "ttl_s": float(ttl_s if ttl_s is not None else self.ttl_s),
+                "permissions": sorted(set(permissions)),
+                "max_noeuds": int(max_noeuds),
+                "etat": etat, "evenements": [], "executions": 0,
+            }
+            s = self._sessions[sid]
+            return self._env("creer", True, session_id=sid, genre=genre,
+                             permissions=list(s["permissions"]),
+                             ttl_s=s["ttl_s"],
+                             trace=[{"etape": "creer", "genre": genre}])
+        except Refus as exc:
+            return self._refus("creer", exc.code, exc.message)
+
+    def lister(self) -> dict:
+        self._purger()
+        maintenant = self._maintenant()
+        sessions = []
+        for sid in sorted(self._sessions):
+            s = self._sessions[sid]
+            sessions.append({"session_id": sid, "genre": s["genre"],
+                             "permissions": list(s["permissions"]),
+                             "age_s": round(maintenant - s["cree"], 3),
+                             "dernier_s": round(maintenant - s["dernier"], 3),
+                             "ttl_s": s["ttl_s"],
+                             "evenements": len(s["evenements"]),
+                             "executions": s["executions"]})
+        return self._env("lister", True, sessions=sessions, n=len(sessions),
+                         trace=[{"etape": "lister", "n": len(sessions)}])
+
+    def evenement(self, session_id: str, evenement: dict) -> dict:
+        try:
+            s = self._get(session_id)
+            if s["genre"] != "interaction":
+                raise Refus("MAUVAIS_GENRE", "session d'exécution : événement refusé")
+            res = s["etat"].evenement(evenement)
+            s["dernier"] = self._maintenant()
+            s["evenements"].append(copy.deepcopy(evenement))
+            if res.get("ok") is False:
+                return self._env("evenement", False, session_id=session_id,
+                                 etat=res.get("etat"), refus=res.get("refus"),
+                                 resultat=res,
+                                 trace=[{"etape": "evenement", "refus": True}])
+            return self._env("evenement", True, session_id=session_id,
+                             etat=res.get("etat"), resultat=res,
+                             trace=[{"etape": "evenement", "ok": True}])
+        except Refus as exc:
+            return self._refus("evenement", exc.code, exc.message)
+
+    def executer(self, session_id: str, action: dict, contexte: dict | None = None) -> dict:
+        try:
+            s = self._get(session_id)
+            if s["genre"] != "executeur":
+                raise Refus("MAUVAIS_GENRE", "session d'interaction : exécution refusée")
+            ctx = dict(contexte or {})
+            # les permissions sont celles de la session ; la requête ne peut pas les élargir
+            ctx["permissions"] = list(s["permissions"])
+            etat = s["etat"]["etat"]
+            res = s["etat"]["executeur"].executer(action, etat, ctx)
+            s["dernier"] = self._maintenant()
+            if res.get("ok"):
+                s["etat"]["etat"] = res.get("etat_apres")
+                s["executions"] += 1
+            return self._env("executer", bool(res.get("ok")), session_id=session_id,
+                             etat=s["etat"]["etat"], resultat=res,
+                             refus=res.get("refus"),
+                             trace=[{"etape": "executer", "ok": bool(res.get("ok"))}])
+        except Refus as exc:
+            return self._refus("executer", exc.code, exc.message)
+
+    def annuler(self, session_id: str, execution_id: str) -> dict:
+        try:
+            s = self._get(session_id)
+            if s["genre"] != "executeur":
+                raise Refus("MAUVAIS_GENRE", "session d'interaction : annulation refusée")
+            res = s["etat"]["executeur"].annuler(execution_id)
+            s["dernier"] = self._maintenant()
+            if res.get("ok"):
+                s["etat"]["etat"] = res.get("etat_apres")
+            return self._env("annuler", bool(res.get("ok")), session_id=session_id,
+                             etat=s["etat"]["etat"], resultat=res,
+                             refus=res.get("refus"))
+        except Refus as exc:
+            return self._refus("annuler", exc.code, exc.message)
+
+    def audit(self, session_id: str) -> dict:
+        try:
+            s = self._get(session_id)
+            if s["genre"] == "interaction":
+                contenu = {"evenements": copy.deepcopy(s["evenements"])}
+            else:
+                contenu = s["etat"]["executeur"].audit()
+            return self._env("audit", True, session_id=session_id, resultat=contenu,
+                             trace=[{"etape": "audit"}])
+        except Refus as exc:
+            return self._refus("audit", exc.code, exc.message)
+
+    def fermer(self, session_id: str) -> dict:
+        try:
+            s = self._get(session_id)
+            self._sessions.pop(s["id"], None)
+            return self._env("fermer", True, session_id=session_id,
+                             trace=[{"etape": "fermer"}])
+        except Refus as exc:
+            return self._refus("fermer", exc.code, exc.message)
+
+
+def porte() -> int:
+    erreurs: list[str] = []
+    horloge = {"t": 1000.0}
+    store = SessionStore(horloge=lambda: horloge["t"], ttl_s=10.0, max_sessions=2)
+    s = store.creer("interaction")
+    if not s["ok"]:
+        erreurs.append(f"création interaction : {s}")
+    else:
+        sid = s["session_id"]
+        r = store.evenement(sid, {"type": "demande", "surface": "jouer case:4",
+                                  "format": "commande-console"})
+        if not (r["ok"] and r["resultat"]["etat"]["statut"] == "settled"):
+            erreurs.append(f"événement interaction : {r.get('refus')}")
+        horloge["t"] += 11
+        if store.evenement(sid, {"type": "interruption"})["refus"]["code"] != "SESSION_EXPIREE":
+            erreurs.append("TTL non appliqué")
+    se = store.creer("executeur", permissions=["partie.jouer"], max_noeuds=5)
+    if not se["ok"]:
+        erreurs.append(f"création executeur : {se}")
+    else:
+        if not store.creer("interaction")["ok"]:
+            erreurs.append("deuxième session refusée")
+        if store.creer("interaction")["refus"]["code"] != "TROP_DE_SESSIONS":
+            erreurs.append("borne de sessions non appliquée")
+    if erreurs:
+        for e in erreurs:
+            print("  ❌", e)
+        return 1
+    print("  ✅ porte sessions verte : création, TTL, borne, genres")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--porte", action="store_true")
+    a = ap.parse_args(argv)
+    if a.porte:
+        return porte()
+    print("usage : --porte (API : tools.interfaces.console exec / serveur)")
+    return 5
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -355,7 +355,7 @@ remplace ni A, ni B, ni N, ni R : il les compose.
 | **I1** | les premiers modules : I11 cas d'usage pilotes (morpion, maths, traduction honnête) · I04 exécuteur · I07 corpus et sondes | ✅ **clos (16/12)** : I11 (morpion 12/12, maths 6/6, traduction honnête, parité 3/3), I04 (10/10 exécutions, effets 10/10, annulations 4/4), I07 (invariance 12/12, sonde format 0,3333, classe 1,0, actions 36/36) | — (I2 : I06 fait, I08 ; I3 : I09) |
 | **I2** | le socle Panini-FS : I06 registre d'objets neutres, dictionnaire versionné, patchs · I08 promotion par le fait et versions | ✅ **clos (16/12)** : I06 (fidélité/déterminisme/traçabilité 10/10, candidats 2, refus 7/7) et I08 (patchs 4→1, ré-encodage 6/6 fidèle, conservatrice, 8/8 refus) | — (I3 : I09 ; I4 : I12) |
 | **I3** | le natif multi-surfaces : I09 ports N1/N2/N3 par format et action, A/B classique vs neuronal | ⚠️ **partiel** : ports et A/B mesurés, négatif écrit (classique 1,0 ; neuronal 1,0/1,0/0,4), φ 12/12 ; `drave-n0` non entraîné (`torch` absent) | brancher le vrai natif quand `torch`/modèle disponibles ; N5 gelé |
-| **I4** | les adaptateurs lourds : I12 FUSE, OntoWave, réseau, multi-utilisateur | ⏳ | plus tard, seulement sur un usage réel mesuré |
+| **I4** | les adaptateurs lourds : I12 FUSE, OntoWave, réseau, multi-utilisateur | ⚠️ **partiel** : réseau/jeton/quota/sessions/persistance mesurés (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5) ; FUSE/OntoWave différés | FUSE/OntoWave/TLS/comptes sur usage réel mesuré |
 
 **Ce que I ne fait pas** : pas de modèle monolithique, pas de course au taux de compression, pas de
 logique dans l'UI, aucun GPU avant I09. Les cinq lois (format = surface ; action jamais exécutée

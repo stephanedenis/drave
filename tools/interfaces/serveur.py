@@ -1,26 +1,30 @@
 #!/usr/bin/env python3
-"""serveur.py — I10 : l'API HTTP JSON et l'UI locale (bibliothèque standard).
+"""serveur.py — I10/I12 : API HTTP JSON, UI locale, jeton, quota, sessions, persistance.
 
-Le serveur expose `GET /` (UI), `GET /app.js`, `GET /style.css`, `GET /api/v1/{sante,version,
-capacites}` et `POST /api/v1/commande`. Il appelle le **même routeur** que la console
-(`commandes.executer`) et applique les garde-fous : écoute sur `127.0.0.1` par défaut, `Host` et
-`Origin` en allowlist, corps borné (1 Mio), `Cache-Control: no-store`, `nosniff`, CSP sans CDN.
-Aucune clé ni logique métier dans l'UI.
-Contrat : [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) ;
-fiche [`I10-interfaces.md`](../../docs/pilotage/backlog/I10-interfaces.md).
+Le serveur expose `GET /` (UI), `GET /app.js`, `GET /style.css`, les routes API
+`/api/v1/{sante,version,capacites,commande,sessions…}`. Il appelle le **même routeur** que la
+console (`commandes.executer`) et applique les garde-fous : écoute `127.0.0.1` par défaut,
+`Host`/`Origin` en allowlist, corps borné (1 Mio), `Cache-Control: no-store`, `nosniff`, CSP
+sans CDN, jeton **optionnel** `DRAVE_API_TOKEN` (401 manquant / 403 faux), quota de débit
+optionnel (429 + `Retry-After`). Les sessions et le socle persisté (`--socle JSONL`) sont
+multi-utilisateur et isolés. Aucune clé ni logique métier dans l'UI.
+Guide : [`docs/produit/interactions.md`](../../docs/produit/interactions.md) ; fiche
+[`I12-adaptateurs-lourds.md`](../../docs/pilotage/backlog/I12-adaptateurs-lourds.md).
 
 Usage :
   python3 -m tools.interfaces.serveur --port 8765
-  curl -s http://127.0.0.1:8765/api/v1/sante
-  curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
-       -H 'Content-Type: application/json' \
-       -d '{"commande":"sante","params":{}}'
+  python3 -m tools.interfaces.serveur --port 8765 --jeton secret --limite-requetes 120
+  python3 -m tools.interfaces.serveur --port 8765 --socle work/socle.jsonl
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
+import re
+import threading
+import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
@@ -35,6 +39,7 @@ TYPES_STATIQUES = {
     "/app.js": ("app.js", "application/javascript; charset=utf-8"),
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
+RE_SESSION = re.compile(r"^/api/v1/sessions/([^/]+)(?:/(evenement|executer|annuler|audit))?$")
 
 
 def _nom_hote(valeur: str) -> str:
@@ -76,8 +81,53 @@ class Handler(BaseHTTPRequestHandler):
             return False
         return u.scheme == "http" and (u.hostname or "").lower() in HOSTS_AUTORISES
 
+    def _jeton_verifie(self) -> tuple[bool, tuple[int, str, str] | None]:
+        jeton = getattr(self.server, "jeton", None)
+        if not jeton:
+            return True, None
+        entete = self.headers.get("Authorization")
+        if not entete or not entete.startswith("Bearer "):
+            return False, (401, "JETON_MANQUANT", "en-tête Authorization Bearer requis")
+        if entete[len("Bearer "):] != jeton:
+            return False, (403, "JETON_REFUSE", "jeton refusé")
+        return True, None
+
+    def _quota_verifie(self) -> tuple[bool, tuple[int, str, str, dict] | None]:
+        limite = int(getattr(self.server, "limite_requetes", 0) or 0)
+        if limite <= 0:
+            return True, None
+        fenetre = float(getattr(self.server, "fenetre_s", 60.0) or 60.0)
+        cle = (self.client_address[0] if self.client_address else "?")
+        maintenant = float(self.server.horloge())
+        verrou = self.server.verrou_comptes
+        with verrou:
+            debut, compte = self.server.comptes.get(cle, (maintenant, 0))
+            if maintenant - debut >= fenetre:
+                debut, compte = maintenant, 0
+            if compte >= limite:
+                retry = max(1, int(fenetre - (maintenant - debut)))
+                return False, (429, "QUOTA_DEPASSE",
+                               f"quota de {limite} requêtes/{int(fenetre)} s atteint",
+                               {"Retry-After": str(retry)})
+            self.server.comptes[cle] = (debut, compte + 1)
+        return True, None
+
+    def _pipeline_api(self) -> bool:
+        ok, err = self._jeton_verifie()
+        if not ok:
+            code, refus_code, message = err
+            self._send(code, _refus_json(refus_code, message))
+            return False
+        ok, err2 = self._quota_verifie()
+        if not ok:
+            code, refus_code, message, extra = err2
+            self._send(code, _refus_json(refus_code, message), extra=extra)
+            return False
+        return True
+
     # -- envoi -------------------------------------------------------------
-    def _send(self, code: int, corps: Any, ctype: str = "application/json; charset=utf-8") -> None:
+    def _send(self, code: int, corps: Any, ctype: str = "application/json; charset=utf-8",
+              extra: dict | None = None) -> None:
         if isinstance(corps, (dict, list)):
             data = json.dumps(corps, ensure_ascii=False).encode("utf-8")
         elif isinstance(corps, str):
@@ -95,11 +145,39 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; script-src 'self'; style-src 'self'; "
                          "img-src 'self'; connect-src 'self'")
+        if extra:
+            for k, v in extra.items():
+                self.send_header(str(k), str(v))
         if code >= 400:
             self.send_header("Connection", "close")
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(data)
+
+    def _lire_json(self) -> tuple[dict | None, tuple[int, dict] | None]:
+        try:
+            longueur = int(self.headers.get("Content-Length") or "0")
+        except ValueError:
+            longueur = -1
+        if longueur < 0:
+            return None, (400, _refus_json("REQUETE_INVALIDE", "Content-Length invalide"))
+        if longueur > MAX_CORPS:
+            return None, (413, _refus_json("CORPS_TROP_GRAND", f"corps > {MAX_CORPS} octets"))
+        if longueur == 0:
+            return None, (400, _refus_json("REQUETE_INVALIDE", "corps vide"))
+        try:
+            brut = self.rfile.read(longueur).decode("utf-8")
+            payload = json.loads(brut)
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            return None, (400, _refus_json("REQUETE_INVALIDE", f"JSON illisible : {exc}"))
+        if not isinstance(payload, dict):
+            return None, (400, _refus_json("REQUETE_INVALIDE", "objet JSON attendu"))
+        return payload, None
+
+    def _commander(self, commande: str, params: dict) -> None:
+        rep = C.executer({"schema": C.SCHEMA_REQUETE, "version": 1,
+                          "commande": commande, "params": params})
+        self._send(C.code_http(rep), rep)
 
     # -- GET ---------------------------------------------------------------
     def do_GET(self) -> None:  # noqa: N802
@@ -116,15 +194,22 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._send(200, texte, ctype)
             return
+        if not self._pipeline_api():
+            return
         routes = {
-            "/api/v1/sante": "sante",
-            "/api/v1/version": "version",
-            "/api/v1/capacites": "capacites",
+            "/api/v1/sante": ("sante", {}),
+            "/api/v1/version": ("version", {}),
+            "/api/v1/capacites": ("capacites", {}),
+            "/api/v1/sessions": ("session.lister", {}),
         }
         if chemin in routes:
-            rep = C.executer({"schema": C.SCHEMA_REQUETE, "version": 1,
-                              "commande": routes[chemin], "params": {}})
-            self._send(C.code_http(rep), rep)
+            commande, params = routes[chemin]
+            self._commander(commande, params)
+            return
+        m = RE_SESSION.match(chemin)
+        if m and m.group(2) == "audit":
+            sid = urllib.parse.unquote(m.group(1))
+            self._commander("session.audit", {"session_id": sid})
             return
         self._send(404, _refus_json("CHEMIN_INCONNU", f"chemin inconnu : {chemin}"))
 
@@ -136,46 +221,89 @@ class Handler(BaseHTTPRequestHandler):
         if not self._origine_ok():
             self._send(403, _refus_json("ORIGINE_REFUSEE", "en-tête Origin non autorisé"))
             return
+        if not self._pipeline_api():
+            return
         chemin = urllib.parse.urlsplit(self.path).path
-        if chemin != "/api/v1/commande":
-            self._send(404, _refus_json("CHEMIN_INCONNU", f"chemin inconnu : {chemin}"))
+        payload, err = self._lire_json()
+        if err is not None:
+            self._send(err[0], err[1])
             return
-        try:
-            longueur = int(self.headers.get("Content-Length") or "0")
-        except ValueError:
-            longueur = -1
-        if longueur < 0:
-            self._send(400, _refus_json("REQUETE_INVALIDE", "Content-Length invalide"))
+        if chemin == "/api/v1/commande":
+            rep = C.executer(payload)
+            self._send(C.code_http(rep), rep)
             return
-        if longueur > MAX_CORPS:
-            self._send(413, _refus_json("CORPS_TROP_GRAND",
-                                        f"corps > {MAX_CORPS} octets"))
+        if chemin == "/api/v1/sessions":
+            self._commander("session.creer", payload)
             return
-        if longueur == 0:
-            self._send(400, _refus_json("REQUETE_INVALIDE", "corps vide"))
+        m = RE_SESSION.match(chemin)
+        if m and m.group(2) in ("evenement", "executer", "annuler"):
+            sid = urllib.parse.unquote(m.group(1))
+            action = m.group(2)
+            if action == "evenement":
+                evt = payload.get("evenement", payload)
+                self._commander("session.evenement", {"session_id": sid, "evenement": evt})
+                return
+            if action == "executer":
+                params = {"session_id": sid, "action": payload.get("action")}
+                if "contexte" in payload:
+                    params["contexte"] = payload["contexte"]
+                self._commander("session.executer", params)
+                return
+            if action == "annuler":
+                self._commander("session.annuler",
+                                {"session_id": sid,
+                                 "execution_id": payload.get("execution_id")})
+                return
+        self._send(404, _refus_json("CHEMIN_INCONNU", f"chemin inconnu : {chemin}"))
+
+    # -- DELETE ------------------------------------------------------------
+    def do_DELETE(self) -> None:  # noqa: N802
+        if not self._hote_ok():
+            self._send(403, _refus_json("HOTE_REFUSE", "en-tête Host non autorisé"))
             return
-        try:
-            brut = self.rfile.read(longueur).decode("utf-8")
-            payload = json.loads(brut)
-        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            self._send(400, _refus_json("REQUETE_INVALIDE", f"JSON illisible : {exc}"))
+        if not self._origine_ok():
+            self._send(403, _refus_json("ORIGINE_REFUSEE", "en-tête Origin non autorisé"))
             return
-        if not isinstance(payload, dict):
-            self._send(400, _refus_json("REQUETE_INVALIDE", "objet JSON attendu"))
+        if not self._pipeline_api():
             return
-        rep = C.executer(payload)
-        self._send(C.code_http(rep), rep)
+        chemin = urllib.parse.urlsplit(self.path).path
+        m = RE_SESSION.match(chemin)
+        if m and m.group(2) is None:
+            sid = urllib.parse.unquote(m.group(1))
+            self._commander("session.fermer", {"session_id": sid})
+            return
+        self._send(404, _refus_json("CHEMIN_INCONNU", f"chemin inconnu : {chemin}"))
 
 
-def creer_serveur(hote: str = "127.0.0.1", port: int = 0) -> ThreadingHTTPServer:
-    """Crée un serveur (port 0 = port éphémère) ; l'appelant le démarre et l'arrête."""
-    return ThreadingHTTPServer((hote, port), Handler)
+def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
+                  limite_requetes: int = 0, fenetre_s: float = 60.0,
+                  socle_path: str | None = None,
+                  horloge: Any = None) -> ThreadingHTTPServer:
+    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle optionnels."""
+    if socle_path is not None:
+        C.configurer(socle_path=socle_path)
+    srv = ThreadingHTTPServer((hote, port), Handler)
+    srv.jeton = jeton or None
+    srv.limite_requetes = int(limite_requetes or 0)
+    srv.fenetre_s = float(fenetre_s or 60.0)
+    srv.comptes = {}
+    srv.verrou_comptes = threading.Lock()
+    srv.horloge = horloge or time.time
+    srv.daemon_threads = True
+    return srv
 
 
-def servir(hote: str = "127.0.0.1", port: int = 8765) -> None:
-    s = creer_serveur(hote, port)
-    print(f"drave-interfaces sur http://{hote}:{s.server_address[1]} · API /api/v1 · UI /",
-          flush=True)
+def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
+           limite_requetes: int = 0, fenetre_s: float = 60.0,
+           socle_path: str | None = None) -> None:
+    if jeton is None:
+        jeton = os.environ.get("DRAVE_API_TOKEN") or None
+    if socle_path is None:
+        socle_path = os.environ.get("DRAVE_SOCLE") or None
+    s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
+                      fenetre_s=fenetre_s, socle_path=socle_path)
+    print(f"drave-interfaces sur http://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
+          + (" · jeton requis" if jeton else ""), flush=True)
     try:
         s.serve_forever()
     except KeyboardInterrupt:
@@ -188,8 +316,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--hote", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--jeton", default=None, help="jeton Bearer (ou DRAVE_API_TOKEN)")
+    ap.add_argument("--limite-requetes", type=int, default=0,
+                    help="quota par fenêtre et par client (0 = illimité)")
+    ap.add_argument("--fenetre", type=float, default=60.0, help="fenêtre du quota en secondes")
+    ap.add_argument("--socle", default=None, help="fichier JSONL du socle (ou DRAVE_SOCLE)")
     a = ap.parse_args(argv)
-    servir(a.hote, a.port)
+    servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
+           fenetre_s=a.fenetre, socle_path=a.socle)
     return 0
 
 

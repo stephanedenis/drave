@@ -8904,3 +8904,306 @@ Created file
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('- **Heartbeat** : 2026-12-16 11:22 EST','- **Heartbeat** : 2026-12-16 12:00 EST')\ns=s.replace('- **Prochaine action** : I09 … [972 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-198]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du goal autonome et de la file A1–A5
+
+- **create_goal** `{"objective": "Exécuter le plan de travail autonome de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1 : A1 I12 partiel (réseau, jeton, quota, sessions, persistance), A2 I09 renforcé (moteur DRVM/Rust si exploitable), A3 I07 robustesse (corpus élargi, folds mult … [223 caractères tronqués]`
+
+> **Objectif** (create) : Exécuter le plan de travail autonome de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1 : A1 I12 partiel (réseau, jeton, quota, sessions, persistance), A2 I09 renforcé (moteur DRVM/Rust si exploitable), A3 I07 robustesse (corpus élargi, folds multiples), A4 parité étendue (interface), A5 vérification finale et clôture ; chaque item mesuré, fiché, commité, avec état/backlog à jour ; si bloqué, nommer et prendre l'item suivant (repli A6–A8).
+
+
+  ```
+{"goal":{"id":"goal-46e3a38c-aa77-4463-8a67-6ac6bbd4a70b","revision":1,"objective":"Exécuter le plan de travail autonome de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1 : A1 I12 partiel (réseau, jeton, quota, sessions, persistance), A2 I09 renforcé (moteur DRVM/Rust si exploitable), A3 I07 robustesse (corpus élargi, folds multiples), A4 parité étendue (interface), A5 vérification finale et clôture ; chaque item mesuré, fiché, commité, avec état/backlog à jour ; si bloqué, nommer et prendre l'item suivant (repli A6–A8).","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **todo_write** `{"todos": [{"content": "A1 — I12 partiel : sessions, persistance JSONL, jeton, quota, tests, porte, fiche", "status": "in_progress"}, {"content": "A2 — I09 renforcé : tester le moteur DRVM/Rust (A/B réel ou blocage nommé)", "status": "pending"}, {"content": "A3 — I07 robustesse : corpus 60 docs, 3 c … [353 caractères tronqués]`
+
+  ```
+Updated todo list: 5 pending, 1 in progress, 0 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit du plan autonome puis démarrage A1 (I12 partiel)
+
+- **job_output** `{"job_id": "bash-198", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 dc7e22363] Session programme I — plan de travail autonome (A1–A5) indépendant de la session 5bfd42e1, jusqu'à 17 h
+ 15 files changed, 589 insertions(+), 44 deletions(-)
+ create mode 100644 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Implémentation des sessions multi-utilisateur et de la persistance du socle
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-session-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/session-v1.json\",\n \"title\": \"drave.session v1\",\n \"description\": \"Une s … [993 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-session-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sessions.py", "content": "#!/usr/bin/env python3\n\"\"\"sessions.py — A1/I12 : sessions multi-utilisateur (interaction et exécution).\n\nUn **magasin de sessions** isole les états par utilisateur : une session d'intera … [12660 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sessions.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Branchement des sessions, du jeton et de la persistance dans le routeur/serveur
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''import argparse\nimport json\nimport pathlib\nimport sys''','''import argparse\nimport json\nimport os\nimport pathlib\nimport sys\nimport threading''')\n … [6342 caractères tronqués]`
+
+  ```
+✅ porte commandes verte : 34 commandes, enveloppe et codes
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Réécriture du serveur avec jeton, quota, routes de sessions et persistance
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "content": "#!/usr/bin/env python3\n\"\"\"serveur.py — I10/I12 : API HTTP JSON, UI locale, jeton, quota, sessions, persistance.\n\nLe serveur expose `GET /` (UI), `GET /app.js`, `GET /style.css`, les routes  … [14638 caractères tronqués]`
+
+  ```
+Error: cannot write "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py": file changed since it was read — re-read the file, then retry
+  ```
+
+### 🤖 Assistant
+
+⏵ Relecture de `serveur.py` avant réécriture (A1)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "limit": 40}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """serveur.py — I10 : l'API HTTP JSON et l'UI locale (bibliothèque standard).
+3: 
+4: Le serveur expose `GET /` (UI), `GET /app.js`, `GET /style.css`, `GET /api/v1/{sante,version,
+5: capacites}` et `POST /api/v1/commande`. Il appelle le **même routeur** que la console
+6: (`commandes.executer`) et applique les garde-fous : écoute sur `127.0.0.1` par défaut, `Host` et
+7: `Origin` en allowlist, corps borné (1 Mio), `Cache-Control: no-store`, `nosniff`, CSP sans CDN.
+8: Aucune clé ni logique métier dans l'UI.
+9: Contrat : [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) ;
+10: fiche [`I10-interfaces.md`](../../docs/pilotage/backlog/I10-interfaces.md).
+11: 
+12: Usage :
+13:   python3 -m tools.interfaces.serveur --port 8765
+14:   curl -s http://127.0.0.1:8765/api/v1/sante
+15:   curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
+16:        -H 'Content-Type: application/json' \
+17:        -d '{"commande":"sante","params":{}}'
+18: """
+19: from __future__ import annotations
+20: 
+21: import argparse
+22: import j
+… [705 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py", "content": "#!/usr/bin/env python3\n\"\"\"serveur.py — I10/I12 : API HTTP JSON, UI locale, jeton, quota, sessions, persistance.\n\nLe serveur expose `GET /` (UI), `GET /app.js`, `GET /style.css`, les routes  … [14637 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Options `serve` (jeton/quota/socle) et tests des sessions/auth
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/console.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    srv = sous.add_parser(\"serve\", help=\"serveur HTTP local (API + UI)\", parents=[commun])\n    srv.add_argument(\"--hote\", default=\"127.0.0.1\")\n    … [1057 caractères tronqués]`
+
+  ```
+drave-interactions 0.1.0
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Mesure, tests et porte I12 (jeton, quota, sessions, persistance)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_i12.py", "content": "#!/usr/bin/env python3\n\"\"\"mesure_i12.py — A1/I12 : jeton, quota, sessions isolées, persistance du socle.\n\nMesure par de vrais appels HTTP sur un serveur éphémère (`127.0.0.1`, port 0) :  … [14118 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_i12.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i12.py", "content": "#!/usr/bin/env python3\n\"\"\"test_i12.py — A1/I12 : jeton, quota, sessions, persistance, TTL.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nimport unittest\n\ … [1631 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i12.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i12.sh", "content": "#!/bin/bash\n# porte-i12.sh — A1/I12 : jeton, quota, sessions isolées, persistance du socle.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===\"\npython3 -m to … [521 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i12.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-i12.sh; bash tools/porte-i12.sh; python3 -m tools.interfaces.mesure_i12 --mesure reports/i12-adaptateurs.json", "description": "Run I12 gate and measurement"}`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ❌ tests en échec (voir /tmp/porte-i12-tests.log)
+F.
+======================================================================
+FAIL: test_mesure_complete (tools.tests.interactions.test_i12.TestI12.test_mesure_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i12.py", line 39, in test_mesure_complete
+    self.assertTrue(ok, erreurs)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: False is not true : ['sessions.executeur_ok faux', 'sessions.executeur_rejoue faux', 'sessions.annulation faux', 'persistance.enregistrer faux']
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.157s
+
+FAILED (failures=1)
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 8/11 · persistance 0/1 · TTL 2/2 · concurrence True
+  écrit : reports/i12-adaptateurs.json
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Correction de l'état initial des sessions d'exécution et du chemin de persistance
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/sessions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def creer(self, genre: str = \"interaction\", permissions: list[str] | None = None,\n              max_noeuds: int = 50, ttl_s: float | None = None)  … [4093 caractères tronqués]`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ❌ tests en échec (voir /tmp/porte-i12-tests.log)
+F.
+======================================================================
+FAIL: test_mesure_complete (tools.tests.interactions.test_i12.TestI12.test_mesure_complete)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i12.py", line 39, in test_mesure_complete
+    self.assertTrue(ok, erreurs)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+AssertionError: False is not true : ['sessions.executeur_rejoue faux']
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.170s
+
+FAILED (failures=1)
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 10/11 · persistance 5/5 · TTL 2/2 · concurrence True
+  écrit : reports/i12-adaptateurs.json
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Correction du contrôle de rejeu (deux sessions au même état initial)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_i12.py'); s=p.read_text(encoding='utf-8')\nold='''        st, hs, brut = MI.http_req(\n            port, \"POST\", f\"/api/v1/sessions/{sidx}/executer\",\n            {\"action\": act, \"etat\": etat}, entetes=h … [1519 caractères tronqués]`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2
+✅ porte I12 verte
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 11/11 · persistance 5/5 · TTL 2/2 · concurrence True
+  écrit : reports/i12-adaptateurs.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Fiche de résultat I12 et intégration backlog/roadmap/guide
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_i12.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        etat1 = (json.loads(MI._canon(json.dumps(r))) if False else\n                 r.get(\"resultat\", {}).get(\"etat\"))''', '''        etat1 = r.get … [207 caractères tronqués]`
+
+  ```
+2026-12-16 12:05 EST
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-adaptateurs.md", "content": "# I12 (partiel) — Réseau, sessions et persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5\n\n> **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **part … [6336 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-adaptateurs.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ A1 — Mise à jour guide, backlog, roadmap et état pour I12 partiel
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# I12 fiche\nrep('docs/pilotag … [10688 caractères tronqués]`
+
+  ```
+1998 docs/pilotage/en-cours.md
+  en-cours · 1998 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I09, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification A1 (portes I12/I10, docs) et commit
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\nbash tools/porte-i12.sh >/tmp/pi12 2>&1; echo \"I12: $(tail -1 /tmp/pi12)\"\nbash tools/porte-interfaces.sh >/tm … [260 caractères tronqués]`
+
+  ```
+I12: ✅ porte I12 verte
+I10: ✅ porte interfaces verte
+  revue de documentation · 1091 fiche(s) · 1576 JSON · 155 doc(s) · 110 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2366 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6437 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A1 — I12 partiel (réseau, sessions, jeton, quota, persistance)
+
+- **bash** `{"command": "git add tools/interactions/sessions.py tools/schemas/drave-session-v1.json tools/interfaces/mesure_i12.py tools/interfaces/serveur.py tools/interfaces/commandes.py tools/interfaces/console.py tools/tests/interactions/test_i12.py tools/porte-i12.sh reports/rapport-i12-adaptateurs.md repo … [793 caractères tronqués]`

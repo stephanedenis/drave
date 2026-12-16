@@ -131,7 +131,7 @@ contrat, donc pas de porte ni de contrôle négatif.
 | **I09** | partiel | I07 (dure), I08 (dure), N1 (acquis) | — | — | [I09-natifs-multisurfaces.md](I09-natifs-multisurfaces.md) |
 | **I10** | mesurée | I01 (dure), I02 (dure), I03 (dure) | — | I11, I12 | [I10-interfaces.md](I10-interfaces.md) |
 | **I11** | mesurée | I01 (dure), I02 (dure), I03 (dure), I10 (dure) | — | — | [I11-cas-usage-pilotes.md](I11-cas-usage-pilotes.md) |
-| **I12** | spécifiée | I06 (dure), I10 (dure) | — | — | [I12-adaptateurs-lourds.md](I12-adaptateurs-lourds.md) |
+| **I12** | partiel | I06 (dure), I10 (dure) | — | — | [I12-adaptateurs-lourds.md](I12-adaptateurs-lourds.md) |
 
 ## 4. Les défauts trouvés le 2026-10-29
 
@@ -182,7 +182,7 @@ négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie 
 | **A6.2** | partiel | `A6` est le programme, pas une arête ; le MoE 18,56 Go **tourne** (17,3 Go lus = le chargement) ; aucun blocage | le **flux** (le joint réel du graphe) |
 | **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
 | **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
-| **I12** | spécifiée | `I06` et `I10` mesurées ; P3 différé (adaptateurs lourds) | sur un usage réel mesuré seulement |
+| **I12** | partiel | réseau/jeton/quota/sessions/persistance mesurés ; FUSE et OntoWave restent différés | FUSE/OntoWave/TLS/comptes sur usage réel mesuré |
 | **I09** | partiel | `I07`, `I08`, `N1` mesurées ; le banc A/B est livré, `drave-n0` reste à entraîner (`torch` absent) | brancher le vrai modèle natif et rejouer l'A/B ; N5 gelé |
 
 **Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource

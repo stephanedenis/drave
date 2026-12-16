@@ -21405,3 +21405,33 @@ N1 neural RSN : 5/5 tests (sans torch)
 ⏵ Attente (10 min) des SFT grand naturels
 
 - **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -2 work/n1-neural/logs/sft_q28_nat_grand_continue_24000.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_16000.log; tail -4 work/n1-neural/nuit.log", "description": "Wait and check grand training … [34 caractères tronqués]`
+
+  ```
+12:05:25
+pas 17900 · perte 0.0787 · 2541s
+pas 18000 · perte 0.0543 · 2555s
+pas 10500 · perte 0.0734 · 1723s
+[2026-12-16 11:36:00] eval q28_nat_continue_template_lexical rc=0 }
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+  ```
+
+### 🤖 Assistant
+
+⏵ Test du corpus réel et préparation de la synthèse JSON naturelle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('tools/tests/test_n1_neural_rsn.py'); t=p.read_text()\nold='''def main():\n    test_compact()\n    test_corpus_lexical()\n    test_questions_qa()\n    test_riche()\n    test_natur … [3202 caractères tronqués]`
+
+  ```
+N1 neural RSN : 6/6 tests (sans torch)
+12:05:39
+pas 18000 · perte 0.0543 · 2555s
+pas 10600 · perte 0.1269 · 1740s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — fin des SFT grand naturels
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_24000.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_16000.log; tail -4 work/n1-neural/nuit.log", "description": "Check grand natural SFT compl … [28 caractères tronqués]`

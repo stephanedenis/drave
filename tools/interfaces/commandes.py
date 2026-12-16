@@ -17,8 +17,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pathlib
 import sys
+import threading
 from typing import Any, Callable
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
@@ -35,6 +37,7 @@ from tools.cas_usage import morpion as MOR  # noqa: E402
 from tools.cas_usage import traduction as TRAD  # noqa: E402
 from tools.interactions import executeur as EX  # noqa: E402
 from tools.interactions import promotion as PRO  # noqa: E402
+from tools.interactions import sessions as SES  # noqa: E402
 from tools.interactions import socle as SOC  # noqa: E402
 
 VERSION = "0.1.0"
@@ -44,6 +47,26 @@ CLES_REQUETE = {"schema", "version", "commande", "params", "trace"}
 CODES_USAGE = {"REQUETE_INVALIDE", "COMMANDE_INCONNUE", "PARAMS_INVALIDE"}
 CODES_DEPENDANCE = {"DEPENDANCE_ABSENTE", "PROFESSEUR_INDISPONIBLE", "CLE_ABSENTE"}
 STATUTS = ("ok", "refus", "indisponible", "erreur")
+
+_SOCLE_PATH: str | None = os.environ.get("DRAVE_SOCLE") or None
+_STORE: SES.SessionStore = SES.SessionStore()
+_VERROU_SOCLE = threading.Lock()
+
+
+def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None = None,
+               reinitialiser_store: bool = False) -> None:
+    """Configure le socle persisté et le magasin de sessions (serveur, tests)."""
+    global _SOCLE_PATH, _STORE
+    if socle_path is not None:
+        _SOCLE_PATH = str(socle_path) if str(socle_path) else None
+    if store is not None:
+        _STORE = store
+    elif reinitialiser_store:
+        _STORE = SES.SessionStore()
+
+
+def _socle() -> SOC.Socle:
+    return SOC.Socle(chemin=_SOCLE_PATH) if _SOCLE_PATH else SOC.Socle()
 
 
 def _params(params: Any, requis: tuple[str, ...] = (), optionnels: tuple[str, ...] = ()) -> dict:
@@ -175,22 +198,25 @@ def _cmd_executeur_executer(p: dict) -> dict:
 
 def _cmd_socle_enregistrer(p: dict) -> dict:
     _params(p, requis=("texte",), optionnels=("langue", "source"))
-    return SOC.Socle().enregistrer(p["texte"], langue=p.get("langue"), source=p.get("source"))
+    with _VERROU_SOCLE:
+        return _socle().enregistrer(p["texte"], langue=p.get("langue"), source=p.get("source"))
 
 
 def _cmd_socle_decoder(p: dict) -> dict:
     _params(p, requis=("objet",))
-    return SOC.Socle().decoder(p["objet"])
+    with _VERROU_SOCLE:
+        return _socle().decoder(p["objet"])
 
 
 def _cmd_socle_diff(p: dict) -> dict:
     _params(p, requis=("a", "b"))
-    return SOC.Socle().diff(p["a"], p["b"])
+    with _VERROU_SOCLE:
+        return _socle().diff(p["a"], p["b"])
 
 
 def _cmd_socle_version(p: dict) -> dict:
     _params(p, optionnels=("dictionnaire",))
-    s = SOC.Socle()
+    s = _socle()
     return s.versionner(p.get("dictionnaire")) if p.get("dictionnaire") is not None else s.versionner()
 
 
@@ -198,38 +224,86 @@ def _cmd_socle_candidats(p: dict) -> dict:
     _params(p, requis=("textes",))
     if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
         raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
-    s = SOC.Socle()
-    for t in p["textes"]:
-        r = s.enregistrer(t)
-        if not r["ok"]:
-            return r
-    return s.candidats()
+    with _VERROU_SOCLE:
+        s = _socle()
+        for t in p["textes"]:
+            r = s.enregistrer(t)
+            if not r["ok"]:
+                return r
+        return s.candidats()
 
 
 def _cmd_promotion_detecter(p: dict) -> dict:
     _params(p, requis=("textes",), optionnels=("min_contenus",))
     if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
         raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
-    s = SOC.Socle()
-    for t in p["textes"]:
-        r = s.enregistrer(t)
-        if not r["ok"]:
-            return r
-    return PRO.detecter_candidats(s, min_contenus=p.get("min_contenus", 2))
+    with _VERROU_SOCLE:
+        s = _socle()
+        for t in p["textes"]:
+            r = s.enregistrer(t)
+            if not r["ok"]:
+                return r
+        return PRO.detecter_candidats(s, min_contenus=p.get("min_contenus", 2))
 
 
 def _cmd_promotion_promouvoir(p: dict) -> dict:
     _params(p, requis=("textes", "ecart", "fait"), optionnels=("cible", "reference_git", "min_contenus"))
     if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
         raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
-    s = SOC.Socle()
-    for t in p["textes"]:
-        r = s.enregistrer(t)
-        if not r["ok"]:
-            return r
-    return PRO.promouvoir(s, p["ecart"], p["fait"], cible=p.get("cible", "nipada"),
-                          reference_git=p.get("reference_git"),
-                          min_contenus=p.get("min_contenus", 2))
+    with _VERROU_SOCLE:
+        s = _socle()
+        for t in p["textes"]:
+            r = s.enregistrer(t)
+            if not r["ok"]:
+                return r
+        return PRO.promouvoir(s, p["ecart"], p["fait"], cible=p.get("cible", "nipada"),
+                              reference_git=p.get("reference_git"),
+                              min_contenus=p.get("min_contenus", 2))
+
+
+def _cmd_socle_lire(p: dict) -> dict:
+    _params(p, requis=("id",))
+    with _VERROU_SOCLE:
+        return _socle().lire(p["id"])
+
+
+def _cmd_session_creer(p: dict) -> dict:
+    _params(p, optionnels=("genre", "permissions", "max_noeuds", "ttl_s", "etat"))
+    return _STORE.creer(genre=p.get("genre", "interaction"),
+                        permissions=p.get("permissions", []),
+                        max_noeuds=p.get("max_noeuds", 50),
+                        ttl_s=p.get("ttl_s"),
+                        etat_initial=p.get("etat"))
+
+
+def _cmd_session_lister(p: dict) -> dict:
+    _params(p)
+    return _STORE.lister()
+
+
+def _cmd_session_evenement(p: dict) -> dict:
+    _params(p, requis=("session_id", "evenement"))
+    return _STORE.evenement(p["session_id"], p["evenement"])
+
+
+def _cmd_session_executer(p: dict) -> dict:
+    _params(p, requis=("session_id", "action"), optionnels=("contexte",))
+    return _STORE.executer(p["session_id"], p["action"], p.get("contexte"))
+
+
+def _cmd_session_annuler(p: dict) -> dict:
+    _params(p, requis=("session_id", "execution_id"))
+    return _STORE.annuler(p["session_id"], p["execution_id"])
+
+
+def _cmd_session_audit(p: dict) -> dict:
+    _params(p, requis=("session_id",))
+    return _STORE.audit(p["session_id"])
+
+
+def _cmd_session_fermer(p: dict) -> dict:
+    _params(p, requis=("session_id",))
+    return _STORE.fermer(p["session_id"])
 
 
 COMMANDES: dict[str, Callable[[dict], dict]] = {
@@ -259,6 +333,14 @@ COMMANDES: dict[str, Callable[[dict], dict]] = {
     "socle.candidats": _cmd_socle_candidats,
     "promotion.detecter": _cmd_promotion_detecter,
     "promotion.promouvoir": _cmd_promotion_promouvoir,
+    "socle.lire": _cmd_socle_lire,
+    "session.creer": _cmd_session_creer,
+    "session.lister": _cmd_session_lister,
+    "session.evenement": _cmd_session_evenement,
+    "session.executer": _cmd_session_executer,
+    "session.annuler": _cmd_session_annuler,
+    "session.audit": _cmd_session_audit,
+    "session.fermer": _cmd_session_fermer,
 }
 
 
