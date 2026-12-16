@@ -21903,3 +21903,257 @@ test_corpus_d
 ⏵ Documentation vague 21 (A263/A269/A270/A271) et commit avec correction d'horodatage
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A252/A2 … [3431 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1986 docs/pilotage/en-cours.md
+lock_libre
+2026-12-16 15:30 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1094]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 22 : 2 sous-agents compacts (charge TLS multi-rôles, sessions concurrentes + redémarrage)
+
+- **subagent** `{"description": "A272 charge TLS multi-rôles", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A272 : créer UNIQUEMENT `tools/tests/interactions/test_charge_tls_roles.py` (unittest stdlib, français, <10 s). Ne modifie AUCUN autre fichier, ne commit p … [1056 caractères tronqués]`
+- **subagent** `{"description": "A273 sessions concurrence redémarrage", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A273 : créer UNIQUEMENT `tools/tests/interactions/test_sessions_concurrence_redemarrage.py` (unittest stdlib, français, <8 s). Ne modifie AUCUN a … [1224 caractères tronqués]`
+
+  ```
+started subagent 61d05b45-280e-407e-b7b1-a3a0335295c9
+  ```
+
+
+  ```
+started subagent b8d8c79d-85f0-4607-8b2f-141fc4ea19fe
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -15", "description": "Check time and status while commit runs"}`
+
+  ```
+2026-12-16 15:31 EST
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/099fab7a-65ee-4083-95dc-737083ac34d3/digest.md
+ M journal/sessions/099fab7a-65ee-4083-95dc-737083ac34d3/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/95cc9a70-4d64-412e-a281-b10a0db44f88/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/af220fb8-e300-4565-a66e-2ac5604c62f6/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M  reports/rapport-i10-interfaces.md
+M  tools/interactions/actions.py
+A  tools/tests/interactions/test_executeur_12_actions.py
+A  tools/tests/interactions/test_fuzz_actions_detection.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Portes produit/jeux/bloc-maths finales (post A271) en arrière-plan pendant la vague 22
+
+- **bash** `{"command": "for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $(printf '%s\\n' \"$out\" | tail -1)\"; done", "description": "Run final product/jeux/bloc-maths gates after A271", "r … [24 caractères tronqués]`
+
+  ```
+started background job bash-1098
+  ```
+
+- **job_output** `{"job_id": "bash-1094", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 f81ba8a26] Programme I — vague 21 : A263 12 actions executeur (9 tests), A269 fuzz détection formats 400 chaînes, A270/A271 fuzz actions 300 surfaces + 2 correctifs (shlex, surrogates UTF-8)
+ 31 files changed, 1975 insertions(+), 84 deletions(-)
+ create mode 100644 journal/sessions/61d05b45-280e-407e-b7b1-a3a0335295c9/rapport.md
+ create mode 100644 journal/sessions/b8d8c79d-85f0-4607-8b2f-141fc4ea19fe/rapport.md
+ create mode 100644 tools/tests/interactions/test_executeur_12_actions.py
+ create mode 100644 tools/tests/interactions/test_fuzz_actions_detection.py
+ create mode 100644 tools/tests/interactions/test_fuzz_detection_formats.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 23 : 2 sous-agents compacts (fuzz machine interaction, fuzz modules routage/substitution)
+
+- **subagent** `{"description": "A275 fuzz machine interaction", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A275 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_machine_interaction_v2.py` (unittest stdlib, français, <8 s). Ne modifie AUCUN autre fichier, … [1061 caractères tronqués]`
+- **subagent** `{"description": "A276 fuzz modules routage", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission compacte A276 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_modules_routage.py` (unittest stdlib, français, <5 s). Ne modifie AUCUN autre fichier, ne commit  … [988 caractères tronqués]`
+
+  ```
+started subagent 15ae5402-8763-4270-959c-e777e3f69f57
+  ```
+
+
+  ```
+started subagent a3de771a-4210-4e9c-bf13-9f1c9d590642
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des portes produit/jeux/maths finales et de la vague 22/23
+
+- **job_output** `{"job_id": "bash-1098", "wait": true, "timeout_ms": 300000}`
+
+  ```
+produit code=0 (167s) ✅ porte produit verte
+jeux code=0 (108s)      71 langues et les principes des maîtres mesurés.
+bloc-maths code=0 (1s) ✅ porte bloc maths verte
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent b8d8c79d-85f0-4607-8b2f-141fc4ea19fe sent a message: 
+A273 terminé : `tools/tests/interactions/test_sessions_concurrence_redemarrage.py` créé (seul fichier modifié, non commité).
+Threads/sessions : 8 threads → 10 interaction + 6 exécuteur (`partie.jouer`) ; 4 threads × 10 `demande` sur 4 sessions interaction ; 4 threads exécutent+annulent 1 morpion sur 2 sessions exécuteur (4 exec OK, 4 annul OK).
+Cohérence redémarrage : 16 sessions, 40 événements (10/session utilisée), journaux 4 entrées/session d'exécuteur (2 exec+2 annul, journal d'exécutions=2 clés), audits identiques avant/après, fichier 0600, aucun `.tmp.*`, seq=16 ; contrôles négatifs OK (`SESSIONS_ILLISIBLE`, `SESSION_INCONNUE`).
+Temps : ~0,35 s (0,55 s process), stable sur 5 exécutions.
+Sortie exacte unittest : `test_concurrence_et_redemarrage (tools.tests.interactions.test_sessions_concurrence_redemarrage.TestSessionsConcurrenceRedemarrage.test_concurrence_et_redemarrage) ... ok` / `Ran 1 test in 0.349s` / `OK`.
+Bugs : aucun. Fichier créé : `tools/tests/interactions/test_sessions_concurrence_redemarrage.py`.
+
+### 👤 Utilisateur
+
+Background subagent b8d8c79d-85f0-4607-8b2f-141fc4ea19fe finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A273
+
+- **Fichier créé** : `tools/tests/interactions/test_sessions_concurrence_redemarrage.py` uniquement, aucun commit, aucun autre fichier modifié.
+- **Concurrence** : 8 threads créent 10 sessions interaction + 6 exécuteur (`partie.jouer`) ; 4 threads × 10 `demande` sur 4 sessions interaction distinctes ; 4 threads exécutent/annulent un coup de morpion sur 2 sessions exécuteur (8 opérations, refus nommés contrôlés).
+- **Redémarrage** : 16 sessions, 40 événements (10 par session utilisée), 4 entrées d'audit par session exécuteur (2 exécutions + 2 annulations), audits identiques avant/après, mode 0600, aucun `.tmp.*`, `seq=16`.
+- **Contrôles négatifs** : fichier corrompu → `SESSIONS_ILLISIBLE` ; session inconnue → `SESSION_INCONNUE`.
+- **Temps / sortie** : ~0,35 s (`Ran 1 test in 0.349s`, `OK`), stable sur 5 exécutions ; aucun bug rencontré.
+
+### 👤 Utilisateur
+
+Agent 61d05b45-280e-407e-b7b1-a3a0335295c9 sent a message: 
+Fichier créé : tools/tests/interactions/test_charge_tls_roles.py (seul fichier ajouté par moi, aucun autre fichier modifié, pas de commit).
+Requêtes : 6 threads × 20 = 120 HTTPS TLS non vérifié + santé après charge 200 ; distribution {200: 90, 401: 20, 404: 10}.
+Contrôle négatif : 20 refus 401 nommés JETON_MANQUANT (≥10), 0 réponse 500/Traceback, enveloppes drave.reponse valides, aucun jeton dans corps ni en-têtes.
+Latences : p50=46.6ms, p95=57.6ms, max=64.7ms ; test total 1.842s (arrêt serveur=0.458s <2s, aucun thread résiduel).
+Sortie exacte unittest : test_charge_mixte_tls_roles ... ok / Ran 1 test in 1.842s / OK ; résumé : A272 charge TLS : requetes=120 distribution={200: 90, 401: 20, 404: 10} p50=46.6ms p95=57.6ms max=64.7ms total=1.49s arret=0.458s refus_401=20 500=0.
+Bugs : aucun bug serveur observé ; ajustement du test : POST /api/v1/sessions attend {"genre":"interaction"} directement (pas l'enveloppe drave.commande).
+
+### 👤 Utilisateur
+
+Background subagent 61d05b45-280e-407e-b7b1-a3a0335295c9 finished and will do no further work unless you send it more.
+Its closing message:
+Fichier créé : `tools/tests/interactions/test_charge_tls_roles.py` (seul fichier ajouté, aucun autre fichier modifié, pas de commit).
+Requêtes : 6 threads × 20 = 120 HTTPS TLS non vérifié + santé après charge 200 ; distribution `{200: 90, 401: 20, 404: 10}`.
+Contrôle négatif : 20 refus 401 nommés `JETON_MANQUANT` (≥10), 0 réponse 500/Traceback, enveloppes `drave.reponse` valides, aucun jeton dans corps ni en-têtes.
+Latences : p50=46.6ms, p95=57.6ms, max=64.7ms ; test total 1.842s (arrêt serveur=0.458s <2s, aucun thread résiduel).
+Sortie exacte unittest : `test_charge_mixte_tls_roles ... ok` / `Ran 1 test in 1.842s` / `OK` ; résumé : `A272 charge TLS : requetes=120 distribution={200: 90, 401: 20, 404: 10} p50=46.6ms p95=57.6ms max=64.7ms total=1.49s arret=0.458s refus_401=20 500=0`.
+Bugs : aucun bug serveur observé ; ajustement du test : `POST /api/v1/sessions` attend `{"genre":"interaction"}` directement (pas l'enveloppe `drave.commande`).
+
+### 🤖 Assistant
+
+⏵ Point vague 23 et préparation intégration A272/A273
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_machine_interaction_v2.py tools/tests/interactions/test_fuzz_modules_routage.py 2>/dev/null; git status --short | head -20", "description": "Check wave 23 files and status"}`
+
+  ```
+2026-12-16 15:36 EST
+?? tools/tests/interactions/test_charge_tls_roles.py
+?? tools/tests/interactions/test_sessions_concurrence_redemarrage.py
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4180 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A272/A273 et tests associés en attendant A275/A276
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A263/A2 … [2129 caractères tronqués]`
+
+  ```
+tests code=0 OK
+2026-12-16 15:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications finales rapides (audit, catalogue, diagnostic, empaquetage) pendant A275/A276
+
+- **bash** `{"command": "python3 -m tools.interfaces.audit_securite --porte; python3 -m tools.interfaces.catalogue --porte; python3 -m tools.interactions.diagnostic --porte; python3 tools/tests/test_empaquetage.py >/tmp/emp5.log 2>&1; echo \"empaquetage code=$? $(tail -1 /tmp/emp5.log)\"; date '+%Y-%m-%d %H:%M  … [73 caractères tronqués]`
+
+  ```
+audit sécurité : 13/13
+  ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 36 schémas, dictionnaire 9379c6c6ef23d3b4…
+  ✅ porte diagnostic verte : 16/16 contrôles
+empaquetage code=0 OK
+2026-12-16 15:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Statistiques finales des tests et références du guide pendant A275/A276
+
+- **bash** `{"command": "ls tools/tests/interactions/test_*.py | wc -l; python3 - <<'PY'\nimport re, pathlib\ng=pathlib.Path('docs/produit/interactions.md').read_text(encoding='utf-8')\nrefs=set(re.findall(r'tools\\.tests\\.interactions\\.(test_[a-z0-9_]+)', g))\nfiles={p.stem for p in pathlib.Path('tools/tests … [247 caractères tronqués]`
+
+  ```
+87
+refs 87 files 87 missing [] not_in_guide []
+2026-12-16 15:37 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A275/A276 (fichiers présents)
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_machine_interaction_v2.py tools/tests/interactions/test_fuzz_modules_routage.py 2>/dev/null; grep -n \"test_fuzz_machine_interaction_v2\\|test_fuzz_modules_routage\" docs/produit/interactions.md | head", "description": "Check wave 23 file presenc … [18 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [4180 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A272/A273 (charge TLS rôles, sessions concurrence + redémarrage)
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/tests/interactions/test_charge_tls_roles.py tools/tests/interactions/test_sessions_concurrence_redemarrage.py reports/rapport-i10-interfaces.md docs/produit/interactions.md docs/pilotage/plan-interactions.md d … [346 caractères tronqués]`

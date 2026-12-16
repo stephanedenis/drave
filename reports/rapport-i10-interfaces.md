@@ -119,6 +119,12 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A272/A273 (16/12)** : `test_charge_tls_roles.py` (1 test, 1,84 s : **120 requêtes HTTPS**
+  6 threads × 20 avec rôles alice/bob → 90×200, 20×401 `JETON_MANQUANT`, 10×404, 0×500,
+  p50 46,6 ms / p95 57,6 ms / max 64,7 ms, jetons absents, arrêt 0,46 s sans thread résiduel) ;
+  `test_sessions_concurrence_redemarrage.py` (1 test, 0,35 s : 8 threads créent 16 sessions
+  (10 interaction + 6 exécuteur), 40 événements + 8 opérations morpion, redémarrage →
+  audits/états identiques, 0600, aucun `.tmp.*`, `SESSIONS_ILLISIBLE`/`SESSION_INCONNUE`).
 - **A263/A269/A270/A271 (16/12)** : `test_executeur_12_actions.py` (9 tests, 0,095 s : les 12
   actions canoniques → 10 ok + 2 refus nommés `PRECONDITION_FAUSSE` sur les 2 formules maths
   (`x^2+3x`, `sqrt(144)` : variable absente) ; refus permission/confirmation/effet non

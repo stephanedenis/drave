@@ -22496,3 +22496,15 @@ branche: s/v7
 ⏵ Veille jusqu’à 17 h
 
 - **bash** `{"command": "sleep 575; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"evals locales: $(ls work/n1-neural/evals/*.json | wc -l)\"; echo \"checkpoints: $(ls work/n1-neural/ckpt/*.pt | wc -l)\"", "description": "Veille horaire", "timeoutMs": 600000}`
+
+  ```
+15:30:41
+evals locales: 109
+checkpoints: 31
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h
+
+- **bash** `{"command": "sleep 575; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"notre commit: $(git log --format='%h' -1 -- reports/n1-neural-naturel.json)\"; echo \"origin: $(git rev-parse --short origin/s/v7)\"", "description": "Veille horaire (commit, origin)", "timeoutMs": 6 … [6 caractères tronqués]`
