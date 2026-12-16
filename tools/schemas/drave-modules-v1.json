@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/modules-v1.json",
+ "title": "drave.modules v1",
+ "description": "Le registre fermé des modules : chaque module déclare ports, schémas, régime, permissions, coût, domaine de validité D, refus et dépendances.",
+ "type": "object",
+ "required": ["schema", "version", "modules"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "drave.modules"},
+  "version": {"const": 1},
+  "modules": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["id", "version", "ports", "schemas", "regime", "permissions",
+                 "cout", "domaine", "refus", "dependances"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"type": "string"},
+     "version": {"type": "integer"},
+     "ports": {
+      "type": "object",
+      "required": ["entree", "sortie"],
+      "additionalProperties": false,
+      "properties": {
+       "entree": {"type": "array", "items": {"type": "string"}},
+       "sortie": {"type": "array", "items": {"type": "string"}}
+      }
+     },
+     "schemas": {"type": "array", "items": {"type": "string"}},
+     "regime": {"type": "string", "enum": ["neuronal", "flou", "noyau"]},
+     "permissions": {"type": "array", "items": {"type": "string"}},
+     "cout": {
+      "type": "object",
+      "required": ["unite", "modele"],
+      "additionalProperties": false,
+      "properties": {
+       "unite": {"type": "string"},
+       "modele": {"type": "string"}
+      }
+     },
+     "domaine": {
+      "type": "object",
+      "required": ["id", "formats", "actions"],
+      "additionalProperties": false,
+      "properties": {
+       "id": {"type": "string"},
+       "formats": {"type": "array", "items": {"type": "string"}},
+       "actions": {"type": "array", "items": {"type": "string"}}
+      }
+     },
+     "refus": {"type": "array", "items": {"type": "string"}},
+     "dependances": {"type": "array", "items": {"type": "string"}}
+    }
+   }
+  }
+ }
+}

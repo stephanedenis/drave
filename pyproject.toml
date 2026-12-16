@@ -28,6 +28,7 @@ packages = ["tools", "tools.llm", "tools.interactions", "tools.structures", "too
 "tools.interactions" = [
     "formats.json",
     "capacites.json",
+    "modules.json",
 ]
 "tools.tests.linguistique" = [
     "gold.json",

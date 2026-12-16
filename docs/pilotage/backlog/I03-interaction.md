@@ -1,7 +1,7 @@
 # I03 — Protocole d'interaction : état, tours, clarification, confirmation
 
-> **Statut** : spécifiée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I02
-> **Ligne de roadmap** : I0.3 · **Fiche de résultat attendue** : `rapport-i03-interaction.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I02
+> **Ligne de roadmap** : I0.3 · **Résultat** : [`rapport-i03-interaction.md`](../../../reports/rapport-i03-interaction.md) — 36 demandes, 36 actions, 12 confirmations, invariance 12/12, clarification/annulation/interruption/budget/rejeu, 6/6 refus
 > **Résumé** : Un protocole transport-agnostique `état + événement → état/action/refus` qui tient les tours, l'ambiguïté, la confirmation, l'interruption, l'annulation et l'historique.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -22,6 +22,14 @@ le même en console, en API, en UI ou entre agents.
 | **invariants** | tout état a un parent (sauf racine), une empreinte, un statut ; tout arrêt est explicite (`settled`, budget, contradiction, interruption) ; tout `settled` a une justification |
 | **coût** | borné par le budget de l'état (nœuds, temps) |
 | **trace** | événements, transitions, opérateur, justification, annulation, rejeu |
+
+## L'état
+
+**Mesurée le 2026-12-16** — 36 demandes (12 actions × 3 surfaces), **36/36** actions
+fermées, **12/12** confirmations requises puis acceptées, **invariance 12/12**, clarification,
+annulation, interruption, budget, **rejeu identique**, **6/6** refus nommés. Porte
+[`porte-interaction.sh`](../../../tools/porte-interaction.sh) verte ; JSON
+[`i03-interaction.json`](../../../reports/i03-interaction.json).
 
 ## Ce qui est mesuré
 

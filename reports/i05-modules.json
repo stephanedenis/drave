@@ -1,0 +1,25 @@
+{
+ "schema": "drave.mesure.modules",
+ "version": 1,
+ "n_modules": 6,
+ "n_formats": 3,
+ "n_actions": 3,
+ "routes_ok": 6,
+ "routes_total": 6,
+ "domaines_ok": 6,
+ "domaines_total": 6,
+ "hors_domaine_ok": 2,
+ "hors_domaine_total": 2,
+ "substituables_ok": 6,
+ "substituables_total": 6,
+ "contrat_different_ok": 1,
+ "refus": {
+  "module_inconnu": true,
+  "requete_cle_inconnue": true,
+  "requete_sans_cible": true,
+  "action_inconnue": true,
+  "regime_inconnu": true,
+  "domaine_hors_format": true,
+  "substitution_inconnue": true
+ }
+}

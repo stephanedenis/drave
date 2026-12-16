@@ -4617,3 +4617,452 @@ I02:   ✅ porte action verte : 3 capacités, 3 surfaces, parité et refus nomm�
 ⏵ Commit des résultats I01 et I02
 
 - **bash** `{"command": "git commit -m \"Programme I — I01 BlocFormat (72/72 miroir, invariance 24/24, sonde format 0,3333) et I02 RSN-action (36/36, parité 12/12, idempotence 36/36, 8/8 refus) : codecs, capacités, schémas, tests et portes\" 2>&1 | tail -30", "description": "Commit I01 and I02 results"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-110]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du hook de commit I01–I02
+
+- **job_output** `{"job_id": "bash-110", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 76ed8a9df] Programme I — I01 BlocFormat (72/72 miroir, invariance 24/24, sonde format 0,3333) et I02 RSN-action (36/36, parité 12/12, idempotence 36/36, 8/8 refus) : codecs, capacités, schémas, tests et portes
+ 39 files changed, 3161 insertions(+), 72 deletions(-)
+ create mode 100644 reports/i01-formats.json
+ create mode 100644 reports/i02-actions.json
+ create mode 100644 reports/rapport-i01-formats.md
+ create mode 100644 reports/rapport-i02-actions.md
+ create mode 100644 tools/interactions/__init__.py
+ create mode 100644 tools/interactions/actions.py
+ create mode 100644 tools/interactions/capacites.json
+ create mode 100644 tools/interactions/commun.py
+ create mode 100644 tools/interactions/formats.json
+ create mode 100644 tools/interactions/formats.py
+ create mode 100644 tools/interactions/sondes.py
+ create mode 100755 tools/porte-action.sh
+ create mode 100755 tools/porte-format.sh
+ create mode 100644 tools/schemas/drave-action-v1.json
+ create mode 100644 tools/schemas/drave-capacites-v1.json
+ create mode 100644 tools/schemas/drave-format-v1.json
+ create mode 100644 tools/schemas/drave-formats-v1.json
+ create mode 100644 tools/tests/inter
+… [175 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I03 : protocole d'interaction (états, événements, clarification, confirmation)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-interaction-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/interaction-v1.json\",\n \"title\": \"drave.interaction v1\",\n \"descriptio … [960 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-interaction-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py", "content": "#!/usr/bin/env python3\n\"\"\"interaction.py — I03 : le protocole d'interaction (état + événement → état/action/refus).\n\nUn **état** est une RSN plurielle : des candidats (corps canonique … [27853 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests et porte du protocole d'interaction (I03)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interaction.py", "content": "#!/usr/bin/env python3\n\"\"\"test_interaction.py — I03 : états, clarification, confirmation, annulation, budget, rejeu.\"\"\"\nfrom __future__ import annotations\n\nimport pathl … [5717 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interaction.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-interaction.sh", "content": "#!/bin/bash\n# porte-interaction.sh — I03 : le protocole d'interaction (état + événement → état/action/refus).\n#\n# Ce qu'elle vérifie : demande simple, clarification, confirmation (acceptée/refu … [691 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-interaction.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte I03 et mesure du protocole d'interaction
+
+- **bash** `{"command": "chmod +x tools/porte-interaction.sh; bash tools/porte-interaction.sh; echo \"=== mesure ===\"; python3 -m tools.interactions.interaction --mesure reports/i03-interaction.json", "description": "Run interaction gate and measurement"}`
+
+  ```
+=== PORTE I03 — INTERACTION ===
+  ❌ tests en échec (voir /tmp/porte-interaction-tests.log)
+  File "/usr/lib64/python3.13/unittest/main.py", line 142, in parseArgs
+    self.createTests()
+    ~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/unittest/main.py", line 153, in createTests
+    self.test = self.testLoader.loadTestsFromNames(self.testNames,
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+                                                   self.module)
+                                                   ^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/loader.py", line 214, in loadTestsFromNames
+    suites = [self.loadTestsFromName(name, module) for name in names]
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interaction.py", line 14, in <module>
+    from tools.interactions import interaction as I  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py"
+… [938 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la structure du dictionnaire de refus I03
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/interaction.py'); s=p.read_text(encoding='utf-8')\nold='''    refus_cas = {\n        \"evenement_inconnu\": (Session(), {\"type\": \"manger\"}), \"EVENEMENT_INCONNU\",\n        \"evenement_invalide\": (Session(), {\" … [1522 caractères tronqués]`
+
+  ```
+=== PORTE I03 — INTERACTION ===
+  ❌ tests en échec (voir /tmp/porte-interaction-tests.log)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py", line 138, in evenement
+    courant = self._etats[self._courant]
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+
+======================================================================
+ERROR: test_refus_et_rejeu (tools.tests.interactions.test_interaction.TestInteraction.test_refus_et_rejeu)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interaction.py", line 99, in test_refus_et_rejeu
+    r = sess.evenement(evt)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py", line 138, in evenement
+    courant = self._etats[self._courant]
+              ~~~~~~~~~~~^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.005s
+
+FAILED (errors=8)
+[stderr]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _r
+… [805 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'initialisation de la session I03
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/interaction.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('        self._courant = self._nouvel_etat(None, [], \"ouvert\", 0, [], \"racine\")\\n        self._pile.append(self._courant[\"id\"])',\n            '   … [375 caractères tronqués]`
+
+  ```
+=== PORTE I03 — INTERACTION ===
+  ❌ tests en échec (voir /tmp/porte-interaction-tests.log)
+......E.
+======================================================================
+ERROR: test_mesure (tools.tests.interactions.test_interaction.TestInteraction.test_mesure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interaction.py", line 110, in test_mesure
+    m = I.mesurer()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py", line 397, in mesurer
+    for nom, (sess, evt), attendu in refus_cas.items():
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.018s
+
+FAILED (errors=1)
+[stderr]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/interaction.py", line 525, in <module>
+    raise SystemExit(main())
+                
+… [417 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la boucle de refus I03
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/interaction.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('    for nom, (sess, evt), attendu in refus_cas.items():', '    for nom, (sess, evt, attendu) in refus_cas.items():')\np.write_text(s,encoding='utf-8')\n … [182 caractères tronqués]`
+
+  ```
+=== PORTE I03 — INTERACTION ===
+  ❌ tests en échec (voir /tmp/porte-interaction-tests.log)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 38, in canon
+    return [canon(x) for x in valeur]
+            ~~~~~^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 36, in canon
+    return {str(k): canon(x) for k, x in sorted(valeur.items(), key=lambda kv: str(kv[0]))}
+                    ~~~~~^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 36, in canon
+    return {str(k): canon(x) for k, x in sorted(valeur.items(), key=lambda kv: str(kv[0]))}
+                    ~~~~~^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 36, in canon
+    return {str(k): canon(x) for k, x in sorted(valeur.items(), key=lambda kv: str(kv[0]))}
+                    ~~~~~^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 34, in canon
+    raise Refus("CORPS_FLOTTANT", "un flottant est interdit dans le corps")
+tools.interactions.commun.Refus: CORPS_FLOTTANT: un flottant est interdit dans le corp
+… [2742 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la comparaison de rejeu (flottants d'annotation permis)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/interaction.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('    rejeu = bool(canon_json(r1) == canon_json(r2))',\n            '    rejeu = bool(json.dumps(r1, ensure_ascii=False, sort_keys=True)\\n                … [283 caractères tronqués]`
+
+  ```
+=== PORTE I03 — INTERACTION ===
+  ✅ tests Ran 8 tests
+  ✅ porte interaction verte : états, clarification, confirmation, annulation, interruption, refus
+✅ porte interaction verte
+  mesure interaction : 36 demandes, 36 actions, 12 confirmations, invariance 12/12
+  clarification True · choix True · annulation True · interruption True · budget True · rejeu True
+  refus justes 6/6
+  écrit : reports/i03-interaction.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I05 : manifeste de module, domaine `D` et routage
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.json", "content": "{\n \"schema\": \"drave.modules\",\n \"version\": 1,\n \"modules\": [\n  {\n   \"id\": \"format.console-texte\",\n   \"version\": 1,\n   \"ports\": {\"entree\": [\"surface\"], \"sortie\": [\" … [2985 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-module-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/module-v1.json\",\n \"title\": \"drave.module v1\",\n \"description\": \"Réponse  … [914 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-module-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-modules-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/modules-v1.json\",\n \"title\": \"drave.modules v1\",\n \"description\": \"Le re … [2160 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-modules-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module de routage/manifeste I05 et de sa porte
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.py", "content": "#!/usr/bin/env python3\n\"\"\"modules.py — I05 : manifeste de module, domaine de validité `D` et routage.\n\nChaque module (format, action, exécuteur, encodeur) déclare un **manifeste fermé** : … [17952 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", "content": "#!/usr/bin/env python3\n\"\"\"test_modules.py — I05 : manifeste fermé, domaine D, routage, substitution, refus.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sy … [3854 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-modules.sh", "content": "#!/bin/bash\n# porte-modules.sh — I05 : manifeste fermé, domaine D, routage, substitution.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I05 — MODULES ===\"\npython3 -m unittest tools.tests.i … [470 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-modules.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte I05 et mesure des modules
+
+- **bash** `{"command": "chmod +x tools/porte-modules.sh; bash tools/porte-modules.sh; echo \"=== mesure ===\"; python3 -m tools.interactions.modules --mesure reports/i05-modules.json", "description": "Run modules gate and measurement"}`
+
+  ```
+=== PORTE I05 — MODULES ===
+  ❌ tests en échec (voir /tmp/porte-modules-tests.log)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", line 79, in test_mesure
+    m = M.mesurer()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modules.py", line 218, in mesurer
+    routes_ok += int(bool(r["ok"] and r["module"]))
+                                      ~^^^^^^^^^^
+KeyError: 'module'
+
+======================================================================
+ERROR: test_routage (tools.tests.interactions.test_modules.TestModules.test_routage)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", line 30, in test_routage
+    self.assertEqual(r["module"], f"format.{fid}")
+                     ~^^^^^^^^^^
+KeyError: 'module'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (errors=2)
+=== mesure ===
+[stderr]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>",
+… [558 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du champ `module` dans les enveloppes I05
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/modules.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('        if not isinstance(m[cote := cle], list) or any(not isinstance(x, str) for x in m[cle]):',\n            '        if not isinstance(m[cle], list) or a … [3599 caractères tronqués]`
+
+  ```
+=== PORTE I05 — MODULES ===
+  ✅ tests Ran 6 tests
+  ✅ porte modules verte : 6 modules, domaine D, routage et substitution
+✅ porte modules verte
+  mesure modules : 6 modules (3 formats, 3 actions)
+  routes 6/6 · domaines 6/6 · hors domaine 2/2
+  substituables 6/6 · contrat différent 1/1 · refus justes 7/7
+  écrit : reports/i05-modules.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiches de résultat I03 et I05, mise à jour backlog et état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i03-interaction.md", "content": "# I03 — Interaction : 36 demandes, 12 confirmations, clarification et rejeu\n\n> **Ligne de roadmap** : I0.3 · **Date** : 2026-12-16 · **Verdict** : ✅ **le protocole tient** —\n> 36 demand … [4514 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i03-interaction.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i05-modules.md", "content": "# I05 — Modules : 6 modules, routage 6/6, domaines 6/6, substitution 6/6\n\n> **Ligne de roadmap** : I0.4 · **Date** : 2026-12-16 · **Verdict** : ✅ **le registre est fermé\n> et le routage par … [4670 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i05-modules.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour backlog/roadmap/état pour I03 et I05
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    assert old in s, (p, old[:60])\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n\n# fiches\nrep('docs/pilotage/backlog/I03-interaction.md',\n '> **Statut** : s … [4914 caractères tronqués]`
+
+  ```
+=== GRAPHE DU BACKLOG ===
+  fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (7) : A6.2, I04, I06, I07, I10, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'heure et compactage de l'état après I03–I05
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; wc -w docs/pilotage/en-cours.md", "description": "Check current time and en-cours size"}`
+
+  ```
+2026-12-16 10:27 EST
+1989 docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# roadmap\nrep('docs/pilotage/roadmap.md',\n\"| **I — … [7405 caractères tronqués]`
+
+  ```
+1984 docs/pilotage/en-cours.md
+  en-cours · 1984 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'état et préparation du commit I03–I05
+
+- **bash** `{"command": "grep -n \"Programme I\" docs/pilotage/en-cours.md; sed -n 68,82p docs/pilotage/en-cours.md; echo \"=== plan ===\"; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-1 … [1176 caractères tronqués]`
+
+  ```
+35:### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(active)*
+38:- **Rôle** : **Programme I** — formats, actions, interactions, socle sémantique neutre (Panini-FS).
+65:**Programme I — les interactions (16/12).** **I01** `BlocFormat` : 3 formats (`console-texte`, `html`, `json-rsn`), miroir **72/72**, invariance **24/24**, sonde format **0,3333** (hasard), sonde classe **1,0**, **6/6** refus ([fiche](../../reports/rapport-i01-formats.md)). **I02** `RSN-action` : 3 capacités, 12 actions × 3 surfaces, parité **12/12**, idempotence **36/36**, **8/8** refus ([fiche](../../reports/rapport-i02-actions.md)). Suite : **I03** interaction, **I10** interfaces, **I05** modules, **I07** corpus, **I11** cas d'usage.
+
+**N1 neural q28.** SFT surface→`RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; 8k 992/1000, 1342/1392 ; gabarit tenu 83,5 % ; bout en bout **400/400** ; hors gabarits 1–3/61 ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+
+**N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64, décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61, fuite langue 100 % ([fic
+… [2129 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour exacte du paragraphe Programme I et des lignes d'état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\nold=\"**Programme I — les interactions (16/12).** **I01** `BlocFormat` : 3 formats (`console-texte`, `html`, `json-rsn`), miroir **72/72**, invariance **24/24**, sonde forma … [2475 caractères tronqués]`
+
+  ```
+1983 docs/pilotage/en-cours.md
+  en-cours · 1983 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+43:- **Ce qu'elle fait** : I01/I02/I03/I05 mesurés ; suite I10, I11, I04, I06, I07.
+45:- **Prochaine action** : **I10** interfaces (console/API/UI), puis **I11** cas d'usage.
+65:**Programme I — les interactions (16/12).** **I01** 3 formats, miroir **72/72**, invariance **24/24**, sonde format **0,3333** ([fiche](../../reports/rapport-i01-formats.md)) ; **I02** 12 actions, parité **12/12**, **8/8** refus ([fiche](../../reports/rapport-i02-actions.md)) ; **I03** 36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu ([fiche](../../reports/rapport-i03-interaction.md)) ; **I05** 6 modules, routage 6/6, domaines 6/6, substitution 6/6 ([fiche](../../reports/rapport-i05-modules.md)). Suite : **I10** interfaces, **I11** cas d'usage, **I04**, **I06**, **I07**.
+125:| **I — les interactions** | **I04, I06, I07, I10** | aucun | **I10** interfaces + **I11** cas d'usage ; puis I04, I06, I07 |
+127:| **Backlog — graphe** | **49 fiches, 65 arêtes, 7 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
+
+… [68 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des résultats I03 et I05
+
+- **bash** `{"command": "git add tools/interactions/interaction.py tools/interactions/modules.py tools/interactions/modules.json tools/schemas/drave-interaction-v1.json tools/schemas/drave-module-v1.json tools/schemas/drave-modules-v1.json tools/tests/interactions/test_interaction.py tools/tests/interactions/te … [900 caractères tronqués]`

@@ -1,7 +1,7 @@
 # I05 — Manifeste de module, domaine de validité `D` et routage
 
-> **Statut** : spécifiée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I01, I02
-> **Ligne de roadmap** : I0.4 · **Fiche de résultat attendue** : `rapport-i05-modules.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I01, I02
+> **Ligne de roadmap** : I0.4 · **Résultat** : [`rapport-i05-modules.md`](../../../reports/rapport-i05-modules.md) — 6 modules, routage 6/6, domaines 6/6, hors domaine 2/2, substitution 6/6, refus 7/7
 > **Résumé** : Décrire chaque module (format, action, exécuteur, encodeur) par un manifeste fermé — ports, schémas, régime, permissions, coût, domaine `D`, refus — et router par domaine et par fait.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [trace](../../theorie/glossaire/entrees/trace.md)
 
@@ -23,6 +23,14 @@ ce manifeste en est la condition.
 | **routage** | par domaine `D`, par format, par action ; le routage fondé sur les faits est vérifié à l'exécution |
 | **substitution** | même signature + même contrat + même trace ⇒ bloc substituable ; le consommateur ne lit que types, coût et trace |
 | **coût** | mesuré par module et par appel ; la liaison paie son coût (coût total = coût_bloc + k · arêtes) |
+
+## L'état
+
+**Mesurée le 2026-12-16** — 6 modules (3 formats, 3 actions), **6/6** routes par
+format/action, **6/6** routes par domaine `D`, **2/2** refus hors domaine, **6/6**
+substitutions de même contrat, **1/1** refus de contrat différent, **7/7** refus nommés. Porte
+[`porte-modules.sh`](../../../tools/porte-modules.sh) verte ; JSON
+[`i05-modules.json`](../../../reports/i05-modules.json).
 
 ## Ce qui est mesuré
 

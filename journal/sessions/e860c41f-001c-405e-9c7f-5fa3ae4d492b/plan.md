@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 10:21 EST
-- **Prochaine action** : I03 interaction et I10 interfaces.
+- **Heartbeat** : 2026-12-16 10:27 EST
+- **Prochaine action** : I10 interfaces (console/API/UI), puis I11 cas d'usage.
 - **État** : actif
 
 ## Mandat et bornes
@@ -40,3 +40,9 @@
 - **I01 mesuré** (`porte-format` verte) : 3 formats (`console-texte`, `html`, `json-rsn`), miroir 72/72, invariance 24/24, sonde format 0,3333 (hasard), sonde classe 1,0, 6/6 refus ; `reports/rapport-i01-formats.md` + JSON.
 - **I02 mesuré** (`porte-action` verte) : 3 capacités, 12 actions × 3 surfaces, 36/36, parité 12/12, idempotence 36/36, 8/8 refus ; `reports/rapport-i02-actions.md` + JSON.
 - **Suite** : I03 interaction, I10 interfaces, I05 modules, I07 corpus, I11 cas d'usage.
+
+## Fait le 2026-12-16 (suite)
+
+- **I03 mesuré** (`porte-interaction` verte) : 36 demandes, 36 actions, 12 confirmations, invariance 12/12, clarification, annulation, interruption, budget, rejeu, 6/6 refus ; `reports/rapport-i03-interaction.md` + JSON.
+- **I05 mesuré** (`porte-modules` verte) : 6 modules, routes 6/6, domaines 6/6, hors domaine 2/2, substitution 6/6, contrat différent 1/1, 7/7 refus ; `reports/rapport-i05-modules.md` + JSON.
+- **Suite** : I10 interfaces, I11 cas d'usage, puis I04/I06/I07.

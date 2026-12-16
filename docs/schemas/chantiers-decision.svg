@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 958" role="img" width="1560" height="958">
   <title>La carte de décision des chantiers — la profondeur de dépendance comme axe, les sources de blocage nommées</title>
-  <desc>Cinq couloirs (A le moteur, B l'intelligence, N le natif, R le lecteur, I les interactions) ; les 50 items du backlog y sont placés par leur profondeur de dépendance, pas par une date. La frontière (6 items) est encadrée en vert : ce qui peut démarrer maintenant. Les sources de blocage externes sont nommées en bas. Le chemin critique est encadré en pointillé rouge.</desc>
+  <desc>Cinq couloirs (A le moteur, B l'intelligence, N le natif, R le lecteur, I les interactions) ; les 50 items du backlog y sont placés par leur profondeur de dépendance, pas par une date. La frontière (7 items) est encadrée en vert : ce qui peut démarrer maintenant. Les sources de blocage externes sont nommées en bas. Le chemin critique est encadré en pointillé rouge.</desc>
   <rect x="0" y="0" width="1560" height="958" fill="#ffffff"/>
   <text x="24" y="30" font-family="Verdana, DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#1a1a1a">La carte de décision des chantiers</text>
   <text x="24" y="48" font-family="Verdana, DejaVu Sans, sans-serif" font-size="9" fill="#555555">cinq couloirs · la verticale est la PROFONDEUR DE DÉPENDANCE, pas le temps · vert = peut démarrer (frontière) · orange = en cours · gris = mesuré · rouge = bloqué · pointillé rouge = dépendance entre chantiers · encadré rouge = chemin critique</text>
-  <text x="24" y="66" font-family="Verdana, DejaVu Sans, sans-serif" font-size="9" fill="#2e7d32">frontière (6) : A6.2, I03, I05, I07, N2, N4</text>
+  <text x="24" y="66" font-family="Verdana, DejaVu Sans, sans-serif" font-size="9" fill="#2e7d32">frontière (7) : A6.2, I04, I06, I07, I10, N2, N4</text>
   <text x="24" y="82" font-family="Verdana, DejaVu Sans, sans-serif" font-size="9" fill="#b03a2e">chemin critique : R01 → R02 → R03 → R31 → R32 → R51</text>
   <rect x="30" y="84" width="280" height="850" rx="9" fill="#eaf1fb" stroke="#24558f" stroke-width="1" opacity="0.55"/>
   <text x="40" y="102" font-family="Verdana, DejaVu Sans, sans-serif" font-size="12" font-weight="bold" fill="#24558f">A — le moteur</text>
@@ -63,22 +63,22 @@
   <rect x="1238" y="144" width="264" height="24" rx="5" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
   <text x="1244" y="160" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#555555">I02</text>
   <text x="1284" y="160" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">`RSN-action`, capacités et codecs d'act…</text>
-  <rect x="1238" y="284" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#2e7d32" stroke-width="2.4"/>
-  <text x="1244" y="300" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#666666">I03</text>
+  <rect x="1238" y="284" width="264" height="24" rx="5" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+  <text x="1244" y="300" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#555555">I03</text>
   <text x="1284" y="300" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">Protocole d'interaction : état, tours, …</text>
-  <rect x="1238" y="310" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#2e7d32" stroke-width="2.4"/>
-  <text x="1244" y="326" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#666666">I05</text>
+  <rect x="1238" y="310" width="264" height="24" rx="5" fill="#eeeeee" stroke="#555555" stroke-width="1"/>
+  <text x="1244" y="326" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#555555">I05</text>
   <text x="1284" y="326" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">Manifeste de module, domaine de validit…</text>
   <rect x="1238" y="336" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#2e7d32" stroke-width="2.4"/>
   <text x="1244" y="352" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#666666">I07</text>
   <text x="1284" y="352" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">Corpus et sondes multi-formats / actions</text>
-  <rect x="1238" y="450" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>
+  <rect x="1238" y="450" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#2e7d32" stroke-width="2.4"/>
   <text x="1244" y="466" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#666666">I04</text>
   <text x="1284" y="466" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">Exécuteur d'actions : permissions, effe…</text>
-  <rect x="1238" y="476" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>
+  <rect x="1238" y="476" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#2e7d32" stroke-width="2.4"/>
   <text x="1244" y="492" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#666666">I06</text>
   <text x="1284" y="492" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">Socle sémantique neutre : registre d'ob…</text>
-  <rect x="1238" y="502" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>
+  <rect x="1238" y="502" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#2e7d32" stroke-width="2.4"/>
   <text x="1244" y="518" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.6" font-weight="bold" fill="#666666">I10</text>
   <text x="1284" y="518" font-family="Verdana, DejaVu Sans, sans-serif" font-size="7.8" fill="#333333">Routeur de commandes et interfaces cons…</text>
   <rect x="1238" y="564" width="264" height="24" rx="5" fill="#f5f5f5" stroke="#666666" stroke-width="1"/>

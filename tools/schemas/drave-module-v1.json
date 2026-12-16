@@ -1,0 +1,22 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/module-v1.json",
+ "title": "drave.module v1",
+ "description": "Réponse du routeur de modules : module retenu, manifeste (ports, schémas, régime, permissions, coût, domaine D, refus, dépendances) et refus nommés. Le manifeste est fermé : une clé inconnue est refusée.",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.module"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["route", "substituer", "domaine", "manifeste"]},
+  "ok": {"type": "boolean"},
+  "module": {"type": ["string", "null"]},
+  "manifeste": {"type": ["object", "null"]},
+  "candidats": {"type": "array"},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"},
+  "substituable": {"type": ["boolean", "null"]}
+ }
+}

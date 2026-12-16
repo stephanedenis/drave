@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/interaction-v1.json",
+ "title": "drave.interaction v1",
+ "description": "Une transition du protocole d'interaction : état courant + événement typé → nouvel état, action proposée, clarification, confirmation ou refus nommé. Tout état a un parent (sauf racine), une empreinte et un statut ; tout arrêt est explicite.",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "etat", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.interaction"},
+  "version": {"const": 1},
+  "operation": {"const": "evenement"},
+  "ok": {"type": "boolean"},
+  "sequence": {"type": "integer"},
+  "etat": {"type": "object"},
+  "action": {"type": ["object", "null"]},
+  "clarification": {"type": ["object", "null"]},
+  "confirmation": {"type": ["object", "null"]},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

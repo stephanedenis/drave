@@ -7,12 +7,12 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 40.9 h |
+| Durée | 41.0 h |
 | Tours | 8 |
-| Messages | 784 |
-| Appels d'outils | 927 |
+| Messages | 786 |
+| Appels d'outils | 929 |
 | Fichiers touchés | 17 |
-| Commandes | 754 |
+| Commandes | 756 |
 | Sous-agents | 5 |
 | Commits | 37 |
 | Compactages de contexte | 2 |
@@ -351,7 +351,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 8 — continue en autonomie jusqu'à 17h
 
-*9 appels d'outils.* Actions notables :
+*11 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inventory natural French data sources
@@ -362,10 +362,12 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Launch natural N1 neural SFT runs on both GPUs
 - bash — Check natural run startup and controls
 - bash — Wait and check natural SFT start
+- bash — Inspect base natural controls and SFT launch
+- bash — Check natural SFT progress
 
 **Synthèse produite :**
 
-⏵ Attente (5 min) — contrôles de base et début des SFT naturels
+⏵ Attente (9 min) des SFT naturels (contrôles base 0/100)
 
 ## 3. Travail accompli
 
@@ -441,7 +443,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 714 autres
+- … et 716 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -569,7 +571,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ## 5. Erreurs rencontrées
 
-36 sorties en erreur ou divergentes. Les premières :
+37 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]

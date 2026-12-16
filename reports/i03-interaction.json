@@ -1,0 +1,28 @@
+{
+ "schema": "drave.mesure.interaction",
+ "version": 1,
+ "actions": 12,
+ "formats": [
+  "commande-console",
+  "requete-http",
+  "evenement-ui"
+ ],
+ "demandes": 36,
+ "actions_fermes": 36,
+ "confirmations_requises": 12,
+ "invariance_actions": 12,
+ "clarification": true,
+ "choix_ok": true,
+ "annulation": true,
+ "interruption": true,
+ "budget": true,
+ "refus": {
+  "evenement_inconnu": true,
+  "evenement_invalide": true,
+  "confirmation_sans_attente": true,
+  "choix_sans_attente": true,
+  "annulation_racine": true,
+  "action_invalide": true
+ },
+ "rejeu": true
+}

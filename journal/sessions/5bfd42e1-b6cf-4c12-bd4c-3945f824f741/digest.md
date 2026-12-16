@@ -20868,3 +20868,24 @@ naturel pid 4065429
 ⏵ Attente (5 min) — contrôles de base et début des SFT naturels
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural\" | grep -v grep | head -4; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log 2>/dev/null; tail -1 work/n1-neural/logs/sft … [102 caractères tronqués]`
+
+  ```
+10:27:01
+[2026-12-15 23:19:18] eval-bebe q28_riche_lr5e5_16000_bebe rc=0 }
+[2026-12-15 23:19:18] riche0 : fin
+[2026-12-15 23:19:18] === chaîne riche : fin ===
+[2026-12-16 10:18:35] === chaîne naturelle : début ===
+[2026-12-16 10:18:35] naturel0 : début
+[2026-12-16 10:18:35] naturel1 : début
+[2026-12-16 10:24:17] eval base_q28_naturel_g1 rc=0 }
+[2026-12-16 10:25:36] eval base_q28_naturel rc=0 }
+4070129       02:43  102 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-26-11/q28.pt --data work/n1-neural/test_reel_64.jsonl --json work/n1-neural/evals/base_q28_reel64_g1.json --max-octets 280 --device cuda
+4071387       01:24  105 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/nuit-26-11/q28.pt --data work/n1-neural/test_reel_64.jsonl --json work/n1-neural/evals/base_q28_reel64.json --max-octets 280 --device cuda
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du contrôle de base sur naturel et attente du SFT
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nfor n in ('base_q28_naturel','base_q28_naturel_g1'):\n    d=json.load(open(f'work/n1-neural/evals/{n}.json')); print(n,{k:d.get(k) for k in ('n','exact','exact_taux','parse','parse_taux','f1_faits … [352 caractères tronqués]`
