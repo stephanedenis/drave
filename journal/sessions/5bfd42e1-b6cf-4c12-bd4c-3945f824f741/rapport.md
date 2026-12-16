@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 46.9 h |
+| Durée | 47.0 h |
 | Tours | 8 |
-| Messages | 873 |
-| Appels d'outils | 1015 |
+| Messages | 876 |
+| Appels d'outils | 1018 |
 | Fichiers touchés | 17 |
-| Commandes | 838 |
+| Commandes | 840 |
 | Sous-agents | 5 |
-| Commits | 42 |
+| Commits | 43 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -351,7 +351,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 8 — continue en autonomie jusqu'à 17h
 
-*97 appels d'outils.* Actions notables :
+*100 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inventory natural French data sources
@@ -367,11 +367,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Check natural SFT and eval progress
 - bash — Check first natural/mix results
 - bash — Check natural eval outcome
-- … et 73 autres
+- … et 75 autres
 
 **Synthèse produite :**
 
-⏵ Veille jusqu’à 17 h
+⏵ Attente du commit heartbeat final
 
 ## 3. Travail accompli
 
@@ -447,7 +447,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 798 autres
+- … et 800 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -637,4 +637,5 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - N — N1 neural sur texte naturel : F1 0,295 (littérature 500) / 0,395 (61 réelles), exact 5,2–9,8 %, parse 95–99,6 % ; gabarits 96,5/98,5 % avec mélange, oubli 1
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; python3 - <<'PY' from pathlib import Path import re p=Path('journal/sessions/5bf
 - N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 
+- Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 
 

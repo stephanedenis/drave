@@ -22567,3 +22567,45 @@ origin=d569fb366 local=7d439c892
 ⏵ Veille jusqu’à 17 h
 
 - **bash** `{"command": "sleep 571; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"préparation clôture\"; echo \"modifs=$(git status --short | wc -l)\"", "description": "Veille horaire avant clôture", "timeoutMs": 600000}`
+
+  ```
+16:28:22
+préparation clôture
+modifs=1
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux de clôture et heartbeat à 16 h 30
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; git status --short | head -10; python3 /tmp/refresh_hb.py; python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md'); t=p.read_text(); t=re.sub(r\"- \\ … [567 caractères tronqués]`
+
+  ```
+2026-12-16 16:28:27
+ M reports/rapport-vague2-programme-i.md
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1989 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ la page vivante date du dernier commit (2026-12-16)
+✅ porte état verte : aucun fait commité après le dernier état
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+✅ porte document verte
+3n 0 PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push du heartbeat final (16 h 30)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; git commit --only -m \"Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431,  … [268 caractères tronqués]`
+
+  ```
+started background job bash-1037
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit heartbeat final
+
+- **job_output** `{"job_id": "bash-1037", "timeout_ms": 180000, "wait": true}`

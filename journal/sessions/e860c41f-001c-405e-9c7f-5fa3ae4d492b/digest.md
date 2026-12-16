@@ -24177,3 +24177,108 @@ test_roundtrip_persistant (tools.tests.interactions.test_socle_persistance.TestS
 ⏵ Commit vague 26/27 partiel (A291/A294/A295/A297/A298)
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; git add tools/interactions/sessions.py tools/interactions/socle.py tools/tests/interactions/test_fuzz_sessions_evenements.py tools/tests/ … [653 caractères tronqués]`
+
+  ```
+lock_libre
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1989 docs/pilotage/en-cours.md
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1265]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 3d2812b8-9fbc-48b5-a8d7-77420a6e5498 ran out of room before it finished.
+Its closing message:
+⏵ Écriture du test fuzz déterministe des surfaces de lecture
+
+### 🤖 Assistant
+
+⏵ Collecte du commit vague 26/27 puis passe finale (494 tests + 13 portes)
+
+- **job_output** `{"job_id": "bash-1265", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; git status --short | head -15", "description": "Check commit wave 26/27 and status"}`
+
+  ```
+2026-12-16 16:26 EST
+7d439c892 Programme I — vague 25 : A285 HTTP brut 21 requêtes (codes 200/400/403/404/414/501/505, 0×500), A286 BrokenPipe/ConnectionReset propres dans _send et handle_error (4 tests)
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/rapport-i06-socle.md
+M  reports/rapport-i10-interfaces.md
+M  reports/rapport-i12-adaptateurs.md
+ M reports/rapport-vague2-programme-i.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour finale de la synthèse (494 tests, 21 bugs) pendant le commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-vague2-programme-i.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**19 bugs réels** trouvés par propriétés/fuzz et corrigés.\",\"**21 bugs réels** trouvés par propriétés/fuzz et corrigés.\")\ns=s.replace(\"| tests … [2167 caractères tronqués]`
+
+  ```
+2026-12-16 16:26 EST
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale combinée en arrière-plan : 494 tests + 13 portes I
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final5.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $ … [651 caractères tronqués]`
+
+  ```
+started background job bash-1268
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit vague 26/27 et vérifications de clôture
+
+- **job_output** `{"job_id": "bash-1265", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/3dcb4f26-9220-41dc-bcc1-ce817e3b59d7/rapport.md
+ create mode 100644 journal/sessions/64f41a3e-c48b-4af7-8c09-e3018b095cee/digest.md
+ create mode 100644 journal/sessions/64f41a3e-c48b-4af7-8c09-e3018b095cee/rapport.md
+ create mode 100644 journal/sessions/85ec4e6a-fb2a-4266-b616-d367b6caf791/digest.md
+ create mode 100644 journal/sessions/85ec4e6a-fb2a-4266-b616-d367b6caf791/rapport.md
+ create mode 100644 tools/tests/interactions/test_fuzz_commandes_v2.py
+ create mode 100644 tools/tests/interactions/test_fuzz_sessions_evenements.py
+ create mode 100644 tools/tests/interactions/test_fuzz_socle_diff_lire.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -2 --oneline; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py | tail -1; date '+%Y-%m-%d %H:%M %Z'", "description": "Check commit, docs review, and time"}`
+
+  ```
+112944d27 Programme I — vagues 26/27 : A291/A297 fuzz sessions 150 appels + 3 bugs corrigés, A294/A298 fuzz socle 150 appels + 2 surrogates corrigés, A295 routeur seed 2 300 requêtes
+7d439c892 Programme I — vague 25 : A285 HTTP brut 21 requêtes (codes 200/400/403/404/414/501/505, 0×500), A286 BrokenPipe/ConnectionReset propres dans _send et handle_error (4 tests)
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-16 16:26 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe finale combinée (494 tests + 13 portes)
+
+- **job_output** `{"job_id": "bash-1268", "wait": true, "timeout_ms": 300000}`

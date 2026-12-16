@@ -259,3 +259,7 @@ A user may also invoke a skill directly; its <skill_content> block then appears 
 … [115 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du test fuzz déterministe des surfaces de lecture
+

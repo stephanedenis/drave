@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 16:30 EST
+- **Heartbeat** : 2026-12-16 16:35 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -322,3 +322,12 @@
 ## Vague 26 suite — A294/A298 intégrés (16:30)
 
 - A294/A298 fuzz socle diff/lire 150 appels + 2 surrogates corrigés ; A296 en cours.
+
+
+## Clôture de la session — 2026-12-16 16 h 35
+
+- **Périmètre livré** : Programme I vague 2 autonome A13–A298 : 6 formats, 9 modules, 3 capacités, 34 commandes, 19 fichiers de schémas (36 clés), socle/promotion avec sidecar 0600 + verrou inter-processus, sessions persistantes 0600, console/API/UI/TLS/rôles, corpus/sonde/performance/concurrence/sécurité, 21 bugs réels corrigés par propriétés/fuzz.
+- **Vérification finale** : **494 tests interaction verts** (`broad_final5`), **13/13 portes I vertes** (format, action, interaction, modules, interfaces, executeur, socle, corpus-interactions, promotion, natif-multisurface, i07-robustesse, i10b-parite, i12), portes produit/jeux/bloc-maths vertes, audit 13/13, catalogue 6/9/3/34/36, diagnostic 16/16, empaquetage vert, revue documentaire / schémas / backlog / tableaux / journal / en-cours verts (budgets `taille_documents` sur `AGENTS.md`, `docs/README.md`, `docs/theorie/carte.md`, `reports/README.md`, T0 : dépassements pré-existants nommés).
+- **Synthèse** : [`reports/rapport-vague2-programme-i.md`](../../../reports/rapport-vague2-programme-i.md) ; plan détaillé [`plan-autonome-2.md`](plan-autonome-2.md).
+- **Note** : A296 (fuzz `formats.lire`/`miroir` surfaces) interrompu par budget de contexte sans fichier ; couvert par A121r, A282, A294 et A295.
+- **État** : 1099 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours 1989 mots. Branche `s/v7`, arbre propre hors session `5bfd42e1`.
