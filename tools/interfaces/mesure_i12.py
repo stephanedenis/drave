@@ -212,6 +212,68 @@ def mesurer() -> dict:
     st2.creer("interaction"); st2.creer("interaction")
     ttl["borne_sessions"] = bool(st2.creer("interaction").get("refus", {}).get("code")
                                  == "TROP_DE_SESSIONS")
+    # -- multi-utilisateurs : jetons/rôles, quota par identité, non-élévation
+    identites = {
+        "tok-alice": {"nom": "alice", "permissions": ["partie.jouer"]},
+        "tok-bob": {"nom": "bob", "permissions": ["maths.calculer"]},
+    }
+    multi = {}
+    hq = {"t": 2000.0}
+    srv_mq = S.creer_serveur("127.0.0.1", 0, jetons=identites, limite_requetes=2,
+                             fenetre_s=60.0, horloge=lambda: hq["t"])
+    port_mq, fil_mq = _demarrer(srv_mq)
+    try:
+        ha = {"Authorization": "Bearer tok-alice"}
+        hb = {"Authorization": "Bearer tok-bob"}
+        st_a1, _, _ = MI.http_req(port_mq, "GET", "/api/v1/sante", entetes=ha)
+        st_a2, _, _ = MI.http_req(port_mq, "GET", "/api/v1/sante", entetes=ha)
+        st_a3, _, b_a3 = MI.http_req(port_mq, "GET", "/api/v1/sante", entetes=ha)
+        st_b1, _, _ = MI.http_req(port_mq, "GET", "/api/v1/sante", entetes=hb)
+        multi["quota_par_identite"] = bool(
+            st_a1 == 200 and st_a2 == 200 and st_a3 == 429 and st_b1 == 200
+            and json.loads(b_a3)["refus"]["code"] == "QUOTA_DEPASSE")
+        multi["jeton_inconnu_403"] = MI.http_req(
+            port_mq, "GET", "/api/v1/sante",
+            entetes={"Authorization": "Bearer tok-inconnu"})[0] == 403
+    finally:
+        srv_mq.shutdown(); srv_mq.server_close(); fil_mq.join(timeout=5)
+    srv_mr = S.creer_serveur("127.0.0.1", 0, jetons=identites)
+    port_mr, fil_mr = _demarrer(srv_mr)
+    try:
+        ha = {"Authorization": "Bearer tok-alice"}
+        hb = {"Authorization": "Bearer tok-bob"}
+        st_a, _, br_a = MI.http_req(port_mr, "POST", "/api/v1/sessions",
+                                     {"genre": "executeur", "etat": etat}, entetes=ha)
+        rep_a = json.loads(br_a)
+        multi["permissions_du_role"] = bool(
+            st_a == 200
+            and rep_a.get("resultat", {}).get("permissions") == ["partie.jouer"])
+        sid_a = rep_a.get("resultat", {}).get("session_id")
+        st_esc, _, br_esc = MI.http_req(
+            port_mr, "POST", "/api/v1/sessions",
+            {"genre": "executeur", "permissions": ["partie.jouer", "maths.calculer"],
+             "etat": etat}, entetes=ha)
+        multi["escalade_refusee_403"] = bool(
+            st_esc == 403
+            and json.loads(br_esc).get("refus", {}).get("code") == "PERMISSION_REFUSEE")
+        st_b, _, br_b = MI.http_req(
+            port_mr, "POST", "/api/v1/sessions",
+            {"genre": "executeur", "permissions": ["maths.calculer"], "etat": etat},
+            entetes=hb)
+        rep_b = json.loads(br_b)
+        sid_b = rep_b.get("resultat", {}).get("session_id")
+        multi["session_par_role"] = bool(
+            st_b == 200 and rep_b.get("resultat", {}).get("permissions") == ["maths.calculer"])
+        st_exec, _, br_exec = MI.http_req(
+            port_mr, "POST", f"/api/v1/sessions/{sid_b}/executer",
+            {"action": act}, entetes=hb)
+        multi["action_hors_role_refusee"] = bool(
+            st_exec == 422
+            and json.loads(br_exec).get("refus", {}).get("code") == "PERMISSION_REFUSEE")
+        multi["jetons_non_divulgues"] = ("tok-alice" not in br_b
+                                         and "tok-bob" not in br_a)
+    finally:
+        srv_mr.shutdown(); srv_mr.server_close(); fil_mr.join(timeout=5)
     # -- persistance des sessions : snapshot JSON atomique + reprise HTTP
     sess_path = pathlib.Path(temp.name) / "sessions.json"
     t3 = {"t": 1000.0}
@@ -273,13 +335,17 @@ def mesurer() -> dict:
         "persistance_sessions": ps,
         "persistance_sessions_ok": sum(1 for v in ps.values() if v),
         "persistance_sessions_total": len(ps),
+        "multi_utilisateurs": multi,
+        "multi_utilisateurs_ok": sum(1 for v in multi.values() if v),
+        "multi_utilisateurs_total": len(multi),
         "concurrence": concurrence,
     }
 
 
 def _porte(m: dict) -> tuple[bool, list[str]]:
     e = []
-    for cle in ("jeton", "quota", "sessions", "persistance", "ttl", "persistance_sessions"):
+    for cle in ("jeton", "quota", "sessions", "persistance", "ttl", "persistance_sessions",
+                "multi_utilisateurs"):
         for nom, val in m[cle].items():
             if not val:
                 e.append(f"{cle}.{nom} faux")
@@ -307,6 +373,7 @@ def main(argv: list[str] | None = None) -> int:
               f" · persistance {m['persistance_ok']}/{m['persistance_total']}"
               f" · TTL {m['ttl_ok']}/{m['ttl_total']}"
               f" · persistance sessions {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}"
+              f" · multi-utilisateurs {m['multi_utilisateurs_ok']}/{m['multi_utilisateurs_total']}"
               f" · concurrence {m['concurrence']}")
         print(f"  écrit : {p}")
     if a.porte:
@@ -314,7 +381,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  ✅ porte I12 verte : jeton {m['jeton_ok']}/{m['jeton_total']}, "
                   f"quota {m['quota_ok']}/{m['quota_total']}, sessions {m['sessions_ok']}/{m['sessions_total']}, "
                   f"persistance {m['persistance_ok']}/{m['persistance_total']}, TTL {m['ttl_ok']}/{m['ttl_total']}, "
-                  f"sessions persistées {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}")
+                  f"sessions persistées {m['persistance_sessions_ok']}/{m['persistance_sessions_total']}, "
+                  f"multi-utilisateurs {m['multi_utilisateurs_ok']}/{m['multi_utilisateurs_total']}")
         else:
             for x in erreurs:
                 print("  ❌", x)

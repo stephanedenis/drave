@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 5.0 h |
+| Durée | 5.1 h |
 | Tours | 8 |
-| Messages | 306 |
-| Appels d'outils | 438 |
+| Messages | 312 |
+| Appels d'outils | 444 |
 | Fichiers touchés | 107 |
-| Commandes | 267 |
+| Commandes | 272 |
 | Sous-agents | 0 |
-| Commits | 21 |
+| Commits | 22 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -350,7 +350,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 
 ### Tour 8 — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
-*105 appels d'outils.* Actions notables :
+*111 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and Rust engine availability
 - bash — Inspect DRVM checkpoints and session status
@@ -366,11 +366,11 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - read
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py`
 - bash — Pass new server options through console and test sessions gate
-- … et 79 autres
+- … et 84 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A9 puis A10 (multi-jetons/rôles, quota par identité, champ jeton UI)
+⏵ Attente du commit A10 puis A11 (concurrence multi-utilisateur et écritures socle)
 
 ## 3. Travail accompli
 
@@ -528,7 +528,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 227 autres
+- … et 232 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -696,4 +696,5 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - Session programme I — A5 vérification finale : 13 portes I vertes, empaquetage 12/12, docs et état à jour" 2>&1 | tail -5
 - Programme I — A6 format Markdown (4 formats, 7 modules) : I01 96/96, sonde 0,25 ; I05 7/7, 9/9 ; I07 48 surfaces, 0,25 ; robustesse 240 surfaces ; I09 DRVM 0,5/
 - Programme I — A9 sessions persistantes : snapshot JSON atomique 0600, reprise interaction/exécuteur et HTTP ; I12 sessions persistées 8/8 (jeton 5/5, quota 4/4,
+- Programme I — A10 multi-utilisateurs : jetons/rôles (--jetons-fichier), quota par identité, non-élévation 403, jeton UI ; I12 multi-utilisateurs 7/7" 2>&1 | tai
 

@@ -11038,3 +11038,97 @@ MISSING reports/rapport-i12-adaptateurs.md - **sessions** : 2 sessions d'interac
 ⏵ A9 — Commit de la persistance des sessions et préparation de la suite
 
 - **bash** `{"command": "git add tools/interactions/sessions.py tools/interfaces/commandes.py tools/interfaces/serveur.py tools/interfaces/console.py tools/interfaces/mesure_i12.py tools/tests/interactions/test_i12.py reports/rapport-i12-adaptateurs.md reports/i12-adaptateurs.json docs/pilotage/backlog/I12-adap … [554 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-267]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A9 puis A10 (multi-jetons/rôles, quota par identité, champ jeton UI)
+
+- **job_output** `{"job_id": "bash-267", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 e490ccc91] Programme I — A9 sessions persistantes : snapshot JSON atomique 0600, reprise interaction/exécuteur et HTTP ; I12 sessions persistées 8/8 (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2)
+ 28 files changed, 439 insertions(+), 69 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A10 — Lecture de l'UI et du serveur pour ajouter les rôles multi-jetons
+
+- **bash** `{"command": "grep -n \"fetch\\|headers\\|textarea\\|requete\\|button\" tools/interfaces/vues/app.js tools/interfaces/vues/index.html | head -40; sed -n 1,60p tools/interfaces/vues/index.html", "description": "Inspect UI structure to add token input"}`
+
+  ```
+tools/interfaces/vues/app.js:4:async function envoyer(requete) {
+tools/interfaces/vues/app.js:12:    const r = await fetch("/api/v1/commande", {
+tools/interfaces/vues/app.js:14:      headers: {"Content-Type": "application/json"},
+tools/interfaces/vues/app.js:15:      body: JSON.stringify(requete),
+tools/interfaces/vues/app.js:26:function requeteDepuisTextarea() {
+tools/interfaces/vues/app.js:27:  const texte = document.getElementById("requete").value;
+tools/interfaces/vues/app.js:34:      envoyer(requeteDepuisTextarea());
+tools/interfaces/vues/app.js:40:    document.getElementById("requete").value = JSON.stringify({
+tools/interfaces/vues/app.js:46:    document.getElementById("requete").value = JSON.stringify({
+tools/interfaces/vues/app.js:52:    document.getElementById("requete").value = JSON.stringify({
+tools/interfaces/vues/app.js:58:    document.getElementById("requete").value = JSON.stringify({
+tools/interfaces/vues/app.js:64:    document.getElementById("requete").value = JSON.stringify({
+tools/interfaces/vues/index.html:15:<label for="requete">Requête JSON (<code>drave.commande</code>)</label>
+tools/interfaces/vues/index.html:16:<textarea id="requete" rows="8" spellcheck="fals
+… [2012 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A10 — Multi-jetons avec rôles, quota par identité et champ jeton dans l'UI
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# serveur.py\np=Path('tools/interfaces/serveur.py');  … [9385 caractères tronqués]`
+
+  ```
+✅ porte commandes verte : 34 commandes, enveloppe et codes
+test_interfaces code=0 OK
+  ```
+
+### 🤖 Assistant
+
+⏵ A10 — Mesure multi-utilisateurs (rôles, quota par identité, non-élévation) et test
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_i12.py'); s=p.read_text(encoding='utf-8')\nold='''    # -- persistance des sessions : snapshot JSON atomique + reprise HTTP'''\nnew='''    # -- multi-utilisateurs : jetons/rôles, quota par identité, non-élévatio … [5939 caractères tronqués]`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 7/7
+✅ porte I12 verte
+  mesure I12 : jeton 5/5 · quota 4/4 · sessions 11/11 · persistance 5/5 · TTL 2/2 · persistance sessions 8/8 · multi-utilisateurs 7/7 · concurrence True
+  écrit : reports/i12-adaptateurs.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A10 — Mise à jour fiche I12/guide/état et commit du multi-utilisateur
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nr='reports/rapport-i12-ada … [7466 caractères tronqués]`
+
+  ```
+2026-12-16 12:46 EST
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+porte-interfaces code=0 ✅ porte interfaces verte
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6464 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 🤖 Assistant
+
+⏵ A10 — Commit du multi-utilisateur (rôles, quota par identité, jeton UI)
+
+- **bash** `{"command": "git add tools/interfaces/serveur.py tools/interfaces/console.py tools/interfaces/vues/index.html tools/interfaces/vues/app.js tools/interfaces/mesure_i12.py tools/tests/interactions/test_i12.py reports/rapport-i12-adaptateurs.md reports/i12-adaptateurs.json docs/pilotage/backlog/I12-ada … [506 caractères tronqués]`

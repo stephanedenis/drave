@@ -11,7 +11,12 @@ async function envoyer(requete) {
   try {
     const r = await fetch("/api/v1/commande", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: (() => {
+        const h = {"Content-Type": "application/json"};
+        const j = document.getElementById("jeton");
+        if (j && j.value) h["Authorization"] = "Bearer " + j.value;
+        return h;
+      })(),
       body: JSON.stringify(requete),
     });
     const data = await r.json();

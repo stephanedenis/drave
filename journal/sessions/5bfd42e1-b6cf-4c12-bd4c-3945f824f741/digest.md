@@ -21577,3 +21577,8 @@ q28_nat_grand_mix_template_lexical {'n': 200, 'exact': 197, 'exact_taux': 0.985,
 q28_nat_grand_mix_template_random {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse_taux': 1.0, 'f1_faits': 0.9835}
   ```
 
+### 🤖 Assistant
+
+⏵ Attente (9 min) des SFT réels (gold_reel/gold_gele)
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_reel_mix.log; tail -1 work/n1-neural/logs/sft_q28_reel_only.log; tail -4 work/n1-neural/nuit.log", "description": "Check real corpus training progress", "timeoutMs": 6000 … [3 caractères tronqués]`

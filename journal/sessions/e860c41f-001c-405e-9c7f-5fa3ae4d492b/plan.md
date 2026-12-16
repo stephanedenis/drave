@@ -132,3 +132,8 @@
 ## A9 fait (2026-12-16 12:50)
 
 - **Sessions persistantes** : `SessionStore(chemin=...)` snapshot JSON atomique (tmp+fsync+replace, 0600), reprise interaction/exécuteur (journal, audit, état), `--sessions`/`DRAVE_SESSIONS` ; mesure I12 : sessions persistées **8/8** (liste, audit, événement continué, annulation après reprise, fichier 0600, création HTTP, reprise HTTP), total I12 jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, concurrence 5/5.
+
+## A10 fait (2026-12-16 13:00)
+
+- **Multi-utilisateurs** : `--jetons-fichier`/`DRAVE_JETONS_FICHIER` (`{jeton:{nom,permissions}}`), rôles par jeton, quota par identité (IP+nom), permissions par défaut du rôle, escalade 403, action hors rôle 422, jetons non divulgués ; UI champ jeton `password` non conservé ; mesure I12 multi-utilisateurs **7/7** (total : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, concurrence 5/5).
+- **Reste** : FUSE/OntoWave/TLS/comptes persistants ; clôture finale à 17 h ou avant.

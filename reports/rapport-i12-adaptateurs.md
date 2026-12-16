@@ -1,11 +1,11 @@
-# I12 (partiel) — Réseau, sessions et persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, sessions persistées 8/8
+# I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 7/7, persistance 5/5, sessions persistées 8/8
 
 > **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **partiel — la couche
 > réseau/multi-utilisateur est mesurée ; FUSE et OntoWave restent différés** — **jeton 5/5**
 > (401 sans, 403 faux, 200 vrai, non divulgué, UI statique sans jeton) ; **quota 4/4** (2 ok,
 > 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After`, reset de fenêtre) ; **sessions 11/11** (interaction,
 > exécuteur, isolation, permissions non élargies, rejeu, annulation, audit, fermeture) ;
-> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **concurrence 5/5**.
+> **persistance 5/5** (JSONL, rechargement fidèle, candidats) ; **TTL 2/2** ; **sessions persistées 8/8** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP) ; **multi-utilisateurs 7/7** (rôles par jeton, quota par identité, non-élévation 403) ; **concurrence 5/5**.
 >
 > **Dispositif** : CPU seul, bibliothèque standard, sans modèle ; sessions
 > [`sessions.py`](../tools/interactions/sessions.py), serveur
@@ -27,6 +27,7 @@
 | **persistance** | **5/5** | `--socle` JSONL : enregistrer, lire par HTTP, recharger dans un `Socle(chemin)`, décoder fidèle, candidats |
 | **TTL / borne** | **2/2** | `SessionStore(horloge injectée, ttl=10, max=2)` : expirée, `TROP_DE_SESSIONS` |
 | **sessions persistées** | **8/8** | snapshot JSON atomique (`--sessions` / `DRAVE_SESSIONS`, mode `0600`) : liste, audit interaction/exécuteur, événement continué, annulation après reprise, fichier 0600, création HTTP, reprise HTTP après redémarrage |
+| **multi-utilisateurs** | **7/7** | `--jetons-fichier` / `DRAVE_JETONS_FICHIER` : rôles `{jeton: {nom, permissions}}`, quota par identité (alice 429, bob 200), jeton inconnu 403, permissions par défaut du rôle, escalade 403 `PERMISSION_REFUSEE`, action hors rôle 422, jetons non divulgués |
 | **concurrence** | **5/5** | 5 requêtes HTTP simultanées sur `/api/v1/sante` → 200 |
 
 **Auth** : sans en-tête `Authorization` → **401 `JETON_MANQUANT`** ; mauvais jeton → **403
@@ -36,6 +37,13 @@ statique** `/` reste servie sans jeton (l'UI ne contient aucun secret ; l'API es
 
 **Quota** : fenêtre fixe par client (IP), `429 QUOTA_DEPASSE` avec `Retry-After` ;
 `--limite-requetes 0` (défaut) = illimité pour l'usage local.
+
+**Multi-utilisateurs** : `--jetons-fichier FICHIER` (ou `DRAVE_JETONS_FICHIER`) charge
+`{jeton: {nom, permissions}}` ; chaque jeton porte un rôle et un quota par identité (clé
+IP+nom) ; une session créée sans `permissions` reçoit celles du rôle, et une demande
+d'élargissement est refusée **403 `PERMISSION_REFUSEE`**. Un jeton seul (`--jeton` /
+`DRAVE_API_TOKEN`) reste un opérateur sans restriction de rôle (compatibilité). L'UI a un champ
+jeton `password` non conservé (en-tête `Authorization` seulement en mémoire de page).
 
 **Sessions** : `POST /api/v1/sessions` crée une session `interaction` ou `executeur` (état
 initial optionnel) ; `POST /api/v1/sessions/{id}/evenement` (interaction), `/executer`,
@@ -68,21 +76,22 @@ ajoute au JSONL, `socle.lire` retrouve par id (chaque appel recharge le fichier)
   (pas de verrou inter-processus). Le socle reste en JSONL (ajout sous verrou).
 - **un seul processus** : `--limite-requetes` et les sessions ne sont pas partagés entre
   plusieurs instances ; il faudrait un magasin externe (I12 complet, non fait).
-- **jeton unique** : pas de comptes par utilisateur ni de rôles ; le jeton est global et
-  comparé en clair (pas de HMAC/TLS). TLS et authentification forte sont délégués au reverse
-  proxy ; pas de rotation ni de révocation.
+- **rôles par jeton** : plusieurs jetons/rôles sont lus dans un fichier JSON, comparés avec
+  `hmac.compare_digest` ; pas de comptes persistants, pas d'interface d'administration, pas de
+  rotation/révocation, pas de TLS ; le fichier de jetons est en clair (permissions et noms
+  seulement, aucun secret n'est journalisé).
 - **quota par IP** : derrière un proxy, tous les clients partagent l'IP du proxy ; la clé de
   quota devrait inclure le jeton ou un `X-Forwarded-For` de confiance (non fait).
-- **UI statique** : servie sans jeton ; elle ne contient aucun secret, mais ses appels API
-  échouent en 401 si un jeton est exigé (pas de champ de saisie du jeton dans l'UI à ce stade).
+- **UI** : le champ jeton `password` n'est pas conservé (ni `localStorage` ni cookie) ; il
+  faut le ressaisir à chaque chargement ; la page statique reste servie sans jeton.
 - **concurrence** : 5 requêtes simultanées seulement ; le socle est sérialisé par un verrou,
   ce qui évite les écritures concurrentes mais limite le débit.
 
 ## Limites nommées (ce qui reste hors du partiel)
 
 - **FUSE** et **OntoWave** ne sont pas implémentés (ni installés) : différés.
-- **TLS**, comptes multi-utilisateurs, rôles, quotas par utilisateur, verrou inter-processus
-  du fichier de sessions : non faits (I12 complet).
+- **TLS**, comptes persistants, administration des rôles, rotation/révocation des jetons,
+  verrou inter-processus du fichier de sessions : non faits (I12 complet).
 - **Pas de stockage atomique** : le JSONL du socle est ajouté sous verrou, sans fichier
   temporaire ni fsync ; un crash pendant l'écriture peut laisser une ligne partielle.
 

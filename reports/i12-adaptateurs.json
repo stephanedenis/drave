@@ -60,5 +60,16 @@
  },
  "persistance_sessions_ok": 8,
  "persistance_sessions_total": 8,
+ "multi_utilisateurs": {
+  "quota_par_identite": true,
+  "jeton_inconnu_403": true,
+  "permissions_du_role": true,
+  "escalade_refusee_403": true,
+  "session_par_role": true,
+  "action_hors_role_refusee": true,
+  "jetons_non_divulgues": true
+ },
+ "multi_utilisateurs_ok": 7,
+ "multi_utilisateurs_total": 7,
  "concurrence": true
 }

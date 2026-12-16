@@ -145,6 +145,8 @@ def construire_parseur() -> argparse.ArgumentParser:
     srv.add_argument("--socle", default=None, help="fichier JSONL du socle (ou DRAVE_SOCLE)")
     srv.add_argument("--sessions", default=None,
                      help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
+    srv.add_argument("--jetons-fichier", default=None,
+                     help="JSON {jeton: {nom, permissions}} (ou DRAVE_JETONS_FICHIER)")
     return ap
 
 
@@ -296,7 +298,8 @@ def _executer(args: argparse.Namespace) -> int:
         from tools.interfaces import serveur as S
         S.servir(args.hote, args.port, jeton=args.jeton,
                  limite_requetes=args.limite_requetes, fenetre_s=args.fenetre,
-                 socle_path=args.socle, sessions_path=args.sessions)
+                 socle_path=args.socle, sessions_path=args.sessions,
+                 jetons_fichier=args.jetons_fichier)
         return 0
     req = _construire_requete(args)
     rep = C.executer(req)

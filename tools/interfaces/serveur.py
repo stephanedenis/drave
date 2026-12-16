@@ -19,6 +19,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import hmac
 import json
 import os
 import pathlib
@@ -82,14 +83,22 @@ class Handler(BaseHTTPRequestHandler):
         return u.scheme == "http" and (u.hostname or "").lower() in HOSTS_AUTORISES
 
     def _jeton_verifie(self) -> tuple[bool, tuple[int, str, str] | None]:
-        jeton = getattr(self.server, "jeton", None)
-        if not jeton:
+        identites = getattr(self.server, "identites", None)
+        if not identites:
+            self._identite = {"nom": "anonyme", "permissions": None}
             return True, None
         entete = self.headers.get("Authorization")
         if not entete or not entete.startswith("Bearer "):
             return False, (401, "JETON_MANQUANT", "en-tête Authorization Bearer requis")
-        if entete[len("Bearer "):] != jeton:
+        fourni = entete[len("Bearer "):].strip()
+        trouve = None
+        for jeton, ident in identites.items():
+            if hmac.compare_digest(fourni, str(jeton)):
+                trouve = ident
+                break
+        if trouve is None:
             return False, (403, "JETON_REFUSE", "jeton refusé")
+        self._identite = trouve
         return True, None
 
     def _quota_verifie(self) -> tuple[bool, tuple[int, str, str, dict] | None]:
@@ -97,7 +106,9 @@ class Handler(BaseHTTPRequestHandler):
         if limite <= 0:
             return True, None
         fenetre = float(getattr(self.server, "fenetre_s", 60.0) or 60.0)
-        cle = (self.client_address[0] if self.client_address else "?")
+        ident = getattr(self, "_identite", None) or {}
+        cle = ((self.client_address[0] if self.client_address else "?")
+               + ":" + str(ident.get("nom") or "anonyme"))
         maintenant = float(self.server.horloge())
         verrou = self.server.verrou_comptes
         with verrou:
@@ -233,6 +244,20 @@ class Handler(BaseHTTPRequestHandler):
             self._send(C.code_http(rep), rep)
             return
         if chemin == "/api/v1/sessions":
+            ident = getattr(self, "_identite", None) or {}
+            role_perms = ident.get("permissions")
+            if role_perms is not None:
+                payload = dict(payload)
+                demande = payload.get("permissions", list(role_perms))
+                if not isinstance(demande, list) or any(not isinstance(x, str) for x in demande):
+                    self._send(400, _refus_json("PARAMS_INVALIDE",
+                                                "permissions : liste de chaînes attendue"))
+                    return
+                if not set(demande) <= set(role_perms):
+                    self._send(403, _refus_json("PERMISSION_REFUSEE",
+                                                "permissions demandées hors du rôle"))
+                    return
+                payload["permissions"] = demande
             self._commander("session.creer", payload)
             return
         m = RE_SESSION.match(chemin)
@@ -278,6 +303,7 @@ class Handler(BaseHTTPRequestHandler):
 def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
                   limite_requetes: int = 0, fenetre_s: float = 60.0,
                   socle_path: str | None = None, sessions_path: str | None = None,
+                  jetons: dict | None = None,
                   horloge: Any = None) -> ThreadingHTTPServer:
     """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions optionnels."""
     if socle_path is not None:
@@ -285,6 +311,24 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
     if sessions_path is not None:
         C.configurer(sessions_path=sessions_path)
     srv = ThreadingHTTPServer((hote, port), Handler)
+    identites = None
+    if jetons is not None:
+        if not isinstance(jetons, dict):
+            raise ValueError("jetons doit être un objet {jeton: {nom, permissions}}")
+        identites = {}
+        for j, ident in jetons.items():
+            if not isinstance(j, str) or not j or not isinstance(ident, dict):
+                raise ValueError("entrée de jeton invalide")
+            perms = ident.get("permissions")
+            if perms is not None:
+                if not isinstance(perms, list) or any(not isinstance(p, str) for p in perms):
+                    raise ValueError("permissions de rôle : liste de chaînes attendue")
+                perms = sorted(set(perms))
+            identites[j] = {"nom": str(ident.get("nom") or "utilisateur"),
+                            "permissions": perms}
+    elif jeton:
+        identites = {str(jeton): {"nom": "operateur", "permissions": None}}
+    srv.identites = identites
     srv.jeton = jeton or None
     srv.limite_requetes = int(limite_requetes or 0)
     srv.fenetre_s = float(fenetre_s or 60.0)
@@ -297,16 +341,24 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
 
 def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
            limite_requetes: int = 0, fenetre_s: float = 60.0,
-           socle_path: str | None = None, sessions_path: str | None = None) -> None:
+           socle_path: str | None = None, sessions_path: str | None = None,
+           jetons_fichier: str | None = None) -> None:
     if jeton is None:
         jeton = os.environ.get("DRAVE_API_TOKEN") or None
     if socle_path is None:
         socle_path = os.environ.get("DRAVE_SOCLE") or None
     if sessions_path is None:
         sessions_path = os.environ.get("DRAVE_SESSIONS") or None
+    if jetons_fichier is None:
+        jetons_fichier = os.environ.get("DRAVE_JETONS_FICHIER") or None
+    jetons = None
+    if jetons_fichier:
+        if jeton is not None:
+            raise ValueError("--jeton et --jetons-fichier sont exclusifs")
+        jetons = json.loads(pathlib.Path(jetons_fichier).read_text(encoding="utf-8"))
     s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
                       fenetre_s=fenetre_s, socle_path=socle_path,
-                      sessions_path=sessions_path)
+                      sessions_path=sessions_path, jetons=jetons)
     print(f"drave-interfaces sur http://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
           + (" · jeton requis" if jeton else ""), flush=True)
     try:
@@ -328,9 +380,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--socle", default=None, help="fichier JSONL du socle (ou DRAVE_SOCLE)")
     ap.add_argument("--sessions", default=None,
                     help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
+    ap.add_argument("--jetons-fichier", default=None,
+                    help="JSON {jeton: {nom, permissions}} (ou DRAVE_JETONS_FICHIER)")
     a = ap.parse_args(argv)
     servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
-           fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions)
+           fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions,
+           jetons_fichier=a.jetons_fichier)
     return 0
 
 
