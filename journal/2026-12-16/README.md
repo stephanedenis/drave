@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**26 commits** · **4 session(s)** · **6 thème(s)**
+**27 commits** · **4 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 3 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
-| memoire | 6 | [memoire.md](memoire.md) |
+| memoire | 7 | [memoire.md](memoire.md) |
 | mesures | 7 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | portes | 5 | [portes.md](portes.md) |
@@ -23,9 +23,9 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `11f02c31-4065-40b6-bd24-e973433a94a3` | — | 2026-12-16 07:40 | 0.0 h | [rapport](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/rapport.md) · [digest](../sessions/11f02c31-4065-40b6-bd24-e973433a94a3/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 43.4 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 43.5 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `bc3c0b97-cae0-4773-921d-ef27c8285461` | Cohérence de la documentation et recommandations | 2026-10-27 08:56 | 1199.8 h | [rapport](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/rapport.md) · [digest](../sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 5.2 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 5.3 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -57,6 +57,7 @@
 | 12:42 | `e490ccc91` | Programme I — A9 sessions persistantes : snapshot JSON atomique 0600, reprise interaction/exécuteur et HTTP ; I12 sessions persistées 8/8 (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2) |
 | 12:46 | `df5866c34` | Programme I — A10 multi-utilisateurs : jetons/rôles (--jetons-fichier), quota par identité, non-élévation 403, jeton UI ; I12 multi-utilisateurs 7/7 |
 | 12:50 | `d815e7b88` | Programme I — A11 concurrence I12 : 5 sessions concurrentes et 5 écritures socle concurrentes fidèles ; multi-utilisateurs 8/8 |
+| 12:54 | `5966dc7c0` | Programme I — A12 TLS optionnel (--cert/--cle, TLS 1.2+, HTTPS, refus HTTP en clair, config incomplète refusée) ; TLS 3/3 |
 
 ## Le récit de la journée (écrit à la main)
 

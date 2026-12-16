@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 12:00 EST
-- **Prochaine action** : A1 — I12 partiel (réseau, multi-utilisateur, sessions, persistance), puis A2–A5 (voir `plan-autonome.md`) jusqu'à 17 h.
+- **Heartbeat** : 2026-12-16 13:00 EST
+- **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
 ## Mandat et bornes
@@ -146,3 +146,8 @@
 
 - **TLS optionnel** : `--cert`/`--cle` (ou `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY`), TLS ≥ 1.2, HTTPS 200, HTTP en clair refusé, config incomplète refusée ; mesure TLS **3/3** ; UI champ jeton ; I12 total : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3, concurrence 5/5, socle concurrent 5/5.
 - **Reste** : FUSE/OntoWave/comptes persistants/révocation ; clôture finale.
+
+## Clôture A1–A12 (2026-12-16 13:00)
+
+- **Bilan complet** : [`plan-autonome.md`](plan-autonome.md) § 5 — A1–A12 livrés, mesurés, commités ; 13 portes I vertes, empaquetage 12/12, docs/état/backlog verts.
+- **Aucun fichier de l'autre session modifié** ; seuls les fichiers partagés `roadmap`/`en-cours` touchés en passes courtes.

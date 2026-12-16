@@ -21598,3 +21598,24 @@ pas 5500 · perte 0.0019 · 549s
 ⏵ Attente (7 min) — fin du SFT réel seul et début des évaluations
 
 - **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_reel_mix.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -4", "description": "Check real corpus eval start", "timeoutMs" … [9 caractères tronqués]`
+
+  ```
+12:58:58
+[2026-12-16 12:41:36] eval q28_nat_grand_mix_template_lexical rc=0 }
+[2026-12-16 12:41:36] grand nat0 : fin
+[2026-12-16 12:41:50] eval q28_nat_grand_continue_template_lexical rc=0 }
+[2026-12-16 12:41:50] grand nat1 : fin
+[2026-12-16 12:42:33] === chaîne réelle : début ===
+[2026-12-16 12:42:33] reel0 : début
+[2026-12-16 12:42:33] reel1 : début
+[2026-12-16 12:55:57] sft q28_reel_only ok
+pas 6500 · perte 0.0054 · 967s
+   2333       03:01 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_reel_only_lr5e5_8000.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/q28_reel_only_naturel.json --max-octets 280 --device cuda
+4180877       16:24 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_reel/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_reel_mix_lr5e5_8000.pt --pas 8000 --lr 5e-5 --seed 1 --device cuda --maxlen 264
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (6 min) — résultats réels en cours
+
+- **bash** `{"command": "sleep 360; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_reel_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for … [193 caractères tronqués]`

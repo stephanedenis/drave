@@ -11237,3 +11237,65 @@ https 200 b'{"schema": "drave.reponse", "version": 1, "commande": "sante'
 ⏵ A12 — Mise à jour fiche I12/guide/état pour TLS et commit
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nr='reports/rapport-i12-ada … [6142 caractères tronqués]`
+
+  ```
+2026-12-16 12:54 EST
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-278]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A12 puis vérification finale A1–A12
+
+- **job_output** `{"job_id": "bash-278", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 5966dc7c0] Programme I — A12 TLS optionnel (--cert/--cle, TLS 1.2+, HTTPS, refus HTTP en clair, config incomplète refusée) ; TLS 3/3
+ 25 files changed, 239 insertions(+), 49 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : 13 portes I, empaquetage, compileall, schémas et documentation
+
+- **bash** `{"command": "set +e\nfor p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do\n  start=$(date +%s); out=$(timeout 200 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s)\n  printf '%-20s code=%s (%ss) … [854 caractères tronqués]`
+
+  ```
+format               code=0 (0s) ✅ porte format verte
+action               code=0 (0s) ✅ porte action verte
+interaction          code=0 (0s) ✅ porte interaction verte
+modules              code=0 (1s) ✅ porte modules verte
+interfaces           code=0 (8s) ✅ porte interfaces verte
+executeur            code=0 (0s) ✅ porte exécuteur verte
+socle                code=0 (1s) ✅ porte socle verte
+corpus-interactions  code=0 (0s) ✅ porte corpus interactions verte
+promotion            code=0 (0s) ✅ porte promotion verte
+natif-multisurface   code=0 (87s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse       code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite          code=0 (18s) ✅ porte I10b verte
+i12                  code=0 (9s) ✅ porte I12 verte
+schemas_json code=0 OK
+compileall ok
+empaquetage code=0 OK
+  état · dernier fait 5966dc7c0 · dernier état 5966dc7c0
+  ✅ aucun fait commité après le dernier état
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6464 lien(s) relatif(s) résolvent (docs + reports, hors blocs de cod
+… [469 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture : bilan du plan autonome A1–A12, journal et état final
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Début** : 2026-12-16 12 h 00 HNE · **Fin** : 2026-12-16 17 h 00 HNE.\",\"**Début** :  … [4535 caractères tronqués]`

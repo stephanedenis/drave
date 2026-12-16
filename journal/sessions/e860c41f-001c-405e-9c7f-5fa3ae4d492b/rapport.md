@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 5.2 h |
+| Durée | 5.3 h |
 | Tours | 8 |
-| Messages | 319 |
-| Appels d'outils | 452 |
+| Messages | 322 |
+| Appels d'outils | 455 |
 | Fichiers touchés | 107 |
-| Commandes | 278 |
+| Commandes | 280 |
 | Sous-agents | 0 |
-| Commits | 24 |
+| Commits | 25 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -350,7 +350,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 
 ### Tour 8 — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
-*119 appels d'outils.* Actions notables :
+*122 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and Rust engine availability
 - bash — Inspect DRVM checkpoints and session status
@@ -366,11 +366,11 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - read
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py`
 - bash — Pass new server options through console and test sessions gate
-- … et 90 autres
+- … et 92 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A12 puis vérification finale A1–A12
+⏵ Attente du commit de clôture puis bilan final
 
 ## 3. Travail accompli
 
@@ -528,7 +528,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 238 autres
+- … et 240 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -699,4 +699,5 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - Programme I — A10 multi-utilisateurs : jetons/rôles (--jetons-fichier), quota par identité, non-élévation 403, jeton UI ; I12 multi-utilisateurs 7/7" 2>&1 | tai
 - Programme I — A11 concurrence I12 : 5 sessions concurrentes et 5 écritures socle concurrentes fidèles ; multi-utilisateurs 8/8" 2>&1 | tail -8
 - Programme I — A12 TLS optionnel (--cert/--cle, TLS 1.2+, HTTPS, refus HTTP en clair, config incomplète refusée) ; TLS 3/3" 2>&1 | tail -8
+- Session programme I — clôture A1–A12 : plans, vérification finale et bilan ; 13 portes I vertes" 2>&1 | tail -5
 
