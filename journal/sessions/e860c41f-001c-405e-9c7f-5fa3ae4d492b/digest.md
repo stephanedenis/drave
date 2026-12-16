@@ -6452,3 +6452,1610 @@ Created file
 ⏵ Compactage de l'état et commit I07
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\nnew=\"**Programme I — les interactions (16/12).** **I01** miroir 72/72, sonde 0,3333 ([f](../../reports/rapport-i01-formats.md)) · **I02** 12 actions, parité 12/1 … [2176 caractères tronqués]`
+
+  ```
+2008 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2008 mots > budget 2 000
+  revue de documentation · 1088 fiche(s) · 1573 JSON · 154 doc(s) · 107 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2359 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6403 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-162]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit I07 puis correction finale du budget d'état
+
+- **job_output** `{"job_id": "bash-162", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook de commit I07
+
+- **job_output** `{"job_id": "bash-162", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 283248cb7] Programme I — I07 corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36, parité 12/12, refus 6/6
+ 24 files changed, 703 insertions(+), 47 deletions(-)
+ create mode 100644 journal/2026-12-16/distribue.md
+ create mode 100644 reports/i07-corpus-interactions.json
+ create mode 100644 reports/rapport-i07-corpus-interactions.md
+ create mode 100644 tools/interactions/corpus_interactions.py
+ create mode 100755 tools/porte-corpus-interactions.sh
+ create mode 100644 tools/tests/interactions/test_corpus_interactions.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du budget d'état et démarrage I08 (promotion et versions)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I05** 6 modules, routage/substitution 6/6 ([f](../../reports/rapport-i05-modules.md))\", \"**I05** 6 modules, substitution 6/6 ([f](../../reports/rapport-i05 … [881 caractères tronqués]`
+
+  ```
+2003 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2003 mots > budget 2 000
+2026-12-16 10:59 EST
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"Suite : I08, I09.\", \"Suite : I08/I09.\")\ns=s.replace(\"**I03** interaction, 36 demandes\", \"**I03** interaction 36\")\ns=s.replace(\"**I05** 6 modules, sub … [217 caractères tronqués]`
+
+  ```
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I08 : promotion par le fait, extension conservatrice et versions
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/socle.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def lire(self, id_: Any) -> dict:''',\n'''    def objets(self) -> list[dict]:\n        \"\"\"Les objets enregistrés (copie), dans l'ordre trié des id.\" … [221 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-promotion-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/promotion-v1.json\",\n \"title\": \"drave.promotion v1\",\n \"description\": \ … [1396 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-promotion-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/promotion.py", "content": "#!/usr/bin/env python3\n\"\"\"promotion.py — I08 : la promotion par le fait, l'extension conservatrice et les versions.\n\nLa boucle est celle de Panini-FS, vue depuis Drave : un **patch** es … [19252 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/promotion.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests et porte de la promotion I08
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/promotion.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('REENCodage_NON_VERIFIE','REENCODAGE_NON_VERIFIE')\np.write_text(s,encoding='utf-8')\nPY\npython3 -m tools.interactions.promotion --porte; python3 -m tools … [114 caractères tronqués]`
+
+  ```
+✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions
+  mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']
+  promotion True · ré-encodage 6 objets fidèles True · conservatrice True · patchs 4→1 (3 résorbés)
+  dragon résorbé True · à reste unique False · version valide True · refus 7/8
+  écrit : reports/i08-promotion.json
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des deux contrôles I08 en échec
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, sys; sys.path.insert(0,'.')\nprint(json.dumps(json.load(open('reports/i08-promotion.json')), ensure_ascii=False, indent=1))\nfrom tools.interactions import promotion as P\ns=P._socle_mesure()\nprint('objets', [(o['id'][:8], [p['ecart'] for p in o['corps'][ … [405 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.mesure.promotion",
+ "version": 1,
+ "candidats": {
+  "dragon": 3,
+  "à": 1
+ },
+ "eligibles": [
+  "dragon"
+ ],
+ "promu": true,
+ "reencodage_objets": 6,
+ "reencodage_fidele": true,
+ "extension_conservatrice": true,
+ "version_changee": true,
+ "patchs_avant": 4,
+ "patchs_apres": 1,
+ "patchs_resorbes": 3,
+ "dragon_resorbe": true,
+ "a_restant_unique": false,
+ "version_valide": true,
+ "reference_git": "ref-test",
+ "refus": {
+  "sans_fait": true,
+  "fait_incomplet": true,
+  "porte_fausse": true,
+  "candidat_unique": true,
+  "candidat_inconnu": true,
+  "version_absente": true,
+  "version_invalide": true,
+  "deja_present": false
+ }
+}
+objets [('sha256:0', ['dragon']), ('sha256:1', ['à']), ('sha256:2', ['dragon']), ('sha256:4', ['dragon']), ('sha256:6', []), ('sha256:b', [])]
+promu True None 4 1
+apres []
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'ordre de refus `DEJA_PRESENT` et du ré-encodage mesuré I08
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/promotion.py'); s=p.read_text(encoding='utf-8')\n# add TEXTES constant before _socle_mesure\ns=s.replace('''def _socle_mesure() -> Socle:\n    socle = Socle()\n    for t in (\"Le dragon dort.\",\n              \"Le d … [4691 caractères tronqués]`
+
+  ```
+✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions
+  mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']
+  promotion True · ré-encodage 6 objets fidèles True · conservatrice True · patchs 4→1 (3 résorbés)
+  dragon résorbé True · à reste unique True · version valide True · refus 8/8
+  écrit : reports/i08-promotion.json
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-16, 07 h 30 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17: > le hook pre-commit refuse u
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/vision.md</path>
+<type>file</type>
+<content>
+1: # [Drave](../theorie/glossaire/entrees/drave.md) — la vision
+2: 
+3: > *« Stream of logs »* : le flux des listes. Et, en français d'ici, **la drave** — ces billots qu'on confiait à la
+4: > rivière au printemps, qu'on guidait de l'estacade jusqu'à la scierie. Le nom dit ce que [fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md) ce moteur : il ne lit
+5: > pas des matrices, il conduit un flux.
+6: 
+7: Ce document dit **ce que le projet cherche**, et ce qu'il refuse. Les chiffres, les protocoles et les comptes rendus
+8: vivent dans [`reports/`](../../reports/) ; l'[état](../theorie/glossaire/entrees/etat.md) courant dans [`en-cours.md`](../pilotage/en-cours.md) ; le plan dans
+9: [`roadmap.md`](../pilotage/roadmap.md). Ici : ce qui reste vrai quand les chiffres changent.
+10: 
+11: ## La raison d'être
+12: 
+13: **Drave est un bus d'événements pour l'IA.** Les activations d'un réseau sont des **faits** — « le [neurone](../theorie/glossaire/entrees/neurone.md) 2 539 de
+14: la [couche](../theorie/glossaire/entrees/couche.md) 23 a valu 27,8 » —, regroupés en **listes 
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/jeux-symboliques.md</path>
+<type>file</type>
+<content>
+1: # Les jeux symboliques — de la surface au sens, puis à la pensée
+2: 
+3: > **Ce que ce document est.** Le **bloc de langue et de jeux** du bus : comment une surface (une notation, une
+4: > phrase, un diagramme) devient une **représentation sémantique neutre (RSN-jeu)**, et comment la **pensée**
+5: > raisonne ensuite sur cette RSN sans relire la surface. Le bloc est **hybride** : la surface et la RSN sont des
+6: > opérations classiques, la pensée peut appeler un solveur exact ou un modèle selon le jeu. Les **chiffres** et les
+7: > contrôles sont dans [`rapport-jeux-symboliques.md`](../../reports/rapport-jeux-symboliques.md) ;
+8: > la **théorie** dans [`synthese/07`](synthese/07-modeles-alternatifs-entree-sortie.md) et
+9: > [`synthese/08`](synthese/08-les-operations.md).
+10: 
+11: ## Le problème
+12: 
+13: Un même état de jeu a **beaucoup de surfaces** :
+14: 
+15: - aux échecs, la position de départ est une **FEN**, un **diagramme**, une suite de coups **SAN**
+16:   (`1. e4 e5`), **UCI** (`e2e4`), française (`Cf3`, « le cavalier de g1 va en f3 ») ou anglaise
+17:   (
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md</path>
+<type>file</type>
+<content>
+1: # Le modèle Drave natif — un graphe, un flux, trois niveaux
+2: 
+3: > **Ce que ce document est.** La **théorie** du modèle natif : ce qu'il est (un **graphe de blocs** exécuté sur un
+4: > **bus de faits**), ce qui le distingue d'un transformeur monolithique, et le **principe de séparation à trois
+5: > niveaux** — surface, RSN, pensée — qui rend la neutralité **mesurable** au lieu de la promettre. Les **chiffres**
+6: > de `drave-n0` et des campagnes N sont dans [`reports/`](../../reports/) ; le **format** dans
+7: > [`architecture-native.md`](architecture-native.md) et [`format-flux.md`](../implantation/format-flux.md) ;
+8: > l'**implémentation d'un bloc impulsionnel** dans [`diehl-cook.md`](../implantation/diehl-cook.md).
+9: 
+10: > **Fiche concept — le modèle natif.**
+11: > Un modèle Drave n'est pas un fichier de tenseurs : c'est un **graphe de blocs** dont les arêtes portent des
+12: > **contrats typés**, exécuté par un **bus de listes valuées**, et **rejouable** à l'octet. `drave-n0` en est la
+13: > première instance : 6 blocs, des octets, une attention locale, un
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+Found 42 matches
+
+docs/archive/architecture-kimi-k3.md
+Line 57: ### La cadence hybride, vérifiée SUR LE FICHIER
+
+docs/pilotage/natif-plan.md
+Line 171: **N3 neural direct (question → réponse) : ~15 %** (q28/34 M) contre **100 %** pour le N3 symbolique :
+Line 172: garder N2/N3 symboliques, brancher le neural en N1. Limites : corpus synthétique, lexical sensible
+
+docs/archive/plan-kimi-k3.md
+Line 45: | attention | `head_count 96` · `key_length 576` · `value_length 74` · `head_count_kv` **par couche** (1 sur 4) → hybride | idem |
+
+docs/archive/roadmap-detail-2026-10-29.md
+Line 367: | B25.1 | **M8 rejeu** | ❌ **négatif** | 23/6 codes, 442/86 épisodes ; M8 exact **0**, champs **74,6 %** ; **rejeu 0** ; **hybride 0** ; le prototype ne compose pas un code neuf |
+
+docs/implantation/modele-natif-3-niveaux.md
+Line 17: Un **modèle natif hybride** (blocs classiques déterministes, sans LLM, sans GPU, sans réseau)
+Line 136:   le N3 neural direct reste à ~15 % et le **corpus riche** (adjectifs, passé composé, relatives, pluriel, négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %), donc N2/N3 restent symboliques et il faudra un corpus naturel ;
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/rsn-3-niveaux.md</path>
+<type>file</type>
+<content>
+1: # La RSN à trois niveaux — le noyau, les faits, les affirmations
+2: 
+3: > **Ce que ce document est.** La **structure de la RSN** que la base doit adopter, alignée sur
+4: > l'architecture de **Nipada** (le projet parent **Panini-Research**, document de contexte v3.0, hors dépôt)
+5: > — un **noyau formel** qui ne décrit jamais, une **couche descriptive** qui porte le contingent, et
+6: > des **instantiations candidates** qui gardent leur contexte source. Le code :
+7: > [`tools/rsn.py`](../../tools/rsn.py) ; la mesure : [`rapport-rsn.md`](../../reports/rapport-rsn.md).
+8: 
+9: ## Le principe de séparation (la phrase de référence de Nipada)
+10: 
+11: > *Le noyau ne décrit jamais — il infère. NIPADA décrit ce que le noyau ne peut inférer. Les deux ne
+12: > se mélangent pas : ce qui est démontré entre dans le noyau avec sa preuve ; ce qui ne l'est pas
+13: > reste une hypothèse de la couche descriptive, avec son degré et son statut.*
+14: 
+15: C'est exactement la distinction que la RSN doit porter : **un fait démontré** n'est pas **une
+16: affirmation candidate**. Le premi
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/pensee-iterative.md</path>
+<type>file</type>
+<content>
+1: # La pensée itérative — la RSN plurielle, l'arbre d'états et les stratégies
+2: 
+3: > **Ce que ce document est.** La **théorie du moteur de pensée** de Drave. La RSN n'est pas un objet canonique
+4: > unique : c'est une **représentation plurielle**, un **ensemble de candidats** qui sert de **mémoire de travail**
+5: > à des **cycles de pensée** multi-niveaux. Penser, c'est **chercher** dans un **arbre d'états**, avec un
+6: > **portefeuille de stratégies** d'IA classique et des **opérateurs** neuronaux ou classiques. Le bus ne transporte
+7: > pas des réponses : il transporte des **états** et des **propositions** typés, tracés et rejouables.
+8: > Les **chiffres** sont dans [`reports/`](../../reports/) ; la **séparation à trois niveaux** dans
+9: > [`modele-natif.md`](modele-natif.md) ; l'**implémentation** dans [`moteur-de-pensee.md`](../implantation/moteur-de-pensee.md).
+10: 
+11: > **Fiche concept — la RSN plurielle.**
+12: > Un **état** est un ensemble de **candidats**. Chaque candidat a un **corps canonique**, une **annotation**
+13: > (confiance, ambiguïté, prove
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/modele-natif-3-niveaux.md</path>
+<type>file</type>
+<content>
+1: # Le modèle natif à trois niveaux — guide d'utilisation
+2: 
+3: > **Ce que ce document est.** Le **guide d'utilisation** du modèle natif à trois niveaux
+4: > (`tools/modele_natif_3niveaux.py`) : son contrat, son API, ses commandes, ses mesures et ses
+5: > limites. La **théorie** est dans [`modele-natif.md`](../theorie/modele-natif.md) (surface,
+6: > RSN, pensée) et [`rsn-3-niveaux.md`](../theorie/rsn-3-niveaux.md) (noyau, faits,
+7: > affirmations) ; les **chiffres** sont dans
+8: > [`reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md)
+9: > et [`reports/rapport-n1-surface.md`](../../reports/rapport-n1-surface.md).
+10: 
+11: ## 1. Ce que c'est
+12: 
+13: **Prérequis** : Python 3.10+ et le sous-module `tools/structures` (les rôles `agent`/`patient`/
+14: `predicat` du bloc de langue viennent de ses règles ; sans lui, le bloc rend des rôles
+15: génériques et le banc échoue — prérequis testé sur une archive à froid).
+16: 
+17: Un **modèle natif hybride** (blocs classiques déterministes, sans LLM, sans GPU, sans réseau)
+
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+Found 71 matches
+
+docs/pilotage/natif-plan.md
+Line 154: 20/20 synthétiques, refus 7/7, réel neutre 61/64) ; **N2 RSN** (`Noyau`/`RSNFormel`/`RSNNatif` : 5/5 adaptateurs,
+
+docs/produit/README.md
+Line 725: qualité. Le vrai adaptateur local (`NeuronalLLM`, `NeuronalLLMPOS`) parle à un serveur local ; il
+
+docs/pilotage/en-cours.md
+Line 51: **Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir 12/12+20/20 + 25/25 variantes + questions 24/24 + réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes multi-sauts, 24 questions, **hors gold 20/20 + 3/3**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` verte ; manifeste ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+
+docs/archive/note-chemin-court-n4.md
+Line 15: | **plus de données** pour l'adaptateur (4 → 30 morceaux) | ÷5,75, mais ÷1,4 par doublement en fin de courbe | fermer l'écart de ×12,6 demanderait ~4 000 morceaux *(extrapolation)* |
+Line 20: **Ce qui reste : le chemin court lui-même.** Un adaptateur sur 16 couches gelées plafonne parce que
+Line 33: Conséquence directe sur l'ordre proposé : le **dessin A** (un a
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""rsn_interface.py — l'interface de la RSN : cinq verbes, la substitution des paradigmes.
+
+LE CONTRAT (voir `docs/theorie/rsn-interface.md`) : un paradigme (formel, flou, probabiliste,
+provenance, TMS, Dung) est **substituable** s'il accepte les cinq verbes et rend les mêmes
+structures :
+
+  - `assert(affirmation)` → un id stable (idempotent) ;
+  - `query(terme)` → {statut, degre, preuve, contexte} — le statut est toujours tri-état
+    (`prouve`, `refute`, `inconnu`) — jamais « refusé par défaut » ;
+  - `promote(id, preuve)` → le nouveau statut — **sans** preuve, `refuse` ;
+  - `explain(id)` → {justification, provenance} — la trace jusqu'à la source ;
+  - `context(id)` → {texte, span, version, langue} — le contexte source ne se perd jamais.
+
+ADAPTATEURS ICI : `RSNFlou` (les degrés [0,1], la composition), `RSNProvenance` (le contexte,
+l'explain), `RSNFormel` (le noyau : tri-état, égalité, ordre, implication, preuves vérifiées),
+et `RSNNatif` (la composition des trois niveaux : noyau + faits flous + provenance). Les
+adaptateurs lourds (PSL, ProbLog, Dung) restent à écrire si le besoin est mesuré.
+"""
+from __future__ import annotations
+
+import json
+from typing i
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/semantique-universaux.md</path>
+<type>file</type>
+<content>
+1: # Universaux sémantiques : ce que les écoles disent, ce que Drave en garde
+2: 
+3: > **Rôle.** Cette note fonde la **base fixe** de la couche sémantique. Elle ne remplace pas les mesures :
+4: > elle fixe le vocabulaire, les invariants et les limites. Le protocole est dans
+5: > [`protocole-semantique.md`](protocole-semantique.md) ; le premier résultat typé dans
+6: > [`rapport-universaux.md`](../../reports/rapport-universaux.md).
+7: 
+8: ## 1. Pourquoi une base, et pas un vecteur libre
+9: 
+10: Un `z` contrastif retrouve un article, mais ne dit pas **ce qu'il contient**. Pour une couche **opérable**,
+11: il faut un code **typé**, **fini**, **déterministe** : un tuple de champs fixes, chacun avec un vocabulaire
+12: fixe. Le sens devient une **structure** que le raisonnement classique peut lire, et la restitution peut être
+13: un **codec** exact plutôt qu'un décodeur neuronal approximatif.
+14: 
+15: ## 2. Les écoles
+16: 
+17: ### 2.1 Natural Semantic Metalanguage (NSM)
+18: 
+19: Wierzbicka et Goddard proposent une **réduction** du sens à des **primes sémantiques**
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+28:def _canon(objet: Any) -> str:
+32:def _id_de(corps: Any) -> str:
+34:    return "sha256:" + hashlib.sha256(_canon(corps).encode("utf-8")).hexdigest()
+37:def _valide_corps(corps: Any) -> None:
+38:    """Un corps de RSN : JSON canonique, aucun flottant (le flou est dans l'annotation)."""
+39:    if isinstance(corps, float):
+40:        raise ValueError("RSN_FLOTTANT : un flottant dans le corps")
+41:    if isinstance(corps, (bool, int, str)) or corps is None:
+43:    if isinstance(corps, (list, tuple)):
+44:        for v in corps:
+45:            _valide_corps(v)
+47:    if isinstance(corps, dict):
+48:        for k, v in corps.items():
+51:            _valide_corps(v)
+53:    raise ValueError(f"RSN_TYPE : type interdit {type(corps).__name__}")
+56:def _valide_contexte(contexte: Any) -> dict:
+90:class RSN(Protocol):
+100:class RSNBase:
+108:        corps = affirmation.get("corps", {})
+109:        id_ = _id_de(corps)
+113:                "corps": corps,
+121:            # même corps : l'identité est neutre ; on garde la trace des occurrences.
+134:        # une requête par corps : on cherche
+136:            if a["corps"] == terme:
+178:class RSNFlou(RSNBase):
+201:            id_ = self.assert_({"cor
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/implantation:
+banc-lecture.md
+bloc-code.md
+bloc-linguistique.md
+bloc-maths.md
+bloc-tableaux.md
+configuration-nvme-raid-amd.md
+contexte-long.md
+convertisseur.md
+corpus-gele.md
+diehl-cook.md
+document-graph.md
+encodeur-visuel.md
+format-clusters.md
+format-flux.md
+format-liste-h.md
+format-rsn.md
+lecteur-controleur.md
+llm-externe.md
+modele-natif-3-niveaux.md
+moteur-de-pensee.md
+numa-segregation.md
+pipeline-lecture.md
+plan-4-fpga-40g.md
+strategies-fpga.md
+tete-balayage.md
+tokenisation.md
+
+docs/produit:
+ci.md
+demarrage.md
+exemples.md
+README.md
+=== produit README head ===
+# Le premier produit — analyser un texte avec Drave
+
+> **Ce que ce document est.** La notice d'usage du **premier produit** de Drave : le bloc
+> linguistique, utilisable **aujourd'hui**, sur un CPU, sans modèle et sans réseau. Il dit à qui
+> il s'adresse, ce qu'il fait, comment l'exécuter, ce qu'il ne fait pas, ce qu'il coûte et ce
+> qu'il garantit.
+>
+> **Vérifié le 2026-11-15** sur la branche `s/v7`. Le point d'entrée `tools/drave.py` est
+> **livré** (version **0.1.0**) : `analyser`, `evaluer`, `rejouer`, `restituer` et `--version`
+> existent, et la
+> porte produit est verte. Le **tagger POS par API** est livré **en 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le bloc maths — un AST exact, un oracle indépendant
+
+> **Ce que ce document est.** La spécification de **R4.3** : le sous-ensemble LaTeX lu, le
+> type des valeurs, les règles de dérivation et de résolution, et ce qui est refusé. Le code
+> est `tools/bloc_maths.py` ; la porte est
+> [`porte-bloc-maths.sh`](../../tools/porte-bloc-maths.sh) ; les chiffres sont dans
+> [`rapport-r43-bloc-maths.md`](../../reports/rapport-r43-bloc-maths.md).
+>
+> **Chargement** : lire § 2 et § 3 pour coder contre le bloc ; § 6 pour les limites.
+>
+> **Ce que ce bloc n'est pas** : un moteur de calcul formel général. Pas d'intégrale, pas de
+> somme, pas de matrice, pas d'équation non linéaire — et un refus nommé plutôt qu'une
+> approximation.
+
+## 1. Le besoin
+
+Une formule mathématique n'est pas du texte : `\frac{1}{3}+\frac{1}{6}` vaut `1/2`, et cette
+valeur n'est écrite nulle part. R0.1 range les formules en région `maths` et le texte reste du
+texte ; un lecteur de surface retrouve les chiffres, jamais le résultat. Un bloc classique
+parse la formule, l'évalue **exactement**, la dérive et la résout — pour un coût constant.
+
+## 2. Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | une formule ou une é
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""drave.py — le point d'entrée produit du bloc linguistique.
+
+Une seule commande, cinq gestes, hors ligne et déterministe :
+
+    python3 tools/drave.py analyser "Le chat dort."
+    python3 tools/drave.py analyser "The cat sleeps on the roof." --langue en --json
+    python3 tools/drave.py analyser "Le chat dort." --tagger          # API DeepSeek (clé, réseau)
+    python3 tools/drave.py analyser "Le chat dort." --tagger auto     # API si clé, sinon heuristique
+    python3 tools/drave.py evaluer
+    python3 tools/drave.py evaluer --gold --json
+    python3 tools/drave.py evaluer --strict --json                    # quatre modes, plancher 0,70
+    python3 tools/drave.py profils --texte "Le chat dort."
+    python3 tools/drave.py profils --texte "Привет мир" --json
+    python3 tools/drave.py analyser "Le chat dort." --profils
+    python3 tools/drave.py evaluer --tagger --json                    # heuristique + cascade API
+    python3 tools/drave.py rejouer "Le chat de la voisine qui dort sur le toit se réveille."
+    python3 tools/drave.py restituer "Le chat dort."
+    python3 tools/drave.py restituer "Le chat dort." --roles
+    python3 tools/drave.py restituer --b
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/implantation/llm-externe.md:3:> **Décision du 26/10/2026.** Le **bloc de langue** (traduire, juger, générer, évaluer) reçoit son professeur et son
+docs/implantation/llm-externe.md:13:| **langue, boîte noire** | DeepSeek API | traduction, jugements, génération, évaluation, lecture | réseau + cache local |
+docs/implantation/llm-externe.md:24:1. **Prompts publics** : 300 traductions de 30 articles de l'UDHR vers dix langues, 10 questions de jeux ; extension
+docs/implantation/llm-externe.md:28:3. **Mesure** : chrF contre la traduction humaine officielle, avec le **plancher** source→référence ;
+docs/implantation/bloc-maths.md:72:→ `sp.sin`… L'oracle valide le **calcul** et la **traduction**, pas la lecture du LaTeX (il
+docs/implantation/bloc-linguistique.md:307:- **La langue n'est pas la traduction** : 398 langues identifiées ne veulent pas dire 398
+docs/produit/exemples.md:1205:1. **Pas de restitution, pas de traduction, pas de génération** : la sortie ne contient aucun
+docs/produit/README.md:49:| **linguiste, enseignant, curieux** | une analyse immédiate : POS, syntagmes, rôles, attachement, acte de parole | c'est une **annotation**, pas une traduction ni une correction |
+docs/pr
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""codecs.morpion — la surface du morpion : grilles, cases, phrases.
+
+Le morpion est le jeu le plus simple du contrat, et c'est pour ça qu'il sert de
+**calibration** aux couches : une grille est un état, une case est un coup, une
+suite de cases est une partie. On y voit les quatre couches à l'œuvre sans le
+bruit des règles d'échecs.
+
+Formats de surface reconnus :
+- état : `XOX/.../...`, `X O X | . . . | . . .`, diagramme sur trois lignes,
+  `X,O,X,.,.,.,.,.,.`, avec `trait: O` / `au tour de O` ;
+- coup : `A1`, `(1,2)`, `ligne 2 colonne 3`, `milieu`, `haut gauche`, `X A1`,
+  « la croix joue en haut à gauche », « X plays top left » ;
+- partie : `A1 B2 C3`, `A1, B2, C3`, ou `X A1 O B2 X C3`.
+"""
+from __future__ import annotations
+
+import re
+
+from ..grammaire import naturel, nombre, segmente
+from ..lexique import LEX, plie
+from ..lexique_multilingue import MULTI
+from ..rsn import Annotation, RSN
+from ..regles import morpion as regles
+from .base import Arbre, Codec, Lecture
+
+_LIGNES_GAGNANTES = regles.LIGNES
+
+
+def _case_coord(ligne: int, colonne: int) -> int:
+    """Ligne 0 = haut, colonne 0 = gauche → indice 0..8."""
+    return ligne * 3 + colonne
+
+
+def _coord_ca
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+1526:    analyser.add_argument("--partition", choices=("brut", "alternative", "filtrer_union", "filtrer"),
+1529:    analyser.add_argument("--fichier", default=None, metavar="CHEMIN",
+1530:                          help="lire le texte dans un fichier UTF-8 (au lieu de l'argument)")
+1531:    analyser.add_argument("--jsonl", action="store_true",
+1533:    analyser.add_argument("--contexte", default=None,
+1535:    analyser.add_argument("--langue", choices=("fr", "en"), default=None,
+1537:    analyser.add_argument("--profils", action="store_true",
+1541:    analyser.add_argument("--tagger", action="store_true",
+1545:    analyser.add_argument("--tagger-auto", action="store_true", help=argparse.SUPPRESS)
+1546:    analyser.add_argument("--json", action="store_true",
+1548:    analyser.add_argument("--duree", action="store_true",
+1550:                               "ou à chaque ligne de --jsonl")
+1553:    evaluer = sous.add_parser(
+1563:        epilog="Exemples : python3 tools/drave.py evaluer --gold --json ; "
+1566:               "python3 tools/drave.py evaluer --strict --json",
+1569:    evaluer.add_argument("--strict", action="store_true",
+1573:    evaluer.add_argument("--gold", action="stor
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+```
+
+**Lecture.** La commande charge l'artefact de **398 profils de trigrammes UDHR** (articles
+0–14 ; article 15 tenu à l'écart) et rend la **langue probable**, le **script** et la
+**confiance**. Le JSON (`--json`) porte `schema: "drave.profils"`, `langue` (la **décision**),
+`langue_probable` (le premier profil), `nom`, `script`, `confiance`, `marge`, `source`,
+`seuil`, `sous_seuil`, `refus`, `prior`, `candidats` et les métadonnées des profils. Sous le
+seuil **0,12**, `langue` est **`und`** ; `langue_probable` et la confiance restent publiées.
+
+**Deux chemins.** Sur un texte **long** (> 80 caractères), les 398 profils (`source: profils`).
+Sur un texte **court**, les trigrammes se recouvrent : le **prior des mots-outils** des sept
+langues du bloc peut trancher (`source: lexique`, `prior: {langue, score}`), et les
+`candidats` restent les profils — le désaccord est visible. Un texte de moins de cinq mots qui passe par les profils est
+pénalisé : un mot isolé rend `und`. `analyser --profils` emploie le même détecteur pour la
+langue de l'annotation.
+
+**Les codes.** `0` succès · `3` refus (vide ou sans lettre/chiffre) · `4` artefact de profils
+absent · `5` usage (`TEXTE` et `--texte` ens
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""base.py — le contrat d'un codec de jeu : surface ⇄ RSN.
+
+Un codec est la **couche linguistique** d'un jeu. Il expose deux opérations et
+une mesure :
+
+- `lit(surface, niveau)` : de la surface vers une `Lecture` (les quatre couches
+  + la RSN + les candidats) ;
+- `rend(rsn, format)` : de la RSN vers une surface (la restitution) ;
+- `detecte(surface)` : la confiance que cette surface parle de ce jeu.
+
+Les niveaux sont **cumulatifs** : 0 ne lit que la forme canonique exacte, 1
+ajoute la normalisation, 2 le lexique, 3 la grammaire des phrases, 4 la
+sémantique (légalité, désambiguïsation, canonicalisation). L'ablation de
+`mesure.py` vérifie que la couverture ne baisse pas quand on monte.
+"""
+from __future__ import annotations
+
+import re
+
+from dataclasses import dataclass, field
+from typing import Any, Iterable
+
+from ..grammaire import Jeton, jetons, naturel
+from ..lexique import langue_probable
+from ..lexique_multilingue import MULTI
+from ..rsn import Annotation, RSN
+
+NIVEAUX = {
+    0: "surface (forme canonique exacte)",
+    1: "normalisation (casse, espaces, ponctuation)",
+    2: "lexique (synonymes, FR/EN)",
+    3: "grammaire (phrases, ordre libre)",
+    4: "
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+**Le dossier vivant (29/11)** : **17 537** documents distincts des trois bibliothèques, **16 300** signés (RSN),
+1 237 erreurs nommées, en **2 h 25** (**120,5 docs/min**), couverture **0,3821** (fra 0,6352 · eng 0,3277) ; la
+recherche et la vérification passent sur le dossier réel.
+
+**La campagne OCR (29/11)** : les **1 232** « texte vide » traités — **285 textes** signés (RSN), **947 erreurs**
+nommées (646 pages au texte < 50 car., 210 PDF sans pages, 91 pages minuscules), **285/285 RSN valides**, **4 h
+37**, couverture **0,4584**. **Le « 794 vrais scans » était un surcompte par les pages** : la bibliothèque compte
+**16 585 signatures** pour **7 335 textes distincts** — le **hash RSN** révèle **9 228 copies**
+(les mêmes livres dans `catalogue`, `catalogue_OLD` et `Divers/Biblio`).
+
+### 2.5 Le coût — deux usages, deux prix
+
+**149,03 $** de DSH contre **0,148 $** de professeur — **1 005×** ; le local (Qwen3-30B-A3B) : **5/5** outils, **0,42
+s** contre **1,34 s**, **0 $**.
+
+## 3. Ce qui s'utilise aujourd'hui
+
+| quoi | la commande | l'état |
+|---|---|---|
+| **parler au modèle** | `python3 tools/chat.py` (REPL, 0,5 B) | ✅ mais le 0,5 B hallucine |
+| **mesurer un modèle** | `./drave-cor
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+docs/archive/modele-pour-drave.md:191:  choisi pour la compression du texte.
+docs/archive/plan-deepseek41-complet.md:244:  d'ajouter la compression.
+docs/archive/plan-deepseek41-complet.md:1029:  avant d'ajouter la compression. Si `l_out-1` diverge, chercher dans 38 couches
+docs/archive/verification-kimi-k3.md:203:`File system inputs: 232` — **119 Ko lus en 47 s**. Tout était en cache, et tout
+docs/pilotage/plan-travail.md:115:  PDF 4–8) ; 40 cœurs, mais la contention disque/compression est réelle. Les fils se réservent
+docs/pilotage/semaine-autonome.md:55:  **Panini-FS** (retard de 140 commits), 7 échafaudages, et **ExecutionOrchestrator** (seul
+docs/pilotage/semaine-autonome.md:78:Panini-FS, l'API REST.
+docs/pilotage/roadmap.md:342:| **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes, spans, listes tronquables) — plus de compression après coup. **23/11** : un préfixe imposé divise le coût du support par **1,62 à 1,83** ; à **11,3 M**, 10 % de FFN coûtent **+10,8 %** de bpb et le préfixe gagne quand même (2,3409 contre 2,3576/2,3963) — la niche du format est **sous
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+AGENTS.md
+ARCHIVE.md
+config
+CONTEXTE-IA.md
+copilotage
+corpus
+data
+Dockerfile.template
+docs
+ECOSYSTEME.md
+experiments
+experiments.json
+modules
+notebooks
+outputs
+Panini-AttributionRegistry
+Panini.code-workspace
+PHILOSOPHIE.md
+pyproject.toml
+README.md
+research
+scripts
+signwriting-bloc-complet.png
+signwriting-mains.png
+signwriting-unicode-inventory.txt
+src
+STRUCTURE-CIBLE.md
+tech
+tests
+tools
+utils
+=== ECOSYSTEME ===
+# Écosystème Panini ↔ Drave — carte des projets
+
+**Version** : 0.13 — noyau à couches, universalité du domaine, refus des universaux nommés
+**Date** : 2026-12-11
+**Statut** : **descriptif**, non normatif. Ce fichier dit *qui fait quoi et comment les projets se
+lient* ; il ne tranche aucune décision de fond. En cas de conflit, `CONTEXTE-IA.md` fait foi.
+**Vérification** : chaque ligne a été contrôlée dans les dépôts locaux (`git log -1`) le
+2026-12-11. Les points encore ouverts sont listés en §6.3.
+
+---
+
+## 1. Deux projets, trois régimes, une colle
+
+**Panini** est l'**approche** : réduire l'information en décomposant le sens profond, de façon
+réversible. Elle **repose sur deux régimes** — le **noyau** et **NIPADA** — pour décortiquer la
+sémantique. **Drave** est le **substra
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+| **historique** | la traçabilité des patchs et des fonctions ajoutées |
+
+**Ce que git ne donne pas** : la décodabilité. Une archive reste lisible tant que le commit du
+dictionnaire qu'elle référence **existe encore**. « Garder discrètement les anciennes versions »
+veut dire : garder les commits accessibles (branches privées, tags non publiés), pas les supprimer.
+
+> **Rebase ≠ réécriture gratuite.** Ré-encoder une archive sur `Dᵢ₊₁` change sa représentation ; il
+> faut vérifier la **fidélité** avant de retirer `Dᵢ`, sinon l'archive devient indécodable.
+
+> **Public / privé.** Le savoir **commun** vit dans `nipada-public` ; le savoir **confidentiel** vit
+> dans des **forks privés** de ce dépôt. Le dictionnaire qui dérive d'un corpus privé reste privé ;
+> le public ne voit que la face publique.
+
+> **Conséquence sur la publication des objets.** La visibilité d'une archive est **bornée par celle
+> de son dictionnaire**. Publier un objet encodé en privé exige soit de publier le dictionnaire
+> (risque de fuite), soit de le **ré-encoder** avec le dictionnaire public (perte de taux).
+
+### 1.5 Les services
+
+| Service | Projet | Rôle |
+|---|---|---|
+| **Affichage** | OntoWave | données **séma
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+architecture
+ARCHITECTURE_REAL_6PROJECTS.md
+ARCHITECTURE_STANDARD.md
+ARCHIVE-INSIGHTS.md
+DONNEES_PHONETIQUE_DEVELOPPEMENTALE.md
+ETAT-TRIANGLE-RECHERCHE.md
+EVOLUTION_PANINI_SPEAK_SESSIONS.md
+GIT_REGISTRY_ARCHITECTURE.md
+index.md
+journal-de-bord
+maintenance
+ouvrage
+panini
+PLAN_ETUDE_PROTOATHEISTES_v0.1.0.md
+PLAN_STRATEGIQUE_RECHERCHES_CROISEES.md
+PROJECT_OVERVIEW.md
+PROJECT_RESPONSIBILITY_MATRIX.md
+RAPPORT_REALISATION_v0.2.1.md
+rapports
+README.md
+research
+ROADMAP_PHASED_4PHASES.md
+ROADMAP-RECHERCHE.md
+SYNTHESE_CONCEPTUELLE_INTEGRATIVE.md
+SYNTHESE-RECHERCHE.md
+TESTS_OPTIMISES.md
+=== grep Panini-FS ===
+docs/ARCHIVE-INSIGHTS.md:3:**Compilation des découvertes et réalisations techniques du développement PaniniFS**
+docs/ARCHIVE-INSIGHTS.md:140:**Test corpus**: PaniniFS-Research repository (1797 fichiers)
+docs/ARCHIVE-INSIGHTS.md:183:3. **tech/README-PaniniFS.md**: Guide technique dual implementation
+docs/ETAT-TRIANGLE-RECHERCHE.md:31:- **Validation initiale**: Test sur corpus PaniniFS-Research (README, code, docs)
+docs/ETAT-TRIANGLE-RECHERCHE.md:58:- **CLI fonctionnels**: `paninifs analyze`, `paninifs-git browse`
+docs/GIT_REGISTRY_ARCHITECTURE.md:42:    source_repo="panini-fs",
+docs/GIT_R
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/theorie/vision.md:62:   de traducteur**. C'est un **bloc de langue** (surface → [représentation sémantique neutre](../theorie/glossaire/entrees/representation-semantique-neutre.md), RSN) que l'on peut
+docs/theorie/vision.md:65:   des **opérations**. C'est là que l'hybridation est la plus utile : un bloc neuronal pour la représentation, un
+docs/theorie/histoire.md:13:| **Drave** (aujourd'hui) | le moteur Rust qui exploite cette représentation sur CPU, GPU et FPGA, avec le contexte long (KV paginé, MLA, vision) et la distribution en ligne de mire | `docs/theorie/vision.md` |
+docs/theorie/histoire.md:68:(`.git/hooks/pre-commit`) appelle `tools/archive_sessions.py` en chemin relatif
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:26:`docs/sprints.md:6-17`. **Où** : `tools/sprint.sh`.
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:42:🧱 bloqué) et une **prochaine action** ; s'il est bloqué, la ressource qui manque est nommée.
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:78:chiffre obtenu sur cette machine, commande citée ; *projeté* : extrapolé d'un
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:85:(`tools/mla_synthetique.py`, `--banc
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Les trois mondes — neuronal, flou, mathématique — et le contrat qui les compose
+
+> **Ce que cette page est.** La **théorie** du programme qui fait de Drave le **meilleur des trois
+> mondes** : le **neuronal** (apprendre, prédire, couvrir l'ouvert), le **flou** (les degrés,
+> l'ambiguïté, l'inconnu) et le **mathématique** (l'identité exacte, la preuve, le rejeu). Elle dit
+> **ce que chaque monde garantit**, **où il échoue**, et **comment le contrat RSN les compose** sans
+> les confondre. Les **mesures** sont dans [`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md)
+> (l'écart mesuré), [`reports/rapport-rsn-atomes.md`](../../reports/rapport-rsn-atomes.md) (le corps
+> exact à deux identités) et [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md)
+> (la sonde cross-lingue des atomes). La **ligne de roadmap** est **N6**.
+
+## 1. La demande, et ce qu'elle exige
+
+La demande est : *Drave doit pouvoir devenir le meilleur des trois mondes, et le modèle natif doit
+intégrer les notions de Nipada et les aspects linguistiques et généalogiques de Panini.* Elle a une
+conséquence précise : **« le meilleur » ne peut pas être un score unique**,
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le protocole sémantique natif — rejouer, converger, puis parler
+
+> **Ce que ce document est.** Le protocole qui remplace l'enchaînement « surface → professeur → distillation »
+> par un entraînement **auto-supervisé** du modèle natif : on **rejoue** le même sens dans plusieurs langues
+> jusqu'à ce que l'embedding sémantique **converge**, on entraîne **simultanément** la sortie **sens → texte**,
+> et on ne branche le **raisonnement** qu'après, sur un embedding **gelé**. Les résultats sont dans
+> [`reports/rapport-semantique.md`](../../reports/rapport-semantique.md) ; le code dans [`tools/semantique`](../../tools/semantique/).
+
+## Pourquoi ce protocole
+
+Les étapes B5–B9 ont appris une chose : un modèle natif peut apprendre une **distribution de réponses** sans
+apprendre le **sens**. La distillation par séquences, même avec 610 exemples et 31,63 M paramètres, donne un
+écart relatif réel (4,40 %) mais **transitoire** : à 1 000 pas, le contrôle repasse, et à 30 langues l'effet se
+dilue. Ce n'est pas un problème de données seulement : c'est un problème de **protocole**.
+
+Le protocole sémantique change l'objectif :
+
+1. **Le même sens, plusieurs surfaces.** Un article de l'UDHR existe dan
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Architecture native Drave — le format et le modèle
+
+> **Décision.** Drave ne doit pas être un consommateur de GGUF ni un petit Qwen3-MoE. GGUF est un
+> **conteneur de tenseurs** ; Qwen3-MoE est une **architecture générique**. Les deux supposent un
+> modèle **monolithique, dense, exécuté d'un bloc**, alors que Drave est un **graphe de blocs
+> événementiels**, avec des sorties précoces, des routes, des contrats d'activation et du rejeu.
+> On repart donc **à neuf** : un format **DRVM** et un modèle **`drave-n0`**, entraîné pour ce
+> régime, pas adapté après coup.
+
+## 1. Ce qui ne va pas avec GGUF
+
+GGUF sait stocker des **tenseurs** et des **métadonnées** ; il ne sait pas dire :
+
+| ce dont Drave a besoin | GGUF |
+|---|---|
+| un **graphe de blocs** avec ports et régions | absent |
+| des **sorties précoces** et un **réflexe** | absent |
+| une **table de routage** (experts, blocs, seuils) | absent |
+| un **contrat d'activation** (liste valuée, dtype, échelle) | absent |
+| un **rejeu** reproductible (graines, positions, trace) | absent |
+| un **placement** par bloc (GPU/CPU/réseau) | absent |
+| des **têtes typées** (RSN, champs, codec) | absent |
+| une **sparsité** par bloc, pas seulemen
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# 8. Les opérations : ce que l'état porte, et ce qu'il ne calcule pas
+
+> Chapitre de synthèse, 24/10/2026 — il relie deux choses mesurées le même jour : les **opérations** de l'étage 2
+> (B4, six mesures) et la **grappe** du moteur (A7.3). Les fiches :
+> [`rapport-operateur-negation.md`](../../../reports/rapport-operateur-negation.md) et
+> [`rapport-grappe-intra-couche.md`](../../../reports/rapport-grappe-intra-couche.md). Index de la synthèse :
+> [`index.md`](index.md).
+
+> **Fiche concept — l'opérateur et la grappe.**
+> Un **opérateur** est une transformation de l'état (négation, composition) : une **géométrie apprise**,
+> locale, pas une algèbre. Une **grappe** est un sous-ensemble de neurones qui suffit au calcul : le top-1024
+> (21 % des 4 864 FFN) rend la même perplexité (30,7286).
+> **Glossaire :** [opérateur](../glossaire/02-modeles-et-architectures.md) · [grappe](../glossaire/04-le-moteur-drave-execution-structures-out.md) · [perplexité](../glossaire/07-mesure-qualite-et-methode-experimentale.md)
+> **Illustration :** ![Les opérations](schemas/operations.svg)
+
+## La question
+
+L'étage 2 doit **penser sans verbaliser** : lire la réponse dans l'**état**, avant la génération. La
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# La [lecture rapide](../theorie/glossaire/entrees/lecture-rapide.md) — ce que [Drave](../theorie/glossaire/entrees/drave.md) doit construire pour lire comme un humain
+
+> **Ce que ce document est.** L'analyse des **techniques de lecture rapide** humaines et de ce qui manque à Drave
+> pour les rendre utilisables sur les différents types de documents. Ce n'est **pas** une [fiche de résultat](../theorie/glossaire/entrees/fiche-de-resultat.md) : les
+> chiffres cités sont ceux des fiches [`reports/`](../../reports/) ; le plan qui en découle est le **programme R**
+> de [`roadmap.md`](../pilotage/roadmap.md) ; les fiches de fonctionnalité sont dans
+> [`backlog/index.md`](../pilotage/backlog/index.md). **Chargement** : à lire quand la question est « que veut dire
+> lire vite pour Drave ? » — pas pour l'[état](../theorie/glossaire/entrees/etat.md) courant.
+
+## En trois idées
+
+1. **La lecture rapide humaine n'est pas une vitesse, c'est une allocation** : survoler, balayer, lire
+   sélectivement, revenir — selon le but et le type de document, avec une perte de compréhension contrôlée.
+2. **Drave a l'économie de cette allocation, pas sa sémantique** : le calcul suit l'activité ([FFN](../theori
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+1: # La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+2: 
+3: > **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
+4: > lignes **S** (structures), **L** (bloc langue), **D** (données).
+5: > L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+6: > contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+7: >
+8: > **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+9: > [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+10: > [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+11: > dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+12: > [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+usage: sessions.py [-h] [--racine RACINE] [--status] [--check] [--strict]
+                   [--modele] [--autotest] [--depuis-en-cours]
+
+sessions.py — plans de session : qui fait quoi, avant d'écrire `en-cours`.
+Chaque session active expose son mandat dans `journal/sessions/<id>/plan.md` :
+périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+sessions consultent `--status` avant de claim, et `--check --strict` refuse
+les mandats incomplets, les identifiants dupliqués, les périmètres qui se
+recouvrent et les heartbeats périmés (le `--check` seul les signale). Les
+**fichiers proches** (une réservation imbriquée dans une autre, `data/` ⊃
+`data/structures/`) restent des **avertissements**, même en strict :
+l'imbrication est le régime normal d'un territoire partagé, et une porte qui
+échoue sur toute imbrication est rouge dès qu'une session réserve un sous-
+dossier — mesuré le 02/11, le strict sortait en 1 avec **0 erreur et 4
+avertissements**. `en-cours` reste la seule source de l'état : ce plan est le
+**contrat de travail** qui le précède. Une session arrêtée (reboot, panne)
+passe à `État : en pause` : elle reste dans l'état, son heartbeat n'est plus
+exigé, et la
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le plan de travail — plusieurs sessions sur une même machine
+
+> **Ce que ce document est.** Le **pont** entre l'état ([`en-cours.md`](en-cours.md), ce qui se
+> passe maintenant) et l'ordre ([`roadmap.md`](roadmap.md), ce qu'il faut faire et dans quel
+> ordre) : **qui fait quoi, dans quel territoire, à quelle cadence, et comment on surveille les
+> fichiers qui bougent**. Il ne remplace ni l'un ni l'autre : l'état reste la source du présent,
+> la roadmap la source de l'ordre.
+>
+> **Document daté — dernière vérification : 2026-11-02. Résumé —** le plan multi-sessions au 02/11 :
+> territoires, cadence, surveillance ; les mandats ont changé depuis. **Ne pas charger par défaut** — les
+> sessions actives sont dans [`en-cours.md`](en-cours.md).
+>
+> **Machine** : une seule — 40 cœurs, 125 Go de RAM, 2 GPU de 16 Go, 2,0 To libres sur `Data13TB`, 34 Go sur
+> `IA`. **Capacité** : voir [`chantiers.md`](chantiers.md) § 8 (4 sessions, 4 à 6 chantiers, 2 à 4 sous-agents).
+>
+> **Chargement** : pour l'histoire des mandats et des territoires, pas pour l'état du jour.
+
+## 1. Où ce plan se situe
+
+```
+en-cours.md          ce qui se passe maintenant (état court, une section par session active)
+plan-tra
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+A2.6-ordonnanceur.md
+A3.2-granularite.md
+A3.3-seuil.md
+A3.4-colab.md
+A5.4-fpga.md
+A6.2-moe-local.md
+A8.0-portes-ppl.md
+A8.3-defaut.md
+B10.2bis-decodeur-attention-croisee.md
+B10.3-raisonnement-z.md
+B11.10-cartes-ambiguites.md
+B12.10-pipeline-m1-m4-m8.md
+B1.5-prose-scientifique.md
+dependances.md
+index.md
+_modele.md
+N0.3b-parite-ppl.md
+N2-distillation.md
+N3-operations-natives.md
+N4-usage-sft.md
+R01-graphe-document.md
+R02-controleur-lecture.md
+R03-banc-lecture-rapide.md
+R04-tete-survol.md
+R05-tete-balayage.md
+R06-tete-relecture.md
+R07-routeur-extractif-generatif.md
+R11-contexte-hierarchique.md
+R12-curriculum-contexte.md
+R13-tokenisation-bpe.md
+R21-memoire-travail-gist.md
+R22-memoire-episodique.md
+R31-restitution-sft.md
+R32-citations-provenance.md
+R41-bloc-tableaux.md
+R42-bloc-code.md
+R43-bloc-maths.md
+R44-encodeur-visuel.md
+R51-lecture-croisee.md
+R52-multilingue-decodeur.md
+=== exemple fiche ===
+# R43 — Bloc maths (notation, définitions, évaluation)
+
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : R · **Dépend de** : R01
+> **Ligne de roadmap** : R4.3 · **Fiche de résultat** : [`rapport-r43-bloc-maths.md`](../../../reports/rapport-r43-bloc-maths.md)
+> **Résumé** : Lire une 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""sessions.py — plans de session : qui fait quoi, avant d'écrire `en-cours`.
+
+Chaque session active expose son mandat dans `journal/sessions/<id>/plan.md` :
+périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+sessions consultent `--status` avant de claim, et `--check --strict` refuse les
+mandats incomplets, les identifiants dupliqués, les périmètres qui se recouvrent
+et les heartbeats périmés (le `--check` seul les signale). Les **fichiers
+proches** (une réservation imbriquée dans une autre, `data/` ⊃ `data/structures/`)
+restent des **avertissements**, même en strict : l'imbrication est le régime
+normal d'un territoire partagé, et une porte qui échoue sur toute imbrication
+est rouge dès qu'une session réserve un sous-dossier — mesuré le 02/11, le
+strict sortait en 1 avec **0 erreur et 4 avertissements**. `en-cours` reste la
+seule source de l'état : ce plan est le **contrat de travail** qui le précède.
+Une session arrêtée (reboot, panne) passe à `État : en pause` : elle reste dans
+l'état, son heartbeat n'est plus exigé, et la reprise la remet `actif`.
+Un **mandat long** (run GPU, OCR) est couvert par un **claim actif** dans
+`work/resso
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+# <ID> — <TITRE>
+
+> **Statut** : idée · **Priorité** : P? · **Programme** : R · **Dépend de** : —
+> **Ligne de roadmap** : R?.? · **Fiche de résultat attendue** : `<rapport-attendu>.md` (à créer dans `reports/`)
+> **Résumé** : une phrase qui dit ce que la fonctionnalité rend possible.
+> **Glossaire** : [graphe de document](../../theorie/glossaire/entrees/graphe-de-document.md) · [contrat](../../theorie/glossaire/entrees/contrat.md) — remplacer par les termes de la fiche.
+
+## Le besoin
+
+Pourquoi elle existe, pour qui, et ce qui est impossible aujourd'hui sans elle. Deux à quatre phrases.
+
+## Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | ce qu'elle reçoit, avec le type et la provenance |
+| **sortie** | ce qu'elle rend, avec le type et la provenance |
+| **coût** | ce qu'elle coûte, dans l'unité du projet (événements, paires, octets, secondes) |
+| **trace** | ce qui est tracé, et ce qui permet de rejouer |
+
+## Ce qui est mesuré
+
+- la mesure principale, avec son unité ;
+- la mesure de qualité (exactitude, fidélité, citation) ;
+- la mesure de coût (événements, octets, temps).
+
+## Portes
+
+1. un critère **numérique** et **reproductible** ;
+2. un second critère qui empêche la t
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""revue_documentation.py — LA REVUE DE FIN DE SOUS-CHANTIER (AGENTS.md §4).
+
+Ce qu'elle vérifie, et qu'il faut corriger AVANT le commit de clôture :
+  1. classement : pas de résultats dans docs/ (les fiches sont dans reports/ et citées) ;
+  2. structure  : les sept chantiers de en-cours.md ont leur entrée, leur état et leur fiche ;
+  3. annotation : les liens relatifs des docs/ et reports/ résolvent, et leur libellé ne
+     ment pas sur la cible ; les sources externes sont citées ;
+  4. fraîcheur  : en-cours.md date du dernier commit, ET aucun fait n'a été commité après
+     le dernier état (comparaison de commits, pas de dates : voir verifie_etat_a_jour.py) ;
+  5. cohérence  : la synthèse (index.md) liste les huit chapitres, le chapitre 7 et B10–B12 ;
+     les compteurs de la page d'état sont ceux du disque (portes, chapitres, fiches, docs) ;
+  6. vocabulaire : « jeton » ne désigne **jamais** la représentation sémantique neutre (RSN) ;
+  7. navigation : aucun document vivant n'est orphelin, et aucun chemin en code inline
+     ne pointe vers un fichier absent (hors gabarits `AAAA`, `<...>`, `*`).
+
+Sortie : un rapport lisible, code 0 si tout passe, 1 sinon (u
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le programme R — le lecteur, de la surface à la réponse
+
+> **Charte de programme.** Ce document dit ce qu'est **R**, pourquoi il existe, ses six phases, ses
+> lois, ce qui tient et ce qui ne tient pas, ses dépendances et sa prochaine action. **État au
+> 2026-11-01.** Les chiffres sont dans les fiches [`reports/`](../../reports/) ; l'ordre et les
+> états dans [`roadmap.md`](roadmap.md) ; la théorie de la lecture dans
+> [`lecture-rapide.md`](../theorie/lecture-rapide.md). Cette page ne remplace ni les unes ni les
+> autres : elle dit **ce qu'on peut affirmer** et **ce qui manque**.
+>
+> **Ce que R n'est pas.** Ni la ligne **N** (le natif), ni la ligne **B** (le sens), ni **A** (le
+> moteur). R n'est pas un modèle ni un benchmark : c'est le **lecteur** — la cible mesurable qui
+> donne un sens aux trois autres. Un modèle qui a une bonne perplexité mais qui ne sait pas
+> répondre à une question sur un document n'a pas encore de lecteur.
+
+## 1. Qu'est-ce que le programme R ?
+
+Drave a quatre lignes de travail : **A** (le moteur : bus, blocs, DRVM), **B** (l'intelligence :
+sémantique, codec, jeux), **N** (le natif : `drave-n0`, la RSN, la pensée) et **R** (le lecteur).
+Les trois premières 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+tools/banc_rag_contenu.py:120: (16, "Bien programmer en Java 7", "Bien programmer en Java 7",
+tools/banc_rag_contenu.py:121:  "Selon Bien programmer en Java 7, avec quelle version de Java SE les études de cas ont-elles été testées ?",
+tools/carte_chantiers.py:4:POURQUOI CETTE CARTE. La carte de décision (`carte_decisions.py`) lit le backlog A/B/N/R et
+tools/carte_chantiers.py:104:              f'A/B/N/R est dans docs/pilotage/backlog/dependances.md</text>']
+tools/carte_chantiers.py:115:            'R03 — le banc de lecture : tout le programme R se mesure par lui.',
+tools/ecart_natif_nipada.py:186:    """La voie produit de Nipada : décomposition → programme DTP → exécution."""
+tools/native_model.py:2:"""native_model.py — `drave-n0`, le modèle natif du programme N.
+tools/verifie_backlog.py:49:PROGRAMMES = {"A", "B", "N", "R"}
+tools/verifie_backlog.py:121:            "programme": c.get("Programme", nid[0]),
+tools/verifie_backlog.py:205:        if d["programme"] not in PROGRAMMES:
+=== docs README ===
+# La documentation de Drave — la carte
+
+> **`docs/` dit ce qui reste vrai** : la méthode, l'état, la théorie, l'implantation. Les **chiffres** vivent dans
+> [`reports/`](../reports/) ; le 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+- **T1** ``1,90 %` · `0,01 %``
+- **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`, `distribue.md` (+9) |`
+- **T1** `| 02:49 | `591b0816e` | A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4) | `en-cours.md`, `README.md`, `distribue.md` (+10) |`
+- **T1** ``+2,45 %` · `× 4` · `2 %` · `84,6 %` · `61,4 %``
+- **T1** `| 00:10 | `b9897a50e` | A6.2 — chronomètre par couche : 23/24 à ±2 %, MLP 84,6 % ; 30B MoE, le cache avant le routage (1117 → 232 ms/jeton) | `en-cours.md`, `roadmap.md`, `main.rs` (+11) |`
+- **T1** `| 00:17 | `3c9f1c845` | A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), indépendant du cache | `en-cours.md`, `roadmap.md`, `main.rs` (+11) |`
+- **T1** `| 10:31 | `8ccd0643a` | A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton) | `en-cours.md`, `README.md`, `distribue.md` (+9) |`
+- **T1** ``85,1 %` · `20 %` · `26,5 ms` · `32 jetons` · `4 jetons` · `−29,5 %` · `1,097 Go` · `1,097` · `0,773` · 
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+18:  5. le vocabulaire (statut, priorité, programme) est celui de l'index ;
+31:  python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg
+49:PROGRAMMES = {"A", "B", "N", "R"}
+121:            "programme": c.get("Programme", nid[0]),
+138:            "programme": nid[0], "ligne": nid,
+205:        if d["programme"] not in PROGRAMMES:
+206:            erreurs.append(f"{n} : programme « {d['programme']} » hors vocabulaire")
+294:COULEURS = {
+332:    ordre_prog = "ABNR"
+336:        c.sort(key=lambda n: (ordre_prog.index(noeuds[n]["programme"]), n))
+424:        fill, trait = COULEURS[d["programme"]]
+465:        fill, trait = COULEURS[prog]
+516:        for n in sorted(k for k, d in noeuds.items() if d["programme"] == prog):
+541:    ap.add_argument("--svg", type=pathlib.Path, help="écrit aussi le graphe en SVG")
+542:    ap.add_argument("--tables", action="store_true", help="imprime les tables du graphe")
+            )
+        return [f'  <path d="{chemin_d}" {style} marker-end="url(#{marqueur})"/>']
+
+    sortie = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {largeur:.0f} {hauteur:.0f}" '
+        f'role="im
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+366:            1: "un", 2: "deux", 3: "trois", 4: "quatre", 5: "cinq", 6: "six",
+=== verifie_en_cours ===
+#!/usr/bin/env python3
+"""verifie_en_cours.py — l'état doit rester court, structuré, reprenable et multi-session.
+
+Le fichier `docs/pilotage/en-cours.md` est la seule source de l'état. Ce contrôle vérifie :
+  1. un budget de **2 000 mots** ;
+  2. les **sept sections** du template ;
+  3. « Sessions en cours » : une sous-section `### Session ...` par session active, avec
+     **Id**, **Rôle**, **Plan**, **Ambition**, **Stratégie**, **Objectif final**,
+     **Ce qu'elle fait**, **Ce que font les autres**, **Prochaine action**, **Bloquants** et
+     **Journal** ;
+  4. **10 puces au plus** dans « Ce qui est en cours », sans doublon et sans puce de plus de 80 mots ;
+  5. « Les chantiers et leurs bloquants » : une ligne **A**, **B**, **N**, **R** avec un bloquant
+     **non vide** (le mot « aucun » est une information, une cellule vide est un oubli) ;
+  6. **5 questions ouvertes au plus**, chacune avec ce qui la débloque (`→`) ;
+  7. une **prochaine action nommée** dans « Ce qui reste » (A/B/C/N/R) ;
+  8. aucune ligne de journal A7.x dans l'état (les mesures vont dans `reports/`).
+
+U
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/bin/bash
+# porte-tableaux.sh — un tableau Markdown qui ne rend pas est un tableau qui n'existe PAS.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 13/10, le premier tableau de `docs/etat-cerveau.md` s'affichait
+# comme du TEXTE dans docwatch : une seule ligne (`| **C2 (cycle 2 régions)** | … |`) avait
+# **4 cellules pour 5 colonnes** — un lien qui avait glissé d'une colonne. Le rendu (mistune,
+# puis markdown_it, puis markdown) refuse alors le tableau ENTIER, sans rien dire : les 13 lignes
+# disparaissent de la page et personne ne le voit, parce que le texte est toujours là, en gris.
+#
+# CE QU'ELLE VÉRIFIE (trois conditions, toutes nécessaires au rendu) :
+#   1. l'en-tête et le séparateur d'un tableau ont le MÊME nombre de cellules ;
+#   2. chaque ligne du corps a ce nombre de cellules ;
+#   3. aucun `\|` ne subsiste : mistune ne le déséchappe NI dans un espace de code NI dans la
+#      prose (il s'affiche alors littéralement). Pour une barre de valeur absolue dans du code,
+#      on écrit `∣` (U+2223), qui rend partout et ne casse pas la lecture.
+# Les tableaux DANS une citation (`> | … |`) sont valides et vérifiés aussi.
+#
+# CE QU'ELLE NE VÉRIFIE PAS : les tableaux « écrasés » sur une se
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""carte_decisions.py — la carte de décision des chantiers (SVG).
+
+POURQUOI CETTE CARTE EXISTE. Trois vues ont échoué à aider la décision rapide : le WBS d'états
+(il ne montre ni les dépendances ni les sources de blocage, et il dérive), le Gantt (il étale le
+travail en jours alors qu'on décide par périodes courtes), et le graphe d'items (37 nœuds, juste
+pour la lecture d'ensemble mais dense). Ce qui manque est une vue **par chantier**, où la
+position verticale n'est pas le temps mais la **profondeur de dépendance** : en haut, ce qui
+peut démarrer maintenant ; en dessous, ce que ça débloque ; en rouge, ce qu'une ressource
+externe bloque, avec la ressource nommée.
+
+La carte se lit donc de haut en bas comme un ordre de travail, jamais comme un calendrier.
+
+Usage :
+  python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import verifie_backlog as vb  # noqa: E402
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+LARGEUR, HAUTEUR = 1240, 760
+COULOIRS = (("A", "le moteur"), ("B", "l'intelligen
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+test, modèle qui répond de mémoire, petit N, temps mesuré à chaud.
+
+### R1 — la fenêtre native
+
+| # | fonctionnalité | état | porte |
+|---|---|---|---|
+| **R1.1** | **contexte hiérarchique** : [span](../theorie/glossaire/entrees/span.md) → paragraphe → section → document, avec un **état de section** ; le modèle n'a pas besoin de voir toute la page | ⏳ | PPL à 1 000 octets dans un facteur **1,5** de celle à 129 ; aiguille **native** ≥ 15/18 à 4 000 octets |
+| **R1.2** | **curriculum de contexte** : une recette qui ne refait pas les négatifs 130/136/160/256 ; piste : états de résumé, pas seulement des positions | ⏳ | 1 000 octets **stable**, pas un point isolé |
+| **R1.3** | **tokenisation** : octets ou BPE ; la décision est **mesurée**, pas doctrinale | ✅ **décidée : octets** (R13 close) | à octets égaux, français 2 graines BPE512 **+0,39 %** (bruit), BPE1024 **+4,09 %** ; anglais **+4,22 / +6,59 %** ; réouverture conditionnée à un modèle 50–100 M ou à un contexte égal |
+
+**Ce qui bloque** : les 130–256 sont **tous négatifs** — mais N2.h3 en donne le mécanisme : la
+**position apprise** verrouille jusqu'à 256 octets (la randomiser fait tomber la PPL de 256 de
+**14,11** à **3,25**), e
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# La documentation de Drave — la carte
+
+> **`docs/` dit ce qui reste vrai** : la méthode, l'état, la théorie, l'implantation. Les **chiffres** vivent dans
+> [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de `docs/` qui se remplit de
+> tableaux de mesures **déménage** dans `reports/`.
+
+> **Nouveau ?** [`AGENTS.md`](../AGENTS.md), [la vision](theorie/vision.md), puis la
+> [roadmap](pilotage/roadmap.md) § « Lire les identifiants ». L'**état courant** est
+> [`pilotage/en-cours.md`](pilotage/en-cours.md). **Chargement facultatif** : un document par tâche.
+
+## Méthode — comment on travaille
+
+| document | pour quoi |
+|---|---|
+| [`methode/mission.md`](methode/mission.md) | la vision, les deux programmes, l'ordre des priorités |
+| [`methode/echantillonnage-vdc.md`](methode/echantillonnage-vdc.md) | échantillonnage déterministe des fenêtres (van der Corput) |
+| [`methode/resultats.md`](methode/resultats.md) | ce qu'un résultat doit porter : chiffre, contrôle, commit, fiche |
+| [`methode/rangement.md`](methode/rangement.md) | les quatre dossiers et la revue |
+| [`methode/organisation-du-depot.md`](methode/organisation-du-depot.md) | où écrire quoi, com
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-16, 07 h 30 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Se
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+| `d3114d4c` | Tu travailles dans le dépôt | 2026-11-05 21:12 | 1.7 h | 1 | 124 | 1 | 0 | [rapport](sessions/d3114d4c-1629-45f2-aba6-9592332507c5/rapport.md) |
+| `d31b3d9b` | Où en est-on | 2026-10-08 09:11 | 71.0 h | 104 | 3157 | 127 | 306 | [rapport](sessions/d31b3d9b-58e4-4d34-85fa-381b6f6a6a76/rapport.md) |
+| `d58fb6be` | Tu es dans /home/stephane/Data13TB/steph | 2026-10-29 22:25 | 0.5 h | 1 | 54 | 0 | 0 | [rapport](sessions/d58fb6be-cedc-4236-a298-aa953dfb21b7/rapport.md) |
+| `d622230d` | Tu es dans /home/stephane/Data13TB/steph | 2026-10-29 22:25 | 0.3 h | 1 | 34 | 0 | 0 | [rapport](sessions/d622230d-649c-43cf-9202-da1eeb230259/rapport.md) |
+| `d629d7d7` | Continue the work | 2026-10-19 12:03 | 138.6 h | 286 | 3405 | 76 | 296 | [rapport](sessions/d629d7d7-e122-4596-8757-f4264a2b15cf/rapport.md) |
+| `d67a9bb1` | Intérêt pour le FPGA maintenant | 2026-11-17 09:50 | 95.1 h | 90 | 1408 | 44 | 123 | [rapport](sessions/d67a9bb1-090e-4f69-baf2-a831c00aa275/rapport.md) |
+| `da0f2984` | Tu travailles dans le dépôt | 2026-11-18 09:15 | 0.4 h | 1 | 70 | 1 | 0 | [rapport](sessions/da0f2984-32d0-459d-a761-d3faf6a10b8a/rapport.md) |
+| `da69b1fa` | Tu travailles dans le dépôt | 2026-09-30 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+16:     (début et durée lus dans l'index `journal/README.md`, régénéré par
+17:     `tools/session_report.py`) : on en extrait les **titres de tour** classés par thème, avec
+83:     ["docs/", "README.md"]),
+106:def titre_theme(slug: str) -> str:
+107:    for s, titre, _, _ in THEMES:
+109:            return titre
+139:    """Les sessions dont la fenêtre [début, début+durée] couvre le jour (index journal/README.md)."""
+140:    idx = JOURNAL / "README.md"
+149:        sid, titre, debut, duree = m.group(1), m.group(2), m.group(3), float(m.group(4))
+164:            trouvees.append({"id": sid, "titre": titre, "debut": debut, "duree": duree})
+226:    """Les titres de tour du rapport de session (le détail reste dans le rapport)."""
+231:        titres = []
+237:                titres.append(t if len(t) <= 120 else t[:117].rstrip() + "…")
+238:        return titres
+309:    # les tours de session, classés par thème (par mots-clés du titre)
+324:            f"# {jour} — {titre_theme(th)}", "",
+328:            "[README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.", "",
+360:            lignes += ["## Sessions (titres de tour)", ""]
+372:                lignes.append(f"- `{s['id'
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+morpion lire True None [3, 4, 5, 6, 7, 8] None
+morpion coup True {'case': 4, 'symbole': None} None None
+morpion decision True {'coup': {'case': 4, 'symbole': 'O'}, 'methode': 'minimax exact (mémoïsé)', 'score': 0.0, 'profondeur': 9, 'noeuds': 0} None None
+maths calc {'regime': 'exact', 'valeur': '1/2'} None
+maths derive (((2 \cdot (x^{1})) \cdot 1) + ((0 \cdot x) + 3)) None
+maths res None {'code': 'FORMULE_REFUSEE', 'message': 'équation non linéaire : dérivée seconde 2'}
+trad natif {'code': 'TRADUCTION_NON_FIDELE', 'message': 'le décodeur natif RSN est sous le plancher chrF 39,6 : refus honnête'}
+trad prof The cat sleeps.
+=== console ===
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "maths.calculer",
+ "statut": "ok",
+ "resultat": {
+  "schema": "drave.maths",
+  "version": 1,
+  "operation": "calculer",
+  "ok": true,
+  "refus": null,
+  "trace": [
+   {
+    "etape": "analyse"
+   },
+   {
+    "etape": "evaluation"
+   }
+  ],
+  "cout": {
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "traduire",
+ "statut": "refus",
+ "resultat": {
+  "schema": "drave.traduction",
+  "version": 1,
+  "operation": "traduire",
+  "ok": false,
+  "refus": {
+   "code": "TRADUCTION_NON_FIDELE",
+ 
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests et porte de la promotion I08
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_promotion.py", "content": "#!/usr/bin/env python3\n\"\"\"test_promotion.py — I08 : candidats, fait, extension conservatrice, version.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\n … [4456 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_promotion.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-promotion.sh", "content": "#!/bin/bash\n# porte-promotion.sh — I08 : candidats, fait, extension conservatrice, versions.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I08 — PROMOTION PAR LE FAIT ===\"\npython3 -m uni … [505 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-promotion.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-promotion.sh; bash tools/porte-promotion.sh; python3 -m tools.interactions.promotion --mesure reports/i08-promotion.json", "description": "Run promotion gate and measurement"}`
+
+  ```
+=== PORTE I08 — PROMOTION PAR LE FAIT ===
+  ✅ tests Ran 4 tests
+  ✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions
+✅ porte promotion verte
+  mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']
+  promotion True · ré-encodage 6 objets fidèles True · conservatrice True · patchs 4→1 (3 résorbés)
+  dragon résorbé True · à reste unique True · version valide True · refus 8/8
+  écrit : reports/i08-promotion.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche de résultat I08 et mise à jour backlog/état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i08-promotion.md", "content": "# I08 — Promotion par le fait : `dragon` résorbe 3 patchs, 6/6 ré-encodages fidèles, extension conservatrice, 8/8 refus\n\n> **Ligne de roadmap** : I2.2 · **Date** : 2026-12-16 · **Verdict** … [5463 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i08-promotion.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/backlog/I08 … [7860 caractères tronqués]`
+
+  ```
+1988 docs/pilotage/en-cours.md
+  en-cours · 1988 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I09, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale et commit I08
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\npython3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/ … [850 caractères tronqués]`

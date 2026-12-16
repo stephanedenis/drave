@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 3.2 h |
+| Durée | 3.3 h |
 | Tours | 7 |
-| Messages | 178 |
-| Appels d'outils | 279 |
-| Fichiers touchés | 82 |
-| Commandes | 162 |
+| Messages | 189 |
+| Appels d'outils | 295 |
+| Fichiers touchés | 87 |
+| Commandes | 171 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -303,7 +303,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*144 appels d'outils.* Actions notables :
+*160 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +319,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 122 autres
+- … et 135 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit I07 puis correction finale du budget d'état
+⏵ Attente du commit I08 puis inspection du disponible pour I09
 
 ## 3. Travail accompli
 
@@ -413,6 +413,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_interactions.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-corpus-interactions.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i07-corpus-interactions.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-promotion-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/promotion.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_promotion.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-promotion.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i08-promotion.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -456,7 +461,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 122 autres
+- … et 131 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -584,7 +589,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ## 5. Erreurs rencontrées
 
-8 sorties en erreur ou divergentes. Les premières :
+9 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -594,6 +599,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T7** : === PORTE I03 — INTERACTION ===   ❌ tests en échec (voir /tmp/porte-interaction-tests.log)   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 38, in canon     
 - **T7** : === PORTE I05 — MODULES ===   ❌ tests en échec (voir /tmp/porte-modules-tests.log)   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", line 79, in test_m
 - **T7** : === PORTE I10 — INTERFACES (CONSOLE, API, UI) ===   ❌ tests en échec (voir /tmp/porte-interfaces-tests.log) .E ====================================================================== ERROR: test_mesure
+- **T7** : ✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions   mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']   promotion True 
 
 ## 6. Commits
 
@@ -605,4 +611,5 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - Programme I — I06 socle sémantique neutre : dictionnaire socle-v1 versionné, registre d'objets, patchs traces d'échec ; fidélité 10/10, déterminisme 10/10, traç
 - État — budget 2 000 mots après I06 (programme I : six résultats mesurés)" 2>&1 | tail -8
 - Programme I — I07 corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36, parité 12/12, refus 6/6" 2>&1 
+- Programme I — I08 promotion par le fait : candidats dragon/à, patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, versions et 8/8 refus" 2
 

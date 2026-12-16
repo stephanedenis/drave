@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
-| **2026-12-16** | [2026-12-16/README.md](2026-12-16/README.md) | [memoire](2026-12-16/memoire.md) · [mesures](2026-12-16/mesures.md) · [portes](2026-12-16/portes.md) |
+| **2026-12-16** | [2026-12-16/README.md](2026-12-16/README.md) | [distribue](2026-12-16/distribue.md) · [memoire](2026-12-16/memoire.md) · [mesures](2026-12-16/mesures.md) · [portes](2026-12-16/portes.md) |
 | **2026-12-15** | [2026-12-15/README.md](2026-12-15/README.md) | [distribue](2026-12-15/distribue.md) · [docs](2026-12-15/docs.md) · [memoire](2026-12-15/memoire.md) · [mesures](2026-12-15/mesures.md) · [modele](2026-12-15/modele.md) · [portes](2026-12-15/portes.md) |
 | **2026-12-14** | [2026-12-14/README.md](2026-12-14/README.md) | [distribue](2026-12-14/distribue.md) · [docs](2026-12-14/docs.md) · [memoire](2026-12-14/memoire.md) · [mesures](2026-12-14/mesures.md) · [modele](2026-12-14/modele.md) · [moteur](2026-12-14/moteur.md) · [portes](2026-12-14/portes.md) |
 | **2026-12-13** | [2026-12-13/README.md](2026-12-13/README.md) | [distribue](2026-12-13/distribue.md) · [docs](2026-12-13/docs.md) · [memoire](2026-12-13/memoire.md) · [mesures](2026-12-13/mesures.md) · [moteur](2026-12-13/moteur.md) · [portes](2026-12-13/portes.md) |
@@ -307,7 +307,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `e14c26ae` | Tu es relecteur ADVERSARIAL, en | 2026-10-02 21:15 | 0.2 h | 1 | 76 | 1 | 0 | [rapport](sessions/e14c26ae-6d52-41f9-a72f-6ebdcef172d5/rapport.md) |
 | `e181ce02` | Documentation Drave avec diagrammes et implémentation | 2026-10-31 17:40 | 516.9 h | 251 | 4242 | 25 | 565 | [rapport](sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) |
 | `e7dfe34f` | Tu travailles dans un dépôt | 2026-09-28 14:56 | 0.1 h | 1 | 21 | 2 | 0 | [rapport](sessions/e7dfe34f-d596-4f98-93c2-cad5a92d3b1e/rapport.md) |
-| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 3.2 h | 7 | 279 | 82 | 8 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
+| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 3.3 h | 7 | 295 | 87 | 9 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
 | `e93eca51` | Tu es un sous-agent du | 2026-12-01 14:50 | 0.7 h | 1 | 107 | 5 | 0 | [rapport](sessions/e93eca51-064c-46a4-a1bd-f819b574a421/rapport.md) |
 | `ea169cb1` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.3 h | 1 | 136 | 1 | 0 | [rapport](sessions/ea169cb1-75d7-43fa-b69d-5e2a210f6c38/rapport.md) |
 | `ebd3d5a2` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 14 | 0 | 0 | [rapport](sessions/ebd3d5a2-7099-469e-b46d-dafe807d1a06/rapport.md) |

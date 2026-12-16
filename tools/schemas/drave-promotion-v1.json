@@ -1,0 +1,29 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/promotion-v1.json",
+ "title": "drave.promotion v1",
+ "description": "La promotion d'un candidat (fonction/motif/module) dans le dictionnaire : détection des patchs par contenu, fait mesuré (porte + contrôle négatif), refus d'un patch unique, extension conservatrice (listes préfixes, aucun objet ne grossit, fidélité vérifiée), version SHA-256 du dictionnaire et référence git.",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.promotion"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["detecter", "promouvoir", "version"]},
+  "ok": {"type": "boolean"},
+  "candidats": {"type": "array"},
+  "eligibles": {"type": "array"},
+  "dictionnaire_avant": {"type": ["object", "null"]},
+  "dictionnaire_apres": {"type": ["object", "null"]},
+  "dictionnaire": {"type": ["object", "null"]},
+  "candidat": {"type": ["object", "null"]},
+  "fait": {"type": ["object", "null"]},
+  "reencodage": {"type": "array"},
+  "patchs_resorbes": {"type": "integer"},
+  "reference_git": {"type": ["string", "null"]},
+  "version_dictionnaire": {"type": ["string", "null"]},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

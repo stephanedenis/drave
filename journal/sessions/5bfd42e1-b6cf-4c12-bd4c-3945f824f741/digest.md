@@ -20940,3 +20940,20 @@ pas 9000 · perte 0.0156 · 1249s
 ⏵ Attente (9 min) — SFT naturels en cours
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -5 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log; tail -1 work/n1-neural/logs/sft_q28_nat_mix.log", "description": "Check natural SFT progress", "timeoutMs": 600000}`
+
+  ```
+10:57:11
+[2026-12-16 10:18:35] naturel1 : début
+[2026-12-16 10:24:17] eval base_q28_naturel_g1 rc=0 }
+[2026-12-16 10:25:36] eval base_q28_naturel rc=0 }
+[2026-12-16 10:27:05] eval base_q28_reel64_g1 rc=0 }
+[2026-12-16 10:29:05] eval base_q28_reel64 rc=0 }
+pas 9800 · perte 0.0448 · 1673s
+pas 12900 · perte 0.0009 · 1790s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — fin du SFT mixte et évaluations
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -4", "description": "Check natural SFT and eval progress",  … [20 caractères tronqués]`

@@ -354,7 +354,7 @@ remplace ni A, ni B, ni N, ni R : il les compose.
 |---|---|---|---|
 | **I0** | les contrats : I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | ✅ **clos (16/12)** : I01, I02, I03, I05, I10 mesurés | — (I1 : I11 fait, I04/I07 ; I2 : I06/I08 ; I3 : I09 ; I4 : I12) |
 | **I1** | les premiers modules : I11 cas d'usage pilotes (morpion, maths, traduction honnête) · I04 exécuteur · I07 corpus et sondes | ✅ **clos (16/12)** : I11 (morpion 12/12, maths 6/6, traduction honnête, parité 3/3), I04 (10/10 exécutions, effets 10/10, annulations 4/4), I07 (invariance 12/12, sonde format 0,3333, classe 1,0, actions 36/36) | — (I2 : I06 fait, I08 ; I3 : I09) |
-| **I2** | le socle Panini-FS : I06 registre d'objets neutres, dictionnaire versionné, patchs · I08 promotion par le fait et versions | 🔬 **I06 mesuré** (fidélité 10/10, déterminisme 10/10, traçabilité 10/10, candidats 2, refus 7/7) ; **I08** à faire | **I07** corpus et sondes, puis **I08** promotion |
+| **I2** | le socle Panini-FS : I06 registre d'objets neutres, dictionnaire versionné, patchs · I08 promotion par le fait et versions | ✅ **clos (16/12)** : I06 (fidélité/déterminisme/traçabilité 10/10, candidats 2, refus 7/7) et I08 (patchs 4→1, ré-encodage 6/6 fidèle, conservatrice, 8/8 refus) | — (I3 : I09 ; I4 : I12) |
 | **I3** | le natif multi-surfaces : I09 ports N1/N2/N3 par format et action, A/B classique vs neuronal | ⏳ | après I1/I2 : corpus + A/B sur la même RSN ; N5 gelé |
 | **I4** | les adaptateurs lourds : I12 FUSE, OntoWave, réseau, multi-utilisateur | ⏳ | plus tard, seulement sur un usage réel mesuré |
 
@@ -386,7 +386,7 @@ poids ; confondre coût d'exécution et coût de stockage.
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
 
-- **non bloqué, à faire** : **I08** (le programme I) ; **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
+- **non bloqué, à faire** : **I09** (le programme I) ; **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
   **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
   **L** (la pragmatique, r353) ;
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;

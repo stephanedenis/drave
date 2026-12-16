@@ -1,7 +1,7 @@
 # I08 — Promotion par le fait, domaines `D` et versions
 
-> **Statut** : spécifiée · **Priorité** : P2 · **Programme** : I · **Dépend de** : I05, I06, I07
-> **Ligne de roadmap** : I2.2 · **Fiche de résultat attendue** : `rapport-i08-promotion.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P2 · **Programme** : I · **Dépend de** : I05, I06, I07
+> **Ligne de roadmap** : I2.2 · **Résultat** : [`rapport-i08-promotion.md`](../../../reports/rapport-i08-promotion.md) — candidats dragon (3) / à (1, refusé), patchs 4→1, 6/6 ré-encodages fidèles, extension conservatrice, 8/8 refus
 > **Résumé** : La boucle patch → candidat → module promu par un **fait** mesuré, avec versionnement git et extension conservatrice — la version Drave de la boucle Panini-FS.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -23,6 +23,14 @@ promotion est **le fait** ; l'utilité motive, le fait autorise (D23).
 | **extension conservatrice** | `Dᵢ₊₁` ajoute des fonctions, n'en retire ni n'en modifie aucune ; l'encodeur peut les ignorer ; la taille ne peut pas augmenter |
 | **version** | commit/tag git ; une archive référence le SHA du dictionnaire qui la décode ; ré-encodage vérifié avant retrait |
 | **refus** | candidat sans fait → reste candidat ; fonction qui ne réduit qu'un contenu → refusée (patch déguisé) ; version absente → refus |
+
+## L'état
+
+**Mesurée le 2026-12-16** — `dragon` (3 contenus) promu avec fait ; `à` (1 contenu) refusé
+`CANDIDAT_UNIQUE` ; patchs **4 → 1** (3 résorbés) ; ré-encodage **6/6 fidèle** ; extension
+conservatrice ; version changée ; **8/8** refus nommés. Porte
+[`porte-promotion.sh`](../../../tools/porte-promotion.sh) verte ; JSON
+[`i08-promotion.json`](../../../reports/i08-promotion.json).
 
 ## Ce qui est mesuré
 

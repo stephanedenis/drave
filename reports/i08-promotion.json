@@ -1,0 +1,33 @@
+{
+ "schema": "drave.mesure.promotion",
+ "version": 1,
+ "candidats": {
+  "dragon": 3,
+  "à": 1
+ },
+ "eligibles": [
+  "dragon"
+ ],
+ "promu": true,
+ "reencodage_objets": 6,
+ "reencodage_fidele": true,
+ "extension_conservatrice": true,
+ "version_changee": true,
+ "patchs_avant": 4,
+ "patchs_apres": 1,
+ "patchs_resorbes": 3,
+ "dragon_resorbe": true,
+ "a_restant_unique": true,
+ "version_valide": true,
+ "reference_git": "ref-test",
+ "refus": {
+  "sans_fait": true,
+  "fait_incomplet": true,
+  "porte_fausse": true,
+  "candidat_unique": true,
+  "candidat_inconnu": true,
+  "version_absente": true,
+  "version_invalide": true,
+  "deja_present": true
+ }
+}
