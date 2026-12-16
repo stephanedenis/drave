@@ -8605,3 +8605,74 @@ M docs/README.md
 ⏵ Mise à jour du plan de session et commit des extensions d'interface/guide
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 11:17 EST','2026-12-16 11:35 EST')\ns += \"\\n## Fait le 2026-12-16 (clôture technique … [1189 caractères tronqués]`
+
+  ```
+2026-12-16 11:11 EST
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-189]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit puis vérification de la cohérence roadmap/état
+
+- **job_output** `{"job_id": "bash-189", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 781998833] Programme I — interfaces complètes (26 commandes, exemples UI), guide produit interactions, plan d'exécution et paquet (dictionnaire.json)
+ 27 files changed, 638 insertions(+), 41 deletions(-)
+ create mode 100644 docs/produit/interactions.md
+ create mode 100644 journal/2026-12-16/modele.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la roadmap, de la charte et du plan de session après I09
+
+- **bash** `{"command": "grep -n \"I — les interactions\\|Programme I\\|I0\\|I1\\|I2\\|I3\\|I4\\|I09\" docs/pilotage/roadmap.md | head -40; echo \"=== programme-i ===\"; sed -n 1,80p docs/pilotage/programme-i.md; echo \"=== session plan heartbeat ===\"; date '+%Y-%m-%d %H:%M %Z'; grep -n \"Heartbeat\\|Prochaine … [161 caractères tronqués]`
+
+  ```
+33:| **A6.2, B13, R0.7, I0.1** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 ; I0.1 = l'item 1 de la phase I0 |
+55:| **I — les interactions** | formats, actions, interaction, socle neutre (Panini-FS), interfaces console/API/UI | ✅ **I01, I02, I03, I05, I10, I11 mesurés (16/12)** : 3 formats, miroir 72/72, invariance 24/24 ([I01](../../reports/rapport-i01-formats.md)) ; 12 actions, parité 12/12, 8/8 refus ([I02](../../reports/rapport-i02-actions.md)) ; 36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu ([I03](../../reports/rapport-i03-interaction.md)) ; 6 modules, routage 6/6, substitution 6/6 ([I05](../../reports/rapport-i05-modules.md)) ; parité console/API 12/12, refus 4/4, sécurité 15/15 ([I10](../../reports/rapport-i10-interfaces.md)) ; morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête, parité 3/3 ([I11](../../reports/rapport-i11-cas-usage.md)) ; charte [programme I](programme-i.md) | **I04** exécuteur, **I06** socle, **I07** corpus ; puis **I08** promotion, **I09** natif multi-surfaces |
+73:- 
+… [8754 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cohérence finale roadmap/charte/théorie et plan de session
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# roadmap overview row + order bullet\nrep('docs/pilo … [5708 caractères tronqués]`
+
+  ```
+2026-12-16 11:15 EST
+1994 docs/pilotage/en-cours.md
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1090 fiche(s) · 1575 JSON · 155 doc(s) · 109 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2364 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6423 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de cohérence documentaire finale du programme I
+
+- **bash** `{"command": "git add docs/pilotage/roadmap.md docs/pilotage/programme-i.md docs/theorie/interactions-modules.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md\npython3 tools/verifie_etat_a_jour.py --index; git commit -m \"Docs — cohérence programme I : roadma … [150 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-192]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit de cohérence puis vérification des portes existantes clés
+
+- **job_output** `{"job_id": "bash-192", "wait": true, "timeout_ms": 120000}`

@@ -1,7 +1,8 @@
 # Le programme I — les interactions, les formats et les actions
 
 > **Charte de programme.** Ce document dit ce qu'est **I**, pourquoi il existe, ses phases I0–I4,
-> ses lois, ses dépendances et sa prochaine action. **État au 2026-12-16 : planification.**
+> ses lois, ses dépendances et sa prochaine action. **État au 2026-12-16 : I01–I08, I10, I11
+> mesurés ; I09 partiel (`drave-n0` non entraîné, `torch` absent) ; I12 différé.**
 > La théorie est [`interactions-modules.md`](../theorie/interactions-modules.md), le plan détaillé
 > [`plan-interactions.md`](plan-interactions.md), les contrats
 > [`backlog/index.md`](backlog/index.md) § programme I, l'ordre dans
@@ -103,11 +104,11 @@ I07 ensuite ; I08 ; I09 ; I12 en dernier.
 
 ## 7. Prochaine action
 
-**Ouvrir I01 (`BlocFormat`) et I02 (`RSN-action`)** : écrire les contrats, les schémas JSON
-versionnés et les portes de conformité, sans code de modèle. Puis I03 (protocole d'interaction)
-et I10 (routeur console/API/UI). Les fiches sont prêtes :
-[`backlog/I01-formats.md`](backlog/I01-formats.md) ·
-[`backlog/I02-actions.md`](backlog/I02-actions.md).
+**Brancher le vrai `drave-n0` dans I09** quand `torch` et un corpus/gold seront disponibles
+(rejouer le même banc A/B, mêmes ports, même règle : le neuronal ne remplace le classique que
+s'il le bat). **I12** (FUSE, OntoWave, réseau) reste différé : seulement sur un usage réel
+mesuré. Le guide d'usage de la console, de l'API et de l'UI est
+[`docs/produit/interactions.md`](../produit/interactions.md).
 
 ## Où lire la suite
 

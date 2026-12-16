@@ -20998,3 +20998,84 @@ base_q28_naturel_g1 {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.0,
 ⏵ Attente courte — fin de l’évaluation naturelle du modèle mixte
 
 - **bash** `{"command": "sleep 150; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in … [213 caractères tronqués]`
+
+  ```
+11:13:51
+[2026-12-16 10:25:36] eval base_q28_naturel rc=0 }
+[2026-12-16 10:27:05] eval base_q28_reel64_g1 rc=0 }
+[2026-12-16 10:29:05] eval base_q28_reel64 rc=0 }
+[2026-12-16 11:04:10] sft q28_nat_mix ok
+[2026-12-16 11:12:23] eval q28_nat_mix_naturel rc=0 }
+[2026-12-16 11:13:10] eval q28_nat_mix_reel64 rc=0 }
+base_q28_naturel {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+base_q28_naturel_g1 {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+q28_nat_mix_naturel {'n': 300, 'exact': 4, 'exact_taux': 0.0133, 'parse_taux': 0.9867, 'f1_faits': 0.1596}
+q28_nat_mix_reel64 {'n': 61, 'exact': 3, 'exact_taux': 0.0492, 'parse_taux': 1.0, 'f1_faits': 0.2611}
+4074114       44:46 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel/train.jsonl --sortie work/n1-neural/ckpt/q28_nat_continue_lr5e5_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+4114446       00:41 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_mix_lr5e5_16000.pt --data work/n1-neural/corpus_grand/test_random.
+… [110 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le naturel mixte plafonne à 3/61 (F1 0,26) — génération d’un corpus naturel élargi (16 000 paires)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport sys,json,time; sys.path.insert(0,'.')\nfrom tools.n1_neural_rsn import construire_corpus_naturel\nt0=time.time()\nmeta=construire_corpus_naturel('work/n1-neural/corpus_naturel_grand', seed=7, quotas={'train':16 … [946 caractères tronqués]`
+
+  ```
+grand naturel 64.1 s
+{
+ "train": {
+  "n": 16000,
+  "essais": 30356,
+  "refus": 522,
+  "trop_long": 13766,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/corpus_litt_propre/train.txt"
+ },
+ "val": {
+  "n": 500,
+  "essais": 953,
+  "refus": 19,
+  "trop_long": 433,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/corpus_litt_propre/val.txt"
+ },
+ "test": {
+  "n": 500,
+  "essais": 1042,
+  "refus": 24,
+  "trop_long": 513,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/corpus_litt_propre/test.txt"
+ },
+ "test_udhr": {
+  "n": 7,
+  "essais": 49,
+  "refus": 0,
+  "trop_long": 42,
+  "interdits": 0,
+  "exclus_reel": 0,
+  "source": "data/udhr/_fra.txt"
+ }
+}
+mix grand 16000
+2026-12-16 11:15:17 EST
+[2026-12-16 10:29:05] eval base_q28_reel64 rc=0 }
+[2026-12-16 11:04:10] sft q28_nat_mix ok
+[2026-12-16 11:12:23] eval q28_nat_mix_naturel rc=0 }
+[2026-12-16 11:13:10] eval q28_nat_mix_reel64 rc=0 }
+[2026-12-16 11:14:27] eval q28_nat_mix_template_random rc=0 }
+[2026-12-16 11:14:41] sft q28_nat_continue ok
+4115848       00:50 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_mix_lr5e5_16000.pt --data work/n1-neural/corpus_grand/test_le
+… [397 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des résultats naturels (continuation, gabarits préservés)
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in … [240 caractères tronqués]`
