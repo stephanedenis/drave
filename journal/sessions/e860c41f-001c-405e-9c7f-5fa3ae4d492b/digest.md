@@ -24513,3 +24513,99 @@ doc_exemples code=0 OK
 ⏵ Commit des corrections documentaires A300 et attente de l'audit A299
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git status --short | head -15; git add docs/pilotage/en-cours.md docs/pilotage/plan-interactions.md docs/produit/interactions.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m \"Programme I — clôture : correct … [208 caractères tronqués]`
+
+  ```
+lock_libre
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1319]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A300 et de l'audit final A299
+
+- **job_output** `{"job_id": "bash-1319", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git status --short | head -10", "description": "Wait briefly and check status/audit", "timeoutMs": 60000}`
+
+  ```
+2026-12-16 16:42 EST
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1319 (bash: ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git status --short | head -15; git add docs/pilotage/en-cours.md docs/pilotage/plan-interactions.md docs/produit/interactions.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — clôture : corrections audit A300 (en-cours 10 fiches mesurées, plan-interactions final 144/144/9 modules/72 surfaces/494 tests/21 bugs, doublon guide)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+Agent 17d6da27-9f66-4a5b-a18b-a705f11d8cac sent a message: 
+Audit fiche reports/rapport-vague2-programme-i.md (lecture seule, aucun fichier modifié) — écarts précis :
+1. Lignes 1 et 3 : plage « A13–A279 » obsolète ; la fiche cite des correctifs jusqu'à A298 (lignes 69-71) et le commit 6ef4841d9 annonce « A13–A298 ». Attendu A298, obtenu A279.
+2. Ligne 34 (A259) : p50 6,8 / p95 35,3 / max 53,0 ms ; attendu selon rapport-i10-interfaces.md:180-181 p50 9,84 / p95 60,25 / max 87,59 ms ; le log final /tmp/broad_final5.log:4 donne 6.440 / 38.828 / 71.923 ms. Les valeurs de la fiche viennent d'un run antérieur (digest.md:21679), pas du rapport ni du log final.
+3. Ligne 52 (item 2) : « HTML par préfixe » attribué à A62/A91 ; attendu A23 (rapport-i01-formats.md:129). A62 = ajout format CSV (I01:118), A91 = détection CSV/console (I01:113).
+4. Ligne 53 (item 3) : A89 est absent des six rapports I01/I02/I06/I08/I10/I12 ; il est uniquement documenté dans rapport-i03-interaction.md:68-75 (I03 est bien lié ligne 97).
+5. Ligne 54 (item 4) : A132 n'est pas un correctif de bug dans I10:259 (c'est la création du test sidecar) ; le correctif sidecar corrompu est A146 (I08:53, I10:263).
+Conformes : 6 formats, 9 modules, 3 capacités, 34 commandes, 19 fichiers/36 clés via catalogue --json, diagnostic 16/16, audit 13/13, 494 tests interaction (log final : 494 OK ; découverte actuelle 496 = 494 + 2 tests test_natif_multisurface explicitement exclus et couverts par la porte native), 21 items de bugs, 13 portes I listées/existantes (log de clôture : 13 code=0), portes produit/jeux/bloc-maths vertes (digest:22003-22005), 26/26 liens relatifs résolvent, compteurs en-cours vérifiés (1099 fiches / 1583 JSON / 155 docs vivants / 112 portes), dates cohérentes 2026-12-16.
+
+### 👤 Utilisateur
+
+Background subagent 17d6da27-9f66-4a5b-a18b-a705f11d8cac finished and will do no further work unless you send it more.
+Its closing message:
+Écarts précis (lecture seule, aucun fichier modifié) :
+1. `reports/rapport-vague2-programme-i.md:1,3` — plage « A13–A279 » obsolète ; la fiche cite des correctifs jusqu'à A298 (lignes 69-71) et le commit `6ef4841d9` annonce « A13–A298 ». Attendu A298, obtenu A279.
+2. `reports/rapport-vague2-programme-i.md:34` (A259) — p50 6,8 / p95 35,3 / max 53,0 ms ; attendu selon `rapport-i10-interfaces.md:180-181` p50 9,84 / p95 60,25 / max 87,59 ms ; le log final `/tmp/broad_final5.log:4` donne 6.440 / 38.828 / 71.923 ms (les valeurs de la fiche viennent d'un run antérieur, `digest.md:21679`).
+3. `reports/rapport-vague2-programme-i.md:52` — « HTML par préfixe » attribué à A62/A91 ; attendu A23 (`rapport-i01-formats.md:129`). A62 = ajout CSV (I01:118), A91 = détection CSV/console (I01:113).
+4. `reports/rapport-vague2-programme-i.md:53` — A89 absent des six rapports I01/I02/I06/I08/I10/I12 ; documenté uniquement dans `rapport-i03-interaction.md:68-75` (I03 est lié ligne 97).
+5. `reports/rapport-vague2-programme-i.md:54` — A132 n'est pas un correctif de bug dans I10:259 (création du test sidecar) ; le correctif sidecar corrompu est A146 (I08:53, I10:263).
+Conformes : 6 formats, 9 modules, 3 capacités, 34 commandes, 19 fichiers/36 clés (`catalogue --json`), diagnostic 16/16, audit 13/13, 494 tests interaction (log final 494 OK ; découverte actuelle 496 = 494 + 2 `test_natif_multisurface` exclus/couverts par la porte native), 21 items de bugs, 13 portes I existantes et vertes (log de clôture : 13 code=0), portes produit/jeux/bloc-maths vertes (`digest:22003-22005`), 26/26 liens relatifs résolvent, compteurs en-cours (1099/1583/155/112) conformes, dates cohérentes au 2026-12-16.
+
+### 🤖 Assistant
+
+⏵ Correction des 5 écarts de synthèse relevés par l'audit A299 (A298, latences, attributions A23/A62/A91/A132/A146)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-vague2-programme-i.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"# Vague 2 — Programme I : synthèse autonome A13–A279\",\"# Vague 2 — Programme I : synthèse autonome A13–A298\")\ns=s.replace(\"Vague 2 — Programme … [1713 caractères tronqués]`
+
+  ```
+1:# Vague 2 — Programme I : synthèse autonome A13–A298
+34:| concurrence HTTP | **200/200** (8×25), 180×200 + 20×404, 0×500 ; p50 6,4 ms / p95 38,8 ms / max 71,9 ms (dernier run ; 9,84/60,25/87,59 au run A259) | A259, file 128 |
+52:2. **A23/A62/A91** — détection HTML par préfixe (A23), ajout du format CSV (A62), ambiguïté CSV/console → détection console limitée à la première ligne `TITRE: ` (A91).
+54:4. **A123/A146** — dictionnaire actif non persisté (A123), sidecar corrompu silencieux (A146) → sidecar `.dico.json` 0600 et refus `DICTIONNAIRE_ACTIF_INVALIDE` (A132 a apporté le test sidecar).
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+ M reports/rapport-vague2-programme-i.md
+2026-12-16 16:42 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit final de la synthèse corrigée (audit A299)
+
+- **bash** `{"command": "git add reports/rapport-vague2-programme-i.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m \"Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146)\" 2>&1 | tail -8", "description": "Commit corrected sy … [16 caractères tronqués]`
+
+  ```
+❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/rapport-vague2-programme-i.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/rapport-vague2-programme-i.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état et commit de la synthèse corrigée
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 16 h 35 HNE\",\"**Mis à jour : 2026-12-16, 16 h 45 HNE\")\np.write_text(s,encoding='utf-8')\nPY\nwc -w docs/pilotage/en-cours.md; gi … [313 caractères tronqués]`

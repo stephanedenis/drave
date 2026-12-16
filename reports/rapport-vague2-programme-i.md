@@ -1,4 +1,4 @@
-# Vague 2 — Programme I : synthèse autonome A13–A279
+# Vague 2 — Programme I : synthèse autonome A13–A298
 
 > **Ligne de roadmap** : Programme I / Interfaces (I01–I12, A13–A279) · **Date** : 2026-12-16 ·
 > **Verdict** : ✅ **vague 2 autonome mesurée, corrigée et vérifiée** — 6 formats, 9 modules,
@@ -31,7 +31,7 @@
 | diagnostic / catalogue | **16/16**, **6/9/3/34/36** | contrôle croisé A199, `/api/v1/diagnostic` |
 | audit sécurité | **13/13** | jeton, rôles, Host/Origin, quota, TLS ≥1.2, en-têtes |
 | performance | p50 0,005–0,490 ms (noyaux), HTTP GET 1,147 / POST 1,392 ms | mesure I10c |
-| concurrence HTTP | **200/200** (8×25), 180×200 + 20×404, 0×500 ; p50 6,8 ms / p95 35,3 ms / max 53,0 ms | A259, file 128 |
+| concurrence HTTP | **200/200** (8×25), 180×200 + 20×404, 0×500 ; p50 6,4 ms / p95 38,8 ms / max 71,9 ms (dernier run ; 9,84/60,25/87,59 au run A259) | A259, file 128 |
 | charge TLS multi-rôles | **120/120** (90×200, 20×401 nommés, 10×404), 0×500 ; p50 46,6 ms / p95 57,6 ms | A272 |
 | sessions | 80 créations concurrentes, 32 événements, 8 exécutions ; 16 sessions/40 événements après redémarrage | A109, A273 |
 | relance / redémarrage | socle D1 + sidecar + sessions 0600 relus, jetons absents | A118/A201/A225/A226 |
@@ -49,9 +49,9 @@ les réponses/fichiers.
 ## Bugs réels trouvés et corrigés
 
 1. **A30** — `ValueError` de `json.loads` sur entiers >4300 chiffres (formats/actions/socle/sessions/routeur/console/API) → refus nommés.
-2. **A62/A91** — ambiguïté CSV/console → détection console limitée à la première ligne `TITRE: `, HTML par préfixe.
-3. **A89** — budget d'interaction dépassé (`budget.noeuds=4` pour max 3) → `min(seq-1, max_noeuds)`.
-4. **A123/A132/A146** — dictionnaire actif non persisté, puis sidecar corrompu silencieux → sidecar `.dico.json` 0600 et refus `DICTIONNAIRE_ACTIF_INVALIDE`.
+2. **A23/A62/A91** — détection HTML par préfixe (A23), ajout du format CSV (A62), ambiguïté CSV/console → détection console limitée à la première ligne `TITRE: ` (A91).
+3. **A89** — budget d'interaction dépassé (`budget.noeuds=4` pour max 3) → `min(seq-1, max_noeuds)` (documenté dans [I03](rapport-i03-interaction.md)).
+4. **A123/A146** — dictionnaire actif non persisté (A123), sidecar corrompu silencieux (A146) → sidecar `.dico.json` 0600 et refus `DICTIONNAIRE_ACTIF_INVALIDE` (A132 a apporté le test sidecar).
 5. **A150** — routeur : entiers géants dans `schema`/`version`, format d'action non textuel, `ttl_s=10**5000` → refus nommés (`REQUETE_INVALIDE`/`FORMAT_ACTION_INCONNU`/`CONFIG_INVALIDE`).
 6. **A172** — un JSON invalide dans `shell` tuait le REPL (SystemExit 5 non capturé) → le shell continue.
 7. **A177** — promotion persistée non ré-encodée (JSONL D0 + sidecar D1) → JSONL réécrit atomiquement sous D1, promotions successives 2/2.

@@ -22636,3 +22636,15 @@ To github.com:stephanedenis/drave.git
 ⏵ Veille finale jusqu’à 17 h
 
 - **bash** `{"command": "sleep 560; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"head=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; git log --oneline -1 -- reports/n1-neural-naturel.json", "description": "Veille finale avant 17 h", "timeoutMs": 6000 … [3 caractères tronqués]`
+
+  ```
+16:41:32
+head=6ef4841d9 remote=50d359178
+d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 9,84 % ; littérature F1 max 0,295 ; seuil 50 % / F1 0,5 non atteint, N1 classique reste défaut
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille finale jusqu’à 17 h
+
+- **bash** `{"command": "sleep 550; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"vérification: $(python3 tools/tests/test_n1_neural_rsn.py | tail -1)\"; echo \"remote=$(git rev-parse --short origin/s/v7)\"", "description": "Veille finale avant 17 h", "timeoutMs": 600000}`

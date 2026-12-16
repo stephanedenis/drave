@@ -821,3 +821,410 @@ OK rapport-i09b-drvm.md -> reports/rapport-i09b-
 … [2659 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification des valeurs A259, du compteur docs et des tests
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== search 35,3/53,0/6,8 ===\"; grep -rn -E \"35,3|53,0|6,8 ms|35\\.3|53\\.0\" reports/rapport-i10*.md reports/*.json docs/ journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan*.md 2>/dev/null | head -30; echo \"=== test … [317 caractères tronqués]`
+
+  ```
+=== search 35,3/53,0/6,8 ===
+reports/a6.2-residence.json:68:    "mur_s": 53.03,
+reports/banc-rag-7b.json:178:   "ms": 453.0
+reports/banc-rag-bm25-stop.json:491:   "ms": 253.0
+reports/banc-rag-titre.json:439:   "ms": 253.0
+reports/banc-rag-top5.json:74:   "ms": 553.0
+reports/carte-24langues-3b.json:61:    35.3,
+reports/carte-24langues-3b.json:115:   "plancher": 35.3,
+reports/carte-24langues.json:149:   "plancher": 35.3,
+reports/couche-distante.json:911:          "forward_ms": 53.045344015117735
+reports/cout-api.json:1131:    "fin": "2026-10-01T12:04:53.083000-04:00"
+reports/cout-api.json:1466:    "debut": "2026-09-28T14:46:53.025000-04:00",
+reports/cout-api.json:2096:    "debut": "2026-11-16T00:31:35.322000-05:00",
+reports/derives-27b.json:2310:   "bits_masque": 1153.0939448432548,
+reports/flux-a6.2.json:113:    "rss_Mio": 653.0
+reports/kfold-pidgin-7.json:272:   "chrf": 53.035111201518475,
+reports/kfold-pidgin-bible.json:12:  "plancher": 35.3
+reports/kfold-pidgin.json:12:  "plancher": 35.3
+reports/kfold-pidgin-tw.json:12:  "plancher": 35.3
+reports/kfold-pidgin-web.json:12:  "plancher": 35.3
+reports/listes-balayage-lr-libre-5e-4.json:132:      "hub_huffman": 843753.0,
+reports/listes
+… [7587 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== count def test_ ===\"; grep -rhE \"^[[:space:]]*def test_\" tools/tests/interactions/test_*.py | wc -l; echo \"=== docs subdirs ===\"; find docs -name '*.md' | sed 's#^docs/##' | awk -F/ '{if (NF>1) print $1\"/\"$2; else p … [331 caractères tronqués]`
+
+  ```
+=== count def test_ ===
+496
+=== docs subdirs ===
+    350 theorie/glossaire
+     52 pilotage/backlog
+      9 theorie/synthese
+      1 theorie/vision.md
+      1 theorie/trois-mondes.md
+      1 theorie/semantique-universaux.md
+      1 theorie/rsn-interface.md
+      1 theorie/rsn-3-niveaux.md
+      1 theorie/protocole-semantique.md
+      1 theorie/pre-traitement-linguistique.md
+      1 theorie/pensee-iterative.md
+      1 theorie/parcours.md
+      1 theorie/modules-cerveau-langage.md
+      1 theorie/modele-natif.md
+      1 theorie/memoire-de-travail.md
+      1 theorie/lecture-rapide.md
+      1 theorie/jeux-symboliques.md
+      1 theorie/interactions-modules.md
+      1 theorie/histoire.md
+      1 theorie/glossaire.md
+=== 155 related tool ===
+tools/revue_documentation.py:191:    documents = extrait_entier(t, r"\|\s*documents de[^|]*\|\s*\*\*(\d+)\*\*")
+tools/corpus_onu.py:11:LA SOURCE ✓✓. L'API des documents de l'ONU sert le document par symbole et par langue :
+tools/recherche.py:183:    """La matrice (documents × 14) des degrés RSN, alignée sur les documents de l'index."""
+tools/revue_documentation.py:191:    documents = extrait_entier(t, r"\|\s*documents de[^|]*\|\s*\*\*(\d+)\*\*")
+tool
+… [2067 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== log lines 40-100 ===\"; sed -n '40,100p' /tmp/broad_final5.log; echo \"=== A279/A280 session plan ===\"; grep -rn \"A279\\|A280\\|A259\" journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan*.md | head -30", "descript … [46 caractères tronqués]`
+
+  ```
+=== log lines 40-100 ===
+plusieurs-racines : 0.000028
+deux-document-racines : 0.000028
+racine-inconnue : 0.000025
+1000-p-dans-paragraphes : 0.000578
+1000-item-dans-liste : 0.000506
+1000-balises-inconnues-dans-titre : 0.000399
+total des appels mesurés : 0.003097
+
+[A227r] requetes=82 distribution={200: 4, 400: 24, 403: 5, 404: 11, 422: 1, 501: 37}
+drave-interfaces sur http://127.0.0.1:12345 · API /api/v1 · UI /
+.......................................................................................................................................Programme I absent (signalé sans échec) : rapport-i01-formats.json, rapport-i05-modules.json, rapport-i07-*.json, rapport-i08-promotion.json, rapport-i09*.json, rapport-i12-adaptateurs.json
+.................................................................
+----------------------------------------------------------------------
+Ran 494 tests in 106.846s
+
+OK
+  mesure perf : 7 commandes × 50 (échauffement 5) · HTTP GET 30 / POST 20 · contrôle négatif × 50
+  sante              : min 0.011 · moy 0.011 · p50 0.011 · p95 0.012 · max 0.024 ms (n=50)
+  format.lire        : min 0.145 · moy 0.151 · p50 0.148 · p95 0.167 · max 0.188 ms (n=50)
+  action.interp
+… [4606 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== portes registre latest ===\"; ls -lt work/portes/*/registre.txt 2>/dev/null | head -5; echo \"=== search recent gates for programme I ===\"; grep -rn -E \"porte-(produit|jeux|bloc-maths|format|action|interaction|modules|in … [279 caractères tronqués]`
+
+  ```
+=== portes registre latest ===
+-rw-r--r--. 1 stephane stephane  537 16 déc 13:27 work/portes/nat-rsn-1612/registre.txt
+-rw-r--r--. 1 stephane stephane 2161 16 déc 02:27 work/portes/nuit-1612/registre.txt
+-rw-r--r--. 1 stephane stephane  538 15 déc 17:47 work/portes/final-rsn-n3/registre.txt
+-rw-r--r--. 1 stephane stephane 2162 15 déc 17:16 work/portes/soir-1215/registre.txt
+-rw-r--r--. 1 stephane stephane  538 15 déc 15:18 work/portes/rsn-n3-1215/registre.txt
+=== search recent gates for programme I ===
+work/portes/passe-2404-23h45/registre.txt:32:porte-jeux 0 137
+work/portes/roue-1116/registre.txt:8:porte-bloc-maths 0 1
+work/portes/roue-1116/registre.txt:34:porte-jeux 0 131
+work/portes/roue-1116/registre.txt:70:porte-produit 1 187
+work/portes/roue-1117-2042/registre.txt:8:porte-bloc-maths 0 1
+work/portes/roue-1117-2042/registre.txt:34:porte-jeux 0 107
+work/portes/roue-1117-2042/registre.txt:74:porte-produit 0 165
+work/portes/roue-1118-1057/registre.txt:8:porte-bloc-maths 0 1
+work/portes/roue-1118-1057/registre.txt:34:porte-jeux 0 108
+work/portes/roue-1118-1057/registre.txt:74:porte-produit 0 165
+work/portes/roue-1118-1712/registre.txt:8:porte-bloc-maths 0 1
+work/portes/roue-1118-17
+… [1482 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de revue_documentation et vérification du compteur 155
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,260p' tools/revue_documentation.py", "description": "Read documentation review tool"}`
+
+  ```
+#!/usr/bin/env python3
+"""revue_documentation.py — LA REVUE DE FIN DE SOUS-CHANTIER (AGENTS.md §4).
+
+Ce qu'elle vérifie, et qu'il faut corriger AVANT le commit de clôture :
+  1. classement : pas de résultats dans docs/ (les fiches sont dans reports/ et citées) ;
+  2. structure  : les sept chantiers de en-cours.md ont leur entrée, leur état et leur fiche ;
+  3. annotation : les liens relatifs des docs/ et reports/ résolvent, et leur libellé ne
+     ment pas sur la cible ; les sources externes sont citées ;
+  4. fraîcheur  : en-cours.md date du dernier commit, ET aucun fait n'a été commité après
+     le dernier état (comparaison de commits, pas de dates : voir verifie_etat_a_jour.py) ;
+  5. cohérence  : la synthèse (index.md) liste les huit chapitres, le chapitre 7 et B10–B12 ;
+     les compteurs de la page d'état sont ceux du disque (portes, chapitres, fiches, docs) ;
+  6. vocabulaire : « jeton » ne désigne **jamais** la représentation sémantique neutre (RSN) ;
+  7. navigation : aucun document vivant n'est orphelin, et aucun chemin en code inline
+     ne pointe vers un fichier absent (hors gabarits `AAAA`, `<...>`, `*`).
+
+Sortie : un rapport lisible, code 0 si tout passe, 1 sinon (u
+… [8977 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== commit 6ef4841d9 details ===\"; git show --stat --format=fuller 6ef4841d9 | head -40; echo \"=== diff fiche in commit ===\"; git show 6ef4841d9 -- reports/rapport-vague2-programme-i.md | head -120", "description": "Inspect … [32 caractères tronqués]`
+
+  ```
+=== commit 6ef4841d9 details ===
+commit 6ef4841d9c917ac90ba4844cbc3a7e43d021469b
+Author:     Stéphane <stephane@localhost>
+AuthorDate: Wed Dec 16 16:32:07 2026 -0500
+Commit:     Stéphane <stephane@localhost>
+CommitDate: Wed Dec 16 16:32:07 2026 -0500
+
+    Programme I — clôture finale vague 2 : 494 tests interaction verts, 13/13 portes I, 21 bugs réels corrigés, synthèse A13–A298 (6 formats/9 modules/3 capacités/34 commandes/36 clés)
+
+ docs/pilotage/en-cours.md                          |  2 +-
+ journal/2026-12-16/README.md                       |  9 +--
+ journal/2026-12-16/distribue.md                    |  4 +-
+ journal/2026-12-16/docs.md                         |  4 +-
+ journal/2026-12-16/memoire.md                      |  4 +-
+ journal/2026-12-16/mesures.md                      |  4 +-
+ journal/2026-12-16/modele.md                       |  9 +--
+ journal/2026-12-16/moteur.md                       |  4 +-
+ journal/2026-12-16/portes.md                       |  4 +-
+ journal/README.md                                  |  4 +-
+ journal/THEMES.md                                  |  2 +-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 27 +++++++++
+ .../rapport.md                  
+… [4038 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== log date/git file date ===\"; stat -c '%y %n' /tmp/broad_final5.log reports/rapport-vague2-programme-i.md; echo \"=== tests 496 vs 494 ===\"; python3 - <<'EOF'\nimport ast,glob\nn=0; files={}\nfor f in sorted(glob.glob('to … [524 caractères tronqués]`
+
+  ```
+=== log date/git file date ===
+2026-12-16 16:28:19.831428153 -0500 /tmp/broad_final5.log
+2026-12-16 16:26:27.258627216 -0500 reports/rapport-vague2-programme-i.md
+=== tests 496 vs 494 ===
+total 496
+496
+=== maybe skipped files ===
+tools/tests/interactions/test_doc_exemples.py
+tools/tests/interactions/test_fuzz_http_methodes.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport sys; sys.path.insert(0,'tools')\nimport revue_documentation as R\nprint('docs_vivants', R.compte_docs())\nprint('docs_tous', len(R.docs_tous()))\nprint('portes', R.compte_portes(), 'chapitres', R.compte_chap … [393 caractères tronqués]`
+
+  ```
+docs_vivants 155
+docs_tous 538
+portes 112 chapitres 8 fiches 1099 json 1583
+Counter({'pilotage': 66, 'theorie': 44, 'implantation': 26, 'methode': 15, 'produit': 4})
+=== test_charge_http_finale output in log ===
+4:[A259] n=200 p50=6.440 ms p95=38.828 ms max=71.923 ms
+5:A272 charge TLS : requetes=120 distribution={200: 90, 401: 20, 404: 10} p50=46.8ms p95=59.1ms max=69.3ms total=1.50s arret=0.461s refus_401=20 500=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== commit parent fiche line 1 ===\"; git show 8d8d9ae51:reports/rapport-vague2-programme-i.md | sed -n '1,10p'; echo \"=== current line 1-8 ===\"; sed -n '1,8p' reports/rapport-vague2-programme-i.md; echo \"=== diff 8d8d9ae51 … [275 caractères tronqués]`
+
+  ```
+=== commit parent fiche line 1 ===
+# Vague 2 — Programme I : synthèse autonome A13–A279
+
+> **Ligne de roadmap** : Programme I / Interfaces (I01–I12, A13–A279) · **Date** : 2026-12-16 ·
+> **Verdict** : ✅ **vague 2 autonome mesurée, corrigée et vérifiée** — 6 formats, 9 modules,
+> 3 capacités, 34 commandes, 19 fichiers de schémas (36 clés), 13 portes I vertes, audit
+> sécurité 13/13, diagnostic 16/16, aucune erreur 500 sur les charges HTTP/TLS, tests
+> d'interaction complets verts ; **18 bugs réels** trouvés par propriétés/fuzz et corrigés.
+>
+> **Dispositif** : CPU seul, bibliothèque standard (sauf `numpy` déjà requis par les ports
+> natifs), hors ligne ; branche `s/v7` ; routeur unique
+=== current line 1-8 ===
+# Vague 2 — Programme I : synthèse autonome A13–A279
+
+> **Ligne de roadmap** : Programme I / Interfaces (I01–I12, A13–A279) · **Date** : 2026-12-16 ·
+> **Verdict** : ✅ **vague 2 autonome mesurée, corrigée et vérifiée** — 6 formats, 9 modules,
+> 3 capacités, 34 commandes, 19 fichiers de schémas (36 clés), 13 portes I vertes, audit
+> sécurité 13/13, diagnostic 16/16, aucune erreur 500 sur les charges HTTP/TLS, tests
+> d'interaction complets verts ; **21 bugs réels** trouvés par 
+… [1180 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== search '53,0' or 35,3 in session plan/report/digest ===\"; grep -n -E \"35,3|53,0|6,8 ms|35\\.3 ms|53\\.0 ms\" journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3a … [274 caractères tronqués]`
+
+  ```
+=== search '53,0' or 35,3 in session plan/report/digest ===
+=== run test_charge_http_finale? grep test output expected ===
+126:    rang = max(0, min(len(tri) - 1, math.ceil(q / 100.0 * len(tri)) - 1))
+281:    def test_03_statistiques_latence_p50_p95_max(self) -> None:
+285:        p50 = _centile(latences, 50)
+286:        p95 = _centile(latences, 95)
+288:        maxi = max(latences)
+289:        for valeur in (mini, p50, p95, maxi):
+292:        self.assertLessEqual(mini, p50)
+293:        self.assertLessEqual(p50, p95)
+294:        self.assertLessEqual(p95, maxi)
+295:        self.assertLess(maxi, 5000.0, f"latence max excessive : {maxi} ms")
+296:        print(f"[A259] n={len(latences)} p50={p50:.3f} ms "
+297:              f"p95={p95:.3f} ms max={maxi:.3f} ms")
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernières vérifications : découverte des tests et portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport ast,glob,unittest\ntotal=0; in_tc=0; non_tc=[]\nfor f in sorted(glob.glob('tools/tests/interactions/test_*.py')):\n    src=open(f,encoding='utf-8').read(); t=ast.parse(src)\n    tc_classes=[]\n    for node i … [961 caractères tronqués]`
+
+  ```
+total 496 in TestCase direct 0 non_tc [('tools/tests/interactions/test_actions.py', 'test_surfaces_meme_action', 18), ('tools/tests/interactions/test_actions.py', 'test_synonymes_et_assert', 27), ('tools/tests/interactions/test_actions.py', 'test_capacite_et_enveloppe', 37), ('tools/tests/interactions/test_actions.py', 'test_refus_nommes', 47), ('tools/tests/interactions/test_actions.py', 'test_mesure', 64), ('tools/tests/interactions/test_api_contrats.py', 'test_01_get_routes_et_entetes', 218), ('tools/tests/interactions/test_api_contrats.py', 'test_02_jeton_obligatoire_et_refus', 272), ('tools/tests/interactions/test_api_contrats.py', 'test_03_serveur_sans_jeton', 290), ('tools/tests/interactions/test_api_contrats.py', 'test_04_session_interaction_cycle_complet', 318), ('tools/tests/interactions/test_api_contrats.py', 'test_05_session_executeur_cycle_complet', 364)]
+=== digest recent gate evidence ===
+340:J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non bloquée (arrêt à **11 h 23** : il ne reste que I09 natif bloqué par `torch` et I12 différé par conception). **10 portes I vertes**, **3 portes existantes vertes** (`produit` 169 s, `jeux` 108 s, `bloc-mat
+… [3809 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== verify gates scripts list ===\"; for g in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12 produit jeux bloc-maths; do [ -f tools/ … [372 caractères tronqués]`
+
+  ```
+=== verify gates scripts list ===
+OK format
+OK action
+OK interaction
+OK modules
+OK interfaces
+OK executeur
+OK socle
+OK corpus-interactions
+OK promotion
+OK natif-multisurface
+OK i07-robustesse
+OK i10b-parite
+OK i12
+OK produit
+OK jeux
+OK bloc-maths
+OK test_empaquetage
+=== test_charge queue assert ===
+5:`127.0.0.1:0`, sans jeton, avec socle/sessions temporaires et file d'écoute 128.
+144:        cls.file_attente = None
+158:            cls.file_attente = cls.srv.request_queue_size
+219:        self.assertEqual(self.file_attente, 128,
+220:                         "file d'écoute du serveur éphémère : 128 attendu")
+  ```
+
+### 🤖 Assistant
+
+⏵ Comptage de la découverte des tests sans exécution
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport unittest\nsuite = unittest.TestLoader().discover('tools/tests/interactions', pattern='test_*.py')\ndef count(s):\n    n=0\n    for x in s:\n        if isinstance(x, unittest.TestSuite): n+=count(x)\n         … [135 caractères tronqués]`
+
+  ```
+discovered 496
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification des 2 tests d'écart entre découverte et log
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '24235,24310p' journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md", "description": "Inspect session digest around final 494-test run"}`
+
+  ```
+```
+2026-12-16 16:26 EST
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale combinée en arrière-plan : 494 tests + 13 portes I
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final5.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $ … [651 caractères tronqués]`
+
+  ```
+started background job bash-1268
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit vague 26/27 et vérifications de clôture
+
+- **job_output** `{"job_id": "bash-1265", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/3dcb4f26-9220-41dc-bcc1-ce817e3b59d7/rapport.md
+ create mode 100644 journal/sessions/64f41a3e-c48b-4af7-8c09-e3018b095cee/digest.md
+ create mode 100644 journal/sessions/64f41a3e-c48b-4af7-8c09-e3018b095cee/rapport.md
+ create mode 100644 journal/sessions/85ec4e6a-fb2a-4266-b616-d367b6caf791/digest.md
+ create mode 100644 journal/sessions/85ec4e6a-fb2a-4266-b616-d367b6caf791/rapport.md
+ create mode 100644 tools/tests/interactions/test_fuzz_commandes_v2.py
+ create mode 100644 tools/
+… [2392 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/tests/interactions/test_*.py | sed 's#.*/##' | sort | grep -iE \"natif|drvm|multisurface|lent\"; echo \"=== per-file test counts (top) ===\"; for f in tools/tests/interactions/test_*.py; do c=$(grep -cE \"^[[:space:]]*def te … [293 caractères tronqués]`
+
+  ```
+test_drvm_erreurs.py
+test_drvm_modeles.py
+test_natif_multisurface.py
+=== per-file test counts (top) ===
+19 tools/tests/interactions/test_paquet_programme_i.py
+19 tools/tests/interactions/test_invariants_registres.py
+15 tools/tests/interactions/test_coherence_catalogue_diagnostic.py
+11 tools/tests/interactions/test_proprietes_core.py
+11 tools/tests/interactions/test_concurrence.py
+10 tools/tests/interactions/test_hotes_reseau.py
+9 tools/tests/interactions/test_fuzz_adversarial.py
+9 tools/tests/interactions/test_format_xml_securite.py
+9 tools/tests/interactions/test_executeur_12_actions.py
+9 tools/tests/interactions/test_doc_exemples.py
+=== files modified after 16:28 ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche de l'origine des chiffres A259 et des portes produit/jeux/maths
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== A259 runs in digest ===\"; grep -n \"\\[A259\\]\" journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | tail -10; echo \"=== 35.3 / 53.0 ms anywhere digest ===\"; grep -n -E \"35\\.3|53\\.0 ms|53,0 ms|6\\.8 ms| … [148 caractères tronqués]`
+
+  ```
+=== A259 runs in digest ===
+21679:tests code=0 [A259] n=200 p50=6.843 ms p95=35.345 ms max=53.016 ms
+=== 35.3 / 53.0 ms anywhere digest ===
+21679:tests code=0 [A259] n=200 p50=6.843 ms p95=35.345 ms max=53.016 ms
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== gates produit/jeux/bloc-maths evidence ===\"; grep -n -E \"porte-produit|porte-jeux|porte-bloc-maths|produit.*verte|jeux.*verte|bloc-maths.*verte|produit.*code=0|jeux.*code=0\" journal/sessions/e860c41f-001c-405e-9c7f-5fa3 … [101 caractères tronqués]`
+
+  ```
+=== gates produit/jeux/bloc-maths evidence ===
+1622:- Réutilise `porte-jeux.sh` : invariance (deux surfaces équivalentes → même décision), minimax exact, refus des grilles impossibles.
+1726:Une nouvelle porte `tools/porte-interfaces.sh` (en plus de `porte-jeux.sh`, `porte-bloc-maths.sh`, `porte-produit.sh`) doit vérifier :
+1821:3. **Réutilisation des portes et des mesures** : les blocs sont déjà couverts par `porte-jeux.sh`, `porte-bloc-maths.sh`, `porte-produit.sh`. Une façade qui les appelle hérite de leurs contrôles ; une réécriture Rust les perdrait jusqu'à ce qu'ils soient rejoués.
+4499:> [`porte-bloc-maths.sh`](../tools/porte-bloc-maths.sh).
+6966:> porte produit est verte. Le **tagger POS par API** est livré **en 
+6977:> [`porte-bloc-maths.sh`](../../tools/porte-bloc-maths.sh) ; les chiffres sont dans
+8496:> porte produit est verte. Le **tagger POS par API** est livré **en option** (`--tagger`,
+8706:produit      code=0 (169s) ✅ porte produit verte
+8717:jeux         code=0 (108s)      71 langues et les principes des maîtres mesurés.
+8718:bloc-maths   code=0 (1s) ✅ porte bloc maths verte
+16365:produit code=0 (168s) ✅ porte produit verte
+16366:jeux code=0 (112s)      71 langues 
+… [584 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat d'audit au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Audit fiche reports/rapport-vague2-programme-i.md (lecture seule, aucun fichier modifié) — écarts précis :\n1. Lignes 1 et 3 : plage « A13–A279 » obsolète ; la fiche cite des correctifs jusqu'à A298 (lignes 69-71) et le commit 6ef4841d … [1480 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Écarts précis (lecture seule, aucun fichier modifié) :
+1. `reports/rapport-vague2-programme-i.md:1,3` — plage « A13–A279 » obsolète ; la fiche cite des correctifs jusqu'à A298 (lignes 69-71) et le commit `6ef4841d9` annonce « A13–A298 ». Attendu A298, obtenu A279.
+2. `reports/rapport-vague2-programme-i.md:34` (A259) — p50 6,8 / p95 35,3 / max 53,0 ms ; attendu selon `rapport-i10-interfaces.md:180-181` p50 9,84 / p95 60,25 / max 87,59 ms ; le log final `/tmp/broad_final5.log:4` donne 6.440 / 38.828 / 71.923 ms (les valeurs de la fiche viennent d'un run antérieur, `digest.md:21679`).
+3. `reports/rapport-vague2-programme-i.md:52` — « HTML par préfixe » attribué à A62/A91 ; attendu A23 (`rapport-i01-formats.md:129`). A62 = ajout CSV (I01:118), A91 = détection CSV/console (I01:113).
+4. `reports/rapport-vague2-programme-i.md:53` — A89 absent des six rapports I01/I02/I06/I08/I10/I12 ; documenté uniquement dans `rapport-i03-interaction.md:68-75` (I03 est lié ligne 97).
+5. `reports/rapport-vague2-programme-i.md:54` — A132 n'est pas un correctif de bug dans I10:259 (création du test sidecar) ; le correctif sidecar corrompu est A146 (I08:53, I10:263).
+Conformes : 6 formats, 9 modules, 3 capacités, 34 commandes, 19 fichiers/36 clés (`catalogue --json`), diagnostic 16/16, audit 13/13, 494 tests interaction (log final 494 OK ; découverte actuelle 496 = 494 + 2 `test_natif_multisurface` exclus/couverts par la porte native), 21 items de bugs, 13 portes I existantes et vertes (log de clôture : 13 code=0), portes produit/jeux/bloc-maths vertes (`digest:22003-22005`), 26/26 liens relatifs résolvent, compteurs en-cours (1099/1583/155/112) conformes, dates cohérentes au 2026-12-16.
+

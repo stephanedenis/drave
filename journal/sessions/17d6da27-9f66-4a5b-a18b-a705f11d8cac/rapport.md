@@ -9,10 +9,10 @@
 | Début | 2026-12-16 16:35 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 14 |
-| Appels d'outils | 35 |
+| Messages | 20 |
+| Appels d'outils | 43 |
 | Fichiers touchés | 0 |
-| Commandes | 34 |
+| Commandes | 41 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission STRICTEMENT LECTURE SEULE (ne crée/modifie … [1286 caractères tronqués]
 
-*35 appels d'outils.* Actions notables :
+*43 appels d'outils.* Actions notables :
 
 - bash — Check branch and target file size
 - read
@@ -41,11 +41,17 @@
 - bash — Check gate count and docs counter definition
 - bash — List all A numbers per cited report
 - bash — Read A sections of I01, I02, I06
-- … et 21 autres
+- … et 29 autres
 
 **Synthèse produite :**
 
-⏵ Lecture de revue_documentation et vérification du compteur 155
+Écarts précis (lecture seule, aucun fichier modifié) :
+1. `reports/rapport-vague2-programme-i.md:1,3` — plage « A13–A279 » obsolète ; la fiche cite des correctifs jusqu'à A298 (lignes 69-71) et le commit `6ef4841d9` annonce « A13–A298 ». Attendu A298, obtenu A279.
+2. `reports/rapport-vague2-programme-i.md:34` (A259) — p50 6,8 / p95 35,3 / max 53,0 ms ; attendu selon `rapport-i10-interfaces.md:180-181` p50 9,84 / p95 60,25 / max 87,59 ms ; le log final `/tmp/broad_final5.log:4` donne 6.440 / 38.828 / 71.923 ms (les valeurs de la fiche viennent d'un run antérieur, `digest.md:21679`).
+3. `reports/rapport-vague2-programme-i.md:52` — « HTML par préfixe » attribué à A62/A91 ; attendu A23 (`rapport-i01-formats.md:129`). A62 = ajout CSV (I01:118), A91 = détection CSV/console (I01:113).
+4. `reports/rapport-vague2-programme-i.md:53` — A89 absent des six rapports I01/I02/I06/I08/I10/I12 ; documenté uniquement dans `rapport-i03-interaction.md:68-75` (I03 est lié ligne 97).
+5. `reports/rapport-vague2-programme-i.md:54` — A132 n'est pas un correctif de bug dans I10:259 (création du test sidecar) ; le correctif sidecar corrompu est A146 (I08:53, I10:263).
+Conformes : 6 formats, 9 modules, 3 capacités, 34 commandes, 19 fichiers/36 clés (`catalogue --json`), diagnostic 16/16, audit 13/13, 494 tests interaction (log final 494 OK ; découverte actuelle 496 = 494 + 2 `test_natif_multisurface` exclus/couverts par la porte native), 21 items de bugs, 13 portes I existantes et vertes (log de clôture : 13 code=0), portes produit/jeux/bloc-maths vertes (`digest:22003-22005`), 26/26 liens relatifs résolvent, compteurs en-cours (1099/1583/155/112) conformes, dates cohérentes au 2026-12-16.
 
 ## 3. Travail accompli
 
@@ -90,6 +96,13 @@
 - **T1** Compute official counters and A259 log line
 - **T1** Check fiche title history and commits
 - **T1** Search origin of A259 latencies in session records
+- **T1** Check test discovery and gate evidence in session
+- **T1** Verify gate scripts and packaging test existence
+- **T1** Count discovered interaction tests without running
+- **T1** Inspect session digest around final 494-test run
+- **T1** Look for excluded slow tests and recent modifications
+- **T1** Trace A259 latency origins in session digest
+- … et 1 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -167,4 +180,7 @@
 - **T1** `| charge TLS multi-rôles | **120/120** (90×200, 20×401 nommés, 10×404), 0×500 ; p50 46,6 ms / p95 57,6 ms | A272 |`
 - **T1** `4:[A259] n=200 p50=6.440 ms p95=38.828 ms max=71.923 ms`
 - **T1** `5:A272 charge TLS : requetes=120 distribution={200: 90, 401: 20, 404: 10} p50=46.8ms p95=59.1ms max=69.3ms total=1.50s arret=0.461s refus_401=20 500=0`
+- **T1** `7d439c892 Programme I — vague 25 : A285 HTTP brut 21 requêtes (codes 200/400/403/404/414/501/505, 0×500), A286 BrokenPipe/ConnectionReset propres dans _send et handle_error (4 tests)`
+- **T1** `21679:tests code=0 [A259] n=200 p50=6.843 ms p95=35.345 ms max=53.016 ms`
+- **T1** `=== 35.3 / 53.0 ms anywhere digest ===`
 

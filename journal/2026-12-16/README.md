@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**63 commits** · **83 session(s)** · **7 thème(s)**
+**64 commits** · **83 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -17,7 +17,7 @@
 | mesures | 11 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
-| portes | 21 | [portes.md](portes.md) |
+| portes | 22 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -50,7 +50,7 @@
 | `470955db-6bf6-49a3-8194-c2e9666e88c5` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:42 | 0.2 h | [rapport](../sessions/470955db-6bf6-49a3-8194-c2e9666e88c5/rapport.md) · [digest](../sessions/470955db-6bf6-49a3-8194-c2e9666e88c5/digest.md) |
 | `4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:08 | 0.1 h | [rapport](../sessions/4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca/rapport.md) · [digest](../sessions/4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca/digest.md) |
 | `566ca693-5b2a-4f0b-b492-ca643fb18fb8` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:14 | 0.1 h | [rapport](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/rapport.md) · [digest](../sessions/566ca693-5b2a-4f0b-b492-ca643fb18fb8/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 47.1 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 47.2 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `5c5afa17-316b-4d7f-bed5-bc70e07b9f07` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:05 | 0.1 h | [rapport](../sessions/5c5afa17-316b-4d7f-bed5-bc70e07b9f07/rapport.md) · [digest](../sessions/5c5afa17-316b-4d7f-bed5-bc70e07b9f07/digest.md) |
 | `5fc55d93-42d3-4b27-85b1-e61458a0fd31` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:58 | 0.0 h | [rapport](../sessions/5fc55d93-42d3-4b27-85b1-e61458a0fd31/rapport.md) · [digest](../sessions/5fc55d93-42d3-4b27-85b1-e61458a0fd31/digest.md) |
 | `6024af30-8450-46b8-861f-924674e43124` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:04 | 0.0 h | [rapport](../sessions/6024af30-8450-46b8-861f-924674e43124/rapport.md) · [digest](../sessions/6024af30-8450-46b8-861f-924674e43124/digest.md) |
@@ -174,6 +174,7 @@
 | 16:23 | `112944d27` | Programme I — vagues 26/27 : A291/A297 fuzz sessions 150 appels + 3 bugs corrigés, A294/A298 fuzz socle 150 appels + 2 surrogates corrigés, A295 routeur seed 2 300 requêtes |
 | 16:28 | `50d359178` | Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; N1 classique reste défaut |
 | 16:32 | `6ef4841d9` | Programme I — clôture finale vague 2 : 494 tests interaction verts, 13/13 portes I, 21 bugs réels corrigés, synthèse A13–A298 (6 formats/9 modules/3 capacités/34 commandes/36 clés) |
+| 16:38 | `5ed7c62c9` | Programme I — clôture : corrections audit A300 (en-cours 10 fiches mesurées, plan-interactions final 144/144/9 modules/72 surfaces/494 tests/21 bugs, doublon guide) |
 
 ## Le récit de la journée (écrit à la main)
 
