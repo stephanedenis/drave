@@ -22178,3 +22178,22 @@ pas 11500 · perte 0.0864 · 1621s
 ⏵ Attente (9 min) — fin des SFT et début des évaluations finales
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -3", "description": "Check final natural eval start" … [22 caractères tronqués]`
+
+  ```
+14:07:36
+[2026-12-16 13:17:49] eval q28_reel_mix_template_lexical rc=0 }
+[2026-12-16 13:17:49] reel0 : fin
+[2026-12-16 13:17:49] === chaîne réelle : fin ===
+[2026-12-16 13:31:13] === chaîne naturelle finale : début ===
+[2026-12-16 13:31:13] final1 : début
+[2026-12-16 13:31:13] final0 : début
+pas 12800 · perte 0.0168 · 2177s
+  48242       36:23 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+  48243       36:23 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_mix_lr1e4_16000.pt --pas 16000 --lr 1e-4 --seed 1 --device cuda --maxlen 272
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin des SFT finaux
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; for f in work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; do echo \"$(basename $f): $(tail -1 $f)\"; done; ps -eo  … [131 caractères tronqués]`

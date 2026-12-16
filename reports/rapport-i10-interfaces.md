@@ -109,6 +109,16 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A113 (16/12)** : `test_integration_formats_cli.py` (4 tests, 5,7 s, **33 sous-processus
+  CLI**, 39 vérifications) : pour les 6 formats, `rendre` → `lire --format` → `miroir` →
+  `detecte` (24 appels), auto-détection sans `--format` (6), parité CLI↔`commandes.executer`
+  (6), 3 contrôles négatifs (`FORMAT_INCONNU`, `FORMAT_ILLISIBLE`, `CORPS_FLOTTANT`) ;
+  aucun écart, détection non ambiguë des 6 préfixes.
+- **A110 (16/12)** : `ServeurDrave` (`request_queue_size=128`, `daemon_threads`) et `Origin`
+  http **ou** https sur hôte autorisé (`evil`/`null` toujours 403) ; `test_serveur_ameliorations.py`
+  (7 tests, 2,93 s) : rafale 8×10 GET sante **80/80** 200, TLS https/http Origin, arrêt propre
+  clair/TLS <2 s ; 32 tests croisés (contrats/hôtes/interfaces/audit) verts. Limites : allowlist
+  par hôte et non par schéma, certificat auto-signé de test.
 - **A92 (16/12)** : `test_fuzz_http.py` (seed 20261216, **80 requêtes** déterministes :
   10 méthodes × chemins variés/API/sessions/`%`/`..`/500 car./`//`, Content-Length -1/abc/0/
   >1 Mio sans corps, JSON tronqué ; 36 via http.client + 44 socket brut ; **aucun 500**, aucun

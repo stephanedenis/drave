@@ -23,6 +23,15 @@ rechargement), permissions et genres conservés, exécuteur/annulation après re
 persistée, snapshot corrompu → `SESSIONS_ILLISIBLE` (JSON invalide, mauvais schéma, session
 sans champ requis), fichier absent non créé avant le premier enregistrement, mode `0600`.
 
+**A109 (16/12)** : `test_concurrence_sessions.py` (6 tests, 0,36 s) : **80 créations
+concurrentes** (8 threads × 10, interaction/exécuteur, permissions variées, fichier 0600) →
+80/80 ok, 80 ids uniques, rechargement 80 sessions ; **32 événements concurrents** sur une
+session d'interaction (16 ok, 16 refus nommés, audit 32, snapshot relisible, parents/empreintes
+valides) ; **8 exécutions concurrentes** morpion sur une session (succès/refus nommés,
+`execution_id` uniques, audit cohérent, annulation, rechargement journal+état) ;
+`max_sessions=3` avec 5 threads → 3 ok + 2 `TROP_DE_SESSIONS` ; session inconnue/fermée →
+`SESSION_INCONNUE` ; permission retirée → `PERMISSION_REFUSEE`. Aucun bug.
+
 ## Ce qui est mesuré
 
 | famille | résultat | conditions |

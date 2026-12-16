@@ -108,6 +108,18 @@ def _refus_json(code: str, message: str) -> dict:
             "refus": {"code": code, "message": message}, "trace": [], "cout": {}}
 
 
+class ServeurDrave(ThreadingHTTPServer):
+    """Serveur HTTP/1.1 multi-thread avec file d'écoute large (A110).
+
+    `request_queue_size=5` par défaut (socketserver) provoquait un pic ~1 s sous
+    rafale concurrente (A29) ; 128 absorbe les rafales locales. `daemon_threads`
+    évite qu'un thread de requête bloque l'arrêt.
+    """
+
+    daemon_threads = True
+    request_queue_size = 128
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "drave-interfaces/" + C.VERSION
     protocol_version = "HTTP/1.1"
@@ -132,7 +144,11 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             return False
         autorises = getattr(self.server, "hotes_autorises", HOSTS_AUTORISES)
-        return u.scheme == "http" and (u.hostname or "").lower() in autorises
+        # A110 : un hôte autorisé est accepté en http comme en https, que le
+        # serveur soit TLS ou non (UI locale servie en HTTP ou derrière TLS).
+        # La frontière de sécurité reste l'allowlist d'hôtes : https://evil.example
+        # est refusé comme http://evil.example.
+        return u.scheme in ("http", "https") and (u.hostname or "").lower() in autorises
 
     def _jeton_verifie(self) -> tuple[bool, tuple[int, str, str] | None]:
         identites = getattr(self.server, "identites", None)
@@ -358,7 +374,7 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
                   jetons: dict | None = None, cert: str | None = None,
                   cle: str | None = None,
                   horloge: Any = None,
-                  hotes_supplementaires: list[str] | None = None) -> ThreadingHTTPServer:
+                  hotes_supplementaires: list[str] | None = None) -> ServeurDrave:
     """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
 
     `hotes_supplementaires` enrichit l'allowlist `Host`/`Origin` (noms, IP ou `[::1]`) ;
@@ -371,7 +387,7 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
         C.configurer(socle_path=socle_path)
     if sessions_path is not None:
         C.configurer(sessions_path=sessions_path)
-    srv = ThreadingHTTPServer((hote, port), Handler)
+    srv = ServeurDrave((hote, port), Handler)
     srv.hotes_autorises = hotes_autorises
     srv.tls = False
     if cert is not None and cle is not None:

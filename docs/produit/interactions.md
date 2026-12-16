@@ -113,7 +113,7 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
   **quota** `--limite-requetes N --fenetre S` (429 + `Retry-After`), **socle persisté**
   `--socle JSONL` / `DRAVE_SOCLE`, `--sessions JSON` / `DRAVE_SESSIONS` (aussi lus par la console CLI : persistance inter-processus des sessions et du socle), **rôles multi-jetons**
   `--jetons-fichier JSON` / `DRAVE_JETONS_FICHIER` (`{jeton: {nom, permissions}}` ; quota par
-  identité ; escalade de permissions refusée **403**), **allowlist d'hôtes** `--hotes "a.local,b.local"` / `DRAVE_HOTES` pour exposer le serveur (Host/Origin acceptés en plus de 127.0.0.1/localhost) ; entrées invalides refusées ; **TLS optionnel** `--cert/--cle` /
+  identité ; escalade de permissions refusée **403**), **allowlist d'hôtes** `--hotes "a.local,b.local"` / `DRAVE_HOTES` (Host/Origin http ou https acceptés sur hôte autorisé ; file d'écoute 128) pour exposer le serveur (Host/Origin acceptés en plus de 127.0.0.1/localhost) ; entrées invalides refusées ; **TLS optionnel** `--cert/--cle` /
   `DRAVE_TLS_CERT`/`DRAVE_TLS_KEY` (TLS ≥ 1.2, HTTP en clair refusé) ; l'administration des
   rôles reste hors produit (I12 partiel).
 - **Sessions** (`I12`) : `POST /api/v1/sessions` `{genre:"interaction"|"executeur",
@@ -189,7 +189,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_catalogue tools.tests.interactions.test_audit_securite tools.tests.interactions.test_hotes_reseau \
   tools.tests.interactions.test_sessions_persistance tools.tests.interactions.test_format_csv \
   tools.tests.interactions.test_machine_interaction tools.tests.interactions.test_hotes_reseau \
-  tools.tests.interactions.test_chaines_promotion tools.tests.interactions.test_fuzz_http
+  tools.tests.interactions.test_chaines_promotion tools.tests.interactions.test_fuzz_http \
+  tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations \
+  tools.tests.interactions.test_concurrence_sessions
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

@@ -15453,3 +15453,393 @@ OK
 ⏵ A92 intégré (80 requêtes fuzz, aucun 500) et commit A91/A92/A94
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A65 (16 … [2299 caractères tronqués]`
+
+  ```
+lock_libre
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/rapport-i01-formats.md
+ M reports/rapport-i08-promotion.md
+ M reports/rapport-i10-interfaces.md
+ M tools/tests/interactions/test_catalogue.py
+ M tools/tests/interactions/test_format_csv.py
+?? tools/tests/interactions/test_chaines_promotion.py
+?? tools/tests/interactions/test_fuzz_http.py
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-626]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Background subagent b68b9cee-c3d1-4e83-9043-d5058b949f0d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A92 terminée
+
+**Fichier créé** : `tools/tests/interactions/test_fuzz_http.py` (seul fichier touché, non commité ; aucun autre fichier modifié).
+
+**Dispositif**
+- Serveur éphémère `127.0.0.1:0`, **sans jeton**, socle/sessions dans un répertoire temporaire.
+- Seed déterministe : `random.Random(20261216)`.
+- **80 requêtes de fuzzing** :
+  - méthodes : 10 × `GET`, `POST`, `DELETE`, `PUT`, `PATCH`, `OPTIONS`, `HEAD`, `XYZ` ;
+  - chemins : 4 `/`, 16 API connues, 12 inconnus, 16 sessions `<id>/<action>`, 10 avec `%`, 8 avec `..`, 6 longs de 500 caractères, 8 `//` ;
+  - profils : 16 JSON aléatoire, 12 JSON invalide, 8 sans corps, 8 `Content-Length: -1`, 8 `abc`, 8 `0`, 8 `Content-Length: 1048577` sans corps, 12 corps JSON tronqué ;
+  - transport : 36 requêtes `http.client.HTTPConnection` (timeout 3 s), 44 en socket brut ;
+  - corps maximal réellement envoyé : 97 octets (aucun corps > 1 Mio) ; `Content-Type` varié (7 valeurs dont absent) ; `Host: 127.0.0.1`.
+- Contrôle `GET /api/v1/sante` → **200** après chacune des 80 requêtes, puis vérification des threads résiduels.
+- **3 contrôles négatifs nommés** : Host `evil.example` → **403 `HOTE_REFUSE`**, POST JSON invalide → **400 `REQUETE_INVALIDE`**, chemin inconnu → **404 `CHEMIN_INCONNU`**, chacun suivi de `/api/v1/sante` → 200.
+- Test dédié d’arrêt propre `shutdown` + `server_close`, durée < 2 s, aucun thread résiduel.
+
+**Bugs** : aucun bug produit détecté (aucun 500, aucun `Traceback`/`Internal Server Error`, aucun blocage/timeout, serveur vivant, fermeture propre).
+
+**Temps** : `Ran 3 tests in 1.243s` (≈ 1,48 s au total mesuré, < 10 s).
+
+**Sortie exacte** de `python3 -m unittest tools.tests.interactions.test_fuzz_http -v` (code de sortie 0) :
+```text
+test_01_fuzz_80_requetes_et_serveur_vivant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_01_fuzz_80_requetes_et_serveur_vivant) ... ok
+test_02_controles_negatifs_nommes (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_02_controles_negatifs_nommes) ... ok
+test_03_arret_propre_sans_thread_bloquant (tools.tests.interactions.test_fuzz_http.TestFuzzHttp.test_03_arret_propre_sans_thread_bloquant) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.243s
+
+OK
+```
+
+Compte rendu envoyé au parent (`e860c41f-001c-405e-9c7f-5fa3ae4d492b`).
+
+### 🤖 Assistant
+
+⏵ Vague 6 : 3 sous-agents (concurrence sessions, améliorations serveur, intégration CLI 6 formats) ; commit A91/A92/A94 en cours
+
+- **subagent** `{"description": "A109 concurrence sessions", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A109 : créer UNIQUEMENT `tools/tests/interactions/test_concurrence_sessions.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne c … [2303 caractères tronqués]`
+- **subagent** `{"description": "A110 améliorations serveur", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A110 : deux améliorations ciblées de `tools/interfaces/serveur.py` + un nouveau test `tools/tests/interactions/test_serveur_ameliorations.py`.\n\nCONTRAINTES STRICTE … [2735 caractères tronqués]`
+- **subagent** `{"description": "A113 intégration CLI 6 formats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A113 : créer UNIQUEMENT `tools/tests/interactions/test_integration_formats_cli.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichi … [2070 caractères tronqués]`
+
+  ```
+started subagent c6596fe8-9499-42bb-b003-c50668795c0a
+  ```
+
+
+  ```
+started subagent 6024af30-8450-46b8-861f-924674e43124
+  ```
+
+
+  ```
+started subagent e3e4d00f-3136-4c4e-be42-034d3709b4d1
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications intermédiaires (empaquetage, compileall, audit) pendant la vague 6
+
+- **bash** `{"command": "python3 -m compileall -q tools/interactions tools/interfaces tools/cas_usage tools/tests/interactions && echo compileall_ok; python3 tools/tests/test_empaquetage.py >/tmp/emp2.log 2>&1; echo \"empaquetage code=$? $(tail -1 /tmp/emp2.log)\"; python3 -m tools.interfaces.audit_securite --p … [213 caractères tronqués]`
+
+  ```
+compileall_ok
+empaquetage code=0 OK
+  audit sécurité : 13/13
+  ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire 9379c6c6ef23d3b4…
+  ✅ porte diagnostic verte : 16/16 contrôles
+2026-12-16 14:05 EST
+  ```
+
+- **job_output** `{"job_id": "bash-626", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 f5f0d93d1] Programme I — A91 détection console par préfixe (CSV prioritaire), A92 fuzz HTTP 80 requêtes sans 500 (3 tests), A94 chaînes promotion D0→D3 (3 tests), catalogue dynamique 6/9
+ 30 files changed, 2398 insertions(+), 66 deletions(-)
+ create mode 100644 journal/sessions/6024af30-8450-46b8-861f-924674e43124/rapport.md
+ create mode 100644 journal/sessions/c6596fe8-9499-42bb-b003-c50668795c0a/rapport.md
+ create mode 100644 journal/sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/rapport.md
+ create mode 100644 tools/tests/interactions/test_chaines_promotion.py
+ create mode 100644 tools/tests/interactions/test_fuzz_http.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du journal de plan autonome vague 2 (A13–A94) pendant la vague 6
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md'); s=p.read_text(encoding='utf-8')\ns += \"\"\"\n\n## 5. Bilan intermédiaire au 2026-12-16 14 h 10\n\n| vague | items livrés | résultats clés |\n|---|---|---|\n|  … [1340 caractères tronqués]`
+
+  ```
+2026-12-16 14:07 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [892 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 6024af30-8450-46b8-861f-924674e43124 sent a message: 
+A110 terminée (branche s/v7, AUCUN commit, seuls tools/interfaces/serveur.py modifié et tools/tests/interactions/test_serveur_ameliorations.py créé ; aucun autre fichier touché).
+
+MODIFICATIONS (tools/interfaces/serveur.py) :
+1. Classe `ServeurDrave(ThreadingHTTPServer)` avec `daemon_threads = True` et `request_queue_size = 128` ; `creer_serveur` l'instancie (`srv = ServeurDrave((hote, port), Handler)`) et son annotation de retour devient `-> ServeurDrave`.
+2. `_origine_ok` accepte désormais `u.scheme in ("http", "https")` sur hôte autorisé (choix : les deux schémas pour TLS et non-TLS, documenté par commentaire ; la frontière reste l'allowlist d'hôtes, `https://evil.example` refusé comme `http://evil.example`). Import `ThreadingHTTPServer` conservé pour la classe de base.
+
+FICHIER CRÉÉ : tools/tests/interactions/test_serveur_ameliorations.py (unittest stdlib, serveur éphémère 127.0.0.1:0, certificat auto-signé openssl en tempfile, timeout, arrêt propre) — 7 tests : classe/file d'écoute >= 128, rafale 8 threads × 10 GET sante = 80/80 200, TLS GET sante 200, TLS POST commande Origin https/http sur hôte autorisé 200, Origin evil/null 403 ORIGINE_REFUSEE, non-TLS http+https sur hôte autorisé 200 / evil 403, démarrage-arrêt propre clair et TLS (<2 s, aucun thread restant).
+
+SORTIES EXACTES :
+`python3 -m unittest tools.tests.interactions.test_serveur_ameliorations tools.tests.interactions.test_api_contrats tools.tests.interactions.test_hotes_reseau tools.tests.interactions.test_interfaces tools.tests.interactions.test_audit_securite -v`
+→ tous les tests `... ok` (7 nouveaux + 9 contrats + 10 hôtes + 3 interfaces + 3 audit) ; `Ran 32 tests in 9.350s` / `OK`. Les stdout éventuels : `drave-interfaces sur http://127.0.0.1:12345 · API /api/v1 · UI /`, `  audit sécurité : 13/13`, `  écrit : /tmp/tmp80hwbd28/mesure.json`.
+Re-run du seul nouveau fichier : `Ran 7 tests in 2.927s` / `OK`.
+`bash tools/porte-interfaces.sh` → `=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===`, `  ✅ tests Ran 8 tests`, `  ✅ porte commandes verte : 34 commandes, enveloppe et codes`, `✅ porte interfaces verte`.
+
+GAINS / LIMITES : la file d'écoute passe de 5 à 128 (rafale locale absorbée, 80/80 en 200) et l'arrêt reste propre (daemon_threads + shutdown/server_close/join vérifiés < 2 s). L'acceptation https sur hôte autorisé est volontairement uniforme TLS/non-TLS, au prix d'une allowlist par hôte et non par schéma ; le test TLS utilise un certificat auto-signé et un contexte client non vérifié (pas de validation PKI réelle).
+
+### 👤 Utilisateur
+
+Background subagent 6024af30-8450-46b8-861f-924674e43124 finished and will do no further work unless you send it more.
+Its closing message:
+## A110 — Résultat
+
+**Modifications (`tools/interfaces/serveur.py`)**
+1. **File d'écoute** : ajout de `class ServeurDrave(ThreadingHTTPServer)` avec `daemon_threads = True` et `request_queue_size = 128` ; `creer_serveur` l'instancie et son annotation de retour devient `-> ServeurDrave`.
+2. **Origin HTTPS/TLS** : `_origine_ok` accepte `http` **et** `https` sur hôte autorisé (choix uniforme TLS/non-TLS, documenté en commentaire ; l'allowlist d'hôtes reste la frontière de sécurité). `https://evil.example` et `null` restent refusés 403 (`ORIGINE_REFUSEE`).
+
+**Fichier créé : `tools/tests/interactions/test_serveur_ameliorations.py`**
+7 tests unittest stdlib, serveur éphémère `127.0.0.1:0`, certificat auto-signé `openssl` en tempfile, timeout, arrêt propre :
+- `ServeurDrave.request_queue_size >= 128`, `daemon_threads`, instances utilisées ;
+- rafale 8 threads × 10 GET `/api/v1/sante` → **80/80 HTTP 200** ;
+- TLS : GET sante 200, POST commande avec `Origin` https/http sur hôte autorisé → 200, `Origin` evil/`null` → 403 ;
+- non-TLS : http et https sur hôte autorisé → 200, evil → 403 ;
+- démarrage/arrêt propre clair et TLS (< 2 s, aucun thread résiduel).
+
+**Sorties exactes**
+- `python3 -m unittest ... test_serveur_ameliorations test_api_contrats test_hotes_reseau test_interfaces test_audit_securite -v` → tous `... ok`, `Ran 32 tests in 9.350s` / `OK` (stdout : `audit sécurité : 13/13`, `écrit : /tmp/tmp80hwbd28/mesure.json`).
+- Re-run du nouveau fichier : `Ran 7 tests in 2.927s` / `OK`.
+- `bash tools/porte-interfaces.sh` → `✅ tests Ran 8 tests`, `✅ porte commandes verte : 34 commandes, enveloppe et codes`, `✅ porte interfaces verte`.
+
+**Gains / limites** : file d'écoute portée de 5 à 128, rafale locale absorbée sans pic, arrêt propre vérifié ; validation par hôte et non par schéma (choix assumé), certificat TLS auto-signé avec contexte client non vérifié. Aucun commit, seuls les deux fichiers autorisés modifiés/créés.
+
+### 🤖 Assistant
+
+⏵ Intégration A110 (file d'écoute 128, Origin https) dans les rapports/docs
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A92 (16 … [1574 caractères tronqués]`
+
+  ```
+2026-12-16 14:07 EST
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+TypeError: rep() takes 3 positional arguments but 4 were given
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [892 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des docs A110 restantes (sans 4e argument)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/plan-interactions.md',\"**Vague 5  … [771 caractères tronqués]`
+
+  ```
+docs_ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 7 : 2 sous-agents (exemples UI via HTTP, socle/promotion via HTTP) en complément d'A109/A113
+
+- **subagent** `{"description": "A116 exemples UI via HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A116 : créer UNIQUEMENT `tools/tests/interactions/test_ui_exemples_http.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commi … [2370 caractères tronqués]`
+- **subagent** `{"description": "A118 socle/promotion via HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A118 : créer UNIQUEMENT `tools/tests/interactions/test_api_socle_promotion.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, n … [2313 caractères tronqués]`
+
+  ```
+started subagent 1ee3e863-1d0f-42c7-b46e-a3af52a9863c
+  ```
+
+
+  ```
+started subagent cc104d78-594c-4c62-adb1-369b18435551
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement en arrière-plan des portes produit/jeux/maths pour vérifier la non-régression
+
+- **bash** `{"command": "for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $(printf '%s\\n' \"$out\" | tail -1)\"; done", "description": "Run existing product/games/maths gates in background",  … [26 caractères tronqués]`
+
+  ```
+started background job bash-646
+  ```
+
+### 👤 Utilisateur
+
+Agent e3e4d00f-3136-4c4e-be42-034d3709b4d1 sent a message: 
+Mission A113 terminée — aucun commit, aucun autre fichier modifié.
+
+Fichier créé UNIQUEMENT : `tools/tests/interactions/test_integration_formats_cli.py` (untracked ; les autres modifications visibles dans `git status` préexistaient et n'ont pas été touchées).
+
+Contenu / couverture :
+- Corps `document` déterministe avec accents, guillemets, virgule, `\n`/`\r`, `<html>`, `#`, `> `, `- `, paragraphe vide et item vide.
+- 4 méthodes unittest : (01) pour chacun des 6 formats `rendre` → `lire --format` → `miroir --format` → `detecte` = 24 appels CLI réussis ; (02) auto-détection `format lire SURFACE` sans `--format` sur les 6 formats = 6 appels ; (03) parité CLI ↔ `commandes.executer` sur `format.lire` pour les 6 formats (réponses CLI mises en cache, comparaison `statut`, `resultat`, `refus`) ; (04) 3 contrôles négatifs = 3 appels : format inconnu → code 3 + `FORMAT_INCONNU` ; HTML corrompu → code 3 + `FORMAT_ILLISIBLE` ; corps JSON flottant → code 3 + `CORPS_FLOTTANT`.
+- Total : 33 sous-processus CLI réels (24 + 6 + 3), 39 cas/vérifications (24 + 6 auto + 6 parités + 3 négatifs). Timeout 10 s par sous-processus, env sans `DRAVE_SOCLE`/`DRAVE_SESSIONS`, `PYTHONUTF8=1`.
+- Détection non ambiguë documentée dans le docstring : préfixes distincts `TITRE: `, `<!doctype html>`, `{`, `# `, `<?xml`, `type,valeur`. Le corps n'a pas eu à être adapté.
+
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_integration_formats_cli -v`
+Sortie exacte :
+```
+test_01_six_formats_rendre_lire_miroir_detecte (tools.tests.interactions.test_integration_formats_cli.TestIntegrationFormatsCli.test_01_six_formats_rendre_lire_miroir_detecte) ... ok
+test_02_auto_detection_sans_format (tools.tests.interactions.test_integration_formats_cli.TestIntegrationFormatsCli.test_02_auto_detection_sans_format) ... ok
+test_03_parite_cli_et_commandes_executer (tools.tests.interactions.test_integration_formats_cli.TestIntegrationFormatsCli.test_03_parite_cli_et_commandes_executer) ... ok
+test_04_controles_negatifs (tools.tests.interactions.test_integration_formats_cli.TestIntegrationFormatsCli.test_04_controles_negatifs) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.715s
+
+OK
+```
+Temps mesuré : 5,83 s (unittest 5,715 s) — < 10 s.
+
+Bugs/écarts trouvés : aucun. Tous les formats (y compris CSV/HTML/XML avec `\r`, `\n`, accents et champs vides) bouclent exactement, la détection auto est correcte pour les 6 et les refus sont conformes. Aucune correction produit effectuée, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Intégration A113 (CLI 6 formats, 33 appels) dans les rapports/guide
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A110 (1 … [1462 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1047 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent e3e4d00f-3136-4c4e-be42-034d3709b4d1 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Bilan final de la mission A113
+
+Fichier créé uniquement : `tools/tests/interactions/test_integration_formats_cli.py`  
+Aucun autre fichier modifié, aucun commit.
+
+- **Appels/cas** : 33 sous-processus CLI réels (24 = 6 formats × 4 opérations `rendre`/`lire`/`miroir`/`detecte`, 6 auto-détections, 3 contrôles négatifs) ; 39 cas/vérifications incluant les 6 parités CLI ↔ `commandes.executer`.
+- **Sortie exacte** (`python3 -m unittest tools.tests.interactions.test_integration_formats_cli -v`) :
+
+```text
+test_01_six_formats_rendre_lire_miroir_detecte (...) ... ok
+test_02_auto_detection_sans_format (...) ... ok
+test_03_parite_cli_et_commandes_executer (...) ... ok
+test_04_controles_negatifs (...) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.715s
+
+OK
+```
+
+- **Temps** : 5,715 s (5,83 s avec `/usr/bin/time`), sous la limite de 10 s.
+- **Bugs/écarts** : aucun ; les 6 formats bouclent exactement, auto-détection correcte et refus conformes (`FORMAT_INCONNU`, `FORMAT_ILLISIBLE`, `CORPS_FLOTTANT`).
+- Résultat envoyé à l'agent parent.
+
+### 🤖 Assistant
+
+⏵ A121 — Fuzz dédié aux nouveaux formats (markdown/xml/csv) en sous-agent
+
+- **subagent** `{"description": "A121 fuzz nouveaux formats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A121 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_formats_nouveaux.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, ne  … [2365 caractères tronqués]`
+
+  ```
+started subagent f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a
+  ```
+
+### 👤 Utilisateur
+
+Agent c6596fe8-9499-42bb-b003-c50668795c0a sent a message: 
+A109 terminé. Fichier créé UNIQUEMENT : tools/tests/interactions/test_concurrence_sessions.py (aucun autre fichier modifié, aucun commit, aucun bug produit constaté).
+
+Dispositif (threads dans le même processus + fichier JSON temporaire, joints avec échéance globale 5 s, pas de sleep) :
+- 8 threads × 10 créations concurrentes = 80 créations (interaction/executeur mêlés, 4 jeux de permissions variés, max_sessions=128) : 80/80 ok, 80 ids uniques, 0 exception, fichier JSON non corrompu, permissions/genres conservés, fichier 0600, rechargement SessionStore : 80 sessions.
+- Session d'interaction partagée : 8 threads × 4 événements = 32 événements (16 demandes ok, 16 refus : 8 EVENEMENT_INCONNU + 8 CONFIRMATION_SANS_ATTENTE) ; réponses toutes drave.session avec ok booléen/refus nommé ; audit 32 événements (>= ok+refus) ; snapshot relu/rechargé ; état courant avec parent existant et empreinte non vide.
+- Session d'exécuteur partagée : 8 threads × 1 exécution morpion.jouer (cases 0..7) = 8 exécutions ; succès à execution_id unique, refus nommés PRECONDITION_FAUSSE quand la partie se termine ; audit 8 entrées cohérentes (nb ok == succès, nb refus == refus) ; annulation d'un succès ok (état restauré) ; fichier rechargé : journal 9 entrées identique, etat_courant == état après annulation, journal contient exactement les execution_id réussis.
+- Contrôles négatifs : 5 opérations sur session inconnue (evenement/executer/audit/annuler/fermer) et sessions fermées interaction+exécuteur → SESSION_INCONNUE ; permission requise retirée → PERMISSION_REFUSEE ; max_sessions=3 avec 5 threads → 3 ok, 2 TROP_DE_SESSIONS, lister n=3 et fichier 3 sessions.
+
+Sortie exacte de `python3 -m unittest tools.tests.interactions.test_concurrence_sessions -v` :
+test_creations_concurrentes_80_sessions (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_creations_concurrentes_80_sessions) ... ok
+test_evenements_concurrents_session_interaction (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_evenements_concurrents_session_interaction) ... ok
+test_executions_concurrentes_session_executeur (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_executions_concurrentes_session_executeur) ... ok
+test_max_sessions_concurrent (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_max_sessions_concurrent) ... ok
+test_permission_refusee (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_permission_refusee) ... ok
+test_session_inconnue_et_fermee (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_session_inconnue_et_fermee) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.362s
+
+OK
+
+Temps mesuré : 0.362 s unittest (0.52 s réel avec /usr/bin/time), bien < 10 s. 5 répétitions supplémentaires : OK à chaque fois (déterministe). Bugs éventuels : aucun. Aucun commit effectué.
+
+### 🤖 Assistant
+
+⏵ Intégration A109/A110/A113 (concurrence sessions, serveur, CLI 6 formats) et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i12-adaptateurs.md',\"## Ce qui  … [2806 caractères tronqués]`

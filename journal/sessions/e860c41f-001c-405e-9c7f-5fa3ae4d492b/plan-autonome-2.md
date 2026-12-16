@@ -52,3 +52,15 @@
 À **17 h 00 HNE**, ou avant si la file est vide : arbre commité, état ≤ 2 000 mots, 13+ portes I
 vertes, résultats A13–A22 fichés, limites et blocages nommés. Aucun sous-agent ne commit ;
 seul le principal commite après relecture et portes.
+
+
+## 5. Bilan intermédiaire au 2026-12-16 14 h 10
+
+| vague | items livrés | résultats clés |
+|---|---|---|
+| 1–2 | A13–A19, A23, A31–A36, A39, A41–A44, A46–A48, A54, A56, A61, A74, A78, A85, A89–A94 | console typée, socle durable, perf, propriétés, fuzz, XML, CSV, audit 13/13, catalogue, allowlist hôtes, sessions persistantes/TTL, promotions D0→D3, 6 formats/9 modules, correctifs HTML/JSON entiers/budget/détection |
+| 1–2 chiffres | I01/I05/I07/I09 | 6 formats, 9 modules, I01 **144/144** miroir, sonde 0,1667 ; I05 **9/9** routes, **18/18** substitutions ; I07 **72 surfaces** ; robustesse **360 surfaces** ; I09 φ 12/12, DRVM N1 0,3333 (20 appels), A18 0,3333/0,1667/0,3333 |
+| 3 | A39/A40/A42/A54/A56/A61/A65/A74/A78/A85/A89/A91/A92/A94 | audit sécurité 13/13 ; propriétés promotion 60 promotions ; contrats API 44 requêtes ; fuzz HTTP 80 requêtes sans 500 ; chaînes promotion 4 versions ; tests DRVM erreurs ; machine interaction 1160 transitions + bug budget corrigé |
+| 4 | en cours A109/A110/A113 | concurrence sessions, améliorations serveur (queue 128 + Origin TLS), intégration CLI 6 formats |
+
+**État** : 13 portes I vertes ; paquet 12/12 ; docs 1098 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours ≤ 2000 mots ; commits fréquents ; aucun fichier de l'autre session touché.
