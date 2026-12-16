@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 3.2 h |
 | Tours | 7 |
-| Messages | 174 |
-| Appels d'outils | 271 |
-| Fichiers touchés | 78 |
-| Commandes | 159 |
+| Messages | 178 |
+| Appels d'outils | 279 |
+| Fichiers touchés | 82 |
+| Commandes | 162 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -303,7 +303,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*136 appels d'outils.* Actions notables :
+*144 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +319,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 115 autres
+- … et 122 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit d'état puis lancement I07 (corpus et sondes)
+⏵ Attente du commit I07 puis correction finale du budget d'état
 
 ## 3. Travail accompli
 
@@ -409,6 +409,10 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_socle.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-socle.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i06-socle.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_interactions.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_interactions.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-corpus-interactions.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i07-corpus-interactions.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -452,7 +456,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 119 autres
+- … et 122 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -600,4 +604,5 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - Programme I — I04 exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4, refus 7/7, audit et rejeu" 2>&1 | tail -15
 - Programme I — I06 socle sémantique neutre : dictionnaire socle-v1 versionné, registre d'objets, patchs traces d'échec ; fidélité 10/10, déterminisme 10/10, traç
 - État — budget 2 000 mots après I06 (programme I : six résultats mesurés)" 2>&1 | tail -8
+- Programme I — I07 corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36, parité 12/12, refus 6/6" 2>&1 
 

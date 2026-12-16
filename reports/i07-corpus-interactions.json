@@ -1,0 +1,121 @@
+{
+ "schema": "drave.mesure.corpus_interactions",
+ "version": 1,
+ "formats": {
+  "documents": 12,
+  "formats": [
+   "console-texte",
+   "html",
+   "json-rsn"
+  ],
+  "surfaces": 36,
+  "paires_equivalentes_ok": 12,
+  "paires_negatives": 66,
+  "collisions": 0
+ },
+ "sondes": {
+  "format": {
+   "n_train": 24,
+   "n_test": 12,
+   "classes": [
+    "console-texte",
+    "html",
+    "json-rsn"
+   ],
+   "exactitude": 0.3333,
+   "hasard": 0.3333,
+   "previsions": [
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte",
+    "console-texte"
+   ]
+  },
+  "format_fuite": {
+   "n_train": 24,
+   "n_test": 12,
+   "classes": [
+    "console-texte",
+    "html",
+    "json-rsn"
+   ],
+   "exactitude": 1.0,
+   "hasard": 0.3333,
+   "previsions": [
+    "console-texte",
+    "html",
+    "json-rsn",
+    "console-texte",
+    "html",
+    "json-rsn",
+    "console-texte",
+    "html",
+    "json-rsn",
+    "console-texte",
+    "html",
+    "json-rsn"
+   ]
+  },
+  "classe": {
+   "n_train": 8,
+   "n_test": 4,
+   "classes": [
+    "classe-a",
+    "classe-b"
+   ],
+   "exactitude": 1.0,
+   "hasard": 0.5,
+   "previsions": [
+    "classe-b",
+    "classe-b",
+    "classe-b",
+    "classe-b"
+   ]
+  },
+  "classe_melangee": {
+   "n_train": 8,
+   "n_test": 4,
+   "classes": [
+    "classe-a",
+    "classe-b"
+   ],
+   "exactitude": 0.0,
+   "hasard": 0.5,
+   "previsions": [
+    "classe-a",
+    "classe-a",
+    "classe-a",
+    "classe-a"
+   ]
+  }
+ },
+ "actions": {
+  "n": 12,
+  "surfaces": 36,
+  "interpretations_ok": 36,
+  "parite_actions": 12,
+  "empreintes_uniques": 12,
+  "refus": {
+   "verbe_inconnu": true,
+   "cible_invalide": true,
+   "parametre_manquant": true,
+   "mode_invalide": true,
+   "format_inconnu": true,
+   "json_illisible": true
+  }
+ },
+ "controles": {
+  "sonde_format_au_hasard": true,
+  "sonde_format_fuite_attrapee": true,
+  "sonde_classe_reussit": true,
+  "sonde_classe_melangee_chute": true
+ }
+}

@@ -6352,3 +6352,103 @@ python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — I06
 ⏵ Correction du budget de l'état (2 004 → ≤ 2 000 mots) et commit d'état
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I01** formats, miroir **72/72**, invariance **24/24**, sonde **0,3333**\", \"**I01** miroir **72/72**, invariance **24/24**, sonde **0,3333**\")\ns=s.replace … [991 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-159]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit d'état puis lancement I07 (corpus et sondes)
+
+- **job_output** `{"job_id": "bash-159", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 2b61578c2] État — budget 2 000 mots après I06 (programme I : six résultats mesurés)
+ 9 files changed, 98 insertions(+), 19 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I07 : corpus multi-formats/actions et sondes
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_interactions.py", "content": "#!/usr/bin/env python3\n\"\"\"corpus_interactions.py — I07 : corpus multi-formats/actions et sondes de neutralité.\n\nLe corpus est **construit par le code** (reproductible) : 12 do … [11516 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_interactions.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_interactions.py", "content": "#!/usr/bin/env python3\n\"\"\"test_corpus_interactions.py — I07 : corpus, sondes, contrôles négatifs, refus.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\n … [1605 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_interactions.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-corpus-interactions.sh", "content": "#!/bin/bash\n# porte-corpus-interactions.sh — I07 : corpus multi-formats/actions, sondes et contrôles.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I07 — CORPUS ET SONDES MULTI-F … [571 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-corpus-interactions.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-corpus-interactions.sh; bash tools/porte-corpus-interactions.sh; python3 -m tools.interactions.corpus_interactions --mesure reports/i07-corpus-interactions.json", "description": "Run corpus/sondes gate and measurement"}`
+
+  ```
+=== PORTE I07 — CORPUS ET SONDES MULTI-FORMATS / ACTIONS ===
+  ✅ tests Ran 2 tests
+  ✅ porte corpus verte : 12 docs × 3 formats, 12 actions × 3 surfaces, sondes format=0.3333 / classe=1.0 (fuite attrapée 1.0)
+✅ porte corpus interactions verte
+  corpus : 12 docs × 3 formats = 36 surfaces · invariance 12/12 · collisions 0
+  sondes : format 0.3333 (hasard 0.3333) · fuite 1.0 · classe 1.0 · mélangée 0.0
+  actions : 36/36 interprétations · parité 12/12 · refus 6/6
+  écrit : reports/i07-corpus-interactions.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche de résultat I07 et mise à jour backlog/état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i07-corpus-interactions.md", "content": "# I07 — Corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0\n\n> **Ligne de roadmap** : I1.3 · **Date** : 2026-12-16 · **Verdic … [4766 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i07-corpus-interactions.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/backlog/I07 … [7549 caractères tronqués]`
+
+  ```
+2016 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2016 mots > budget 2 000
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I08, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage de l'état et commit I07
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\nnew=\"**Programme I — les interactions (16/12).** **I01** miroir 72/72, sonde 0,3333 ([f](../../reports/rapport-i01-formats.md)) · **I02** 12 actions, parité 12/1 … [2176 caractères tronqués]`

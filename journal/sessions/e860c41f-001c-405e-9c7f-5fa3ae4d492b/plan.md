@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 10:48 EST
-- **Prochaine action** : I07 corpus et sondes, puis I08 promotion.
+- **Heartbeat** : 2026-12-16 10:57 EST
+- **Prochaine action** : I08 promotion par le fait et versions, puis I09.
 - **État** : actif
 
 ## Mandat et bornes
@@ -62,3 +62,8 @@
 
 - **I06 mesuré** (`porte-socle` verte) : dictionnaire `socle-v1` version `9379c6c6…` (29 structures, 8 contenus), fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7 ; `reports/rapport-i06-socle.md` + JSON.
 - **Suite** : I07 corpus et sondes, puis I08 promotion.
+
+## Fait le 2026-12-16 (après-midi, suite)
+
+- **I07 mesuré** (`porte-corpus-interactions` verte) : 12 docs × 3 formats, invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), 12 actions × 3 surfaces, 36/36, parité 12/12, refus 6/6 ; `reports/rapport-i07-corpus-interactions.md` + JSON.
+- **Suite** : I08 promotion, puis I09.
