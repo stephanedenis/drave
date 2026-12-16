@@ -12,6 +12,7 @@ import argparse
 import http.client
 import json
 import pathlib
+import socket
 import subprocess
 import sys
 import threading
@@ -166,9 +167,26 @@ def mesurer() -> dict:
         st, hs, brut = http_req(port, "POST", "/api/v1/commande",
                             _requete("sante", {}), entetes={"Origin": "http://evil.example"})
         securite["origine_refusee"] = st == 403
-        gros = "{" + " " * (S.MAX_CORPS + 1)
-        st, hs, brut = http_req(port, "POST", "/api/v1/commande", gros)
-        securite["corps_413"] = st == 413
+        # 413 : on annonce un Content-Length > limite sans envoyer le corps (pas de BrokenPipe)
+        avec = socket.create_connection(("127.0.0.1", port), timeout=5)
+        avec.sendall(
+            b"POST /api/v1/commande HTTP/1.1\r\nHost: 127.0.0.1\r\n"
+            b"Content-Type: application/json\r\n"
+            + f"Content-Length: {S.MAX_CORPS + 1}\r\n\r\n".encode())
+        donnees = b""
+        try:
+            while True:
+                bloc = avec.recv(4096)
+                if not bloc:
+                    break
+                donnees += bloc
+        finally:
+            avec.close()
+        try:
+            st413 = int(donnees.split(b" ", 2)[1])
+        except (IndexError, ValueError):
+            st413 = 0
+        securite["corps_413"] = st413 == 413
         st, hs, brut = http_req(port, "GET", "/api/v1/sante")
         securite["api_no_store"] = hs.get("cache-control") == "no-store"
         # shell

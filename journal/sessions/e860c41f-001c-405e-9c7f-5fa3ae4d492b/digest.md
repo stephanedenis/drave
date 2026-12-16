@@ -8385,3 +8385,223 @@ Created file
 ⏵ Vérification finale et commit I09 (partiel/négatif)
 
 - **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\npython3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/ … [899 caractères tronqués]`
+
+  ```
+revue de documentation · 1090 fiche(s) · 1575 JSON · 154 doc(s) · 109 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2362 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6422 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-180]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit I09 puis vérification de l'empaquetage et des portes I
+
+- **job_output** `{"job_id": "bash-180", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 0b1ab8dd8] Programme I — I09 partiel : ports natifs N1/N2/N3 et banc A/B, négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ invariant 12/12, refus 4/4 ; drave-n0 non entraîné (torch absent)
+ 24 files changed, 1023 insertions(+), 54 deletions(-)
+ create mode 100644 reports/i09-natifs-multisurfaces.json
+ create mode 100644 reports/rapport-i09-natifs-multisurfaces.md
+ create mode 100644 tools/interactions/natif_multisurface.py
+ create mode 100755 tools/porte-natif-multisurface.sh
+ create mode 100644 tools/tests/interactions/test_natif_multisurface.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du paquet (dictionnaire.json) et test d'empaquetage
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('pyproject.toml'); s=p.read_text(encoding='utf-8')\ns=s.replace('''\"tools.interactions\" = [\n    \"formats.json\",\n    \"capacites.json\",\n    \"modules.json\",\n]''','''\"tools.interactions\" = [\n    \"formats.json\",\n    \"capac … [239 caractères tronqués]`
+
+  ```
+test_sans_installation_echec_propre (__main__.TestControleNegatif.test_sans_installation_echec_propre)
+PATH vide : le nom `drave` n'est pas résolu, et l'échec est lisible. ... ok
+test_analyser (__main__.TestEntreeHistorique.test_analyser) ... ok
+test_version (__main__.TestEntreeHistorique.test_version) ... ok
+test_import_depuis_un_autre_repertoire (__main__.TestEntreeInstallable.test_import_depuis_un_autre_repertoire) ... ok
+test_aucune_dependance (__main__.TestMetadonnees.test_aucune_dependance) ... ok
+test_gold_dans_la_roue (__main__.TestMetadonnees.test_gold_dans_la_roue)
+Les cinq gold de la mesure voyagent comme données du paquet. ... ok
+test_identite_et_python (__main__.TestMetadonnees.test_identite_et_python) ... ok
+test_profils_dans_la_roue (__main__.TestMetadonnees.test_profils_dans_la_roue)
+L'artefact de 398 profils voyage avec la roue : `drave profils` marche hors dépôt. ... ok
+test_pyproject_existe (__main__.TestMetadonnees.test_pyproject_existe) ... ok
+test_script_console (__main__.TestMetadonnees.test_script_console) ... ok
+test_sous_paquets_de_la_roue (__main__.TestMetadonnees.test_sous_paquets_de_la_roue)
+Le CLI a besoin de la mesure, du générateur S et du tagger dan
+… [207 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface; do\n  out=$(bash tools/porte-$p.sh 2>&1); code=$?\n  last=$(printf '%s\\n' \"$out\" | tail -2 | tr '\\n' ' ')\n  printf '%-20s code=%s %s\\n' \"$p\" \"$code\" \"$last\ … [70 caractères tronqués]`
+
+  ```
+format               code=0   ✅ porte format verte : 3 formats (console-texte, html, json-rsn), miroir, invariance, refus nommés ✅ porte format verte 
+action               code=0   ✅ porte action verte : 3 capacités, 3 surfaces, parité et refus nommés ✅ porte action verte 
+interaction          code=0   ✅ porte interaction verte : états, clarification, confirmation, annulation, interruption, refus ✅ porte interaction verte 
+modules              code=0   ✅ porte modules verte : 6 modules, domaine D, routage et substitution ✅ porte modules verte 
+interfaces           code=0   ✅ porte commandes verte : 18 commandes, enveloppe et codes ✅ porte interfaces verte 
+executeur            code=0   ✅ porte exécuteur verte : permissions, confirmation, effets vérifiés, audit, idempotence, annulation ✅ porte exécuteur verte 
+socle                code=0   ✅ porte socle verte : dictionnaire socle-v1, fidélité, déterminisme, patchs, refus ✅ porte socle verte 
+corpus-interactions  code=0   ✅ porte corpus verte : 12 docs × 3 formats, 12 actions × 3 surfaces, sondes format=0.3333 / classe=1.0 (fuite attrapée 1.0) ✅ porte corpus interactions verte 
+promotion            code=0   ✅ porte promotion verte : 
+… [289 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension du routeur aux modules I04/I06/I08 et ajout des exemples UI
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''from tools.cas_usage import traduction as TRAD  # noqa: E402''',\n'''from tools.cas_usage import traduction as TRAD  # noqa: E402\nfrom tools.interactions … [7026 caractères tronqués]`
+
+  ```
+✅ porte commandes verte : 26 commandes, enveloppe et codes
+socle.enregistrer ok True
+socle.candidats ok True
+promotion.detecter ok True
+promotion.promouvoir ok True
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du guide produit « interactions » et mise à jour des index
+
+- **bash** `{"command": "grep -n \"produit/\" docs/README.md | head -20; sed -n 1,20p docs/produit/README.md", "description": "Locate product docs links in indexes"}`
+
+  ```
+99:| [`produit/demarrage.md`](produit/demarrage.md) | le **quickstart** : cinq minutes, trois commandes |
+100:| [`produit/README.md`](produit/README.md) | le **premier produit** : analyser un texte |
+101:| [`produit/README.md` § 8](produit/README.md#8-faq--dix-questions) | la **FAQ** : dix questions vérifiées |
+102:| [`produit/exemples.md`](produit/exemples.md) | cinq exemples réels, dont un échec connu |
+103:| [`produit/ci.md`](produit/ci.md) | l'**intégration continue** |
+# Le premier produit — analyser un texte avec Drave
+
+> **Ce que ce document est.** La notice d'usage du **premier produit** de Drave : le bloc
+> linguistique, utilisable **aujourd'hui**, sur un CPU, sans modèle et sans réseau. Il dit à qui
+> il s'adresse, ce qu'il fait, comment l'exécuter, ce qu'il ne fait pas, ce qu'il coûte et ce
+> qu'il garantit.
+>
+> **Vérifié le 2026-11-15** sur la branche `s/v7`. Le point d'entrée `tools/drave.py` est
+> **livré** (version **0.1.0**) : `analyser`, `evaluer`, `rejouer`, `restituer` et `--version`
+> existent, et la
+> porte produit est verte. Le **tagger POS par API** est livré **en option** (`--tagger`,
+> § 3.7) : clé et réseau pour qui le demande, **heuristique hors ligne par
+… [646 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/interactions.md", "content": "# Programme I — la console, l'API et l'UI des interactions\n\n> **Ce que ce document est.** La **notice d'usage** du programme I (formats, actions,\n> interactions, socle sémantique, exécuteur,  … [9877 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/interactions.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\n# link guide in docs/README (new row) and trim a bit\np=Path('docs/README.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"| [`produit/ci.md`](produit/ci.md) | l'**intégration continue** |\",\n            \"| [`produit/ci.md`](produit/ci.m … [3515 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1090 fiche(s) · 1575 JSON · 155 doc(s) · 109 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2363 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6423 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 🤖 Assistant
+
+⏵ Test des commandes étendues et vérification du paquet
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_interfaces.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def test_mesure_complete(self):''',\n'''    def test_commandes_etendues(self):\n        r = C.executer({\"commande\": \"socle.enregistre … [2433 caractères tronqués]`
+
+  ```
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ❌ tests en échec (voir /tmp/porte-interfaces-tests.log)
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interfaces.py", line 69, in test_mesure_complete
+    m = M.mesurer()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py", line 170, in mesurer
+    st, hs, brut = http_req(port, "POST", "/api/v1/commande", gros)
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_interfaces.py", line 46, in http_req
+    conn.request(methode, chemin, body=body, headers=headers)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/http/client.py", line 1392, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.13/http/client.py", line 1438, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib
+… [607 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test 413 (en-tête seul, sans corps) et relance de la porte I10
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/mesure_interfaces.py'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"import subprocess\\nimport sys\", \"import socket\\nimport subprocess\\nimport sys\")\ns=s.replace('''        gros = \"{\" + \" \" * (S.MAX_CORPS + … [1262 caractères tronqués]`
+
+  ```
+=== PORTE I10 — INTERFACES (CONSOLE, API, UI) ===
+  ✅ tests Ran 8 tests
+  ✅ porte commandes verte : 26 commandes, enveloppe et codes
+✅ porte interfaces verte
+  mesure interfaces : parité 12/12 · refus 4/4 · sécurité 15/15 · shell True
+  écrit : reports/i10-interfaces.json
+  ✅ porte exécuteur verte : permissions, confirmation, effets vérifiés, audit, idempotence, annulation
+✅ porte exécuteur verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des changements et commit des interfaces étendues + guide
+
+- **bash** `{"command": "git status --short | head -40; echo \"=== checks ===\"; wc -w docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2", "des … [64 caractères tronqués]`
+
+  ```
+M docs/README.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/README.md
+ M pyproject.toml
+ M tools/interactions/socle.py
+ M tools/interfaces/commandes.py
+ M tools/interfaces/console.py
+ M tools/interfaces/mesure_interfaces.py
+ M tools/interfaces/vues/app.js
+ M tools/interfaces/vues/index.html
+ M tools/n1_neural_rsn.py
+ M tools/tests/interactions/test_interfaces.py
+?? docs/produit/interactions.md
+=== checks ===
+1994 docs/pilotage/en-cours.md
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1090 fiche(s) · 1575 JSON · 155 doc(s) · 109 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2363 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6423 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline vali
+… [38 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du plan de session et commit des extensions d'interface/guide
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 11:17 EST','2026-12-16 11:35 EST')\ns += \"\\n## Fait le 2026-12-16 (clôture technique … [1189 caractères tronqués]`

@@ -32,6 +32,39 @@ class TestInterfaces(unittest.TestCase):
         r = C.executer({"commande": "format.lire", "params": {"surface": "x"}})
         self.assertEqual(r["statut"], "refus")
 
+    def test_commandes_etendues(self):
+        r = C.executer({"commande": "socle.enregistrer",
+                        "params": {"texte": "Le dragon dort.", "langue": "fr"}})
+        self.assertEqual(r["statut"], "ok", r)
+        obj = r["resultat"]["objet"]
+        r2 = C.executer({"commande": "socle.decoder", "params": {"objet": obj}})
+        self.assertEqual(r2["statut"], "ok", r2)
+        self.assertEqual(r2["resultat"]["texte"], "Le dragon dort.")
+        r3 = C.executer({"commande": "promotion.detecter",
+                         "params": {"textes": ["Le dragon dort.", "Le dragon mange."]}})
+        self.assertEqual(r3["statut"], "ok", r3)
+        self.assertIn("dragon", r3["resultat"]["eligibles"])
+        r4 = C.executer({"commande": "promotion.promouvoir",
+                         "params": {"textes": ["Le dragon dort.", "Le dragon mange."],
+                                    "ecart": "dragon",
+                                    "fait": {"porte": True, "controle_negatif": "temoin"}}})
+        self.assertEqual(r4["statut"], "ok", r4)
+        self.assertEqual(r4["resultat"]["patchs_resorbes"], 2)
+        # exécuteur : permission requise ; sans permission → refus 422/3
+        act = C.executer({"commande": "action.interpreter",
+                          "params": {"surface": "jouer case:0", "format": "commande-console"}})["resultat"]
+        etat = C.executer({"commande": "morpion.lire",
+                           "params": {"surface": ".../.../..."}})["resultat"]["etat"]
+        r5 = C.executer({"commande": "executeur.executer",
+                         "params": {"action": act, "etat": etat,
+                                    "permissions": ["partie.jouer"]}})
+        self.assertEqual(r5["statut"], "ok", r5)
+        self.assertTrue(r5["resultat"]["effets"][0]["verifie"])
+        r6 = C.executer({"commande": "executeur.executer",
+                         "params": {"action": act, "etat": etat, "permissions": []}})
+        self.assertEqual(r6["statut"], "refus")
+        self.assertEqual(r6["refus"]["code"], "PERMISSION_REFUSEE")
+
     def test_mesure_complete(self):
         m = M.mesurer()
         self.assertEqual(m["parite_ok"], m["parite_total"],

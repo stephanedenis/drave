@@ -323,7 +323,7 @@ def shell(json_mode: bool = False) -> int:
         if jetons[0] in ("aide", "help"):
             print("commandes : sante, version, capacites, format lire|rendre|miroir|detecte, "
                   "action interpreter, module route|substituer, interaction rejouer, "
-                  "morpion lire|coup|decision, maths calculer|deriver|resoudre, traduire, quitter")
+                  "morpion lire|coup|decision, maths calculer|deriver|resoudre, traduire, exec, quitter")
             continue
         try:
             args = parseur.parse_args(jetons)

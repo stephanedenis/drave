@@ -29,6 +29,7 @@ packages = ["tools", "tools.llm", "tools.interactions", "tools.interfaces", "too
     "formats.json",
     "capacites.json",
     "modules.json",
+    "dictionnaire.json",
 ]
 "tools.interfaces" = [
     "vues/*",

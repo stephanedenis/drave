@@ -106,7 +106,7 @@
 | portes | **109** (dont les portes I01–I09, I10 16/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **1090** / **1575** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **154** (hors archive et README) | `docs/**/*.md` |
+| documents de `docs/` | **155** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
 | dernière passe | **16/12 02 h 27** : passe complète **99/99**, 2 rouges **tolérées** (`indice` 851 s, `melange` 104 s), `porte-tableaux` (page datée du 15/12) **corrigée au 16/12** et rejouée verte ; `porte-trois-niveaux` verte dans la passe | `work/portes/nuit-1612/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |

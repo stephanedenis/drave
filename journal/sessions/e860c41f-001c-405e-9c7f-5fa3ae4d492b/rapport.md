@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 3.4 h |
+| Durée | 3.5 h |
 | Tours | 7 |
-| Messages | 198 |
-| Appels d'outils | 309 |
-| Fichiers touchés | 91 |
-| Commandes | 180 |
+| Messages | 207 |
+| Appels d'outils | 320 |
+| Fichiers touchés | 92 |
+| Commandes | 189 |
 | Sous-agents | 0 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -303,7 +303,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*174 appels d'outils.* Actions notables :
+*185 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +319,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 148 autres
+- … et 158 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit I09 puis vérification de l'empaquetage et des portes I
+⏵ Attente du commit puis vérification de la cohérence roadmap/état
 
 ## 3. Travail accompli
 
@@ -422,6 +422,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_natif_multisurface.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-natif-multisurface.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-natifs-multisurfaces.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/produit/interactions.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -465,7 +466,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 140 autres
+- … et 149 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -618,4 +619,5 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - Programme I — I07 corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36, parité 12/12, refus 6/6" 2>&1 
 - Programme I — I08 promotion par le fait : candidats dragon/à, patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, versions et 8/8 refus" 2
 - Programme I — I09 partiel : ports natifs N1/N2/N3 et banc A/B, négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ invariant 12/12, refus 4/4 ; drave-n0 non entraîn
+- Programme I — interfaces complètes (26 commandes, exemples UI), guide produit interactions, plan d'exécution et paquet (dictionnaire.json)" 2>&1 | tail -12
 

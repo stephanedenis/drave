@@ -33,6 +33,9 @@ from tools.interactions.commun import Refus  # noqa: E402
 from tools.cas_usage import maths as MATH  # noqa: E402
 from tools.cas_usage import morpion as MOR  # noqa: E402
 from tools.cas_usage import traduction as TRAD  # noqa: E402
+from tools.interactions import executeur as EX  # noqa: E402
+from tools.interactions import promotion as PRO  # noqa: E402
+from tools.interactions import socle as SOC  # noqa: E402
 
 VERSION = "0.1.0"
 SCHEMA_REQUETE = "drave.commande"
@@ -162,6 +165,73 @@ def _cmd_traduire(p: dict) -> dict:
     return TRAD.traduire(p["texte"], p["de"], p["vers"], mode=p.get("mode", "auto"))
 
 
+def _cmd_executeur_executer(p: dict) -> dict:
+    _params(p, requis=("action",), optionnels=("etat", "permissions", "confirmation", "budget"))
+    ctx = {"permissions": p.get("permissions", []),
+           "confirmation": bool(p.get("confirmation", False)),
+           "budget": p.get("budget", 1)}
+    return EX.Executeur().executer(p["action"], p.get("etat") or {}, ctx)
+
+
+def _cmd_socle_enregistrer(p: dict) -> dict:
+    _params(p, requis=("texte",), optionnels=("langue", "source"))
+    return SOC.Socle().enregistrer(p["texte"], langue=p.get("langue"), source=p.get("source"))
+
+
+def _cmd_socle_decoder(p: dict) -> dict:
+    _params(p, requis=("objet",))
+    return SOC.Socle().decoder(p["objet"])
+
+
+def _cmd_socle_diff(p: dict) -> dict:
+    _params(p, requis=("a", "b"))
+    return SOC.Socle().diff(p["a"], p["b"])
+
+
+def _cmd_socle_version(p: dict) -> dict:
+    _params(p, optionnels=("dictionnaire",))
+    s = SOC.Socle()
+    return s.versionner(p.get("dictionnaire")) if p.get("dictionnaire") is not None else s.versionner()
+
+
+def _cmd_socle_candidats(p: dict) -> dict:
+    _params(p, requis=("textes",))
+    if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
+        raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
+    s = SOC.Socle()
+    for t in p["textes"]:
+        r = s.enregistrer(t)
+        if not r["ok"]:
+            return r
+    return s.candidats()
+
+
+def _cmd_promotion_detecter(p: dict) -> dict:
+    _params(p, requis=("textes",), optionnels=("min_contenus",))
+    if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
+        raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
+    s = SOC.Socle()
+    for t in p["textes"]:
+        r = s.enregistrer(t)
+        if not r["ok"]:
+            return r
+    return PRO.detecter_candidats(s, min_contenus=p.get("min_contenus", 2))
+
+
+def _cmd_promotion_promouvoir(p: dict) -> dict:
+    _params(p, requis=("textes", "ecart", "fait"), optionnels=("cible", "reference_git", "min_contenus"))
+    if not isinstance(p["textes"], list) or any(not isinstance(t, str) for t in p["textes"]):
+        raise Refus("PARAMS_INVALIDE", "textes doit être une liste de chaînes")
+    s = SOC.Socle()
+    for t in p["textes"]:
+        r = s.enregistrer(t)
+        if not r["ok"]:
+            return r
+    return PRO.promouvoir(s, p["ecart"], p["fait"], cible=p.get("cible", "nipada"),
+                          reference_git=p.get("reference_git"),
+                          min_contenus=p.get("min_contenus", 2))
+
+
 COMMANDES: dict[str, Callable[[dict], dict]] = {
     "sante": _cmd_sante,
     "version": _cmd_version,
@@ -181,6 +251,14 @@ COMMANDES: dict[str, Callable[[dict], dict]] = {
     "maths.deriver": _cmd_maths_deriver,
     "maths.resoudre": _cmd_maths_resoudre,
     "traduire": _cmd_traduire,
+    "executeur.executer": _cmd_executeur_executer,
+    "socle.enregistrer": _cmd_socle_enregistrer,
+    "socle.decoder": _cmd_socle_decoder,
+    "socle.diff": _cmd_socle_diff,
+    "socle.version": _cmd_socle_version,
+    "socle.candidats": _cmd_socle_candidats,
+    "promotion.detecter": _cmd_promotion_detecter,
+    "promotion.promouvoir": _cmd_promotion_promouvoir,
 }
 
 

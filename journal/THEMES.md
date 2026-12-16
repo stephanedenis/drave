@@ -284,6 +284,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-11](2026-12-11/modele.md) | — |
 | [2026-12-14](2026-12-14/modele.md) | `+2,45 %` · `× 4` · `2 %` · `84,6 %` · `61,4 %` |
 | [2026-12-15](2026-12-15/modele.md) | — |
+| [2026-12-16](2026-12-16/modele.md) | — |
 
 ### `moteur` — Moteur : chargement, calcul, listes, quantification
 

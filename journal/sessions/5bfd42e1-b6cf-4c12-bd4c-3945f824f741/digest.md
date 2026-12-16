@@ -20978,3 +20978,23 @@ pas 13000 · perte 0.0072 · 2219s
 ⏵ Attente (5 min) — premiers résultats naturel/mixte
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in … [154 caractères tronqués]`
+
+  ```
+11:11:18
+[2026-12-16 10:18:35] === chaîne naturelle : début ===
+[2026-12-16 10:18:35] naturel0 : début
+[2026-12-16 10:18:35] naturel1 : début
+[2026-12-16 10:24:17] eval base_q28_naturel_g1 rc=0 }
+[2026-12-16 10:25:36] eval base_q28_naturel rc=0 }
+[2026-12-16 10:27:05] eval base_q28_reel64_g1 rc=0 }
+[2026-12-16 10:29:05] eval base_q28_reel64 rc=0 }
+[2026-12-16 11:04:10] sft q28_nat_mix ok
+base_q28_naturel {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+base_q28_naturel_g1 {'n': 100, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.0, 'f1_faits': 0.0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte — fin de l’évaluation naturelle du modèle mixte
+
+- **bash** `{"command": "sleep 150; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in … [213 caractères tronqués]`

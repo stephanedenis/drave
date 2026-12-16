@@ -1,0 +1,144 @@
+# Programme I — la console, l'API et l'UI des interactions
+
+> **Ce que ce document est.** La **notice d'usage** du programme I (formats, actions,
+> interactions, socle sémantique, exécuteur, cas d'usage pilotes). Elle dit comment lancer la
+> console, l'API HTTP et l'UI locale, quelles commandes existent, ce qu'elles garantissent et
+> ce qu'elles ne font pas. La **théorie** est dans
+> [`interactions-modules.md`](../theorie/interactions-modules.md), la **charte** dans
+> [`programme-i.md`](../pilotage/programme-i.md), le **plan** dans
+> [`plan-interactions.md`](../pilotage/plan-interactions.md), les **résultats** dans
+> [`reports/`](../../reports/) (fiches I01–I09) et l'**état** dans
+> [`en-cours.md`](../pilotage/en-cours.md).
+>
+> **État au 2026-12-16** : I01–I08 et I10–I11 **mesurés**, I09 **partiel** (`drave-n0` non
+> entraîné, `torch` absent) ; **hors ligne, CPU, bibliothèque standard**.
+
+## 1. Démarrage
+
+Tout se lance depuis la racine du dépôt, sans installation :
+
+```bash
+python3 -m tools.interfaces.console --version       # drave-interactions 0.1.0
+python3 -m tools.interfaces.console --json sante    # formats, capacités, modules
+python3 -m tools.interfaces.console shell           # REPL : sante, format … , quitter
+python3 -m tools.interfaces.console serve --port 8765   # API + UI sur http://127.0.0.1:8765
+```
+
+La console, l'API et l'UI appellent **le même** routeur (`tools.interfaces.commandes.executer`) :
+une requête donne la **même réponse canonique** par les trois voies (parité mesurée 12/12 pour
+I10, 3/3 pour I11). Codes console : **0** succès, **3** refus métier, **4** dépendance absente,
+**5** usage, **1** autre erreur.
+
+## 2. Les commandes (console typée et `exec`)
+
+Chaque commande accepte `--json` (réponse `drave.reponse` ; en mode humain, un refus va sur
+`stderr`). `exec --requete JSON` exécute n'importe quelle requête `drave.commande` :
+
+```bash
+# I01 — formats
+python3 -m tools.interfaces.console --json format lire '<html><body><h1>T</h1><p>Le chat dort.</p></body></html>' --format html
+python3 -m tools.interfaces.console --json format rendre --corps '{"type":"document","titre":"T","paragraphes":["x"],"liste":[]}' --format console-texte
+python3 -m tools.interfaces.console --json format miroir 'TITRE: T\nPARAGRAPHE: x\n' --format console-texte
+python3 -m tools.interfaces.console --json format detecte 'TITRE: T\n'
+
+# I02 — actions
+python3 -m tools.interfaces.console --json action interpreter 'jouer case:4' --format commande-console
+python3 -m tools.interfaces.console --json action interpreter '{"domaine":"morpion","verbe":"jouer","cible":"case:4","parametres":{}}' --format requete-http
+
+# I05 — modules
+python3 -m tools.interfaces.console --json module route --format html
+python3 -m tools.interfaces.console --json module substituer format.html format.json-rsn
+
+# I11 — cas d'usage
+python3 -m tools.interfaces.console --json morpion lire 'XOX/.../...'
+python3 -m tools.interfaces.console --json maths calculer '\frac{1}{3}+\frac{1}{6}'
+python3 -m tools.interfaces.console --json maths resoudre '2x+3=7' --variable x
+python3 -m tools.interfaces.console --json traduire 'Le chat dort.' --de fr --vers en --mode natif
+```
+
+`exec` couvre aussi les modules I03/I04/I06/I08 et l'interaction :
+
+```bash
+python3 -m tools.interfaces.console --json exec --requete '{"commande":"interaction.rejouer","params":{"evenements":[{"type":"demande","surface":"jouer case:4","format":"commande-console"}]}}'
+python3 -m tools.interfaces.console --json exec --requete '{"commande":"socle.enregistrer","params":{"texte":"Le dragon dort.","langue":"fr"}}'
+python3 -m tools.interfaces.console --json exec --requete '{"commande":"promotion.detecter","params":{"textes":["Le dragon dort.","Le dragon mange."]}}'
+```
+
+**Liste des commandes** : `sante`, `version`, `capacites`, `format.{lire,rendre,miroir,detecte}`,
+`action.interpreter`, `module.{route,substituer}`, `interaction.rejouer`, `morpion.{lire,coup,decision}`,
+`maths.{calculer,deriver,resoudre}`, `traduire`, `executeur.executer`, `socle.{enregistrer,decoder,diff,version,candidats}`,
+`promotion.{detecter,promouvoir}`. Les capacités et formats sont déclarés dans
+[`capacites.json`](../../tools/interactions/capacites.json),
+[`formats.json`](../../tools/interactions/formats.json),
+[`modules.json`](../../tools/interactions/modules.json), et les schémas dans
+[`tools/schemas/`](../../tools/schemas/).
+
+## 3. L'API HTTP et l'UI
+
+```bash
+python3 -m tools.interfaces.console serve --port 8765
+curl -s http://127.0.0.1:8765/api/v1/sante
+curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
+  -H 'Content-Type: application/json' \
+  -d '{"schema":"drave.commande","version":1,"commande":"maths.calculer","params":{"formule":"\\frac{1}{3}+\\frac{1}{6}"}}'
+```
+
+- `GET /` : UI locale (HTML + JS vanilla, **sans CDN**) ; elle appelle uniquement l'API et
+  affiche la réponse, la **RSN** et la **trace** avec `textContent`. Boutons d'exemple :
+  format, action, morpion, maths, traduction.
+- `GET /api/v1/{sante,version,capacites}` ; `POST /api/v1/commande` avec une requête
+  `{schema:"drave.commande", version:1, commande, params}`.
+- **Réponse** `drave.reponse` : `{statut: "ok"|"refus"|"indisponible"|"erreur", resultat, rsn,
+  refus, trace, cout}` ; codes HTTP `200`, `400` (usage), `422` (refus métier), `503`
+  (dépendance), `500` ; `413` corps > 1 Mio, `404` chemin inconnu, `403` Host/Origin hors
+  allowlist.
+- **Sécurité** : écoute `127.0.0.1` par défaut, `Host`/`Origin` en allowlist, `Cache-Control:
+  no-store`, `X-Content-Type-Options: nosniff`, CSP `default-src 'self'` ; aucune clé côté
+  client. Pour une exposition réelle : reverse proxy TLS + jeton (I12, non livré).
+
+## 4. Ce que chaque brique garantit
+
+| brique | commande / doc | résultat mesuré | limite nommée |
+|---|---|---|---|
+| **I01 formats** | `format.*` ([fiche](../theorie/interactions-modules.md)) | 3 formats, miroir 72/72, invariance 24/24, sonde format 0,3333 ([rapport](../../reports/rapport-i01-formats.md)) | 3 formats pilotes, corps `document` |
+| **I02 actions** | `action.interpreter` | 12 actions × 3 surfaces, parité 12/12, 8/8 refus ([rapport](../../reports/rapport-i02-actions.md)) | 3 capacités, interprétation sans exécution |
+| **I03 interaction** | `interaction.rejouer` | 36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu ([rapport](../../reports/rapport-i03-interaction.md)) | en mémoire, transport-agnostique |
+| **I04 exécuteur** | `executeur.executer` | 10/10 exécutions, effets 10/10, idempotence 10/10, annulations 4/4 ([rapport](../../reports/rapport-i04-executeur.md)) | journal en mémoire, 3 handlers |
+| **I05 modules** | `module.route`, `module.substituer` | 6 modules, routage 6/6, domaines 6/6, substitution 6/6 ([rapport](../../reports/rapport-i05-modules.md)) | registre statique |
+| **I06 socle** | `socle.*` | dictionnaire `socle-v1`, fidélité/déterminisme/traçabilité 10/10, 2 candidats, 7/7 refus ([rapport](../../reports/rapport-i06-socle.md)) | pilote local, pas de FUSE/POC E2 branché |
+| **I07 corpus** | (banc) | invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36 ([rapport](../../reports/rapport-i07-corpus-interactions.md)) | corpus synthétique |
+| **I08 promotion** | `promotion.*` | `dragon` 3 contenus promu, `à` refusé, patchs 4→1, ré-encodage 6/6 fidèle, 8/8 refus ([rapport](../../reports/rapport-i08-promotion.md)) | fait passé en paramètre, version SHA-256 |
+| **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) | **partiel** : `drave-n0` non entraîné (`torch` absent) |
+| **I10 interfaces** | console/API/UI | parité 12/12, refus 4/4, sécurité 15/15 ([rapport](../../reports/rapport-i10-interfaces.md)) | pas de TLS, pas de multi-utilisateur |
+| **I11 cas d'usage** | `morpion.*`, `maths.*`, `traduire` | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 ([rapport](../../reports/rapport-i11-cas-usage.md)) | traduction native refusée (plancher chrF 39,6) ; maths sous-ensemble LaTeX ; morpion stateless |
+
+## 5. Ce que ce produit ne fait pas
+
+- **Traduction native** : le décodeur RSN est sous le plancher chrF 39,6 ; `natif-rsn` rend un
+  **refus nommé** `TRADUCTION_NON_FIDELE` ; `professeur-api` exige un client/clé côté serveur
+  (non configuré par défaut). La RSN source est publiée en **observation** (`rsn_utilisee:
+  false`).
+- **Solveur général** : pas d'intégrale, somme, matrice, équation non linéaire ; refus nommés.
+- **FUSE, OntoWave, multi-utilisateur, persistance** : I12, différé sur usage mesuré ; le
+  registre du socle est en mémoire ou un JSONL.
+- **Modèle natif réel** : le banc I09 mesure le contrat des ports et l'A/B avec une référence
+  numpy ; `drave-n0` reste à entraîner quand `torch` et un corpus/gold seront disponibles.
+
+## 6. Vérifier
+
+```bash
+for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface; do
+  bash tools/porte-$p.sh || echo "ROUGE : $p"
+done
+# ou les tests seuls
+python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions \
+  tools.tests.interactions.test_interaction tools.tests.interactions.test_modules \
+  tools.tests.interactions.test_interfaces tools.tests.interactions.test_cas_usage \
+  tools.tests.interactions.test_executeur tools.tests.interactions.test_socle \
+  tools.tests.interactions.test_corpus_interactions tools.tests.interactions.test_promotion \
+  tools.tests.interactions.test_natif_multisurface
+```
+
+Chaque résultat a sa fiche dans [`reports/`](../../reports/) et sa ligne d'état dans
+[`en-cours.md`](../pilotage/en-cours.md) ; les limites sont nommées dans les fiches et dans les
+rapports.

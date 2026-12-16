@@ -48,4 +48,22 @@ document.addEventListener("DOMContentLoaded", () => {
       params: {surface: "jouer case:4", format: "commande-console"}
     }, null, 1);
   });
+  document.getElementById("exemple-morpion").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "morpion.lire",
+      params: {surface: "XOX/.../..."}
+    }, null, 1);
+  });
+  document.getElementById("exemple-maths").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "maths.calculer",
+      params: {formule: "\\frac{1}{3}+\\frac{1}{6}"}
+    }, null, 1);
+  });
+  document.getElementById("exemple-traduction").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "traduire",
+      params: {texte: "Le chat dort.", de: "fr", vers: "en", mode: "natif"}
+    }, null, 1);
+  });
 });

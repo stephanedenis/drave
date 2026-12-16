@@ -96,11 +96,12 @@
 
 | document | pour quoi |
 |---|---|
-| [`produit/demarrage.md`](produit/demarrage.md) | le **quickstart** : cinq minutes, trois commandes |
+| [`produit/demarrage.md`](produit/demarrage.md) | le **quickstart** : trois commandes |
 | [`produit/README.md`](produit/README.md) | le **premier produit** : analyser un texte |
 | [`produit/README.md` § 8](produit/README.md#8-faq--dix-questions) | la **FAQ** : dix questions vérifiées |
-| [`produit/exemples.md`](produit/exemples.md) | cinq exemples réels, dont un échec connu |
+| [`produit/exemples.md`](produit/exemples.md) | cinq exemples réels |
 | [`produit/ci.md`](produit/ci.md) | l'**intégration continue** |
+| [`produit/interactions.md`](produit/interactions.md) | le **programme I** : console, API, UI (formats, actions, interaction, socle) |
 
 ## Transversal et archive
 

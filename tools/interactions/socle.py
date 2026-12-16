@@ -226,6 +226,10 @@ class Socle:
         except Refus as exc:
             return self._refus("enregistrer", exc.code, exc.message)
 
+    def objets(self) -> list[dict]:
+        """Les objets enregistrés (copie), dans l'ordre trié des id."""
+        return [copy.deepcopy(o) for _, o in sorted(self._objets.items())]
+
     def lire(self, id_: Any) -> dict:
         if not isinstance(id_, str):
             return self._refus("lire", "OBJET_INCONNU", "id d'objet non textuel")
