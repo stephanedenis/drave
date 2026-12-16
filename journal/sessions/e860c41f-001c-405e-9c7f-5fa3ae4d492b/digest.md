@@ -9990,3 +9990,249 @@ Approval prompts are disabled in this session: actions that require approval are
 ⏵ A3 — Vérification documentaire et commit de la robustesse I07
 
 - **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\npython3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/ … [953 caractères tronqués]`
+
+  ```
+revue de documentation · 1093 fiche(s) · 1578 JSON · 155 doc(s) · 111 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2368 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6455 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  en-cours · 1999 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  frontière (5) : A6.2, I09, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-223]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A3 puis lancement A4 (parité étendue console/API)
+
+- **job_output** `{"job_id": "bash-223", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 89c7fcb03] Programme I — A3/I07 robustesse : 60 docs, 3 classes, 5 folds, seuils pré-enregistrés ; sonde format 0,3333 partout, fuite 1,0, classe 1,0 → mélangée 0,0, invariance 60/60, 0 collision, 6/6 contrôles
+ 24 files changed, 908 insertions(+), 52 deletions(-)
+ create mode 100644 reports/i07-robustesse.json
+ create mode 100644 reports/rapport-i07-robustesse.md
+ create mode 100755 tools/porte-i07-robustesse.sh
+ create mode 100644 tools/tests/interactions/test_i07_robustesse.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Test du format d'appel CLI `exec` et des réponses pour la parité étendue
+
+- **bash** `{"command": "python3 -m tools.interfaces.console --json exec --requete '{\"commande\":\"sante\",\"params\":{}}' | head -c 300; echo; python3 - <<'PY'\nimport sys, json; sys.path.insert(0,'.')\nfrom tools.interfaces import commandes as C\nr=C.executer({\"schema\":\"drave.commande\",\"version\":1,\"co … [198 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "sante",
+ "statut": "ok",
+ "resultat": {
+  "schema": "drave.info",
+  "version": 1,
+  "operation": "sante",
+  "ok": true,
+  "sante": "ok",
+  "formats": [
+   "console-texte",
+   "html",
+   "json-rsn"
+  ],
+  "capacites": [
+   "morpion.jouer",
+  
+keys ['commande', 'cout', 'refus', 'resultat', 'rsn', 'schema', 'statut', 'trace', 'version']
+cout {}
+trace []
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Inspection rapide des signatures de commandes pour le banc de parité
+
+- **bash** `{"command": "grep -n \"def _cmd_\\|_params(p\" tools/interfaces/commandes.py | head -120", "description": "List command handler params"}`
+
+  ```
+72:def _params(params: Any, requis: tuple[str, ...] = (), optionnels: tuple[str, ...] = ()) -> dict:
+92:def _cmd_sante(p: dict) -> dict:
+93:    _params(p)
+98:def _cmd_version(p: dict) -> dict:
+99:    _params(p)
+103:def _cmd_capacites(p: dict) -> dict:
+104:    _params(p)
+109:def _cmd_format_lire(p: dict) -> dict:
+110:    _params(p, requis=("surface",), optionnels=("format", "niveau", "langue"))
+115:def _cmd_format_rendre(p: dict) -> dict:
+116:    _params(p, requis=("corps", "format"), optionnels=("langue", "annotation"))
+121:def _cmd_format_miroir(p: dict) -> dict:
+122:    _params(p, requis=("surface",), optionnels=("format", "langue"))
+126:def _cmd_format_detecte(p: dict) -> dict:
+127:    _params(p, requis=("surface",))
+131:def _cmd_action_interpreter(p: dict) -> dict:
+132:    _params(p, requis=("surface", "format"), optionnels=("domaine",))
+136:def _cmd_module_route(p: dict) -> dict:
+137:    _params(p, optionnels=("format", "action", "domaine", "regime"))
+141:def _cmd_module_substituer(p: dict) -> dict:
+142:    _params(p, requis=("a", "b"))
+146:def _cmd_interaction_rejouer(p: dict) -> dict:
+147:    _params(p, requis=("evenements",), optionnels=("max_noeuds",))
+156:def _cmd_morpion
+… [2431 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Vérification du mapping HTTP/console des refus et dépendances
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, json; sys.path.insert(0,'.')\nfrom tools.interfaces import commandes as C\nfor req in [\n {\"commande\":\"inconnue\",\"params\":{}},\n {\"commande\":\"sante\",\"params\":{},\"schema\":\"x\",\"version\":9},\n {\"commande\":\"format.lire\",\"params\":{}},\n { … [528 caractères tronqués]`
+
+  ```
+inconnue refus COMMANDE_INCONNUE http 400
+sante refus REQUETE_INVALIDE http 400
+format.lire refus PARAMS_INVALIDE http 400
+format.lire refus FORMAT_INCONNU http 422
+traduire indisponible PROFESSEUR_INDISPONIBLE http 503
+traduire refus TRADUCTION_NON_FIDELE http 422
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Inspection du JSON I10 existant puis écriture du banc de parité étendue
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/i10-interfaces.json'))\nprint({k:(v if not isinstance(v,dict) else list(v)[:8]) for k,v in d.items() if k in ('parite','refus','securite','shell')})\nPY", "description": "Inspect existing I10 measurement keys"}`
+
+  ```
+{'parite': [{'cas': 'sante', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'version', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'capacites', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'format.lire', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'format.rendre', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'format.miroir', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'format.detecte', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'action.console', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'action.http', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'module.route', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'module.substituer', 'ok': True, 'cli_code': 0, 'http': 200}, {'cas': 'interaction.rejouer', 'ok': True, 'cli_code': 0, 'http': 200}], 'refus': [{'cas': 'usage_sans_cible', 'ok': True, 'cli_code': 5, 'http': 400}, {'cas': 'format_inconnu', 'ok': True, 'cli_code': 3, 'http': 422}, {'cas': 'hors_domaine', 'ok': True, 'cli_code': 3, 'http': 422}, {'cas': 'commande_inconnue', 'ok': True, 'cli_code': 5, 'http': 400}], 'securite': ['ui_200', 'ui_sans_externe', 'ui_appelle_api', 'cache_no_store', 'nosniff', 'csp_locale', 'js_ok', 'js_sans_inn
+… [24 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Banc de parité étendue console/API (27 commandes + refus/dépendances)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_i10b.py", "content": "#!/usr/bin/env python3\n\"\"\"mesure_i10b.py — A4 : parité étendue console/API sur les commandes du programme I.\n\nCompare, pour chaque commande **sans état** (ou avec persistance dédiée pou … [13675 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_i10b.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i10b.py", "content": "#!/usr/bin/env python3\n\"\"\"test_i10b.py — A4 : parité étendue console/API et mapping des refus.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimport sys\nimport unitte … [1109 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i10b.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i10b-parite.sh", "content": "#!/bin/bash\n# porte-i10b-parite.sh — A4 : parité étendue console/API (27 commandes) et refus/dépendances.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I10b — PARITÉ ÉTENDUE CONSOLE/API  … [491 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i10b-parite.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-i10b-parite.sh; bash tools/porte-i10b-parite.sh; python3 -m tools.interfaces.mesure_i10b --mesure reports/i10b-parite-etendue.json", "description": "Run A4 extended parity gate and measurement"}`
+
+  ```
+=== PORTE I10b — PARITÉ ÉTENDUE CONSOLE/API ===
+  ✅ tests 
+  ✅ porte I10b verte : parité 27/27, refus/dépendances 9/9, sécurité 15/15
+✅ porte I10b verte
+  mesure I10b : parité 27/27 sur 34 commandes · refus/dépendances 9/9 · sécurité I10 15/15
+  écrit : reports/i10b-parite-etendue.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Fiche de résultat, mise à jour backlog/état et commit parité étendue
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-i10b-parite.sh'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"Ran [0-9]+ tests\", \"Ran [0-9]+ tests?\")\np.write_text(s,encoding='utf-8')\nPY\ndate '+%Y-%m-%d %H:%M %Z'", "description": "Fix test count regex in A4 gate" … [1 caractères tronqués]`
+
+  ```
+2026-12-16 12:23 EST
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10b-parite-etendue.md", "content": "# I10b (A4) — Parité étendue console/API : 27/27 commandes, refus/dépendances 9/9, sécurité 15/15\n\n> **Ligne de roadmap** : I0.5 · **Date** : 2026-12-16 · **Verdict** : ✅ **la parité … [5313 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10b-parite-etendue.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Compactage de l'état et mise à jour des fiches/guide
+
+- **bash** `{"command": "grep -n \"Programme I — les interactions\" docs/pilotage/en-cours.md", "description": "Inspect current programme I state line before compacting"}`
+
+  ```
+65:**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [72/72](../../reports/rapport-i01-formats.md) · I02 [parité 12/12, 8/8 refus](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [6/6](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [morpion 12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel, DRVM négatif](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [I07 60 docs, 5 folds](../../reports/rapport-i07-robustesse.md).
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/backlog/I10 … [5288 caractères tronqués]`
+
+  ```
+MISSING docs/pilotage/backlog/I10-interfaces.md > **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dép
+2006 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2006 mots > budget 2 000
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2369 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6464 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Ajustement du budget d'état et de l'en-tête de la fiche I10
+
+- **bash** `{"command": "sed -n 1,12p docs/pilotage/backlog/I10-interfaces.md; grep -n \"Programme I — les interactions\" docs/pilotage/en-cours.md; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"I09 [partiel, DRVM négatif]\", \"I0 … [1059 caractères tronqués]`
+
+  ```
+# I10 — Routeur de commandes et interfaces console, API, UI
+
+> **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I01, I02, I03
+> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell
+> **Résumé** : Un seul routeur de commandes derrière trois adaptateurs — console/REPL, API HTTP JSON et UI HTML/JS — avec parité stricte, refus nommés et zéro dépendance.
+> **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [trace](../../theorie/glossaire/entrees/trace.md)
+
+## Le besoin
+
+Les cas d'usage (morpion, maths, traduction) n'ont pas d'interface commune : `tools/drave.py` est
+la CLI du bloc linguistique, il n'y a ni API HTTP ni UI, et une UI écrite par cas d'usage
+risquerait de contenir des règles. Le programme I a besoin d'un **routeur unique** de commandes et
+65:**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [72/72](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [6/6](../../r
+… [1021 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A4 — Commit de la parité étendue console/API
+
+- **bash** `{"command": "git add tools/interfaces/mesure_i10b.py tools/tests/interactions/test_i10b.py tools/porte-i10b-parite.sh reports/rapport-i10b-parite-etendue.md reports/i10b-parite-etendue.json docs/pilotage/backlog/I10-interfaces.md docs/pilotage/roadmap.md docs/pilotage/plan-interactions.md docs/produ … [468 caractères tronqués]`

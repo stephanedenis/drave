@@ -21451,3 +21451,23 @@ pas 14100 · perte 0.0446 · 2326s
 ⏵ Attente (5 min) — fin des entraînements et début des évaluations grand
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ps -eo pid,etime,cmd | grep n1_neural | grep -v grep | head -4", "description": "Check grand natural eval start", "timeoutMs": 360000}`
+
+  ```
+12:20:25
+[2026-12-16 11:26:20] eval q28_nat_continue_naturel rc=0 }
+[2026-12-16 11:27:58] eval q28_nat_continue_reel64 rc=0 }
+[2026-12-16 11:31:36] eval q28_nat_continue_template_random rc=0 }
+[2026-12-16 11:36:00] eval q28_nat_continue_template_lexical rc=0 }
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+[2026-12-16 12:19:40] sft q28_nat_grand_continue_24000 ok
+4132796       44:03 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 272
+4159966       00:45 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_continue_naturel.json --max-octets 280 --device cuda --limite 500
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — évaluations grand naturelles
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k … [206 caractères tronqués]`

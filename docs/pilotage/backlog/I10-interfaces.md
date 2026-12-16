@@ -1,7 +1,7 @@
 # I10 — Routeur de commandes et interfaces console, API, UI
 
 > **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I01, I02, I03
-> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell
+> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell ; **A4** [`rapport-i10b-parite-etendue.md`](../../../reports/rapport-i10b-parite-etendue.md) — parité étendue **27/27** commandes, refus/dépendances **9/9** (400/422/503), sécurité 15/15, `socle.lire` persistant
 > **Résumé** : Un seul routeur de commandes derrière trois adaptateurs — console/REPL, API HTTP JSON et UI HTML/JS — avec parité stricte, refus nommés et zéro dépendance.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [trace](../../theorie/glossaire/entrees/trace.md)
 

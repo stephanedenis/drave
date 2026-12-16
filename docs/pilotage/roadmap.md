@@ -351,7 +351,7 @@ remplace ni A, ni B, ni N, ni R : il les compose.
 
 | # | chantier | état | prochaine action |
 |---|---|---|---|
-| **I0** | les contrats : I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | ✅ **clos (16/12)** : I01, I02, I03, I05, I10 mesurés | — (I1 : I11 fait, I04/I07 ; I2 : I06/I08 ; I3 : I09 ; I4 : I12) |
+| **I0** | les contrats : I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | ✅ **clos (16/12)** : I01, I02, I03, I05, I10 mesurés ; **A4** parité étendue 27/27, refus/dépendances 9/9, sécurité 15/15 | — (I1–I2 clos ; I3/I4 partiels) |
 | **I1** | les premiers modules : I11 cas d'usage pilotes (morpion, maths, traduction honnête) · I04 exécuteur · I07 corpus et sondes | ✅ **clos (16/12)** : I11, I04, I07 (12 docs, sonde format 0,3333, classe 1,0) ; **A3** robustesse I07 : 60 docs, 3 classes, 5 folds, format 0,3333 partout, classe 1,0, mélangée 0,0, invariance 60/60 | — (I2 : clos ; I3/I4 partiels) |
 | **I2** | le socle Panini-FS : I06 registre d'objets neutres, dictionnaire versionné, patchs · I08 promotion par le fait et versions | ✅ **clos (16/12)** : I06 (fidélité/déterminisme/traçabilité 10/10, candidats 2, refus 7/7) et I08 (patchs 4→1, ré-encodage 6/6 fidèle, conservatrice, 8/8 refus) | — (I3 : I09 ; I4 : I12) |
 | **I3** | le natif multi-surfaces : I09 ports N1/N2/N3 par format et action, A/B classique vs neuronal | ⚠️ **partiel** : ports + A/B de référence négatif (1,0 vs 1,0/1,0/0,4), φ 12/12 ; **A2** DRVM réel (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,667/0,5/0,5), φ 2/2, tête numpy hors DRVM | brancher une tête native dans le DRVM quand `torch`/entraînement disponibles ; N5 gelé |

@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 4.6 h |
+| Durée | 4.7 h |
 | Tours | 8 |
-| Messages | 260 |
-| Appels d'outils | 382 |
-| Fichiers touchés | 103 |
-| Commandes | 223 |
+| Messages | 271 |
+| Appels d'outils | 397 |
+| Fichiers touchés | 107 |
+| Commandes | 233 |
 | Sous-agents | 0 |
-| Commits | 17 |
+| Commits | 18 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -350,7 +350,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 
 ### Tour 8 — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
-*49 appels d'outils.* Actions notables :
+*64 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and Rust engine availability
 - bash — Inspect DRVM checkpoints and session status
@@ -366,11 +366,11 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - read
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/serveur.py`
 - bash — Pass new server options through console and test sessions gate
-- … et 31 autres
+- … et 45 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A3 puis lancement A4 (parité étendue console/API)
+⏵ Attente du commit A4 puis lancement A5 (vérification finale)
 
 ## 3. Travail accompli
 
@@ -481,6 +481,10 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i07_robustesse.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i07-robustesse.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i07-robustesse.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/mesure_i10b.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i10b.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-i10b-parite.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i10b-parite-etendue.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -524,7 +528,7 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 183 autres
+- … et 193 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -688,4 +692,5 @@ J'ai exécuté le programme I en autonomie jusqu'à épuisement de la file non b
 - Programme I — A1/I12 partiel : jeton Bearer, quota 429, sessions isolées (interaction/exécuteur), persistance JSONL du socle ; 5/5 jeton, 4/4 quota, 11/11 sessi
 - Programme I — A2/I09b DRVM réel : modèle base-propre (19 blocs, 126 tenseurs) en features top-5 via drave --drvm-forward ; A/B négatif (classique 1,0 vs 0,667/0
 - Programme I — A3/I07 robustesse : 60 docs, 3 classes, 5 folds, seuils pré-enregistrés ; sonde format 0,3333 partout, fuite 1,0, classe 1,0 → mélangée 0,0, invar
+- Programme I — A4 parité étendue console/API : 27/27 commandes (sur 34), refus/dépendances 9/9 (400/422/503), sécurité 15/15, socle.lire persistant CLI↔API" 2>&1
 

@@ -206,3 +206,5 @@ action réelle est **I09** (brancher le vrai modèle natif quand `torch` et un c
 disponibles) ; **I12** reste différé par conception.
 
 **A3 (16/12)** : robustesse I07 sur 60 documents, 3 classes, 5 folds — sonde format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision ; seuils pré-enregistrés ; fiche [`rapport-i07-robustesse.md`](../../reports/rapport-i07-robustesse.md).
+
+**A4 (16/12)** : parité étendue console/API **27/27** commandes (sur 34 ; 7 `session.*` exclues, mesurées I12), refus/dépendances **9/9** (400 usage / 422 métier / 503 dépendance), sécurité 15/15 ; fiche [`rapport-i10b-parite-etendue.md`](../../reports/rapport-i10b-parite-etendue.md).

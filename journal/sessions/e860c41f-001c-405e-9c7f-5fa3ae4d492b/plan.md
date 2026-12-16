@@ -110,3 +110,8 @@
 
 - **I07 robustesse mesurée** (`porte-i07-robustesse` verte) : 60 docs, 3 classes, 5 folds, format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision, 6/6 contrôles, actions 36/36 ; `reports/rapport-i07-robustesse.md` + JSON.
 - **Suite** : A4 parité étendue, A5 clôture.
+
+## A4 fait (2026-12-16 12:23)
+
+- **Parité étendue mesurée** (`porte-i10b-parite` verte) : 27/27 commandes (sur 34 ; 7 `session.*` exclues, mesurées I12), refus/dépendances 9/9 (400/422/503), sécurité 15/15, `socle.lire` persistant CLI↔API ; `reports/rapport-i10b-parite-etendue.md` + JSON.
+- **Suite** : A5 vérification finale, clôture ; repli A6–A8 si le temps le permet.

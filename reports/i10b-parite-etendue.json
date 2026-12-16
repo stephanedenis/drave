@@ -1,0 +1,294 @@
+{
+ "schema": "drave.mesure.i10b",
+ "version": 1,
+ "parite": [
+  {
+   "cas": "sante",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "version",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "capacites",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "format.lire",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "format.rendre",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "format.miroir",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "format.detecte",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "action.interpreter",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "module.route",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "module.substituer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "interaction.rejouer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "morpion.lire",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "morpion.coup",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "morpion.decision",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "maths.calculer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "maths.deriver",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "maths.resoudre",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "traduire.natif",
+   "ok": true,
+   "cli_code": 3,
+   "http": 422,
+   "statut": "refus"
+  },
+  {
+   "cas": "executeur.executer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "socle.enregistrer",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "socle.decoder",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "socle.diff",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "socle.version",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "socle.candidats",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "promotion.detecter",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "promotion.promouvoir",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "statut": "ok"
+  },
+  {
+   "cas": "socle.lire",
+   "ok": true,
+   "cli_code": 0,
+   "http": 200,
+   "id": "sha256:23cfae5c8204d60cab91cda758d96046d4b4c621d6ce3d1627f74719d23a31f3"
+  }
+ ],
+ "parite_ok": 27,
+ "parite_total": 27,
+ "commandes_totales": 34,
+ "commandes_exclues": [
+  "session.creer",
+  "session.lister",
+  "session.evenement",
+  "session.executer",
+  "session.annuler",
+  "session.audit",
+  "session.fermer"
+ ],
+ "refus": [
+  {
+   "cas": "usage_commande_inconnue",
+   "ok": true,
+   "http": 400,
+   "attendu": 400,
+   "statut": "refus",
+   "code": "COMMANDE_INCONNUE"
+  },
+  {
+   "cas": "usage_requete_invalide",
+   "ok": true,
+   "http": 400,
+   "attendu": 400,
+   "statut": "refus",
+   "code": "REQUETE_INVALIDE"
+  },
+  {
+   "cas": "usage_params_invalides",
+   "ok": true,
+   "http": 400,
+   "attendu": 400,
+   "statut": "refus",
+   "code": "PARAMS_INVALIDE"
+  },
+  {
+   "cas": "metier_format_inconnu",
+   "ok": true,
+   "http": 422,
+   "attendu": 422,
+   "statut": "refus",
+   "code": "FORMAT_INCONNU"
+  },
+  {
+   "cas": "metier_traduction",
+   "ok": true,
+   "http": 422,
+   "attendu": 422,
+   "statut": "refus",
+   "code": "TRADUCTION_NON_FIDELE"
+  },
+  {
+   "cas": "metier_socle_objet",
+   "ok": true,
+   "http": 422,
+   "attendu": 422,
+   "statut": "refus",
+   "code": "OBJET_INVALIDE"
+  },
+  {
+   "cas": "metier_promotion_sans_fait",
+   "ok": true,
+   "http": 422,
+   "attendu": 422,
+   "statut": "refus",
+   "code": "FAIT_INSUFFISANT"
+  },
+  {
+   "cas": "metier_session_inconnue",
+   "ok": true,
+   "http": 422,
+   "attendu": 422,
+   "statut": "refus",
+   "code": "SESSION_INCONNUE"
+  },
+  {
+   "cas": "dependance_professeur",
+   "ok": true,
+   "http": 503,
+   "attendu": 503,
+   "statut": "indisponible",
+   "code": "PROFESSEUR_INDISPONIBLE"
+  }
+ ],
+ "refus_ok": 9,
+ "refus_total": 9,
+ "securite_existante": {
+  "ok": 15,
+  "total": 15
+ },
+ "securite_inchangee": true,
+ "socle_lire": {
+  "ok": true,
+  "cli_code": 0,
+  "http": 200,
+  "id": "sha256:23cfae5c8204d60cab91cda758d96046d4b4c621d6ce3d1627f74719d23a31f3"
+ }
+}
