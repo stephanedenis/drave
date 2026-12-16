@@ -1,7 +1,7 @@
 # I09 — Ports natifs multi-surfaces et A/B classique contre neuronal
 
-> **Statut** : spécifiée · **Priorité** : P2 · **Programme** : I · **Dépend de** : I07, I08, N1
-> **Ligne de roadmap** : I3.1 · **Fiche de résultat attendue** : `rapport-i09-natifs-multisurfaces.md` (à créer dans `reports/`)
+> **Statut** : partiel · **Priorité** : P2 · **Programme** : I · **Dépend de** : I07, I08, N1
+> **Ligne de roadmap** : I3.1 · **Résultat** : [`rapport-i09-natifs-multisurfaces.md`](../../../reports/rapport-i09-natifs-multisurfaces.md) — ports N1/N2/N3 et A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; `drave-n0` non entraîné (torch absent)
 > **Résumé** : Étendre le modèle natif à plusieurs surfaces et actions par des ports typés (N1 par format, N2 plongement RSN, N3 politique d'action) et ne le garder que s'il bat le classique sur son domaine.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -23,6 +23,15 @@ et un A/B honnête : le natif ne remplace un bloc classique que s'il **bat** sur
 | **ports N3** | politique d'action `state → action` (proposition, jamais exécution directe) |
 | **A/B** | même RSN, même corpus tenu à l'écart, même budget ; classique et neuronal comparés sur la même porte |
 | **refus** | un port non entraîné ou hors de son domaine `D` refuse (`PORT_NON_ENTRAINE`, `HORS_DOMAINE`) ; aucune sortie neuronale n'est une certitude |
+
+## L'état
+
+**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
+classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**,
+classique conservé ; φ(RSN) invariant au format **12/12** ; refus de port **4/4**. **`drave-n0`
+n'est pas entraîné** (`torch` absent) : le port neuronal est une référence numpy. Porte
+[`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON
+[`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json).
 
 ## Ce qui est mesuré
 

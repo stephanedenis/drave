@@ -1,0 +1,45 @@
+{
+ "schema": "drave.mesure.natifs_multisurfaces",
+ "version": 1,
+ "port_natif_reel": {
+  "modele": "drave-n0",
+  "entraine": false,
+  "raison": "torch absent ; le banc utilise un port neuronal de reference numpy"
+ },
+ "ab": [
+  {
+   "tache": "N1 format (surface→format)",
+   "n": 12,
+   "classique": 1.0,
+   "neuronal": 1.0,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N2 classe (corps→classe)",
+   "n": 4,
+   "classique": 1.0,
+   "neuronal": 1.0,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N3 politique (état→coup)",
+   "n": 10,
+   "classique": 1.0,
+   "neuronal": 0.4,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  }
+ ],
+ "regle": "le neuronal ne remplace le classique que s'il le bat ; sinon le negatif est ecrit",
+ "phi_invariant_format": 12,
+ "phi_total": 12,
+ "refus": {
+  "non_entraine_n1": true,
+  "non_entraine_n2": true,
+  "hors_domaine_n2": true,
+  "hors_domaine_n3": true
+ },
+ "classique_gagne_partout": true
+}

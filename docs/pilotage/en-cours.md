@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 11 h 12 HNE (**programme I** I01–I08+I10+I11 mesurés ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 089 f. / 1 574 JSON**)**
+**Mis à jour : 2026-12-16, 11 h 17 HNE (**programme I** 8 fiches mesurées + I09 partiel ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 090 f. / 1 575 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -40,9 +40,9 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; suite I09.
+- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09 partiel (A/B négatif, torch absent).
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
-- **Prochaine action** : **I09** ports natifs multi-surfaces et A/B.
+- **Prochaine action** : **I09** brancher le vrai `drave-n0` quand `torch`/modèle disponibles ; I12 sur usage mesuré.
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
 - **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 
@@ -62,7 +62,7 @@
 
 ## Ce qui est en cours
 
-**Programme I — les interactions (16/12).** I01 m 72/72, s 0,3333 ([f](../../reports/rapport-i01-formats.md)) · I02 12 actions, 8/8 refus ([f](../../reports/rapport-i02-actions.md)) · I03 36 demandes ([f](../../reports/rapport-i03-interaction.md)) · I05 6 modules, 6/6 ([f](../../reports/rapport-i05-modules.md)) · I10 parité 12/12, 15/15 ([f](../../reports/rapport-i10-interfaces.md)) · I11 morpion 12/12, maths 6/6 ([f](../../reports/rapport-i11-cas-usage.md)) · I04 10/10, effets 10/10 ([f](../../reports/rapport-i04-executeur.md)) · I06 10/10, 7/7 refus ([f](../../reports/rapport-i06-socle.md)) · I07 12/12, sonde 0,3333/1,0 ([f](../../reports/rapport-i07-corpus-interactions.md)) · I08 patchs 4→1, 6/6 fidèle, 8/8 refus ([f](../../reports/rapport-i08-promotion.md)). Suite : I09.
+**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [72/72](../../reports/rapport-i01-formats.md) · I02 [parité 12/12, 8/8 refus](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [6/6](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [morpion 12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel, 0,4](../../reports/rapport-i09-natifs-multisurfaces.md).
 
 **Modèle natif à 3 niveaux (15/12).** **N1** 12/12, miroir 12/12+20/20, questions 24/24, réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes et 24 questions, hors gold 20/20 + 3/3, sans surface ; `porte-trois-niveaux` verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
@@ -103,9 +103,9 @@
 
 | invariant | valeur | contrôle |
 |---|---|---|
-| portes | **108** (dont les portes I01–I08, I10 16/12) | `tools/porte-*.sh` |
+| portes | **109** (dont les portes I01–I09, I10 16/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1089** / **1574** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1090** / **1575** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **154** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -122,7 +122,7 @@ externes** et la **prochaine action**.
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural q28** (100 % aléatoire / 99,28 % lexical ; bout en bout 400/400) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
-| **I — les interactions** | **I09** | aucun | **I09** ports natifs multi-surfaces et A/B |
+| **I — les interactions** | **I09 (partiel), I12** | `torch` absent pour `drave-n0` | **I09** : brancher le vrai natif quand possible ; **I12** sur usage mesuré |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **49 fiches, 65 arêtes, 5 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
 

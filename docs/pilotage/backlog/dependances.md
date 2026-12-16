@@ -128,7 +128,7 @@ contrat, donc pas de porte ni de contrôle négatif.
 | **I06** | mesurée | I05 (dure) | — | I08, I12 | [I06-socle-semantique.md](I06-socle-semantique.md) |
 | **I07** | mesurée | I01 (dure), I02 (dure) | — | I08, I09 | [I07-corpus-sondes.md](I07-corpus-sondes.md) |
 | **I08** | mesurée | I05 (dure), I06 (dure), I07 (dure) | — | I09 | [I08-promotion.md](I08-promotion.md) |
-| **I09** | spécifiée | I07 (dure), I08 (dure), N1 (acquis) | — | — | [I09-natifs-multisurfaces.md](I09-natifs-multisurfaces.md) |
+| **I09** | partiel | I07 (dure), I08 (dure), N1 (acquis) | — | — | [I09-natifs-multisurfaces.md](I09-natifs-multisurfaces.md) |
 | **I10** | mesurée | I01 (dure), I02 (dure), I03 (dure) | — | I11, I12 | [I10-interfaces.md](I10-interfaces.md) |
 | **I11** | mesurée | I01 (dure), I02 (dure), I03 (dure), I10 (dure) | — | — | [I11-cas-usage-pilotes.md](I11-cas-usage-pilotes.md) |
 | **I12** | spécifiée | I06 (dure), I10 (dure) | — | — | [I12-adaptateurs-lourds.md](I12-adaptateurs-lourds.md) |
@@ -183,7 +183,7 @@ négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie 
 | **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
 | **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
 | **I12** | spécifiée | `I06` et `I10` mesurées ; P3 différé (adaptateurs lourds) | sur un usage réel mesuré seulement |
-| **I09** | spécifiée | `I07`, `I08`, `N1` mesurées ; les ports natifs sont libres | ports N1/N2/N3 par surface/action et A/B ; N5 gelé |
+| **I09** | partiel | `I07`, `I08`, `N1` mesurées ; le banc A/B est livré, `drave-n0` reste à entraîner (`torch` absent) | brancher le vrai modèle natif et rejouer l'A/B ; N5 gelé |
 
 **Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource
 externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur qui

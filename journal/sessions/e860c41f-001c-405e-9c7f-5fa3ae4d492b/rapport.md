@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 3.3 h |
+| Durée | 3.4 h |
 | Tours | 7 |
-| Messages | 189 |
-| Appels d'outils | 295 |
-| Fichiers touchés | 87 |
-| Commandes | 171 |
+| Messages | 198 |
+| Appels d'outils | 309 |
+| Fichiers touchés | 91 |
+| Commandes | 180 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -303,7 +303,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*160 appels d'outils.* Actions notables :
+*174 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +319,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 135 autres
+- … et 148 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit I08 puis inspection du disponible pour I09
+⏵ Attente du commit I09 puis vérification de l'empaquetage et des portes I
 
 ## 3. Travail accompli
 
@@ -418,6 +418,10 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_promotion.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-promotion.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i08-promotion.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/natif_multisurface.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_natif_multisurface.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-natif-multisurface.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-natifs-multisurfaces.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -461,7 +465,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 131 autres
+- … et 140 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -589,7 +593,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ## 5. Erreurs rencontrées
 
-9 sorties en erreur ou divergentes. Les premières :
+10 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -600,6 +604,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T7** : === PORTE I05 — MODULES ===   ❌ tests en échec (voir /tmp/porte-modules-tests.log)   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modules.py", line 79, in test_m
 - **T7** : === PORTE I10 — INTERFACES (CONSOLE, API, UI) ===   ❌ tests en échec (voir /tmp/porte-interfaces-tests.log) .E ====================================================================== ERROR: test_mesure
 - **T7** : ✅ porte promotion verte : candidats ['dragon'], dragon résorbé 3 patchs, extension conservatrice, versions   mesure promotion : candidats {'dragon': 3, 'à': 1} · éligibles ['dragon']   promotion True 
+- **T7** : === PORTE I09 — NATIF MULTI-SURFACES (A/B) ===   ❌ tests en échec (voir /tmp/porte-natif-tests.log)         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^ IndexError: index 6 is out of bounds for axis 0 
 
 ## 6. Commits
 
@@ -612,4 +617,5 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - État — budget 2 000 mots après I06 (programme I : six résultats mesurés)" 2>&1 | tail -8
 - Programme I — I07 corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36, parité 12/12, refus 6/6" 2>&1 
 - Programme I — I08 promotion par le fait : candidats dragon/à, patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, versions et 8/8 refus" 2
+- Programme I — I09 partiel : ports natifs N1/N2/N3 et banc A/B, négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ invariant 12/12, refus 4/4 ; drave-n0 non entraîn
 

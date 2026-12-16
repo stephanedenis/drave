@@ -8059,3 +8059,329 @@ Created file
 ⏵ Vérification finale et commit I08
 
 - **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\npython3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/ … [850 caractères tronqués]`
+
+  ```
+revue de documentation · 1089 fiche(s) · 1574 JSON · 154 doc(s) · 108 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2361 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6414 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-171]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit I08 puis inspection du disponible pour I09
+
+- **job_output** `{"job_id": "bash-171", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 3c1493dd0] Programme I — I08 promotion par le fait : candidats dragon/à, patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, versions et 8/8 refus
+ 25 files changed, 2325 insertions(+), 47 deletions(-)
+ create mode 100644 reports/i08-promotion.json
+ create mode 100644 reports/rapport-i08-promotion.md
+ create mode 100644 tools/interactions/promotion.py
+ create mode 100755 tools/porte-promotion.sh
+ create mode 100644 tools/schemas/drave-promotion-v1.json
+ create mode 100644 tools/tests/interactions/test_promotion.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des modèles et moteurs disponibles pour I09 (natif multi-surfaces)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport importlib.util\nfor m in ('numpy','torch','scipy'): print(m, bool(importlib.util.find_spec(m)))\nPY\nls work 2>/dev/null | head -40; find work -maxdepth 3 -type f \\( -name \"*.pt\" -o -name \"*.drvm\" -o -name \"*.npz\" -o -name \"*.json\" \\) 2>/dev/null | hea … [259 caractères tronqués]`
+
+  ```
+numpy True
+torch False
+scipy True
+agent-local
+atomes_cohortes.py
+attente_portes.sh
+banc-contenu-run1.log
+banc-contenu-run3b.log
+banc-contenu-run3c.log
+banc-contenu-run3.log
+banc-contenu-verif.json
+banc-performance
+bge-m3-build.log
+bge-m3.log
+bge-test.log
+bilan-nuit-1213.md
+chantier
+chrono-couches
+clean
+coalescence
+corpus-commun
+corpus-wiki-langues.log
+corpus-wiki.log
+corpus-wiki-reste.log
+cout_fpga.py
+dedup
+dossier-vivant
+dr
+echantillon-seuil.log
+echantillon_seuil.py
+entete-references.txt
+essai-banc-contenu.json
+essai-banc-contenu-llm2.json
+essai-banc-contenu-llm.json
+etat-final.err
+etat-final.json
+finaliser_ocr.py
+flux-a6.2
+fpga-couts.png
+fpga-strategies.png
+frontiere
+gen_svg_fpga.py
+hub-nuit.md
+work/n2d/essai-fr.pt
+work/n2d/essai-fr.json
+work/n2d/essai-multi.pt
+work/n2d/essai-multi.json
+work/n2d/B-multi-g1.pt
+work/n2d/B-multi-g1.json
+work/n2d/A-fr-g1.pt
+work/n2d/A-fr-g1.json
+work/n2d/evaluations-finales.json
+work/n2d/contamination.json
+work/n2d/A-fr-g2.pt
+work/n2d/A-fr-g2.json
+work/n2d/B-multi-g2.pt
+work/n2d/B-multi-g2.json
+work/n2d/A-fr-g3.pt
+work/n2d/A-fr-g3.json
+work/n2d/B-multi-g3.pt
+work/n2d/B-multi-g3.json
+work/n2d/C-129-g1.pt
+work/n2d/C-129-g1.json
+work/n2d/Bp-equilibre-g1
+… [2491 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des moteurs natifs sans torch (DRVM numpy, modèle 3 niveaux)
+
+- **bash** `{"command": "git diff --stat; git diff -- tools/n1_neural_rsn.py | head -60; echo \"=== generer_natif head ===\"; sed -n 1,80p tools/generer_natif.py; echo \"=== modele_natif_3niveaux head ===\"; sed -n 1,80p tools/modele_natif_3niveaux.py", "description": "Check native inference options and other s … [13 caractères tronqués]`
+
+  ```
+tools/interactions/socle.py |   4 ++
+ tools/n1_neural_rsn.py      | 120 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 124 insertions(+)
+diff --git a/tools/n1_neural_rsn.py b/tools/n1_neural_rsn.py
+index ade57a7ea..9ba133d8e 100644
+--- a/tools/n1_neural_rsn.py
++++ b/tools/n1_neural_rsn.py
+@@ -23,6 +23,7 @@ import hashlib
+ import json
+ import pathlib
+ import random
++import re
+ import sys
+ import time
+ 
+@@ -358,6 +359,120 @@ def construire_corpus_riche(sortie: str | pathlib.Path, seed: int = 7):
+     return meta
+ 
+ 
++# --------------------------------------------------------------------------- naturel
++
++def _phrases_litteraires(chemin: str | pathlib.Path, rng: random.Random):
++    """Phrases du corpus littéraire propre : paragraphes recollés, phrases ponctuées."""
++    texte = pathlib.Path(chemin).read_text(encoding="utf-8", errors="ignore")
++    paras = re.split(r"\n\s*\n", texte)
++    rng.shuffle(paras)
++    for para in paras:
++        p = " ".join(para.split())
++        for s in re.split(r"(?<=[.!?…])\s+", p):
++            s = s.strip().strip('"').strip("'")
++            if len(s) < 30 or len(s) > 140 or len(s.split()) < 5:
++                continue
++            i
+… [7663 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find work -maxdepth 4 -type f \\( -name \"*.drvm\" -o -name \"*.npz\" \\) 2>/dev/null | head -20; ls work | grep -iE \"natif|drvm|n1|n2|n6\" | head -30; ls models 2>/dev/null | head -20", "description": "Find DRVM/npz model artifacts available for I09"}`
+
+  ```
+work/n2h/base-propre.drvm
+work/n2h/base-mixte.drvm
+work/n2h/essai-cap.drvm
+work/n2h/base-capacite.drvm
+work/n2i/base-repo.drvm
+work/n2j/base-nonambigu.drvm
+work/n2j/base-temoin.drvm
+work/n2j/base-wiki.drvm
+work/n2j/base-unamb.drvm
+work/n2j/base-curriculum.drvm
+work/n2j/base-wiki-pos.drvm
+work/n2j/base-wiki-cap.drvm
+work/n2j/base-canal.drvm
+work/n2j/base-placebo.drvm
+work/n2j/base-wiki-45m.drvm
+work/n2j/base-34m-canal.drvm
+work/n2j/base-34m-canal-g2.drvm
+work/n2k/base-multi.drvm
+work/n2k/base-fr21.drvm
+work/n2k/base-en.drvm
+banc-contenu-run1.log
+msg-backlog-n2.txt
+msg-n2-sed.txt
+msg-n2-sous25.txt
+n1-neural
+n1_surface
+n2ac
+n2-clean-nuit
+n2d
+n2h
+n2i
+n2j
+n2k
+n2w
+porte-n2
+Qwen2.5-0.5B-Q4_0.gguf
+Qwen2.5-0.5B-Q8_0.gguf
+vision
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I09 (partiel) : ports natifs multi-surfaces et banc A/B classique vs neuronal numpy
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/natif_multisurface.py", "content": "#!/usr/bin/env python3\n\"\"\"natif_multisurface.py — I09 (partiel) : ports typés N1/N2/N3 et banc A/B.\n\nLe contrat des ports est posé : chaque port a un **domaine `D`** déclaré, u … [17931 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/natif_multisurface.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_natif_multisurface.py", "content": "#!/usr/bin/env python3\n\"\"\"test_natif_multisurface.py — I09 (partiel) : ports N1/N2/N3, domaine D, A/B.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\nimp … [2010 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_natif_multisurface.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-natif-multisurface.sh", "content": "#!/bin/bash\n# porte-natif-multisurface.sh — I09 (partiel) : ports typés N1/N2/N3, domaine D, banc A/B.\n#\n# Ce qu'elle vérifie : les ports refusent hors domaine ou non entraînés ; φ(RSN)  … [841 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-natif-multisurface.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-natif-multisurface.sh; bash tools/porte-natif-multisurface.sh; python3 -m tools.interactions.natif_multisurface --mesure reports/i09-natifs-multisurfaces.json", "description": "Run I09 partial gate and A/B measurement"}`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ❌ tests en échec (voir /tmp/porte-natif-tests.log)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: index 6 is out of bounds for axis 0 with size 6
+
+======================================================================
+ERROR: test_ports_et_domaine (tools.tests.interactions.test_natif_multisurface.TestNatifMultisurface.test_ports_et_domaine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_natif_multisurface.py", line 19, in test_ports_et_domaine
+    self.assertEqual(p.phi({"type": "document", "titre": "x", "paragraphes": [],
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                            "liste": []}), p.phi({"type": "document", "titre": "x",
+                            ^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/natif_multisurface.py", line 177, in phi
+    raise Refus("PORT_NON_ENTRAINE", "port N2 non entraîné")
+tools.interactions.commun.Refus: PORT_NON_ENTRAINE: port N2 non entraîné
+
+---
+… [1361 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des ports I09 (niveaux de classes et ordre des refus)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/natif_multisurface.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def predire(self, corps: dict, tache: str = \"classe\") -> str:\n        if not self.entraine or self.modele is None:\n            raise Re … [3763 caractères tronqués]`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+  ✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+  N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : reports/i09-natifs-multisurfaces.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche de résultat I09 (partiel) et mise à jour backlog/état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-natifs-multisurfaces.md", "content": "# I09 — Ports natifs multi-surfaces (partiel) : A/B négatif écrit, classique conservé, φ invariant 12/12\n\n> **Ligne de roadmap** : I3.1 · **Date** : 2026-12-16 · **Verdict** : ⚠ … [4919 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-natifs-multisurfaces.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/backlog/I09 … [6694 caractères tronqués]`
+
+  ```
+2025 docs/pilotage/en-cours.md
+  en-cours · 2025 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2025 mots > budget 2 000
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I09, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage de l'état (ligne Programme I) sous le budget
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\nnew=(\"**Programme I — les interactions (16/12).** 8 fiches mesurées + I09 partiel : \"\n\"I01 [72/72, sonde 0,3333](../../reports/rapport-i01-formats.md) · \"\n\ … [1077 caractères tronqués]`
+
+  ```
+2012 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · 2012 mots > budget 2 000
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage final des libellés de résultats dans l'état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Programme I — les interactions (16/12).** 8 fiches mesurées + I09 partiel : \", \"**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : \")\ … [745 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  en-cours · 1994 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale et commit I09 (partiel/négatif)
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py --svg docs/schemas/backlog-dependances.svg >/dev/null; python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg >/dev/null\npython3 tools/revue_documentation.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/ … [899 caractères tronqués]`

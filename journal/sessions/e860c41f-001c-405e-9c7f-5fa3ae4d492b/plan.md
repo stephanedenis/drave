@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 11:12 EST
-- **Prochaine action** : I09 ports natifs multi-surfaces et A/B.
+- **Heartbeat** : 2026-12-16 11:17 EST
+- **Prochaine action** : I09 brancher le vrai drave-n0 quand torch/modèle disponibles ; I12 sur usage mesuré.
 - **État** : actif
 
 ## Mandat et bornes
@@ -72,3 +72,8 @@
 
 - **I08 mesuré** (`porte-promotion` verte) : candidats dragon=3 / à=1, éligibles [dragon], patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, version changée, 8/8 refus ; `reports/rapport-i08-promotion.md` + JSON.
 - **Suite** : I09 ports natifs multi-surfaces et A/B.
+
+## Fait le 2026-12-16 (après-midi, fin)
+
+- **I09 partiel** (`porte-natif-multisurface` verte) : ports N1/N2/N3, domaine D, A/B négatif écrit (classique 1,0 vs neuronal 1,0 / 1,0 / 0,4), φ invariant 12/12, refus 4/4 ; `drave-n0` non entraîné (`torch` absent) ; `reports/rapport-i09-natifs-multisurfaces.md` + JSON.
+- **Reste** : I12 (adaptateurs lourds, P3 différé) ; brancher le vrai modèle natif quand `torch`/modèle disponibles.
