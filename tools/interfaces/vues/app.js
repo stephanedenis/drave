@@ -5,7 +5,9 @@ async function envoyer(requete) {
   const reponse = document.getElementById("reponse");
   const rsn = document.getElementById("rsn");
   const trace = document.getElementById("trace");
+  const statut = document.getElementById("statut");
   reponse.textContent = "…";
+  if (statut) statut.textContent = "en cours…";
   rsn.textContent = "";
   trace.textContent = "";
   try {
@@ -20,10 +22,15 @@ async function envoyer(requete) {
       body: JSON.stringify(requete),
     });
     const data = await r.json();
+    if (statut) {
+      const refus = data.refus && data.refus.code ? " · " + data.refus.code : "";
+      statut.textContent = "HTTP " + r.status + " · " + (data.statut || "?") + refus;
+    }
     reponse.textContent = JSON.stringify(data, null, 2);
     rsn.textContent = data.rsn ? JSON.stringify(data.rsn, null, 2) : "";
     trace.textContent = data.trace ? JSON.stringify(data.trace, null, 2) : "";
   } catch (err) {
+    if (statut) statut.textContent = "erreur réseau";
     reponse.textContent = "Erreur réseau : " + String(err);
   }
 }
@@ -69,6 +76,30 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("requete").value = JSON.stringify({
       schema: "drave.commande", version: 1, commande: "traduire",
       params: {texte: "Le chat dort.", de: "fr", vers: "en", mode: "natif"}
+    }, null, 1);
+  });
+  document.getElementById("exemple-markdown").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "format.lire",
+      params: {surface: "# Titre\n\n> Le chat dort.\n\n- item\n", format: "markdown"}
+    }, null, 1);
+  });
+  document.getElementById("exemple-socle").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "socle.candidats",
+      params: {textes: ["Le dragon dort.", "Le dragon mange.", "Le chat dort."]}
+    }, null, 1);
+  });
+  document.getElementById("exemple-promotion").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "promotion.detecter",
+      params: {textes: ["Le dragon dort.", "Le dragon mange."]}
+    }, null, 1);
+  });
+  document.getElementById("exemple-session").addEventListener("click", () => {
+    document.getElementById("requete").value = JSON.stringify({
+      schema: "drave.commande", version: 1, commande: "session.creer",
+      params: {genre: "interaction"}
     }, null, 1);
   });
 });

@@ -1,7 +1,7 @@
 # I06 — Socle sémantique neutre : registre d'objets, dictionnaire versionné, patchs
 
 > **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I05
-> **Ligne de roadmap** : I2.1 · **Résultat** : [`rapport-i06-socle.md`](../../../reports/rapport-i06-socle.md) — fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7
+> **Ligne de roadmap** : I2.1 · **Résultat** : [`rapport-i06-socle.md`](../../../reports/rapport-i06-socle.md) — fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7 ; **A14** persistance durcie (flock, fsync, 0600, déduplication, 2 processus → 32 ids sans perte, 5 tests)
 > **Résumé** : Un registre d'objets neutres et un dictionnaire versionné (noyau + NIPADA + patchs) à décodage déterministe — le lien avec Panini-FS, sans objectif de compression.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrat](../../theorie/glossaire/entrees/contrat.md)
 

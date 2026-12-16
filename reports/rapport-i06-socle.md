@@ -12,7 +12,7 @@
 > [`dictionnaire.json`](../tools/interactions/dictionnaire.json), schémas
 > [`drave-objet-v1.json`](../tools/schemas/drave-objet-v1.json) et
 > [`drave-socle-v1.json`](../tools/schemas/drave-socle-v1.json), tests
-> [`test_socle.py`](../tools/tests/interactions/test_socle.py), porte
+> [`test_socle.py`](../tools/tests/interactions/test_socle.py), `test_socle_persistance.py`](../tools/tests/interactions/test_socle_persistance.py), porte
 > [`porte-socle.sh`](../tools/porte-socle.sh), JSON brut
 > [`i06-socle.json`](i06-socle.json). Fiche :
 > [`I06-socle-semantique.md`](../docs/pilotage/backlog/I06-socle-semantique.md).
@@ -46,6 +46,23 @@ source (ex. « Le chat dort. » : 13 octets source, 259 octets de corps JSON) : 
 d'API** lisible, pas un codec de compression. La compression n'est qu'une conséquence d'une
 couverture sémantique ; ici, on mesure **fidélité, déterminisme et traçabilité** — le taux reste
 un instrument, jamais un critère (I1–I5 de l'écosystème Panini).
+
+## A14 — persistance JSONL durcie (16/12)
+
+La persistance sur disque du socle a été durcie (sans changer l'API publique) :
+**verrou inter-processus `fcntl.flock`** (`LOCK_SH` en lecture, `LOCK_EX` autour de la relecture
+et de l'ajout), écriture de la ligne canonique en un seul `os.write` sur fd `O_APPEND` suivie de
+`os.fsync`, fichier créé/resserré en **`0600`**, rollback (`ftruncate` + `fsync`) en cas d'échec
+d'écriture, **déduplication sous verrou** (un id déjà présent → `nouveau: false`, fichier
+inchangé), ligne illisible → refus nommé **`SOCLE_CORRUPTE`**, échec d'E/S → **`SOCLE_ECRITURE`**.
+Tests `test_socle_persistance.py` (**5 tests, 10 avec `test_socle.py`, 0,11 s**) : roundtrip
+persistant, doublon sans duplication de ligne, mode `0600` + resserrement d'un `0644`, **append
+concurrent 2 processus** (15 textes uniques/processus + 2 communs = **32 ids**, aucune perte,
+aucun doublon, décodage fidèle), refus `SOCLE_CORRUPTE` (JSON invalide, sans id, UTF-8 invalide)
+et refus d'append sur fichier corrompu sans le modifier. Limites : POSIX seulement (`flock`,
+`pread`) ; pas de `fsync` du répertoire parent ; corruption = fichier entier inouvrable (pas de
+récupération partielle) ; une instance déjà ouverte ne voit les écritures d'un autre processus
+qu'après rechargement. Porte `porte-socle` verte, `porte-promotion` verte, `porte-i12` verte.
 
 ## Les contrôles négatifs
 

@@ -1,0 +1,209 @@
+{
+ "schema": "drave.mesure.perf",
+ "version": 1,
+ "dispositif": {
+  "methode": "appels directs en processus à commandes.executer ; requêtes http.client.HTTPConnection sur serveur éphémère 127.0.0.1:0",
+  "unite": "millisecondes (ms)",
+  "horloge": "time.perf_counter",
+  "iterations_commandes": 50,
+  "echauffement": 5,
+  "iterations_http": {
+   "get_sante": 30,
+   "post_commande": 20
+  },
+  "percentiles": "p50/p95 par interpolation linéaire sur échantillons triés",
+  "sessions": "magasin en mémoire neuf, max_sessions=128 (borne par défaut 32 < 55 créations)",
+  "cpu_seul": true,
+  "dependances": "bibliothèque standard uniquement (sans numpy)",
+  "python": "3.13.18",
+  "plateforme": "linux",
+  "machine": "x86_64"
+ },
+ "commandes": [
+  {
+   "nom": "sante",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.005,
+    "moyenne": 0.006,
+    "p50": 0.005,
+    "p95": 0.006,
+    "max": 0.011
+   }
+  },
+  {
+   "nom": "format.lire",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.076,
+    "moyenne": 0.079,
+    "p50": 0.078,
+    "p95": 0.087,
+    "max": 0.09
+   }
+  },
+  {
+   "nom": "action.interpreter",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.091,
+    "moyenne": 0.094,
+    "p50": 0.093,
+    "p95": 0.101,
+    "max": 0.114
+   }
+  },
+  {
+   "nom": "maths.calculer",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.054,
+    "moyenne": 0.057,
+    "p50": 0.056,
+    "p95": 0.062,
+    "max": 0.064
+   }
+  },
+  {
+   "nom": "socle.enregistrer",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.374,
+    "moyenne": 0.385,
+    "p50": 0.382,
+    "p95": 0.397,
+    "max": 0.464
+   }
+  },
+  {
+   "nom": "promotion.detecter",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.482,
+    "moyenne": 0.49,
+    "p50": 0.49,
+    "p95": 0.498,
+    "max": 0.541
+   }
+  },
+  {
+   "nom": "session.creer",
+   "echauffement": 5,
+   "statut": "ok",
+   "echecs": 0,
+   "latence_ms": {
+    "n": 50,
+    "min": 0.018,
+    "moyenne": 0.029,
+    "p50": 0.021,
+    "p95": 0.035,
+    "max": 0.337
+   }
+  }
+ ],
+ "http": {
+  "get_sante": {
+   "nom": "get_sante",
+   "methode": "GET",
+   "chemin": "/api/v1/sante",
+   "echauffement": 5,
+   "ok": 30,
+   "echecs": 0,
+   "codes": [
+    200
+   ],
+   "latence_ms": {
+    "n": 30,
+    "min": 0.925,
+    "moyenne": 1.17,
+    "p50": 1.147,
+    "p95": 1.494,
+    "max": 1.62
+   },
+   "duree_totale_s": 0.035114,
+   "debit_req_s": 854.36
+  },
+  "post_commande": {
+   "nom": "post_commande",
+   "methode": "POST",
+   "chemin": "/api/v1/commande",
+   "echauffement": 5,
+   "ok": 20,
+   "echecs": 0,
+   "codes": [
+    200
+   ],
+   "latence_ms": {
+    "n": 20,
+    "min": 1.158,
+    "moyenne": 1.414,
+    "p50": 1.392,
+    "p95": 1.571,
+    "max": 1.608
+   },
+   "duree_totale_s": 0.028276,
+   "debit_req_s": 707.306
+  },
+  "debit_total_req_s": 1561.666
+ },
+ "controle_negatif": {
+  "nom": "commande_inconnue",
+  "description": "C.executer({'commande':'commande.inconnue','params':{}}) : refus attendu, pas d'exception",
+  "echauffement": 5,
+  "statuts": [
+   "refus"
+  ],
+  "codes_http": [
+   400
+  ],
+  "codes_refus": [
+   "COMMANDE_INCONNUE"
+  ],
+  "tous_refus": true,
+  "code_http": 400,
+  "refus_code": "COMMANDE_INCONNUE",
+  "refus_stable": true,
+  "sans_exception": true,
+  "latence_ms": {
+   "n": 50,
+   "min": 0.003,
+   "moyenne": 0.003,
+   "p50": 0.003,
+   "p95": 0.004,
+   "max": 0.01
+  },
+  "etablit": "La commande inconnue rend un refus COMMANDE_INCONNUE (statut refus, code HTTP 400) sans lever d'exception sur tous les échantillons. Le contrôle établit que le chronomètre mesure bien un appel réel du routeur, que le chemin de refus est stable et borné, et qu'une réponse de refus reste distinguable en coût des commandes utiles."
+ },
+ "serveur": {
+  "hote": "127.0.0.1",
+  "port": 24407,
+  "thread_arrete": true,
+  "socket_ferme": true,
+  "arret_propre": true
+ },
+ "limites_nommees": [
+  "pas de test de charge longue : rafales courtes (50 appels routeur, 30 GET et 20 POST HTTP)",
+  "pas de réseau : serveur éphémère sur 127.0.0.1 uniquement (boucle locale)",
+  "machine partagée : latences indicatives, non comparables entre machines",
+  "pas de GPU : mesures CPU seul",
+  "pas de cache chaud/froid séparé : même processus et même état mémoire après échauffement"
+ ]
+}

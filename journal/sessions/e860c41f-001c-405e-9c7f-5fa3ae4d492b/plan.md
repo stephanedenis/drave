@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 13:00 EST
+- **Heartbeat** : 2026-12-16 13:20 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -151,3 +151,14 @@
 
 - **Bilan complet** : [`plan-autonome.md`](plan-autonome.md) § 5 — A1–A12 livrés, mesurés, commités ; 13 portes I vertes, empaquetage 12/12, docs/état/backlog verts.
 - **Aucun fichier de l'autre session modifié** ; seuls les fichiers partagés `roadmap`/`en-cours` touchés en passes courtes.
+
+## Vague 2 — intégration partielle (13:15)
+
+- **A14** socle : persistance durcie (flock/fsync/0600/dédup, 2 processus 32 ids, 5 tests) ; portes socle/promotion/i12 vertes.
+- **A15** validation.py + test ; **A16** UI exemples/statut/jeton ; **A18** 3 modèles DRVM négatifs (16 appels chacun) ; **A19** perf (p50 0,005–0,490 ms, HTTP 1,15/1,39 ms) ; **A23** test intégration (3 tests) + correctif détection HTML par préfixe.
+- **Encore en cours** : A13 (console typée), A20 (propriétés/fuzz).
+
+## Vague 2 — A13 intégré (13:15)
+
+- **A13** console typée étendue : executeur, socle (6), promotion (2), session (7) ; 5 tests de parité ; `porte-interfaces` et `porte-i10b-parite` vertes ; guide mis à jour.
+- **A20** relancé en 3 sous-agents ciblés : A20a propriétés formats, A20b propriétés noyau, A24 schémas de toutes les commandes.

@@ -88,3 +88,23 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
 - [`tools/interfaces/mesure_interfaces.py`](../tools/interfaces/mesure_interfaces.py) — mesure.
 - [`tools/tests/interactions/test_interfaces.py`](../tools/tests/interactions/test_interfaces.py) — tests.
 - [`tools/porte-interfaces.sh`](../tools/porte-interfaces.sh) — porte I10 (+ I11).
+
+
+## Extensions A15/A16/A19/A23 (16/12)
+
+- **A15** : module `tools/interactions/validation.py` (mini-validateur JSON Schema stdlib :
+  type/const/enum/required/properties/additionalProperties/items/pattern/minimum/maximum/oneOf),
+  CLI `--liste`/`--fichier`, tests `test_validation_schemas.py` (3 tests) en plus de
+  `test_schemas_json.py` ; 16 schémas `drave-*-v1` et enveloppes réelles validés.
+- **A16** : UI étendue — boutons d'exemple Markdown, socle, promotion, session ; statut HTTP
+  et code de refus affichés par `textContent` ; champ jeton `password` non conservé ; sécurité
+  statique 15/15 inchangée (`test_interfaces` vert).
+- **A19** : banc de performance reproductible [`rapport-i10c-performance.md`](rapport-i10c-performance.md) et
+  [`i10c-performance.json`](i10c-performance.json) : 7 commandes en processus (p50 0,005–0,490 ms),
+  HTTP local GET p50 1,147 ms / POST p50 1,392 ms, contrôle négatif 50/50 `COMMANDE_INCONNUE`
+  (0,003 ms), serveur arrêté proprement ; limites : rafales courtes, 127.0.0.1, machine partagée,
+  pas de charge longue.
+- **A23** : test d'intégration bout-en-bout
+  `test_integration_bout_en_bout.py` (3 tests : formats→action→module→schémas ; socle→promotion
+  ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
+  détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).

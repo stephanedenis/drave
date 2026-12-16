@@ -45,6 +45,19 @@ def _commun() -> ParserUsage:
     return p
 
 
+def _json_arg(valeur: str, nom: str) -> Any:
+    try:
+        return json.loads(valeur)
+    except json.JSONDecodeError as exc:
+        print(f"{nom} JSON illisible : {exc}", file=sys.stderr)
+        raise SystemExit(5) from exc
+
+
+def _liste(valeurs: list[list[str]] | None) -> list[str]:
+    """Aplatit une option répétable (`--permission a b --permission c`)."""
+    return [v for groupe in (valeurs or []) for v in groupe]
+
+
 def construire_parseur() -> argparse.ArgumentParser:
     commun = _commun()
     ap = ParserUsage(prog="drave-interactions",
@@ -132,6 +145,86 @@ def construire_parseur() -> argparse.ArgumentParser:
     tra.add_argument("--de", required=True)
     tra.add_argument("--vers", required=True)
     tra.add_argument("--mode", default="auto", choices=("auto", "natif", "professeur", "cascade"))
+
+    exe = sous.add_parser("executeur", help="exécuter une action RSN (permissions, effets)",
+                          parents=[commun])
+    sexe = exe.add_subparsers(dest="sous_executeur", required=True)
+    p = sexe.add_parser("executer", parents=[commun])
+    p.add_argument("--action", required=True, help="action RSN en JSON")
+    p.add_argument("--etat", default=None, help="état d'exécution en JSON")
+    p.add_argument("--permission", action="append", nargs="+", default=None, metavar="PERM",
+                   help="permission accordée (répétable)")
+    p.add_argument("--confirmation", action="store_true")
+    p.add_argument("--budget", type=int, default=None)
+
+    soc = sous.add_parser("socle", help="socle sémantique : registre, décodage, versions",
+                          parents=[commun])
+    ssoc = soc.add_subparsers(dest="sous_socle", required=True)
+    p = ssoc.add_parser("enregistrer", parents=[commun])
+    p.add_argument("texte")
+    p.add_argument("--langue", default=None)
+    p.add_argument("--source", default=None)
+    p = ssoc.add_parser("lire", parents=[commun])
+    p.add_argument("id")
+    p = ssoc.add_parser("decoder", parents=[commun])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--objet", default=None, help="objet neutre en JSON")
+    g.add_argument("--id", default=None, help="identifiant d'objet enregistré")
+    p = ssoc.add_parser("diff", parents=[commun])
+    p.add_argument("--a", required=True, help="objet ou id A en JSON")
+    p.add_argument("--b", required=True, help="objet ou id B en JSON")
+    p = ssoc.add_parser("version", parents=[commun])
+    p.add_argument("--dictionnaire", default=None, help="dictionnaire JSON alternatif")
+    p = ssoc.add_parser("candidats", parents=[commun])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--texte", action="append", nargs="+", default=None, metavar="T",
+                   help="texte à enregistrer (répétable)")
+    g.add_argument("--textes", default=None, help="liste JSON de textes")
+
+    pro = sous.add_parser("promotion", help="détecter et promouvoir les candidats du socle",
+                          parents=[commun])
+    spro = pro.add_subparsers(dest="sous_promotion", required=True)
+    p = spro.add_parser("detecter", parents=[commun])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--texte", action="append", nargs="+", default=None, metavar="T",
+                   help="texte à enregistrer (répétable)")
+    g.add_argument("--textes", default=None, help="liste JSON de textes")
+    p.add_argument("--min-contenus", type=int, default=None)
+    p = spro.add_parser("promouvoir", parents=[commun])
+    g = p.add_mutually_exclusive_group(required=True)
+    g.add_argument("--texte", action="append", nargs="+", default=None, metavar="T",
+                   help="texte à enregistrer (répétable)")
+    g.add_argument("--textes", default=None, help="liste JSON de textes")
+    p.add_argument("--ecart", required=True)
+    p.add_argument("--fait", required=True, help="fait mesuré en JSON")
+    p.add_argument("--cible", choices=("noyau", "nipada"), default=None)
+    p.add_argument("--reference-git", default=None)
+
+    ses = sous.add_parser("session", help="sessions multi-utilisateur (interaction/executeur)",
+                          parents=[commun])
+    sses = ses.add_subparsers(dest="sous_session", required=True)
+    p = sses.add_parser("creer", parents=[commun])
+    p.add_argument("--genre", choices=("interaction", "executeur"), default="interaction")
+    p.add_argument("--permission", action="append", nargs="+", default=None, metavar="P",
+                   help="permission de session (répétable)")
+    p.add_argument("--max-noeuds", type=int, default=50)
+    p.add_argument("--ttl", type=float, default=None, help="TTL en secondes")
+    p.add_argument("--etat", default=None, help="état initial JSON (genre executeur)")
+    p = sses.add_parser("lister", parents=[commun])
+    p = sses.add_parser("evenement", parents=[commun])
+    p.add_argument("--session-id", required=True)
+    p.add_argument("--evenement", required=True, help="événement JSON")
+    p = sses.add_parser("executer", parents=[commun])
+    p.add_argument("--session-id", required=True)
+    p.add_argument("--action", required=True, help="action RSN en JSON")
+    p.add_argument("--contexte", default=None, help="contexte d'exécution JSON")
+    p = sses.add_parser("annuler", parents=[commun])
+    p.add_argument("--session-id", required=True)
+    p.add_argument("--execution-id", required=True)
+    p = sses.add_parser("audit", parents=[commun])
+    p.add_argument("--session-id", required=True)
+    p = sses.add_parser("fermer", parents=[commun])
+    p.add_argument("--session-id", required=True)
 
     ex = sous.add_parser("exec", help="exécuter une requête drave.commande JSON", parents=[commun])
     ex.add_argument("--requete", required=True, help="requête JSON")
@@ -237,6 +330,90 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
     if cmd == "traduire":
         return _requete("traduire", {"texte": args.texte, "de": args.de,
                                      "vers": args.vers, "mode": args.mode})
+    if cmd == "executeur" and args.sous_executeur == "executer":
+        p: dict[str, Any] = {
+            "action": _json_arg(args.action, "action"),
+            "permissions": _liste(args.permission),
+            "confirmation": bool(args.confirmation),
+        }
+        if args.etat is not None:
+            p["etat"] = _json_arg(args.etat, "état")
+        if args.budget is not None:
+            p["budget"] = args.budget
+        return _requete("executeur.executer", p)
+    if cmd == "socle":
+        ss = args.sous_socle
+        if ss == "enregistrer":
+            p = {"texte": args.texte}
+            if args.langue is not None:
+                p["langue"] = args.langue
+            if args.source is not None:
+                p["source"] = args.source
+            return _requete("socle.enregistrer", p)
+        if ss == "lire":
+            return _requete("socle.lire", {"id": args.id})
+        if ss == "decoder":
+            if args.id is not None:
+                return _requete("socle.decoder", {"objet": args.id})
+            return _requete("socle.decoder", {"objet": _json_arg(args.objet, "objet")})
+        if ss == "diff":
+            return _requete("socle.diff", {"a": _json_arg(args.a, "a"),
+                                           "b": _json_arg(args.b, "b")})
+        if ss == "version":
+            p = {}
+            if args.dictionnaire is not None:
+                p["dictionnaire"] = _json_arg(args.dictionnaire, "dictionnaire")
+            return _requete("socle.version", p)
+        if ss == "candidats":
+            textes = (_json_arg(args.textes, "textes") if args.textes is not None
+                      else _liste(args.texte))
+            return _requete("socle.candidats", {"textes": textes})
+    if cmd == "promotion":
+        sp = args.sous_promotion
+        textes = (_json_arg(args.textes, "textes") if args.textes is not None
+                  else _liste(args.texte))
+        if sp == "detecter":
+            p = {"textes": textes}
+            if args.min_contenus is not None:
+                p["min_contenus"] = args.min_contenus
+            return _requete("promotion.detecter", p)
+        if sp == "promouvoir":
+            p = {"textes": textes, "ecart": args.ecart,
+                 "fait": _json_arg(args.fait, "fait")}
+            if args.cible is not None:
+                p["cible"] = args.cible
+            if args.reference_git is not None:
+                p["reference_git"] = args.reference_git
+            return _requete("promotion.promouvoir", p)
+    if cmd == "session":
+        ss = args.sous_session
+        if ss == "creer":
+            p = {"genre": args.genre, "permissions": _liste(args.permission),
+                 "max_noeuds": args.max_noeuds}
+            if args.ttl is not None:
+                p["ttl_s"] = args.ttl
+            if args.etat is not None:
+                p["etat"] = _json_arg(args.etat, "état")
+            return _requete("session.creer", p)
+        if ss == "lister":
+            return _requete("session.lister", {})
+        if ss == "evenement":
+            return _requete("session.evenement", {
+                "session_id": args.session_id,
+                "evenement": _json_arg(args.evenement, "événement")})
+        if ss == "executer":
+            p = {"session_id": args.session_id,
+                 "action": _json_arg(args.action, "action")}
+            if args.contexte is not None:
+                p["contexte"] = _json_arg(args.contexte, "contexte")
+            return _requete("session.executer", p)
+        if ss == "annuler":
+            return _requete("session.annuler", {
+                "session_id": args.session_id, "execution_id": args.execution_id})
+        if ss == "audit":
+            return _requete("session.audit", {"session_id": args.session_id})
+        if ss == "fermer":
+            return _requete("session.fermer", {"session_id": args.session_id})
     if cmd == "exec":
         try:
             return json.loads(args.requete)
@@ -336,7 +513,10 @@ def shell(json_mode: bool = False) -> int:
         if jetons[0] in ("aide", "help"):
             print("commandes : sante, version, capacites, format lire|rendre|miroir|detecte, "
                   "action interpreter, module route|substituer, interaction rejouer, "
-                  "morpion lire|coup|decision, maths calculer|deriver|resoudre, traduire, exec, quitter")
+                  "morpion lire|coup|decision, maths calculer|deriver|resoudre, traduire, "
+                  "executeur executer, socle enregistrer|lire|decoder|diff|version|candidats, "
+                  "promotion detecter|promouvoir, "
+                  "session creer|lister|evenement|executer|annuler|audit|fermer, exec, quitter")
             continue
         try:
             args = parseur.parse_args(jetons)

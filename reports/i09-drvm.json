@@ -108,5 +108,129 @@
   "hors_domaine_n2": true,
   "hors_domaine_n3": true
  },
- "classique_gagne_partout": true
+ "classique_gagne_partout": true,
+ "modeles": {
+  "schema": "drave.mesure.drvm_modeles",
+  "version": 1,
+  "modeles": [
+   {
+    "modele": "work/n2h/base-propre.drvm",
+    "disponible": true,
+    "inspect": {
+     "version": 0,
+     "blocs": 19,
+     "tenseurs": 126,
+     "payload_octets": 47259392
+    },
+    "ab": [
+     {
+      "tache": "N1 format",
+      "n": 4,
+      "classique": 1.0,
+      "neuronal": 0.5,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     },
+     {
+      "tache": "N2 classe",
+      "n": 2,
+      "classique": 1.0,
+      "neuronal": 0.5,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     },
+     {
+      "tache": "N3 politique",
+      "n": 2,
+      "classique": 1.0,
+      "neuronal": 0.5,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     }
+    ],
+    "appels": 16,
+    "phi_invariant": true
+   },
+   {
+    "modele": "work/n2k/base-multi.drvm",
+    "disponible": true,
+    "inspect": {
+     "version": 0,
+     "blocs": 19,
+     "tenseurs": 126,
+     "payload_octets": 47259392
+    },
+    "ab": [
+     {
+      "tache": "N1 format",
+      "n": 4,
+      "classique": 1.0,
+      "neuronal": 0.25,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     },
+     {
+      "tache": "N2 classe",
+      "n": 2,
+      "classique": 1.0,
+      "neuronal": 1.0,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     },
+     {
+      "tache": "N3 politique",
+      "n": 2,
+      "classique": 1.0,
+      "neuronal": 0.5,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     }
+    ],
+    "appels": 16,
+    "phi_invariant": true
+   },
+   {
+    "modele": "work/n2j/base-nonambigu.drvm",
+    "disponible": true,
+    "inspect": {
+     "version": 0,
+     "blocs": 19,
+     "tenseurs": 126,
+     "payload_octets": 47259392
+    },
+    "ab": [
+     {
+      "tache": "N1 format",
+      "n": 4,
+      "classique": 1.0,
+      "neuronal": 0.75,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     },
+     {
+      "tache": "N2 classe",
+      "n": 2,
+      "classique": 1.0,
+      "neuronal": 0.5,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     },
+     {
+      "tache": "N3 politique",
+      "n": 2,
+      "classique": 1.0,
+      "neuronal": 1.0,
+      "gagnant": "classique",
+      "verdict": "négatif écrit : le classique reste"
+     }
+    ],
+    "appels": 16,
+    "phi_invariant": true
+   }
+  ],
+  "controles": {
+   "aucun_ne_bat_classique": true,
+   "blocages_nommes": true
+  }
+ }
 }

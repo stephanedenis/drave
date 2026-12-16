@@ -210,3 +210,5 @@ disponibles) ; **I12** reste différé par conception.
 **A4 (16/12)** : parité étendue console/API **27/27** commandes (sur 34 ; 7 `session.*` exclues, mesurées I12), refus/dépendances **9/9** (400 usage / 422 métier / 503 dépendance), sécurité 15/15 ; fiche [`rapport-i10b-parite-etendue.md`](../../reports/rapport-i10b-parite-etendue.md).
 
 **A6 (16/12)** : 4ᵉ format pilote `markdown` (titre `#`, paragraphes `>`, liste `-`, échappement console) et module `format.markdown` ; I01 96/96 miroirs, invariance 24/24, sonde format 0,25 ; I05 7 modules, routes 7/7, domaines 7/7, substitutions 9/9 ; I07 12×4=48 surfaces (sonde 0,25), robustesse 60×4=240 (0,25) ; I09 φ 12/12 sur 4 formats.
+
+**Vague 2 (16/12)** : A13 console typée (executeur/socle/promotion/session, 5 tests de parité), A14 persistance socle durcie (flock/fsync/0600/dédup, 2 processus 32 ids), A15 validateur JSON Schema (`validation.py`), A16 UI étendue (exemples/statut/jeton), A18 3 modèles DRVM négatifs, A19 performance (p50 0,005–0,490 ms, HTTP 1,15/1,39 ms), A23 intégration bout-en-bout + correctif détection HTML par préfixe.

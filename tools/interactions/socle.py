@@ -20,8 +20,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import fcntl
 import hashlib
 import json
+import os
 import pathlib
 import re
 import sys
@@ -44,6 +46,37 @@ CLES_OBJET = {"schema", "version", "id", "sha256", "corps", "annotation", "prove
 CLES_CORPS = {"type", "codec", "unites", "patchs"}
 CLES_PATCH = {"position", "ecart", "raison", "contenu"}
 TOKEN_RE = re.compile(r"\w+|[^\w\s]|\s+", re.UNICODE)
+
+
+def _lire_lignes_jsonl(texte: str, origine: str) -> dict[str, dict]:
+    """Analyse un JSONL du socle ; toute ligne non conforme est un refus nommé."""
+    objets: dict[str, dict] = {}
+    for numero, ligne in enumerate(texte.splitlines(), start=1):
+        if not ligne.strip():
+            continue
+        try:
+            obj = json.loads(ligne)
+        except json.JSONDecodeError as exc:
+            raise Refus("SOCLE_CORROMPU",
+                        f"{origine} ligne {numero} illisible : {exc}") from exc
+        if not isinstance(obj, dict) or not isinstance(obj.get("id"), str) or not obj["id"]:
+            raise Refus("SOCLE_CORROMPU",
+                        f"{origine} ligne {numero} : objet JSON sans id textuel")
+        objets[obj["id"]] = obj
+    return objets
+
+
+def _lire_fd(fd: int) -> bytes:
+    """Lit tout le contenu d'un descripteur sans modifier son offset (lecture sous verrou)."""
+    morceaux: list[bytes] = []
+    pos = 0
+    while True:
+        bloc = os.pread(fd, 65536, pos)
+        if not bloc:
+            break
+        morceaux.append(bloc)
+        pos += len(bloc)
+    return b"".join(morceaux)
 
 
 def valide_dictionnaire(dico: Any) -> dict:
@@ -120,7 +153,17 @@ def _diff(a: Any, b: Any, chemin: str = "corps") -> list[dict]:
 
 
 class Socle:
-    """Registre d'objets neutres + dictionnaire versionné + patchs (en mémoire ou fichier)."""
+    """Registre d'objets neutres + dictionnaire versionné + patchs (en mémoire ou fichier).
+
+    Persistance JSONL (une ligne = un objet JSON, `id = sha256 du corps`) : l'ajout se fait
+    sous verrou inter-processus `fcntl.flock` exclusif, après relecture du fichier sous le
+    même verrou pour dédupliquer ; la ligne complète est écrite en un seul `os.write` (mode
+    `0600`), suivie d'un `os.fsync` avant retour. En cas d'échec d'écriture, le fichier est
+    tronqué à sa taille antérieure pour ne jamais laisser de ligne partielle. Une ligne
+    illisible ou corrompue (JSON invalide, objet sans id, UTF-8 invalide) donne un **refus
+    nommé** `SOCLE_CORROMPU` (jamais d'ignorance silencieuse) ; un échec d'E/S d'écriture donne
+    `SOCLE_ECRITURE`. La lecture initiale se fait sous verrou partagé.
+    """
 
     def __init__(self, dictionnaire: dict | None = None,
                  chemin: pathlib.Path | str | None = None) -> None:
@@ -135,11 +178,85 @@ class Socle:
         for i, token in enumerate(self.dictionnaire["nipada"]["contenus"]):
             self._map[token] = {"source": "nipada", "indice": i}
         if self.chemin and self.chemin.exists():
-            for ligne in self.chemin.read_text(encoding="utf-8").splitlines():
-                if ligne.strip():
-                    obj = json.loads(ligne)
-                    if isinstance(obj, dict) and isinstance(obj.get("id"), str):
-                        self._objets[obj["id"]] = obj
+            self._objets = self._charger_fichier()
+
+    def _charger_fichier(self) -> dict[str, dict]:
+        """Lit le JSONL sous verrou partagé ; refuse nommément toute ligne illisible."""
+        assert self.chemin is not None
+        try:
+            with self.chemin.open("r", encoding="utf-8") as f:
+                fcntl.flock(f.fileno(), fcntl.LOCK_SH)
+                try:
+                    texte = f.read()
+                finally:
+                    fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+        except UnicodeDecodeError as exc:
+            raise Refus("SOCLE_CORROMPU",
+                        f"{self.chemin} illisible en UTF-8 : {exc}") from exc
+        except OSError as exc:
+            raise Refus("SOCLE_CORROMPU",
+                        f"{self.chemin} illisible : {exc}") from exc
+        return _lire_lignes_jsonl(texte, str(self.chemin))
+
+    def _ajouter_persistant(self, obj: dict) -> bool:
+        """Ajoute l'objet au JSONL sous verrou exclusif ; rend True s'il a été écrit.
+
+        Sous le verrou, le fichier est relu et analysé : un id déjà présent rend False sans
+        réécriture (déduplication entre processus et entre instances). Les objets ajoutés
+        par d'autres processus sont fusionnés dans `self._objets`.
+        """
+        assert self.chemin is not None
+        try:
+            self.chemin.parent.mkdir(parents=True, exist_ok=True)
+            fd = os.open(self.chemin, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o600)
+        except OSError as exc:
+            raise Refus("SOCLE_ECRITURE",
+                        f"ouverture du socle impossible : {exc}") from exc
+        try:
+            try:
+                os.fchmod(fd, 0o600)
+                fcntl.flock(fd, fcntl.LOCK_EX)
+                try:
+                    brut = _lire_fd(fd)
+                    try:
+                        contenu = brut.decode("utf-8")
+                    except UnicodeDecodeError as exc:
+                        raise Refus("SOCLE_CORROMPU",
+                                    f"{self.chemin} illisible en UTF-8 : {exc}") from exc
+                    existants = _lire_lignes_jsonl(contenu, str(self.chemin))
+                    for oid, existant in existants.items():
+                        self._objets.setdefault(oid, existant)
+                    if obj["id"] in existants:
+                        return False
+                    ligne = json.dumps(obj, ensure_ascii=False, sort_keys=True,
+                                       separators=(",", ":")) + "\n"
+                    charge = ligne.encode("utf-8")
+                    if brut and not brut.endswith(b"\n"):
+                        charge = b"\n" + charge
+                    taille_avant = os.fstat(fd).st_size
+                    try:
+                        n = os.write(fd, charge)
+                        if n != len(charge):
+                            raise OSError(f"écriture partielle ({n}/{len(charge)} octets)")
+                        os.fsync(fd)
+                    except OSError:
+                        try:
+                            os.ftruncate(fd, taille_avant)
+                            os.fsync(fd)
+                        except OSError:
+                            pass
+                        raise
+                    self._objets[obj["id"]] = obj
+                    return True
+                finally:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+            except Refus:
+                raise
+            except OSError as exc:
+                raise Refus("SOCLE_ECRITURE",
+                            f"écriture du socle impossible : {exc}") from exc
+        finally:
+            os.close(fd)
 
     # -- enveloppe ---------------------------------------------------------
     def _env(self, operation: str, ok: bool, **champs: Any) -> dict:
@@ -207,14 +324,12 @@ class Socle:
                     source: str | None = None) -> dict:
         try:
             obj = self.encoder(texte, langue=langue, source=source)
-            nouveau = obj["id"] not in self._objets
-            if nouveau:
-                self._objets[obj["id"]] = obj
-                if self.chemin:
-                    self.chemin.parent.mkdir(parents=True, exist_ok=True)
-                    with self.chemin.open("a", encoding="utf-8") as f:
-                        f.write(json.dumps(obj, ensure_ascii=False, sort_keys=True,
-                                           separators=(",", ":")) + "\n")
+            if self.chemin:
+                nouveau = self._ajouter_persistant(obj)
+            else:
+                nouveau = obj["id"] not in self._objets
+                if nouveau:
+                    self._objets[obj["id"]] = obj
             n_patchs = len(obj["corps"]["patchs"])
             return self._env("enregistrer", True, objet=obj, patchs=n_patchs,
                              candidat=n_patchs > 0, texte=texte,

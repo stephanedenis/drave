@@ -45,6 +45,24 @@ prompt ; mais **sans tête entraînée dans le DRVM**, ces caractéristiques ne 
 classique exact (détecteur de format, Naïve Bayes, minimax) sur ces petites tâches. C'est un
 **négatif honnête** : le classique reste, et le banc A/B est prêt pour une vraie tête native.
 
+## A18 — trois modèles DRVM réels comparés (16/12)
+
+`tools/interactions/drvm_modeles.py` rejoue le même banc A/B (N1 format, N2 classe, N3
+politique) sur trois modèles DRVM de `work/` (16 appels DRVM chacun, même corpus déterministe) :
+
+| modèle | N1 format (classique vs DRVM) | N2 classe | N3 politique |
+|---|---:|---:|---:|
+| `n2h/base-propre.drvm` | 1,0 vs **0,5** | 1,0 vs **0,5** | 1,0 vs **0,5** |
+| `n2k/base-multi.drvm` | 1,0 vs **0,25** | 1,0 vs **1,0** | 1,0 vs **0,5** |
+| `n2j/base-nonambigu.drvm` | 1,0 vs **0,75** | 1,0 vs **0,5** | 1,0 vs **1,0** |
+
+**Contrôles** : `aucun_ne_bat_classique = true`, `blocages_nommes = true` ; les trois modèles
+sont chargés par `--drvm-forward` (top-5 logits), aucun ne bat le classique sur ces tâches
+(égalités N2/N3 comptées classique). Limites : le corpus reste minuscule (même 1+1 doc / 2+2
+docs / 3+2 états), les features sont les top-5 logits seulement, et aucune tête n'est entraînée
+dans le DRVM ; `torch` absent. Les modèles plus gros/plus récents ne changent pas le verdict
+sur ce banc ; le fichier JSON [`i09-drvm.json`](i09-drvm.json) porte la section `modeles`.
+
 ## Les contrôles négatifs
 
 - **binaire ou modèle absent** → `MOTEUR_DRVM_ABSENT` nommé dans le JSON (la porte reste verte
@@ -90,4 +108,4 @@ python3 -m tools.interactions.natif_multisurface --mesure reports/i09-drvm.json
 - [`tools/interactions/natif_multisurface.py`](../tools/interactions/natif_multisurface.py) — `PortDRVM` + banc A/B.
 - [`tools/tests/interactions/test_natif_multisurface.py`](../tools/tests/interactions/test_natif_multisurface.py) — tests DRVM (port, déterminisme, inspection).
 - [`tools/porte-natif-multisurface.sh`](../tools/porte-natif-multisurface.sh) — porte I09 (partielle).
-- [`reports/i09-drvm.json`](i09-drvm.json) — JSON brut (16 appels DRVM).
+- [`reports/i09-drvm.json`](i09-drvm.json) — JSON brut (16 appels DRVM + section `modeles` A18).

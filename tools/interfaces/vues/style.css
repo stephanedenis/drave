@@ -6,4 +6,6 @@ button { padding: .4rem .8rem; margin: .3rem .3rem .3rem 0; }
 pre { background: rgba(127,127,127,.12); padding: .7rem; overflow: auto; border-radius: 6px; }
 label { display: block; margin-bottom: .3rem; font-weight: 600; }
 .note { opacity: .75; font-size: .9rem; }
+.statut { margin: .3rem 0; font-family: ui-monospace, monospace; font-size: .9rem; opacity: .85; }
+input[type="password"] { padding: .35rem; min-width: 16rem; margin-bottom: .4rem; }
 code { font-family: ui-monospace, monospace; }

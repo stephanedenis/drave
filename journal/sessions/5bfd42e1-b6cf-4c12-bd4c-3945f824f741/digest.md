@@ -21619,3 +21619,65 @@ pas 6500 · perte 0.0054 · 967s
 ⏵ Attente (6 min) — résultats réels en cours
 
 - **bash** `{"command": "sleep 360; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_reel_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for … [193 caractères tronqués]`
+
+  ```
+13:05:02
+[2026-12-16 12:41:50] grand nat1 : fin
+[2026-12-16 12:42:33] === chaîne réelle : début ===
+[2026-12-16 12:42:33] reel0 : début
+[2026-12-16 12:42:33] reel1 : début
+[2026-12-16 12:55:57] sft q28_reel_only ok
+[2026-12-16 13:02:31] sft q28_reel_mix ok
+[2026-12-16 13:03:30] eval q28_reel_only_naturel rc=0 }
+[2026-12-16 13:04:13] eval q28_reel_only_reel64 rc=0 }
+q28_reel_only_naturel {'n': 300, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.95, 'f1_faits': 0.0529}
+q28_reel_only_reel64 {'n': 61, 'exact': 6, 'exact_taux': 0.0984, 'parse_taux': 0.9672, 'f1_faits': 0.3028}
+   8968       02:31 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_reel_mix_lr5e5_8000.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/q28_reel_mix_naturel.json --max-octets 280 --device cuda
+   9863       00:49 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_reel_only_lr5e5_8000.pt --data work/n1-neural/corpus_grand/test_random.jsonl --json work/n1-neural/evals/q28_reel_only_template_random.json --max-octets 280 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (4 min) — fin des évaluations réelles
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_reel_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for … [197 caractères tronqués]`
+
+  ```
+13:09:09
+[2026-12-16 12:42:33] reel1 : début
+[2026-12-16 12:55:57] sft q28_reel_only ok
+[2026-12-16 13:02:31] sft q28_reel_mix ok
+[2026-12-16 13:03:30] eval q28_reel_only_naturel rc=0 }
+[2026-12-16 13:04:13] eval q28_reel_only_reel64 rc=0 }
+[2026-12-16 13:06:33] eval q28_reel_only_template_random rc=0 }
+[2026-12-16 13:08:24] eval q28_reel_only_template_lexical rc=0 }
+[2026-12-16 13:08:24] reel1 : fin
+q28_reel_only_naturel {'n': 300, 'exact': 0, 'exact_taux': 0.0, 'parse_taux': 0.95, 'f1_faits': 0.0529}
+q28_reel_only_reel64 {'n': 61, 'exact': 6, 'exact_taux': 0.0984, 'parse_taux': 0.9672, 'f1_faits': 0.3028}
+q28_reel_only_template_lexical {'n': 200, 'exact': 20, 'exact_taux': 0.1, 'parse_taux': 0.985, 'f1_faits': 0.3192}
+q28_reel_only_template_random {'n': 200, 'exact': 27, 'exact_taux': 0.135, 'parse_taux': 0.98, 'f1_faits': 0.3383}
+   8968       06:38 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_reel_mix_lr5e5_8000.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/q28_reel_mix_naturel.json --max-octets 280 --device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (4 min) — fin des évaluations du modèle réel mixte
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_reel_mix_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) … [194 caractères tronqués]`
+
+  ```
+13:13:16
+[2026-12-16 13:02:31] sft q28_reel_mix ok
+[2026-12-16 13:03:30] eval q28_reel_only_naturel rc=0 }
+[2026-12-16 13:04:13] eval q28_reel_only_reel64 rc=0 }
+[2026-12-16 13:06:33] eval q28_reel_only_template_random rc=0 }
+[2026-12-16 13:08:24] eval q28_reel_only_template_lexical rc=0 }
+[2026-12-16 13:08:24] reel1 : fin
+   8968       10:45 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_reel_mix_lr5e5_8000.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/q28_reel_mix_naturel.json --max-octets 280 --device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — résultats finaux du modèle réel mixte
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_reel_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for … [196 caractères tronqués]`

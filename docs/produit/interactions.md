@@ -65,6 +65,13 @@ python3 -m tools.interfaces.console --json exec --requete '{"commande":"socle.en
 python3 -m tools.interfaces.console --json exec --requete '{"commande":"promotion.detecter","params":{"textes":["Le dragon dort.","Le dragon mange."]}}'
 ```
 
+**Console typée étendue (A13)** : les modules I04/I06/I08 et les sessions ont leurs
+sous-commandes typées, équivalentes au routeur et à `exec` :
+`executeur executer --action JSON [--etat JSON] [--permission PERM] [--confirmation] [--budget N]` ;
+`socle enregistrer|lire|decoder|diff|version|candidats` ; `promotion detecter|promouvoir` ;
+`session creer|lister|evenement|executer|annuler|audit|fermer`. Exemple :
+`python3 -m tools.interfaces.console --json socle candidats --texte "Le dragon dort." --texte "Le dragon mange."`
+
 **Liste des commandes** : `sante`, `version`, `capacites`, `format.{lire,rendre,miroir,detecte}`,
 `action.interpreter`, `module.{route,substituer}`, `interaction.rejouer`, `morpion.{lire,coup,decision}`,
 `maths.{calculer,deriver,resoudre}`, `traduire`, `executeur.executer`, `socle.{enregistrer,decoder,diff,version,candidats}`,
@@ -85,8 +92,9 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
 ```
 
 - `GET /` : UI locale (HTML + JS vanilla, **sans CDN**) ; elle appelle uniquement l'API et
-  affiche la réponse, la **RSN** et la **trace** avec `textContent`. Boutons d'exemple :
-  format, action, morpion, maths, traduction.
+  affiche la réponse, la **RSN**, la **trace** et le **statut HTTP** avec `textContent`.
+  Boutons d'exemple : format (HTML), action, morpion, maths, traduction, Markdown, socle,
+  promotion, session ; champ **jeton** `password` non conservé.
 - `GET /api/v1/{sante,version,capacites}` ; `POST /api/v1/commande` avec une requête
   `{schema:"drave.commande", version:1, commande, params}`.
 - **Réponse** `drave.reponse` : `{statut: "ok"|"refus"|"indisponible"|"erreur", resultat, rsn,
@@ -156,6 +164,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_corpus_interactions tools.tests.interactions.test_promotion \
   tools.tests.interactions.test_natif_multisurface
 ```
+
+Validation des schémas : `python3 -m tools.interactions.validation --liste` ou
+`--fichier enveloppe.json` ; tests `test_schemas_json`, `test_validation_schemas`.
 
 Chaque résultat a sa fiche dans [`reports/`](../../reports/) et sa ligne d'état dans
 [`en-cours.md`](../pilotage/en-cours.md) ; les limites sont nommées dans les fiches et dans les

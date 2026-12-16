@@ -92,3 +92,5 @@ python3 -m tools.interactions.formats --mesure reports/i01-formats.json
 - [`tools/interactions/sondes.py`](../tools/interactions/sondes.py) — sondes Naïve Bayes.
 - [`tools/tests/interactions/test_formats.py`](../tools/tests/interactions/test_formats.py) — 6 tests.
 - [`tools/porte-format.sh`](../tools/porte-format.sh) — porte I01.
+
+**Correctif A23 (16/12)** : `Html.score_detection` regarde désormais le **préfixe** de la surface (`<!doctype`, `<html`, `<h1`, `<p`) au lieu de chercher `<html` n'importe où ; un JSON contenant la chaîne `<html>` était auparavant détecté comme HTML (0,9 > 0,85). Test d'intégration et `test_formats` verts.

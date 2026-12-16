@@ -1,7 +1,7 @@
 # I10 — Routeur de commandes et interfaces console, API, UI
 
 > **Statut** : mesurée · **Priorité** : P0 · **Programme** : I · **Dépend de** : I01, I02, I03
-> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell ; **A4** [`rapport-i10b-parite-etendue.md`](../../../reports/rapport-i10b-parite-etendue.md) — parité étendue **27/27** commandes, refus/dépendances **9/9** (400/422/503), sécurité 15/15, `socle.lire` persistant
+> **Ligne de roadmap** : I0.5 · **Résultat** : [`rapport-i10-interfaces.md`](../../../reports/rapport-i10-interfaces.md) — parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell ; **A4** [`rapport-i10b-parite-etendue.md`](../../../reports/rapport-i10b-parite-etendue.md) — parité étendue **27/27** commandes, refus/dépendances **9/9** (400/422/503), sécurité 15/15, `socle.lire` persistant ; **A19** [`rapport-i10c-performance.md`](../../../reports/rapport-i10c-performance.md) — p50 0,005–0,490 ms en processus, HTTP 1,147/1,392 ms, refus 50/50 ; **A16** UI exemples Markdown/socle/promotion/session + statut HTTP ; **A13** console typée étendue (executeur/socle/promotion/session, 5 tests de parité) ; **A15** `validation.py` ; **A23** test d'intégration bout-en-bout
 > **Résumé** : Un seul routeur de commandes derrière trois adaptateurs — console/REPL, API HTTP JSON et UI HTML/JS — avec parité stricte, refus nommés et zéro dépendance.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [trace](../../theorie/glossaire/entrees/trace.md)
 

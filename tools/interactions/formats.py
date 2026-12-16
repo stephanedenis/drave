@@ -204,8 +204,10 @@ class Html(FormatBase):
     id = "html"
 
     def score_detection(self, surface: str) -> float:
-        bas = surface.lower()
-        if "<html" in bas or "<!doctype" in bas or "<h1" in bas or "<p>" in bas or "<p " in bas:
+        # La détection regarde le début de la surface : un contenu qui contient
+        # « <html » (dans un JSON ou un Markdown) ne doit pas être pris pour du HTML.
+        bas = surface.lstrip().lower()
+        if bas.startswith(("<!doctype", "<html", "<h1", "<p")):
             return 0.9
         return 0.0
 
