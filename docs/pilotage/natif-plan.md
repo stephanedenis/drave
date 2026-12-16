@@ -165,7 +165,7 @@ Fiches : [`rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-nati
 
 **q28 142 M, SFT surface → `RSN1`** sur corpus synthétique (4 gabarits, 3 200 / 9 639 paires) :
 **100 % exact (1000/1000)** en aléatoire et **99,28 % (1382/1392)** en lexical (mots tenus,
-lr 5e-5, 16 000 pas) ; lr 1e-4 8 000 pas : **992/1000 (99,2 %)** aléatoire et
+lr 5e-5, 16 000 pas ; graine 2 : 400/400 et 397/400) ; lr 1e-4 8 000 pas : **992/1000 (99,2 %)** aléatoire et
 **1342/1392 (96,4 %)** lexical ; **gabarit `est_lieu` tenu : 83,5 %** ; **5ᵉ gabarit `trans_lieu`
 (4 faits) : 99,4 %** ; bout en bout **N1 neural → N2 → N3 : 400/400 (100 %)** ; sans SFT : 0/50.
 **N3 neural direct (question → réponse) : ~15 %** (q28/34 M) contre **100 %** pour le N3 symbolique :

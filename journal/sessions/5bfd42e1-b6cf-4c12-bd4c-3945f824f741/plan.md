@@ -94,5 +94,5 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 
 ## N1 neural q28 — résultat (nuit 15→16/12)
 
-- **q28** SFT surface → `RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5 16k) ; lr 1e-4 8k **992/1000** / **1342/1392** ; gabarit tenu **83,5 %** ; 5ᵉ gabarit **99,4 %** ; bout en bout N1 neural→N2/N3 **400/400** ; base sans SFT **0/50**. **N3 neural direct ~15 %** vs N3 symbolique 100 % → garder N2/N3 symboliques.
+- **q28** SFT surface → `RSN1` : **100 % (1000/1000)** aléatoire, **99,28 % (1382/1392)** lexical (lr 5e-5 16k ; graine 2 : 400/400, 397/400) ; lr 1e-4 8k **992/1000** / **1342/1392** ; gabarit tenu **83,5 %** ; 5ᵉ gabarit **99,4 %** ; bout en bout N1 neural→N2/N3 **400/400** ; base sans SFT **0/50** ; hors gabarits **2/61** (phrases réelles riches). **N3 neural direct ~15 %** vs N3 symbolique 100 % → garder N2/N3 symboliques.
 - Fiche `reports/rapport-n1-neural.md`, JSON `reports/n1-neural.json` ; docs/état/roadmap/plan natif/guide mis à jour ; test 3/3 dans `porte-trois-niveaux`.

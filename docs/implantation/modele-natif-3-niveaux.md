@@ -133,7 +133,7 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
   pas reconstruit (28/64) et le format RSN v1 fuit la surface (fiche N1).
 - **N1 neural mesuré à côté (16/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
   99,28 % lexical 1382/1392 à lr 5e-5 16k ; 8k 99,2 / 96,4 % ; bout en bout N1 neural → N2/N3 400/400) ;
-  le N3 neural direct reste à ~15 %, donc N2/N3 restent symboliques ; voir
+  le N3 neural direct reste à ~15 % et **hors gabarits 2/61** sur les phrases réelles riches, donc N2/N3 restent symboliques ; voir
   [`n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) et la fiche [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).
   N1 classique reste le bloc par défaut ; le natif `drave-n0` q28 garde sa porte propre 2,6835.
 - **Questions naturelles** : quatre gabarits déterministes, pas une NLU générale.

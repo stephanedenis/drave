@@ -655,6 +655,17 @@
    "duree_s": 1871.4,
    "maxlen": 224
   },
+  "q28_grand_lr5e5_16000_s2.pt": {
+   "init": "work/nuit-26-11/q28.pt",
+   "train": "work/n1-neural/corpus_grand/train.jsonl",
+   "pas": 16000,
+   "lot": 4,
+   "lr": 5e-05,
+   "seed": 2,
+   "paires": 9639,
+   "duree_s": 1720.0,
+   "maxlen": 224
+  },
   "q28_l1_4000.pt": {
    "init": "work/nuit-26-11/q28.pt",
    "train": "work/n1-neural/corpus/train.jsonl",
@@ -2864,6 +2875,141 @@
     }
    }
   },
+  "q28_grand_lr5e5_16000_reel64": {
+   "n": 61,
+   "exact": 2,
+   "exact_taux": 0.0328,
+   "parse": 52,
+   "parse_taux": 0.8525,
+   "f1_faits": 0.075,
+   "par_template": {
+    "reel": {
+     "n": 61,
+     "exact": 2,
+     "exact_taux": 0.0328
+    }
+   },
+   "echecs": [
+    {
+     "id": "reel-00",
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|agent=le chat>de;lieu=serveille>de;predicat=de>chat",
+     "parse": true
+    },
+    {
+     "id": "reel-01",
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=l'ai>vu;lieu=au l'homme>avec;predicat=vu>l'ai",
+     "parse": true
+    },
+    {
+     "id": "reel-02",
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>aaaaaaaaaaaalllllle;lieu=dans le parc>aaaalllle;predicat=aalle>femme",
+     "parse": true
+    },
+    {
+     "id": "reel-03",
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=le agent=le agent>pour;lieu=atraperterre le bus>pour;predicat=pour>agent",
+     "parse": true
+    },
+    {
+     "id": "reel-04",
+     "texte": "Il a parlé à Marie de son projet.",
+     "attendu": "RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son projet>parlé;theme=de son projet>parlé",
+     "obtenu": "RSN1|agent=le la larlé>à larie;lieu=de son projet>à larie;predicat=à larie>larlé",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_lr5e5_16000_s2_lexical": {
+   "n": 400,
+   "exact": 397,
+   "exact_taux": 0.9925,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9974,
+   "par_template": {
+    "intr_lieu": {
+     "n": 116,
+     "exact": 115,
+     "exact_taux": 0.9914
+    },
+    "trans": {
+     "n": 117,
+     "exact": 116,
+     "exact_taux": 0.9915
+    },
+    "est_lieu": {
+     "n": 114,
+     "exact": 113,
+     "exact_taux": 0.9912
+    },
+    "intr": {
+     "n": 53,
+     "exact": 53,
+     "exact_taux": 1.0
+    }
+   },
+   "echecs": [
+    {
+     "id": "test_lexical-00294",
+     "texte": "Le jardinier part au village.",
+     "attendu": "RSN1|agent=le jardinier>part;lieu=au village>part;predicat=part>jardinier",
+     "obtenu": "RSN1|agent=le jardin>part;lieu=au village>part;predicat=part>jardinier",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-00599",
+     "texte": "Le capitaine donne l'école.",
+     "attendu": "RSN1|agent=le capitaine>donne;patient=l'école>capitaine;predicat=donne>capitaine",
+     "obtenu": "RSN1|agent=le capitaine>donne;patient=l'école>capitaine;predicat=done>capitaine",
+     "parse": true
+    },
+    {
+     "id": "test_lexical-01230",
+     "texte": "Le jardinier est dans la grange.",
+     "attendu": "RSN1|agent=le jardinier>est;lieu=dans la grange>est;predicat=est>jardinier",
+     "obtenu": "RSN1|agent=le jardinier>est;lieu=dans la grange>est;predicat=est>jardier",
+     "parse": true
+    }
+   ]
+  },
+  "q28_grand_lr5e5_16000_s2_random": {
+   "n": 400,
+   "exact": 400,
+   "exact_taux": 1.0,
+   "parse": 400,
+   "parse_taux": 1.0,
+   "f1_faits": 1.0,
+   "par_template": {
+    "est_lieu": {
+     "n": 102,
+     "exact": 102,
+     "exact_taux": 1.0
+    },
+    "trans": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    },
+    "intr": {
+     "n": 98,
+     "exact": 98,
+     "exact_taux": 1.0
+    },
+    "intr_lieu": {
+     "n": 100,
+     "exact": 100,
+     "exact_taux": 1.0
+    }
+   }
+  },
   "q28_l1_4000_bebe_random": {
    "n": 200,
    "n1_exact": 194,
@@ -4028,14 +4174,15 @@
   }
  },
  "verdict": {
-  "resume": "q28 142 M apprend N1 surface→RSN1 : 100 % (1000/1000) aléatoire et 99,28 % (1382/1392) lexical en évaluation complète à lr 5e-5 16k ; 99,2 % (992/1000) et 96,4 % (1342/1392) à lr 1e-4 8k ; 5e gabarit trans_lieu 99,4 % ; gabarit tenu 83,5 % ; bout en bout N3 100 % (400/400) ; QA neural direct ~15 % contre 100 % pour le N3 symbolique.",
+  "resume": "q28 142 M apprend N1 surface→RSN1 : 100 % (1000/1000) aléatoire et 99,28 % (1382/1392) lexical en évaluation complète à lr 5e-5 16k (graine 2 : 400/400 et 397/400) ; 99,2 % (992/1000) et 96,4 % (1342/1392) à lr 1e-4 8k ; 5e gabarit trans_lieu 99,4 % ; gabarit tenu 83,5 % ; bout en bout N3 100 % (400/400) ; hors gabarits (61 phrases réelles) : 2/61 exact (3,28 %), 52/61 parsables ; QA neural direct ~15 % contre 100 % pour le N3 symbolique.",
   "controles_negatifs": [
    "q28 sans SFT : 0/50 exact, 0 parse",
    "34M sans SFT : 0/50",
    "QA sans SFT : 0/100",
    "lexical : 64,8 à 99,28 % selon split",
    "gabarit tenu est_lieu : 83,5 %",
-   "QA neural direct : 12,75 à 16,45 % vs N3 symbolique 100 %"
+   "QA neural direct : 12,75 à 16,45 % vs N3 symbolique 100 %",
+   "hors gabarits : 2/61 exact (52/61 parse)"
   ],
   "limites": [
    "corpus synthétique à 4–5 gabarits, phrases simples",

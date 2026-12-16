@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 28.8 h |
+| Durée | 29.1 h |
 | Tours | 6 |
-| Messages | 659 |
-| Appels d'outils | 809 |
+| Messages | 667 |
+| Appels d'outils | 817 |
 | Fichiers touchés | 17 |
-| Commandes | 655 |
+| Commandes | 662 |
 | Sous-agents | 5 |
-| Commits | 31 |
+| Commits | 32 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -259,7 +259,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 
 ### Tour 6 — continue jusqu'à demain 8h
 
-*107 appels d'outils.* Actions notables :
+*115 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU and native checkpoints
 - create_goal
@@ -275,11 +275,11 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - bash — Capitalize corpus surfaces and regenerate
 - bash — Clean module and add pure-Python test
 - bash — Generate larger N1 neural corpus
-- … et 89 autres
+- … et 96 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit principal
+⏵ Attente du commit addendum
 
 ## 3. Travail accompli
 
@@ -355,7 +355,7 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 615 autres
+- … et 622 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -534,4 +534,5 @@ Quatre résultats mesurés, écrits, committés — tous hors FPGA.
 - N — manifeste déclaratif du modèle 3 niveaux (N1 surface → N2 RSN → N3 pensée) + porte et guide à jour" 2>&1 | tail -3
 - N1 neural — préparation : corpus synthétique surface→RSN1, SFT q28/34M, évaluations (exact, lexical, gabarit, bout en bout, QA)" 2>&1 | tail -3
 - N — N1 neural q28 : surface→RSN1 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical à lr 5e-5 16k ; 5ᵉ gabarit 99,4 % ; gabarit tenu 83,5 % ; bout en bout
+- N1 neural — hors gabarits réels 2/61 (négatif nommé) et réplication graine 2 (400/400 aléatoire, 397/400 lexical) ; fiche, JSON et docs à jour" 2>&1 | tail -3
 

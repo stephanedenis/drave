@@ -18800,3 +18800,163 @@ pas 7500 · perte 0.0002 · 800s
 started background job bash-852
   ```
 
+### 🤖 Assistant
+
+⏵ Attente du commit principal
+
+- **job_output** `{"job_id": "bash-852", "timeout_ms": 180000, "wait": true}`
+
+  ```
+[s/v7 76921c79e] N — N1 neural q28 : surface→RSN1 100 % (1000/1000) aléatoire, 99,28 % (1382/1392) lexical à lr 5e-5 16k ; 5ᵉ gabarit 99,4 % ; gabarit tenu 83,5 % ; bout en bout 400/400 ; QA neural ~15 % vs N3 symbolique 100 %
+ 24 files changed, 7089 insertions(+), 42 deletions(-)
+ create mode 100644 reports/n1-neural.json
+ create mode 100644 reports/rapport-n1-neural.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push, puis test hors gabarits sur les 64 phrases réelles (contrôle naturel)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git push origin s/v7 2>&1 | tail -2; grep -n \"gold_corpus\\|gold_v2\\|reel\" tools/modele_natif_3niveaux.py | head -20; sed -n '610,670p' tools/modele_natif_3niveaux.py | head -60", "description": "Push commit and inspect real corpus  … [30 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   e3d13a445..76921c79e  s/v7 -> s/v7
+658:    gold_corpus = RACINE / "tools/structures/donnees/gold-analyseur.json"
+659:    gold_v2 = RACINE / "tools/tests/linguistique/gold_restitution_v2.json"
+660:    reel = {"disponible": gold_corpus.exists() and gold_v2.exists(),
+663:    if reel["disponible"]:
+664:        phrases = [p["texte"] for p in json.loads(gold_corpus.read_text(encoding="utf-8"))["phrases"]]
+665:        v2 = json.loads(gold_v2.read_text(encoding="utf-8"))
+668:        reel["phrases"] = len(phrases)
+671:                occ = n1.encoder_texte(texte, "reel")
+673:                reel["refus"] += 1
+675:            reel["encodees"] += 1
+677:                reel["corps_neutres"] += 1
+681:                    reel["miroir_canonique"] += 1
+685:                occ2 = n1.encoder_texte(texte, "reel")
+687:                    reel["deterministe"] += 1
+690:    n1_res["reel_neutre"] = reel
+822:        "n1_reel_neutre": (not reel["disponible"]) or (
+823:            reel["phrases"] == 64 and reel["encodees"] == 61 and reel["refus"] == 3
+824:            and reel["corps_neutres"] == reel["encodees"]
+825:            and reel["miroir_canonique"] == reel["en
+… [3055 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Construction du jeu réel 61 phrases et évaluation hors gabarits du meilleur N1 neural
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib,sys\nsys.path.insert(0,'.')\nfrom tools.modele_natif_3niveaux import N1Surface, RefusSurface\nfrom tools.n1_neural_rsn import rendre_compact\nRAC=pathlib.Path('.')\ngold=(RAC/'tools/structures/donn … [1739 caractères tronqués]`
+
+  ```
+phrases 64 encodees 61 refus 3
+ "data": "work/n1-neural/test_reel_64.jsonl",
+ "n": 61,
+ "exact": 2,
+ "exact_taux": 0.0328,
+ "parse": 52,
+ "parse_taux": 0.8525,
+ "f1_faits": 0.075
+}
+reel64 {'n': 61, 'exact': 2, 'exact_taux': 0.0328, 'parse': 52, 'parse_taux': 0.8525, 'f1_faits': 0.075}
+ KO Le chat de la voisine qui dort sur le toit se réveille. | RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveil | RSN1|agent=le chat>de;lieu=serveille>de;predicat=de>chat
+ KO J'ai vu l'homme avec le télescope. | RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu | RSN1|agent=l'ai>vu;lieu=au l'homme>avec;predicat=vu>l'ai
+ KO La femme a vu l'homme dans le parc. | RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu> | RSN1|agent=la femme>aaaaaaaaaaaalllllle;lieu=dans le parc>aaaalllle;predicat=aal
+ KO Il a couru pour attraper le bus. | RSN1|agent=il>couru;but=pour attraper le bus>couru | RSN1|agent=le agent=le agent>pour;lieu=atraperterre le bus>pour;predicat=pour>ag
+ KO Il a parlé à Marie de son projet. | RSN1|agent=il>parlé;destinataire=à marie>parlé;destinataire=à marie de son proje | RSN1|agent=le la larlé>à larie;lieu=de son
+… [295 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du contrôle hors gabarits (2/61) à la fiche, au JSON et aux docs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\n# JSON builder\np=Path('work/n1-neural/rapport_json.py'); t=p.read_text()\nt=t.replace(\"bout en bout N3 100 % (400/400) ; QA neural direct ~15 % contre 100 % pour le N3 symbolique.\",\n … [5101 caractères tronqués]`
+
+  ```
+écrit /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n1-neural.json evals: 64 runs: 19
+  revue de documentation · 1079 fiche(s) · 1564 JSON · 139 doc(s) · 99 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 anomalie(s) :
+     · 2006 mots > budget 2 000
+✅ porte lecteur verte
+  ✅ 6282 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-15)
+2026-12-15 22:17:52
+pas 10000 · perte 0.0001 · 1079s
+  ```
+
+### 🤖 Assistant
+
+⏵ Trim de l’état et attente de la graine 2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"prérequis `tools/structures` ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).\",\"prérequis `tools/structures` ( … [778 caractères tronqués]`
+
+  ```
+❌ 1 anomalie(s) :
+     · 2002 mots > budget 2 000
+2026-12-15 22:26:17
+[2026-12-15 21:59:11] eval q28_grand_lr5e5_16000_full_random rc=0 }
+[2026-12-15 22:08:02] eval q28_grand_lr5e5_16000_full_lexical rc=0 }
+[2026-12-15 22:10:37] eval-bebe q28_grand_lr5e5_16000_bebe_full rc=0 }
+[2026-12-15 22:10:37] === évaluations finales : fin ===
+pas 14700 · perte 0.0000 · 1582s
+3283830       26:33 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_grand/train.jsonl --sortie work/n1-neural/ckpt/q28_grand_lr5e5_16000_s2.pt --pas 16000 --lr 5e-5 --seed 2 --device cuda --maxlen 224
+  ```
+
+### 🤖 Assistant
+
+⏵ Trim final de l’état et attente de la fin graine 2 + évaluations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**N4.10** 0/20 ; **critère v3** q28 **2/3** ; N1 réel miroir **28/64**, neutre **61/64**.\",\"**N4.10** 0/20 ; **critère v3 … [524 caractères tronqués]`
+
+  ```
+❌ 1 anomalie(s) :
+     · 2001 mots > budget 2 000
+2026-12-15 22:33:01
+[2026-12-15 22:10:37] eval-bebe q28_grand_lr5e5_16000_bebe_full rc=0 }
+[2026-12-15 22:10:37] === évaluations finales : fin ===
+[2026-12-15 22:28:29] sft q28_grand_lr5e5_16000_s2 ok
+[2026-12-15 22:31:29] eval q28_grand_lr5e5_16000_s2_random rc=0 }
+ "f1_faits": 1.0
+}
+3299265       01:31 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_grand_lr5e5_16000_s2.pt --data work/n1-neural/corpus_grand/test_lexical.jsonl --json work/n1-neural/evals/q28_grand_lr5e5_16000_s2_lexical.json --max-octets 160 --device cuda --limite 400
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de l’évaluation lexicale graine 2 et trim d’un mot
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**N4.9** arrêt **35/40** ; **N4.10** 0/20\",\"**N4.9** 35/40 ; **N4.10** 0/20\")\np.write_text(t)\nPY\npython3 tools/verifi … [520 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-15 22:34:45
+work/n1-neural/seed2.done
+[2026-12-15 22:28:29] sft q28_grand_lr5e5_16000_s2 ok
+[2026-12-15 22:31:29] eval q28_grand_lr5e5_16000_s2_random rc=0 }
+[2026-12-15 22:34:30] eval q28_grand_lr5e5_16000_s2_lexical rc=0 }
+[2026-12-15 22:34:30] seed2 : fin
+q28_grand_lr5e5_16000_s2_lexical {'n': 400, 'exact': 397, 'exact_taux': 0.9925, 'parse_taux': 1.0, 'f1_faits': 0.9974}
+q28_grand_lr5e5_16000_s2_random {'n': 400, 'exact': 400, 'exact_taux': 1.0, 'parse_taux': 1.0, 'f1_faits': 1.0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration graine 2 (400/400, 397/400) puis commit/push de l’addendum
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('reports/rapport-n1-neural.md'); t=p.read_text()\nold=\"| **q28** | **grand** | **16 000** | **5e-5** | **1000/1000 · 100 %** (full) | **1382/1392 · 99,28 %** (full) | **1,0 / 0,9 … [2106 caractères tronqués]`
+
+  ```
+started background job bash-859
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit addendum
+
+- **job_output** `{"job_id": "bash-859", "timeout_ms": 180000, "wait": true}`

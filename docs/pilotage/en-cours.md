@@ -48,9 +48,9 @@
 
 ## Ce qui est en cours
 
-**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir 12/12+20/20 + 25/25 variantes + questions 24/24 + réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes multi-sauts, 24 questions, **hors gold 20/20 + 3/3**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` 99ᵉ verte ; manifeste ; prérequis `tools/structures` ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
+**Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir 12/12+20/20 + 25/25 variantes + questions 24/24 + réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes multi-sauts, 24 questions, **hors gold 20/20 + 3/3**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` verte ; manifeste ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
-**N1 neural q28 (nuit 15→16/12).** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; QA neural ~15 % contre N3 symbolique 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+**N1 neural q28 (nuit 15→16/12).** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; hors gabarits 2/61 ; QA neural ~15 % vs N3 symbolique 100 % ([fiche](../../reports/rapport-n1-neural.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 
@@ -106,7 +106,7 @@ externes** et la **prochaine action**.
 |---|---|---|---|
 | **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **3/4 JTAG** (`1-3.2` : câble/port hub) ; `1-3.3`/`1-3.4` saines, `1-3.1` TX arrêté ; **carrier 0** ; reste la **voie 1** du design, le **sens NIC→FPGA** et le **DAC/CDR** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
-| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural q28** (100 % aléatoire / 99,28 % lexical ; bout en bout 400/400) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** arrêt **35/40** ; **N4.10** 0/20 |
+| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **modèle natif 3 niveaux** (22/22, porte 99) ; **N1 neural q28** (100 % aléatoire / 99,28 % lexical ; bout en bout 400/400) ; **N6.6f numpy+Rust** (11 cas) ; **critère v3** q28 **PASSE 2/3** ; **N2** **2,6835** ; **N4.9** 35/40 ; **N4.10** 0/20 |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
 | **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
 | **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
@@ -117,7 +117,7 @@ externes** et la **prochaine action**.
 **N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
 mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
 OCR **français** (décomposeur anglais). **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
-**N** : modèle natif **3 niveaux fonctionnels** (22/22) ; **N1 neural q28** : 100 % aléatoire, 99,28 % lexical, 8k 99,2 / 96,4 %, gabarit tenu 83,5 %, bout en bout 400/400 ; QA neural ~15 % vs N3 100 % ; porte propre **0,1835** ; **N4.9** arrêt **35/40** ; **N4.10** 0/20 ; **critère v3** q28 **2/3** ; N1 réel miroir **28/64**, neutre **61/64**.
+**N** : modèle natif **3 niveaux fonctionnels** (22/22) ; **N1 neural q28** : 100 % aléatoire, 99,28 % lexical, 8k 99,2 / 96,4 %, gabarit tenu 83,5 %, bout en bout 400/400, hors gabarits 2/61 ; QA neural ~15 % vs N3 100 % ; porte propre **0,1835** ; **N4.9** 35/40 ; **N4.10** 0/20 ; **critère v3** q28 **2/3** ; N1 réel **28/64**, neutre **61/64**.
 **A** : A2.6, A3.4, A5.4 (**voie 1 + DAC/CDR**), A6.2 **clos** (le HC : négatif nommé, pas de V4.1 local) ; **A8.3e** lot aligné (0,00 %), défaut à trancher.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 gold de pensée (à définir, T15) ; T132/T133 ; B10.3. **Panini** : 26 signatures V14. **L** : signature V14 des 21 langues.
