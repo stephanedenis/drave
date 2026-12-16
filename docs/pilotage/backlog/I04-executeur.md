@@ -1,7 +1,7 @@
 # I04 — Exécuteur d'actions : permissions, effets vérifiés, audit, annulation
 
-> **Statut** : spécifiée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I02, I03
-> **Ligne de roadmap** : I1.2 · **Fiche de résultat attendue** : `rapport-i04-executeur.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I02, I03
+> **Ligne de roadmap** : I1.2 · **Résultat** : [`rapport-i04-executeur.md`](../../../reports/rapport-i04-executeur.md) — 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4, refus 7/7
 > **Résumé** : Exécuter une action RSN seulement après vérification des préconditions, permissions et effets, avec audit, idempotence et annulation.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [trace](../../theorie/glossaire/entrees/trace.md)
 
@@ -21,6 +21,13 @@ Sans exécuteur, le programme I ne peut pas promettre de sécurité ni de rejeu 
 | **exécution** | idempotente (même action → même effet), annulable, journalisée, bornée par le budget |
 | **effets** | déclarés dans le registre de capacités (I02) et **vérifiés** après exécution ; un effet non vérifiable est refusé |
 | **trace** | action, empreinte, permissions, pré/post-état, effets observés, annulation, coût |
+
+## L'état
+
+**Mesurée le 2026-12-16** — 10/10 exécutions, **10/10** effets vérifiés, **10/10**
+idempotences, **4/4** annulations, **7/7** refus nommés, rejeu identique. Porte
+[`porte-executeur.sh`](../../../tools/porte-executeur.sh) verte ; JSON
+[`i04-executeur.json`](../../../reports/i04-executeur.json).
 
 ## Ce qui est mesuré
 

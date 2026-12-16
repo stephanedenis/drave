@@ -1,0 +1,26 @@
+{
+ "schema": "drave.mesure.executeur",
+ "version": 1,
+ "morpion_ok": 4,
+ "morpion_total": 4,
+ "maths_ok": 4,
+ "maths_total": 4,
+ "traduction_ok": 2,
+ "traduction_total": 2,
+ "executions_ok": 10,
+ "executions_total": 10,
+ "effets_verifies": 10,
+ "idempotence": 10,
+ "annulations_ok": 4,
+ "refus": {
+  "permission_absente": true,
+  "confirmation_requise": true,
+  "effet_non_verifiable": true,
+  "budget_depasse": true,
+  "precondition_fausse": true,
+  "annulation_interdite": true,
+  "annulation_inconnue": true
+ },
+ "rejeu": true,
+ "audit_entrees": 6
+}

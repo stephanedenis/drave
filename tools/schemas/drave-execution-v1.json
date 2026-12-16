@@ -1,0 +1,28 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/execution-v1.json",
+ "title": "drave.execution v1",
+ "description": "Une exécution d'action RSN par l'exécuteur : permissions, confirmation, préconditions, effets déclarés et vérifiés, budget, idempotence, audit et annulation. Un effet non vérifiable est refusé ; un refus ne modifie jamais l'état.",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.execution"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["executer", "annuler", "audit"]},
+  "ok": {"type": "boolean"},
+  "execution_id": {"type": ["string", "null"]},
+  "capacite": {"type": ["string", "null"]},
+  "action_empreinte": {"type": ["string", "null"]},
+  "etat_avant": {"type": ["object", "null"]},
+  "etat_apres": {"type": ["object", "null"]},
+  "effets": {"type": "array"},
+  "permissions": {"type": "array"},
+  "confirmation_requise": {"type": ["boolean", "null"]},
+  "rejoue": {"type": "boolean"},
+  "annulable": {"type": ["boolean", "null"]},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

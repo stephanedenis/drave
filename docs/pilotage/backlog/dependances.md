@@ -45,7 +45,7 @@ Quatre chiffres se lisent sur le graphe.
 
 - **La profondeur est 5** : `R01 → R02 → R03 → R31 → R32 → R51`. C'est le chemin le plus long du
   backlog ; tout le reste est plus court.
-- **La frontière fait 6 items** : `A6.2`, `I04`, `I06`, `I07`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
+- **La frontière fait 5 items** : `A6.2`, `I06`, `I07`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
 - **Le chemin critique passe par le banc** (`R03`) : `R04`, `R05`, `R06`, `R31`, `R51` en dépendent.
   Le banc n'est pas un instrument parmi d'autres, c'est le nœud par lequel tout le reste se mesure.
 - **Le programme I entre par deux contrats libres** : `I01` (`BlocFormat`) et `I02` (`RSN-action`),
@@ -123,7 +123,7 @@ contrat, donc pas de porte ni de contrôle négatif.
 | **I01** | mesurée | — | — | I05, I07, I10, I11 | [I01-formats.md](I01-formats.md) |
 | **I02** | mesurée | — | — | I03, I04, I05, I07, I10, I11 | [I02-actions.md](I02-actions.md) |
 | **I03** | mesurée | I02 (dure) | — | I04, I10, I11 | [I03-interaction.md](I03-interaction.md) |
-| **I04** | spécifiée | I02 (dure), I03 (dure) | — | — | [I04-executeur.md](I04-executeur.md) |
+| **I04** | mesurée | I02 (dure), I03 (dure) | — | — | [I04-executeur.md](I04-executeur.md) |
 | **I05** | mesurée | I01 (dure), I02 (dure) | — | I06, I08 | [I05-modules.md](I05-modules.md) |
 | **I06** | spécifiée | I05 (dure) | — | I08, I12 | [I06-socle-semantique.md](I06-socle-semantique.md) |
 | **I07** | spécifiée | I01 (dure), I02 (dure) | — | I08, I09 | [I07-corpus-sondes.md](I07-corpus-sondes.md) |
@@ -172,7 +172,7 @@ l'avancement de la fiche (`spécifiée`, `prête`, `en cours`) et l'état de la 
 
 ## 5. La frontière : ce qui est réellement non bloqué
 
-**Six items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
+**Cinq items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
 ou dont une dépendance dure n'est pas levée n'y figure pas ; les lignes `bloquée` (B10.3 par le
 négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie de
 `python3 tools/verifie_backlog.py` est la **source** de cette liste.
@@ -182,7 +182,6 @@ négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie 
 | **A6.2** | partiel | `A6` est le programme, pas une arête ; le MoE 18,56 Go **tourne** (17,3 Go lus = le chargement) ; aucun blocage | le **flux** (le joint réel du graphe) |
 | **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
 | **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
-| **I04** | spécifiée | `I02` et `I03` mesurées ; l'exécuteur est libre | écrire exécuteur, permissions, effets et porte `porte-executeur` |
 | **I06** | spécifiée | `I05` mesurée ; le socle Panini-FS est libre | API registre, dictionnaire versionné, patchs, porte `porte-socle` |
 | **I07** | spécifiée | `I01` et `I02` mesurées ; le corpus est libre | écrire corpus, sondes et porte `porte-corpus-interactions` |
 

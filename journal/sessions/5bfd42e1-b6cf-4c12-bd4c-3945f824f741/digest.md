@@ -20910,3 +20910,21 @@ pas 1100 · perte 0.1879 · 153s
 ⏵ Attente (9 min) des SFT naturels (contrôles base 0/100)
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log; tail -1 work/n1-neural/logs/sft_q28_nat_mix.log", "description": "Check natural SFT progress", "timeoutMs": 600000}`
+
+  ```
+10:39:00
+[2026-12-16 10:18:35] naturel0 : début
+[2026-12-16 10:18:35] naturel1 : début
+[2026-12-16 10:24:17] eval base_q28_naturel_g1 rc=0 }
+[2026-12-16 10:25:36] eval base_q28_naturel rc=0 }
+[2026-12-16 10:27:05] eval base_q28_reel64_g1 rc=0 }
+[2026-12-16 10:29:05] eval base_q28_reel64 rc=0 }
+pas 3400 · perte 0.1927 · 582s
+pas 5100 · perte 0.0394 · 707s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — SFT naturels en cours
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_continue.log; tail -1 work/n1-neural/logs/sft_q28_nat_mix.log", "description": "Check natural SFT progress", "timeoutMs": 600000}`

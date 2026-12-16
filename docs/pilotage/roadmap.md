@@ -353,7 +353,7 @@ remplace ni A, ni B, ni N, ni R : il les compose.
 | # | chantier | état | prochaine action |
 |---|---|---|---|
 | **I0** | les contrats : I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | ✅ **clos (16/12)** : I01, I02, I03, I05, I10 mesurés | — (I1 : I11 fait, I04/I07 ; I2 : I06/I08 ; I3 : I09 ; I4 : I12) |
-| **I1** | les premiers modules : I11 cas d'usage pilotes (morpion, maths, traduction honnête) · I04 exécuteur · I07 corpus et sondes | ⏳ | après I0 : trois tranches verticales en console/API/UI ; permissions et effets ; corpus et sondes |
+| **I1** | les premiers modules : I11 cas d'usage pilotes (morpion, maths, traduction honnête) · I04 exécuteur · I07 corpus et sondes | 🔬 **I11 et I04 mesurés** (morpion 12/12, maths 6/6, traduction honnête ; 10/10 exécutions, effets 10/10, annulations 4/4) ; **I07** à faire | **I07** corpus et sondes ; puis I2 (I06/I08) et I3 (I09) |
 | **I2** | le socle Panini-FS : I06 registre d'objets neutres, dictionnaire versionné, patchs · I08 promotion par le fait et versions | ⏳ | API de registre (pas FUSE) ; fidélité, déterminisme, traçabilité ; patch → candidat → version |
 | **I3** | le natif multi-surfaces : I09 ports N1/N2/N3 par format et action, A/B classique vs neuronal | ⏳ | après I1/I2 : corpus + A/B sur la même RSN ; N5 gelé |
 | **I4** | les adaptateurs lourds : I12 FUSE, OntoWave, réseau, multi-utilisateur | ⏳ | plus tard, seulement sur un usage réel mesuré |
@@ -386,7 +386,7 @@ poids ; confondre coût d'exécution et coût de stockage.
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
 
-- **non bloqué, à faire** : **I04**, **I06**, **I07** (le programme I) ; **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
+- **non bloqué, à faire** : **I06**, **I07** (le programme I) ; **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
   **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
   **L** (la pragmatique, r353) ;
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;

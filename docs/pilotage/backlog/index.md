@@ -107,7 +107,7 @@ remplace ni A, ni B, ni N, ni R.
 | I01 | [Contrat `BlocFormat` et registre des formats](I01-formats.md) | mesurée | P0 | — | I0.1 |
 | I02 | [`RSN-action`, capacités et codecs d'action](I02-actions.md) | mesurée | P0 | — | I0.2 |
 | I03 | [Protocole d'interaction : état, tours, clarification](I03-interaction.md) | mesurée | P0 | I02 | I0.3 |
-| I04 | [Exécuteur d'actions : permissions, effets, audit](I04-executeur.md) | spécifiée | P1 | I02, I03 | I1.2 |
+| I04 | [Exécuteur d'actions : permissions, effets, audit](I04-executeur.md) | mesurée | P1 | I02, I03 | I1.2 |
 | I05 | [Manifeste de module, domaine `D` et routage](I05-modules.md) | mesurée | P1 | I01, I02 | I0.4 |
 | I06 | [Socle sémantique neutre (Panini-FS)](I06-socle-semantique.md) | spécifiée | P1 | I05 | I2.1 |
 | I07 | [Corpus et sondes multi-formats / actions](I07-corpus-sondes.md) | spécifiée | P1 | I01, I02 | I1.3 |

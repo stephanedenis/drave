@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 10:37 EST
-- **Prochaine action** : I04 exécuteur, I06 socle Panini-FS, I07 corpus.
+- **Heartbeat** : 2026-12-16 10:43 EST
+- **Prochaine action** : I06 socle Panini-FS et I07 corpus.
 - **État** : actif
 
 ## Mandat et bornes
@@ -52,3 +52,8 @@
 - **I10 mesuré** (`porte-interfaces` verte) : parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell ; `reports/rapport-i10-interfaces.md` + JSON.
 - **I11 mesuré** : morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction natif refusé 4/4 / professeur 4/4 / cache, parité 3/3 ; `reports/rapport-i11-cas-usage.md` + JSON.
 - **Suite** : I04 exécuteur, I06 socle Panini-FS, I07 corpus, puis I08/I09.
+
+## Fait le 2026-12-16 (après-midi, début)
+
+- **I04 mesuré** (`porte-executeur` verte) : 10/10 exécutions, effets 10/10, idempotence 10/10, annulations 4/4, refus 7/7, rejeu ; `reports/rapport-i04-executeur.md` + JSON.
+- **Suite** : I06 socle Panini-FS, I07 corpus, puis I08/I09.

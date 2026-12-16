@@ -5829,3 +5829,261 @@ externes** et la **prochaine action**.
 ⏵ Compactage final de l'état avant commit I10–I11
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I05** 6 modules, routage 6/6, domaines 6/6, substitution 6/6 ([fiche](../../reports/rapport-i05-modules.md)) ;\",\n            \"**I05** 6 modules, routage/d … [2316 caractères tronqués]`
+
+  ```
+1992 docs/pilotage/en-cours.md
+  en-cours · 1992 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-143]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook de commit I10–I11
+
+- **job_output** `{"job_id": "bash-143", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 reports/rapport-i10-interfaces.md
+ create mode 100644 reports/rapport-i11-cas-usage.md
+ create mode 100644 tools/cas_usage/__init__.py
+ create mode 100644 tools/cas_usage/maths.py
+ create mode 100644 tools/cas_usage/mesure_cas_usage.py
+ create mode 100644 tools/cas_usage/morpion.py
+ create mode 100644 tools/cas_usage/traduction.py
+ create mode 100644 tools/interfaces/__init__.py
+ create mode 100644 tools/interfaces/commandes.py
+ create mode 100644 tools/interfaces/console.py
+ create mode 100644 tools/interfaces/mesure_interfaces.py
+ create mode 100644 tools/interfaces/serveur.py
+ create mode 100644 tools/interfaces/vues/app.js
+ create mode 100644 tools/interfaces/vues/index.html
+ create mode 100644 tools/interfaces/vues/style.css
+ create mode 100755 tools/porte-interfaces.sh
+ create mode 100644 tools/schemas/drave-reponse-v1.json
+ create mode 100644 tools/schemas/drave-requete-v1.json
+ create mode 100644 tools/tests/interactions/test_cas_usage.py
+ create mode 100644 tools/tests/interactions/test_interfaces.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d'étape après I01–I03, I05, I10–I11 : heure, commit et prochaines fiches
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; git status --short | head -10; echo \"=== portes ===\"; ls tools/porte-*.sh | wc -l; echo \"=== torch? ===\"; python3 -c \"import importlib.util; print('torch', bool(importlib.util.find_spec('torch')))\"", "description": "Check time, comm … [35 caractères tronqués]`
+
+  ```
+2026-12-16 10:41 EST
+1b3900225 Programme I — I10 interfaces (parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell) et I11 cas d'usage (morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête, parité 3/3)
+ M tools/n1_neural_rsn.py
+=== portes ===
+104
+=== torch? ===
+torch False
+  ```
+
+- **todo_write** `{"todos": [{"content": "I01 — BlocFormat, registre, 3 formats pilotes, schéma, tests, porte, fiche", "status": "completed"}, {"content": "I02 — RSN-action, capacités, codecs d'action, schéma, tests, porte, fiche", "status": "completed"}, {"content": "I03 — protocole d'interaction (état, tours, clari … [1108 caractères tronqués]`
+
+  ```
+Updated todo list: 5 pending, 1 in progress, 6 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I04 : exécuteur d'actions (permissions, effets vérifiés, audit, annulation)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-execution-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/execution-v1.json\",\n \"title\": \"drave.execution v1\",\n \"description\": \ … [1254 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-execution-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/executeur.py", "content": "#!/usr/bin/env python3\n\"\"\"executeur.py — I04 : l'exécuteur d'actions (permissions, effets vérifiés, audit, annulation).\n\nUne action RSN interprétée (I02) n'est **pas** exécutée par l'in … [24959 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/executeur.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests et porte de l'exécuteur I04
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur.py", "content": "#!/usr/bin/env python3\n\"\"\"test_executeur.py — I04 : permissions, confirmation, effets vérifiés, audit, annulation.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\n … [3847 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-executeur.sh", "content": "#!/bin/bash\n# porte-executeur.sh — I04 : permissions, confirmation, préconditions, effets vérifiés,\n# idempotence, annulation et audit.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I04 — … [547 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-executeur.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-executeur.sh; bash tools/porte-executeur.sh; python3 -m tools.interactions.executeur --mesure reports/i04-executeur.json", "description": "Run executor gate and measurement"}`
+
+  ```
+=== PORTE I04 — EXÉCUTEUR D'ACTIONS ===
+  ❌ tests en échec (voir /tmp/porte-executeur-tests.log)
+    self.assertEqual(m["executions_ok"], m["executions_total"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 10
+
+======================================================================
+FAIL: test_refus (tools.tests.interactions.test_executeur.TestExecuteur.test_refus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur.py", line 70, in test_refus
+    self.assertEqual(r["refus"]["code"], code)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'CORPS_FLOTTANT' != 'PRECONDITION_FAUSSE'
+- CORPS_FLOTTANT
++ PRECONDITION_FAUSSE
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.068s
+
+FAILED (failures=4)
+  mesure exécuteur : 3/10 exécutions, effets vérifiés 3/3, idempotence 3/3, annulations 0/4
+  refus justes 6/7 · rejeu True · audit 6 entrées
+  écrit : reports/i04-executeur.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'empreinte d'état (annotation à flottants) dans l'exécuteur
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/executeur.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def _empreinte_execution(action: dict, etat: dict) -> str:\n    base = {\"action\": action.get(\"empreinte\"), \"etat\": empreinte(etat) if etat else em … [874 caractères tronqués]`
+
+  ```
+=== PORTE I04 — EXÉCUTEUR D'ACTIONS ===
+  ❌ tests en échec (voir /tmp/porte-executeur-tests.log)
+..F.
+======================================================================
+FAIL: test_mesure (tools.tests.interactions.test_executeur.TestExecuteur.test_mesure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur.py", line 78, in test_mesure
+    self.assertEqual(m["executions_ok"], m["executions_total"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 7 != 10
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.096s
+
+FAILED (failures=1)
+  mesure exécuteur : 7/10 exécutions, effets vérifiés 7/7, idempotence 7/7, annulations 4/4
+  refus justes 7/7 · rejeu True · audit 6 entrées
+  écrit : reports/i04-executeur.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des 3 exécutions maths en échec dans I04
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.interactions.executeur import _action_maths, Executeur, _action_trad, _action_morpion, _perms\nfrom tools.cas_usage import morpion as MO\nex=Executeur()\nfor f in (r\"\\frac{1}{3}+\\frac{1}{6}\", \"2^{-3}\", r\"\\sqrt{144} … [294 caractères tronqués]`
+
+  ```
+formule \frac{1}{3}+\frac{1}{6} interp ok True None {'domaine': 'maths', 'nature': 'action', 'verbe': 'calculer', 'cible': 'formule:frac{1}{3}+frac{1}{6}', 'parametres': {}}
+  exec False {'code': 'PRECONDITION_FAUSSE', 'message': 'variable absente : f'} maths.calculer
+formule 2^{-3} interp ok True None {'domaine': 'maths', 'nature': 'action', 'verbe': 'calculer', 'cible': 'formule:2^{-3}', 'parametres': {}}
+  exec True None maths.calculer
+formule \sqrt{144} interp ok True None {'domaine': 'maths', 'nature': 'action', 'verbe': 'calculer', 'cible': 'formule:sqrt{144}', 'parametres': {}}
+  exec False {'code': 'PRECONDITION_FAUSSE', 'message': 'variable absente : s'} maths.calculer
+formule \pi interp ok True None {'domaine': 'maths', 'nature': 'action', 'verbe': 'calculer', 'cible': 'formule:pi', 'parametres': {}}
+  exec False {'code': 'PRECONDITION_FAUSSE', 'message': 'variable absente : p'} maths.calculer
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du passage des formules LaTeX à l'interprète (JSON au lieu du shell)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/executeur.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def _action_maths(formule: str) -> dict:\n    return A.interpreter(f\"calculer formule:{formule}\", \"commande-console\")''',\n'''def _action_maths(form … [505 caractères tronqués]`
+
+  ```
+=== PORTE I04 — EXÉCUTEUR D'ACTIONS ===
+  ✅ tests Ran 4 tests
+  ❌ refus confirmation : attendu CONFIRMATION_REQUISE, obtenu {'code': 'PERMISSION_REFUSEE', 'message': 'permission(s) manquante(s) : partie.jouer'}
+  ❌ refus effet non vérifiable : attendu EFFET_NON_VERIFIABLE, obtenu {'code': 'PERMISSION_REFUSEE', 'message': 'permission(s) manquante(s) : partie.jouer'}
+❌ porte exécuteur ROUGE (code 1)
+  mesure exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4
+  refus justes 7/7 · rejeu True · audit 6 entrées
+  écrit : reports/i04-executeur.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la boucle de refus de la porte I04
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/executeur.py'); s=p.read_text(encoding='utf-8')\nold='''    for nom, etat_, ctx, code in (\n        (\"permission\", {}, {}, \"PERMISSION_REFUSEE\"),\n        (\"confirmation\", {}, {\"permissions\": _perms(act_t)},  … [1188 caractères tronqués]`
+
+  ```
+=== PORTE I04 — EXÉCUTEUR D'ACTIONS ===
+  ✅ tests Ran 4 tests
+  ✅ porte exécuteur verte : permissions, confirmation, effets vérifiés, audit, idempotence, annulation
+✅ porte exécuteur verte
+  mesure exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4
+  refus justes 7/7 · rejeu True · audit 6 entrées
+  écrit : reports/i04-executeur.json
+  ```
+
+### 🤖 Assistant
+
+ⓘ Relecture de l'état des portes et de l'heure avant I06
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; wc -w docs/pilotage/en-cours.md", "description": "Check time and en-cours size before I06"}`
+
+  ```
+2026-12-16 10:43 EST
+1992 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche de résultat I04 et mise à jour backlog/état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i04-executeur.md", "content": "# I04 — Exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4\n\n> **Ligne de roadmap** : I1.2 · **Date** : 2026-12-16 · **Verdict** : ✅ **aucune action n'e … [4141 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i04-executeur.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/backlog/I04 … [7492 caractères tronqués]`
+
+  ```
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1086 fiche(s) · 1571 JSON · 154 doc(s) · 105 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat I04 (exécuteur)
+
+- **bash** `{"command": "git add tools/interactions/executeur.py tools/schemas/drave-execution-v1.json tools/tests/interactions/test_executeur.py tools/porte-executeur.sh reports/rapport-i04-executeur.md reports/i04-executeur.json docs/pilotage/backlog/I04-executeur.md docs/pilotage/backlog/index.md docs/pilota … [501 caractères tronqués]`
