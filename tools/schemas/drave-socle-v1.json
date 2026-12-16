@@ -1,0 +1,23 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/socle-v1.json",
+ "title": "drave.socle v1",
+ "description": "Réponse d'une opération du socle sémantique (enregistrer, lire, decoder, diff, candidats) : objet neutre, texte restitué, patchs, version du dictionnaire et refus nommés (OBJET_INCONNU, HASH_INVALIDE, VERSION_DICTIONNAIRE, PATCH_INCONNU, DICTIONNAIRE_INVALIDE).",
+ "type": "object",
+ "required": ["schema", "version", "operation", "ok", "refus"],
+ "additionalProperties": true,
+ "properties": {
+  "schema": {"const": "drave.socle"},
+  "version": {"const": 1},
+  "operation": {"type": "string", "enum": ["enregistrer", "lire", "decoder", "diff", "candidats", "version"]},
+  "ok": {"type": "boolean"},
+  "objet": {"type": ["object", "null"]},
+  "texte": {"type": ["string", "null"]},
+  "version_dictionnaire": {"type": ["string", "null"]},
+  "patchs": {"type": "integer"},
+  "candidat": {"type": "boolean"},
+  "refus": {"type": ["object", "null"]},
+  "trace": {"type": "array"},
+  "cout": {"type": "object"}
+ }
+}

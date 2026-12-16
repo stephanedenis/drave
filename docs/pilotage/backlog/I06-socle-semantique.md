@@ -1,7 +1,7 @@
 # I06 — Socle sémantique neutre : registre d'objets, dictionnaire versionné, patchs
 
-> **Statut** : spécifiée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I05
-> **Ligne de roadmap** : I2.1 · **Fiche de résultat attendue** : `rapport-i06-socle.md` (à créer dans `reports/`)
+> **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I05
+> **Ligne de roadmap** : I2.1 · **Résultat** : [`rapport-i06-socle.md`](../../../reports/rapport-i06-socle.md) — fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7
 > **Résumé** : Un registre d'objets neutres et un dictionnaire versionné (noyau + NIPADA + patchs) à décodage déterministe — le lien avec Panini-FS, sans objectif de compression.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrat](../../theorie/glossaire/entrees/contrat.md)
 
@@ -25,6 +25,14 @@ d'un échec, stocké avec le contenu.
 | **déterminisme** | décodage identique à `(représentation, dictionnaire, patchs)` figés ; flou dans l'encodage |
 | **patchs** | nomment le contenu et l'écart ; un contenu porteur de patchs est un candidat pour la version suivante |
 | **refus** | objet inconnu, dictionnaire absent ou SHA faux, patch inconnu, format ou version inconnus |
+
+## L'état
+
+**Mesurée le 2026-12-16** — dictionnaire `socle-v1` (version `9379c6c6…`, 29 structures,
+8 contenus) : **10/10** fidélité, **10/10** déterminisme, **10/10** traçabilité des patchs,
+**2** candidats porteurs (10/10 de détection), **7/7** refus nommés. Porte
+[`porte-socle.sh`](../../../tools/porte-socle.sh) verte ; JSON
+[`i06-socle.json`](../../../reports/i06-socle.json).
 
 ## Ce qui est mesuré
 

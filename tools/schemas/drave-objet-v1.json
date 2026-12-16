@@ -1,0 +1,37 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/objet-v1.json",
+ "title": "drave.objet v1",
+ "description": "Un objet neutre du socle sémantique : corps canonique (représentation en unités + patchs, aucun flottant), annotation hors empreinte, provenance, référence de dictionnaire (nom + SHA-256), id = sha256 du corps. Un patch est la trace d'un échec (token hors dictionnaire) ; il vit dans le corps et donc dans l'identité.",
+ "type": "object",
+ "required": ["schema", "version", "id", "sha256", "corps", "annotation", "provenance", "dictionnaire"],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {"const": "drave.objet"},
+  "version": {"const": 1},
+  "id": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "corps": {
+   "type": "object",
+   "required": ["type", "codec", "unites", "patchs"],
+   "additionalProperties": false,
+   "properties": {
+    "type": {"const": "representation"},
+    "codec": {"const": "dictionnaire-v1"},
+    "unites": {"type": "array"},
+    "patchs": {"type": "array"}
+   }
+  },
+  "annotation": {"type": "object"},
+  "provenance": {"type": "object"},
+  "dictionnaire": {
+   "type": "object",
+   "required": ["nom", "version"],
+   "additionalProperties": false,
+   "properties": {
+    "nom": {"type": "string"},
+    "version": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+   }
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "schema": "drave.dictionnaire",
+ "version": 1,
+ "nom": "socle-v1",
+ "noyau": {
+  "structures": ["Le", "le", "La", "la", "Les", "les", "Il", "il", "Elle", "elle", "de", "du", "des", "et", "sur", "dans", "avec", "est", "sont", "un", "une", " ", ",", ".", ";", ":", "!", "?", "\n"]
+ },
+ "nipada": {
+  "contenus": ["chat", "chien", "dort", "mange", "toit", "souris", "maison", "Paris"]
+ },
+ "patchs": []
+}

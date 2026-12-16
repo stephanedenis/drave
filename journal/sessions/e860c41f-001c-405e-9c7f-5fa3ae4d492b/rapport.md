@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 3.0 h |
+| Durée | 3.1 h |
 | Tours | 7 |
-| Messages | 162 |
-| Appels d'outils | 254 |
-| Fichiers touchés | 71 |
-| Commandes | 152 |
+| Messages | 170 |
+| Appels d'outils | 268 |
+| Fichiers touchés | 78 |
+| Commandes | 158 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -303,7 +303,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 
 ### Tour 7 — continue en autonomie jusqu'à 17h
 
-*119 appels d'outils.* Actions notables :
+*133 appels d'outils.* Actions notables :
 
 - get_goal
 - bash — Check time, repository status and active sessions
@@ -319,11 +319,11 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-formats-v1.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/sondes.py`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py`
-- … et 101 autres
+- … et 114 autres
 
 **Synthèse produite :**
 
-⏵ Attente du hook de commit I04
+⏵ Attente du commit I06 puis correction du budget de l'état
 
 ## 3. Travail accompli
 
@@ -402,6 +402,13 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_executeur.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-executeur.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i04-executeur.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/dictionnaire.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-objet-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-socle-v1.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/socle.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_socle.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-socle.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i06-socle.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -445,7 +452,7 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 112 autres
+- … et 118 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -591,4 +598,5 @@ Les fiches : **I01** `BlocFormat` · **I02** `RSN-action` · **I03** interaction
 - Programme I — I03 interaction (36 demandes, 12 confirmations, invariance 12/12, clarification/annulation/rejeu, 6/6 refus) et I05 modules (6 modules, routage 6/
 - Programme I — I10 interfaces (parité console/API 12/12, refus 4/4, sécurité/UI 15/15, shell) et I11 cas d'usage (morpion 12/12 sans perte, maths 6/6 + refus 4/4
 - Programme I — I04 exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4, refus 7/7, audit et rejeu" 2>&1 | tail -15
+- Programme I — I06 socle sémantique neutre : dictionnaire socle-v1 versionné, registre d'objets, patchs traces d'échec ; fidélité 10/10, déterminisme 10/10, traç
 

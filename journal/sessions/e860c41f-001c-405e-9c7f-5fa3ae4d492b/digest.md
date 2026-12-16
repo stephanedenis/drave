@@ -6087,3 +6087,196 @@ Created file
 ⏵ Commit du résultat I04 (exécuteur)
 
 - **bash** `{"command": "git add tools/interactions/executeur.py tools/schemas/drave-execution-v1.json tools/tests/interactions/test_executeur.py tools/porte-executeur.sh reports/rapport-i04-executeur.md reports/i04-executeur.json docs/pilotage/backlog/I04-executeur.md docs/pilotage/backlog/index.md docs/pilota … [501 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-152]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook de commit I04
+
+- **job_output** `{"job_id": "bash-152", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 70ac4c4f3] Programme I — I04 exécuteur : 10/10 exécutions, effets vérifiés 10/10, idempotence 10/10, annulations 4/4, refus 7/7, audit et rejeu
+ 23 files changed, 1060 insertions(+), 46 deletions(-)
+ create mode 100644 reports/i04-executeur.json
+ create mode 100644 reports/rapport-i04-executeur.md
+ create mode 100644 tools/interactions/executeur.py
+ create mode 100755 tools/porte-executeur.sh
+ create mode 100644 tools/schemas/drave-execution-v1.json
+ create mode 100644 tools/tests/interactions/test_executeur.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation I06 : socle neutre (registre d'objets, dictionnaire versionné, patchs)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/dictionnaire.json", "content": "{\n \"schema\": \"drave.dictionnaire\",\n \"version\": 1,\n \"nom\": \"socle-v1\",\n \"noyau\": {\n  \"structures\": [\"Le\", \"le\", \"La\", \"la\", \"Les\", \"les\", \"Il\", \"il\", \" … [328 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/dictionnaire.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-objet-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/objet-v1.json\",\n \"title\": \"drave.objet v1\",\n \"description\": \"Un objet ne … [1461 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-objet-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-socle-v1.json", "content": "{\n \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n \"$id\": \"https://drave.local/schema/socle-v1.json\",\n \"title\": \"drave.socle v1\",\n \"description\": \"Réponse d'u … [1034 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/schemas/drave-socle-v1.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module socle Panini-FS (dictionnaire, patchs, registre)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/dictionnaire.json'); s=p.read_text(encoding='utf-8')\n# normalise la clé NIPADA en ASCII\ns=s.replace('\"nipadа\"','\"nipada\"')\np.write_text(s,encoding='utf-8')\nprint(s[:300])\nPY", "description": "Normalize dicti … [20 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.dictionnaire",
+ "version": 1,
+ "nom": "socle-v1",
+ "noyau": {
+  "structures": ["Le", "le", "La", "la", "Les", "les", "Il", "il", "Elle", "elle", "de", "du", "des", "et", "sur", "dans", "avec", "est", "sont", "un", "une", " ", ",", ".", ";", ":", "!", "?", "\n"]
+ },
+ "nipada": {
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/socle.py", "content": "#!/usr/bin/env python3\n\"\"\"socle.py — I06 : le socle sémantique neutre (registre, dictionnaire versionné, patchs).\n\nLien avec **Panini-FS** : un **dictionnaire** (`noyau` = structures, `nipa … [28392 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/socle.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des points du socle et tests/porte I06
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/socle.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''                    with self.chemin.open(\"a\", encoding=\"utf-8\") as f:\n                        f.write(canon_json(obj) + \"\\\\n\")''',\n'''            … [2812 caractères tronqués]`
+
+  ```
+✅ porte socle verte : dictionnaire socle-v1, fidélité, déterminisme, patchs, refus
+  mesure socle : 10 textes · fidélité 10/10 · déterminisme 10/10 · traçabilité 10/10
+  patchs 2 · candidats porteurs 2 · détection candidats 10/10 · refus justes 7/7
+  version dictionnaire 9379c6c6ef23d3b4…
+  écrit : reports/i06-socle.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests et porte du socle I06
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_socle.py", "content": "#!/usr/bin/env python3\n\"\"\"test_socle.py — I06 : fidélité, déterminisme, patchs (traces d'échec), version, refus.\"\"\"\nfrom __future__ import annotations\n\nimport copy\nimport pa … [5581 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_socle.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-socle.sh", "content": "#!/bin/bash\n# porte-socle.sh — I06 : fidélité, déterminisme, traçabilité des patchs et refus du socle.\nset -u\ncd \"$(dirname \"$0\")/..\"\necho \"=== PORTE I06 — SOCLE SÉMANTIQUE NEUTRE ===\"\npython … [481 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-socle.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "chmod +x tools/porte-socle.sh; bash tools/porte-socle.sh; python3 -m tools.interactions.socle --mesure reports/i06-socle.json", "description": "Run socle gate and measurement"}`
+
+  ```
+=== PORTE I06 — SOCLE SÉMANTIQUE NEUTRE ===
+  ✅ tests Ran 5 tests
+  ✅ porte socle verte : dictionnaire socle-v1, fidélité, déterminisme, patchs, refus
+✅ porte socle verte
+  mesure socle : 10 textes · fidélité 10/10 · déterminisme 10/10 · traçabilité 10/10
+  patchs 2 · candidats porteurs 2 · détection candidats 10/10 · refus justes 7/7
+  version dictionnaire 9379c6c6ef23d3b4…
+  écrit : reports/i06-socle.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du JSON I06 et rédaction de la fiche de résultat
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/i06-socle.json'))\nfor k,v in d.items():\n    if k=='tailles':\n        print('tailles', v[:3], '...', v[-2:])\n    else: print(k, v)\nPY\ndate '+%Y-%m-%d %H:%M %Z'", "description": "Inspect I06 measurement JSON and current time"}`
+
+  ```
+schema drave.mesure.socle
+version 9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf
+dictionnaire {'nom': 'socle-v1', 'version': '9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf', 'structures': 29, 'contenus': 8}
+n_textes 10
+fidelite 10
+determinisme 10
+tracabilite 10
+candidats_porteurs 2
+candidats_detection_ok 10
+patchs_total 2
+tailles [{'source': 13, 'corps': 259, 'unites': 6, 'patchs': 0}, {'source': 25, 'corps': 382, 'unites': 10, 'patchs': 0}, {'source': 27, 'corps': 444, 'unites': 12, 'patchs': 0}] ... [{'source': 15, 'corps': 358, 'unites': 6, 'patchs': 1}, {'source': 22, 'corps': 478, 'unites': 10, 'patchs': 1}]
+refus {'objet_inconnu': True, 'hash_invalide': True, 'version_dictionnaire': True, 'patch_supprime': True, 'patch_extra': True, 'objet_invalide': True, 'dictionnaire_invalide': True}
+2026-12-16 10:48 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche de résultat I06 et mise à jour backlog/état
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i06-socle.md", "content": "# I06 — Socle neutre : fidélité 10/10, déterminisme 10/10, traçabilité 10/10, refus 7/7\n\n> **Ligne de roadmap** : I2.1 · **Date** : 2026-12-16 · **Verdict** : ✅ **un registre d'objets\n> neutr … [5942 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i06-socle.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:70]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# fix report claim about Paris … [8324 caractères tronqués]`
+
+  ```
+2007 docs/pilotage/en-cours.md
+  en-cours · 2007 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2007 mots > budget 2 000
+  fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I07, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage, régénération SVG et commit I06
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**I03** 36 demandes, 12 confirmations, invariance 12/12, rejeu ([fiche](../../reports/rapport-i03-interaction.md)) ;\",\n            \"**I03** interaction (36  … [1651 caractères tronqués]`

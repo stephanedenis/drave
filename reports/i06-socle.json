@@ -1,0 +1,88 @@
+{
+ "schema": "drave.mesure.socle",
+ "version": "9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf",
+ "dictionnaire": {
+  "nom": "socle-v1",
+  "version": "9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf",
+  "structures": 29,
+  "contenus": 8
+ },
+ "n_textes": 10,
+ "fidelite": 10,
+ "determinisme": 10,
+ "tracabilite": 10,
+ "candidats_porteurs": 2,
+ "candidats_detection_ok": 10,
+ "patchs_total": 2,
+ "tailles": [
+  {
+   "source": 13,
+   "corps": 259,
+   "unites": 6,
+   "patchs": 0
+  },
+  {
+   "source": 25,
+   "corps": 382,
+   "unites": 10,
+   "patchs": 0
+  },
+  {
+   "source": 27,
+   "corps": 444,
+   "unites": 12,
+   "patchs": 0
+  },
+  {
+   "source": 14,
+   "corps": 259,
+   "unites": 6,
+   "patchs": 0
+  },
+  {
+   "source": 8,
+   "corps": 197,
+   "unites": 4,
+   "patchs": 0
+  },
+  {
+   "source": 20,
+   "corps": 382,
+   "unites": 10,
+   "patchs": 0
+  },
+  {
+   "source": 21,
+   "corps": 382,
+   "unites": 10,
+   "patchs": 0
+  },
+  {
+   "source": 26,
+   "corps": 444,
+   "unites": 12,
+   "patchs": 0
+  },
+  {
+   "source": 15,
+   "corps": 358,
+   "unites": 6,
+   "patchs": 1
+  },
+  {
+   "source": 22,
+   "corps": 478,
+   "unites": 10,
+   "patchs": 1
+  }
+ ],
+ "refus": {
+  "objet_inconnu": true,
+  "hash_invalide": true,
+  "version_dictionnaire": true,
+  "patch_supprime": true,
+  "patch_extra": true,
+  "objet_invalide": true,
+  "dictionnaire_invalide": true
+ }
+}

@@ -10,8 +10,8 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 10:43 EST
-- **Prochaine action** : I06 socle Panini-FS et I07 corpus.
+- **Heartbeat** : 2026-12-16 10:48 EST
+- **Prochaine action** : I07 corpus et sondes, puis I08 promotion.
 - **État** : actif
 
 ## Mandat et bornes
@@ -57,3 +57,8 @@
 
 - **I04 mesuré** (`porte-executeur` verte) : 10/10 exécutions, effets 10/10, idempotence 10/10, annulations 4/4, refus 7/7, rejeu ; `reports/rapport-i04-executeur.md` + JSON.
 - **Suite** : I06 socle Panini-FS, I07 corpus, puis I08/I09.
+
+## Fait le 2026-12-16 (après-midi)
+
+- **I06 mesuré** (`porte-socle` verte) : dictionnaire `socle-v1` version `9379c6c6…` (29 structures, 8 contenus), fidélité 10/10, déterminisme 10/10, traçabilité 10/10, 2 candidats, refus 7/7 ; `reports/rapport-i06-socle.md` + JSON.
+- **Suite** : I07 corpus et sondes, puis I08 promotion.
