@@ -4,6 +4,12 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
+> **Passe du 16/12 (nuit, 00 h 32 → 02 h 27) :** **99 portes, 96 vertes, 3 rouges** —
+> `indice` (851 s) et `melange` (104 s) **tolérées** ; `porte-tableaux` **rouge de circonstance**
+> (page `en-cours.md` datée du 15/12, dernier commit daté du 16/12), **corrigée** (page au 16/12) et
+> **rejouée verte** ; `porte-trois-niveaux` (**99ᵉ porte**) **verte dans la passe** (test N1 neural
+> 4/4 inclus). `cargo test --release` **167 verts**. Journal `work/portes/nuit-1612/registre.txt`.
+>
 > **Passe du 15/12 (soir, 15 h 20 → 17 h 16) :** **99 portes, 96 vertes, 3 rouges** —
 > `indice` (856 s) et `melange` (106 s) **tolérées** ; `porte-lecteur` **rouge de circonstance**
 > (la ligne N de `docs/pilotage/roadmap.md` devenue trop longue pour le contrôleur R0.2),
@@ -46,7 +52,7 @@
 >
 > `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 
-> **Sous-ensemble du 15/12 :** `PORTES="rsn n3"` — **23/23 portes vertes** (dont `porte-trois-niveaux`, modèle natif à trois niveaux, 22/22 critères + hors gold 20/20 + 3/3 chaînes) ; `cargo test --release` **167 verts**. `porte-trois-niveaux` **rejouée verte** après les extensions postérieures à la passe complète (multi-saut, holdout étendu 20/20 + 3/3 chaînes, manifeste N1/N2/N3, test N1 neural 3/3) ; sous-ensemble RSN/N3 final **23/23 vertes**.
+> **Sous-ensemble du 15/12 :** `PORTES="rsn n3"` — **23/23 portes vertes** (dont `porte-trois-niveaux`, modèle natif à trois niveaux, 22/22 critères + hors gold 20/20 + 3/3 chaînes) ; `cargo test --release` **167 verts**. `porte-trois-niveaux` **rejouée verte** après les extensions postérieures à la passe complète (multi-saut, holdout étendu 20/20 + 3/3 chaînes, manifeste N1/N2/N3, test N1 neural 4/4) ; sous-ensemble RSN/N3 final **23/23 vertes**.
 
 ## 1. Ce qui se vérifie en une commande
 

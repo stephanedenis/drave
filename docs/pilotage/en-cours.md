@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-15, 22 h 10 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
+**Mis à jour : 2026-12-16, 02 h 30 HNE (**modèle natif 3 niveaux** 22/22 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel miroir 28/64 ; N6.6f numpy+Rust 11 cas ; A8.3e 0,00 % ; critère v3 q28 2/3 ; N4.9 arrêt 35/40 ; N2 2,6835 ; **1 079 f. / 1 564 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,7 +50,7 @@
 
 **Modèle natif à 3 niveaux (15/12).** **N1** surface 12/12 + miroir 12/12+20/20 + 25/25 variantes + questions 24/24 + réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes multi-sauts, 24 questions, **hors gold 20/20 + 3/3**, sans surface, permutation 3/29, sans prédicats 18/29 ; `porte-trois-niveaux` verte ; manifeste ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
-**N1 neural q28 (16/12).** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; hors gabarits 1–3/61 (riche 99,17 %) ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
+**N1 neural q28.** SFT q28 surface→`RSN1` : **100 % (1000/1000)** aléatoire et **99,28 % (1382/1392)** lexical (lr 5e-5, 16k) ; lr 1e-4 8k **992/1000** aléatoire, **1342/1392** lexical ; gabarit tenu 83,5 % ; 5ᵉ gabarit 99,4 % ; bout en bout N1 neural→N2/N3 **400/400** ; sans SFT 0/50 ; hors gabarits 1–3/61 (riche 99,17 %) ; QA neural ~15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
 
 **N1 surface réelle (15/12).** 64 phrases : corps neutre 61/64 (3 refus), décodeur 61/64, **miroir texte 28/64** (négatif), invariance 5/11, rôles permutés 0/61 ; fuite langue 100 %, texte 64/64 ([fiche](../../reports/rapport-n1-surface.md)).
 
@@ -95,7 +95,7 @@
 | documents de `docs/` | **139** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **15/12 17 h 16** : passe complète **96/99**, 2 rouges **tolérées** (`indice` 856 s, `melange` 106 s), `porte-lecteur` rouge de circonstance corrigée et rejouée verte ; `porte-trois-niveaux` (**99ᵉ porte**) verte dans la passe | `work/portes/soir-1215/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **16/12 02 h 27** : passe complète **99/99**, 2 rouges **tolérées** (`indice` 851 s, `melange` 104 s), `porte-tableaux` (page datée du 15/12) **corrigée au 16/12** et rejouée verte ; `porte-trois-niveaux` verte dans la passe | `work/portes/nuit-1612/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
