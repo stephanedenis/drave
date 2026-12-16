@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 14:35 EST
+- **Heartbeat** : 2026-12-16 14:55 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -234,3 +234,11 @@
 ## Vague 7 — A116/A118/A122/A123 intégrés (14:35)
 
 - A116 UI exemples HTTP (5 tests) ; A118/A123 socle+promotion HTTP avec sidecar dictionnaire actif (3 tests, DEJA_PRESENT, VERSION_DICTIONNAIRE, redémarrage) ; A122 console `diagnostic` (16/16, test CLI).
+
+## Vague 8 — A141/A145 intégrés (14:42)
+
+- A141 route `GET /api/v1/diagnostic` (auth/quota, 3 tests) ; A145 schéma `drave.diagnostic` (33 clés catalogue) ; diagnostic 16/16, catalogue 6/9/3/34/33.
+
+## Vague 8 — A121r/A124/A127/A132/A146 intégrés (14:55)
+
+- A121r fuzz formats (360 surfaces, 120 roundtrips, 3 tests) ; A124 CLI sidecar (2 tests, 17 sous-processus) ; A127 paquet (19 tests) ; A132/A146 sidecar corrompu refusé DICTIONNAIRE_ACTIF_INVALIDE (5 tests).

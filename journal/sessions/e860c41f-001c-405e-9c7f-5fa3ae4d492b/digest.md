@@ -16335,3 +16335,248 @@ TypeError: rep() takes 3 positional arguments but 4 were given
 ⏵ Correction docs finales A116–A123 et commit
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/plan-interactions.md',\"**Vague 6  … [1898 caractères tronqués]`
+
+  ```
+revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1977 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-677]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-646 (bash: for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo "$p code=$code ($((end-start))s) $(printf '%s\n' "$out" | tail -1)"; done) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+Background subagent f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a ran out of room before it finished.
+It left no closing message.
+
+### 🤖 Assistant
+
+⏵ Lecture des portes produit/jeux/maths et état de A121
+
+- **job_output** `{"job_id": "bash-646", "wait": false}`
+
+  ```
+produit code=0 (168s) ✅ porte produit verte
+jeux code=0 (112s)      71 langues et les principes des maîtres mesurés.
+bloc-maths code=0 (1s) ✅ porte bloc maths verte
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_formats_nouveaux.py 2>/dev/null || echo \"A121 fichier absent\"; git status --short | head -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Check A121 file and git status"}`
+
+  ```
+A121 fichier absent
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/1ee3e863-1d0f-42c7-b46e-a3af52a9863c/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/cc104d78-594c-4c62-adb1-369b18435551/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a/digest.md
+M  reports/rapport-i08-promotion.md
+M  reports/rapport-i10-interfaces.md
+M  tools/interfaces/commandes.py
+M  tools/interfaces/console.py
+A  tools/tests/interactions/test_api_socle_promotion.py
+M  tools/tests/interactions/test_diagnostic.py
+A  tools/tests/interactions/test_ui_exemples_http.py
+2026-12-16 14:13 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1127 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 8 : 4 sous-agents (A121r fuzz formats, A124 CLI sidecar, A127 paquet, A132 sidecar) + passe tests existants
+
+- **subagent** `{"description": "A121r fuzz nouveaux formats", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission courte A121r (budget serré) : créer directement `tools/tests/interactions/test_fuzz_formats_nouveaux.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie … [1742 caractères tronqués]`
+- **subagent** `{"description": "A124 CLI sidecar promotion", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A124 : créer UNIQUEMENT `tools/tests/interactions/test_cli_promotion_sidecar.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fich … [2040 caractères tronqués]`
+- **subagent** `{"description": "A127 test paquet programme I", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A127 : créer UNIQUEMENT `tools/tests/interactions/test_paquet_programme_i.py` (unittest stdlib, français, rapide <5 s). Ne modifie AUCUN autre fichier, ne c … [2237 caractères tronqués]`
+- **subagent** `{"description": "A132 sidecar socle robustesse", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A132 : créer UNIQUEMENT `tools/tests/interactions/test_socle_sidecar.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier,  … [2252 caractères tronqués]`
+
+  ```
+started subagent 347c9cea-3bb1-4db5-8b61-936b763f858f
+  ```
+
+
+  ```
+started subagent 4558394f-6c97-48e9-97cc-4f4b80fbfd92
+  ```
+
+
+  ```
+started subagent 00d455f6-dc02-4c75-aa56-df9dd15d6303
+  ```
+
+
+  ```
+started subagent b044037a-6bb0-4cc6-84c8-1057cbc95743
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions tools.tests.interactions.test_interaction tools.tests.interactions.test_modules tools.tests.interactions.test_interfaces tools.tests.interactions.test_cas_usage tools.tests.interactions.test_ … [1114 caractères tronqués]`
+
+  ```
+all interactions code=0  OK   ✅ porte diagnostic verte : 16/16 contrôles
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A116/A118/A122/A123 et point vague 8
+
+- **job_output** `{"job_id": "bash-677", "wait": true, "timeout_ms": 120000}`
+
+  ```
+[s/v7 48ca6986e] Programme I — A116 exemples UI via HTTP (9 exemples, 5 tests), A118/A123 socle+promotion HTTP avec dictionnaire actif persisté (sidecar 0600, DEJA_PRESENT/VERSION_DICTIONNAIRE), A122 console diagnostic 16/16
+ 32 files changed, 1903 insertions(+), 55 deletions(-)
+ create mode 100644 journal/sessions/00d455f6-dc02-4c75-aa56-df9dd15d6303/rapport.md
+ create mode 100644 journal/sessions/347c9cea-3bb1-4db5-8b61-936b763f858f/rapport.md
+ create mode 100644 journal/sessions/4558394f-6c97-48e9-97cc-4f4b80fbfd92/rapport.md
+ create mode 100644 journal/sessions/b044037a-6bb0-4cc6-84c8-1057cbc95743/rapport.md
+ create mode 100644 tools/tests/interactions/test_api_socle_promotion.py
+ create mode 100644 tools/tests/interactions/test_ui_exemples_http.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -3 --oneline; git status --short | head -25", "description": "Check commit status after A116/A118/A122/A123"}`
+
+  ```
+48ca6986e Programme I — A116 exemples UI via HTTP (9 exemples, 5 tests), A118/A123 socle+promotion HTTP avec dictionnaire actif persisté (sidecar 0600, DEJA_PRESENT/VERSION_DICTIONNAIRE), A122 console diagnostic 16/16
+e0cd6439c Programme I — A109 concurrence sessions (80 sessions/32 evts/8 execs, 6 tests), A110 serveur queue 128 + Origin https (7 tests), A113 CLI 6 formats (33 appels, 4 tests)
+f5f0d93d1 Programme I — A91 détection console par préfixe (CSV prioritaire), A92 fuzz HTTP 80 requêtes sans 500 (3 tests), A94 chaînes promotion D0→D3 (3 tests), catalogue dynamique 6/9
+  ```
+
+### 🤖 Assistant
+
+⏵ A141 — Endpoint `GET /api/v1/diagnostic` (authentifié, quota) et test dédié
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\np=Path('tools/interfaces/serveur.py'); s=p.read_text( … [4706 caractères tronqués]`
+
+  ```
+test_diagnostic_quota (tools.tests.interactions.test_api_diagnostic.TestApiDiagnostic.test_diagnostic_quota) ... ok
+test_diagnostic_sans_jeton_et_avec_jeton (tools.tests.interactions.test_api_diagnostic.TestApiDiagnostic.test_diagnostic_sans_jeton_et_avec_jeton) ... ok
+test_diagnostic_sans_jeton_serveur_local (tools.tests.interactions.test_api_diagnostic.TestApiDiagnostic.test_diagnostic_sans_jeton_serveur_local) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.669s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 8 et documentation A141
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A116/A1 … [856 caractères tronqués]`
+
+  ```
+2026-12-16 14:16 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1437 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A145 — Schéma JSON `drave.diagnostic` et validation de l'enveloppe diagnostic
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nschema={\n \"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\n \"$id\":\"https://drave.local/schema/diagnostic-v1.json\",\n \"title\":\"drave.diagnostic v1\",\n \"description\":\"Le diagnostic de santé du programme I : … [2160 caractères tronqués]`
+
+  ```
+✅ porte diagnostic verte : 16/16 contrôles
+  ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 33 schémas, dictionnaire 9379c6c6ef23d3b4…
+tests code=0   ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 33 schémas, dictionnaire 9379c6c6ef23d3b4…
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction compteur schémas (33 clés catalogue) et point vague 8
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nfor p,old,new in [\n ('reports/rapport-i10-interfaces.md','6 formats, 9 modules, 3 capacités, 34 commandes, 31 schémas de base','6 formats, 9 modules, 3 capacités, 34 commandes, 33 clés de schémas'),\n ('docs/pilotage/plan-interactions.md','A6 … [303 caractères tronqués]`
+
+  ```
+2026-12-16 14:16 EST
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M reports/rapport-i10-interfaces.md
+ M tools/interfaces/serveur.py
+ M tools/tests/interactions/test_diagnostic.py
+?? tools/schemas/drave-diagnostic-v1.json
+?? tools/tests/interactions/test_api_diagnostic.py
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [1437 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A141/A145 (route diagnostic + schéma) pendant la vague 8
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 14 h 35 HNE\",\"**Mis à jour : 2026-12-16, 14 h 42 HNE\")\ns=s.replace(\"A1–A123 faits.\",\"A1–A145 faits.\")\np.write_text(s,encodi … [1235 caractères tronqués]`

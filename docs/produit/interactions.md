@@ -101,7 +101,7 @@ curl -s -X POST http://127.0.0.1:8765/api/v1/commande \
   affiche la réponse, la **RSN**, la **trace** et le **statut HTTP** avec `textContent`.
   Boutons d'exemple : format (HTML), action, morpion, maths, traduction, Markdown, socle,
   promotion, session ; champ **jeton** `password` non conservé.
-- `GET /api/v1/{sante,version,capacites}` ; `POST /api/v1/commande` avec une requête
+- `GET /api/v1/{sante,version,capacites,diagnostic}` (`diagnostic` : contrôle de santé, 16 contrôles) ; `POST /api/v1/commande` avec une requête
   `{schema:"drave.commande", version:1, commande, params}`.
 - **Réponse** `drave.reponse` : `{statut: "ok"|"refus"|"indisponible"|"erreur", resultat, rsn,
   refus, trace, cout}` ; codes HTTP `200`, `400` (usage), `422` (refus métier), `503`
@@ -193,7 +193,7 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_chaines_promotion tools.tests.interactions.test_fuzz_http \
   tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations \
   tools.tests.interactions.test_concurrence_sessions tools.tests.interactions.test_ui_exemples_http \
-  tools.tests.interactions.test_api_socle_promotion
+  tools.tests.interactions.test_api_socle_promotion tools.tests.interactions.test_api_diagnostic
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 6.5 h |
+| Durée | 6.6 h |
 | Tours | 9 |
-| Messages | 517 |
-| Appels d'outils | 647 |
+| Messages | 536 |
+| Appels d'outils | 661 |
 | Fichiers touchés | 108 |
-| Commandes | 392 |
+| Commandes | 403 |
 | Sous-agents | 34 |
-| Commits | 40 |
+| Commits | 41 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*189 appels d'outils.* Actions notables :
+*203 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 138 autres
+- … et 149 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A116/A118/A122/A123 et point vague 8
+⏵ Attente du commit A141/A145 puis commit vague 8/A146
 
 ## 3. Travail accompli
 
@@ -617,7 +617,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 352 autres
+- … et 363 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -805,4 +805,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — A91 détection console par préfixe (CSV prioritaire), A92 fuzz HTTP 80 requêtes sans 500 (3 tests), A94 chaînes promotion D0→D3 (3 tests), catalogu
 - Programme I — A109 concurrence sessions (80 sessions/32 evts/8 execs, 6 tests), A110 serveur queue 128 + Origin https (7 tests), A113 CLI 6 formats (33 appels, 
 - Programme I — A116 exemples UI via HTTP (9 exemples, 5 tests), A118/A123 socle+promotion HTTP avec dictionnaire actif persisté (sidecar 0600, DEJA_PRESENT/VERSI
+- Programme I — A141 route GET /api/v1/diagnostic (auth/quota, 3 tests), A145 schéma drave.diagnostic et validation 16/16" 2>&1 | tail -8
 

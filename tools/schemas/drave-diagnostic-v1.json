@@ -1,0 +1,57 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://drave.local/schema/diagnostic-v1.json",
+ "title": "drave.diagnostic v1",
+ "description": "Le diagnostic de santé du programme I : contrôles nommés (registres, routes, schémas, commandes, dictionnaire), compteurs ok/total et verdict global.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema",
+  "version",
+  "ok",
+  "controles",
+  "n_ok",
+  "n_total"
+ ],
+ "properties": {
+  "schema": {
+   "const": "drave.diagnostic"
+  },
+  "version": {
+   "const": 1
+  },
+  "ok": {
+   "type": "boolean"
+  },
+  "controles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "controle",
+     "ok",
+     "detail"
+    ],
+    "properties": {
+     "controle": {
+      "type": "string"
+     },
+     "ok": {
+      "type": "boolean"
+     },
+     "detail": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "n_ok": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "n_total": {
+   "type": "integer",
+   "minimum": 1
+  }
+ }
+}

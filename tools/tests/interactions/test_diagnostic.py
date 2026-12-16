@@ -28,6 +28,11 @@ class TestDiagnostic(unittest.TestCase):
         self.assertTrue(any(n.startswith("route_format:") for n in noms))
         self.assertTrue(any(n.startswith("route_action:") for n in noms))
 
+    def test_schema_diagnostic(self):
+        from tools.interactions import validation as V
+        d = D.diagnostic()
+        self.assertTrue(V.valider_enveloppe(d)[0], V.valider_enveloppe(d)[1])
+
     def test_porte(self):
         self.assertEqual(D.porte(), 0)
 

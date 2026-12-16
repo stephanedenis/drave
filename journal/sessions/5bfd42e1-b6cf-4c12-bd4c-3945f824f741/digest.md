@@ -22212,3 +22212,8 @@ sft_q28_nat_grand_mix_lr1e4.log: pas 14500 · perte 0.0784 · 2470s
   87726       03:44 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_continue_mix_naturel.json --max-octets 280 --device cuda --limite 500
   ```
 
+### 🤖 Assistant
+
+⏵ Attente (9 min) — évaluations finales (init gabarits + mélange)
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*mix*.json')):\n    if p.stem in ('q28_nat_grand_mix_naturel' … [363 caractères tronqués]`

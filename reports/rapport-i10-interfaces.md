@@ -109,6 +109,9 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A141 (16/12)** : route `GET /api/v1/diagnostic` (même auth/quota que l'API) rendant
+  l'enveloppe `drave.reponse` du diagnostic 16/16 ; `test_api_diagnostic.py` (3 tests, 1,67 s) :
+  401 sans jeton / 200 avec jeton non divulgué, serveur local sans jeton, quota 1 → 429.
 - **A116/A118/A122 (16/12)** : `test_ui_exemples_http.py` (5 tests, 0,6 s) : les 9 exemples
   d'`app.js` envoyés en HTTP réel → 8 `ok`, traduction `TRADUCTION_NON_FIDELE` 422, formats
   markdown/xml/csv dans `sante`, session_id, 2 refus négatifs ; `test_api_socle_promotion.py`
@@ -140,7 +143,7 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   404 ; quota 429 + `Retry-After` ; jeton absent des fichiers 0600), 3 tests, 0,24 s,
   aucune faille réelle ; limites : motifs statiques, pas de TLS/chunked/DELETE/quota reset.
 - **A61/A74/A78 (16/12)** : `tools/interfaces/catalogue.py` (CLI `--json`/`--porte`/`--mesure` :
-  6 formats, 9 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire `socle-v1`,
+  6 formats, 9 modules, 3 capacités, 34 commandes, 33 clés de schémas, dictionnaire `socle-v1`,
   4 contrôles négatifs ; test 4 tests, 0,53 s) ; `test_drvm_modeles.py` (2 tests : modèle absent
   `MODELE_DRVM_ABSENT` + déterminisme) ; exemple XML ajouté au guide (A78).
 - **A42/A56 (16/12)** : `test_api_contrats.py` (**9 tests, 44 requêtes**, 1,69 s) couvre

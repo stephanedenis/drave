@@ -32,6 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
 from tools.interfaces import commandes as C
+from tools.interactions import diagnostic as DIAG
 
 HOSTS_AUTORISES = frozenset({"127.0.0.1", "localhost", "::1", "[::1]"})
 MAX_CORPS = 1_048_576
@@ -274,6 +275,13 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, texte, ctype)
             return
         if not self._pipeline_api():
+            return
+        if chemin == "/api/v1/diagnostic":
+            d = DIAG.diagnostic()
+            rep = {"schema": C.SCHEMA_REPONSE, "version": 1, "commande": "diagnostic",
+                   "statut": "ok" if d["ok"] else "erreur", "resultat": d,
+                   "rsn": None, "refus": None, "trace": [], "cout": {}}
+            self._send(200 if d["ok"] else 500, rep)
             return
         routes = {
             "/api/v1/sante": ("sante", {}),
