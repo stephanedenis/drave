@@ -10236,3 +10236,62 @@ risquerait de contenir des règles. Le programme I a besoin d'un **routeur uniqu
 ⏵ A4 — Commit de la parité étendue console/API
 
 - **bash** `{"command": "git add tools/interfaces/mesure_i10b.py tools/tests/interactions/test_i10b.py tools/porte-i10b-parite.sh reports/rapport-i10b-parite-etendue.md reports/i10b-parite-etendue.json docs/pilotage/backlog/I10-interfaces.md docs/pilotage/roadmap.md docs/pilotage/plan-interactions.md docs/produ … [468 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-233]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A4 puis lancement A5 (vérification finale)
+
+- **job_output** `{"job_id": "bash-233", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 73d8393b0] Programme I — A4 parité étendue console/API : 27/27 commandes (sur 34), refus/dépendances 9/9 (400/422/503), sécurité 15/15, socle.lire persistant CLI↔API
+ 24 files changed, 1018 insertions(+), 35 deletions(-)
+ create mode 100644 reports/i10b-parite-etendue.json
+ create mode 100644 reports/rapport-i10b-parite-etendue.md
+ create mode 100644 tools/interfaces/mesure_i10b.py
+ create mode 100755 tools/porte-i10b-parite.sh
+ create mode 100644 tools/tests/interactions/test_i10b.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A5 — Passe de vérification des 13 portes I et de l'empaquetage
+
+- **bash** `{"command": "set +e\nfor p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do\n  start=$(date +%s)\n  out=$(timeout 180 bash tools/porte-$p.sh 2>&1); code=$?\n  end=$(date +%s)\n  printf '%-20s code=%s ( … [588 caractères tronqués]`
+
+  ```
+format               code=0 (0s) ✅ porte format verte
+action               code=0 (0s) ✅ porte action verte
+interaction          code=0 (1s) ✅ porte interaction verte
+modules              code=0 (0s) ✅ porte modules verte
+interfaces           code=0 (8s) ✅ porte interfaces verte
+executeur            code=0 (0s) ✅ porte exécuteur verte
+socle                code=0 (0s) ✅ porte socle verte
+corpus-interactions  code=0 (1s) ✅ porte corpus interactions verte
+promotion            code=0 (0s) ✅ porte promotion verte
+natif-multisurface   code=0 (83s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse       code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite          code=0 (18s) ✅ porte I10b verte
+i12                  code=0 (3s) ✅ porte I12 verte
+empaquetage code=0 OK
+  état · dernier fait 73d8393b0 · dernier état 73d8393b0
+  ✅ aucun fait commité après le dernier état
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6464 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignoré
+… [432 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A5 — Journalisation de la vérification finale et commit de session
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 12:23 EST','2026-12-16 12:32 EST')\ns += \"\"\"\n## A5 fait (2026-12-16 12:32)\n\n- ** … [869 caractères tronqués]`

@@ -115,3 +115,9 @@
 
 - **Parité étendue mesurée** (`porte-i10b-parite` verte) : 27/27 commandes (sur 34 ; 7 `session.*` exclues, mesurées I12), refus/dépendances 9/9 (400/422/503), sécurité 15/15, `socle.lire` persistant CLI↔API ; `reports/rapport-i10b-parite-etendue.md` + JSON.
 - **Suite** : A5 vérification finale, clôture ; repli A6–A8 si le temps le permet.
+
+## A5 fait (2026-12-16 12:32)
+
+- **13 portes I vertes** : format, action, interaction, modules, interfaces (8 s), executeur, socle, corpus-interactions, promotion, natif-multisurface (83 s, DRVM), i07-robustesse, i10b-parite (18 s), i12 (3 s).
+- **Empaquetage** 12/12 ; revue doc 1094 fiches / 1579 JSON / 155 docs / 112 portes ; tableaux 2369 fichiers ; 70 SVG ; en-cours 2000 mots ; backlog cohérent (frontière A6.2, I09, I12, N2, N4).
+- **Suite** : repli A7 (validation des schémas JSON), A8 (compileall/imports), puis A6 (format Markdown pilote) si le temps le permet jusqu'à 17 h.
