@@ -1,10 +1,10 @@
-# I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,667 / 0,5 / 0,5)
+# I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,5 / 0,5 / 0,5)
 
 > **Ligne de roadmap** : I3.1 · **Date** : 2026-12-16 · **Verdict** : ⚠️ **le modèle natif
 > DRVM réel est branché dans le banc A/B ; le classique reste** — modèle
 > `work/n2h/base-propre.drvm` (**19 blocs, 126 tenseurs, 47 259 392 o**) lu par le binaire Rust
-> `drave-core/target/release/drave` en mode `--drvm-forward` (top-5 logits) : **14 appels** ;
-> N1 format **classique 1,0 vs DRVM 0,667** (3 test), N2 classe **1,0 vs 0,5** (2 test),
+> `drave-core/target/release/drave` en mode `--drvm-forward` (top-5 logits) : **16 appels** ;
+> N1 format **classique 1,0 vs DRVM 0,5** (4 test), N2 classe **1,0 vs 0,5** (2 test),
 > N3 politique **1,0 vs 0,5** (2 test) → **négatif écrit, classique conservé** ; φ invariant au
 > format **2/2**.
 >
@@ -34,11 +34,11 @@
 
 | tâche | classique | DRVM réel (tête softmax numpy sur top-5) | verdict |
 |---|---:|---:|---|
-| **N1 — surface → format** (3 test) | **1,0** | **0,6667** | négatif → classique |
+| **N1 — surface → format** (4 test) | **1,0** | **0,5** | négatif → classique |
 | **N2 — corps → classe** (2 test) | **1,0** | **0,5** | négatif → classique |
 | **N3 — état → coup** (2 test) | **1,0** | **0,5** | négatif → classique |
 | **φ invariant au format** | — | **2/2** | même corps canonique → mêmes caractéristiques |
-| appels DRVM | — | **14** | cache des prompts, ~2,7 s/appel (chargement du modèle) |
+| appels DRVM | — | **16** | cache des prompts, ~2,7 s/appel (chargement du modèle) |
 
 **Lecture.** Le modèle natif réel **sait** produire des caractéristiques (top-5 logits) sur un
 prompt ; mais **sans tête entraînée dans le DRVM**, ces caractéristiques ne battent pas le
@@ -66,7 +66,7 @@ classique exact (détecteur de format, Naïve Bayes, minimax) sur ces petites t�
   états pour N3 ; les chiffres ne généralisent pas.
 - **features pauvres** : `--drvm-forward` n'imprime que le **top-5** ; les 256 logits complets
   (ou les états cachés) donneraient peut-être plus, non mesuré ici.
-- **coût** : ~2,7 s/appel (chargement du DRVM à chaque sous-processus) ; 14 appels ≈ 41 s ;
+- **coût** : ~2,7 s/appel (chargement du DRVM à chaque sous-processus) ; 16 appels ≈ 45 s ;
   une tête native dans le moteur éviterait ce coût.
 - **`--drvm-ppl`** n'est pas utilisable sur ce DRVM (tenseur `__gguf_kv` absent) ; la mesure
   repose sur `--drvm-forward`.
@@ -90,4 +90,4 @@ python3 -m tools.interactions.natif_multisurface --mesure reports/i09-drvm.json
 - [`tools/interactions/natif_multisurface.py`](../tools/interactions/natif_multisurface.py) — `PortDRVM` + banc A/B.
 - [`tools/tests/interactions/test_natif_multisurface.py`](../tools/tests/interactions/test_natif_multisurface.py) — tests DRVM (port, déterminisme, inspection).
 - [`tools/porte-natif-multisurface.sh`](../tools/porte-natif-multisurface.sh) — porte I09 (partielle).
-- [`reports/i09-drvm.json`](i09-drvm.json) — JSON brut (14 appels DRVM).
+- [`reports/i09-drvm.json`](i09-drvm.json) — JSON brut (16 appels DRVM).

@@ -21471,3 +21471,58 @@ pas 14100 · perte 0.0446 · 2326s
 ⏵ Attente (9 min) — évaluations grand naturelles
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k … [206 caractères tronqués]`
+
+  ```
+12:29:31
+[2026-12-16 11:36:00] eval q28_nat_continue_template_lexical rc=0 }
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+[2026-12-16 12:19:40] sft q28_nat_grand_continue_24000 ok
+[2026-12-16 12:20:30] sft q28_nat_grand_mix_16000 ok
+4159966       09:51 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_continue_naturel.json --max-octets 280 --device cuda --limite 500
+4160927       09:00 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_mix_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_mix_naturel.json --max-octets 280 --device cuda --limite 500
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (3 min) — fin évaluation naturelle 500
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k … [136 caractères tronqués]`
+
+  ```
+12:32:35
+[2026-12-16 11:36:00] eval q28_nat_continue_template_lexical rc=0 }
+[2026-12-16 11:36:00] naturel0 : fin
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+[2026-12-16 12:19:40] sft q28_nat_grand_continue_24000 ok
+[2026-12-16 12:20:30] sft q28_nat_grand_mix_16000 ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la chaîne réelle (gold_reel/gold_gele) et attente des résultats grand
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-reel.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; RR=$R/corpus_reel; N=$R/corpus_naturel; G=$R … [2741 caractères tronqués]`
+
+  ```
+ok
+12:35:49
+[2026-12-16 11:36:00] === chaîne naturelle : fin ===
+[2026-12-16 11:36:22] grand nat0 : début
+[2026-12-16 12:19:40] sft q28_nat_grand_continue_24000 ok
+[2026-12-16 12:20:30] sft q28_nat_grand_mix_16000 ok
+[2026-12-16 12:34:15] eval q28_nat_grand_continue_naturel rc=0 }
+[2026-12-16 12:35:16] eval q28_nat_grand_continue_reel64 rc=0 }
+q28_nat_grand_continue_naturel {'n': 500, 'exact': 26, 'exact_taux': 0.052, 'parse_taux': 0.996, 'f1_faits': 0.2949}
+q28_nat_grand_continue_reel64 {'n': 61, 'exact': 4, 'exact_taux': 0.0656, 'parse_taux': 1.0, 'f1_faits': 0.3953}
+4160927       15:18 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_mix_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_mix_naturel.json --max-octets 280 --device cuda --limite 500
+4174343       00:33 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_24000.pt --data work/n1-neural/corpus_grand/test_random.jsonl --json work/n1-neural/evals/q28_nat_grand_continue_template_random.json --max-octets 280 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (4 min) — fin des évaluations grand mixes puis lancement réel
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('q28_nat_grand_*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k … [217 caractères tronqués]`

@@ -284,9 +284,9 @@ def mesurer() -> dict:
 
 def porte() -> int:
     erreurs: list[str] = []
-    if len(ids()) != 6:
-        erreurs.append(f"6 modules attendus, obtenu {len(ids())}")
-    for fid in ("console-texte", "html", "json-rsn"):
+    if len(ids()) != 7:
+        erreurs.append(f"7 modules attendus, obtenu {len(ids())}")
+    for fid in ("console-texte", "html", "json-rsn", "markdown"):
         r = route({"format": fid})
         if not (r["ok"] and r["module"]):
             erreurs.append(f"route format {fid} : {r.get('refus')}")

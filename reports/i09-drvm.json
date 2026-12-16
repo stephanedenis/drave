@@ -19,13 +19,13 @@
    "payload_octets": 47259392
   },
   "blocage": null,
-  "appels": 14,
+  "appels": 16,
   "ab": [
    {
     "tache": "N1 format — DRVM réel (features top-5)",
-    "n": 3,
+    "n": 4,
     "classique": 1.0,
-    "neuronal": 0.6667,
+    "neuronal": 0.5,
     "gagnant": "classique",
     "verdict": "négatif écrit : le classique reste"
    },
@@ -52,7 +52,7 @@
  "ab": [
   {
    "tache": "N1 format (surface→format)",
-   "n": 12,
+   "n": 16,
    "classique": 1.0,
    "neuronal": 1.0,
    "gagnant": "classique",
@@ -76,9 +76,9 @@
   },
   {
    "tache": "N1 format — DRVM réel (features top-5)",
-   "n": 3,
+   "n": 4,
    "classique": 1.0,
-   "neuronal": 0.6667,
+   "neuronal": 0.5,
    "gagnant": "classique",
    "verdict": "négatif écrit : le classique reste"
   },

@@ -6,22 +6,65 @@
    "id": "console-texte",
    "version": 1,
    "description": "Une ligne par unité : TITRE:, PARAGRAPHE:, ITEM: ; échappement \\\\, \\n, \\r.",
-   "capacites": {"lire": true, "rendre": true, "detecte": true, "miroir": true},
-   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"]
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ]
   },
   {
    "id": "html",
    "version": 1,
    "description": "HTML fermé : h1 pour le titre, p pour les paragraphes, ul/li pour la liste, balises inconnues refusées.",
-   "capacites": {"lire": true, "rendre": true, "detecte": true, "miroir": true},
-   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"]
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ]
   },
   {
    "id": "json-rsn",
    "version": 1,
    "description": "Le corps neutre en JSON canonique (clés triées, séparateurs compacts, aucun flottant).",
-   "capacites": {"lire": true, "rendre": true, "detecte": true, "miroir": true},
-   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"]
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ]
+  },
+  {
+   "id": "markdown",
+   "version": 1,
+   "description": "Markdown fermé : # pour le titre, > pour les paragraphes, - pour la liste ; échappement \\\\, \\n, \\r.",
+   "capacites": {
+    "lire": true,
+    "rendre": true,
+    "detecte": true,
+    "miroir": true
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ]
   }
  ]
 }

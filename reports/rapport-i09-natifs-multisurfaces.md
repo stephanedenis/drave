@@ -19,13 +19,13 @@
 
 | tâche | classique | port neuronal (référence numpy) | verdict |
 |---|---:|---:|---|
-| **N1 — surface → format** (12 test) | **1,0** (`F.detecte`) | **1,0** | égalité → **classique** |
+| **N1 — surface → format** (16 test) | **1,0** (`F.detecte`) | **1,0** | égalité → **classique** |
 | **N2 — corps → classe** (4 test) | **1,0** (Naïve Bayes) | **1,0** (softmax linéaire) | égalité → **classique** |
 | **N3 — état → coup** (10 test) | **1,0** (minimax exact) | **0,4** (softmax linéaire) | négatif → **classique** |
 
 | autre mesure | résultat | conditions |
 |---|---:|---|
-| **φ(RSN) invariant au format** | **12/12** | 12 documents dans 3 formats → même vecteur (le corps seul est lu) |
+| **φ(RSN) invariant au format** | **12/12** | 12 documents dans 4 formats → même vecteur (le corps seul est lu) |
 | refus de port | **4/4** | N2 non entraîné, N3 non entraîné, N2 hors tâche, N3 hors action → `PORT_NON_ENTRAINE` / `HORS_DOMAINE` |
 | `drave-n0` entraîné | **non** | `torch` absent ; le rapport le déclare au lieu de le simuler |
 

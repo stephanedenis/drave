@@ -432,7 +432,9 @@ def mesurer() -> dict:
                      if F.formats_ids()[pred[i]] == fid)
             cl = sum(1 for fid in F.formats_ids()
                      if F.detecte(F.rendre(c_te, fid)["surface"]).get("format") == fid)
-            drvm_ab.append(_ab("N1 format — DRVM réel (features top-5)", cl / 3, ne / 3, 3))
+            n_f = len(F.formats_ids())
+            drvm_ab.append(_ab("N1 format — DRVM réel (features top-5)",
+                               cl / n_f, ne / n_f, n_f))
             # N2 : corps → classe (2 docs train, 2 docs test), φ invariant au format
             corps_tr = [({k: v for k, v in docs[i].items() if not k.startswith("_")},
                          docs[i]["_classe"]) for i in (0, 6)]

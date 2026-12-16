@@ -2,28 +2,38 @@
  "schema": "drave.mesure.formats",
  "version": 1,
  "n_documents": 24,
- "n_formats": 3,
+ "n_formats": 4,
  "formats": [
   "console-texte",
   "html",
-  "json-rsn"
+  "json-rsn",
+  "markdown"
  ],
- "rendus": 72,
- "miroir_exacts": 72,
+ "rendus": 96,
+ "miroir_exacts": 96,
  "invariance_exacte": 24,
  "fuites_format": 0,
  "collisions": 0,
  "sonde_format": {
-  "n_train": 48,
-  "n_test": 24,
+  "n_train": 64,
+  "n_test": 32,
   "classes": [
    "console-texte",
    "html",
-   "json-rsn"
+   "json-rsn",
+   "markdown"
   ],
-  "exactitude": 0.3333,
-  "hasard": 0.3333,
+  "exactitude": 0.25,
+  "hasard": 0.25,
   "previsions": [
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
+   "console-texte",
    "console-texte",
    "console-texte",
    "console-texte",

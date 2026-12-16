@@ -11,6 +11,7 @@ if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
 from tools.interactions import corpus_interactions as C  # noqa: E402
+from tools.interactions import formats as F  # noqa: E402
 
 
 class TestCorpusInteractions(unittest.TestCase):
@@ -34,7 +35,7 @@ class TestCorpusInteractions(unittest.TestCase):
         a = C.corpus_formats()
         b = C.corpus_formats()
         self.assertEqual(a["documents"], b["documents"])
-        self.assertEqual(len(a["surfaces"]), 12 * 3)
+        self.assertEqual(len(a["surfaces"]), 12 * len(F.formats_ids()))
         ca = C.corpus_actions()
         self.assertEqual(len(ca["actions"]), 12)
         self.assertEqual(len(ca["surfaces"]), 36)

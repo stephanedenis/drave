@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""formats.py — I01 : le contrat `BlocFormat`, le registre et trois formats pilotes.
+"""formats.py — I01 : le contrat `BlocFormat`, le registre et quatre formats pilotes.
 
 Un **format** est une **surface** comme une langue : il rend un corps neutre en surface et le
-relit ; le format vit dans l'**annotation**, jamais dans le corps. Trois formats pilotes :
-`console-texte`, `html`, `json-rsn`. Le contrat est dans
+relit ; le format vit dans l'**annotation**, jamais dans le corps. Quatre formats pilotes :
+`console-texte`, `html`, `json-rsn`, `markdown`. Le contrat est dans
 [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.1 et la
 fiche [`I01-formats.md`](../../docs/pilotage/backlog/I01-formats.md).
 
@@ -262,10 +262,53 @@ class JsonRsn(FormatBase):
         return canon_json(corps) + "\n"
 
 
+class Markdown(FormatBase):
+    id = "markdown"
+
+    def score_detection(self, surface: str) -> float:
+        for ligne in surface.splitlines():
+            if not ligne.strip():
+                continue
+            return 0.95 if ligne.startswith("# ") else 0.0
+        return 0.0
+
+    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+        titre: str | None = None
+        paragraphes: list[str] = []
+        liste: list[str] = []
+        for brute in surface.splitlines():
+            if not brute.strip():
+                continue
+            if brute.startswith("# "):
+                if titre is not None:
+                    raise Refus("FORMAT_ILLISIBLE", "deux titres dans le format markdown")
+                titre = _deséchappe_console(brute[len("# "):])
+            elif brute.startswith("> "):
+                paragraphes.append(_deséchappe_console(brute[len("> "):]))
+            elif brute.startswith("- "):
+                liste.append(_deséchappe_console(brute[len("- "):]))
+            else:
+                raise Refus("FORMAT_ILLISIBLE", f"ligne markdown non reconnue : {brute[:40]!r}")
+        if titre is None:
+            raise Refus("FORMAT_ILLISIBLE", "titre # absent du format markdown")
+        return {"type": "document", "titre": titre, "paragraphes": paragraphes,
+                "liste": liste}, langue
+
+    def rendre(self, corps: dict, langue: str | None = None) -> str:
+        morceaux = [f"# {_echappe_console(corps['titre'])}"]
+        for p in corps["paragraphes"]:
+            morceaux += ["", f"> {_echappe_console(p)}"]
+        if corps["liste"]:
+            morceaux.append("")
+            morceaux += [f"- {_echappe_console(x)}" for x in corps["liste"]]
+        return "\n".join(morceaux) + "\n"
+
+
 _CLASSES: dict[str, type[FormatBase]] = {
     "console-texte": ConsoleTexte,
     "html": Html,
     "json-rsn": JsonRsn,
+    "markdown": Markdown,
 }
 _REGISTRE: dict | None = None
 
@@ -429,7 +472,7 @@ def miroir(surface: str, format_id: str | None = None, langue: str | None = None
 # --------------------------------------------------------------------------- mesure et porte
 
 def _documents_mesure() -> list[dict]:
-    """Corpus synthétique déterministe : 24 documents, deux classes lexicales, 3 formats."""
+    """Corpus synthétique déterministe : 24 documents, deux classes lexicales, 4 formats."""
     vocab_a = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta"]
     vocab_b = ["etoile", "lune", "soleil", "riviere", "montagne", "foret"]
     docs = []
@@ -527,7 +570,7 @@ def mesurer() -> dict:
 
 
 def porte() -> int:
-    """La porte I01 : trois formats, miroir, invariance, refus."""
+    """La porte I01 : quatre formats, miroir, invariance, refus."""
     docs = _documents_mesure()[:3]
     formats = formats_ids()
     erreurs: list[str] = []

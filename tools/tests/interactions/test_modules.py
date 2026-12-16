@@ -15,7 +15,7 @@ from tools.interactions import modules as M  # noqa: E402
 
 class TestModules(unittest.TestCase):
     def test_registre_et_manifestes(self):
-        self.assertEqual(len(M.ids()), 6)
+        self.assertEqual(len(M.ids()), 7)
         for mid in M.ids():
             r = M.manifeste(mid)
             self.assertTrue(r["ok"], mid)
@@ -24,7 +24,7 @@ class TestModules(unittest.TestCase):
             self.assertIn("domaine", r["manifeste"])
 
     def test_routage(self):
-        for fid in ("console-texte", "html", "json-rsn"):
+        for fid in ("console-texte", "html", "json-rsn", "markdown"):
             r = M.route({"format": fid})
             self.assertTrue(r["ok"], (fid, r))
             self.assertEqual(r["module"], f"format.{fid}")

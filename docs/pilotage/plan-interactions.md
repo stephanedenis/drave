@@ -194,10 +194,10 @@ roadmap/état, commit explicite. Un contrat sans porte ni contrôle négatif res
 
 | vague | fiches | état | résultat |
 |---|---|---|---|
-| V0 | I01, I02, I03, I05, I10 | ✅ mesurées | formats 72/72 miroir, 24/24 invariance, sonde 0,3333 ; 12 actions, parité 12/12, 8/8 refus ; 36 demandes, 12 confirmations, invariance 12/12 ; 6 modules, routage 6/6, substitution 6/6 ; parité console/API 12/12, refus 4/4, sécurité 15/15 |
-| V1 | I11, I04, I07 | ✅ mesurées | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête, parité 3/3 ; 10/10 exécutions, effets/idempotence 10/10, annulations 4/4, refus 7/7 ; invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36 |
+| V0 | I01, I02, I03, I05, I10 | ✅ mesurées | formats 96/96 miroir, 24/24 invariance, sonde 0,25 ; 12 actions, parité 12/12, 8/8 refus ; 36 demandes, 12 confirmations, invariance 12/12 ; 7 modules, routage 7/7, substitution 9/9 ; parité console/API 12/12, refus 4/4, sécurité 15/15 |
+| V1 | I11, I04, I07 | ✅ mesurées | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête, parité 3/3 ; 10/10 exécutions, effets/idempotence 10/10, annulations 4/4, refus 7/7 ; invariance 12/12, sonde format 0,25 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36 |
 | V2 | I06, I08 | ✅ mesurées | dictionnaire `socle-v1`, fidélité/déterminisme/traçabilité 10/10, 2 candidats, refus 7/7 ; `dragon` 3 contenus promu, patchs 4→1, ré-encodage 6/6 fidèle, extension conservatrice, refus 8/8 |
-| V3 | I09 | ⚠️ partiel | ports N1/N2/N3 + domaine `D` + banc A/B ; négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** DRVM réel (19 blocs, 126 tenseurs) en features top-5 : négatif (classique 1,0 vs 0,667/0,5/0,5), φ 2/2 ; tête numpy hors DRVM (`torch` absent) |
+| V3 | I09 | ⚠️ partiel | ports N1/N2/N3 + domaine `D` + banc A/B ; négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** DRVM réel (19 blocs, 126 tenseurs) en features top-5 : négatif (classique 1,0 vs 0,5/0,5/0,5), φ 2/2 ; tête numpy hors DRVM (`torch` absent) |
 | V4 | I12 | ⚠️ partiel | réseau/jeton/quota/sessions/persistance mesurés (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, concurrence 5/5) ; FUSE/OntoWave différés |
 
 **Où lire** : les fiches de résultat sont dans [`reports/`](../../reports/) (`rapport-i01` à
@@ -205,6 +205,8 @@ roadmap/état, commit explicite. Un contrat sans porte ni contrôle négatif res
 action réelle est **I09** (brancher le vrai modèle natif quand `torch` et un corpus/gold seront
 disponibles) ; **I12** reste différé par conception.
 
-**A3 (16/12)** : robustesse I07 sur 60 documents, 3 classes, 5 folds — sonde format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision ; seuils pré-enregistrés ; fiche [`rapport-i07-robustesse.md`](../../reports/rapport-i07-robustesse.md).
+**A3 (16/12)** : robustesse I07 sur 60 documents, 3 classes, 5 folds — sonde format 0,25 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision ; seuils pré-enregistrés ; fiche [`rapport-i07-robustesse.md`](../../reports/rapport-i07-robustesse.md).
 
 **A4 (16/12)** : parité étendue console/API **27/27** commandes (sur 34 ; 7 `session.*` exclues, mesurées I12), refus/dépendances **9/9** (400 usage / 422 métier / 503 dépendance), sécurité 15/15 ; fiche [`rapport-i10b-parite-etendue.md`](../../reports/rapport-i10b-parite-etendue.md).
+
+**A6 (16/12)** : 4ᵉ format pilote `markdown` (titre `#`, paragraphes `>`, liste `-`, échappement console) et module `format.markdown` ; I01 96/96 miroirs, invariance 24/24, sonde format 0,25 ; I05 7 modules, routes 7/7, domaines 7/7, substitutions 9/9 ; I07 12×4=48 surfaces (sonde 0,25), robustesse 60×4=240 (0,25) ; I09 φ 12/12 sur 4 formats.

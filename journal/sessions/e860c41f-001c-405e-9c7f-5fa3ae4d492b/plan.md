@@ -121,3 +121,10 @@
 - **13 portes I vertes** : format, action, interaction, modules, interfaces (8 s), executeur, socle, corpus-interactions, promotion, natif-multisurface (83 s, DRVM), i07-robustesse, i10b-parite (18 s), i12 (3 s).
 - **Empaquetage** 12/12 ; revue doc 1094 fiches / 1579 JSON / 155 docs / 112 portes ; tableaux 2369 fichiers ; 70 SVG ; en-cours 2000 mots ; backlog cohérent (frontière A6.2, I09, I12, N2, N4).
 - **Suite** : repli A7 (validation des schémas JSON), A8 (compileall/imports), puis A6 (format Markdown pilote) si le temps le permet jusqu'à 17 h.
+
+## A6/A7/A8 faits (2026-12-16 12:50)
+
+- **A6 — format Markdown** : 4ᵉ format pilote (`#` titre, `>` paragraphes, `-` liste, échappement console) + module `format.markdown` ; I01 **96/96** miroirs, invariance 24/24, sonde format **0,25** ; I05 **7 modules**, routes **7/7**, domaines **7/7**, substitutions **9/9**, refus 7/7 ; I07 **12×4=48 surfaces**, invariance 12/12, sonde 0,25 ; robustesse **60×4=240**, format 0,25 sur 5 folds, 6/6 contrôles ; I09 φ 12/12 sur 4 formats, DRVM réel N1 0,5 / N2 0,5 / N3 0,5 (classique 1,0), 16 appels.
+- **A7 — schémas JSON** : `test_schemas_json.py` valide les 16 schémas `drave-*-v1` et 11 enveloppes réelles (test vert) ; mini-validateur stdlib (type/const/enum/required/properties/items/additionalProperties).
+- **A8 — compileall** : `python3 -m compileall -q tools/interactions tools/interfaces tools/cas_usage tools/tests/interactions` → OK.
+- **Portes rejouées** : format, modules, corpus, i07-robustesse, interfaces, i12, natif-multisurface (vertes) ; docs/tableaux/schémas/en-cours/backlog verts.

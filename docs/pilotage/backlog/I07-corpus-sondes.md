@@ -1,7 +1,7 @@
 # I07 — Corpus et sondes multi-formats / actions
 
 > **Statut** : mesurée · **Priorité** : P1 · **Programme** : I · **Dépend de** : I01, I02
-> **Ligne de roadmap** : I1.3 · **Résultats** : [`rapport-i07-corpus-interactions.md`](../../../reports/rapport-i07-corpus-interactions.md) — invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36, refus 6/6 ; **A3** [`rapport-i07-robustesse.md`](../../../reports/rapport-i07-robustesse.md) — 60 docs, 3 classes, 5 folds : format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision, 6/6 contrôles
+> **Ligne de roadmap** : I1.3 · **Résultats** : [`rapport-i07-corpus-interactions.md`](../../../reports/rapport-i07-corpus-interactions.md) — invariance 12/12, sonde format 0,25 (fuite 1,0), classe 1,0 → mélangée 0,0, actions 36/36, refus 6/6 ; **A3** [`rapport-i07-robustesse.md`](../../../reports/rapport-i07-robustesse.md) — 60 docs, 3 classes, 5 folds : format 0,25 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision, 6/6 contrôles
 > **Résumé** : Un corpus parallèle d'objets neutres rendus en plusieurs formats et de traces d'actions avec pré/postconditions, et les sondes qui prouvent neutralité, informativité et invariance.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [contrôle négatif](../../theorie/glossaire/entrees/controle-negatif.md)
 
@@ -26,8 +26,8 @@ négatives.
 
 ## L'état
 
-**Mesurée le 2026-12-16** — 12 docs × 3 formats (36 surfaces), invariance **12/12**,
-0 collision ; sonde format **0,3333** (fuite injectée **1,0**), sonde classe **1,0** (mélangée
+**Mesurée le 2026-12-16** — 12 docs × 4 formats (48 surfaces), invariance **12/12**,
+0 collision ; sonde format **0,25** (fuite injectée **1,0**), sonde classe **1,0** (mélangée
 **0,0**) ; 12 actions × 3 surfaces, **36/36** interprétations, parité **12/12**, refus **6/6**.
 Porte [`porte-corpus-interactions.sh`](../../../tools/porte-corpus-interactions.sh) verte ; JSON
 [`i07-corpus-interactions.json`](../../../reports/i07-corpus-interactions.json).

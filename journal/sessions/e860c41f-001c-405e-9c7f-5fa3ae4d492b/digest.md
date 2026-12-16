@@ -10295,3 +10295,623 @@ empaquetage code=0 OK
 ⏵ A5 — Journalisation de la vérification finale et commit de session
 
 - **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 12:23 EST','2026-12-16 12:32 EST')\ns += \"\"\"\n## A5 fait (2026-12-16 12:32)\n\n- ** … [869 caractères tronqués]`
+
+  ```
+2026-12-16 12:29 EST
+[still running after 60000ms; moved to background job bash-235]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A5 puis évaluation de A6 (format Markdown)
+
+- **job_output** `{"job_id": "bash-235", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 9547fe775] Session programme I — A5 vérification finale : 13 portes I vertes, empaquetage 12/12, docs et état à jour
+ 13 files changed, 106 insertions(+), 37 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Évaluation de l'extension à un 4ᵉ format Markdown
+
+- **bash** `{"command": "wc -l tools/interactions/formats.py tools/tests/interactions/test_formats.py; grep -n \"def \\|formats_ids\\|3 formats\\|72\\|24/24\\|len(\" tools/interactions/formats.py | head -80; echo \"=== test_formats ===\"; grep -n \"assert\\|len(\\|3\\b\\|72\\|24\" tools/tests/interactions/test_ … [204 caractères tronqués]`
+
+  ```
+601 tools/interactions/formats.py
+   97 tools/tests/interactions/test_formats.py
+  698 total
+42:def valide_document(corps: Any) -> dict:
+67:    def capacites(self) -> dict:
+70:    def score_detection(self, surface: str) -> float:
+73:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+76:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+80:def _echappe_console(s: str) -> str:
+84:def _deséchappe_console(s: str) -> str:
+87:    while i < len(s):
+88:        if s[i] == "\\" and i + 1 < len(s):
+108:    def score_detection(self, surface: str) -> float:
+114:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+124:                titre = _deséchappe_console(brute[len("TITRE: "):])
+126:                paragraphes.append(_deséchappe_console(brute[len("PARAGRAPHE: "):]))
+128:                liste.append(_deséchappe_console(brute[len("ITEM: "):]))
+136:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+146:    def __init__(self) -> None:
+155:    def handle_starttag(self, tag, attrs):
+167:    def handle_startendtag(self, tag, attrs):
+171:    def handle_data(self, data):
+177:    def handle_en
+… [7510 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Lecture de `formats.py` pour ajouter le format Markdown proprement
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py", "offset": 1, "limit": 360}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """formats.py — I01 : le contrat `BlocFormat`, le registre et trois formats pilotes.
+3: 
+4: Un **format** est une **surface** comme une langue : il rend un corps neutre en surface et le
+5: relit ; le format vit dans l'**annotation**, jamais dans le corps. Trois formats pilotes :
+6: `console-texte`, `html`, `json-rsn`. Le contrat est dans
+7: [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.1 et la
+8: fiche [`I01-formats.md`](../../docs/pilotage/backlog/I01-formats.md).
+9: 
+10: Usage :
+11:   python3 -m tools.interactions.formats --porte
+12:   python3 -m tools.interactions.formats --mesure reports/i01-formats.json
+13:   python3 -m tools.interactions.formats --demo
+14: """
+15: from __future__ import annotations
+16: 
+17: import argparse
+18: import html as _html
+19: import json
+20: import pathlib
+21: import sys
+22: from html.parser import HTMLParser
+23: from typing import Any
+24: 
+25: RACINE = pathlib.Path(__file__).resolve().parents[2]
+26: if str(RACINE) not in sys.path:
+27:     sys.path.insert(0, str(
+… [15353 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat tools/interactions/formats.json; echo \"=== tests asserting formats ===\"; grep -rn \"console-texte\\|json-rsn\\|3 formats\\|trois formats\\|72/72\\|24/24\\|36 surfaces\" tools/tests/interactions tools/interfaces docs/produit/interactions.md docs/pilotage/backlog/I01-formats.md repo … [262 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.formats",
+ "version": 1,
+ "formats": [
+  {
+   "id": "console-texte",
+   "version": 1,
+   "description": "Une ligne par unité : TITRE:, PARAGRAPHE:, ITEM: ; échappement \\\\, \\n, \\r.",
+   "capacites": {"lire": true, "rendre": true, "detecte": true, "miroir": true},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"]
+  },
+  {
+   "id": "html",
+   "version": 1,
+   "description": "HTML fermé : h1 pour le titre, p pour les paragraphes, ul/li pour la liste, balises inconnues refusées.",
+   "capacites": {"lire": true, "rendre": true, "detecte": true, "miroir": true},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"]
+  },
+  {
+   "id": "json-rsn",
+   "version": 1,
+   "description": "Le corps neutre en JSON canonique (clés triées, séparateurs compacts, aucun flottant).",
+   "capacites": {"lire": true, "rendre": true, "detecte": true, "miroir": true},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"]
+  }
+ ]
+}
+=== tests asserting formats ===
+tools/tests/interactions/test_formats.py:24:        self.assertEqual(F.formats_ids(), ["console-texte", "html", "json-rsn"])
+tools/tests/interactions/test_formats.py:48:        r_j
+… [6402 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A7 — Mini-validateur des schémas JSON et test des enveloppes réelles
+
+- **bash** `{"command": "ls tools/schemas/drave-*.json | sed 's#.*/##' | tr '\\n' ' '; echo; python3 - <<'PY'\nfrom pathlib import Path\nimport json\nfor p in sorted(Path('tools/schemas').glob('drave-*-v1.json')):\n    try:\n        d=json.loads(p.read_text())\n    except Exception as e:\n        print('BAD', p … [162 caractères tronqués]`
+
+  ```
+drave-action-v1.json drave-annotation-v1.json drave-annotation-v2.json drave-capacites-v1.json drave-execution-v1.json drave-formats-v1.json drave-format-v1.json drave-interaction-v1.json drave-modules-v1.json drave-module-v1.json drave-objet-v1.json drave-promotion-v1.json drave-reponse-v1.json drave-requete-v1.json drave-session-v1.json drave-socle-v1.json 
+drave-action-v1.json drave.action v1 required: 6
+drave-annotation-v1.json drave.annotation v1 required: 8
+drave-capacites-v1.json drave.capacites v1 required: 3
+drave-execution-v1.json drave.execution v1 required: 5
+drave-format-v1.json drave.format v1 required: 6
+drave-formats-v1.json drave.formats v1 required: 3
+drave-interaction-v1.json drave.interaction v1 required: 6
+drave-module-v1.json drave.module v1 required: 5
+drave-modules-v1.json drave.modules v1 required: 3
+drave-objet-v1.json drave.objet v1 required: 8
+drave-promotion-v1.json drave.promotion v1 required: 5
+drave-reponse-v1.json drave.reponse v1 required: 9
+drave-requete-v1.json drave.commande v1 required: 1
+drave-session-v1.json drave.session v1 required: 5
+drave-socle-v1.json drave.socle v1 required: 5
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_schemas_json.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"test_schemas_json.py — A7 : tous les schémas JSON se lisent, et les enveloppes réelles valident.\"\"\"\nfrom __future__ import annotations\n … [5672 caractères tronqués]`
+
+  ```
+test_enveloppes_reelles_valides (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_enveloppes_reelles_valides) ... FAIL
+test_tous_les_schemas (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_tous_les_schemas) ... ok
+
+======================================================================
+FAIL: test_enveloppes_reelles_valides (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_enveloppes_reelles_valides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_json.py", line 110, in test_enveloppes_reelles_valides
+    self.assertIn(titre, par_titre, titre)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'drave.reponse' not found in {'drave.action v1': {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'https://drave.local/schema/action-v1.json', 'title': 'drave.action v1', 'description': 'Une action RSN interprétée : corps typé (domaine, nature, verbe, cible, parametres) + enveloppe de capacité (préconditions, effets, permissions, confirmation, idempotence, annulation, statu
+… [17217 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A7 — Correction de l'indexation par titre de schéma et relance
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_schemas_json.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''            self.assertFalse(valider({\"__inconnue__\": 1}, d, p.name)[:0])''',\n'''            self.assertIsInstance(valider({}, d, p.nam … [780 caractères tronqués]`
+
+  ```
+test_enveloppes_reelles_valides (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_enveloppes_reelles_valides) ... ok
+test_tous_les_schemas (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_tous_les_schemas) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+OK
+compileall ok
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Inspection du registre des modules pour ajouter Markdown proprement
+
+- **bash** `{"command": "cat tools/interactions/modules.json | head -60; echo \"=== test_modules ===\"; sed -n 1,90p tools/tests/interactions/test_modules.py; echo \"=== modules mesurer ===\"; grep -n \"def mesurer\\|n_modules\\|modules\\b\\|route\\|substit\" tools/interactions/modules.py | tail -50", "descript … [72 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.modules",
+ "version": 1,
+ "modules": [
+  {
+   "id": "format.console-texte",
+   "version": 1,
+   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
+   "schemas": ["drave.format"],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {"unite": "octets", "modele": "lineaire"},
+   "domaine": {"id": "presentation.console-texte", "formats": ["console-texte"], "actions": []},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "dependances": []
+  },
+  {
+   "id": "format.html",
+   "version": 1,
+   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
+   "schemas": ["drave.format"],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {"unite": "octets", "modele": "lineaire"},
+   "domaine": {"id": "presentation.html", "formats": ["html"], "actions": []},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "dependances": []
+  },
+  {
+   "id": "format.json-rsn",
+   "version": 1,
+   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
+   "schemas": ["drave.format"],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {"unite": "octets", "modele": "lineaire"},
+   "domaine": {"id": "presentation.json-rsn", "formats": ["json-rsn
+… [7752 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Ajout du 4ᵉ format Markdown et du module `format.markdown`
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('\"\"\"formats.py — I01 : le contrat `BlocFormat`, le registre et trois formats pilotes.',\n            '\"\"\"formats.py — I01 : le contrat `Bl … [5355 caractères tronqués]`
+
+  ```
+formats ['console-texte', 'html', 'json-rsn', 'markdown']
+# T
+
+> Le chat dort.
+
+> 
+
+- x
+- y
+
+lire ok True True None
+detecte markdown
+modules ['format.console-texte', 'format.html', 'format.json-rsn', 'format.markdown', 'action.morpion', 'action.maths', 'action.traduction'] 7
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Mise à jour des tests pour 4 formats / 7 modules et mesure des nouveaux chiffres
+
+- **bash** `{"command": "sed -n 1,120p tools/tests/interactions/test_corpus_interactions.py; echo \"=== formats/test lines ===\"; sed -n 18,30p tools/tests/interactions/test_formats.py; grep -rn \"len(M.ids())\\|formats_ids()\\|36\\b\\|12/12\\|n_formats\" tools/tests/interactions | head -40", "description": "In … [47 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""test_corpus_interactions.py — I07 : corpus, sondes, contrôles négatifs, refus."""
+from __future__ import annotations
+
+import pathlib
+import sys
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[3]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions import corpus_interactions as C  # noqa: E402
+
+
+class TestCorpusInteractions(unittest.TestCase):
+    def test_mesure_et_controles(self):
+        m = C.mesurer()
+        f, s, a = m["formats"], m["sondes"], m["actions"]
+        self.assertEqual(f["paires_equivalentes_ok"], f["documents"])
+        self.assertEqual(f["collisions"], 0)
+        self.assertTrue(m["controles"]["sonde_format_au_hasard"],
+                        s["format"])
+        self.assertTrue(m["controles"]["sonde_format_fuite_attrapee"],
+                        s["format_fuite"])
+        self.assertTrue(m["controles"]["sonde_classe_reussit"], s["classe"])
+        self.assertTrue(m["controles"]["sonde_classe_melangee_chute"],
+                        s["classe_melangee"])
+        self.assertEqual(a["interpretations_ok"], a["surfaces"])
+        self.assertEqual(a["parite_actions"], a["n"])
+   
+… [1488 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Tests mis à jour et mesures I01/I05/I07 recalculées
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('self.assertEqual(F.formats_ids(), [\"console-texte\", \"html\", \"json-rsn\"])',\n            'self.assertEqual(F.formats_ids(), [\"console-texte … [1539 caractères tronqués]`
+
+  ```
+test_formats code=0 Ran 6 tests in 0.046s  OK 
+test_modules code=0 Ran 6 tests in 0.001s  OK 
+test_corpus_interactions code=0 Ran 2 tests in 0.021s  OK 
+test_interfaces code=0 Ran 3 tests in 3.082s  OK 
+test_i10b code=0 Ran 1 test in 9.011s  OK 
+  mesure formats : 24 documents × 4 formats
+  miroir 96/96 · invariance 24/24 · fuites 0 · collisions 0
+  sonde format 0.25 (hasard 0.25) · sonde classe 1.0 (hasard 0.5)
+  refus justes 6/6
+  écrit : /tmp/i01.json
+  mesure modules : 7 modules (4 formats, 3 actions)
+  routes 7/7 · domaines 7/7 · hors domaine 2/2
+  substituables 9/9 · contrat différent 1/1 · refus justes 7/7
+  écrit : /tmp/i05.json
+  corpus : 12 docs × 4 formats = 48 surfaces · invariance 12/12 · collisions 0
+  sondes : format 0.25 (hasard 0.25) · fuite 1.0 · classe 1.0 · mélangée 0.0
+  actions : 36/36 interprétations · parité 12/12 · refus 6/6
+  écrit : /tmp/i07.json
+  robustesse I07 : 60 docs × 3 classes × 5 folds
+  format moyen 0.25 (max 0.25) · fuite min 1.0 · classe min 1.0 · mélangée max 0.0 · invariance 60/60 · collisions 0
+  contrôles 6/6 · actions 36/36 · parité 12/12
+  écrit : /tmp/i07r.json
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Mesure I09 avec 4 formats en arrière-plan et mise à jour des fiches I01/I05/I07
+
+- **bash** `{"command": "python3 -m tools.interactions.natif_multisurface --mesure /tmp/i09_new.json", "description": "Measure I09 with four formats including DRVM", "run_in_background": true}`
+
+  ```
+started background job bash-245
+  ```
+
+- **bash** `{"command": "echo \"=== i01 json keys ===\"; python3 - <<'PY'\nimport json\nfor f in ('/tmp/i01.json','/tmp/i05.json','/tmp/i07.json','/tmp/i07r.json'):\n d=json.load(open(f)); print(f, {k:v for k,v in d.items() if not isinstance(v,(dict,list))}); print(' lists:', {k:(len(v) if isinstance(v,list) el … [763 caractères tronqués]`
+
+  ```
+=== i01 json keys ===
+/tmp/i01.json {'schema': 'drave.mesure.formats', 'version': 1, 'n_documents': 24, 'n_formats': 4, 'rendus': 96, 'miroir_exacts': 96, 'invariance_exacte': 24, 'fuites_format': 0, 'collisions': 0}
+ lists: {'n_documents': 24, 'n_formats': 4, 'formats': 4, 'rendus': 96, 'miroir_exacts': 96, 'invariance_exacte': 24, 'fuites_format': 0, 'collisions': 0, 'sonde_format': ['n_train', 'n_test', 'classes', 'exactitude', 'hasard', 'previsions'], 'sonde_classe': ['n_train', 'n_test', 'classes', 'exactitude', 'hasard', 'previsions'], 'refus': ['format_inconnu', 'surface_vide', 'html_balise_inconnue', 'json_flottant', 'corps_flottant', 'corps_cle_inconnue']}
+/tmp/i05.json {'schema': 'drave.mesure.modules', 'version': 1, 'n_modules': 7, 'n_formats': 4, 'n_actions': 3, 'routes_ok': 7, 'routes_total': 7, 'domaines_ok': 7, 'domaines_total': 7, 'hors_domaine_ok': 2, 'hors_domaine_total': 2, 'substituables_ok': 9, 'substituables_total': 9, 'contrat_different_ok': 1}
+ lists: {'n_modules': 7, 'n_formats': 4, 'n_actions': 3, 'routes_ok': 7, 'routes_total': 7, 'domaines_ok': 7, 'domaines_total': 7, 'substituables_ok': 9, 'substituables_total': 9}
+/tmp/i07.json {'schema': 'drave.mesure
+… [3229 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Mise à jour des fiches/rapports I01, I05, I07 et robustesse pour 4 formats
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport shutil\nfor src,dst in (('/tmp/i01.json','reports/i01-formats.json'),('/tmp/i05.json','reports/i05-modules.json'),('/tmp/i07.json','reports/i07-corpus-interactions.json'),('/tmp/i07r.json','reports/i07-robustesse.json')):\n    shutil.co … [8708 caractères tronqués]`
+
+  ```
+MISSING reports/rapport-i01-formats.md sonde de format **0,3333**
+MISSING reports/rapport-i01-formats.md sonde format **0,3333**
+MISSING reports/rapport-i01-formats.md sonde de format 0,3333
+MISSING reports/rapport-i01-formats.md trois formats pilotes
+MISSING reports/rapport-i01-formats.md 3 formats, sonde
+MISSING reports/rapport-i01-formats.md | miroir, invariance | **72/72**
+MISSING docs/pilotage/backlog/I01-formats.md sonde format 0,3333
+MISSING docs/pilotage/backlog/I01-formats.md sonde de format 0,3333
+MISSING docs/pilotage/backlog/I01-formats.md trois formats pilotes
+MISSING docs/pilotage/backlog/I01-formats.md les 3 formats
+MISSING docs/pilotage/backlog/I01-formats.md 3 formats
+MISSING reports/rapport-i05-modules.md **6/6** routes par domaine
+MISSING reports/rapport-i05-modules.md 3 formats, 3 actions
+MISSING reports/rapport-i05-modules.md 6/6
+MISSING reports/rapport-i05-modules.md 6 modules
+MISSING reports/rapport-i07-corpus-interactions.md 3 formats
+MISSING docs/pilotage/backlog/I07-corpus-sondes.md 3 formats
+MISSING reports/rapport-i07-robustesse.md format 0,3333
+MISSING reports/rapport-i07-robustesse.md 3 formats
+MISSING docs/pilotage/backlog/I07-corpus-sondes.md format 
+… [260 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Repérage des anciens chiffres restants dans les fiches et rapports
+
+- **bash** `{"command": "grep -rn \"72/72\\|0,3333\\|3 formats\\|trois formats\\|6 modules\\|6/6\\|36 surfaces\\|180 surfaces\\|3 paires\" reports/rapport-i01-formats.md reports/rapport-i05-modules.md reports/rapport-i07-corpus-interactions.md reports/rapport-i07-robustesse.md docs/pilotage/backlog/I01-formats. … [247 caractères tronqués]`
+
+  ```
+reports/rapport-i01-formats.md:6:> **0** collision ; la **sonde de format** est au **hasard (0,3333)** et la **sonde de classe**
+reports/rapport-i01-formats.md:7:> réussit (**1,0**, hasard 0,5) ; **6/6** refus nommés.
+reports/rapport-i01-formats.md:36:| **sonde de format** (corps → format) | **0,3333** (hasard 0,3333) | Naïve Bayes, découpage **par document** (16 train / 8 test) |
+reports/rapport-i01-formats.md:38:| refus nommés | **6/6** | format inconnu, surface vide, balise HTML inconnue, flottant JSON, flottant de corps, clé de corps inconnue |
+reports/rapport-i01-formats.md:41:dans les trois formats, donc pour un corps donné elle rend **une** prédiction, qui ne peut
+reports/rapport-i01-formats.md:42:correspondre qu'à un format sur trois : **8/24 = 0,3333 exactement**, soit le hasard. La sonde
+reports/rapport-i01-formats.md:49:  ici, `fuites_format = 0` et la sonde reste à 0,3333.
+reports/rapport-i01-formats.md:51:  supérieure à 1/3 ; mesurée à 0,3333.
+reports/rapport-i01-formats.md:53:  la mesure des refus est 6/6.
+reports/rapport-i05-modules.md:26:| substitutions de même contrat | **9/9** | 6 paires de formats (surface→rsn, `drave.format`) + 3 paires d'actions (surface-action
+… [9279 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Correction des dernières occurrences (hasard 0,25, 48 surfaces, 7/7) et lecture I09
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new),encoding='utf-8')\nr='reports/rapport-i01-formats.md'\nrep(r,\"**hasard (0 … [1819 caractères tronqués]`
+
+  ```
+2000 docs/pilotage/en-cours.md
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **job_output** `{"job_id": "bash-245", "wait": true, "timeout_ms": 120000}`
+
+  ```
+N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  N1 format — DRVM réel (features top-5) : classique 1.3333 vs neuronal 0.6667 → classique
+  N2 classe — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N3 politique — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : /tmp/i09_new.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Correction du diviseur N1 DRVM (4 formats) et nouvelle mesure I09
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/natif_multisurface.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''            cl = sum(1 for fid in F.formats_ids()\n                     if F.detecte(F.rendre(c_te, fid)[\"surface\"]).get(\"format\") == fid)\ … [648 caractères tronqués]`
+
+  ```
+started background job bash-250
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('/tmp/i09_new.json'))\nprint('ref ab:', [(x['tache'],x['n'],x['classique'],x['neuronal']) for x in d['ab'] if 'DRVM' not in x['tache']])\nprint('drvm ab (old buggy):', [(x['tache'],x['n'],x['classique'],x['neuronal']) for x in d['drvm']['a … [237 caractères tronqués]`
+
+  ```
+ref ab: [('N1 format (surface→format)', 16, 1.0, 1.0), ('N2 classe (corps→classe)', 4, 1.0, 1.0), ('N3 politique (état→coup)', 10, 1.0, 0.4)]
+drvm ab (old buggy): [('N1 format — DRVM réel (features top-5)', 3, 1.3333, 0.6667), ('N2 classe — DRVM réel (features top-5)', 2, 1.0, 0.5), ('N3 politique — DRVM réel (features top-5)', 2, 1.0, 0.5)]
+phi 12 12 drvm phi 2 2 appels 16
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Repérage des mentions I09 à mettre à jour avec 4 formats
+
+- **bash** `{"command": "grep -n \"12 test\\|3 formats\\|trois formats\\|n=3\\|14 appels\\|0,667\\|0,6667\\|12/12\\|2/2\\|DRVM\" reports/rapport-i09-natifs-multisurfaces.md reports/rapport-i09b-drvm.md docs/pilotage/backlog/I09-natifs-multisurfaces.md | head -60", "description": "Find I09 report text needing fo … [19 caractères tronqués]`
+
+  ```
+reports/rapport-i09-natifs-multisurfaces.md:1:# I09 — Ports natifs multi-surfaces (partiel) : A/B négatif écrit, classique conservé, φ invariant 12/12
+reports/rapport-i09-natifs-multisurfaces.md:6:> **1,0 vs 0,4** (le neuronal perd) ; **φ(RSN) invariant au format 12/12** ; **4/4** refus de
+reports/rapport-i09-natifs-multisurfaces.md:22:| **N1 — surface → format** (12 test) | **1,0** (`F.detecte`) | **1,0** | égalité → **classique** |
+reports/rapport-i09-natifs-multisurfaces.md:28:| **φ(RSN) invariant au format** | **12/12** | 12 documents dans 3 formats → même vecteur (le corps seul est lu) |
+reports/rapport-i09-natifs-multisurfaces.md:47:  12/12 sont identiques ;
+reports/rapport-i09-natifs-multisurfaces.md:66:  (`drave-n0` / DRVM) n'est ni entraîné ni branché ici (torch absent, pas de checkpoint
+reports/rapport-i09b-drvm.md:1:# I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,667 / 0,5 / 0,5)
+reports/rapport-i09b-drvm.md:4:> DRVM réel est branché dans le banc A/B ; le classique reste** — modèle
+reports/rapport-i09b-drvm.md:6:> `drave-core/target/release/drave` en mode `--drvm-forward` (top-5 logits) : **14 appels** ;
+reports/rapport-i09b-drvm.md:7:> N1 format **
+… [4318 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Attente de la mesure DRVM corrigée (4 formats)
+
+- **job_output** `{"job_id": "bash-250", "wait": true, "timeout_ms": 120000}`
+
+  ```
+N1 format (surface→format) : classique 1.0 vs neuronal 1.0 → classique
+  N2 classe (corps→classe) : classique 1.0 vs neuronal 1.0 → classique
+  N3 politique (état→coup) : classique 1.0 vs neuronal 0.4 → classique
+  N1 format — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N2 classe — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  N3 politique — DRVM réel (features top-5) : classique 1.0 vs neuronal 0.5 → classique
+  φ invariant au format 12/12 · refus 4/4 · drave-n0 entraîné : False
+  écrit : reports/i09-drvm.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Mise à jour I09 (0,5 / 16 appels) et vérification des portes I01/I05/I07/I09
+
+- **bash** `{"command": "cp reports/i09-drvm.json reports/i09-natifs-multisurfaces.json\npython3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new),encoding=' … [2607 caractères tronqués]`
+
+  ```
+MISSING reports/rapport-i09b-drvm.md 16 appels ≈ 41 s
+MISSING docs/pilotage/backlog/I09-natifs-multisurfaces.md 0,667/0,5/0,5
+MISSING docs/produit/interactions.md classique 1,0 vs 0,667/0,5/0,5
+reports/rapport-i01-formats.md:7:> réussit (**1,0**, hasard 0,5) ; **6/6** refus nommés.
+reports/rapport-i01-formats.md:38:| refus nommés | **6/6** | format inconnu, surface vide, balise HTML inconnue, flottant JSON, flottant de corps, clé de corps inconnue |
+reports/rapport-i01-formats.md:53:  la mesure des refus est 6/6.
+reports/rapport-i07-corpus-interactions.md:7:> 3 surfaces : **36/36** interprétations, **parité 12/12**, **refus 6/6**.
+reports/rapport-i07-corpus-interactions.md:31:| refus actions | **6/6** | verbe, cible, paramètre, mode, format, JSON |
+reports/rapport-i07-corpus-interactions.md:45:- **actions** : verbes/cibles/paramètres/formats invalides → refus nommés (6/6) ;
+docs/pilotage/backlog/I01-formats.md:4:> **Ligne de roadmap** : I0.1 · **Résultat** : [`rapport-i01-formats.md`](../../../reports/rapport-i01-formats.md) — **4 formats** (ajout Markdown, A6), miroir **96/96**, invariance 24/24, sonde format 0,25, sonde classe 1,0, 6/6 refus
+docs/pilotage/backlog/I01-formats.md:3
+… [8725 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Diagnostic de la porte modules rouge et des dernières mentions 0,667
+
+- **bash** `{"command": "python3 -m tools.interactions.modules --porte 2>&1 | tail -20; echo \"=== stale ===\"; grep -n \"0,667\\|0,6667\\|14 appels\\|16 appels\" reports/rapport-i09b-drvm.md docs/pilotage/backlog/I09-natifs-multisurfaces.md docs/produit/interactions.md docs/pilotage/roadmap.md", "description": … [51 caractères tronqués]`
+
+  ```
+❌ 7 modules attendus, obtenu 7
+=== stale ===
+reports/rapport-i09b-drvm.md:6:> `drave-core/target/release/drave` en mode `--drvm-forward` (top-5 logits) : **16 appels** ;
+reports/rapport-i09b-drvm.md:69:- **coût** : ~2,7 s/appel (chargement du DRVM à chaque sous-processus) ; 16 appels ≈ 45 s ;
+reports/rapport-i09b-drvm.md:93:- [`reports/i09-drvm.json`](i09-drvm.json) — JSON brut (16 appels DRVM).
+docs/pilotage/backlog/I09-natifs-multisurfaces.md:39:classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**, classique conservé ; φ(RSN) invariant au format **12/12** (4 formats) ; refus de port **4/4**. **A2** : le modèle natif **DRVM** réel (`work/n2h/base-propre.drvm`, 19 blocs, 126 tenseurs, 47,3 Mo) est utilisé via le binaire Rust `--drvm-forward` (top-5 logits) comme extraction de caractéristiques ; A/B **négatif** (classique 1,0 vs DRVM 0,5/0,5/0,5), φ 2/2, 16 appels ; la tête est un softmax numpy **hors** DRVM, `torch` absent. Porte [`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON [`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json) et [`i09-drvm.json`](../../../repo
+… [845 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Correction de la condition de porte modules (7 modules) et des dernières mentions
+
+- **bash** `{"command": "sed -n 283,292p tools/interactions/modules.py; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/modules.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    if len(ids()) != 6:\n        erreurs.append(f\"7 modules attendus, obtenu {len(ids())}\")''',\n'''    i … [644 caractères tronqués]`
+
+  ```
+def porte() -> int:
+    erreurs: list[str] = []
+    if len(ids()) != 6:
+        erreurs.append(f"7 modules attendus, obtenu {len(ids())}")
+    for fid in ("console-texte", "html", "json-rsn"):
+        r = route({"format": fid})
+        if not (r["ok"] and r["module"]):
+            erreurs.append(f"route format {fid} : {r.get('refus')}")
+  ✅ porte modules verte : 7 modules, domaine D, routage et substitution
+  ✅ porte modules verte : 7 modules, domaine D, routage et substitution
+✅ porte modules verte
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Inclusion de Markdown dans la porte modules et recherche des mentions théoriques restantes
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/modules.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('for fid in (\"console-texte\", \"html\", \"json-rsn\"):', 'for fid in (\"console-texte\", \"html\", \"json-rsn\", \"markdown\"):')\np.write_text(s,encoding= … [408 caractères tronqués]`
+
+  ```
+docs/theorie/interactions-modules.md:144:| contrat de format | formats ad hoc (grilles de jeux, notation canonique, HTML écrit à la main) ; pas de `BlocFormat` | I01 : contrat, registre, trois formats pilotes |
+tools/interactions/formats.py:573:    """La porte I01 : trois formats, miroir, invariance, refus."""
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Derniers libellés (théorie/porte I01) et passe de portes I01/I05/I07/I09
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/theorie/interactions-modules.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"I01 : contrat, registre, trois formats pilotes\",\"I01 : contrat, registre, quatre formats pilotes\")\np.write_text(s,encoding='utf-8')\np=Path('too … [1019 caractères tronqués]`
+
+  ```
+format code=0 ✅ porte format verte
+modules code=0 ✅ porte modules verte
+corpus-interactions code=0 ✅ porte corpus interactions verte
+i07-robustesse code=0 ✅ porte robustesse I07 verte
+interfaces code=0 ✅ porte interfaces verte
+i12 code=0 ✅ porte I12 verte
+schemas code=0 OK
+  revue de documentation · 1094 fiche(s) · 1579 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 6464 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  en-cours · 2000 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Porte native I09 avec 4 formats en arrière-plan et recherche globale de valeurs obsolètes
+
+- **bash** `{"command": "bash tools/porte-natif-multisurface.sh", "description": "Run I09 native gate with four formats", "run_in_background": true}`
+
+  ```
+started background job bash-258
+  ```
+
+- **bash** `{"command": "grep -rn \"72/72\\|0,3333\\|trois formats\\|6 modules\\|0,667\\|0,6667\" docs/pilotage/backlog/I0*.md docs/pilotage/backlog/I1*.md docs/pilotage/programme-i.md docs/pilotage/plan-interactions.md docs/produit/interactions.md docs/theorie/interactions-modules.md reports/rapport-i*.md repo … [148 caractères tronqués]`
+
+  ```
+docs/pilotage/plan-interactions.md:197:| V0 | I01, I02, I03, I05, I10 | ✅ mesurées | formats 72/72 miroir, 24/24 invariance, sonde 0,3333 ; 12 actions, parité 12/12, 8/8 refus ; 36 demandes, 12 confirmations, invariance 12/12 ; 6 modules, routage 6/6, substitution 6/6 ; parité console/API 12/12, refus 4/4, sécurité 15/15 |
+docs/pilotage/plan-interactions.md:198:| V1 | I11, I04, I07 | ✅ mesurées | morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête, parité 3/3 ; 10/10 exécutions, effets/idempotence 10/10, annulations 4/4, refus 7/7 ; invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36 |
+docs/pilotage/plan-interactions.md:200:| V3 | I09 | ⚠️ partiel | ports N1/N2/N3 + domaine `D` + banc A/B ; négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** DRVM réel (19 blocs, 126 tenseurs) en features top-5 : négatif (classique 1,0 vs 0,667/0,5/0,5), φ 2/2 ; tête numpy hors DRVM (`torch` absent) |
+docs/pilotage/plan-interactions.md:208:**A3 (16/12)** : robustesse I07 sur 60 documents, 3 classes, 5 folds — sonde format 0,3333 partout, fuite 1,0, classe 1,0, mélangée 0,0, invariance 60/60, 0 collision ; seuils pré-enregi
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6 — Correction des dernières lignes du plan d'exécution
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/plan-interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"formats 72/72 miroir, 24/24 invariance, sonde 0,3333 ; 12 actions, parité 12/12, 8/8 refus ; 36 demandes, 12 confirmations, invariance 12/12 ; 6 modul … [1216 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **job_output** `{"job_id": "bash-258", "wait": true, "timeout_ms": 180000}`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+  ✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ A6/A7/A8 — Journalisation et commit du format Markdown, des schémas et de compileall
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 12:32 EST','2026-12-16 12:50 EST')\ns += \"\"\"\n## A6/A7/A8 faits (2026-12-16 12:50)\ … [2683 caractères tronqués]`

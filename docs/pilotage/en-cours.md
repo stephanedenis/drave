@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-16, 12 h 23 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 094 f. / 1 579 JSON**)**
+**Mis à jour : 2026-12-16, 12 h 45 HNE (**programme I** 8 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 094 f. / 1 579 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -40,7 +40,7 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A1–A4 faits.
+- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A1–A6 faits.
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
 - **Prochaine action** : A5 vérification finale et clôture (puis repli A6–A8 si temps).
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
@@ -62,7 +62,7 @@
 
 ## Ce qui est en cours
 
-**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [72/72](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [6/6](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel, DRVM](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [I07 60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
+**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [96/96](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36 demandes](../../reports/rapport-i03-interaction.md) · I05 [7/7](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel, DRVM](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [I07 60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
 
 **Modèle natif à 3 niveaux (15/12).** **N1** 12/12, miroir 12/12+20/20, questions 24/24, réel neutre 61/64 ; **N2** 5/5 adaptateurs, noyau 18/18, flou 0,40/0,55, 36/36 falsificateurs ; **N3** 29/29 dont 4 chaînes et 24 questions, hors gold 20/20 + 3/3, sans surface ; `porte-trois-niveaux` verte ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 

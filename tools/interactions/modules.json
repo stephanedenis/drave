@@ -5,74 +5,252 @@
   {
    "id": "format.console-texte",
    "version": 1,
-   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
-   "schemas": ["drave.format"],
+   "ports": {
+    "entree": [
+     "surface"
+    ],
+    "sortie": [
+     "rsn"
+    ]
+   },
+   "schemas": [
+    "drave.format"
+   ],
    "regime": "noyau",
    "permissions": [],
-   "cout": {"unite": "octets", "modele": "lineaire"},
-   "domaine": {"id": "presentation.console-texte", "formats": ["console-texte"], "actions": []},
-   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "presentation.console-texte",
+    "formats": [
+     "console-texte"
+    ],
+    "actions": []
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ],
    "dependances": []
   },
   {
    "id": "format.html",
    "version": 1,
-   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
-   "schemas": ["drave.format"],
+   "ports": {
+    "entree": [
+     "surface"
+    ],
+    "sortie": [
+     "rsn"
+    ]
+   },
+   "schemas": [
+    "drave.format"
+   ],
    "regime": "noyau",
    "permissions": [],
-   "cout": {"unite": "octets", "modele": "lineaire"},
-   "domaine": {"id": "presentation.html", "formats": ["html"], "actions": []},
-   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "presentation.html",
+    "formats": [
+     "html"
+    ],
+    "actions": []
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ],
    "dependances": []
   },
   {
    "id": "format.json-rsn",
    "version": 1,
-   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
-   "schemas": ["drave.format"],
+   "ports": {
+    "entree": [
+     "surface"
+    ],
+    "sortie": [
+     "rsn"
+    ]
+   },
+   "schemas": [
+    "drave.format"
+   ],
    "regime": "noyau",
    "permissions": [],
-   "cout": {"unite": "octets", "modele": "lineaire"},
-   "domaine": {"id": "presentation.json-rsn", "formats": ["json-rsn"], "actions": []},
-   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "presentation.json-rsn",
+    "formats": [
+     "json-rsn"
+    ],
+    "actions": []
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ],
+   "dependances": []
+  },
+  {
+   "id": "format.markdown",
+   "version": 1,
+   "ports": {
+    "entree": [
+     "surface"
+    ],
+    "sortie": [
+     "rsn"
+    ]
+   },
+   "schemas": [
+    "drave.format"
+   ],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "presentation.markdown",
+    "formats": [
+     "markdown"
+    ],
+    "actions": []
+   },
+   "refus": [
+    "FORMAT_INCONNU",
+    "FORMAT_ILLISIBLE",
+    "CORPS_INVALIDE"
+   ],
    "dependances": []
   },
   {
    "id": "action.morpion",
    "version": 1,
-   "ports": {"entree": ["surface-action"], "sortie": ["rsn-action"]},
-   "schemas": ["drave.action"],
+   "ports": {
+    "entree": [
+     "surface-action"
+    ],
+    "sortie": [
+     "rsn-action"
+    ]
+   },
+   "schemas": [
+    "drave.action"
+   ],
    "regime": "noyau",
-   "permissions": ["partie.jouer"],
-   "cout": {"unite": "octets", "modele": "lineaire"},
-   "domaine": {"id": "morpion", "formats": [], "actions": ["morpion.jouer"]},
-   "refus": ["ACTION_INCONNUE", "CIBLE_INVALIDE", "CAPACITE_ABSENTE"],
-   "dependances": ["capacite:morpion.jouer"]
+   "permissions": [
+    "partie.jouer"
+   ],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "morpion",
+    "formats": [],
+    "actions": [
+     "morpion.jouer"
+    ]
+   },
+   "refus": [
+    "ACTION_INCONNUE",
+    "CIBLE_INVALIDE",
+    "CAPACITE_ABSENTE"
+   ],
+   "dependances": [
+    "capacite:morpion.jouer"
+   ]
   },
   {
    "id": "action.maths",
    "version": 1,
-   "ports": {"entree": ["surface-action"], "sortie": ["rsn-action"]},
-   "schemas": ["drave.action"],
+   "ports": {
+    "entree": [
+     "surface-action"
+    ],
+    "sortie": [
+     "rsn-action"
+    ]
+   },
+   "schemas": [
+    "drave.action"
+   ],
    "regime": "noyau",
-   "permissions": ["maths.calculer"],
-   "cout": {"unite": "octets", "modele": "lineaire"},
-   "domaine": {"id": "maths", "formats": [], "actions": ["maths.calculer"]},
-   "refus": ["ACTION_INCONNUE", "CIBLE_INVALIDE", "CAPACITE_ABSENTE"],
-   "dependances": ["capacite:maths.calculer"]
+   "permissions": [
+    "maths.calculer"
+   ],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "maths",
+    "formats": [],
+    "actions": [
+     "maths.calculer"
+    ]
+   },
+   "refus": [
+    "ACTION_INCONNUE",
+    "CIBLE_INVALIDE",
+    "CAPACITE_ABSENTE"
+   ],
+   "dependances": [
+    "capacite:maths.calculer"
+   ]
   },
   {
    "id": "action.traduction",
    "version": 1,
-   "ports": {"entree": ["surface-action"], "sortie": ["rsn-action"]},
-   "schemas": ["drave.action"],
+   "ports": {
+    "entree": [
+     "surface-action"
+    ],
+    "sortie": [
+     "rsn-action"
+    ]
+   },
+   "schemas": [
+    "drave.action"
+   ],
    "regime": "noyau",
-   "permissions": ["traduction.traduire"],
-   "cout": {"unite": "octets", "modele": "lineaire"},
-   "domaine": {"id": "traduction", "formats": [], "actions": ["traduction.traduire"]},
-   "refus": ["ACTION_INCONNUE", "CIBLE_INVALIDE", "CAPACITE_ABSENTE"],
-   "dependances": ["capacite:traduction.traduire"]
+   "permissions": [
+    "traduction.traduire"
+   ],
+   "cout": {
+    "unite": "octets",
+    "modele": "lineaire"
+   },
+   "domaine": {
+    "id": "traduction",
+    "formats": [],
+    "actions": [
+     "traduction.traduire"
+    ]
+   },
+   "refus": [
+    "ACTION_INCONNUE",
+    "CIBLE_INVALIDE",
+    "CAPACITE_ABSENTE"
+   ],
+   "dependances": [
+    "capacite:traduction.traduire"
+   ]
   }
  ]
 }

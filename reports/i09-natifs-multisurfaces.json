@@ -2,14 +2,57 @@
  "schema": "drave.mesure.natifs_multisurfaces",
  "version": 1,
  "port_natif_reel": {
-  "modele": "drave-n0",
+  "modele": "drave-n0 (DRVM)",
   "entraine": false,
-  "raison": "torch absent ; le banc utilise un port neuronal de reference numpy"
+  "modele_pretrained": true,
+  "tete": "softmax numpy sur top-5 logits (hors DRVM)",
+  "raison": "torch absent ; DRVM utilisée en extraction de caractéristiques"
+ },
+ "drvm": {
+  "disponible": true,
+  "binaire": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/target/release/drave",
+  "modele": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm",
+  "inspect": {
+   "version": 0,
+   "blocs": 19,
+   "tenseurs": 126,
+   "payload_octets": 47259392
+  },
+  "blocage": null,
+  "appels": 16,
+  "ab": [
+   {
+    "tache": "N1 format — DRVM réel (features top-5)",
+    "n": 4,
+    "classique": 1.0,
+    "neuronal": 0.5,
+    "gagnant": "classique",
+    "verdict": "négatif écrit : le classique reste"
+   },
+   {
+    "tache": "N2 classe — DRVM réel (features top-5)",
+    "n": 2,
+    "classique": 1.0,
+    "neuronal": 0.5,
+    "gagnant": "classique",
+    "verdict": "négatif écrit : le classique reste"
+   },
+   {
+    "tache": "N3 politique — DRVM réel (features top-5)",
+    "n": 2,
+    "classique": 1.0,
+    "neuronal": 0.5,
+    "gagnant": "classique",
+    "verdict": "négatif écrit : le classique reste"
+   }
+  ],
+  "phi_invariant_format": 2,
+  "phi_total": 2
  },
  "ab": [
   {
    "tache": "N1 format (surface→format)",
-   "n": 12,
+   "n": 16,
    "classique": 1.0,
    "neuronal": 1.0,
    "gagnant": "classique",
@@ -28,6 +71,30 @@
    "n": 10,
    "classique": 1.0,
    "neuronal": 0.4,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N1 format — DRVM réel (features top-5)",
+   "n": 4,
+   "classique": 1.0,
+   "neuronal": 0.5,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N2 classe — DRVM réel (features top-5)",
+   "n": 2,
+   "classique": 1.0,
+   "neuronal": 0.5,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N3 politique — DRVM réel (features top-5)",
+   "n": 2,
+   "classique": 1.0,
+   "neuronal": 0.5,
    "gagnant": "classique",
    "verdict": "négatif écrit : le classique reste"
   }
