@@ -214,7 +214,7 @@ class Html(FormatBase):
         # La détection regarde le début de la surface : un contenu qui contient
         # « <html » (dans un JSON ou un Markdown) ne doit pas être pris pour du HTML.
         bas = surface.lstrip().lower()
-        if bas.startswith(("<!doctype", "<html", "<h1", "<p")):
+        if bas.startswith(("<!doctype html", "<html", "<h1", "<p")):
             return 0.9
         return 0.0
 
@@ -323,8 +323,8 @@ class Xml(FormatBase):
     id = "xml"
 
     def score_detection(self, surface: str) -> float:
-        t = surface.lstrip()
-        if t.startswith(("<?xml", "<document")):
+        t = surface.lstrip().lower()
+        if t.startswith(("<?xml", "<document", "<!doctype document")):
             return 0.9
         return 0.0
 

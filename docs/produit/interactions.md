@@ -149,8 +149,9 @@ Avec `--socle` / `DRAVE_SOCLE`, `promotion.promouvoir` persiste le dictionnaire 
 **sidecar** `socle.jsonl.dico.json` (écriture atomique, mode `0600`) : `socle.version` rend
 alors la version promue, re-promouvoir le même token rend `DEJA_PRESENT`, décoder un objet
 encodé sous l'ancienne version rend `VERSION_DICTIONNAIRE` ; un sidecar corrompu est refusé
-`DICTIONNAIRE_ACTIF_INVALIDE` (pas de repli silencieux). Sans `--socle`, la promotion reste en
-mémoire et n'est pas persistée. `GET /api/v1/diagnostic` (auth/quota) rend le diagnostic 16/16.
+`DICTIONNAIRE_ACTIF_INVALIDE` (pas de repli silencieux). Sans `--socle`, le socle vit **en mémoire pour le processus** (shell ou serveur) :
+`enregistrer`/`lire`/`candidats`/promotion y partagent le même état (version promue,
+re-promotion `DEJA_PRESENT`) mais rien n'est persisté et l'état disparaît à l'arrêt (A224). `GET /api/v1/diagnostic` (auth/quota) rend le diagnostic 16/16.
 
 ## 5. Ce que ce produit ne fait pas
 
@@ -182,6 +183,7 @@ python3 -m tools.interfaces.audit_securite --porte
 python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions \
   tools.tests.interactions.test_interaction tools.tests.interactions.test_modules \
   tools.tests.interactions.test_interfaces tools.tests.interactions.test_cas_usage \
+  tools.tests.interactions.test_i12 tools.tests.interactions.test_i07_robustesse tools.tests.interactions.test_i10b \
   tools.tests.interactions.test_executeur tools.tests.interactions.test_socle \
   tools.tests.interactions.test_corpus_interactions tools.tests.interactions.test_promotion \
   tools.tests.interactions.test_natif_multisurface tools.tests.interactions.test_console_etendue \
@@ -203,6 +205,9 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations \
   tools.tests.interactions.test_concurrence_sessions tools.tests.interactions.test_ui_exemples_http \
   tools.tests.interactions.test_api_socle_promotion tools.tests.interactions.test_api_diagnostic tools.tests.interactions.test_cli_promotion_sidecar \
+  tools.tests.interactions.test_parcours_complet tools.tests.interactions.test_format_xml_securite \
+  tools.tests.interactions.test_artefacts_socle tools.tests.interactions.test_shell_typed_etendu \
+  tools.tests.interactions.test_api_socle_corrompu \
   tools.tests.interactions.test_socle_sidecar tools.tests.interactions.test_fuzz_formats_nouveaux \
   tools.tests.interactions.test_paquet_programme_i tools.tests.interactions.test_cli_sessions_typed \
   tools.tests.interactions.test_concurrence_promotion tools.tests.interactions.test_fuzz_commandes \

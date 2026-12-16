@@ -166,3 +166,13 @@ Dépendances lues, non modifiées : [`serveur.py`](../tools/interfaces/serveur.p
 [`commandes.py`](../tools/interfaces/commandes.py),
 [`sessions.py`](../tools/interactions/sessions.py),
 [`mesure_interfaces.py`](../tools/interfaces/mesure_interfaces.py) (helper `http_req`).
+
+## Mises à jour ultérieures (16/12)
+
+- **A110** : `ServeurDrave` porte `request_queue_size` de 5 à 128 (`daemon_threads`) ; le pic
+  max ~1 s observé ici était lié à l'ancienne file de 5 ; rafale 8 threads × 10 GET `/api/v1/sante`
+  → **80/80** 200 dans `test_serveur_ameliorations.py` (7 tests).
+- **A141/A145** : route `GET /api/v1/diagnostic` (auth/quota) et schéma `drave.diagnostic`.
+- **A146** : un sidecar de dictionnaire corrompu est refusé `DICTIONNAIRE_ACTIF_INVALIDE`
+  (pas de repli silencieux D0) ; **A190** : verrou inter-processus `flock` sur `socle.jsonl.lock`
+  pour les promotions/socle (2 processus → 2/2, deux tokens persistés).

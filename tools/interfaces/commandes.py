@@ -52,6 +52,7 @@ STATUTS = ("ok", "refus", "indisponible", "erreur")
 
 _SOCLE_PATH: str | None = os.environ.get("DRAVE_SOCLE") or None
 _STORE: SES.SessionStore = SES.SessionStore(chemin=os.environ.get("DRAVE_SESSIONS") or None)
+_SOCLE_MEMOIRE: SOC.Socle | None = None
 _VERROU_SOCLE = threading.Lock()
 
 
@@ -85,7 +86,8 @@ def _verrou_processus_socle():
 def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None = None,
                sessions_path: str | None = None, reinitialiser_store: bool = False) -> None:
     """Configure le socle persisté et le magasin de sessions (serveur, tests)."""
-    global _SOCLE_PATH, _STORE
+    global _SOCLE_PATH, _STORE, _SOCLE_MEMOIRE
+    _SOCLE_MEMOIRE = None
     if socle_path is not None:
         _SOCLE_PATH = str(socle_path) if str(socle_path) else None
     if store is not None:
@@ -158,9 +160,26 @@ def _reecrire_objets_promus(ancien: SOC.Socle, dictionnaire: dict) -> None:
     os.replace(tmp, chemin)
 
 
+def _reecrire_objets_memoire(ancien: SOC.Socle, dictionnaire: dict) -> None:
+    """Ré-encode les objets du socle en mémoire sous le nouveau dictionnaire."""
+    global _SOCLE_MEMOIRE
+    nouveau = SOC.Socle(dictionnaire=dictionnaire)
+    for obj in ancien.objets():
+        d = ancien.decoder(obj)
+        if not d.get("ok"):
+            raise Refus("REENCODAGE_NON_VERIFIE", f"décodage impossible pour {obj['id']}")
+        r = nouveau.enregistrer(d["texte"], langue=obj.get("annotation", {}).get("langue"))
+        if not r.get("ok"):
+            raise Refus("REENCODAGE_NON_VERIFIE", f"ré-encodage impossible pour {obj['id']}")
+    _SOCLE_MEMOIRE = nouveau
+
+
 def _socle() -> SOC.Socle:
+    global _SOCLE_MEMOIRE
     if not _SOCLE_PATH:
-        return SOC.Socle()
+        if _SOCLE_MEMOIRE is None:
+            _SOCLE_MEMOIRE = SOC.Socle()
+        return _SOCLE_MEMOIRE
     dico = _lire_dictionnaire_actif()
     if dico is not None:
         return SOC.Socle(dictionnaire=dico, chemin=_SOCLE_PATH)
@@ -358,8 +377,11 @@ def _cmd_promotion_promouvoir(p: dict) -> dict:
                              reference_git=p.get("reference_git"),
                              min_contenus=p.get("min_contenus", 2))
         if res.get("ok") and isinstance(res.get("dictionnaire"), dict):
-            _reecrire_objets_promus(s, res["dictionnaire"])
-            _ecrire_dictionnaire_actif(res["dictionnaire"])
+            if _SOCLE_PATH:
+                _reecrire_objets_promus(s, res["dictionnaire"])
+                _ecrire_dictionnaire_actif(res["dictionnaire"])
+            else:
+                _reecrire_objets_memoire(s, res["dictionnaire"])
         return res
 
 

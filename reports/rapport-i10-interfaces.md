@@ -119,6 +119,22 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A206/A207/A221/A224 (16/12)** : `test_artefacts_socle.py` (6 tests, 0,04 s : JSONL,
+  sidecar et `.lock` en 0600, aucun `.tmp.*`, autre répertoire isolé, refus sans écriture) ;
+  `test_shell_typed_etendu.py` (5 tests, 0,7 s : diagnostic, socle/promotion, exécuteur,
+  cycle sessions en mémoire, JSON cassé) — a révélé que le socle en mémoire n'était pas
+  partagé entre commandes du même shell ; **A224** le partage par processus (promotion en
+  mémoire cohérente, `socle.version` D1, `DEJA_PRESENT`, `socle.lire`) ; `test_api_socle_corrompu.py`
+  (3 tests, 1,73 s : sidecar corrompu → 422 `DICTIONNAIRE_ACTIF_INVALIDE` sans réparation,
+  routes santé/diagnostic vivantes, JSONL corrompu → `SOCLE_CORROMPU`) ;
+  `test_validation_schemas.py` CLI `--liste`/`--fichier` ajouté (A204).
+- **A201 (16/12)** : `test_parcours_complet.py` (1 test, 3,88 s) : parcours utilisateur complet
+  sur serveur TLS éphémère avec rôles alice/bob + allowlist `exemple.local` + socle/sessions
+  temporaires : auth/diagnostic 16/16/UI, 6 formats (rendre/lire/auto), action/module,
+  socle→candidats→promotion (D1, sidecar 0600, DEJA_PRESENT, VERSION_DICTIONNAIRE, diff),
+  sessions interaction/exécuteur (exécution, annulation, audit, escalade 403), redémarrage
+  serveur TLS (D1, sessions retrouvées, jetons absents), 7 contrôles négatifs, aucune 500,
+  arrêt propre <2 s ; aucun écart.
 - **A187/A199 (16/12)** : `test_api_tls_reseau.py` (6 tests, 4,34 s) : combinaison TLS
   auto-signé + rôles multi-jetons + allowlist `exemple.local` + quota/identité + diagnostic
   16/16 ; Host/Origin https ok, evil 403, HTTP en clair échoue sur port TLS, rôles et

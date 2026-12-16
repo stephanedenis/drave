@@ -65,7 +65,11 @@ verrou `fcntl.flock` inter-processus sur `socle.jsonl.lock` (0600) autour des mu
 socle (enregistrer, candidats, promotion) → les deux promotions concurrentes réussissent
 **2/2** et les deux tokens persistent ; test renforcé (`presents == {zorgon, plimbluk}`) ;
 l'état reste cohérent/décodable. Limite : les appels directs `Socle(chemin)` hors routeur ne
-prennent pas ce verrou (seul le JSONL a son flock par ajout).
+prennent pas ce verrou (seul le JSONL a son flock par ajout). **A224** : sans `--socle`, le
+socle en mémoire est désormais partagé dans le processus (shell/serveur) et la promotion en
+mémoire ré-encode les objets sous le dictionnaire promu : `socle.version` rend D1,
+re-promotion `DEJA_PRESENT`, `socle.lire` d'un nouvel objet ok ; toujours non persisté
+(perdu à l'arrêt), testé dans `test_shell_typed_etendu.py` (5 tests, 0,7 s).
 
 ## A94 — chaîne de promotions D0→D3 (16/12)
 

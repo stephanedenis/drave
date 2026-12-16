@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 15:45 EST
+- **Heartbeat** : 2026-12-16 16:10 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -262,3 +262,11 @@
 ## Vague 12 — A183/A187/A190/A199 intégrés (15:45)
 
 - A183/A190 concurrence inter-processus promotions : verrou fcntl.flock sur socle.jsonl.lock, 2/2 et deux tokens persistés (3 tests) ; A187 TLS+rôles+allowlist+quota (6 tests) ; A199 cohérence catalogue/diagnostic 15 tests.
+
+## Vague 13/14 — A201/A209/A215 intégrés (16:00)
+
+- A201 parcours complet 1 test 3,88 s ; A209 sécurité XML 8 tests (XXE/billion laughs/imbrication) ; A215 détection XML DOCTYPE corrigée. A206/A207 en cours.
+
+## Vague 15/16 — A206/A207/A221/A224 intégrés (16:10)
+
+- A206 artefacts 0600 (6 tests) ; A207 shell typé étendu (5 tests) ; A221 API sidecar corrompu (3 tests) ; A224 socle mémoire partagé par processus + test shell mémoire.

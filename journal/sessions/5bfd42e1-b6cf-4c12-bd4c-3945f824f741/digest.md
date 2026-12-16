@@ -22434,3 +22434,29 @@ To github.com:stephanedenis/drave.git
 ⏵ Vérification du commit poussé et veille jusqu’à 17 h
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git show --stat --oneline d569fb366 | head -18; echo \"--- notre fichier dans HEAD ---\"; git log -1 --format='%h %ad' --date=format:'%H:%M' -- reports/n1-neural-naturel.json; date '+%F %T %Z'; sleep 480; date '+%H:%M:%S'", "descriptio … [59 caractères tronqués]`
+
+  ```
+d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 9,84 % ; littérature F1 max 0,295 ; seuil 50 % / F1 0,5 non atteint, N1 classique reste défaut
+ docs/implantation/modele-natif-3-niveaux.md        |   2 +-
+ docs/pilotage/en-cours.md                          |  10 +-
+ docs/pilotage/natif-plan.md                        |   5 +-
+ docs/pilotage/roadmap.md                           |   2 +-
+ journal/2026-12-16/README.md                       |  17 +-
+ journal/2026-12-16/distribue.md                    |  12 +-
+ journal/2026-12-16/docs.md                         |  12 +-
+ journal/2026-12-16/memoire.md                      |  12 +-
+ journal/2026-12-16/mesures.md                      |  15 +-
+ journal/2026-12-16/modele.md                       |  12 +-
+ journal/2026-12-16/portes.md                       |  12 +-
+ journal/README.md                                  |  12 +-
+ .../31dbd130-b376-42c0-9d3d-faaafcd20615/digest.md | 797 +++++++++++++++++++++
+ .../rapport.md                                     |  74 ++
+ .../3c168dca-f02b-44d6-880b-0b08ef6c33f7/digest.md | 534 ++++
+… [215 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Veille jusqu’à 17 h (résultat naturel committé/poussé)
+
+- **bash** `{"command": "sleep 560; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"head=$(git log -1 --format='%h %s' | cut -c1-60)\"; git log --oneline -1 -- reports/n1-neural-naturel.json", "description": "Veille horaire jusqu’à 17 h", "timeoutMs": 600000}`

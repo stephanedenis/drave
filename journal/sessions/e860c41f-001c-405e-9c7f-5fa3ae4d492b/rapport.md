@@ -7,15 +7,15 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 7.1 h |
+| Durée | 7.3 h |
 | Tours | 9 |
-| Messages | 599 |
-| Appels d'outils | 721 |
+| Messages | 648 |
+| Appels d'outils | 767 |
 | Fichiers touchés | 108 |
-| Commandes | 441 |
-| Sous-agents | 45 |
-| Commits | 47 |
-| Compactages de contexte | 1 |
+| Commandes | 470 |
+| Sous-agents | 54 |
+| Commits | 48 |
+| Compactages de contexte | 2 |
 
 ## Objectifs déclarés
 
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*263 appels d'outils.* Actions notables :
+*309 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 198 autres
+- … et 236 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit vague 11/12 et état avant intégration A204/A201
+⏵ Attente du commit vague 13–16 et point A222/vague 17
 
 ## 3. Travail accompli
 
@@ -585,6 +585,15 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A187 API TLS reseau jetons
 - tour 9 — A199 cohérence catalogue diagnostic
 - tour 9 — A201 parcours complet HTTP CLI
+- tour 9 — A206 artefacts verrous socle
+- tour 9 — A207 shell typé étendu
+- tour 9 — A209 sécurité parseur XML
+- tour 9 — A221 API sidecar corrompu
+- tour 9 — A222 fuzz validateur schemas
+- tour 9 — A223 serveur CLI bout en bout
+- tour 9 — A225 serveur CLI TLS roles
+- tour 9 — A226 TTL sessions et quota HTTP
+- tour 9 — A227 fuzz méthodes chemins HTTP
 
 ### Commandes exécutées (échantillon)
 
@@ -628,7 +637,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 401 autres
+- … et 430 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -823,4 +832,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — vague 11 : A180 fuzz JSONL Socle (8 tests, SOCLE_CORROMPU), A181 fuzz snapshots Sessions (6 tests, validation stricte des permissions/états/seq/ev
 - sed -n 225,290p tools/tests/interactions/test_concurrence_promotion_processus.py; ls -l .git/index.lock 2>/dev/null; ps -eo pid,ppid,etime,cmd | grep -E "git co
 - Programme I — vagues 11/12 : A180 fuzz JSONL Socle, A181 validation stricte snapshots Sessions, A183/A190 verrou inter-processus promotions (2/2), A187 TLS+rôle
+- Programme I — vagues 13–16 : A201 parcours complet TLS/rôles/promotion/sessions (3,9 s), A204 CLI validation, A206 artefacts 0600, A207/A224 shell typé + socle 
 

@@ -93,6 +93,15 @@ python3 -m tools.interactions.formats --mesure reports/i01-formats.json
 - [`tools/tests/interactions/test_formats.py`](../tools/tests/interactions/test_formats.py) — 6 tests.
 - [`tools/porte-format.sh`](../tools/porte-format.sh) — porte I01.
 
+**A209/A215 — sécurité XML et DOCTYPE (16/12)** : `test_format_xml_securite.py` (8 tests,
+0,008 s, 37 appels chronométrés, max 3,2 ms) : entité interne simple développée, entité externe
+`file:///etc/passwd` → `FORMAT_ILLISIBLE` sans lecture ni fuite, DTD externe/paramètre ignorée,
+bombe 8×10 refusée par la limite d'amplification Expat (aucune expansion, réponse <5 Ko),
+imbrication 1000 niveaux refusée sans `RecursionError`, entrées malformées refusées, positif
+ok ; **A215** : `Xml.score_detection` reconnaît `<!DOCTYPE document` (insensible à la casse) et
+`Html.score_detection` n'accepte que `<!doctype html` → un XML à DOCTYPE est détecté `xml` et
+relu en auto, un HTML `<!DOCTYPE html>` reste `html`.
+
 **A91 — détection CSV vs console (16/12)** : `ConsoleTexte.score_detection` n'accepte que si la
 première ligne non vide commence par `TITRE: ` ; un CSV multi-ligne dont un champ quoté contient
 `TITRE: `, `PARAGRAPHE: ` ou `ITEM: ` est donc détecté `csv` (0,9) et non console (0,95),

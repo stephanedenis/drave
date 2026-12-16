@@ -18474,3 +18474,1554 @@ MM journal/s
 ⏵ Commit vague 11/12 : A180/A181/A183/A187/A190/A199
 
 - **bash** `{"command": "git add tools/interactions/sessions.py tools/interfaces/commandes.py tools/tests/interactions/test_fuzz_sessions_fichier.py tools/tests/interactions/test_fuzz_socle_fichier.py tools/tests/interactions/test_concurrence_promotion_processus.py tools/tests/interactions/test_api_tls_reseau.p … [721 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-840]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 13 : sous-agent parcours complet + test CLI du validateur de schémas pendant le commit
+
+- **subagent** `{"description": "A201 parcours complet HTTP CLI", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A201 : créer UNIQUEMENT `tools/tests/interactions/test_parcours_complet.py` (unittest stdlib, français, déterministe, <15 s). Ne modifie AUCUN autre fichier, ne  … [2571 caractères tronqués]`
+
+  ```
+started subagent 0124af69-7cbe-4330-8c32-7dfea1ae54f1
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_validation_schemas.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def test_enveloppe_et_schema_inconnu(self):''',\n'''    def test_cli_liste_et_fichier(self):\n        import subprocess, tempfil … [1755 caractères tronqués]`
+
+  ```
+test_cli_liste_et_fichier (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_cli_liste_et_fichier) ... ok
+test_enveloppe_et_schema_inconnu (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_enveloppe_et_schema_inconnu) ... ok
+test_validateur_reel (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_validateur_reel) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.197s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 11/12 et état avant intégration A204/A201
+
+- **job_output** `{"job_id": "bash-840", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 7f6df70c9] Programme I — vagues 11/12 : A180 fuzz JSONL Socle, A181 validation stricte snapshots Sessions, A183/A190 verrou inter-processus promotions (2/2), A187 TLS+rôles+allowlist, A199 cohérence catalogue/diagnostic
+ 30 files changed, 2125 insertions(+), 70 deletions(-)
+ create mode 100644 journal/sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/rapport.md
+ create mode 100644 tools/tests/interactions/test_api_tls_reseau.py
+ create mode 100644 tools/tests/interactions/test_coherence_catalogue_diagnostic.py
+ create mode 100644 tools/tests/interactions/test_concurrence_promotion_processus.py
+ create mode 100644 tools/tests/interactions/test_fuzz_sessions_fichier.py
+ create mode 100644 tools/tests/interactions/test_fuzz_socle_fichier.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -2 --oneline; git status --short | head -25; date '+%Y-%m-%d %H:%M %Z'", "description": "Check commit 840 and current worktree"}`
+
+  ```
+7f6df70c9 Programme I — vagues 11/12 : A180 fuzz JSONL Socle, A181 validation stricte snapshots Sessions, A183/A190 verrou inter-processus promotions (2/2), A187 TLS+rôles+allowlist, A199 cohérence catalogue/diagnostic
+d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 9,84 % ; littérature F1 max 0,295 ; seuil 50 % / F1 0,5 non atteint, N1 classique reste défaut
+ M tools/tests/interactions/test_validation_schemas.py
+2026-12-16 14:47 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 14 : 3 sous-agents (artefacts/lock 0600, shell typé étendu, sécurité XML) + A201 en cours
+
+- **subagent** `{"description": "A206 artefacts verrous socle", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A206 : créer UNIQUEMENT `tools/tests/interactions/test_artefacts_socle.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, ne comm … [1882 caractères tronqués]`
+- **subagent** `{"description": "A207 shell typé étendu", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A207 : créer UNIQUEMENT `tools/tests/interactions/test_shell_typed_etendu.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne commit … [2147 caractères tronqués]`
+- **subagent** `{"description": "A209 sécurité parseur XML", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A209 : créer UNIQUEMENT `tools/tests/interactions/test_format_xml_securite.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, ne com … [2170 caractères tronqués]`
+
+  ```
+started subagent d8aef111-28a9-42bc-8433-8a9d90eade92
+  ```
+
+
+  ```
+started subagent 6d453f11-4b81-4e2c-9b0f-b0684186d221
+  ```
+
+
+  ```
+started subagent 8f719e63-9336-4508-a8ba-5d00b43098cb
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents vague 13/14 et état de l'arbre
+
+- **bash** `{"command": "git status --short | head -25; date '+%Y-%m-%d %H:%M %Z'", "description": "Check worktree while wave 13/14 runs"}`
+
+  ```
+M tools/tests/interactions/test_validation_schemas.py
+2026-12-16 14:48 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2535 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large de non-régression en arrière-plan pendant la vague 14
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions tools.tests.interactions.test_interaction tools.tests.interactions.test_modules tools.tests.interactions.test_interfaces tools.tests.interactions.test_cas_usage tools.tests.interactions.test_ … [2707 caractères tronqués]`
+
+  ```
+started background job bash-868
+  ```
+
+
+  ```
+601 tools/interactions/formats.py
+   97 tools/tests/interactions/test_formats.py
+  698 total
+42:def valide_document(corps: Any) -> dict:
+67:    def capacites(self) -> dict:
+70:    def score_detection(self, surface: str) -> float:
+73:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+76:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+80:def _echappe_console(s: str) -> str:
+84:def _deséchappe_console(s: str) -> str:
+87:    while i < len(s):
+88:        if s[i] == "\\" and i + 1 < len(s):
+108:    def score_detection(self, surface: str) -> float:
+114:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+124:                titre = _deséchappe_console(brute[len("TITRE: "):])
+126:                paragraphes.append(_deséchappe_console(brute[len("PARAGRAPHE: "):]))
+128:                liste.append(_deséchappe_console(brute[len("ITEM: "):]))
+136:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+146:    def __init__(self) -> None:
+155:    def handle_starttag(self, tag, attrs):
+167:    def handle_startendtag(self, tag, attrs):
+171:    def handle_data(self, data):
+177:    def handle_en
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/formats.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """formats.py — I01 : le contrat `BlocFormat`, le registre et trois formats pilotes.
+3: 
+4: Un **format** est une **surface** comme une langue : il rend un corps neutre en surface et le
+5: relit ; le format vit dans l'**annotation**, jamais dans le corps. Trois formats pilotes :
+6: `console-texte`, `html`, `json-rsn`. Le contrat est dans
+7: [`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.1 et la
+8: fiche [`I01-formats.md`](../../docs/pilotage/backlog/I01-formats.md).
+9: 
+10: Usage :
+11:   python3 -m tools.interactions.formats --porte
+12:   python3 -m tools.interactions.formats --mesure reports/i01-formats.json
+13:   python3 -m tools.interactions.formats --demo
+14: """
+15: from __future__ import annotations
+16: 
+17: import argparse
+18: import html as _html
+19: import json
+20: import pathlib
+21: import sys
+22: from html.parser import HTMLParser
+23: from typing import Any
+24: 
+25: RACINE = pathlib.Path(__file__).resolve().parents[2]
+26: if str(RACINE) not in sys.path:
+27:     sys.path.insert(0, str(
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+test_enveloppes_reelles_valides (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_enveloppes_reelles_valides) ... FAIL
+test_tous_les_schemas (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_tous_les_schemas) ... ok
+
+======================================================================
+FAIL: test_enveloppes_reelles_valides (tools.tests.interactions.test_schemas_json.TestSchemasJson.test_enveloppes_reelles_valides)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_schemas_json.py", line 110, in test_enveloppes_reelles_valides
+    self.assertIn(titre, par_titre, titre)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'drave.reponse' not found in {'drave.action v1': {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'https://drave.local/schema/action-v1.json', 'title': 'drave.action v1', 'description': 'Une action RSN interprétée : corps typé (domaine, nature, verbe, cible, parametres) + enveloppe de capacité (préconditions, effets, permissions, confirmation, idempotence, annulation, statu
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+{
+ "schema": "drave.modules",
+ "version": 1,
+ "modules": [
+  {
+   "id": "format.console-texte",
+   "version": 1,
+   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
+   "schemas": ["drave.format"],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {"unite": "octets", "modele": "lineaire"},
+   "domaine": {"id": "presentation.console-texte", "formats": ["console-texte"], "actions": []},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "dependances": []
+  },
+  {
+   "id": "format.html",
+   "version": 1,
+   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
+   "schemas": ["drave.format"],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {"unite": "octets", "modele": "lineaire"},
+   "domaine": {"id": "presentation.html", "formats": ["html"], "actions": []},
+   "refus": ["FORMAT_INCONNU", "FORMAT_ILLISIBLE", "CORPS_INVALIDE"],
+   "dependances": []
+  },
+  {
+   "id": "format.json-rsn",
+   "version": 1,
+   "ports": {"entree": ["surface"], "sortie": ["rsn"]},
+   "schemas": ["drave.format"],
+   "regime": "noyau",
+   "permissions": [],
+   "cout": {"unite": "octets", "modele": "lineaire"},
+   "domaine": {"id": "presentation.json-rsn", "formats": ["json-rsn
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+reports/rapport-i01-formats.md:6:> **0** collision ; la **sonde de format** est au **hasard (0,3333)** et la **sonde de classe**
+reports/rapport-i01-formats.md:7:> réussit (**1,0**, hasard 0,5) ; **6/6** refus nommés.
+reports/rapport-i01-formats.md:36:| **sonde de format** (corps → format) | **0,3333** (hasard 0,3333) | Naïve Bayes, découpage **par document** (16 train / 8 test) |
+reports/rapport-i01-formats.md:38:| refus nommés | **6/6** | format inconnu, surface vide, balise HTML inconnue, flottant JSON, flottant de corps, clé de corps inconnue |
+reports/rapport-i01-formats.md:41:dans les trois formats, donc pour un corps donné elle rend **une** prédiction, qui ne peut
+reports/rapport-i01-formats.md:42:correspondre qu'à un format sur trois : **8/24 = 0,3333 exactement**, soit le hasard. La sonde
+reports/rapport-i01-formats.md:49:  ici, `fuites_format = 0` et la sonde reste à 0,3333.
+reports/rapport-i01-formats.md:51:  supérieure à 1/3 ; mesurée à 0,3333.
+reports/rapport-i01-formats.md:53:  la mesure des refus est 6/6.
+reports/rapport-i05-modules.md:26:| substitutions de même contrat | **9/9** | 6 paires de formats (surface→rsn, `drave.format`) + 3 paires d'actions (surface-action
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+MISSING reports/rapport-i09b-drvm.md 16 appels ≈ 41 s
+MISSING docs/pilotage/backlog/I09-natifs-multisurfaces.md 0,667/0,5/0,5
+MISSING docs/produit/interactions.md classique 1,0 vs 0,667/0,5/0,5
+reports/rapport-i01-formats.md:7:> réussit (**1,0**, hasard 0,5) ; **6/6** refus nommés.
+reports/rapport-i01-formats.md:38:| refus nommés | **6/6** | format inconnu, surface vide, balise HTML inconnue, flottant JSON, flottant de corps, clé de corps inconnue |
+reports/rapport-i01-formats.md:53:  la mesure des refus est 6/6.
+reports/rapport-i07-corpus-interactions.md:7:> 3 surfaces : **36/36** interprétations, **parité 12/12**, **refus 6/6**.
+reports/rapport-i07-corpus-interactions.md:31:| refus actions | **6/6** | verbe, cible, paramètre, mode, format, JSON |
+reports/rapport-i07-corpus-interactions.md:45:- **actions** : verbes/cibles/paramètres/formats invalides → refus nommés (6/6) ;
+docs/pilotage/backlog/I01-formats.md:4:> **Ligne de roadmap** : I0.1 · **Résultat** : [`rapport-i01-formats.md`](../../../reports/rapport-i01-formats.md) — **4 formats** (ajout Markdown, A6), miroir **96/96**, invariance 24/24, sonde format 0,25, sonde classe 1,0, 6/6 refus
+docs/pilotage/backlog/I01-formats.md:3
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+tools/interactions/formats.py:219:        except Refus:
+tools/interactions/formats.py:256:            corps = json.loads(surface)
+tools/interactions/formats.py:257:        except json.JSONDecodeError as exc:
+tools/interactions/formats.py:326:        data = json.loads(FORMATS_PATH.read_text(encoding="utf-8"))
+tools/interactions/formats.py:327:    except (OSError, json.JSONDecodeError) as exc:
+tools/interactions/formats.py:371:    except Refus as exc:
+tools/interactions/formats.py:417:    except Refus as exc:
+tools/interactions/formats.py:441:    except Refus as exc:
+tools/interactions/actions.py:59:        data = json.loads(CAPACITES_PATH.read_text(encoding="utf-8"))
+tools/interactions/actions.py:60:    except (OSError, json.JSONDecodeError) as exc:
+tools/interactions/actions.py:141:            except (TypeError, ValueError) as exc:
+tools/interactions/actions.py:198:        obj = json.loads(surface)
+tools/interactions/actions.py:199:    except json.JSONDecodeError as exc:
+tools/interactions/actions.py:281:    except Refus as exc:
+tools/interactions/interaction.py:117:        return json.loads(json.dumps(self._etats[self._courant], ensure_ascii=False))
+tools/interactions/interaction.
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+MISSING docs/pilotage/backlog/I09-natifs-multisurfaces.md 0,5/0,5/0,5
+MISSING docs/produit/interactions.md classique 1,0 vs 0,5/0,5/0,5
+docs/produit/interactions.md:132:| **I06 socle** | `socle.*` | dictionnaire `socle-v1`, fidélité/déterminisme/traçabilité 10/10, 2 candidats, 7/7 refus ([rapport](../../reports/rapport-i06-socle.md)) | pilote local, pas de FUSE/POC E2 branché |
+docs/produit/interactions.md:135:| **I09 natif** | (banc) | ports N1/N2/N3 + A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12 ([rapport](../../reports/rapport-i09-natifs-multisurfaces.md)) ; **DRVM réel** (19 blocs, 126 tenseurs) en features top-5 : A/B négatif (1,0 vs 0,5/0,5/0,5) ([rapport](../../reports/rapport-i09b-drvm.md)) | **partiel** : tête native hors DRVM, `torch` absent |
+docs/pilotage/roadmap.md:51:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossi
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+3:FAIL: test_enveloppe_et_schema_inconnu (tools.tests.interactions.test_validation_schemas.TestValidationSchemas.test_enveloppe_et_schema_inconnu)
+4-----------------------------------------------------------------------
+5-Traceback (most recent call last):
+6-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_validation_schemas.py", line 49, in test_enveloppe_et_schema_inconnu
+7-    self.assertIn("drave.annotation@2", schemas)
+8-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+9-AssertionError: 'drave.annotation@2' not found in {'drave.action@1': {'$schema': 'https://json-schema.org/draft/2020-12/schema', '$id': 'https://drave.local/schema/action-v1.json', 'title': 'drave.action v1', 'description': 'Une action RSN interprétée : corps typé (domaine, nature, verbe, cible, parametres) + enveloppe de capacité (préconditions, effets, permissions, confirmation, idempotence, annulation, statut, trace).', 'type': 'object', 'required': ['schema', 'version', 'operation', 'ok', 'format', 'refus'], 'additionalProperties': True, 'properties': {'schema': {'const': 'drave.action'}, 'version': {'const': 1}, 'operation': {'type': 'string', 'enum': ['interpreter', '
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""test_schemas_commandes.py — A24 : les réponses de `commandes.executer` valident `drave.reponse`.
+
+Construit une requête valide (cas `ok`) pour le maximum des 34 commandes de
+`tools.interfaces.commandes.executer` — y compris les 7 `session.*` dans le même processus
+avec un magasin et un socle configurables — et vérifie que :
+
+- l'enveloppe extérieure `drave.reponse` valide le schéma `drave.reponse` ;
+- les réponses intérieures qui portent un champ `schema` valident leur propre schéma quand il
+  existe dans `charger_schemas()` (`drave.format`, `drave.action`, `drave.module`,
+  `drave.socle`, `drave.promotion`, `drave.session`, `drave.execution`, `drave.interaction`,
+  `drave.objet`) ;
+- les contrôles négatifs (commande inconnue, params manquants, format inconnu, mauvais
+  schéma/version, session inconnue, dépendance professeur) rendent une enveloppe valide avec
+  `statut` refus/indisponible et `refus.code` nommé ;
+- le validateur rejette une enveloppe volontairement cassée.
+
+Couverture : 33/34 commandes en `ok`. `traduire` est exercée en refus honnête (mode `natif`,
+`TRADUCTION_NON_FIDELE`), car aucun décodeur natif fidèle n'existe et le client professeur
+n'
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe large et des sous-agents vague 14
+
+- **job_output** `{"job_id": "bash-868", "wait": true, "timeout_ms": 120000}`
+
+  ```
+broad2 code=0 Ran 336 tests in 76.271s  OK 
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 14 après 336 tests verts
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -20", "description": "Check time and untracked wave 14 files"}`
+
+  ```
+2026-12-16 14:50 EST
+ M tools/tests/interactions/test_validation_schemas.py
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2535 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des références de tests du guide et des compteurs pendant la vague 14
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re, pathlib\ng=pathlib.Path('docs/produit/interactions.md').read_text(encoding='utf-8')\nrefs=set(re.findall(r'tools\\.tests\\.interactions\\.(test_[a-z0-9_]+)', g))\nmissing=[r for r in sorted(refs) if not (pathlib.Path('tools/tests/interactions')/(r+'.py')).ex … [441 caractères tronqués]`
+
+  ```
+refs 62 missing []
+test files 65 not in guide ['test_i07_robustesse', 'test_i10b', 'test_i12']
+1986 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Point vague 14 et vérification de l'état d'en-cours
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2535 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short | head -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 14 subagents and status"}`
+
+  ```
+M tools/tests/interactions/test_validation_schemas.py
+2026-12-16 14:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Note de mise à jour sur le rapport de concurrence (A110/A141/A146) pendant la vague 14
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-i10d-concurrence.md'); s=p.read_text(encoding='utf-8')\nif \"A110\" not in s:\n    s += \"\\n## Mises à jour ultérieures (16/12)\\n\\n- **A110** : `ServeurDrave` porte `request_queue_size` de 5 à 128 (`daemon_threads`)  … [712 caractères tronqués]`
+
+  ```
+note i10d ajoutée
+2026-12-16 14:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications de cohérence (compileall, paquet, docs) pendant l'attente des sous-agents
+
+- **bash** `{"command": "python3 -m compileall -q tools/interactions tools/interfaces tools/cas_usage tools/tests/interactions && echo compileall_ok; python3 tools/tests/test_empaquetage.py >/tmp/emp3.log 2>&1; echo \"empaquetage code=$? $(tail -1 /tmp/emp3.log)\"; python3 -m tools.interfaces.audit_securite --p … [154 caractères tronqués]`
+
+  ```
+compileall_ok
+empaquetage code=0 OK
+  audit sécurité : 13/13
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 14:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les sous-agents vague 14
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_parcours_complet.py tools/tests/interactions/test_artefacts_socle.py tools/tests/interactions/test_shell_typed_etendu.py tools/tests/interactions/test_format_xml_securite.py 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 14 output … [8 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 18599 16 déc 14:51 tools/tests/interactions/test_format_xml_securite.py
+-rw-------. 1 stephane stephane 44963 16 déc 14:51 tools/tests/interactions/test_parcours_complet.py
+2026-12-16 14:51 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2535 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Complétion de la liste de tests du guide (3 fichiers manquants) pendant la vague 14
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"tools.tests.interactions.test_interface tools.tests.interactions.test_modules \\\\\",\n            \"tools.tests.interactions.test_interface tools.tests.int … [815 caractères tronqués]`
+
+  ```
+doc_exemples code=0 OK
+refs 62 files 67 missing refs [] not in guide ['test_format_xml_securite', 'test_i07_robustesse', 'test_i10b', 'test_i12', 'test_parcours_complet']
+  ```
+
+### 👤 Utilisateur
+
+Agent 0124af69-7cbe-4330-8c32-7dfea1ae54f1 sent a message: 
+A201 terminé : un seul fichier créé, `tools/tests/interactions/test_parcours_complet.py` (aucun autre fichier touché, aucun commit).
+
+Étapes testées (un scénario séquentiel `test_parcours_complet`, serveur 127.0.0.1:0 TLS auto-signé openssl, multi-jetons alice `partie.jouer`+`maths.calculer` / bob `partie.jouer`, `hotes_supplementaires=["exemple.local"]`, socle/sessions temporaires) :
+1) Auth HTTPS : sans jeton 401 `JETON_MANQUANT`, alice 200, `Host` `exemple.local` accepté, `evil.example` 403 `HOTE_REFUSE`, `/api/v1/diagnostic` 16/16 contrôles ok, `/api/v1/sante` liste les 6 formats, `GET /` UI 200 HTML sans jeton.
+2) Formats : 6 formats via `POST /api/v1/commande` `format.rendre` puis `format.lire` (format explicite + auto-détection sans `format`), corps et empreinte invariants ; `action.interpreter` `jouer case:4` (capacité `morpion.jouer`, rsn) ; `module.route` markdown → `format.markdown`, action `morpion.jouer` → `action.morpion`.
+3) Socle/promotion : 4 `socle.enregistrer` (3 `dragon` + 1 `à`, patchs=1 chacun), `socle.candidats` (n=4, écarts dragon 3 / à 1), `promotion.detecter` (éligible `dragon`), `promotion.promouvoir dragon` avec fait (patchs 4→1, 3 résorbés, D1≠D0, réencodage 4 fidèle), sidecar `socle.jsonl.dico.json` 0600 valide version D1, `socle.version` D1, re-promotion `DEJA_PRESENT` 422, `socle.decoder` d'un objet D0 capturé avant promotion → `VERSION_DICTIONNAIRE` 422, `socle.lire` des objets D1 réécrits puis `socle.diff` (non identiques, diff non vide).
+4) Sessions : alice crée session interaction, événement `demande` → `settled` (capacité morpion.jouer) ; session executeur avec état morpion, `session.executer` `jouer case:0` → effet `pose_symbole` vérifié, `annuler` → état initial restauré, audit 1 puis 2 entrées cohérentes ; bob tente d'élargir les permissions → 403 `PERMISSION_REFUSEE`.
+5) Persistance/redémarrage : arrêt serveur TLS 1, JSONL socle 0600 avec 4 lignes réécrites sous D1 (ids = réencodage, décodage fidèle), sidecar 0600 valide (version D1), sessions 0600 (2 sessions), jetons absents des fichiers ; second serveur TLS sur mêmes chemins/rôles : `socle.version` D1, nouvel objet `socle.enregistrer` D1 sans patch (patchs=0) relu par `socle.lire`, `session.lister` retrouve les 2 sessions, `session.audit` cohérent pour interaction et executeur, jetons absents des réponses.
+6) Contrôles négatifs : `Host` evil 403 `HOTE_REFUSE`, `Origin` evil 403 `ORIGINE_REFUSEE`, sans jeton 401 `JETON_MANQUANT`, session inconnue 422 `SESSION_INCONNUE`, promotion avec `fait: None` 422 `FAIT_ABSENT`, clé `fait` omise 400 `PARAMS_INVALIDE`, fait insuffisant 422 `FAIT_INSUFFISANT`, aucune HTTP 500 ni `Traceback` (vérifié à chaque requête par `_verifier_invariants`), arrêt propre des 2 serveurs < 2 s chacun (mesuré ~1 s cumulés).
+
+Commande : `python3 -m unittest tools.tests.interactions.test_parcours_complet -v`
+Sortie exacte :
+```
+test_parcours_complet (tools.tests.interactions.test_parcours_complet.TestParcoursComplet.test_parcours_complet) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.878s
+
+OK
+```
+Temps : 3.878 s (unittest) / 4.11 s (`/usr/bin/time`) — largement < 15 s.
+Écarts/bugs produit : aucun détecté.
+Remarque dépôt : `git status` montre aussi des modifications préexistantes d'autres sessions (`reports/rapport-i10d-concurrence.md`, `tools/tests/interactions/test_validation_schemas.py`, untracked `test_format_xml_securite.py`) que je n'ai ni touchées ni committées.
+
+### 👤 Utilisateur
+
+Background subagent 0124af69-7cbe-4330-8c32-7dfea1ae54f1 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résultat A201 prêt : test créé, vert en 3,9 s
+
+Fichier créé uniquement : `tools/tests/interactions/test_parcours_complet.py` (aucun autre fichier modifié, aucun commit).
+
+**Étapes testées** (scénario séquentiel unique, serveur TLS éphémère `127.0.0.1:0`, jetons alice/bob, `hotes_supplementaires=["exemple.local"]`, socle/sessions temporaires) :
+1. Auth HTTPS : sans jeton 401, alice 200, `Host` `exemple.local` accepté / `evil` 403, diagnostic 16/16, santé 6 formats, UI 200.
+2. Formats : les 6 formats via `format.rendre` / `format.lire` (explicite et auto-détection), corps/empreinte invariants ; `action.interpreter` `jouer case:4` ; `module.route` markdown et morpion.
+3. Socle/promotion : 4 enregistrements (3 `dragon` + 1 `à`), candidats, détection, promotion par fait (3 patchs résorbés), sidecar 0600 valide D1, `socle.version` D1, re-promotion `DEJA_PRESENT`, décodage D0 → `VERSION_DICTIONNAIRE`, `socle.diff`.
+4. Sessions : interaction `demande` → `settled` ; exécuteur morpion `jouer case:0` → effet vérifié, annulation → état restauré, audit cohérent ; bob escalade permissions → 403.
+5. Persistance/redémarrage : JSONL 4 lignes sous D1, sidecar 0600, sessions 0600 ; second serveur TLS : version D1, nouvel objet D1 relu, `session.lister` et audits retrouvés, jetons absents des réponses/fichiers.
+6. Négatifs : Host/Origin evil 403, sans jeton 401, session inconnue 422, promotion sans fait refusée nommément, aucune 500/Traceback, arrêt propre des 2 serveurs < 2 s chacun.
+
+**Sortie exacte** :
+```
+test_parcours_complet (tools.tests.interactions.test_parcours_complet.TestParcoursComplet.test_parcours_complet) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.878s
+
+OK
+```
+**Temps** : 3,878 s (unittest) / 4,11 s (`/usr/bin/time`).
+**Écarts** : aucun bug produit détecté.
+
+### 🤖 Assistant
+
+⏵ Point sur A206/A207/A209 après A201
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_artefacts_socle.py tools/tests/interactions/test_shell_typed_etendu.py tools/tests/interactions/test_format_xml_securite.py tools/tests/interactions/test_parcours_complet.py 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 14 files  … [10 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 18599 16 déc 14:51 tools/tests/interactions/test_format_xml_securite.py
+-rw-------. 1 stephane stephane 44963 16 déc 14:51 tools/tests/interactions/test_parcours_complet.py
+2026-12-16 14:52 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2537 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 8f719e63-9336-4508-a8ba-5d00b43098cb sent a message: 
+A209 terminé — fichier créé UNIQUEMENT : tools/tests/interactions/test_format_xml_securite.py (non suivi, aucun commit, aucun autre fichier modifié par moi ; les M reports/rapport-i10d-concurrence.md et M tools/tests/interactions/test_validation_schemas.py + ?? test_parcours_complet.py sont d'autres sessions, non touchés).
+
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_format_xml_securite -v` → 8 tests OK, Ran 8 tests in 0.008s, wall=0.11s (EXIT=0). Aucun bug de sécurité/robustesse réel (aucune lecture de fichier, aucune fuite de /etc/passwd, aucune exception non rattrapée, aucun déni de service ; temps total des appels mesurés 0.0062s).
+
+Cas testés (8 méthodes, 37 appels chronométrés, tous < 2s, max 0.003154s) :
+1. test_doctype_entite_interne_comportement_reel : `<!DOCTYPE document [<!ENTITY x "valeur">]>` + `&x;` → comportement strict réel asserté : ok=True, titre="valeur" (entité interne développée, bornée) ; entité `a&amp;b` → titre/p="a&b".
+2. test_entite_externe_xxe_sans_lecture_de_fichier : `<!ENTITY xxe SYSTEM "file:///etc/passwd">` + `&xxe;` dans titre, p, item → ok=False, refus FORMAT_ILLISIBLE ("undefined entity &xxe;"), corps=None, aucune fuite des marqueurs /etc/passwd.
+3. test_dtd_externe_et_entite_parametre_sans_lecture : `<!DOCTYPE document SYSTEM "file:///etc/passwd">` → ok=True (DTD externe non chargée, comportement réel asserté), titre="x" ; entité paramètre `% pe SYSTEM "file:///etc/passwd"` + `%pe;` → ok=True, aucune lecture/fuite ; entité paramètre interne → ok=True.
+4. test_commentaires_pi_et_declaration_encodage : commentaire avant racine → ok=True ; commentaire dans <document> ou <p> → FORMAT_ILLISIBLE ; PI avant racine → ok=True ; PI dans <document> → FORMAT_ILLISIBLE ; déclarations XML encoding utf-8, iso-8859-1, UTF-8, inconnu (str déjà décodée) → ok=True, titre="x".
+5. test_bombe_billion_laughs_bornee : 8 niveaux ×10, surface 507 octets (<20 Ko) ; `F.lire(surface,"xml")` → ok=False, FORMAT_ILLISIBLE ("limit on input amplification factor (from DTD and entities) breached"), 0.000220s, réponse <5 Ko, pas de "lol"*visible ; `F.detecte(surface)` → ok=True, format="html" (détection par préfixe `<!DOCTYPE` avant XML, sans parse ni expansion), corps=None, 0.000044s, réponse <5 Ko.
+6. test_xml_profondement_imbrique : 1000 niveaux `<p>` dans `<paragraphes>`, 1000 `<item>` dans `<liste>`, 1000 `<x>` dans `<titre>` → FORMAT_ILLISIBLE, aucune RecursionError, temps 0.003154s / 0.000555s / 0.000434s.
+7. test_entrees_malformees_refus_nomme : `\x00`, `\x01`, attributs interdits sur document/titre/p/item, texte avant/après racine, texte dans document, plusieurs racines, racine inconnue → tous FORMAT_ILLISIBLE, corps=None, aucune exception.
+8. test_controle_positif_et_bornes : `<document><titre>T</titre><paragraphes><p>x</p></paragraphes><liste/></document>` → ok=True, corps exact {"type":"document","titre":"T","paragraphes":["x"],"liste":[]}, surface rendue identique (80 octets), annotation format xml, detecte → format="xml", temps 0.000083s / 0.000030s ; contrôle négatif balise `<extra>` en trop → FORMAT_ILLISIBLE.
+
+Sortie exacte : `Ran 8 tests in 0.008s / OK` + bloc « temps par cas (s) » (détail par appel imprimé par tearDownClass, total des appels mesurés : 0.006188). Points notables sans faille de sécurité : entités internes simples développées (limitées par Expat), DTD externe/paramètre ignorée sans lecture, commentaire avant racine et PI avant racine acceptés, détection d'un XML à DOCTYPE classée "html" (préfixe, O(1)). Aucune correction produit effectuée.
+
+### 👤 Utilisateur
+
+Background subagent 8f719e63-9336-4508-a8ba-5d00b43098cb finished and will do no further work unless you send it more.
+Its closing message:
+Mission A209 terminée.
+
+- **Fichier créé** : `tools/tests/interactions/test_format_xml_securite.py` (seul fichier touché, aucun commit).
+- **Vérification** : `python3 -m unittest tools.tests.interactions.test_format_xml_securite -v` → `Ran 8 tests in 0.008s`, `OK`, wall 0.11 s.
+- **Bugs** : aucun bug réel de sécurité/robustesse détecté (pas de lecture externe, pas de fuite de `/etc/passwd`, pas d'exception non rattrapée, pas de DoS ; max 0,0032 s par appel, total mesuré 0,0062 s).
+- **Comportements réels assertés** : entité interne simple développée (`titre="valeur"`), XXE refusée `FORMAT_ILLISIBLE`, DTD externe/entité paramètre ignorées sans lecture, commentaire/PI avant racine acceptés, commentaire/PI dans le document refusés, bombe 8×10 refusée par la limite d'amplification, `F.detecte` reste O(1) (classe `html` par préfixe), imbrication 1000 niveaux refusée sans `RecursionError`, entrées malformées refusées `FORMAT_ILLISIBLE`, contrôle positif et négatif conformes.
+- **Résultat envoyé au parent** (`e860c41f-001c-405e-9c7f-5fa3ae4d492b`).
+
+### 🤖 Assistant
+
+⏵ A215 — Correction de la détection XML avec DOCTYPE (`<!DOCTYPE document>` → xml, `<!DOCTYPE html>` → html)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        bas = surface.lstrip().lower()\n        if bas.startswith((\"<!doctype\", \"<html\", \"<h1\", \"<p\")):\n            return 0.9\n        return 0. … [1898 caractères tronqués]`
+
+  ```
+tests code=1 total des appels mesurés : 0.003480
+  ✅ porte format verte : 6 formats (console-texte, html, json-rsn, markdown, xml, csv), miroir, invariance, refus nommés
+✅ porte format verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du test A209 pour la nouvelle détection XML DOCTYPE
+
+- **bash** `{"command": "grep -n -A10 \"FAIL:\" /tmp/t18.log | head -25; grep -n \"detecte\\|html\" tools/tests/interactions/test_format_xml_securite.py | head -20", "description": "Inspect failing detection assertion in XML security test"}`
+
+  ```
+3:FAIL: test_doctype_html_vs_document (tools.tests.interactions.test_format_xml_securite.TestDetectionDoctype.test_doctype_html_vs_document)
+4-----------------------------------------------------------------------
+5-Traceback (most recent call last):
+6-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_xml_securite.py", line 392, in test_doctype_html_vs_document
+7-    self.assertEqual(d["format"], "xml")
+8-    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+9-AssertionError: None != 'xml'
+10-
+11-======================================================================
+12:FAIL: test_bombe_billion_laughs_bornee (tools.tests.interactions.test_format_xml_securite.TestFormatXmlSecurite.test_bombe_billion_laughs_bornee)
+13-Bombe 8 niveaux × 10 (surface < 20 Ko) : lire refuse, detecte reste O(1).
+14-----------------------------------------------------------------------
+15-Traceback (most recent call last):
+16-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_format_xml_securite.py", line 282, in test_bombe_billion_laughs_bornee
+17-    self.assertTrue(d["ok"], d.get("refus"))
+18-    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+19-
+… [990 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de `Xml.score_detection` pour corriger le préfixe DOCTYPE
+
+- **bash** `{"command": "grep -n \"class Xml\\|class Html\\|def score_detection\" -A8 tools/interactions/formats.py | head -80", "description": "Inspect Html/Xml detection functions"}`
+
+  ```
+73:    def score_detection(self, surface: str) -> float:
+74-        return 0.0
+75-
+76-    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+77-        raise NotImplementedError
+78-
+79-    def rendre(self, corps: dict, langue: str | None = None) -> str:
+80-        raise NotImplementedError
+81-
+--
+111:    def score_detection(self, surface: str) -> float:
+112-        # Le format console commence toujours par `TITRE: ` : ne regarder que la
+113-        # première ligne non vide, sinon un champ CSV quoté multi-ligne contenant
+114-        # une ligne `TITRE: x` était pris pour du console (0.95 > 0.9) — A91.
+115-        for ligne in surface.splitlines():
+116-            if not ligne.strip():
+117-                continue
+118-            return 0.95 if ligne.startswith("TITRE: ") else 0.0
+119-        return 0.0
+--
+210:class Html(FormatBase):
+211-    id = "html"
+212-
+213:    def score_detection(self, surface: str) -> float:
+214-        # La détection regarde le début de la surface : un contenu qui contient
+215-        # « <html » (dans un JSON ou un Markdown) ne doit pas être pris pour du HTML.
+216-        bas = surface.lstrip().lower()
+217-        if bas.sta
+… [1925 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de `Xml.score_detection` (DOCTYPE document) et des assertions A209
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    def score_detection(self, surface: str) -> float:\n        t = surface.lstrip()\n        if t.startswith((\"<?xml\", \"<document\")):\n            ret … [1300 caractères tronqués]`
+
+  ```
+tests code=0 total des appels mesurés : 0.003398
+✅ porte format verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A201/A209/A215 et mise à jour des références du guide
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i01-formats.md',\"**A91 — détect … [3782 caractères tronqués]`
+
+  ```
+tests code=0 total des appels mesurés : 0.008202
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 14:53 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 15 : 2 sous-agents (API sidecar corrompu, fuzz validateur JSON Schema) en complément d'A206/A207
+
+- **subagent** `{"description": "A221 API sidecar corrompu", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A221 : créer UNIQUEMENT `tools/tests/interactions/test_api_socle_corrompu.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne com … [2045 caractères tronqués]`
+- **subagent** `{"description": "A222 fuzz validateur schemas", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A222 : créer UNIQUEMENT `tools/tests/interactions/test_fuzz_validation_schemas.py` (unittest stdlib, français, déterministe, <8 s). Ne modifie AUCUN autre fichier, … [2297 caractères tronqués]`
+
+  ```
+started subagent ac3c78f0-dbe5-4827-8316-4f6337bce5dc
+  ```
+
+
+  ```
+started subagent 2f5b6e04-898a-47c0-9289-1321f8d32f26
+  ```
+
+### 👤 Utilisateur
+
+Agent d8aef111-28a9-42bc-8433-8a9d90eade92 sent a message: 
+Mission A206 terminée. Fichier créé uniquement : `tools/tests/interactions/test_artefacts_socle.py` (aucun autre fichier modifié par moi, aucun commit). Les autres modifications/untracked visibles dans `git status` (`test_validation_schemas.py`, `formats.py`, `rapport-i10d-concurrence.md`, `test_format_xml_securite.py`, `test_parcours_complet.py`) viennent d'autres sessions et n'ont pas été touchées.
+
+Constats vérifiés en répertoire temporaire via le routeur :
+- `socle.enregistrer` : crée `socle.jsonl` en 0600 et `socle.jsonl.lock` en 0600 (le `.lock` est créé par la mutation verrouillée `_verrou_processus_socle`) ; aucun sidecar, aucun `.tmp.*`. Une lecture seule (`socle.version`) ne crée rien du tout. Assertions sur l'ensemble exact des fichiers.
+- `promotion.promouvoir` (dragon) : `socle.jsonl` 0600, `socle.jsonl.dico.json` 0600, `socle.jsonl.lock` 0600 ; aucun `.tmp.*`. Seconde promotion sur un autre token (`renard`) : mêmes 3 fichiers en 0600, aucun résidu, JSONL à 6 lignes, sidecar valide contenant `dragon` et `renard`.
+- `C.configurer(socle_path=chemin2)` : l'ancien répertoire reste strictement inchangé (noms/octets/modes), le sidecar D1 de l'ancien répertoire n'est pas lu (`socle.version` rend D0, `socle.enregistrer("Le dragon dort.")` produit 1 patch), le nouveau répertoire ne contient que `socle.jsonl` + `.lock` en 0600.
+- `C.configurer(socle_path="", reinitialiser_store=True)` : aucun fichier créé dans le cwd (vérifié avec cwd temporaire vide après enregistrer + promotion), ni dans l'ancien répertoire.
+- Refus `promotion.promouvoir` sans fait valide (`{}`, `{"porte": True}`, `{"porte": False, ...}`) : `FAIT_INSUFFISANT`, instantané complet noms/octets/modes du répertoire inchangé avant/après (scénario avec textes déjà enregistrés), aucun `.tmp.*`, tout en 0600.
+- Contrôle négatif sidecar corrompu (`{`, mode 0600) : `socle.enregistrer` et `promotion.promouvoir` refusent en `DICTIONNAIRE_ACTIF_INVALIDE`, répertoire inchangé, aucun `.tmp.*`, aucun fichier hors 0600.
+- Aucun bug de résidu `.tmp.*` ni de mode non 0600 constaté ; aucun test en échec.
+
+Nuance à connaître (constat non bloquant, non testé en échec) : sur un répertoire temporaire **vide**, `promotion.promouvoir` avec un fait invalide commence par enregistrer les textes fournis puis refuse `FAIT_INSUFFISANT`, ce qui crée `socle.jsonl` et `socle.jsonl.lock` (0600) avant le refus. Si « aucune écriture » doit couvrir aussi ce cas, c'est un écart produit à traiter séparément ; le test de refus compare pour sa part l'état après enregistrement préalable des textes.
+
+Commande : `python3 -m unittest tools.tests.interactions.test_artefacts_socle -v`
+Temps : 6 tests en 0,041 s (0,20 s réels avec `/usr/bin/time`).
+
+Sortie exacte :
+```
+test_01_enregistrer_jsonl_et_verrou_0600 (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_01_enregistrer_jsonl_et_verrou_0600)
+Après enregistrer : JSONL et .lock en 0600, pas de sidecar ni de .tmp.*. ... ok
+test_02_promotions_successives_artefacts_0600 (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_02_promotions_successives_artefacts_0600)
+Deux promotions : JSONL, sidecar et .lock en 0600, aucun .tmp.* résiduel. ... ok
+test_03_autre_repertoire_sans_ecriture_ni_lecture_ancien_sidecar (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_03_autre_repertoire_sans_ecriture_ni_lecture_ancien_sidecar)
+Configurer un autre répertoire n'écrit rien dans l'ancien et ignore son sidecar. ... ok
+test_04_configurer_vide_ne_cree_rien_dans_cwd (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_04_configurer_vide_ne_cree_rien_dans_cwd)
+configurer(socle_path="", reinitialiser_store=True) ne crée rien dans le cwd. ... ok
+test_05_refus_promotion_sans_fait_valide_aucune_ecriture (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_05_refus_promotion_sans_fait_valide_aucune_ecriture)
+Une promotion sans fait valide ne modifie ni ne crée aucun fichier. ... ok
+test_06_controle_negatif_sidecar_corrompu_sans_residu (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_06_controle_negatif_sidecar_corrompu_sans_residu)
+Après un sidecar corrompu : refus nommé, aucun .tmp.*, tout en 0600. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK
+```
+
+### 👤 Utilisateur
+
+Background subagent d8aef111-28a9-42bc-8433-8a9d90eade92 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A206 terminée, fichier de tests validé et rapport transmis
+
+Fichier créé : `tools/tests/interactions/test_artefacts_socle.py` (seul fichier touché, aucun commit, aucun autre fichier modifié).
+
+### Constats fichiers / modes
+- **`socle.enregistrer`** : `socle.jsonl` en `0600` et `socle.jsonl.lock` en `0600` (créé par la mutation verrouillée `_verrou_processus_socle`), aucun sidecar, aucun `.tmp.*`. Une lecture seule `socle.version` ne crée rien.
+- **`promotion.promouvoir`** (token `dragon`) : `socle.jsonl`, `socle.jsonl.dico.json` et `socle.jsonl.lock` tous en `0600`, aucun `.tmp.*`.
+- **Seconde promotion** (token `renard`) : mêmes 3 fichiers en `0600`, aucun résidu, JSONL à 6 lignes, sidecar valide avec `dragon` et `renard`.
+- **`C.configurer(socle_path=chemin2)`** : l'ancien répertoire reste strictement inchangé (noms/octets/modes), son sidecar n'est pas lu (version D0 et `dragon` produit 1 patch), seul le nouveau répertoire reçoit `socle.jsonl` + `.lock` en `0600`.
+- **`C.configurer(socle_path="", reinitialiser_store=True)`** : aucun fichier créé dans le cwd ni dans l'ancien répertoire.
+- **Refus sans fait valide** : `FAIT_INSUFFISANT`, instantané noms/octets/modes inchangé avant/après, aucun `.tmp.*`.
+- **Contrôle négatif sidecar corrompu** : `DICTIONNAIRE_ACTIF_INVALIDE`, répertoire inchangé, aucun `.tmp.*`, tous les fichiers en `0600`.
+
+### Bugs / réserve
+Aucun résidu `.tmp.*` ni fichier hors `0600` constaté. Réserve signalée à l'agent parent : sur un répertoire temporaire **vide**, `promotion.promouvoir` avec un fait invalide enregistre d'abord les textes fournis (`socle.jsonl` + `.lock` créés en `0600`) avant de refuser `FAIT_INSUFFISANT`. Si « aucune écriture » doit couvrir aussi ce cas, c'est un écart produit à traiter séparément.
+
+### Sortie exacte
+Commande : `python3 -m unittest tools.tests.interactions.test_artefacts_socle -v`
+
+```text
+test_01_enregistrer_jsonl_et_verrou_0600 (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_01_enregistrer_jsonl_et_verrou_0600)
+Après enregistrer : JSONL et .lock en 0600, pas de sidecar ni de .tmp.*. ... ok
+test_02_promotions_successives_artefacts_0600 (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_02_promotions_successives_artefacts_0600)
+Deux promotions : JSONL, sidecar et .lock en 0600, aucun .tmp.* résiduel. ... ok
+test_03_autre_repertoire_sans_ecriture_ni_lecture_ancien_sidecar (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_03_autre_repertoire_sans_ecriture_ni_lecture_ancien_sidecar)
+Configurer un autre répertoire n'écrit rien dans l'ancien et ignore son sidecar. ... ok
+test_04_configurer_vide_ne_cree_rien_dans_cwd (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_04_configurer_vide_ne_cree_rien_dans_cwd)
+configurer(socle_path="", reinitialiser_store=True) ne crée rien dans le cwd. ... ok
+test_05_refus_promotion_sans_fait_valide_aucune_ecriture (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_05_refus_promotion_sans_fait_valide_aucune_ecriture)
+Une promotion sans fait valide ne modifie ni ne crée aucun fichier. ... ok
+test_06_controle_negatif_sidecar_corrompu_sans_residu (tools.tests.interactions.test_artefacts_socle.TestArtefactsSocle.test_06_controle_negatif_sidecar_corrompu_sans_residu)
+Après un sidecar corrompu : refus nommé, aucun .tmp.*, tout en 0600. ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.041s
+
+OK
+```
+
+Temps : **0,041 s** internes (**0,20 s** réels avec `/usr/bin/time`), bien sous 8 s.
+
+### 🤖 Assistant
+
+⏵ Vague 16 : sous-agent test serveur CLI de bout en bout (`console serve --port 0` + env) pendant A207/A221/A222
+
+- **subagent** `{"description": "A223 serveur CLI bout en bout", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A223 : créer UNIQUEMENT `tools/tests/interactions/test_cli_serveur.py` (unittest stdlib, français, déterministe, <15 s). Ne modifie AUCUN autre fichier, ne commit … [2431 caractères tronqués]`
+
+  ```
+started subagent 37a1b490-ba9d-4631-b20d-be6debfff5a6
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -25", "description": "Check status and time while wave 15/16 runs"}`
+
+  ```
+2026-12-16 14:53 EST
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/rapport-i01-formats.md
+ M reports/rapport-i10-interfaces.md
+ M reports/rapport-i10d-concurrence.md
+ M tools/interactions/formats.py
+ M tools/tests/interactions/test_validation_schemas.py
+?? tools/tests/interactions/test_artefacts_socle.py
+?? tools/tests/interactions/test_format_xml_securite.py
+?? tools/tests/interactions/test_parcours_complet.py
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial French request: how Drave interfaces symbolic logic and neural networks; whether RSN is the adapter; what blocks the native Drave model from operating formats/actions/interactions natively; link to Panini-FS as neutral modular representation, not compression.
+- Later: “fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.”
+- Then: “continue en autonomie jusqu'à 17h” (2026-12-16, EST), then “Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h”.
+- Latest explicit instruction (current mandate): “continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêter”.
+- Goal: continue executing Programme I and its autonomous wave 2 (A13–A22+) in parallel with subagents, independent of session `5bfd42e1`, producing measured results, reports/JSON, docs/state updates, gates, and explicit commits, without stopping until 17h.
+
+## Key Technical Concepts
+- Drave architecture: RSN neutral contract, surface → RSN → thought/operation; N1/N2/N3 levels; substitutable blocks; “le bus ne voit que des types”; surface never leaks into decision.
+- Programme I: semantic foundation (Panini-FS registry/dictionary/patches, not compression), presentation formats, actions (`RSN-action`), interaction protocol, native model ports, Drave host.
+- Formats now **6**: `console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`; neutral pilot body `{type:"document", titre, paragraphes, liste}`; format lives in annotation, never body; no floats in bodies.
+- Actions: body `{domaine, nature:"action", verbe, cible, parametres}` + capacity metadata; 3 capabilities (`morpion.jouer`, `maths.calculer`, `traduction.traduire`), 12 actions × 3 surfaces.
+- Interaction: plural candidate states (parent, profondeur, budget, statut, empreinte); events `demande`, `choix`, `confirmation`, `interruption`, `annulation`; explicit terminal states (`interrompu`, `epuise`); budget fix clamps `budget.noeuds = min(seq - 1, max_noeuds)`.
+- Modules now **9** (6 format + 3 action) in closed manifests; domain `D`; routing/substitution; unknown/out-of-domain refused.
+- Executor: budget → permissions → confirmation → effects verified → idempotence journal → preconditions/handler; refusal leaves state unchanged.
+- Socle: dictionary `noyau.structures` + `nipada.contenus` + `patchs`; dictionary version = SHA-256 canonical JSON (`socle-v1` version `9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf`); promotion loop requires measured fact (porte + negative control) and ≥2 independent contents; conservative prefix extension; durable JSONL with `fcntl.flock`, single `os.write`, `os.fsync`, mode `0600`, rollback/truncate, dedup, corruption refusal (`SOCLE_CORRUPTE`/`SOCLE_ECRITURE`).
+- Interfaces: single command router `commandes.executer` (34 commands) behind console/API/UI; HTTP `ThreadingHTTPServer`; security Host/Origin allowlist + `--hotes`/`DRAVE_HOTES`; token auth (`--jeton`/`DRAVE_API_TOKEN`, multi-role `--jetons-fichier`/`DRAVE_JETONS_FICHIER`), quota 429+Retry-After, TLS `--cert/--cle` (TLS ≥1.2), `ServeurDrave.request_queue_size=128`, sessions persistent snapshot JSON atomic `0600` (`--sessions`/`DRAVE_SESSIONS`), CLI also reads `DRAVE_SOCLE`/`DRAVE_SESSIONS`.
+- Use cases: morpion (tools/jeux), maths (tools/bloc_maths.py), honest translation (natif refuses `TRADUCTION_NON_FIDELE`; professor unavailable/injected).
+- Repo conventions: AGENTS.md; one writer shared state/roadmap; subagents do NOT touch en-cours/roadmap/AGENTS/journal nor commit; main verifies and commits; reports in `reports/`; en-cours ≤2000 words; explicit `git add`; commit hook runs checks/archive/journal; when FAITS staged, `docs/pilotage/en-cours.md` must be staged.
+- Counts currently: 1098 `reports/*.md`, 1583 `reports/*.json`, 155 docs, 112 portes; en-cours 1977 words; 1
+… [13007 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial French request: how Drave interfaces symbolic logic and neural networks; whether RSN is the adapter; what blocks the native Drave model from operating formats/actions/interactions natively; link to Panini-FS as neutral modular representation, not compression.
+- Later: “fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.”
+- Then: “continue en autonomie jusqu'à 17h” (2026-12-16, EST), then “Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h”.
+- Latest explicit instruction (current mandate): “continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêter”.
+- Goal: continue executing Programme I and its autonomous wave 2 (A13–A22+) in parallel with subagents, independent of session `5bfd42e1`, producing measured results, reports/JSON, docs/state updates, gates, and explicit commits, without stopping until 17h.
+
+## Key Technical Concepts
+- Drave architecture: RSN neutral contract, surface → RSN → thought/operation; N1/N2/N3 levels; substitutable blocks; “le bus ne voit que des types”; surface never leaks into decision.
+- Programme I: semantic foundation (Panini-FS registry/dictionary/patches, not compression), presentation formats, actions (`RSN-action`), interaction protocol, native model ports, Drave host.
+- Formats now **6**: `console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`; neutral pilot body `{type:"document", titre, paragraphes, liste}`; format lives in annotation, never body; no floats in bodies.
+- Actions: body `{domaine, nature:"action", verbe, cible, parametres}` + capacity metadata; 3 capabilities (`morpion.jouer`, `maths.calculer`, `traduction.traduire`), 12 actions × 3 surfaces.
+- Interaction: plural candidate states (parent, profondeur, budget, statut, empreinte); events `demande`, `choix`, `confirmation`, `interruption`, `annulation`; explicit terminal states (`interrompu`, `epuise`); budget fix clamps `budget.noeuds = min(seq - 1, max_noeuds)`.
+- Modules now **9** (6 format + 3 action) in closed manifests; domain `D`; routing/substitution; unknown/out-of-domain refused.
+- Executor: budget → permissions → confirmation → effects verified → idempotence journal → preconditions/handler; refusal leaves state unchanged.
+- Socle: dictionary `noyau.structures` + `nipada.contenus` + `patchs`; dictionary version = SHA-256 canonical JSON (`socle-v1` version `9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf`); promotion loop requires measured fact (porte + negative control) and ≥2 independent contents; conservative prefix extension; durable JSONL with `fcntl.flock`, single `os.write`, `os.fsync`, mode `0600`, rollback/truncate, dedup, corruption refusal (`SOCLE_CORRUPTE`/`SOCLE_ECRITURE`).
+- Interfaces: single command router `commandes.executer` (34 commands) behind console/API/UI; HTTP `ThreadingHTTPServer`; security Host/Origin allowlist + `--hotes`/`DRAVE_HOTES`; token auth (`--jeton`/`DRAVE_API_TOKEN`, multi-role `--jetons-fichier`/`DRAVE_JETONS_FICHIER`), quota 429+Retry-After, TLS `--cert/--cle` (TLS ≥1.2), `ServeurDrave.request_queue_size=128`, sessions persistent snapshot JSON atomic `0600` (`--sessions`/`DRAVE_SESSIONS`), CLI also reads `DRAVE_SOCLE`/`DRAVE_SESSIONS`.
+- Use cases: morpion (tools/jeux), maths (tools/bloc_maths.py), honest translation (natif refuses `TRADUCTION_NON_FIDELE`; professor unavailable/injected).
+- Repo conventions: AGENTS.md; one writer shared state/roadmap; subagents do NOT touch en-cours/roadmap/AGENTS/journal nor commit; main verifies and commits; reports in `reports/`; en-cours ≤2000 words; explicit `git add`; commit hook runs checks/archive/journal; when FAITS staged, `docs/pilotage/en-cours.md` must be staged.
+- Counts currently: 1098 `reports/*.md`, 1583 `reports/*.json`, 155 docs, 112 portes; en-cours 1977 words; 13 portes I + 3 modules `--porte` (`mesure_perf`, `mesure_concurrence`, `diagnostic`) + `catalogue`/`audit_securite`.
+
+## Files and Code
+- `journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md`, `plan-autonome.md` (A1–A12), `plan-autonome-2.md` (wave 2 A13–A22, intermediate balance at 14:10): session plans/heartbeats.
+- `tools/interactions/formats.py`, `formats.json`: 6 formats including `Csv`, `Xml`, `Markdown`; `ConsoleTexte.score_detection` restricted to first non-empty line starting `TITRE: `; HTML detection by prefix; JSON `ValueError` caught as `FORMAT_ILLISIBLE`.
+- `tools/interactions/modules.py`, `modules.json`: 9 modules, routes 9/9, domains 9/9, substitutions 18/18.
+- `tools/interactions/actions.py`: huge-int JSON `ValueError` caught as `FORMAT_ILLISIBLE`.
+- `tools/interactions/interaction.py`: defensive `(ValueError, TypeError, KeyError)` in `evenement` → `EVENEMENT_INVALIDE`; budget clamp.
+- `tools/interactions/socle.py`: durable JSONL (`fcntl`, `fsync`, `0600`, dedup, `SOCLE_CORRUPTE`), `objets()`, `_charger_fichier`, `_ajouter_persistant`.
+- `tools/interactions/sessions.py`: `SessionStore` with RLock/persistence snapshot atomic `0600`, TTL/bounds, interaction/executor sessions, CLI env support; huge JSON errors caught `SESSIONS_ILLISIBLE`.
+- `tools/interactions/promotion.py`, `dictionnaire.json`, `corpus_interactions.py`, `sondes.py`, `natif_multisurface.py`, `drvm_modeles.py`, `validation.py`, `diagnostic.py`, `commun.py`.
+- `tools/interfaces/commandes.py`: 34 commands; `_SOCLE_PATH` env; `_STORE = SessionStore(chemin=DRAVE_SESSIONS)`; configurer; `--min-contenus` typed promotion; huge-int JSON ValueError caught.
+- `tools/interfaces/console.py`: typed extended subcommands for executeur/socle/promotion/session; `serve --hotes --cert --cle --jetons-fichier --sessions --socle`; JSON ValueError catches.
+- `tools/interfaces/serveur.py`: `ServeurDrave(request_queue_size=128, daemon_threads=True)`, Host/Origin allowlist + extra hosts, Origin http or https on allowed host, auth roles, quota per identity, TLS, sessions routes, 413/400/403/404/422/429/503 mapping, `--socle/--sessions/--hotes/--jetons-fichier/--cert/--cle`.
+- `tools/interfaces/vues/{index.html,app.js,style.css}`: 9 example buttons (format/action/morpion/maths/traduction/markdown/socle/promotion/session), HTTP status line, password token field non-persisted, no innerHTML/external/localStorage.
+- `tools/interfaces/{mesure_interfaces.py,mesure_i12.py,mesure_i10b.py,mesure_perf.py,mesure_concurrence.py,catalogue.py,audit_securite.py}` and tests `test_{interfaces,cas_usage,perf,concurrence,api_contrats,fuzz_http,fuzz_adversarial,ui_exemples,ui_exemples_http,serveur_ameliorations,hotes_reseau,audit_securite,catalogue,doc_exemples,shell_console,cli_persistance,integration_formats_cli,integration_bout_en_bout}.py`.
+- `tools/tests/interactions/`: `test_formats.py`, `test_format_xml.py`, `test_format_csv.py`, `test_proprietes_formats.py` (80 docs ×6 = 480 cases), `test_proprietes_core.py` (11 tests), `test_proprietes_promotion.py` (5 tests), `test_chaines_promotion.py` (3 tests), `test_machine_interaction.py` (A89), `test_drvm_erreurs.py` (4 tests), `test_drvm_modeles.py` (2 tests), `test_sessions_persistance.py` (3 tests), `test_concurrence_sessions.py` (6 tests), `test_schemas_json.py`, `test_validation_schemas.py`, `test_schemas_commandes.py`, `test_invariants_registres.py` (19 tests), `test_diagnostic.py`, `test_console_etendue.py` (5 tests), `test_socle_persistance.py` (5 tests), `test_hotes_reseau.py` (10 tests), `test_serveur_ameliorations.py` (7 tests), `test_perf.py` (8 tests), `test_concurrence.py` (11 tests), `test_doc_exemples.py` (9 tests), `test_shell_console.py` (6 tests), `test_cli_persistance.py` (2 tests).
+- `tools/tests/interactions/test_fuzz_http.py` (A92 3 tests), `test_proprietes_formats.py`, `test_proprietes_core.py`, `test_format_csv.py`, `test_integration_formats_cli.py` (A113 4 tests, 33 subprocess/39 cases), `test_serveur_ameliorations.py`, `test_concurrence_sessions.py`.
+- Active subagent target files (in progress): `tools/tests/interactions/test_ui_exemples_http.py` (A116), `test_api_socle_promotion.py` (A118), `test_fuzz_formats_nouveaux.py` (A121).
+- Reports (existing updated): `rapport-i01-formats.md`/JSON (6 formats, 144/144, sonde 0.1667), `i05-modules.md` (9 modules, 9/9, 18/18), `i07-corpus-interactions.md` (72 surfaces, 0.1667), `i07-robustesse.md` (360 surfaces, 0.1667), `i08-promotion.md` (A40/A94), `i09-natifs-multisurfaces.md` + `i09b-drvm.md`/JSON (DRVM N1 0.3333, N2 0.5, N3 0.5, 20 appels; A18 n2h 0.3333/0.5/0.5, n2k 0.1667/1.0/0.5, n2j 0.3333/0.5/1.0), `rapport-i10-interfaces.md`, `rapport-i10b-parite-etendue.md`, `rapport-i10c-performance.md`/JSON, `rapport-i10d-concurrence.md`/JSON, `rapport-i10e-securite.md`/JSON, `rapport-i11-cas-usage.md`, `rapport-i12-adaptateurs.md`/JSON, `rapport-i03-interaction.md` (A89), `rapport-i06-socle.md` (A14), `rapport-i02-actions.md`.
+- `docs/produit/interactions.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/roadmap.md`, `docs/theorie/interactions-modules.md`, `docs/pilotage/backlog/I01/I05/I06/I07/I08/I09/I10/I12` fiches, `docs/pilotage/en-cours.md` (1977 words, counts 1098/1583), `docs/pilotage/backlog/{index,dependances}.md`, SVGs.
+- Rules: do not modify files of other session: `tools/n1_neural_rsn.py`, `tools/tests/test_n1_neural_rsn.py`, `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rsn-blocs*`, `reports/README.md`; other session also edits `docs/pilotage/en-cours.md`, `roadmap.md`, `reports/INDEX.md`, etc.
+
+## Errors and Fixes
+- `ValueError` from `json.loads` on >4300-digit integers escaped `JSONDecodeError` handlers (A30 fuzz): fixed by catching `(json.JSONDecodeError, ValueError)` in formats/actions/socle/sessions/serveur/console/commandes and defensive catch in `Session.evenement`.
+- HTML detection false positive on JSON containing `<html>`: fixed `Html.score_detection` to prefix check (`<!doctype`, `<html`, `<h1`, `<p`).
+- CSV vs console ambiguity (A62/A91): restricted `ConsoleTexte.score_detection` to first non-empty line starting `TITRE: `; test `test_ambiguite_csv_console`.
+- Interaction budget bug (A89): `epuise` state exceeded `max_noeuds` (`budget.noeuds=4` for max 3); fixed with `min(self._seq - 1, self.max_noeuds)`.
+- Schema collision `drave.annotation` v1/v2 (A46): `validation.charger_schemas()` now globs `drave-*.json`, stores `nom@version` for both, default highest, selects by instance `version`.
+- `validation` count/fixture errors fixed; `test_catalogue` hardcoded 5/8 updated to dynamic `len(F.formats_ids())`/`len(M.ids())`.
+- DRVM N1 denominator hardcoded `/3` in `natif_multisurface.py` fixed dynamically; after 6 formats N1 DRVM 0.3333.
+- Git lock race with other session (`5bfd42e1` commit holding `.git/index.lock`): commit failed once; waited for lock release, re-ran; never delete lock when another git process active. Commit hook requires staged `en-cours` if FAITS staged; update timestamp/content and `git add docs/pilotage/en-cours.md`.
+- Repeated Python patch helper error: accidentally passing 4th arg (`1`) to `rep(p, old, new)` caused `TypeError: rep() takes 3 positional arguments but 4 were given`; earlier replacements in script applied, later ones skipped. Re-apply missed docs manually.
+- `test_catalogue`/`test_validation` failures after counts/glob changes fixed.
+- `test_drvm_erreurs` fake script escaping fixed; `test_drvm_modeles` simplified to absent/determinism.
+- `test_api`/etc all green; product/games gates pending.
+
+## Pending Jobs
+- **Active subagents**:
+  - `1ee3e863-1d0f-42c7-b46e-a3af52a9863c` → A116 `test_ui_exemples_http.py` (running).
+  - `cc104d78-594c-4c62-adb1-369b18435551` → A118 `test_api_socle_promotion.py` (running).
+  - `f8c8c452-ebf2-4e6c-9d21-f1a1d6b5b81a` → A121 `test_fuzz_formats_nouveaux.py` (running).
+- **Background job `bash-646`**: sequential `porte-produit`, `porte-jeux`, `porte-bloc-maths` (running; collect output).
+- **Background job `bash-656`**: commit A109/A110/A113 (`git commit -m "Programme I — A109 concurrence sessions ..."`); collect output/check whether it completed. After it, docs edits for A109/A110/A113 (applied after commit started) are uncommitted; need stage/commit them.
+- **Pending integration**: A116/A118/A121 results (review tests, fix bugs if any, add docs/report bullets, guide test list, en-cours/plan, commit); re-run final full programme I gates (13 portes I: format/action/interaction/modules/interfaces/executeur/socle/corpus-interactions/promotion/natif-multisurface/i07-robustesse/i10b-parite/i12) + `test_empaquetage`, `test_schemas_json`, `test_validation_schemas`, `test_diagnostic`, `test_invariants_registres`, `test_api_contrats`, `test_fuzz_http`, `test_ui_exemples`, `test_ui_exemples_http`, `test_concurrence_sessions`, `test_integration_formats_cli`, `test_fuzz_formats_nouveaux`, etc.; `revue_documentation`, `porte-tableaux`, `verifier_schemas`, `verifie_en_cours`, `verifie_backlog`, `verifie_etat_a_jour`.
+- Continue launching subagent waves / useful work until 17h, then final closure report/summary and mark goal complete.
+- Update plan-autonome-2 final balance and final answer.
+
+## Current Work
+- At checkpoint, integrating wave 6 results A109/A110/A113; commit `f5f0d93d1` already committed A91/A92/A94; A109/A110/A113 files committed by in-flight `bash-656` (verify); docs `docs/pilotage/plan-interactions.md`, `en-cours.md`, `plan.md` just edited for A109/A110/A113 need staging/commit. Current uncommitted expected: `docs/pilotage/en-cours.md`, `docs/pilotage/plan-interactions.md`, `journal/sessions/e860c41f.../plan.md`; plus new test files from A116/A118/A121 when finished.
+- Time actual latest ~14:10–14:15 EST; deadline 17:00 EST (~2h45 left).
+
+## Next Step
+- Collect `bash-656` and `bash-646` outputs; check `git status`/log; stage/commit the A109/A110/A113 docs updates; wait for A116/A118/A121, integrate their tests/results into docs/guide/state and commit; then launch next wave of subagents and continue until 17h final verification/closure.
+
+## Critical Context
+- Active goal: `goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28`, revision 1, `max_goal_rounds=1000`, objective wave 2 A13–A22 until 17h; todo list pending items (wave 1, integration A13/A14/A19/A20, A16 UI, wave 2 A15/A17/A18/A22, closure).
+- Session active: `e860c41f-001c-405e-9c7f-5fa3ae4d492b`; other active/stale: `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` (heartbeat stale; do not refresh).
+- Latest commits: `ba687e208` A29/A30, `37cfc4837` A44/A46/A48, `d1390fde9` A17/A35/A36, `a35f1306b` A40/A42/A54/A56, `37cfc...` etc; latest confirmed `f5f0d93d1` A91/A92/A94; other session latest `91136238b` N1 neural naturel (interleaved commit; touched en-cours/roadmap; count includes its 2 report files).
+- Branch `s/v7`, not pushed; never amend other's commits; always explicit `git add`; hook can take ~60–120s and moves commands to background; use `job_output wait`.
+- Other session staged/deleted journal files and shared docs raced; inspect status/cached before committing; normal `git commit` commits staged index (not unstaged A17/other edits); avoid staging other session's `tools/n1_neural_rsn.py`, `tools/tests/test_n1_neural_rsn.py`, `reports/n1-neural-naturel.*`, `reports/INDEX.md`, `reports/README.md`, `docs/pilotage/natif-plan.md`, `docs/pilotage/references-non-regression.md`.
+- Known pre-existing gate issue: `taille_documents.py` tolerated violations; `sessions.py --check` warns stale heartbeat 5bfd.
+- User wants French responses and each response begins exactly one `⏵ ...` status line (≤20 words); and continue using subagents until 17h without stopping.
+- Current verified metrics: I01 6 formats 144/144, sonde 0.1667; I05 9 modules 9/9 & 18/18; I07 72 surfaces, sonde 0.1667; robustesse 360 surfaces 0.1667; I09 φ 12/12, DRVM N1 0.3333/N2 0.5/N3 0.5, 20 appels; A18 n2h 0.3333/0.5/0.5, n2k 0.1667/1.0/0.5, n2j 0.3333/0.5/1.0; I12 jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3, concurrence 5/5, socle concurrent 5/5; audit 13/13; diagnostic 16/16; catalogue 6/9/3/34/31; perf p50 0.005–0.490 ms, HTTP GET 1.147/POST 1.392 ms; concurrence HTTP 200/200, 40 sessions, 40/40 refus; A20a 80 docs ×6 = 480 cases; A20b 11 tests; A31 19 tests; A35 9 tests; A39 13/13; A42 9 tests/44 req; A44 6 tests; A61 4 tests; A65 10 tests; A74 2 tests; A85 3 tests; A89 60 seq/1160 transitions; A91 30 tests; A92 80 req no 500; A94 4 versions patchs 16→11→6→1; A109 6 tests 80 sessions/32 evts/8 execs; A110 7 tests queue 128/Origin http+https; A113 4 tests/33 subprocess.
+- Open/deferred: FUSE/OntoWave not installed; native head inside DRVM impossible without torch; TLS no ACME/client certs/revocation; I12 partial (comptes persistants/admin/verrou inter-processus sessions); I09 partial; I12 partial; I12 session file no inter-process lock.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Vérifications de clôture anticipées (schémas, backlog, journal, tableaux) pendant la vague 15/16
+
+- **bash** `{"command": "python3 tools/verifier_schemas.py 2>&1 | tail -3; python3 tools/verifie_backlog.py 2>&1 | tail -3; python3 tools/verifie_journal.py 2>&1 | tail -3; bash tools/porte-tableaux.sh 2>&1 | tail -4", "description": "Run closure documentation checks", "timeoutMs": 120000}`
+
+  ```
+schémas · 496 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  frontière (5) : A6.2, I09, I12, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  journal · 74 jour(s) · 352 session(s) · 4081 lien(s)
+  ❌ 1 anomalie(s) :
+     · lien mort : journal/2026-12-16/README.md → ../sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/digest.md
+  ✅ 2373 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6520 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ```
+
+### 👤 Utilisateur
+
+Agent 6d453f11-4b81-4e2c-9b0f-b0684186d221 sent a message: 
+A207 terminé — fichier créé UNIQUEMENT : tools/tests/interactions/test_shell_typed_etendu.py (aucun autre fichier modifié, aucun commit).
+
+Vérification : `python3 -m unittest tools.tests.interactions.test_shell_typed_etendu -v`
+→ 4 tests, OK, Ran 4 tests in 0.698s (real 0.805s), *stdin scripté* via `python3 -m tools.interfaces.console --json shell`, timeout 10 s.
+
+Lignes/commandes testées et sorties exactes observées :
+1) test_diagnostic_ligne_humaine_et_json_code_zero
+- `diagnostic` → stdout `diagnostic : ok` ; `diagnostic --json` → JSON commande=diagnostic, statut=ok, resultat.ok=true, n_ok=n_total (16/16) ; `sante --json` → commande=sante, statut=ok ; `quitter` → code 0. Aucun stderr hors marqueurs `[json] ...`.
+
+2) test_socle_promotion_version_et_re_promotion_dans_le_shell (DRAVE_SOCLE = fichier temporaire hors dépôt)
+- `socle enregistrer 'dragon dragon' --json` → socle.enregistrer ok
+- `socle candidats --texte 'dragon dragon' --texte 'dragon chat' --json` → socle.candidats ok, 2 candidats écart `dragon`
+- `promotion detecter --texte 'dragon dragon' --texte 'dragon chat' --json` → ok, eligibles=['dragon'], seuil_contenus=2
+- `promotion promouvoir ... --ecart dragon --fait '{"porte":true,"controle_negatif":"temoin"}' --min-contenus 3 --json` → statut=refus, refus.code=CANDIDAT_UNIQUE (shell continue)
+- même `promotion promouvoir ... --min-contenus 2 --json` → statut=ok, dictionnaire_avant=9379c6c6ef23…, dictionnaire_apres=543201b97c12…
+- `socle version --json` → statut=ok, version_dictionnaire=543201b97c12… (version promue)
+- re-`promotion promouvoir ... --min-contenus 2 --json` → statut=refus, refus.code=DEJA_PRESENT, message "'dragon' est déjà dans le dictionnaire"
+- `sante --json` → ok ; `quitter` → code 0.
+
+3) test_executeur_et_session_cycle_complet_dans_le_meme_shell (sans DRAVE_SESSIONS, sessions en mémoire)
+- `executeur executer --action '{"corps":{"domaine":"morpion","nature":"action","verbe":"jouer","cible":"case:0","parametres":{}}}' --etat '{"jeu":"morpion","nature":"etat","corps":{"cases":[null,…],"taille":3,"trait":"X"}}' --permission partie.jouer --json` → statut=ok, resultat.ok=true, capacite=morpion.jouer, etat_apres cases[0]="X", trait="O", execution_id=ed92bdd8d224cad10a288bb629aa434e0447a97e57ec0910cebf91afc6d08c6a
+- `session creer --genre interaction --json` → session_id=sess-1
+- `session lister --json` → n=1, ids=['sess-1']
+- `session creer --genre executeur --permission partie.jouer --etat '…' --json` → session_id=sess-2, permissions=['partie.jouer']
+- `session executer --session-id sess-2 --action '…' --json` → ok, etat cases[0]="X", trait="O", execution_id=ed92…
+- `session annuler --session-id sess-2 --execution-id ed92… --json` → ok, etat revenu cases=[null×9], trait=X
+- `session audit --session-id sess-2 --json` → ok, journal 2 entrées (exécution morpion.jouer + annulation)
+- `session fermer --session-id sess-2 --json` → ok
+- `session lister --json` → n=1, ids=['sess-1'] ; `quitter` → code 0.
+
+4) test_controles_negatifs_json_casse_min_contenus_et_quitter
+- `promotion promouvoir … --min-contenus 3 --json` sur 2 textes → statut=refus, refus.code=CANDIDAT_UNIQUE
+- `executeur executer --action '{' --json` → stderr `action JSON illisible : Expecting property name enclosed in double quotes: line 1 column 2 (char 1)`
+- `socle decoder --objet '{bad' --json` → stderr `objet JSON illisible : …`
+- `exec --requete '{"commande":' --json` → stderr `requête JSON illisible : Expecting value: line 1 column 13 (char 12)`
+- `sante --json` → statut=ok ; `quitter` → code 0. Aucun Traceback.
+
+Écart / observation produit (non corrigé) : sans DRAVE_SOCLE, dans le même shell, `promotion promouvoir` renvoie ok avec dictionnaire_apres=543201b9…, mais `socle version` reste 9379c6c6… et la re-promotion renvoie ok (pas DEJA_PRESENT) ; de même `socle enregistrer` puis `socle lire` renvoie OBJET_INCONNU (magasin socle en mémoire non partagé entre commandes sans fichier). Avec un DRAVE_SOCLE temporaire, le comportement attendu (version promue + DEJA_PRESENT) est bien obtenu ; le test utilise donc ce fichier temporaire conformément à « sauf besoin ». À signaler si ce non-partage mémoire est considéré comme un bug produit.
+
+Note git status : d'autres fichiers étaient déjà modifiés/untracked par d'autres sessions (docs/, journal/, reports/, tools/interactions/formats.py, autres tests) ; je n'y ai pas touché. Seul ajout de ma part : tools/tests/interactions/test_shell_typed_etendu.py.
+
+### 👤 Utilisateur
+
+Background subagent 6d453f11-4b81-4e2c-9b0f-b0684186d221 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Clôture et récapitulatif final
+
+Fichier créé uniquement : `tools/tests/interactions/test_shell_typed_etendu.py`. Aucun autre fichier modifié, aucun commit.
+
+Vérification : `python3 -m unittest tools.tests.interactions.test_shell_typed_etendu -v` → **4 tests OK**, `Ran 4 tests in 0.698s`.
+
+Couverture :
+- `diagnostic` humain + `diagnostic --json`, continuité, code 0 ;
+- socle/promotion avec `DRAVE_SOCLE` temporaire : enregistrer, candidats, detecter, refus `CANDIDAT_UNIQUE` (`--min-contenus 3`), promotion `--min-contenus 2`, `socle version` montrant la version promue, re-promotion refusée `DEJA_PRESENT` ;
+- `executeur executer` morpion `jouer case:0` + cycle sessions en mémoire (`creer`, `lister`, `executer`, `annuler`, `audit`, `fermer`) ;
+- JSON cassé suivi de commandes valides, refus nommé sans arrêt du shell, `quitter` code 0.
+
+Observation signalée au parent : sans `DRAVE_SOCLE`, le magasin socle en mémoire n'est pas partagé entre commandes du même shell (promotion ok mais `socle version` inchangée et re-promotion non refusée `DEJA_PRESENT`) ; avec un `DRAVE_SOCLE` temporaire, le comportement attendu est obtenu.
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ A224 — Socle en mémoire partagé dans le processus (shell/serveur sans `--socle`) et promotion en mémoire cohérente
+
+- **bash** `{"command": "grep -n \"def configurer\" -A25 tools/interfaces/commandes.py; grep -RIn \"socle\\.enregistrer\\|promotion\\.promouvoir\\|socle\\.lire\\|socle\\.decoder\\|socle\\.candidats\" tools/tests/interactions/test_*.py | grep -v \"configurer\" | head -40", "description": "Inspect configurer and  … [38 caractères tronqués]`
+
+  ```
+85:def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None = None,
+86-               sessions_path: str | None = None, reinitialiser_store: bool = False) -> None:
+87-    """Configure le socle persisté et le magasin de sessions (serveur, tests)."""
+88-    global _SOCLE_PATH, _STORE
+89-    if socle_path is not None:
+90-        _SOCLE_PATH = str(socle_path) if str(socle_path) else None
+91-    if store is not None:
+92-        _STORE = store
+93-    elif sessions_path is not None:
+94-        _STORE = SES.SessionStore(chemin=sessions_path or None)
+95-    elif reinitialiser_store:
+96-        _STORE = SES.SessionStore()
+97-
+98-
+99-def _chemin_dictionnaire_actif() -> pathlib.Path | None:
+100-    if not _SOCLE_PATH:
+101-        return None
+102-    p = pathlib.Path(_SOCLE_PATH)
+103-    return p.with_name(p.name + ".dico.json")
+104-
+105-
+106-def _lire_dictionnaire_actif() -> dict | None:
+107-    chemin = _chemin_dictionnaire_actif()
+108-    if chemin is None or not chemin.exists():
+109-        return None
+110-    try:
+tools/tests/interactions/test_api_socle_corrompu.py:6:`dragon` via HTTP, promeut `dragon` (`promotion.promouvoir`) pour obtenir un
+tools/tests/interactions
+… [4835 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent ac3c78f0-dbe5-4827-8316-4f6337bce5dc sent a message: 
+A221 terminé : fichier créé UNIQUEMENT `tools/tests/interactions/test_api_socle_corrompu.py` (aucun autre fichier modifié, aucun commit).
+
+Cas testés (unittest stdlib, français, déterministe, serveur éphémère 127.0.0.1:0 sans jeton, socle temporaire) :
+1. `test_sidecar_corrompu_refus_et_routes_vivantes` : 3 textes `dragon` enregistrés via HTTP, capture d'un objet D0, promotion `dragon` via `promotion.promouvoir` → sidecar `socle.jsonl.dico.json` valide D1 ; puis 3 corruptions (JSON cassé `{`, dictionnaire invalide `{"schema":"drave.dictionnaire"}`, fichier vide). Pour chacune : `socle.version` → 422/refus/`DICTIONNAIRE_ACTIF_INVALIDE`/message non vide ; `socle.decoder` objet D0 → 422/`DICTIONNAIRE_ACTIF_INVALIDE` ; `socle.enregistrer` → 422/`DICTIONNAIRE_ACTIF_INVALIDE` avec octets exacts du sidecar et du JSONL inchangés ; `promotion.promouvoir` → 422/`DICTIONNAIRE_ACTIF_INVALIDE` ; sidecar corrompu conservé tel quel (ni réparé ni écrasé) ; routes non-socle vivantes : `GET /api/v1/sante` 200, `GET /api/v1/diagnostic` 200 avec `n_ok=16`/`n_total=16`, `POST /api/v1/commande` `sante` 200. Restauration du sidecar valide → `socle.version` 200/D1 (version = celle de `dictionnaire_apres`, ≠ D0). Invariants systématiques : aucune 500, aucun `Traceback`, Content-Type JSON, enveloppe `drave.reponse`.
+2. `test_controle_negatif_sidecar_d0_absent` : aucun sidecar → `socle.version` 200/D0 (`socle-v1`, version = SHA-256 du dictionnaire par défaut), sidecar non créé.
+3. `test_controle_negatif_jsonl_socle_corrompu` : ligne JSONL invalide → `socle.version` 422/refus/`SOCLE_CORROMPU`, message non vide, sans 500, fichiers inchangés.
+
+Sortie exacte :
+```
+test_controle_negatif_jsonl_socle_corrompu (tools.tests.interactions.test_api_socle_corrompu.TestApiSocleCorrompu.test_controle_negatif_jsonl_socle_corrompu) ... ok
+test_controle_negatif_sidecar_d0_absent (tools.tests.interactions.test_api_socle_corrompu.TestApiSocleCorrompu.test_controle_negatif_sidecar_d0_absent) ... ok
+test_sidecar_corrompu_refus_et_routes_vivantes (tools.tests.interactions.test_api_socle_corrompu.TestApiSocleCorrompu.test_sidecar_corrompu_refus_et_routes_vivantes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.734s
+
+OK
+```
+Temps mesuré `/usr/bin/time` : 1.95 s (<10 s). Écarts : aucun bug produit détecté, tous les comportements attendus sont conformes. Note : un fichier `tools/tests/interactions/test_shell_typed_etendu.py` non créé par moi est apparu dans `git status` pendant l'exécution (autre session), je n'y ai pas touché.
+
+### 👤 Utilisateur
+
+Background subagent ac3c78f0-dbe5-4827-8316-4f6337bce5dc finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Clôture et compte rendu A221
+
+Fichier créé uniquement : `tools/tests/interactions/test_api_socle_corrompu.py` (aucun commit, aucun autre fichier modifié).
+
+**Cas testés**
+- Sidecar valide D1 préparé via HTTP (3 textes `dragon` + `promotion.promouvoir`), objet D0 capturé.
+- 3 corruptions : JSON cassé `{`, dictionnaire invalide `{"schema":"drave.dictionnaire"}`, fichier vide.
+  - `socle.version`, `socle.decoder` (objet D0), `socle.enregistrer`, `promotion.promouvoir` → HTTP 422, statut `refus`, code `DICTIONNAIRE_ACTIF_INVALIDE`, message non vide.
+  - Octets du sidecar corrompu et du JSONL strictement inchangés (aucune réparation/réécriture), aucune réponse 500 ni `Traceback`.
+  - Routes non-socle vivantes : `GET /api/v1/sante` 200, `GET /api/v1/diagnostic` 200 (16/16), `POST /api/v1/commande` `sante` 200.
+  - Restauration du sidecar valide → `socle.version` 200/D1.
+- Contrôle négatif sidecar D0 absent → `socle.version` 200/D0, sans création de sidecar.
+- Contrôle négatif JSONL socle corrompu → 422/refus/`SOCLE_CORROMPU`, sans 500.
+
+**Sortie exacte**
+```
+test_controle_negatif_jsonl_socle_corrompu (tools.tests.interactions.test_api_socle_corrompu.TestApiSocleCorrompu.test_controle_negatif_jsonl_socle_corrompu) ... ok
+test_controle_negatif_sidecar_d0_absent (tools.tests.interactions.test_api_socle_corrompu.TestApiSocleCorrompu.test_controle_negatif_sidecar_d0_absent) ... ok
+test_sidecar_corrompu_refus_et_routes_vivantes (tools.tests.interactions.test_api_socle_corrompu.TestApiSocleCorrompu.test_sidecar_corrompu_refus_et_routes_vivantes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.734s
+
+OK
+```
+
+**Temps** : 1,734 s (unittest) / 1,95 s (`/usr/bin/time`) — < 10 s.
+**Écarts** : aucun bug produit observé. Résultat envoyé à l'agent parent.
+
+### 🤖 Assistant
+
+⏵ Inspection des tests sensibles avant d'implémenter le socle en mémoire partagé (A224)
+
+- **bash** `{"command": "sed -n 1,90p tools/tests/interactions/test_console_etendue.py; grep -n \"configurer\\|promotion\\|socle\" tools/tests/interactions/test_console_etendue.py | head -30; grep -RIn \"promotion\\.promouvoir\\|socle\\.enregistrer\" tools/tests/interactions/test_interfaces.py tools/tests/inter … [224 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""test_console_etendue.py — A13 : sous-commandes typées de la console pragmatique.
+
+Vérifie la parité de réponse (`statut`, `resultat`, `refus`) entre chaque sous-commande
+typée ajoutée (`executeur`, `socle`, `promotion`, `session`) et le routeur unique
+`commandes.executer` (ou `exec --requete`), sur des cas ok et des refus, ainsi que les
+codes de sortie de la console (0 ok, 3 refus métier, 4 dépendance, 5 usage).
+Les sessions sont exercées dans le même processus via `console.main([...])`.
+"""
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[3]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions import sessions as SES  # noqa: E402
+from tools.interfaces import commandes as C  # noqa: E402
+from tools.interfaces import console  # noqa: E402
+
+
+def _requete(commande: str, params: dict) -> dict:
+    return {"schema": C.SCHEMA_REQUETE, "version": 1, "commande": commande, "params": params}
+
+
+class TestConsoleEtendue(unittest.TestCase):
+    def setUp(self):
+        self._tmp = tempfile.Tempor
+… [4974 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,75p tools/tests/interactions/test_interfaces.py; sed -n 90,130p tools/tests/interactions/test_console_etendue.py", "description": "Inspect test_interfaces and console promotion parity setup"}`
+
+  ```
+#!/usr/bin/env python3
+"""test_interfaces.py — I10 : parité console/API, refus, sécurité, UI, shell."""
+from __future__ import annotations
+
+import pathlib
+import sys
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[3]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interfaces import commandes as C  # noqa: E402
+from tools.interfaces import mesure_interfaces as M  # noqa: E402
+
+
+class TestInterfaces(unittest.TestCase):
+    def test_enveloppe_et_codes(self):
+        r = C.executer({"schema": "drave.commande", "version": 1, "commande": "sante",
+                        "params": {}})
+        self.assertEqual(r["statut"], "ok")
+        self.assertEqual(C.code_console(r), 0)
+        self.assertEqual(C.code_http(r), 200)
+        r = C.executer({"commande": "format.lire",
+                        "params": {"surface": "TITRE: x\n", "format": "inconnu"}})
+        self.assertEqual(r["statut"], "refus")
+        self.assertEqual(C.code_console(r), 3)
+        self.assertEqual(C.code_http(r), 422)
+        r = C.executer({"commande": "inconnue", "params": {}})
+        self.assertEqual(C.code_console(r), 5)
+        self.assertEqual(C.code_http(r), 4
+… [4619 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A224 — Socle en mémoire partagé par processus (shell/serveur sans `--socle`) et promotion en mémoire cohérente
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''_SOCLE_PATH: str | None = None\n_STORE = SES.SessionStore()''',\n'''_SOCLE_PATH: str | None = None\n_SOCLE_MEMOIRE: SOC.Socle | None = None\n_STORE = SES. … [4307 caractères tronqués]`
+
+  ```
+tests code=1 FAILED (failures=3)
+3:FAIL: test_socle_memoire_partage_dans_le_shell (tools.tests.interactions.test_shell_typed_etendu.TestShellMemoire.test_socle_memoire_partage_dans_le_shell)
+4-A224 : sans DRAVE_SOCLE, le socle en mémoire est partagé dans le processus.
+5-----------------------------------------------------------------------
+6-Traceback (most recent call last):
+7-  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_shell_typed_etendu.py", line 347, in test_socle_memoire_partage_dans_le_shell
+8-    self.assertIn('"version_dictionnaire"', r.stdout)
+9-    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10-AssertionError: '"version_dictionnaire"' not found in '{\n "schema": "drave.reponse",\n "version": 1,\n "commande": "socle.enregistrer",\n "statut": "erreur",\n "resultat": null,\n "rsn": null,\n "refus": {\n  "code": "ERREUR_INTERNE",\n  "message": "NameError: name \'_SOCLE_MEMOIRE\' is not defined"\n },\n "trace": [],\n "cout": {}\n}\n{\n "schema": "drave.reponse",\n "version": 1,\n "commande": "socle.candidats",\n "statut": "erreur",\n "resultat": null,\n "rsn": null,\n "refus": {\n  "code": "ERREUR_INTERNE",\n  "message": "NameErr
+… [2882 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la déclaration manquante `_SOCLE_MEMOIRE` dans commandes.py
+
+- **bash** `{"command": "sed -n 55,90p tools/interfaces/commandes.py", "description": "Inspect commandes globals"}`
+
+  ```
+_VERROU_SOCLE = threading.Lock()
+
+
+@contextmanager
+def _verrou_processus_socle():
+    """Sérialise les mutations du socle entre processus (fichier .lock, 0600)."""
+    if not _SOCLE_PATH:
+        yield
+        return
+    chemin = pathlib.Path(_SOCLE_PATH)
+    try:
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        verrou = chemin.with_name(chemin.name + ".lock")
+        fd = os.open(verrou, os.O_CREAT | os.O_RDWR, 0o600)
+    except OSError as exc:
+        raise Refus("SOCLE_ECRITURE", f"verrou du socle impossible : {exc}") from exc
+    try:
+        try:
+            os.fchmod(fd, 0o600)
+        except OSError:
+            pass
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+
+
+def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None = None,
+               sessions_path: str | None = None, reinitialiser_store: bool = False) -> None:
+    """Configure le socle persisté et le magasin de sessions (serveur, tests)."""
+    global _SOCLE_PATH, _STORE, _SOCLE_MEMOIRE
+    _SOCLE_MEMOIRE = None
+    if socle_path is not None:
+  ```
+
+- **bash** `{"command": "sed -n 40,58p tools/interfaces/commandes.py", "description": "View module globals above lock"}`
+
+  ```
+from tools.interactions import executeur as EX  # noqa: E402
+from tools.interactions import promotion as PRO  # noqa: E402
+from tools.interactions import sessions as SES  # noqa: E402
+from tools.interactions import socle as SOC  # noqa: E402
+
+VERSION = "0.1.0"
+SCHEMA_REQUETE = "drave.commande"
+SCHEMA_REPONSE = "drave.reponse"
+CLES_REQUETE = {"schema", "version", "commande", "params", "trace"}
+CODES_USAGE = {"REQUETE_INVALIDE", "COMMANDE_INCONNUE", "PARAMS_INVALIDE"}
+CODES_DEPENDANCE = {"DEPENDANCE_ABSENTE", "PROFESSEUR_INDISPONIBLE", "CLE_ABSENTE"}
+STATUTS = ("ok", "refus", "indisponible", "erreur")
+
+_SOCLE_PATH: str | None = os.environ.get("DRAVE_SOCLE") or None
+_STORE: SES.SessionStore = SES.SessionStore(chemin=os.environ.get("DRAVE_SESSIONS") or None)
+_VERROU_SOCLE = threading.Lock()
+
+
+@contextmanager
+  ```
+
+### 🤖 Assistant
+
+⏵ Déclaration de `_SOCLE_MEMOIRE` et relance des tests A224
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''_STORE: SES.SessionStore = SES.SessionStore(chemin=os.environ.get(\"DRAVE_SESSIONS\") or None)\n_VERROU_SOCLE = threading.Lock()''',\n'''_STORE: SES.Sessi … [594 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du lien mort du journal et documentation A224
+
+- **bash** `{"command": "ls -l journal/sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/ 2>/dev/null; grep -n \"0124af69\" journal/2026-12-16/README.md; grep -n \"journal\" .git/hooks/pre-commit | head -5; git status --short | head -30", "description": "Inspect missing journal digest and status"}`
+
+  ```
+total 4
+-rw-r--r--. 1 stephane stephane 2512 16 déc 14:46 rapport.md
+26:| `0124af69-7cbe-4330-8c32-7dfea1ae54f1` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:45 | 0.0 h | [rapport](../sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/rapport.md) · [digest](../sessions/0124af69-7cbe-4330-8c32-7dfea1ae54f1/digest.md) |
+2:# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+19:# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+23:# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+25:python3 tools/journal_auto.py --quiet >/dev/null || { echo "  ⛔ journal du jour en échec"; exit 1; }
+26:git add journal || { echo "  ⛔ journal non ajouté à l'index"; exit 1; }
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/rapport-i01-formats.md
+ M reports/rapport-i10-interfaces.md
+ M reports/rapport-i10d-concurrence.md
+ M tools/interactions/formats.py
+ M tools/interfaces/commandes.py
+ M tools/tests/interactions/test_validation_schemas.py
+?? tools/tests/interactions/test_api_socle_corrompu.py
+… [216 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Document A224 (socle mémoire partagé) et préparer l'intégration vague 14–16
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"Sans `--socle`, la promotion reste en\\nmémoire et n'est pas persistée.\",\n\"Sans `--socle`, le socle vit **en mémoire pour le processus** (shell ou serveu … [1070 caractères tronqués]`
+
+  ```
+2026-12-16 14:57 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [2772 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation vague 14–16 (A206/A207/A221/A224) et commit groupé
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A201 (1 … [2934 caractères tronqués]`
+
+  ```
+tests code=0 total des appels mesurés : 0.008469
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1986 docs/pilotage/en-cours.md
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit vague 13–16 : A201/A204/A206/A207/A209/A215/A221/A224
+
+- **bash** `{"command": "git add tools/interactions/formats.py tools/interfaces/commandes.py tools/tests/interactions/test_validation_schemas.py tools/tests/interactions/test_parcours_complet.py tools/tests/interactions/test_format_xml_securite.py tools/tests/interactions/test_artefacts_socle.py tools/tests/int … [751 caractères tronqués]`

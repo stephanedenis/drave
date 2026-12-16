@@ -39,6 +39,30 @@ class TestValidationSchemas(unittest.TestCase):
         self.assertEqual(V.valider("x", s2), [])
         self.assertTrue(V.valider(True, s2))
 
+    def test_cli_liste_et_fichier(self):
+        import subprocess, tempfile, json
+        r = subprocess.run([sys.executable, "-m", "tools.interactions.validation",
+                            "--liste"], capture_output=True, text=True, timeout=20,
+                           cwd=str(RACINE))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("drave.diagnostic", r.stdout)
+        self.assertIn("drave.reponse", r.stdout)
+        with tempfile.TemporaryDirectory() as d:
+            bon = pathlib.Path(d) / "bon.json"
+            bon.write_text(json.dumps({"schema": "drave.diagnostic", "version": 1,
+                                       "ok": True, "controles": [], "n_ok": 0,
+                                       "n_total": 1}), encoding="utf-8")
+            r1 = subprocess.run([sys.executable, "-m", "tools.interactions.validation",
+                                 "--fichier", str(bon)], capture_output=True, text=True,
+                                timeout=20, cwd=str(RACINE))
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            mauvais = pathlib.Path(d) / "mauvais.json"
+            mauvais.write_text(json.dumps({"schema": "inconnu"}), encoding="utf-8")
+            r2 = subprocess.run([sys.executable, "-m", "tools.interactions.validation",
+                                 "--fichier", str(mauvais)], capture_output=True, text=True,
+                                timeout=20, cwd=str(RACINE))
+            self.assertEqual(r2.returncode, 1, r2.stderr)
+
     def test_enveloppe_et_schema_inconnu(self):
         schemas = V.charger_schemas()
         ok, err = V.valider_enveloppe({"schema": "inconnu"}, schemas)
