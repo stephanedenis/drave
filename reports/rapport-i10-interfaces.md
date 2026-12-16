@@ -109,6 +109,15 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A39 (16/12)** : `tools/interfaces/audit_securite.py` + `rapport-i10e-securite.md` /
+  `i10e-securite.json` : **13/13** contrôles (statique serveur/vues/0600 ; HTTP `/` 200 +
+  en-têtes ; Host/Origin 403 ; jeton 401/403/200 non divulgué ; JSON invalide 400 ; 413 ;
+  404 ; quota 429 + `Retry-After` ; jeton absent des fichiers 0600), 3 tests, 0,24 s,
+  aucune faille réelle ; limites : motifs statiques, pas de TLS/chunked/DELETE/quota reset.
+- **A61/A74/A78 (16/12)** : `tools/interfaces/catalogue.py` (CLI `--json`/`--porte`/`--mesure` :
+  5 formats, 8 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire `socle-v1`,
+  4 contrôles négatifs ; test 4 tests, 0,53 s) ; `test_drvm_modeles.py` (2 tests : modèle absent
+  `MODELE_DRVM_ABSENT` + déterminisme) ; exemple XML ajouté au guide (A78).
 - **A42/A56 (16/12)** : `test_api_contrats.py` (**9 tests, 44 requêtes**, 1,69 s) couvre
   17 couples méthode+chemin : 7 routes GET (statut, Content-Type, Content-Length, nosniff,
   no-store, CSP), jeton 401/403/200 et serveur sans jeton, cycles complets interaction (6

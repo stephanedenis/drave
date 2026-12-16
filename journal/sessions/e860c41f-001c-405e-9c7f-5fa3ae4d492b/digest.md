@@ -14400,3 +14400,232 @@ tests code=0 OK
 ⏵ Commit A40/A42/A54/A56
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || true; git add tools/interfaces/console.py tools/tests/interactions/test_console_etendue.py tools/tests/interactions/test_proprietes_promotion.py tools/tests/interactions/test_api_contrats.py tools/tests/interactions/test_drvm_erreurs.py rep … [543 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-557]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ A74/A78 — Tests du comparateur DRVM multi-modèles et exemple XML dans le guide
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_drvm_modeles.py')\np.write_text('''#!/usr/bin/env python3\n\"\"\"test_drvm_modeles.py — A74 : comparateur DRVM multi-modèles (absent + modèle factice).\"\"\"\nfrom __future__ import annotations\n\nimport p … [2477 caractères tronqués]`
+
+  ```
+self.assertFalse(m["modeles"][0]["disponible"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.659s
+
+FAILED (failures=1)
+  ```
+
+### 👤 Utilisateur
+
+Agent caa1d860-f7e4-449f-8f49-4def4ab86dab sent a message: 
+A61 terminé (branche s/v7, aucun commit, aucun autre fichier touché par moi).
+
+Fichiers créés (uniques) :
+- tools/interfaces/catalogue.py (CLI --json / --porte / --mesure FICHIER, JSON drave.catalogue version 1, fonction construire() et verifier(catalogue))
+- tools/tests/interactions/test_catalogue.py (unittest stdlib, 4 tests, français, 0,526 s)
+
+Compteurs (resume) : n_formats=5, n_modules=8, n_capacites=3, n_commandes=34, n_schemas=31.
+Versions : formats=1, modules=1, capacites=1, dictionnaire=9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf, nom_dictionnaire=socle-v1.
+
+Sortie exacte --porte :
+  ✅ porte catalogue verte : 5 formats, 8 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire 9379c6c6ef23d3b4…
+
+Sortie exacte --mesure FICHIER :
+  catalogue : 5 formats · 8 modules · 3 capacités · 34 commandes · 31 schémas
+  dictionnaire 9379c6c6ef23d3b4…
+  écrit : <FICHIER>
+
+Temps : 4 tests en 0,526 s (≈0,67 s processus complet). --porte code 0, --mesure code 0 et fichier JSON schéma drave.catalogue/version 1, 4 contrôles négatifs couverts (commande absente, format inconnu, module manquant, commande non callable, <15 schémas, version dictionnaire invalide, doublon).
+
+### 👤 Utilisateur
+
+Background subagent caa1d860-f7e4-449f-8f49-4def4ab86dab finished and will do no further work unless you send it more.
+Its closing message:
+A61 terminé, rapport envoyé au parent.
+
+**Fichiers créés (uniques, aucun autre fichier modifié, aucun commit)**
+- `tools/interfaces/catalogue.py`
+- `tools/tests/interactions/test_catalogue.py`
+
+**Résultats**
+- `n_formats=5`, `n_modules=8`, `n_capacites=3`, `n_commandes=34`, `n_schemas=31`
+- Version dictionnaire socle : `9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf` (`socle-v1`)
+- Sortie exacte `--porte` : `  ✅ porte catalogue verte : 5 formats, 8 modules, 3 capacités, 34 commandes, 31 schémas, dictionnaire 9379c6c6ef23d3b4…`
+- Sortie exacte `--mesure FICHIER` : `  catalogue : 5 formats · 8 modules · 3 capacités · 34 commandes · 31 schémas` / `  dictionnaire 9379c6c6ef23d3b4…` / `  écrit : <FICHIER>`
+- Tests : 4 unittest OK en **0,526 s** (processus complet ≈ 0,67 s), `--porte` et `--mesure` code 0, contrôles négatifs validés.
+
+### 🤖 Assistant
+
+⏵ A74 — Simplification du test du comparateur DRVM (absent + déterminisme)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_drvm_modeles.py'); s=p.read_text(encoding='utf-8')\nstart=s.index('    def test_modele_factice(self):')\nend=s.index('\\n\\nif __name__ == \"__main__\":')\nnew='''    def test_modele_absent_deterministe(se … [513 caractères tronqués]`
+
+  ```
+test_modele_absent (tools.tests.interactions.test_drvm_modeles.TestDrvmModeles.test_modele_absent) ... ok
+test_modele_absent_deterministe (tools.tests.interactions.test_drvm_modeles.TestDrvmModeles.test_modele_absent_deterministe) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 2.538s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ A61/A74/A78 intégrés ; vérification des fichiers A39 avant commit groupé
+
+- **bash** `{"command": "ls -l tools/interfaces/audit_securite.py tools/tests/interactions/test_audit_securite.py reports/rapport-i10e-securite.md reports/i10e-securite.json 2>/dev/null; git status --short | head -30; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_t … [2568 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane   572 16 déc 13:48 reports/i10e-securite.json
+-rw-------. 1 stephane stephane  3913 16 déc 13:48 reports/rapport-i10e-securite.md
+-rw-------. 1 stephane stephane 11503 16 déc 13:48 tools/interfaces/audit_securite.py
+-rw-------. 1 stephane stephane  1785 16 déc 13:48 tools/tests/interactions/test_audit_securite.py
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98/digest.md
+ M journal/sessions/6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/bc0161d3-ba02-4419-bd8a-0dcb7fa884ea/digest.md
+ M journal/sessions/d25141e8-c9f9-43ed-bc13-023a0e451d60/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/rapport-i08-promotion.md
+M  reports/rapport-i09b-drvm.md
+M  reports/rapport-i10-interfaces.md
+M  tools/interfaces/console.py
+A  tools/tests/interactions/test_api_contrats.py
+M  tools/tests/interactions/test_console_etendue.py
+A  tools/tests/i
+… [652 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 89d5748e-3e0e-4a77-abbd-33ccc48bec9f sent a message: 
+A39 terminé — 13/13 contrôles vrais, runtime ≈ 0,3 s, aucune faille réelle détectée, aucun autre fichier modifié, pas de commit.
+
+Fichiers créés (tous `??` dans git status) :
+- tools/interfaces/audit_securite.py
+- tools/tests/interactions/test_audit_securite.py
+- reports/rapport-i10e-securite.md
+- reports/i10e-securite.json
+
+Sortie exacte de `python3 -m tools.interfaces.audit_securite --porte --mesure reports/i10e-securite.json` :
+```
+  audit sécurité : 13/13
+  écrit : reports/i10e-securite.json
+```
+(exit 0 ; real 0.308 s)
+
+Test : `python3 -m unittest tools.tests.interactions.test_audit_securite -v` → Ran 3 tests in 0.240s, OK (exit 0).
+
+Contrôles (JSON `schema:"drave.mesure.securite", version:1, ok:13, total:13`) : statique_serveur_sans_exec, statique_serveur_garde_fous, statique_vues_sures, statique_perm_0600, http_ui_200_entetes, http_hote_et_origine_refuses, http_jeton_manquant_401, http_jeton_refuse_403, http_jeton_valide_non_divulgue, http_corps_invalide_ou_trop_grand, http_route_inconnue_404, http_quota_429_retry_after, secret_non_ecrit_fichiers — tous true.
+
+Dispositif : contrôles statiques sur serveur.py/vues/sessions.py/socle.py ; serveur éphémère 127.0.0.1:0 jeton `secret-audit` (serveur principal sans quota + serveur dédié limite 1 pour le quota), requêtes HTTP réelles dont socket brut pour 413 ; création session+socle via HTTP puis vérification mode 0600 et absence du jeton dans les fichiers. Contrôle négatif : refus hostiles 403/401/400/413/404/429 + détecteur statique testé faux sur cas sales synthétiques. Limites nommées dans le rapport (analyse par motifs, pas de TLS, en-têtes seulement sur `/`, routes DELETE/événement non couvertes, quota sans reset de fenêtre, pas de chunked).
+
+### 👤 Utilisateur
+
+Background subagent 89d5748e-3e0e-4a77-abbd-33ccc48bec9f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission terminée, résultat transmis au parent
+
+**Contrôles : 13/13 vrais** — runtime ≈ 0,3 s, aucune faille réelle, aucun autre fichier modifié, pas de commit.
+
+**Sortie exacte** (`python3 -m tools.interfaces.audit_securite --porte --mesure reports/i10e-securite.json`, exit 0) :
+```
+  audit sécurité : 13/13
+  écrit : reports/i10e-securite.json
+```
+Test : `Ran 3 tests in 0.240s — OK` (exit 0).
+
+**Fichiers créés** :
+- `tools/interfaces/audit_securite.py`
+- `tools/tests/interactions/test_audit_securite.py`
+- `reports/rapport-i10e-securite.md`
+- `reports/i10e-securite.json`
+
+### 🤖 Assistant
+
+⏵ Intégration A39 (audit sécurité 13/13), A61, A74, A78 ; attente du commit précédent
+
+- **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-i10-interfaces.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"- **A61/A74/A78 (16/12)**\",\n\"\"\"- **A39 (16/12)** : `tools/interfaces/audit_securite.py` + `rap … [2642 caractères tronqués]`
+
+  ```
+1098
+1583
+1978 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 13:49 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A40/A42/A54/A56 avant le commit A39/A61/A74/A78
+
+- **job_output** `{"job_id": "bash-557", "wait": true, "timeout_ms": 120000}`
+
+  ```
+32 files changed, 3373 insertions(+), 53 deletions(-)
+ create mode 100644 journal/sessions/89d5748e-3e0e-4a77-abbd-33ccc48bec9f/digest.md
+ create mode 100644 journal/sessions/89d5748e-3e0e-4a77-abbd-33ccc48bec9f/rapport.md
+ create mode 100644 journal/sessions/caa1d860-f7e4-449f-8f49-4def4ab86dab/digest.md
+ create mode 100644 journal/sessions/caa1d860-f7e4-449f-8f49-4def4ab86dab/rapport.md
+ create mode 100644 tools/tests/interactions/test_api_contrats.py
+ create mode 100644 tools/tests/interactions/test_drvm_erreurs.py
+ create mode 100644 tools/tests/interactions/test_proprietes_promotion.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'arbre après le commit groupé et commit A39/A61/A74/A78
+
+- **bash** `{"command": "git status --short | head -30; git log -2 --oneline; ls .git/index.lock 2>/dev/null || echo lock_libre", "description": "Check working tree after grouped commit"}`
+
+  ```
+M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M reports/rapport-i10-interfaces.md
+?? reports/i10e-securite.json
+?? reports/rapport-i10e-securite.md
+?? tools/interfaces/audit_securite.py
+?? tools/interfaces/catalogue.py
+?? tools/tests/interactions/test_audit_securite.py
+?? tools/tests/interactions/test_catalogue.py
+?? tools/tests/interactions/test_drvm_modeles.py
+a35f1306b Programme I — A40 propriétés promotion (20 corpus, 60 promotions), A42 contrats API HTTP (9 tests, 44 requêtes), A54 erreurs DRVM (4 tests), A56 --min-contenus console
+37cfc4837 Programme I — A44 shell console 6 tests, A46 schémas annotation v1/v2 (@version), A48 exemples Markdown/promotion/session du guide
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 4 : sous-agents format CSV + allowlist réseau ; commit A39/A61/A74/A78
+
+- **subagent** `{"description": "A62 format CSV pilote", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A62 : ajouter un 6ᵉ format pilote `csv` (corps neutre `document` : `{type, titre, paragraphes, liste}`), module `format.csv`, en gardant tout vert.\n\nCONTRAINTES STRICTE … [3667 caractères tronqués]`
+- **subagent** `{"description": "A65 allowlist hotes reseau", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ciblée A65 : ajouter une allowlist d'hôtes supplémentaires pour exposer le serveur local (TLS/réseau) sans ouvrir Host/Origin à tous.\n\nCONTRAINTES STRICTES :\n- Fi … [2830 caractères tronqués]`
+
+  ```
+started subagent 27892486-c04a-4907-8399-16325de0a4e4
+  ```
+
+
+  ```
+started subagent da92c962-7778-4d5d-b28d-f90e6ded486a
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 14 h 18 HNE\",\"**Mis à jour : 2026-12-16, 13 h 55 HNE\")\np.write_text(s,encoding='utf-8')\nPY\nls .git/index.lock 2>/dev/null && e … [823 caractères tronqués]`

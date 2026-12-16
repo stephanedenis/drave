@@ -42,6 +42,7 @@ python3 -m tools.interfaces.console --json format rendre --corps '{"type":"docum
 python3 -m tools.interfaces.console --json format miroir 'TITRE: T\nPARAGRAPHE: x\n' --format console-texte
 python3 -m tools.interfaces.console --json format detecte 'TITRE: T\n'
 python3 -m tools.interfaces.console --json format lire '# Titre' --format markdown
+python3 -m tools.interfaces.console --json format lire '<document><titre>Titre</titre><paragraphes><p>Le chat dort.</p></paragraphes><liste><item>x</item></liste></document>' --format xml
 
 # A13/A48 — commandes typées étendues
 python3 -m tools.interfaces.console --json promotion detecter --texte 'Le dragon dort.' --texte 'Le dragon mange.'
@@ -165,6 +166,8 @@ done
 python3 -m tools.interfaces.mesure_perf --porte
 python3 -m tools.interfaces.mesure_concurrence --porte
 python3 -m tools.interactions.diagnostic --porte
+python3 -m tools.interfaces.catalogue --porte
+python3 -m tools.interfaces.audit_securite --porte
 # ou les tests seuls
 python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactions.test_actions \
   tools.tests.interactions.test_interaction tools.tests.interactions.test_modules \
@@ -182,7 +185,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_cli_persistance tools.tests.interactions.test_format_xml \
   tools.tests.interactions.test_doc_exemples tools.tests.interactions.test_shell_console \
   tools.tests.interactions.test_api_contrats tools.tests.interactions.test_proprietes_promotion \
-  tools.tests.interactions.test_drvm_erreurs
+  tools.tests.interactions.test_drvm_erreurs tools.tests.interactions.test_drvm_modeles \
+  tools.tests.interactions.test_catalogue tools.tests.interactions.test_audit_securite
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

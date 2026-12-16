@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 6.1 h |
+| Durée | 6.2 h |
 | Tours | 9 |
-| Messages | 446 |
-| Appels d'outils | 577 |
+| Messages | 450 |
+| Appels d'outils | 584 |
 | Fichiers touchés | 108 |
-| Commandes | 352 |
-| Sous-agents | 18 |
-| Commits | 35 |
+| Commandes | 355 |
+| Sous-agents | 21 |
+| Commits | 36 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -401,7 +401,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*119 appels d'outils.* Actions notables :
+*126 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +417,11 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 82 autres
+- … et 88 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit A40/A42/A54/A56 avant le commit A39/A61/A74/A78
+⏵ A89 — Sous-agent machine d'interaction aléatoire ; attente du commit A39/A61/A74/A78
 
 ## 3. Travail accompli
 
@@ -558,6 +558,9 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A44 shell console persistant
 - tour 9 — A39 audit sécurité ciblé
 - tour 9 — A61 catalogue interfaces
+- tour 9 — A62 format CSV pilote
+- tour 9 — A65 allowlist hotes reseau
+- tour 9 — A89 machine interaction aléatoire
 
 ### Commandes exécutées (échantillon)
 
@@ -601,7 +604,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 312 autres
+- … et 315 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -784,4 +787,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — A17 format XML (5 formats, 8 modules, I01 120/120, I05 8/8+13/13, I07 60 surfaces, robustesse 300, I09 DRVM 0,2/18 appels), A35 guide (9 tests), A
 - Programme I — A44 shell console 6 tests, A46 schémas annotation v1/v2 (@version), A48 exemples Markdown/promotion/session du guide" 2>&1 | tail -8
 - Programme I — A40 propriétés promotion (20 corpus, 60 promotions), A42 contrats API HTTP (9 tests, 44 requêtes), A54 erreurs DRVM (4 tests), A56 --min-contenus 
+- Programme I — A39 audit sécurité 13/13 (3 tests), A61 catalogue 5/8/3/34/31, A74 test comparateur DRVM, A78 exemple XML guide" 2>&1 | tail -8
 

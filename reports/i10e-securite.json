@@ -1,0 +1,21 @@
+{
+ "schema": "drave.mesure.securite",
+ "version": 1,
+ "controles": {
+  "statique_serveur_sans_exec": true,
+  "statique_serveur_garde_fous": true,
+  "statique_vues_sures": true,
+  "statique_perm_0600": true,
+  "http_ui_200_entetes": true,
+  "http_hote_et_origine_refuses": true,
+  "http_jeton_manquant_401": true,
+  "http_jeton_refuse_403": true,
+  "http_jeton_valide_non_divulgue": true,
+  "http_corps_invalide_ou_trop_grand": true,
+  "http_route_inconnue_404": true,
+  "http_quota_429_retry_after": true,
+  "secret_non_ecrit_fichiers": true
+ },
+ "ok": 13,
+ "total": 13
+}

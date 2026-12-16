@@ -22149,3 +22149,15 @@ pas 3800 · perte 0.1519 · 534s
 ⏵ Attente (9 min) — variantes finales (lr 1e-4, init gabarits)
 
 - **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log", "description": "Check final natural training progress", "timeoutMs": 600000}`
+
+  ```
+13:49:30
+pas 6400 · perte 0.1030 · 1087s
+pas 7700 · perte 0.1020 · 1085s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — fin des SFT finaux
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; tail -1 work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log; tail -5 work/n1-neural/nuit.log", "description": "Check final natural training pr … [29 caractères tronqués]`
