@@ -257,3 +257,72 @@ OK False MODULE_INCONNU
 OK False MODULE_INCONNU
   ```
 
+### 🤖 Assistant
+
+⏵ Création du test fuzz déterministe (200 combinaisons) dans le fichier cible
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_modules_routage.py", "content": "#!/usr/bin/env python3\n\"\"\"test_fuzz_modules_routage.py — A276 : fuzz déterministe du routage des modules.\n\nGénère 200 combinaisons aléatoires reproductibles (`rand … [20640 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_modules_routage.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction d'une attente erronée puis exécution du test
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_modules_routage.py", "old_string": "        for kwargs in ({\"format_\": \"console-texte\"}, {\"action\": \"morpion.jouer\"},\n                       {\"format_\": {\"x\": 1}}, {\"action\": None}):\n    … [1277 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_modules_routage.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution chronométrée du test fuzz et relevé de la sortie unittest
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS %e s' python3 tools/tests/interactions/test_fuzz_modules_routage.py -v 2>&1; echo \"EXIT=$?\"", "description": "Exécute le test fuzz avec chronométrage"}`
+
+  ```
+test_controle_positif_combinaisons_valides_connues (__main__.TestFuzzModulesRoutage.test_controle_positif_combinaisons_valides_connues) ... ok
+test_controles_negatifs_refus_nommes (__main__.TestFuzzModulesRoutage.test_controles_negatifs_refus_nommes) ... 
+  test_controles_negatifs_refus_nommes (__main__.TestFuzzModulesRoutage.test_controles_negatifs_refus_nommes) (api='substituer', id_a={'x': 1}, id_b='format.html') ... FAIL
+  test_controles_negatifs_refus_nommes (__main__.TestFuzzModulesRoutage.test_controles_negatifs_refus_nommes) (api='substituer', id_a='format.html', id_b=['html']) ... FAIL
+test_dix_huit_substitutions_attendues (__main__.TestFuzzModulesRoutage.test_dix_huit_substitutions_attendues) ... ok
+test_fuzz_200_combinaisons (__main__.TestFuzzModulesRoutage.test_fuzz_200_combinaisons) ... FAIL
+test_neuf_modules_routent_format_action_domaine (__main__.TestFuzzModulesRoutage.test_neuf_modules_routent_format_action_domaine) ... ok
+
+======================================================================
+FAIL: test_controles_negatifs_refus_nommes (__main__.TestFuzzModulesRoutage.test_controles_negatifs_refus_nommes) (api='substituer', id_a={'x': 1}, id_b='format.html')
+-------
+… [4182 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale de l'état Git et du fichier créé
+
+- **bash** `{"command": "git status --short -- tools/tests/interactions/test_fuzz_modules_routage.py tools/interactions/modules.py tools/tests/interactions/test_invariants_registres.py", "description": "Vérifie l'état Git des fichiers concernés"}`
+
+  ```
+?? tools/tests/interactions/test_fuzz_modules_routage.py
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Fichier créé : tools/tests/interactions/test_fuzz_modules_routage.py (seul fichier touché, non commité) — 200 combinaisons Random(20261216), 0,11 s.\nSortie exacte unittest : « Ran 5 tests in 0.019s / FAILED (failures=3) » (verts : con … [569 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Fichier créé : `tools/tests/interactions/test_fuzz_modules_routage.py` (seul fichier touché, non commité) — 200 combinaisons, 0,11 s.
+Sortie exacte : `Ran 5 tests in 0.019s` / `FAILED (failures=3)` (3 tests verts, 3 sous-tests/négatifs en échec).
+Bug 1 : `M.substituer` avec dict/list lève `TypeError: unhashable type` (`modules.py:195`) au lieu de `MODULE_INCONNU` (17 anomalies fuzz + 2 sous-tests).
+Bug 2 (sonde) : `M.route({1:"x","y":2})` lève `TypeError` sur `sorted(inconnues)` pour clés inconnues de types mixtes.
+Aucun autre écart sur route/manifeste/verifier_domaine : dict, `ok` booléen, refus nommé, déterminisme, modules dans `M.ids()`, manifestes valides.
+

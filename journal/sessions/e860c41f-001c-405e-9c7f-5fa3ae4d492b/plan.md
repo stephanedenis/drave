@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 15:40 EST
+- **Heartbeat** : 2026-12-16 15:45 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -298,3 +298,7 @@
 ## Vague 22 — A272/A273 intégrés (15:40)
 
 - A272 charge TLS multi-rôles 120 requêtes (90×200, 20×401, 10×404, 0×500) ; A273 sessions concurrence + redémarrage cohérents.
+
+## Vague 23 — A275/A276/A277 intégrés (15:45)
+
+- A275 fuzz interaction 300 séquences/3587 transitions (3 tests) ; A276/A277 fuzz modules 200 combinaisons + 2 bugs corrigés (substituer dict/list, route clés mixtes).

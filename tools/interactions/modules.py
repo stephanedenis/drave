@@ -98,6 +98,14 @@ def charger_modules() -> list[dict]:
     return _MODULES
 
 
+def _court(valeur: object, limite: int = 80) -> str:
+    try:
+        texte = repr(valeur)
+    except Exception:  # noqa: BLE001 — ex. entier géant
+        return f"<{type(valeur).__name__}>"
+    return texte if len(texte) <= limite else texte[:limite - 3] + "..."
+
+
 def ids() -> list[str]:
     return [m["id"] for m in charger_modules()]
 
@@ -122,7 +130,8 @@ def route(requete: dict) -> dict:
             raise Refus("REQUETE_INVALIDE", "requête : objet attendu")
         inconnues = set(requete) - CLES_REQUETE
         if inconnues:
-            raise Refus("REQUETE_INVALIDE", f"clé(s) de requête inconnue(s) : {sorted(inconnues)}")
+            cles = sorted((_court(k) for k in inconnues))
+            raise Refus("REQUETE_INVALIDE", f"clé(s) de requête inconnue(s) : {cles}")
         format_ = requete.get("format")
         action = requete.get("action")
         domaine = requete.get("domaine")
@@ -192,8 +201,8 @@ def substituer(id_a: str, id_b: str) -> dict:
     try:
         modules = {m["id"]: m for m in charger_modules()}
         for mid in (id_a, id_b):
-            if mid not in modules:
-                raise Refus("MODULE_INCONNU", f"module inconnu : {mid!r}")
+            if not isinstance(mid, str) or mid not in modules:
+                raise Refus("MODULE_INCONNU", f"module inconnu : {_court(mid)}")
         a, b = modules[id_a], modules[id_b]
         same_ports = a["ports"] == b["ports"]
         same_schemas = sorted(a["schemas"]) == sorted(b["schemas"])

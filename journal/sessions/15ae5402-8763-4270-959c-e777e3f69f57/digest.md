@@ -323,3 +323,70 @@ requete-http {"verbe":"jouer","cible":"case:4","domaine":"x"} -> False {'code': 
 11 False {'code': 'CIBLE_INVALIDE', 'message': "cible 'case:11' invalide pour morpion.jouer (motif ^case:[0-8]$)"}
   ```
 
+### 🤖 Assistant
+
+⏵ Writing the A275 fuzz test file, then running it and timing.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_machine_interaction_v2.py", "content": "#!/usr/bin/env python3\n\"\"\"test_fuzz_machine_interaction_v2.py — A275 : fuzz déterministe de la machine I03.\n\nGénère 300 séquences pseudo-aléatoires (graine  … [33619 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_fuzz_machine_interaction_v2.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the new fuzz test and measuring runtime.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /usr/bin/time -f 'TEMPS_REEL=%e' python3 tools/tests/interactions/test_fuzz_machine_interaction_v2.py 2>&1", "description": "Run new fuzz test with timing"}`
+
+  ```
+test_controle_negatif_sequences_vides_et_invalides (__main__.TestFuzzMachineInteractionV2.test_controle_negatif_sequences_vides_et_invalides) ... ok
+test_controle_positif_sequence_nominale (__main__.TestFuzzMachineInteractionV2.test_controle_positif_sequence_nominale) ... ok
+test_fuzz_aleatoire_300_sequences (__main__.TestFuzzMachineInteractionV2.test_fuzz_aleatoire_300_sequences) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.921s
+
+OK
+TEMPS_REEL=2.02
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecting fuzz metrics and confirming only the target file changed.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport importlib.util, pathlib, time, json\np=pathlib.Path(\"tools/tests/interactions/test_fuzz_machine_interaction_v2.py\")\nspec=importlib.util.spec_from_file_location(\"m\", p); m=importlib.util.module_from_spec( … [1138 caractères tronqués]`
+
+  ```
+sequences 300 transitions(events) 3587
+longueurs_min_max 0 25
+budgets [1, 2, 3, 4, 5, 6, 7, 8]
+types [('demande', 1352), ('confirmation', 621), ('choix', 603), ('annulation', 496), ('interruption', 375), (None, 33), ('inconnu', 18), ('manger', 17), ('Demande', 16), ('', 16), ('int', 14), ('danser', 14), ('str', 10), ('NoneType', 2)]
+stats 3587 {'ouvert': 1249, 'clarification': 123, 'epuise': 980, 'settled': 445, 'interrompu': 998, 'confirmation': 92}
+refus {'EVENEMENT_INVALIDE': 161, 'FORMAT_ILLISIBLE': 166, 'CONFIRMATION_SANS_ATTENTE': 279, 'BUDGET_DEPASSE': 212, 'SESSION_ARRETEE': 1316, 'EVENEMENT_INCONNU': 81, 'CHOIX_SANS_ATTENTE': 294, 'ACTION_INCONNUE': 35, 'FORMAT_ACTION_INCONNU': 85, 'RIEN_A_ANNULER': 116, 'CANDIDAT_INVALIDE': 79, 'CIBLE_INVALIDE': 32, 'CHOIX_INCONNU': 5, 'CONFIRMATION_REFUSEE': 5}
+violations 0
+?? tools/tests/interactions/test_fuzz_machine_interaction_v2.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Sending the A275 report to the parent agent.
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A275 — séquences/transitions : 300 / 3587 (seed=20261216, longueurs 0–25, budgets 1–8 ; statuts : ouvert 1249, interrompu 998, epuise 980, settled 445, clarification 123, confirmation 92).\nTemps : 1,921 s (unittest) / 2,02 s murs (< 8 … [925 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+A275 — séquences/transitions : 300 / 3587 (seed=20261216, longueurs 0–25, budgets 1–8 ; statuts : ouvert 1249, interrompu 998, epuise 980, settled 445, clarification 123, confirmation 92).
+Temps : 1,921 s (unittest) / 2,02 s murs (< 8 s).
+Sortie exacte unittest (sauts de ligne échappés en `\n`) : `test_controle_negatif_sequences_vides_et_invalides (__main__.TestFuzzMachineInteractionV2.test_controle_negatif_sequences_vides_et_invalides) ... ok\ntest_controle_positif_sequence_nominale (__main__.TestFuzzMachineInteractionV2.test_controle_positif_sequence_nominale) ... ok\ntest_fuzz_aleatoire_300_sequences (__main__.TestFuzzMachineInteractionV2.test_fuzz_aleatoire_300_sequences) ... ok\n----------------------------------------------------------------------\nRan 3 tests in 1.921s\n\nOK`.
+Bugs : aucun (0 violation, 0 exception, déterminisme 2 rejeux OK, graphe sans orphelin/empreintes cohérentes/budget respecté, terminaison explicite, contrôle négatif refus nommés OK, contrôle positif demande→confirmation/choix→settled OK).
+Fichier créé : `tools/tests/interactions/test_fuzz_machine_interaction_v2.py` (seul fichier modifié, non commité).
+

@@ -22157,3 +22157,132 @@ bc0161d3-ba02-4419-bd8a-0dcb7
 ⏵ Commit A272/A273 (charge TLS rôles, sessions concurrence + redémarrage)
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/tests/interactions/test_charge_tls_roles.py tools/tests/interactions/test_sessions_concurrence_redemarrage.py reports/rapport-i10-interfaces.md docs/produit/interactions.md docs/pilotage/plan-interactions.md d … [346 caractères tronqués]`
+
+  ```
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1135]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit A272/A273 et de A275/A276
+
+- **job_output** `{"job_id": "bash-1135", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_fuzz_machine_interaction_v2.py tools/tests/interactions/test_fuzz_modules_routage.py 2>/dev/null || true", "description": "Check wave 23 time/files"}`
+
+  ```
+2026-12-16 15:40 EST
+-rw-------. 1 stephane stephane 31988 16 déc 15:37 tools/tests/interactions/test_fuzz_machine_interaction_v2.py
+-rw-------. 1 stephane stephane 20072 16 déc 15:38 tools/tests/interactions/test_fuzz_modules_routage.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 15ae5402-8763-4270-959c-e777e3f69f57 sent a message: 
+A275 — séquences/transitions : 300 / 3587 (seed=20261216, longueurs 0–25, budgets 1–8 ; statuts : ouvert 1249, interrompu 998, epuise 980, settled 445, clarification 123, confirmation 92).
+Temps : 1,921 s (unittest) / 2,02 s murs (< 8 s).
+Sortie exacte unittest (sauts de ligne échappés en \n) : "test_controle_negatif_sequences_vides_et_invalides (__main__.TestFuzzMachineInteractionV2.test_controle_negatif_sequences_vides_et_invalides) ... ok\ntest_controle_positif_sequence_nominale (__main__.TestFuzzMachineInteractionV2.test_controle_positif_sequence_nominale) ... ok\ntest_fuzz_aleatoire_300_sequences (__main__.TestFuzzMachineInteractionV2.test_fuzz_aleatoire_300_sequences) ... ok\n----------------------------------------------------------------------\nRan 3 tests in 1.921s\n\nOK".
+Bugs : aucun (0 violation, 0 exception, déterminisme 2 rejeux OK, graphe sans orphelin/empreintes cohérentes/budget respecté, terminaison explicite, contrôle négatif refus nommés OK, contrôle positif demande→confirmation/choix→settled OK).
+Fichier créé : tools/tests/interactions/test_fuzz_machine_interaction_v2.py (seul fichier modifié, non commité).
+
+### 👤 Utilisateur
+
+Agent a3de771a-4210-4e9c-bf13-9f1c9d590642 sent a message: 
+Fichier créé : tools/tests/interactions/test_fuzz_modules_routage.py (seul fichier touché, non commité) — 200 combinaisons Random(20261216), 0,11 s.
+Sortie exacte unittest : « Ran 5 tests in 0.019s / FAILED (failures=3) » (verts : contrôle positif, 9 modules format/action/domaine, 18 substitutions ; rouges : fuzz et sous-tests négatifs substituer).
+Bug 1 : M.substituer(dict|list, ...) lève TypeError: unhashable type (modules.py:195 `if mid not in modules`) au lieu de MODULE_INCONNU — 17 anomalies fuzz + 2 sous-tests.
+Bug 2 (sonde hors test) : M.route({1: "x", "y": 2}) lève TypeError sur `sorted(inconnues)` avec clés inconnues de types mixtes.
+Aucun autre écart : route/manifeste/verifier_domaine renvoient dict/ok bool/refus nommé déterministe, modules dans M.ids(), manifestes valides.
+
+### 👤 Utilisateur
+
+Background subagent a3de771a-4210-4e9c-bf13-9f1c9d590642 finished and will do no further work unless you send it more.
+Its closing message:
+Fichier créé : `tools/tests/interactions/test_fuzz_modules_routage.py` (seul fichier touché, non commité) — 200 combinaisons, 0,11 s.
+Sortie exacte : `Ran 5 tests in 0.019s` / `FAILED (failures=3)` (3 tests verts, 3 sous-tests/négatifs en échec).
+Bug 1 : `M.substituer` avec dict/list lève `TypeError: unhashable type` (`modules.py:195`) au lieu de `MODULE_INCONNU` (17 anomalies fuzz + 2 sous-tests).
+Bug 2 (sonde) : `M.route({1:"x","y":2})` lève `TypeError` sur `sorted(inconnues)` pour clés inconnues de types mixtes.
+Aucun autre écart sur route/manifeste/verifier_domaine : dict, `ok` booléen, refus nommé, déterminisme, modules dans `M.ids()`, manifestes valides.
+
+### 👤 Utilisateur
+
+Background subagent 15ae5402-8763-4270-959c-e777e3f69f57 finished and will do no further work unless you send it more.
+Its closing message:
+A275 — séquences/transitions : 300 / 3587 (seed=20261216, longueurs 0–25, budgets 1–8 ; statuts : ouvert 1249, interrompu 998, epuise 980, settled 445, clarification 123, confirmation 92).
+Temps : 1,921 s (unittest) / 2,02 s murs (< 8 s).
+Sortie exacte unittest (sauts de ligne échappés en `\n`) : `test_controle_negatif_sequences_vides_et_invalides (__main__.TestFuzzMachineInteractionV2.test_controle_negatif_sequences_vides_et_invalides) ... ok\ntest_controle_positif_sequence_nominale (__main__.TestFuzzMachineInteractionV2.test_controle_positif_sequence_nominale) ... ok\ntest_fuzz_aleatoire_300_sequences (__main__.TestFuzzMachineInteractionV2.test_fuzz_aleatoire_300_sequences) ... ok\n----------------------------------------------------------------------\nRan 3 tests in 1.921s\n\nOK`.
+Bugs : aucun (0 violation, 0 exception, déterminisme 2 rejeux OK, graphe sans orphelin/empreintes cohérentes/budget respecté, terminaison explicite, contrôle négatif refus nommés OK, contrôle positif demande→confirmation/choix→settled OK).
+Fichier créé : `tools/tests/interactions/test_fuzz_machine_interaction_v2.py` (seul fichier modifié, non commité).
+
+### 🤖 Assistant
+
+⏵ A277 — Correction des 2 bugs fuzz modules (`substituer` unhashable, `route` clés mixtes)
+
+- **bash** `{"command": "sed -n 100,220p tools/interactions/modules.py; grep -n \"dict\\|MODULE_INCONNU\\|substituer\\|route(\" tools/tests/interactions/test_fuzz_modules_routage.py | head -40", "description": "Inspect modules APIs and A276 expectations"}`
+
+  ```
+def ids() -> list[str]:
+    return [m["id"] for m in charger_modules()]
+
+
+def manifeste(module_id: str) -> dict:
+    """Rend le manifeste d'un module ; un module inconnu est refusé."""
+    for m in charger_modules():
+        if m["id"] == module_id:
+            return enveloppe("drave.module", 1, "manifeste", module_id, True,
+                             manifeste=m, module=module_id,
+                             trace=[{"etape": "manifeste", "id": module_id}])
+    return enveloppe_refus("drave.module", 1, "manifeste", module_id,
+                           Refus("MODULE_INCONNU", f"module inconnu : {module_id!r}").vers_dict(),
+                           module=None)
+
+
+def route(requete: dict) -> dict:
+    """Route par format, action, domaine `D` et régime ; refuse l'inconnu, l'ambigu et hors `D`."""
+    trace: list[dict] = []
+    try:
+        if not isinstance(requete, dict):
+            raise Refus("REQUETE_INVALIDE", "requête : objet attendu")
+        inconnues = set(requete) - CLES_REQUETE
+        if inconnues:
+            raise Refus("REQUETE_INVALIDE", f"clé(s) de requête inconnue(s) : {sorted(inconnues)}")
+        format_ = requete.get("format")
+        action = requete.get("
+… [7285 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A277 de `modules.py` (`substituer` non textuel, clés mixtes `route`)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/modules.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def ids() -> list[str]:''',\n'''def _court(valeur: object, limite: int = 80) -> str:\n    try:\n        texte = repr(valeur)\n    except Exception:  # noq … [1100 caractères tronqués]`
+
+  ```
+test_cle_de_manifeste_inconnue_refusee (tools.tests.interactions.test_invariants_registres.TestControlesNegatifs.test_cle_de_manifeste_inconnue_refusee) ... ok
+test_format_inconnu_refuse (tools.tests.interactions.test_invariants_registres.TestControlesNegatifs.test_format_inconnu_refuse) ... ok
+test_module_inconnu_refuse (tools.tests.interactions.test_invariants_registres.TestControlesNegatifs.test_module_inconnu_refuse) ... ok
+test_chaque_format_a_module_domaine_et_route (tools.tests.interactions.test_invariants_registres.TestFormatsVersModules.test_chaque_format_a_module_domaine_et_route) ... ok
+test_cles_fermees_regime_et_domaine (tools.tests.interactions.test_invariants_registres.TestManifestes.test_cles_fermees_regime_et_domaine) ... ok
+test_manifeste_ok_pour_chaque_module (tools.tests.interactions.test_invariants_registres.TestManifestes.test_manifeste_ok_pour_chaque_module) ... ok
+test_modules_action_referencent_action_existante (tools.tests.interactions.test_invariants_registres.TestReciprociteModules.test_modules_action_referencent_action_existante) ... ok
+test_modules_format_referencent_format_existant (tools.tests.interactions.test_invariants_registres.TestReciprociteMod
+… [488 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1135 (bash: ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/tests/interactions/test_charge_tls_roles.py tools/tests/interactions/test_sessions_concurrence_redemarrage.py reports/rapport-i10-interfaces.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — vague 22 : A272 charge TLS multi-rôles 120 requêtes 0×500, A273 sessions concurrence 16 sessions/40 événements + redémarrage" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Documentation A275/A276/A277 et commit vague 23
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A272/A2 … [3065 caractères tronqués]`

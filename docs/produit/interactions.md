@@ -213,7 +213,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_fuzz_http_methodes tools.tests.interactions.test_api_enveloppes_valides tools.tests.interactions.test_http_limites_corps \
   tools.tests.interactions.test_proprietes_formats_v2 tools.tests.interactions.test_charge_http_finale tools.tests.interactions.test_executeur_12_actions \
   tools.tests.interactions.test_fuzz_detection_formats tools.tests.interactions.test_fuzz_actions_detection tools.tests.interactions.test_charge_tls_roles \
-  tools.tests.interactions.test_sessions_concurrence_redemarrage \
+  tools.tests.interactions.test_sessions_concurrence_redemarrage tools.tests.interactions.test_fuzz_machine_interaction_v2 \
+  tools.tests.interactions.test_fuzz_modules_routage \
   tools.tests.interactions.test_socle_sidecar tools.tests.interactions.test_fuzz_formats_nouveaux \
   tools.tests.interactions.test_paquet_programme_i tools.tests.interactions.test_cli_sessions_typed \
   tools.tests.interactions.test_concurrence_promotion tools.tests.interactions.test_fuzz_commandes \
