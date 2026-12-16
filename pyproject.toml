@@ -17,7 +17,7 @@ drave = "tools.drave:main"
 # sous-ensembles dont le CLI a besoin. `tools.tests` reste un namespace implicite
 # (son répertoire existe par `tools.tests.linguistique`) : on n'embarque pas les
 # scripts de test, seulement les modules et les gold de la mesure.
-packages = ["tools", "tools.llm", "tools.interactions", "tools.interfaces", "tools.cas_usage", "tools.structures", "tools.tests.linguistique"]
+packages = ["tools", "tools.llm", "tools.interactions", "tools.interfaces", "tools.cas_usage", "tools.structures", "tools.jeux", "tools.jeux.codecs", "tools.jeux.regles", "tools.tests.linguistique"]
 
 [tool.setuptools.package-data]
 # Les gold et l'artefact de profils sont **dans la roue** : `drave evaluer` et
@@ -33,6 +33,9 @@ packages = ["tools", "tools.llm", "tools.interactions", "tools.interfaces", "too
 ]
 "tools.interfaces" = [
     "vues/*",
+]
+"tools.jeux" = [
+    "lexique_multilingue.json",
 ]
 "tools.tests.linguistique" = [
     "gold.json",

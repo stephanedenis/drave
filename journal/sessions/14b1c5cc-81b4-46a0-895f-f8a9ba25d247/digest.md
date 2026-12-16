@@ -343,3 +343,29 @@ b"HTTP/1.1 200 OK\r\nServer: drave-interfaces/0.1.0 Python/3.13.18\r\nDate: Wed,
 82:             self.path = '/' + self.path.lstrip('/')  # Reduce to a single /
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification des codes de refus exacts et cas limites
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, tempfile, pathlib, threading, time, http.client, json, socket\nsys.path.insert(0, '.')\nfrom tools.interfaces import commandes as C, serveur as S\nwith tempfile.TemporaryDirectory() as td:\n    socle=pathlib.Path(td)/'s.jsonl'; sess=pathlib.Path(td)/'sess.j … [4459 caractères tronqués]`
+
+  ```
+DELETE /api/v1/sessions/inconnu body=None hdr=None -> 422 ct=application/json; charset=utf-8 code=SESSION_INCONNUE data=b'{"schema": "drave.reponse", "version": 1, "commande": "session.fermer", "statut": "refus", "resultat": {"schema": "drave'
+POST /api/v1/commande body=b'{}' hdr={'Content-Type': 'application/json'} -> 400 ct=application/json; charset=utf-8 code=REQUETE_INVALIDE data=b'{"schema": "drave.reponse", "version": 1, "commande": "", "statut": "refus", "resultat": null, "rsn": null, "refus": {"c'
+POST /api/v1/commande body=b'null' hdr={'Content-Type': 'application/json'} -> 400 ct=application/json; charset=utf-8 code=REQUETE_INVALIDE data=b'{"schema": "drave.reponse", "version": 1, "commande": "", "statut": "refus", "resultat": null, "rsn": null, "refus": {"c'
+POST /api/v1/commande body=b'[]' hdr={'Content-Type': 'application/json'} -> 400 ct=application/json; charset=utf-8 code=REQUETE_INVALIDE data=b'{"schema": "drave.reponse", "version": 1, "commande": "", "statut": "refus", "resultat": null, "rsn": null, "refus": {"c'
+POST /api/v1/commande body=b'{"schema":' hdr={'Content-Type': 'application/json'} -> 400 ct=application/json; charset=utf-8 code=REQUETE_INVALIDE data=b'
+… [4163 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, json\nsys.path.insert(0, '.')\nfrom tools.interfaces import commandes as C\nprint(repr(C.SCHEMA_REQUETE), repr(C.SCHEMA_REPONSE))\nbody = json.dumps({'schema': C.SCHEMA_REQUETE, 'version':1, 'commande':'sante', 'params':{}}, ensure_ascii=False).encode()\npr … [89 caractères tronqués]`
+
+  ```
+'drave.commande' 'drave.reponse'
+77 b'{"schema": "drave.commande", "version": 1, "commande": "sante", "params": {}}'
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du fichier de test A227
+

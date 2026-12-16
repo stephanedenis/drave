@@ -119,6 +119,22 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   cycle session exécuteur (exécution, annulation, audit, rejeu `rejoue:true`), budget 0,
   jetons 401/403, aucune 500 ; note : exécution directe HTTP sans session → idempotence éphémère
   (`rejoue:false`), annulation via session uniquement.
+- **A242/A249 (16/12)** : `test_schemas_metadonnees.py` (8 tests, 0,016 s : 17 fichiers
+  `drave-*.json`, 16 `schema.const` distincts, 33 clés `charger_schemas()`, `$schema`/`title`/
+  `required`/`$ref`/types/unicité `$id` et couples, contrôle positif/négatif
+  `verifier_schema` ; exception de nommage documentée `drave-requete-v1.json` →
+  `drave.commande`) ; **A249** `pyproject.toml` complété (`tools.jeux`, `.codecs`, `.regles`,
+  `lexique_multilingue.json`) et garde-fou dans `test_paquet_programme_i.py`.
+- **A225/A226/A241 (16/12)** : `test_cli_serveur_tls_roles.py` (5 tests, 2,7 s : CLI `serve`
+  TLS auto-signé + `--jetons-fichier`/env `DRAVE_*`, rôles alice/bob, Host/Origin, fichiers
+  0600, jetons absents, arrêt propre sans orphelin, cert sans clé → échec rapide) ;
+  `test_api_ttl_quota.py` (5 tests, 1,58 s : TTL court → `SESSION_EXPIREE` (interaction et
+  exécuteur), `ttl_s` invalide → `CONFIG_INVALIDE`, quota remis à zéro après fenêtre et
+  compteurs par identité, purge/persistance après expiration sans résurrection ; nuance :
+  purge paresseuse si arrêt avant requête) ; `test_reports_json_valides.py` (4 tests, 0,89 s :
+  **1583 JSON** `reports/*.json` vérifiés, 3 hérités hors programme I à NaN non standard
+  (`NAN_CONNUS`: atomes-prediction*.json, ecart-natif-nipada.json), JSON programme I
+  déterministes/non vides, contrôle négatif).
 - **A222/A223/A228 (16/12)** : `test_fuzz_validation_schemas.py` (8 tests, 0,12 s : 300
   instances × 33 schémas = 9 900 appels + 300 enveloppes, seed 20261216) a révélé **3 bugs réels
   du validateur**, corrigés en A228 : `const`/`enum` confondaient `true`/`1` (`_egal_json`),
@@ -174,7 +190,10 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   sidecar corrompu → `DICTIONNAIRE_ACTIF_INVALIDE`, pas de repli D0) ;
   `test_paquet_programme_i.py` (19 tests, 0,84 s : pyproject/package-data, 24 modules, 34
   commandes, 6 formats, 9 modules, schémas, contrôle négatif `verifier_paquet` ; note
-  `natif_multisurface` importe numpy alors que `dependencies=[]`).
+  `natif_multisurface` importe numpy alors que `dependencies=[]`) ; **A249** : `pyproject.toml`
+  déclare aussi `tools.jeux`, `tools.jeux.codecs`, `tools.jeux.regles` et
+  `lexique_multilingue.json` (morpion embarqué dans la roue) ; reste la dépendance numpy
+  implicite de `natif_multisurface`.
 - **A141 (16/12)** : route `GET /api/v1/diagnostic` (même auth/quota que l'API) rendant
   l'enveloppe `drave.reponse` du diagnostic 16/16 ; `test_api_diagnostic.py` (3 tests, 1,67 s) :
   401 sans jeton / 200 avec jeton non divulgué, serveur local sans jeton, quota 1 → 429.

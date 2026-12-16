@@ -7,12 +7,12 @@
 | Identifiant | `14b1c5cc-81b4-46a0-895f-f8a9ba25d247` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 15:00 |
-| Durée | 0.0 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 10 |
-| Appels d'outils | 9 |
+| Messages | 13 |
+| Appels d'outils | 11 |
 | Fichiers touchés | 0 |
-| Commandes | 6 |
+| Commandes | 8 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A227 : créer UNIQUEMENT `tools/tests/inter … [2705 caractères tronqués]
 
-*9 appels d'outils.* Actions notables :
+*11 appels d'outils.* Actions notables :
 
 - bash — Check repo state and test directory
 - read
@@ -34,10 +34,12 @@
 - bash — Probe raw double slash request
 - bash — Log self.path for double slash request
 - bash — Inspect stdlib request path handling
+- bash — Probe exact refusal codes and raw edge cases
+- bash — Check request schema constant and valid body
 
 **Synthèse produite :**
 
-⏵ Sondage du comportement réel du serveur éphémère
+⏵ Création du fichier de test A227
 
 ## 3. Travail accompli
 
@@ -54,6 +56,8 @@
 - **T1** Probe raw double slash request
 - **T1** Log self.path for double slash request
 - **T1** Inspect stdlib request path handling
+- **T1** Probe exact refusal codes and raw edge cases
+- **T1** Check request schema constant and valid body
 
 ## 4. Mesures et résultats marquants
 

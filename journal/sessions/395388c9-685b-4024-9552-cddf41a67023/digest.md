@@ -336,3 +336,104 @@ Created file
 ⏵ Exécution du test unitaire créé avec mesure du temps
 
 - **bash** `{"command": "time python3 -m unittest tools.tests.interactions.test_cli_serveur_tls_roles -v", "description": "Exécuter le nouveau test CLI TLS rôles", "timeoutMs": 60000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_01_cli_args_tls_auth_diagnostic_ui (tools.tests.interactions.test_cli_serveur_tls_roles.TestCliServeurTlsRoles.test_01_cli_args_tls_auth_diagnostic_ui) ... ok
+test_02_env_roles_jetons_et_fichiers_0600 (tools.tests.interactions.test_cli_serveur_tls_roles.TestCliServeurTlsRoles.test_02_env_roles_jetons_et_fichiers_0600) ... ok
+test_03_host_origin_cli_args_et_env (tools.tests.interactions.test_cli_serveur_tls_roles.TestCliServeurTlsRoles.test_03_host_origin_cli_args_et_env) ... ok
+test_04_arret_propre_sans_orphelin (tools.tests.interactions.test_cli_serveur_tls_roles.TestCliServeurTlsRoles.test_04_arret_propre_sans_orphelin) ... ok
+test_05_echec_demarrage_gere (tools.tests.interactions.test_cli_serveur_tls_roles.TestCliServeurTlsRoles.test_05_echec_demarrage_gere) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.711s
+
+OK
+
+real	0m2,861s
+user	0m2,229s
+sys	0m0,172s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification qu'aucun autre fichier n'a été modifié
+
+- **bash** `{"command": "git status --short && echo '--- diff name-only ---' && git diff --name-only && echo '--- cached ---' && git diff --cached --name-only | tail -30 && echo '--- file mode ---' && stat -c '%a %n' tools/tests/interactions/test_cli_serveur_tls_roles.py", "description": "Vérifier l'état git et … [80 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/2f5b6e04-898a-47c0-9289-1321f8d32f26/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M  reports/rapport-i10-interfaces.md
+M  tools/interactions/validation.py
+A  tools/tests/interactions/test_cli_serveur.py
+A  tools/tests/interactions/test_fuzz_validation_schemas.py
+?? journal/sessions/14b1c5cc-81b4-46a0-895f-f8a9ba25d247/digest.md
+?? journal/sessions/395388c9-685b-4024-9552-cddf41a67023/digest.md
+?? tools/tests/interactions/test_cli_serveur_tls_roles.py
+--- diff name-only ---
+journal/sessions/2f5b6e04-898a-47c0-9289-1321f8d32f26/digest.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+--- cached ---
+docs/pilotage/en-cours.md
+docs/pilotage/plan-interactions.md
+docs/produit/interactions.md
+journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+reports/rapport-i10-interfaces.md
+tools/interactions/validatio
+… [183 caractères tronqués]
+  ```
+
+- **bash** `{"command": "stat -c '%a %n' tools/tests/interactions/test_cli_serveur.py tools/tests/interactions/test_api_tls_reseau.py tools/tests/interactions/test_cli_serveur_tls_roles.py", "description": "Comparer les modes des fichiers de test voisins", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtr … [6 caractères tronqués]`
+
+  ```
+600 tools/tests/interactions/test_cli_serveur.py
+600 tools/tests/interactions/test_api_tls_reseau.py
+600 tools/tests/interactions/test_cli_serveur_tls_roles.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat complet à l'agent parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A225 terminé — fichier créé uniquement : `tools/tests/interactions/test_cli_serveur_tls_roles.py` (untracked, aucun autre fichier touché, aucun commit).\n\nScénarios couverts (5 tests, sous-processus CLI `python3 -m tools.interfaces.co … [2479 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Mission A225 terminée.
+
+**Fichier créé uniquement** : `tools/tests/interactions/test_cli_serveur_tls_roles.py` — aucun autre fichier modifié, aucun commit.
+
+**Scénarios couverts (5 tests)** :
+1. `test_01_cli_args_tls_auth_diagnostic_ui` — args CLI `--cert --cle --jetons-fichier`, ligne `https://... TLS ... jeton requis`, `/api/v1/sante` 401/403/200, diagnostic alice 200 (16/16), `GET /` 200 HTML, HTTP clair sur port TLS en échec, absence des jetons dans réponses/stdout/stderr.
+2. `test_02_env_roles_jetons_et_fichiers_0600` — env `DRAVE_TLS_CERT/DRAVE_TLS_KEY/DRAVE_JETONS_FICHIER`, session alice → `["partie.jouer"]`, demande élargie → 403 `PERMISSION_REFUSEE`, session bob → 200, fichiers temporaires vérifiés en 0600.
+3. `test_03_host_origin_cli_args_et_env` — `--hotes exemple.local` et `DRAVE_HOTES=exemple.local` : Host/Origin déclarés acceptés, inconnus 403.
+4. `test_04_arret_propre_sans_orphelin` — `terminate` + `wait(timeout=5)` sans `kill`, groupe de processus absent, vérifié dans `finally`.
+5. `test_05_echec_demarrage_gere` — `--cert` sans `--cle` : échec rapide non nul, aucune ligne d'écoute, aucun orphelin en `finally`.
+
+**Sortie exacte** :
+```
+test_01_cli_args_tls_auth_diagnostic_ui (...) ... ok
+test_02_env_roles_jetons_et_fichiers_0600 (...) ... ok
+test_03_host_origin_cli_args_et_env (...) ... ok
+test_04_arret_propre_sans_orphelin (...) ... ok
+test_05_echec_demarrage_gere (...) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.711s
+
+OK
+real 0m2,861s | user 0m2,229s | sys 0m0,172s
+```
+**Écarts** : aucun bug produit constaté (TLS CLI pris en compte, rôles chargés, aucune fuite de jeton, aucun orphelin). Résultat transmis à l'agent parent.
+

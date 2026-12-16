@@ -184,6 +184,12 @@ def verifier_paquet(racine: pathlib.Path = RACINE,
         for paquet in PAQUETS_ATTENDUS:
             if not _paquet_declare(paquet, declarations):
                 erreurs.append(f"paquet {paquet} : non déclaré dans pyproject.toml")
+        for paquet in ("tools.jeux", "tools.jeux.codecs", "tools.jeux.regles"):
+            if not _paquet_declare(paquet, declarations):
+                erreurs.append(f"paquet {paquet} : non déclaré dans pyproject.toml")
+        if not _donnee_couverte("lexique_multilingue.json",
+                                _donnees_declarees(pyproject, "tools.jeux")):
+            erreurs.append("package-data tools.jeux : lexique_multilingue.json absent")
         for paquet, attendus in (("tools.interactions", DONNEES_INTERACTIONS),
                                  ("tools.interfaces", DONNEES_INTERFACES)):
             donnees = _donnees_declarees(pyproject, paquet)

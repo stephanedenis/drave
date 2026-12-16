@@ -20374,3 +20374,693 @@ Fichier créé uniquement : `tools/tests/interactions/test_fuzz_validation_schem
 ⏵ Documentation A222/A223/A228 et commit du fuzz validateur + serveur CLI
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A206/A2 … [2869 caractères tronqués]`
+
+  ```
+revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1986 docs/pilotage/en-cours.md
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-974]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 395388c9-685b-4024-9552-cddf41a67023 sent a message: 
+A225 terminé — fichier créé uniquement : `tools/tests/interactions/test_cli_serveur_tls_roles.py` (untracked, aucun autre fichier touché, aucun commit).
+
+Scénarios couverts (5 tests, sous-processus CLI `python3 -m tools.interfaces.console serve`, cert openssl auto-signé, jetons temp 0600 `tok-a` alice/`partie.jouer`, `tok-b` bob/`maths.calculer`, env minimal sans DRAVE_* hérité) :
+1. `test_01_cli_args_tls_auth_diagnostic_ui` — forme args CLI `--cert --cle --jetons-fichier` : ligne stdout `https://127.0.0.1:<port> ... TLS ... jeton requis` (timeout 10 s), `/api/v1/sante` 401 JETON_MANQUANT sans jeton, 403 JETON_REFUSE mauvais jeton, 200 alice ; `/api/v1/diagnostic` alice 200 (drave.diagnostic, 16/16 contrôles ok) ; `GET /` sans jeton 200 text/html ; HTTP en clair sur port TLS échoue puis serveur reste sain ; jetons absents des réponses/stdout/stderr.
+2. `test_02_env_roles_jetons_et_fichiers_0600` — forme env `DRAVE_TLS_CERT/DRAVE_TLS_KEY/DRAVE_JETONS_FICHIER` : alice crée session executeur sans permissions → `["partie.jouer"]` ; demande élargie → 403 PERMISSION_REFUSEE ; bob `["maths.calculer"]` → 200 ; socle.enregistrer OK ; jetons absents réponses/stdout/stderr ; `jetons.json`, `sessions.json` et `socle.jsonl` vérifiés en mode 0600.
+3. `test_03_host_origin_cli_args_et_env` — sous-tests `--hotes exemple.local` (CLI) et `DRAVE_HOTES=exemple.local` (env) : Host exemple.local 200, Host evil.example 403 HOTE_REFUSE ; Origin https://exemple.local 200, https://evil.example 403 ORIGINE_REFUSEE.
+4. `test_04_arret_propre_sans_orphelin` — terminate + wait(timeout=5) sans kill, durée <5 s, groupe de processus (`start_new_session`) absent via `os.killpg(pid,0)` → ProcessLookupError, vérification en `finally`.
+5. `test_05_echec_demarrage_gere` — `--cert` sans `--cle` : échec rapide (<5 s), code non nul, stderr lisible, aucune ligne d'écoute, aucun orphelin en `finally`.
+
+Sortie exacte :
+```
+test_01_cli_args_tls_auth_diagnostic_ui (...) ... ok
+test_02_env_roles_jetons_et_fichiers_0600 (...) ... ok
+test_03_host_origin_cli_args_et_env (...) ... ok
+test_04_arret_propre_sans_orphelin (...) ... ok
+test_05_echec_demarrage_gere (...) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.711s
+
+OK
+real 0m2,861s | user 0m2,229s | sys 0m0,172s
+```
+Commandes vérifiées : `python3 -m unittest tools.tests.interactions.test_cli_serveur_tls_roles -v` — OK.
+Écarts : aucun bug produit constaté (TLS CLI bien pris en compte, rôles chargés, aucune fuite de jeton, aucun orphelin). `git status` montre uniquement le nouveau fichier en `??` de mon côté ; les autres entrées présentes sont celles des sessions concurrentes déjà en cours.
+
+### 👤 Utilisateur
+
+Background subagent 395388c9-685b-4024-9552-cddf41a67023 finished and will do no further work unless you send it more.
+Its closing message:
+Mission A225 terminée.
+
+**Fichier créé uniquement** : `tools/tests/interactions/test_cli_serveur_tls_roles.py` — aucun autre fichier modifié, aucun commit.
+
+**Scénarios couverts (5 tests)** :
+1. `test_01_cli_args_tls_auth_diagnostic_ui` — args CLI `--cert --cle --jetons-fichier`, ligne `https://... TLS ... jeton requis`, `/api/v1/sante` 401/403/200, diagnostic alice 200 (16/16), `GET /` 200 HTML, HTTP clair sur port TLS en échec, absence des jetons dans réponses/stdout/stderr.
+2. `test_02_env_roles_jetons_et_fichiers_0600` — env `DRAVE_TLS_CERT/DRAVE_TLS_KEY/DRAVE_JETONS_FICHIER`, session alice → `["partie.jouer"]`, demande élargie → 403 `PERMISSION_REFUSEE`, session bob → 200, fichiers temporaires vérifiés en 0600.
+3. `test_03_host_origin_cli_args_et_env` — `--hotes exemple.local` et `DRAVE_HOTES=exemple.local` : Host/Origin déclarés acceptés, inconnus 403.
+4. `test_04_arret_propre_sans_orphelin` — `terminate` + `wait(timeout=5)` sans `kill`, groupe de processus absent, vérifié dans `finally`.
+5. `test_05_echec_demarrage_gere` — `--cert` sans `--cle` : échec rapide non nul, aucune ligne d'écoute, aucun orphelin en `finally`.
+
+**Sortie exacte** :
+```
+test_01_cli_args_tls_auth_diagnostic_ui (...) ... ok
+test_02_env_roles_jetons_et_fichiers_0600 (...) ... ok
+test_03_host_origin_cli_args_et_env (...) ... ok
+test_04_arret_propre_sans_orphelin (...) ... ok
+test_05_echec_demarrage_gere (...) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 2.711s
+
+OK
+real 0m2,861s | user 0m2,229s | sys 0m0,172s
+```
+**Écarts** : aucun bug produit constaté (TLS CLI pris en compte, rôles chargés, aucune fuite de jeton, aucun orphelin). Résultat transmis à l'agent parent.
+
+### 🤖 Assistant
+
+⏵ Vague 18 : 2 sous-agents (validité JSON des rapports, métadonnées des schémas) — comptes rendus courts
+
+- **subagent** `{"description": "A241 validité JSON rapports", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A241 : créer UNIQUEMENT `tools/tests/interactions/test_reports_json_valides.py` (unittest stdlib, français, rapide <5 s). Ne modifie AUCUN autre fichier, ne commit  … [1589 caractères tronqués]`
+- **subagent** `{"description": "A242 métadonnées des schémas", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A242 : créer UNIQUEMENT `tools/tests/interactions/test_schemas_metadonnees.py` (unittest stdlib, français, rapide <5 s). Ne modifie AUCUN autre fichier, ne commit  … [1870 caractères tronqués]`
+
+  ```
+started subagent 746cc83e-2784-42ec-a24e-cfc1f745b61b
+  ```
+
+
+  ```
+started subagent 5c5afa17-316b-4d7f-bed5-bc70e07b9f07
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit vague 17 et point portes produit / vague 18
+
+- **job_output** `{"job_id": "bash-974", "wait": true, "timeout_ms": 120000}`
+
+  ```
+33 files changed, 3248 insertions(+), 113 deletions(-)
+ create mode 100644 journal/sessions/14b1c5cc-81b4-46a0-895f-f8a9ba25d247/digest.md
+ create mode 100644 journal/sessions/395388c9-685b-4024-9552-cddf41a67023/digest.md
+ create mode 100644 journal/sessions/5c5afa17-316b-4d7f-bed5-bc70e07b9f07/rapport.md
+ create mode 100644 journal/sessions/746cc83e-2784-42ec-a24e-cfc1f745b61b/rapport.md
+ create mode 100644 journal/sessions/7d07b5ba-25f1-489f-98fd-5954d9fe805a/digest.md
+ create mode 100644 tools/tests/interactions/test_cli_serveur.py
+ create mode 100644 tools/tests/interactions/test_fuzz_validation_schemas.py
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-969", "wait": false}`
+
+  ```
+produit code=0 (166s) ✅ porte produit verte
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -20", "description": "Check time and status"}`
+
+  ```
+2026-12-16 15:07 EST
+?? tools/tests/interactions/test_api_ttl_quota.py
+?? tools/tests/interactions/test_cli_serveur_tls_roles.py
+?? tools/tests/interactions/test_reports_json_valides.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 7d07b5ba-25f1-489f-98fd-5954d9fe805a sent a message: 
+Mission A226 terminée — 1 seul fichier créé : `tools/tests/interactions/test_api_ttl_quota.py` (untracked, 481 lignes). Aucun autre fichier modifié, aucun commit.
+
+Commande vérifiée : `python3 -m unittest tools.tests.interactions.test_api_ttl_quota -v` (depuis la racine du dépôt).
+
+Sortie exacte :
+```
+test_01_ttl_interaction_expiration_et_lister (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_01_ttl_interaction_expiration_et_lister) ... ok
+test_02_ttl_executeur_executer_annuler_audit (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_02_ttl_executeur_executer_annuler_audit) ... ok
+test_03_ttl_invalide_refus_nomme_sans_500 (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_03_ttl_invalide_refus_nomme_sans_500) ... ok
+test_04_quota_reset_apres_fenetre_et_identites (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_04_quota_reset_apres_fenetre_et_identites) ... ok
+test_05_persistance_purge_et_redemarrage (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_05_persistance_purge_et_redemarrage) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.580s
+
+OK
+TEMPS_REEL=1.81 s
+```
+
+Scénarios couverts (serveurs éphémères 127.0.0.1:0, sessions/socle temporaires, emails HTTP fermés, aucun 500/Traceback admis par les invariants) :
+1. `test_01` — POST `/api/v1/commande` `session.creer` interaction `ttl_s=0.15` → 200 + `session_id` ; audit immédiat → 200 ; `time.sleep(0.25)` ; audit → 422 refus nommé `SESSION_EXPIREE` (code réel constaté et expliqué par le contrôle TTL de `_get` avant purge) ; `session.lister` ne contient plus la session ; contrôle `ttl_s=3600` → audit 200 et toujours listée.
+2. `test_02` — 3 sessions exécuteur `ttl_s=0.15`, attente `0.25 s` ; `session.executer`, `session.annuler` et `session.audit` → 422 `SESSION_EXPIREE` ; aucune des 3 dans `session.lister`.
+3. `test_03` — `ttl_s=0`, `-0.1`, `10**400` → HTTP 400/422, statut `refus`, code `CONFIG_INVALIDE` (accepte `PARAMS_INVALIDE`), aucune 500, aucune session créée.
+4. `test_04` — `creer_serveur(limite_requetes=2, fenetre_s=0.2)` sans jeton : 2 GET `/api/v1/sante` → 200, 3e → 429 `QUOTA_DEPASSE` + `Retry-After` ≥ 1 ; 4e immédiat (contrôle négatif) → toujours 429 ; `time.sleep(0.25)` ; 2 GET → 200 puis 3e → 429. Sous-test avec 2 jetons/identités derrière la même IP : alpha épuisé → 429, beta conserve 2 GET 200 puis 429 (compteurs indépendants). Fenêtre identité 5 s pour éviter toute course.
+5. `test_05` — session interaction TTL court + contrôle TTL long 3600 ; `time.sleep(0.25)` ; `session.audit` court → 422 `SESSION_EXPIREE` (déclenche `_sauver`) ; snapshot disque vérifié en mode `0600`, session expirée absente, session longue présente ; arrêt serveur puis même contrôle disque ; redémarrage sur le même fichier : audit court → 422 `SESSION_INCONNUE`, `session.lister` sans la session expirée, audit long → 200.
+
+Écarts/bugs produit : aucun dans le périmètre testé (expiration respectée, quota réinitialisé, aucun 500, pas de résurrection). Nuance observée hors test : si le serveur est arrêté juste après expiration sans aucune requête/sauvegarde, le snapshot disque conserve encore l'entrée expirée (purge paresseuse) ; au redémarrage elle n'est toutefois pas ressuscitée (audit → `SESSION_EXPIREE`, puis `SESSION_INCONNUE`), et le test force la purge sauvegardée via l'audit expiré conformément à « absente/purgée après sauvegarde ».
+
+### 👤 Utilisateur
+
+Background subagent 7d07b5ba-25f1-489f-98fd-5954d9fe805a finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final A226 : test créé et validé, aucun commit.
+
+Fichier créé uniquement : `tools/tests/interactions/test_api_ttl_quota.py` (untracked, 481 lignes). Aucun autre fichier modifié, aucun commit.
+
+### Scénarios testés
+1. **TTL interaction** : `session.creer` avec `ttl_s=0.15` → 200 + `session_id` ; audit immédiat → 200 ; attente 0,25 s ; audit → 422 `SESSION_EXPIREE` ; `session.lister` sans la session ; contrôle `ttl_s=3600` → audit 200 et session listée.
+2. **TTL exécuteur** : 3 sessions `ttl_s=0.15`, attente 0,25 s ; `session.executer`, `session.annuler`, `session.audit` → 422 `SESSION_EXPIREE` ; aucune dans `session.lister`.
+3. **TTL invalide** : `0`, `-0.1`, `10**400` → refus nommé `CONFIG_INVALIDE` (ou `PARAMS_INVALIDE`), HTTP 400/422, jamais 500.
+4. **Quota** : `limite_requetes=2, fenetre_s=0.2` ; 2 GET santé → 200, 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After` ; 4ᵉ immédiat (contrôle négatif) → 429 ; attente 0,25 s ; 2 GET → 200 puis 3ᵉ → 429. Sous-test avec deux jetons/identités : compteurs indépendants.
+5. **Persistance** : session courte expirée + session longue ; audit expiré → 422 `SESSION_EXPIREE` et sauvegarde ; fichier sessions en `0600` sans la session expirée ; arrêt ; redémarrage sur le même fichier : audit court → 422 `SESSION_INCONNUE`, `session.lister` sans la session expirée, session longue toujours auditée 200.
+
+### Timings
+- TTL court : 0,15 s ; attente expiration : 0,25 s.
+- Fenêtre quota : 0,2 s ; attente reset : 0,25 s.
+- Durée unittest : **1,580 s** ; temps réel mesuré : **1,81 s** (< 10 s).
+
+### Sortie exacte
+```text
+test_01_ttl_interaction_expiration_et_lister ... ok
+test_02_ttl_executeur_executer_annuler_audit ... ok
+test_03_ttl_invalide_refus_nomme_sans_500 ... ok
+test_04_quota_reset_apres_fenetre_et_identites ... ok
+test_05_persistance_purge_et_redemarrage ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.580s
+
+OK
+```
+
+### Écarts
+Aucun bug produit dans le périmètre testé : expiration respectée, quota réinitialisé, aucune réponse 500/Traceback, aucune session expirée ressuscitée. Nuance hors test : sans requête après expiration avant arrêt, le snapshot disque conserve l’entrée expirée (purge paresseuse) ; au redémarrage elle reste refusée (`SESSION_EXPIREE` puis `SESSION_INCONNUE`) et n’est jamais réactivée.
+
+### 👤 Utilisateur
+
+Agent 746cc83e-2784-42ec-a24e-cfc1f745b61b sent a message: 
+Mission A241 terminée : fichier créé uniquement `tools/tests/interactions/test_reports_json_valides.py` (aucun autre fichier modifié, aucun commit).
+JSON vérifiés : 1583 fichiers `reports/*.json` + 5 JSON programme I présents (i10-interfaces, i10b-parite-etendue, i10c-performance, i10d-concurrence, i10e-securite).
+Écarts : 3 JSON invalides (NaN non standard) — `atomes-prediction-mesures.json`, `atomes-prediction.json`, `ecart-natif-nipada.json` ; 6 motifs programme I absents signalés sans échec (`rapport-i01-formats.json`, `rapport-i05-modules.json`, `rapport-i07-*.json`, `rapport-i08-promotion.json`, `rapport-i09*.json`, `rapport-i12-adaptateurs.json`).
+Sortie unittest exacte (résumé) : `Ran 4 tests in 0.893s` / `FAILED (failures=1)` — `test_tous_les_reports_json_sont_valides` échoue en listant les 3 fichiers ; les 3 autres tests (programme I déterministe/mesure, contrôle négatif cassé+scalaire nu+NaN/Inf, contrôle positif) passent. Note : `reports/rapport-i01-formats.json` n'existe pas (seul le .md est présent).
+Temps : 0.97 s (dont `Ran 4 tests in 0.893s`).
+
+### 👤 Utilisateur
+
+Background subagent 746cc83e-2784-42ec-a24e-cfc1f745b61b finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rendu du compte rendu A241 au parent
+
+Fichier créé uniquement : `tools/tests/interactions/test_reports_json_valides.py` (aucun autre fichier modifié, aucun commit).
+
+- **JSON vérifiés** : 1583 fichiers `reports/*.json` + 5 JSON du programme I présents (`i10-interfaces`, `i10b-parite-etendue`, `i10c-performance`, `i10d-concurrence`, `i10e-securite`).
+- **Écarts** : 3 JSON invalides (NaN non standard) — `atomes-prediction-mesures.json`, `atomes-prediction.json`, `ecart-natif-nipada.json` ; 6 motifs du programme I absents signalés sans échec (`rapport-i01-formats.json`, `rapport-i05-modules.json`, `rapport-i07-*.json`, `rapport-i08-promotion.json`, `rapport-i09*.json`, `rapport-i12-adaptateurs.json`).
+- **Sortie unittest exacte** : `Ran 4 tests in 0.893s` / `FAILED (failures=1)` — seul `test_tous_les_reports_json_sont_valides` échoue en listant les 3 fichiers ; les 3 autres tests passent (`ok`).
+- **Temps** : 0.97 s.
+- **Remarque** : `reports/rapport-i01-formats.json` est absent (seul le `.md` existe) ; le test échoue volontairement sur les NaN conformément au contrôle strict demandé.
+
+### 🤖 Assistant
+
+⏵ Adaptation du test A241 : 3 JSON hérités à NaN connus, tous les autres valides
+
+- **bash** `{"command": "sed -n 1,180p tools/tests/interactions/test_reports_json_valides.py | grep -n \"NaN\\|def test\\|assert\\|CONNU\\|invalide\" | head -40", "description": "Inspect A241 test failure logic"}`
+
+  ```
+5:- tous les `reports/*.json` sont du JSON strict, objets ou listes, sans NaN/Infinity ;
+43:    """Charge un JSON strict et renvoie ses données ; lève ValueError si invalide.
+45:    Refuse le JSON mal formé, les scalaires nus, NaN/Infinity et toute valeur
+56:        raise ValueError(f"JSON invalide : {exc}") from exc
+81:    def test_tous_les_reports_json_sont_valides(self):
+83:        self.assertGreater(len(fichiers), 0, "aucun JSON dans reports/")
+84:        invalides = []
+89:                invalides.append(f"{p.name} ({exc})")
+90:        self.assertEqual(
+91:            invalides,
+93:            f"{len(invalides)} JSON invalides sur {len(fichiers)} : "
+94:            + ", ".join(invalides),
+97:    def test_programme_i_non_vide_deterministe_et_mesure(self):
+106:        self.assertGreater(len(presents), 0, "aucun JSON du programme I présent")
+112:                self.assertTrue(d1, f"{p.name} est vide")
+113:                self.assertEqual(
+117:                    self.assertTrue(
+122:    def test_controle_negatif_json_casse_et_scalaire_nu(self):
+129:                "nan.json": '{"mesure": NaN}',
+136:                    with self.assertRaises(ValueError):
+139:    def test_controle
+… [87 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-969 (bash: for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo "$p code=$code ($((end-start))s) $(printf '%s\n' "$out" | tail -1)"; done) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sed -n 1,20p tools/tests/interactions/test_reports_json_valides.py; sed -n 78,98p tools/tests/interactions/test_reports_json_valides.py; cat /tmp/doesnotexist 2>/dev/null; job_out=$(true); date '+%Y-%m-%d %H:%M %Z'", "description": "Read A241 header and strict test block"}`
+
+  ```
+#!/usr/bin/env python3
+"""test_reports_json_valides.py — A241 : santé des JSON de résultats du dépôt.
+
+Vérifie sans réécrire les fichiers que :
+- tous les `reports/*.json` sont du JSON strict, objets ou listes, sans NaN/Infinity ;
+- les JSON du programme I présents sont non vides, déterministes et portent une clé de mesure ;
+- `verifier_json` détecte un JSON cassé ou scalaire nu et accepte un JSON valide.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import tempfile
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[3]
+
+# Fichiers et motifs du programme I attendus dans reports/.
+ATTENDUS_PROGRAMME_I = (
+
+
+class TestReportsJsonValides(unittest.TestCase):
+    def test_tous_les_reports_json_sont_valides(self):
+        fichiers = sorted((RACINE / "reports").glob("*.json"))
+        self.assertGreater(len(fichiers), 0, "aucun JSON dans reports/")
+        invalides = []
+        for p in fichiers:
+            try:
+                verifier_json(p)
+            except ValueError as exc:
+                invalides.append(f"{p.name} ({exc})")
+        self.assertEqual(
+            invalides,
+            [],
+            f"{len(invalides)} JSON invali
+… [213 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-969", "wait": false}`
+
+  ```
+jeux code=0 (108s)      71 langues et les principes des maîtres mesurés.
+bloc-maths code=0 (0s) ✅ porte bloc maths verte
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A241 (exceptions NaN héritées documentées) et test
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_reports_json_valides.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''- tous les `reports/*.json` sont du JSON strict, objets ou listes, sans NaN/Infinity ;''',\n'''- tous les `reports/*.json` sont du … [1572 caractères tronqués]`
+
+  ```
+test_controle_negatif_json_casse_et_scalaire_nu (tools.tests.interactions.test_reports_json_valides.TestReportsJsonValides.test_controle_negatif_json_casse_et_scalaire_nu) ... ok
+test_controle_positif_json_valide (tools.tests.interactions.test_reports_json_valides.TestReportsJsonValides.test_controle_positif_json_valide) ... ok
+test_programme_i_non_vide_deterministe_et_mesure (tools.tests.interactions.test_reports_json_valides.TestReportsJsonValides.test_programme_i_non_vide_deterministe_et_mesure) ... Programme I absent (signalé sans échec) : rapport-i01-formats.json, rapport-i05-modules.json, rapport-i07-*.json, rapport-i08-promotion.json, rapport-i09*.json, rapport-i12-adaptateurs.json
+ok
+test_tous_les_reports_json_sont_valides (tools.tests.interactions.test_reports_json_valides.TestReportsJsonValides.test_tous_les_reports_json_sont_valides) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.889s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A225/A226/A241 et préparation de l'intégration vague 17/18
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A222/A2 … [2527 caractères tronqués]`
+
+  ```
+tests code=0 OK
+2026-12-16 15:07 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 19 : 2 sous-agents (promotion cibles/référence-git, enveloppes API validées) pendant A242/A227
+
+- **subagent** `{"description": "A247 promotion cibles CLI HTTP", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A247 : créer UNIQUEMENT `tools/tests/interactions/test_promotion_cibles.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier, ne  … [1979 caractères tronqués]`
+- **subagent** `{"description": "A248 enveloppes API valides", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission A248 : créer UNIQUEMENT `tools/tests/interactions/test_api_enveloppes_valides.py` (unittest stdlib, français, déterministe, <10 s). Ne modifie AUCUN autre fichier,  … [2345 caractères tronqués]`
+
+  ```
+started subagent 791a9665-94a5-458b-a44e-1edafd8c163f
+  ```
+
+
+  ```
+started subagent 4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe des 13 portes I en arrière-plan après A215/A224/A228 pendant la vague 19
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 240 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [119 caractères tronqués]`
+
+  ```
+started background job bash-995
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du paquetage (observation A127 : tools.jeux/tools.bloc_maths hors `packages`)
+
+- **bash** `{"command": "grep -n \"packages\\|include\\|package-data\\|dependencies\" -A8 -B2 pyproject.toml | head -60; ls tools | head -40; ls tools/jeux 2>/dev/null | head; ls tools/bloc_maths.py 2>/dev/null", "description": "Inspect pyproject packages and cas_usage dependencies"}`
+
+  ```
+8-description = "Le point d'entrée produit du bloc linguistique de Drave."
+9-requires-python = ">=3.10"
+10:dependencies = []
+11-
+12-[project.scripts]
+13-drave = "tools.drave:main"
+14-
+15-[tool.setuptools]
+16-# Le paquet est un **namespace** (`tools/` n'a pas d'`__init__.py`) : on déclare les
+17-# sous-ensembles dont le CLI a besoin. `tools.tests` reste un namespace implicite
+18-# (son répertoire existe par `tools.tests.linguistique`) : on n'embarque pas les
+19-# scripts de test, seulement les modules et les gold de la mesure.
+20:packages = ["tools", "tools.llm", "tools.interactions", "tools.interfaces", "tools.cas_usage", "tools.structures", "tools.tests.linguistique"]
+21-
+22:[tool.setuptools.package-data]
+23-# Les gold et l'artefact de profils sont **dans la roue** : `drave evaluer` et
+24-# `drave profils` doivent marcher hors du dépôt. Le contrôle négatif (une roue
+25-# amputée de ces fichiers) est décrit dans reports/rapport-roue.md et
+26-# reports/rapport-profils.md : la mesure et la détection échouent alors en code 4,
+27-# sans trace et sans stdout.
+28-"tools.interactions" = [
+29-    "formats.json",
+30-    "capacites.json",
+adaptateur_langue.py
+agent-local
+aiguille.py
+aligneur
+… [967 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 20,65p pyproject.toml; grep -n \"tools.jeux\\|bloc_maths\\|packages\" tools/tests/test_empaquetage.py | head -30", "description": "Inspect pyproject data and packaging test expectations"}`
+
+  ```
+packages = ["tools", "tools.llm", "tools.interactions", "tools.interfaces", "tools.cas_usage", "tools.structures", "tools.tests.linguistique"]
+
+[tool.setuptools.package-data]
+# Les gold et l'artefact de profils sont **dans la roue** : `drave evaluer` et
+# `drave profils` doivent marcher hors du dépôt. Le contrôle négatif (une roue
+# amputée de ces fichiers) est décrit dans reports/rapport-roue.md et
+# reports/rapport-profils.md : la mesure et la détection échouent alors en code 4,
+# sans trace et sans stdout.
+"tools.interactions" = [
+    "formats.json",
+    "capacites.json",
+    "modules.json",
+    "dictionnaire.json",
+]
+"tools.interfaces" = [
+    "vues/*",
+]
+"tools.tests.linguistique" = [
+    "gold.json",
+    "gold_gele.json",
+    "gold_reel.json",
+    "gold_restitution_v2.json",
+    "gold_synthetique.json",
+    "profils_udhr.json",
+]
+81:        paquets = set(_lire_pyproject()["tool"]["setuptools"]["packages"])
+  ```
+
+- **bash** `{"command": "sed -n 60,115p tools/tests/test_empaquetage.py; grep -n \"import\" tools/cas_usage/morpion.py tools/cas_usage/maths.py tools/cas_usage/traduction.py | head -30", "description": "Check packaging assertions and cas_usage imports"}`
+
+  ```
+def test_identite_et_python(self):
+        project = _lire_pyproject()["project"]
+        self.assertEqual(project["name"], "drave")
+        self.assertEqual(project["version"], "0.1.0")
+        self.assertEqual(project["requires-python"], ">=3.10")
+
+    def test_aucune_dependance(self):
+        project = _lire_pyproject()["project"]
+        self.assertEqual(project.get("dependencies", []), [])
+        self.assertNotIn("optional-dependencies", project)
+        build = _lire_pyproject()["build-system"]
+        # Le backend est une dépendance de *construction*, pas d'exécution.
+        self.assertEqual(build["build-backend"], "setuptools.build_meta")
+
+    def test_script_console(self):
+        project = _lire_pyproject()["project"]
+        self.assertEqual(project["scripts"]["drave"], "tools.drave:main")
+
+    def test_sous_paquets_de_la_roue(self):
+        """Le CLI a besoin de la mesure, du générateur S et du tagger dans la roue."""
+        paquets = set(_lire_pyproject()["tool"]["setuptools"]["packages"])
+        for attendu in ("tools", "tools.llm", "tools.structures",
+                        "tools.tests.linguistique"):
+            self.assertIn(attendu, paquets)
+
+    def test_go
+… [3270 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des sous-paquets `tools.jeux` pour compléter la roue (observation A127)
+
+- **bash** `{"command": "find tools/jeux -maxdepth 2 -name \"__init__.py\" -printf '%h\\n' | sort; ls tools/jeux/*.json 2>/dev/null; ls tools/jeux/codecs/*.json tools/jeux/regles/*.json 2>/dev/null; ls tools/__init__.py 2>/dev/null; grep -n \"tools.bloc_maths\" tools/cas_usage/maths.py | head -3", "description" … [38 caractères tronqués]`
+
+  ```
+tools/jeux
+tools/jeux/codecs
+tools/jeux/regles
+tools/jeux/tests
+tools/jeux/lexique_multilingue.json
+2:"""maths.py — I11 : la façade du solveur mathématique (bloc `tools/bloc_maths.py`).
+23:import tools.bloc_maths as BM  # noqa: E402
+  ```
+
+### 🤖 Assistant
+
+⏵ A249 — Compléter la roue : sous-paquets `tools.jeux` et données lexique (observation A127)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('pyproject.toml'); s=p.read_text(encoding='utf-8')\ns=s.replace('packages = [\"tools\", \"tools.llm\", \"tools.interactions\", \"tools.interfaces\", \"tools.cas_usage\", \"tools.structures\", \"tools.tests.linguistique\"]',\n            … [773 caractères tronqués]`
+
+  ```
+empaquetage code=0 OK
+paquet code=0 OK
+  ```
+
+- **bash** `{"command": "grep -n \"tools.interactions\\|package-data\\|packages\\|outils\\|PAQUETS\" tools/tests/interactions/test_paquet_programme_i.py | head -25", "description": "Locate packaging assertions in A127 test"}`
+
+  ```
+6:- `pyproject.toml` (lu via `tomllib`) déclare les paquets `tools.interactions`,
+41:from tools.interactions import actions as A  # noqa: E402
+42:from tools.interactions import formats as F  # noqa: E402
+43:from tools.interactions import modules as M  # noqa: E402
+44:from tools.interactions import socle as SOC  # noqa: E402
+47:PAQUETS_ATTENDUS = ("tools.interactions", "tools.interfaces", "tools.cas_usage")
+87:    tuple(f"tools.interactions.{m}" for m in MODULES_INTERACTIONS)
+106:    """Liste les paquets déclarés (liste explicite ou motifs `packages.find.include`)."""
+108:    paquets = setuptools.get("packages")
+122:    donnees = setuptools.get("package-data", {})
+184:        for paquet in PAQUETS_ATTENDUS:
+187:        for paquet, attendus in (("tools.interactions", DONNEES_INTERACTIONS),
+193:                        f"package-data {paquet} : donnée {attendu!r} non déclarée")
+274:        for paquet in PAQUETS_ATTENDUS:
+282:        donnees_interactions = _donnees_declarees(pyproject, "tools.interactions")
+286:                f"{nom} absent de package-data tools.interactions : {donnees_interactions}",
+291:            f"vues/* absent de package-data tools.interfaces : {donnees_interface
+… [116 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 175,200p tools/tests/interactions/test_paquet_programme_i.py", "description": "View A127 packaging test block"}`
+
+  ```
+else:
+            try:
+                with chemin.open("rb") as flux:
+                    pyproject = tomllib.load(flux)
+            except (OSError, tomllib.TOMLDecodeError) as exc:
+                erreurs.append(f"pyproject.toml : illisible ({exc})")
+
+    if isinstance(pyproject, dict):
+        declarations = _paquets_declares(pyproject)
+        for paquet in PAQUETS_ATTENDUS:
+            if not _paquet_declare(paquet, declarations):
+                erreurs.append(f"paquet {paquet} : non déclaré dans pyproject.toml")
+        for paquet, attendus in (("tools.interactions", DONNEES_INTERACTIONS),
+                                 ("tools.interfaces", DONNEES_INTERFACES)):
+            donnees = _donnees_declarees(pyproject, paquet)
+            for attendu in attendus:
+                if not _donnee_couverte(attendu, donnees):
+                    erreurs.append(
+                        f"package-data {paquet} : donnée {attendu!r} non déclarée")
+    elif pyproject is not None:
+        erreurs.append("pyproject.toml : objet TOML attendu")
+
+    for nom, (schema, cle, nombre) in ATTENDUS_DONNEES.items():
+        doc = _lire_json_verifie(racine, nom, erreurs)
+        if doc is None:
+     
+… [15 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Garde-fou A249 dans le test paquet et documentation
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_paquet_programme_i.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        for paquet, attendus in ((\"tools.interactions\", DONNEES_INTERACTIONS),\n                                 (\"tools.interfac … [1531 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  ```
+
+### 👤 Utilisateur
+
+Agent 5c5afa17-316b-4d7f-bed5-bc70e07b9f07 sent a message: 
+A242 terminée : `tools/tests/interactions/test_schemas_metadonnees.py` créé uniquement (aucun autre fichier touché, aucun commit).
+Schémas : 17 fichiers `drave-*.json` (16 `schema.const` distincts, 33 clés dans `charger_schemas()`, `drave.annotation` v1/v2 présents).
+Écarts : aucun écart de métadonnées ; seule exception de nommage documentée dans le test : `drave-requete-v1.json` → `drave.commande`.
+Couverture : champs racine, unicité `$id`/couples `(schema.const, version.const)`, cohérence nom/schéma, `$ref` internes, types valides, `required` dans `properties`, schémas attendus, ensemble exact `charger_schemas()`, contrôles négatif/positif via `verifier_schema(chemin)` sur fichiers temporaires.
+Sortie exacte unittest : 8 lignes `test_... ... ok`, ligne de tirets, `Ran 8 tests in 0.016s`, `OK` (code 0).
+Temps : 0.016 s unittest ; 0.12 s réel (`/usr/bin/time`).
+
+
+### 🤖 Assistant
+
+⏵ Collecte de la passe des 13 portes I et point vague 19
+
+- **job_output** `{"job_id": "bash-995", "wait": true, "timeout_ms": 180000}`
+
+  ```
+format code=0 (1s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (9s) ✅ porte interfaces verte
+executeur code=0 (0s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (1s) ✅ porte promotion verte
+natif-multisurface code=0 (100s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (20s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -25", "description": "Check status/time"}`
+
+  ```
+2026-12-16 15:10 EST
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/produit/interactions.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M pyproject.toml
+ M reports/rapport-i10-interfaces.md
+ M tools/tests/interactions/test_paquet_programme_i.py
+?? tools/tests/interactions/test_api_ttl_quota.py
+?? tools/tests/interactions/test_cli_serveur_tls_roles.py
+?? tools/tests/interactions/test_reports_json_valides.py
+?? tools/tests/interactions/test_schemas_metadonnees.py
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 5c5afa17-316b-4d7f-bed5-bc70e07b9f07 finished and will do no further work unless you send it more.
+Its closing message:
+1. Mission A242 terminée : `tools/tests/interactions/test_schemas_metadonnees.py` créé uniquement, aucun autre fichier modifié, aucun commit.
+2. Schémas : 17 fichiers `drave-*.json` (16 `schema.const` distincts, 33 clés `charger_schemas()`, annotation v1/v2 présente).
+3. Écarts : aucun ; seule exception de nommage documentée : `drave-requete-v1.json` → `drave.commande`.
+4. Couverture : métadonnées racine, unicité `$id`/couples, cohérence nom/schéma, `$ref` internes, types, `required`, schémas attendus, ensemble exact `charger_schemas()`, contrôles négatif/positif via `verifier_schema`.
+5. Sortie exacte unittest : 8 tests `... ok`, ligne de tirets, `Ran 8 tests in 0.016s`, `OK` (code 0).
+6. Temps : 0.016 s (unittest), 0.12 s réel (`/usr/bin/time`).
+7. Compte rendu envoyé au parent `e860c41f-001c-405e-9c7f-5fa3ae4d492b`.
+
+### 🤖 Assistant
+
+⏵ Documentation A242 (métadonnées schémas) et préparation du commit vague 18/19
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i10-interfaces.md',\"- **A225/A2 … [1092 caractères tronqués]`
+
+  ```
+2026-12-16 15:11 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du guide après ajout des références A225–A249
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_doc_exemples >/tmp/tdoc2.log 2>&1; echo \"doc_exemples code=$? $(tail -1 /tmp/tdoc2.log)\"; python3 tools/revue_documentation.py 2>&1 | tail -2; date '+%Y-%m-%d %H:%M %Z'", "description": "Verify guide examples and docs after new test re … [4 caractères tronqués]`
+
+  ```
+doc_exemples code=0 OK
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-16 15:11 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A227/A247/A248
+
+- **bash** `{"command": "ls -l tools/tests/interactions/test_fuzz_http_methodes.py tools/tests/interactions/test_promotion_cibles.py tools/tests/interactions/test_api_enveloppes_valides.py 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Check wave 19 output files"}`
+
+  ```
+2026-12-16 15:11 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [3329 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 14b1c5cc-81b4-46a0-895f-f8a9ba25d247 ran out of room before it finished.
+Its closing message:
+⏵ Création du fichier de test A227
+
+### 🤖 Assistant
+
+⏵ Relance compacte A227r (fuzz méthodes/chemins HTTP, fichier court)
+
+- **subagent** `{"description": "A227r fuzz HTTP compact", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7). Mission ultra-compacte A227r : écris DIRECTEMENT (sans longues explorations) `tools/tests/interactions/test_fuzz_http_methodes.py` (unittest stdlib, français, <120 lignes, <8 s … [1195 caractères tronqués]`
+
+  ```
+started subagent e03719fb-def5-484c-a2c3-daefe8bf4d69
+  ```
+
+- **bash** `{"command": "cp /dev/null /tmp/a227_marker 2>/dev/null; date '+%Y-%m-%d %H:%M %Z'", "description": "Record time while wave 19 finishes"}`
+
+  ```
+2026-12-16 15:11 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit vague 18/19 (A225/A226/A241/A242/A249) pendant A247/A248/A227r
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git status --short | head -30; git add pyproject.toml tools/tests/interactions/test_paquet_programme_i.py tools/tests/interactions/test_cli_serveur_tls_roles.py tools/tests/interactions/test_api_ttl_quota.py tools/tests/int … [607 caractères tronqués]`

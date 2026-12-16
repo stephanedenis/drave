@@ -353,3 +353,121 @@ a
 No files found
   ```
 
+### 🤖 Assistant
+
+⏵ Création du fichier de test TTL, quota et persistance.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_ttl_quota.py", "content": "#!/usr/bin/env python3\n\"\"\"test_api_ttl_quota.py — A226 : TTL des sessions, quota et persistance après expiration.\n\nTests HTTP sur serveur éphémère (`127.0.0.1:0`, sans je … [22753 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_ttl_quota.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la suite de tests TTL, quota et persistance.
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS_REEL=%e s' python3 -m unittest tools.tests.interactions.test_api_ttl_quota -v", "description": "Lancer le test TTL/quota en mode verbeux", "timeoutMs": 30000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_01_ttl_interaction_expiration_et_lister (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_01_ttl_interaction_expiration_et_lister) ... ok
+test_02_ttl_executeur_executer_annuler_audit (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_02_ttl_executeur_executer_annuler_audit) ... ok
+test_03_ttl_invalide_refus_nomme_sans_500 (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_03_ttl_invalide_refus_nomme_sans_500) ... ok
+test_04_quota_reset_apres_fenetre_et_identites (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_04_quota_reset_apres_fenetre_et_identites) ... ok
+test_05_persistance_purge_et_redemarrage (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_05_persistance_purge_et_redemarrage) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.579s
+
+OK
+TEMPS_REEL=1.81 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage mineur du helper HTTP, puis nouvelle validation exacte.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_ttl_quota.py", "old_string": "        port = self.port_courant if port is None else port\n        entetes_envoyes = dict(entetes or {})", "new_string": "        if port is None:\n            self.fail(\" … [72 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_api_ttl_quota.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Revalidation exacte de la commande demandée et contrôle du fichier créé.
+
+- **bash** `{"command": "/usr/bin/time -f 'TEMPS_REEL=%e s' python3 -m unittest tools.tests.interactions.test_api_ttl_quota -v", "description": "Rejouer la suite TTL/quota et mesurer le temps", "timeoutMs": 30000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+[stderr]
+test_01_ttl_interaction_expiration_et_lister (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_01_ttl_interaction_expiration_et_lister) ... ok
+test_02_ttl_executeur_executer_annuler_audit (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_02_ttl_executeur_executer_annuler_audit) ... ok
+test_03_ttl_invalide_refus_nomme_sans_500 (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_03_ttl_invalide_refus_nomme_sans_500) ... ok
+test_04_quota_reset_apres_fenetre_et_identites (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_04_quota_reset_apres_fenetre_et_identites) ... ok
+test_05_persistance_purge_et_redemarrage (tools.tests.interactions.test_api_ttl_quota.TestApiTtlQuota.test_05_persistance_purge_et_redemarrage) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.580s
+
+OK
+TEMPS_REEL=1.81 s
+  ```
+
+- **bash** `{"command": "git status --short -- tools/tests/interactions/test_api_ttl_quota.py && wc -l tools/tests/interactions/test_api_ttl_quota.py", "description": "Vérifier le statut et la taille du fichier cible", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+?? tools/tests/interactions/test_api_ttl_quota.py
+481 tools/tests/interactions/test_api_ttl_quota.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Transmission du rapport complet au parent, sans commit ni autre modification.
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A226 terminée — 1 seul fichier créé : `tools/tests/interactions/test_api_ttl_quota.py` (untracked, 481 lignes). Aucun autre fichier modifié, aucun commit.\n\nCommande vérifiée : `python3 -m unittest tools.tests.interactions.tes … [3251 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Rapport final A226 : test créé et validé, aucun commit.
+
+Fichier créé uniquement : `tools/tests/interactions/test_api_ttl_quota.py` (untracked, 481 lignes). Aucun autre fichier modifié, aucun commit.
+
+### Scénarios testés
+1. **TTL interaction** : `session.creer` avec `ttl_s=0.15` → 200 + `session_id` ; audit immédiat → 200 ; attente 0,25 s ; audit → 422 `SESSION_EXPIREE` ; `session.lister` sans la session ; contrôle `ttl_s=3600` → audit 200 et session listée.
+2. **TTL exécuteur** : 3 sessions `ttl_s=0.15`, attente 0,25 s ; `session.executer`, `session.annuler`, `session.audit` → 422 `SESSION_EXPIREE` ; aucune dans `session.lister`.
+3. **TTL invalide** : `0`, `-0.1`, `10**400` → refus nommé `CONFIG_INVALIDE` (ou `PARAMS_INVALIDE`), HTTP 400/422, jamais 500.
+4. **Quota** : `limite_requetes=2, fenetre_s=0.2` ; 2 GET santé → 200, 3ᵉ → 429 `QUOTA_DEPASSE` + `Retry-After` ; 4ᵉ immédiat (contrôle négatif) → 429 ; attente 0,25 s ; 2 GET → 200 puis 3ᵉ → 429. Sous-test avec deux jetons/identités : compteurs indépendants.
+5. **Persistance** : session courte expirée + session longue ; audit expiré → 422 `SESSION_EXPIREE` et sauvegarde ; fichier sessions en `0600` sans la session expirée ; arrêt ; redémarrage sur le même fichier : audit court → 422 `SESSION_INCONNUE`, `session.lister` sans la session expirée, session longue toujours auditée 200.
+
+### Timings
+- TTL court : 0,15 s ; attente expiration : 0,25 s.
+- Fenêtre quota : 0,2 s ; attente reset : 0,25 s.
+- Durée unittest : **1,580 s** ; temps réel mesuré : **1,81 s** (< 10 s).
+
+### Sortie exacte
+```text
+test_01_ttl_interaction_expiration_et_lister ... ok
+test_02_ttl_executeur_executer_annuler_audit ... ok
+test_03_ttl_invalide_refus_nomme_sans_500 ... ok
+test_04_quota_reset_apres_fenetre_et_identites ... ok
+test_05_persistance_purge_et_redemarrage ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.580s
+
+OK
+```
+
+### Écarts
+Aucun bug produit dans le périmètre testé : expiration respectée, quota réinitialisé, aucune réponse 500/Traceback, aucune session expirée ressuscitée. Nuance hors test : sans requête après expiration avant arrêt, le snapshot disque conserve l’entrée expirée (purge paresseuse) ; au redémarrage elle reste refusée (`SESSION_EXPIREE` puis `SESSION_INCONNUE`) et n’est jamais réactivée.
+

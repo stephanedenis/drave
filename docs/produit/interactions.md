@@ -208,7 +208,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_parcours_complet tools.tests.interactions.test_format_xml_securite \
   tools.tests.interactions.test_artefacts_socle tools.tests.interactions.test_shell_typed_etendu \
   tools.tests.interactions.test_api_socle_corrompu tools.tests.interactions.test_cli_serveur \
-  tools.tests.interactions.test_fuzz_validation_schemas \
+  tools.tests.interactions.test_fuzz_validation_schemas tools.tests.interactions.test_cli_serveur_tls_roles \
+  tools.tests.interactions.test_api_ttl_quota tools.tests.interactions.test_reports_json_valides tools.tests.interactions.test_schemas_metadonnees \
   tools.tests.interactions.test_socle_sidecar tools.tests.interactions.test_fuzz_formats_nouveaux \
   tools.tests.interactions.test_paquet_programme_i tools.tests.interactions.test_cli_sessions_typed \
   tools.tests.interactions.test_concurrence_promotion tools.tests.interactions.test_fuzz_commandes \
