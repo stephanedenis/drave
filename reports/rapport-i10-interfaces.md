@@ -109,6 +109,12 @@ python3 -m tools.interfaces.mesure_interfaces --mesure reports/i10-interfaces.js
   ; session HTTP interaction→exécuteur→annulation→audit→refus) ; il a révélé un faux positif de
   détection HTML sur un JSON contenant `<html>`, corrigé dans `formats.py` (détection par préfixe).
 
+- **A116/A118/A122 (16/12)** : `test_ui_exemples_http.py` (5 tests, 0,6 s) : les 9 exemples
+  d'`app.js` envoyés en HTTP réel → 8 `ok`, traduction `TRADUCTION_NON_FIDELE` 422, formats
+  markdown/xml/csv dans `sante`, session_id, 2 refus négatifs ; `test_api_socle_promotion.py`
+  (3 tests, 2,3 s) : socle→candidats→promotion→DEJA_PRESENT→VERSION_DICTIONNAIRE→diff→
+  persistance JSONL/redémarrage, 401/OBJET_INCONNU/CIBLE_INVALIDE ; **A122** commande console
+  `--json diagnostic` (statut ok, 16/16, test CLI).
 - **A113 (16/12)** : `test_integration_formats_cli.py` (4 tests, 5,7 s, **33 sous-processus
   CLI**, 39 vérifications) : pour les 6 formats, `rendre` → `lire --format` → `miroir` →
   `detecte` (24 appels), auto-détection sans `--format` (6), parité CLI↔`commandes.executer`

@@ -22197,3 +22197,18 @@ pas 12800 · perte 0.0168 · 2177s
 ⏵ Attente (5 min) — fin des SFT finaux
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; for f in work/n1-neural/logs/sft_q28_nat_grand_continue_mix.log work/n1-neural/logs/sft_q28_nat_grand_mix_lr1e4.log; do echo \"$(basename $f): $(tail -1 $f)\"; done; ps -eo  … [131 caractères tronqués]`
+
+  ```
+14:12:39
+[2026-12-16 13:17:49] reel0 : fin
+[2026-12-16 13:17:49] === chaîne réelle : fin ===
+[2026-12-16 13:31:13] === chaîne naturelle finale : début ===
+[2026-12-16 13:31:13] final1 : début
+[2026-12-16 13:31:13] final0 : début
+[2026-12-16 14:08:55] sft q28_nat_grand_continue_mix ok
+sft_q28_nat_grand_continue_mix.log: {"sortie": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt", "pas": 16000, "lr": 5e-05, "duree_s": 2255.5}
+sft_q28_nat_grand_mix_lr1e4.log: pas 14500 · perte 0.0784 · 2470s
+  48243       41:26 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-neural/corpus_naturel_grand/train_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat_grand_mix_lr1e4_16000.pt --pas 16000 --lr 1e-4 --seed 1 --device cuda --maxlen 272
+  87726       03:44 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --data work/n1-neural/corpus_naturel_grand/test.jsonl --json work/n1-neural/evals/q28_nat_grand_continue_mix_naturel.json --max-octets 280 --device cuda --limite 500
+  ```
+

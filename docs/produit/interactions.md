@@ -166,6 +166,7 @@ done
 python3 -m tools.interfaces.mesure_perf --porte
 python3 -m tools.interfaces.mesure_concurrence --porte
 python3 -m tools.interactions.diagnostic --porte
+python3 -m tools.interfaces.console --json diagnostic
 python3 -m tools.interfaces.catalogue --porte
 python3 -m tools.interfaces.audit_securite --porte
 # ou les tests seuls
@@ -191,7 +192,8 @@ python3 -m unittest tools.tests.interactions.test_formats tools.tests.interactio
   tools.tests.interactions.test_machine_interaction tools.tests.interactions.test_hotes_reseau \
   tools.tests.interactions.test_chaines_promotion tools.tests.interactions.test_fuzz_http \
   tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations \
-  tools.tests.interactions.test_concurrence_sessions
+  tools.tests.interactions.test_concurrence_sessions tools.tests.interactions.test_ui_exemples_http \
+  tools.tests.interactions.test_api_socle_promotion
 ```
 
 Validation des schémas : `python3 -m tools.interactions.validation --liste` ou

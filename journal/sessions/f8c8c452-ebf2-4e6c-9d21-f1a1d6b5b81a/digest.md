@@ -328,3 +328,10 @@ test_ui_exemples.py
 test_validation_schemas.py
   ```
 
+- **bash** `{"command": "python3 - <<'PY'\nimport random, json, sys, csv, io\nfrom tools.interactions import formats as F\n\ndef canon(r):\n    return json.dumps(r, sort_keys=True, ensure_ascii=False)\n\ncands = [\n    \"\\x00\",\n    \"type,valeur\\nTITRE,a\\x00b\\n\",\n    \"type,valeur\\nTITRE,a\\rb\\n\",\n  … [3205 caractères tronqués]`
+
+  ```
+probe done
+random probe done
+  ```
+

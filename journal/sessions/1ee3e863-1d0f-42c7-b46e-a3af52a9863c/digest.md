@@ -524,3 +524,134 @@ mauvaise cmd: 400 refus {'code': 'COMMANDE_INCONNUE', 'message':
 … [33 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du test A116 des 9 exemples UI via API HTTP
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_ui_exemples_http.py", "content": "#!/usr/bin/env python3\n\"\"\"test_ui_exemples_http.py — A116 : les 9 exemples embarqués dans l'UI via l'API HTTP.\n\nLes requêtes d'exemple définies dans `tools/interfaces/ … [17314 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_ui_exemples_http.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_ui_exemples_http.py", "old_string": "                        f\"bouton={bouton!r} : attendu HTTP 200 pour statut 'ok', \"\n                        f\"obtenu {statut_http}\")\n                    self.click_o … [210 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_ui_exemples_http.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du test unittest demandé et chronométrage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && start=$(date +%s.%N); python3 -m unittest tools.tests.interactions.test_ui_exemples_http -v; rc=$?; end=$(date +%s.%N); echo \"EXIT=$rc\"; python3 -c \"print(f'TEMPS={float($end)-float($start):.3f}s')\"; exit $rc", "description": "Ru … [39 caractères tronqués]`
+
+  ```
+EXIT=1
+TEMPS=0.845s
+[stderr]
+test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) ... 
+  test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) (bouton='exemple-format') ... FAIL
+  test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) (bouton='exemple-action') ... FAIL
+  test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) (bouton='exemple-morpion') ... FAIL
+  test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) (bouton='exemple-maths') ... FAIL
+  test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) (bouton='exemple-traduction') ... FAIL
+  test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http
+… [12190 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_ui_exemples_http.py", "old_string": "                    r'commande\\s*:\\s*' + re.escape(json.dumps(requete[\"commande\"]))\n                    + r'\\b',", "new_string": "                    r'commande\\s* … [95 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_ui_exemples_http.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance du test après correction de la regex de correspondance app.js
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && start=$(date +%s.%N); python3 -m unittest tools.tests.interactions.test_ui_exemples_http -v; rc=$?; end=$(date +%s.%N); echo \"EXIT=$rc\"; python3 -c \"print(f'TEMPS={float($end)-float($start):.3f}s')\"; exit $rc", "description": "Re … [41 caractères tronqués]`
+
+  ```
+EXIT=0
+TEMPS=0.833s
+[stderr]
+test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) ... ok
+test_02_ui_sans_innerhtml_ni_url_externe (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_02_ui_sans_innerhtml_ni_url_externe) ... ok
+test_03_les_neuf_exemples_via_http (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_03_les_neuf_exemples_via_http) ... ok
+test_04_sante_et_format_lire_nouveaux_formats (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_04_sante_et_format_lire_nouveaux_formats) ... ok
+test_05_controle_negatif_refus_nommes (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_05_controle_negatif_refus_nommes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.605s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l’état git et absence de modification hors du fichier attendu
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && git diff --stat && ls -l tools/tests/interactions/test_ui_exemples_http.py", "description": "Confirm only new test file was created"}`
+
+  ```
+MM docs/pilotage/en-cours.md
+MM docs/pilotage/plan-interactions.md
+M  docs/produit/interactions.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/6024af30-8450-46b8-861f-924674e43124/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/c6596fe8-9499-42bb-b003-c50668795c0a/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md
+MM journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M  reports/rapport-i10-interfaces.md
+M  reports/rapport-i12-adaptateurs.md
+M  tools/interfaces/serveur.py
+A  tools/tests/interactions/test_concurrence_sessions.py
+A  tools/tests/interactions/test_integration_formats_cli.py
+A  tools/tests/interactions/test_serveur_ameliorations.py
+?? journal/sessions/1ee3e863-1d0f-42c7-b46e-a3af52a9863c/
+?? journal/sessions/6024af30-8450-46b8-861f-924674e43124/digest.md
+?? journal/sessions/c6596fe8-9499-42bb-b003-c50668795c0a/digest.md
+?? journal/sessions/cc104d78-594c-4c62-adb1-369b18435551/
+?? journal/sessions/e3e4d00f-3136-4c4e-be42-034d3709b4d1/di
+… [958 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && stat -c '%a %n' tools/tests/interactions/test_ui_exemples.py tools/tests/interactions/test_api_contrats.py tools/tests/interactions/test_ui_exemples_http.py", "description": "Compare test file permissions"}`
+
+  ```
+644 tools/tests/interactions/test_ui_exemples.py
+600 tools/tests/interactions/test_api_contrats.py
+600 tools/tests/interactions/test_ui_exemples_http.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat autoporteur à l’agent parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A116 terminé — fichier créé UNIQUEMENT : tools/tests/interactions/test_ui_exemples_http.py (aucun autre fichier modifié par moi, aucun commit).\n\nContenu : unittest stdlib, français, déterministe, serveur éphémère 127.0.0.1:0 sans jet … [2150 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+Mission A116 terminée.
+
+- **Fichier créé uniquement** : `tools/tests/interactions/test_ui_exemples_http.py` (aucun autre fichier modifié, aucun commit).
+- **9 exemples testés** via `POST /api/v1/commande` sur serveur éphémère `127.0.0.1:0` sans jeton, avec socle/sessions temporaires :
+  - 8 exemples → HTTP 200, `schema="drave.reponse"`, `statut="ok"` ;
+  - `exemple-traduction` (mode natif) → cas documenté HTTP 422, `statut="refus"`, code `TRADUCTION_NON_FIDELE`.
+- **Contrôles complémentaires** : correspondance statique exacte avec `app.js`, absence d’`innerHTML`/URL externe, formats `markdown`/`xml`/`csv` présents dans `sante`, `format.lire` markdown `ok`, `session_id` présent, contrôle négatif commande inconnue → HTTP 400 `COMMANDE_INCONNUE` et format inexistant → HTTP 422 `FORMAT_INCONNU`, arrêt propre du serveur et restauration de `C.configurer`.
+- **Sortie exacte** (`python3 -m unittest tools.tests.interactions.test_ui_exemples_http -v`) : `Ran 5 tests in 0.605s` — `OK`.
+- **Temps total mesuré** : 0.833 s (<10 s).
+- **Écarts** : aucun.
+

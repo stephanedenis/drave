@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 14:25 EST
+- **Heartbeat** : 2026-12-16 14:35 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -230,3 +230,7 @@
 ## Vague 6 — A109/A110/A113 intégrés (14:25)
 
 - A109 concurrence sessions 6 tests 0,36 s (80 sessions, 32 événements, 8 exécutions, max_sessions 3/5) ; A110 serveur (queue 128, Origin http+https, 7 tests) ; A113 CLI 6 formats (33 appels, 4 tests).
+
+## Vague 7 — A116/A118/A122/A123 intégrés (14:35)
+
+- A116 UI exemples HTTP (5 tests) ; A118/A123 socle+promotion HTTP avec sidecar dictionnaire actif (3 tests, DEJA_PRESENT, VERSION_DICTIONNAIRE, redémarrage) ; A122 console `diagnostic` (16/16, test CLI).

@@ -67,8 +67,49 @@ def configurer(*, socle_path: str | None = None, store: SES.SessionStore | None 
         _STORE = SES.SessionStore()
 
 
+def _chemin_dictionnaire_actif() -> pathlib.Path | None:
+    if not _SOCLE_PATH:
+        return None
+    p = pathlib.Path(_SOCLE_PATH)
+    return p.with_name(p.name + ".dico.json")
+
+
+def _lire_dictionnaire_actif() -> dict | None:
+    chemin = _chemin_dictionnaire_actif()
+    if chemin is None or not chemin.exists():
+        return None
+    try:
+        d = json.loads(chemin.read_text(encoding="utf-8"))
+        SOC.valide_dictionnaire(d)
+        return d
+    except (OSError, json.JSONDecodeError, ValueError, SOC.Refus):
+        return None
+
+
+def _ecrire_dictionnaire_actif(dictionnaire: dict) -> None:
+    chemin = _chemin_dictionnaire_actif()
+    if chemin is None or not isinstance(dictionnaire, dict):
+        return
+    SOC.valide_dictionnaire(dictionnaire)
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    tmp = chemin.with_name(chemin.name + f".tmp.{os.getpid()}")
+    texte = json.dumps(dictionnaire, ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":")) + "\n"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(texte)
+        f.flush()
+        os.fsync(f.fileno())
+    os.chmod(tmp, 0o600)
+    os.replace(tmp, chemin)
+
+
 def _socle() -> SOC.Socle:
-    return SOC.Socle(chemin=_SOCLE_PATH) if _SOCLE_PATH else SOC.Socle()
+    if not _SOCLE_PATH:
+        return SOC.Socle()
+    dico = _lire_dictionnaire_actif()
+    if dico is not None:
+        return SOC.Socle(dictionnaire=dico, chemin=_SOCLE_PATH)
+    return SOC.Socle(chemin=_SOCLE_PATH)
 
 
 def _params(params: Any, requis: tuple[str, ...] = (), optionnels: tuple[str, ...] = ()) -> dict:
@@ -258,9 +299,12 @@ def _cmd_promotion_promouvoir(p: dict) -> dict:
             r = s.enregistrer(t)
             if not r["ok"]:
                 return r
-        return PRO.promouvoir(s, p["ecart"], p["fait"], cible=p.get("cible", "nipada"),
-                              reference_git=p.get("reference_git"),
-                              min_contenus=p.get("min_contenus", 2))
+        res = PRO.promouvoir(s, p["ecart"], p["fait"], cible=p.get("cible", "nipada"),
+                             reference_git=p.get("reference_git"),
+                             min_contenus=p.get("min_contenus", 2))
+        if res.get("ok") and isinstance(res.get("dictionnaire"), dict):
+            _ecrire_dictionnaire_actif(res["dictionnaire"])
+        return res
 
 
 def _cmd_socle_lire(p: dict) -> dict:

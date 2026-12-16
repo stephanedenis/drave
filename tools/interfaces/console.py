@@ -23,6 +23,7 @@ import sys
 from typing import Any
 
 from tools.interfaces import commandes as C
+from tools.interactions import diagnostic as DIAG
 
 
 class ParserUsage(argparse.ArgumentParser):
@@ -67,7 +68,8 @@ def construire_parseur() -> argparse.ArgumentParser:
     sous = ap.add_subparsers(dest="commande", required=False)
 
     for nom, aide in (("sante", "état du service et listes déclarées"),
-                      ("version", "version"), ("capacites", "formats, capacités, modules")):
+                      ("version", "version"), ("capacites", "formats, capacités, modules"),
+                      ("diagnostic", "diagnostic de santé du programme I")):
         sous.add_parser(nom, help=aide, parents=[commun])
 
     fmt = sous.add_parser("format", help="lire, rendre, miroir ou détecter un format",
@@ -438,6 +440,13 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
     return None
 
 
+def _reponse_diagnostic() -> dict:
+    d = DIAG.diagnostic()
+    return {"schema": "drave.reponse", "version": 1, "commande": "diagnostic",
+            "statut": "ok" if d["ok"] else "erreur", "resultat": d, "rsn": None,
+            "refus": None, "trace": [], "cout": {}}
+
+
 def _humain(reponse: dict) -> None:
     statut = reponse["statut"]
     if statut != "ok":
@@ -489,6 +498,8 @@ def _executer(args: argparse.Namespace) -> int:
                  jetons_fichier=args.jetons_fichier, cert=args.cert, cle=args.cle,
                  hotes_supplementaires=hotes)
         return 0
+    if args.commande == "diagnostic":
+        return _sortir(args, _reponse_diagnostic())
     req = _construire_requete(args)
     rep = C.executer(req)
     return _sortir(args, rep)
@@ -538,6 +549,9 @@ def shell(json_mode: bool = False) -> int:
             continue
         if json_mode:
             print(f"  [json] {ligne}", file=sys.stderr)
+        if args.commande == "diagnostic":
+            _sortir(args, _reponse_diagnostic())
+            continue
         req = _construire_requete(args)
         rep = C.executer(req)
         _sortir(args, rep)

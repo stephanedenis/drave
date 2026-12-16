@@ -38,6 +38,16 @@ le token **en suffixe** (`noyau.structures` ou `nipada.contenus`) : tous les ind
 restent valides, donc les objets de `D_i` se décodent encore avec `D_i`, et le ré-encodage sur
 `D_{i+1}` est vérifié avant toute promotion.
 
+## A123 — dictionnaire actif persisté côté routeur (16/12)
+
+`commandes.py` persiste le dictionnaire promu dans un **sidecar** `socle.jsonl.dico.json`
+(écriture atomique `tmp`+`fsync`+`replace`, mode `0600`) quand `--socle` / `DRAVE_SOCLE` est
+utilisé ; `_socle()` le recharge ensuite à chaque commande. Conséquences vérifiées par
+`test_api_socle_promotion.py` (3 tests, 2,3 s) : après `promotion.promouvoir dragon`,
+`socle.version` rend la version D1 ; re-promouvoir `dragon` → **`DEJA_PRESENT`** ; décoder un
+objet D0 avec D1 → **`VERSION_DICTIONNAIRE`** ; redémarrage serveur → D1 conservé ; JSONL
+toujours en `0600`. Sans `--socle`, la promotion reste sans persistance (limite nommée).
+
 ## A94 — chaîne de promotions D0→D3 (16/12)
 
 `test_chaines_promotion.py` (**3 tests, 0,34 s**) : corpus déterministe de **14 textes**,

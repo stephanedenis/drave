@@ -31,6 +31,19 @@ class TestDiagnostic(unittest.TestCase):
     def test_porte(self):
         self.assertEqual(D.porte(), 0)
 
+    def test_commande_console_diagnostic(self):
+        import json, subprocess
+        r = subprocess.run([sys.executable, "-m", "tools.interfaces.console", "--json",
+                            "diagnostic"], capture_output=True, text=True, timeout=20,
+                           cwd=str(RACINE))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        rep = json.loads(r.stdout)
+        self.assertEqual(rep["schema"], "drave.reponse")
+        self.assertEqual(rep["commande"], "diagnostic")
+        self.assertEqual(rep["statut"], "ok")
+        self.assertTrue(rep["resultat"]["ok"])
+        self.assertGreaterEqual(rep["resultat"]["n_ok"], 12)
+
     def test_dictionnaire_invalide_refuse(self):
         self.assertTrue(D._refus_dictionnaire_invalide())
 

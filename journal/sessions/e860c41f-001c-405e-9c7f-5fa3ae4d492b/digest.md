@@ -15843,3 +15843,495 @@ Temps mesuré : 0.362 s unittest (0.52 s réel avec /usr/bin/time), bien < 10 s.
 ⏵ Intégration A109/A110/A113 (concurrence sessions, serveur, CLI 6 formats) et commit
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('reports/rapport-i12-adaptateurs.md',\"## Ce qui  … [2806 caractères tronqués]`
+
+  ```
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+TypeError: rep() takes 3 positional arguments but 4 were given
+[still running after 60000ms; moved to background job bash-656]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Background subagent c6596fe8-9499-42bb-b003-c50668795c0a finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Test A109 validé et rapport transmis au parent
+
+Mission A109 terminée.
+
+- **Fichier créé uniquement** : `tools/tests/interactions/test_concurrence_sessions.py`
+- **Aucun autre fichier modifié**, **aucun commit**.
+- **Bugs produit** : aucun détecté.
+
+**Dispositif**
+- 8 threads × 10 créations = **80 créations** (interaction/executeur mêlés, permissions variées, `max_sessions=128`, fichier temporaire) : 80/80 ok, 80 ids uniques, 0 exception, fichier 0600, JSON valide, permissions/genres conservés, 80 sessions après rechargement.
+- Session d'interaction partagée : 8 threads × 4 événements = **32 événements** (16 demandes ok, 16 refus nommés), audit cohérent (`>= ok + refus`), snapshot rechargé, état courant avec parent existant et empreinte non vide.
+- Session d'exécuteur partagée : 8 threads × 1 `morpion.jouer` (cases 0..7) = **8 exécutions**, `execution_id` uniques pour les succès, refus `PRECONDITION_FAUSSE` nommés, audit cohérent, annulation d'un succès ok, rechargement cohérent (état + journal).
+- Contrôles négatifs : sessions inconnue/fermée → `SESSION_INCONNUE`, permission retirée → `PERMISSION_REFUSEE`, `max_sessions=3` avec 5 threads → 3 ok et 2 `TROP_DE_SESSIONS`.
+
+**Vérification exacte**
+```text
+test_creations_concurrentes_80_sessions (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_creations_concurrentes_80_sessions) ... ok
+test_evenements_concurrents_session_interaction (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_evenements_concurrents_session_interaction) ... ok
+test_executions_concurrentes_session_executeur (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_executions_concurrentes_session_executeur) ... ok
+test_max_sessions_concurrent (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_max_sessions_concurrent) ... ok
+test_permission_refusee (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_permission_refusee) ... ok
+test_session_inconnue_et_fermee (tools.tests.interactions.test_concurrence_sessions.TestConcurrenceSessions.test_session_inconnue_et_fermee) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.362s
+
+OK
+```
+Temps réel : **0,52 s** (< 10 s). 5 répétitions supplémentaires : OK.
+
+### 🤖 Assistant
+
+⏵ Correction des notes A109/A110/A113 (sans 4e argument) et collecte des portes produit/jeux
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/plan-interactions.md',\"**Vague 6  … [1040 caractères tronqués]`
+
+  ```
+1977 docs/pilotage/en-cours.md
+  revue de documentation · 1098 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **job_output** `{"job_id": "bash-646", "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ A122 — Sous-commande console `diagnostic` (module A26) sans toucher au serveur
+
+- **bash** `{"command": "grep -n \"add_parser(\\\"sante\\\"\\|add_parser(\\\"version\\\"\\|add_parser(\\\"capacites\\\"\\|cmd == \\\"sante\\\"\\|cmd == \\\"version\\\"\\|cmd == \\\"capacites\\\"\" tools/interfaces/console.py; sed -n 120,180p tools/interfaces/console.py; sed -n 235,265p tools/interfaces/console. … [71 caractères tronqués]`
+
+  ```
+176:    p = ssoc.add_parser("version", parents=[commun])
+    p.add_argument("surface")
+    p.add_argument("--niveau", type=int, default=4)
+    p.add_argument("--langue", default=None)
+    p = smor.add_parser("coup", parents=[commun])
+    p.add_argument("--etat", required=True, help="état RSN-jeu en JSON")
+    p.add_argument("--coup", required=True, help="coup (A1, phrase, ou JSON {case})")
+    p = smor.add_parser("decision", parents=[commun])
+    p.add_argument("--etat", required=True, help="état RSN-jeu en JSON")
+    p.add_argument("--mode", default="exact", choices=("exact", "hasard", "heuristique"))
+    p.add_argument("--graine", type=int, default=0)
+
+    mat = sous.add_parser("maths", help="cas d'usage solveur mathématique", parents=[commun])
+    smat = mat.add_subparsers(dest="sous_maths", required=True)
+    p = smat.add_parser("calculer", parents=[commun])
+    p.add_argument("formule")
+    p.add_argument("--variables", default=None, help="objet JSON {nom: valeur}")
+    p = smat.add_parser("deriver", parents=[commun])
+    p.add_argument("formule")
+    p.add_argument("--variable", default="x")
+    p = smat.add_parser("resoudre", parents=[commun])
+    p.add_argument("equation")
+
+… [3912 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 55,120p tools/interfaces/console.py; sed -n 500,545p tools/interfaces/console.py", "description": "Inspect console parser top-level and dispatch"}`
+
+  ```
+def _liste(valeurs: list[list[str]] | None) -> list[str]:
+    """Aplatit une option répétable (`--permission a b --permission c`)."""
+    return [v for groupe in (valeurs or []) for v in groupe]
+
+
+def construire_parseur() -> argparse.ArgumentParser:
+    commun = _commun()
+    ap = ParserUsage(prog="drave-interactions",
+                     description="Console du programme I — formats, actions, modules, interaction.")
+    ap.add_argument("--json", action="store_true", help="sortie JSON canonique")
+    ap.add_argument("--version", action="store_true", help="version")
+    sous = ap.add_subparsers(dest="commande", required=False)
+
+    for nom, aide in (("sante", "état du service et listes déclarées"),
+                      ("version", "version"), ("capacites", "formats, capacités, modules")):
+        sous.add_parser(nom, help=aide, parents=[commun])
+
+    fmt = sous.add_parser("format", help="lire, rendre, miroir ou détecter un format",
+                          parents=[commun])
+    sfmt = fmt.add_subparsers(dest="sous_format", required=True)
+    p = sfmt.add_parser("lire", parents=[commun])
+    p.add_argument("surface")
+    p.add_argument("--format", default=None)
+    p.add_argument(
+… [3820 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 400,500p tools/interfaces/console.py", "description": "Inspect console main execution and output handling"}`
+
+  ```
+if args.ttl is not None:
+                p["ttl_s"] = args.ttl
+            if args.etat is not None:
+                p["etat"] = _json_arg(args.etat, "état")
+            return _requete("session.creer", p)
+        if ss == "lister":
+            return _requete("session.lister", {})
+        if ss == "evenement":
+            return _requete("session.evenement", {
+                "session_id": args.session_id,
+                "evenement": _json_arg(args.evenement, "événement")})
+        if ss == "executer":
+            p = {"session_id": args.session_id,
+                 "action": _json_arg(args.action, "action")}
+            if args.contexte is not None:
+                p["contexte"] = _json_arg(args.contexte, "contexte")
+            return _requete("session.executer", p)
+        if ss == "annuler":
+            return _requete("session.annuler", {
+                "session_id": args.session_id, "execution_id": args.execution_id})
+        if ss == "audit":
+            return _requete("session.audit", {"session_id": args.session_id})
+        if ss == "fermer":
+            return _requete("session.fermer", {"session_id": args.session_id})
+    if cmd == "exec":
+        try:
+            re
+… [3238 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A122 — Commande console `diagnostic` (module A26) et test CLI
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('tools/interfaces/console.py','from tools.interfa … [3468 caractères tronqués]`
+
+  ```
+MISSING tools/interfaces/console.py from tools.interfaces import commandes as C  # noqa: E402
+tests code=1   ✅ porte diagnostic verte : 16/16 contrôles
+
+[stderr]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", line 571, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", line 567, in main
+    return _executer(args)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", line 501, in _executer
+    return _sortir(args, _reponse_diagnostic())
+                         ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/console.py", line 443, in _reponse_diagnostic
+    d = DIAG.diagnostic()
+        ^^^^
+NameError: name 'DIAG' is not defined
+  ```
+
+### 👤 Utilisateur
+
+Agent 1ee3e863-1d0f-42c7-b46e-a3af52a9863c sent a message: 
+A116 terminé — fichier créé UNIQUEMENT : tools/tests/interactions/test_ui_exemples_http.py (aucun autre fichier modifié par moi, aucun commit).
+
+Contenu : unittest stdlib, français, déterministe, serveur éphémère 127.0.0.1:0 sans jeton, socle/sessions temporaires via C.configurer + S.creer_serveur(socle_path=..., sessions_path=...), arrêt propre (shutdown/server_close/join) et restauration de C.configurer (anciens _SOCLE_PATH/_STORE).
+- 9 exemples testés, définis dans le test et contrôlés statiquement contre app.js (bloc du bouton + schema/version/commande/params exacts en littéraux JS/JSON), plus contrôle bref innerHTML/URL externe.
+- POST /api/v1/commande avec Content-Type application/json : 8 exemples rendent HTTP 200 statut ok ; exemple-traduction (mode natif) rend le cas documenté HTTP 422 statut refus code TRADUCTION_NON_FIDELE.
+- Vérifié : réponse JSON valide schema drave.reponse, aucun HTTP 500/400/422 inattendu, aucune trace d'exception ; sante/formats inclut markdown, xml, csv ; format.lire markdown ok (resultat.format=markdown) ; exemple session renvoie un session_id non vide.
+- Contrôle négatif : commande inconnue → HTTP 400 refus COMMANDE_INCONNUE ; format inexistant → HTTP 422 refus FORMAT_INCONNU (jamais 200).
+
+Commande : python3 -m unittest tools.tests.interactions.test_ui_exemples_http -v
+Sortie exacte (code 0) :
+test_01_exemples_correspondent_a_app_js (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_01_exemples_correspondent_a_app_js) ... ok
+test_02_ui_sans_innerhtml_ni_url_externe (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_02_ui_sans_innerhtml_ni_url_externe) ... ok
+test_03_les_neuf_exemples_via_http (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_03_les_neuf_exemples_via_http) ... ok
+test_04_sante_et_format_lire_nouveaux_formats (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_04_sante_et_format_lire_nouveaux_formats) ... ok
+test_05_controle_negatif_refus_nommes (tools.tests.interactions.test_ui_exemples_http.TestUiExemplesHttp.test_05_controle_negatif_refus_nommes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.605s
+
+OK
+Temps total mesuré (date avant/après) : 0.833 s (<10 s). Écarts : aucun (tous les exemples UI sont valides ; aucune modification de l'UI).
+
+### 🤖 Assistant
+
+⏵ Correction de l'import `diagnostic` dans la console et relance A122
+
+- **bash** `{"command": "sed -n 20,45p tools/interfaces/console.py", "description": "Inspect console imports"}`
+
+  ```
+import json
+import shlex
+import sys
+from typing import Any
+
+from tools.interfaces import commandes as C
+
+
+class ParserUsage(argparse.ArgumentParser):
+    """ArgumentParser qui sort en 5 (usage) au lieu de 2."""
+
+    def error(self, message: str) -> None:  # type: ignore[override]
+        self.print_usage(sys.stderr)
+        print(f"{self.prog}: erreur d'usage : {message}", file=sys.stderr)
+        raise SystemExit(5)
+
+
+def _requete(commande: str, params: dict) -> dict:
+    return {"schema": C.SCHEMA_REQUETE, "version": 1, "commande": commande, "params": params}
+
+
+def _commun() -> ParserUsage:
+    p = ParserUsage(add_help=False)
+    p.add_argument("--json", action="store_true", default=argparse.SUPPRESS,
+                   help="sortie JSON canonique")
+    return p
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 1ee3e863-1d0f-42c7-b46e-a3af52a9863c finished and will do no further work unless you send it more.
+Its closing message:
+Mission A116 terminée.
+
+- **Fichier créé uniquement** : `tools/tests/interactions/test_ui_exemples_http.py` (aucun autre fichier modifié, aucun commit).
+- **9 exemples testés** via `POST /api/v1/commande` sur serveur éphémère `127.0.0.1:0` sans jeton, avec socle/sessions temporaires :
+  - 8 exemples → HTTP 200, `schema="drave.reponse"`, `statut="ok"` ;
+  - `exemple-traduction` (mode natif) → cas documenté HTTP 422, `statut="refus"`, code `TRADUCTION_NON_FIDELE`.
+- **Contrôles complémentaires** : correspondance statique exacte avec `app.js`, absence d’`innerHTML`/URL externe, formats `markdown`/`xml`/`csv` présents dans `sante`, `format.lire` markdown `ok`, `session_id` présent, contrôle négatif commande inconnue → HTTP 400 `COMMANDE_INCONNUE` et format inexistant → HTTP 422 `FORMAT_INCONNU`, arrêt propre du serveur et restauration de `C.configurer`.
+- **Sortie exacte** (`python3 -m unittest tools.tests.interactions.test_ui_exemples_http -v`) : `Ran 5 tests in 0.605s` — `OK`.
+- **Temps total mesuré** : 0.833 s (<10 s).
+- **Écarts** : aucun.
+
+### 🤖 Assistant
+
+⏵ Ajout de l'import `DIAG` et vérification console diagnostic/doc exemples
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/console.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('from tools.interfaces import commandes as C\\n', 'from tools.interfaces import commandes as C\\nfrom tools.interactions import diagnostic as DIAG\\n',1)\np.wr … [397 caractères tronqués]`
+
+  ```
+tests code=0   ✅ porte diagnostic verte : 16/16 contrôles
+{
+ "schema": "drave.reponse",
+ "version": 1,
+ "commande": "diagnostic",
+ "statut": "ok",
+ "resultat": {
+  "schema": "drave.diagnostic",
+  "version": 1,
+  "ok": true,
+  "controles":
+  ```
+
+### 👤 Utilisateur
+
+Agent cc104d78-594c-4c62-adb1-369b18435551 sent a message: 
+A118 terminée. Fichier créé uniquement : tools/tests/interactions/test_api_socle_promotion.py (unittest stdlib, français, déterministe). Aucun autre fichier modifié, aucun commit.
+
+Séquence testée (serveur éphémère 127.0.0.1:0, jeton tok-a118, socle/sessions temporaires, C.configurer réinitialisé avant/après ; POST /api/v1/commande authentifié) :
+1) socle.version → nom=socle-v1, version_dictionnaire=SHA-256 attendu.
+2) socle.enregistrer ×4 (3 avec « dragon », 1 avec « à » : « Le dragon dort. », « Le dragon mange. », « Le dragon et le chat. », « Le chat dort à Paris. ») → ok, 4 objets distincts, id=sha256:<sha>, sha256 64 hex, dictionnaire {nom:socle-v1, version:D0}, 1 patch, candidat.
+3) socle.lire par id → objet exact.
+4) socle.candidats sur les textes → n=4, candidats {dragon:3, à:1}.
+5) promotion.detecter → eligibles=["dragon"], dragon n_contenus=3 éligible, à n_contenus=1 non éligible.
+6) promotion.promouvoir dragon avec fait {porte:True, controle_negatif:"temoin"} → ok, patchs 4→1, patchs_resorbes=3, version changée (), extension conservatrice, 4 ré-encodages fidèles.
+7) promotion.promouvoir à → 422 CANDIDAT_UNIQUE.
+8) promotion.promouvoir dragon sans fait (fait=None) → 422 FAIT_ABSENT ; fait={porte:True} → 422 FAIT_INSUFFISANT ; clé « fait » omise → 400 PARAMS_INVALIDE.
+9) socle.decoder de l'objet d'origine (D0) → 200 ok, texte fidèle.
+10) socle.diff de deux objets distincts → ok, diff non vide.
+11) Persistance : arrêt serveur, JSONL 4 lignes, mode 0600, Socle(chemin) retrouve 4 objets et décodage fidèle, candidats n=4 ; second serveur sur même socle_path → socle.lire et socle.candidats retrouvent les 4 objets.
+12) Contrôles négatifs : sans jeton → 401 JETON_MANQUANT ; socle.lire id inconnu → 422 OBJET_INCONNU ; promotion cible « inconnue » → 422 CIBLE_INVALIDE ; aucune réponse 500 ni Traceback (contrôlé sur chaque appel).
+
+ÉCARTS vs contrat attendu A118 (observés, produit non modifié, test asserte le comportement réel) :
+- Re-promouvoir « dragon » sur le même serveur renvoie ok (patchs_resorbes=3) et NON DEJA_PRESENT : tools/interfaces/commandes.py reconstruit Socle(chemin) avec le dictionnaire par défaut socle-v1 à chaque commande ; le dictionnaire promu rendu par promotion.promouvoir n'est ni persisté ni installé côté serveur (socle.version reste D0). DEJA_PRESENT n'est atteignable qu'avec un Socle construit sur le dictionnaire promu (cf. test_promotion.py).
+- En conséquence, socle.decoder de l'objet d'origine (D0) réussit (200 ok, texte fidèle) au lieu de VERSION_DICTIONNAIRE, puisque le dictionnaire actif reste socle-v1@D0.
+- Détail routeur : « promotion.promouvoir sans fait » avec clé omise donne PARAMS_INVALIDE (400) ; FAIT_ABSENT n'est obtenu qu'avec fait explicitement null.
+
+Sortie exacte de `python3 -m unittest tools.tests.interactions.test_api_socle_promotion -v` :
+test_controles_negatifs (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_controles_negatifs) ... ok
+test_persistance_jsonl_et_redemarrage (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_persistance_jsonl_et_redemarrage) ... ok
+test_sequence_socle_et_promotion (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_sequence_socle_et_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.306s
+
+OK
+Temps réel mesuré (time) : 2,511 s.
+
+### 🤖 Assistant
+
+⏵ A123 — Persistance du dictionnaire actif après promotion HTTP (`--socle`) et mise à jour du test A118
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/commandes.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''def _socle() -> SOC.Socle:\n    return SOC.Socle(chemin=_SOCLE_PATH) if _SOCLE_PATH else SOC.Socle()''',\n'''def _chemin_dictionnaire_actif() -> pathlib.P … [2651 caractères tronqués]`
+
+  ```
+11:0600, relecture fidèle, redémarrage d'un second serveur) et contrôles négatifs
+16:`promotion.promouvoir` n'est ni persisté ni installé côté serveur. Une seconde
+18:`DEJA_PRESENT`, et `socle.decoder` de l'objet d'origine (D0) réussit au lieu de
+19:`VERSION_DICTIONNAIRE`. Le test asserte le comportement réel constaté.
+167:                              "version": res["version_dictionnaire"]})
+177:        version_d0 = SOC.version_dictionnaire(SOC.charger_dictionnaire())
+185:        self.assertEqual(rep["resultat"]["version_dictionnaire"], version_d0)
+265:        self.assertEqual(rep["resultat"]["version_dictionnaire"], version_d0)
+276:        # ÉCART A118 : re-promouvoir dragon réussit (ok) au lieu de
+277:        # DEJA_PRESENT, car chaque commande reconstruit Socle(socle-v1).
+306:        # socle.decoder de l'objet d'origine (D0) sur le serveur : le
+308:        # (aurait été VERSION_DICTIONNAIRE si le dictionnaire promu était actif)
+309:        code, rep = self._appel("socle.decoder", {"objet": objets[0]})
+354:            d = socle.decoder(obj["id"])
+357:            d2 = socle.decoder(obj)
+364:        # second serveur sur le même socle_path : lire et candidats retrouvent
+#!/usr/bin/
+… [1025 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent cc104d78-594c-4c62-adb1-369b18435551 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Transmission du rapport final
+
+A118 terminée.
+
+**Fichier créé uniquement** : `tools/tests/interactions/test_api_socle_promotion.py` (aucun autre fichier touché, aucun commit).
+
+**Séquence testée** : socle.version (SHA-256), enregistrement de 4 textes dont 3 `dragon` + 1 `à`, socle.lire, socle.candidats, promotion.detecter (`dragon` éligible, `à` non), promotion.promouvoir dragon (3 patchs résorbés, version changée), refus `CANDIDAT_UNIQUE` pour `à`, refus `FAIT_ABSENT`/`FAIT_INSUFFISANT`, socle.decoder de l'objet D0, socle.diff non vide, persistance JSONL (mode 0600, relecture fidèle, redémarrage serveur), contrôles négatifs (401 sans jeton, `OBJET_INCONNU`, `CIBLE_INVALIDE`, aucune 500/Traceback).
+
+**Écarts observés vs contrat attendu** :
+- Re-promouvoir `dragon` renvoie `ok` et non `DEJA_PRESENT` : le routeur reconstruit `Socle(socle-v1)` à chaque commande et le dictionnaire promu n'est ni persisté ni installé (socle.version reste D0).
+- Corollaire : socle.decoder de l'objet D0 réussit (texte fidèle) au lieu de `VERSION_DICTIONNAIRE`.
+- Clé `fait` omise → `PARAMS_INVALIDE` (400) ; `FAIT_ABSENT` obtenu avec `fait` explicitement `null`.
+Le test asserte le comportement réel constaté, sans modifier le produit.
+
+**Sortie exacte** :
+```
+test_controles_negatifs (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_controles_negatifs) ... ok
+test_persistance_jsonl_et_redemarrage (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_persistance_jsonl_et_redemarrage) ... ok
+test_sequence_socle_et_promotion (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_sequence_socle_et_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.306s
+
+OK
+```
+Temps réel : 2,511 s. Résultat transmis à l'agent parent.
+
+### 🤖 Assistant
+
+⏵ Mise à jour du test A118 pour le dictionnaire actif persisté (DEJA_PRESENT, VERSION_DICTIONNAIRE)
+
+- **bash** `{"command": "sed -n 225,335p tools/tests/interactions/test_api_socle_promotion.py; sed -n 380,415p tools/tests/interactions/test_api_socle_promotion.py", "description": "Read A118 test promotion/decoder assertions"}`
+
+  ```
+self.assertEqual(res["eligibles"], ["dragon"])
+        self.assertEqual(res["seuil_contenus"], 2)
+        detectes = {c["ecart"]: c for c in res["candidats"]}
+        self.assertEqual(set(detectes), {"dragon", "à"})
+        self.assertEqual(detectes["dragon"]["n_contenus"], 3)
+        self.assertTrue(detectes["dragon"]["eligible"])
+        self.assertEqual(detectes["à"]["n_contenus"], 1)
+        self.assertFalse(detectes["à"]["eligible"])
+
+        # promotion.promouvoir dragon avec fait mesuré
+        code, rep = self._appel("promotion.promouvoir",
+                                {"textes": list(TEXTES), "ecart": "dragon",
+                                 "fait": FAIT})
+        self.assertEqual(code, 200, rep)
+        self.assertEqual(rep["statut"], "ok", rep)
+        res = rep["resultat"]
+        self.assertTrue(res["ok"], res)
+        self.assertEqual(res["patchs_avant"], 4)
+        self.assertEqual(res["patchs_apres"], 1)
+        self.assertEqual(res["patchs_resorbes"], 3)
+        avant = res["dictionnaire_avant"]
+        apres = res["dictionnaire_apres"]
+        self.assertEqual(avant, {"nom": "socle-v1", "version": version_d0})
+        self.assertEqual(apres["nom"], "socle-v1"
+… [5948 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour A118/A123 : sidecar du dictionnaire actif, assertions promues
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_api_socle_promotion.py'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"# ÉCART A118 : le dictionnaire promu n'est pas installé dans le\\n        # routeur ; socle.version reste donc sur socle-v1@D0.\\n   … [4128 caractères tronqués]`
+
+  ```
+18:`DEJA_PRESENT`, et `socle.decoder` de l'objet d'origine (D0) réussit au lieu de
+19:`VERSION_DICTIONNAIRE`. Le test asserte le comportement réel constaté.
+277:        # A123 : re-promouvoir dragon une fois le dictionnaire actif D1 → DEJA_PRESENT.
+283:        self.assertEqual(rep["refus"]["code"], "DEJA_PRESENT", rep)
+307:        # VERSION_DICTIONNAIRE (comportement attendu du contrat de version).
+311:        self.assertEqual(rep["refus"]["code"], "VERSION_DICTIONNAIRE", rep)
+test_controles_negatifs (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_controles_negatifs) ... ok
+test_persistance_jsonl_et_redemarrage (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_persistance_jsonl_et_redemarrage) ... ok
+test_sequence_socle_et_promotion (tools.tests.interactions.test_api_socle_promotion.TestApiSoclePromotion.test_sequence_socle_et_promotion) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.311s
+
+OK
+  ```
+
+### 👤 Utilisateur
+
+background job bash-656 (bash: python3 - <<'PY'
+from pathlib import Path
+def rep(p, old, new):
+    p=Path(p); s=p.read_text(encoding='utf-8')
+    if old not in s: print("MISSING", p, old[:80]); return
+    p.write_text(s.replace(old,new,1),encoding='utf-8')
+rep('reports/rapport-i12-adaptateurs.md',"## Ce qui est mesuré",
+"""**A109 (16/12)** : `test_concurrence_sessions.py` (6 tests, 0,36 s) : **80 créations
+concurrentes** (8 threads × 10, interaction/exécuteur, permissions variées, fichier 0600) →
+80/80 ok, 80 ids uniques, rechargement 80 sessions ; **32 événements concurrents** sur une
+session d'interaction (16 ok, 16 refus nommés, audit 32, snapshot relisible, parents/empreintes
+valides) ; **8 exécutions concurrentes** morpion sur une session (succès/refus nommés,
+`execution_id` uniques, audit cohérent, annulation, rechargement journal+état) ;
+`max_sessions=3` avec 5 threads → 3 ok + 2 `TROP_DE_SESSIONS` ; session inconnue/fermée →
+`SESSION_INCONNUE` ; permission retirée → `PERMISSION_REFUSEE`. Aucun bug.
+
+## Ce qui est mesuré""")
+rep('docs/produit/interactions.md',"tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations",
+    "tools.tests.interactions.test_integration_formats_cli tools.tests.interactions.test_serveur_ameliorations \\\n  tools.tests.interactions.test_concurrence_sessions")
+rep('docs/pilotage/plan-interactions.md',"**Vague 6 (16/12)** :","**Vague 6 (16/12)** : A109 concurrence sessions (6 tests, 80 sessions, 32 evts, 8 execs) ; ",1)
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=s.replace("**Mis à jour : 2026-12-16, 14 h 15 HNE","**Mis à jour : 2026-12-16, 14 h 25 HNE")
+s=s.replace("A1–A94, A110 faits.","A1–A113 faits.")
+p.write_text(s,encoding='utf-8')
+p=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')
+s=s.replace('- **Heartbeat** : 2026-12-16 14:28 EST','- **Heartbeat** : 2026-12-16 14:25 EST')
+s += "\n## Vague 6 — A109/A110/A113 intégrés (14:25)\n\n- A109 concurrence sessions 6 tests 0,36 s (80 sessions, 32 événements, 8 executions, max_sessions 3/5) ; A110 serveur (queue 128, Origin http+https, 7 tests) ; A113 CLI 6 formats (33 appels, 4 tests).\n"
+p.write_text(s,encoding='utf-8')
+PY
+ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre
+git add tools/interfaces/serveur.py tools/tests/interactions/test_serveur_ameliorations.py tools/tests/interactions/test_concurrence_sessions.py tools/tests/interactions/test_integration_formats_cli.py reports/rapport-i10-interfaces.md reports/rapport-i12-adaptateurs.md docs/produit/interactions.md docs/pilotage/plan-interactions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — A109 concurrence sessions (80 sessions/32 evts/8 execs, 6 tests), A110 serveur queue 128 + Origin https (7 tests), A113 CLI 6 formats (33 appels, 4 tests)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Intégration A116/A118/A122/A123 (UI HTTP, socle/promotion HTTP + dictionnaire actif, console diagnostic) et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# A118 docstring leftover\nrep('tools/tests/interacti … [4232 caractères tronqués]`
+
+  ```
+MISSING tools/tests/interactions/test_api_socle_promotion.py `promotion.promouvoir` n'est ni persisté ni installé côté serveur. Une seconde
+tests code=0   ✅ porte diagnostic verte : 16/16 contrôles
+diag exit=0 ok 16 16
+lock_libre
+i10b code=0 ✅ porte I10b verte
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 37, in <module>
+TypeError: rep() takes 3 positional arguments but 4 were given
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction docs finales A116–A123 et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\nrep('docs/pilotage/plan-interactions.md',\"**Vague 6  … [1898 caractères tronqués]`
