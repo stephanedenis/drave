@@ -8676,3 +8676,62 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ Attente du commit de cohérence puis vérification des portes existantes clés
 
 - **job_output** `{"job_id": "bash-192", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 a3fcc421b] Docs — cohérence programme I : roadmap (I01–I08, I10, I11 mesurés ; I09 partiel ; I12 différé), charte, théorie et état
+ 19 files changed, 226 insertions(+), 43 deletions(-)
+ create mode 100644 journal/2026-12-16/docs.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de non-régression sur les portes existantes (produit, jeux, maths)
+
+- **bash** `{"command": "for p in produit jeux bloc-maths; do\n  start=$(date +%s)\n  out=$(timeout 240 bash tools/porte-$p.sh 2>&1); code=$?\n  end=$(date +%s)\n  printf '%-12s code=%s (%ss) %s\\n' \"$p\" \"$code\" \"$((end-start))\" \"$(printf '%s\\n' \"$out\" | tail -1)\"\ndone; echo \"=== status ===\"; git  … [111 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-193]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des portes existantes (produit, jeux, maths)
+
+- **job_output** `{"job_id": "bash-193", "wait": true, "timeout_ms": 180000}`
+
+  ```
+produit      code=0 (169s) ✅ porte produit verte
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin des portes jeux et maths
+
+- **job_output** `{"job_id": "bash-193", "wait": true, "timeout_ms": 240000}`
+
+  ```
+jeux         code=0 (108s)      71 langues et les principes des maîtres mesurés.
+bloc-maths   code=0 (1s) ✅ porte bloc maths verte
+=== status ===
+ M journal/README.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M tools/n1_neural_rsn.py
+a3fcc421b Docs — cohérence programme I : roadmap (I01–I08, I10, I11 mesurés ; I09 partiel ; I12 différé), charte, théorie et état
+781998833 Programme I — interfaces complètes (26 commandes, exemples UI), guide produit interactions, plan d'exécution et paquet (dictionnaire.json)
+0b1ab8dd8 Programme I — I09 partiel : ports natifs N1/N2/N3 et banc A/B, négatif écrit (classique 1,0 vs 1,0/1,0/0,4), φ invariant 12/12, refus 4/4 ; drave-n0 non entraîné (torch absent)
+3c1493dd0 Programme I — I08 promotion par le fait : candidats dragon/à, patchs 4→1 (3 résorbés), ré-encodage 6/6 fidèle, extension conservatrice, versions et 8/8 refus
+283248cb7 Programme I — I07 corpus et sondes : invariance 12/12, sonde format 0,3333 (fuite 1,0), classe 1,0 (mélangée 0,0), actions 36/36, parité 12/12, refus 6/6
+2b61578c2 État — budget 2 000 mots après I06 (programme I : six résultats mesurés)
+a79a784c9 Programme I — I06 socle sémantique neutre : dict
+… [326 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Journalisation de la vérification finale et clôture du goal autonome
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('2026-12-16 11:15 EST','2026-12-16 11:22 EST')\ns += \"\"\"\n## Vérification finale (2026-12-16)\n … [1114 caractères tronqués]`

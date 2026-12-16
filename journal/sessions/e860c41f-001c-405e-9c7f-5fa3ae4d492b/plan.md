@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 11:15 EST
+- **Heartbeat** : 2026-12-16 11:22 EST
 - **Prochaine action** : I09 brancher le vrai drave-n0 quand torch/modèle disponibles ; I12 sur usage mesuré.
 - **État** : actif
 
@@ -83,3 +83,10 @@
 - **Interfaces étendues** : 26 commandes (I04/I06/I08 branchés au routeur), boutons d'exemple UI (format, action, morpion, maths, traduction), test des commandes étendues.
 - **Guide produit** : `docs/produit/interactions.md` (console, API, UI, garanties, limites) ; `plan-interactions.md` § 9 d'exécution.
 - **Paquet** : `dictionnaire.json` ajouté aux données du paquet ; `test_empaquetage` 12/12 vert.
+
+## Vérification finale (2026-12-16)
+
+- **Portes I** : `porte-format`, `porte-action`, `porte-interaction`, `porte-modules`, `porte-interfaces`, `porte-executeur`, `porte-socle`, `porte-corpus-interactions`, `porte-promotion`, `porte-natif-multisurface` → **10/10 vertes**.
+- **Portes existantes** : `porte-produit` verte (169 s), `porte-jeux` verte (108 s), `porte-bloc-maths` verte (1 s) ; `test_empaquetage` 12/12 vert.
+- **Docs** : `revue_documentation` verte (1090 fiches, 1575 JSON, 155 docs, 109 portes), `porte-tableaux` verte (2364 fichiers), `verifier_schemas` vert (70 SVG), `verifie_en_cours` 1994 mots, `verifie_backlog` 49 fiches / 65 arêtes / frontière 5.
+- **Limites** : I09 partiel (`drave-n0` non entraîné, `torch` absent) ; I12 différé (adaptateurs lourds sur usage mesuré).
