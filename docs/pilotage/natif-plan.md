@@ -195,8 +195,10 @@ Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel
   F1 **0,474**, littérature 300 7,67 %/F1 0,312, externe 500 5,4 %/F1 0,273, gabarits 98/97 % ;
   **continue 24k** : **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/
   F1 0,294, gabarits 96/97 %. **Critère 50 % exact / F1 0,5 non atteint** ; N1 classique reste
-  défaut. Variante normalisée 8k : réel 4/61 (F1 0,375), test 7/200 (F1 0,187), externe 5/200
-  (F1 0,138), gabarits 97,5/96,5 % — sous-entraînée (8k vs 16k/24k), négatif/inconclusif, non retenue.
+  défaut. Variante normalisée : 8k réel 4/61 (F1 0,375), test 7/200 (F1 0,187), externe 5/200
+  (F1 0,138) ; 16k réel 9/61 (F1 0,425), test 14/200 (F1 0,266), externe 8/200 (F1 0,244), gabarits
+  98/96,5 % — apprenable mais reste sous le brut à budget comparable, non retenue. Test littérature
+  élargi 1 000 phrases (continue 24k) : 62/1000 (6,2 %), parse 99,7 %, F1 0,307.
 - **N4.9 règles analogues** ([fiche](../../reports/rapport-n4-9-regles-analogues.md)) : règles
   analogues (parenthèses/guillemets/accolades, 4/5 fois) → **inédites 10/20 préfixe, 9/20 exact**
   (0/10 crochets + 9/10 trois_fois) contre 0/20 ; tenues 16→15/20 ; 34 M 9/20 préf/3 exact ;

@@ -27797,3 +27797,256 @@ tableaux=0
 ⏵ Commit/push de la clôture de passe et des corrections d’état
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/pilotage/references-non-regression.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; git commit -m \"17/12 — passe com … [498 caractères tronqués]`
+
+  ```
+commit=0
+  ✅ index : aucun fait stagé sans état
+[s/v7 19fd1278c] 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174
+ 16 files changed, 758 insertions(+), 29 deletions(-)
+To github.com:stephanedenis/drave.git
+   aed66be91..19fd1278c  s/v7 -> s/v7
+push=0
+19fd1278c 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174
+13:41:06
+pas 1200 · perte 0.1220 · 227s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure de l’adaptateur N1Neural sur le meilleur checkpoint naturel 10× (pendant la suite normalisée)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --device cuda --max-octets 280 --limite-naturel 30 --sortie work/n1-adapter/mesures_nat10_continue.json … [252 caractères tronqués]`
+
+  ```
+code=0
+{"charge": true, "temps_chargement_s": 3.23, "mode_degrade": false, "parametres": 141935400}
+reel_61: n=61 voies={'neurale': 61, 'classique': 0} parse={'n': 61, 'total': 61, 'taux': 1.0} exact_effectif=13/61 exact_neurale=13/61 exact_brut=13/61 f1_effectif=0.4742 f1_brut=0.4742 f1_neurale=0.4742 dur=51.51s
+  replis: {}
+naturel_30: n=30 voies={'neurale': 30, 'classique': 0} parse={'n': 30, 'total': 30, 'taux': 1.0} exact_effectif=2/30 exact_neurale=2/30 exact_brut=2/30 f1_effectif=0.347 f1_brut=0.347 f1_neurale=0.347 dur=52.53s
+  replis: {}
+test_reel_court: [('reel-00', 'neurale', 3, 1.19), ('reel-01', 'neurale', 1, 0.34), ('reel-02', 'neurale', 4, 0.78)]
+tests: {'modele_3_niveaux': (0, 'Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions '), 'holdout_n3': (0, 'Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · cha'), 'adapter': (0, 'N1 neural adapter : 8/8 tests OK (sans GPU)')}
+JSON: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesures_nat10_continue.json
+13:43:31
+pas 2000 · perte 0.0890 · 378s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la fiche adaptateur avec le meilleur checkpoint naturel 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nimport json\nfrom pathlib import Path\np=Path('reports/rapport-n1-neural-adapter.md'); t=p.read_text()\nadd=\"\"\"\n- **Meilleur checkpoint naturel 10× (17/12, `q28_nat10_continue_mix_24000`)** : à `max_octets=28 … [1727 caractères tronqués]`
+
+  ```
+33:- **Meilleur checkpoint naturel 10× (17/12, `q28_nat10_continue_mix_24000`)** : à `max_octets=280`
+13:43:38
+pas 2000 · perte 0.0890 · 378s
+  ```
+
+### 🤖 Assistant
+
+⏵ Évaluation élargie du meilleur modèle naturel 10× sur les 1 000 phrases tenues (GPU1, en parallèle de la suite normalisée GPU0)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/lancer_test1000.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nCUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n1_neural_rsn.py eval \\\n  --mod … [765 caractères tronqués]`
+
+  ```
+test1000 lancé pid=1293608
+13:43:59
+pas 2100 · perte 0.1231 · 397s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du guide avec les mesures de l’adaptateur sur le meilleur checkpoint naturel 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '84,104p' docs/implantation/modele-natif-3-niveaux.md", "description": "Read guide adapter section"}`
+
+  ```
+### N1 neural — adaptateur et repli (17/12)
+
+- [`tools/n1_neural_adapter.py`](../../tools/n1_neural_adapter.py) expose **`N1Neural`**
+  (checkpoint q28, `encoder_texte` compatible `N1Surface`, chargement paresseux de torch) avec
+  **repli automatique** sur `N1Surface` si sortie vide, erreur, échec de lecture ou aucune
+  prédication valide ; contextes N2 valides `{texte, span, langue, version:"n1-neural", source_id}`.
+  Tests **8/8** sans GPU ; **défaut inchangé** (`ModeleNatif3Niveaux()` = 22/22, holdout 20/20 + 3/3).
+- Checkpoint naturel gabarits+mix (`q28_nat_grand_continue_mix_16000`) sur 61 phrases réelles :
+  **9/61 exact (14,75 %)**, parse 61/61, **F1 0,431** ; sur 30 phrases naturelles :
+  **28 voies neurales / 2 replis**, **2/28** exact neurale seule (F1 0,289).
+- Décodage contraint par la grammaire RSN1 (greedy masqué, beam 2) : parse 100 %, **8/61 exact**
+  (13,1 %), F1 0,373 / 0,378 — **négatif nommé**, ne bat pas le greedy standard. L'adaptateur
+  **n'est pas le défaut** ; fiches
+  [`rapport-n1-neural-adapter.md`](../../reports/rapport-n1-neural-adapter.md) et
+  [`rapport-n1-neural-decode.md`](../../reports/rapport-n1-neural-decode.md).
+
+### Surface neutre (17/12)
+
+[`to
+… [281 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du meilleur checkpoint au guide et contrôle des budgets
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/implantation/modele-natif-3-niveaux.md'); t=p.read_text()\nold=\"- Décodage contraint par la grammaire RSN1 (greedy masqué, beam 2) : parse 100 %, **8/61 exact**\"\nnew=\"-  … [696 caractères tronqués]`
+
+  ```
+T0 max : 3985 mots (budget 4 000)
+13:44:11
+pas 2200 · perte 0.0939 · 416s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise en attente non bloquante de la suite normalisée 16k et de l’évaluation 1 000 phrases
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; while [ ! -f work/n1-neural/nat10_norm16.done ] || [ ! -f work/n1-neural/logs/test1000.status ]; do sleep 30; done; echo \"=== norm16 ===\"; tail -5 work/n1-neural/nuit.log; echo \"=== test1000 ===\"; cat work/n1-neural/logs/test1000.s … [540 caractères tronqués]`
+
+  ```
+started background job bash-1749
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) des évaluations en cours
+
+- **job_output** `{"job_id": "bash-1749", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur norm16 et l’évaluation 1 000 phrases à 13 h 55
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_norm_mix_16000.log; tail -2 work/n1-neural/nuit.log; ls -l work/n1-neural/evals/q28_nat10_norm16*.json work/n1-neural/evals/q28_nat10_continue_mix_test1000.json 2>/dev/null; p … [162 caractères tronqués]`
+
+  ```
+13:54:25
+pas 5400 · perte 0.1166 · 1021s
+[2026-12-17 11:31:03] nat10_norm : fin
+[2026-12-17 13:37:04] nat10_norm16 : début
+1293608       10:26  0.0 bash work/n1-neural/lancer_test1000.sh
+1293611       10:26  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --data work/n1-naturel-10x/test.jsonl --json work/n1-neural/evals/q28_nat10_continue_mix_test1000.json --max-octets 320 --device cuda --limite 1000
+1293793       10:06  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; while [ ! -f work/n1-neural/nat10_norm16.done ] || [ ! -f work/n1-neural/logs/test1000.status ]; do sleep 30; done; echo "=== norm16 ==="; tail -5 work/n1-neural/nuit.log; echo "=== test1000 ==="; cat work/n1-neural/logs/test1000.status; python3 - <<'PY' import json,pathlib for p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm16*.json')):     d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n','exact','exact_taux','parse_taux','f1_faits')}) p=pathlib.Path('work/n1-neural/evals/q28_nat10_continue_mix_test1000.json') if p.exists():     d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n','exac
+… [45 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) de la fin d’entraînement norm16 et de l’évaluation 1 000 phrases
+
+- **job_output** `{"job_id": "bash-1749", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point à 14 h 06 sur norm16 et test1000
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -3 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat10_norm_mix_16000.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm16*.json')):\ … [269 caractères tronqués]`
+
+  ```
+14:04:50
+[2026-12-17 11:31:03] nat10_norm : fin
+[2026-12-17 13:37:04] nat10_norm16 : début
+[2026-12-17 14:02:25] sft q28_nat10_norm_mix_16000 ok
+{"sortie": "work/n1-neural/ckpt/q28_nat10_norm_mix_16000.pt", "pas": 8000, "lr": 5e-05, "duree_s": 1514.6}
+1293611       20:51  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --data work/n1-naturel-10x/test.jsonl --json work/n1-neural/evals/q28_nat10_continue_mix_test1000.json --max-octets 320 --device cuda --limite 1000
+1300661       02:25  103 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_norm_mix_16000.pt --data work/n1-naturel-10x/test_externe_norm.jsonl --json work/n1-neural/evals/q28_nat10_norm16_externe.json --max-octets 320 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) des évaluations normalisées et des 1 000 phrases
+
+- **job_output** `{"job_id": "bash-1749", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point à 14 h 15 sur les évaluations en cours
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm16*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ( … [399 caractères tronqués]`
+
+  ```
+14:14:59
+[2026-12-17 11:31:03] nat10_norm : fin
+[2026-12-17 13:37:04] nat10_norm16 : début
+[2026-12-17 14:02:25] sft q28_nat10_norm_mix_16000 ok
+[2026-12-17 14:11:45] eval q28_nat10_norm16_externe rc=0 }
+q28_nat10_norm16_externe {'n': 200, 'exact': 8, 'exact_taux': 0.04, 'parse_taux': 0.995, 'f1_faits': 0.2436}
+1293611       31:00  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --data work/n1-naturel-10x/test.jsonl --json work/n1-neural/evals/q28_nat10_continue_mix_test1000.json --max-octets 320 --device cuda --limite 1000
+1304190       03:14  103 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_norm_mix_16000.pt --data work/n1-naturel-10x/test_norm.jsonl --json work/n1-neural/evals/q28_nat10_norm16_test.json --max-octets 320 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale des résultats normalisés 16k et test1000
+
+- **job_output** `{"job_id": "bash-1749", "wait": true, "timeout_ms": 600000}`
+
+  ```
+=== norm16 ===
+[2026-12-17 14:20:13] eval q28_nat10_norm16_test rc=0 }
+[2026-12-17 14:21:18] eval q28_nat10_norm16_reel64 rc=0 }
+[2026-12-17 14:22:54] eval q28_nat10_norm16_template_random rc=0 }
+[2026-12-17 14:24:39] eval q28_nat10_norm16_template_lexical rc=0 }
+[2026-12-17 14:24:39] nat10_norm16 : fin
+=== test1000 ===
+test1000 rc=0 2026-12-17 14:20:35
+q28_nat10_norm16_externe {'n': 200, 'exact': 8, 'exact_taux': 0.04, 'parse_taux': 0.995, 'f1_faits': 0.2436}
+q28_nat10_norm16_reel64 {'n': 61, 'exact': 9, 'exact_taux': 0.1475, 'parse_taux': 1.0, 'f1_faits': 0.4251}
+q28_nat10_norm16_template_lexical {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse_taux': 1.0, 'f1_faits': 0.9799}
+q28_nat10_norm16_template_random {'n': 200, 'exact': 196, 'exact_taux': 0.98, 'parse_taux': 1.0, 'f1_faits': 0.9918}
+q28_nat10_norm16_test {'n': 200, 'exact': 14, 'exact_taux': 0.07, 'parse_taux': 1.0, 'f1_faits': 0.2664}
+q28_nat10_continue_mix_test1000 {'n': 1000, 'exact': 62, 'exact_taux': 0.062, 'parse_taux': 0.997, 'f1_faits': 0.3072}
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des résultats normalisés 16k et du test 1 000 phrases dans la fiche/JSON/état/roadmap
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nimport json\nfrom pathlib import Path\n# --- report ---\np=Path('reports/rapport-n1-neural-naturel-10x.md'); t=p.read_text()\nt=t.replace(\"| nat10_norm_mix_8000 | voir § variante | — | — | — |\",\"| nat10_norm_m … [6058 caractères tronqués]`
+
+  ```
+en-cours · 1877 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1125 fiche(s) · 1602 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · T0 : 4002 mots (AGENTS + en-cours + une tâche) > budget 4 000
+1877 docs/pilotage/en-cours.md
+lecteur=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Trim T0, création de la synthèse du 17/12 et mise à jour des compteurs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nimport json\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**T0 reste à réduire** (en-cours cible ≤ 1 875 mots).\",\"**T0 vert**.\")\np.write_text(t)\n# synthesis m … [8561 caractères tronqués]`
+
+  ```
+en-cours · 1869 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1126 fiche(s) · 1603 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3994 mots (budget 4 000)
+1869 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement T0 exact dans la synthèse, ajout au plan, commit et push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport json\np=Path('reports/rapport-journee-17-12-autonomie.md'); t=p.read_text().replace(\"**T0 3 985 ≤ 4 000**\",\"**T0 3 994 ≤ 4 000**\"); p.write_text(t)\np=Path('reports/journee-17 … [1901 caractères tronqués]`

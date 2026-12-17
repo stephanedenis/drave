@@ -37,7 +37,7 @@ classique reste le défaut. **Décision : pas d'intégration par défaut**, adap
 | q28 sans SFT | 0/61 · 0 % · 0 % · 0 | 0/100 · — · — | — | — |
 | **nat10_base_mix_16000** | **12/61 · 19,67 % · 100 % · 0,474** | 23/300 · 7,67 % · 100 % · 0,312 | 27/500 · 5,4 % · 98,8 % · 0,273 | **98,0 % / 97,0 %** |
 | **nat10_continue_mix_24000** | **13/61 · 21,31 % · 100 % · 0,474** | 16/300 · 5,33 % · 100 % · 0,323 | 23/500 · 4,6 % · 99,0 % · 0,294 | 96,0 % / 97,0 % |
-| nat10_norm_mix_8000 | voir § variante | — | — | — |
+| nat10_norm_mix_8000 / 16000 | voir § variante normalisée | — | — | — |
 
 - **Progression vs nuit 16/12** (corpus 16 000, mix 16k/24k) : réel61 **9/61 (14,75 %) → 13/61
   (21,31 %)** ; F1 réel **0,431 → 0,474** ; littérature **F1 0,295 → 0,323** (exact 5,2 → 5,33 %) ;
@@ -46,14 +46,22 @@ classique reste le défaut. **Décision : pas d'intégration par défaut**, adap
   compétence gabarits malgré 40 000 paires naturelles.
 - **Ce qui reste sous le seuil** : 21,31 % exact < 50 % et F1 0,474 < 0,5 ; la littérature tient
   à 5–7,7 % exact (F1 0,31–0,32) et l'externe 4,6–5,4 % (F1 0,27–0,29).
-- **Variante normalisée (`nat10_norm_mix_8000`)** : 44 000 paires normalisées, init gabarits,
-  **8 000 pas** seulement (moitié du budget des modèles bruts) : `test_reel_64_norm` **4/61
-  (6,56 %)**, parse 100 %, F1 **0,375** ; `test_norm` (200) 7/200 (3,5 %), parse 99 %, F1
-  **0,187** ; `test_externe_norm` (200) 5/200 (2,5 %), parse 98 %, F1 **0,138** ; gabarits
-  normalisés 97,5/96,5 %. **Négatif/inconclusif** : à budget égal (16k/24k) et avec un protocole
-  comparable (normaliser aussi les sorties brutes), la normalisation n'est pas condamnée ; ici
-  elle est nettement sous le modèle brut (F1 0,474 réel64 ; 0,273–0,294 externe) et n'est pas
-  retenue.
+- **Variante normalisée** (44 000 paires normalisées, init gabarits, `train_norm_mix`) :
+
+| modèle | 61 réelles norm exact / F1 | test_norm 200 exact / F1 | externe_norm 200 exact / F1 | gabarits norm random / lexical |
+|---|---:|---:|---:|---:|
+| `nat10_norm_mix_8000` (8k pas) | 4/61 · 6,56 % · 0,375 | 7/200 · 3,5 % · 0,187 | 5/200 · 2,5 % · 0,138 | 97,5 % / 96,5 % |
+| `nat10_norm_mix_16000` (16k pas) | **9/61 · 14,75 % · 0,425** | **14/200 · 7,0 % · 0,266** | **8/200 · 4,0 % · 0,244** | 98,0 % / 96,5 % |
+
+  **Lecture** : le passage de 8k à 16k pas améliore nettement la variante normalisée (F1 réel
+  0,375 → 0,425 ; test 0,187 → 0,266 ; externe 0,138 → 0,244), mais à budget comparable elle reste
+  **sous le modèle brut** (16k base : 12/61, F1 0,474 ; externe 500 F1 0,273) et les protocoles de
+  cibles diffèrent (14,8 % des faits changés). **La normalisation est apprenable, pas un gain à ce
+  budget ; elle n'est pas retenue** ; à rejouer à 24k et/ou avec les cibles normalisées au sein du
+  mélange brut.
+- **Test littérature élargi (1 000 phrases tenues, `test.jsonl`)** — meilleur modèle continue 24k :
+  **62/1000 exact (6,2 %)**, parse **99,7 %**, F1 **0,307** — cohérent avec les 300 phrases
+  (5,33 % / F1 0,323) ; aucun réglage sur ce jeu.
 
 ## Limites / ce qui pourrait le rendre faux
 

@@ -91,6 +91,9 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 - Checkpoint naturel gabarits+mix (`q28_nat_grand_continue_mix_16000`) sur 61 phrases réelles :
   **9/61 exact (14,75 %)**, parse 61/61, **F1 0,431** ; sur 30 phrases naturelles :
   **28 voies neurales / 2 replis**, **2/28** exact neurale seule (F1 0,289).
+- **Meilleur checkpoint naturel 10×** (`q28_nat10_continue_mix_24000`) : 61/61 voies neurales,
+  0 repli, **13/61 exact (21,31 %)**, F1 **0,474** ; 30 naturelles : 30/0 repli, 2/30 exact, F1
+  **0,347** ; non défaut (seuil 50 % / F1 0,5 non atteint).
 - Décodage contraint par la grammaire RSN1 (greedy masqué, beam 2) : parse 100 %, **8/61 exact**
   (13,1 %), F1 0,373 / 0,378 — **négatif nommé**, ne bat pas le greedy standard. L'adaptateur
   **n'est pas le défaut** ; fiches
@@ -161,9 +164,9 @@ l'annotation séparée (hors corps et hors empreinte). Les formes lexicales rest
 - **N1 neural mesuré à côté (16–17/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
   99,28 % lexical 1382/1392 à lr 5e-5 16k ; 8k 99,2 / 96,4 % ; bout en bout N1 neural → N2/N3 400/400) ;
   le N3 neural direct reste à ~15 % ; sur **texte naturel** enrichi 10× (45 000 paires multi-sources, 500 externes,
-  mélange synthétique), le N1 neural atteint **13/61 exact (21,31 %), F1 0,474**, littérature F1 0,323, externe
-  F1 0,294, gabarits 96–98 % — **critère 50 % / F1 0,5 non atteint, N1 classique reste défaut** ; variante
-  normalisée et sonde N2 dans les fiches ; le **corpus riche** (adjectifs, passé composé, relatives, pluriel,
+  mélange synthétique), le N1 neural atteint **13/61 exact (21,31 %), F1 0,474**, littérature 1 000
+  phrases 6,2 % / F1 0,307, externe F1 0,294, gabarits 96–98 % — **critère 50 % / F1 0,5 non atteint,
+  N1 classique reste défaut** ; variante normalisée (16k : 9/61, F1 0,425, sous le brut) et sonde N2 dans les fiches ; le **corpus riche** (adjectifs, passé composé, relatives, pluriel,
   négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %) ; voir
   [`rapport-n1-neural-naturel-10x.md`](../../reports/rapport-n1-neural-naturel-10x.md) ;
   [`n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) et la fiche [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).

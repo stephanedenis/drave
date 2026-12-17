@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1122 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1123 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -382,6 +382,7 @@
 | [rapport-inversion-voies.md](rapport-inversion-voies.md) | Inversion des voies : aucun changement ; le driver NIC est propre |
 | [rapport-j4-seconds-cadres.md](rapport-j4-seconds-cadres.md) | J4 — les seconds cadres : un second annotateur ne confirme pas l'or de rôles (F1 0,71), et certains désaccords sont les erreurs de l'or |
 | [rapport-jeux-symboliques.md](rapport-jeux-symboliques.md) | B5/B6 — les jeux symboliques : 112 surfaces, 100 % au niveau 4, 33/33 paires invariantes |
+| [rapport-journee-17-12-autonomie.md](rapport-journee-17-12-autonomie.md) | Journée du 17/12 — synthèse autonome (N, R, D, docs) |
 | [rapport-journee-17-12.md](rapport-journee-17-12.md) | Journée du 2026-12-17 — clôture du programme I (I09/I12) et durcissements |
 | [rapport-kv-attention.md](rapport-kv-attention.md) | A7.11 — le KV int8 change 2,3 % des argmax d'attention |
 | [rapport-kv-cache-fenetre.md](rapport-kv-cache-fenetre.md) | A7.22 — fenêtre f32 glissante : pire que le cache mixte |

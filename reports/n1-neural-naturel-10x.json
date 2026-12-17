@@ -638,6 +638,54 @@
    "parse": 200,
    "parse_taux": 1.0,
    "f1_faits": 0.9729
+  },
+  "q28_nat10_norm16_externe": {
+   "n": 200,
+   "exact": 8,
+   "exact_taux": 0.04,
+   "parse": 199,
+   "parse_taux": 0.995,
+   "f1_faits": 0.2436
+  },
+  "q28_nat10_norm16_test": {
+   "n": 200,
+   "exact": 14,
+   "exact_taux": 0.07,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.2664
+  },
+  "q28_nat10_norm16_reel64": {
+   "n": 61,
+   "exact": 9,
+   "exact_taux": 0.1475,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4251
+  },
+  "q28_nat10_norm16_template_random": {
+   "n": 200,
+   "exact": 196,
+   "exact_taux": 0.98,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9918
+  },
+  "q28_nat10_norm16_template_lexical": {
+   "n": 200,
+   "exact": 193,
+   "exact_taux": 0.965,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9799
+  },
+  "q28_nat10_continue_mix_test1000": {
+   "n": 1000,
+   "exact": 62,
+   "exact_taux": 0.062,
+   "parse": 997,
+   "parse_taux": 0.997,
+   "f1_faits": 0.3072
   }
  },
  "verdict": {
@@ -652,7 +700,14 @@
   "meilleur_f1_litterature": 0.3232,
   "meilleur_f1_externe": 0.2942,
   "gabarits_preserves": "96–98 %",
-  "decision": "N1 classique reste défaut ; pas d'intégration par défaut."
+  "decision": "N1 classique reste défaut ; pas d'intégration par défaut.",
+  "test1000": {
+   "modele": "q28_nat10_continue_mix_24000",
+   "exact": "62/1000",
+   "taux": 0.062,
+   "parse": 0.997,
+   "f1": 0.3072
+  }
  },
  "limites": [
   "cibles N1 classique bruitées",
@@ -708,5 +763,60 @@
    }
   },
   "verdict": "negatif/inconclusif : sous-entraînée (8k vs 16k/24k), protocole normalisé distinct ; non retenue"
+ },
+ "variante_normalisee_16k": {
+  "modele": "q28_nat10_norm_mix_16000.pt",
+  "pas_total": 16000,
+  "resultats": {
+   "q28_nat10_norm16_externe": {
+    "n": 200,
+    "exact": 8,
+    "exact_taux": 0.04,
+    "parse": 199,
+    "parse_taux": 0.995,
+    "f1_faits": 0.2436
+   },
+   "q28_nat10_norm16_test": {
+    "n": 200,
+    "exact": 14,
+    "exact_taux": 0.07,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.2664
+   },
+   "q28_nat10_norm16_reel64": {
+    "n": 61,
+    "exact": 9,
+    "exact_taux": 0.1475,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.4251
+   },
+   "q28_nat10_norm16_template_random": {
+    "n": 200,
+    "exact": 196,
+    "exact_taux": 0.98,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9918
+   },
+   "q28_nat10_norm16_template_lexical": {
+    "n": 200,
+    "exact": 193,
+    "exact_taux": 0.965,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9799
+   }
+  },
+  "verdict": "améliore 8k→16k mais reste sous le brut à budget comparable ; non retenue"
+ },
+ "test1000_litterature": {
+  "n": 1000,
+  "exact": 62,
+  "exact_taux": 0.062,
+  "parse": 997,
+  "parse_taux": 0.997,
+  "f1_faits": 0.3072
  }
 }

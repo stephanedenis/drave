@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 68.2 h |
+| Durée | 69.0 h |
 | Tours | 10 |
-| Messages | 1093 |
-| Appels d'outils | 1205 |
+| Messages | 1109 |
+| Appels d'outils | 1221 |
 | Fichiers touchés | 21 |
-| Commandes | 983 |
+| Commandes | 995 |
 | Sous-agents | 20 |
-| Commits | 45 |
+| Commits | 46 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*181 appels d'outils.* Actions notables :
+*197 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 148 autres
+- … et 160 autres
 
 **Synthèse produite :**
 
-⏵ Commit/push de la clôture de passe et des corrections d’état
+⏵ Ajustement T0 exact dans la synthèse, ajout au plan, commit et push
 
 ## 3. Travail accompli
 
@@ -557,7 +557,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 943 autres
+- … et 955 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -750,4 +750,5 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 
 - 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/
 - 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 
+- 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets vert
 

@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-17 13:37 EST
+- **Heartbeat** : 2026-12-17 14:25 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -120,3 +120,8 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 
 - **Passe 11 h 36 → 13 h 36** : **112 portes, 109 vertes, 3 rouges** — `indice` (859 s) et `melange` (105 s) tolérées ; `porte-sessions` rouge de circonstance (plan `e860c41f` clôturée dont la ligne État était du texte libre), corrigée (`État : terminé`, bilan renommé) et rejouée verte ; `porte-trois-niveaux` verte (nouveaux tests N1), `porte-rsn` 12 cas, `porte-n2` 2,6835, `cargo test --release` 174 verts. Journal `work/portes/jour-1217/registre.txt`.
 - **Suite normalisée 16k** lancée à 13 h 37 (continuation 8k→16k) après la passe.
+
+## Clôture 17/12 — résultats finaux
+
+- **N1 naturel 10×** : meilleur continue 24k **13/61 (21,31 %), F1 0,474** ; littérature 1 000 **62/1000 (6,2 %), F1 0,307** ; externe 500 F1 0,294 ; gabarits 96–98 % ; **critère 50 %/F1 0,5 non atteint**, N1 classique reste défaut. **Normalisation** : 8k→16k réel 4→9/61, F1 0,375→0,425 ; test F1 0,187→0,266 ; externe F1 0,138→0,244 ; apprenable mais sous le brut, non retenue. **Adaptateur** sur meilleur checkpoint : 61/61 neural, 0 repli, 13/61 exact, F1 0,4742 ; naturel 30/30, F1 0,347 ; défaut inchangé.
+- **Synthèse** : `reports/rapport-journee-17-12-autonomie.md` + JSON ; commits `aed66be91`, `19fd1278c` puis celui-ci ; passe 112 portes 109 vertes / 2 tolérées / sessions corrigée-rejouée verte ; tous tests/portes documentés.

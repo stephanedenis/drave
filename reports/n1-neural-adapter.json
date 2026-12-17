@@ -36,6 +36,30 @@
    "voies_classique": 0,
    "exact": 2,
    "f1": 0.2718
+  },
+  "nat10_continue_280": {
+   "modele": "q28_nat10_continue_mix_24000.pt",
+   "reel61": {
+    "n": 61,
+    "voies_neurale": 61,
+    "voies_classique": 0,
+    "parse": "61/61",
+    "exact": 13,
+    "exact_taux": 0.2131,
+    "f1": 0.4742
+   },
+   "naturel30": {
+    "n": 30,
+    "voies_neurale": 30,
+    "voies_classique": 0,
+    "parse": "30/30",
+    "exact": 2,
+    "exact_taux": 0.0667,
+    "f1": 0.347
+   },
+   "replis": "aucun",
+   "tests_3niveaux": "22/22 · holdout 20/20 + 3/3 · adapter 8/8",
+   "decision": "meilleur naturel mais non défaut (critère non atteint)"
   }
  },
  "defaut_inchange": true,

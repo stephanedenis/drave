@@ -1,0 +1,93 @@
+{
+ "schema": "drave.journee-17-12-autonomie",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "synthèse N/R/D/docs",
+ "commits": [
+  "aed66be91",
+  "19fd1278c"
+ ],
+ "passe": {
+  "portes": 112,
+  "vertes": 109,
+  "rouges": 3,
+  "tolerees": [
+   "indice",
+   "melange"
+  ],
+  "corrigee_rejouee_verte": "sessions",
+  "journal": "work/portes/jour-1217/registre.txt"
+ },
+ "resultats": {
+  "n1_naturel_10x": {
+   "meilleur": "13/61 exact 21,31 % F1 0,4742",
+   "litterature_1000": "62/1000 6,2 % F1 0,3072",
+   "critere": "non atteint"
+  },
+  "normalisation": {
+   "8k": "4/61 F1 0,375",
+   "16k": "9/61 F1 0,425",
+   "verdict": "apprenable, sous le brut, non retenue"
+  },
+  "decode": {
+   "standard": "9/61 F1 0,431",
+   "contraint": "8/61 F1 0,373",
+   "verdict": "négatif"
+  },
+  "n1_surface": {
+   "fuite": "0/171",
+   "miroir_semantique": "28/64",
+   "assiste": "64/64 non sémantique"
+  },
+  "n2_porte": {
+   "val": 2.6835,
+   "test": 2.7368,
+   "manque": 0.1835
+  },
+  "palier1_v4": {
+   "A": "aucun candidat ne passe",
+   "B": "échoue",
+   "verdict": "non validé"
+  },
+  "n6_6f": {
+   "preuve_parite": "42/42",
+   "alterees": "36/36",
+   "refus": "6/6",
+   "dudh": "3/3",
+   "v14": "non intégré"
+  },
+  "n6_7_ocr_fr": {
+   "docs": 186,
+   "uniques": 76,
+   "taux": 0.477,
+   "nul": 0.1529,
+   "p": 0.0001
+  },
+  "n2_plongement": {
+   "ridge_reel61": 0.738,
+   "tfidf_reel61": 0.984,
+   "question_fait": 0.571,
+   "verdict": "signal faible/positif borné, pas d'intégration"
+  },
+  "D": {
+   "integrees": "3/3 DE dans Panini",
+   "panini_committe": false,
+   "dracula_fr": "bloquée"
+  },
+  "budgets": {
+   "T0": 3994,
+   "reports_README": 2776,
+   "docs_README": 956
+  }
+ },
+ "ouvert": [
+  "N1 seuil 50 %/F1 0,5",
+  "N2 <2,5 manque 0,1835",
+  "palier 1 v4",
+  "N6.6f v14",
+  "N4.10 0/20",
+  "N6.7 texte brut OCR",
+  "Dracula FR",
+  "J4/B13/Panini/R4.4/Windows"
+ ]
+}

@@ -29,6 +29,14 @@ naturelles, **28 voies neurales / 2 replis** (sorties tronquées en UTF-8) → e
   naturel 30 → 28 neurale / 2 classique (troncature UTF-8), parse 28/30, exact neurale seule
   2/28, F1 neurale seule 0,2887, contexte 101/101. À 280 octets : réel 61 identique (9/61,
   F1 0,4308), naturel 30 = 30 neurale, exact 2/30, F1 0,2718.
+
+- **Meilleur checkpoint naturel 10× (17/12, `q28_nat10_continue_mix_24000`)** : à `max_octets=280`
+  → 61 réelles : **61 voies neurales / 0 repli**, parse 61/61, **13/61 exact (21,31 %)**, F1
+  **0,4742** ; 30 naturelles : **30/0 repli**, parse 30/30, exact 2/30, F1 **0,347** ; tests
+  22/22, holdout 20/20 + 3/3, adaptateur 8/8 (`work/n1-adapter/mesures_nat10_continue.json`).
+  Le repli reste indispensable pour les checkpoints moins stables ; ce meilleur modèle reste
+  **non branché par défaut** (critère 50 % / F1 0,5 non atteint).
+
 - **Limites / ce qui pourrait le rendre faux** : les cibles des corpus étant produites par le N1
   classique, le repli rend la référence par construction (l'exact « effectif » est gonflé sur les
   phrases repliées ; privilégier « neurale seule »/brut) ; la qualité intrinsèque du neural sur

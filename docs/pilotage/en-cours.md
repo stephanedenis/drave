@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-17, 13 h 45 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 125 f. / 1 602 JSON**)**
+**Mis à jour : 2026-12-17, 13 h 45 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 126 f. / 1 603 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -58,7 +58,7 @@
 
 **N1 neural — gabarits (15/12).** **100 %** aléatoire (1000/1000), **99,28 %** lexical (1382/1392), bout en bout 400/400, gabarit tenu 83,5 %, hors gabarits 1–3/61 ; QA neural 15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
 
-**N1 neural — naturel 10× (17/12).** Corpus **45 000** paires multi-sources (littérature 41 982 + Wikipédia 3 018 ; 1 000 val, 1 000 test, **500 externe** dont Wikipédia tenu par hash de document), 61 réelles exclues ; mélange 44 000 = 40k nat + 4k synthétique ; variante normalisée (`*_norm`, 12,37 % rôles, 14,82 % faits). **base 16k** : réel **12/61 (19,67 %)**, F1 **0,474**, littérature 7,67 %/F1 0,312, externe 5,4 %/F1 0,273, gabarits 98/97 % ; **continue 24k** : **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/F1 0,294, gabarits 96/97 % ; variante normalisée 8k : 4/61 réel (F1 0,375), test F1 0,187, externe F1 0,138, gabarits 97,5/96,5 % — sous-entraînée, négatif/inconclusif, non retenue.
+**N1 neural — naturel 10× (17/12).** Corpus **45 000** paires multi-sources (littérature 41 982 + Wikipédia 3 018 ; 1 000 val, 1 000 test, **500 externe** dont Wikipédia tenu par hash de document), 61 réelles exclues ; mélange 44 000 = 40k nat + 4k synthétique ; variante normalisée (`*_norm`, 12,37 % rôles, 14,82 % faits). **base 16k** : réel **12/61 (19,67 %)**, F1 **0,474**, littérature 7,67 %/F1 0,312, externe 5,4 %/F1 0,273, gabarits 98/97 % ; **continue 24k** : **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/F1 0,294, gabarits 96/97 % ; variante normalisée : 8k réel 4/61 (F1 0,375) → 16k **9/61 (F1 0,425)**, test F1 0,266, externe F1 0,244, gabarits 98/96,5 % — apprenable mais sous le brut, non retenue ; littérature 1000 : **62/1000 (6,2 %), F1 0,307**.
 
 **N1 — surface neutre, adaptateur, décodage (17/12).** Projection neutre : **0** langue/span/surface dans les corps (2 438 → 0), 171/171 prédications, miroir sémantique **28/64** inchangé, annotation assistée 64/64 non sémantique ([fiche](../../reports/rapport-n1-surface-v2.md)) ; `N1Neural` + repli **8/8**, défaut inchangé, 9/61 réel, 2/28 replis ([fiche](../../reports/rapport-n1-neural-adapter.md)) ; décodage contraint/beam **8/61** vs 9/61 standard (négatif, [fiche](../../reports/rapport-n1-neural-decode.md)).
 
@@ -76,7 +76,7 @@
 
 **Décisions humaines (17/12).** Dossier [J4/B13/Panini/R4.4/D/Windows](../../reports/dossier-decisions-2026-12-17.md) ; J4 41/46 désaccords ([CSV](../../reports/j4-roles-desaccords.csv)) ; Panini inventaire 26 signatures/21 langues ([fiche](../../reports/inventaire-panini-v14.md)) ; R4.4 paquet 30 pages/10 prêtes ([fiche](../../reports/paquet-r44-verite-humaine.md)).
 
-**Docs budgets (17/12).** reports/README 2 775, docs/README 956, carte 1 060, ressources 946, continuité 947, contexte 934, format-rsn 2 499 ; **T0 reste à réduire** (en-cours cible ≤ 1 875 mots).
+**Docs budgets (17/12).** reports/README 2 775, docs/README 956, carte 1 060, ressources 946, continuité 947, contexte 934, format-rsn 2 499 ; **T0 vert**.
 
 ## Les chiffres de l'état
 
@@ -84,7 +84,7 @@
 |---|---|---|
 | portes | **112** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1125** / **1602** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1126** / **1603** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **156** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | dernière passe | **17/12 13 h 36** : **112 portes, 109 vertes, 3 rouges** — `indice` (859 s) et `melange` (105 s) tolérées ; `sessions` rouge de circonstance corrigée et rejouée verte ; `porte-trois-niveaux`/`porte-rsn` 12 cas/`cargo` 174 verts | `work/portes/jour-1217/registre.txt` (local) |
