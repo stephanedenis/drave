@@ -7,13 +7,13 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 47.2 h |
-| Tours | 8 |
-| Messages | 879 |
-| Appels d'outils | 1021 |
-| Fichiers touchés | 17 |
-| Commandes | 842 |
-| Sous-agents | 5 |
+| Durée | 63.4 h |
+| Tours | 10 |
+| Messages | 905 |
+| Appels d'outils | 1048 |
+| Fichiers touchés | 18 |
+| Commandes | 858 |
+| Sous-agents | 9 |
 | Commits | 43 |
 | Compactages de contexte | 2 |
 
@@ -28,6 +28,9 @@
 - **create** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
 - **complete** — Continuer le travail natif jusqu'au 16/12/2026 08 h : préparer puis exécuter la campagne de nuit (N1 neural q28 surface→RSN, validation élargie du modèle à trois niveaux), mesurer, écrire, committer et pousser avant 8 h.
 - **create** — Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
+- **complete** — Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
+- **create** — Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des bu
+… [238 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -46,6 +49,10 @@
 **Tour 7** — ensuite?
 
 **Tour 8** — continue en autonomie jusqu'à 17h
+
+**Tour 9** — que reste-t-il a faire
+
+**Tour 10** — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sans t'arrêter et donne toi suffisament de rounds pour atteindre toutes les cibles
 
 ## 2. Déroulé, étape par étape
 
@@ -351,7 +358,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 8 — continue en autonomie jusqu'à 17h
 
-*103 appels d'outils.* Actions notables :
+*106 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inventory natural French data sources
@@ -367,11 +374,95 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Check natural SFT and eval progress
 - bash — Check first natural/mix results
 - bash — Check natural eval outcome
-- … et 76 autres
+- … et 79 autres
 
 **Synthèse produite :**
 
-⏵ Veille finale jusqu’à 17 h
+⏵ 17 h : N1 neural naturel mesuré, critère non atteint, décision et travail committés/poussés
+
+**Bilan de la journée autonome (08 h → 17 h)** : le N1 neural a été confronté au **texte naturel**, avec critère pré-enregistré et contrôle négatif. Le verdict est clair : **le format est appris, la généralisation naturelle non** — **critère non atteint**, le N1 classique reste le défaut, pas d’intégration.
+
+\## Ce qui a été construit
+
+- **Corpus naturel littéraire** (`corpus-naturel`, depuis `data/corpus_litt_propre/{train,val,test}.txt`, cibles = sorties du N1 classique, phrases 30–140 car., `Q+R ≤ 256` octets, **61 phrases réelles exclues**) : 4 000 / 16 000 train, 300/500 val, 300/500 test.
+- **Corpus réel** (`corpus-reel`) : **556 phrases uniques** de `gold_reel`, `gold_gele`, `gold.json`, hors 61 phrases d’évaluation (14 exclues), cibles N1 classique ; mélanges avec littérature et synthétique.
+- Outil `tools/n1_neural_rsn.py` étendu (`corpus-naturel`, `corpus-reel`), test `test_n1_neural_rsn.py` **6/6** ; `porte-trois-niveaux` verte.
+- **31 checkpoints, 109 évaluations** dans `work/n1-neural/` (local, non versionné).
+
+\## Résultats clés
+
+| modèle | littérature exact / F1 | 61 réelles exact / F1 | gabarits random / lexical |
+|---|---:|---:|---:|
+| q28 sans SFT (contrôle) | 0/100 · 0 | 0/61 · 0 | — |
+| N1 gabarits (avant) | — | 2/61 · 0,075 | 100 % / 99,3 % |
+| nat_grand_mix (litt. 16k + synth., base) | 5,2 % · 0,245 | 8,2 % · 0,387 | 96,5 % / 98,5 % |
+| **nat_grand_continue_mix** (init gabarits + mix) | 4,4 % · 0,247 | **14,75 % (9/61) · 0,431** | **97,5 % / 97,5 %** |
+| nat_grand_mix lr 1e-4 | 5,2 % · 0,252 | 9,84 % · **0,4375** | 94,5 % / 94,5 % |
+| golds réels seuls | 0 % · 0,053 | 9,84 % · 0,303 | 13,5 % / 10 % (oubli) |
+
+- **Effet données** (4k → 16k, litt. seule) : F1 littérature **0,172 → 0,295**, F1 réel61 **0,228 → 0,395**, exact naturel **1,33 → 5,2 %** : pente positive mais **très loin** du seuil de **50 % exact / F1 0,5** (parse, lui, passe à 95–99,6 %).
+- **Oubli catastrophique** sans mélange synthétique (gabarits à 10–13,5 %) ; avec mélange, **97,5 / 97,5 %** conservés.
+- **Golds réels seuls** : exact 9,84 % sur les 61 réelles mais littérature effondrée (F1 0,053) — gain de domaine, pas compétence générale.
+- **Décision** : **N1 classique reste le N1 par défaut**, pas d’intégration du neural naturel ; le meilleur compromis `q28_nat_grand_continue_mix_16000` est conservé comme **candidat**. Suite : corpus naturel **10× plus divers** et **décodage 
+… [1368 caractères tronqués]
+
+### Tour 9 — que reste-t-il a faire
+
+**Synthèse produite :**
+
+⏵ Inventaire de ce qui reste à faire, par priorité
+
+**Notre périmètre N1 est clos et poussé** (critère naturel non atteint, N1 classique reste le défaut). Ce qui reste :
+
+\## 1. Suite directe du N1 neural naturel (priorité n° 1)
+
+- **Corpus naturel 10× plus grand et plus divers** : wiki, presse, UDHR, littérature, plusieurs sources/documents, découpage par document ; aujourd’hui 16 000 phrases issues de la seule littérature + 556 golds réels.
+- **Nettoyer/normaliser les cibles du N1 classique** (`qualité`/`qualite`, rôles aberrants, cibles partielles) ou changer de cible ; mesurer l’effet sur l’exact.
+- **Décodage structuré par rôles** (étiquetage jeton par jeton, contraintes de format, beam/search) au lieu de la ligne `RSN1` complète, qui rend l’exact stricte très fragile.
+- **Élargir le test hors gabarits** au-delà des 61 phrases réelles (nouveau gold tenu à l’écart) et évaluer aussi le bout en bout **N1 neural → N2 → N3** sur le naturel.
+- **Intégration `N1Neural` avec repli N1 classique** seulement si le seuil est tenu : aujourd’hui le meilleur compromis est **9/61 exact (14,75 %)**, **F1 0,431**, gabarits **97,5/97,5 %** ; le seuil est **50 % exact / F1 0,5**.
+- **N2 neuronal / plongement** : à n’ouvrir qu’après stabilisation du N1 naturel (le N1 classique reste la référence).
+- **N3 neural direct** : laissé comme négatif documenté (~15 % vs 100 % pour le N3 symbolique) — ne pas y investir.
+
+\## 2. Reste du chantier natif N
+
+- **N2 / palier 1** : porte propre **2,6835** contre **2,5** — reste **0,1835** (corpus plus large) ; **réécrire le critère du palier 1** (v3 mesuré : q28 passe 2/3 graines, 73 M/34 M 0/3) et **re-pin `porte-n2.sh`** (2,7856 vs 2,6835).
+- **N4.9** : arrêt **35/40 exact**, mais **règles inédites 0/20** ; **N4.10** : split par règle **0/20, 0/98** en zéro-shot.
+- **N6.6f** : 11 cas / 16/16 numpy+Rust ; reste `v14`, `preuve`.
+- **N6.7** : reste déclaration par un **tiers** et OCR **français** (décomposeur anglais).
+- **N1 surface réelle** : miroir texte **28/64**, fuite du format RSN v1 (négatif documenté).
+- **N5** : gelé par choix.
+
+\## 3. Hygiène et dette
+
+- **Budgets de contexte dépassés** : `reports/README.md` (~4 708 / 2 800), T0 (~4 407 / 4 000), `AGENTS.md` (1 212 / 1 200), `docs/README.md` (1 107 / 1 000), `docs/theorie/carte.md` (1 117 / 1 100) — nettoyage sans perte d’information.
+- **Rouges tolérées structurelles** : `porte-indice` (~851 s) et `porte-melange` (~104 s) — à documenter comme telles, pas à corriger sauf besoin.
+
+… [1006 caractères tronqués]
+
+### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
+
+*24 appels d'outils.* Actions notables :
+
+- bash — Check current time, repo state, active sessions
+- create_goal
+- bash — Inspect remaining targets and artifacts
+- bash — Inspect data sources, N2 reports, N4 scripts
+- sous-agent — Corpus naturel 10x divers
+- sous-agent — Décodage structuré RSN1
+- sous-agent — Adaptateur N1Neural + repli
+- sous-agent — N2 porte re-pin et critère
+- bash — Inspect N4/N6/N1 surface targets and human questions
+- bash — Inspect N4 rule data, N1 surface report, N6.6f tools
+- bash — Inspect D translations, instructions data, OCR and decision dossiers
+- bash — Inspect D destination and document budgets
+- bash — Check D layout, decisions docs, context budget tool
+- list_agents
+- … et 10 autres
+
+**Synthèse produite :**
+
+⏵ Test rapide N4 few-shot sur règles inédites (q28-sft-termin, règles tenues) sur GPU libre
 
 ## 3. Travail accompli
 
@@ -396,6 +487,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 | `reports/rapport-n4-9-terminateur.md` | 1 | 0 |
 | `reports/rapport-palier1-critere-v3.md` | 1 | 0 |
 | `reports/rapport-n4-10-split-regles.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md` | 0 | 2 |
 
 ### Sous-agents lancés
 
@@ -404,6 +496,10 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - tour 3 — D 4 traductions manquantes
 - tour 5 — RSN trois niveaux fonctionnels
 - tour 5 — N1 surface encodeur décodeur miroir
+- tour 10 — Corpus naturel 10x divers
+- tour 10 — Décodage structuré RSN1
+- tour 10 — Adaptateur N1Neural + repli
+- tour 10 — N2 porte re-pin et critère
 
 ### Commandes exécutées (échantillon)
 
@@ -447,7 +543,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 802 autres
+- … et 818 autres
 
 ## 4. Mesures et résultats marquants
 

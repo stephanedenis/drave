@@ -1,0 +1,101 @@
+# Session 977989e2 — Tu es un sous-agent du
+
+> **Journaux :** [le jour](../../2026-12-17/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `977989e2-c2f7-4e05-b77e-11e6678e8d35` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-17 08:46 |
+| Durée | 0.1 h |
+| Tours | 1 |
+| Messages | 14 |
+| Appels d'outils | 29 |
+| Fichiers touchés | 0 |
+| Commandes | 27 |
+| Sous-agents | 0 |
+| Commits | 0 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome, bornée à ~60 min : construire un corpus français naturel ~10× plus grand et divers que work/n1-neural/corpus_naturel_grand, pour le N1 neural q28.  CONTRAINTES ABSOLUES : ne touche JAMAIS à docs/pilotage/en-cours.md, docs/pilotage/roadmap.md, AGENTS.md, journal/, backlog/, et ne fais  … [3551 caractères tronqués]
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome, borné … [3831 caractères tronqués]
+
+*29 appels d'outils.* Actions notables :
+
+- bash — List corpus and data directories
+- bash — Inspect N1 neural RSN module API
+- bash — List tests and git status
+- read
+- bash — Inspect existing natural corpus and JSON sources
+- bash — Inspect text source formats and samples
+- bash — Inspect JSON source structures
+- bash — Locate N1Surface and normaliser definitions
+- bash — Inspect wiki, literature, and existing test
+- bash — Read normaliser and N1Surface encoder code
+- bash — Test N1Surface on samples and exclusions count
+- bash — Inspect JSON French text availability
+- bash — Inspect corpus sizes and line format
+- bash — Check jw languages and corpus_fr_val nature
+- … et 14 autres
+
+**Synthèse produite :**
+
+⏵ Je teste l'extraction wiki et le volume de test_externe hors-source.
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+
+### Commandes exécutées (échantillon)
+
+- **T1** List corpus and data directories
+- **T1** Inspect N1 neural RSN module API
+- **T1** List tests and git status
+- **T1** Inspect existing natural corpus and JSON sources
+- **T1** Inspect text source formats and samples
+- **T1** Inspect JSON source structures
+- **T1** Locate N1Surface and normaliser definitions
+- **T1** Inspect wiki, literature, and existing test
+- **T1** Read normaliser and N1Surface encoder code
+- **T1** Test N1Surface on samples and exclusions count
+- **T1** Inspect JSON French text availability
+- **T1** Inspect corpus sizes and line format
+- **T1** Check jw languages and corpus_fr_val nature
+- **T1** Find corpus construction scripts and document metadata
+- **T1** Count real excluded phrases sources
+- **T1** Estimate external test sentence supply
+- **T1** Inspect wiki source formats
+- **T1** Check literature overlap and sentence supply estimates
+- **T1** Find wiki/litt corpus scripts
+- **T1** Inspect presse/onu unit metadata
+- **T1** Inspect wiki article and propre line structure
+- **T1** Benchmark encoding acceptance and speed per source
+- **T1** Analyze role distribution in encoded sentences
+- **T1** Check corpus_fr_val external contribution
+- **T1** Read contamination note about corpus_fr_val
+- **T1** Parse wiki propre val and benchmark yield
+- **T1** Inspect corpus_fr_val candidate sentences quality
+
+## 4. Mesures et résultats marquants
+
+- **T1** `"article": "St%C3%A9phane-Landeroin-My-Grand-Creator-Noticed-Me",`
+- **T1** `T1 noyau 4 (UN lancement) : 0.13 ms · écart max 1.268e-4 sur 1.244e-1 (relatif 1.02e-3)`
+- **T1** `T1 [] noyau 4 (UN lancement) : 0.14 ms · écart max 8.941e-8 sur 1.244e-1 (relatif 7.19e-7)`
+- **T1** `tools/dedup_lignes.py:5:retire rien sur `data/corpus_wiki_fr_texte/train.txt` (112 blocs sur 112 gardés, 0 %) : la`
+- **T1** `litt: ok<=288 204/400 refus 4 trop 192 inter 0 dt 0.88s rate 2.21ms/sent`
+- **T1** `protocole (8 lots × 16 × 128, compteur 0) apparaissent **verbatim** dans`
+- **T1** `ppl_protocole    : 8 × 16 × 128 depuis le compteur 0 — le protocole publié ;`
+- **T1** `ppl_129          : 8 × 15 × 129 — le protocole de N2.33 ;`
+- **T1** `titles sample ["minisation et de l'humanité. Le terme anthropologie vient de deux mots grecs, , qui signifie , et , qui signifie science, parole, discours. L'anthropologie constitue jusqu'au  une bran`
+- **T1** `- Les deux seules mesures « inter-nœuds » du dépôt donnent 3 % et 4 % — de l'ordre du bruit de cette machine.`
+- **T1** `- Et surtout, l'expérience qui devait montrer le coût du QPI montre l'inverse : restreindre un calcul au seul socket 1 le ralentit de 19 %.`
+- **T1** `- Le facteur limitant n'est pas la liaison QPI (3 à 4 % d'écart entre nœuds en calcul pur et en lecture NVMe) mais la bande passante mémoire d'un socket.`
+

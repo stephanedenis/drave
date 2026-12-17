@@ -562,6 +562,12 @@ def detecte(surface: str) -> dict:
         return enveloppe_refus("drave.format", 1, "detecte", None,
                                Refus("FORMAT_ILLISIBLE", "surface non textuelle").vers_dict())
     try:
+        surface.encode("utf-8")
+    except UnicodeEncodeError:
+        return enveloppe_refus("drave.format", 1, "detecte", None,
+                               Refus("FORMAT_ILLISIBLE",
+                                     "surface non encodable UTF-8 (surrogate isolé)").vers_dict())
+    try:
         charger_registre()
     except Refus as exc:
         return enveloppe_refus("drave.format", 1, "detecte", None, exc.vers_dict())
@@ -588,6 +594,12 @@ def lire(surface: str, format_id: str | None = None, niveau: int = 4,
     if not isinstance(surface, str):
         return enveloppe_refus("drave.format", 1, "lire", format_id,
                                Refus("FORMAT_ILLISIBLE", "surface non textuelle").vers_dict())
+    try:
+        surface.encode("utf-8")
+    except UnicodeEncodeError:
+        return enveloppe_refus("drave.format", 1, "lire", format_id,
+                               Refus("FORMAT_ILLISIBLE",
+                                     "surface non encodable UTF-8 (surrogate isolé)").vers_dict())
     trace = []
     try:
         if format_id is None:

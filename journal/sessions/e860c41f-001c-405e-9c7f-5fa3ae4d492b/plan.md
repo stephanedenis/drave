@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-16 16:35 EST
+- **Heartbeat** : 2026-12-17 09:00 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : actif
 
@@ -331,3 +331,8 @@
 - **Synthèse** : [`reports/rapport-vague2-programme-i.md`](../../../reports/rapport-vague2-programme-i.md) ; plan détaillé [`plan-autonome-2.md`](plan-autonome-2.md).
 - **Note** : A296 (fuzz `formats.lire`/`miroir` surfaces) interrompu par budget de contexte sans fichier ; couvert par A121r, A282, A294 et A295.
 - **État** : 1099 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours 1989 mots. Branche `s/v7`, arbre propre hors session `5bfd42e1`.
+
+
+## Journée du 2026-12-17 — objectif bout du plan avant 17 h
+
+Voir [`plan-autonome-3.md`](plan-autonome-3.md) : A301 I09 (drave-n0 numpy entraîné + DRVM étendu), A302 verrou inter-processus sessions, A303 comptes persistants/admin, A304 adaptateurs fichiers/OntoWave, A305 file d'exécution, A306 durcissements, A307 intégration/clôture. Sous-agents en parallèle, territoires disjoints ; ne pas toucher les fichiers de `5bfd42e1`.

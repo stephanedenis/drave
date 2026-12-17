@@ -22648,3 +22648,481 @@ d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange 
 ⏵ Veille finale jusqu’à 17 h
 
 - **bash** `{"command": "sleep 550; date '+%H:%M:%S'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"vérification: $(python3 tools/tests/test_n1_neural_rsn.py | tail -1)\"; echo \"remote=$(git rev-parse --short origin/s/v7)\"", "description": "Veille finale avant 17 h", "timeoutMs": 600000}`
+
+  ```
+16:50:45
+vérification: N1 neural RSN : 6/6 tests (sans torch)
+remote=50d359178
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière attente avant la clôture de 17 h
+
+- **bash** `{"command": "sleep 530; date '+%F %T %Z'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"notre rapport: $(git log --oneline -1 -- reports/n1-neural-naturel.json | cut -c1-80)\"; echo \"état: $(python3 tools/verifie_en_cours.py 2>&1 | head -1)\"", "description": "Wait until 17:00 closure" … [22 caractères tronqués]`
+
+  ```
+2026-12-16 16:59:39 EST
+notre rapport: d569fb366 N — N1 neural naturel, variantes finales : init gabarits + mélange = 9
+état:   en-cours · 1998 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-46b6e874-9c12-46c7-be32-9a4c3a9a110a","revision":1,"objective":"Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-46b6e874-9c12-46c7-be32-9a4c3a9a110a", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
+
+
+  ```
+{"goal":{"id":"goal-46b6e874-9c12-46c7-be32-9a4c3a9a110a","revision":2,"objective":"Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ 17 h : N1 neural naturel mesuré, critère non atteint, décision et travail committés/poussés
+
+**Bilan de la journée autonome (08 h → 17 h)** : le N1 neural a été confronté au **texte naturel**, avec critère pré-enregistré et contrôle négatif. Le verdict est clair : **le format est appris, la généralisation naturelle non** — **critère non atteint**, le N1 classique reste le défaut, pas d’intégration.
+
+## Ce qui a été construit
+
+- **Corpus naturel littéraire** (`corpus-naturel`, depuis `data/corpus_litt_propre/{train,val,test}.txt`, cibles = sorties du N1 classique, phrases 30–140 car., `Q+R ≤ 256` octets, **61 phrases réelles exclues**) : 4 000 / 16 000 train, 300/500 val, 300/500 test.
+- **Corpus réel** (`corpus-reel`) : **556 phrases uniques** de `gold_reel`, `gold_gele`, `gold.json`, hors 61 phrases d’évaluation (14 exclues), cibles N1 classique ; mélanges avec littérature et synthétique.
+- Outil `tools/n1_neural_rsn.py` étendu (`corpus-naturel`, `corpus-reel`), test `test_n1_neural_rsn.py` **6/6** ; `porte-trois-niveaux` verte.
+- **31 checkpoints, 109 évaluations** dans `work/n1-neural/` (local, non versionné).
+
+## Résultats clés
+
+| modèle | littérature exact / F1 | 61 réelles exact / F1 | gabarits random / lexical |
+|---|---:|---:|---:|
+| q28 sans SFT (contrôle) | 0/100 · 0 | 0/61 · 0 | — |
+| N1 gabarits (avant) | — | 2/61 · 0,075 | 100 % / 99,3 % |
+| nat_grand_mix (litt. 16k + synth., base) | 5,2 % · 0,245 | 8,2 % · 0,387 | 96,5 % / 98,5 % |
+| **nat_grand_continue_mix** (init gabarits + mix) | 4,4 % · 0,247 | **14,75 % (9/61) · 0,431** | **97,5 % / 97,5 %** |
+| nat_grand_mix lr 1e-4 | 5,2 % · 0,252 | 9,84 % · **0,4375** | 94,5 % / 94,5 % |
+| golds réels seuls | 0 % · 0,053 | 9,84 % · 0,303 | 13,5 % / 10 % (oubli) |
+
+- **Effet données** (4k → 16k, litt. seule) : F1 littérature **0,172 → 0,295**, F1 réel61 **0,228 → 0,395**, exact naturel **1,33 → 5,2 %** : pente positive mais **très loin** du seuil de **50 % exact / F1 0,5** (parse, lui, passe à 95–99,6 %).
+- **Oubli catastrophique** sans mélange synthétique (gabarits à 10–13,5 %) ; avec mélange, **97,5 / 97,5 %** conservés.
+- **Golds réels seuls** : exact 9,84 % sur les 61 réelles mais littérature effondrée (F1 0,053) — gain de domaine, pas compétence générale.
+- **Décision** : **N1 classique reste le N1 par défaut**, pas d’intégration du neural naturel ; le meilleur compromis `q28_nat_grand_continue_mix_16000` est conservé comme **candidat**. Suite : corpus naturel **10× plus divers** et **décodage structuré par rôles** (la ligne `RSN1` complète rend l’exact stricte trop fragile).
+
+## Validation et publication
+
+- **Sous-ensemble `rsn n3`** après le naturel : **23/23 portes vertes** ; `porte-trois-niveaux` verte (test N1 neural 6/6), `revue_documentation`, `porte-tableaux`, `porte-document`, `porte-etat`, `porte-sessions`, `verifie_journal`, `verifier_schemas` verts.
+- **Commits poussés** : `91136238b` (résultat naturel initial), `d569fb366` (variantes finales + fiche/JSON/état), `50d359178` (heartbeat de clôture) ; `origin/s/v7` contient nos commits. Une session concurrente (« Programme I ») travaille dans le même dépôt : nos commits ont été isolés par pathspecs explicites, sans committer ses fichiers stagés.
+- **Livrables** : [`reports/rapport-n1-neural-naturel.md`](reports/rapport-n1-neural-naturel.md) + [`reports/n1-neural-naturel.json`](reports/n1-neural-naturel.json), [`tools/n1_neural_rsn.py`](tools/n1_neural_rsn.py), [`tools/tests/test_n1_neural_rsn.py`](tools/tests/test_n1_neural_rsn.py), état (`en-cours`, 1 998 mots), roadmap, plan natif, guide et références à jour.
+
+**Limites** : cibles = sorties N1 classique bruitées/idiosyncrasiques ; phrases > 256 octets exclues (~45 % des candidates) ; pas de test hors gabarits au-delà des 61 ; pas d’intégration tant que le seuil n’est pas tenu. **Aucun run en cours** — travail clôturé à 17 h.
+
+
+## Tour 9
+
+### 👤 Utilisateur
+
+que reste-t-il a faire
+
+### 🤖 Assistant
+
+⏵ Inventaire de ce qui reste à faire, par priorité
+
+**Notre périmètre N1 est clos et poussé** (critère naturel non atteint, N1 classique reste le défaut). Ce qui reste :
+
+## 1. Suite directe du N1 neural naturel (priorité n° 1)
+
+- **Corpus naturel 10× plus grand et plus divers** : wiki, presse, UDHR, littérature, plusieurs sources/documents, découpage par document ; aujourd’hui 16 000 phrases issues de la seule littérature + 556 golds réels.
+- **Nettoyer/normaliser les cibles du N1 classique** (`qualité`/`qualite`, rôles aberrants, cibles partielles) ou changer de cible ; mesurer l’effet sur l’exact.
+- **Décodage structuré par rôles** (étiquetage jeton par jeton, contraintes de format, beam/search) au lieu de la ligne `RSN1` complète, qui rend l’exact stricte très fragile.
+- **Élargir le test hors gabarits** au-delà des 61 phrases réelles (nouveau gold tenu à l’écart) et évaluer aussi le bout en bout **N1 neural → N2 → N3** sur le naturel.
+- **Intégration `N1Neural` avec repli N1 classique** seulement si le seuil est tenu : aujourd’hui le meilleur compromis est **9/61 exact (14,75 %)**, **F1 0,431**, gabarits **97,5/97,5 %** ; le seuil est **50 % exact / F1 0,5**.
+- **N2 neuronal / plongement** : à n’ouvrir qu’après stabilisation du N1 naturel (le N1 classique reste la référence).
+- **N3 neural direct** : laissé comme négatif documenté (~15 % vs 100 % pour le N3 symbolique) — ne pas y investir.
+
+## 2. Reste du chantier natif N
+
+- **N2 / palier 1** : porte propre **2,6835** contre **2,5** — reste **0,1835** (corpus plus large) ; **réécrire le critère du palier 1** (v3 mesuré : q28 passe 2/3 graines, 73 M/34 M 0/3) et **re-pin `porte-n2.sh`** (2,7856 vs 2,6835).
+- **N4.9** : arrêt **35/40 exact**, mais **règles inédites 0/20** ; **N4.10** : split par règle **0/20, 0/98** en zéro-shot.
+- **N6.6f** : 11 cas / 16/16 numpy+Rust ; reste `v14`, `preuve`.
+- **N6.7** : reste déclaration par un **tiers** et OCR **français** (décomposeur anglais).
+- **N1 surface réelle** : miroir texte **28/64**, fuite du format RSN v1 (négatif documenté).
+- **N5** : gelé par choix.
+
+## 3. Hygiène et dette
+
+- **Budgets de contexte dépassés** : `reports/README.md` (~4 708 / 2 800), T0 (~4 407 / 4 000), `AGENTS.md` (1 212 / 1 200), `docs/README.md` (1 107 / 1 000), `docs/theorie/carte.md` (1 117 / 1 100) — nettoyage sans perte d’information.
+- **Rouges tolérées structurelles** : `porte-indice` (~851 s) et `porte-melange` (~104 s) — à documenter comme telles, pas à corriger sauf besoin.
+- **Coordination** : une session **Programme I** est encore active dans le même dépôt ; laisser son travail se terminer, vérifier les compteurs et **pousser** les commits locaux éventuellement en avance sur `origin/s/v7`.
+
+## 4. Décisions humaines / bloquants
+
+- **J4** : adjudication des rôles (second annotateur 0,71).
+- **B13** : gold de pensée à définir.
+- **Panini** : 26 signatures V14 ; **L** : signature V14 des 21 langues.
+- **R4.4** : vérité humaine des 8 scans PDF.
+- **D** : intégrer les **3/4 traductions DE** dans `data/` ; **Dracula FR** bloquée faute de source libre.
+- **Session Coût** en pause : machine **Windows** manquante.
+
+**Si je devais choisir la prochaine action** : reprendre le **N1 neural naturel** avec un corpus 10× plus divers et un **décodage structuré par rôles**, car c’est le seul verrou mesuré entre l’état actuel (F1 0,43, exact 14,75 %) et le critère (F1 0,5, exact 50 %) ; le reste du natif (N2, N4.9, N6) est soit borné par des décisions humaines, soit déjà mesuré.
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sans t'arrêter et donne toi suffisament de rounds pour atteindre toutes les cibles
+
+### 🤖 Assistant
+
+⏵ Cadrage du nouveau goal « tout le reste en autonomie » avec subagents et point à 17 h
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; git log --oneline -3; echo \"--- status ---\"; git status --short | head -15; echo \"--- sessions actives ---\"; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|⏰\" | head -10; echo \"--- en-cours --- … [115 caractères tronqués]`
+
+  ```
+2026-12-17 08:44:33 EST
+d29959e32 Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45
+5ed7c62c9 Programme I — clôture : corrections audit A300 (en-cours 10 fiches mesurées, plan-interactions final 144/144/9 modules/72 surfaces/494 tests/21 bugs, doublon guide)
+6ef4841d9 Programme I — clôture finale vague 2 : 494 tests interaction verts, 13/13 portes I, 21 bugs réels corrigés, synthèse A13–A298 (6 formats/9 modules/3 capacités/34 commandes/36 clés)
+--- status ---
+ M docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+?? journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+--- sessions actives ---
+  ⏰ 5bfd42e1-b6cf-4c12 · actif    · 975 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh
+… [573 caractères tronqués]
+  ```
+
+- **create_goal** `{"objective": "Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuit … [280 caractères tronqués]`
+
+> **Objectif** (create) : Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des budgets documentaires, préparation des décisions humaines et coordination avec les sessions concurrentes ; utiliser des subagents dès que possible, mesurer, écrire, committer et pousser chaque résultat, garder l'état/roadmap/journal à jour.
+
+
+  ```
+{"goal":{"id":"goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0","revision":1,"objective":"Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des budgets documentaires, préparation des décisions humaines et coordination avec les sessions concurrentes ; utiliser des subagents dès que possible, mesurer, écrire, committer et pousser chaque résultat, garder l'état/roadmap/journal à jour.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Reconnaissance des cibles restantes et rafraîchissement du heartbeat avant la première vague de subagents
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%F %T %Z'; echo \"--- ahead origin ---\"; git rev-list --count origin/s/v7..HEAD; git log --oneline -1 origin/s/v7; echo \"--- dirty ---\"; git status --short | head -12; echo \"--- porte-n2 ---\"; se … [261 caractères tronqués]`
+
+  ```
+2026-12-17 08:45:08 EST
+--- ahead origin ---
+3
+50d359178 Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; N1 classique reste défaut
+--- dirty ---
+ M docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+?? journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+--- porte-n2 ---
+#!/bin/bash
+# porte-n2.sh — LA PORTE PROPRE DE N2 : la perplexité RoPE à 1 024 octets sur le corpus propre.
+#
+# POURQUOI CETTE PORTE EXISTE. N2 publie « 2,7856 de PPL sur `data/corpus_propre` à 1 024 octets,
+# contre un seuil de 2,5 » (reports/n2-porte-propre.json, reports/rapport-etat-n2.md). Ce chiffre
+# n'était rejoué par **aucune** porte : le mètre vit dans 
+… [6170 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection rapide des données et cibles pour briefer la première vague de subagents
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"--- sources naturelles ---\"; for p in data/wiki_fr data/corpus_wiki_fr data/corpus_wiki_fr_texte data/corpus_wiki_fr_palier1 data/presse data/onu data/jw data/ted2020 data/jrc data/diabla data/corpus_fr_val.txt; do [ -e \"$p\"  … [641 caractères tronqués]`
+
+  ```
+--- sources naturelles ---
+data/wiki_fr: 817M data/wiki_fr/articles.txt 
+data/corpus_wiki_fr: 3,6G data/corpus_wiki_fr/train.txt data/corpus_wiki_fr/val.txt 
+data/corpus_wiki_fr_texte: 7,8G data/corpus_wiki_fr_texte/train.txt data/corpus_wiki_fr_texte/val.txt 
+data/corpus_wiki_fr_palier1: 3,6G data/corpus_wiki_fr_palier1/train.txt data/corpus_wiki_fr_palier1/val.txt 
+data/presse: 752K data/presse/presse_2026.json 
+data/onu: 9,9M data/onu/onu_2026.json 
+data/jw: 36M data/jw/jw_2026.json 
+data/ted2020: 109M data/ted2020/en-fr.tmx.gz data/ted2020/ted_fr_en.json 
+data/jrc: 48M data/jrc/en-fr.tmx.gz data/jrc/jrc_tech_fr_en.json 
+data/diabla: 2,1M data/diabla/diabla_fr_en.json data/diabla/diabla_refs_fr_en.json 
+data/corpus_fr_val.txt: 228K data/corpus_fr_val.txt 
+--- presse head ---
+{
+ "source": "Commission européenne, presse, 2026",
+ "references": [
+  "IP/26/1633",
+  "IP/26/1654",
+  "IP/26/1661",
+  "IP/26/1710",
+  "IP/26/1738",
+  "IP/26/1829",
+  "IP/26/1871",
+  "IP/26/1920",
+  "IP/26/1934",
+  "IP/26/1941",
+  "IP/26/1983",
+  "I
+--- n2 reports ---
+banc-612-palier1-3k.json
+banc-612-palier1.json
+corpus-epingle-palier1.json
+corpus-wiki-fr-palier1.json
+n2-porte-propre-142m.json
+n2-porte-prop
+… [3330 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 1 de subagents : corpus naturel 10×, décodage structuré, adaptateur N1Neural, N2/porte
+
+- **subagent** `{"description": "Corpus naturel 10x divers", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome, bornée à ~60 min : construire un corpus français naturel ~10× plus grand et divers que work/n1-neural/corpus_naturel_grand, pour  … [3259 caractères tronqués]`
+- **subagent** `{"description": "Décodage structuré RSN1", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~60 min : prototyper et mesurer un DÉCODAGE STRUCTURÉ/CONTRAINT pour le N1 neural q28 (format compact RSN1|role=forme>cible … [2600 caractères tronqués]`
+- **subagent** `{"description": "Adaptateur N1Neural + repli", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~60 min : intégrer proprement un adaptateur N1Neural (q28) avec REPLI sur le N1 classique, sans casser le modèle à troi … [3553 caractères tronqués]`
+- **subagent** `{"description": "N2 porte re-pin et critère", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~60 min : auditer et mettre à jour la porte N2 / le palier 1, re-pin sur le meilleur chiffre validé (2,6835 du 142 M q28 … [3144 caractères tronqués]`
+
+  ```
+started subagent 977989e2-c2f7-4e05-b77e-11e6678e8d35
+  ```
+
+
+  ```
+started subagent 46f533fc-1d37-4deb-94a3-cbc6b94f1a03
+  ```
+
+
+  ```
+started subagent a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931
+  ```
+
+
+  ```
+started subagent ece498cf-8e90-4e30-945c-a81260470467
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant la vague 1, inspection des cibles N4/N6/N1 surface et décisions humaines
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== N4 ===\"; sed -n '1,120p' work/n4-sft-142m/eval_split.py 2>/dev/null; echo \"--- consignes ---\"; head -c 300 work/n4-sft-142m/consignes_inedites.jsonl; echo; wc -l work/n4-sft-142m/consignes_inedites.jsonl work/n4-sft-142m/ … [598 caractères tronqués]`
+
+  ```
+=== N4 ===
+#!/usr/bin/env python3
+"""eval_split.py — évalue un modèle sur des jeux JSONL nommés (préfixe + exact).
+usage: eval_split.py --modele M.pt --device cuda --jeu nom=chemin.jsonl [...] --sortie out.json
+"""
+from __future__ import annotations
+import argparse, json, pathlib, sys
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+import torch
+from tools.generer_natif import charger
+
+@torch.no_grad()
+def generer(m, prompt, n=32):
+    ids = list(prompt.encode("utf-8")) or [32]; debut = len(ids)
+    dev = next(m.parameters()).device
+    for _ in range(n):
+        x = torch.tensor([ids[-m.cfg.max_pos:]], dtype=torch.long, device=dev)
+        s = int(m(x)["logits"][0, -1].argmax()); ids.append(s)
+        if s == 10: break
+    return bytes(ids[debut:]).decode("utf-8", "replace")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modele", required=True)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--jeu", action="append", required=True)
+    ap.add_argument("--sortie", required=True)
+    a = ap.parse_args()
+    m, cfg = charger(a.modele, a.device)
+    res = {"modele": a.modele, "parametres": m.nb_parametres(
+… [7651 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des cibles N4/N6/N1 surface pendant que la vague 1 travaille
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== N4 règles ===\"; python3 - <<'PY'\nimport json,collections\nfor f in ['work/n4-sft-142m/consignes_train_regles23.jsonl','work/n4-sft-142m/consignes_inedites.jsonl','work/n4-sft-142m/consignes_train.jsonl']:\n    try: rows=[j … [564 caractères tronqués]`
+
+  ```
+=== N4 règles ===
+work/n4-sft-142m/consignes_train_regles23.jsonl 1000 [(None, 1000)]
+ ex [{'q': 'Répète : canard', 'r': 'canard'}, {'q': 'Écris deux fois : mouton', 'r': 'mouton mouton'}]
+work/n4-sft-142m/consignes_inedites.jsonl 20 [('crochets', 10), ('trois_fois', 10)]
+ ex [{'q': 'Mets entre crochets : canard', 'r': '[canard]', 'regle': 'crochets'}, {'q': 'Écris trois fois : canard', 'r': 'canard canard canard', 'regle': 'trois_fois'}]
+work/n4-sft-142m/consignes_train.jsonl [Errno 2] No such file or directory: 'work/n4-sft-142m/consignes_train.jsonl'
+consignes_inedites.jsonl
+consignes_train_regles23.jsonl
+eval_consignes.py
+eval_regles_tenues_mots_tenus.jsonl
+eval_regles_tenues_mots_vus.jsonl
+eval_regles_vues_mots_tenus.jsonl
+eval_regles_vues_mots_vus.jsonl
+=== N1 surface report ===
+# N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste
+
+> **Ligne de roadmap** : **N** (modèle natif à trois niveaux, N1 surface) · **Date** : 2026-12-15
+> **Verdict** : ⚠️ **N1 est fonctionnel en entrée (encodeur + refus), partiel en sortie** —
+> sur **64 phrases réelles** (59 fr + 5 en : gold-analyseur 61 dédupliqué 
+… [7582 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des décisions humaines (D, J4, B13, Panini, R4.4) et N6.7
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== D === \"; sed -n '1,90p' reports/rapport-livres-traductions-restantes.md | head -90; echo \"=== work candidats ===\"; find work -maxdepth 3 -type f \\( -iname \"*metamorph*\" -o -iname \"*orgueil*\" -o -iname \"*frankenstein … [569 caractères tronqués]`
+
+  ```
+=== D === 
+# Traductions restantes de D — 3 œuvres allemandes retrouvées, Dracula FR bloqué
+
+> **Statut** : ✅ **3/4 trouvées et vérifiées** (La Métamorphose DE, Orgueil et Préjugés DE,
+> Frankenstein DE) ; ⛔ **1/4 bloquée** (Dracula FR, aucune source autorisée disponible).
+> **Date** : 2026-12-15 · **Ligne de roadmap** : **D** (les livres parallèles).
+> **Dispositif** : `work/livres_paralleles/collecter_traductions_restantes.py` ;
+> candidats dans `work/livres_paralleles/candidats/` ; cache HTML dans
+> `work/livres_paralleles/cache_pgde/` ; mesures dans
+> [`livres-traductions-restantes.json`](livres-traductions-restantes.json).
+> **Interdits respectés** : `data/` non modifié, aucun commit, aucun fichier de pilotage
+> (`en-cours`, `roadmap`, `AGENTS.md`, `journal/`) touché. Les originaux EN sont lus en
+> lecture seule dans `../Panini/data/gutenberg_multilingual_verified/` (le dossier
+> `gutenberg_multilingual_verified` n'existe pas sous `Qtrinet/data/` dans ce workspace).
+
+## 1. Résultat
+
+| œuvre | statut | source | édition | octets | caractères | mots | ratio mots / EN | ratio car. / EN | sha256 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| **La Métamorphose DE** | trouvée / 
+… [7332 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de l’intégration D et des budgets documentaires en attendant la vague 1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== D fin rapport ===\"; tail -80 reports/rapport-livres-traductions-restantes.md; echo \"=== data livres ===\"; find data -maxdepth 2 -type d | grep -iE \"livre|gutenberg|parallele|book|texte\" | head -20; ls work/livres_parall … [368 caractères tronqués]`
+
+  ```
+=== D fin rapport ===
+  `Lesemodus`, `Titelseite`, `book-reader`, `<p`, `</`, `&nbsp;`, `{{`, `}}`, `[[`, `]]`).
+- **0 NUL**, **0 U+FFFD**, **0 mojibake** (y compris motifs allemands `Ã¼/Ã¶/Ã¤/ÃŸ`),
+  **0 caractère de contrôle**, **UTF-8 strict** sur les 3/3 candidats.
+
+## 5. Limites
+
+1. **Dracula FR reste bloqué** : aucune des sources autorisées ne fournit de traduction
+   française ; le corpus reste incomplet pour cette œuvre.
+2. **Extraction HTML** : les 3 textes DE viennent de pages HTML de Projekt Gutenberg-DE
+   (site WordPress récent), pas d'un fichier texte source ; les paragraphes sont reconstitués
+   (une ligne vide entre paragraphes), les espaces internes normalisés, et un en-tête de
+   2 lignes (titre, auteur) est ajouté. Les notes/séparateurs absents du bloc chapitre
+   pourraient manquer.
+3. **Pas de seconde source allemande** : zeno.org est injoignable (ConnectTimeout) ; seul
+   Kafka a un contrôle secondaire indépendant (PG 22367). Austen et Shelley ne sont
+   vérifiés que par structure (chapitres), langue, signatures et ratio.
+4. **Contrôle de langue statistique** (mots-outils), pas un jugement humain ; un texte mixte
+   pourrait passer.
+5. **Le ratio n'est pas la 
+… [6404 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l’intégration possible des traductions D et des dossiers de décisions humaines
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== livres_paralleles ===\"; find data/livres_paralleles -maxdepth 2 -type f | head -25; ls -d ../Panini 2>/dev/null && find ../Panini/data/gutenberg_multilingual_verified -maxdepth 2 -type f 2>/dev/null | head -15; echo \"=== R … [320 caractères tronqués]`
+
+  ```
+=== livres_paralleles ===
+data/livres_paralleles/monte-cristo/en.txt
+data/livres_paralleles/monte-cristo/fr.txt
+data/livres_paralleles/romeo-et-juliette/en.txt
+data/livres_paralleles/romeo-et-juliette/fr.txt
+data/livres_paralleles/crime-et-chatiment/en.txt
+data/livres_paralleles/crime-et-chatiment/es.txt
+data/livres_paralleles/alice-au-pays-des-merveilles/en.txt
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt
+data/livres_paralleles/tour-du-monde-80-jours/en.txt
+data/livres_paralleles/tour-du-monde-80-jours/fr.txt
+data/livres_paralleles/README.md
+data/livres_paralleles/trois-mousquetaires/en.txt
+data/livres_paralleles/trois-mousquetaires/fr.txt
+data/livres_paralleles/madame-bovary/en.txt
+data/livres_paralleles/madame-bovary/fr.txt
+data/livres_paralleles/vingt-mille-lieues/en.txt
+data/livres_paralleles/vingt-mille-lieues/fr.txt
+data/livres_paralleles/germinal/en.txt
+data/livres_paralleles/germinal/fr.txt
+data/livres_paralleles/le-rouge-et-le-noir/fr.txt
+data/livres_paralleles/le-rouge-et-le-noir/en.txt
+data/livres_paralleles/bel-ami/fr.txt
+data/livres_paralleles/bel-ami/en.txt
+data/livres_paralleles/bel-ami/en_wikisource_partiel.txt
+data/livres_paralleles/le-pere-goriot/fr
+… [7142 caractères tronqués]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [inactive] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [inactive] — N1 surface encodeur décodeur miroir
+46f533fc-1d37-4deb-94a3-cbc6b94f1a03 [running] — Décodage structuré RSN1
+a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [running] — Adaptateur N1Neural + repli
+977989e2-c2f7-4e05-b77e-11e6678e8d35 [running] — Corpus naturel 10x divers
+ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du format de `data/livres_paralleles` pour l’intégration D
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat data/livres_paralleles/README.md | head -120; echo \"--- dirs ---\"; find data/livres_paralleles -maxdepth 1 -mindepth 1 -type d | sort; echo \"--- manifeste? ---\"; find data/livres_paralleles -maxdepth 2 -type f | grep -vE \"\\.t … [160 caractères tronqués]`
+
+  ```
+# Livres parallèles — les 10 textes extraits
+
+> **Date** : 2026-12-01. Textes **bruts** : les octets de la source sont écrits tels quels,
+> sans normalisation ; les en-têtes et pieds Project Gutenberg sont **inclus**. Les offsets des
+> marqueurs `*** START/END OF THE PROJECT GUTENBERG` sont dans `reports/livres-paralleles.json`
+> (`oeuvres.<oeuvre>.fichiers.<langue>.pg_start` et `.pg_end`).
+
+| œuvre | langue | octets | mots | sha256 | source |
+|---|---:|---:|---:|---|---|
+| monte-cristo | en | 2 706 052 | 463 433 | `a8d3b3bb257b45d0…` | `backlog_gutenberg_en.db#pg1184` |
+| monte-cristo | fr | 747 954 | 121 603 | `8873f847b38f5793…` | `backlog_gutenberg_fr.db#pg17989` |
+| romeo-et-juliette | en | 144 501 | 26 011 | `754d169a16d1d28f…` | `backlog_gutenberg_en.db#pg1513` |
+| romeo-et-juliette | fr | 246 163 | 39 582 | `dec49c928b81fddc…` | `backlog_gutenberg_fr.db#pg18143` |
+| crime-et-chatiment | en | 1 201 725 | 207 273 | `d139120965c81f10…` | `backlog_gutenberg_en.db#pg2554` |
+| crime-et-chatiment | es | 1 102 944 | 177 863 | `84d75e386c43af1e…` | `backlog_gutenberg_es.db#pg61851` |
+| alice-au-pays-des-merveilles | en | 151 191 | 26 646 | `a3a27f8edbf7fcd9…` | `backlog_gutenberg_en
+… [2508 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du dépôt Panini pour D et du composant T0 des budgets
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git -C ../Panini status --short 2>/dev/null | head -10; git -C ../Panini log --oneline -2 2>/dev/null; echo \"--- roadmap D ---\"; grep -n \"| \\*\\*D —\\|D —\" docs/pilotage/roadmap.md | head -5; echo \"--- docs/methode plus gros ---\ … [408 caractères tronqués]`

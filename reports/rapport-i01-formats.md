@@ -127,3 +127,9 @@ points de bord documentés (HTMLParser permissif sur balises non fermées ; test
 le faux positif de sous-chaîne `<html>` dans un contenu).
 
 **Correctif A23 (16/12)** : `Html.score_detection` regarde désormais le **préfixe** de la surface (`<!doctype`, `<html`, `<h1`, `<p`) au lieu de chercher `<html` n'importe où ; un JSON contenant la chaîne `<html>` était auparavant détecté comme HTML (0,9 > 0,85). Test d'intégration et `test_formats` verts.
+
+**A296/A306 (17/12)** : `test_fuzz_formats_lire_surfaces.py` (3 tests, 0,043 s, seed 20261217) :
+120 surfaces malformées (surrogates isolés, NUL, JSON cassé, XML/CSV/Markdown/HTML/console,
+Unicode long) sur `lire`/`miroir`/`detecte` et formats ciblés → aucun `UnicodeEncodeError` :
+`formats.py` refuse désormais les surfaces non encodables UTF-8 (`FORMAT_ILLISIBLE` nommé)
+avant détection/lecture ; 15 négatifs + 6 formats positifs ; déterminisme.

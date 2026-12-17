@@ -24609,3 +24609,809 @@ lock_libre
 ⏵ Mise à jour de l'état et commit de la synthèse corrigée
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Mis à jour : 2026-12-16, 16 h 35 HNE\",\"**Mis à jour : 2026-12-16, 16 h 45 HNE\")\np.write_text(s,encoding='utf-8')\nPY\nwc -w docs/pilotage/en-cours.md; gi … [313 caractères tronqués]`
+
+  ```
+1998 docs/pilotage/en-cours.md
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1340]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit final et dernières vérifications
+
+- **job_output** `{"job_id": "bash-1340", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -10", "description": "Check final commit status/time"}`
+
+  ```
+2026-12-16 16:45 EST
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/17d6da27-9f66-4a5b-a18b-a705f11d8cac/digest.md
+ M journal/sessions/17d6da27-9f66-4a5b-a18b-a705f11d8cac/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/rapport-vague2-programme-i.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du dernier commit (hook en cours)
+
+- **job_output** `{"job_id": "bash-1340", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 d29959e32] Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45
+ 18 files changed, 579 insertions(+), 44 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière vérification finale (portes produit/jeux/bloc-maths, docs, Git) avant clôture
+
+- **bash** `{"command": "for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $(printf '%s\\n' \"$out\" | tail -1)\"; done", "description": "Run final product/jeux/bloc-maths verification", "run_i … [20 caractères tronqués]`
+
+  ```
+started background job bash-1342
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; git status --short | head -15; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -1; python3 too … [438 caractères tronqués]`
+
+  ```
+2026-12-16 16:46 EST
+d29959e32 Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45
+  revue de documentation · 1099 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 74 jour(s) · 386 session(s) · 4288 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ 6547 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-16)
+  ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 36 schémas, dictionnaire 9379c6c6ef23d3b4…
+  ✅ porte diagnostic verte : 16/16 contrôles
+  audit sécurité : 13/13
+empaquetage code=0 OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des dernières portes produit/jeux/bloc-maths
+
+- **job_output** `{"job_id": "bash-1342", "wait": true, "timeout_ms": 300000}`
+
+  ```
+produit code=0 (167s) ✅ porte produit verte
+jeux code=0 (109s)      71 langues et les principes des maîtres mesurés.
+bloc-maths code=0 (1s) ✅ porte bloc maths verte
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière passe complète de contrôle (494 tests + 13 portes) avant la clôture à 17 h
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final6.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem not in ('test_natif_multisurface',))\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $ … [684 caractères tronqués]`
+
+  ```
+started background job bash-1344
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte de l'état du goal et de la passe finale
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28","revision":1,"objective":"Exécuter la vague autonome 2 (A13–A22) de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1, en parallélisant avec des sous-agents : A13 console typée étendue, A14 persistance du socle durcie, A19 banc de performance, A20 propriétés/fuzz, A16 UI étendue, A15 validation des schémas, A17/A18 extensions, A21/A22 intégration, documentation, portes et clôture ; chaque résultat mesuré, fiché, commité, avec état/backlog à jour ; ne jamais rester bloqué.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **job_output** `{"job_id": "bash-1344", "wait": true, "timeout_ms": 360000}`
+
+  ```
+broad_final6 code=0 Ran 494 tests in 108.884s OK 
+format code=0 (0s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (9s) ✅ porte interfaces verte
+executeur code=0 (0s) ✅ porte exécuteur verte
+socle code=0 (1s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (101s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (20s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+2026-12-16 16:55 EST
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal et réponse finale de synthèse
+
+- **update_goal** `{"goal_id": "goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Exécuter la vague autonome 2 (A13–A22) de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1, en parallélisant avec des sous-agents : A13 console typée étendue, A14 persistance du socle durcie, A19 banc de performance, A20 propriétés/fuzz, A16 UI étendue, A15 validation des schémas, A17/A18 extensions, A21/A22 intégration, documentation, portes et clôture ; chaque résultat mesuré, fiché, commité, avec état/backlog à jour ; ne jamais rester bloqué.
+
+
+  ```
+{"goal":{"id":"goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28","revision":2,"objective":"Exécuter la vague autonome 2 (A13–A22) de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1, en parallélisant avec des sous-agents : A13 console typée étendue, A14 persistance du socle durcie, A19 banc de performance, A20 propriétés/fuzz, A16 UI étendue, A15 validation des schémas, A17/A18 extensions, A21/A22 intégration, documentation, portes et clôture ; chaque résultat mesuré, fiché, commité, avec état/backlog à jour ; ne jamais rester bloqué.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 2 terminée : 494 tests verts, 13/13 portes I, 21 bugs corrigés
+
+## Bilan final — Programme I, vague 2 autonome (A13–A298)
+
+**État livré (branche `s/v7`, arbre propre hors session `5bfd42e1`)**
+- **6 formats** : `console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv` — 144/144, sonde 0,1667, 360 surfaces fuzz, 360 cas de propriétés.
+- **9 modules** : 6 formats + 3 actions ; routes 9/9, domaines 9/9, substitutions 18/18.
+- **3 capacités / 12 actions / 34 commandes** ; 19 fichiers de schémas, **36 clés** `charger_schemas()` (dont `drave.info` et `drave.dictionnaire`).
+- **Socle/promotion** : sidecar `.dico.json` 0600, JSONL réécrit atomiquement sous D1, `DEJA_PRESENT`/`VERSION_DICTIONNAIRE`/`DICTIONNAIRE_ACTIF_INVALIDE`, verrou inter-processus `flock` (2 processus → 2/2).
+- **Sessions/HTTP/TLS** : snapshots 0600 validés strictement, TTL/quota, rôles multi-jetons, allowlist hôtes, charge TLS 120/120 et mixte 200/200 sans 500.
+- **21 bugs réels** trouvés par fuzz/propriétés et corrigés (entiers géants, sidecar, JSONL, shell, XML, validateur bool/int, surrogates, `shlex`, modules, exécuteur, sessions, `BrokenPipe`, etc.).
+
+**Vérification finale (16 h 55 HNE)**
+- **494 tests interaction verts** (hors porte native lente, couverte séparément).
+- **13/13 portes I vertes** ; portes **produit, jeux, bloc-maths** vertes.
+- Audit sécurité **13/13**, catalogue **6/9/3/34/36**, diagnostic **16/16**, empaquetage vert.
+- Revue documentaire, schémas, backlog, tableaux, journal, en-cours verts ; budgets `taille_documents.py` connus et nommés (pré-existants).
+
+**Traçabilité**
+- Synthèse : [`reports/rapport-vague2-programme-i.md`](../../reports/rapport-vague2-programme-i.md)
+- État : [`docs/pilotage/en-cours.md`](../../docs/pilotage/en-cours.md) — 1998 mots, 1099 fiches / 1583 JSON / 155 docs / 112 portes
+- Plan final : [`journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md)
+- Derniers commits : `d29959e32`, `6ef4841d9`, `112944d27`, `7d439c892`.
+- Objectif `goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28` marqué **complete**.
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+que reste-t-il à faire
+
+### 🤖 Assistant
+
+⏵ Inventaire des chantiers restants : I09/I12, durcissements et hygiène documentaire
+
+Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 tests, 13/13 portes I, portes produit/jeux/bloc-maths, audit 13/13). Ce qui reste, par priorité :
+
+## 1. Programmes encore partiels
+- **I09 — natif multi-surfaces (partiel)** :
+  - tête native **dans DRVM** impossible sans `torch` (DRVM actuel : N1 0,3333 / N2 0,5 / N3 0,5) ;
+  - attendre/disposer du **gold de pensée B13 (T15)** et d’un corpus/domaine `D` pour un A/B natif vs classique concluant ;
+  - FUSE / OntoWave non installés.
+- **I12 — adaptateurs (partiel)** :
+  - comptes persistants, administration et gestion multi-utilisateurs complète ;
+  - verrou **inter-processus** pour le snapshot des sessions (le verrou `flock` couvre les promotions/socle, pas encore les sessions) ;
+  - ACME, certificats clients, révocation TLS ; FUSE/OntoWave ;
+  - purge paresseuse des sessions expirées (non ressuscitées, mais pas purgées tant qu’aucune requête ne passe).
+
+## 2. Durcissements / finitions identifiés
+- **`numpy` implicite** : `natif_multisurface.py` importe `numpy` alors que `[project].dependencies = []` ; à déclarer ou remplacer si la roue doit rester stdlib pure.
+- **Traduction via HTTP** : l’effet `texte_cible` exige un client Python non injectable par HTTP → refus honnête `EFFET_NON_VERIFIABLE` ; soit exposer un client/config côté serveur, soit garder ce refus documenté.
+- **Deux actions maths canoniques** (`x^2+3x`, `sqrt(144)`) exigent des variables/état enrichis ; sinon `PRECONDITION_FAUSSE` (refus nommé, pas silencieux) : compléter les états de test ou redéfinir ces actions.
+- **Appels directs `Socle(chemin)` hors routeur** : ne prennent pas le verrou `.lock` (seul le JSONL garde son `flock` par ajout) ; passer par le routeur pour les mutations concurrentes.
+- **A296** (fuzz `formats.lire`/`miroir` sur surfaces malformées) interrompu par budget de contexte, sans fichier ; couvert partiellement par A121r/A282/A294/A295, à rejouer si souhaité.
+- **3 JSON hérités hors programme I** contiennent des `NaN` non standard (`NAN_CONNUS` : `atomes-prediction*.json`, `ecart-natif-nipada.json`) ; décider de les laisser ou les normaliser.
+
+## 3. Hygiène / clôture de dépôt
+- **Budgets documentaires dépassés** (pré-existants) : `AGENTS.md` 1212/1200, `docs/README.md` 1087/1000, `docs/theorie/carte.md` 1117/1100, `reports/README.md` 4758/2800, T0 4397/4000.
+- **`docs/pilotage/en-cours.md`** est à **1998/2000 mots** : toute prochaine session doit le rafraîchir/raccourcir avant d’ajouter des faits.
+- **Branche `s/v7`** : en avance sur `origin/s/v7` ; pousser reste une décision humaine (`git push origin s/v7`).
+- **Roadmap partagée** : la session `5bfd42e1` est active sur les mêmes fichiers ; la ligne Programme I / prochaine action peut être alignée dans `docs/pilotage/roadmap.md` par la prochaine session écrivaine.
+- **Prochaine reprise** : soit A6–A8 (repli prévu au plan), soit directement I09 (torch + B13 + gold) ou I12 (comptes/verrou sessions/TLS), selon la priorité choisie.
+
+Références : synthèse [`reports/rapport-vague2-programme-i.md`](../../reports/rapport-vague2-programme-i.md), état [`docs/pilotage/en-cours.md`](../../docs/pilotage/en-cours.md), plan final [`plan-autonome-2.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md).
+
+
+## Tour 11
+
+### 👤 Utilisateur
+
+tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essaie de te rendre au bout du plan avant 17h
+
+### 🤖 Assistant
+
+⏵ Reprise autonome : vérification de l'heure, de l'état et du plan restant
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -25; git log -5 --oneline; wc -w docs/pilotage/en-cours.md; sed -n 1,80p docs/pilotage/en-cours.md | head -80", "description": "Check current date, git state, and autonomous state"}`
+
+  ```
+2026-12-17 08:41 EST
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+d29959e32 Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45
+5ed7c62c9 Programme I — clôture : corrections audit A300 (en-cours 10 fiches mesurées, plan-interactions final 144/144/9 modules/72 surfaces/494 tests/21 bugs, doublon guide)
+6ef4841d9 Programme I — clôture finale vague 2 : 494 tests interaction verts, 13/13 portes I, 21 bugs réels corrigés, synthèse A13–A298 (6 formats/9 modules/3 capacités/34 commandes/36 clés)
+50d359178 Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; N1 classique reste défaut
+112944d27 Programme I — vagues 26/27 : A291/A297 fuzz sessions 150 appels + 3 bugs corrigés, A294/A298 fuzz socle 150 appels + 2 surrogates co
+… [6859 caractères tronqués]
+  ```
+
+- **bash** `{"command": "tail -80 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md; echo '--- ROADMAP I ---'; grep -n \"I09\\|I12\\|Programme I\\|prochaine action\\|A6\\|A7\\|A8\" docs/pilotage/roadmap.md | head -40", "description": "Inspect remaining plan and roadmap lines"}`
+
+  ```
+## 1. Règles de la vague 2 (sous-agents)
+
+1. **Un sous-agent = un territoire de fichiers disjoint**, brief autoporteur, **sans commit**,
+   **sans toucher** `en-cours`, `roadmap`, `AGENTS.md`, `journal/`, ni les fichiers d'un autre
+   sous-agent. Il rend un **diff + preuves** (commandes et sorties) au principal.
+2. Les sous-agents écrivent uniquement leurs fichiers autorisés ; les fichiers nouveaux de
+   rapport (le cas échéant) sont nommés dans leur brief et validés par le principal avant commit.
+3. Le **principal** (moi) coordonne, intègre, met à jour fiches/état/roadmap/backlog, lance les
+   portes, commite, et poursuit la file pendant que les sous-agents tournent.
+4. **Jamais bloquer** : un sous-agent qui échoue rend son diagnostic ; le principal prend
+   l'item suivant ou corrige lui-même sans attendre.
+
+## 2. Filewave 2
+
+| # | item | porteur | fichiers autorisés (écriture) | critère de sortie |
+|---|---|---|---|---|
+| **A13** | **Console typée étendue** (executeur, socle, promotion, session) | sous-agent 1 | `tools/interfaces/console.py`, `tools/tests/interactions/test_console_etendue.py` | sous-commandes typées = routeur `exec` (parité), portes `interfaces` + `i10b` vertes, 
+… [17310 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ État des lieux du plan restant (I09/I12, A6–A8, disponibilités) et création du goal du jour
+
+- **bash** `{"command": "python3 tools/sessions.py --status 2>&1 | head -40; echo '--- tools dispo ---'; python3 - <<'PY'\nfor m in (\"torch\",\"numpy\",\"fuse\",\"pyfuse3\",\"llfuse\"):\n    try:\n        mod=__import__(m)\n        print(m, getattr(mod,\"__version__\",\"ok\"))\n    except Exception as e:\n     … [339 caractères tronqués]`
+
+  ```
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 60380 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 66247 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 68321 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 60887 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb-e22a-
+… [11307 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,200p docs/pilotage/backlog/I12-adaptateurs.md 2>/dev/null; echo '--- plan-interactions end ---'; tail -100 docs/pilotage/plan-interactions.md; echo '--- roadmap I lines ---'; sed -n 340,395p docs/pilotage/roadmap.md", "description": "Read I12 fiche, plan end, and roadmap I sect … [5 caractères tronqués]`
+
+  ```
+--- plan-interactions end ---
+  `patchs`), encodage flou, **décodage déterministe**, patchs stockés dans le contenu, git comme
+  versionnement, public/privé. **Pas de FUSE, pas de KPI de compression.** Porte : fidélité,
+  déterminisme, traçabilité ; objet ou dictionnaire inconnu refusé ; un patch nomme son échec.
+- **I08** : faits et domaines `D` ; la boucle patch → détection → candidat → fonction → `Dᵢ₊₁` →
+  ré-encodage ; promotion d'un module par le **fait** qui le justifie (D23) ; versionnement par
+  commit SHA ; extension conservatrice. Porte : un candidat sans fait mesuré reste candidat ;
+  ré-encodage vérifié avant retrait de l'ancienne version.
+
+### V3 — I09 natif multi-surfaces
+
+- Ports N1 par surface, N2 plongement RSN (fitté sur le corps seul), N3 politiques d'action ;
+  corpora et sonde d'ordre ; A/B classique vs neuronal sur la **même RSN** ; routage par `D`.
+- Porte : le natif bat le classique sur son domaine ou le négatif est écrit ; la sonde d'ordre
+  sépare le contenu de l'ordre ; aucun résultat sans contrôle négatif. **N5 reste gelé** jusqu'au
+  verdict de R11 ; pas d'entraînement lourd avant I07/I08.
+
+### V4 — I12 adaptateurs lourds
+
+- FUSE, OntoWave, exposition 
+… [18031 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration du plan I09/I12 et des disponibilités locales avant de lancer les sous-agents
+
+- **bash** `{"command": "ls docs/pilotage/backlog/I*.md; echo '--- I12 fiche ---'; sed -n 1,220p docs/pilotage/backlog/I12-adaptateurs-lourds.md 2>/dev/null || sed -n 1,220p docs/pilotage/backlog/I12*.md; echo '--- libs fuse ---'; ldconfig -p 2>/dev/null | grep -i fuse || true; ls /usr/lib*/libfuse* /usr/lib/*/ … [174 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/I01-formats.md
+docs/pilotage/backlog/I02-actions.md
+docs/pilotage/backlog/I03-interaction.md
+docs/pilotage/backlog/I04-executeur.md
+docs/pilotage/backlog/I05-modules.md
+docs/pilotage/backlog/I06-socle-semantique.md
+docs/pilotage/backlog/I07-corpus-sondes.md
+docs/pilotage/backlog/I08-promotion.md
+docs/pilotage/backlog/I09-natifs-multisurfaces.md
+docs/pilotage/backlog/I10-interfaces.md
+docs/pilotage/backlog/I11-cas-usage-pilotes.md
+docs/pilotage/backlog/I12-adaptateurs-lourds.md
+--- I12 fiche ---
+# I12 — Adaptateurs lourds : FUSE, OntoWave, réseau et multi-utilisateur
+
+> **Statut** : partiel · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
+> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8, TLS 3/3** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; FUSE/OntoWave différés
+> **Résumé** : Brancher le socle sémantique sur des surfaces lourdes — système de fichiers FUSE, affichage OntoWave,
+… [4775 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -RIn \"compte\\|admin\\|I12\\|fuse\\|ontowave\\|inter.processus\\|verrou\" tools/interfaces tools/interactions tools/schemas 2>/dev/null | head -80; echo '--- I09 code ---'; sed -n 1,200p tools/interactions/natif_multisurface.py | head -220", "description": "Inspect I12/I09 existin … [17 caractères tronqués]`
+
+  ```
+tools/interfaces/commandes.py:60:def _verrou_processus_socle():
+tools/interfaces/commandes.py:68:        verrou = chemin.with_name(chemin.name + ".lock")
+tools/interfaces/commandes.py:69:        fd = os.open(verrou, os.O_CREAT | os.O_RDWR, 0o600)
+tools/interfaces/commandes.py:71:        raise Refus("SOCLE_ECRITURE", f"verrou du socle impossible : {exc}") from exc
+tools/interfaces/commandes.py:318:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/commandes.py:344:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/commandes.py:357:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/commandes.py:370:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/mesure_interfaces.py:166:        securite["host_refuse"] = st == 403
+tools/interfaces/mesure_interfaces.py:169:        securite["origine_refusee"] = st == 403
+tools/interfaces/mesure_i12.py:2:"""mesure_i12.py — A1/I12 : jeton, quota, sessions isolées, persistance du socle.
+tools/interfaces/mesure_i12.py:104:            sessions_ok["fermee_refusee"] = json.loads(brut).get("refus", {}).get("code") == "SESSION_INCONNUE"
+tools/interfaces/mesure_i12.py:172:        # -- concurre
+… [14938 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection technique I09/I12 (DRVM, FUSE, comptes/sessions) et création du plan du jour
+
+- **bash** `{"command": "which gcc cc pkg-config 2>/dev/null; ls /usr/include/fuse3 /usr/include/fuse 2>/dev/null | head; pkg-config --cflags --libs fuse3 2>&1 | head -3; ls -lh work/n2h/base-propre.drvm drave-core/target/release/drave 2>/dev/null; echo '--- I09 rest ---'; sed -n 200,520p tools/interactions/nat … [197 caractères tronqués]`
+
+  ```
+/usr/bin/gcc
+/usr/bin/cc
+/usr/bin/pkg-config
+Package fuse3 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `fuse3.pc'
+to the PKG_CONFIG_PATH environment variable
+-rwxr-xr-x. 2 stephane stephane 3,3M 15 déc 11:14 drave-core/target/release/drave
+-rw-r--r--. 1 stephane stephane  46M 31 oct 22:35 work/n2h/base-propre.drvm
+--- I09 rest ---
+                                               "actions": list(actions)}, entraine=entraine)
+        self.actions = list(actions)
+        self.modele: SoftmaxNumpy | None = None
+        self.cases: list[int] = list(range(9))
+
+    @staticmethod
+    def _features(etat: dict) -> dict[str, int]:
+        corps = etat.get("corps", {}) if isinstance(etat, dict) else {}
+        cases = corps.get("cases", [])
+        f: dict[str, int] = {}
+        for i, v in enumerate(cases):
+            f[f"c{i}_{v or 'vide'}"] = 1
+        f[f"trait_{corps.get('trait', '?')}"] = 1
+        return f
+
+    def entrainer(self, etats: list[dict], coups: list[int]) -> "PortN3":
+        feats = [self._features(e) for e in etats]
+        labels = [int(c) for c in coups]
+        classes = sorted(set(labels))
+        self.cases = classes
+   
+… [23690 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,180p tools/interfaces/mesure_i12.py; echo '--- sessions store init/save ---'; sed -n 40,115p tools/interactions/sessions.py; echo '--- serveur roles/accounts ---'; grep -n \"jetons\\|roles\\|role\\|compte\\|auth\\|identite\\|admin\" tools/interfaces/serveur.py | head -80", "des … [77 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""mesure_i12.py — A1/I12 : jeton, quota, sessions isolées, persistance du socle.
+
+Mesure par de vrais appels HTTP sur un serveur éphémère (`127.0.0.1`, port 0) : jeton
+(401/403/200, aucune fuite), quota (429 + `Retry-After`, reset de fenêtre), sessions
+(interaction et exécuteur, isolation, permissions non élargissables, rejeu, annulation,
+audit, fermeture, TTL direct sur `SessionStore`), persistance JSONL du socle (rechargement
+fidèle, candidats), concurrence (5 requêtes simultanées).
+
+Usage :
+  python3 -m tools.interfaces.mesure_i12 --porte
+  python3 -m tools.interfaces.mesure_i12 --mesure reports/i12-adaptateurs.json
+"""
+from __future__ import annotations
+
+import argparse
+import http.client
+import json
+import pathlib
+import shutil
+import ssl
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interfaces import commandes as C  # noqa: E402
+from tools.interfaces import mesure_interfaces as MI  # noqa: E402
+from tools.interfaces import serveur as S  # noqa: E402
+from tools.interactions import actions as A 
+… [14205 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du goal du 17/12 et du plan autonome (I09/I12, durcissements, clôture 17 h)
+
+- **create_goal** `{"objective": "Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports … [467 caractères tronqués]`
+
+> **Objectif** (create) : Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports/porte), clôturer I12 (comptes persistants/admin, verrou inter-processus sessions, adaptateurs fichiers/OntoWave/file d'exécution, TLS/mTLS/CRL si possible, FUSE bloqué nommé), finir les durcissements (numpy optionnel, 2 actions maths, A296, budgets documentaires), mettre à jour fiches/JSON/état/roadmap/backlog, committer et clôturer avant 17 h ; ne jamais rester bloqué, utiliser des sous-agents partout où c'est possible.
+
+
+  ```
+{"goal":{"id":"goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d","revision":1,"objective":"Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports/porte), clôturer I12 (comptes persistants/admin, verrou inter-processus sessions, adaptateurs fichiers/OntoWave/file d'exécution, TLS/mTLS/CRL si possible, FUSE bloqué nommé), finir les durcissements (numpy optionnel, 2 actions maths, A296, budgets documentaires), mettre à jour fiches/JSON/état/roadmap/backlog, committer et clôturer avant 17 h ; ne jamais rester bloqué, utiliser des sous-agents partout où c'est possible.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "cat > journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md <<'EOF'\n# Plan autonome — journée du 2026-12-17 (session e860c41f, Programme I)\n\nObjectif : **atteindre le bout du plan Programme I avant 17 h 00 HNE** (I09/I12 clos ou bloqué externe nommé, durcissements  … [5923 caractères tronqués]`
+
+  ```
+2006 docs/pilotage/en-cours.md
+     · 2006 mots > budget 2 000
+2026-12-17 08:44 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la vague 1 (4 sous-agents : I09 drave-n0/DRVM, verrou sessions, comptes/admin, adaptateurs)
+
+- **subagent** `{"description": "A301 I09 drave-n0 numpy DRVM", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A301 : clôturer I09 (natif multi-surfaces) autant que possible SANS torch (absent), avec numpy. Tu écris UNIQUEMENT : `too … [3542 caractères tronqués]`
+- **subagent** `{"description": "A302 I12 verrou sessions", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A302 : I12 — verrou **inter-processus** du magasin de sessions. Tu écris UNIQUEMENT : `tools/interactions/sessions.py`, nouvea … [2480 caractères tronqués]`
+- **subagent** `{"description": "A303 I12 comptes persistants admin", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A303 : I12 — **comptes persistants + administration** (multi-utilisateur réel, sans casser l'existant). Tu écris UNI … [3131 caractères tronqués]`
+- **subagent** `{"description": "A304 I12 adaptateurs fichiers OntoWave", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A304 : I12 — adaptateurs **fichiers** et **OntoWave** (sans changer le noyau). Tu écris UNIQUEMENT : nouveaux `t … [2977 caractères tronqués]`
+
+  ```
+started subagent 156d7dd6-3c5a-4342-9437-d37d338a0883
+  ```
+
+
+  ```
+started subagent 7a21fee0-62a2-4d87-b59c-8e37f2790ce7
+  ```
+
+
+  ```
+started subagent 057be24c-7c8b-4bc4-9e70-217c9cc3e46f
+  ```
+
+
+  ```
+started subagent 68236421-06c4-420d-902c-e1d0a2e45c41
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"**Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; [synthèse vague 2](../../reports/rapport-vague2-programme-i.md) (494 tests, 13/13 portes I … [472 caractères tronqués]`
+
+  ```
+1998 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-17 08:45 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des actions maths canoniques et du corpus pour le durcissement A306
+
+- **bash** `{"command": "grep -n \"def _actions_mesure\" -A90 tools/interactions/actions.py; echo '--- maths parser ---'; grep -n \"variable absente\\|def calculer\\|def deriver\\|def resoudre\\|sqrt\\|pow\\|sqrt\" tools/cas_usage/maths.py tools/bloc_maths.py | head -60; echo '--- tests 12 actions ---'; grep -n … [205 caractères tronqués]`
+
+  ```
+335:def _actions_mesure() -> list[dict]:
+336-    """12 actions déterministes : 4 morpion, 4 maths, 4 traduction."""
+337-    return [
+338-        {"domaine": "morpion", "verbe": "jouer", "cible": "case:0", "parametres": {}},
+339-        {"domaine": "morpion", "verbe": "jouer", "cible": "case:4", "parametres": {}},
+340-        {"domaine": "morpion", "verbe": "placer", "cible": "case:8", "parametres": {}},
+341-        {"domaine": "morpion", "verbe": "play", "cible": "case:2", "parametres": {}},
+342-        {"domaine": "maths", "verbe": "calculer", "cible": "formule:1/3+1/6", "parametres": {}},
+343-        {"domaine": "maths", "verbe": "calculer", "cible": "formule:2^3", "parametres": {}},
+344-        {"domaine": "maths", "verbe": "evaluer", "cible": "formule:x^2+3x", "parametres": {}},
+345-        {"domaine": "maths", "verbe": "compute", "cible": "formule:sqrt(144)", "parametres": {}},
+346-        {"domaine": "traduction", "verbe": "traduire", "cible": "texte",
+347-         "parametres": {"de": "fr", "vers": "en", "texte": "Le chat dort."}},
+348-        {"domaine": "traduction", "verbe": "traduire", "cible": "texte",
+349-         "parametres": {"de": "en", "vers": "fr", "texte": "The 
+… [7200 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short | head -20; ls tools/tests/interactions/test_*natif* tools/tests/interactions/test_i09* 2>/dev/null; grep -n \"def test_.*action\\|actions_mesure\\|12\" tools/tests/interactions/test_actions.py tools/tests/interactions/test_proprietes_core.py | head -40; echo '--- rep … [243 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+?? journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+tools/tests/interactions/test_natif_multisurface.py
+tools/tests/interactions/test_actions.py:18:    def test_surfaces_meme_action(self):
+tools/tests/interactions/test_actions.py:19:        surfaces = A._surfaces(A._actions_mesure()[0])
+tools/tests/interactions/test_proprietes_core.py:13:Tout est déterministe : une graine fixe (random.Random(20261216)) décide de
+tools/tests/interactions/test_proprietes_core.py:37:GRAINE = 20261216
+tools/tests/interactions/test_proprietes_core.py:132:# 12 surfaces invalides : chacune doit rendre un refus nommé, sans exception.
+tools/tests/interactions/test_proprietes_core.py:151:    ("surface_non_textuel
+… [436 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la syntaxe maths (actions canoniques) et préparation de la file d'exécution A305
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nc=json.load(open('tools/interactions/capacites.json'))\nfor cap in c['capacites']:\n    print(cap['id'], json.dumps(cap,ensure_ascii=False)[:700])\nPY\ngrep -n \"sqrt\\|\\\\\\\\sqrt\\|MACRO\" tools/bloc_maths.py | head -40; sed -n 65,115p tools/cas_usage/m … [75 caractères tronqués]`
+
+  ```
+morpion.jouer {"id": "morpion.jouer", "domaine": "morpion", "verbe": "jouer", "synonymes": ["placer", "coup", "play", "joue"], "cible": "^case:[0-8]$", "parametres": {}, "preconditions": [{"code": "partie_en_cours", "description": "la partie n'est pas terminée"}, {"code": "case_vide", "description": "la case cible est vide"}], "effets": [{"code": "pose_symbole", "verifiable": true}], "permissions": ["partie.jouer"], "confirmation": false, "idempotente": false, "annulable": true}
+maths.calculer {"id": "maths.calculer", "domaine": "maths", "verbe": "calculer", "synonymes": ["evaluer", "compute", "calc"], "cible": "^formule:.+$", "parametres": {}, "preconditions": [{"code": "formule_valide", "description": "la formule est dans le sous-ensemble LaTeX lu"}], "effets": [{"code": "resultat_calcule", "verifiable": true}], "permissions": ["maths.calculer"], "confirmation": false, "idempotente": true, "annulable": false}
+traduction.traduire {"id": "traduction.traduire", "domaine": "traduction", "verbe": "traduire", "synonymes": ["translate", "traduis"], "cible": "^texte$", "parametres": {"de": {"type": "str", "required": true}, "vers": {"type": "str", "required": true}, "texte": {"type": "st
+… [4398 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- A305 design inputs ---'; sed -n 1,90p tools/interfaces/commandes.py; grep -n \"def _cmd_\\|COMMANDES =\" tools/interfaces/commandes.py | head -50; ls tools/interactions/file_execution.py 2>/dev/null || true", "description": "Inspect commandes router for future file execution q … [6 caractères tronqués]`
+
+  ```
+--- A305 design inputs ---
+#!/usr/bin/env python3
+"""commandes.py — I10 : le routeur unique de commandes du programme I.
+
+Une requête JSON `{schema:"drave.commande", version:1, commande, params, trace}` est validée,
+routée vers un noyau (I01, I02, I03, I05, I11) et transformée en **réponse canonique**
+`schema:"drave.reponse"` : `statut` (`ok`, `refus`, `indisponible`, `erreur`), `resultat`, `rsn`,
+`refus`, `trace`, `cout`. La console et l'API HTTP appellent **cette** fonction ; aucune logique
+métier ne vit dans les adaptateurs. Contrat :
+[`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) ;
+fiche [`I10-interfaces.md`](../../docs/pilotage/backlog/I10-interfaces.md).
+
+Usage :
+  python3 -m tools.interfaces.commandes --porte
+  python3 -m tools.interfaces.commandes --requete '{"commande":"sante","params":{}}'
+"""
+from __future__ import annotations
+
+import argparse
+import fcntl
+import json
+import os
+import pathlib
+import sys
+import threading
+from contextlib import contextmanager
+from typing import Any, Callable
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions
+… [3950 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test des formules maths valides et préparation des durcissements A306 (actions 12/12, A296)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom tools.interactions import actions as A, executeur as E\nfrom tools.cas_usage import maths as M\nfor f in ['x^2+3x','sqrt(144)','\\\\sqrt{144}','2^2+3*2','12*12','(2+3)*4','5!','\\\\frac{1}{3}+\\\\frac{1}{6}','2^3']:\n    r=M.calculer(f)\n    print(repr(f), r.get(' … [270 caractères tronqués]`
+
+  ```
+'x^2+3x' False None ERREUR_CALCUL variable absente : x
+'sqrt(144)' False None ERREUR_CALCUL variable absente : s
+'\\sqrt{144}' True 12 None None
+'2^2+3*2' True 10 None None
+'12*12' True 144 None None
+'(2+3)*4' True 20 None None
+'5!' False None FORMULE_REFUSEE caractère inconnu (position 1) : !
+'\\frac{1}{3}+\\frac{1}{6}' True 1/2 None None
+'2^3' True 8 None None
+        self.assertIs(r.get("ok"), False, r)
+        refus = r.get("refus")
+        self.assertIsInstance(refus, dict)
+        self.assertIn(refus.get("code"), CODES_REFUS_NOMMES, refus)
+        if code is not None:
+            self.assertEqual(refus.get("code"), code, refus)
+
+    def test_12_actions_canoniques_execution_ou_refus_nomme(self):
+        self.assertEqual(len(self.specs), 12)
+        for indice, spec in enumerate(self.specs, 1):
+            with self.subTest(action=indice, domaine=spec["domaine"], cible=spec["cible"]):
+                act = _action_rsn(spec)
+                self._verifier_enveloppe(act)
+                self.assertIs(act.get("ok"), True, act)
+                etat = _etat_pour(spec)
+                ctx = _contexte(act, confirmation=True, budget=10)
+                ex = E.Executeur()
+              
+… [1000 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A306 des 2 actions maths canoniques (formules valides sans variables) et test
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/actions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''        {\"domaine\": \"maths\", \"verbe\": \"evaluer\", \"cible\": \"formule:x^2+3x\", \"parametres\": {}},\n        {\"domaine\": \"maths\", \"verbe\":  … [722 caractères tronqués]`
+
+  ```
+342:        {"domaine": "maths", "verbe": "calculer", "cible": "formule:1/3+1/6", "parametres": {}},
+343:        {"domaine": "maths", "verbe": "calculer", "cible": "formule:2^3", "parametres": {}},
+344:        {"domaine": "maths", "verbe": "evaluer", "cible": "formule:2^2+3*2", "parametres": {}},
+345:        {"domaine": "maths", "verbe": "compute", "cible": "formule:\\sqrt{144}", "parametres": {}},
+ImportError: Failed to import test module: test_i09_natif
+Traceback (most recent call last):
+  File "/usr/lib64/python3.13/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+ModuleNotFoundError: No module named 'tools.tests.interactions.test_i09_natif'
+
+
+======================================================================
+FAIL: test_mesure (tools.tests.interactions.test_actions.TestActions.test_mesure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_actions.py", line 67, in test_mesure
+    self.assertEqual(m["parite_actions"], m["n_actions"])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Asserti
+… [207 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de la parité de l'action `\sqrt{144}` (syntaxe console vs JSON)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom tools.interactions import actions as A\nfor act in A._actions_mesure()[4:8]:\n    print('ACTION', act)\n    s=A._surfaces(act)\n    for fid, surf in s.items():\n        r=A.interpreter(surf, fid)\n        print(' ', fid, repr(surf), r['ok'], r.get('refus'), (r.get … [101 caractères tronqués]`
+
+  ```
+ACTION {'domaine': 'maths', 'verbe': 'calculer', 'cible': 'formule:1/3+1/6', 'parametres': {}}
+  commande-console 'calculer formule:1/3+1/6' True None formule:1/3+1/6
+  requete-http '{"cible": "formule:1/3+1/6", "domaine": "maths", "parametres": {}, "verbe": "calculer"}' True None formule:1/3+1/6
+  evenement-ui '{"cible": "formule:1/3+1/6", "domaine": "maths", "evenement": "action", "parametres": {}, "verbe": "calculer"}' True None formule:1/3+1/6
+ACTION {'domaine': 'maths', 'verbe': 'calculer', 'cible': 'formule:2^3', 'parametres': {}}
+  commande-console 'calculer formule:2^3' True None formule:2^3
+  requete-http '{"cible": "formule:2^3", "domaine": "maths", "parametres": {}, "verbe": "calculer"}' True None formule:2^3
+  evenement-ui '{"cible": "formule:2^3", "domaine": "maths", "evenement": "action", "parametres": {}, "verbe": "calculer"}' True None formule:2^3
+ACTION {'domaine': 'maths', 'verbe': 'evaluer', 'cible': 'formule:2^2+3*2', 'parametres': {}}
+  commande-console 'evaluer formule:2^2+3*2' True None formule:2^2+3*2
+  requete-http '{"cible": "formule:2^2+3*2", "domaine": "maths", "parametres": {}, "verbe": "evaluer"}' True None formule:2^2+3*2
+  evenement-ui '{"cible": "fo
+… [599 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du quoting de la cible console (backslash LaTeX) et tests actions
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/actions.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    console = f\"{action['verbe']} {action['cible']}\" + (\" \" + \" \".join(jetons) if jetons else \"\")''',\n'''    console = f\"{action['verbe']} {shle … [516 caractères tronqués]`
+
+  ```
+code=0 OK
+  ✅ tests Ran 5 tests
+  ✅ porte action verte : 3 capacités, 3 surfaces, parité et refus nommés
+✅ porte action verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide des surfaces formats à surrogate/NUL (A296) avant d'écrire le test dédié
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom tools.interactions import formats as F\ncases=['\\ud800','x\\ud800y','TITRE: \\ud800\\n','<html><p>\\ud800</p></html>','type,valeur\\nTITRE,\\ud800\\n','# \\ud800','<?xml version=\"1.0\"?><document><titre>\\ud800</titre><paragraphes/><liste/></document>','{\"a\":\ … [507 caractères tronqués]`
+
+  ```
+lire '\ud800' OK False FORMAT_INCONNU
+detecte '\ud800' OK False FORMAT_INCONNU
+miroir '\ud800' OK False FORMAT_INCONNU
+lire 'x\ud800y' OK False FORMAT_INCONNU
+detecte 'x\ud800y' OK False FORMAT_INCONNU
+miroir 'x\ud800y' OK False FORMAT_INCONNU
+EXC lire 'TITRE: \ud800\n' UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 7: surrogates not allowed
+EXC detecte 'TITRE: \ud800\n' UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 7: surrogates not allowed
+EXC miroir 'TITRE: \ud800\n' UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 7: surrogates not allowed
+EXC lire '<html><p>\ud800</p></htm UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 9: surrogates not allowed
+EXC detecte '<html><p>\ud800</p></htm UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 9: surrogates not allowed
+EXC miroir '<html><p>\ud800</p></htm UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 9: surrogates not allowed
+EXC lire 'type,valeur\nTITRE,\ud80 UnicodeEncodeError 'utf-8' codec can't encode character '\ud800' in position 18: surrogates not allowed
+EXC
+… [1580 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction A306/A296 : refus nommé des surfaces non encodables UTF-8 dans formats.lire/detecte/miroir
+
+- **bash** `{"command": "sed -n 560,600p tools/interactions/formats.py", "description": "Inspect formats top-level API functions"}`
+
+  ```
+"""Détecte le format le plus probable d'une surface (sans rien inventer)."""
+    if not isinstance(surface, str):
+        return enveloppe_refus("drave.format", 1, "detecte", None,
+                               Refus("FORMAT_ILLISIBLE", "surface non textuelle").vers_dict())
+    try:
+        charger_registre()
+    except Refus as exc:
+        return enveloppe_refus("drave.format", 1, "detecte", None, exc.vers_dict())
+    scores = []
+    for fid in formats_ids():
+        score = _bloc(fid).score_detection(surface)
+        scores.append({"format": fid, "confiance": round(float(score), 4)})
+    scores.sort(key=lambda x: (-x["confiance"], x["format"]))
+    meilleur = scores[0] if scores and scores[0]["confiance"] > 0 else None
+    if meilleur is None:
+        return enveloppe_refus("drave.format", 1, "detecte", None,
+                               Refus("FORMAT_INCONNU", "aucun format reconnu").vers_dict(),
+                               candidats=scores)
+    return enveloppe("drave.format", 1, "detecte", meilleur["format"], True,
+                     candidats=scores,
+                     annotation={"format": meilleur["format"], "confiance": meilleur["confiance"]},
+                  
+… [1002 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Application du refus UTF-8 des surfaces et création du test A296
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/formats.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    if not isinstance(surface, str):\n        return enveloppe_refus(\"drave.format\", 1, \"detecte\", None,\n                               Refus(\"FORMA … [6584 caractères tronqués]`
+
+  ```
+test_controle_negatif_surfaces_invalides (tools.tests.interactions.test_fuzz_formats_lire_surfaces.TestFuzzFormatsLireSurfaces.test_controle_negatif_surfaces_invalides) ... ok
+test_controle_positif_six_formats (tools.tests.interactions.test_fuzz_formats_lire_surfaces.TestFuzzFormatsLireSurfaces.test_controle_positif_six_formats) ... ok
+test_surfaces_malformees_sans_exception (tools.tests.interactions.test_fuzz_formats_lire_surfaces.TestFuzzFormatsLireSurfaces.test_surfaces_malformees_sans_exception) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.043s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A296/A306 (actions maths 12/12, surfaces UTF-8) et commit partiel du jour
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nfor f,add in [\n ('reports/rapport-i01-formats.md', '''\n**A296/A306 (17/12)** : `test_fuzz_formats_lire_surfaces.py` (3 tests, 0,043 s, seed 20261217) :\n120 surfaces malformées (surrogates isolés, NUL, JSON cassé, XML/CSV/Markdown/HTML/conso … [1223 caractères tronqués]`
+
+  ```
+❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-17, le dernier commit date du 2026-12-16
+1998 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+lock_libre
+ M docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M reports/rapport-i01-formats.md
+ M reports/rapport-i02-actions.md
+ M tools/interactions/actions.py
+ M tools/interactions/formats.py
+?? journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+?? tools/tests/interactions/test_fuzz_formats_lire_surfaces.py
+2026-12-17 08:48 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A296/A306 (actions 12/12 exécutables, surfaces formats UTF-8, plan du 17/12)
+
+- **bash** `{"command": "git add tools/interactions/actions.py tools/interactions/formats.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py reports/rapport-i01-formats.md reports/rapport-i02-actions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md journal/s … [416 caractères tronqués]`

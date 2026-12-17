@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 9.0 h |
-| Tours | 9 |
-| Messages | 885 |
-| Appels d'outils | 992 |
+| Durée | 25.1 h |
+| Tours | 11 |
+| Messages | 915 |
+| Appels d'outils | 1031 |
 | Fichiers touchés | 108 |
-| Commandes | 629 |
-| Sous-agents | 79 |
-| Commits | 67 |
+| Commandes | 658 |
+| Sous-agents | 83 |
+| Commits | 68 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -33,6 +33,10 @@
 … [181 caractères tronqués]
 - **create** — Exécuter la vague autonome 2 (A13–A22) de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1, en parallélisant avec des sous-agents : A13 console typée étendue, A14 persistance du socle durcie, A19 banc de performance, A20 propriétés/fuzz, A16 UI étendue, A15 valid
 … [186 caractères tronqués]
+- **complete** — Exécuter la vague autonome 2 (A13–A22) de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1, en parallélisant avec des sous-agents : A13 console typée étendue, A14 persistance du socle durcie, A19 banc de performance, A20 propriétés/fuzz, A16 UI étendue, A15 valid
+… [186 caractères tronqués]
+- **create** — Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports
+… [425 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -53,6 +57,10 @@
 **Tour 8** — Fais-toi un plan de travail autonome et indépendant de l'autre session dsh, puis continue en autonomie jusqu'à 17h
 
 **Tour 9** — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêter
+
+**Tour 10** — que reste-t-il à faire
+
+**Tour 11** — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essaie de te rendre au bout du plan avant 17h
 
 ## 2. Déroulé, étape par étape
 
@@ -401,7 +409,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 
 ### Tour 9 — continue en autonomie totale jusqu'à 17h. utilise les subagents pour paralléliser et travailler jusqu'à 17h sans t'arrêt … [2 caractères tronqués]
 
-*534 appels d'outils.* Actions notables :
+*543 appels d'outils.* Actions notables :
 
 - bash — Check time, status and session directory
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`
@@ -417,11 +425,90 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - list_agents
 - bash — Write DRVM multi-model comparison and measure in background
 - bash — Locate guide lines for UI and validation updates
-- … et 419 autres
+- … et 425 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit final et dernières vérifications
+⏵ Vague 2 terminée : 494 tests verts, 13/13 portes I, 21 bugs corrigés
+
+\## Bilan final — Programme I, vague 2 autonome (A13–A298)
+
+**État livré (branche `s/v7`, arbre propre hors session `5bfd42e1`)**
+- **6 formats** : `console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv` — 144/144, sonde 0,1667, 360 surfaces fuzz, 360 cas de propriétés.
+- **9 modules** : 6 formats + 3 actions ; routes 9/9, domaines 9/9, substitutions 18/18.
+- **3 capacités / 12 actions / 34 commandes** ; 19 fichiers de schémas, **36 clés** `charger_schemas()` (dont `drave.info` et `drave.dictionnaire`).
+- **Socle/promotion** : sidecar `.dico.json` 0600, JSONL réécrit atomiquement sous D1, `DEJA_PRESENT`/`VERSION_DICTIONNAIRE`/`DICTIONNAIRE_ACTIF_INVALIDE`, verrou inter-processus `flock` (2 processus → 2/2).
+- **Sessions/HTTP/TLS** : snapshots 0600 validés strictement, TTL/quota, rôles multi-jetons, allowlist hôtes, charge TLS 120/120 et mixte 200/200 sans 500.
+- **21 bugs réels** trouvés par fuzz/propriétés et corrigés (entiers géants, sidecar, JSONL, shell, XML, validateur bool/int, surrogates, `shlex`, modules, exécuteur, sessions, `BrokenPipe`, etc.).
+
+**Vérification finale (16 h 55 HNE)**
+- **494 tests interaction verts** (hors porte native lente, couverte séparément).
+- **13/13 portes I vertes** ; portes **produit, jeux, bloc-maths** vertes.
+- Audit sécurité **13/13**, catalogue **6/9/3/34/36**, diagnostic **16/16**, empaquetage vert.
+- Revue documentaire, schémas, backlog, tableaux, journal, en-cours verts ; budgets `taille_documents.py` connus et nommés (pré-existants).
+
+**Traçabilité**
+- Synthèse : [`reports/rapport-vague2-programme-i.md`](../../reports/rapport-vague2-programme-i.md)
+- État : [`docs/pilotage/en-cours.md`](../../docs/pilotage/en-cours.md) — 1998 mots, 1099 fiches / 1583 JSON / 155 docs / 112 portes
+- Plan final : [`journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-2.md)
+- Derniers commits : `d29959e32`, `6ef4841d9`, `112944d27`, `7d439c892`.
+- Objectif `goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28` marqué **complete**.
+
+### Tour 10 — que reste-t-il à faire
+
+**Synthèse produite :**
+
+⏵ Inventaire des chantiers restants : I09/I12, durcissements et hygiène documentaire
+
+Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 tests, 13/13 portes I, portes produit/jeux/bloc-maths, audit 13/13). Ce qui reste, par priorité :
+
+\## 1. Programmes encore partiels
+- **I09 — natif multi-surfaces (partiel)** :
+  - tête native **dans DRVM** impossible sans `torch` (DRVM actuel : N1 0,3333 / N2 0,5 / N3 0,5) ;
+  - attendre/disposer du **gold de pensée B13 (T15)** et d’un corpus/domaine `D` pour un A/B natif vs classique concluant ;
+  - FUSE / OntoWave non installés.
+- **I12 — adaptateurs (partiel)** :
+  - comptes persistants, administration et gestion multi-utilisateurs complète ;
+  - verrou **inter-processus** pour le snapshot des sessions (le verrou `flock` couvre les promotions/socle, pas encore les sessions) ;
+  - ACME, certificats clients, révocation TLS ; FUSE/OntoWave ;
+  - purge paresseuse des sessions expirées (non ressuscitées, mais pas purgées tant qu’aucune requête ne passe).
+
+\## 2. Durcissements / finitions identifiés
+- **`numpy` implicite** : `natif_multisurface.py` importe `numpy` alors que `[project].dependencies = []` ; à déclarer ou remplacer si la roue doit rester stdlib pure.
+- **Traduction via HTTP** : l’effet `texte_cible` exige un client Python non injectable par HTTP → refus honnête `EFFET_NON_VERIFIABLE` ; soit exposer un client/config côté serveur, soit garder ce refus documenté.
+- **Deux actions maths canoniques** (`x^2+3x`, `sqrt(144)`) exigent des variables/état enrichis ; sinon `PRECONDITION_FAUSSE` (refus nommé, pas silencieux) : compléter les états de test ou redéfinir ces actions.
+- **Appels directs `Socle(chemin)` hors routeur** : ne prennent pas le verrou `.lock` (seul le JSONL garde son `flock` par ajout) ; passer par le routeur pour les mutations concurrentes.
+- **A296** (fuzz `formats.lire`/`miroir` sur surfaces malformées) interrompu par budget de contexte, sans fichier ; couvert partiellement par A121r/A282/A294/A295, à rejouer si souhaité.
+- **3 JSON hérités hors programme I** contiennent des `NaN` non standard (`NAN_CONNUS` : `atomes-prediction*.json`, `ecart-natif-nipada.json`) ; décider de les laisser ou les normaliser.
+
+\## 3. Hygiène / clôture de dépôt
+- **Budgets documentaires dépassés** (pré-existants) : `AGENTS.md` 1212/1200, `docs/README.md` 1087/1000, `docs/theorie/carte.md` 1117/1100, `reports/README.md` 4758/2800, T0 4397/4000.
+- **`docs/pilotage/en-cours.md`** est à **1998/2000 
+… [874 caractères tronqués]
+
+### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
+
+*30 appels d'outils.* Actions notables :
+
+- bash — Check current date, git state, and autonomous state
+- bash — Inspect remaining plan and roadmap lines
+- bash — Check sessions, torch/FUSE availability, and I09 fiche
+- bash — Read I12 fiche, plan end, and roadmap I section
+- bash — Inspect I12 fiche and local FUSE libraries
+- bash — Inspect I12/I09 existing code surfaces
+- bash — Check FUSE dev libs, DRVM assets, and I09 code/plan
+- bash — Inspect I12 measurement, sessions persistence, and server roles
+- create_goal
+- bash — Create day plan, update session plan and state
+- sous-agent — A301 I09 drave-n0 numpy DRVM
+- sous-agent — A302 I12 verrou sessions
+- sous-agent — A303 I12 comptes persistants admin
+- sous-agent — A304 I12 adaptateurs fichiers OntoWave
+- … et 16 autres
+
+**Synthèse produite :**
+
+⏵ A305 — Implémentation de la file d'exécution durable (`file_execution.py`) et tests
 
 ## 3. Travail accompli
 
@@ -619,6 +706,10 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - tour 9 — A296 fuzz surfaces formats
 - tour 9 — A299 audit chiffres synthèse
 - tour 9 — A300 audit cohérence finale
+- tour 11 — A301 I09 drave-n0 numpy DRVM
+- tour 11 — A302 I12 verrou sessions
+- tour 11 — A303 I12 comptes persistants admin
+- tour 11 — A304 I12 adaptateurs fichiers OntoWave
 
 ### Commandes exécutées (échantillon)
 
@@ -662,7 +753,7 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 589 autres
+- … et 618 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -877,4 +968,5 @@ Plan autonome écrit dans [`journal/sessions/e860c41f…/plan-autonome.md`](jour
 - Programme I — clôture : corrections audit A300 (en-cours 10 fiches mesurées, plan-interactions final 144/144/9 modules/72 surfaces/494 tests/21 bugs, doublon gu
 - Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146)" 2>&1 | tail -8
 - Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45" 2>&1 | tail -8
+- Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \\sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLI
 

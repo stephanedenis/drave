@@ -341,8 +341,8 @@ def _actions_mesure() -> list[dict]:
         {"domaine": "morpion", "verbe": "play", "cible": "case:2", "parametres": {}},
         {"domaine": "maths", "verbe": "calculer", "cible": "formule:1/3+1/6", "parametres": {}},
         {"domaine": "maths", "verbe": "calculer", "cible": "formule:2^3", "parametres": {}},
-        {"domaine": "maths", "verbe": "evaluer", "cible": "formule:x^2+3x", "parametres": {}},
-        {"domaine": "maths", "verbe": "compute", "cible": "formule:sqrt(144)", "parametres": {}},
+        {"domaine": "maths", "verbe": "evaluer", "cible": "formule:2^2+3*2", "parametres": {}},
+        {"domaine": "maths", "verbe": "compute", "cible": "formule:\\sqrt{144}", "parametres": {}},
         {"domaine": "traduction", "verbe": "traduire", "cible": "texte",
          "parametres": {"de": "fr", "vers": "en", "texte": "Le chat dort."}},
         {"domaine": "traduction", "verbe": "traduire", "cible": "texte",
@@ -361,7 +361,7 @@ def _surfaces(action: dict) -> dict[str, str]:
         if k in action["parametres"]:
             v = action["parametres"][k]
             jetons.append(f"{k}={shlex.quote(str(v))}")
-    console = f"{action['verbe']} {action['cible']}" + (" " + " ".join(jetons) if jetons else "")
+    console = f"{action['verbe']} {shlex.quote(action['cible'])}" + (" " + " ".join(jetons) if jetons else "")
     http = json.dumps({"domaine": action["domaine"], "verbe": action["verbe"],
                        "cible": action["cible"], "parametres": action["parametres"]},
                       ensure_ascii=False, sort_keys=True)

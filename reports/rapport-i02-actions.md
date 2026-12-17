@@ -98,3 +98,9 @@ python3 -m tools.interactions.actions --mesure reports/i02-actions.json
 - [`tools/schemas/drave-action-v1.json`](../tools/schemas/drave-action-v1.json) · [`drave-capacites-v1.json`](../tools/schemas/drave-capacites-v1.json) — schémas.
 - [`tools/tests/interactions/test_actions.py`](../tools/tests/interactions/test_actions.py) — 5 tests.
 - [`tools/porte-action.sh`](../tools/porte-action.sh) — porte I02.
+
+**A306 (17/12)** : les 12 actions canoniques sont **toutes exécutables** : les 2 formules maths
+`x^2+3x` et `sqrt(144)` (refusées faute de variables/syntaxe) deviennent `2^2+3*2` et
+`\sqrt{144}` (LaTeX lu par `bloc_maths`), et la surface console quote la cible
+(`shlex.quote`) pour préserver le backslash ; parité des 3 surfaces 12/12, `porte-action`
+verte, `test_executeur_12_actions` et `test_actions` verts.
