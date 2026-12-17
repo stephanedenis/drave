@@ -1099,3 +1099,230 @@ top dup groups:
 … [2393 caractères tronqués]
   ```
 
+- **bash** `{"command": "sed -n '1,120p' tools/tests/test_n1_neural_rsn.py; echo '--- rsn_noyau head ---'; sed -n '1,80p' tools/tests/test_rsn_noyau.py; echo '--- sha table ---'; sha256sum reports/table-pont-dhatu-v14.json; cat pyproject.toml 2>/dev/null | head -40; echo '--- graph exists ---'; ls -la /home/ste … [187 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""test_n1_neural_rsn.py — le format compact RSN1, le corpus et ses contrôles (sans torch)."""
+import json
+import pathlib
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+
+from tools.modele_natif_3niveaux import N1Surface, RefusSurface, normaliser  # noqa: E402
+from tools.n1_neural_rsn import (construire_corpus, construire_qa, lire_compact,  # noqa: E402
+                                 rendre_compact, question_depuis_corps, _split_vocab,
+                                 ROLES_ATTENDUS)
+
+
+def test_compact():
+    n1 = N1Surface()
+    for s in ("Le chat dort sur le toit.", "Le chien mange la souris.", "Le toit est sur la maison."):
+        corps = [o["corps"] for o in n1.encoder_texte(s, "t")]
+        compact = rendre_compact(corps)
+        assert compact.startswith("RSN1|")
+        relu = lire_compact(compact)
+        assert relu == sorted(corps, key=lambda x: (x["role"], x["forme"], x["cible"]))
+    for mauvais in ("", "RSN1|", "RSN1|agent=chat", "agent=chat>dort", "RSN1|agent=>dort"):
+        try:
+            lire_compact(mauvais)
+        except RefusSurface:
+            pass
+        else:
+            raise Ass
+… [10884 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, glob, collections\nfrom tools.rsn_codec import verifier\nfra=[]\nfor l in open('work/dossier-vivant/ocr-index.jsonl',encoding='utf-8'):\n    r=json.loads(l)\n    if r.get('langue')=='fra': fra.append(r['id'])\nok=bad=0; misses=0; modes=collections … [738 caractères tronqués]`
+
+  ```
+fra rsn docs 186 ok 186 bad 0 missing 0 langues Counter({'fra': 186})
+unique hashes 76 duplicates copies 110
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de l'outil de mesure du pont OCR français
+
+- **bash** `{"command": "ls tools/mesurer_pont_ocr_fr.py tools/tests/test_pont_ocr_fr.py reports/rapport-n6-7-ocr-fr.md reports/n6-7-ocr-fr.json work/n6-7-ocr-fr 2>&1; mkdir -p work/n6-7-ocr-fr", "description": "Check target paths don't exist and create work dir"}`
+
+  ```
+ls: cannot access 'tools/mesurer_pont_ocr_fr.py': No such file or directory
+ls: cannot access 'tools/tests/test_pont_ocr_fr.py': No such file or directory
+ls: cannot access 'reports/rapport-n6-7-ocr-fr.md': No such file or directory
+ls: cannot access 'reports/n6-7-ocr-fr.json': No such file or directory
+ls: cannot access 'work/n6-7-ocr-fr': No such file or directory
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/mesurer_pont_ocr_fr.py", "content": "#!/usr/bin/env python3\n\"\"\"mesurer_pont_ocr_fr.py — le pont dhātu × V14 sur les textes OCR FRANÇAIS (N6.7).\n\nPOURQUOI. Le pont français natif ([`rapport-pont-dhatu-v14-fr.md`]) est mesuré s … [30103 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/mesurer_pont_ocr_fr.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/mesurer_pont_ocr_fr.py --n-perm 50 --essai --sans-par-doc", "description": "Smoke-test French OCR bridge tool", "timeoutMs": 180000}`
+
+  ```
+[lexique] 22999 mots · aaa505f70c333ece…
+[campagne] 186 docs fra / 76 contenus uniques…
+[campagne] pool 186 : 11690 obs · taux 0.477 · p table 0.019608 · 1.55 s
+[campagne] pool 76 uniques : 3894 obs · taux 0.4848 · p table 0.019608
+[ocr brut] par-doc + CEGEP (protocole exact)…
+[ocr brut] pool FR : 374 obs · taux 0.5481 · p table 0.019608 · 0.22 s
+{
+ "pool_186": {
+  "observables": 11690,
+  "succes": 5576,
+  "taux": 0.477,
+  "couverture_index": 0.0354,
+  "couverture_termes": 0.0531,
+  "documents": 186
+ },
+ "pool_76": {
+  "observables": 3894,
+  "succes": 1888,
+  "taux": 0.4848,
+  "couverture_index": 0.0338,
+  "couverture_termes": 0.0517,
+  "documents": 76
+ },
+ "brut_pool": {
+  "observables": 374,
+  "succes": 205,
+  "taux": 0.5481,
+  "couverture": 0.0455,
+  "textes": [
+   "pardoc_01_DOC",
+   "pardoc_02_Choquette c. Chagnon",
+   "pardoc_05_DOC1",
+   "pardoc_07_Assurance pour stagiaires-B2344-11403",
+   "cegep_train_40k",
+   "cegep_val"
+  ]
+ }
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la mesure complète (10 000 permutations) en arrière-plan
+
+- **bash** `{"command": "python3 tools/mesurer_pont_ocr_fr.py --json reports/n6-7-ocr-fr.json > work/n6-7-ocr-fr/run.log 2>&1; echo EXIT:$?; tail -20 work/n6-7-ocr-fr/run.log", "description": "Run full 10k-permutation OCR French bridge measurement", "run_in_background": true}`
+
+  ```
+started background job bash-1479
+  ```
+
+- **bash** `{"command": "tail -40 tools/tests/test_rsn_noyau.py; echo '---'; tail -25 tools/tests/test_n1_neural_rsn.py", "description": "Check test runner convention at end of existing tests"}`
+
+  ```
+"langue": "fr", "version": "t2",
+                                              "source_id": "s1"}, "degre": 0.2})
+    assert i2 == i1
+    # contexte hors bornes refusé
+    try:
+        r.assert_({"corps": {"type": "x"}, "degre": 0.5,
+                   "contexte": {"texte": "abc", "span": [0, 99], "langue": "fr", "version": "t"}})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("un span hors bornes devrait être refusé")
+    # degré hors [0,1] refusé
+    try:
+        r.assert_({"corps": {"type": "y"}, "degre": 1.5, "contexte": ctx})
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("un degré hors [0,1] devrait être refusé")
+    print("OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre")
+
+
+def test_determinisme_rejeu():
+    def executer():
+        r = RSNNatif()
+        ctx = {"texte": "Le chat dort.", "span": [0, 7], "langue": "fr", "version": "t"}
+        b = {"type": "predication", "role": "agent", "forme": "chat", "cible": "dort"}
+        i = r.assert_({"corps": b, "contexte": ctx, "degre": 0.55})
+        return i, r.query(b), r.explain(i)
+    a, b = executer(), executer()
+    assert a == b
+    
+… [1084 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_pont_ocr_fr.py", "content": "#!/usr/bin/env python3\n\"\"\"test_pont_ocr_fr.py — le pont OCR français : table 14 → 7, observables, contrôles (CPU).\"\"\"\nimport hashlib\nimport json\nimport pathlib\nimport sys\n\nRACINE … [7012 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_pont_ocr_fr.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_pont_ocr_fr.py", "old_string": "    assert meta[\"mots_contenu_top600\"] == 2 + 3 + 1 + 4 + 1 + 5 + 1, meta", "new_string": "    assert meta[\"mots_contenu_top600\"] == 2 + 3 + 1 + 4 + 5 + 1 + 7, meta"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_pont_ocr_fr.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "time python3 tools/tests/test_pont_ocr_fr.py", "description": "Run new OCR French bridge test", "timeoutMs": 120000}`
+
+  ```
+OK table 14 -> 7 : 14 atomes, 7 dhātu, fichier gelé identique (sha256 737a72d6…)
+OK termes : tokenisation FR, comptes, filtres stopword/listes, plancher top-600
+OK texte mini + signer_fr : 4 observables, RSN valide
+OK contrôles : signal p<=0,02, bruit p>0,05, reproductible
+Pont OCR FR : 4/4 tests (sans numpy lourd, sans OCR)
+[stderr]
+
+real	0m0,322s
+user	0m0,283s
+sys	0m0,039s
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_rsn.py && python3 tools/tests/test_rsn_noyau.py", "description": "Verify existing neural and RSN tests stay green", "timeoutMs": 180000}`
+
+  ```
+OK compact : 3 allers-retours, 5 refus
+OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides
+OK questions/QA : 3 questions, construction QA
+OK riche : 8 gabarits génèrent une phrase
+OK naturel : exclusion 61 phrases, 4 jeux, format et longueur
+OK réel : golds réels hors 61, format et longueur
+N1 neural RSN : 6/6 tests (sans torch)
+OK conformité : 5/5 adaptateurs
+OK noyau formel : tri-état, égalité, ordre, modus ponens, degré None
+OK noyau refus : 4 preuves invalides + flottant
+OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre
+OK déterminisme et rejeu (2 exécutions identiques)
+RSN 3 niveaux : 5/5 tests
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'avancement du run complet en arrière-plan
+
+- **job_output** `{"job_id": "bash-1479", "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cat work/n6-7-ocr-fr/run.log; echo '--- ps ---'; ps -o pid,etime,pcpu,cmd -C python3 | grep mesurer_pont || true", "description": "Check run log progress"}`
+
+  ```
+[lexique] 22999 mots · aaa505f70c333ece…
+[campagne] 186 docs fra / 76 contenus uniques…
+--- ps ---
+ 662873       01:31 99.9 python3 tools/mesurer_pont_ocr_fr.py --json reports/n6-7-ocr-fr.json
+  ```
+
+- **job_output** `{"job_id": "bash-1479", "wait": true, "timeout_ms": 120000}`

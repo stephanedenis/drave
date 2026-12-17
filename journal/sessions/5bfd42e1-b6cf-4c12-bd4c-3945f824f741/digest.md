@@ -25037,3 +25037,76 @@ test_externe_norm.jsonl ['id', 'texte', 'compact', 'corps', 'roles', 'template',
 ⏵ Attente (8 min) des SFT naturels 10× et des sous-agents
 
 - **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -4 work/n1-neural/nuit.log", "description": "Wait and check natural 10x t … [30 caractères tronqués]`
+
+  ```
+09:39:43
+pas 9500 · perte 0.1588 · 1975s
+pas 9900 · perte 0.0965 · 1980s
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des jeux normalisés (61 réelles normalisées + mélange naturel/synthétique normalisé)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib,random,sys\nsys.path.insert(0,'.')\nfrom tools.n1_neural_naturel import normaliser_corps\nfrom tools.n1_neural_rsn import rendre_compact\nR=pathlib.Path('work/n1-naturel-10x'); G=pathlib.Path('work … [1922 caractères tronqués]`
+
+  ```
+reel64_norm 61 mix_norm 44000 exemple RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>
+test_reel_64_norm.jsonl RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine
+test_norm.jsonl RSN1|cause=comme moi>vision;destinataire=à avranches>vision;lieu=vers la fin>avranches;pos
+test_externe_norm.jsonl RSN1|qualite=que la première faculté de théologie soit instaurée à florence>aussi
+09:40:15
+  ```
+
+### 👤 Utilisateur
+
+Agent 7926e6ec-3c31-4ab9-a1d5-21b51ecefd70 sent a message: 
+N2 plongement neuronal — première mesure bornée terminée (~25 min, inférence seule sur cuda:1 partagé, aucun entraînement, aucun fichier interdit touché, aucun git add/commit/push).
+
+VERDICT : ⚠️ signal neuronal faible mais réel, non exploitable en l'état ; piste non réfutée mais non validée. Ne pas intégrer au noyau ; N2/N3 symbolique reste à 100 % (gold 29/29, holdout 20/20, chaînes 3/3).
+
+FICHIERS CRÉÉS
+- tools/n2_plongement.py (sérialisation RSN, pooling dernier/moyenne de forward()['thought'] (B,S,896), TF-IDF baseline, métriques top-1/top-5/MRR, hasard analytique, contrôle permuté 20 tirages, CLI eval)
+- tools/tests/test_n2_plongement.py (6/6 tests CPU sans torch, passent)
+- reports/rapport-n2-plongement.md
+- reports/n2-plongement.json (chiffres complets, verdict, limites, recommandation, sha256 checkpoints)
+- work/n2-plongement/eval.log
+Modèle : drave-n0 q28, 141 935 400 params, d_model=896, 6 blocs, fenêtre locale 256, max_pos=2048, thought_steps=2 ; sortie hidden = thought (B,S,896) + rsn (B,S,120). Textes ≤183 octets (aucune troncature). 3 checkpoints : q28 base (work/nuit-26-11/q28.pt), q28 gabarits 16k (q28_grand_lr5e5_16000.pt), q28 nat mix 16k (q28_nat_grand_continue_mix_16000.pt). Mesure 50,6 s, 802 textes uniques/checkpoint, lot 16.
+
+RÉSULTATS (top-1 / top-5 / MRR ; hasard et permuté = top-1 / MRR)
+1) gold_requete_rsn_fait (25 requêtes RSN non nulles → 34 faits RSN uniques ; hasard 0,033/0,162/0,129 ; permuté ~0,028–0,046 / 0,127–0,141) :
+- TF-IDF mots : 0,080 / 0,600 / 0,346
+- q28 base dernier : 0,280 / 0,800 / 0,506 ; moyenne : 0,080 / 0,320 / 0,214
+- q28 gabarits dernier : 0,440 / 0,680 / 0,574 ; moyenne : 0,120 / 0,200 / 0,224
+- q28 nat mix dernier : 0,320 / 0,600 / 0,468 ; moyenne : 0,120 / 0,360 / 0,235
+2) gold_question_fait (21 questions naturelles → 34 faits ; hasard 0,031/0,153/0,124 ; permuté ~0,019–0,050 / 0,110–0,142) :
+- TF-IDF : 0,000 / 0,857 / 0,309
+- q28 base dernier 0,048/0,143/0,134 ; moyenne 0,095/0,286/0,206
+- gabarits dernier 0,000/0,238/0,132 ; moyenne 0,095/0,191/0,182
+- nat mix dernier 0,048/0,143/0,127 ; moyenne 0,095/0,238/0,204
+3) reel61_texte_rsn (61 phrases réelles → 61 compacts RSN ; hasard 0,016/0,082/0,077 ; permuté ~0,009–0,020 / 0,073–0,081) :
+- TF-IDF : 0,984 / 1,000 / 0,992
+- base dernier 0,033/0,131/0,109 ; moyenne 0,164/0,410/0,283
+- gabarits dernier 0,049/0,164/0,122 ; moyenne 0,377/0,607/0,494
+- nat mix dernier 0,016/0,131/0,093 ; moyenne 0,311/0,541/0,425
+4) naturel300_texte_rsn (300 phrases littéraires tenues → 300 compacts RSN ; hasard 0,003/0,017/0,021 ; permuté ~0,002–0,004 / 0,020–0,022) :
+- TF-IDF : 1,000 / 1,000 / 1,000
+- base dernier 0,010/0,027/0,031 ; moyenne 0,080/0,160/0,130
+- gabarits dernier 0,003/0,030/0,026 ; moyenne 0,160/0,290/0,232
+- nat mix dernier 0,010/0,033/0,030 ; moyenne 0,180/0,380/0,274
+
+CONTRÔLES : hasard analytique et 20 permutations restent au bruit du hasard (écarts ≤0,02 top-1 et MRR) pour tous les modèles et TF-IDF. SFT améliore texte→RSN en pooling moyenne (reel61 top-1 0,164→0,377, MRR 0,283→0,494 ; naturel300 0,080→0,180, MRR 0,130→0,274) mais reste très loin de TF-IDF ; sur question naturelle→fait, proche du hasard (top-1 max 0,095) et MRR 0,206 < TF-IDF 0,309. Seule exception favorable : requête RSN→fait, pooling dernier avec SFT gabarits (0,440/0,574 vs TF-IDF 0,080/0,346), possiblement artefact lexical/positionnel de sérialisation (RSNQ|demande|filtres vs RSN1|role=forme>cible), à ne pas surinterpréter.
+
+LIMITES : petits effectifs (n=25/21/61 ; pas d'IC) ; sérialisation arbitraire jamais vue pour RSNQ ; un seul pooling cosinus de thought (ni couches intermédiaires, ni head_rsn, ni probe) ; fenêtre 256 non dépassée ici ; q28_nat_mix initialisé depuis gabarits (effets SFT confondus) ; questions/requêtes sans réponse exclues ; mesure d'entrée seule ; GPU partagé non vérifié bit-à-bit.
+
+RECOMMANDATION : ne pas intégrer ; prochaine étape bornée = probe ridge/MLP léger sur états poolés (ou head_rsn) entraînée sur splits train existants et évaluée pareil sur reel61/naturel300/gold/holdout ; si positif, objectif contrastif dédié (paires phrase↔RSN1, requête↔fait) sinon nommer le négatif « plongement cosinus natif insuffisant » ; élargir candidats et ajouter baseline char n-grammes/ordre.
+
+### 🤖 Assistant
+
+⏵ Attente (7 min) des SFT naturels 10× et des sous-agents restants
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -3 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neur … [117 caractères tronqués]`

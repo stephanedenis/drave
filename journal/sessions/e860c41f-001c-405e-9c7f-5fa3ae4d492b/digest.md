@@ -27598,3 +27598,107 @@ i12 code=0 (9s) ✅ porte I12 verte
 ⏵ Commit de clôture du 17/12 (I09/I12 clos, docs, numpy optionnel, 560 tests, 13/13 portes)
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git commit -m \"Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcours), numpy optionnel DEPENDANCE_ABSENTE, fiches/ … [134 caractères tronqués]`
+
+  ```
+lock_libre
+[still running after 60000ms; moved to background job bash-1557]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Portes produit/jeux/bloc-maths finales en arrière-plan et collecte du commit de clôture
+
+- **bash** `{"command": "for p in produit jeux bloc-maths; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $(printf '%s\\n' \"$out\" | tail -1)\"; done; date '+%Y-%m-%d %H:%M %Z'", "description": "Run final product/jeux/bloc- … [40 caractères tronqués]`
+
+  ```
+started background job bash-1558
+  ```
+
+- **job_output** `{"job_id": "bash-1557", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 journal/sessions/8bc9d9b6-4494-48ab-8c5a-b299153a0bc8/digest.md
+ create mode 100644 journal/sessions/8bc9d9b6-4494-48ab-8c5a-b299153a0bc8/rapport.md
+ create mode 100644 journal/sessions/a06be6ba-c1cb-428d-b55a-cd0a8e045b99/digest.md
+ create mode 100644 journal/sessions/a06be6ba-c1cb-428d-b55a-cd0a8e045b99/rapport.md
+ create mode 100644 journal/sessions/c291af5e-c20f-4639-914a-f93b30f455f2/digest.md
+ create mode 100644 journal/sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md
+ create mode 100644 reports/rapport-journee-17-12.md
+ create mode 100644 tools/tests/interactions/test_numpy_optionnel.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications finales post-commit (docs, état, journal, backlog, schémas, Git) pendant les portes produit
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -3 --oneline; git status --short | head -25; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/verifie_en_cours.py | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; python3 too … [223 caractères tronqués]`
+
+  ```
+2026-12-17 09:39 EST
+f1c26c6a9 Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcours), numpy optionnel DEPENDANCE_ABSENTE, fiches/roadmap/plan/contrat adaptateurs, 560 tests, 13/13 portes I
+f26b560b3 Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests)
+bdbcf385a Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I12 mTLS/comptes/adaptateurs/file/sessions (1 test, 2,26 s)
+ M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn_blocs.rs
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte-rsn.sh
+ M tools/porte_n2.py
+ M tools/rsn_blocs.py
+?? reports/dossier-decisions-2026-12-17.json
+?? reports/dossier-dec
+… [1310 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des portes produit/jeux/bloc-maths finales et synchronisation des compteurs d'état
+
+- **job_output** `{"job_id": "bash-1558", "wait": true, "timeout_ms": 300000}`
+
+  ```
+produit code=0 (172s) ✅ porte produit verte
+jeux code=0 (114s)      71 langues et les principes des maîtres mesurés.
+bloc-maths code=0 (1s) ✅ porte bloc maths verte
+2026-12-17 09:41 EST
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Synchronisation finale de l'état (compteurs disque, commits, 560 tests, portes vertes)
+
+- **bash** `{"command": "MD=$(ls reports/*.md | wc -l); JS=$(ls reports/*.json | wc -l); DOCS=$(python3 - <<'PY'\nimport pathlib\nn=0\nfor p in pathlib.Path('docs').rglob('*.md'):\n    if 'archive' in p.parts or p.name=='README.md': continue\n    n+=1\nprint(n)\nPY\n); echo \"counts md=$MD json=$JS docs=$DOCS\" … [1046 caractères tronqués]`
+
+  ```
+counts md=1118 json=1595 docs=492
+1994 docs/pilotage/en-cours.md
+  revue de documentation · 1118 fiche(s) · 1595 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 492 documents, le disque en a 156
+  ✅ état court, structuré, multi-session et reprenable
+lock_libre
+ M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction compteur docs=156 et commit de synchronisation d'état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('| documents de `docs/` | **492** (hors archive et README) |','| documents de `docs/` | **156** (hors archive et README) |')\np.write_text(s,encoding='utf-8')\nP … [474 caractères tronqués]`

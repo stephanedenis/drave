@@ -7,12 +7,12 @@
 | Identifiant | `a06be6ba-c1cb-428d-b55a-cd0a8e045b99` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:30 |
-| Durée | 0.0 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 12 |
-| Appels d'outils | 27 |
-| Fichiers touchés | 0 |
-| Commandes | 15 |
+| Messages | 23 |
+| Appels d'outils | 41 |
+| Fichiers touchés | 4 |
+| Commandes | 20 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [3777 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*41 appels d'outils.* Actions notables :
 
 - bash — List workspace structure
 - read
@@ -41,11 +41,11 @@
 - bash — Measure CIC term depth and Python kernel time
 - bash — Locate Rust CLI dispatcher and tests
 - bash — Inspect composition artifacts
-- … et 2 autres
+- … et 12 autres
 
 **Synthèse produite :**
 
-⏵ Profilage du noyau Python par entrée pour guider le portage Rust
+⏵ Adaptation de `rsn_blocs.rs` : extraction preuve, jugement CIC et composition
 
 ## 3. Travail accompli
 
@@ -53,6 +53,10 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/cic.rs` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs` | 0 | 2 |
 
 ### Commandes exécutées (échantillon)
 
@@ -71,6 +75,11 @@
 - **T1** Inspect composition artifacts
 - **T1** Profile Python CIC entries by latency
 - **T1** Test Python kernel performance without caches
+- **T1** Check Rust and Python versions
+- **T1** List Rust integration tests
+- **T1** Check reference RSN documents and existing reports
+- **T1** Fix parse_entree references and parse_blocs preuve mode
+- **T1** Locate trace and return in rsn_blocs
 
 ## 4. Mesures et résultats marquants
 

@@ -7,12 +7,12 @@
 | Identifiant | `c291af5e-c20f-4639-914a-f93b30f455f2` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:27 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 22 |
-| Appels d'outils | 39 |
-| Fichiers touchés | 0 |
-| Commandes | 29 |
+| Messages | 35 |
+| Appels d'outils | 53 |
+| Fichiers touchés | 2 |
+| Commandes | 38 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4422 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*53 appels d'outils.* Actions notables :
 
 - bash — List OCR/V14 artifacts in reports, tools, work
 - read
@@ -41,11 +41,11 @@
 - bash — Summarize French OCR index statistics
 - job_output
 - bash — Inspect French OCR corpora and manifests
-- … et 18 autres
+- … et 30 autres
 
 **Synthèse produite :**
 
-⏵ Écriture de l'outil de mesure du pont OCR français
+⏵ Lecture et synthèse des résultats complets du pont OCR français
 
 ## 3. Travail accompli
 
@@ -53,6 +53,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/mesurer_pont_ocr_fr.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_pont_ocr_fr.py` | 1 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -85,6 +87,15 @@
 - **T1** Inspect test style, frozen table hash and graph availability
 - **T1** Verify French rsn-ocr documents and uniqueness
 - **T1** Check target paths don't exist and create work dir
+- **T1** Smoke-test French OCR bridge tool
+- **T1** Run full 10k-permutation OCR French bridge measurement
+- **T1** Check test runner convention at end of existing tests
+- **T1** Run new OCR French bridge test
+- **T1** Verify existing neural and RSN tests stay green
+- **T1** Check run log progress
+- **T1** Summarize full JSON results for report
+- **T1** Get remaining exact figures and check git status
+- **T1** Quick sensitivity check with repaired lexicon keys
 
 ## 4. Mesures et résultats marquants
 
@@ -115,6 +126,7 @@
 - **T1** `> val** avec **18/20 fenêtres de 500 o** déjà dans le train (17 001 o contigus ; 8 Ko exact 0 mais`
 - **T1** `649682       02:21 grep -l -m1 Dictionnaire étymologique\|Mandarin Grammar\|deeaafa809ddb293 work/n2d/portes-debut.txt work/n2d/commit-msg.txt work/n2d/portes-fin.txt work/ocr/scans-restants.txt work/`
 - **T1** `"split": "hash salé du chemin : 5% val, 5% test",`
+- **T1** `blocages ['aucun blocage total : la mesure est possible sur les termes OCR de la campagne (186 fra, 76 uniques) et sur les textes OCR bruts CEGEP/par-doc', 'pour un protocole strictement identique sur`
 
 ## 5. Erreurs rencontrées
 

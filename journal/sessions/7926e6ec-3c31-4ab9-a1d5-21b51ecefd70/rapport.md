@@ -9,10 +9,10 @@
 | Début | 2026-12-17 09:27 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 24 |
-| Appels d'outils | 38 |
-| Fichiers touchés | 2 |
-| Commandes | 34 |
+| Messages | 30 |
+| Appels d'outils | 43 |
+| Fichiers touchés | 3 |
+| Commandes | 37 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4163 caractères tronqués]
 
-*38 appels d'outils.* Actions notables :
+*43 appels d'outils.* Actions notables :
 
 - bash — List tools, checkpoints, corpus files
 - bash — Read native_model.py part 1
@@ -41,11 +41,40 @@
 - bash — Dump full holdout.json structure
 - bash — Read loading and eval code in n1_neural_rsn
 - bash — Load config and parameter shapes of checkpoints
-- … et 24 autres
+- … et 29 autres
 
 **Synthèse produite :**
 
-⏵ Génération du tableau récapitulatif et vérification de l'état git
+⏵ Résumé final de la mesure N2 et des livrables
+
+Mission terminée en ~25 min, inférence seule sur `cuda:1` partagé, sans entraînement ni git. Aucun fichier interdit modifié.
+
+**Verdict** : ⚠️ signal neuronal **faible mais réel, non exploitable en l'état** ; la piste N2 neuronale n'est ni validée ni réfutée. Le noyau symbolique reste à 100 % (gold 29/29, holdout 20/20, chaînes 3/3).
+
+**Fichiers créés**
+- `tools/n2_plongement.py` — sérialisation RSN, pooling dernier/moyenne de `forward()["thought"]` (B,S,896), TF-IDF baseline, top-1/top-5/MRR, hasard analytique, contrôle permuté, CLI `eval`.
+- `tools/tests/test_n2_plongement.py` — **6/6 tests CPU sans torch** passent.
+- `reports/rapport-n2-plongement.md` — fiche complète (dispositif, tableau 28 lignes, contrôles, limites, recommandation).
+- `reports/n2-plongement.json` — résultats bruts + verdict/limites/recommandation, sha256.
+- `work/n2-plongement/eval.log`.
+
+**Chiffres clés** (`top-1 / MRR` ; q28 base → SFT gabarits/nat mix ; TF-IDF ; hasard ; permuté)
+
+| tâche | n | meilleur neuronal | TF-IDF | hasard | permuté |
+|---|---:|---|---|---|---|
+| `gold_requete_rsn_fait` | 25 | **0,440 / 0,574** (gabarits, dernier) | 0,080 / 0,346 | 0,033 / 0,129 | ~0,028–0,046 / 0,127–0,141 |
+| `gold_question_fait` | 21 | 0,095 / 0,206 (base, moyenne) | 0,000 / 0,309 | 0,031 / 0,124 | ~0,019–0,050 / 0,110–0,142 |
+| `reel61_texte_rsn` | 61 | 0,377 / 0,494 (gabarits, moyenne) | **0,984 / 0,992** | 0,016 / 0,077 | ~0,009–0,020 / 0,073–0,081 |
+| `naturel300_texte_rsn` | 300 | 0,180 / 0,274 (nat mix, moyenne) | **1,000 / 1,000** | 0,003 / 0,021 | ~0,002–0,004 / 0,020–0,022 |
+
+- Le SFT améliore nettement le retrieval texte→RSN en pooling moyenne (`reel61` top-1 0,164→0,377 ; `naturel300` 0,080→0,180), mais reste très loin de la baseline lexicale.
+- Seul `gold_requete_rsn_fait` dépasse TF-IDF, possiblement via un appariement lexical/positionnel de la sérialisation (`RSNQ|…` vs `RSN1|…`), pas nécessairement sémantique.
+- Contrôles négatifs : hasard et 20 permutations restent dans le bruit (écarts ≤ 0,02).
+
+**Limites principales** : petits effectifs (n=25/21/61), sérialisation non vue à l'entraînement, un seul pooling cosinus de `thought` (pas de probe ni `head_rsn`), checkpoints SFT chaînés, absence de détection du « pas de réponse ».
+
+**Recommandation** : ne pas intégrer ; tester d'abord une probe ridge/MLP légère sur les états poolés (splits train existants, évaluation identique sur `reel61`/`naturel300`/gold/holdout), puis objecti
+… [44 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -55,6 +84,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n2_plongement.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n2_plongement.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-plongement.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -92,6 +122,9 @@
 - **T1** Run tests then N2 retrieval evaluation on GPU
 - **T1** Summarize full JSON results with controls
 - **T1** Build markdown result table and check git status
+- **T1** Add verdict, limits, recommendation to result JSON
+- **T1** Validate tests, JSON, and deliverable files
+- **T1** Set standard permissions on created files
 
 ## 4. Mesures et résultats marquants
 

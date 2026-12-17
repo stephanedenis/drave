@@ -7,10 +7,10 @@
 | Identifiant | `8bc9d9b6-4494-48ab-8c5a-b299153a0bc8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:28 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 19 |
-| Appels d'outils | 27 |
+| Messages | 23 |
+| Appels d'outils | 31 |
 | Fichiers touchés | 2 |
 | Commandes | 17 |
 | Sous-agents | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4834 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*31 appels d'outils.* Actions notables :
 
 - bash — List palier1 reports, tools and checkpoints
 - read
@@ -45,7 +45,7 @@
 
 **Synthèse produite :**
 
-⏵ Attente de l’avancement de la confirmation
+⏵ Attente de fin des contrôles et de la référence 34 M
 
 ## 3. Travail accompli
 

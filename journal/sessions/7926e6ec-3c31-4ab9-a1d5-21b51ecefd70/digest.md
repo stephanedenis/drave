@@ -1126,3 +1126,162 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n2_plo
   ```
 
 - **bash** `{"command": "python3 tools/tests/test_n2_plongement.py && ~/gpu-env/bin/python tools/n2_plongement.py eval --device cuda:1 --json reports/n2-plongement.json 2>&1 | tee work/n2-plongement/eval.log", "description": "Run tests then N2 retrieval evaluation on GPU", "timeoutMs": 600000}`
+
+  ```
+OK sérialisation : faits, faits triés, requête canonique, normalisation
+OK pooling : dernier vs moyenne, padding ignoré, erreurs, normalisation L2
+OK cosinus + métriques : top-1/top-5/MRR, multi-cibles, hors top-5
+OK hasard analytique (exhaustif m=4) + contrôle permuté déterministe
+OK baseline TF-IDF : rangs corrects, OOV nul, tokenisation
+OK 4 tâches : 25/34, 21/34, 61/61, 300/300, cibles valides, <=256 octets
+N2 plongement : 6/6 tests (sans torch, CPU)
+écrit /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n2-plongement.json en 50.6 s
+  TF-IDF  gold_requete_rsn_fait    n= 25 top1=0.080 top5=0.600 MRR=0.346
+  TF-IDF  gold_question_fait       n= 21 top1=0.000 top5=0.857 MRR=0.309
+  TF-IDF  reel61_texte_rsn         n= 61 top1=0.984 top5=1.000 MRR=0.992
+  TF-IDF  naturel300_texte_rsn     n=300 top1=1.000 top5=1.000 MRR=1.000
+  q28_base         gold_requete_rsn_fait    dernier top1=0.280 top5=0.800 MRR=0.506
+  q28_base         gold_requete_rsn_fait    moyenne top1=0.080 top5=0.320 MRR=0.214
+  q28_base         gold_question_fait       dernier top1=0.048 top5=0.143 MRR=0.134
+  q28_base         gold_question_fait       moyenne top1=0.095 top5=0.286 MRR=0.206
+  q28_base         ree
+… [1657 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des résultats : hasard, contrôle permuté et détail des tâches
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nd=json.load(open(\"reports/n2-plongement.json\"))\nprint(\"symbolique:\", json.dumps(d[\"symbolique\"],ensure_ascii=False))\nprint(\"\\nTACHES:\")\nfor k,v in d[\"taches\"].items(): print(\" \",k,v)\nprint(\"\\nBASELINE:\")\nfor k,v in d[\"baseline_tfidf\ … [1050 caractères tronqués]`
+
+  ```
+symbolique: {"gold_requetes": {"exact": 29, "n": 29, "taux": 1.0}, "holdout_questions": {"exact": 20, "n": 20, "taux": 1.0}, "holdout_chaines": {"exact": 3, "n": 3, "taux": 1.0}}
+
+TACHES:
+  gold_requete_rsn_fait {'description': 'requête RSN canonique (RSNQ|demande|filtres) → fait RSN unique (RSN1|role=forme>cible)', 'n_requetes': 25, 'n_docs': 34, 'n_multi_cibles': 2, 'cles_pertinentes': [1, 2, 3]}
+  gold_question_fait {'description': 'question naturelle du gold → fait RSN unique (RSN1|role=forme>cible)', 'n_requetes': 21, 'n_docs': 34, 'n_multi_cibles': 1, 'cles_pertinentes': [1, 2]}
+  reel61_texte_rsn {'description': 'phrase réelle (test_reel_64) → son compact RSN1 (61 candidats)', 'n_requetes': 61, 'n_docs': 61, 'n_multi_cibles': 0, 'cles_pertinentes': [1]}
+  naturel300_texte_rsn {'description': 'phrase littéraire tenue (corpus_naturel/test) → son compact RSN1 (300 candidats)', 'n_requetes': 300, 'n_docs': 300, 'n_multi_cibles': 0, 'cles_pertinentes': [1]}
+
+BASELINE:
+ gold_requete_rsn_fait    top1=0.0800 top5=0.6000 mrr=0.3462 | hasard top1=0.0329 top5=0.1619 mrr=0.1288 | permute top1=0.0400 top5=0.1740 mrr=0.1364
+ gold_question_fait       top1=0.0000 top5=0.8571 mrr=0.3088 | ha
+… [3821 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du tableau récapitulatif et vérification de l'état git
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nd=json.load(open(\"reports/n2-plongement.json\"))\nordre_t=[\"gold_requete_rsn_fait\",\"gold_question_fait\",\"reel61_texte_rsn\",\"naturel300_texte_rsn\"]\nordre_c=[\"q28_base\",\"q28_gabarits_16k\",\"q28_nat_mix_16k\"]\nrows={}\nfor nom,c in d[\"checkpo … [1121 caractères tronqués]`
+
+  ```
+| tâche | modèle | pooling | n | top-1 | top-5 | MRR | hasard top-1 / MRR | permuté top-1 / MRR |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| `gold_requete_rsn_fait` | **TF-IDF mots** | lexical | 25 | 0.080 | 0.600 | 0.346 | 0.033 / 0.129 | 0.040 / 0.136 |
+| `gold_requete_rsn_fait` | q28 base (sans SFT) | dernier | 25 | 0.280 | 0.800 | 0.506 | 0.033 / 0.129 | 0.042 / 0.132 |
+| `gold_requete_rsn_fait` | q28 base (sans SFT) | moyenne | 25 | 0.080 | 0.320 | 0.214 | 0.033 / 0.129 | 0.038 / 0.134 |
+| `gold_requete_rsn_fait` | q28 gabarits 16k | dernier | 25 | 0.440 | 0.680 | 0.574 | 0.033 / 0.129 | 0.028 / 0.128 |
+| `gold_requete_rsn_fait` | q28 gabarits 16k | moyenne | 25 | 0.120 | 0.200 | 0.224 | 0.033 / 0.129 | 0.028 / 0.132 |
+| `gold_requete_rsn_fait` | q28 nat mix 16k | dernier | 25 | 0.320 | 0.600 | 0.468 | 0.033 / 0.129 | 0.046 / 0.141 |
+| `gold_requete_rsn_fait` | q28 nat mix 16k | moyenne | 25 | 0.120 | 0.360 | 0.235 | 0.033 / 0.129 | 0.028 / 0.127 |
+| `gold_question_fait` | **TF-IDF mots** | lexical | 21 | 0.000 | 0.857 | 0.309 | 0.031 / 0.124 | 0.038 / 0.133 |
+| `gold_question_fait` | q28 base (sans SFT) | dernier | 21 | 0.048 | 0.143 | 0.134 | 0.031 / 0.124 | 0.029 / 0.121
+… [5601 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du verdict et de la synthèse au JSON de résultats
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/n2-plongement.json\")\nd = json.loads(p.read_text(encoding=\"utf-8\"))\n\n# synthèse : meilleur modèle neuronal par tâche (max MRR)\nmeilleur = {}\nfor tache in d[\"taches\"]:\n    candidats = []\n    for nom, c in d[\" … [5301 caractères tronqués]`
+
+  ```
+JSON mis à jour ; clés: ['schema', 'version', 'date', 'ligne', 'dispositif', 'taches', 'symbolique', 'baseline_tfidf', 'checkpoints', 'duree_totale_s', 'meilleur_neuronal', 'verdict', 'limites', 'recommandation']
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de résultats reports/rapport-n2-plongement.md
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-plongement.md", "content": "# N2 plongement neuronal — première mesure bornée (retrieval RSN ↔ espace q28)\n\n**Ligne N** · **Verdict** : ⚠️ signal neuronal **faible mais réel, non exploitable en l'état**. Le\nplongeme … [12123 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n2-plongement.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale : tests, JSON, cohérence et fichiers livrés
+
+- **bash** `{"command": "date +%F; python3 tools/tests/test_n2_plongement.py; python3 - <<'EOF'\nimport json\nd=json.load(open(\"reports/n2-plongement.json\"))\nprint(\"JSON valide, clés:\", len(d), \"| verdict len\", len(d[\"verdict\"]), \"| resultats\", sum(len(c[\"resultats\"]) for c in d[\"checkpoints\"].va … [356 caractères tronqués]`
+
+  ```
+2026-12-17
+OK sérialisation : faits, faits triés, requête canonique, normalisation
+OK pooling : dernier vs moyenne, padding ignoré, erreurs, normalisation L2
+OK cosinus + métriques : top-1/top-5/MRR, multi-cibles, hors top-5
+OK hasard analytique (exhaustif m=4) + contrôle permuté déterministe
+OK baseline TF-IDF : rangs corrects, OOV nul, tokenisation
+OK 4 tâches : 25/34, 21/34, 61/61, 300/300, cibles valides, <=256 octets
+N2 plongement : 6/6 tests (sans torch, CPU)
+JSON valide, clés: 14 | verdict len 1108 | resultats 24
+meilleur: {"gold_requete_rsn_fait": {"checkpoint": "q28_gabarits_16k", "methode": "dernier", "top1": 0.44, "top5": 0.68, "mrr": 0.5737, "hasard_top1": 0.0329, "hasard_mrr": 0.1288, "permute_top1": 0.028, "permute_mrr": 0.128, "baseline_tfidf_top1": 0.08, "baseline_tfidf_top5": 0.6, "baseline_tfidf_mrr": 0.3462}, "gold_question_fait": {"checkpoint": "q28_base", "methode": "moyenne", "top1": 0.0952, "top5": 0.2857, "mrr": 0.2065, "hasard_top1": 0.0308, "hasard_mrr": 0.1244, "permute_top1": 0.0357, "permute_mrr": 0.1305, "baseline_tfidf_top1": 0.0, "baseline_tfidf_top5": 0.8571, "baseline_tfidf_mrr": 0.3088}, "reel61_texte_rsn": {"checkpoint": "q28_gabarits_16k", "meth
+… [668 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement des permissions et envoi du résultat à l'agent parent
+
+- **bash** `{"command": "chmod 644 tools/n2_plongement.py tools/tests/test_n2_plongement.py reports/rapport-n2-plongement.md && ls -l tools/n2_plongement.py tools/tests/test_n2_plongement.py reports/rapport-n2-plongement.md reports/n2-plongement.json", "description": "Set standard permissions on created files"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 23220 17 déc 09:38 reports/n2-plongement.json
+-rw-r--r--. 1 stephane stephane 12445 17 déc 09:39 reports/rapport-n2-plongement.md
+-rw-r--r--. 1 stephane stephane 25399 17 déc 09:35 tools/n2_plongement.py
+-rw-r--r--. 1 stephane stephane  7272 17 déc 09:35 tools/tests/test_n2_plongement.py
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "N2 plongement neuronal — première mesure bornée terminée (~25 min, inférence seule sur cuda:1 partagé, aucun entraînement, aucun fichier interdit touché, aucun git add/commit/push).\n\nVERDICT : ⚠️ signal neuronal faible mais réel, non … [4058 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Résumé final de la mesure N2 et des livrables
+
+Mission terminée en ~25 min, inférence seule sur `cuda:1` partagé, sans entraînement ni git. Aucun fichier interdit modifié.
+
+**Verdict** : ⚠️ signal neuronal **faible mais réel, non exploitable en l'état** ; la piste N2 neuronale n'est ni validée ni réfutée. Le noyau symbolique reste à 100 % (gold 29/29, holdout 20/20, chaînes 3/3).
+
+**Fichiers créés**
+- `tools/n2_plongement.py` — sérialisation RSN, pooling dernier/moyenne de `forward()["thought"]` (B,S,896), TF-IDF baseline, top-1/top-5/MRR, hasard analytique, contrôle permuté, CLI `eval`.
+- `tools/tests/test_n2_plongement.py` — **6/6 tests CPU sans torch** passent.
+- `reports/rapport-n2-plongement.md` — fiche complète (dispositif, tableau 28 lignes, contrôles, limites, recommandation).
+- `reports/n2-plongement.json` — résultats bruts + verdict/limites/recommandation, sha256.
+- `work/n2-plongement/eval.log`.
+
+**Chiffres clés** (`top-1 / MRR` ; q28 base → SFT gabarits/nat mix ; TF-IDF ; hasard ; permuté)
+
+| tâche | n | meilleur neuronal | TF-IDF | hasard | permuté |
+|---|---:|---|---|---|---|
+| `gold_requete_rsn_fait` | 25 | **0,440 / 0,574** (gabarits, dernier) | 0,080 / 0,346 | 0,033 / 0,129 | ~0,028–0,046 / 0,127–0,141 |
+| `gold_question_fait` | 21 | 0,095 / 0,206 (base, moyenne) | 0,000 / 0,309 | 0,031 / 0,124 | ~0,019–0,050 / 0,110–0,142 |
+| `reel61_texte_rsn` | 61 | 0,377 / 0,494 (gabarits, moyenne) | **0,984 / 0,992** | 0,016 / 0,077 | ~0,009–0,020 / 0,073–0,081 |
+| `naturel300_texte_rsn` | 300 | 0,180 / 0,274 (nat mix, moyenne) | **1,000 / 1,000** | 0,003 / 0,021 | ~0,002–0,004 / 0,020–0,022 |
+
+- Le SFT améliore nettement le retrieval texte→RSN en pooling moyenne (`reel61` top-1 0,164→0,377 ; `naturel300` 0,080→0,180), mais reste très loin de la baseline lexicale.
+- Seul `gold_requete_rsn_fait` dépasse TF-IDF, possiblement via un appariement lexical/positionnel de la sérialisation (`RSNQ|…` vs `RSN1|…`), pas nécessairement sémantique.
+- Contrôles négatifs : hasard et 20 permutations restent dans le bruit (écarts ≤ 0,02).
+
+**Limites principales** : petits effectifs (n=25/21/61), sérialisation non vue à l'entraînement, un seul pooling cosinus de `thought` (pas de probe ni `head_rsn`), checkpoints SFT chaînés, absence de détection du « pas de réponse ».
+
+**Recommandation** : ne pas intégrer ; tester d'abord une probe ridge/MLP légère sur les états poolés (splits train existants, évaluation identique sur `reel61`/`naturel300`/gold/holdout), puis objectif contrastif dédié si le signal se confirme.
+

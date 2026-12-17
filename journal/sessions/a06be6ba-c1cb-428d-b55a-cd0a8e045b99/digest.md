@@ -928,3 +928,61 @@ mul_comm                      65.8 ms ok=True
 sans cache 0.12182429106906056 42
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification de l'outillage Rust et base de tests avant modification
+
+- **bash** `{"command": "rustc --version && cargo --version && python3 --version", "description": "Check Rust and Python versions"}`
+
+  ```
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo 1.99.1 (5f94df478 2026-08-27)
+Python 3.13.18
+  ```
+
+- **bash** `{"command": "ls drave-core/tests && head -50 drave-core/tests/* 2>/dev/null | head -120", "description": "List Rust integration tests"}`
+
+  ```
+fixtures
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/format-rsn.json'))\nfor a in ('1','2','3'):\n    doc=d['documents'][a]\n    print(a, doc['sha256'][:16], len(doc['corps']['ordre']), len(doc['corps']['atomes']))\nPY\nls reports/rapport-rsn-preuve* reports/rsn-preuve* 2>/dev/null" … [70 caractères tronqués]`
+
+  ```
+1 4cfe5c1924e9406d 30 7
+2 47651c6ee79ca626 77 8
+3 c3b414545fb15a22 12 3
+reports/rapport-rsn-preuve.md
+reports/rsn-preuve.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module `cic.rs` (format de Bruijn, noyau CIC, jugement)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/cic.rs", "content": "//! cic.rs — le noyau CIC-lite portable du corpus d'or, porté en Rust (bloc `preuve`).\n//!\n//! POURQUOI. Le bloc `preuve` (N6.6f) juge un contrat `{preuve_hex, type_hex, empreinte}`\n//! avec le noya … [70067 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/cic.rs</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du vérificateur JSON RSN fidèle et déclaration du module `cic`
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs", "old_string": "#[cfg(test)]\nmod tests_document {", "new_string": "// ── Vérification fidèle de `tools/rsn_codec.py:verifier` (bloc `preuve`) ────────────\n\nfn canonique_json(v: &Json) -> String {\n    match v {\ … [5615 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "mod sha256;\nmod rsn;\nmod rsn_blocs;", "new_string": "mod sha256;\nmod rsn;\nmod rsn_blocs;\nmod cic;"}`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs": file has not been read — read the file, then retry
+  ```
+
