@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 34.1 h |
-| Tours | 15 |
-| Messages | 1166 |
-| Appels d'outils | 1285 |
+| Durée | 34.4 h |
+| Tours | 16 |
+| Messages | 1195 |
+| Appels d'outils | 1314 |
 | Fichiers touchés | 108 |
-| Commandes | 848 |
-| Sous-agents | 105 |
-| Commits | 93 |
+| Commandes | 870 |
+| Sous-agents | 109 |
+| Commits | 94 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -77,6 +77,8 @@
 **Tour 14** — Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations d'interactions, de format de présentation et d'interprétation des actions ? L'idée étant de faire un système complet de modules permettant d'intéragir en plusieurs formats au même titre qu'on supporte plusieurs langues. Il y a un lien à faire avec Panini-FS dans le sens qu'on ne  … [145 caractères tronqués]
 
 **Tour 15** — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des rounds généreux
+
+**Tour 16** — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, r … [1473 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -651,7 +653,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
 
-*95 appels d'outils.* Actions notables :
+*96 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect current state and Programme I module APIs
@@ -667,11 +669,58 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-1 subagent files
 - job_output
 - bash — Wait and check commit/wave-1 files
-- … et 66 autres
+- … et 67 autres
 
 **Synthèse produite :**
 
-⏵ Collecte passe large finale et commit A-10, puis push de l'avancement Interlingua
+⏵ 6 chantiers Interlingua documentés et livrés (vagues 1–4), 642 tests verts, poussés sur `s/v7`
+
+\## Plan documenté
+
+- Plan public : [`docs/pilotage/interlingua-6-chantiers.md`](docs/pilotage/interlingua-6-chantiers.md) — les 6 chantiers, contrats transverses, vagues et critères de sortie.
+- Plan de session : [`journal/sessions/e860c41f-.../plan-interlingua-6-chantiers.md`](journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md).
+- Synthèse : [`reports/rapport-interlingua-synthese.md`](reports/rapport-interlingua-synthese.md) + [`reports/interlingua-synthese.json`](reports/interlingua-synthese.json).
+- Roadmap/état/plan mis à jour ; goal `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` **actif** (rounds 1 000).
+
+\## Les 6 chantiers livrés
+
+| chantier | module | résultat mesuré | tests |
+|---|---|---|---|
+| **C1 interlingua** | `tools/interactions/interlingua.py` | schéma `drave.interlingua.objet` v1 : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle **300/300** | **12** (0,011 s) |
+| **C2 contrats** | `tools/interactions/contrats_modules.py` | registre **6 surfaces + 12 actions/3 capacités + 1 interaction** ; **148 contrôles** ; 90/90 surfaces fidèles, 12/12 actions, 5 traces rejouables, 11/11 refus | **6** (0,18 s) |
+| **C3 corpus/gold** | `tools/interactions/corpus_interlingua.py` | 60 docs × 6 formats × 3 seeds = **1 080 surfaces**, 5 folds disjoints, fuite=0 ; chutes négatives 1,0 / 0,8074 / 0,6667 ; 12 actions×3 surfaces ; 30 traces | **7** (0,75 s) |
+| **C4 modèle natif** | `tools/interactions/modele_interlingua.py` | encodeur **1,0 = NB 1,0** (3 seeds) ; décodeur symbolique **360/360** fidèle ; interpréteur **0,0 vs classique 1,0** (négatif structurel) ; politique **0,5 vs NB 0,6** | **8** (1,10 s) |
+| **C5 Panini hub** | `tools/interactions/panini_hub.py` | index 3 303 o reconstruit/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4 046→4 233 o **non compressé**, dédup, OntoWave valide | **7** (0,13 s) |
+| **C6 vérification** | `tools/interactions/boucle_verification.py` | **36/36 actions×surfaces** qualifiées/exécutées, parité 12/12, **17/17 refus**, barrière non qualifiée/altérée, rejeu 3/3 identique, altéré 3/3 | **6** (0,25 s) |
+
+\## Vagues 3–4
+
+- **I-7 parcours intégral** (`parcours_interlingua.py`) : 6 étapes C1→C6, 12 projections fidèles 1,0, socle/index/requête/export-import/OntoWave, boucle 3 surfaces, audit 9 événements, rejeu identique, **13/
+… [2233 caractères tronqués]
+
+### Tour 16 — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis  … [1753 caractères tronqués]
+
+*28 appels d'outils.* Actions notables :
+
+- bash — Inspect workspace state and target module APIs for wave 5
+- bash — Inspect C3/C4 APIs and counters
+- sous-agent — C3c enrichissement corpus
+- sous-agent — C5c Panini hub FUSE/persistance
+- sous-agent — C6c audit persistant chaîné
+- bash — Wait and check wave-5 progress
+- bash — Wait and check wave-5 edits
+- bash — Wait and check wave-5 edits/tests
+- send_message
+- bash — Wait and check wave-5 edits after nudge
+- bash — Wait and check wave-5 files
+- bash — Wait and check wave-5 modifications
+- bash — Wait and check wave-5 tests/reports
+- bash — Wait and check wave-5 test/report progress
+- … et 10 autres
+
+**Synthèse produite :**
+
+⏵ Attente commit vague 5 et C4c
 
 ## 3. Travail accompli
 
@@ -895,6 +944,10 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - tour 15 — I-8 porte Interlingua
 - tour 15 — I-9 audit propriétés interlingua
 - tour 15 — A-10 corrections audit A1-A3
+- tour 16 — C3c enrichissement corpus
+- tour 16 — C5c Panini hub FUSE/persistance
+- tour 16 — C6c audit persistant chaîné
+- tour 16 — C4c modèle natif enrichi
 
 ### Commandes exécutées (échantillon)
 
@@ -938,7 +991,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 808 autres
+- … et 830 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1179,4 +1232,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 r
 - sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ps -eo pid,etime,cmd | grep -E "session_report|git commit|pre-commit" | grep -v grep | head -5; git s
 - Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 
+- Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s)"
 

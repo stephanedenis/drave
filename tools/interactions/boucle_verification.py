@@ -18,10 +18,15 @@ from __future__ import annotations
 
 import argparse
 import copy
+import fcntl
 import hashlib
 import json
+import math
+import os
 import pathlib
+import stat
 import sys
+import tempfile
 import time
 from typing import Any
 
@@ -54,6 +59,237 @@ def _canon_ann(obj: Any) -> str:
 
 def _sha(obj: Any) -> str:
     return hashlib.sha256(_canon_ann(obj).encode("utf-8")).hexdigest()
+
+
+GENESIS = "genesis"
+_CLES_SECRETES = frozenset({
+    "jeton", "token", "secret", "secrets", "password", "mot_de_passe",
+    "api_key", "cle_api", "authorization", "auth", "cookie", "session_token",
+})
+
+
+def _cle_secrete(cle: Any) -> bool:
+    k = str(cle).lower()
+    return (k in _CLES_SECRETES
+            or k.endswith(("_secret", "_token", "_jeton", "_password")))
+
+
+def _sans_secrets(obj: Any) -> Any:
+    """Retire récursivement les champs secrets/jetons avant persistance."""
+    if isinstance(obj, dict):
+        return {k: _sans_secrets(v) for k, v in obj.items()
+                if not _cle_secrete(k)}
+    if isinstance(obj, list):
+        return [_sans_secrets(v) for v in obj]
+    return obj
+
+
+def _contient_secret(obj: Any) -> bool:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if _cle_secrete(k) or _contient_secret(v):
+                return True
+        return False
+    if isinstance(obj, list):
+        return any(_contient_secret(v) for v in obj)
+    return False
+
+
+def _payload_chaine(record: dict) -> dict:
+    return {k: v for k, v in record.items() if k not in ("prev_hash", "hash")}
+
+
+def _hash_chaine(prev_hash: str, payload: dict) -> str:
+    return hashlib.sha256(
+        (prev_hash + _canon_ann(payload)).encode("utf-8")).hexdigest()
+
+
+def _refus_journal(code: str, message: str, cause: str) -> dict:
+    return {"code": code, "message": message, "cause": cause}
+
+
+def _lire_journal_chaine(chemin: Any,
+                         empreinte_attendue: str | None = None) -> dict:
+    """Relit et vérifie la chaîne de hash d'un journal JSONL."""
+    p = pathlib.Path(chemin)
+    base = {"schema": "drave.boucle.audit.journal", "version": 1,
+            "operation": "lire_journal", "chemin": str(p)}
+
+    def refus(code: str, message: str, cause: str, *,
+              evenements: list | None = None, octets: int = 0,
+              tete: str | None = None, lignes: int = 0) -> dict:
+        out = dict(base)
+        out.update({"ok": False,
+                    "refus": _refus_journal(code, message, cause),
+                    "evenements": len(evenements or []),
+                    "evenements_liste": evenements or [],
+                    "octets": octets, "tete": tete, "lignes": lignes})
+        return out
+
+    if not p.exists():
+        return refus("AUDIT_ABSENT", f"journal absent : {p}", "FICHIER_ABSENT")
+    try:
+        fd = os.open(str(p), os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH)
+            try:
+                with os.fdopen(os.dup(fd), "rb") as f:
+                    data = f.read()
+            finally:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+    except OSError as exc:
+        return refus("AUDIT_ILLISIBLE", f"journal illisible : {exc}",
+                     "LECTURE_IMPOSSIBLE")
+    if len(data) == 0:
+        return refus("AUDIT_VIDE", "journal vide", "OCTETS_ZERO", octets=0)
+    try:
+        texte = data.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return refus("AUDIT_ILLISIBLE", f"journal non UTF-8 : {exc}",
+                     "ENCODAGE_INVALIDE", octets=len(data))
+    lignes = texte.splitlines()
+    if not lignes:
+        return refus("AUDIT_VIDE", "journal vide", "AUCUNE_LIGNE",
+                     octets=len(data))
+    evenements: list[dict] = []
+    prev = GENESIS
+    tete: str | None = None
+    for i, ligne in enumerate(lignes, 1):
+        if not ligne.strip():
+            return refus("AUDIT_ILLISIBLE", f"ligne {i} vide",
+                         "LIGNE_VIDE", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
+        try:
+            rec = json.loads(
+                ligne, parse_constant=lambda c: (_ for _ in ()).throw(
+                    ValueError(f"constante non stricte : {c}")))
+        except Exception as exc:  # noqa: BLE001
+            return refus("AUDIT_ILLISIBLE",
+                         f"ligne {i} JSON invalide : {exc}", "JSON_INVALIDE",
+                         evenements=evenements, octets=len(data),
+                         tete=tete, lignes=len(lignes))
+        if not isinstance(rec, dict):
+            return refus("AUDIT_ILLISIBLE",
+                         f"ligne {i} : objet JSON attendu", "OBJET_ATTENDU",
+                         evenements=evenements, octets=len(data),
+                         tete=tete, lignes=len(lignes))
+        if _contient_secret(rec):
+            return refus("AUDIT_ALTERE",
+                         f"ligne {i} contient un champ secret/jeton",
+                         "SECRET_PRESENT", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
+        for champ in ("seq", "type", "rejeu", "resultat", "prev_hash", "hash"):
+            if champ not in rec:
+                return refus("AUDIT_ALTERE",
+                             f"ligne {i} : champ {champ!r} absent",
+                             "CHAMP_ABSENT", evenements=evenements,
+                             octets=len(data), tete=tete, lignes=len(lignes))
+        seq = rec.get("seq")
+        if isinstance(seq, bool) or not isinstance(seq, int) or seq != i:
+            return refus("AUDIT_ALTERE",
+                         f"ligne {i} : séquence invalide ({seq!r})",
+                         "SEQUENCE_INVALIDE", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
+        if rec.get("prev_hash") != prev:
+            cause = "GENESIS_INVALIDE" if i == 1 else "CHAINE_BRISEE"
+            return refus("AUDIT_ALTERE",
+                         f"ligne {i} : prev_hash incohérent", cause,
+                         evenements=evenements, octets=len(data),
+                         tete=tete, lignes=len(lignes))
+        payload = _payload_chaine(rec)
+        attendu = _hash_chaine(rec["prev_hash"], payload)
+        if not isinstance(rec.get("hash"), str) or rec["hash"] != attendu:
+            return refus("AUDIT_ALTERE", f"ligne {i} : hash invalide",
+                         "HASH_INVALIDE", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
+        evenements.append(copy.deepcopy(payload))
+        prev = rec["hash"]
+        tete = rec["hash"]
+    if empreinte_attendue is not None and tete != empreinte_attendue:
+        return refus("AUDIT_ALTERE",
+                     "hash de tête différent de l'ancrage attendu",
+                     "ANCRAGE_INVALIDE", evenements=evenements,
+                     octets=len(data), tete=tete, lignes=len(lignes))
+    out = dict(base)
+    out.update({"ok": True, "refus": None, "evenements": len(evenements),
+                "evenements_liste": evenements, "octets": len(data),
+                "tete": tete, "lignes": len(lignes)})
+    return out
+
+
+def _comparer_memoire(lu: dict, attendus: list[dict]) -> bool:
+    norm = [_sans_secrets(copy.deepcopy(e)) for e in attendus]
+    if len(norm) != len(lu.get("evenements_liste") or []):
+        return False
+    for a, b in zip(norm, lu["evenements_liste"]):
+        if _canon_ann(_payload_chaine(a)) != _canon_ann(_payload_chaine(b)):
+            return False
+    return True
+
+
+def verifier_journal(chemin: Any, empreinte_attendue: str | None = None,
+                     evenements_attendus: list[dict] | None = None) -> dict:
+    """Vérifie un journal JSONL chaîné sur disque (fonction de module)."""
+    lu = _lire_journal_chaine(chemin, empreinte_attendue=empreinte_attendue)
+    out = {"schema": "drave.boucle.audit.verification", "version": 1,
+           "operation": "verifier_journal", "chemin": lu.get("chemin"),
+           "ok": bool(lu["ok"]), "refus": lu["refus"],
+           "evenements": lu["evenements"], "octets": lu["octets"],
+           "tete": lu["tete"], "coherent_memoire": None}
+    if out["ok"] and evenements_attendus is not None:
+        coherent = _comparer_memoire(lu, evenements_attendus)
+        out["coherent_memoire"] = coherent
+        if not coherent:
+            out["ok"] = False
+            out["refus"] = _refus_journal(
+                "AUDIT_ALTERE",
+                "journal disque incohérent avec les événements en mémoire",
+                "INCOHERENCE_MEMOIRE")
+    return out
+
+
+def _injecter_jetons(evenements: list[Any]) -> None:
+    """Re-dérive les jetons retirés du journal persistant pour le rejeu."""
+    jetons: dict[str, str] = {}
+
+    def marcher(obj: Any) -> None:
+        if isinstance(obj, dict):
+            pe = obj.get("proposition_empreinte")
+            if (isinstance(pe, str) and pe in jetons
+                    and ("qualification_empreinte" in obj or "acceptee" in obj)
+                    and ("jeton" not in obj or obj.get("jeton") is None)):
+                obj["jeton"] = jetons[pe]
+            for v in obj.values():
+                marcher(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                marcher(v)
+
+    for evt in evenements:
+        if not isinstance(evt, dict):
+            continue
+        rejeu = evt.get("rejeu") if isinstance(evt.get("rejeu"), dict) else {}
+        if evt.get("type") == "qualification":
+            res = evt.get("resultat") if isinstance(evt.get("resultat"), dict) else {}
+            pe = res.get("proposition_empreinte")
+            cap = res.get("capacite")
+            seuil = res.get("seuil_confiance")
+            perms = rejeu.get("permissions")
+            if (isinstance(pe, str) and isinstance(cap, str)
+                    and isinstance(seuil, (int, float))
+                    and not isinstance(seuil, bool)):
+                if isinstance(perms, list) and all(
+                        isinstance(p, str) for p in perms):
+                    pf = sorted(set(perms))
+                else:
+                    pf = []
+                jetons[pe] = _sha({"proposition_empreinte": pe,
+                                   "permissions": pf,
+                                   "seuil_confiance": float(seuil),
+                                   "capacite": cap})
+        marcher(rejeu)
 
 
 def _json_safe(v: Any) -> Any:
@@ -163,7 +399,8 @@ class BoucleVerification:
 
     def __init__(self, domaines_autorises: set[str] | list[str] | None = None,
                  seuil_confiance: float = 0.5,
-                 executeur: E.Executeur | None = None) -> None:
+                 executeur: E.Executeur | None = None,
+                 journal_path: str | pathlib.Path | None = None) -> None:
         if domaines_autorises is None:
             self._domaines = {c["domaine"] for c in A.charger_capacites()}
         else:
@@ -173,12 +410,128 @@ class BoucleVerification:
         self._journal: list[dict] = []
         self._seq = 0
         self._qualifications: dict[str, dict] = {}
+        self._journal_path = (str(pathlib.Path(journal_path))
+                              if journal_path is not None else None)
+        self._last_hash = GENESIS
+        self._journal_invalide: dict | None = None
+        if self._journal_path is not None:
+            self._initialiser_journal()
+
+    def _initialiser_journal(self) -> None:
+        chemin = self._journal_path
+        if chemin is None:
+            return
+        p = pathlib.Path(chemin)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        if not p.exists() or p.stat().st_size == 0:
+            return
+        lu = _lire_journal_chaine(chemin)
+        if not lu["ok"]:
+            self._journal_invalide = lu
+            return
+        events = copy.deepcopy(lu["evenements_liste"])
+        neuve, _ = self._rejouer_interne(events)
+        memoire = _sans_secrets(copy.deepcopy(neuve._journal))
+        if ([_canon_ann(_payload_chaine(e)) for e in memoire]
+                != [_canon_ann(_payload_chaine(e))
+                    for e in lu["evenements_liste"]]):
+            self._journal_invalide = {
+                "schema": "drave.boucle.audit.journal", "version": 1,
+                "operation": "lire_journal", "chemin": str(p), "ok": False,
+                "refus": _refus_journal(
+                    "AUDIT_ALTERE",
+                    "le rejeu du journal ne reproduit pas les événements persistés",
+                    "REJEU_DIVERGENT"),
+                "evenements": lu["evenements"], "octets": lu["octets"],
+                "tete": lu["tete"]}
+            return
+        self._journal = neuve._journal
+        self._seq = len(neuve._journal)
+        self._qualifications = copy.deepcopy(neuve._qualifications)
+        self._last_hash = lu["tete"]
+
+    def _persister_evenement(self, evt: dict) -> None:
+        chemin = pathlib.Path(self._journal_path)
+        chemin.parent.mkdir(parents=True, exist_ok=True)
+        payload = _sans_secrets(copy.deepcopy(evt))
+        prev = self._last_hash
+        h = _hash_chaine(prev, payload)
+        record = dict(payload)
+        record["prev_hash"] = prev
+        record["hash"] = h
+        ligne = json.dumps(record, ensure_ascii=False, sort_keys=True,
+                           separators=(",", ":"), allow_nan=False) + "\n"
+        fd = os.open(str(chemin), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+        try:
+            try:
+                os.fchmod(fd, 0o600)
+            except OSError:
+                pass
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            try:
+                data = ligne.encode("utf-8")
+                vu = 0
+                while vu < len(data):
+                    vu += os.write(fd, data[vu:])
+                os.fsync(fd)
+            finally:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+        finally:
+            os.close(fd)
+        self._last_hash = h
+
+    def verifier_journal(self, chemin: Any = None,
+                         empreinte_attendue: str | None = None,
+                         evenements_attendus: list[dict] | None = None) -> dict:
+        """Vérifie le journal JSONL chaîné sur disque et sa cohérence mémoire."""
+        cible = self._journal_path if chemin is None else str(chemin)
+        if cible is None:
+            return {"schema": "drave.boucle.audit.verification", "version": 1,
+                    "operation": "verifier_journal", "chemin": None,
+                    "ok": False,
+                    "refus": _refus_journal(
+                        "AUDIT_ABSENT",
+                        "aucun journal_path configuré", "SANS_CHEMIN"),
+                    "evenements": 0, "octets": 0, "tete": None,
+                    "coherent_memoire": None}
+        lu = _lire_journal_chaine(cible, empreinte_attendue=empreinte_attendue)
+        out = {"schema": "drave.boucle.audit.verification", "version": 1,
+               "operation": "verifier_journal", "chemin": str(cible),
+               "ok": bool(lu["ok"]), "refus": lu["refus"],
+               "evenements": lu["evenements"], "octets": lu["octets"],
+               "tete": lu["tete"], "coherent_memoire": None}
+        if not out["ok"]:
+            return out
+        attendus = evenements_attendus
+        if (attendus is None and self._journal_path is not None
+                and not self._journal_invalide
+                and str(pathlib.Path(cible).resolve())
+                == str(pathlib.Path(self._journal_path).resolve())):
+            attendus = self._journal
+        if attendus is not None:
+            coherent = _comparer_memoire(lu, attendus)
+            out["coherent_memoire"] = coherent
+            if not coherent:
+                out["ok"] = False
+                out["refus"] = _refus_journal(
+                    "AUDIT_ALTERE",
+                    "journal disque incohérent avec les événements en mémoire",
+                    "INCOHERENCE_MEMOIRE")
+        return out
 
     def _enregistrer(self, type_: str, rejeu: dict, resultat: dict) -> None:
+        if self._journal_path is not None and self._journal_invalide is not None:
+            ref = self._journal_invalide.get("refus") or {
+                "code": "AUDIT_ALTERE", "message": "journal invalide"}
+            raise Refus(ref.get("code", "AUDIT_ALTERE"),
+                        ref.get("message", "journal invalide"))
         self._seq += 1
-        self._journal.append({"seq": self._seq, "type": type_,
-                              "rejeu": _json_safe(rejeu),
-                              "resultat": _json_safe(resultat)})
+        evt = {"seq": self._seq, "type": type_,
+               "rejeu": _json_safe(rejeu),
+               "resultat": _json_safe(resultat)}
+        self._journal.append(evt)
+        if self._journal_path is not None:
+            self._persister_evenement(evt)
 
     # ------------------------------------------------------------------ proposer
     def proposer(self, surface: str, format_id: str, domaine: str | None = None) -> dict:
@@ -639,6 +992,15 @@ class BoucleVerification:
     def rejouer(self, evenements: list[dict] | None = None) -> dict:
         """Rejoue une liste d'événements sur une boucle neuve ; empreinte du journal rejoué."""
         source = copy.deepcopy(self._journal if evenements is None else evenements)
+        neuve, resultats = self._rejouer_interne(source)
+        return {"schema": "drave.boucle.rejeu", "version": 1, "operation": "rejouer",
+                "ok": True, "n_evenements": len(source), "resultats": resultats,
+                "journal": copy.deepcopy(neuve._journal),
+                "empreinte": _sha(neuve._journal),
+                "empreinte_resultats": _sha(resultats)}
+
+    def _rejouer_interne(self, source: list[Any]) -> tuple["BoucleVerification", list[Any]]:
+        _injecter_jetons(source)
         neuve = BoucleVerification()
         resultats: list[Any] = []
         for evt in source:
@@ -674,11 +1036,7 @@ class BoucleVerification:
                 resultats.append(_resume_annulation(r))
             else:
                 resultats.append({"ok": False, "code": "EVENEMENT_INCONNU"})
-        return {"schema": "drave.boucle.rejeu", "version": 1, "operation": "rejouer",
-                "ok": True, "n_evenements": len(source), "resultats": resultats,
-                "journal": copy.deepcopy(neuve._journal),
-                "empreinte": _sha(neuve._journal),
-                "empreinte_resultats": _sha(resultats)}
+        return neuve, resultats
 
     def verifier_rejeu(self, evenements: list[dict] | None = None,
                        empreinte_attendue: str | None = None) -> dict:
@@ -917,11 +1275,176 @@ def _controles_negatifs() -> dict[str, bool]:
     return res
 
 
+def _mesure_audit_persistant() -> dict:
+    """Mesure le journal persistant chaîné, le redémarrage et les altérations."""
+    res: dict = {
+        "schema": "drave.boucle.audit_persistant", "version": 1,
+        "format": {
+            "fichier": "JSONL UTF-8, un événement canonique par ligne",
+            "permissions": "0600 (os.open 0o600 + fchmod)",
+            "ecriture": "append O_APPEND + fsync par événement",
+            "verrou": "flock exclusif en écriture, partagé en lecture",
+            "chainage": "hash = sha256(prev_hash + canon(evt)); "
+                        "premiere ligne ancree prev_hash='genesis'",
+            "secrets": "champs jeton/token/secret* retires avant écriture"},
+        "chiffres": {}, "controles_negatifs": {},
+        "limites": [
+            "aucune signature asymetrique ni HMAC externe : un attaquant "
+            "avec acces ecriture+lecture peut recalculer toute la chaine",
+            "securite locale par permissions 0600 et verrou flock uniquement",
+            "remplacement complet par une chaine valide detectable seulement "
+            "avec une ancre/empreinte de tete attendue stockee hors journal",
+            "les jetons retires sont re-derivables du journal pour le rejeu "
+            "deterministe, donc non cryptographiquement absents",
+            "pas de coordination multi-processus au-dela du flock par ecriture"]}
+    t0 = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix="drave-audit-") as tmp:
+        tmp_p = pathlib.Path(tmp)
+        chemin = tmp_p / "audit.jsonl"
+        specs = [s for s in A._actions_mesure() if s["domaine"] == "morpion"]
+        b = BoucleVerification(journal_path=chemin)
+        premier_exec = None
+        for spec in specs:
+            surf = A._surfaces(spec)["commande-console"]
+            p = b.proposer(surf, "commande-console")
+            v = b.qualifier(p, _requires(spec))
+            r = b.executer(v, _etat_pour(spec), _contexte_pour(spec))
+            if premier_exec is None and r.get("execution_id"):
+                premier_exec = r["execution_id"]
+        if premier_exec is not None:
+            b.annuler(premier_exec)
+        t_ecriture = time.perf_counter() - t0
+        mode = stat.S_IMODE(chemin.stat().st_mode)
+        octets = chemin.stat().st_size
+        lignes = chemin.read_text(encoding="utf-8").splitlines()
+        evenements = len(lignes)
+        t_v0 = time.perf_counter()
+        verif = b.verifier_journal()
+        t_verification = time.perf_counter() - t_v0
+        t_r0 = time.perf_counter()
+        b2 = BoucleVerification(journal_path=chemin)
+        t_redemarrage = time.perf_counter() - t_r0
+        verif2 = b2.verifier_journal()
+        rejeu_avant = b.verifier_rejeu()
+        rejeu_apres = b2.verifier_rejeu()
+        rejouer_avant = b.rejouer()
+        rejouer_apres = b2.rejouer()
+        redemarrage_ok = bool(
+            verif2["ok"]
+            and b2.auditer()["evenements"] == b.auditer()["evenements"]
+            and b2.auditer()["empreinte"] == b.auditer()["empreinte"]
+            and rejeu_avant["identique"] and rejeu_apres["identique"]
+            and rejeu_avant["empreinte_originale"]
+            == rejeu_apres["empreinte_originale"]
+            and rejeu_avant["empreinte_rejeu"]
+            == rejeu_apres["empreinte_rejeu"]
+            and rejouer_avant["empreinte"] == rejouer_apres["empreinte"]
+            and rejouer_avant["empreinte_resultats"]
+            == rejouer_apres["empreinte_resultats"])
+
+        def ecrire(nom: str, contenu: str) -> pathlib.Path:
+            pth = tmp_p / nom
+            pth.write_text(contenu, encoding="utf-8")
+            try:
+                os.chmod(pth, 0o600)
+            except OSError:
+                pass
+            return pth
+
+        records = [json.loads(l) for l in lignes]
+        rec_mod = copy.deepcopy(records)
+        r0 = dict(rec_mod[0].get("resultat") or {})
+        r0["ok"] = not bool(r0.get("ok"))
+        rec_mod[0]["resultat"] = r0
+        txt_mod = "\n".join(
+            json.dumps(r, ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":")) for r in rec_mod) + "\n"
+        mid = max(0, min(evenements - 1, evenements // 2))
+        txt_sup = "\n".join(l for i, l in enumerate(lignes) if i != mid) + "\n"
+        txt_ins = "\n".join(lignes[:mid] + [lignes[mid]] + lignes[mid:]) + "\n"
+        perm = list(lignes)
+        if len(perm) >= 3:
+            perm[1], perm[2] = perm[2], perm[1]
+        txt_reor = "\n".join(perm) + "\n"
+        txt_cor = ("\n".join(lignes[:mid] + ["{ceci n'est pas du json"]
+                             + lignes[mid:]) + "\n")
+        cas = [
+            ("MODIFICATION", ecrire("mod.jsonl", txt_mod), "AUDIT_ALTERE"),
+            ("SUPPRESSION", ecrire("sup.jsonl", txt_sup), "AUDIT_ALTERE"),
+            ("INSERTION", ecrire("ins.jsonl", txt_ins), "AUDIT_ALTERE"),
+            ("REORDONNANCEMENT", ecrire("reor.jsonl", txt_reor),
+             "AUDIT_ALTERE"),
+            ("CORRUPTION", ecrire("cor.jsonl", txt_cor), "AUDIT_ILLISIBLE"),
+            ("VIDE", ecrire("vide.jsonl", ""), "AUDIT_VIDE"),
+        ]
+        controles: dict[str, bool] = {}
+        for nom, pth, code_att in cas:
+            r = verifier_journal(pth)
+            refus = r.get("refus") or {}
+            controles[nom] = bool(r.get("ok") is False
+                                  and refus.get("code") == code_att)
+        r_abs = verifier_journal(tmp_p / "absent.jsonl")
+        controles["ABSENT"] = bool(
+            r_abs.get("ok") is False
+            and (r_abs.get("refus") or {}).get("code") == "AUDIT_ABSENT")
+        chemin_remp = tmp_p / "remp.jsonl"
+        b_remp = BoucleVerification(journal_path=chemin_remp)
+        b_remp.proposer("jouer case:0", "commande-console")
+        r_remp = b_remp.verifier_journal(empreinte_attendue=verif["tete"])
+        controles["REMPLACEMENT_ANCRE"] = bool(
+            r_remp.get("ok") is False
+            and (r_remp.get("refus") or {}).get("cause")
+            == "ANCRAGE_INVALIDE")
+        jetons: set[str] = set()
+
+        def collecter(obj: Any) -> None:
+            if isinstance(obj, dict):
+                for k, v in obj.items():
+                    if k == "jeton" and isinstance(v, str):
+                        jetons.add(v)
+                    collecter(v)
+            elif isinstance(obj, list):
+                for v in obj:
+                    collecter(v)
+
+        collecter(b.auditer()["journal"])
+        texte = chemin.read_text(encoding="utf-8")
+        controles["AUCUN_JETON"] = bool(
+            jetons and all(j not in texte for j in jetons)
+            and not any(_contient_secret(r) for r in records))
+        ok = bool(mode == 0o600 and verif["ok"] and redemarrage_ok
+                  and all(controles.values()))
+        res["ok"] = ok
+        res["controles_negatifs"] = controles
+        res["chiffres"] = {
+            "evenements": evenements,
+            "octets_journal": octets,
+            "octets_moyen_evenement": round(octets / evenements, 1)
+            if evenements else 0.0,
+            "permissions_octales": oct(mode),
+            "restart_ok": redemarrage_ok,
+            "rejeu_identique_avant_apres": bool(
+                rejeu_avant["identique"] and rejeu_apres["identique"]
+                and rejeu_avant["empreinte_rejeu"]
+                == rejeu_apres["empreinte_rejeu"]),
+            "tempering_detectes": sum(
+                1 for k, v in controles.items()
+                if k != "AUCUN_JETON" and v),
+            "tempering_total": sum(
+                1 for k in controles if k != "AUCUN_JETON"),
+            "temps_ecriture_s": round(t_ecriture, 4),
+            "temps_verification_s": round(t_verification, 4),
+            "temps_redemarrage_s": round(t_redemarrage, 4),
+            "temps_total_s": round(time.perf_counter() - t0, 4)}
+    return res
+
+
 def mesurer() -> dict:
     t0 = time.perf_counter()
     actions = A._actions_mesure()
     stats, totaux = _parcours_surfaces()
     controles = _controles_negatifs()
+    audit_persistant = _mesure_audit_persistant()
     total = round(time.perf_counter() - t0, 4)
     refus_justes = sum(1 for v in controles.values() if v)
     ok_global = bool(
@@ -931,7 +1454,8 @@ def mesurer() -> dict:
         and stats["rejeu_identique"] == 3
         and stats["rejeu_altere_detecte"] == 3
         and stats["parite_surfaces"] == len(actions)
-        and refus_justes == len(controles))
+        and refus_justes == len(controles)
+        and audit_persistant["ok"])
     return {
         "schema": "drave.mesure.boucle_verification", "version": 1, "ok": ok_global,
         "dispositif": {
@@ -940,7 +1464,7 @@ def mesurer() -> dict:
             "capacites": len(A.charger_capacites()), "actions_canoniques": len(actions),
             "surfaces": dict(SURFACES), "seuil_confiance": 0.5,
             "passes": ["proposer", "qualifier", "executer", "auditer", "rejouer",
-                       "verifier_rejeu"],
+                       "verifier_rejeu", "verifier_journal"],
             "cpu_only": True, "modele_natif_branche": False,
             "client_traduction": "client_faux deterministe (sans reseau)"},
         "chiffres": {
@@ -959,21 +1483,34 @@ def mesurer() -> dict:
             "evenements_audit": stats["evenements_audit"],
             "refus_negatifs_justes": refus_justes,
             "refus_negatifs_total": len(controles),
+            "evenements_journal_persistant":
+                audit_persistant["chiffres"]["evenements"],
+            "octets_journal_persistant":
+                audit_persistant["chiffres"]["octets_journal"],
+            "tempering_detectes":
+                audit_persistant["chiffres"]["tempering_detectes"],
+            "tempering_total":
+                audit_persistant["chiffres"]["tempering_total"],
+            "temps_audit_persistant_s":
+                audit_persistant["chiffres"]["temps_total_s"],
             "temps_s": total, "temps_par_surface_s": stats["temps_par_surface"]},
         "controles_negatifs": controles,
         "rejeu": {"identique": stats["rejeu_identique"] == 3,
                   "altere_detecte": stats["rejeu_altere_detecte"] == 3},
+        "audit_persistant": audit_persistant,
         "limites": [
             "qualification symbolique (registre capacites + schema), pas une preuve formelle",
             "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
-            "audit local en memoire, non signé, non persistant ; le jeton est deterministe",
+            "journal persistant 0600 chaine par hash (sha256) sans signature asymetrique ni HMAC externe ; jeton retire du fichier mais re-derivable pour le rejeu",
+            "remplacement complet du journal detectable seulement avec une ancre/empreinte de tete externe",
             "client de traduction factice injecte, aucun appel reseau",
             "3 capacites / 12 actions / 3 surfaces seulement"],
         "ce_qui_pourrait_etre_faux": [
             "si le code appelant contourne BoucleVerification et appelle Executeur directement",
             "si un handler produit un effet non verifie independamment du handler lui-meme",
             "si l'empreinte de proposition omettait un champ modifiable apres qualification",
-            "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise"]}
+            "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise",
+            "si un attaquant reecrit toute la chaine et que l'ancre de tete n'est pas conservee hors du fichier"]}
 
 
 def porte() -> int:
@@ -987,6 +1524,9 @@ def porte() -> int:
         erreurs.append(f"contrôles négatifs : {m['controles_negatifs']}")
     if not m["rejeu"]["identique"] or not m["rejeu"]["altere_detecte"]:
         erreurs.append(f"rejeu : {m['rejeu']}")
+    if not m["audit_persistant"]["ok"]:
+        erreurs.append(f"audit persistant : {m['audit_persistant']['chiffres']} "
+                       f"{m['audit_persistant']['controles_negatifs']}")
     if erreurs:
         for e in erreurs:
             print("  ❌", e)

@@ -42,12 +42,12 @@
   "json_sans_nan": true
  },
  "mesure": {
-  "tests": 65,
+  "tests": 75,
   "tests_ok": true,
-  "temps_total_s": 4.31,
+  "temps_total_s": 6.08,
   "temps_limite_s": 30,
   "code_sortie": 0,
-  "ligne_finale": "✅ porte interlingua verte (6 chantiers, 65 tests, 4.31 s)"
+  "ligne_finale": "✅ porte interlingua verte (6 chantiers, 75 tests, 6.08 s)"
  },
  "controles_negatifs": [
   {

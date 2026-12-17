@@ -31717,3 +31717,526 @@ started background job bash-1948
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# synthesis md/json\np=Path('reports/rapport-interlingua-synthese.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('  **Corrections en vague 4** (les tests d\\'audit seront inversés en non-régression).','  **Corrigées en vag … [4003 caractères tronqués]`
+
+  ```
+counts 1137 1614
+1872 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3997 mots (budget 4 000)
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1949]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte passe large finale et commit A-10, puis push de l'avancement Interlingua
+
+- **job_output** `{"job_id": "bash-1948", "wait": true, "timeout_ms": 240000}`
+
+  ```
+broad_final9 code=0 Ran 642 tests in 130.676s OK 
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-1949", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 0a5553889] Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte
+ 27 files changed, 1862 insertions(+), 121 deletions(-)
+ create mode 100644 journal/sessions/b7ecb8ae-d0d8-4b39-b34c-7659df03d154/digest.md
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de l'avancement Interlingua et vérification finale (642 tests, porte 113)
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -8; git log --oneline origin/s/v7..s/v7 | head -12; git push origin s/v7 2>&1 | tail -6; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/t … [252 caractères tronqués]`
+
+  ```
+2026-12-17 17:47 EST
+## s/v7...origin/s/v7 [ahead 9]
+0a5553889 Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte
+5b121d150 Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état
+70826b0f4 Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état
+f607a1706 Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0,6 ; contrôles négatifs, 8 tests 1,15 s
+f54e6d72a Interlingua C5+C2 — Panini-FS hub (index/requêtes/annotations/projections/export exact non compressé, 7 tests 0,13 s) + contrats modules 6 surfaces/12 actions/1 interaction (148 contrôles, 11 refus, 6 tests 0,17 s)
+2844a42db Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 ref
+… [1258 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ 6 chantiers Interlingua documentés et livrés (vagues 1–4), 642 tests verts, poussés sur `s/v7`
+
+## Plan documenté
+
+- Plan public : [`docs/pilotage/interlingua-6-chantiers.md`](docs/pilotage/interlingua-6-chantiers.md) — les 6 chantiers, contrats transverses, vagues et critères de sortie.
+- Plan de session : [`journal/sessions/e860c41f-.../plan-interlingua-6-chantiers.md`](journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md).
+- Synthèse : [`reports/rapport-interlingua-synthese.md`](reports/rapport-interlingua-synthese.md) + [`reports/interlingua-synthese.json`](reports/interlingua-synthese.json).
+- Roadmap/état/plan mis à jour ; goal `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` **actif** (rounds 1 000).
+
+## Les 6 chantiers livrés
+
+| chantier | module | résultat mesuré | tests |
+|---|---|---|---|
+| **C1 interlingua** | `tools/interactions/interlingua.py` | schéma `drave.interlingua.objet` v1 : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle **300/300** | **12** (0,011 s) |
+| **C2 contrats** | `tools/interactions/contrats_modules.py` | registre **6 surfaces + 12 actions/3 capacités + 1 interaction** ; **148 contrôles** ; 90/90 surfaces fidèles, 12/12 actions, 5 traces rejouables, 11/11 refus | **6** (0,18 s) |
+| **C3 corpus/gold** | `tools/interactions/corpus_interlingua.py` | 60 docs × 6 formats × 3 seeds = **1 080 surfaces**, 5 folds disjoints, fuite=0 ; chutes négatives 1,0 / 0,8074 / 0,6667 ; 12 actions×3 surfaces ; 30 traces | **7** (0,75 s) |
+| **C4 modèle natif** | `tools/interactions/modele_interlingua.py` | encodeur **1,0 = NB 1,0** (3 seeds) ; décodeur symbolique **360/360** fidèle ; interpréteur **0,0 vs classique 1,0** (négatif structurel) ; politique **0,5 vs NB 0,6** | **8** (1,10 s) |
+| **C5 Panini hub** | `tools/interactions/panini_hub.py` | index 3 303 o reconstruit/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4 046→4 233 o **non compressé**, dédup, OntoWave valide | **7** (0,13 s) |
+| **C6 vérification** | `tools/interactions/boucle_verification.py` | **36/36 actions×surfaces** qualifiées/exécutées, parité 12/12, **17/17 refus**, barrière non qualifiée/altérée, rejeu 3/3 identique, altéré 3/3 | **6** (0,25 s) |
+
+## Vagues 3–4
+
+- **I-7 parcours intégral** (`parcours_interlingua.py`) : 6 étapes C1→C6, 12 projections fidèles 1,0, socle/index/requête/export-import/OntoWave, boucle 3 surfaces, audit 9 événements, rejeu identique, **13/13 refus**, déterminisme 2 runs — **3 tests** (1,0 s).
+- **I-8 porte `porte-interlingua`** (113ᵉ porte) : **65 tests verts** (8 modules), imports/6 formats/12 actions/3 capacités/1 interaction/équivalents/projection/10 JSON stricts, 4 contrôles négatifs — **4,33 s**.
+- **I-9 audit/propriétés** (`test_interlingua_proprietes.py`) : **16 tests, 856 cas / 541 refus** ; 3 anomalies trouvées puis **corrigées en vague 4** :
+  - **A1** : `features_evenement`/`features_neutres` filtrent récursivement `label`/`classe`/`type`/`gold` (fuite potentielle fermée) ;
+  - **A2** : qualification scellée par empreinte (confiance/capacité/permissions/seuil/domaine/trace) ; toute altération après qualification → `QUALIFICATION_INVALIDE`/`PROPOSITION_MODIFIEE` ;
+  - **A3** : rôle/valeur blanc ou non UTF-8 refusé `ANNOTATION_INVALIDE` dans `panini_hub`.
+- Bug attrapé au passage : le test C2 réécrivait les rapports suivis à chaque run → corrigé (écriture en répertoire temporaire).
+
+## Vérification et commits
+
+- **642 tests interaction verts** (suite complète, 130,7 s) + **65 tests** de la porte Interlingua.
+- Revue documentaire, backlog, schémas, tableaux, journal, en-cours verts ; budgets **T0 3997/4000**.
+- Compteurs : **1 137 fiches / 1 614 JSON / 157 docs / 113 portes**.
+- Commits : `4a1ff3a35` plan, `0f1901379` C3, `9add9cfb7` C1, `2844a42db` C6, `f54e6d72a` C5+C2, `f607a1706` C4, `70826b0f4` synthèse+porte, `5b121d150` vague 3, `0a5553889` vague 4.
+- **Push effectué** : `5c76a7fe0..0a5553889` sur `origin/s/v7`, HEAD synchronisé.
+
+## Limites nommées et suite
+
+- Limites : `torch`/B13-T15 absents ; corpus synthétique/jouet ; décodeur symbolique (pas de génération neuronale de surface) ; négatifs C4 écrits ; FUSE non exercé dans C5 ; audit de qualification local non signé/non persistant ; pas de preuve formelle.
+- **Vague 5 prévue** (prochain round autonome) : enrichissement C3/C4 (split d'action stratifié par exemples, politiques sur plus de traces, multi-seeds, décodeur/générateur sémantique baseline), puis ré-exécution A/B par surface/action, docs/roadmap/portes et push.
+- Goal **actif** : je continue automatiquement tant que tu ne m'interromps pas ; dis-moi si tu veux que je change de priorité ou que je m'arrête.
+
+
+## Tour 16
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des sous-agents (2–4 par vague, rounds généreux), mettre à jour roadmap/état/fiches, passer les portes et budgets ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 1 : inspection de l'état puis vague 5 (corpus enrichi, Panini hub/adaptateurs, audit persistant)
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -8; git log -3 --oneline; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|e860|5bfd\" | head -6; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/inte … [277 caractères tronqués]`
+
+  ```
+2026-12-17 17:48 EST
+## s/v7...origin/s/v7
+0a5553889 Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte
+5b121d150 Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état
+70826b0f4 Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état
+  ⏰ 5bfd42e1-b6cf-4c12 · actif    ·  65 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+    e860c41f-001c-405e · terminé  ·  64 min · docs/theorie/interactions-modules.md, docs/pilotage/programme-i.md, docs/pilotage/plan-interactions.md, docs/pilotage/backlog/I*.md, docs/pilotage/backlog/index.md, docs/pilotage/backlog/dependances.md, tools/verifie_back
+… [5871 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def \\|class \" tools/interactions/corpus_interlingua.py | head -60; grep -n \"def \\|class \" tools/interactions/modele_interlingua.py | head -60; python3 tools/taille_documents.py >/tmp/taille_r1.log 2>&1; echo \"taille exit=$? $(grep 'T0 max' /tmp/taille_r1.log | tail -1)\" … [104 caractères tronqués]`
+
+  ```
+52:def _bruiter_texte(texte: str, rng: random.Random) -> str:
+75:def _bruiter_corps(corps: dict, rng: random.Random) -> dict:
+84:def _folds_par_seed(docs: list[dict], seed: int) -> dict[int, int]:
+99:def corpus_semantique(n: int = 60, seed: int = 0) -> dict:
+144:def _evaluer_seed(n: int, seed: int) -> dict:
+159:        def surfaces_exemples(sel: list[dict]) -> list[tuple[str, str]]:
+219:def corpus_actions() -> dict:
+308:def _surface_action(actions: list[dict], i: int, fid: str) -> str:
+312:def _construire_trace(i: int, actions: list[dict]) -> dict:
+357:def traces_interaction(n: int = 30) -> dict:
+397:def mesurer(seeds: tuple[int, ...] = SEEDS_DEFAUT, n: int = 60, n_traces: int = 30) -> dict:
+458:def _json_strict(valeur: Any) -> str:
+462:def main(argv: list[str] | None = None) -> int:
+57:class ModeleLineaire:
+60:    def __init__(self, n_classes: int, seed: int = 0, epochs: int = 180,
+74:    def entraine(self) -> bool:
+77:    def _mat(self, features: list[dict[str, int]]) -> np.ndarray:
+88:    def _softmax(z: np.ndarray) -> np.ndarray:
+93:    def fit(self, features: list[dict[str, int]], labels: list[str],
+144:    def _exige(self) -> None:
+148:    def proba(self, features: list[dict[
+… [2449 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 5 : C3c corpus ambigu/stratifié, C5c Panini hub FUSE+persistance, C6c audit persistant chaîné
+
+- **subagent** `{"description": "C3c enrichissement corpus", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C3c — enrichir corpus/gold Interlingua**, ≤15 min, écris directement. Tu peux modifier UNIQUEMENT : `tools/interactions/corpus_interlingu … [2395 caractères tronqués]`
+- **subagent** `{"description": "C5c Panini hub FUSE/persistance", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C5c — Panini-FS hub : FUSE + persistance verrouillée**, ≤15 min, écris directement. Tu peux modifier UNIQUEMENT : `tools/interactio … [2345 caractères tronqués]`
+- **subagent** `{"description": "C6c audit persistant chaîné", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C6c — audit persistant/signé et rejeu de la boucle de vérification**, ≤15 min, écris directement. Tu peux modifier UNIQUEMENT : `tools/ … [2240 caractères tronqués]`
+
+  ```
+started subagent 4928f2bf-6f51-41ee-b8c1-ba56b9ca5453
+  ```
+
+
+  ```
+started subagent 2f94ef9f-89ca-49ef-b024-652c9af775d7
+  ```
+
+
+  ```
+started subagent 2d496fdd-38c5-4bf9-8e6e-6bc7d56e5789
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents vague 5 (C3c/C5c/C6c)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20; ls -l reports/rapport-interlingua-corpus.md reports/rapport-interlingua-panini-hub.md reports/rapport-interlingua- … [98 caractères tronqués]`
+
+  ```
+2026-12-17 17:50 EST
+-rw-------. 1 stephane stephane 3626 17 déc 16:59 reports/rapport-interlingua-corpus.md
+-rw-------. 1 stephane stephane 3481 17 déc 17:15 reports/rapport-interlingua-panini-hub.md
+-rw-------. 1 stephane stephane 3644 17 déc 17:09 reports/rapport-interlingua-verification.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vague 5 (lecture/écriture en cours)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20", "description": "Wait and check wave-5 edits", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des premiers changements C3c/C5c/C6c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20; ps -eo pid,etime,cmd | grep -E \"unittest|python3 -m tools\" | grep -v grep | head -5", "description": "Wait and c … [45 caractères tronqués]`
+
+  ```
+2026-12-17 17:52 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée des sous-agents vague 5
+
+- **bash** `{"command": "sleep 90; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20; git diff --stat | head -10", "description": "Wait and check wave-5 edits", "timeoutMs": 120000}`
+
+  ```
+2026-12-17 17:54 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de finalisation des 3 sous-agents vague 5
+
+- **send_message** `{"agent_id": "4928f2bf-6f51-41ee-b8c1-ba56b9ca5453", "message": "Merci de finaliser vite : applique les ajouts C3c directement dans les 4 fichiers autorisés (fonctions stratifiées/ambiguïté/traces n=60 + tests + rapport/JSON), lance le test, puis rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 4928f2bf-6f51-41ee-b8c1-ba56b9ca5453
+  ```
+
+- **send_message** `{"agent_id": "2f94ef9f-89ca-49ef-b024-652c9af775d7", "message": "Merci de finaliser vite : applique C5c directement (FUSE + persistance verrouillée + tests + rapport/JSON), lance le test, puis rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 2f94ef9f-89ca-49ef-b024-652c9af775d7
+  ```
+
+- **send_message** `{"agent_id": "2d496fdd-38c5-4bf9-8e6e-6bc7d56e5789", "message": "Merci de finaliser vite : applique C6c directement (journal JSONL 0600 chaîné + vérification/tampering/redémarrage + tests + rapport/JSON), lance le test, puis rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 2d496fdd-38c5-4bf9-8e6e-6bc7d56e5789
+  ```
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20", "description": "Wait and check wave-5 edits after nudge", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:55 EST
+ M tools/interactions/panini_hub.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des écritures C3c/C5c/C6c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20; git diff --stat | head -10", "description": "Wait and check wave-5 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:56 EST
+ M tools/interactions/panini_hub.py
+ tools/interactions/panini_hub.py | 141 ++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 124 insertions(+), 17 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C3c/C6c et finalisation C5c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20; git diff --stat | head -10", "description": "Wait and check wave-5 edits", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:57 EST
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/panini_hub.py
+ tools/interactions/boucle_verification.py | 227 +++++++++++++++++
+ tools/interactions/panini_hub.py          | 388 +++++++++++++++++++-----------
+ 2 files changed, 478 insertions(+), 137 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C3c et tests C5c/C6c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|interlingua-(corpus|panini|verification)\" | head -20; git diff --stat | head -12", "description": "Wait and check wave-5 modifications", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:58 EST
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/corpus_interlingua.py
+ M tools/interactions/panini_hub.py
+?? tools/interactions/.corpus_interlingua.py.4006007.92b460ab-c830-4712-8f66-8efca3df4bd1.tmpdir/
+ tools/interactions/boucle_verification.py | 535 +++++++++++++++++++++++++++++-
+ tools/interactions/corpus_interlingua.py  |  24 +-
+ tools/interactions/panini_hub.py          | 391 ++++++++++++++--------
+ 3 files changed, 798 insertions(+), 152 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des tests/rapports vague 5
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|test_corpus|test_panini|test_boucle|interlingua-(corpus|panini|verification)\" | head -25", "description": "Wait and check wave-5 tests/reports", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:59 EST
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/corpus_interlingua.py
+ M tools/interactions/panini_hub.py
+ M tools/tests/interactions/test_boucle_verification.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin des sous-agents vague 5
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|test_corpus|test_panini|test_boucle|interlingua-(corpus|panini|verification)\" | head -25; git diff --stat | head -12", "description": "Wait and check wave-5 test/report … [31 caractères tronqués]`
+
+  ```
+2026-12-17 18:00 EST
+ M reports/interlingua-panini-hub.json
+ M reports/interlingua-verification.json
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/corpus_interlingua.py
+ M tools/interactions/panini_hub.py
+ M tools/tests/interactions/test_boucle_verification.py
+ M tools/tests/interactions/test_panini_hub.py
+ reports/interlingua-panini-hub.json                | 131 +++-
+ reports/interlingua-verification.json              |  67 +-
+ tools/interactions/boucle_verification.py          | 557 ++++++++++++++-
+ tools/interactions/corpus_interlingua.py           | 446 +++++++++++-
+ tools/interactions/panini_hub.py                   | 759 +++++++++++++++++----
+ .../tests/interactions/test_boucle_verification.py | 190 ++++++
+ tools/tests/interactions/test_panini_hub.py        | 106 ++-
+ 7 files changed, 2069 insertions(+), 187 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des comptes rendus vague 5
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|test_corpus|test_panini|test_boucle|interlingua-(corpus|panini|verification)\" | head -25", "description": "Wait for wave-5 completions", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 18:01 EST
+ M reports/interlingua-panini-hub.json
+ M reports/interlingua-verification.json
+ M reports/rapport-interlingua-panini-hub.md
+ M reports/rapport-interlingua-verification.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/corpus_interlingua.py
+ M tools/interactions/panini_hub.py
+ M tools/tests/interactions/test_boucle_verification.py
+ M tools/tests/interactions/test_panini_hub.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale vague 5 et vérification des tests
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; python3 -m unittest tools.tests.interactions.test_boucle_verification tools.tests.interactions.test_panini_hub >/tmp/t_v5a.log 2>&1; echo \"C5/C6 tests code=$? $(tail -1 /tmp/t_v5a.log)\"; grep -n \"FAIL:\\|ERROR:\" /tmp/t_v5a.log | head -10; ls -l t … [304 caractères tronqués]`
+
+  ```
+2026-12-17 18:02 EST
+C5/C6 tests code=0 OK
+-rw-r--r--. 1 stephane stephane 7518 17 déc 16:58 reports/interlingua-corpus.json
+-rw-------. 1 stephane stephane 3626 17 déc 16:59 reports/rapport-interlingua-corpus.md
+-rw-------. 1 stephane stephane 4583 17 déc 16:59 tools/tests/interactions/test_corpus_interlingua.py
+ M tools/interactions/corpus_interlingua.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 2d496fdd-38c5-4bf9-8e6e-6bc7d56e5789 sent a message: 
+C6c terminé sans commit, 4 fichiers autorisés modifiés uniquement : tools/interactions/boucle_verification.py, tools/tests/interactions/test_boucle_verification.py, reports/rapport-interlingua-verification.md, reports/interlingua-verification.json.
+API : `BoucleVerification(..., journal_path=...)` écrit un JSONL 0600 en append+fsync+flock (excl. écriture, partagé lecture), chaînage `hash=sha256(prev_hash+canon(evt))`, première ligne `prev_hash="genesis"`, champs jeton/token/secret* retirés ; `b.verifier_journal(chemin=None, empreinte_attendue=None, evenements_attendus=None)` et `boucle_verification.verifier_journal(...)` ; refus nommés AUDIT_ALTERE (causes HASH_INVALIDE, SEQUENCE_INVALIDE, CHAINE_BRISEE, GENESIS_INVALIDE, INCOHERENCE_MEMOIRE, ANCRAGE_INVALIDE, REJEU_DIVERGENT), AUDIT_ILLISIBLE, AUDIT_VIDE, AUDIT_ABSENT.
+Preuves : 8/8 tampering détectés (modification, suppression, insertion, réordonnancement, corruption JSON, vide, absent, remplacement complet avec ancre attendue) ; redémarrage sur même journal_path relit/vérifie, reconstitue le journal/qualifications, continue la chaîne et `rejouer`/`verifier_rejeu` donnent les mêmes empreintes ; aucun jeton dans le fichier ; 13 événements / 21 854 octets / 0600 / audit 0,122 s.
+Tests : `python3 -m unittest tools.tests.interactions.test_boucle_verification -v` → 10 tests OK en 0,35 s (6 existants conservés verts + 4 nouveaux). `bash tools/porte-interlingua.sh` → verte, 71 tests, 5,06 s ; `--porte` verte ; mesure 0,479 s.
+Limites documentées : pas de signature asymétrique ni HMAC externe (chaîne recalculable par attaquant avec accès écriture+lecture), sécurité locale 0600/flock, remplacement complet détecté seulement avec ancrage externe, jetons déterministes re-dérivables, flock par écriture sans coordination multi-processus de la tête.
+Attention : `git status` montre aussi des modifications concurrentes hors C6c (reports/interlingua-panini-hub.json, tools/interactions/corpus_interlingua.py, panini_hub.py, test_panini_hub.py) que je n'ai pas touchées.
+
+### 👤 Utilisateur
+
+Background subagent 2d496fdd-38c5-4bf9-8e6e-6bc7d56e5789 finished and will do no further work unless you send it more.
+Its closing message:
+C6c terminé sans commit, 4 fichiers autorisés modifiés : module, tests, rapport et JSON.
+API : `BoucleVerification(..., journal_path=...)` (JSONL 0600, append+fsync+flock, chaînage SHA-256 avec `genesis`, sans jetons) et `verifier_journal(...)` avec refus `AUDIT_ALTERE`, `AUDIT_ILLISIBLE`, `AUDIT_VIDE`, `AUDIT_ABSENT`.
+Preuves : 8/8 altérations détectées (modification, suppression, insertion, réordonnancement, corruption, vide, absent, remplacement avec ancre), redémarrage/rejeu identique, 13 événements / 21 854 octets / 0,122 s.
+Validation : 10 tests OK en 0,35 s ; `bash tools/porte-interlingua.sh` verte (71 tests, 5,06 s) ; `--porte` verte ; mesure 0,479 s.
+Limites documentées : pas de signature asymétrique/HMAC externe, sécurité locale 0600/flock, remplacement complet détectable seulement via ancre externe, jetons déterministes re-dérivables.
+À signaler : modifications concurrentes hors périmètre dans `git status` (`interlingua-panini-hub.json`, `corpus_interlingua.py`, `panini_hub.py`, `test_panini_hub.py`) non touchées par moi.
+
+### 🤖 Assistant
+
+⏵ C6c validé (10 tests, audit chaîné 8/8) ; attente C5c/C3c
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|panini_hub|boucle_verification|test_corpus|test_panini|interlingua-(corpus|panini)\" | head -20; python3 -m unittest tools.tests.interactions.test_corpus_interlingua >/tmp/t_c3c.log 2>&1; echo \"c3 te … [176 caractères tronqués]`
+
+  ```
+2026-12-17 18:02 EST
+ M reports/interlingua-corpus.json
+ M reports/interlingua-panini-hub.json
+ M reports/rapport-interlingua-panini-hub.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/corpus_interlingua.py
+ M tools/interactions/panini_hub.py
+ M tools/tests/interactions/test_boucle_verification.py
+ M tools/tests/interactions/test_corpus_interlingua.py
+ M tools/tests/interactions/test_panini_hub.py
+c3 tests code=0 OK
+  ```
+
+### 👤 Utilisateur
+
+Agent 2f94ef9f-89ca-49ef-b024-652c9af775d7 sent a message: 
+C5c fait (non commité). FUSE OUI : montage réel libfuse3 3.18/`/dev/fuse`/fusermount3, 102,088 ms (`<2 s`), 4/4 objets, 18 fichiers/4142 o, fidélité 100 % hash/corps/texte/annotation/provenance, démontage rc=0 résiduel=false temp supprimé ; refus nommé `FUSE_INDISPONIBLE` sans crash/hang.
+Verrou : flock exclusif borné 5 s sur `<socle>.panini.lock` 0600, relecture JSONL sous verrou + écriture atomique 0600 ; 2 processus × 3 annotations → 6/6 sans perte, verrou relâché, API Socle inchangée.
+Tests : 9/9 verts en 0,580 s (7 anciens conservés) ; `porte-interlingua.sh` RC=1 sur test externe `test_corpus_interlingua` (`traces.n 60 != 30`) dû à une modification concurrente de `corpus_interlingua.py` hors mon périmètre ; JSON strict de mon rapport OK.
+Fichiers modifiés par moi uniquement : `tools/interactions/panini_hub.py`, `tools/tests/interactions/test_panini_hub.py`, `reports/rapport-interlingua-panini-hub.md`, `reports/interlingua-panini-hub.json` (autres fichiers M dans git status = autre session).
+Limites : FUSE ABI ctypes x86_64 glibc seulement, pas d'inférence, pas de compression, adaptateurs existants, concurrence mixte Socle.enregistrer (verrou JSONL) / hub (sidecar) non sérialisée ; rapport/JSON mis à jour via `panini_hub.mesurer()`.
+
+### 👤 Utilisateur
+
+Background subagent 2f94ef9f-89ca-49ef-b024-652c9af775d7 finished and will do no further work unless you send it more.
+Its closing message:
+C5c fait, non commité. FUSE réel OUI : 102,088 ms (<2 s), 4/4 objets, 18 fichiers/4142 o, fidélité hash/corps/texte/annotation/provenance, démontage rc=0 sans résidu ; refus nommé `FUSE_INDISPONIBLE` sans crash.
+Verrou : flock exclusif 5 s max sur `<socle>.panini.lock` 0600 + relecture sous verrou + écriture atomique ; 2 processus × 3 annotations → 6/6 sans perte, verrou relâché.
+Tests : 9/9 verts en 0,580 s ; porte RC=1 sur test externe `test_corpus_interlingua` (`traces.n 60 != 30`) causé par une modif concurrente hors périmètre ; mon JSON strict OK.
+Fichiers : `panini_hub.py`, `test_panini_hub.py`, `rapport-interlingua-panini-hub.md`, `interlingua-panini-hub.json` uniquement. Limites : ABI x86_64 ctypes, pas d'inférence/compression, concurrence mixte `Socle.enregistrer`/hub non sérialisée.
+
+### 🤖 Assistant
+
+⏵ Attente finale C3c puis tests/porte vague 5
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_interlingua|rapport-interlingua-corpus|interlingua-corpus\" | head -10; python3 -m unittest tools.tests.interactions.test_corpus_interlingua -v 2>&1 | tail -15; bash tools/porte-interlingua.sh 2>&1 | tail -8", "d … [75 caractères tronqués]`
+
+  ```
+2026-12-17 18:03 EST
+ M reports/interlingua-corpus.json
+ M reports/rapport-interlingua-corpus.md
+ M tools/interactions/corpus_interlingua.py
+ M tools/tests/interactions/test_corpus_interlingua.py
+test_actions_stratifiees_disjointes_toutes_actions (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_actions_stratifiees_disjointes_toutes_actions) ... ok
+test_ambiguite_bruit_gold_conserve_et_negatifs (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_ambiguite_bruit_gold_conserve_et_negatifs) ... ok
+test_controles_negatifs_chutent (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_controles_negatifs_chutent) ... ok
+test_determinisme_deux_appels (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_determinisme_deux_appels) ... ok
+test_folds_disjoints_fuite_zero (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_folds_disjoints_fuite_zero) ... ok
+test_mesure_json_strict_et_tailles (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_mesure_json_strict_et_tailles) ... ok
+test_mesure_nouvelles_sections_et_json_strict (tools.tests.interaction
+… [1124 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration vague 5 (corpus 60 traces/stratifié, FUSE+verrou Panini, audit chaîné) et lancement C4c
+
+- **bash** `{"command": "grep -n \"^def \" tools/interactions/corpus_interlingua.py | tail -20; grep -n \"actions_stratifiees\\|ambiguite\\|traces\" reports/interlingua-corpus.json | head -5; git status --short | head -20; date '+%Y-%m-%d %H:%M %Z'", "description": "Inspect C3c new API and repo status"}`
+
+  ```
+98:def _folds_par_seed(docs: list[dict], seed: int) -> dict[int, int]:
+113:def corpus_semantique(n: int = 60, seed: int = 0) -> dict:
+158:def _evaluer_seed(n: int, seed: int) -> dict:
+231:def _synonymes_classe(classe: str) -> dict[str, str]:
+237:def _synonymes_texte(texte: str, classe: str, rng: random.Random) -> str:
+259:def _bruiter_texte_ambigu(texte: str, classe: str, rng: random.Random) -> str:
+268:def corpus_semantique_bruite(n: int = 60, seed: int = 0) -> dict:
+362:def corpus_actions() -> dict:
+446:def _variante_surface(surface: str, fid: str) -> str:
+464:def _label_action(r: dict) -> dict:
+469:def _params_variante(act: dict, params: dict, k: int) -> dict | None:
+484:def exemples_actions_stratifies() -> dict:
+612:def corpus_actions_bruitees() -> dict:
+681:def _surface_action(actions: list[dict], i: int, fid: str) -> str:
+685:def _construire_trace(i: int, actions: list[dict]) -> dict:
+730:def _actes_trace(trace: dict, resultats: list[dict]) -> list[str]:
+754:def traces_interaction(n: int = 60) -> dict:
+821:def mesurer(seeds: tuple[int, ...] = SEEDS_DEFAUT, n: int = 60,
+939:def _json_strict(valeur: Any) -> str:
+943:def main(argv: list[str] | None = None) -> int:
+327: "actions_
+… [791 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_panini_hub tools.tests.interactions.test_boucle_verification -v 2>&1 | tail -18", "description": "Confirm C5c/C6c tests counts"}`
+
+  ```
+test_persistance_verrou_concurrence_sans_perte (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_persistance_verrou_concurrence_sans_perte) ... ok
+test_projection_6_formats_fidele (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_projection_6_formats_fidele) ... ok
+test_requetes_filtres_et_refus (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_requetes_filtres_et_refus) ... ok
+test_12_actions_3_surfaces_3_capacites (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_12_actions_3_surfaces_3_capacites) ... ok
+test_audit_empreinte_rejeu_identique_et_altere (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_audit_empreinte_rejeu_identique_et_altere) ... ok
+test_barriere_non_qualifiee_et_alteree_jamais_executee (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_barriere_non_qualifiee_et_alteree_jamais_executee) ... ok
+test_fichier_corrompu_refuse_et_incoherence_memoire (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_fichier_corrompu_refuse_et_incoherence_memoire) ... ok
+test_journal_persistant_0600_chaine_et_sans_jeton (tools.tests.interacti
+… [1090 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 4928f2bf-6f51-41ee-b8c1-ba56b9ca5453 sent a message: 
+C3c terminé. Ajouts dans corpus_interlingua.py : exemples_actions_stratifies() (84 ex. 28/28/28, 12 actions train/dev/test, variantes base36/surface36/params12, labels action/capacite/params, fuite=0, doublons=0, négatifs 11/11, sonde capacité 1.0 vs permutées 0.0) ; corpus_semantique_bruite() (1080 variantes gold conservé 100%, bruit 1.0, permutées 0.0, neutre 0.3333) et corpus_actions_bruitees() (72 variantes gold conservé 72/72, négatifs 11/11) ; traces_interaction(n=60) 12/famille, 96 événements, 6 actes couverts, rejeu 60/60 identique et altéré différent ; mesurer(seeds=(0,1,2), n_traces=60) ajoute actions_stratifiees/ambiguite/traces enrichies, JSON strict, limites.
+Chiffres : temps mesure ≈1.16 s ; tests 11/11 OK en 1.58 s ; porte-interlingua verte 75 tests en 5.80 s ; JSON régénéré (10 rapports stricts).
+Limites : corpus synthétique/jouet, T15/B13 absents, gold mécanique/circulaire, variantes dérivées du registre fermé, « demande » présent dans toutes les traces (équilibre des 5 familles de sortie).
+Fichiers modifiés par moi uniquement : tools/interactions/corpus_interlingua.py, tools/tests/interactions/test_corpus_interlingua.py, reports/rapport-interlingua-corpus.md, reports/interlingua-corpus.json. Note : git status montre aussi des modifications concurrentes hors périmètre (panini_hub, boucle_verification, rapports associés) non touchées par moi. Pas de commit.
+
+### 👤 Utilisateur
+
+Background subagent 4928f2bf-6f51-41ee-b8c1-ba56b9ca5453 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Finalisation C3c et compte rendu
+
+- Ajouts : `exemples_actions_stratifies()` (84 exemples 28/28/28, 12 actions dans chaque split, variantes base/surface/params, fuite=0, négatifs 11/11), bruit sémantique/actions (`corpus_semantique_bruite`, `corpus_actions_bruitees`, gold conservé), `traces_interaction(n=60)` (12/famille, 6 actes couverts, rejeu 60/60), `mesurer` enrichi (sections stratifiées/ambiguïté/traces, JSON strict, limites).
+- Chiffres : sonde stratifiée 1.0 vs permutées 0.0 ; bruit sémantique 1080 variantes à 1.0, permutées 0.0 ; actions bruitées 72/72 gold conservé ; mesure ≈1.16 s.
+- Tests : `test_corpus_interlingua` 11/11 OK (1.58 s) ; `porte-interlingua.sh` verte 75 tests (5.80 s).
+- Limites : corpus synthétique, T15/B13 absents, gold mécanique/circulaire, variantes issues du registre fermé, acte « demande » omniprésent dans les traces.
+- Fichiers : `corpus_interlingua.py`, `test_corpus_interlingua.py`, `rapport-interlingua-corpus.md`, `interlingua-corpus.json` ; note : `git status` montre aussi des modifications concurrentes hors périmètre non touchées par moi ; pas de commit.
+
+### 🤖 Assistant
+
+⏵ Vague 6 : C4c enrichissement modèle natif sur corpus stratifié/bruité ; intégration vague 5 en parallèle
+
+- **subagent** `{"description": "C4c modèle natif enrichi", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C4c — enrichir la baseline modèle natif Interlingua** (≤15 min, écris directement). Tu peux modifier UNIQUEMENT : `tools/interactions/mode … [2614 caractères tronqués]`
+
+  ```
+started subagent 4b4881ed-d8b8-49cb-8ef2-2c793b054f41
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 75 tests\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['verrouille']['modules_testes'] += ['tools.tests.interactions.test_corpus_interlingua'] if False else []\nd['me … [5516 caractères tronqués]`

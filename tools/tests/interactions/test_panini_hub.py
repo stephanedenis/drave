@@ -1,7 +1,10 @@
-"""Tests de tools.interactions.panini_hub (C5b) — rapides, sans FUSE."""
+"""Tests de tools.interactions.panini_hub (C5b + C5c FUSE/verrou) — rapides."""
 import copy
+import fcntl
 import json
+import os
 import pathlib
+import stat
 import tempfile
 import time
 import unittest
@@ -290,6 +293,107 @@ class TestPaniniHub(unittest.TestCase):
             H.exporter_importer(object(), "/tmp/x")  # type: ignore[arg-type]
         self.assertEqual(c.exception.code, "INDEX_INVALIDE")
         self.assertIn("vue", v)
+
+    def test_fuse_parcours_reel_ou_refus_nomme(self):
+        s = _socle()
+        oid = _id_de(s, "Le chat dort.")
+        H.annoter(s, oid, {"role": "theme", "valeur": "chat"})
+        # refus nommé forcé (libfuse3 explicite absente) : pas de crash/hang
+        absent = pathlib.Path(tempfile.gettempdir()) / "libfuse3-c5c-absente.so"
+        bad = H.parcours_fuse(s, libfuse=str(absent))
+        self.assertFalse(bad["ok"])
+        self.assertFalse(bad["monte"])
+        self.assertEqual(bad["code"], "FUSE_INDISPONIBLE")
+        self.assertEqual(bad["refus"]["code"], "FUSE_INDISPONIBLE")
+        r = H.parcours_fuse(s, timeout=5.0)
+        if not r.get("ok"):
+            self.assertFalse(r["monte"])
+            self.assertIn(r["code"], ("FUSE_INDISPONIBLE", "FUSE_NON_SUPPORTE"))
+            self.assertEqual(r["refus"]["code"], r["code"])
+            self.skipTest(f"FUSE indisponible : {r['code']} — {r['preuve']}")
+        self.assertTrue(r["monte"])
+        self.assertTrue(r["fidele"])
+        self.assertEqual(r["objets_lus"], len(s.objets()))
+        self.assertGreaterEqual(r["objets_lus"], 1)
+        self.assertGreaterEqual(r["fichiers_lus"], 1 + 4)
+        self.assertTrue(r["demontage"]["ok"])
+        self.assertFalse(r["demontage"]["residuel"])
+        self.assertTrue(r["negatifs"]["ecriture_refusee"])
+        self.assertTrue(r["negatifs"]["objet_inconnu_refuse"])
+        self.assertTrue(r["temp_supprime"])
+        self.assertFalse(pathlib.Path(r["point_montage"]).exists())
+        self.assertLess(r["temps_montage_ms"], 2000.0)
+        for d in r["objets"]:
+            for cle in ("hash", "corps", "texte", "annotation", "provenance"):
+                self.assertTrue(d[cle], (d["id"], cle))
+        with tempfile.TemporaryDirectory() as td:
+            point = pathlib.Path(td) / "mnt"
+            point.mkdir()
+            r2 = H.parcours_fuse(s, point, timeout=5.0)
+            self.assertTrue(r2["ok"])
+            self.assertTrue(r2["demontage"]["ok"])
+            self.assertFalse(r2["demontage"]["residuel"])
+            self.assertFalse(os.path.ismount(str(point)))
+            self.assertTrue(point.is_dir())
+
+    def test_persistance_verrou_concurrence_sans_perte(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = pathlib.Path(td) / "socle.jsonl"
+            s = Socle(chemin=p)
+            for t in TEXTES:
+                s.enregistrer(t, langue="fr")
+            oid = s.objets()[0]["id"]
+            with H._verrou_persistance(s) as lock_path:
+                self.assertEqual(lock_path.name, p.name + H.VERROU_SUFFIXE)
+                self.assertEqual(stat.S_IMODE(lock_path.stat().st_mode), 0o600)
+                fd = os.open(lock_path, os.O_RDWR)
+                try:
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                finally:
+                    os.close(fd)
+            fd = os.open(lock_path, os.O_RDWR)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            finally:
+                os.close(fd)
+            H.annoter(s, oid, {"role": "init", "valeur": "x"})
+            H.patcher(s, oid, {"provenance": {"v": "c5c"}, "raison": "test"})
+            H.versionner(s)
+            self.assertEqual(stat.S_IMODE(p.stat().st_mode), 0o600)
+            fd = os.open(lock_path, os.O_RDWR)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            finally:
+                os.close(fd)
+            v = H._mesurer_verrou()
+            self.assertEqual(v["mode_sidecar"], "0o600")
+            self.assertEqual(v["mode_socle"], "0o600")
+            self.assertTrue(v["verrou_relache"])
+            self.assertEqual(v["concurrence_2_processus"]["annotations_attendues"], 6)
+            self.assertEqual(v["concurrence_2_processus"]["annotations_presentes"], 6)
+            self.assertTrue(v["concurrence_2_processus"]["sans_perte"])
+            self.assertTrue(v["concurrence_2_processus"]["rc_ok"])
+            # promotion persistante : verrou relâché et fichier 0600
+            p2 = pathlib.Path(td) / "socle2.jsonl"
+            s2 = Socle(chemin=p2)
+            s2.enregistrer("Le dragon dort.", langue="fr")
+            s2.enregistrer("Le dragon mange.", langue="fr")
+            oid2 = s2.objets()[0]["id"]
+            H.annoter(s2, oid2, {"role": "theme", "valeur": "dragon"})
+            fait = {"porte": True, "controle_negatif": {"temoin": "hash", "attendu": "refus"}}
+            rp = H.promouvoir(s2, "dragon", fait)
+            self.assertTrue(rp["ok"])
+            self.assertEqual(stat.S_IMODE(p2.stat().st_mode), 0o600)
+            lock2 = p2.parent / (p2.name + H.VERROU_SUFFIXE)
+            fd = os.open(lock2, os.O_RDWR | os.O_CREAT, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(fd, fcntl.LOCK_UN)
+            finally:
+                os.close(fd)
 
     def test_duree_totale(self):
         t0 = time.perf_counter()

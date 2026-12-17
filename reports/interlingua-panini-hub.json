@@ -1,7 +1,7 @@
 {
   "schema": "drave.mesure.panini_hub",
   "version": 1,
-  "dispositif": "tools/tests/interactions/test_panini_hub.py + report inline",
+  "dispositif": "tools/interactions/panini_hub.py mesurer() + tests",
   "objets": 4,
   "index": {
     "schema": "drave.panini.index",
@@ -13,7 +13,7 @@
     "par_role": {
       "theme": 2
     },
-    "octets": 3303,
+    "octets": 3212,
     "verifie": true,
     "deterministe": true
   },
@@ -45,11 +45,6 @@
         "octets": 109,
         "fidele": 4
       },
-      "csv": {
-        "n": 4,
-        "octets": 153,
-        "fidele": 4
-      },
       "html": {
         "n": 4,
         "octets": 622,
@@ -69,6 +64,11 @@
         "n": 4,
         "octets": 549,
         "fidele": 4
+      },
+      "csv": {
+        "n": 4,
+        "octets": 153,
+        "fidele": 4
       }
     },
     "fidelite": 1.0
@@ -76,9 +76,9 @@
   "export_import": {
     "nb_objets": 4,
     "fichiers": 18,
-    "octets_avant": 4046,
-    "octets_apres": 4233,
-    "ratio_apres_sur_avant": 1.0462,
+    "octets_avant": 3955,
+    "octets_apres": 4142,
+    "ratio_apres_sur_avant": 1.0473,
     "compression": false,
     "fidele": true,
     "dedup_meme_contenu": true,
@@ -88,25 +88,120 @@
     "valide": true,
     "nb_noeuds": 47,
     "nb_aretes": 77,
-    "empreinte": "c30db2b372fa04c7b1207e28fd32747203448597e79cad89f5a3977da36349ff"
+    "empreinte": "be32ea7e595af7aead07c9560bafb7f902cd2f0d2ea0a6d06babf72b00be3802"
   },
   "controles_negatifs": {
     "index_corrompu": "INDEX_INVALIDE",
     "requete_invalide": "REQUETE_INVALIDE",
     "hash_altere": "HASH_INVALIDE",
-    "sha_inconnu_n": 0
+    "sha_inconnu_n": 0,
+    "fuse_refus_nomme": null
   },
-  "duree_tests_s": 0.128,
-  "duree_mesure_s": 0.0332,
+  "fuse": {
+    "schema": "drave.panini_hub",
+    "version": 1,
+    "ok": true,
+    "refus": null,
+    "operation": "parcours_fuse",
+    "monte": true,
+    "code": null,
+    "fuse_disponible": true,
+    "fidele": true,
+    "index_schema": "drave.adaptateur.fichiers.index",
+    "nb_objets": 4,
+    "objets_lus": 4,
+    "fichiers_lus": 18,
+    "octets_lus": 4142,
+    "objets": [
+      {
+        "id": "sha256:0ec1054ed6c8aeee50062b04ba87c7564f7fca0ddfd8353d83d298d5c7b74390",
+        "sha256": "0ec1054ed6c8aeee50062b04ba87c7564f7fca0ddfd8353d83d298d5c7b74390",
+        "hash": true,
+        "corps": true,
+        "texte": true,
+        "annotation": true,
+        "provenance": true
+      },
+      {
+        "id": "sha256:23cfae5c8204d60cab91cda758d96046d4b4c621d6ce3d1627f74719d23a31f3",
+        "sha256": "23cfae5c8204d60cab91cda758d96046d4b4c621d6ce3d1627f74719d23a31f3",
+        "hash": true,
+        "corps": true,
+        "texte": true,
+        "annotation": true,
+        "provenance": true
+      },
+      {
+        "id": "sha256:ce4cdfcd958e441b10fed783dda87e5d705d056c37169e57faac5e13e3fa7747",
+        "sha256": "ce4cdfcd958e441b10fed783dda87e5d705d056c37169e57faac5e13e3fa7747",
+        "hash": true,
+        "corps": true,
+        "texte": true,
+        "annotation": true,
+        "provenance": true
+      },
+      {
+        "id": "sha256:e741b73336970f2c3e388246cf6691714102130544d6e9fb46834b16a4157e9b",
+        "sha256": "e741b73336970f2c3e388246cf6691714102130544d6e9fb46834b16a4157e9b",
+        "hash": true,
+        "corps": true,
+        "texte": true,
+        "annotation": true,
+        "provenance": true
+      }
+    ],
+    "negatifs": {
+      "ecriture_refusee": true,
+      "ecriture_errno": "EROFS",
+      "objet_inconnu_refuse": true
+    },
+    "point_montage": "/tmp/drave-panini-fuse-d13s83jk/mnt",
+    "temp_supprime": true,
+    "temps_montage_ms": 102.088,
+    "temps_lecture_ms": 4.195,
+    "temps_demontage_ms": 21.303,
+    "temps_total_ms": 127.586,
+    "demontage": {
+      "ok": true,
+      "residuel": false,
+      "rc_serveur": 0,
+      "essais": [
+        {
+          "cmd": "/usr/bin/fusermount3 -u /tmp/drave-panini-fuse-d13s83jk/mnt",
+          "rc": 0,
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "verrou": {
+    "sidecar_suffixe": ".panini.lock",
+    "sidecar_present": true,
+    "mode_sidecar": "0o600",
+    "mode_socle": "0o600",
+    "flock_exclusif": true,
+    "relecture_sous_verrou": true,
+    "ecriture_atomique": true,
+    "verrou_relache": true,
+    "concurrence_2_processus": {
+      "annotations_attendues": 6,
+      "annotations_presentes": 6,
+      "sans_perte": true,
+      "rc_ok": true
+    }
+  },
+  "duree_tests_s": 0.572,
+  "duree_mesure_s": 0.2997,
   "limites": [
+    "ABI FUSE x86_64 glibc ctypes (struct stat/operations redéclarés)",
     "aucune compression revendiquee (export souvent plus gros)",
     "pas d'inference semantique: roles/valeurs fournis par l'appelant",
-    "adaptateurs existants seulement (fichiers, OntoWave, formats)",
-    "promotion via promotion.promouvoir (pas de methode Socle.promouvoir)",
-    "FUSE non requis ni teste"
+    "adaptateurs existants seulement (fichiers, OntoWave, formats, FUSE)",
+    "promotion via promotion.promouvoir (pas de methode Socle.promouvoir)"
   ],
   "ce_qui_pourrait_etre_faux": [
-    "socle en memoire: annotations/patches persistent via reecriture JSONL sans verrou inter-processus",
+    "Socle.enregistrer verrouille le JSONL lui-meme (pas le sidecar .panini.lock) : concurrence mixte enregistrer/hub non serialisee",
+    "FUSE depend de libfuse3 + /dev/fuse + fusermount3 + ABI x86_64 ; hors x86_64 refus FUSE_NON_SUPPORTE",
     "filtre texte via decoder Socle: depend du dictionnaire courant",
     "la fidelite de projection est verifiee sur document titre seul, pas une semantique metier"
   ]

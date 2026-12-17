@@ -19,7 +19,8 @@
    "executer",
    "auditer",
    "rejouer",
-   "verifier_rejeu"
+   "verifier_rejeu",
+   "verifier_journal"
   ],
   "cpu_only": true,
   "modele_natif_branche": false,
@@ -44,11 +45,16 @@
   "evenements_audit": 111,
   "refus_negatifs_justes": 17,
   "refus_negatifs_total": 17,
-  "temps_s": 0.3969,
+  "evenements_journal_persistant": 13,
+  "octets_journal_persistant": 21854,
+  "tempering_detectes": 8,
+  "tempering_total": 8,
+  "temps_audit_persistant_s": 0.1222,
+  "temps_s": 0.4787,
   "temps_par_surface_s": {
-   "console": 0.1557,
-   "api_http": 0.1046,
-   "ui": 0.1301
+   "console": 0.1487,
+   "api_http": 0.1005,
+   "ui": 0.1004
   }
  },
  "controles_negatifs": {
@@ -74,10 +80,56 @@
   "identique": true,
   "altere_detecte": true
  },
+ "audit_persistant": {
+  "schema": "drave.boucle.audit_persistant",
+  "version": 1,
+  "format": {
+   "fichier": "JSONL UTF-8, un événement canonique par ligne",
+   "permissions": "0600 (os.open 0o600 + fchmod)",
+   "ecriture": "append O_APPEND + fsync par événement",
+   "verrou": "flock exclusif en écriture, partagé en lecture",
+   "chainage": "hash = sha256(prev_hash + canon(evt)); premiere ligne ancree prev_hash='genesis'",
+   "secrets": "champs jeton/token/secret* retires avant écriture"
+  },
+  "chiffres": {
+   "evenements": 13,
+   "octets_journal": 21854,
+   "octets_moyen_evenement": 1681.1,
+   "permissions_octales": "0o600",
+   "restart_ok": true,
+   "rejeu_identique_avant_apres": true,
+   "tempering_detectes": 8,
+   "tempering_total": 8,
+   "temps_ecriture_s": 0.0166,
+   "temps_verification_s": 0.0048,
+   "temps_redemarrage_s": 0.0186,
+   "temps_total_s": 0.1222
+  },
+  "controles_negatifs": {
+   "MODIFICATION": true,
+   "SUPPRESSION": true,
+   "INSERTION": true,
+   "REORDONNANCEMENT": true,
+   "CORRUPTION": true,
+   "VIDE": true,
+   "ABSENT": true,
+   "REMPLACEMENT_ANCRE": true,
+   "AUCUN_JETON": true
+  },
+  "limites": [
+   "aucune signature asymetrique ni HMAC externe : un attaquant avec acces ecriture+lecture peut recalculer toute la chaine",
+   "securite locale par permissions 0600 et verrou flock uniquement",
+   "remplacement complet par une chaine valide detectable seulement avec une ancre/empreinte de tete attendue stockee hors journal",
+   "les jetons retires sont re-derivables du journal pour le rejeu deterministe, donc non cryptographiquement absents",
+   "pas de coordination multi-processus au-dela du flock par ecriture"
+  ],
+  "ok": true
+ },
  "limites": [
   "qualification symbolique (registre capacites + schema), pas une preuve formelle",
   "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
-  "audit local en memoire, non signé, non persistant ; le jeton est deterministe",
+  "journal persistant 0600 chaine par hash (sha256) sans signature asymetrique ni HMAC externe ; jeton retire du fichier mais re-derivable pour le rejeu",
+  "remplacement complet du journal detectable seulement avec une ancre/empreinte de tete externe",
   "client de traduction factice injecte, aucun appel reseau",
   "3 capacites / 12 actions / 3 surfaces seulement"
  ],
@@ -85,6 +137,7 @@
   "si le code appelant contourne BoucleVerification et appelle Executeur directement",
   "si un handler produit un effet non verifie independamment du handler lui-meme",
   "si l'empreinte de proposition omettait un champ modifiable apres qualification",
-  "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise"
+  "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise",
+  "si un attaquant reecrit toute la chaine et que l'ancre de tete n'est pas conservee hors du fichier"
  ]
 }

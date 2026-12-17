@@ -8,8 +8,11 @@ le rejeu identique/altéré et le proposeur « neural » factice à confiance fa
 from __future__ import annotations
 
 import copy
+import json
 import pathlib
+import stat
 import sys
+import tempfile
 import unittest
 
 RACINE = pathlib.Path(__file__).resolve().parents[3]
@@ -251,6 +254,193 @@ class TestBoucleVerification(unittest.TestCase):
         self.assertIs(v_bon.get("acceptee"), True, v_bon)
         r_bon = b.executer(v_bon, etat, BV._contexte_pour({"domaine": "morpion"}))
         self.assertIs(r_bon.get("ok"), True, r_bon)
+
+
+    # ----------------------------------------------------------- audit persistant
+    def _scenario_persistant(self, b):
+        premier = None
+        for spec in [s for s in self.specs if s["domaine"] == "morpion"][:2]:
+            surf = A._surfaces(spec)["commande-console"]
+            p = b.proposer(surf, "commande-console")
+            v = b.qualifier(p, BV._requires(spec))
+            r = b.executer(v, BV._etat_pour(spec), BV._contexte_pour(spec))
+            self.assertIs(r.get("ok"), True, r)
+            if premier is None:
+                premier = r["execution_id"]
+        b.annuler(premier)
+        return b
+
+    def test_journal_persistant_0600_chaine_et_sans_jeton(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = pathlib.Path(tmp) / "audit.jsonl"
+            b = BV.BoucleVerification(journal_path=chemin)
+            self._scenario_persistant(b)
+            self.assertEqual(stat.S_IMODE(chemin.stat().st_mode), 0o600)
+            lignes = chemin.read_text(encoding="utf-8").splitlines()
+            self.assertGreaterEqual(len(lignes), 7)
+            jetons: set[str] = set()
+
+            def collecter(obj):
+                if isinstance(obj, dict):
+                    for k, v in obj.items():
+                        if k == "jeton" and isinstance(v, str):
+                            jetons.add(v)
+                        collecter(v)
+                elif isinstance(obj, list):
+                    for v in obj:
+                        collecter(v)
+
+            collecter(b.auditer()["journal"])
+            self.assertTrue(jetons)
+            texte = chemin.read_text(encoding="utf-8")
+            for j in jetons:
+                self.assertNotIn(j, texte)
+            self.assertNotIn('"jeton"', texte)
+            self.assertNotIn('"token"', texte)
+            prev = "genesis"
+            for i, ligne in enumerate(lignes, 1):
+                rec = json.loads(ligne)
+                self.assertNotIn("jeton", rec)
+                self.assertEqual(rec["seq"], i)
+                self.assertEqual(rec["prev_hash"], prev)
+                payload = BV._payload_chaine(rec)
+                self.assertEqual(rec["hash"],
+                                 BV._hash_chaine(prev, payload))
+                prev = rec["hash"]
+            verif = b.verifier_journal()
+            self.assertIs(verif["ok"], True, verif)
+            self.assertEqual(verif["evenements"], len(lignes))
+            self.assertIs(verif["coherent_memoire"], True)
+            self.assertEqual(verif["tete"], prev)
+
+    def test_redemarrage_continue_chaine_et_rejeu_identique(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            chemin = pathlib.Path(tmp) / "audit.jsonl"
+            b = BV.BoucleVerification(journal_path=chemin)
+            self._scenario_persistant(b)
+            audit_avant = b.auditer()
+            rejeu_avant = b.verifier_rejeu()
+            rejouer_avant = b.rejouer()
+            self.assertIs(rejeu_avant["identique"], True, rejeu_avant)
+
+            b2 = BV.BoucleVerification(journal_path=chemin)
+            verif2 = b2.verifier_journal()
+            self.assertIs(verif2["ok"], True, verif2)
+            self.assertEqual(b2.auditer()["evenements"],
+                             audit_avant["evenements"])
+            self.assertEqual(b2.auditer()["empreinte"],
+                             audit_avant["empreinte"])
+            rejeu_apres = b2.verifier_rejeu()
+            rejouer_apres = b2.rejouer()
+            self.assertIs(rejeu_apres["identique"], True, rejeu_apres)
+            self.assertEqual(rejeu_apres["empreinte_originale"],
+                             rejeu_avant["empreinte_originale"])
+            self.assertEqual(rejeu_apres["empreinte_rejeu"],
+                             rejeu_avant["empreinte_rejeu"])
+            self.assertEqual(rejouer_apres["empreinte"],
+                             rejouer_avant["empreinte"])
+            self.assertEqual(rejouer_apres["empreinte_resultats"],
+                             rejouer_avant["empreinte_resultats"])
+
+            # continuation de la chaîne après redémarrage
+            n_avant = len(chemin.read_text(encoding="utf-8").splitlines())
+            b2.proposer("jouer case:1", "commande-console")
+            n_apres = len(chemin.read_text(encoding="utf-8").splitlines())
+            self.assertEqual(n_apres, n_avant + 1)
+            verif3 = b2.verifier_journal()
+            self.assertIs(verif3["ok"], True, verif3)
+            self.assertEqual(verif3["evenements"], n_apres)
+            rec_der = json.loads(
+                chemin.read_text(encoding="utf-8").splitlines()[-1])
+            self.assertEqual(rec_der["seq"], n_apres)
+            horodatage = b2.verifier_journal()
+            self.assertIs(horodatage["ok"], True, horodatage)
+
+    def test_tampering_corruption_vide_absent_et_ancrage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            b = BV.BoucleVerification(journal_path=chemin)
+            self._scenario_persistant(b)
+            lignes = chemin.read_text(encoding="utf-8").splitlines()
+            records = [json.loads(l) for l in lignes]
+            tete = b.verifier_journal()["tete"]
+
+            def ecrire(nom, contenu):
+                p = tmp_p / nom
+                p.write_text(contenu, encoding="utf-8")
+                return p
+
+            rec_mod = copy.deepcopy(records)
+            rec_mod[0]["resultat"]["ok"] = not rec_mod[0]["resultat"]["ok"]
+            txt_mod = "\n".join(
+                json.dumps(r, ensure_ascii=False, sort_keys=True,
+                           separators=(",", ":")) for r in rec_mod) + "\n"
+            mid = len(lignes) // 2
+            cas = [
+                ("modification", txt_mod, "AUDIT_ALTERE", "HASH_INVALIDE"),
+                ("suppression",
+                 "\n".join(l for i, l in enumerate(lignes) if i != mid) + "\n",
+                 "AUDIT_ALTERE", None),
+                ("insertion",
+                 "\n".join(lignes[:mid] + [lignes[mid]] + lignes[mid:]) + "\n",
+                 "AUDIT_ALTERE", None),
+                ("reordonnancement",
+                 "\n".join([lignes[0], lignes[2], lignes[1]] + lignes[3:])
+                 + "\n", "AUDIT_ALTERE", None),
+                ("corruption",
+                 "\n".join(lignes[:mid] + ["{pas du json"] + lignes[mid:])
+                 + "\n", "AUDIT_ILLISIBLE", "JSON_INVALIDE"),
+            ]
+            for nom, contenu, code_att, cause in cas:
+                with self.subTest(cas=nom):
+                    r = BV.verifier_journal(ecrire(nom + ".jsonl", contenu))
+                    self.assertIs(r["ok"], False, r)
+                    self.assertEqual(r["refus"]["code"], code_att, r)
+                    if cause is not None:
+                        self.assertEqual(r["refus"]["cause"], cause, r)
+            r_vide = BV.verifier_journal(ecrire("vide.jsonl", ""))
+            self.assertIs(r_vide["ok"], False)
+            self.assertEqual(r_vide["refus"]["code"], "AUDIT_VIDE")
+            r_abs = BV.verifier_journal(tmp_p / "absent.jsonl")
+            self.assertIs(r_abs["ok"], False)
+            self.assertEqual(r_abs["refus"]["code"], "AUDIT_ABSENT")
+
+            # remplacement complet par une chaîne valide mais sans la bonne ancre
+            chemin2 = tmp_p / "remp.jsonl"
+            autre = BV.BoucleVerification(journal_path=chemin2)
+            autre.proposer("jouer case:0", "commande-console")
+            self.assertIs(autre.verifier_journal()["ok"], True)
+            r_anc = BV.verifier_journal(chemin2, empreinte_attendue=tete)
+            self.assertIs(r_anc["ok"], False, r_anc)
+            self.assertEqual(r_anc["refus"]["code"], "AUDIT_ALTERE")
+            self.assertEqual(r_anc["refus"]["cause"], "ANCRAGE_INVALIDE")
+
+    def test_fichier_corrompu_refuse_et_incoherence_memoire(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            b = self._scenario_persistant(
+                BV.BoucleVerification(journal_path=chemin))
+            # remplacement par une chaîne valide différente → mémoire incohérente
+            autre_chemin = tmp_p / "autre.jsonl"
+            autre = BV.BoucleVerification(journal_path=autre_chemin)
+            autre.proposer("jouer case:2", "commande-console")
+            chemin.write_text(autre_chemin.read_text(encoding="utf-8"),
+                              encoding="utf-8")
+            r_mem = b.verifier_journal()
+            self.assertIs(r_mem["ok"], False, r_mem)
+            self.assertEqual(r_mem["refus"]["cause"], "INCOHERENCE_MEMOIRE")
+
+            # fichier corrompu : instance ne plante pas, vérification et écriture refusées
+            chemin.write_text("{corrompu\n", encoding="utf-8")
+            b_cor = BV.BoucleVerification(journal_path=chemin)
+            r_cor = b_cor.verifier_journal()
+            self.assertIs(r_cor["ok"], False, r_cor)
+            self.assertEqual(r_cor["refus"]["code"], "AUDIT_ILLISIBLE")
+            with self.assertRaises(BV.Refus) as ctx:
+                b_cor.proposer("jouer case:0", "commande-console")
+            self.assertEqual(ctx.exception.code, "AUDIT_ILLISIBLE")
 
 
 if __name__ == "__main__":

@@ -41,6 +41,24 @@
   valeurs du jeton restent autoritaires) ; A3 (faible) `panini_hub` accepte un rôle `"   "`.
   **Corrigées en vague 4** (A-10) : A1 features filtrées récursivement (`label`/`classe`/`type`/`gold`), A2 qualification scellée par empreinte (`QUALIFICATION_INVALIDE`/`PROPOSITION_MODIFIEE`), A3 rôle/valeur blanc ou non UTF-8 refusé (`ANNOTATION_INVALIDE`) ; tests inversés en non-régression (16 tests, 856 cas, 541 refus, ≈0,48 s).
 
+## Vague 5 livrée (17/12 18 h 05)
+
+- **C3c corpus enrichi** : `exemples_actions_stratifies()` 84 exemples (28/28/28, 12 actions dans
+  chaque split, fuite=0, 11/11 négatifs, sonde capacité 1,0 vs permutées 0,0) ; corpus sémantique
+  bruité 1 080 variantes gold conservé 1,0 (permutées 0,0) ; actions bruitées 72/72 gold conservé ;
+  `traces_interaction(n=60)` 12/famille, 96 événements, 6 actes, rejeu 60/60 ; mesure ≈1,16 s ;
+  tests 11 (1,58 s).
+- **C5c Panini hub** : **FUSE réel** (montage 102,1 ms, 4/4 objets, 18 fichiers/4 142 o, fidélité
+  100 %, démontage rc=0 sans résidu, refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée**
+  (`flock` exclusif borné 5 s sur `<socle>.panini.lock` 0600, relecture + écriture atomique, 2
+  processus × 3 annotations → 6/6 sans perte) ; tests 9 (0,58 s).
+- **C6c audit persistant chaîné** : `BoucleVerification(..., journal_path=...)` JSONL 0600
+  append+fsync+flock, chaînage `hash=sha256(prev_hash+canon(event))` genesis, sans jetons ;
+  `verifier_journal` détecte **8/8** altérations (modification, suppression, insertion,
+  réordonnancement, corruption, vide, absent, remplacement avec ancre) ; redémarrage/rejeu
+  identique ; 13 événements / 21 854 o / 0,122 s ; tests 10 (0,35 s).
+- Porte Interlingua : **75 tests verts**, 6,08 s. Total modules de tests : 8.
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6

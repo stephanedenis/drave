@@ -95,7 +95,7 @@ déterminisme.
 | C6 | `boucle_verification.py` | 6 | 36/36 actions×surfaces, 17/17 refus, barrière+audit+rejeu |
 
 Synthèse : [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md).
-**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression).
+**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression). **Vague 5 livrée** : C3c corpus stratifié/bruité/60 traces, C5c FUSE+verrou Panini, C6c audit chaîné 8/8 tampering ; porte 75 tests, 6,08 s.
 
 ## Voir aussi
 

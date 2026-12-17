@@ -1,6 +1,6 @@
 {
  "schema": "drave.mesure.interlingua_corpus",
- "version": 1,
+ "version": 2,
  "seeds": [
   0,
   1,
@@ -324,35 +324,530 @@
    "negatifs_tous": true
   }
  },
- "traces": {
-  "n": 30,
+ "actions_stratifiees": {
+  "n_actions": 12,
+  "n_exemples": 84,
+  "splits": {
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "dev": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "test": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "disjoints": true,
+  "fuite": 0,
+  "fuite_ids": 0,
+  "doublons": 0,
   "tailles": {
-   "traces": 30,
-   "evenements": 48,
-   "par_famille": {
-    "execution": 6,
-    "confirmation": 6,
-    "clarification": 6,
-    "refus": 6,
-    "annulation": 6
+   "exemples": 84,
+   "par_split": {
+    "train": 28,
+    "dev": 28,
+    "test": 28
+   },
+   "par_action": {
+    "0": 6,
+    "1": 6,
+    "2": 6,
+    "3": 6,
+    "4": 6,
+    "5": 6,
+    "6": 6,
+    "7": 6,
+    "8": 9,
+    "9": 9,
+    "10": 9,
+    "11": 9
+   },
+   "par_format": {
+    "commande-console": 28,
+    "requete-http": 28,
+    "evenement-ui": 28
+   },
+   "par_variante": {
+    "base": 36,
+    "surface": 36,
+    "params": 12
    }
   },
+  "labels": {
+   "cles": [
+    "action",
+    "capacite",
+    "params"
+   ],
+   "tous_presents": true
+  },
+  "exactitude_capacite": 1.0,
+  "etiquettes_permutees": 0.0,
+  "chute_etiquettes_permutees": 1.0,
+  "negatifs": {
+   "action_inconnue": true,
+   "parametre_manquant": true,
+   "parametre_inconnu": true,
+   "parametre_enum_invalide": true,
+   "parametre_type_invalide": true,
+   "format_inconnu": true,
+   "json_illisible": true,
+   "cible_invalide": true,
+   "surface_alteree": true,
+   "variante_action_inconnue": true,
+   "variante_params_invalides": true
+  },
+  "controles": {
+   "fuite_zero": true,
+   "disjoints": true,
+   "toutes_actions_train_test": true,
+   "labels_presents": true,
+   "variantes_presentes": true,
+   "negatifs_tous": true,
+   "capacite_reussit": true,
+   "etiquettes_permutees_chutent": true
+  }
+ },
+ "ambiguite": {
+  "semantique": {
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "n_docs": 60,
+   "folds": 5,
+   "n_variantes_total": 1080,
+   "fuite": 0,
+   "gold_conserve": true,
+   "variantes_distinctes": true,
+   "bruit_moyenne": 1.0,
+   "bruit_min": 1.0,
+   "etiquettes_permutees_moyenne": 0.0,
+   "etiquettes_permutees_max": 0.0,
+   "neutre_moyenne": 0.3333,
+   "neutre_max": 0.3333,
+   "chute_etiquettes_permutees": 1.0,
+   "chute_neutre": 0.6667,
+   "controles": {
+    "fuite_zero": true,
+    "gold_conserve": true,
+    "variantes_distinctes": true,
+    "bruit_reussit": true,
+    "etiquettes_permutees_chutent": true,
+    "neutre_chute": true
+   },
+   "par_seed": [
+    {
+     "schema": "drave.corpus.interlingua.ambiguite.semantique",
+     "version": 1,
+     "seed": 0,
+     "n_docs": 60,
+     "formats": [
+      "console-texte",
+      "html",
+      "json-rsn",
+      "markdown",
+      "xml",
+      "csv"
+     ],
+     "folds": 5,
+     "fuite": 0,
+     "tailles": {
+      "documents": 60,
+      "variantes_surfaces": 360,
+      "octets_surfaces": 62788
+     },
+     "gold_conserve": true,
+     "variantes_distinctes": true,
+     "bruit_moyenne": 1.0,
+     "bruit_min": 1.0,
+     "etiquettes_permutees_moyenne": 0.0,
+     "etiquettes_permutees_max": 0.0,
+     "neutre_moyenne": 0.3333,
+     "neutre_max": 0.3333,
+     "chute_etiquettes_permutees": 1.0,
+     "chute_neutre": 0.6667,
+     "par_fold": [
+      {
+       "fold": 0,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 1,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 2,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 3,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 4,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      }
+     ],
+     "controles": {
+      "fuite_zero": true,
+      "gold_conserve": true,
+      "variantes_distinctes": true,
+      "bruit_reussit": true,
+      "etiquettes_permutees_chutent": true,
+      "neutre_chute": true
+     }
+    },
+    {
+     "schema": "drave.corpus.interlingua.ambiguite.semantique",
+     "version": 1,
+     "seed": 1,
+     "n_docs": 60,
+     "formats": [
+      "console-texte",
+      "html",
+      "json-rsn",
+      "markdown",
+      "xml",
+      "csv"
+     ],
+     "folds": 5,
+     "fuite": 0,
+     "tailles": {
+      "documents": 60,
+      "variantes_surfaces": 360,
+      "octets_surfaces": 62420
+     },
+     "gold_conserve": true,
+     "variantes_distinctes": true,
+     "bruit_moyenne": 1.0,
+     "bruit_min": 1.0,
+     "etiquettes_permutees_moyenne": 0.0,
+     "etiquettes_permutees_max": 0.0,
+     "neutre_moyenne": 0.3333,
+     "neutre_max": 0.3333,
+     "chute_etiquettes_permutees": 1.0,
+     "chute_neutre": 0.6667,
+     "par_fold": [
+      {
+       "fold": 0,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 1,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 2,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 3,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 4,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      }
+     ],
+     "controles": {
+      "fuite_zero": true,
+      "gold_conserve": true,
+      "variantes_distinctes": true,
+      "bruit_reussit": true,
+      "etiquettes_permutees_chutent": true,
+      "neutre_chute": true
+     }
+    },
+    {
+     "schema": "drave.corpus.interlingua.ambiguite.semantique",
+     "version": 1,
+     "seed": 2,
+     "n_docs": 60,
+     "formats": [
+      "console-texte",
+      "html",
+      "json-rsn",
+      "markdown",
+      "xml",
+      "csv"
+     ],
+     "folds": 5,
+     "fuite": 0,
+     "tailles": {
+      "documents": 60,
+      "variantes_surfaces": 360,
+      "octets_surfaces": 62696
+     },
+     "gold_conserve": true,
+     "variantes_distinctes": true,
+     "bruit_moyenne": 1.0,
+     "bruit_min": 1.0,
+     "etiquettes_permutees_moyenne": 0.0,
+     "etiquettes_permutees_max": 0.0,
+     "neutre_moyenne": 0.3333,
+     "neutre_max": 0.3333,
+     "chute_etiquettes_permutees": 1.0,
+     "chute_neutre": 0.6667,
+     "par_fold": [
+      {
+       "fold": 0,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 1,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 2,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 3,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      },
+      {
+       "fold": 4,
+       "n_train": 288,
+       "n_test": 72,
+       "fuite": 0,
+       "bruit": 1.0,
+       "etiquettes_permutees": 0.0,
+       "neutre": 0.3333
+      }
+     ],
+     "controles": {
+      "fuite_zero": true,
+      "gold_conserve": true,
+      "variantes_distinctes": true,
+      "bruit_reussit": true,
+      "etiquettes_permutees_chutent": true,
+      "neutre_chute": true
+     }
+    }
+   ]
+  },
+  "actions": {
+   "schema": "drave.corpus.interlingua.ambiguite.actions",
+   "version": 1,
+   "n_base": 36,
+   "n_variantes": 72,
+   "tailles": {
+    "variantes": 72,
+    "par_type": {
+     "synonyme": 36,
+     "surface": 36
+    },
+    "par_format": {
+     "commande-console": 24,
+     "requete-http": 24,
+     "evenement-ui": 24
+    }
+   },
+   "gold_conserve": true,
+   "gold_conserve_n": 72,
+   "negatifs": {
+    "action_inconnue": true,
+    "parametre_manquant": true,
+    "parametre_inconnu": true,
+    "parametre_enum_invalide": true,
+    "parametre_type_invalide": true,
+    "format_inconnu": true,
+    "json_illisible": true,
+    "cible_invalide": true,
+    "surface_alteree": true,
+    "synonyme_inconnu": true,
+    "surface_cassee": true
+   },
+   "controles": {
+    "gold_conserve": true,
+    "variantes_presentes": true,
+    "negatifs_tous": true
+   }
+  },
+  "controles": {
+   "semantique": true,
+   "actions": true
+  }
+ },
+ "traces": {
+  "n": 60,
+  "tailles": {
+   "traces": 60,
+   "evenements": 96,
+   "par_famille": {
+    "execution": 12,
+    "confirmation": 12,
+    "clarification": 12,
+    "refus": 12,
+    "annulation": 12
+   },
+   "par_acte": {
+    "demande": 60,
+    "clarification": 12,
+    "confirmation": 12,
+    "execution": 48,
+    "refus": 12,
+    "annulation": 12
+   },
+   "par_format": {
+    "commande-console": 20,
+    "requete-http": 20,
+    "evenement-ui": 20
+   }
+  },
+  "actes": [
+   "demande",
+   "clarification",
+   "confirmation",
+   "execution",
+   "refus",
+   "annulation"
+  ],
+  "actes_couverts": [
+   "demande",
+   "clarification",
+   "confirmation",
+   "execution",
+   "refus",
+   "annulation"
+  ],
+  "familles_couvertes": [
+   "annulation",
+   "clarification",
+   "confirmation",
+   "execution",
+   "refus"
+  ],
   "rejeu_identique": true,
   "rejeu_altere_different": true,
   "controles": {
    "rejeu_identique": true,
-   "rejeu_altere_different": true
+   "rejeu_altere_different": true,
+   "actes_tous_couverts": true,
+   "familles_equilibrees": true,
+   "formats_couverts": true
   }
  },
  "controles": {
   "semantique": true,
   "actions": true,
+  "actions_stratifiees": true,
+  "ambiguite": true,
   "traces": true
  },
- "temps_s": 0.7137,
+ "temps_s": 1.1649,
  "limites": [
   "corpus synthétique/jouet (vocabulaire fermé, 3 classes)",
   "pas de gold humain, pas de T15/B13",
-  "traces issues d'actions canoniques du registre (pas de langage libre)"
+  "gold actions dérivé mécaniquement de actions.interpreter (circulaire)",
+  "exemples stratifiés et variantes bruitées dérivés du registre fermé",
+  "traces issues d'actions canoniques du registre (pas de langage libre)",
+  "acte demande présent dans toutes les traces (équilibre des 5 familles de sortie)"
  ]
 }

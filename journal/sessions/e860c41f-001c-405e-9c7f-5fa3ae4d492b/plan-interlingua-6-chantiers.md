@@ -36,3 +36,10 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 
 - A-10 : A1 features filtrées, A2 qualification scellée, A3 rôle/valeur blanc refusé ; tests inversés en non-régression (16 tests, 856 cas, 541 refus) ; porte 65 tests verte.
 - Suite : vague 5 enrichissement C3/C4 (split action stratifié, politique, multi-seeds), validation complète, push.
+
+## Vague 5 livrée (17/12 18 h 05)
+
+- C3c : exemples_actions_stratifies 84 (28/28/28), corpus bruité 1080/72, traces n=60 (11 tests).
+- C5c : FUSE réel 102,1 ms 4/4 objets, flock `<socle>.panini.lock` 0600 2×3 annotations sans perte (9 tests).
+- C6c : journal JSONL 0600 chaîné genesis, 8/8 tampering détectés, redémarrage/rejeu (10 tests).
+- Porte 75 tests, 6,08 s. Vague 6 : C4c enrichissement modèle natif.
