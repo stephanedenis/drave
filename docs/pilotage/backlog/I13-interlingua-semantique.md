@@ -75,9 +75,8 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 ## Étapes
 
 1. ✅ vagues 1–6 : C1, C2, C3, C4, C5, C6 + parcours + porte + audit propriétés + corrections A1–A3 ;
-2. 🔬 vague 7 : C6d HMAC/ancre externe, C3d corpus réel, C2d contrats exécutables ;
-3. ⏳ suite : corpus non synthétique/gold humain, décodeur sémantique appris, tête DRVM si
-   `torch`/B13-T15 disponibles ; puis clôture I13 et mise à jour roadmap/état.
+2. ✅ vague 7 : C6d HMAC/ancre externe (13 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), C2d contrats exécutables 211 contrôles (10 tests) ; porte 93 tests ; backlog I13 créé ;
+3. ⏳ suite optionnelle : gold humain/T15/B13, décodeur sémantique appris, tête DRVM si `torch` disponibles ; clôture I13 quand le gold/l’accès natif seront tranchés.
 
 ## Documents à écrire
 

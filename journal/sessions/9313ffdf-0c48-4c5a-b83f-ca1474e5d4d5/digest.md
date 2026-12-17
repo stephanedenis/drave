@@ -377,3 +377,270 @@ if ! python3 -m unittest \
 … [5175 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Ajout HMAC-SHA256 et ancre externe dans le module
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/boucle_verification.py\")\ns = p.read_text(encoding=\"utf-8\")\ns = s.replace(\"import fcntl\\nimport hashlib\\nimport json\\n\",\n              \"import fcntl\\nimport hashlib\\nimport hmac\\nimport json\\n\", 1)\n … [6167 caractères tronqués]`
+
+  ```
+step1 ok
+  ```
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Merci de finaliser vite C6d : implémente HMAC + ancre externe dans boucle_verification.py, adapte test/rapport/JSON, lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer.
+
+### 🤖 Assistant
+
+⏵ Finalisation rapide : lecture vérifiée HMAC/ancre, puis classe et tests
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/boucle_verification.py\")\ns = p.read_text(encoding=\"utf-8\")\n\nold_sig = '''def _lire_journal_chaine(chemin: Any,\n                         empreinte_attendue: str | None = None) -> dict:\n    \"\"\"Relit et véri … [18567 caractères tronqués]`
+
+  ```
+step2 ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la mesure, des limites et de la porte
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/boucle_verification.py\")\ns = p.read_text(encoding=\"utf-8\")\n\nold_format = '''            \"chainage\": \"hash = sha256(prev_hash + canon(evt)); \"\n                        \"premiere ligne ancree prev_hash='gen … [17200 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 32, in <module>
+AssertionError
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "grep -n \"AUCUN_JETON\" -A 10 -B 2 tools/interactions/boucle_verification.py | head -50", "description": "Inspect exact text around AUCUN_JETON"}`
+
+  ```
+1671-        collecter(b.auditer()["journal"])
+1672-        texte = chemin.read_text(encoding="utf-8")
+1673:        controles["AUCUN_JETON"] = bool(
+1674-            jetons and all(j not in texte for j in jetons)
+1675-            and not any(_contient_secret(r) for r in records))
+1676-        ok = bool(mode == 0o600 and verif["ok"] and redemarrage_ok
+1677-                  and all(controles.values()))
+1678-        res["ok"] = ok
+1679-        res["controles_negatifs"] = controles
+1680-        res["chiffres"] = {
+1681-            "evenements": evenements,
+1682-            "octets_journal": octets,
+1683-            "octets_moyen_evenement": round(octets / evenements, 1)
+--
+1691-            "tempering_detectes": sum(
+1692-                1 for k, v in controles.items()
+1693:                if k != "AUCUN_JETON" and v),
+1694-            "tempering_total": sum(
+1695:                1 for k in controles if k != "AUCUN_JETON"),
+1696-            "temps_ecriture_s": round(t_ecriture, 4),
+1697-            "temps_verification_s": round(t_verification, 4),
+1698-            "temps_redemarrage_s": round(t_redemarrage, 4),
+1699-            "temps_total_s": round(time.perf_counter() - t0, 4)}
+1700-
+… [127 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n '\"chainage\"' -A 20 tools/interactions/boucle_verification.py", "description": "Inspect exact format block"}`
+
+  ```
+1548:            "chainage": "hash = sha256(prev_hash + canon(evt)); "
+1549-                        "premiere ligne ancree prev_hash='genesis'",
+1550-            "secrets": "champs jeton/token/secret* retires avant écriture"},
+1551-        "chiffres": {}, "controles_negatifs": {},
+1552-        "limites": [
+1553-            "aucune signature asymetrique ni HMAC externe : un attaquant "
+1554-            "avec acces ecriture+lecture peut recalculer toute la chaine",
+1555-            "securite locale par permissions 0600 et verrou flock uniquement",
+1556-            "remplacement complet par une chaine valide detectable seulement "
+1557-            "avec une ancre/empreinte de tete attendue stockee hors journal",
+1558-            "les jetons retires sont re-derivables du journal pour le rejeu "
+1559-            "deterministe, donc non cryptographiquement absents",
+1560-            "pas de coordination multi-processus au-dela du flock par ecriture"]}
+1561-    t0 = time.perf_counter()
+1562-    with tempfile.TemporaryDirectory(prefix="drave-audit-") as tmp:
+1563-        tmp_p = pathlib.Path(tmp)
+1564-        chemin = tmp_p / "audit.jsonl"
+1565-        specs = [s for s in A._actions_mesure
+… [154 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/boucle_verification.py\")\ns = p.read_text(encoding=\"utf-8\")\ntests = {}\ntests[\"format\"] = '''            \"chainage\": \"hash = sha256(prev_hash + canon(evt)); \"\n                        \"premiere ligne ancr … [1270 caractères tronqués]`
+
+  ```
+format True
+ok True
+mes True
+ch True
+lim True
+porte True
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/boucle_verification.py\")\ns = p.read_text(encoding=\"utf-8\")\n\ndef rep(old, new, label):\n    global s\n    if old not in s:\n        raise SystemExit(f\"ABSENT: {label}\")\n    s = s.replace(old, new, 1)\n    pr … [16993 caractères tronqués]`
+
+  ```
+ok format
+ok ok+hmac
+ok mes
+ok ch
+ok lim
+ok porte
+ALL OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests HMAC/ancre et exécution immédiate
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/tests/interactions/test_boucle_verification.py\")\ns = p.read_text(encoding=\"utf-8\")\ns = s.replace(\"import copy\\nimport json\\nimport pathlib\\nimport stat\\nimport sys\\nimport tempfile\\nimport unittest\\n\",\n            … [13030 caractères tronqués]`
+
+  ```
+tests added
+[stderr]
+test_12_actions_3_surfaces_3_capacites (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_12_actions_3_surfaces_3_capacites) ... ok
+test_ancre_externe_ecrite_verifiee_remplacement_alteration_redemarrage (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_ancre_externe_ecrite_verifiee_remplacement_alteration_redemarrage) ... ok
+test_audit_empreinte_rejeu_identique_et_altere (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_audit_empreinte_rejeu_identique_et_altere) ... ok
+test_barriere_non_qualifiee_et_alteree_jamais_executee (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_barriere_non_qualifiee_et_alteree_jamais_executee) ... ok
+test_fichier_corrompu_refuse_et_incoherence_memoire (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_fichier_corrompu_refuse_et_incoherence_memoire) ... ok
+test_hmac_ancre_json_strict_et_fichiers_tmpdir (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_hmac_ancre_json_strict_et_fichiers_tmpdir) ... ok
+test_hmac_ecrit_verifie_mauvaise_cle_absence_et_cle_hors_journal 
+… [1309 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération de la mesure JSON puis exécution de la porte
+
+- **bash** `{"command": "python3 -m tools.interactions.boucle_verification --mesure reports/interlingua-verification.json && echo \"---\" && bash tools/porte-interlingua.sh && echo \"---\" && python3 -m tools.interactions.boucle_verification --porte", "description": "Regenerate measurement JSON and run porte ch … [6 caractères tronqués]`
+
+  ```
+boucle : 36/36 qualifiées, 36/36 exécutées, 36/36 effets vérifiés
+  parité 12/12, rejeu 3/3, altéré détecté 3/3
+  refus négatifs 17/17, temps 0.6155s
+  écrit : reports/interlingua-verification.json
+---
+=== PORTE INTERLINGUA — CONFORMITÉ I-8 ===
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 86 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 11 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 86 tests, 10.88 s)
+---
+  ✅ porte boucle vertе : 36/36 qualifiées, 36/36 exécutées, 17/17 refus justes, rejeu identique, altéré détecté, HMAC/ancre 12/12
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open(\"reports/interlingua-verification.json\"))\nc=d[\"chiffres\"]\nfor k in [\"evenements_audit\",\"evenements_journal_persistant\",\"octets_journal_persistant\",\"tempering_detectes\",\"tempering_total\",\"evenements_journal_hmac\",\"octets_ … [679 caractères tronqués]`
+
+  ```
+evenements_audit 111
+evenements_journal_persistant 13
+octets_journal_persistant 21854
+tempering_detectes 8
+tempering_total 8
+evenements_journal_hmac 13
+octets_journal_hmac 22816
+octets_ancre 154
+hmac_actif True
+ancre_active True
+hmac_ancre_controles_justes 12
+hmac_ancre_controles_total 12
+temps_hmac_ancre_s 0.0999
+temps_audit_persistant_s 0.2315
+temps_s 0.6155
+temps_par_surface_s {'console': 0.1605, 'api_http': 0.1088, 'ui': 0.1071}
+AP {'evenements': 13, 'octets_journal': 21854, 'octets_moyen_evenement': 1681.1, 'permissions_octales': '0o600', 'restart_ok': True, 'rejeu_identique_avant_apres': True, 'tempering_detectes': 8, 'tempering_total': 8, 'temps_ecriture_s': 0.0181, 'temps_verification_s': 0.005, 'temps_redemarrage_s': 0.0199, 'temps_total_s': 0.2315}
+HA {'evenements': 13, 'octets_journal': 22816, 'octets_moyen_evenement': 1755.1, 'octets_ancre': 154, 'ancre_evenements': 13, 'ancre_mode': 'hmac', 'permissions_journal_octales': '0o600', 'permissions_ancre_octales': '0o600', 'hmac_actif': True, 'ancre_active': True, 'rejeu_identique_avant_apres': True, 'controles_justes': 12, 'controles_total': 12, 'temps_ecriture_s': 0.0207, 'temps_verification_s': 0.0034, 'temps_redemarrage_
+… [2002 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des autres rapports modifiés (origines concurrentes)
+
+- **bash** `{"command": "grep -n \"reports/\\|--mesure\\|ecrire\\|write_text\" tools/porte-interlingua.sh | head -40; echo ---; git diff --stat reports/interlingua-contrats.json reports/rapport-interlingua-contrats.md; echo ---; ls -l --time-style=full-iso reports/interlingua-contrats.json reports/interlingua-v … [219 caractères tronqués]`
+
+  ```
+98:rapports = sorted(glob.glob("reports/interlingua-*.json"))
+100:    erreurs.append("aucun rapport reports/interlingua-*.json trouvé")
+---
+ reports/interlingua-contrats.json       |  2 +-
+ reports/rapport-interlingua-contrats.md | 27 +++++++++++++++++++++++++--
+ 2 files changed, 26 insertions(+), 3 deletions(-)
+---
+-rw-r--r--. 1 stephane stephane 23914 2026-12-17 18:44:45.695525330 -0500 reports/interlingua-contrats.json
+-rw-r--r--. 1 stephane stephane  6922 2026-12-17 18:45:04.391981985 -0500 reports/interlingua-verification.json
+-rw-r--r--. 1 stephane stephane  4260 2026-12-17 18:44:45.696088346 -0500 reports/rapport-interlingua-contrats.md
+-rw-------. 1 stephane stephane  6990 2026-12-17 18:01:34.444583198 -0500 reports/rapport-interlingua-verification.md
+-rw-------. 1 stephane stephane 47441 2026-12-17 18:43:28.987592467 -0500 tools/interactions/contrats_modules.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du rapport Markdown avec les chiffres mesurés
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-verification.md", "content": "# Rapport — C6d audit persistant/signé (HMAC + ancre externe) et rejeu de la boucle de vérification\n\n- **Données** : [`interlingua-verification.json`](interlingua-verification.j … [10425 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-verification.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final des fichiers autorisés et des preuves
+
+- **bash** `{"command": "git diff --stat -- tools/interactions/boucle_verification.py tools/tests/interactions/test_boucle_verification.py reports/rapport-interlingua-verification.md reports/interlingua-verification.json; echo ---; git status --short; echo ---; ls -l reports/rapport-interlingua-verification.md  … [276 caractères tronqués]`
+
+  ```
+reports/interlingua-verification.json              |  92 +++-
+ reports/rapport-interlingua-verification.md        | 109 +++--
+ tools/interactions/boucle_verification.py          | 488 ++++++++++++++++++++-
+ .../tests/interactions/test_boucle_verification.py | 215 +++++++++
+ 4 files changed, 837 insertions(+), 67 deletions(-)
+---
+ M reports/interlingua-contrats.json
+ M reports/interlingua-verification.json
+ M reports/rapport-interlingua-contrats.md
+ M reports/rapport-interlingua-verification.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+ M tools/tests/interactions/test_boucle_verification.py
+ M tools/tests/interactions/test_contrats_modules.py
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+---
+-rw-r--r--. 1 stephane stephane  6922 17 déc 18:45 reports/interlingua-verification.json
+-rw-------. 1 stephane stephane 10707 17 déc 18:46 reports/rapport-interlingua-verification.md
+tests_ok
+  ✅ porte boucle vertе : 36/36 qualifiées, 36/36 exécutées, 17/17 refus justes, rejeu identique, altéré détecté, HMAC/ancre 12/12
+[stderr]
+--------------------
+… [77 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C6d terminé. API : BoucleVerification(..., audit_key/hmac_key, audit_key_path, ancre_path) ; verifier_journal(..., cle/audit_key/hmac_key/audit_key_path, ancre_path) ; ancrer() ; HMAC-SHA256(cle, prev_hash+\"|\"+canon(record sans hmac) … [1254 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+C6d terminé. API : `BoucleVerification(..., audit_key/hmac_key, audit_key_path, ancre_path)`, `verifier_journal(..., cle=..., ancre_path=...)`, `ancrer()` ; HMAC-SHA256(`cle`, `prev_hash + "|" + canon(record sans hmac)`), clé jamais écrite, ancre JSON 0600 atomique (tête/compteur/mode).
+Refus nommés : `AUDIT_HMAC_INVALIDE` (mauvaise clé, altération, `HMAC_ABSENT`), `AUDIT_CLE_INVALIDE` (clé absente/vide/invalide), `ANCRE_INVALIDE` (absente/illisible/champs), `AUDIT_ALTERE` (`ANCRE_DIVERGENTE`, `ANCRE_MODE_INCOHERENT`, remplacement complet) ; mode chaîne simple conservé sans clé.
+Preuves : 13 tests OK (0,44 s ; 10 existants + 3 nouveaux : HMAC/refus/clé hors journal, ancre/remplacement/altération/redémarrage/rejeu, JSON strict/tmpdir) ; porte boucle verte 36/36, 17/17, HMAC/ancre 12/12 ; `porte-interlingua.sh` verte (86 tests, 10,9 s).
+Chiffres : 13 événements, journal chaîne 21 854 o / HMAC 22 816 o, ancre 154 o 0600, tampering chaîne 8/8 + contrôles HMAC/ancre 12/12, mesure 0,62 s.
+Limites : pas de signature asymétrique, clé à protéger hors dépôt/journal, rotation non automatique, sécurité locale 0600/flock, ancre à conserver hors journal.
+Fichiers modifiés (4 seuls, non commités) : `tools/interactions/boucle_verification.py`, `tools/tests/interactions/test_boucle_verification.py`, `reports/rapport-interlingua-verification.md`, `reports/interlingua-verification.json`. Note : des fichiers contrats/corpus sont modifiés par un travail concurrent, non touchés par moi.
+

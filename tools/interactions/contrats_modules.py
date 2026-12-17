@@ -8,6 +8,7 @@ action, aucune logique métier dans les surfaces : les modules existants sont en
 """
 from __future__ import annotations
 
+import copy
 import dataclasses
 import json
 import pathlib
@@ -22,6 +23,7 @@ if str(RACINE) not in sys.path:
 
 from tools.interactions import actions as A  # noqa: E402
 from tools.interactions import corpus_interlingua as CI  # noqa: E402
+from tools.interactions import executeur as EX  # noqa: E402
 from tools.interactions import formats as F  # noqa: E402
 from tools.interactions import interaction as I  # noqa: E402
 from tools.interactions import interlingua as IL  # noqa: E402
@@ -41,11 +43,15 @@ LIMITES = [
     "modules existants encapsulés, aucun nouveau format ni nouvelle action",
     "la conformité mesure le corpus à seed fixe (15 docs × 6 formats)",
     "les transitions d'interaction sont déclaratives et couvrent les traces du corpus",
+    "conformité exécutable : échantillon de scénarios sur états de test minimaux (pas une preuve formelle)",
+    "les effets observés sont les codes codés dans les handlers (pose_symbole, resultat_calcule, texte_cible)",
 ]
 INCERTITUDES = [
     "un format plus permissif pourrait rendre un corps identique sans être fidèle au sens",
-    "les préconditions/effets ne sont pas exécutés : seule leur déclaration est vérifiée",
+    "malgré la conformité exécutable, pré/postconditions restent des codes des handlers (pas de preuve formelle)",
     "une trace hors corpus pourrait emprunter une transition non déclarée",
+    "un handler peut vérifier un effet codé sans garantir le sens réel de l'action (client factice)",
+    "des paramètres ou états hors de l'échantillon exécuté pourraient contourner une précondition non testée",
 ]
 
 
@@ -497,6 +503,427 @@ def conformite() -> dict:
     }
 
 
+# --------------------------------------------------------------------------- conformité exécutable
+
+
+def _client_faux(texte: str, de: str, vers: str) -> dict:
+    """Client de traduction déterministe, sans réseau (même forme que I04/I06)."""
+    return {"texte": f"[{de}>{vers}] {texte}", "modele": {"nom": "faux", "version": "1"}}
+
+
+def _etat_pour_action(spec: dict) -> dict:
+    d = spec.get("domaine")
+    if d == "morpion":
+        return {"jeu": "morpion", "nature": "etat",
+                "corps": {"cases": [None] * 9, "taille": 3, "trait": "X"}}
+    if d == "maths":
+        cible = str(spec.get("cible") or "")
+        formule = cible[len("formule:"):] if cible.startswith("formule:") else cible
+        return {"domaine": "maths", "nature": "etat",
+                "corps": {"formule": formule}, "maths": {"formule": formule}}
+    p = dict(spec.get("parametres") or {})
+    return {"domaine": "traduction", "nature": "etat",
+            "corps": {"texte": p.get("texte"), "de": p.get("de"), "vers": p.get("vers")}}
+
+
+def _contexte_pour_action(spec: dict, permissions: list[str] | None = None) -> dict:
+    ctx: dict = {"permissions": list(permissions or []),
+                 "confirmation": True, "budget": 10}
+    if spec.get("domaine") == "traduction":
+        ctx["client"] = _client_faux
+    return ctx
+
+
+def _code_refus_appel(fn: Callable[[], Any]) -> str | None:
+    try:
+        r = fn()
+        if isinstance(r, dict) and r.get("ok") is False and isinstance(r.get("refus"), dict):
+            return r["refus"].get("code")
+    except Refus as exc:
+        return exc.code
+    return None
+
+
+def _executer_module_action(ma: ModuleAction, spec: dict | None = None,
+                            etat: dict | None = None,
+                            contexte: dict | None = None) -> dict:
+    """Interprète l'action neutre puis l'exécute via Executeur avec les effets déclarés du module."""
+    spec = ma.action if spec is None else spec
+    interp = A.interpreter(A._surfaces(spec)["commande-console"], "commande-console")
+    if not interp.get("ok"):
+        return {"ok": False, "interpretation": False,
+                "refus": (interp.get("refus") or {}).get("code")}
+    act = copy.deepcopy(interp)
+    act["effets"] = copy.deepcopy(list(ma.postconditions))
+    act["permissions"] = list(ma.permissions)
+    act["preconditions"] = copy.deepcopy(list(ma.preconditions))
+    et = copy.deepcopy(etat) if etat is not None else _etat_pour_action(spec)
+    cx = copy.deepcopy(contexte) if contexte is not None else _contexte_pour_action(
+        spec, list(ma.permissions))
+    r = EX.Executeur().executer(act, et, cx)
+    return r
+
+
+def _scenarios_refus(ma: ModuleAction, cap: dict) -> list[dict]:
+    """Scénarios de refus par capacité (permission, params, état/préconditions, contexte)."""
+    base_ctx = _contexte_pour_action(ma.action, list(ma.permissions))
+    sc: list[dict] = []
+
+    sc.append({"nom": "permission_absente", "mode": "executeur",
+               "attendu": ("PERMISSION_REFUSEE",),
+               "ctx": {**base_ctx, "permissions": []}, "precondition": None})
+
+    if ma.capacite == "traduction.traduire":
+        bad = copy.deepcopy(ma.action)
+        bad["parametres"] = {k: v for k, v in bad["parametres"].items() if k != "texte"}
+        sc.append({"nom": "params_invalides", "mode": "interpreteur",
+                   "attendu": ("PARAMETRE_MANQUANT", "PARAMETRE_INVALIDE",
+                               "PARAMETRE_INCONNU"),
+                   "spec": bad, "format": "requete-http", "precondition": None})
+    else:
+        bad = copy.deepcopy(ma.action)
+        bad["parametres"] = {**dict(bad.get("parametres") or {}), "param_inconnu": "1"}
+        sc.append({"nom": "params_invalides", "mode": "interpreteur",
+                   "attendu": ("PARAMETRE_INCONNU", "PARAMETRE_INVALIDE"),
+                   "spec": bad, "format": "requete-http", "precondition": None})
+
+    if ma.capacite == "morpion.jouer":
+        cible = str(ma.action.get("cible") or "")
+        idx = int(cible[5:]) if cible.startswith("case:") and cible[5:].isdigit() else 0
+        etat_occ = _etat_pour_action(ma.action)
+        etat_occ["corps"]["cases"][idx] = "X"
+        sc.append({"nom": "case_occupee", "mode": "executeur",
+                   "attendu": ("PRECONDITION_FAUSSE",), "etat": etat_occ,
+                   "precondition": "case_vide"})
+        etat_fin = {"jeu": "morpion", "nature": "etat",
+                    "corps": {"cases": ["X", "X", "X", "O", "O", None, None, None, None],
+                              "taille": 3, "trait": "O"}}
+        sc.append({"nom": "partie_terminee", "mode": "executeur",
+                   "attendu": ("PRECONDITION_FAUSSE",), "etat": etat_fin,
+                   "precondition": "partie_en_cours"})
+    elif ma.capacite == "maths.calculer":
+        bad = copy.deepcopy(ma.action)
+        bad["cible"] = "formule:1/"
+        sc.append({"nom": "formule_invalide", "mode": "executeur",
+                   "attendu": ("PRECONDITION_FAUSSE",), "spec": bad,
+                   "precondition": "formule_valide"})
+    elif ma.capacite == "traduction.traduire":
+        bad_lang = copy.deepcopy(ma.action)
+        bad_lang["parametres"] = {**dict(bad_lang["parametres"]), "de": "xx"}
+        sc.append({"nom": "langue_non_supportee", "mode": "executeur",
+                   "attendu": ("PRECONDITION_FAUSSE",), "spec": bad_lang,
+                   "precondition": "langues_supportees"})
+        sc.append({"nom": "confirmation_absente", "mode": "executeur",
+                   "attendu": ("CONFIRMATION_REQUISE",),
+                   "ctx": {**base_ctx, "confirmation": False}, "precondition": None})
+        ctx_sans_client = {k: v for k, v in base_ctx.items() if k != "client"}
+        sc.append({"nom": "client_absent", "mode": "executeur",
+                   "attendu": ("EFFET_NON_VERIFIABLE",), "ctx": ctx_sans_client,
+                   "precondition": None})
+        bad_mode = copy.deepcopy(ma.action)
+        bad_mode["parametres"] = {**dict(bad_mode["parametres"]), "mode": "magique"}
+        sc.append({"nom": "mode_invalide", "mode": "interpreteur",
+                   "attendu": ("PARAMETRE_INVALIDE",), "spec": bad_mode,
+                   "format": "requete-http", "precondition": "mode_disponible"})
+    return sc
+
+
+def _verifier_action_executable(ma: ModuleAction) -> dict:
+    """Exécute une ModuleAction : succès observé, effets comparés, refus attendus."""
+    erreurs: list[str] = []
+    cap = next(c for c in A.charger_capacites() if c["id"] == ma.capacite)
+    ref_pre = {str(p["code"]) for p in cap.get("preconditions") or [] if isinstance(p, dict)}
+    ref_post = {str(e["code"]) for e in cap.get("effets") or [] if isinstance(e, dict)}
+    ref_perms = set(cap.get("permissions") or [])
+    pre_decl = {str(p.get("code")) for p in ma.preconditions if isinstance(p, dict)}
+    post_decl = [str(e.get("code")) for e in ma.postconditions if isinstance(e, dict)]
+    if pre_decl != ref_pre:
+        erreurs.append(f"preconditions_declarees_divergentes:{sorted(pre_decl)}!={sorted(ref_pre)}")
+    if set(post_decl) != ref_post:
+        erreurs.append(f"postconditions_declarees_divergentes:{sorted(set(post_decl))}!={sorted(ref_post)}")
+    if set(ma.permissions) != ref_perms:
+        erreurs.append(f"permissions_declarees_divergentes:{sorted(ma.permissions)}!={sorted(ref_perms)}")
+
+    etat = _etat_pour_action(ma.action)
+    ctx = _contexte_pour_action(ma.action, list(ma.permissions))
+    r = _executer_module_action(ma, etat=etat, contexte=ctx)
+    execute = bool(r.get("ok"))
+    observed = list(r.get("effets") or [])
+    obs_codes = [str(e.get("code")) for e in observed if isinstance(e, dict)]
+    effets_verifies = bool(observed) and all(
+        e.get("verifie") is True and "preuve" in e for e in observed)
+    post_ok = bool(execute and effets_verifies and set(obs_codes) == set(post_decl)
+                   and len(obs_codes) == len(post_decl))
+    if not execute:
+        code = (r.get("refus") or {}).get("code") if isinstance(r.get("refus"), dict) else r.get("refus")
+        erreurs.append(f"execution_refusee:{code}")
+    elif not post_ok:
+        erreurs.append(f"postconditions_non_observees:decl={post_decl},obs={obs_codes}")
+    etat_modifie = bool(execute and r.get("etat_apres") != etat)
+    if execute and not etat_modifie:
+        erreurs.append("etat_non_modifie_apres_succes")
+
+    refus_details = []
+    for scenario in _scenarios_refus(ma, cap):
+        spec = scenario.get("spec")
+        if scenario["mode"] == "executeur":
+            rr = _executer_module_action(ma, spec=spec, etat=scenario.get("etat"),
+                                         contexte=scenario.get("ctx"))
+            code = ((rr.get("refus") or {}).get("code")
+                    if isinstance(rr.get("refus"), dict) else None)
+            refuse = bool(not rr.get("ok"))
+        else:
+            fmt = scenario.get("format", "commande-console")
+            surf = A._surfaces(spec if spec is not None else ma.action)[fmt]
+            code = _code_refus_appel(lambda surf=surf, fmt=fmt: A.interpreter(surf, fmt))
+            refuse = code is not None
+        ok_refus = refuse and code in scenario["attendu"]
+        pre = scenario.get("precondition")
+        if not ok_refus:
+            erreurs.append(f"scenario_non_refuse:{scenario['nom']}:{code}")
+        if pre and pre not in pre_decl:
+            erreurs.append(f"precondition_non_declaree:{pre} (refus {code} observé sur {scenario['nom']})")
+        refus_details.append({"nom": scenario["nom"], "attendu": list(scenario["attendu"]),
+                              "obtenu": code, "refuse": ok_refus,
+                              "mode": scenario["mode"],
+                              "precondition": pre,
+                              "precondition_declaree": (pre in pre_decl) if pre else None})
+    return {
+        "id": ma.id, "capacite": ma.capacite, "execute": execute,
+        "effets_declares": post_decl, "effets_observes": obs_codes,
+        "postconditions_ok": post_ok, "etat_modifie": etat_modifie,
+        "preconditions_declarees": sorted(pre_decl),
+        "refus": refus_details, "erreurs": erreurs, "ok": not erreurs,
+    }
+
+
+def _verifier_surface_executable(sm: ModuleSurface, docs: list[dict]) -> dict:
+    """Décode/encode les documents du corpus et vérifie les refus de validation."""
+    fid = sm.id
+    controles = fideles = 0
+    for d in docs:
+        surface = d["surfaces"][fid]
+        dec = sm.decoder(surface)
+        enc = sm.encoder(d["corps"])
+        rdec = sm.decoder(enc["surface"]) if enc.get("ok") else {"ok": False}
+        controles += 1
+        if (dec.get("ok") and dec.get("corps") == d["corps"]
+                and enc.get("ok") and rdec.get("ok")
+                and rdec.get("corps") == d["corps"]):
+            fideles += 1
+    validations = [
+        {"nom": "corps_invalide",
+         "obtenu": _code_refus_appel(lambda: sm.encoder({})),
+         "attendu": "CORPS_INVALIDE"},
+        {"nom": "surface_illisible",
+         "obtenu": _code_refus_appel(lambda: sm.decoder("\ud800")),
+         "attendu": "FORMAT_ILLISIBLE"},
+        {"nom": "format_inconnu",
+         "obtenu": _code_refus_appel(lambda: F.lire("{}", "format-inexistant")),
+         "attendu": "FORMAT_INCONNU"},
+    ]
+    for v in validations:
+        v["refuse"] = bool(v["obtenu"] == v["attendu"])
+    ok = bool(fideles == controles and all(v["refuse"] for v in validations))
+    return {"id": fid, "documents": controles, "fideles": fideles,
+            "fidelite": fideles / controles if controles else 0.0,
+            "validations": validations, "ok": ok}
+
+
+def _scenario_transition(t: dict) -> tuple[list[dict], dict]:
+    """Construit une séquence d'événements qui exécute une transition déclarée."""
+    ra = A.interpreter("jouer case:4", "commande-console")
+    rb = A.interpreter("calculer formule:1/2+1/3", "commande-console")
+    j_evt = {"type": "demande", "surface": "jouer case:0", "format": "commande-console"}
+    t_evt = {"type": "demande",
+             "surface": "traduire texte de=fr vers=en texte='Le chat dort.'",
+             "format": "commande-console"}
+    c_evt = {"type": "demande", "candidats": [ra, rb]}
+    de, acte, vers = t["de"], t["acte"], t["vers"]
+    if de == "ouvert":
+        prefix = [t_evt, {"type": "confirmation", "confirme": False}] if acte == "annulation" else []
+    elif de == "clarification":
+        prefix = [c_evt]
+    elif de == "confirmation":
+        prefix = [t_evt]
+    elif de == "settled":
+        prefix = [j_evt]
+    elif de == "interrompu":
+        prefix = [{"type": "interruption"}]
+    else:
+        prefix = []
+    if acte == "demande":
+        if vers == "clarification":
+            evt = c_evt
+        elif vers == "confirmation":
+            evt = t_evt
+        elif vers == "ouvert":
+            evt = {"type": "demande", "surface": "voler case:0", "format": "commande-console"}
+        else:
+            evt = j_evt
+    elif acte == "choix":
+        evt = {"type": "choix", "choix": "c1"}
+    elif acte == "confirmation":
+        evt = {"type": "confirmation", "confirme": vers == "settled"}
+    elif acte == "interruption":
+        evt = {"type": "interruption"}
+    else:
+        evt = {"type": "annulation"}
+    return prefix, evt
+
+
+def _verifier_interaction_executable(mi: ModuleInteraction) -> dict:
+    """Exécute et rejoue chaque transition déclarée du module interaction."""
+    details = []
+    for t in mi.transitions:
+        prefix, evt = _scenario_transition(t)
+        events = prefix + [evt]
+        s = I.Session()
+        rep = None
+        for e in events:
+            rep = s.evenement(e)
+        obtenu = ((rep or {}).get("etat") or {}).get("statut")
+        code = ((rep or {}).get("refus") or {}).get("code")
+        execute = bool(obtenu == t["vers"])
+        r1 = I.rejouer(events)
+        r2 = I.rejouer(events)
+        rejouee = bool(_canon_exec(r1) == _canon_exec(r2)
+                       and ((r1[-1].get("etat") or {}).get("statut") == t["vers"]
+                            if r1 else False))
+        details.append({"de": t["de"], "acte": t["acte"], "vers": t["vers"],
+                        "execute": execute, "statut_obtenu": obtenu,
+                        "refus": code, "rejouee": rejouee})
+    executees = sum(1 for d in details if d["execute"])
+    rejouees = sum(1 for d in details if d["rejouee"])
+    return {"n": len(details), "transitions": len(mi.transitions),
+            "executees": executees, "rejouees": rejouees,
+            "refus": sum(1 for d in details if d["refus"]),
+            "ok": executees == len(details) and rejouees == len(details),
+            "details": details}
+
+
+def _canon_exec(obj: Any) -> str:
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def verifier_contrat_executable(module: Any, genre: str | None = None,
+                                id_attendu: str | None = None,
+                                docs: list[dict] | None = None) -> dict:
+    """Vérifie un contrat en l'exécutant réellement (surfaces, actions, interaction)."""
+    res = verifier_contrat(module, genre, id_attendu)
+    g, d = _champs_ouvre(module, genre)
+    if g == "surface":
+        sm = ModuleSurface(**d)
+        docs_ = docs if docs is not None else CI.corpus_semantique(15, seed=0)["documents"]
+        out = _verifier_surface_executable(sm, docs_)
+    elif g == "action":
+        ma = ModuleAction(**d)
+        out = _verifier_action_executable(ma)
+    else:
+        mi = ModuleInteraction(**d)
+        out = _verifier_interaction_executable(mi)
+    return {"genre": g, "id": res["id"], "mode": "execute", **out}
+
+
+def _controles_negatifs_executables(reg: dict) -> list[dict]:
+    """Modules falsifiés : la vérification exécutable doit les détecter."""
+    actions = reg["actions"]
+    cible_m = next(a for a in actions if a.capacite == "morpion.jouer")
+    negs = []
+
+    forge_post = dataclasses.replace(
+        cible_m, postconditions=({"code": "effet_invente", "verifiable": True},))
+    res_post = verifier_contrat_executable(forge_post, "action")
+    preuves_post = list(res_post.get("erreurs") or [])
+    negs.append({"nom": "postcondition_falsifiee", "falsification": "postcondition remplacée par effet_invente",
+                 "attendu": "detecte",
+                 "detecte": bool(not res_post["ok"] and preuves_post),
+                 "preuves": preuves_post[:5]})
+
+    pre_restantes = tuple(p for p in cible_m.preconditions
+                          if isinstance(p, dict) and p.get("code") != "partie_en_cours")
+    if len(pre_restantes) < len(cible_m.preconditions):
+        forge_pre = dataclasses.replace(cible_m, preconditions=pre_restantes)
+        res_pre = verifier_contrat_executable(forge_pre, "action")
+        preuves_pre = list(res_pre.get("erreurs") or [])
+        detecte_pre = any("precondition_non_declaree:partie_en_cours" in e for e in preuves_pre)
+        negs.append({"nom": "precondition_retiree",
+                     "falsification": "précondition partie_en_cours retirée du module",
+                     "attendu": "detecte",
+                     "detecte": bool(not res_pre["ok"] and detecte_pre),
+                     "preuves": preuves_pre[:5]})
+    forge_vide = dataclasses.replace(cible_m, postconditions=())
+    code_vide = _code_refus_appel(lambda: verifier_contrat_executable(forge_vide, "action"))
+    negs.append({"nom": "postcondition_retiree",
+                 "falsification": "postcondition retirée (liste vide)",
+                 "attendu": "detecte", "detecte": bool(code_vide == "CONTRAT_INVALIDE"),
+                 "preuves": [f"refus_structural:{code_vide}"],
+                 "note": "liste vide refusée par la validation déclarative avant exécution"})
+    return negs
+
+
+def conformite_executable(registre: dict | None = None,
+                          docs: list[dict] | None = None) -> dict:
+    """Conformité exécutée : surfaces, 12 actions/3 capacités, 1 interaction, négatifs."""
+    reg = registre if registre is not None else registre_modules()
+    valider_registre(reg)
+    docs_ = docs if docs is not None else CI.corpus_semantique(15, seed=0)["documents"]
+    surfaces_details = [verifier_contrat_executable(sm, "surface", docs=docs_)
+                        for sm in reg["surfaces"]]
+    actions_details = [verifier_contrat_executable(ma, "action")
+                       for ma in reg["actions"]]
+    interaction = verifier_contrat_executable(reg["interaction"], "interaction")
+
+    n_docs = sum(s["documents"] for s in surfaces_details)
+    fideles = sum(s["fideles"] for s in surfaces_details)
+    val_total = sum(len(s["validations"]) for s in surfaces_details)
+    val_ok = sum(sum(1 for v in s["validations"] if v["refuse"]) for s in surfaces_details)
+    surfaces = {
+        "n": len(surfaces_details), "documents": n_docs,
+        "controles": n_docs, "fideles": fideles,
+        "fidelite": fideles / n_docs if n_docs else 0.0,
+        "validations_attendues": val_total, "validations_refusees": val_ok,
+        "ok": all(s["ok"] for s in surfaces_details),
+        "details": surfaces_details,
+    }
+
+    refus_details = [x for a in actions_details for x in a["refus"]]
+    refused = sum(1 for x in refus_details if x["refuse"])
+    effets_attendus = sum(len(a["effets_declares"]) for a in actions_details)
+    effets_observes = sum(len(a["effets_observes"]) for a in actions_details)
+    actions = {
+        "n": len(actions_details), "capacites": len(reg["capacites"]),
+        "executees": sum(1 for a in actions_details if a["execute"]),
+        "conformes": sum(1 for a in actions_details if a["ok"]),
+        "effets_attendus": effets_attendus, "effets_observes": effets_observes,
+        "postconditions_ok": sum(1 for a in actions_details if a["postconditions_ok"]),
+        "refus": {"n": len(refus_details), "attendus": len(refus_details),
+                  "refuses": refused, "taux": refused / len(refus_details) if refus_details else 0.0,
+                  "ok": refused == len(refus_details)},
+        "ok": all(a["ok"] for a in actions_details) and len(actions_details) == 12
+              and all(a["execute"] for a in actions_details),
+        "details": actions_details,
+    }
+
+    negatifs = _controles_negatifs_executables(reg)
+    neg_ok = sum(1 for n in negatifs if n["detecte"])
+    neg_summary = {"n": len(negatifs), "detectes": neg_ok,
+                   "ok": neg_ok == len(negatifs), "details": negatifs}
+
+    controles_executes = (n_docs + val_total
+                          + actions["executees"] + len(refus_details)
+                          + interaction["executees"] + interaction["rejouees"]
+                          + len(negatifs))
+    ok = bool(surfaces["ok"] and actions["ok"] and interaction["ok"] and neg_summary["ok"])
+    return {
+        "schema": "drave.contrats.conformite_executable", "version": 1,
+        "mode": "execute", "declaratif_inclus": False,
+        "surfaces": surfaces, "actions": actions, "interaction": interaction,
+        "negatifs": neg_summary, "controles_executes": controles_executes,
+        "ok": ok,
+    }
+
+
 def json_strict(valeur: Any) -> str:
     """JSON strict trié, sans NaN/Infinity."""
     return json.dumps(valeur, ensure_ascii=False, sort_keys=True,
@@ -504,17 +931,29 @@ def json_strict(valeur: Any) -> str:
 
 
 def mesurer() -> dict:
-    """Mesure la conformité et son temps d'exécution."""
+    """Mesure la conformité déclarative, la conformité exécutable et leurs temps."""
     t0 = time.perf_counter()
     c = conformite()
-    return {**c, "temps_s": round(time.perf_counter() - t0, 4),
+    temps_declaratif = time.perf_counter() - t0
+    t1 = time.perf_counter()
+    ex = conformite_executable()
+    temps_executable = time.perf_counter() - t1
+    return {**c, "temps_s": round(temps_declaratif, 4),
+            "executable": ex,
+            "temps_executable_s": round(temps_executable, 4),
+            "distinction": {
+                "declaratif": "cles de premier niveau (conformite, schemas drave.contrats.conformite)",
+                "execute": "section executable (schema drave.contrats.conformite_executable)",
+            },
             "contrat": {
                 "module": "tools/interactions/contrats_modules.py",
                 "descripteurs": ["ModuleSurface", "ModuleAction", "ModuleInteraction"],
-                "schemas": [SCHEMA_CONTRATS, "drave.contrats.conformite"],
+                "schemas": [SCHEMA_CONTRATS, "drave.contrats.conformite",
+                            "drave.contrats.conformite_executable"],
                 "refus": ["MODULE_INVALIDE", "MODULE_DUPLIQUE", "DOMAINE_INVALIDE",
                           "CONTRAT_INVALIDE", "VERSION_INVALIDE"],
                 "lien_interlingua": ["vers_objet_neutre", "depuis_objet_neutre"],
+                "executable": ["verifier_contrat_executable", "conformite_executable"],
             },
             "limites": list(LIMITES), "incertitudes": list(INCERTITUDES)}
 

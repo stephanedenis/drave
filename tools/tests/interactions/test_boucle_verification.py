@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import pathlib
 import stat
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 RACINE = pathlib.Path(__file__).resolve().parents[3]
 if str(RACINE) not in sys.path:
@@ -441,6 +443,219 @@ class TestBoucleVerification(unittest.TestCase):
             with self.assertRaises(BV.Refus) as ctx:
                 b_cor.proposer("jouer case:0", "commande-console")
             self.assertEqual(ctx.exception.code, "AUDIT_ILLISIBLE")
+
+    # ----------------------------------------------------------- HMAC et ancre externe
+    def test_hmac_ecrit_verifie_mauvaise_cle_absence_et_cle_hors_journal(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {BV.ENV_AUDIT_KEY: ""}):
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            cle = "cle-hmac-de-test-0123456789abcdef"
+            b = BV.BoucleVerification(journal_path=chemin, audit_key=cle)
+            self._scenario_persistant(b)
+            lignes = chemin.read_text(encoding="utf-8").splitlines()
+            self.assertTrue(lignes)
+            prev = BV.GENESIS
+            for i, ligne in enumerate(lignes, 1):
+                rec = json.loads(ligne)
+                self.assertEqual(rec["seq"], i)
+                self.assertIn("hmac", rec)
+                self.assertEqual(len(rec["hmac"]), 64)
+                self.assertEqual(
+                    rec["hmac"],
+                    BV._hmac_chaine(cle.encode("utf-8"), prev,
+                                    {k: v for k, v in rec.items()
+                                     if k != "hmac"}))
+                prev = rec["hash"]
+            texte = chemin.read_text(encoding="utf-8")
+            self.assertNotIn(cle, texte)
+            self.assertNotIn(cle, json.dumps(b.auditer(), ensure_ascii=False))
+            self.assertNotIn('"audit_key"', texte)
+            self.assertNotIn('"hmac_key"', texte)
+            verif = b.verifier_journal()
+            self.assertIs(verif["ok"], True, verif)
+            self.assertIs(BV.verifier_journal(chemin, cle=cle)["ok"], True)
+            # mauvaise clé
+            r_mauvaise = BV.verifier_journal(chemin, cle="autre-cle")
+            self.assertIs(r_mauvaise["ok"], False, r_mauvaise)
+            self.assertEqual(r_mauvaise["refus"]["code"],
+                             "AUDIT_HMAC_INVALIDE")
+            # clé absente
+            r_absente = BV.verifier_journal(chemin)
+            self.assertIs(r_absente["ok"], False, r_absente)
+            self.assertEqual(r_absente["refus"]["code"],
+                             "AUDIT_CLE_INVALIDE")
+            # instance sans clé sur journal HMAC -> refus, écriture refusée
+            b_sans = BV.BoucleVerification(journal_path=chemin)
+            self.assertEqual(b_sans.verifier_journal()["refus"]["code"],
+                             "AUDIT_CLE_INVALIDE")
+            with self.assertRaises(BV.Refus) as ctx:
+                b_sans.proposer("jouer case:0", "commande-console")
+            self.assertEqual(ctx.exception.code, "AUDIT_CLE_INVALIDE")
+            # clé fournie sur journal non HMAC -> refus nommé
+            chemin_simple = tmp_p / "simple.jsonl"
+            bs = BV.BoucleVerification(journal_path=chemin_simple)
+            bs.proposer("jouer case:0", "commande-console")
+            r_sur_simple = BV.verifier_journal(chemin_simple, cle=cle)
+            self.assertIs(r_sur_simple["ok"], False, r_sur_simple)
+            self.assertEqual(r_sur_simple["refus"]["code"],
+                             "AUDIT_HMAC_INVALIDE")
+            self.assertEqual(r_sur_simple["refus"]["cause"], "HMAC_ABSENT")
+            # clé vide invalide
+            r_vide = BV.verifier_journal(chemin, cle="")
+            self.assertEqual(r_vide["refus"]["code"], "AUDIT_CLE_INVALIDE")
+            # fichier de clé
+            cle_path = tmp_p / "cle.txt"
+            cle_path.write_text(cle + "\n", encoding="utf-8")
+            os.chmod(cle_path, 0o600)
+            self.assertIs(
+                BV.verifier_journal(chemin,
+                                    audit_key_path=cle_path)["ok"], True)
+            # variable d'environnement
+            with mock.patch.dict(os.environ, {BV.ENV_AUDIT_KEY: cle}):
+                self.assertIs(BV.verifier_journal(chemin)["ok"], True)
+            # altération événement : hash recalculé sans clé, HMAC invalide
+            recs = [json.loads(l) for l in lignes]
+            recs_mod = copy.deepcopy(recs)
+            recs_mod[0]["resultat"]["ok"] = \
+                not recs_mod[0]["resultat"]["ok"]
+            recs_mod[0]["hash"] = BV._hash_chaine(
+                recs_mod[0]["prev_hash"], BV._payload_chaine(recs_mod[0]))
+            p_mod = tmp_p / "mod_hmac.jsonl"
+            p_mod.write_text(
+                "\n".join(BV._canon_ann(r) for r in recs_mod) + "\n",
+                encoding="utf-8")
+            r_alt = BV.verifier_journal(p_mod, cle=cle)
+            self.assertIs(r_alt["ok"], False, r_alt)
+            self.assertEqual(r_alt["refus"]["code"], "AUDIT_HMAC_INVALIDE")
+            self.assertEqual(r_alt["refus"]["cause"], "HMAC_INVALIDE")
+
+    def test_ancre_externe_ecrite_verifiee_remplacement_alteration_redemarrage(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {BV.ENV_AUDIT_KEY: ""}):
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            ancre = tmp_p / "ancre.json"
+            cle = "cle-ancre-test-abcdef"
+            b = BV.BoucleVerification(journal_path=chemin, audit_key=cle,
+                                      ancre_path=ancre)
+            self.assertFalse(ancre.exists())
+            self._scenario_persistant(b)
+            self.assertTrue(ancre.exists())
+            self.assertEqual(stat.S_IMODE(ancre.stat().st_mode), 0o600)
+            contenu = json.loads(ancre.read_text(encoding="utf-8"))
+            verif = b.verifier_journal()
+            self.assertIs(verif["ok"], True, verif)
+            self.assertEqual(contenu["tete"], verif["tete"])
+            self.assertEqual(contenu["evenements"], verif["evenements"])
+            self.assertEqual(contenu["mode"], "hmac")
+            self.assertNotIn(cle, ancre.read_text(encoding="utf-8"))
+            a = b.ancrer()
+            self.assertIs(a["ok"], True, a)
+            self.assertEqual(a["tete"], verif["tete"])
+            self.assertEqual(a["evenements"], verif["evenements"])
+            self.assertIs(
+                BV.verifier_journal(chemin, cle=cle,
+                                    ancre_path=ancre)["ok"], True)
+            # redémarrage sur même journal + ancre : continue la chaîne
+            avant = b.auditer()
+            b2 = BV.BoucleVerification(journal_path=chemin, audit_key=cle,
+                                       ancre_path=ancre)
+            self.assertIs(b2.verifier_journal()["ok"], True)
+            self.assertEqual(b2.auditer()["empreinte"], avant["empreinte"])
+            b2.proposer("jouer case:1", "commande-console")
+            verif2 = b2.verifier_journal()
+            self.assertIs(verif2["ok"], True, verif2)
+            self.assertEqual(verif2["evenements"], avant["evenements"] + 1)
+            contenu2 = json.loads(ancre.read_text(encoding="utf-8"))
+            self.assertEqual(contenu2["tete"], verif2["tete"])
+            self.assertEqual(contenu2["evenements"], verif2["evenements"])
+            self.assertIs(b2.verifier_rejeu()["identique"], True)
+            lignes_orig = chemin.read_text(encoding="utf-8")
+            ancre_orig = ancre.read_text(encoding="utf-8")
+            # remplacement complet du journal par une chaîne HMAC valide
+            chemin_autre = tmp_p / "autre.jsonl"
+            autre = BV.BoucleVerification(journal_path=chemin_autre,
+                                          audit_key=cle)
+            autre.proposer("jouer case:2", "commande-console")
+            chemin.write_text(chemin_autre.read_text(encoding="utf-8"),
+                              encoding="utf-8")
+            r_remp = BV.verifier_journal(chemin, cle=cle, ancre_path=ancre)
+            self.assertIs(r_remp["ok"], False, r_remp)
+            self.assertEqual(r_remp["refus"]["code"], "AUDIT_ALTERE")
+            self.assertEqual(r_remp["refus"]["cause"], "ANCRE_DIVERGENTE")
+            # altération de l'ancre (tête modifiée) -> divergence
+            chemin.write_text(lignes_orig, encoding="utf-8")
+            obj_a = json.loads(ancre_orig)
+            obj_a["tete"] = "0" * 64
+            ancre.write_text(json.dumps(obj_a), encoding="utf-8")
+            r_ancre_alt = BV.verifier_journal(chemin, cle=cle,
+                                              ancre_path=ancre)
+            self.assertIs(r_ancre_alt["ok"], False, r_ancre_alt)
+            self.assertEqual(r_ancre_alt["refus"]["code"], "AUDIT_ALTERE")
+            self.assertEqual(r_ancre_alt["refus"]["cause"],
+                             "ANCRE_DIVERGENTE")
+            # ancre malformée puis absente -> ANCRE_INVALIDE
+            ancre.write_text("{pas json", encoding="utf-8")
+            r_ancre_bad = BV.verifier_journal(chemin, cle=cle,
+                                              ancre_path=ancre)
+            self.assertIs(r_ancre_bad["ok"], False, r_ancre_bad)
+            self.assertEqual(r_ancre_bad["refus"]["code"], "ANCRE_INVALIDE")
+            ancre.unlink()
+            r_ancre_abs = BV.verifier_journal(chemin, cle=cle,
+                                              ancre_path=ancre)
+            self.assertIs(r_ancre_abs["ok"], False, r_ancre_abs)
+            self.assertEqual(r_ancre_abs["refus"]["code"], "ANCRE_INVALIDE")
+            self.assertEqual(r_ancre_abs["refus"]["cause"], "ANCRE_ABSENTE")
+            # instance avec ancre absente -> écriture refusée nommée
+            b_abs = BV.BoucleVerification(journal_path=chemin, audit_key=cle,
+                                          ancre_path=ancre)
+            with self.assertRaises(BV.Refus) as ctx:
+                b_abs.proposer("jouer case:0", "commande-console")
+            self.assertEqual(ctx.exception.code, "ANCRE_INVALIDE")
+            # altération d'un événement du journal -> refusée
+            chemin.write_text(lignes_orig, encoding="utf-8")
+            ancre.write_text(ancre_orig, encoding="utf-8")
+            lignes = lignes_orig.splitlines()
+            rec0 = json.loads(lignes[0])
+            rec0["resultat"]["ok"] = not rec0["resultat"]["ok"]
+            lignes[0] = BV._canon_ann(rec0)
+            p_alt = tmp_p / "alt_event.jsonl"
+            p_alt.write_text("\n".join(lignes) + "\n", encoding="utf-8")
+            r_alt = BV.verifier_journal(p_alt, cle=cle, ancre_path=ancre)
+            self.assertIs(r_alt["ok"], False, r_alt)
+            self.assertEqual(r_alt["refus"]["code"], "AUDIT_ALTERE")
+            self.assertEqual(r_alt["refus"]["cause"], "HASH_INVALIDE")
+
+    def test_hmac_ancre_json_strict_et_fichiers_tmpdir(self):
+        avant_racine = sorted(p.name for p in RACINE.iterdir())
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {BV.ENV_AUDIT_KEY: ""}):
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            ancre = tmp_p / "ancre.json"
+            cle = "1234567890abcdef1234567890abcdef" * 2
+            b = BV.BoucleVerification(journal_path=chemin, audit_key=cle,
+                                      ancre_path=ancre)
+            self._scenario_persistant(b)
+
+            def rejette(c):
+                raise ValueError(f"constante non stricte : {c}")
+
+            for cible in (chemin, ancre):
+                for ligne in cible.read_text(
+                        encoding="utf-8").splitlines():
+                    json.loads(ligne, parse_constant=rejette)
+            noms = sorted(p.name for p in tmp_p.iterdir())
+            self.assertEqual(noms, ["ancre.json", "audit.jsonl"])
+            res = BV.verifier_journal(chemin, cle=cle, ancre_path=ancre)
+            self.assertIs(res["ok"], True, res)
+            json.loads(json.dumps(res, allow_nan=False),
+                       parse_constant=rejette)
+            self.assertEqual(sorted(p.name for p in tmp_p.iterdir()),
+                             ["ancre.json", "audit.jsonl"])
+        self.assertEqual(sorted(p.name for p in RACINE.iterdir()),
+                         avant_racine)
 
 
 if __name__ == "__main__":

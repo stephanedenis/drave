@@ -48,3 +48,8 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 
 - C4c : encodeur bruité 1,0=1,0 ; interpréteur stratifié capacité 1,0=1,0, action sem 0,7857, action 12 0,6071 (négatif) ; politique famille 0,65 vs NB 0,70, acte final 0,70 vs 0,55 ; 12 tests 5,2 s.
 - Porte 79 tests, 9,51 s. Prochaine vague : backlog I13 + corpus réel/générateur sémantique/Audit HMAC externe.
+
+## Vague 7 livrée (17/12 18 h 50)
+
+- C6d audit HMAC/ancre externe (13 tests, 8/8 tampering + 12/12 HMAC/ancre), C2d contrats exécutables (211 contrôles, 12/12 actions, 52/52 refus, 10 tests), C3d corpus réel 90 docs/540 surfaces/1519 vocab (7 tests).
+- Fiche backlog I13 + phase I5 ; porte 93 tests, 14,33 s. Reste optionnel : décodeur appris/gold humain/tête DRVM si torch/B13-T15.

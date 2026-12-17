@@ -73,6 +73,31 @@
   synthétique, décodeur symbolique, pas de tête DRVM.
 - Porte Interlingua : **79 tests verts**, 9,51 s ; total 8 modules de tests.
 
+## Vague 7 livrée (17/12 18 h 50)
+
+- **C6d audit HMAC + ancre externe** : `BoucleVerification(..., audit_key/hmac_key, ancre_path)` ;
+  HMAC-SHA256(`prev_hash|canon(evt sans hmac)`), clé jamais écrite, ancre JSON 0600 atomique ;
+  refus `AUDIT_HMAC_INVALIDE`/`AUDIT_CLE_INVALIDE`/`ANCRE_INVALIDE`/`AUDIT_ALTERE` ;
+  **13 tests** (0,44 s), tampering chaîne 8/8 + contrôles HMAC/ancre 12/12, 13 événements
+  (chaîne 21 854 o, HMAC 22 816 o, ancre 154 o) ; limite restante : pas de signature
+  asymétrique/rotation de clé, clé/ancre à conserver hors journal.
+- **C2d contrats exécutables** : `verifier_contrat_executable`/`conformite_executable` exécutent
+  **12/12 actions** via `Executeur` (12/12 effets observés, **52/52 refus** permission/params/
+  état/confirmation, surfaces 90/90 + 18/18 validations, interaction 18/18 transitions,
+  **3/3 négatifs falsifiés détectés**) = **211 contrôles exécutés** (0,13 s) ; déclaratif 148
+  contrôles conservé ; **10 tests** (0,79 s) ; limites : états minimaux, effets codés, pas de
+  preuve formelle.
+- **C3d corpus réel** : 3 classes réelles équilibrées (littérature `corpus_fr_litterature.txt`
+  200 lignes, théorie/méthode 8+8 fichiers docs, technique/implantation 8 fichiers) → **90 docs**
+  (30/classe, 4 112 mots, 20–79/doc), **540 surfaces** 6 formats + 540 bruitées, provenance
+  exacte, vocabulaire unique **1 519 vs 133** (jouet, 11,4×), sonde classe **0,8512**, permutées
+  0,0883 (chute 0,763), corpus permuté équilibré 0,0685 (chute 0,783), neutre 0,3333, fuite=0,
+  bruit gold conservé ; **7 tests** (3,65 s) ; limites : extraits bornés, 3 classes, rendus
+  `formats.rendre`, bruit synthétique, pas de T15/B13/humain.
+- **Porte Interlingua** : **93 tests verts**, 14,33 s ; 9 modules de tests ; 11 JSON stricts.
+- **Backlog I13** : fiche [`I13-interlingua-semantique.md`](../docs/pilotage/backlog/I13-interlingua-semantique.md),
+  phase I5 dans Programme I, index 13 fiches, frontière A6.2/I13/N2/N4.
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6

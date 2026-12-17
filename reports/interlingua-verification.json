@@ -20,7 +20,8 @@
    "auditer",
    "rejouer",
    "verifier_rejeu",
-   "verifier_journal"
+   "verifier_journal",
+   "ancrer"
   ],
   "cpu_only": true,
   "modele_natif_branche": false,
@@ -49,12 +50,20 @@
   "octets_journal_persistant": 21854,
   "tempering_detectes": 8,
   "tempering_total": 8,
-  "temps_audit_persistant_s": 0.1222,
-  "temps_s": 0.4787,
+  "evenements_journal_hmac": 13,
+  "octets_journal_hmac": 22816,
+  "octets_ancre": 154,
+  "hmac_actif": true,
+  "ancre_active": true,
+  "hmac_ancre_controles_justes": 12,
+  "hmac_ancre_controles_total": 12,
+  "temps_hmac_ancre_s": 0.0999,
+  "temps_audit_persistant_s": 0.2315,
+  "temps_s": 0.6155,
   "temps_par_surface_s": {
-   "console": 0.1487,
-   "api_http": 0.1005,
-   "ui": 0.1004
+   "console": 0.1605,
+   "api_http": 0.1088,
+   "ui": 0.1071
   }
  },
  "controles_negatifs": {
@@ -89,7 +98,9 @@
    "ecriture": "append O_APPEND + fsync par événement",
    "verrou": "flock exclusif en écriture, partagé en lecture",
    "chainage": "hash = sha256(prev_hash + canon(evt)); premiere ligne ancree prev_hash='genesis'",
-   "secrets": "champs jeton/token/secret* retires avant écriture"
+   "hmac": "hmac = HMAC-SHA256(cle, prev_hash + '|' + canon(record sans hmac)) ; optionnel",
+   "ancre": "JSON 0600 ecrit atomiquement (temp+fsync+os.replace) : schema, version, tete, evenements, mode",
+   "secrets": "champs jeton/token/secret* et cle HMAC jamais ecrits"
   },
   "chiffres": {
    "evenements": 13,
@@ -100,10 +111,10 @@
    "rejeu_identique_avant_apres": true,
    "tempering_detectes": 8,
    "tempering_total": 8,
-   "temps_ecriture_s": 0.0166,
-   "temps_verification_s": 0.0048,
-   "temps_redemarrage_s": 0.0186,
-   "temps_total_s": 0.1222
+   "temps_ecriture_s": 0.0181,
+   "temps_verification_s": 0.005,
+   "temps_redemarrage_s": 0.0199,
+   "temps_total_s": 0.2315
   },
   "controles_negatifs": {
    "MODIFICATION": true,
@@ -116,10 +127,56 @@
    "REMPLACEMENT_ANCRE": true,
    "AUCUN_JETON": true
   },
+  "hmac_ancre": {
+   "schema": "drave.boucle.audit.hmac_ancre",
+   "version": 1,
+   "format": {
+    "hmac": "hmac = HMAC-SHA256(cle, prev_hash + '|' + canon(record sans hmac))",
+    "cle": "audit_key/hmac_key (str|bytes), audit_key_path, ou DRAVE_AUDIT_HMAC_KEY",
+    "ancre": "JSON 0600 ecrit atomiquement (temp+fsync+os.replace) : schema, version, tete, evenements, mode",
+    "mise_a_jour": "a chaque evenement et sur demande ancrer()",
+    "secrets": "cle HMAC jamais ecrite dans journal, evenements, ancre ou rapport"
+   },
+   "chiffres": {
+    "evenements": 13,
+    "octets_journal": 22816,
+    "octets_moyen_evenement": 1755.1,
+    "octets_ancre": 154,
+    "ancre_evenements": 13,
+    "ancre_mode": "hmac",
+    "permissions_journal_octales": "0o600",
+    "permissions_ancre_octales": "0o600",
+    "hmac_actif": true,
+    "ancre_active": true,
+    "rejeu_identique_avant_apres": true,
+    "controles_justes": 12,
+    "controles_total": 12,
+    "temps_ecriture_s": 0.0207,
+    "temps_verification_s": 0.0034,
+    "temps_redemarrage_s": 0.0208,
+    "temps_total_s": 0.0999
+   },
+   "controles_negatifs": {
+    "HMAC_ECRIT": true,
+    "HMAC_VERIFIE": true,
+    "CLE_HORS_JOURNAL": true,
+    "HMAC_MAUVAISE_CLE": true,
+    "HMAC_CLE_ABSENTE": true,
+    "HMAC_ALTERATION": true,
+    "ANCRE_ECRITE": true,
+    "ANCRE_VERIFIEE": true,
+    "ANCRE_ALTEREE": true,
+    "ANCRE_ABSENTE": true,
+    "REMPLACEMENT_COMPLET_ANCRE": true,
+    "ANCRE_REDEMARRAGE": true
+   },
+   "ok": true
+  },
   "limites": [
-   "aucune signature asymetrique ni HMAC externe : un attaquant avec acces ecriture+lecture peut recalculer toute la chaine",
+   "pas de signature asymetrique ; HMAC-SHA256 et ancre externe sont optionnels",
+   "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
    "securite locale par permissions 0600 et verrou flock uniquement",
-   "remplacement complet par une chaine valide detectable seulement avec une ancre/empreinte de tete attendue stockee hors journal",
+   "l'ancre externe doit etre conservee hors du journal ; sans ancre_path, mode chaine simple documente",
    "les jetons retires sont re-derivables du journal pour le rejeu deterministe, donc non cryptographiquement absents",
    "pas de coordination multi-processus au-dela du flock par ecriture"
   ],
@@ -128,8 +185,10 @@
  "limites": [
   "qualification symbolique (registre capacites + schema), pas une preuve formelle",
   "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
-  "journal persistant 0600 chaine par hash (sha256) sans signature asymetrique ni HMAC externe ; jeton retire du fichier mais re-derivable pour le rejeu",
-  "remplacement complet du journal detectable seulement avec une ancre/empreinte de tete externe",
+  "HMAC-SHA256 et ancre externe optionnels disponibles ; pas de signature asymetrique",
+  "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
+  "securite locale 0600/flock uniquement ; sans ancre_path, mode chaine simple",
+  "remplacement complet du journal detectable seulement si l'ancre externe est conservee hors journal",
   "client de traduction factice injecte, aucun appel reseau",
   "3 capacites / 12 actions / 3 surfaces seulement"
  ],
@@ -138,6 +197,7 @@
   "si un handler produit un effet non verifie independamment du handler lui-meme",
   "si l'empreinte de proposition omettait un champ modifiable apres qualification",
   "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise",
-  "si un attaquant reecrit toute la chaine et que l'ancre de tete n'est pas conservee hors du fichier"
+  "si la cle HMAC ou l'ancre externe sont stockees avec un acces ecriture partage",
+  "si un attaquant reecrit toute la chaine et l'ancre sans que l'ancre soit conservee hors du fichier"
  ]
 }

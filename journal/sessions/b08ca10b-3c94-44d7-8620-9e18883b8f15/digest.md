@@ -767,3 +767,225 @@ cla
 … [800 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Test des validations de surfaces et du rejet de corps invalides
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import formats as F\nfor f in F.charger_registre()[\"formats\"]:\n    fid=f[\"id\"]\n    for corps in ({}, {\"titre\": 123}, {\"titre\":\"t\"}):\n        r=F.rendre(corps, fid)\n        print … [323 caractères tronqués]`
+
+  ```
+console-texte {} False CORPS_INVALIDE
+console-texte {'titre': 123} False CORPS_INVALIDE
+console-texte {'titre': 't'} False CORPS_INVALIDE
+  lire '' False FORMAT_ILLISIBLE
+  lire '<>' False FORMAT_ILLISIBLE
+  lire '{"x":1}' False FORMAT_ILLISIBLE
+  lire 'a,b' False FORMAT_ILLISIBLE
+html {} False CORPS_INVALIDE
+html {'titre': 123} False CORPS_INVALIDE
+html {'titre': 't'} False CORPS_INVALIDE
+  lire '' False FORMAT_ILLISIBLE
+  lire '<>' False FORMAT_ILLISIBLE
+  lire '{"x":1}' False FORMAT_ILLISIBLE
+  lire 'a,b' False FORMAT_ILLISIBLE
+json-rsn {} False CORPS_INVALIDE
+json-rsn {'titre': 123} False CORPS_INVALIDE
+json-rsn {'titre': 't'} False CORPS_INVALIDE
+  lire '' False FORMAT_ILLISIBLE
+  lire '<>' False FORMAT_ILLISIBLE
+  lire '{"x":1}' False CORPS_INVALIDE
+  lire 'a,b' False FORMAT_ILLISIBLE
+markdown {} False CORPS_INVALIDE
+markdown {'titre': 123} False CORPS_INVALIDE
+markdown {'titre': 't'} False CORPS_INVALIDE
+  lire '' False FORMAT_ILLISIBLE
+  lire '<>' False FORMAT_ILLISIBLE
+  lire '{"x":1}' False FORMAT_ILLISIBLE
+  lire 'a,b' False FORMAT_ILLISIBLE
+xml {} False CORPS_INVALIDE
+xml {'titre': 123} False CORPS_INVALIDE
+xml {'titre': 't'} False CORPS_INVALIDE
+  lire '' False FORMAT_
+… [372 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Merci de finaliser vite C2d : ajoute conformité exécutable dans contrats_modules.py + test/rapport/JSON, lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer.
+
+### 🤖 Assistant
+
+⏵ Ajout de la conformité exécutable dans contrats_modules.py
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/contrats_modules.py\")\ns = p.read_text(encoding=\"utf-8\")\ns = s.replace(\"import dataclasses\\nimport json\", \"import copy\\nimport dataclasses\\nimport json … [2278 caractères tronqués]`
+
+  ```
+imports et limites ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/exec_block.py <<'PY'\n# --------------------------------------------------------------------------- conformité exécutable\n\n\ndef _client_faux(texte: str, de: str, vers: str) -> dict:\n    \"\"\"Client de traduction déter … [22746 caractères tronqués]`
+
+  ```
+bloc inséré
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/contrats_modules.py\")\ns = p.read_text(encoding=\"utf-8\")\nold = '''def mesurer() -> dict:\n    \"\"\"Mesure la conformité et son temps d'exécution.\"\"\"\n    … [3500 caractères tronqués]`
+
+  ```
+mesurer ok
+temps 0.144 ok False
+surfaces 90 18 True
+actions 12 4 12 44 52 False
+interaction 18 18 18 True
+neg {'n': 3, 'detectes': 3, 'ok': True, 'details': [{'nom': 'postcondition_falsifiee', 'falsification': 'postcondition remplacée par effet_invente', 'attendu': 'detecte', 'detecte': True, 'preuves': ["postconditions_declarees_divergentes:['effet_invente']!=['pose_symbole']", 'execution_refusee:EFFET_NON_VERIFIABLE', 'scenario_non_refuse:params_invalides:None']}, {'nom': 'precondition_retiree', 'falsification': 'précondition partie_en_cours retirée du module', 'attendu': 'detecte', 'detecte': True, 'preuves': ["preconditions_declarees_divergentes:['case_vide']!=['case_vide', 'partie_en_cours']", 'scenario_non_refuse:params_invalides:None', 'precondition_non_declaree:partie_en_cours (refus PRECONDITION_FAUSSE observé sur partie_terminee)']}, {'nom': 'postcondition_retiree', 'falsification': 'postcondition retirée (liste vide)', 'attendu': 'detecte', 'detecte': True, 'preuves': ['refus_structural:CONTRAT_INVALIDE'], 'note': 'liste vide refusée par la validation déclarative avant exécution'}]}
+ctrl 211
+ACTION NOT OK {'genre': 'action', 'id': 'action-00:morpion.jouer', 'mode': 'exec
+… [8536 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du scénario de paramètres invalides
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import actions as A\nspec={'domaine':'morpion','verbe':'jouer','cible':'case:0','parametres':{'param_inconnu':'1'}}\nprint(A._surfaces(spec))\nprint(A.interpreter(A._surfaces(spec)['commande- … [245 caractères tronqués]`
+
+  ```
+{'commande-console': 'jouer case:0', 'requete-http': '{"cible": "case:0", "domaine": "morpion", "parametres": {"param_inconnu": "1"}, "verbe": "jouer"}', 'evenement-ui': '{"cible": "case:0", "domaine": "morpion", "evenement": "action", "parametres": {"param_inconnu": "1"}, "verbe": "jouer"}'}
+{'schema': 'drave.action', 'version': 1, 'operation': 'interpreter', 'ok': True, 'format': 'commande-console', 'surface': 'jouer case:0', 'corps': {'domaine': 'morpion', 'nature': 'action', 'verbe': 'jouer', 'cible': 'case:0', 'parametres': {}}, 'annotation': {'format': 'commande-console', 'source': 'codec-action', 'confiance': 1.0, 'langue': 'und', 'surface_sha256': '8256beaf393d8e83d0b0224f047b76ce81b1b1b92e3120d9288b6cca8b2d4802'}, 'empreinte': 'c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d', 'candidats': [], 'refus': None, 'trace': [{'etape': 'codec', 'format': 'commande-console'}, {'etape': 'capacite', 'id': 'morpion.jouer'}], 'cout': {'octets': 12}, 'capacite': 'morpion.jouer', 'statut': 'hypothese', 'preconditions': [{'code': 'partie_en_cours', 'description': "la partie n'est pas terminée"}, {'code': 'case_vide', 'description': 'la case cible est vide'}], 'effets': [{
+… [2375 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/interactions/contrats_modules.py\")\ns = p.read_text(encoding=\"utf-8\")\ns = s.replace('''        sc.append({\"nom\": \"params_invalides\", \"mode\": \"interpreteur\",\n     … [3004 caractères tronqués]`
+
+  ```
+patch ok
+temps 0.156 ok True
+actions 12 12 52 52 12 12
+interaction 18 18 3
+neg 3 3 ['postcondition_falsifiee', 'precondition_retiree', 'postcondition_retiree']
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests exécutables et du rendu de rapport
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/tests/interactions/test_contrats_modules.py\")\ns = p.read_text(encoding=\"utf-8\")\nmarker = '''    def test_determinisme_json_strict_et_mesure(self):'''\nnew_tests = '''    … [8374 caractères tronqués]`
+
+  ```
+tests et rapport md patchés
+[stderr]
+test_actions_couvertes_effets_et_refus (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_actions_couvertes_effets_et_refus) ... ok
+test_conformite_complete (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_complete) ... ok
+test_conformite_executable_ok (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_executable_ok) ... ok
+test_determinisme_json_strict_et_mesure (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_determinisme_json_strict_et_mesure) ... ok
+test_executable_determinisme_json_strict_temps (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_executable_determinisme_json_strict_temps) ... FAIL
+test_interlingua_surfaces (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_interlingua_surfaces) ... ok
+test_refus_negatifs (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_refus_negatifs) ... ok
+test_registre_6_12_3_1 (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_registre_6_12_3_1) ... ok
+test_validation_fermee (tools.tests.interactions.test
+… [1489 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path(\"tools/tests/interactions/test_contrats_modules.py\")\ns=p.read_text(encoding=\"utf-8\")\ns=s.replace('self.assertEqual(m[\"distinction\"][\"execute\"], C.conformite_executable.__name … [355 caractères tronqués]`
+
+  ```
+[stderr]
+test_actions_couvertes_effets_et_refus (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_actions_couvertes_effets_et_refus) ... ok
+test_conformite_complete (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_complete) ... ok
+test_conformite_executable_ok (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_executable_ok) ... ok
+test_determinisme_json_strict_et_mesure (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_determinisme_json_strict_et_mesure) ... ok
+test_executable_determinisme_json_strict_temps (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_executable_determinisme_json_strict_temps) ... ok
+test_interlingua_surfaces (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_interlingua_surfaces) ... ok
+test_refus_negatifs (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_refus_negatifs) ... ok
+test_registre_6_12_3_1 (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_registre_6_12_3_1) ... ok
+test_validation_fermee (tools.tests.interactions.test_contrats_modules.TestContrats
+… [323 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du JSON et du rapport, puis porte de validation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, sys\nsys.path.insert(0, \".\")\nfrom tools.interactions import contrats_modules as C\nfrom tools.tests.interactions import test_contrats_modules as T\np=pathlib.Path(\"tools/tests/interactions/test_c … [884 caractères tronqués]`
+
+  ```
+ok True True 0.0383 0.1292
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.792s
+
+OK
+=== PORTE INTERLINGUA — CONFORMITÉ I-8 ===
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 83 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 11 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 83 tests, 10.34 s)
+--- git status ---
+ M reports/interlingua-contrats.json
+ M reports/rapport-interlingua-contrats.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+ M tools/tests/interactions/test_contrats_modules.py
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+--- reports tracked diff ---
+ reports/interlingua-contrats.json                 |   2 +-
+ reports/rapport-interlingua-contrats.md           |  27 +-
+ tools/interactions/boucle_verification.py         | 488 +++++++++++++++++++++-
+ t
+… [193 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale du rapport exécutable et de l'état des fichiers
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Conformité exécutable\\|actions exécutées\\|refus exécutés\\|négatifs falsifiés\\|Limites restantes\\|temps\" reports/rapport-interlingua-contrats.md | head -20 && git diff --name-only -- reports/ && python3 - <<'PY'\nimpor … [398 caractères tronqués]`
+
+  ```
+29:- temps : conformité déclarative 0.0383 s ; exécutable 0.1292 s ; tests 0.82 s
+31:## Conformité exécutable (nouveau)
+34:- actions exécutées réellement via `Executeur` : 12/12
+38:- refus exécutés/refusés : 52/52
+44:- négatifs falsifiés détectés : 3/3
+48:- temps exécutable : 0.1292 s
+reports/interlingua-contrats.json
+reports/interlingua-verification.json
+reports/rapport-interlingua-contrats.md
+top keys executable: True True True 211
+old declaratif controles: 148 12
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --stat -- reports/interlingua-verification.json && git diff --numstat -- reports/interlingua-verification.json && ls -l --time-style=+%H:%M:%S reports/interlingua-verification.json tools/interactions/boucle_verification.py r … [191 caractères tronqués]`
+
+  ```
+reports/interlingua-verification.json | 92 +++++++++++++++++++++++++++++------
+ 1 file changed, 76 insertions(+), 16 deletions(-)
+76	16	reports/interlingua-verification.json
+-rw-r--r--. 1 stephane stephane   6922 18:45:04 reports/interlingua-verification.json
+-rw-r--r--. 1 stephane stephane   4260 18:44:45 reports/rapport-interlingua-contrats.md
+-rw-------. 1 stephane stephane 100597 18:44:14 tools/interactions/boucle_verification.py
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C2d terminé : `verifier_contrat_executable(module, genre, id_attendu, docs)` + `conformite_executable(registre, docs)` ajoutés dans `contrats_modules.py` (API existante intacte, 6 tests anciens verts + 4 nouveaux).\nExécuté : 12/12 act … [1436 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Rendu final du compte rendu C2d
+
+API : `verifier_contrat_executable(module, genre, id_attendu, docs)` et `conformite_executable(registre, docs)` ajoutées, API existante et 6 tests anciens intacts.
+Couverture : 12/12 actions exécutées via `Executeur` (12/12 effets observés), 52/52 refus attendus, surfaces 90/90 fidèles + 18/18 validations, interaction 18/18 transitions exécutées/rejouées, 3/3 négatifs falsifiés détectés, 211 contrôles exécutés.
+Validation : tests 10/10 OK en 0,79 s ; porte Interlingua verte (83 tests, 10,34 s) ; temps exécutable 0,13 s.
+JSON/rapport : section `executable` distincte du déclaratif (`controles=148` conservé), refus, temps et limites restantes documentés.
+Limites : états minimaux, client factice, effets codés dans les handlers, pas de preuve formelle ; incertitudes sur états/params hors échantillon.
+Fichiers : uniquement `contrats_modules.py`, `test_contrats_modules.py`, `rapport-interlingua-contrats.md`, `interlingua-contrats.json` ; aucun commit. (Autres fichiers modifiés observés = session parallèle.)
+

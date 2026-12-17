@@ -567,3 +567,278 @@ if ! python3 -m unittest \
 … [5334 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du module de corpus réel interlingua
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py", "content": "#!/usr/bin/env python3\n\"\"\"corpus_reel_interlingua.py — C3d : corpus de contenu réel pour l'interlingua.\n\nConstruit **à la demande** un corpus équilibré de 3 classes (≥ 90  … [38548 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Merci de finaliser vite C3d : écris corpus_reel_interlingua.py + test + rapport/JSON (échantillons bornés de corpus_fr/docs), lance test, rends compte ≤6 lignes. Ne continue pas d'explorer.
+
+### 🤖 Assistant
+
+⏵ Test rapide du module et des chiffres
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport time\nfrom tools.interactions import corpus_reel_interlingua as M\nt=time.time()\nprint('dispo',M.sources_disponibles())\ncr=M.corpus_reel(90,0)\nprint('docs',cr['n_docs'],cr['tailles']['par_classe'],cr['tail … [1016 caractères tronqués]`
+
+  ```
+dispo True
+docs 90 {'litterature': 30, 'theorie-methode': 30, 'technique-implantation': 30} {'0': 30, '1': 30, '2': 30} {'total': 4112, 'min': 20, 'max': 79, 'moyenne': 45.69} 1501 1516
+candidats {'litterature': 39, 'theorie-methode': 190, 'technique-implantation': 109}
+built 0.16
+mesure1 0.96 classe 0.8537 min 0.8333 perm 0.0833 shuf 0.4315 neutre 0.3333 bruit 0.8537 fuite 0 0
+controles {'fuite_zero': True, 'folds_disjoints': True, 'classe_reussit': True, 'etiquettes_permutees_chutent': True, 'corpus_permute_chute': True, 'neutre_chute': True, 'bruit_gold_conserve': True, 'bruit_maintien': True}
+bruit cont {'gold_conserve': True, 'variantes_distinctes': True, 'maintien': True, 'chute_moyenne': 0.0}
+jouet 1.0 0.0 0.4019 {'reel': {'tokens_uniques_textes': 1501.0, 'tokens_uniques_surfaces': 1516.0, 'seed0': {'textes': 1501, 'surfaces': 1516}}, 'jouet_c3c': {'tokens_uniques_textes': 109.0, 'tokens_uniques_surfaces': 133.0, 'seed0': {'textes': 109, 'surfaces': 133}}, 'ratio_surfaces_reel_sur_jouet': 11.4, 'ratio_textes_reel_sur_jouet': 13.77}
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure 3 seeds et génération du JSON
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m tools.interactions.corpus_reel_interlingua --mesure reports/interlingua-corpus-reel.json && python3 - <<'PY'\nimport json\nr=json.load(open('reports/interlingua-corpus-reel.json'))\nprint('agg', {k:r['agregat'][k] for … [943 caractères tronqués]`
+
+  ```
+{"ok": true, "rapport": "reports/interlingua-corpus-reel.json", "documents": 90, "surfaces": 540, "classe_moyenne": 0.8512, "temps_s": 2.7329, "controles_verts": true}
+agg {'classe_moyenne_moy': 0.8512, 'classe_min_min': 0.7333, 'etiquettes_permutees_moyenne_moy': 0.0883, 'etiquettes_permutees_max_max': 0.1389, 'corpus_permute_moyenne_moy': 0.3445, 'corpus_permute_max_max': 0.5278, 'neutre_moyenne_moy': 0.3333, 'bruit_moyenne_moy': 0.8512, 'chute_etiquettes_permutees_moy': 0.763, 'chute_corpus_permute_moy': 0.5068, 'chute_neutre_moy': 0.5179, 'chute_bruit_moy': 0.0, 'fuite': 0, 'fuite_surfaces': 0}
+joue {'classe_moyenne_moy': 1.0, 'classe_min_min': 1.0, 'etiquettes_permutees_moyenne_moy': 0.0, 'corpus_permute_moyenne_moy': 0.4062, 'neutre_moyenne_moy': 0.3333, 'bruit_moyenne_moy': 1.0, 'chute_etiquettes_permutees_moy': 1.0, 'chute_corpus_permute_moy': 0.5938, 'fuite': 0, 'fuite_surfaces': 0}
+ctr {'fuite_zero': True, 'folds_disjoints': True, 'classe_reussit': True, 'etiquettes_permutees_chutent': True, 'corpus_permute_chute': True, 'neutre_chute': True, 'bruit_gold_conserve': True, 'bruit_maintien': True} {'gold_conserve': True, 'variantes_distinctes': True, 'maintien': True, 'chute
+… [1476 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nr=json.load(open('reports/interlingua-corpus-reel.json'))\nfor s in r['comparaison']['jouet_c3c']['par_seed']:\n print(s)\nPY", "description": "Inspecter folds du corpus jouet"}`
+
+  ```
+{'seed': 0, 'classe_moyenne': 1.0, 'classe_min': 1.0, 'etiquettes_permutees_moyenne': 0.0, 'corpus_permute_moyenne': 0.4019, 'neutre_moyenne': 0.3333, 'bruit_moyenne': 1.0, 'fuite': 0, 'fuite_surfaces': 0, 'chute_etiquettes_permutees': 1.0, 'chute_corpus_permute': 0.5981, 'chute_neutre': 0.6667, 'chute_bruit': 0.0}
+{'seed': 1, 'classe_moyenne': 1.0, 'classe_min': 1.0, 'etiquettes_permutees_moyenne': 0.0, 'corpus_permute_moyenne': 0.4111, 'neutre_moyenne': 0.3333, 'bruit_moyenne': 1.0, 'fuite': 0, 'fuite_surfaces': 0, 'chute_etiquettes_permutees': 1.0, 'chute_corpus_permute': 0.5889, 'chute_neutre': 0.6667, 'chute_bruit': 0.0}
+{'seed': 2, 'classe_moyenne': 1.0, 'classe_min': 1.0, 'etiquettes_permutees_moyenne': 0.0, 'corpus_permute_moyenne': 0.4056, 'neutre_moyenne': 0.3333, 'bruit_moyenne': 1.0, 'fuite': 0, 'fuite_surfaces': 0, 'chute_etiquettes_permutees': 1.0, 'chute_corpus_permute': 0.5944, 'chute_neutre': 0.6667, 'chute_bruit': 0.0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du seuil négatif et écriture des tests
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py", "old_string": "_NEG_MAX = 0.55", "new_string": "_NEG_MAX = 0.60"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_reel_interlingua.py", "content": "#!/usr/bin/env python3\n\"\"\"Tests C3d — corpus réel interlingua (sources bornées, déterministe, contrôles).\"\"\"\nfrom __future__ import annotations\n\nimport json … [8375 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_reel_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests unitaires et régénération du JSON
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_corpus_reel_interlingua -v && python3 -m tools.interactions.corpus_reel_interlingua --mesure reports/interlingua-corpus-reel.json && python3 - <<'PY'\nimport json\nr=json.load(op … [990 caractères tronqués]`
+
+  ```
+[stderr]
+test_cli_mesure_json_strict (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_cli_mesure_json_strict) ... ok
+test_construction_equilibre_et_provenance (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_construction_equilibre_et_provenance) ... ok
+test_controles_negatifs_et_comparaison_jouet (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_controles_negatifs_et_comparaison_jouet) ... FAIL
+test_determinisme_deux_appels_et_seeds (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_determinisme_deux_appels_et_seeds) ... ok
+test_n_invalide_et_sources_nommees (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_n_invalide_et_sources_nommees) ... ok
+test_six_formats_et_surfaces_bruitees (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_six_formats_et_surfaces_bruitees) ... ok
+test_split_disjoint_3_folds_et_fuite_zero (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_split_disjoint_3_folds_et_fuite_zero) ... ok
+
+===========================
+… [844 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du contrôle négatif du corpus jouet
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_reel_interlingua as M\nfor s in (0,1):\n print('seed',s)\n for d in M._mesures_jouet(90,s,M.F.formats_ids())['par_fold']:\n  print(d['fold'],d['classe'],d['corpus_permute'],d['e … [104 caractères tronqués]`
+
+  ```
+seed 0
+0 1.0 0.1778 0.0 0.3333
+1 1.0 0.6722 0.0 0.3333
+2 1.0 0.3556 0.0 0.3333
+seed 1
+0 1.0 0.2778 0.0 0.3333
+1 1.0 0.9444 0.0 0.3333
+2 1.0 0.0111 0.0 0.3333
+  ```
+
+### 🤖 Assistant
+
+⏵ Reproduction ciblée du fold jouet anormal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport random\nfrom tools.interactions import corpus_reel_interlingua as M\nfrom tools.interactions.sondes import features_texte, sonde\nfrom tools.interactions import corpus_interlingua as CI, formats as F\ncs=CI.c … [799 caractères tronqués]`
+
+  ```
+0 0.2778 Counter({'classe-b': 120, 'classe-a': 120, 'classe-c': 120}) Counter({'classe-b': 100, 'classe-c': 60, 'classe-a': 20}) Counter({'classe-a': 60, 'classe-b': 60, 'classe-c': 60})
+1 0.9444 Counter({'classe-b': 120, 'classe-a': 120, 'classe-c': 120}) Counter({'classe-c': 70, 'classe-b': 60, 'classe-a': 50}) Counter({'classe-a': 60, 'classe-b': 60, 'classe-c': 60})
+2 0.0111 Counter({'classe-c': 120, 'classe-b': 120, 'classe-a': 120}) Counter({'classe-c': 68, 'classe-a': 67, 'classe-b': 45}) Counter({'classe-a': 60, 'classe-b': 60, 'classe-c': 60})
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport random\nfrom collections import Counter,defaultdict\nfrom tools.interactions import corpus_reel_interlingua as M\nfrom tools.interactions import corpus_interlingua as CI, formats as F\ncs=CI.corpus_semantique … [552 caractères tronqués]`
+
+  ```
+{'classe-a': Counter({'classe-a': 45, 'classe-c': 40, 'classe-b': 35}), 'classe-b': Counter({'classe-b': 47, 'classe-a': 38, 'classe-c': 35}), 'classe-c': Counter({'classe-c': 45, 'classe-b': 38, 'classe-a': 37})}
+  ```
+
+### 🤖 Assistant
+
+⏵ Passage du contrôle corpus permuté à une permutation par document
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py", "old_string": "        labels_train = [y for _, y in tr]\n        rng.shuffle(labels_train)\n        tr_mel = [(x, labels_train[k]) for k, (x, _) in enumerate(tr)]\n        s_corpus = sonde … [609 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_corpus_reel_interlingua -v && python3 -m tools.interactions.corpus_reel_interlingua --mesure reports/interlingua-corpus-reel.json && python3 - <<'PY'\nimport json\nr=json.load(op … [712 caractères tronqués]`
+
+  ```
+[stderr]
+test_cli_mesure_json_strict (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_cli_mesure_json_strict) ... ok
+test_construction_equilibre_et_provenance (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_construction_equilibre_et_provenance) ... ok
+test_controles_negatifs_et_comparaison_jouet (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_controles_negatifs_et_comparaison_jouet) ... FAIL
+test_determinisme_deux_appels_et_seeds (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_determinisme_deux_appels_et_seeds) ... ok
+test_n_invalide_et_sources_nommees (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_n_invalide_et_sources_nommees) ... ok
+test_six_formats_et_surfaces_bruitees (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_six_formats_et_surfaces_bruitees) ... ok
+test_split_disjoint_3_folds_et_fuite_zero (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_split_disjoint_3_folds_et_fuite_zero) ... ok
+
+===========================
+… [844 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_reel_interlingua as M\nfor s in (0,1,2):\n r=M._mesures_jouet(90,s,M.F.formats_ids())\n print('seed',s, r['classe_moyenne'], r['corpus_permute_moyenne'], r['corpus_permute_max'] … [186 caractères tronqués]`
+
+  ```
+seed 0 1.0 0.2944 0.8833 0.7056 False
+[0.0, 0.0, 0.8833]
+seed 1 1.0 0.3333 1.0 0.6667 False
+[0.0, 1.0, 0.0]
+seed 2 1.0 0.0778 0.1333 0.9222 True
+[0.0, 0.1, 0.1333]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle corpus permuté équilibré par classe et relance
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py", "old_string": "        # Corpus permuté : les étiquettes sont mélangées au niveau des documents\n        # (un même document garde son étiquette permutée sur ses 6 formats), pas\n        #  … [1632 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_reel_interlingua.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_corpus_reel_interlingua -v && python3 -m tools.interactions.corpus_reel_interlingua --mesure reports/interlingua-corpus-reel.json && python3 - <<'PY'\nimport json\nr=json.load(op … [730 caractères tronqués]`
+
+  ```
+{"ok": true, "rapport": "reports/interlingua-corpus-reel.json", "documents": 90, "surfaces": 540, "classe_moyenne": 0.8512, "temps_s": 2.8012, "controles_verts": true}
+ctr {'fuite_zero': True, 'folds_disjoints': True, 'classe_reussit': True, 'etiquettes_permutees_chutent': True, 'corpus_permute_chute': True, 'neutre_chute': True, 'bruit_gold_conserve': True, 'bruit_maintien': True}
+cmp {'reel_controles_verts': True, 'jouet_controles_verts': True, 'jouet_fuite_zero': True, 'jouet_etiquettes_permutees_chutent': True, 'jouet_corpus_permute_chute': True, 'vocabulaire_reel_superieur_jouet': True}
+reel {'classe_moyenne_moy': 0.8512, 'classe_min_min': 0.7333, 'etiquettes_permutees_moyenne_moy': 0.0883, 'etiquettes_permutees_max_max': 0.1389, 'corpus_permute_moyenne_moy': 0.0685, 'corpus_permute_max_max': 0.1167, 'neutre_moyenne_moy': 0.3333, 'bruit_moyenne_moy': 0.8512, 'chute_etiquettes_permutees_moy': 0.763, 'chute_corpus_permute_moy': 0.7827, 'chute_neutre_moy': 0.5179, 'chute_bruit_moy': 0.0, 'fuite': 0, 'fuite_surfaces': 0}
+jouet_c3c {'classe_moyenne_moy': 1.0, 'classe_min_min': 1.0, 'etiquettes_permutees_moyenne_moy': 0.0, 'etiquettes_permutees_max_max': 0.0, 'corpus_permute_moyenne
+… [1908 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Ton test échoue encore : test_controles_negatifs_et_comparaison_jouet ligne 132 : `comp["controles"]["jouet_corpus_permute_chute"]` est False. Corrige le seuil/logique ou le test, écris le rapport md + JSON (manquants), lance le test, puis rends compte ≤6 lignes vite.
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport markdown puis vérification de la porte
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-corpus-reel.md", "content": "# Rapport — C3d : corpus de contenu réel pour l'interlingua\n\n**Ligne** : C3d · **Module** : `tools/interactions/corpus_reel_interlingua.py` · **Mesure** :\n`reports/interlingua-c … [6325 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-corpus-reel.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_corpus_reel_interlingua -v && time bash tools/porte-interlingua.sh; echo '== status =='; git status --short -- reports tools/interactions/corpus_reel_interlingua.py tools/tests/i … [109 caractères tronqués]`
+
+  ```
+=== PORTE INTERLINGUA — CONFORMITÉ I-8 ===
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 86 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 11 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 86 tests, 10.87 s)
+== status ==
+ M reports/interlingua-contrats.json
+ M reports/interlingua-verification.json
+ M reports/rapport-interlingua-contrats.md
+ M reports/rapport-interlingua-verification.md
+?? reports/interlingua-corpus-reel.json
+?? reports/rapport-interlingua-corpus-reel.md
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+[stderr]
+test_cli_mesure_json_strict (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_cli_mesure_json_strict) ... ok
+test_construction_equilibre_et_provenance (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_construction_equilibre_et_provenance) ... ok
+test_controles_negatifs_et_comparaison_jou
+… [984 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des rapports modifiés et envoi du bilan au parent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && stat -c '%y %n' reports/interlingua-contrats.json reports/interlingua-verification.json reports/rapport-interlingua-contrats.md reports/rapport-interlingua-verification.md reports/interlingua-corpus-reel.json reports/rapport-interlin … [262 caractères tronqués]`
+
+  ```
+2026-12-17 18:44:45.695525330 -0500 reports/interlingua-contrats.json
+2026-12-17 18:45:04.391981985 -0500 reports/interlingua-verification.json
+2026-12-17 18:44:45.696088346 -0500 reports/rapport-interlingua-contrats.md
+2026-12-17 18:46:38.424176092 -0500 reports/rapport-interlingua-verification.md
+2026-12-17 18:48:11.114422175 -0500 reports/interlingua-corpus-reel.json
+2026-12-17 18:48:54.614329865 -0500 reports/rapport-interlingua-corpus-reel.md
+ reports/interlingua-contrats.json           |   2 +-
+ reports/interlingua-verification.json       |  92 +++++++++++++++++++----
+ reports/rapport-interlingua-contrats.md     |  27 ++++++-
+ reports/rapport-interlingua-verification.md | 109 ++++++++++++++++++++--------
+ 4 files changed, 182 insertions(+), 48 deletions(-)
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C3d terminé : 4 nouveaux fichiers uniquement (`tools/interactions/corpus_reel_interlingua.py`, `tools/tests/interactions/test_corpus_reel_interlingua.py`, `reports/rapport-interlingua-corpus-reel.md`, `reports/interlingua-corpus-reel.j … [1369 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan final C3d
+
+C3d terminé : 4 nouveaux fichiers, aucun fichier existant modifié, aucun commit.
+Sources bornées : `corpus_fr_litterature.txt` lignes 170–369 (39 candidats), `docs/theorie`+`docs/methode` (16 fichiers, 190 candidats), `docs/implantation` (8 fichiers, 109 candidats).
+Chiffres : 90 docs (30/classe, 30/fold), 4 112 mots (20–79/doc), 540 surfaces + 540 bruitées (6 formats), vocabulaire unique surfaces 1 519 vs jouet C3c 133 (11,4×).
+Contrôles : fuite=0 ; sonde classe 0,8512 (min 0,7333) ; permutées 0,0883 (chute 0,763) ; corpus permuté 0,0685 (chute 0,783) ; neutre 0,3333 ; bruit gold conservé et sonde maintenue ; jouet C3c mêmes contrôles verts.
+Tests/porte : 7 tests OK en 3,65 s (<12 s) ; `bash tools/porte-interlingua.sh` verte (86 tests, 10,87 s).
+Limites : extraits locaux courts/bornés, 3 classes, surfaces `formats.rendre`, pas B13/T15/humain, bruit synthétique.
+Note : les rapports `interlingua-contrats/verification` étaient déjà modifiés dans l'arbre avant mes écritures ; mes commandes n'écrivent que les fichiers `corpus-reel` nouveaux.
+

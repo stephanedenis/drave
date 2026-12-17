@@ -26,7 +26,26 @@ manquants → refus nommés (`MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVA
 - interlingua : 6/6 formats
   (objet ↔ projection RSN équivalents, surface ré-encodée fidèle)
 - négatifs : 11/11 refus attendus obtenus
-- temps : conformité 0.0403 s ; tests 0.1211 s
+- temps : conformité déclarative 0.0383 s ; exécutable 0.1292 s ; tests 0.82 s
+
+## Conformité exécutable (nouveau)
+Section `executable` (schéma `drave.contrats.conformite_executable`, `mode=execute`) distincte des
+chiffres déclaratifs ci-dessus (clés de premier niveau) :
+- actions exécutées réellement via `Executeur` : 12/12
+  (3 capacités), conformes 12/12
+- effets/postconditions observés : 12/12
+  (12/12 codes)
+- refus exécutés/refusés : 52/52
+  (permission absente, params invalides, état/précondition invalide, confirmation/client)
+- surfaces : 90/90 fidèles
+  (encode→decode), 18/18 validations refusées
+- interaction : 18/18 transitions exécutées,
+  18/18 rejouées identiquement
+- négatifs falsifiés détectés : 3/3
+  (postcondition falsifiée par exécution, précondition retirée par refus observé non déclaré,
+  postcondition vidée par validation déclarative)
+- contrôles exécutés : 211
+- temps exécutable : 0.1292 s
 
 ## Contrôles négatifs
 | contrôle | attendu | obtenu | refusé |
@@ -48,11 +67,15 @@ manquants → refus nommés (`MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVA
 - modules existants encapsulés, aucun nouveau format ni nouvelle action
 - la conformité mesure le corpus à seed fixe (15 docs × 6 formats)
 - les transitions d'interaction sont déclaratives et couvrent les traces du corpus
+- conformité exécutable : échantillon de scénarios sur états de test minimaux (pas une preuve formelle)
+- les effets observés sont les codes codés dans les handlers (pose_symbole, resultat_calcule, texte_cible)
 
 ## Ce qui pourrait être faux
 - un format plus permissif pourrait rendre un corps identique sans être fidèle au sens
-- les préconditions/effets ne sont pas exécutés : seule leur déclaration est vérifiée
+- malgré la conformité exécutable, pré/postconditions restent des codes des handlers (pas de preuve formelle)
 - une trace hors corpus pourrait emprunter une transition non déclarée
+- un handler peut vérifier un effet codé sans garantir le sens réel de l'action (client factice)
+- des paramètres ou états hors de l'échantillon exécuté pourraient contourner une précondition non testée
 
 ## Fichiers
 `tools/interactions/contrats_modules.py`, `tools/tests/interactions/test_contrats_modules.py`,

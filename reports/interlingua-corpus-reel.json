@@ -1,0 +1,1197 @@
+{
+  "schema": "drave.corpus.interlingua.corpus_reel",
+  "version": 1,
+  "n": 90,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "classes": [
+    "litterature",
+    "theorie-methode",
+    "technique-implantation"
+  ],
+  "formats": [
+    "console-texte",
+    "html",
+    "json-rsn",
+    "markdown",
+    "xml",
+    "csv"
+  ],
+  "sources": {
+    "litterature": {
+      "motifs": [
+        "data/corpus_fr_litterature.txt"
+      ],
+      "bornes": {
+        "debut": 170,
+        "limite_lignes": 200,
+        "fichiers_max_par_motif": 1
+      },
+      "fichiers": [
+        {
+          "source": "data/corpus_fr_litterature.txt",
+          "lignes_lues": 200,
+          "ligne_debut": 170,
+          "ligne_fin": 369,
+          "candidats": 39
+        }
+      ],
+      "candidats": 39
+    },
+    "theorie-methode": {
+      "motifs": [
+        "docs/theorie/*.md",
+        "docs/methode/*.md"
+      ],
+      "bornes": {
+        "debut": 1,
+        "limite_lignes": 150,
+        "fichiers_max_par_motif": 8
+      },
+      "fichiers": [
+        {
+          "source": "docs/theorie/architecture-native.md",
+          "lignes_lues": 131,
+          "ligne_debut": 1,
+          "ligne_fin": 131,
+          "candidats": 11
+        },
+        {
+          "source": "docs/theorie/carte.md",
+          "lignes_lues": 81,
+          "ligne_debut": 1,
+          "ligne_fin": 81,
+          "candidats": 2
+        },
+        {
+          "source": "docs/theorie/contrat-bloc-langue.md",
+          "lignes_lues": 150,
+          "ligne_debut": 1,
+          "ligne_fin": 150,
+          "candidats": 10
+        },
+        {
+          "source": "docs/theorie/deux-entropies.md",
+          "lignes_lues": 136,
+          "ligne_debut": 1,
+          "ligne_fin": 136,
+          "candidats": 22
+        },
+        {
+          "source": "docs/theorie/genealogie-des-langues.md",
+          "lignes_lues": 150,
+          "ligne_debut": 1,
+          "ligne_fin": 150,
+          "candidats": 24
+        },
+        {
+          "source": "docs/theorie/glossaire.md",
+          "lignes_lues": 129,
+          "ligne_debut": 1,
+          "ligne_fin": 129,
+          "candidats": 17
+        },
+        {
+          "source": "docs/theorie/histoire.md",
+          "lignes_lues": 78,
+          "ligne_debut": 1,
+          "ligne_fin": 78,
+          "candidats": 8
+        },
+        {
+          "source": "docs/theorie/interactions-modules.md",
+          "lignes_lues": 150,
+          "ligne_debut": 1,
+          "ligne_fin": 150,
+          "candidats": 17
+        },
+        {
+          "source": "docs/methode/chantier-autonome.md",
+          "lignes_lues": 112,
+          "ligne_debut": 1,
+          "ligne_fin": 112,
+          "candidats": 8
+        },
+        {
+          "source": "docs/methode/contexte.md",
+          "lignes_lues": 96,
+          "ligne_debut": 1,
+          "ligne_fin": 96,
+          "candidats": 14
+        },
+        {
+          "source": "docs/methode/continuite.md",
+          "lignes_lues": 134,
+          "ligne_debut": 1,
+          "ligne_fin": 134,
+          "candidats": 12
+        },
+        {
+          "source": "docs/methode/echantillonnage-vdc.md",
+          "lignes_lues": 52,
+          "ligne_debut": 1,
+          "ligne_fin": 52,
+          "candidats": 4
+        },
+        {
+          "source": "docs/methode/illustrations.md",
+          "lignes_lues": 76,
+          "ligne_debut": 1,
+          "ligne_fin": 76,
+          "candidats": 7
+        },
+        {
+          "source": "docs/methode/miroir.md",
+          "lignes_lues": 40,
+          "ligne_debut": 1,
+          "ligne_fin": 40,
+          "candidats": 7
+        },
+        {
+          "source": "docs/methode/mission.md",
+          "lignes_lues": 77,
+          "ligne_debut": 1,
+          "ligne_fin": 77,
+          "candidats": 12
+        },
+        {
+          "source": "docs/methode/modularisation.md",
+          "lignes_lues": 147,
+          "ligne_debut": 1,
+          "ligne_fin": 147,
+          "candidats": 15
+        }
+      ],
+      "candidats": 190
+    },
+    "technique-implantation": {
+      "motifs": [
+        "docs/implantation/*.md"
+      ],
+      "bornes": {
+        "debut": 1,
+        "limite_lignes": 150,
+        "fichiers_max_par_motif": 8
+      },
+      "fichiers": [
+        {
+          "source": "docs/implantation/adaptateurs-i12.md",
+          "lignes_lues": 60,
+          "ligne_debut": 1,
+          "ligne_fin": 60,
+          "candidats": 4
+        },
+        {
+          "source": "docs/implantation/banc-lecture.md",
+          "lignes_lues": 146,
+          "ligne_debut": 1,
+          "ligne_fin": 146,
+          "candidats": 20
+        },
+        {
+          "source": "docs/implantation/bloc-code.md",
+          "lignes_lues": 108,
+          "ligne_debut": 1,
+          "ligne_fin": 108,
+          "candidats": 11
+        },
+        {
+          "source": "docs/implantation/bloc-linguistique.md",
+          "lignes_lues": 150,
+          "ligne_debut": 1,
+          "ligne_fin": 150,
+          "candidats": 20
+        },
+        {
+          "source": "docs/implantation/bloc-maths.md",
+          "lignes_lues": 100,
+          "ligne_debut": 1,
+          "ligne_fin": 100,
+          "candidats": 13
+        },
+        {
+          "source": "docs/implantation/bloc-tableaux.md",
+          "lignes_lues": 115,
+          "ligne_debut": 1,
+          "ligne_fin": 115,
+          "candidats": 12
+        },
+        {
+          "source": "docs/implantation/configuration-nvme-raid-amd.md",
+          "lignes_lues": 150,
+          "ligne_debut": 1,
+          "ligne_fin": 150,
+          "candidats": 13
+        },
+        {
+          "source": "docs/implantation/contexte-long.md",
+          "lignes_lues": 150,
+          "ligne_debut": 1,
+          "ligne_fin": 150,
+          "candidats": 16
+        }
+      ],
+      "candidats": 109
+    }
+  },
+  "echantillonnage": {
+    "mode": "extraits deterministes bornes, tirage seede par classe",
+    "documents_par_classe": 30,
+    "bornes": {
+      "litterature": 200,
+      "theorie-methode": 150,
+      "technique-implantation": 150
+    },
+    "provenance": "chaque document porte {source, ligne, offset, mots}",
+    "bruit": "casse/espaces leger, gold conserve, rendu via formats.rendre"
+  },
+  "chiffres": {
+    "documents": 90,
+    "documents_par_classe": {
+      "litterature": 30,
+      "theorie-methode": 30,
+      "technique-implantation": 30
+    },
+    "documents_par_fold": {
+      "0": 30,
+      "1": 30,
+      "2": 30
+    },
+    "formats": [
+      "console-texte",
+      "html",
+      "json-rsn",
+      "markdown",
+      "xml",
+      "csv"
+    ],
+    "surfaces": 540,
+    "surfaces_bruitees": 540,
+    "octets_surfaces": 188465,
+    "octets_surfaces_bruitees": 198925,
+    "octets_moyen_surface": 349.01,
+    "par_format": {
+      "console-texte": {
+        "surfaces": 90,
+        "octets": 27609
+      },
+      "html": {
+        "surfaces": 90,
+        "octets": 37586
+      },
+      "json-rsn": {
+        "surfaces": 90,
+        "octets": 31265
+      },
+      "markdown": {
+        "surfaces": 90,
+        "octets": 26349
+      },
+      "xml": {
+        "surfaces": 90,
+        "octets": 36956
+      },
+      "csv": {
+        "surfaces": 90,
+        "octets": 28700
+      }
+    },
+    "mots": {
+      "total": 4112,
+      "min": 20,
+      "max": 79,
+      "moyenne": 45.69
+    },
+    "vocabulaire": {
+      "reel": {
+        "tokens_uniques_textes": 1503.0,
+        "tokens_uniques_surfaces": 1519.0,
+        "seed0": {
+          "textes": 1501,
+          "surfaces": 1516
+        }
+      },
+      "jouet_c3c": {
+        "tokens_uniques_textes": 109.0,
+        "tokens_uniques_surfaces": 133.0,
+        "seed0": {
+          "textes": 109,
+          "surfaces": 133
+        }
+      },
+      "ratio_surfaces_reel_sur_jouet": 11.42,
+      "ratio_textes_reel_sur_jouet": 13.79
+    }
+  },
+  "mesures": {
+    "reel": [
+      {
+        "seed": 0,
+        "n_docs": 90,
+        "n_surfaces": 540,
+        "folds": 3,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "par_fold": [
+          {
+            "fold": 0,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.8333,
+            "etiquettes_permutees": 0.0556,
+            "corpus_permute": 0.1,
+            "neutre": 0.3333,
+            "bruit": 0.8333
+          },
+          {
+            "fold": 1,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.8667,
+            "etiquettes_permutees": 0.0944,
+            "corpus_permute": 0.1167,
+            "neutre": 0.3333,
+            "bruit": 0.8667
+          },
+          {
+            "fold": 2,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.8611,
+            "etiquettes_permutees": 0.1,
+            "corpus_permute": 0.0611,
+            "neutre": 0.3333,
+            "bruit": 0.8611
+          }
+        ],
+        "classe_moyenne": 0.8537,
+        "classe_min": 0.8333,
+        "etiquettes_permutees_moyenne": 0.0833,
+        "etiquettes_permutees_max": 0.1,
+        "corpus_permute_moyenne": 0.0926,
+        "corpus_permute_max": 0.1167,
+        "neutre_moyenne": 0.3333,
+        "neutre_max": 0.3333,
+        "bruit_moyenne": 0.8537,
+        "bruit_min": 0.8333,
+        "chute_etiquettes_permutees": 0.7704,
+        "chute_corpus_permute": 0.7611,
+        "chute_neutre": 0.5204,
+        "chute_bruit": 0.0,
+        "controles": {
+          "fuite_zero": true,
+          "folds_disjoints": true,
+          "classe_reussit": true,
+          "etiquettes_permutees_chutent": true,
+          "corpus_permute_chute": true,
+          "neutre_chute": true,
+          "bruit_gold_conserve": true,
+          "bruit_maintien": true
+        },
+        "tailles": {
+          "documents": 90,
+          "surfaces": 540,
+          "surfaces_bruitees": 540,
+          "octets_surfaces": 188465,
+          "octets_surfaces_bruitees": 198925,
+          "mots": {
+            "total": 4112,
+            "min": 20,
+            "max": 79,
+            "moyenne": 45.69
+          },
+          "tokens_uniques_textes": 1501,
+          "tokens_uniques_surfaces": 1516,
+          "par_classe": {
+            "litterature": 30,
+            "theorie-methode": 30,
+            "technique-implantation": 30
+          },
+          "par_fold": {
+            "0": 30,
+            "1": 30,
+            "2": 30
+          },
+          "par_format": {
+            "console-texte": {
+              "surfaces": 90,
+              "octets": 27609
+            },
+            "html": {
+              "surfaces": 90,
+              "octets": 37586
+            },
+            "json-rsn": {
+              "surfaces": 90,
+              "octets": 31265
+            },
+            "markdown": {
+              "surfaces": 90,
+              "octets": 26349
+            },
+            "xml": {
+              "surfaces": 90,
+              "octets": 36956
+            },
+            "csv": {
+              "surfaces": 90,
+              "octets": 28700
+            }
+          }
+        }
+      },
+      {
+        "seed": 1,
+        "n_docs": 90,
+        "n_surfaces": 540,
+        "folds": 3,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "par_fold": [
+          {
+            "fold": 0,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.9167,
+            "etiquettes_permutees": 0.0389,
+            "corpus_permute": 0.0667,
+            "neutre": 0.3333,
+            "bruit": 0.9167
+          },
+          {
+            "fold": 1,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.8167,
+            "etiquettes_permutees": 0.1167,
+            "corpus_permute": 0.0944,
+            "neutre": 0.3333,
+            "bruit": 0.8167
+          },
+          {
+            "fold": 2,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.9111,
+            "etiquettes_permutees": 0.0889,
+            "corpus_permute": 0.0722,
+            "neutre": 0.3333,
+            "bruit": 0.9111
+          }
+        ],
+        "classe_moyenne": 0.8815,
+        "classe_min": 0.8167,
+        "etiquettes_permutees_moyenne": 0.0815,
+        "etiquettes_permutees_max": 0.1167,
+        "corpus_permute_moyenne": 0.0778,
+        "corpus_permute_max": 0.0944,
+        "neutre_moyenne": 0.3333,
+        "neutre_max": 0.3333,
+        "bruit_moyenne": 0.8815,
+        "bruit_min": 0.8167,
+        "chute_etiquettes_permutees": 0.8,
+        "chute_corpus_permute": 0.8037,
+        "chute_neutre": 0.5482,
+        "chute_bruit": 0.0,
+        "controles": {
+          "fuite_zero": true,
+          "folds_disjoints": true,
+          "classe_reussit": true,
+          "etiquettes_permutees_chutent": true,
+          "corpus_permute_chute": true,
+          "neutre_chute": true,
+          "bruit_gold_conserve": true,
+          "bruit_maintien": true
+        },
+        "tailles": {
+          "documents": 90,
+          "surfaces": 540,
+          "surfaces_bruitees": 540,
+          "octets_surfaces": 195338,
+          "octets_surfaces_bruitees": 205748,
+          "mots": {
+            "total": 4251,
+            "min": 21,
+            "max": 79,
+            "moyenne": 47.23
+          },
+          "tokens_uniques_textes": 1496,
+          "tokens_uniques_surfaces": 1513,
+          "par_classe": {
+            "litterature": 30,
+            "theorie-methode": 30,
+            "technique-implantation": 30
+          },
+          "par_fold": {
+            "0": 30,
+            "1": 30,
+            "2": 30
+          },
+          "par_format": {
+            "console-texte": {
+              "surfaces": 90,
+              "octets": 28754
+            },
+            "html": {
+              "surfaces": 90,
+              "octets": 38734
+            },
+            "json-rsn": {
+              "surfaces": 90,
+              "octets": 32404
+            },
+            "markdown": {
+              "surfaces": 90,
+              "octets": 27494
+            },
+            "xml": {
+              "surfaces": 90,
+              "octets": 38104
+            },
+            "csv": {
+              "surfaces": 90,
+              "octets": 29848
+            }
+          }
+        }
+      },
+      {
+        "seed": 2,
+        "n_docs": 90,
+        "n_surfaces": 540,
+        "folds": 3,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "par_fold": [
+          {
+            "fold": 0,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.8278,
+            "etiquettes_permutees": 0.0889,
+            "corpus_permute": 0.0722,
+            "neutre": 0.3333,
+            "bruit": 0.8278
+          },
+          {
+            "fold": 1,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.8944,
+            "etiquettes_permutees": 0.0722,
+            "corpus_permute": 0.0056,
+            "neutre": 0.3333,
+            "bruit": 0.8944
+          },
+          {
+            "fold": 2,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 0.7333,
+            "etiquettes_permutees": 0.1389,
+            "corpus_permute": 0.0278,
+            "neutre": 0.3333,
+            "bruit": 0.7333
+          }
+        ],
+        "classe_moyenne": 0.8185,
+        "classe_min": 0.7333,
+        "etiquettes_permutees_moyenne": 0.1,
+        "etiquettes_permutees_max": 0.1389,
+        "corpus_permute_moyenne": 0.0352,
+        "corpus_permute_max": 0.0722,
+        "neutre_moyenne": 0.3333,
+        "neutre_max": 0.3333,
+        "bruit_moyenne": 0.8185,
+        "bruit_min": 0.7333,
+        "chute_etiquettes_permutees": 0.7185,
+        "chute_corpus_permute": 0.7833,
+        "chute_neutre": 0.4852,
+        "chute_bruit": 0.0,
+        "controles": {
+          "fuite_zero": true,
+          "folds_disjoints": true,
+          "classe_reussit": true,
+          "etiquettes_permutees_chutent": true,
+          "corpus_permute_chute": true,
+          "neutre_chute": true,
+          "bruit_gold_conserve": true,
+          "bruit_maintien": true
+        },
+        "tailles": {
+          "documents": 90,
+          "surfaces": 540,
+          "surfaces_bruitees": 540,
+          "octets_surfaces": 186181,
+          "octets_surfaces_bruitees": 195851,
+          "mots": {
+            "total": 4045,
+            "min": 20,
+            "max": 79,
+            "moyenne": 44.94
+          },
+          "tokens_uniques_textes": 1512,
+          "tokens_uniques_surfaces": 1528,
+          "par_classe": {
+            "litterature": 30,
+            "theorie-methode": 30,
+            "technique-implantation": 30
+          },
+          "par_fold": {
+            "0": 30,
+            "1": 30,
+            "2": 30
+          },
+          "par_format": {
+            "console-texte": {
+              "surfaces": 90,
+              "octets": 27224
+            },
+            "html": {
+              "surfaces": 90,
+              "octets": 37214
+            },
+            "json-rsn": {
+              "surfaces": 90,
+              "octets": 30875
+            },
+            "markdown": {
+              "surfaces": 90,
+              "octets": 25964
+            },
+            "xml": {
+              "surfaces": 90,
+              "octets": 36584
+            },
+            "csv": {
+              "surfaces": 90,
+              "octets": 28320
+            }
+          }
+        }
+      }
+    ],
+    "jouet_c3c": [
+      {
+        "seed": 0,
+        "n_docs": 90,
+        "n_surfaces": 540,
+        "folds": 3,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "par_fold": [
+          {
+            "fold": 0,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          },
+          {
+            "fold": 1,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          },
+          {
+            "fold": 2,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          }
+        ],
+        "classe_moyenne": 1.0,
+        "classe_min": 1.0,
+        "etiquettes_permutees_moyenne": 0.0,
+        "etiquettes_permutees_max": 0.0,
+        "corpus_permute_moyenne": 0.0,
+        "corpus_permute_max": 0.0,
+        "neutre_moyenne": 0.3333,
+        "neutre_max": 0.3333,
+        "bruit_moyenne": 1.0,
+        "bruit_min": 1.0,
+        "chute_etiquettes_permutees": 1.0,
+        "chute_corpus_permute": 1.0,
+        "chute_neutre": 0.6667,
+        "chute_bruit": 0.0,
+        "controles": {
+          "fuite_zero": true,
+          "folds_disjoints": true,
+          "classe_reussit": true,
+          "etiquettes_permutees_chutent": true,
+          "corpus_permute_chute": true,
+          "neutre_chute": true,
+          "bruit_gold_conserve": true,
+          "bruit_maintien": true
+        },
+        "gold_conserve": true,
+        "variantes_distinctes": true,
+        "tailles": {
+          "documents": 90,
+          "surfaces": 540,
+          "tokens_uniques_textes": 109,
+          "tokens_uniques_surfaces": 133
+        }
+      },
+      {
+        "seed": 1,
+        "n_docs": 90,
+        "n_surfaces": 540,
+        "folds": 3,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "par_fold": [
+          {
+            "fold": 0,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          },
+          {
+            "fold": 1,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          },
+          {
+            "fold": 2,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          }
+        ],
+        "classe_moyenne": 1.0,
+        "classe_min": 1.0,
+        "etiquettes_permutees_moyenne": 0.0,
+        "etiquettes_permutees_max": 0.0,
+        "corpus_permute_moyenne": 0.0,
+        "corpus_permute_max": 0.0,
+        "neutre_moyenne": 0.3333,
+        "neutre_max": 0.3333,
+        "bruit_moyenne": 1.0,
+        "bruit_min": 1.0,
+        "chute_etiquettes_permutees": 1.0,
+        "chute_corpus_permute": 1.0,
+        "chute_neutre": 0.6667,
+        "chute_bruit": 0.0,
+        "controles": {
+          "fuite_zero": true,
+          "folds_disjoints": true,
+          "classe_reussit": true,
+          "etiquettes_permutees_chutent": true,
+          "corpus_permute_chute": true,
+          "neutre_chute": true,
+          "bruit_gold_conserve": true,
+          "bruit_maintien": true
+        },
+        "gold_conserve": true,
+        "variantes_distinctes": true,
+        "tailles": {
+          "documents": 90,
+          "surfaces": 540,
+          "tokens_uniques_textes": 109,
+          "tokens_uniques_surfaces": 133
+        }
+      },
+      {
+        "seed": 2,
+        "n_docs": 90,
+        "n_surfaces": 540,
+        "folds": 3,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "par_fold": [
+          {
+            "fold": 0,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          },
+          {
+            "fold": 1,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          },
+          {
+            "fold": 2,
+            "n_train": 360,
+            "n_test": 180,
+            "fuite_ids": 0,
+            "fuite_surfaces": 0,
+            "classe": 1.0,
+            "etiquettes_permutees": 0.0,
+            "corpus_permute": 0.0,
+            "neutre": 0.3333,
+            "bruit": 1.0
+          }
+        ],
+        "classe_moyenne": 1.0,
+        "classe_min": 1.0,
+        "etiquettes_permutees_moyenne": 0.0,
+        "etiquettes_permutees_max": 0.0,
+        "corpus_permute_moyenne": 0.0,
+        "corpus_permute_max": 0.0,
+        "neutre_moyenne": 0.3333,
+        "neutre_max": 0.3333,
+        "bruit_moyenne": 1.0,
+        "bruit_min": 1.0,
+        "chute_etiquettes_permutees": 1.0,
+        "chute_corpus_permute": 1.0,
+        "chute_neutre": 0.6667,
+        "chute_bruit": 0.0,
+        "controles": {
+          "fuite_zero": true,
+          "folds_disjoints": true,
+          "classe_reussit": true,
+          "etiquettes_permutees_chutent": true,
+          "corpus_permute_chute": true,
+          "neutre_chute": true,
+          "bruit_gold_conserve": true,
+          "bruit_maintien": true
+        },
+        "gold_conserve": true,
+        "variantes_distinctes": true,
+        "tailles": {
+          "documents": 90,
+          "surfaces": 540,
+          "tokens_uniques_textes": 109,
+          "tokens_uniques_surfaces": 133
+        }
+      }
+    ]
+  },
+  "agregat": {
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "n_docs": 90,
+    "n_surfaces": 540,
+    "fuite": 0,
+    "fuite_surfaces": 0,
+    "par_seed": [
+      {
+        "seed": 0,
+        "classe_moyenne": 0.8537,
+        "classe_min": 0.8333,
+        "etiquettes_permutees_moyenne": 0.0833,
+        "corpus_permute_moyenne": 0.0926,
+        "neutre_moyenne": 0.3333,
+        "bruit_moyenne": 0.8537,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "chute_etiquettes_permutees": 0.7704,
+        "chute_corpus_permute": 0.7611,
+        "chute_neutre": 0.5204,
+        "chute_bruit": 0.0
+      },
+      {
+        "seed": 1,
+        "classe_moyenne": 0.8815,
+        "classe_min": 0.8167,
+        "etiquettes_permutees_moyenne": 0.0815,
+        "corpus_permute_moyenne": 0.0778,
+        "neutre_moyenne": 0.3333,
+        "bruit_moyenne": 0.8815,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "chute_etiquettes_permutees": 0.8,
+        "chute_corpus_permute": 0.8037,
+        "chute_neutre": 0.5482,
+        "chute_bruit": 0.0
+      },
+      {
+        "seed": 2,
+        "classe_moyenne": 0.8185,
+        "classe_min": 0.7333,
+        "etiquettes_permutees_moyenne": 0.1,
+        "corpus_permute_moyenne": 0.0352,
+        "neutre_moyenne": 0.3333,
+        "bruit_moyenne": 0.8185,
+        "fuite": 0,
+        "fuite_surfaces": 0,
+        "chute_etiquettes_permutees": 0.7185,
+        "chute_corpus_permute": 0.7833,
+        "chute_neutre": 0.4852,
+        "chute_bruit": 0.0
+      }
+    ],
+    "controles": {
+      "fuite_zero": true,
+      "folds_disjoints": true,
+      "classe_reussit": true,
+      "etiquettes_permutees_chutent": true,
+      "corpus_permute_chute": true,
+      "neutre_chute": true,
+      "bruit_gold_conserve": true,
+      "bruit_maintien": true
+    },
+    "classe_moyenne_moy": 0.8512,
+    "classe_moyenne_min": 0.8185,
+    "classe_moyenne_max": 0.8815,
+    "classe_min_moy": 0.7944,
+    "classe_min_min": 0.7333,
+    "classe_min_max": 0.8333,
+    "etiquettes_permutees_moyenne_moy": 0.0883,
+    "etiquettes_permutees_moyenne_min": 0.0815,
+    "etiquettes_permutees_moyenne_max": 0.1,
+    "etiquettes_permutees_max_moy": 0.1185,
+    "etiquettes_permutees_max_min": 0.1,
+    "etiquettes_permutees_max_max": 0.1389,
+    "corpus_permute_moyenne_moy": 0.0685,
+    "corpus_permute_moyenne_min": 0.0352,
+    "corpus_permute_moyenne_max": 0.0926,
+    "corpus_permute_max_moy": 0.0944,
+    "corpus_permute_max_min": 0.0722,
+    "corpus_permute_max_max": 0.1167,
+    "neutre_moyenne_moy": 0.3333,
+    "neutre_moyenne_min": 0.3333,
+    "neutre_moyenne_max": 0.3333,
+    "neutre_max_moy": 0.3333,
+    "neutre_max_min": 0.3333,
+    "neutre_max_max": 0.3333,
+    "bruit_moyenne_moy": 0.8512,
+    "bruit_moyenne_min": 0.8185,
+    "bruit_moyenne_max": 0.8815,
+    "bruit_min_moy": 0.7944,
+    "bruit_min_min": 0.7333,
+    "bruit_min_max": 0.8333,
+    "chute_etiquettes_permutees_moy": 0.763,
+    "chute_etiquettes_permutees_min": 0.7185,
+    "chute_etiquettes_permutees_max": 0.8,
+    "chute_corpus_permute_moy": 0.7827,
+    "chute_corpus_permute_min": 0.7611,
+    "chute_corpus_permute_max": 0.8037,
+    "chute_neutre_moy": 0.5179,
+    "chute_neutre_min": 0.4852,
+    "chute_neutre_max": 0.5482,
+    "chute_bruit_moy": 0.0,
+    "chute_bruit_min": 0.0,
+    "chute_bruit_max": 0.0
+  },
+  "bruit": {
+    "gold_conserve": true,
+    "variantes_distinctes": true,
+    "maintien": true,
+    "chute_moyenne": 0.0
+  },
+  "comparaison": {
+    "jouet_c3c": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "n_docs": 90,
+      "n_surfaces": 540,
+      "fuite": 0,
+      "fuite_surfaces": 0,
+      "par_seed": [
+        {
+          "seed": 0,
+          "classe_moyenne": 1.0,
+          "classe_min": 1.0,
+          "etiquettes_permutees_moyenne": 0.0,
+          "corpus_permute_moyenne": 0.0,
+          "neutre_moyenne": 0.3333,
+          "bruit_moyenne": 1.0,
+          "fuite": 0,
+          "fuite_surfaces": 0,
+          "chute_etiquettes_permutees": 1.0,
+          "chute_corpus_permute": 1.0,
+          "chute_neutre": 0.6667,
+          "chute_bruit": 0.0
+        },
+        {
+          "seed": 1,
+          "classe_moyenne": 1.0,
+          "classe_min": 1.0,
+          "etiquettes_permutees_moyenne": 0.0,
+          "corpus_permute_moyenne": 0.0,
+          "neutre_moyenne": 0.3333,
+          "bruit_moyenne": 1.0,
+          "fuite": 0,
+          "fuite_surfaces": 0,
+          "chute_etiquettes_permutees": 1.0,
+          "chute_corpus_permute": 1.0,
+          "chute_neutre": 0.6667,
+          "chute_bruit": 0.0
+        },
+        {
+          "seed": 2,
+          "classe_moyenne": 1.0,
+          "classe_min": 1.0,
+          "etiquettes_permutees_moyenne": 0.0,
+          "corpus_permute_moyenne": 0.0,
+          "neutre_moyenne": 0.3333,
+          "bruit_moyenne": 1.0,
+          "fuite": 0,
+          "fuite_surfaces": 0,
+          "chute_etiquettes_permutees": 1.0,
+          "chute_corpus_permute": 1.0,
+          "chute_neutre": 0.6667,
+          "chute_bruit": 0.0
+        }
+      ],
+      "controles": {
+        "fuite_zero": true,
+        "folds_disjoints": true,
+        "classe_reussit": true,
+        "etiquettes_permutees_chutent": true,
+        "corpus_permute_chute": true,
+        "neutre_chute": true,
+        "bruit_gold_conserve": true,
+        "bruit_maintien": true
+      },
+      "classe_moyenne_moy": 1.0,
+      "classe_moyenne_min": 1.0,
+      "classe_moyenne_max": 1.0,
+      "classe_min_moy": 1.0,
+      "classe_min_min": 1.0,
+      "classe_min_max": 1.0,
+      "etiquettes_permutees_moyenne_moy": 0.0,
+      "etiquettes_permutees_moyenne_min": 0.0,
+      "etiquettes_permutees_moyenne_max": 0.0,
+      "etiquettes_permutees_max_moy": 0.0,
+      "etiquettes_permutees_max_min": 0.0,
+      "etiquettes_permutees_max_max": 0.0,
+      "corpus_permute_moyenne_moy": 0.0,
+      "corpus_permute_moyenne_min": 0.0,
+      "corpus_permute_moyenne_max": 0.0,
+      "corpus_permute_max_moy": 0.0,
+      "corpus_permute_max_min": 0.0,
+      "corpus_permute_max_max": 0.0,
+      "neutre_moyenne_moy": 0.3333,
+      "neutre_moyenne_min": 0.3333,
+      "neutre_moyenne_max": 0.3333,
+      "neutre_max_moy": 0.3333,
+      "neutre_max_min": 0.3333,
+      "neutre_max_max": 0.3333,
+      "bruit_moyenne_moy": 1.0,
+      "bruit_moyenne_min": 1.0,
+      "bruit_moyenne_max": 1.0,
+      "bruit_min_moy": 1.0,
+      "bruit_min_min": 1.0,
+      "bruit_min_max": 1.0,
+      "chute_etiquettes_permutees_moy": 1.0,
+      "chute_etiquettes_permutees_min": 1.0,
+      "chute_etiquettes_permutees_max": 1.0,
+      "chute_corpus_permute_moy": 1.0,
+      "chute_corpus_permute_min": 1.0,
+      "chute_corpus_permute_max": 1.0,
+      "chute_neutre_moy": 0.6667,
+      "chute_neutre_min": 0.6667,
+      "chute_neutre_max": 0.6667,
+      "chute_bruit_moy": 0.0,
+      "chute_bruit_min": 0.0,
+      "chute_bruit_max": 0.0
+    },
+    "reel": {
+      "classe_moyenne_moy": 0.8512,
+      "etiquettes_permutees_moyenne_moy": 0.0883,
+      "corpus_permute_moyenne_moy": 0.0685,
+      "neutre_moyenne_moy": 0.3333,
+      "bruit_moyenne_moy": 0.8512,
+      "tokens_uniques_textes": 1503.0,
+      "tokens_uniques_surfaces": 1519.0
+    },
+    "controles": {
+      "reel_controles_verts": true,
+      "jouet_controles_verts": true,
+      "jouet_fuite_zero": true,
+      "jouet_etiquettes_permutees_chutent": true,
+      "jouet_corpus_permute_chute": true,
+      "vocabulaire_reel_superieur_jouet": true
+    }
+  },
+  "controles": {
+    "fuite_zero": true,
+    "folds_disjoints": true,
+    "classe_reussit": true,
+    "etiquettes_permutees_chutent": true,
+    "corpus_permute_chute": true,
+    "neutre_chute": true,
+    "bruit_gold_conserve": true,
+    "bruit_maintien": true
+  },
+  "limites": [
+    "Extraits locaux courts (20-80 mots) et bornes (200 lignes litterature, 150 lignes x 8 fichiers par motif docs) : pas un corpus representatif.",
+    "3 classes thematiques seulement ; la separabilite depend du style des sources.",
+    "Surfaces rendues par formats.rendre (6 formats) ; aucune mesure B13/T15 ni de validation humaine.",
+    "Le corpus jouet C3c est synthetique (vocabulaire ferme) ; la comparaison mesure surtout la taille du vocabulaire et le maintien des controles.",
+    "Le bruit leger (casse/espaces/ponctuation) est synthetique ; la sonde Naive Bayes lowercase les mots, donc le bruit ne teste pas la robustesse semantique.",
+    "La provenance designe la ligne de depart du paragraphe ; un extrait peut etre une sous-fenetre de mots de ce paragraphe.",
+    "Aucune garantie d'absence de biais ni de contenu residuel sensible au-dela du filtre regex de prudence (courriels, cles, telephones, hash)."
+  ],
+  "temps_s": 2.8012
+}

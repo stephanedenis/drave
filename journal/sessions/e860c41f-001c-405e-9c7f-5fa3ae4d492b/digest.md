@@ -33257,3 +33257,365 @@ message delivered to agent b08ca10b-3c94-44d7-8620-9e18883b8f15
 ⏵ Commit fiche backlog I13 (index, Programme I, état) pendant la vague 7
 
 - **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py >/tmp/taille_i13b.log 2>&1; echo \"taille exit=$? $(grep 'T0 max' /tmp/taille_i13b.log | tail -1)\"; git add docs/pilo … [391 caractères tronqués]`
+
+  ```
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1874 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2116]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vague 7 et fin du commit I13
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -10", "description": "Wait and check wave-7 progress", "t … [17 caractères tronqués]`
+
+  ```
+2026-12-17 18:39 EST
+A  docs/pilotage/backlog/I13-interlingua-semantique.md
+ journal/sessions/MANIFEST.md                       |   7 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 383 +++++++++++++++++++++
+ 2 files changed, 388 insertions(+), 2 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée vague 7 (préparation des modifications)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25", "description": "Wait and check wave-7 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:40 EST
+A  docs/pilotage/backlog/I13-interlingua-semantique.md
+ M tools/interactions/contrats_modules.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C6d/C3d et finalisation C2d
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -10", "description": "Wait and chec … [43 caractères tronqués]`
+
+  ```
+2026-12-17 18:41 EST
+7d3d9bff3 Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+ tools/interactions/boucle_verification.py | 281 ++++++++++++++++++++++++++++--
+ tools/interactions/contrats_modules.py    |   8 +-
+ 2 files changed, 278 insertions(+), 11 deletions(-)
+  ```
+
+### 👤 Utilisateur
+
+background job bash-2116 (bash: python3 tools/verifie_backlog.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py >/tmp/taille_i13b.log 2>&1; echo "taille exit=$? $(grep 'T0 max' /tmp/taille_i13b.log | tail -1)"; git add docs/pilotage/backlog/I13-interlingua-semantique.md docs/pilotage/backlog/index.md docs/pilotage/programme-i.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état" 2>&1 | tail -5) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente des modifications/tests vague 7
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -10", "description": "Wait and check wave-7 progress", "t … [17 caractères tronqués]`
+
+  ```
+2026-12-17 18:43 EST
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+?? tools/interactions/corpus_reel_interlingua.py
+ tools/interactions/boucle_verification.py | 281 ++++++++++++++++++-
+ tools/interactions/contrats_modules.py    | 446 +++++++++++++++++++++++++++++-
+ 2 files changed, 713 insertions(+), 14 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente tests/rapports vague 7 (modules écrits)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -12", "description": "Wait and check wave-7 tests/reports … [22 caractères tronqués]`
+
+  ```
+2026-12-17 18:44 EST
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+ tools/interactions/boucle_verification.py | 281 ++++++++++++++++++-
+ tools/interactions/contrats_modules.py    | 447 +++++++++++++++++++++++++++++-
+ 2 files changed, 714 insertions(+), 14 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente tests/rapports finaux vague 7
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -12", "description": "Wait and check wave-7 tests/reports … [22 caractères tronqués]`
+
+  ```
+2026-12-17 18:45 EST
+ M reports/interlingua-contrats.json
+ M reports/interlingua-verification.json
+ M reports/rapport-interlingua-contrats.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+ M tools/tests/interactions/test_boucle_verification.py
+ M tools/tests/interactions/test_contrats_modules.py
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+ reports/interlingua-contrats.json                  |   2 +-
+ reports/interlingua-verification.json              |  92 +++-
+ reports/rapport-interlingua-contrats.md            |  27 +-
+ tools/interactions/boucle_verification.py          | 488 ++++++++++++++++++++-
+ tools/interactions/contrats_modules.py             | 447 ++++++++++++++++++-
+ .../tests/interactions/test_boucle_verification.py | 215 +++++++++
+ tools/tests/interactions/test_contrats_modules.py  | 119 ++++-
+ 7 files changed, 1343 insertions(+), 47 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des comptes rendus vague 7 et tests
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25", "description": "Wait for wave-7 completions", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 18:46 EST
+ M reports/interlingua-contrats.json
+ M reports/interlingua-verification.json
+ M reports/rapport-interlingua-contrats.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/contrats_modules.py
+ M tools/tests/interactions/test_boucle_verification.py
+ M tools/tests/interactions/test_contrats_modules.py
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+  ```
+
+### 👤 Utilisateur
+
+Agent b08ca10b-3c94-44d7-8620-9e18883b8f15 sent a message: 
+C2d terminé : `verifier_contrat_executable(module, genre, id_attendu, docs)` + `conformite_executable(registre, docs)` ajoutés dans `contrats_modules.py` (API existante intacte, 6 tests anciens verts + 4 nouveaux).
+Exécuté : 12/12 actions via `Executeur` sur 3 capacités, 12/12 postconditions/effets observés, 52/52 refus attendus (permission, params, état/précondition, confirmation/client), surfaces 6 (90/90 fidèles, 18/18 validations), interaction 18/18 transitions exécutées et rejouées, 3/3 négatifs falsifiés détectés (postcondition falsifiée → EFFET_NON_VERIFIABLE, précondition retirée → refus observé non déclaré, postcondition vidée → refus structurel). Total 211 contrôles exécutés.
+JSON : section `executable` distincte (`mode=execute`, schéma `drave.contrats.conformite_executable`) + `temps_executable_s`, clés déclaratives conservées (`controles=148`).
+Validation : `python3 -m unittest tools.tests.interactions.test_contrats_modules -v` -> 10 tests OK en 0,79 s ; `bash tools/porte-interlingua.sh` -> verte (83 tests, 10,34 s). Temps exécutable 0,13 s.
+Limites ajoutées : échantillon d'états minimaux, client de traduction factice, effets = codes des handlers, pas de preuve formelle ; incertitudes sur états/params hors échantillon.
+Fichiers modifiés par moi uniquement : `tools/interactions/contrats_modules.py`, `tools/tests/interactions/test_contrats_modules.py`, `reports/rapport-interlingua-contrats.md`, `reports/interlingua-contrats.json`. Aucun commit. Note : `tools/interactions/boucle_verification.py`, `reports/interlingua-verification.json` et 3 fichiers corpus réel non suivis ont été modifiés par une session parallèle, pas par moi.
+
+### 👤 Utilisateur
+
+Background subagent b08ca10b-3c94-44d7-8620-9e18883b8f15 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rendu final du compte rendu C2d
+
+API : `verifier_contrat_executable(module, genre, id_attendu, docs)` et `conformite_executable(registre, docs)` ajoutées, API existante et 6 tests anciens intacts.
+Couverture : 12/12 actions exécutées via `Executeur` (12/12 effets observés), 52/52 refus attendus, surfaces 90/90 fidèles + 18/18 validations, interaction 18/18 transitions exécutées/rejouées, 3/3 négatifs falsifiés détectés, 211 contrôles exécutés.
+Validation : tests 10/10 OK en 0,79 s ; porte Interlingua verte (83 tests, 10,34 s) ; temps exécutable 0,13 s.
+JSON/rapport : section `executable` distincte du déclaratif (`controles=148` conservé), refus, temps et limites restantes documentés.
+Limites : états minimaux, client factice, effets codés dans les handlers, pas de preuve formelle ; incertitudes sur états/params hors échantillon.
+Fichiers : uniquement `contrats_modules.py`, `test_contrats_modules.py`, `rapport-interlingua-contrats.md`, `interlingua-contrats.json` ; aucun commit. (Autres fichiers modifiés observés = session parallèle.)
+
+### 🤖 Assistant
+
+⏵ C2d validé (211 contrôles exécutés, 10 tests) ; attente C6d/C3d
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|test_boucle|rapport-interlingua-verification|rapport-interlingua-corpus-reel|interlingua-corpus-reel|rapport-interlingua-corpus\" | head -20", "description": "Wait for C6d/C3d completion" … [21 caractères tronqués]`
+
+  ```
+2026-12-17 18:46 EST
+ M reports/rapport-interlingua-verification.md
+ M tools/interactions/boucle_verification.py
+ M tools/tests/interactions/test_boucle_verification.py
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification C2d/C6d/C3d et attente des rapports finaux
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; python3 -m unittest tools.tests.interactions.test_contrats_modules tools.tests.interactions.test_boucle_verification tools.tests.interactions.test_corpus_reel_interlingua >/tmp/t_v7.log 2>&1; echo \"v7 tests code=$? $(tail -1 /tmp/t_v7.log)\"; grep - … [269 caractères tronqués]`
+
+  ```
+2026-12-17 18:47 EST
+v7 tests code=1 FAILED (failures=1)
+3:FAIL: test_controles_negatifs_et_comparaison_jouet (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_controles_negatifs_et_comparaison_jouet)
+-rw-------. 1 stephane stephane 10707 17 déc 18:46 reports/rapport-interlingua-verification.md
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 11 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 86 tests, 10.30 s)
+  ```
+
+### 👤 Utilisateur
+
+Agent 9313ffdf-0c48-4c5a-b83f-ca1474e5d4d5 sent a message: 
+C6d terminé. API : BoucleVerification(..., audit_key/hmac_key, audit_key_path, ancre_path) ; verifier_journal(..., cle/audit_key/hmac_key/audit_key_path, ancre_path) ; ancrer() ; HMAC-SHA256(cle, prev_hash+"|"+canon(record sans hmac)), clé jamais écrite, ancre JSON 0600 atomique (tête+compteur+mode).
+Refus nommés : AUDIT_HMAC_INVALIDE (mauvaise clé/altération/HMAC_ABSENT), AUDIT_CLE_INVALIDE (clé absente/vide/invalide), ANCRE_INVALIDE (absente/illisible/champs), AUDIT_ALTERE (ANCRE_DIVERGENTE/MODE_INCOHERENT/remplacement complet) ; mode chaîne simple conservé sans clé.
+Preuves : 13 tests OK (0,44 s, 10 existants + 3 nouveaux : HMAC/refus/clé hors journal, ancre/remplacement/altération/redémarrage/rejeu, JSON strict+tmpdir) ; porte boucle verte 36/36, 17/17, HMAC/ancre 12/12 ; porte-interlingua verte (86 tests, 10,9 s).
+Chiffres : 13 events, journal chaîne 21 854 o / HMAC 22 816 o, ancre 154 o 0600, tampering chaîne 8/8 + contrôles HMAC/ancre 12/12, mesure 0,62 s.
+Limites documentées : pas de signature asymétrique, clé à protéger hors dépôt/journal, rotation non automatique, sécurité locale 0600/flock, ancre à conserver hors journal.
+Fichiers modifiés (4 seuls, non commités) : tools/interactions/boucle_verification.py, tools/tests/interactions/test_boucle_verification.py, reports/rapport-interlingua-verification.md, reports/interlingua-verification.json. Note : d'autres fichiers (contrats/corpus) sont modifiés par un travail concurrent, non touchés par moi.
+
+### 👤 Utilisateur
+
+Background subagent 9313ffdf-0c48-4c5a-b83f-ca1474e5d4d5 finished and will do no further work unless you send it more.
+Its closing message:
+C6d terminé. API : `BoucleVerification(..., audit_key/hmac_key, audit_key_path, ancre_path)`, `verifier_journal(..., cle=..., ancre_path=...)`, `ancrer()` ; HMAC-SHA256(`cle`, `prev_hash + "|" + canon(record sans hmac)`), clé jamais écrite, ancre JSON 0600 atomique (tête/compteur/mode).
+Refus nommés : `AUDIT_HMAC_INVALIDE` (mauvaise clé, altération, `HMAC_ABSENT`), `AUDIT_CLE_INVALIDE` (clé absente/vide/invalide), `ANCRE_INVALIDE` (absente/illisible/champs), `AUDIT_ALTERE` (`ANCRE_DIVERGENTE`, `ANCRE_MODE_INCOHERENT`, remplacement complet) ; mode chaîne simple conservé sans clé.
+Preuves : 13 tests OK (0,44 s ; 10 existants + 3 nouveaux : HMAC/refus/clé hors journal, ancre/remplacement/altération/redémarrage/rejeu, JSON strict/tmpdir) ; porte boucle verte 36/36, 17/17, HMAC/ancre 12/12 ; `porte-interlingua.sh` verte (86 tests, 10,9 s).
+Chiffres : 13 événements, journal chaîne 21 854 o / HMAC 22 816 o, ancre 154 o 0600, tampering chaîne 8/8 + contrôles HMAC/ancre 12/12, mesure 0,62 s.
+Limites : pas de signature asymétrique, clé à protéger hors dépôt/journal, rotation non automatique, sécurité locale 0600/flock, ancre à conserver hors journal.
+Fichiers modifiés (4 seuls, non commités) : `tools/interactions/boucle_verification.py`, `tools/tests/interactions/test_boucle_verification.py`, `reports/rapport-interlingua-verification.md`, `reports/interlingua-verification.json`. Note : des fichiers contrats/corpus sont modifiés par un travail concurrent, non touchés par moi.
+
+### 🤖 Assistant
+
+⏵ C6d validé ; analyse de l'échec du test corpus réel et attente C3d
+
+- **bash** `{"command": "sed -n 1,80p /tmp/t_v7.log; echo '---'; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|rapport-interlingua-corpus-reel\" | head -10; ls -l reports/rapport-interlingua-corpus-reel.md 2>/dev/null || true", "description": "Inspect C3d failing test and status"}`
+
+  ```
+.........................F....
+======================================================================
+FAIL: test_controles_negatifs_et_comparaison_jouet (tools.tests.interactions.test_corpus_reel_interlingua.TestCorpusReelInterlingua.test_controles_negatifs_et_comparaison_jouet)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_corpus_reel_interlingua.py", line 132, in test_controles_negatifs_et_comparaison_jouet
+    self.assertTrue(comp["controles"]["jouet_corpus_permute_chute"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 30 tests in 4.599s
+
+FAILED (failures=1)
+---
+2026-12-17 18:48 EST
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Signalement de l'échec C3d au sous-agent et attente de correction
+
+- **send_message** `{"agent_id": "b4fd64d7-55f9-443c-b1e7-0288f328cc7b", "message": "Ton test échoue encore : test_controles_negatifs_et_comparaison_jouet ligne 132 : `comp[\"controles\"][\"jouet_corpus_permute_chute\"]` est False. Corrige le seuil/logique ou le test, écris le rapport md + JSON (manquants), lance le te … [39 caractères tronqués]`
+
+  ```
+message delivered to agent b4fd64d7-55f9-443c-b1e7-0288f328cc7b
+  ```
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|rapport-interlingua-corpus-reel|interlingua-corpus-reel\" | head -10; ls -l reports/rapport-interlingua-corpus-reel.md reports/interlingua-corpus-reel.json 2>/dev/null || true", "description": "Wait and chec … [38 caractères tronqués]`
+
+  ```
+2026-12-17 18:48 EST
+?? reports/interlingua-corpus-reel.json
+?? tools/interactions/corpus_reel_interlingua.py
+?? tools/tests/interactions/test_corpus_reel_interlingua.py
+-rw-r--r--. 1 stephane stephane 33085 17 déc 18:48 reports/interlingua-corpus-reel.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente correction C3d et rapport md
+
+- **bash** `{"command": "sleep 25; date '+%Y-%m-%d %H:%M %Z'; python3 -m unittest tools.tests.interactions.test_corpus_reel_interlingua >/tmp/t_c3d2.log 2>&1; echo \"c3d code=$? $(tail -1 /tmp/t_c3d2.log)\"; grep -n \"FAIL:\\|ERROR:\" /tmp/t_c3d2.log | head -5; ls -l reports/rapport-interlingua-corpus-reel.md 2 … [86 caractères tronqués]`
+
+  ```
+2026-12-17 18:49 EST
+c3d code=0 OK
+-rw-------. 1 stephane stephane 6556 17 déc 18:48 reports/rapport-interlingua-corpus-reel.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification vague 7 (C2d/C6d/C3d), extension porte et lecture du corpus réel
+
+- **bash** `{"command": "sed -n 1,100p reports/rapport-interlingua-corpus-reel.md; echo '--- tests ---'; python3 -m unittest tools.tests.interactions.test_contrats_modules tools.tests.interactions.test_boucle_verification tools.tests.interactions.test_corpus_reel_interlingua -v 2>&1 | tail -12; python3 - <<'PY' … [360 caractères tronqués]`
+
+  ```
+# Rapport — C3d : corpus de contenu réel pour l'interlingua
+
+**Ligne** : C3d · **Module** : `tools/interactions/corpus_reel_interlingua.py` · **Mesure** :
+`reports/interlingua-corpus-reel.json` · **Tests** :
+`tools/tests/interactions/test_corpus_reel_interlingua.py` · **Porte** : test ajouté
+seulement au lancement manuel (non modifié dans `tools/porte-interlingua.sh`).
+
+## Dispositif
+
+Corpus **réel** de 3 classes équilibrées, construit **à la demande** depuis les sources
+locales en lecture seule et **bornée** (aucune donnée lourde embarquée) :
+
+- `litterature` : `data/corpus_fr_litterature.txt`, lignes 170–369 (200 lignes lues) ;
+- `theorie-methode` : `docs/theorie/*.md` et `docs/methode/*.md` (8 premiers fichiers
+  triés par motif, 150 lignes lues par fichier) ;
+- `technique-implantation` : `docs/implantation/*.md` (8 premiers fichiers triés,
+  150 lignes lues par fichier).
+
+Les fichiers de contexte plus massifs (`data/corpus_fr.txt`, `data/corpus_fr_val.txt`,
+`data/udhr/articles.jsonl`) ont été inspectés par `head`/`wc -l` mais ne sont pas
+échantillonnés ici : les trois classes retenues couvrent déjà littérature, théorie/méthode
+et implémentation avec des extraits français bornés
+… [6172 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent b4fd64d7-55f9-443c-b1e7-0288f328cc7b sent a message: 
+C3d terminé : 4 nouveaux fichiers uniquement (`tools/interactions/corpus_reel_interlingua.py`, `tools/tests/interactions/test_corpus_reel_interlingua.py`, `reports/rapport-interlingua-corpus-reel.md`, `reports/interlingua-corpus-reel.json`), aucun commit, porte non modifiée.
+Sources bornées : literature=corpus_fr_litterature.txt lignes 170–369 (39 candidats) ; theorie-methode=docs/theorie+docs/methode (8 fichiers triés/motif ×150 lignes, 190 candidats) ; technique-implantation=docs/implantation (8×150 lignes, 109 candidats).
+Chiffres 3 seeds : 90 docs (30/classe, 30/fold), 4112 mots (20–79/doc, moy 45,69), 540 surfaces +540 bruitées (6 formats), vocab unique surfaces 1519 vs jouet C3c 133 (ratio 11,4×), textes 1503 vs 109.
+Contrôles : fuite=0 ids/surfaces ; sonde classe 0,8512 (min 0,7333) ; permutées 0,0883 (chute 0,763) ; corpus permuté équilibré 0,0685 (chute 0,783) ; neutre 0,3333 ; bruit gold conservé, distinct, sonde maintenue 0,8512 ; jouet C3c mêmes contrôles verts (1,0/0,0/0,0/0,3333).
+Tests : `python3 -m unittest tools.tests.interactions.test_corpus_reel_interlingua -v` → 7 tests OK en 3,65 s (<12 s) ; `bash tools/porte-interlingua.sh` → verte (86 tests, 10,87 s). Mesure 3 seeds 2,80 s.
+Limites : extraits locaux courts/bornés, 3 classes, surfaces formats.rendre, pas B13/T15/humain, bruit synthétique, provenance ligne de paragraphe.
+Note git : `reports/interlingua-contrats.json|verification.json` et leurs .md étaient déjà modifiés dans l'arbre avant mes écritures (horodatage 18:44–18:46) ; mes commandes n'écrivent que corpus-reel (fichiers nouveaux uniquement).
+
+### 🤖 Assistant
+
+⏵ Intégration vague 7 : porte étendue au corpus réel, synthèse/docs, commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-interlingua.sh'); s=p.read_text(encoding='utf-8')\nif 'test_corpus_reel_interlingua' not in s:\n    s=s.replace('tools.tests.interactions.test_interlingua_proprietes','tools.tests.interactions.test_interlingua_proprietes to … [391 caractères tronqués]`
+
+  ```
+porte patched
+  ✅ tests Ran 93 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 11 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 93 tests, 14.33 s)
+----
+counts md=1138 json=1615
+2026-12-17 18:50 EST
+  ```
+
+### 👤 Utilisateur
+
+Background subagent b4fd64d7-55f9-443c-b1e7-0288f328cc7b finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Bilan final C3d
+
+C3d terminé : 4 nouveaux fichiers, aucun fichier existant modifié, aucun commit.
+Sources bornées : `corpus_fr_litterature.txt` lignes 170–369 (39 candidats), `docs/theorie`+`docs/methode` (16 fichiers, 190 candidats), `docs/implantation` (8 fichiers, 109 candidats).
+Chiffres : 90 docs (30/classe, 30/fold), 4 112 mots (20–79/doc), 540 surfaces + 540 bruitées (6 formats), vocabulaire unique surfaces 1 519 vs jouet C3c 133 (11,4×).
+Contrôles : fuite=0 ; sonde classe 0,8512 (min 0,7333) ; permutées 0,0883 (chute 0,763) ; corpus permuté 0,0685 (chute 0,783) ; neutre 0,3333 ; bruit gold conservé et sonde maintenue ; jouet C3c mêmes contrôles verts.
+Tests/porte : 7 tests OK en 3,65 s (<12 s) ; `bash tools/porte-interlingua.sh` verte (86 tests, 10,87 s).
+Limites : extraits locaux courts/bornés, 3 classes, surfaces `formats.rendre`, pas B13/T15/humain, bruit synthétique.
+Note : les rapports `interlingua-contrats/verification` étaient déjà modifiés dans l'arbre avant mes écritures ; mes commandes n'écrivent que les fichiers `corpus-reel` nouveaux.
+
+### 🤖 Assistant
+
+⏵ Synthèse vague 7, docs/porte et commit, puis passe large finale (670 tests)
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final11.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat / … [314 caractères tronqués]`
+
+  ```
+started background job bash-2166
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 93\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nmt=d['verrouille']['modules_testes']\nif 'tools.tests.interactions.test_corpus_reel_interlingua' not in mt:\n    mt.app … [8333 caractères tronqués]`

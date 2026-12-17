@@ -20,6 +20,7 @@ import argparse
 import copy
 import fcntl
 import hashlib
+import hmac
 import json
 import math
 import os
@@ -62,9 +63,12 @@ def _sha(obj: Any) -> str:
 
 
 GENESIS = "genesis"
+ENV_AUDIT_KEY = "DRAVE_AUDIT_HMAC_KEY"
+SCHEMA_ANCRE = "drave.boucle.audit.ancre"
 _CLES_SECRETES = frozenset({
     "jeton", "token", "secret", "secrets", "password", "mot_de_passe",
     "api_key", "cle_api", "authorization", "auth", "cookie", "session_token",
+    "audit_key", "hmac_key", "cle_audit", "cle_hmac",
 })
 
 
@@ -96,7 +100,8 @@ def _contient_secret(obj: Any) -> bool:
 
 
 def _payload_chaine(record: dict) -> dict:
-    return {k: v for k, v in record.items() if k not in ("prev_hash", "hash")}
+    return {k: v for k, v in record.items()
+            if k not in ("prev_hash", "hash", "hmac")}
 
 
 def _hash_chaine(prev_hash: str, payload: dict) -> str:
@@ -104,13 +109,133 @@ def _hash_chaine(prev_hash: str, payload: dict) -> str:
         (prev_hash + _canon_ann(payload)).encode("utf-8")).hexdigest()
 
 
+def _hmac_chaine(cle: bytes, prev_hash: str, record_sans_hmac: dict) -> str:
+    """HMAC-SHA256(cle, prev_hash + "|" + canon(record sans hmac))."""
+    msg = (prev_hash + "|" + _canon_ann(record_sans_hmac)).encode("utf-8")
+    return hmac.new(cle, msg, hashlib.sha256).hexdigest()
+
+
+def _resoudre_cle(audit_key: Any = None, hmac_key: Any = None,
+                  audit_key_path: Any = None, cle: Any = None) -> bytes | None:
+    """Résout la clé HMAC : paramètres explicites > fichier > env ; jamais journalisée."""
+    candidats = [k for k in (cle, audit_key, hmac_key) if k is not None]
+    if len(candidats) > 1 and any(c != candidats[0] for c in candidats[1:]):
+        raise Refus("AUDIT_CLE_INVALIDE", "clés HMAC divergentes")
+    key = candidats[0] if candidats else None
+    if key is None and audit_key_path is not None:
+        p = pathlib.Path(audit_key_path)
+        try:
+            raw = p.read_bytes()
+        except OSError as exc:
+            raise Refus("AUDIT_CLE_INVALIDE",
+                        f"fichier de clé illisible : {p}") from exc
+        try:
+            key = raw.decode("utf-8").strip()
+        except UnicodeDecodeError as exc:
+            raise Refus("AUDIT_CLE_INVALIDE",
+                        f"fichier de clé non UTF-8 : {p}") from exc
+    if key is None:
+        env = os.environ.get(ENV_AUDIT_KEY)
+        if env:
+            key = env
+    if key is None:
+        return None
+    if isinstance(key, str):
+        kb = key.encode("utf-8")
+    elif isinstance(key, (bytes, bytearray)):
+        kb = bytes(key)
+    else:
+        raise Refus("AUDIT_CLE_INVALIDE", "clé HMAC : str ou bytes attendu")
+    if not kb:
+        raise Refus("AUDIT_CLE_INVALIDE", "clé HMAC vide")
+    return kb
+
+
+def _lire_ancre(chemin: Any) -> tuple[dict | None, dict | None]:
+    p = pathlib.Path(chemin)
+    if not p.exists():
+        return None, _refus_journal("ANCRE_INVALIDE", f"ancre absente : {p}",
+                                    "ANCRE_ABSENTE")
+    try:
+        data = p.read_bytes()
+    except OSError as exc:
+        return None, _refus_journal("ANCRE_INVALIDE",
+                                    f"ancre illisible : {exc}", "ANCRE_ILLISIBLE")
+    try:
+        obj = json.loads(
+            data.decode("utf-8"),
+            parse_constant=lambda c: (_ for _ in ()).throw(
+                ValueError(f"constante non stricte : {c}")))
+    except Exception as exc:  # noqa: BLE001
+        return None, _refus_journal("ANCRE_INVALIDE",
+                                    f"ancre JSON invalide : {exc}",
+                                    "ANCRE_JSON_INVALIDE")
+    if not isinstance(obj, dict):
+        return None, _refus_journal("ANCRE_INVALIDE",
+                                    "ancre : objet JSON attendu", "ANCRE_FORMAT")
+    if (obj.get("schema") != SCHEMA_ANCRE or obj.get("version") != 1
+            or not isinstance(obj.get("tete"), str) or not obj["tete"]
+            or isinstance(obj.get("evenements"), bool)
+            or not isinstance(obj.get("evenements"), int)
+            or obj["evenements"] < 0
+            or obj.get("mode") not in ("chaine", "hmac")):
+        return None, _refus_journal("ANCRE_INVALIDE",
+                                    "ancre : champs invalides",
+                                    "ANCRE_CHAMPS_INVALIDES")
+    return obj, None
+
+
+def _ecrire_ancre_atomique(chemin: Any, tete: str, evenements: int,
+                           mode: str) -> dict:
+    p = pathlib.Path(chemin)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    ancre = {"schema": SCHEMA_ANCRE, "version": 1, "tete": tete,
+             "evenements": int(evenements), "mode": mode}
+    data = (json.dumps(ancre, ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+    fd, tmp = tempfile.mkstemp(prefix=".ancre-", suffix=".tmp",
+                               dir=str(p.parent))
+    try:
+        try:
+            os.fchmod(fd, 0o600)
+        except OSError:
+            pass
+        vu = 0
+        while vu < len(data):
+            vu += os.write(fd, data[vu:])
+        os.fsync(fd)
+    except Exception:
+        os.close(fd)
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    os.close(fd)
+    try:
+        os.replace(tmp, str(p))
+    except OSError:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    try:
+        os.chmod(str(p), 0o600)
+    except OSError:
+        pass
+    return ancre
+
+
 def _refus_journal(code: str, message: str, cause: str) -> dict:
     return {"code": code, "message": message, "cause": cause}
 
 
 def _lire_journal_chaine(chemin: Any,
-                         empreinte_attendue: str | None = None) -> dict:
-    """Relit et vérifie la chaîne de hash d'un journal JSONL."""
+                         empreinte_attendue: str | None = None,
+                         cle: bytes | None = None,
+                         ancre_path: Any = None) -> dict:
+    """Relit et vérifie la chaîne de hash (et HMAC/ancre optionnels) d'un journal."""
     p = pathlib.Path(chemin)
     base = {"schema": "drave.boucle.audit.journal", "version": 1,
             "operation": "lire_journal", "chemin": str(p)}
@@ -156,6 +281,7 @@ def _lire_journal_chaine(chemin: Any,
     evenements: list[dict] = []
     prev = GENESIS
     tete: str | None = None
+    mode_hmac = False
     for i, ligne in enumerate(lignes, 1):
         if not ligne.strip():
             return refus("AUDIT_ILLISIBLE", f"ligne {i} vide",
@@ -204,9 +330,47 @@ def _lire_journal_chaine(chemin: Any,
             return refus("AUDIT_ALTERE", f"ligne {i} : hash invalide",
                          "HASH_INVALIDE", evenements=evenements,
                          octets=len(data), tete=tete, lignes=len(lignes))
+        if "hmac" in rec:
+            mode_hmac = True
+            if cle is None:
+                return refus("AUDIT_CLE_INVALIDE",
+                             f"ligne {i} : clé HMAC requise pour vérifier le journal",
+                             "CLE_ABSENTE", evenements=evenements,
+                             octets=len(data), tete=tete, lignes=len(lignes))
+            rec_sans_hmac = {k: v for k, v in rec.items() if k != "hmac"}
+            attendu_hmac = _hmac_chaine(cle, rec["prev_hash"], rec_sans_hmac)
+            if (not isinstance(rec.get("hmac"), str)
+                    or not hmac.compare_digest(rec["hmac"], attendu_hmac)):
+                return refus("AUDIT_HMAC_INVALIDE",
+                             f"ligne {i} : HMAC invalide", "HMAC_INVALIDE",
+                             evenements=evenements, octets=len(data),
+                             tete=tete, lignes=len(lignes))
+        elif cle is not None:
+            return refus("AUDIT_HMAC_INVALIDE",
+                         f"ligne {i} : HMAC absent alors qu'une clé est fournie",
+                         "HMAC_ABSENT", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
         evenements.append(copy.deepcopy(payload))
         prev = rec["hash"]
         tete = rec["hash"]
+    if ancre_path is not None:
+        ancre, ref_ancre = _lire_ancre(ancre_path)
+        if ref_ancre is not None:
+            return refus(ref_ancre["code"], ref_ancre["message"],
+                         ref_ancre["cause"], evenements=evenements,
+                         octets=len(data), tete=tete,
+                         lignes=len(lignes))
+        mode_lu = "hmac" if mode_hmac else "chaine"
+        if ancre["mode"] != mode_lu:
+            return refus("AUDIT_ALTERE",
+                         "mode de l'ancre incohérent avec le journal",
+                         "ANCRE_MODE_INCOHERENT", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
+        if ancre["tete"] != tete or ancre["evenements"] != len(lignes):
+            return refus("AUDIT_ALTERE",
+                         "journal divergent de l'ancre externe",
+                         "ANCRE_DIVERGENTE", evenements=evenements,
+                         octets=len(data), tete=tete, lignes=len(lignes))
     if empreinte_attendue is not None and tete != empreinte_attendue:
         return refus("AUDIT_ALTERE",
                      "hash de tête différent de l'ancrage attendu",
@@ -230,9 +394,23 @@ def _comparer_memoire(lu: dict, attendus: list[dict]) -> bool:
 
 
 def verifier_journal(chemin: Any, empreinte_attendue: str | None = None,
-                     evenements_attendus: list[dict] | None = None) -> dict:
-    """Vérifie un journal JSONL chaîné sur disque (fonction de module)."""
-    lu = _lire_journal_chaine(chemin, empreinte_attendue=empreinte_attendue)
+                     evenements_attendus: list[dict] | None = None,
+                     cle: Any = None, audit_key: Any = None,
+                     hmac_key: Any = None, audit_key_path: Any = None,
+                     ancre_path: Any = None) -> dict:
+    """Vérifie un journal JSONL chaîné (HMAC SHA-256 et ancre externe optionnels)."""
+    try:
+        cle_b = _resoudre_cle(audit_key=audit_key, hmac_key=hmac_key,
+                              audit_key_path=audit_key_path, cle=cle)
+    except Refus as exc:
+        return {"schema": "drave.boucle.audit.verification", "version": 1,
+                "operation": "verifier_journal", "chemin": str(chemin),
+                "ok": False,
+                "refus": _refus_journal(exc.code, exc.message, "CLE_INVALIDE"),
+                "evenements": 0, "octets": 0, "tete": None,
+                "coherent_memoire": None}
+    lu = _lire_journal_chaine(chemin, empreinte_attendue=empreinte_attendue,
+                              cle=cle_b, ancre_path=ancre_path)
     out = {"schema": "drave.boucle.audit.verification", "version": 1,
            "operation": "verifier_journal", "chemin": lu.get("chemin"),
            "ok": bool(lu["ok"]), "refus": lu["refus"],
@@ -400,7 +578,11 @@ class BoucleVerification:
     def __init__(self, domaines_autorises: set[str] | list[str] | None = None,
                  seuil_confiance: float = 0.5,
                  executeur: E.Executeur | None = None,
-                 journal_path: str | pathlib.Path | None = None) -> None:
+                 journal_path: str | pathlib.Path | None = None,
+                 audit_key: str | bytes | None = None,
+                 hmac_key: str | bytes | None = None,
+                 audit_key_path: str | pathlib.Path | None = None,
+                 ancre_path: str | pathlib.Path | None = None) -> None:
         if domaines_autorises is None:
             self._domaines = {c["domaine"] for c in A.charger_capacites()}
         else:
@@ -412,6 +594,11 @@ class BoucleVerification:
         self._qualifications: dict[str, dict] = {}
         self._journal_path = (str(pathlib.Path(journal_path))
                               if journal_path is not None else None)
+        self._ancre_path = (str(pathlib.Path(ancre_path))
+                            if ancre_path is not None else None)
+        self._audit_key = _resoudre_cle(audit_key=audit_key, hmac_key=hmac_key,
+                                        audit_key_path=audit_key_path)
+        self._mode = "hmac" if self._audit_key is not None else "chaine"
         self._last_hash = GENESIS
         self._journal_invalide: dict | None = None
         if self._journal_path is not None:
@@ -424,8 +611,31 @@ class BoucleVerification:
         p = pathlib.Path(chemin)
         p.parent.mkdir(parents=True, exist_ok=True)
         if not p.exists() or p.stat().st_size == 0:
+            if self._ancre_path is not None and pathlib.Path(self._ancre_path).exists():
+                ancre, ref_ancre = _lire_ancre(self._ancre_path)
+                if ref_ancre is not None:
+                    self._journal_invalide = {
+                        "schema": "drave.boucle.audit.journal", "version": 1,
+                        "operation": "lire_journal", "chemin": str(p),
+                        "ok": False, "refus": ref_ancre,
+                        "evenements": 0, "octets": 0, "tete": None}
+                    return
+                if (ancre["tete"] != GENESIS or ancre["evenements"] != 0
+                        or ancre["mode"] != self._mode):
+                    self._journal_invalide = {
+                        "schema": "drave.boucle.audit.journal", "version": 1,
+                        "operation": "lire_journal", "chemin": str(p),
+                        "ok": False,
+                        "refus": _refus_journal(
+                            "AUDIT_ALTERE",
+                            "journal absent/vide alors que l'ancre externe "
+                            "atteste des événements",
+                            "ANCRE_DIVERGENTE"),
+                        "evenements": 0, "octets": 0, "tete": None}
+                    return
             return
-        lu = _lire_journal_chaine(chemin)
+        lu = _lire_journal_chaine(chemin, cle=self._audit_key,
+                                  ancre_path=self._ancre_path)
         if not lu["ok"]:
             self._journal_invalide = lu
             return
@@ -459,6 +669,8 @@ class BoucleVerification:
         record = dict(payload)
         record["prev_hash"] = prev
         record["hash"] = h
+        if self._audit_key is not None:
+            record["hmac"] = _hmac_chaine(self._audit_key, prev, record)
         ligne = json.dumps(record, ensure_ascii=False, sort_keys=True,
                            separators=(",", ":"), allow_nan=False) + "\n"
         fd = os.open(str(chemin), os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
@@ -479,10 +691,41 @@ class BoucleVerification:
         finally:
             os.close(fd)
         self._last_hash = h
+        if self._ancre_path is not None:
+            _ecrire_ancre_atomique(self._ancre_path, h, self._seq,
+                                   self._mode)
+
+    def ancrer(self) -> dict:
+        """Écrit atomiquement l'ancre externe (tête + compteur + mode) en 0600."""
+        base = {"schema": "drave.boucle.audit.ancre.operation", "version": 1,
+                "operation": "ancrer", "ancre_path": self._ancre_path,
+                "tete": self._last_hash, "evenements": self._seq,
+                "mode": self._mode, "ok": False, "refus": None}
+        if self._ancre_path is None:
+            base["refus"] = _refus_journal(
+                "ANCRE_INVALIDE", "aucun ancre_path configuré", "SANS_ANCRE")
+            return base
+        if self._journal_invalide is not None:
+            base["refus"] = self._journal_invalide.get("refus") or _refus_journal(
+                "AUDIT_ALTERE", "journal invalide", "JOURNAL_INVALIDE")
+            return base
+        try:
+            _ecrire_ancre_atomique(self._ancre_path, self._last_hash,
+                                   self._seq, self._mode)
+        except OSError as exc:
+            base["refus"] = _refus_journal(
+                "ANCRE_INVALIDE", f"écriture ancre impossible : {exc}",
+                "ECRITURE_IMPOSSIBLE")
+            return base
+        base["ok"] = True
+        return base
 
     def verifier_journal(self, chemin: Any = None,
                          empreinte_attendue: str | None = None,
-                         evenements_attendus: list[dict] | None = None) -> dict:
+                         evenements_attendus: list[dict] | None = None,
+                         cle: Any = None, audit_key: Any = None,
+                         hmac_key: Any = None, audit_key_path: Any = None,
+                         ancre_path: Any = None) -> dict:
         """Vérifie le journal JSONL chaîné sur disque et sa cohérence mémoire."""
         cible = self._journal_path if chemin is None else str(chemin)
         if cible is None:
@@ -494,7 +737,25 @@ class BoucleVerification:
                         "aucun journal_path configuré", "SANS_CHEMIN"),
                     "evenements": 0, "octets": 0, "tete": None,
                     "coherent_memoire": None}
-        lu = _lire_journal_chaine(cible, empreinte_attendue=empreinte_attendue)
+        try:
+            if (all(x is None for x in (cle, audit_key, hmac_key,
+                                        audit_key_path))
+                    and self._audit_key is not None):
+                cle_b = self._audit_key
+            else:
+                cle_b = _resoudre_cle(audit_key=audit_key, hmac_key=hmac_key,
+                                      audit_key_path=audit_key_path, cle=cle)
+        except Refus as exc:
+            return {"schema": "drave.boucle.audit.verification", "version": 1,
+                    "operation": "verifier_journal", "chemin": str(cible),
+                    "ok": False,
+                    "refus": _refus_journal(exc.code, exc.message,
+                                            "CLE_INVALIDE"),
+                    "evenements": 0, "octets": 0, "tete": None,
+                    "coherent_memoire": None}
+        ancre_cible = self._ancre_path if ancre_path is None else ancre_path
+        lu = _lire_journal_chaine(cible, empreinte_attendue=empreinte_attendue,
+                                  cle=cle_b, ancre_path=ancre_cible)
         out = {"schema": "drave.boucle.audit.verification", "version": 1,
                "operation": "verifier_journal", "chemin": str(cible),
                "ok": bool(lu["ok"]), "refus": lu["refus"],
@@ -1286,14 +1547,15 @@ def _mesure_audit_persistant() -> dict:
             "verrou": "flock exclusif en écriture, partagé en lecture",
             "chainage": "hash = sha256(prev_hash + canon(evt)); "
                         "premiere ligne ancree prev_hash='genesis'",
-            "secrets": "champs jeton/token/secret* retires avant écriture"},
-        "chiffres": {}, "controles_negatifs": {},
+            "hmac": "hmac = HMAC-SHA256(cle, prev_hash + '|' + canon(record sans hmac)) ; optionnel",
+            "ancre": "JSON 0600 ecrit atomiquement (temp+fsync+os.replace) : schema, version, tete, evenements, mode",
+            "secrets": "champs jeton/token/secret* et cle HMAC jamais ecrits"},
+        "chiffres": {}, "controles_negatifs": {}, "hmac_ancre": {},
         "limites": [
-            "aucune signature asymetrique ni HMAC externe : un attaquant "
-            "avec acces ecriture+lecture peut recalculer toute la chaine",
+            "pas de signature asymetrique ; HMAC-SHA256 et ancre externe sont optionnels",
+            "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
             "securite locale par permissions 0600 et verrou flock uniquement",
-            "remplacement complet par une chaine valide detectable seulement "
-            "avec une ancre/empreinte de tete attendue stockee hors journal",
+            "l'ancre externe doit etre conservee hors du journal ; sans ancre_path, mode chaine simple documente",
             "les jetons retires sont re-derivables du journal pour le rejeu "
             "deterministe, donc non cryptographiquement absents",
             "pas de coordination multi-processus au-dela du flock par ecriture"]}
@@ -1412,8 +1674,169 @@ def _mesure_audit_persistant() -> dict:
         controles["AUCUN_JETON"] = bool(
             jetons and all(j not in texte for j in jetons)
             and not any(_contient_secret(r) for r in records))
+
+        # --- scénario HMAC-SHA256 + ancre externe ---
+        sous = tmp_p / "hmac"
+        sous.mkdir()
+        chemin_h = sous / "audit.jsonl"
+        ancre_h = sous / "ancre.json"
+        cle_h = os.urandom(24).hex()
+        t_h0 = time.perf_counter()
+        bh = BoucleVerification(journal_path=chemin_h, audit_key=cle_h,
+                                ancre_path=ancre_h)
+        premier_h = None
+        for spec in specs:
+            surf = A._surfaces(spec)["commande-console"]
+            p_h = bh.proposer(surf, "commande-console")
+            v_h = bh.qualifier(p_h, _requires(spec))
+            r_h = bh.executer(v_h, _etat_pour(spec), _contexte_pour(spec))
+            if premier_h is None and r_h.get("execution_id"):
+                premier_h = r_h["execution_id"]
+        if premier_h is not None:
+            bh.annuler(premier_h)
+        t_hmac_ecriture = time.perf_counter() - t_h0
+        mode_h = stat.S_IMODE(chemin_h.stat().st_mode)
+        mode_a = stat.S_IMODE(ancre_h.stat().st_mode)
+        octets_h = chemin_h.stat().st_size
+        octets_a = ancre_h.stat().st_size
+        lignes_h = chemin_h.read_text(encoding="utf-8").splitlines()
+        evenements_h = len(lignes_h)
+        t_hv0 = time.perf_counter()
+        verif_h = verifier_journal(chemin_h, cle=cle_h, ancre_path=ancre_h)
+        t_hmac_verif = time.perf_counter() - t_hv0
+        ancre_json = json.loads(ancre_h.read_text(encoding="utf-8"))
+        recs_h = [json.loads(l) for l in lignes_h]
+        prev_h = GENESIS
+        hmac_ok = bool(recs_h) and all("hmac" in r for r in recs_h)
+        for rec in recs_h:
+            sans_hmac = {k: v for k, v in rec.items() if k != "hmac"}
+            if rec.get("hmac") != _hmac_chaine(cle_h.encode("utf-8"),
+                                               prev_h, sans_hmac):
+                hmac_ok = False
+                break
+            prev_h = rec.get("hash")
+        ct_h: dict[str, bool] = {}
+        ct_h["HMAC_ECRIT"] = bool(hmac_ok)
+        ct_h["HMAC_VERIFIE"] = bool(verif_h.get("ok")
+                                    and verif_h.get("tete") == prev_h)
+        texte_h = chemin_h.read_text(encoding="utf-8")
+        ancre_texte_h = ancre_h.read_text(encoding="utf-8")
+        ct_h["CLE_HORS_JOURNAL"] = bool(
+            cle_h not in texte_h and cle_h not in ancre_texte_h
+            and cle_h not in json.dumps(verif_h, ensure_ascii=False)
+            and cle_h not in json.dumps(bh.auditer(), ensure_ascii=False))
+        r_mv = verifier_journal(chemin_h, cle="mauvaise-cle",
+                                ancre_path=ancre_h)
+        ct_h["HMAC_MAUVAISE_CLE"] = bool(
+            not r_mv["ok"]
+            and (r_mv.get("refus") or {}).get("code") == "AUDIT_HMAC_INVALIDE")
+        env_sauve = os.environ.pop(ENV_AUDIT_KEY, None)
+        try:
+            r_abs_cle = verifier_journal(chemin_h, ancre_path=ancre_h)
+        finally:
+            if env_sauve is not None:
+                os.environ[ENV_AUDIT_KEY] = env_sauve
+        ct_h["HMAC_CLE_ABSENTE"] = bool(
+            not r_abs_cle["ok"]
+            and (r_abs_cle.get("refus") or {}).get("code")
+            == "AUDIT_CLE_INVALIDE")
+        recs_h_mod = copy.deepcopy(recs_h)
+        r0h = dict(recs_h_mod[0].get("resultat") or {})
+        r0h["ok"] = not bool(r0h.get("ok"))
+        recs_h_mod[0]["resultat"] = r0h
+        recs_h_mod[0]["hash"] = _hash_chaine(
+            recs_h_mod[0]["prev_hash"], _payload_chaine(recs_h_mod[0]))
+        p_h_mod = ecrire("hmac_mod.jsonl",
+                         "\n".join(_canon_ann(r) for r in recs_h_mod) + "\n")
+        r_hmod = verifier_journal(p_h_mod, cle=cle_h)
+        ct_h["HMAC_ALTERATION"] = bool(
+            not r_hmod["ok"]
+            and (r_hmod.get("refus") or {}).get("code")
+            == "AUDIT_HMAC_INVALIDE")
+        ct_h["ANCRE_ECRITE"] = bool(
+            ancre_json.get("schema") == SCHEMA_ANCRE
+            and ancre_json.get("tete") == verif_h.get("tete")
+            and ancre_json.get("evenements") == evenements_h
+            and ancre_json.get("mode") == "hmac"
+            and mode_a == 0o600)
+        ct_h["ANCRE_VERIFIEE"] = bool(verif_h.get("ok")
+                                      and ancre_json.get("tete") == prev_h)
+        ancre_mod = copy.deepcopy(ancre_json)
+        ancre_mod["tete"] = "0" * 64
+        p_anc_mod = ecrire("ancre_mod.json", _canon_ann(ancre_mod) + "\n")
+        r_anc_mod = verifier_journal(chemin_h, cle=cle_h,
+                                     ancre_path=p_anc_mod)
+        ct_h["ANCRE_ALTEREE"] = bool(
+            not r_anc_mod["ok"]
+            and (r_anc_mod.get("refus") or {}).get("cause")
+            == "ANCRE_DIVERGENTE")
+        r_anc_abs = verifier_journal(chemin_h, cle=cle_h,
+                                     ancre_path=sous / "ancre_absente.json")
+        ct_h["ANCRE_ABSENTE"] = bool(
+            not r_anc_abs["ok"]
+            and (r_anc_abs.get("refus") or {}).get("code") == "ANCRE_INVALIDE"
+            and (r_anc_abs.get("refus") or {}).get("cause")
+            == "ANCRE_ABSENTE")
+        chemin_h2 = sous / "remplacement.jsonl"
+        b_remp_h = BoucleVerification(journal_path=chemin_h2, audit_key=cle_h)
+        b_remp_h.proposer("jouer case:0", "commande-console")
+        r_remp_h = verifier_journal(chemin_h2, cle=cle_h, ancre_path=ancre_h)
+        ct_h["REMPLACEMENT_COMPLET_ANCRE"] = bool(
+            not r_remp_h["ok"]
+            and (r_remp_h.get("refus") or {}).get("cause")
+            == "ANCRE_DIVERGENTE")
+        t_hr0 = time.perf_counter()
+        bh2 = BoucleVerification(journal_path=chemin_h, audit_key=cle_h,
+                                 ancre_path=ancre_h)
+        t_redemarrage_h = time.perf_counter() - t_hr0
+        rejeu_av_h = bh.verifier_rejeu()
+        rejeu_ap_h = bh2.verifier_rejeu()
+        bh2.proposer("jouer case:1", "commande-console")
+        verif_h2 = bh2.verifier_journal()
+        ancre_h2 = json.loads(ancre_h.read_text(encoding="utf-8"))
+        ct_h["ANCRE_REDEMARRAGE"] = bool(
+            verif_h.get("ok") and rejeu_av_h["identique"]
+            and rejeu_ap_h["identique"]
+            and rejeu_av_h["empreinte_rejeu"]
+            == rejeu_ap_h["empreinte_rejeu"]
+            and verif_h2.get("ok")
+            and verif_h2.get("evenements") == evenements_h + 1
+            and ancre_h2.get("tete") == verif_h2.get("tete")
+            and ancre_h2.get("evenements") == verif_h2.get("evenements"))
+        res["hmac_ancre"] = {
+            "schema": "drave.boucle.audit.hmac_ancre", "version": 1,
+            "format": {
+                "hmac": "hmac = HMAC-SHA256(cle, prev_hash + '|' + canon(record sans hmac))",
+                "cle": "audit_key/hmac_key (str|bytes), audit_key_path, ou DRAVE_AUDIT_HMAC_KEY",
+                "ancre": "JSON 0600 ecrit atomiquement (temp+fsync+os.replace) : schema, version, tete, evenements, mode",
+                "mise_a_jour": "a chaque evenement et sur demande ancrer()",
+                "secrets": "cle HMAC jamais ecrite dans journal, evenements, ancre ou rapport"},
+            "chiffres": {
+                "evenements": evenements_h,
+                "octets_journal": octets_h,
+                "octets_moyen_evenement": round(octets_h / evenements_h, 1)
+                if evenements_h else 0.0,
+                "octets_ancre": octets_a,
+                "ancre_evenements": ancre_json.get("evenements"),
+                "ancre_mode": ancre_json.get("mode"),
+                "permissions_journal_octales": oct(mode_h),
+                "permissions_ancre_octales": oct(mode_a),
+                "hmac_actif": bool(hmac_ok),
+                "ancre_active": bool(ct_h["ANCRE_ECRITE"]),
+                "rejeu_identique_avant_apres": bool(
+                    rejeu_av_h["identique"] and rejeu_ap_h["identique"]
+                    and rejeu_av_h["empreinte_rejeu"]
+                    == rejeu_ap_h["empreinte_rejeu"]),
+                "controles_justes": sum(1 for v in ct_h.values() if v),
+                "controles_total": len(ct_h),
+                "temps_ecriture_s": round(t_hmac_ecriture, 4),
+                "temps_verification_s": round(t_hmac_verif, 4),
+                "temps_redemarrage_s": round(t_redemarrage_h, 4),
+                "temps_total_s": round(time.perf_counter() - t_h0, 4)},
+            "controles_negatifs": ct_h,
+            "ok": all(ct_h.values())}
         ok = bool(mode == 0o600 and verif["ok"] and redemarrage_ok
-                  and all(controles.values()))
+                  and all(controles.values()) and res["hmac_ancre"]["ok"])
         res["ok"] = ok
         res["controles_negatifs"] = controles
         res["chiffres"] = {
@@ -1464,7 +1887,7 @@ def mesurer() -> dict:
             "capacites": len(A.charger_capacites()), "actions_canoniques": len(actions),
             "surfaces": dict(SURFACES), "seuil_confiance": 0.5,
             "passes": ["proposer", "qualifier", "executer", "auditer", "rejouer",
-                       "verifier_rejeu", "verifier_journal"],
+                       "verifier_rejeu", "verifier_journal", "ancrer"],
             "cpu_only": True, "modele_natif_branche": False,
             "client_traduction": "client_faux deterministe (sans reseau)"},
         "chiffres": {
@@ -1491,6 +1914,22 @@ def mesurer() -> dict:
                 audit_persistant["chiffres"]["tempering_detectes"],
             "tempering_total":
                 audit_persistant["chiffres"]["tempering_total"],
+            "evenements_journal_hmac":
+                audit_persistant["hmac_ancre"]["chiffres"]["evenements"],
+            "octets_journal_hmac":
+                audit_persistant["hmac_ancre"]["chiffres"]["octets_journal"],
+            "octets_ancre":
+                audit_persistant["hmac_ancre"]["chiffres"]["octets_ancre"],
+            "hmac_actif":
+                audit_persistant["hmac_ancre"]["chiffres"]["hmac_actif"],
+            "ancre_active":
+                audit_persistant["hmac_ancre"]["chiffres"]["ancre_active"],
+            "hmac_ancre_controles_justes":
+                audit_persistant["hmac_ancre"]["chiffres"]["controles_justes"],
+            "hmac_ancre_controles_total":
+                audit_persistant["hmac_ancre"]["chiffres"]["controles_total"],
+            "temps_hmac_ancre_s":
+                audit_persistant["hmac_ancre"]["chiffres"]["temps_total_s"],
             "temps_audit_persistant_s":
                 audit_persistant["chiffres"]["temps_total_s"],
             "temps_s": total, "temps_par_surface_s": stats["temps_par_surface"]},
@@ -1501,8 +1940,10 @@ def mesurer() -> dict:
         "limites": [
             "qualification symbolique (registre capacites + schema), pas une preuve formelle",
             "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
-            "journal persistant 0600 chaine par hash (sha256) sans signature asymetrique ni HMAC externe ; jeton retire du fichier mais re-derivable pour le rejeu",
-            "remplacement complet du journal detectable seulement avec une ancre/empreinte de tete externe",
+            "HMAC-SHA256 et ancre externe optionnels disponibles ; pas de signature asymetrique",
+            "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
+            "securite locale 0600/flock uniquement ; sans ancre_path, mode chaine simple",
+            "remplacement complet du journal detectable seulement si l'ancre externe est conservee hors journal",
             "client de traduction factice injecte, aucun appel reseau",
             "3 capacites / 12 actions / 3 surfaces seulement"],
         "ce_qui_pourrait_etre_faux": [
@@ -1510,7 +1951,8 @@ def mesurer() -> dict:
             "si un handler produit un effet non verifie independamment du handler lui-meme",
             "si l'empreinte de proposition omettait un champ modifiable apres qualification",
             "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise",
-            "si un attaquant reecrit toute la chaine et que l'ancre de tete n'est pas conservee hors du fichier"]}
+            "si la cle HMAC ou l'ancre externe sont stockees avec un acces ecriture partage",
+            "si un attaquant reecrit toute la chaine et l'ancre sans que l'ancre soit conservee hors du fichier"]}
 
 
 def porte() -> int:
@@ -1533,7 +1975,9 @@ def porte() -> int:
         return 1
     print(f"  ✅ porte boucle vertе : {c['qualifications_acceptees']}/36 qualifiées, "
           f"{c['executions_ok']}/36 exécutées, {c['refus_negatifs_justes']}/"
-          f"{c['refus_negatifs_total']} refus justes, rejeu identique, altéré détecté")
+          f"{c['refus_negatifs_total']} refus justes, rejeu identique, altéré détecté, "
+          f"HMAC/ancre {c['hmac_ancre_controles_justes']}/"
+          f"{c['hmac_ancre_controles_total']}")
     return 0
 
 

@@ -75,7 +75,12 @@
   "6": {
    "C4c": "encodeur bruite 1,0=1,0 ; interpreteur stratifie capacite 1,0=1,0, action sem 0,7857 vs 1,0, action 12 0,6071 ; politique famille 0,65 vs 0,7, acte final 0,7 vs 0,55 ; 12 tests 5,2 s"
   },
-  "7": "a planifier : corpus reel/backlog I13/decodeur appris ou HMAC audit"
+  "7": {
+   "C6d": "HMAC+ancre externe, 13 tests, 8/8+12/12, limite signature asymetrique",
+   "C2d": "211 controles executes, 12/12 actions, 52/52 refus, 3/3 falsifications, 10 tests",
+   "C3d": "90 docs reels, 540 surfaces, vocab 1519 vs 133, sonde 0,8512, 7 tests"
+  },
+  "8": "optionnel : decodeur appris/gold humain/tete DRVM si torch-B13-T15"
  },
  "limites": [
   "torch absent",
@@ -103,8 +108,9 @@
   "anomalies_corrigees": 3
  },
  "porte_interlingua": {
-  "tests": 79,
-  "temps_s": 9.51,
-  "modules_tests": 8
- }
+  "tests": 93,
+  "temps_s": 14.33,
+  "modules_tests": 9
+ },
+ "backlog_I13": "fiche en cours, phase I5, index 13 fiches"
 }

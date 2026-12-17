@@ -95,6 +95,102 @@ class TestContratsModules(unittest.TestCase):
             s2 = C.depuis_objet_neutre(sm, r["corps_rsn"])
             self.assertEqual(sm.decoder(s2)["corps"], d["corps"])
 
+    def test_conformite_executable_ok(self):
+        ex = C.conformite_executable()
+        self.assertTrue(ex["ok"], ex)
+        self.assertEqual(ex["mode"], "execute")
+        self.assertFalse(ex["declaratif_inclus"])
+        self.assertEqual(ex["surfaces"]["n"], 6)
+        self.assertEqual(ex["surfaces"]["fideles"], 90)
+        self.assertEqual(ex["surfaces"]["validations_refusees"], 18)
+        self.assertTrue(ex["surfaces"]["ok"])
+        self.assertEqual(ex["actions"]["n"], 12)
+        self.assertEqual(ex["actions"]["executees"], 12)
+        self.assertEqual(ex["actions"]["conformes"], 12)
+        self.assertEqual(ex["actions"]["effets_attendus"], 12)
+        self.assertEqual(ex["actions"]["effets_observes"], 12)
+        self.assertEqual(ex["actions"]["postconditions_ok"], 12)
+        self.assertEqual(ex["actions"]["refus"]["refuses"], ex["actions"]["refus"]["n"])
+        self.assertGreaterEqual(ex["actions"]["refus"]["refuses"], 12)
+        self.assertTrue(ex["interaction"]["ok"])
+        self.assertEqual(ex["interaction"]["n"], 18)
+        self.assertEqual(ex["interaction"]["executees"], 18)
+        self.assertEqual(ex["interaction"]["rejouees"], 18)
+        self.assertTrue(ex["negatifs"]["ok"])
+        self.assertEqual(ex["negatifs"]["n"], 3)
+
+    def test_actions_couvertes_effets_et_refus(self):
+        ex = C.conformite_executable()
+        ids = {a["id"] for a in ex["actions"]["details"]}
+        self.assertEqual(len(ids), 12)
+        caps = {a["capacite"] for a in ex["actions"]["details"]}
+        self.assertEqual(caps, {"morpion.jouer", "maths.calculer", "traduction.traduire"})
+        for a in ex["actions"]["details"]:
+            self.assertTrue(a["execute"], a)
+            self.assertTrue(a["postconditions_ok"], a)
+            self.assertEqual(a["effets_observes"], a["effets_declares"])
+            self.assertTrue(a["etat_modifie"])
+            noms = {r["nom"]: r for r in a["refus"]}
+            self.assertEqual(noms["permission_absente"]["obtenu"], "PERMISSION_REFUSEE")
+            self.assertIn(noms["params_invalides"]["obtenu"],
+                          ("PARAMETRE_INCONNU", "PARAMETRE_MANQUANT", "PARAMETRE_INVALIDE"))
+            if a["capacite"] == "morpion.jouer":
+                self.assertEqual(noms["case_occupee"]["obtenu"], "PRECONDITION_FAUSSE")
+                self.assertEqual(noms["partie_terminee"]["obtenu"], "PRECONDITION_FAUSSE")
+            elif a["capacite"] == "maths.calculer":
+                self.assertEqual(noms["formule_invalide"]["obtenu"], "PRECONDITION_FAUSSE")
+            else:
+                self.assertEqual(noms["langue_non_supportee"]["obtenu"], "PRECONDITION_FAUSSE")
+                self.assertEqual(noms["confirmation_absente"]["obtenu"], "CONFIRMATION_REQUISE")
+                self.assertEqual(noms["client_absent"]["obtenu"], "EFFET_NON_VERIFIABLE")
+                self.assertEqual(noms["mode_invalide"]["obtenu"], "PARAMETRE_INVALIDE")
+
+    def test_verifier_contrat_executable_et_negatifs_falsifies(self):
+        import dataclasses
+        reg = C.registre_modules()
+        ma = reg["actions"][0]
+        sm = reg["surfaces"][0]
+        mi = reg["interaction"]
+        self.assertTrue(C.verifier_contrat_executable(ma, "action")["ok"])
+        self.assertTrue(C.verifier_contrat_executable(sm, "surface")["ok"])
+        self.assertTrue(C.verifier_contrat_executable(mi, "interaction")["ok"])
+        # postcondition falsifiée : l'exécution réelle refuse l'effet inventé
+        forge_post = dataclasses.replace(
+            ma, postconditions=({"code": "effet_invente", "verifiable": True},))
+        r = C.verifier_contrat_executable(forge_post, "action")
+        self.assertFalse(r["ok"])
+        self.assertTrue(any("EFFET_NON_VERIFIABLE" in e for e in r["erreurs"]), r["erreurs"])
+        # précondition retirée : le refus observé n'est plus déclaré par le module
+        pre_restantes = tuple(p for p in ma.preconditions
+                              if p.get("code") != "partie_en_cours")
+        forge_pre = dataclasses.replace(ma, preconditions=pre_restantes)
+        r2 = C.verifier_contrat_executable(forge_pre, "action")
+        self.assertFalse(r2["ok"])
+        self.assertTrue(any("precondition_non_declaree:partie_en_cours" in e
+                            for e in r2["erreurs"]), r2["erreurs"])
+        # postcondition retirée (liste vide) : refusée par la validation déclarative
+        forge_vide = dataclasses.replace(ma, postconditions=())
+        with self.assertRaises(Refus) as cm:
+            C.verifier_contrat_executable(forge_vide, "action")
+        self.assertEqual(cm.exception.code, "CONTRAT_INVALIDE")
+
+    def test_executable_determinisme_json_strict_temps(self):
+        t0 = time.perf_counter()
+        a = C.conformite_executable()
+        b = C.conformite_executable()
+        self.assertEqual(C.json_strict(a), C.json_strict(b))
+        m = C.mesurer()
+        elapsed = time.perf_counter() - t0
+        self.assertLess(elapsed, 12.0)
+        self.assertIn("executable", m)
+        self.assertIn("temps_executable_s", m)
+        self.assertEqual(m["distinction"]["execute"], "section executable (schema drave.contrats.conformite_executable)")
+        self.assertLess(m["temps_executable_s"], 12.0)
+        texte = C.json_strict(m)
+        self.assertNotIn("NaN", texte)
+        self.assertNotIn("Infinity", texte)
+        self.assertEqual(json.loads(texte), json.loads(texte))
+
     def test_determinisme_json_strict_et_mesure(self):
         t0 = time.perf_counter()
         a = C.conformite()
@@ -158,14 +254,33 @@ manquants → refus nommés (`MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVA
 - interlingua : {m['interlingua']['conformes']}/{m['interlingua']['controles']} formats
   (objet ↔ projection RSN équivalents, surface ré-encodée fidèle)
 - négatifs : {m['negatifs']['refuses']}/{m['negatifs']['n']} refus attendus obtenus
-- temps : conformité {m['temps_s']} s ; tests {m.get('temps_tests_s', '?')} s
+- temps : conformité déclarative {m['temps_s']} s ; exécutable {m.get('temps_executable_s', '?')} s ; tests {m.get('temps_tests_s', '?')} s
+
+## Conformité exécutable (nouveau)
+Section `executable` (schéma `drave.contrats.conformite_executable`, `mode=execute`) distincte des
+chiffres déclaratifs ci-dessus (clés de premier niveau) :
+- actions exécutées réellement via `Executeur` : {m['executable']['actions']['executees']}/{m['executable']['actions']['n']}
+  ({m['executable']['actions']['capacites']} capacités), conformes {m['executable']['actions']['conformes']}/{m['executable']['actions']['n']}
+- effets/postconditions observés : {m['executable']['actions']['postconditions_ok']}/{m['executable']['actions']['n']}
+  ({m['executable']['actions']['effets_observes']}/{m['executable']['actions']['effets_attendus']} codes)
+- refus exécutés/refusés : {m['executable']['actions']['refus']['refuses']}/{m['executable']['actions']['refus']['n']}
+  (permission absente, params invalides, état/précondition invalide, confirmation/client)
+- surfaces : {m['executable']['surfaces']['fideles']}/{m['executable']['surfaces']['controles']} fidèles
+  (encode→decode), {m['executable']['surfaces']['validations_refusees']}/{m['executable']['surfaces']['validations_attendues']} validations refusées
+- interaction : {m['executable']['interaction']['executees']}/{m['executable']['interaction']['n']} transitions exécutées,
+  {m['executable']['interaction']['rejouees']}/{m['executable']['interaction']['n']} rejouées identiquement
+- négatifs falsifiés détectés : {m['executable']['negatifs']['detectes']}/{m['executable']['negatifs']['n']}
+  (postcondition falsifiée par exécution, précondition retirée par refus observé non déclaré,
+  postcondition vidée par validation déclarative)
+- contrôles exécutés : {m['executable']['controles_executes']}
+- temps exécutable : {m.get('temps_executable_s', '?')} s
 
 ## Contrôles négatifs
 | contrôle | attendu | obtenu | refusé |
 |---|---|---|---|
 {negs}
 
-## Limites
+## Limites restantes
 {limites}
 
 ## Ce qui pourrait être faux
