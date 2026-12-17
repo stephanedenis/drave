@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 33.4 h |
+| Durée | 33.5 h |
 | Tours | 15 |
-| Messages | 1106 |
-| Appels d'outils | 1232 |
+| Messages | 1113 |
+| Appels d'outils | 1238 |
 | Fichiers touchés | 108 |
-| Commandes | 806 |
+| Commandes | 812 |
 | Sous-agents | 101 |
-| Commits | 86 |
+| Commits | 87 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -651,7 +651,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
 
-*42 appels d'outils.* Actions notables :
+*48 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect current state and Programme I module APIs
@@ -667,11 +667,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-1 subagent files
 - job_output
 - bash — Wait and check commit/wave-1 files
-- … et 21 autres
+- … et 27 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit C1 et de C5b/C6b/C2/C4
+⏵ Attente des tests/rapports C5b/C2 et du module C4
 
 ## 3. Travail accompli
 
@@ -934,7 +934,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 766 autres
+- … et 772 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1168,4 +1168,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|git add" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_lib
 - Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surface
 - Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011
+- Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 
 

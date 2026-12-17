@@ -447,3 +447,384 @@ tools/interactions/formats.py:45:def valide_do
 … [2349 caractères tronqués]
   ```
 
+- **bash** `{"command": "stat -c '%y %s %n' tools/interactions/panini_hub.py; grep -n \"^def \\|^class \" tools/interactions/panini_hub.py | head -100; git log --oneline -3", "description": "Inspect existing panini_hub functions and mtime", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2026-12-17 17:04:10.108599944 -0500 80684 tools/interactions/panini_hub.py
+73:def _env(operation: str, ok: bool, **champs: Any) -> dict:
+80:def _refus(operation: str, code: str, message: str, **champs: Any) -> dict:
+85:def _depuis_refus(operation: str, exc: Refus, **champs: Any) -> dict:
+89:def _octets(texte: str) -> int:
+93:def _canon_ann(valeur: Any, code: str = "ANNOTATION_INVALIDE") -> str:
+102:def _valide_meta_json(valeur: Any, code: str, message: str) -> Any:
+109:def _est_sha(valeur: Any) -> bool:
+114:def _texte_valide(valeur: Any, code: str, message: str) -> str:
+126:def _valider_objet(obj: Any, socle: Socle) -> tuple[dict, str]:
+164:def _socle_derive_objs(dictionnaire: Any, objets: list[dict]) -> Socle:
+186:def _socle_derive(socle: Socle, objets: list[dict]) -> Socle:
+190:def _valide_socle(socle: Any) -> Socle:
+201:def _objets_par_id(socle: Socle) -> dict[str, dict]:
+222:def _valide_record(rec: Any) -> dict:
+242:def _annotations_typees(annotation: dict) -> list[dict]:
+260:def _extrait_capacites(annotation: dict, provenance: dict,
+286:def _entree_index(socle: Socle, obj: dict) -> tuple[dict, str]:
+322:def _empreinte_index(index: dict) -> str:
+328:def _construire_index_intern
+… [2187 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '175,440p' tools/interactions/socle.py", "description": "Read Socle methods targeted", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+class Socle:
+    """Registre d'objets neutres + dictionnaire versionné + patchs (en mémoire ou fichier).
+
+    Persistance JSONL (une ligne = un objet JSON, `id = sha256 du corps`) : l'ajout se fait
+    sous verrou inter-processus `fcntl.flock` exclusif, après relecture du fichier sous le
+    même verrou pour dédupliquer ; la ligne complète est écrite en un seul `os.write` (mode
+    `0600`), suivie d'un `os.fsync` avant retour. En cas d'échec d'écriture, le fichier est
+    tronqué à sa taille antérieure pour ne jamais laisser de ligne partielle. Une ligne
+    illisible ou corrompue (JSON invalide, objet sans id, UTF-8 invalide) donne un **refus
+    nommé** `SOCLE_CORROMPU` (jamais d'ignorance silencieuse) ; un échec d'E/S d'écriture donne
+    `SOCLE_ECRITURE`. La lecture initiale se fait sous verrou partagé.
+    """
+
+    def __init__(self, dictionnaire: dict | None = None,
+                 chemin: pathlib.Path | str | None = None) -> None:
+        self.dictionnaire = valide_dictionnaire(copy.deepcopy(
+            dictionnaire if dictionnaire is not None else charger_dictionnaire()))
+        self.version = version_dictionnaire(self.dictionnaire)
+        self.chemin = pathlib.Path(che
+… [12508 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date; stat -c '%y %s %n' tools/interactions/panini_hub.py; git status --short | head -30", "description": "Check current time and git status", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+jeu 17 déc 2026 17:06:56 EST
+2026-12-17 17:04:10.108599944 -0500 80684 tools/interactions/panini_hub.py
+M  docs/pilotage/en-cours.md
+ M journal/sessions/2e9f70b3-5774-4da8-9754-938ae01904f1/digest.md
+ M journal/sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/digest.md
+ M journal/sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/digest.md
+A  reports/interlingua-modele.json
+A  reports/rapport-interlingua-modele.md
+A  tools/interactions/interlingua.py
+A  tools/tests/interactions/test_interlingua.py
+?? journal/sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/
+?? journal/sessions/888a6c33-526c-445d-ad15-5435374dc2a4/
+?? tools/interactions/boucle_verification.py
+?? tools/interactions/panini_hub.py
+  ```
+
+- **bash** `{"command": "sed -n '440,520p' tools/interactions/socle.py; echo ---; sed -n '590,675p' tools/interactions/socle.py; echo ---; sed -n '158,200p' tools/interactions/adaptateur_fichiers.py; sed -n '276,310p' tools/interactions/adaptateur_fichiers.py; echo ---; sed -n '546,660p' tools/interactions/form … [238 caractères tronqués]`
+
+  ```
+for i, u in enumerate(unites):
+                if not isinstance(u, dict):
+                    raise Refus("OBJET_INVALIDE", f"unité {i} non objet")
+                if set(u) == {"source", "indice"}:
+                    if u["source"] not in ("noyau", "nipada"):
+                        raise Refus("OBJET_INVALIDE", f"source inconnue : {u['source']!r}")
+                    table = structures if u["source"] == "noyau" else contenus
+                    if (not isinstance(u["indice"], int) or isinstance(u["indice"], bool)
+                            or not (0 <= u["indice"] < len(table))):
+                        raise Refus("OBJET_INVALIDE", f"indice hors table : {u!r}")
+                    tokens.append(table[u["indice"]])
+                elif set(u) == {"litteral"}:
+                    v = u["litteral"]
+                    if not isinstance(v, dict) or set(v) != {"patch"} or not isinstance(v.get("patch"), int):
+                        raise Refus("PATCH_INCONNU", f"littéral sans patch valide : {u!r}")
+                    idx = v["patch"]
+                    if idx < 0 or idx >= len(patchs) or idx in utilises:
+                        raise Refus("PATCH_INCONNU", f"patch inconnu ou du
+… [18597 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Conception du module compact conforme au contrat
+
+- **bash** `{"command": "grep -rn \"def annoter\\|def patcher\\|def promouvoir\\|def versionner\\|def enregistrer\\|def lire\" tools/interactions/*.py | head -40; echo ---; sed -n '1,120p' tools/interactions/promotion.py", "description": "Find annotation and patch APIs", "workdir": "/home/stephane/Data13TB/step … [21 caractères tronqués]`
+
+  ```
+tools/interactions/formats.py:82:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:127:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:227:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:267:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:290:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:337:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:449:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+tools/interactions/formats.py:591:def lire(surface: str, format_id: str | None = None, niveau: int = 4,
+tools/interactions/panini_hub.py:668:def lire_objet(socle: Any, id_: Any) -> dict:
+tools/interactions/panini_hub.py:714:def annoter(socle: Any, id_: Any, annotations: Any,
+tools/interactions/panini_hub.py:752:def patcher(socle: Any, id_: Any, 
+… [6122 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' tools/interactions/adaptateur_ontowave.py; grep -n \"def exporter_importer\\|def vue_neutre\\|exporter_importer\\|vue_neutre\" tools/interactions/panini_hub.py | head -20; sed -n '320,430p' tools/interactions/socle.py", "description": "Check ontowave constants and existin … [73 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""adaptateur_ontowave.py — I12 : vue neutre OntoWave du socle (cible absente).
+
+**C'est une vue, pas un remplacement ni un format de stockage.** OntoWave (cible
+d'affichage, D9) est absent : ce module produit seulement un graphe JSON neutre,
+déterministe et vérifiable, qui expose les objets du socle sans logique métier,
+sans exécution et sans format dans le corps. Aucune règle de décodage n'y est
+réimplémentée : les objets sont validés par le socle puis projetés en nœuds et
+arêtes triés.
+
+Contrat de sortie :
+
+    {
+      "schema": "drave.vue_ontowave",
+      "version": 1,
+      "noeuds": [ {"id": ..., "type": "objet|dictionnaire|annotation|token",
+                   "attributs": {...}}, ... ],        # triés par id
+      "aretes": [ {"type": ..., "de": ..., "vers": ...}, ... ],  # triées
+      "meta": {"source": "socle", "cible_ontowave": "absente",
+               "dictionnaire": {"nom": ..., "version": ...},
+               "nb_objets": ..., "nb_noeuds": ..., "nb_aretes": ...,
+               "empreinte": "<sha256 de la vue sans empreinte>"}
+    }
+
+Refus nommés : `VUE_INVALIDE` (vue/socle incohérent, empreinte fausse, entrée
+invalide), `DICTIONNAIRE_INVALIDE`
+… [7808 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"CLES_OBJET\\|def valide_annotation\\|def valide_corps\\|def valide_dictionnaire\" tools/interactions/*.py; sed -n '1,180p' tools/interactions/commun.py", "description": "Inspect annotation validation and object keys", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet … [2 caractères tronqués]`
+
+  ```
+tools/interactions/adaptateur_fichiers.py:58:CLES_OBJET = {"schema", "version", "id", "sha256", "corps", "annotation", "provenance",
+tools/interactions/adaptateur_fichiers.py:198:        if set(obj) != CLES_OBJET:
+tools/interactions/adaptateur_fichiers.py:403:        if set(obj) != CLES_OBJET:
+tools/interactions/commun.py:52:def valide_corps(valeur: Any, chemin: str = "corps") -> None:
+tools/interactions/commun.py:71:def valide_annotation(annotation: Any) -> dict:
+tools/interactions/interlingua.py:34:CLES_OBJET = frozenset({
+tools/interactions/interlingua.py:262:    if not isinstance(obj, dict) or set(obj) != CLES_OBJET:
+tools/interactions/panini_hub.py:52:CLES_OBJET = {"schema", "version", "id", "sha256", "corps", "annotation",
+tools/interactions/panini_hub.py:128:    if not isinstance(obj, dict) or set(obj) != CLES_OBJET:
+tools/interactions/socle.py:44:CLES_OBJET = {"schema", "version", "id", "sha256", "corps", "annotation", "provenance",
+tools/interactions/socle.py:93:def valide_dictionnaire(dico: Any) -> dict:
+tools/interactions/socle.py:383:        if not isinstance(obj, dict) or set(obj) != CLES_OBJET:
+"""commun.py — le socle partagé des modules du programme I.
+
+Le contrat de
+… [4298 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '120,240p' tools/interactions/promotion.py; grep -n \"def ajouter\\|_objets\\|objets\" tools/interactions/socle.py | head -30", "description": "Inspect promotion flow and object insertion", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+dico_avant = copy.deepcopy(socle.dictionnaire)
+        if ecart in dico_avant["noyau"]["structures"] or ecart in dico_avant["nipada"]["contenus"]:
+            return _refus("promouvoir", "DEJA_PRESENT", f"{ecart!r} est déjà dans le dictionnaire")
+        det = detecter_candidats(socle, min_contenus=min_contenus)
+        cand = next((c for c in det.get("candidats", []) if c["ecart"] == ecart), None)
+        if cand is None:
+            return _refus("promouvoir", "CANDIDAT_INCONNU",
+                          f"aucun patch de ce token dans les objets : {ecart!r}")
+        if cand["n_contenus"] < min_contenus:
+            return _refus("promouvoir", "CANDIDAT_UNIQUE",
+                          f"{ecart!r} ne réduit qu'un contenu ({cand['n_contenus']}) : "
+                          "patch déguisé, pas une fonction de dictionnaire",
+                          candidat=cand)
+        version_avant = version_dictionnaire(dico_avant)
+        dico_apres = copy.deepcopy(dico_avant)
+        if cible == "noyau":
+            dico_apres["noyau"]["structures"] = list(dico_apres["noyau"]["structures"]) + [ecart]
+        else:
+            dico_apres["nipada"]["contenus"] = list(dico_apres["nipada"]["
+… [6864 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '40,95p' tools/interactions/socle.py; sed -n '35,75p' tools/interactions/socle.py; grep -n \"def _lire_lignes_jsonl\" -A25 tools/interactions/socle.py", "description": "Check Socle persistence format", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+DICO_PATH = pathlib.Path(__file__).resolve().with_name("dictionnaire.json")
+CLES_DICO = {"schema", "version", "nom", "noyau", "nipada", "patchs"}
+CLES_NOYAU = {"structures"}
+CLES_NIPADA = {"contenus"}
+CLES_OBJET = {"schema", "version", "id", "sha256", "corps", "annotation", "provenance",
+              "dictionnaire"}
+CLES_CORPS = {"type", "codec", "unites", "patchs"}
+CLES_PATCH = {"position", "ecart", "raison", "contenu"}
+TOKEN_RE = re.compile(r"\w+|[^\w\s]|\s+", re.UNICODE)
+
+
+def _lire_lignes_jsonl(texte: str, origine: str) -> dict[str, dict]:
+    """Analyse un JSONL du socle ; toute ligne non conforme est un refus nommé."""
+    objets: dict[str, dict] = {}
+    for numero, ligne in enumerate(texte.splitlines(), start=1):
+        if not ligne.strip():
+            continue
+        try:
+            obj = json.loads(ligne)
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise Refus("SOCLE_CORROMPU",
+                        f"{origine} ligne {numero} illisible : {exc}") from exc
+        if not isinstance(obj, dict) or not isinstance(obj.get("id"), str) or not obj["id"]:
+            raise Refus("SOCLE_CORROMPU",
+                        f"{origine} ligne {numero} : 
+… [3794 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '520,590p' tools/interactions/socle.py; sed -n '286,330p' tools/interactions/panini_hub.py; sed -n '498,560p' tools/interactions/panini_hub.py; sed -n '714,760p' tools/interactions/panini_hub.py", "description": "Inspect existing hub helper patterns", "workdir": "/home/stephane/D … [33 caractères tronqués]`
+
+  ```
+"La maison est sur le toit.",
+        "Le dragon dort.",
+        "Le chat dort à Paris.",
+    ]
+
+
+def mesurer() -> dict:
+    socle = Socle()
+    textes = _textes_mesure()
+    fidelite = determinisme = traceabilite = 0
+    candidats_porteurs = 0
+    candidats_ok = 0
+    tailles = []
+    patchs_total = 0
+    for t in textes:
+        r1 = socle.enregistrer(t, langue="fr")
+        if not r1["ok"]:
+            continue
+        obj = r1["objet"]
+        r1b = socle.enregistrer(t, langue="fr")
+        d = socle.decoder(obj)
+        if d["ok"] and d["texte"] == t:
+            fidelite += 1
+        if (r1b["ok"] and r1b["objet"]["id"] == obj["id"]
+                and socle.decoder(obj)["texte"] == (d.get("texte") or "")):
+            determinisme += 1
+        # traçabilité : chaque patch a un écart dans le texte, une position, et un contenu nommé
+        ok_p = True
+        for p in obj["corps"]["patchs"]:
+            if (not isinstance(p.get("ecart"), str) or p["ecart"] not in t
+                    or not isinstance(p.get("contenu"), dict)
+                    or p["contenu"].get("type") != "unite"):
+                ok_p = False
+        if ok_p:
+            traceabilite += 1
+        n_p = l
+… [8547 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '472,510p' tools/interactions/panini_hub.py; sed -n '636,668p' tools/interactions/panini_hub.py; sed -n '752,900p' tools/interactions/panini_hub.py; sed -n '925,1135p' tools/interactions/panini_hub.py", "description": "Read existing hub key APIs", "workdir": "/home/stephane/Data1 … [29 caractères tronqués]`
+
+  ```
+def construire_index(socle: Any) -> dict:
+    try:
+        index = _construire_index_interne(socle)
+        return _env("construire_index", True, index=index, index_empreinte=index["meta"]["empreinte"],
+                    nb_objets=index["meta"]["nb_objets"],
+                    trace=[{"etape": "index", "objets": index["meta"]["nb_objets"]}])
+    except Refus as exc:
+        return _depuis_refus("construire_index", exc)
+
+
+def reconstruire_index(socle: Any, index: Any = None) -> dict:
+    try:
+        if index is not None:
+            _valide_index(index, socle)
+        frais = _construire_index_interne(socle)
+        identique = None
+        if index is not None:
+            identique = (_canon_ann(index, "INDEX_INVALIDE")
+                         == _canon_ann(frais, "INDEX_INVALIDE"))
+        return _env("reconstruire_index", True, index=frais, identique=identique,
+                    index_empreinte=frais["meta"]["empreinte"],
+                    nb_objets=frais["meta"]["nb_objets"])
+    except Refus as exc:
+        return _depuis_refus("reconstruire_index", exc)
+
+
+def verifier_index(index: Any, socle: Any = None) -> dict:
+    try:
+        idx = _valide_index(index, socle)
+   
+… [19792 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '40,75p' tools/interactions/panini_hub.py; sed -n '110,200p' tools/interactions/panini_hub.py; sed -n '328,380p' tools/interactions/panini_hub.py; sed -n '376,472p' tools/interactions/panini_hub.py", "description": "Read existing hub contracts", "workdir": "/home/stephane/Data13T … [27 caractères tronqués]`
+
+  ```
+from tools.interactions.commun import (  # noqa: E402
+    Refus, canon_json, empreinte, valide_annotation, valide_corps,
+)
+from tools.interactions.socle import (  # noqa: E402
+    Socle, charger_dictionnaire, valide_dictionnaire, version_dictionnaire,
+)
+
+SCHEMA = "drave.panini_hub"
+SCHEMA_INDEX = "drave.panini_hub.index"
+VERSION = 1
+VERSION_INDEX = 1
+
+CLES_OBJET = {"schema", "version", "id", "sha256", "corps", "annotation",
+              "provenance", "dictionnaire"}
+CLES_INDEX = {"schema", "version", "dictionnaire", "objets", "meta"}
+CLES_META = {"nb_objets", "types", "codecs", "roles", "capacites",
+             "patchs_total", "avec_patchs", "empreinte"}
+CLES_ENTREE = {"id", "sha256", "type", "codec", "version", "dictionnaire",
+               "dictionnaire_version", "langue", "annotation", "annotations",
+               "roles", "provenance", "provenance_operateur", "patchs", "ecarts",
+               "capacites"}
+CLES_ANN = {"role", "valeur", "source", "confiance"}
+CLES_PATCH = {"raison", "annotations", "provenance"}
+ROLES_CAPACITE = {"capacite", "capacites", "action", "actions"}
+CHAMPS_REQUETE = {
+    "type", "codec", "id", "sha256", "hash", "role", "valeur", "annotation",
+    "a
+… [11432 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lt --time-style=+%H:%M:%S tools/interactions/*.py tools/tests/interactions/*.py reports/interlingua* reports/rapport-interlingua* 2>/dev/null | head -25; ps -eo pid,etime,cmd | grep -E \"python|dsh|agent\" | grep -v grep | head -20", "description": "Check recent activity and process … [66 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 52551 17:07:01 tools/interactions/boucle_verification.py
+-rw-r--r--. 1 stephane stephane  4863 17:05:19 reports/interlingua-modele.json
+-rw-------. 1 stephane stephane  5013 17:04:51 reports/rapport-interlingua-modele.md
+-rw-------. 1 stephane stephane 80684 17:04:10 tools/interactions/panini_hub.py
+-rw-------. 1 stephane stephane 14866 17:03:53 tools/tests/interactions/test_interlingua.py
+-rw-------. 1 stephane stephane 23320 17:02:29 tools/interactions/interlingua.py
+-rw-------. 1 stephane stephane  3626 16:59:45 reports/rapport-interlingua-corpus.md
+-rw-------. 1 stephane stephane  4583 16:59:15 tools/tests/interactions/test_corpus_interlingua.py
+-rw-r--r--. 1 stephane stephane  7518 16:58:46 reports/interlingua-corpus.json
+-rw-------. 1 stephane stephane 22460 16:58:44 tools/interactions/corpus_interlingua.py
+-rw-------. 1 stephane stephane 13586 15:31:31 tools/tests/interactions/test_comptes_pbkdf2.py
+-rw-------. 1 stephane stephane 39115 15:30:56 tools/interactions/adaptateur_fuse.py
+-rw-------. 1 stephane stephane 17559 15:30:18 tools/tests/interactions/test_adaptateur_fuse.py
+-rw-r--r--. 1 stephane stephane 23378 15:28:24 tools/interactions/f
+… [3167 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module compact `panini_hub.py`
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/panini_hub.py", "content": "#!/usr/bin/env python3\n\"\"\"panini_hub.py — C5b : hub sémantique neutre Panini-FS au-dessus du Socle.\n\nIndex déterministe reconstructible, requêtes fermées, annotations/patches/promotion … [27961 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/panini_hub.py": file has not been read — read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/panini_hub.py", "limit": 5}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/panini_hub.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """panini_hub.py — C5 : Panini-FS/RSN comme plaque tournante sémantique neutre.
+3: 
+4: Hub au-dessus de [`Socle`](socle.py), **pas un compresseur** : registre/index sémantique
+5: reconstructible, requêtes neutres, transformations (annoter, patcher, promouvoir,
+
+(Showing lines 1-5 of 1770. Use offset=6 to continue.)
+</content>
+  ```
+

@@ -7,12 +7,12 @@
 | Identifiant | `5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 17:06 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 14 |
-| Appels d'outils | 21 |
-| Fichiers touchés | 0 |
-| Commandes | 21 |
+| Messages | 21 |
+| Appels d'outils | 29 |
+| Fichiers touchés | 2 |
+| Commandes | 25 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C5b — Panini- … [3262 caractères tronqués]
 
-*21 appels d'outils.* Actions notables :
+*29 appels d'outils.* Actions notables :
 
 - bash — Find Socle class and methods
 - bash — Find adaptor and formats signatures
@@ -41,11 +41,11 @@
 - bash — Read targeted APIs
 - bash — Find annotation and patch APIs
 - bash — Check ontowave constants and existing hub API
-- … et 7 autres
+- … et 15 autres
 
 **Synthèse produite :**
 
-⏵ Conception du module compact conforme au contrat
+⏵ Correction des formats, annotations flottantes et tests
 
 ## 3. Travail accompli
 
@@ -53,6 +53,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/panini_hub.py` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_panini_hub.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -77,6 +79,10 @@
 - **T1** Read existing hub key APIs
 - **T1** Read existing hub contracts
 - **T1** Check recent activity and processes
+- **T1** Run panini hub unit tests
+- **T1** List actual format identifiers
+- **T1** Apply fixes and rerun tests
+- **T1** Relax file-count assertion and rerun tests
 
 ## 4. Mesures et résultats marquants
 

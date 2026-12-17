@@ -30490,3 +30490,133 @@ test_projection_rsn_fidele (tools.tests.interactions.test_interlingua.TestInterl
 ⏵ Vérification C1 et commit (interlingua typé, 12 tests) avec état recalculé
 
 - **bash** `{"command": "MD=$(ls reports/*.md | wc -l); JS=$(ls reports/*.json | wc -l); echo \"md=$MD json=$JS\"; python3 - \"$MD\" \"$JS\" <<'PY'\nimport sys, re\nfrom pathlib import Path\nmd,js=sys.argv[1:3]\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=re.sub(r'\\*\\*Mis à jour :  … [1216 caractères tronqués]`
+
+  ```
+md=1129 json=1606
+1865 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3990 mots (budget 4 000)
+  revue de documentation · 1129 fiche(s) · 1606 JSON · 157 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1734]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 2 anticipée : C2 contrats de modules et C4 baseline native numpy (pendant C5b/C6b)
+
+- **subagent** `{"description": "C2 contrats modules compact", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C2 — contrats de modules surface/action/interaction**, **écris les fichiers d'abord, vite (≤15 min), pas de longue exploration**. Tu éc … [2954 caractères tronqués]`
+- **subagent** `{"description": "C4 baseline native interlingua", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C4 — baseline modèle natif sur l'interlingua**, **écris les fichiers d'abord, vite (≤15 min), pas de longue exploration**. Tu écris  … [3405 caractères tronqués]`
+
+  ```
+started subagent 8f80e04b-ea43-4d2b-9577-975d498fa930
+  ```
+
+
+  ```
+started subagent 4e819b1d-ba38-464c-88f1-eaf09242cee4
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; ls -l tools/interactions/panini_hub.py reports/rapport-interlingua-modele.md reports/rapport-interlingua-verification.md 2>/dev/null || true", "description": "Check commit C1 and wave-2/subagent progress"}`
+
+  ```
+2026-12-17 17:08 EST
+0f1901379 Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surfaces, 30 traces rejouables ; 7 tests 0,75 s
+-rw-------. 1 stephane stephane  5013 17 déc 17:04 reports/rapport-interlingua-modele.md
+-rw-------. 1 stephane stephane 80684 17 déc 17:04 tools/interactions/panini_hub.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit C1 et de C5b/C6b/C2/C4
+
+- **job_output** `{"job_id": "bash-1734", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 journal/sessions/888a6c33-526c-445d-ad15-5435374dc2a4/digest.md
+ create mode 100644 journal/sessions/888a6c33-526c-445d-ad15-5435374dc2a4/rapport.md
+ create mode 100644 reports/interlingua-modele.json
+ create mode 100644 reports/rapport-interlingua-modele.md
+ create mode 100644 tools/interactions/interlingua.py
+ create mode 100644 tools/tests/interactions/test_interlingua.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ls -l tools/interactions/panini_hub.py tools/interactions/boucle_verification.py tools/interactions/contrats_modules.py tools/interactions/modele_interlingua.py 2>/dev/null || true", "description": "Check C1 commit and wave-2 files"}`
+
+  ```
+2026-12-17 17:09 EST
+9add9cfb7 Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011 s
+0f1901379 Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surfaces, 30 traces rejouables ; 7 tests 0,75 s
+-rw-------. 1 stephane stephane 52551 17 déc 17:07 tools/interactions/boucle_verification.py
+-rw-------. 1 stephane stephane 80684 17 déc 17:04 tools/interactions/panini_hub.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents C5b/C6b/C2/C4 (vague 1/2)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/panini_hub.py tools/interactions/boucle_verification.py tools/interactions/contrats_modules.py tools/interactions/modele_interlingua.py 2>/dev/null || true; ls -l tools/tests/interactions/test_panini_hub.py tools/tests/intera … [265 caractères tronqués]`
+
+  ```
+2026-12-17 17:11 EST
+-rw-------. 1 stephane stephane 52551 17 déc 17:07 tools/interactions/boucle_verification.py
+-rw-------. 1 stephane stephane 80684 17 déc 17:04 tools/interactions/panini_hub.py
+-rw-------. 1 stephane stephane 11984 17 déc 17:09 tools/tests/interactions/test_boucle_verification.py
+?? reports/interlingua-verification.json
+?? reports/rapport-interlingua-verification.md
+?? tools/interactions/boucle_verification.py
+?? tools/interactions/panini_hub.py
+?? tools/tests/interactions/test_boucle_verification.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 888a6c33-526c-445d-ad15-5435374dc2a4 sent a message: 
+C6b terminé (fichiers non commités). API: BoucleVerification(proposer/qualifier/executer/auditer/rejouer/verifier_rejeu), ProposeurNeuralFactice, rejouer/verifier_rejeu; module existant conservé, réparé d'une ligne (`permissions_fournies: list(perms_fourn or [])` dans qualifier, plantait sur None).
+Couverture: 12 actions × 3 surfaces × 3 capacités = 36/36 qualifiées, 36/36 exécutées, 36/36 effets vérifiés, parité 12/12, annulations 3/3, 111 événements d'audit; refus négatifs 17/17 (ACTION_INCONNUE, PARAMS_INVALIDE, HORS_DOMAINE, PERMISSION_REFUSEE, NON_QUALIFIEE, PROPOSITION_MODIFIEE, JETON_INVALIDE, CONFIANCE_INSUFFISANTE, ABSTENTION, etc.); rejeu identique 3/3, altéré détecté 3/3; proposition « neural » confiance 0.05→abstention, 0.2→CONFIANCE_INSUFFISANTE.
+Tests: `python3 -m unittest tools.tests.interactions.test_boucle_verification -v` → 6 tests OK en 0,24–0,25 s; porte module verte; mesure 0,40 s.
+Limites: qualification symbolique non preuve formelle, proposeur neural factice non modèle natif, audit local en mémoire non signé/non persistant, client traduction factice, 3 capacités/12 actions/3 surfaces.
+Fichiers: tools/tests/interactions/test_boucle_verification.py, reports/rapport-interlingua-verification.md, reports/interlingua-verification.json (strict), tools/interactions/boucle_verification.py (réparé). Aucun commit.
+
+### 👤 Utilisateur
+
+Background subagent 888a6c33-526c-445d-ad15-5435374dc2a4 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Terminé, compte rendu envoyé au parent
+
+API : `BoucleVerification` (proposer/qualifier/executer/auditer/rejouer/verifier_rejeu), `ProposeurNeuralFactice`, `rejouer`/`verifier_rejeu` ; module existant conservé et réparé d'une ligne (`permissions_fournies` sur `None`).
+Couverture : 12 actions × 3 surfaces × 3 capacités → 36/36 qualifiées, exécutées, effets vérifiés, parité 12/12, 17/17 refus négatifs, rejeu identique 3/3, altéré détecté 3/3 ; confiance faible neural → abstention ou `CONFIANCE_INSUFFISANTE`.
+Tests : 6 tests unittest OK en 0,25 s ; porte du module verte ; mesure 0,40 s.
+Limites : qualification symbolique (pas preuve formelle), proposeur neural factice (pas modèle natif), audit local non signé/non persistant.
+Fichiers : `tools/tests/interactions/test_boucle_verification.py`, `reports/rapport-interlingua-verification.md`, `reports/interlingua-verification.json`, `tools/interactions/boucle_verification.py`. Aucun commit.
+
+### 🤖 Assistant
+
+⏵ Vérification C6b et attente C5b/C2/C4
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_boucle_verification -v 2>&1 | tail -12; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-verification.json',):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=False); print(p,'ok',list(d)[:12] … [310 caractères tronqués]`
+
+  ```
+test_12_actions_3_surfaces_3_capacites (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_12_actions_3_surfaces_3_capacites) ... ok
+test_audit_empreinte_rejeu_identique_et_altere (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_audit_empreinte_rejeu_identique_et_altere) ... ok
+test_barriere_non_qualifiee_et_alteree_jamais_executee (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_barriere_non_qualifiee_et_alteree_jamais_executee) ... ok
+test_proposeur_neural_confiance_faible_abstention_ou_refus (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_proposeur_neural_confiance_faible_abstention_ou_refus) ... ok
+test_proposition_sans_execution (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_proposition_sans_execution) ... ok
+test_qualification_acceptee_et_refus_nommes (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_qualification_acceptee_et_refus_nommes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.247s
+
+OK
+reports/interlingua-verification.json ok ['schema', 'versi
+… [128 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit C6 (boucle de vérification, 6 tests, 36/36 actions×surfaces) et suivi C5/C2/C4
+
+- **bash** `{"command": "MD=$(ls reports/*.md | wc -l); JS=$(ls reports/*.json | wc -l); echo \"md=$MD json=$JS\"; python3 - \"$MD\" \"$JS\" <<'PY'\nimport sys, re\nfrom pathlib import Path\nmd,js=sys.argv[1:3]\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=re.sub(r'\\*\\*Mis à jour :  … [1231 caractères tronqués]`

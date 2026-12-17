@@ -7,12 +7,12 @@
 | Identifiant | `888a6c33-526c-445d-ad15-5435374dc2a4` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 17:06 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 18 |
-| Appels d'outils | 20 |
-| Fichiers touchés | 1 |
-| Commandes | 17 |
+| Messages | 24 |
+| Appels d'outils | 27 |
+| Fichiers touchés | 2 |
+| Commandes | 22 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C6b — finir l … [2570 caractères tronqués]
 
-*20 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - bash — Compile module and list top-level definitions
 - bash — List interaction files and actions API
@@ -41,11 +41,17 @@
 - bash — Run module gate to verify functionality
 - bash — Read CLI main and actions header
 - bash — Patch permissions_fournies bug and rerun gate
-- … et 6 autres
+- … et 13 autres
 
 **Synthèse produite :**
 
-⏵ Réécrit proprement le bloc HORS_DOMAINE restreint
+⏵ Terminé, compte rendu envoyé au parent
+
+API : `BoucleVerification` (proposer/qualifier/executer/auditer/rejouer/verifier_rejeu), `ProposeurNeuralFactice`, `rejouer`/`verifier_rejeu` ; module existant conservé et réparé d'une ligne (`permissions_fournies` sur `None`).
+Couverture : 12 actions × 3 surfaces × 3 capacités → 36/36 qualifiées, exécutées, effets vérifiés, parité 12/12, 17/17 refus négatifs, rejeu identique 3/3, altéré détecté 3/3 ; confiance faible neural → abstention ou `CONFIANCE_INSUFFISANTE`.
+Tests : 6 tests unittest OK en 0,25 s ; porte du module verte ; mesure 0,40 s.
+Limites : qualification symbolique (pas preuve formelle), proposeur neural factice (pas modèle natif), audit local non signé/non persistant.
+Fichiers : `tools/tests/interactions/test_boucle_verification.py`, `reports/rapport-interlingua-verification.md`, `reports/interlingua-verification.json`, `tools/interactions/boucle_verification.py`. Aucun commit.
 
 ## 3. Travail accompli
 
@@ -54,6 +60,7 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-verification.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -74,6 +81,11 @@
 - **T1** Inspect executor audit and summary helpers
 - **T1** Run new verification loop unit tests
 - **T1** Inspect edited test section
+- **T1** Run verification loop unit tests again
+- **T1** Read CLI options of boucle_verification
+- **T1** Generate and validate verification JSON report
+- **T1** Check git status and compile final files
+- **T1** Run final tests and gate
 
 ## 4. Mesures et résultats marquants
 

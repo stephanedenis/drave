@@ -1,0 +1,90 @@
+{
+ "schema": "drave.mesure.boucle_verification",
+ "version": 1,
+ "ok": true,
+ "dispositif": {
+  "module": "tools/interactions/boucle_verification.py",
+  "executeur": "tools/interactions/executeur.py",
+  "capacites": 3,
+  "actions_canoniques": 12,
+  "surfaces": {
+   "console": "commande-console",
+   "api_http": "requete-http",
+   "ui": "evenement-ui"
+  },
+  "seuil_confiance": 0.5,
+  "passes": [
+   "proposer",
+   "qualifier",
+   "executer",
+   "auditer",
+   "rejouer",
+   "verifier_rejeu"
+  ],
+  "cpu_only": true,
+  "modele_natif_branche": false,
+  "client_traduction": "client_faux deterministe (sans reseau)"
+ },
+ "chiffres": {
+  "actions": 12,
+  "surfaces": 3,
+  "propositions": 36,
+  "qualifications_acceptees": 36,
+  "qualifications_refusees_parcours": 0,
+  "executions_ok": 36,
+  "executions_refusees_parcours": 0,
+  "effets_verifies": 36,
+  "parite_surfaces": 12,
+  "parite_total": 12,
+  "annulations_ok": 3,
+  "annulations_total": 3,
+  "rejeu_identique": 3,
+  "rejeu_total": 3,
+  "rejeu_altere_detecte": 3,
+  "evenements_audit": 111,
+  "refus_negatifs_justes": 17,
+  "refus_negatifs_total": 17,
+  "temps_s": 0.3969,
+  "temps_par_surface_s": {
+   "console": 0.1557,
+   "api_http": 0.1046,
+   "ui": 0.1301
+  }
+ },
+ "controles_negatifs": {
+  "NON_QUALIFIEE": true,
+  "PROPOSITION_MODIFIEE": true,
+  "JETON_INVALIDE": true,
+  "PERMISSION_REFUSEE": true,
+  "NON_QUALIFIEE_REFUS": true,
+  "HORS_DOMAINE": true,
+  "HORS_DOMAINE_RESTREINT": true,
+  "PARAMS_INVALIDE": true,
+  "ACTION_INCONNUE": true,
+  "CONFIANCE_INSUFFISANTE": true,
+  "ABSTENTION_REFUSEE": true,
+  "PROPOSITION_INVALIDE": true,
+  "ACTION_PERMISE_REFUSEE": true,
+  "CONFIRMATION_REQUISE": true,
+  "EFFET_NON_VERIFIABLE": true,
+  "ANNULATION_INTERDITE": true,
+  "ANNULATION_INCONNUE": true
+ },
+ "rejeu": {
+  "identique": true,
+  "altere_detecte": true
+ },
+ "limites": [
+  "qualification symbolique (registre capacites + schema), pas une preuve formelle",
+  "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
+  "audit local en memoire, non signé, non persistant ; le jeton est deterministe",
+  "client de traduction factice injecte, aucun appel reseau",
+  "3 capacites / 12 actions / 3 surfaces seulement"
+ ],
+ "ce_qui_pourrait_etre_faux": [
+  "si le code appelant contourne BoucleVerification et appelle Executeur directement",
+  "si un handler produit un effet non verifie independamment du handler lui-meme",
+  "si l'empreinte de proposition omettait un champ modifiable apres qualification",
+  "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise"
+ ]
+}

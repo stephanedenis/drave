@@ -581,3 +581,404 @@ def _contexte(act: dict, *, confirmation: bool = True, budget: int = 10,
 … [2827 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Lis les contrôles négatifs déjà codés dans le module
+
+- **bash** `{"command": "sed -n '800,980p' tools/interactions/boucle_verification.py", "description": "Read negative controls and mesurer"}`
+
+  ```
+def q_code(prop, perms, **kw):
+        return _code_refus(BoucleVerification().qualifier(prop, perms, **kw))
+
+    def e_code(prop, code_attendu, *, etat=None, ctx=None, perms=None, seuil=None):
+        b = BoucleVerification()
+        v = b.qualifier(prop, perms if perms is not None else ["partie.jouer"],
+                        seuil_confiance=seuil)
+        r = b.executer(v, etat or _etat_pour({"domaine": "morpion"}),
+                       ctx if ctx is not None else {})
+        res[code_attendu] = bool(_code_refus(r) == code_attendu or
+                                 (_code_refus(v) == code_attendu and not v["acceptee"]))
+        return b, v, r
+
+    b0 = BoucleVerification()
+    prop_m = b0.proposer("jouer case:0", "commande-console")
+    v_ok = b0.qualifier(prop_m, ["partie.jouer"])
+    # proposition non qualifiée
+    r = b0.executer(prop_m, _etat_pour({"domaine": "morpion"}))
+    res["NON_QUALIFIEE"] = bool(not r["ok"] and _code_refus(r) == "NON_QUALIFIEE")
+    # proposition modifiée après qualification (jeton valide, contenu altéré)
+    v_mod = copy.deepcopy(v_ok)
+    v_mod["proposition"]["action"]["corps"]["cible"] = "case:1"
+    r = b0.executer(v_mod, _etat_pour({"domaine
+… [8652 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Teste le module en mode porte pour voir s'il fonctionne
+
+- **bash** `{"command": "time python3 -m tools.interactions.boucle_verification --porte", "description": "Run module gate to verify functionality"}`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/boucle_verification.py", line 1015, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/boucle_verification.py", line 986, in main
+    return porte()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/boucle_verification.py", line 959, in porte
+    m = mesurer()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/boucle_verification.py", line 903, in mesurer
+    controles = _controles_negatifs()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/boucle_verification.py", line 841, in _controles_negatifs
+    res["HORS_DOMAINE"] = bool(q_code(p_ban, ["partie.jouer"]) == "HORS_DOMAINE")
+                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/boucle_verification.py", line 802, in q_code
+    return _code_refus(BoucleVerificatio
+… [680 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1015,1040p' tools/interactions/boucle_verification.py; sed -n '1,80p' tools/interactions/actions.py", "description": "Read CLI main and actions header"}`
+
+  ```
+raise SystemExit(main())
+#!/usr/bin/env python3
+"""actions.py — I02 : `RSN-action`, registre de capacités et codecs d'action.
+
+Une action est une **opération typée** : un corps `{domaine, nature, verbe, cible, parametres}`
+(sans flottant), plus l'enveloppe de sa **capacité** (préconditions, effets, permissions,
+confirmation, idempotence, annulation, statut, trace). Trois surfaces pilotes : commande
+console, requête HTTP, événement UI. Le contrat est dans
+[`docs/theorie/interactions-modules.md`](../../docs/theorie/interactions-modules.md) § 3.2 et la
+fiche [`I02-actions.md`](../../docs/pilotage/backlog/I02-actions.md).
+
+Usage :
+  python3 -m tools.interactions.actions --porte
+  python3 -m tools.interactions.actions --mesure reports/i02-actions.json
+  python3 -m tools.interactions.actions --demo
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import shlex
+import sys
+import unicodedata
+from typing import Any
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions.commun import (  # noqa: E402
+    Refus, canon_json, empreinte, enveloppe, enveloppe_refus
+… [2364 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Corrige le bug `perms_fourn=None` dans qualifier, puis relance la porte
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path('tools/interactions/boucle_verification.py')\ns=p.read_text()\nold='\"permissions_fournies\": list(perms_fourn), \"seuil_confiance\": seuil_eff,'\nnew='\"permissions_fournies\": list(perms_fourn or []), \"seuil_confiance\": seuil_eff,'\n … [191 caractères tronqués]`
+
+  ```
+✅ porte boucle vertе : 36/36 qualifiées, 36/36 exécutées, 17/17 refus justes, rejeu identique, altéré détecté
+[stderr]
+
+real	0m0,527s
+user	0m0,507s
+sys	0m0,016s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifie la structure de l'audit de l'Executeur avant d'écrire les tests
+
+- **bash** `{"command": "sed -n '317,350p' tools/interactions/executeur.py; sed -n '65,90p' tools/interactions/boucle_verification.py; sed -n '118,152p' tools/interactions/boucle_verification.py", "description": "Inspect executor audit and summary helpers"}`
+
+  ```
+def annuler(self, execution_id: str) -> dict:
+        """Annule une exécution annulable : rend l'état d'avant et trace l'annulation."""
+        if not isinstance(execution_id, str):
+            return enveloppe_refus("drave.execution", 1, "annuler", None,
+                                   Refus("ANNULATION_INCONNUE",
+                                         "exécution inconnue : id non textuel").vers_dict())
+        entree = self._journal.get(execution_id)
+        if entree is None:
+            return enveloppe_refus("drave.execution", 1, "annuler", None,
+                                   Refus("ANNULATION_INCONNUE",
+                                         f"exécution inconnue : {execution_id!r}").vers_dict())
+        if not entree.get("annulable"):
+            return enveloppe_refus("drave.execution", 1, "annuler", None,
+                                   Refus("ANNULATION_INTERDITE",
+                                         "cette action n'est pas annulable").vers_dict(),
+                                   execution_id=execution_id)
+        self._auditer({"execution_id": execution_id, "annulation": True, "ok": True})
+        return enveloppe("drave.execution", 1, "annuler", No
+… [3101 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écrit le test unittest couvrant la boucle de vérification
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py", "content": "#!/usr/bin/env python3\n\"\"\"test_boucle_verification.py — C6b : boucle proposer → qualifier → exécuter → auditer → rejouer.\n\nVérifie la barrière de sûreté (aucune exé … [12159 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lance le unittest de la boucle de vérification
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.interactions.test_boucle_verification -v", "description": "Run new verification loop unit tests"}`
+
+  ```
+[stderr]
+test_12_actions_3_surfaces_3_capacites (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_12_actions_3_surfaces_3_capacites) ... ok
+test_audit_empreinte_rejeu_identique_et_altere (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_audit_empreinte_rejeu_identique_et_altere) ... ok
+test_barriere_non_qualifiee_et_alteree_jamais_executee (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_barriere_non_qualifiee_et_alteree_jamais_executee) ... ok
+test_proposeur_neural_confiance_faible_abstention_ou_refus (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_proposeur_neural_confiance_faible_abstention_ou_refus) ... ok
+test_proposition_sans_execution (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_proposition_sans_execution) ... ok
+test_qualification_acceptee_et_refus_nommes (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_qualification_acceptee_et_refus_nommes) ... 
+  test_qualification_acceptee_et_refus_nommes (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_qualification_acceptee_e
+… [3093 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Corrige le test HORS_DOMAINE restreint (qualifier sur l'instance restreinte)
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py", "old_string": "            (\"HORS_DOMAINE\",\n             BV.BoucleVerification(domaines_autorises={\"morpion\"}).proposer(\n                 A._surfaces(self.specs[4])[\"commande- … [965 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifie et nettoie la section éditée du test
+
+- **bash** `{"command": "sed -n '58,108p' tools/tests/interactions/test_boucle_verification.py", "description": "Inspect edited test section"}`
+
+  ```
+n = BV.BoucleVerification()
+        cas = [
+            ("ACTION_INCONNUE",
+             n.proposer_depuis_neutre({"verbe": "voler", "cible": "case:0",
+                                       "domaine": "morpion"}),
+             ["partie.jouer"]),
+            ("PARAMS_INVALIDE",
+             n.proposer_depuis_neutre({"verbe": "traduire", "cible": "texte",
+                                       "domaine": "traduction",
+                                       "parametres": {"de": "fr", "vers": "en",
+                                                      "texte": "x", "mode": "magique"}}),
+             ["traduction.traduire"]),
+            ("PARAMS_INVALIDE",
+             n.proposer_depuis_neutre({"verbe": "jouer", "cible": "case:99",
+                                       "domaine": "morpion"}),
+             ["partie.jouer"]),
+            ("HORS_DOMAINE",
+             n.proposer_depuis_neutre({"verbe": "jouer", "cible": "case:0",
+                                       "domaine": "banque",
+                                       "capacite": "morpion.jouer"}),
+             ["partie.jouer"]),
+            ("PERMISSION_REFUSEE",
+             n.proposer_depuis_neutre({"verbe": "jouer", "cible"
+… [1385 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécrit proprement le bloc HORS_DOMAINE restreint
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py", "old_string": "        with self.subTest(code=\"HORS_DOMAINE\"):\n            v = b_res.qualifier(p_math, [\"maths.calculer\"])\n                self.assertIs(v.get(\"acceptee\"), Fa … [421 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_boucle_verification.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance le test et inspecte les options CLI pour générer le JSON
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.interactions.test_boucle_verification -v", "description": "Run verification loop unit tests again"}`
+
+  ```
+[stderr]
+test_12_actions_3_surfaces_3_capacites (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_12_actions_3_surfaces_3_capacites) ... ok
+test_audit_empreinte_rejeu_identique_et_altere (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_audit_empreinte_rejeu_identique_et_altere) ... ok
+test_barriere_non_qualifiee_et_alteree_jamais_executee (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_barriere_non_qualifiee_et_alteree_jamais_executee) ... ok
+test_proposeur_neural_confiance_faible_abstention_ou_refus (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_proposeur_neural_confiance_faible_abstention_ou_refus) ... ok
+test_proposition_sans_execution (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_proposition_sans_execution) ... ok
+test_qualification_acceptee_et_refus_nommes (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_qualification_acceptee_et_refus_nommes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.242s
+
+OK
+
+real	0m0,402s
+user	0m0,388s
+sys	0m0,014s
+  ```
+
+- **bash** `{"command": "sed -n '979,1016p' tools/interactions/boucle_verification.py", "description": "Read CLI options of boucle_verification"}`
+
+  ```
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--porte", action="store_true")
+    ap.add_argument("--mesure", metavar="JSON", default=None)
+    ap.add_argument("--demo", action="store_true")
+    a = ap.parse_args(argv)
+    if a.porte:
+        return porte()
+    if a.mesure:
+        m = mesurer()
+        path = pathlib.Path(a.mesure)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        c = m["chiffres"]
+        print(f"  boucle : {c['qualifications_acceptees']}/36 qualifiées, "
+              f"{c['executions_ok']}/36 exécutées, {c['effets_verifies']}/36 effets vérifiés")
+        print(f"  parité {c['parite_surfaces']}/{c['parite_total']}, rejeu "
+              f"{c['rejeu_identique']}/3, altéré détecté {c['rejeu_altere_detecte']}/3")
+        print(f"  refus négatifs {c['refus_negatifs_justes']}/"
+              f"{c['refus_negatifs_total']}, temps {c['temps_s']}s")
+        print(f"  écrit : {path}")
+        return 0 if m["ok"] else 1
+    if a.demo:
+        b = BoucleVerification()
+        p = b.proposer("jo
+… [493 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génère le JSON de mesure et vérifie sa validité stricte
+
+- **bash** `{"command": "python3 -m tools.interactions.boucle_verification --mesure reports/interlingua-verification.json && python3 -m json.tool reports/interlingua-verification.json >/dev/null && echo JSON_OK && cat reports/interlingua-verification.json", "description": "Generate and validate verification JSO … [10 caractères tronqués]`
+
+  ```
+boucle : 36/36 qualifiées, 36/36 exécutées, 36/36 effets vérifiés
+  parité 12/12, rejeu 3/3, altéré détecté 3/3
+  refus négatifs 17/17, temps 0.3969s
+  écrit : reports/interlingua-verification.json
+JSON_OK
+{
+ "schema": "drave.mesure.boucle_verification",
+ "version": 1,
+ "ok": true,
+ "dispositif": {
+  "module": "tools/interactions/boucle_verification.py",
+  "executeur": "tools/interactions/executeur.py",
+  "capacites": 3,
+  "actions_canoniques": 12,
+  "surfaces": {
+   "console": "commande-console",
+   "api_http": "requete-http",
+   "ui": "evenement-ui"
+  },
+  "seuil_confiance": 0.5,
+  "passes": [
+   "proposer",
+   "qualifier",
+   "executer",
+   "auditer",
+   "rejouer",
+   "verifier_rejeu"
+  ],
+  "cpu_only": true,
+  "modele_natif_branche": false,
+  "client_traduction": "client_faux deterministe (sans reseau)"
+ },
+ "chiffres": {
+  "actions": 12,
+  "surfaces": 3,
+  "propositions": 36,
+  "qualifications_acceptees": 36,
+  "qualifications_refusees_parcours": 0,
+  "executions_ok": 36,
+  "executions_refusees_parcours": 0,
+  "effets_verifies": 36,
+  "parite_surfaces": 12,
+  "parite_total": 12,
+  "annulations_ok": 3,
+  "annulations_total": 3,
+  "rejeu_identique": 3,
+  "rejeu_total": 3,
+  "rej
+… [1591 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédige le rapport court dans reports/
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-verification.md", "content": "# Rapport — C6b boucle de vérification (proposer → qualifier → exécuter → auditer → rejouer)\n\n- **Données** : [`interlingua-verification.json`](interlingua-verification.json)\n- … [3438 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-verification.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifie l'état git et relance le test final
+
+- **bash** `{"command": "git status --short | head -30; python3 -m py_compile tools/interactions/boucle_verification.py tools/tests/interactions/test_boucle_verification.py && echo COMPILE_OK", "description": "Check git status and compile final files"}`
+
+  ```
+?? reports/interlingua-verification.json
+?? reports/rapport-interlingua-verification.md
+?? tools/interactions/boucle_verification.py
+?? tools/interactions/panini_hub.py
+?? tools/tests/interactions/test_boucle_verification.py
+COMPILE_OK
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_boucle_verification 2>&1 | tail -4; python3 -m tools.interactions.boucle_verification --porte", "description": "Run final tests and gate"}`
+
+  ```
+----------------------------------------------------------------------
+Ran 6 tests in 0.253s
+
+OK
+  ✅ porte boucle vertе : 36/36 qualifiées, 36/36 exécutées, 17/17 refus justes, rejeu identique, altéré détecté
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoie le compte rendu au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C6b terminé (fichiers non commités). API: BoucleVerification(proposer/qualifier/executer/auditer/rejouer/verifier_rejeu), ProposeurNeuralFactice, rejouer/verifier_rejeu; module existant conservé, réparé d'une ligne (`permissions_fourni … [1118 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Terminé, compte rendu envoyé au parent
+
+API : `BoucleVerification` (proposer/qualifier/executer/auditer/rejouer/verifier_rejeu), `ProposeurNeuralFactice`, `rejouer`/`verifier_rejeu` ; module existant conservé et réparé d'une ligne (`permissions_fournies` sur `None`).
+Couverture : 12 actions × 3 surfaces × 3 capacités → 36/36 qualifiées, exécutées, effets vérifiés, parité 12/12, 17/17 refus négatifs, rejeu identique 3/3, altéré détecté 3/3 ; confiance faible neural → abstention ou `CONFIANCE_INSUFFISANTE`.
+Tests : 6 tests unittest OK en 0,25 s ; porte du module verte ; mesure 0,40 s.
+Limites : qualification symbolique (pas preuve formelle), proposeur neural factice (pas modèle natif), audit local non signé/non persistant.
+Fichiers : `tools/tests/interactions/test_boucle_verification.py`, `reports/rapport-interlingua-verification.md`, `reports/interlingua-verification.json`, `tools/interactions/boucle_verification.py`. Aucun commit.
+
