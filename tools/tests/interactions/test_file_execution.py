@@ -3,7 +3,8 @@
 
 Couvre : validation/idempotence, réservation/traitement via le routeur unique, reprise bornée,
 annulation, audit, persistance atomique 0600, corruption refusée, concurrence threads et
-processus (soumissions simultanées sans perte).
+processus (soumissions simultanées sans perte), bail de worker et libération des `en_cours`
+expirés.
 """
 from __future__ import annotations
 
@@ -148,6 +149,168 @@ class TestFileExecution(unittest.TestCase):
                 self.assertTrue(t["ok"])
                 self.assertIsNotNone(t["job"])
             self.assertEqual(FileExecution(chemin).lister(etat="termine")["n"], 10)
+
+
+class TestBailWorker(unittest.TestCase):
+    def _q(self, **kw):
+        horloge = kw.pop("horloge", None)
+        return FileExecution(horloge=horloge or (lambda: 1000.0), **kw)
+
+    def test_bail_expire_reprise_puis_echec_borne(self):
+        t = {"t": 1000.0}
+        q = FileExecution(max_tentatives=2, horloge=lambda: t["t"], bail_s=30.0)
+        jid = q.soumettre("sante", {})["job"]["id"]
+        rA = q.reserver("A", bail_s=10.0)
+        self.assertTrue(rA["ok"])
+        self.assertEqual(rA["job"]["etat"], "en_cours")
+        self.assertEqual(rA["job"]["worker"], "A")
+        self.assertEqual(rA["job"]["tentatives"], 1)
+        self.assertEqual(rA["job"]["bail_echeance"], 1010.0)
+        # avant expiration : B ne prend pas le job en cours
+        t["t"] = 1004.0
+        self.assertIsNone(q.reserver("B", bail_s=10.0)["job"])
+        self.assertEqual(q.lister(etat="en_cours")["jobs"][0]["worker"], "A")
+        self.assertEqual(q.liberer_expires()["expires"], 0)
+        # borne stricte : à l'échéance exacte, pas encore expiré
+        t["t"] = 1010.0
+        self.assertEqual(q.liberer_expires()["expires"], 0)
+        self.assertEqual(q.lister(etat="en_cours")["n"], 1)
+        # après expiration : reprise en en_attente, worker libéré, tentatives conservées
+        t["t"] = 1010.5
+        lib = q.liberer_expires()
+        self.assertTrue(lib["ok"])
+        self.assertEqual(lib["expires"], 1)
+        self.assertEqual(lib["repris"], 1)
+        self.assertEqual(lib["echecs"], 0)
+        self.assertEqual(lib["jobs"][0]["id"], jid)
+        self.assertEqual(lib["jobs"][0]["etat"], "en_attente")
+        self.assertIsNone(lib["jobs"][0]["worker"])
+        self.assertIsNone(lib["jobs"][0]["bail_echeance"])
+        self.assertEqual(lib["jobs"][0]["tentatives"], 1)
+        evts = [e for e in q.audit()["audit"] if e.get("evenement") == "bail_expire"]
+        self.assertEqual(len(evts), 1)
+        self.assertEqual(evts[0]["job_id"], jid)
+        self.assertEqual(evts[0]["worker"], "A")
+        # B reprend : tentative 2, nouveau bail
+        rB = q.reserver("B", bail_s=20.0)
+        self.assertEqual(rB["job"]["id"], jid)
+        self.assertEqual(rB["job"]["worker"], "B")
+        self.assertEqual(rB["job"]["tentatives"], 2)
+        self.assertEqual(rB["job"]["bail_echeance"], 1030.5)
+        self.assertEqual(rB["bail_liberes"], 0)
+        # 2e expiration : tentatives == max_tentatives -> echec définitif, plus repris
+        t["t"] = 1100.0
+        lib2 = q.liberer_expires()
+        self.assertEqual(lib2["expires"], 1)
+        self.assertEqual(lib2["repris"], 0)
+        self.assertEqual(lib2["echecs"], 1)
+        self.assertEqual(lib2["jobs_echec"][0]["etat"], "echec")
+        self.assertEqual(lib2["jobs_echec"][0]["tentatives"], 2)
+        self.assertIsNone(q.reserver("C", bail_s=10.0)["job"])
+        self.assertEqual(q.liberer_expires()["expires"], 0)
+        self.assertEqual(q.lister(etat="echec")["n"], 1)
+
+    def test_bail_long_non_expire_et_reprise_automatique(self):
+        t = {"t": 500.0}
+        q = FileExecution(max_tentatives=3, horloge=lambda: t["t"], bail_s=100.0)
+        j1 = q.soumettre("sante", {})["job"]["id"]
+        j2 = q.soumettre("version", {})["job"]["id"]
+        r1 = q.reserver("A", bail_s=100.0)
+        self.assertEqual(r1["job"]["id"], j1)
+        self.assertEqual(r1["job"]["bail_echeance"], 600.0)
+        # bail long non expiré : un autre worker prend le job suivant sans voler j1
+        t["t"] = 550.0
+        r2 = q.reserver("B")
+        self.assertEqual(r2["job"]["id"], j2)
+        self.assertEqual(r2["job"]["bail_echeance"], 650.0)  # défaut self.bail_s
+        self.assertEqual(r2["bail_liberes"], 0)
+        self.assertEqual(q.lister(etat="en_cours")["n"], 2)
+        # expiration de j1 seulement via reserver automatique
+        t["t"] = 601.0
+        r3 = q.reserver("C", bail_s=10.0)
+        self.assertEqual(r3["bail_liberes"], 1)
+        self.assertEqual(r3["job"]["id"], j1)
+        self.assertEqual(r3["job"]["tentatives"], 2)
+        self.assertEqual(r3["job"]["worker"], "C")
+        # j2 (bail 650) reste à B
+        en_cours = {j["id"]: j for j in q.lister(etat="en_cours")["jobs"]}
+        self.assertEqual(en_cours[j2]["worker"], "B")
+        self.assertEqual(en_cours[j2]["tentatives"], 1)
+        # traiter_un appelle aussi la libération automatique : on expire j1 via terminer ok
+        t["t"] = 700.0
+        self.assertTrue(q.terminer(j1, {"ok": True}, ok=True)["ok"])
+        # j2 expiré -> traiter_un("D") le reprend et l'exécute
+        res = q.traiter_un("D", bail_s=5.0)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["job"]["id"], j2)
+        self.assertEqual(res["job"]["tentatives"], 2)
+        self.assertEqual(res["job"]["etat"], "termine")
+        self.assertIsNone(res["job"]["bail_echeance"])
+
+    def test_persistance_bail_et_compatibilite_ancien_snapshot(self):
+        with tempfile.TemporaryDirectory() as d:
+            chemin = pathlib.Path(d) / "file.json"
+            q = FileExecution(chemin, horloge=lambda: 1000.0, bail_s=25.0)
+            jid = q.soumettre("sante", {})["job"]["id"]
+            r = q.reserver("A", bail_s=15.0)
+            self.assertEqual(r["job"]["bail_echeance"], 1015.0)
+            data = json.loads(chemin.read_text(encoding="utf-8"))
+            self.assertEqual(data["jobs"][0]["bail_echeance"], 1015.0)
+            # relecture : le bail persiste
+            q2 = FileExecution(chemin, horloge=lambda: 1016.0, bail_s=25.0)
+            job2 = q2.lister()["jobs"][0]
+            self.assertEqual(job2["etat"], "en_cours")
+            self.assertEqual(job2["worker"], "A")
+            self.assertEqual(job2["bail_echeance"], 1015.0)
+            lib = q2.liberer_expires()
+            self.assertEqual(lib["expires"], 1)
+            self.assertEqual(lib["repris"], 1)
+            # état repris persisté
+            q3 = FileExecution(chemin, horloge=lambda: 1017.0)
+            j3 = q3.lister()["jobs"][0]
+            self.assertEqual(j3["id"], jid)
+            self.assertEqual(j3["etat"], "en_attente")
+            self.assertIsNone(j3["worker"])
+            self.assertIsNone(j3["bail_echeance"])
+            self.assertEqual(j3["tentatives"], 1)
+            # ancien snapshot sans champ bail : en_cours jamais expiré
+            ancien = {"schema": "drave.file_execution", "version": 1, "seq": 1,
+                      "audit": [],
+                      "jobs": [{"id": "job-000001", "commande": "sante", "params": {},
+                                "priorite": 0, "idempotence": None, "max_tentatives": 3,
+                                "etat": "en_cours", "tentatives": 1, "cree": 10.0,
+                                "maj": 10.0, "worker": "A", "resultat": None,
+                                "erreur": None}]}
+            chemin.write_text(json.dumps(ancien), encoding="utf-8")
+            q4 = FileExecution(chemin, horloge=lambda: 10**9)
+            self.assertEqual(q4.liberer_expires()["expires"], 0)
+            self.assertIsNone(q4.reserver("B", bail_s=10.0)["job"])
+            self.assertEqual(q4.lister(etat="en_cours")["jobs"][0]["worker"], "A")
+
+    def test_bail_s_validation(self):
+        for mauvais in (0, -1, 0.0, -0.5, True, False, "10", None, float("nan"),
+                        float("inf"), float("-inf")):
+            with self.assertRaises(Exception) as ctx:
+                FileExecution(bail_s=mauvais)
+            self.assertEqual(getattr(ctx.exception, "code", None), "CONFIG_INVALIDE", mauvais)
+        q = FileExecution(horloge=lambda: 1000.0, bail_s=30.0)
+        jid = q.soumettre("sante", {})["job"]["id"]
+        for mauvais in (0, -1, 0.0, -0.5, True, "10", float("nan"), float("inf")):
+            r = q.reserver("A", bail_s=mauvais)
+            self.assertFalse(r["ok"])
+            self.assertEqual(r["refus"]["code"], "PARAMS_INVALIDE", mauvais)
+            t = q.traiter_un("A", bail_s=mauvais)
+            self.assertEqual(t["refus"]["code"], "PARAMS_INVALIDE", mauvais)
+        # aucun effet de bord : le job est resté en attente, intact
+        job = q.lister()["jobs"][0]
+        self.assertEqual(job["id"], jid)
+        self.assertEqual(job["etat"], "en_attente")
+        self.assertEqual(job["tentatives"], 0)
+        self.assertIsNone(job["bail_echeance"])
+        # bail flottant valide accepté
+        r = q.reserver("A", bail_s=0.5)
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["job"]["bail_echeance"], 1000.5)
 
 
 if __name__ == "__main__":

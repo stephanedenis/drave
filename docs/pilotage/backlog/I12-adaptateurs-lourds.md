@@ -47,10 +47,10 @@ rapports [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs
 [`rapport-i12-tls-mtls.md`](../../../reports/rapport-i12-tls-mtls.md),
 [`rapport-i12-verrou-sessions.md`](../../../reports/rapport-i12-verrou-sessions.md),
 [`rapport-i12-parcours.md`](../../../reports/rapport-i12-parcours.md).
-**Limites nommées** : FUSE ABI x86_64/glibc via ctypes sans en-têtes, libfuse2 non pilotée ;
+**Finitions 17/12** : bail d'expiration worker 300 s (`liberer_expires`, 8 tests), PBKDF2 50 000 itérations (×5, 27,2 ms, mise à niveau rotation/auth, 21 tests), FUSE portabilité (`DRAVE_LIBFUSE3`/`DRAVE_FUSERMOUNT`/`DRAVE_FUSE_DEV`, multi-chemins, `probe()` v3.18, 11 tests). **Limites nommées** : FUSE ABI x86_64/glibc via ctypes sans en-têtes, libfuse2 non pilotée ;
 OntoWave cible externe absente (vue neutre seulement) ; ACME/certificats publics non gérés,
-CRL manuelle sans contrôle automatique d'expiration, pas de rotation TLS à chaud ; PBKDF2 10k
-local ; file sans bail d'expiration de worker.
+CRL manuelle sans contrôle automatique d'expiration, pas de rotation TLS à chaud ; PBKDF2 50k
+local (pas de memory-hard) ; file avec bail d'expiration local sans heartbeat.
 
 ## Ce qui est mesuré
 

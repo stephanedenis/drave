@@ -27823,3 +27823,1264 @@ Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec 
 - Synthèse du jour : [`reports/rapport-journee-17-12.md`](../../reports/rapport-journee-17-12.md).
 - Goal `goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d` marqué **complete**.
 
+
+## Tour 12
+
+### 👤 Utilisateur
+
+ensuite?
+
+### 🤖 Assistant
+
+⏵ Suite après clôture du programme I : options restantes et prochaine action recommandée
+
+Le plan **Programme I** est terminé (I09/I12 clos, 560 tests, 13/13 portes I). Ensuite, par ordre de valeur :
+
+## 1. Ce qui reste vraiment dans le périmètre I (optionnel / bloqué externe)
+- **I09 — tête native dans DRVM** : impossible sans `torch` ni gold **B13/T15** ; `drave-n0` numpy est déjà entraîné et le négatif écrit. Bloqué externe nommé.
+- **I12 — finitions** :
+  - FUSE **portable** (ABI x86_64 ctypes aujourd’hui ; libfuse2/en-têtes non pilotés) ;
+  - **ACME/certificats publics** (réseau/compte) — hors dépôt ;
+  - bail d’expiration pour worker mort dans la file d’exécution ;
+  - PBKDF2 10k local → itérations plus fortes/rotation à chaud si besoin.
+- **Hygiène** : budgets documentaires encore au-dessus des seuils (`T0 4119/4000`, `AGENTS.md` 1212/1200, `docs/README.md`, `docs/theorie/carte.md`, `reports/README.md` — ce dernier appartient à `5bfd42e1`).
+- **Publication** : `s/v7` locale ; le `git push` reste une décision humaine.
+
+## 2. La suite du plan global (roadmap)
+La frontière non bloquée est maintenant : **A6.2, N2, N4**.
+- **A6.2** : reste le **HC** (négatif nommé, pas de V4.1 local) — chantier moteur A, indépendant des fichiers I.
+- **N2 / N4** : portés par la session **`5bfd42e1`** (active, fichiers `natif`/`rsn` en cours) — ne pas dupliquer.
+- La session `5bfd42e1` a modifié beaucoup de fichiers non commités (N1/N2/RSN/porte-n2) : à laisser finir/committer avant toute intervention transversale.
+
+## 3. Ma recommandation
+- **Option recommandée** : enchaîner sur **A6.2 HC** (ou un autre item libre de la file « jamais en attente ») avec 2 sous-agents, sans toucher aux fichiers de `5bfd42e1`.
+- **Alternative** : faire une passe de **consolidation/push** de `s/v7` et des budgets documentaires avant d’ouvrir un nouveau chantier.
+- **Si tu veux rester sur I** : je peux traiter les finitions I12 (bail worker, FUSE portable, itérations PBKDF2) ou préparer le branchement DRVM pour le jour où `torch`/B13 arrivent.
+
+Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et je lance immédiatement la journée sur ce périmètre.
+
+
+## Tour 13
+
+### 👤 Utilisateur
+
+suis ta recommandation, fais les 3 items
+
+### 🤖 Assistant
+
+⏵ Reprise autonome : inspection A6.2 HC, budgets, finitions I12 et état Git/remote
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | head -40; echo '--- branch/remote ---'; git status -sb | head -5; git log --oneline origin/s/v7..s/v7 2>/dev/null | head -10; git log -5 --oneline; echo '--- sessions ---'; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|e … [93 caractères tronqués]`
+
+  ```
+2026-12-17 15:23 EST
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+--- branch/remote ---
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+6e5eb9c90 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts
+19fd1278c 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174
+aed66be91 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/3 DE, décisions, docs budgets
+96353ca24 Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths verts
+f1c26c6a9 
+… [1155 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- A6.2 HC mentions ---'; grep -RIn \"A6\\.2.*HC\\|HC.*A6\\.2\\|compteur HC\\|couche HC\\|hyper-connect\\|hyperconnect\\|négatif nommé.*HC\\|V4\\.1\" docs reports tools 2>/dev/null | head -80; echo '--- budget docs ---'; python3 tools/taille_documents.py 2>&1 | tail -12; echo '-- … [133 caractères tronqués]`
+
+  ```
+--- A6.2 HC mentions ---
+docs/archive/README.md:21:| [plan-deepseek41-complet.md](plan-deepseek41-complet.md) | exécuter DeepSeek-V4.1 dans Drave |
+docs/archive/architecture-kimi-k3.md:146:porte de sortie `attn_gate`. C'est la même famille que les MLA de V4/V4.1, dont
+docs/archive/architecture-kimi-k3.md:150:c'est du MLA à absorption, très proche du nôtre (V4/V4.1) :
+docs/archive/architecture-kimi-k3.md:238:  moteur emprunte déjà les blocs de V4/V4.1).
+docs/archive/architecture-kimi-k3.md:284:| MLA à rang faible + tête latente + porte de sortie | V4/V4.1 (`Mla4`) | **acquis**, à adapter aux dims (1 536/512/192/128/64) |
+docs/archive/architecture-kimi-k3.md:286:| MoE à table de routage, experts empruntés au fichier | V4-Flash (256 experts), V4.1 (384) | acquis, à porter à 896 + latent |
+docs/archive/architecture-kimi-k3.md:296:La différence avec V4.1 est décisive : **la référence exécutable existe**
+docs/archive/architecture-kimi-k3.md:322:   lent** sur V4.1, donc la réponse n'est pas acquise ;
+docs/archive/campagne-benefices.md:79:| **6** | le **cas extrême** | DeepSeek-V4.1-Flash Q2, **365,7 Go sur 125 Go de RAM** : octets lus, RSS, temps |
+docs/archive/etat-cerveau.md:511:V4.1-Fl
+… [20354 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '--- I12 finitions candidates ---'; grep -n \"bail\\|lease\\|worker\\|EXPIRE\\|expire\" tools/interactions/file_execution.py | head -40; grep -n \"iterations\\|pbkdf2\\|10_000\\|10000\\|rotation\" tools/interfaces/comptes.py | head -60; grep -n \"x86_64\\|arch\\|libfuse\\|FUSE_\" t … [282 caractères tronqués]`
+
+  ```
+--- I12 finitions candidates ---
+5:par un worker, exécution, succès/échec avec reprises bornées, annulation, audit et reprise
+8:worker appelle le routeur unique, la file ne fait que du stockage/ordonnancement.
+210:                       "worker": None, "resultat": None, "erreur": None}
+236:    def reserver(self, worker: str = "worker") -> dict:
+238:            if not isinstance(worker, str) or not worker:
+239:                raise Refus("PARAMS_INVALIDE", "worker : chaîne non vide attendue")
+252:                job["worker"] = worker
+255:                               "worker": worker, "date": maintenant})
+289:                        job["worker"] = None
+328:    def traiter_un(self, worker: str = "worker") -> dict:
+330:        r = self.reserver(worker)
+44:ALGORITHME = "pbkdf2_hmac_sha256"
+45:ITERATIONS = 10_000
+61:def _hacher(jeton: str, sel: bytes, iterations: int) -> str:
+62:    return hashlib.pbkdf2_hmac(
+63:        "sha256", jeton.encode("utf-8"), sel, int(iterations)).hex()
+67:                        iterations: Any) -> bool:
+70:        if not isinstance(iterations, int) or isinstance(iterations, bool):
+72:        if iterations <= 0:
+74:        attendu = _hacher(jeton, sel, it
+… [4340 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mandat « 3 items » : cadrage A6.2 HC, finitions I12, consolidation/push (15 h 23 → 17 h)
+
+- **create_goal** `{"objective": "Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets d … [483 caractères tronqués]`
+
+> **Objectif** (create) : Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires verts (déjà T0 3994/4000), passer les contrôles/portes, pousser s/v7 sur origin, synchroniser état ; (3) finitions I12 : bail d'expiration de worker dans la file d'exécution, itérations PBKDF2 plus fortes/configurables + rotation, portabilité FUSE (recherche libfuse3 multi-chemins/env, refus nommés), le tout testé, documenté, commité avant 17 h ; sous-agents en parallèle, ne pas toucher aux fichiers de 5bfd42e1 en cours, ne jamais bloquer.
+
+
+  ```
+{"goal":{"id":"goal-2e11bef6-8736-418c-8b96-0ed505da2ece","revision":1,"objective":"Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires verts (déjà T0 3994/4000), passer les contrôles/portes, pousser s/v7 sur origin, synchroniser état ; (3) finitions I12 : bail d'expiration de worker dans la file d'exécution, itérations PBKDF2 plus fortes/configurables + rotation, portabilité FUSE (recherche libfuse3 multi-chemins/env, refus nommés), le tout testé, documenté, commité avant 17 h ; sous-agents en parallèle, ne pas toucher aux fichiers de 5bfd42e1 en cours, ne jamais bloquer.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "grep -RIn \"HC\\|hyper-connex\\|hyperconnex\\|hc_post\\|hc_mult\\|output_hc\\|A6\\.2\" reports docs/pilotage tools 2>/dev/null | grep -v \"docs/archive\\|reports/rapport-vision\\|reports/rapport-model\" | head -80; echo '--- A6.2 files ---'; ls -l tools/*hc* tools/*hyper* tools/*a62* re … [255 caractères tronqués]`
+
+  ```
+reports/rapport-routage-experts.md:91:| Kimi-K2.7-Code | 1 026 G | MLA à rang faible, hyper-connexions |
+reports/rapport-routage-experts.md:92:| GLM-5.3 | 754 G | MLA à rang faible, hyper-connexions, attention par index |
+reports/rapport-routage-experts.md:94:| DeepSeek-V4-Flash | 284 G | MLA à rang faible, hyper-connexions, sortie à rang faible |
+reports/rapport-routage-experts.md:170:  avec les experts et les hyper-connexions, est le prochain gros morceau.
+reports/rapport-mla-experts.md:15:| V4, GLM-Flash | *(rien : ça tournait)* | hyper-connexions, index, sortie à rang faible |
+reports/rapport-p0-flux.md:120:| **un jeton affiche un flux non nul avec sa provenance et son coût** | ⚠️ **franchie sur GLM-5.3, pas encore sur V4-Flash** : le forward de V4-Flash est refusé (hyper-connexions, sortie à rang faible) — c'est P1/P2. GLM-5.3 exerce **les deux mêmes chemins** (MLA à rang faible + experts IQ), c'est donc lui qui porte la preuve aujourd'hui |
+reports/rapport-v4-couches-0-1.md:4:dans Drave et **concordent avec llama.cpp** — hyper-connexions à **1e-7**,
+reports/rapport-v4-couches-0-1.md:12:**20 couches HCA** (ratio 128), **3 couches brutes** (0, 1, 43). Les couches 0 et
+reports/r
+… [13312 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,140p reports/rapport-flux-a6.2.md 2>/dev/null; echo '--- compteur experts tail ---'; tail -100 reports/rapport-compteur-experts.md 2>/dev/null | head -80; echo '--- manques M3 ---'; sed -n 15,40p docs/pilotage/manques.md", "description": "Read A6.2 flux/expert reports and manqu … [4 caractères tronqués]`
+
+  ```
+# A6.2 — le flux : 16,6 Mo d'activations par passe de 128 jetons, 527 Mo de chargement — et le joint experts, 210 Go par passe, que `/proc/self/io` ne voit pas
+
+> **En une ligne** : sur le petit modèle (0,53 Go, 24 couches), une passe de 128 jetons
+> **écrit 16 592 092 o d'activations** (3,12 % du fichier) pendant qu'elle **lit 502,7 Mio**
+> pour charger le modèle ; la trace ne change **ni la perplexité (22,7321) ni un seul octet
+> lu**. Le flux est donc mesurable **à part** du chargement. Et le calcul sur le 30B montre
+> pourquoi A6.2 s'est trompé de poste : ses **210,6 Go d'experts par passe** (11,4× le
+> fichier de 18,56 Go) sont lus **en RAM**, jamais sur le disque — le disque ne peut voir
+> que les 17,3 Go du chargement.
+>
+> **Ligne de roadmap** : A6.2 (les MoE locaux, le flux) · **Date** : 2026-12-01 · Données :
+> [`flux-a6.2.json`](flux-a6.2.json) · Dispositif :
+> [`work/flux-a6.2/mesure_flux.sh`](../work/flux-a6.2/mesure_flux.sh) et
+> [`work/flux-a6.2/repetitions.sh`](../work/flux-a6.2/repetitions.sh) · Dépouillement :
+> [`work/flux-a6.2/depouille.py`](../work/flux-a6.2/depouille.py).
+
+## 1. Le dispositif
+
+`Qwen2.5-0.5B-Q8_0.gguf` (531 068 480 o, **24 couches**, hidden **89
+… [19554 caractères tronqués]
+  ```
+
+
+  ```
+def ids() -> list[str]:
+    return [m["id"] for m in charger_modules()]
+
+
+def manifeste(module_id: str) -> dict:
+    """Rend le manifeste d'un module ; un module inconnu est refusé."""
+    for m in charger_modules():
+        if m["id"] == module_id:
+            return enveloppe("drave.module", 1, "manifeste", module_id, True,
+                             manifeste=m, module=module_id,
+                             trace=[{"etape": "manifeste", "id": module_id}])
+    return enveloppe_refus("drave.module", 1, "manifeste", module_id,
+                           Refus("MODULE_INCONNU", f"module inconnu : {module_id!r}").vers_dict(),
+                           module=None)
+
+
+def route(requete: dict) -> dict:
+    """Route par format, action, domaine `D` et régime ; refuse l'inconnu, l'ambigu et hors `D`."""
+    trace: list[dict] = []
+    try:
+        if not isinstance(requete, dict):
+            raise Refus("REQUETE_INVALIDE", "requête : objet attendu")
+        inconnues = set(requete) - CLES_REQUETE
+        if inconnues:
+            raise Refus("REQUETE_INVALIDE", f"clé(s) de requête inconnue(s) : {sorted(inconnues)}")
+        format_ = requete.get("format")
+        action = requete.get("
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+2:"""executeur.py — I04 : l'exécuteur d'actions (permissions, effets vérifiés, audit, annulation).
+5:dans cet ordre : budget, permissions, confirmation, préconditions (dans le handler), effets
+6:déclarés **vérifiables** ; il applique alors le handler et **vérifie l'effet observé** ; en cas
+22:import hashlib
+29:if str(RACINE) not in sys.path:
+30:    sys.path.insert(0, str(RACINE))
+43:    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+48:    return hashlib.sha256(_canon_json_ann(etat).encode("utf-8")).hexdigest()
+53:            "capacite": action.get("capacite")}
+54:    return hashlib.sha256(_canon_json_ann(base).encode("utf-8")).hexdigest()
+59:def _handler_morpion(action: dict, etat: dict, contexte: dict) -> dict:
+61:    cible = str(corps.get("cible", ""))
+79:        "effets": [{"code": "pose_symbole", "verifie": True,
+85:def _handler_maths(action: dict, etat: dict, contexte: dict) -> dict:
+87:    cible = str(corps.get("cible", ""))
+100:        "effets": [{"code": "resultat_calcule", "verifie": True,
+106:def _handler_traduction(action: dict, etat: dict, contexte: dict) -> dict:
+107:    client = contexte.get("client")
+110:                    "traduc
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+"""Exécuteur à journal en mémoire : audit, idempotence, annulation."""
+
+    def __init__(self, handlers: dict[str, Callable] | None = None) -> None:
+        self.handlers = dict(HANDLERS)
+        if handlers:
+            self.handlers.update(handlers)
+        self._journal: dict[str, dict] = {}
+        self._audit: list[dict] = []
+
+    def _action_complete(self, action: Any) -> dict:
+        if not isinstance(action, dict):
+            raise Refus("ACTION_INVALIDE", "action : objet RSN-action attendu")
+        if action.get("ok") is False or action.get("refus"):
+            raise Refus("ACTION_INVALIDE", "action : enveloppe en refus")
+        if not isinstance(action.get("corps"), dict):
+            raise Refus("ACTION_INVALIDE", "action : corps absent")
+        cap_id = action.get("capacite")
+        if cap_id is None:
+            corps = action["corps"]
+            cap = A.resoudre_capacite(str(corps.get("verbe", "")), str(corps.get("cible", "")),
+                                      domaine=corps.get("domaine"))
+            cap_id = cap["id"]
+        try:
+            cap = next(c for c in A.charger_capacites() if c["id"] == cap_id)
+        except StopIteration as exc:
+         
+… [3954 caractères tronqués]
+  ```
+
+
+  ```
+def _taille(corps: dict) -> int:
+    return len(canon_json(corps).encode("utf-8"))
+
+
+def detecter_candidats(socle: Socle, min_contenus: int = 2) -> dict:
+    """Détecte les candidats à partir des patchs des objets enregistrés."""
+    if not isinstance(min_contenus, int) or min_contenus < 1:
+        return _refus("detecter", "SEUIL_INVALIDE", "min_contenus doit être un entier >= 1")
+    par_ecart: dict[str, dict] = {}
+    for obj in socle.objets():
+        for p in obj["corps"]["patchs"]:
+            ecart = p.get("ecart")
+            if not isinstance(ecart, str):
+                continue
+            e = par_ecart.setdefault(ecart, {"ecart": ecart, "contenus": set(), "patchs": 0})
+            e["contenus"].add(obj["id"])
+            e["patchs"] += 1
+    candidats = []
+    for ecart in sorted(par_ecart):
+        e = par_ecart[ecart]
+        candidats.append({"ecart": ecart, "n_contenus": len(e["contenus"]),
+                          "n_patchs": e["patchs"],
+                          "contenus": sorted(e["contenus"]),
+                          "statut": "candidat",
+                          "eligible": len(e["contenus"]) >= min_contenus})
+    candidats.sort(key=lambda x: (-x["n_conte
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+"version_dictionnaire": self.version}
+        out.update(champs)
+        return out
+
+    def _refus(self, operation: str, code: str, message: str) -> dict:
+        return enveloppe_refus("drave.socle", 1, operation, None,
+                               Refus(code, message).vers_dict(),
+                               version_dictionnaire=self.version)
+
+    # -- dictionnaire ------------------------------------------------------
+    def versionner(self, dictionnaire: dict | None = None) -> dict:
+        try:
+            dico = valide_dictionnaire(copy.deepcopy(
+                dictionnaire if dictionnaire is not None else self.dictionnaire))
+            v = version_dictionnaire(dico)
+            return self._env("version", True, nom=dico["nom"], version_dictionnaire=v)
+        except Refus as exc:
+            return self._refus("version", exc.code, exc.message)
+
+    # -- encodage / registre ----------------------------------------------
+    def encoder(self, texte: Any, langue: str | None = None,
+                source: str | None = None) -> dict:
+        """Construit l'objet neutre (corps canonique + annotation + provenance + dictionnaire)."""
+        if not isinstance(texte, str) o
+… [3943 caractères tronqués]
+  ```
+
+
+  ```
+66:class FormatBase:
+76:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+79:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+108:class ConsoleTexte(FormatBase):
+121:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+143:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+210:class Html(FormatBase):
+221:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+235:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+254:class JsonRsn(FormatBase):
+261:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+270:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+274:class Markdown(FormatBase):
+284:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+306:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+322:class Xml(FormatBase):
+331:    def lire(self, surface: str, langue: str | None = None) -> tuple[dict, str | None]:
+341:    def rendre(self, corps: dict, langue: str | None = None) -> str:
+418:class Csv(FormatBase):
+430:    de
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+cree = item["cree"]
+                dernier = item["dernier"]
+                ttl_s = item["ttl_s"]
+                for nom, valeur in (("cree", cree), ("dernier", dernier), ("ttl_s", ttl_s)):
+                    if isinstance(valeur, bool) or not isinstance(valeur, (int, float)):
+                        raise ValueError(f"{nom} non numérique")
+                    try:
+                        f = float(valeur)
+                    except (OverflowError, ValueError) as exc:
+                        raise ValueError(f"{nom} hors bornes") from exc
+                    if not math.isfinite(f) or (nom == "ttl_s" and f <= 0):
+                        raise ValueError(f"{nom} non fini ou <= 0")
+                if genre == "interaction":
+                    ed = item.get("etat", {})
+                    if ed is None:
+                        ed = {}
+                    if not isinstance(ed, dict):
+                        raise ValueError("etat interaction non objet")
+                    etat: Any = I.Session(max_noeuds=max_noeuds)
+                    etat.__dict__.update(copy.deepcopy(ed))
+                    if (not isinstance(getattr(etat, "_etats", None), dict)
+                            or
+… [3942 caractères tronqués]
+  ```
+
+
+  ```
+- **Stratégie** : mesurer, corriger la règle, porter l'agent local sur Windows.
+- **Objectif final** : deux compteurs, une règle de nuit explicite, une fiche chiffrée avec contrôle.
+- **Ce qu'elle fait** : rien — **en pause** (Windows manque).
+- **Ce que font les autres** : N (le palier 1) ; R (J4).
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1) ; session longue, routeur, préemption.
+- **Bloquants** : une machine Windows.
+- **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
+
+## Ce qui est en cours
+
+**Programme I — les interactions (16/12).** 8 mesurées + I09 partiel : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../..
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le plan détaillé du programme I — vagues, fichiers, portes
+
+> **Ce que ce document est.** Le **plan d'exécution** du programme I : vagues de travail, fichiers
+> et dossiers à créer, portes d'acceptation, contrôles négatifs, parallélisation et
+> **coexistence** avec la session `5bfd42e1`. **État au 2026-12-16 : planification détaillée v0.**
+> La théorie est [`interactions-modules.md`](../theorie/interactions-modules.md), la charte
+> [`programme-i.md`](programme-i.md), les contrats [`backlog/index.md`](backlog/index.md).
+> **Ne pas charger par défaut** : on charge la fiche de la vague en cours.
+
+## 1. Principes d'exécution
+
+1. **Contrats d'abord** : aucune implémentation avant le contrat, le schéma et la porte (vague 0).
+2. **Classique d'abord, natif ensuite** : I1–I2 sont classiques, déterministes, hors ligne ; le
+   natif (I09) ne vient qu'avec un corpus et un A/B sur la même RSN.
+3. **Zéro dépendance** : bibliothèque standard Python, pas de framework web, pas de clé, pas de
+   réseau par défaut ; sympy reste un oracle de test, jamais une dépendance d'exécution.
+4. **Un seul noyau, trois interfaces** : console, API HTTP et UI appellent le **même routeur de
+   commandes** ; aucune
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+## 1. Règles de la vague 2 (sous-agents)
+
+1. **Un sous-agent = un territoire de fichiers disjoint**, brief autoporteur, **sans commit**,
+   **sans toucher** `en-cours`, `roadmap`, `AGENTS.md`, `journal/`, ni les fichiers d'un autre
+   sous-agent. Il rend un **diff + preuves** (commandes et sorties) au principal.
+2. Les sous-agents écrivent uniquement leurs fichiers autorisés ; les fichiers nouveaux de
+   rapport (le cas échéant) sont nommés dans leur brief et validés par le principal avant commit.
+3. Le **principal** (moi) coordonne, intègre, met à jour fiches/état/roadmap/backlog, lance les
+   portes, commite, et poursuit la file pendant que les sous-agents tournent.
+4. **Jamais bloquer** : un sous-agent qui échoue rend son diagnostic ; le principal prend
+   l'item suivant ou corrige lui-même sans attendre.
+
+## 2. Filewave 2
+
+| # | item | porteur | fichiers autorisés (écriture) | critère de sortie |
+|---|---|---|---|---|
+| **A13** | **Console typée étendue** (executeur, socle, promotion, session) | sous-agent 1 | `tools/interfaces/console.py`, `tools/tests/interactions/test_console_etendue.py` | sous-commandes typées = routeur `exec` (parité), portes `interfaces` + `i10b` vertes, 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 60380 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 66247 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 68321 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 60887 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb-e22a-
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- plan-interactions end ---
+  `patchs`), encodage flou, **décodage déterministe**, patchs stockés dans le contenu, git comme
+  versionnement, public/privé. **Pas de FUSE, pas de KPI de compression.** Porte : fidélité,
+  déterminisme, traçabilité ; objet ou dictionnaire inconnu refusé ; un patch nomme son échec.
+- **I08** : faits et domaines `D` ; la boucle patch → détection → candidat → fonction → `Dᵢ₊₁` →
+  ré-encodage ; promotion d'un module par le **fait** qui le justifie (D23) ; versionnement par
+  commit SHA ; extension conservatrice. Porte : un candidat sans fait mesuré reste candidat ;
+  ré-encodage vérifié avant retrait de l'ancienne version.
+
+### V3 — I09 natif multi-surfaces
+
+- Ports N1 par surface, N2 plongement RSN (fitté sur le corps seul), N3 politiques d'action ;
+  corpora et sonde d'ordre ; A/B classique vs neuronal sur la **même RSN** ; routage par `D`.
+- Porte : le natif bat le classique sur son domaine ou le négatif est écrit ; la sonde d'ordre
+  sépare le contenu de l'ordre ; aucun résultat sans contrôle négatif. **N5 reste gelé** jusqu'au
+  verdict de R11 ; pas d'entraînement lourd avant I07/I08.
+
+### V4 — I12 adaptateurs lourds
+
+- FUSE, OntoWave, exposition 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+tools/interfaces/commandes.py:60:def _verrou_processus_socle():
+tools/interfaces/commandes.py:68:        verrou = chemin.with_name(chemin.name + ".lock")
+tools/interfaces/commandes.py:69:        fd = os.open(verrou, os.O_CREAT | os.O_RDWR, 0o600)
+tools/interfaces/commandes.py:71:        raise Refus("SOCLE_ECRITURE", f"verrou du socle impossible : {exc}") from exc
+tools/interfaces/commandes.py:318:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/commandes.py:344:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/commandes.py:357:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/commandes.py:370:    with _verrou_processus_socle(), _VERROU_SOCLE:
+tools/interfaces/mesure_interfaces.py:166:        securite["host_refuse"] = st == 403
+tools/interfaces/mesure_interfaces.py:169:        securite["origine_refusee"] = st == 403
+tools/interfaces/mesure_i12.py:2:"""mesure_i12.py — A1/I12 : jeton, quota, sessions isolées, persistance du socle.
+tools/interfaces/mesure_i12.py:104:            sessions_ok["fermee_refusee"] = json.loads(brut).get("refus", {}).get("code") == "SESSION_INCONNUE"
+tools/interfaces/mesure_i12.py:172:        # -- concurre
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+/usr/bin/gcc
+/usr/bin/cc
+/usr/bin/pkg-config
+Package fuse3 was not found in the pkg-config search path.
+Perhaps you should add the directory containing `fuse3.pc'
+to the PKG_CONFIG_PATH environment variable
+-rwxr-xr-x. 2 stephane stephane 3,3M 15 déc 11:14 drave-core/target/release/drave
+-rw-r--r--. 1 stephane stephane  46M 31 oct 22:35 work/n2h/base-propre.drvm
+--- I09 rest ---
+                                               "actions": list(actions)}, entraine=entraine)
+        self.actions = list(actions)
+        self.modele: SoftmaxNumpy | None = None
+        self.cases: list[int] = list(range(9))
+
+    @staticmethod
+    def _features(etat: dict) -> dict[str, int]:
+        corps = etat.get("corps", {}) if isinstance(etat, dict) else {}
+        cases = corps.get("cases", [])
+        f: dict[str, int] = {}
+        for i, v in enumerate(cases):
+            f[f"c{i}_{v or 'vide'}"] = 1
+        f[f"trait_{corps.get('trait', '?')}"] = 1
+        return f
+
+    def entrainer(self, etats: list[dict], coups: list[int]) -> "PortN3":
+        feats = [self._features(e) for e in etats]
+        labels = [int(c) for c in coups]
+        classes = sorted(set(labels))
+        self.cases = classes
+   
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""mesure_i12.py — A1/I12 : jeton, quota, sessions isolées, persistance du socle.
+
+Mesure par de vrais appels HTTP sur un serveur éphémère (`127.0.0.1`, port 0) : jeton
+(401/403/200, aucune fuite), quota (429 + `Retry-After`, reset de fenêtre), sessions
+(interaction et exécuteur, isolation, permissions non élargissables, rejeu, annulation,
+audit, fermeture, TTL direct sur `SessionStore`), persistance JSONL du socle (rechargement
+fidèle, candidats), concurrence (5 requêtes simultanées).
+
+Usage :
+  python3 -m tools.interfaces.mesure_i12 --porte
+  python3 -m tools.interfaces.mesure_i12 --mesure reports/i12-adaptateurs.json
+"""
+from __future__ import annotations
+
+import argparse
+import http.client
+import json
+import pathlib
+import shutil
+import ssl
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interfaces import commandes as C  # noqa: E402
+from tools.interfaces import mesure_interfaces as MI  # noqa: E402
+from tools.interfaces import serveur as S  # noqa: E402
+from tools.interactions import actions as A 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+335:def _actions_mesure() -> list[dict]:
+336-    """12 actions déterministes : 4 morpion, 4 maths, 4 traduction."""
+337-    return [
+338-        {"domaine": "morpion", "verbe": "jouer", "cible": "case:0", "parametres": {}},
+339-        {"domaine": "morpion", "verbe": "jouer", "cible": "case:4", "parametres": {}},
+340-        {"domaine": "morpion", "verbe": "placer", "cible": "case:8", "parametres": {}},
+341-        {"domaine": "morpion", "verbe": "play", "cible": "case:2", "parametres": {}},
+342-        {"domaine": "maths", "verbe": "calculer", "cible": "formule:1/3+1/6", "parametres": {}},
+343-        {"domaine": "maths", "verbe": "calculer", "cible": "formule:2^3", "parametres": {}},
+344-        {"domaine": "maths", "verbe": "evaluer", "cible": "formule:x^2+3x", "parametres": {}},
+345-        {"domaine": "maths", "verbe": "compute", "cible": "formule:sqrt(144)", "parametres": {}},
+346-        {"domaine": "traduction", "verbe": "traduire", "cible": "texte",
+347-         "parametres": {"de": "fr", "vers": "en", "texte": "Le chat dort."}},
+348-        {"domaine": "traduction", "verbe": "traduire", "cible": "texte",
+349-         "parametres": {"de": "en", "vers": "fr", "texte": "The 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+9:optionnel (429 + `Retry-After`). Les sessions et le socle persisté (`--socle JSONL`) sont
+17:  python3 -m tools.interfaces.serveur --port 8765 --socle work/socle.jsonl
+217:        cle = ((self.client_address[0] if self.client_address else "?")
+222:            debut, compte = self.server.comptes.get(cle, (maintenant, 0))
+230:            self.server.comptes[cle] = (debut, compte + 1)
+543:def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
+545:                  socle_path: str | None = None, sessions_path: str | None = None,
+546:                  jetons: dict | None = None, cert: str | None = None,
+547:                  cle: str | None = None,
+550:                  comptes_fichier: str | pathlib.Path | None = None,
+552:    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
+555:    `None` laisse exactement `HOSTS_AUTORISES`. `comptes_fichier` (ou un `ComptesStore`
+559:    if (cert is None) != (cle is None):
+560:        raise ValueError("cert et cle doivent être fournis ensemble")
+561:    if comptes_fichier is not None and comptes is not None:
+562:        raise ValueError("comptes_fichier et comptes sont exclusifs")
+5
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+self._send(404, _refus_json("CHEMIN_INCONNU", f"chemin inconnu : {chemin}"))
+
+
+def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
+                  limite_requetes: int = 0, fenetre_s: float = 60.0,
+                  socle_path: str | None = None, sessions_path: str | None = None,
+                  jetons: dict | None = None, cert: str | None = None,
+                  cle: str | None = None,
+                  horloge: Any = None,
+                  hotes_supplementaires: list[str] | None = None,
+                  comptes_fichier: str | pathlib.Path | None = None,
+                  comptes: Any = None) -> ServeurDrave:
+    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
+
+    `hotes_supplementaires` enrichit l'allowlist `Host`/`Origin` (noms, IP ou `[::1]`) ;
+    `None` laisse exactement `HOSTS_AUTORISES`. `comptes_fichier` (ou un `ComptesStore`
+    via `comptes`) active l'authentification Bearer par comptes persistants ; il est
+    exclusif avec `jeton`/`jetons`.
+    """
+    if (cert is None) != (cle is None):
+        raise ValueError("cert et cle doivent être fournis ensemble")
+    if comptes_fichier is not None
+… [3950 caractères tronqués]
+  ```
+
+
+  ```
+3:> **Charte de programme.** Ce document dit ce qu'est **I**, pourquoi il existe, ses phases I0–I4,
+5:> mesurés ; I09 partiel (`drave-n0` non entraîné, `torch` absent) ; I12 différé.**
+64:| **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ⚠️ **partiel** : ports + A/B de référence et A/B DRVM réel négatifs ; tête hors DRVM, `torch` absent |
+65:| **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ⚠️ **partiel** : réseau/sessions/persistance mesurés (sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3) ; FUSE/OntoWave différés |
+68:I07 ensuite ; I08 ; I09 ; I12 en dernier.
+90:  nouvelle ; **aucun GPU** avant I09 ; **N5 reste gelé** ; **A5.4/FPGA n'est pas touché**.
+107:**Brancher le vrai `drave-n0` dans I09** quand `torch` et un corpus/gold seront disponibles
+109:s'il le bat). **I12** (FUSE, OntoWave, réseau) reste différé : seulement sur un usage réel
+14:   natif (I09) ne vient qu'avec un corpus et un A/B sur la même RSN.
+38:| `tools/interactions/na
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+## L'état
+
+**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
+classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**,
+classique conservé ; φ(RSN) invariant au format **12/12** (6 formats) ; refus de port **4/4**. **`drave-n0`
+n'est pas entraîné** (`torch` absent) : le port neuronal est une référence numpy. Porte
+[`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON
+[`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json).
+
+## L'état
+
+**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
+classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**, classique conservé ; φ(RSN) invariant au format **12/12** (6 formats) ; refus de port **4/4**. **A2** : le modèle natif **DRVM** réel (`work/n2h/base-propre.drvm`, 19 blocs, 126 tenseurs, 47,3 Mo) est utilisé via le binaire Rust `--drvm-forward` (top-5 logits) comme extraction de caractéristiques ; A/B **négatif** (classique 1,0 vs DRVM 0,3333/0,5/0,5), φ 2/2, 20 appels ; la tête est un softmax numpy **hors** DRVM, `torch` absent. Porte [`porte-natif-mult
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""drave_n0.py — I09 : `drave-n0`, petit modèle numpy entraîné (MLP 1 couche cachée tanh + softmax).
+
+Sans torch : initialisation seedée, Adam déterministe plein lot, régularisation L2 simple,
+arrêt anticipé sur le dev (poids du meilleur dev restaurés). Trois ports typés N1 (surface→format,
+6 formats), N2 (corps→classe, φ(RSN) du corps seul), N3 (état→coup morpion), avec domaine `D`
+déclaré, splits train/dev/test disjoints et contrôles négatifs. Le tout est intégré à
+`natif_multisurface.mesurer()` sous la clé `drave_n0`.
+
+Usage :
+  python3 -m tools.interactions.drave_n0 --mesure reports/i09-drave-n0.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+from typing import Any
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+import numpy as np  # noqa: E402
+
+from tools.cas_usage import morpion as MO  # noqa: E402
+from tools.interactions import formats as F  # noqa: E402
+from tools.interactions.commun import Refus  # noqa: E402
+from tools.interactions.corpus_interactions import documents_formats  # noqa: E402
+from tools.interactions.sondes impor
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, cinq programmes et trois lignes
+
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R), les
+> **interactions** (I) — et les lignes **S** (structures), **L** (bloc langue), **D** (données).
+> L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+>
+> **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+> [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+> dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+> [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+
+## Comment lire cette roadmap
+
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+--- A6.2 HC mentions ---
+docs/archive/README.md:21:| [plan-deepseek41-complet.md](plan-deepseek41-complet.md) | exécuter DeepSeek-V4.1 dans Drave |
+docs/archive/architecture-kimi-k3.md:146:porte de sortie `attn_gate`. C'est la même famille que les MLA de V4/V4.1, dont
+docs/archive/architecture-kimi-k3.md:150:c'est du MLA à absorption, très proche du nôtre (V4/V4.1) :
+docs/archive/architecture-kimi-k3.md:238:  moteur emprunte déjà les blocs de V4/V4.1).
+docs/archive/architecture-kimi-k3.md:284:| MLA à rang faible + tête latente + porte de sortie | V4/V4.1 (`Mla4`) | **acquis**, à adapter aux dims (1 536/512/192/128/64) |
+docs/archive/architecture-kimi-k3.md:286:| MoE à table de routage, experts empruntés au fichier | V4-Flash (256 experts), V4.1 (384) | acquis, à porter à 896 + latent |
+docs/archive/architecture-kimi-k3.md:296:La différence avec V4.1 est décisive : **la référence exécutable existe**
+docs/archive/architecture-kimi-k3.md:322:   lent** sur V4.1, donc la réponse n'est pas acquise ;
+docs/archive/campagne-benefices.md:79:| **6** | le **cas extrême** | DeepSeek-V4.1-Flash Q2, **365,7 Go sur 125 Go de RAM** : octets lus, RSS, temps |
+docs/archive/etat-cerveau.md:511:V4.1-Fl
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+reports/rapport-routage-experts.md:91:| Kimi-K2.7-Code | 1 026 G | MLA à rang faible, hyper-connexions |
+reports/rapport-routage-experts.md:92:| GLM-5.3 | 754 G | MLA à rang faible, hyper-connexions, attention par index |
+reports/rapport-routage-experts.md:94:| DeepSeek-V4-Flash | 284 G | MLA à rang faible, hyper-connexions, sortie à rang faible |
+reports/rapport-routage-experts.md:170:  avec les experts et les hyper-connexions, est le prochain gros morceau.
+reports/rapport-mla-experts.md:15:| V4, GLM-Flash | *(rien : ça tournait)* | hyper-connexions, index, sortie à rang faible |
+reports/rapport-p0-flux.md:120:| **un jeton affiche un flux non nul avec sa provenance et son coût** | ⚠️ **franchie sur GLM-5.3, pas encore sur V4-Flash** : le forward de V4-Flash est refusé (hyper-connexions, sortie à rang faible) — c'est P1/P2. GLM-5.3 exerce **les deux mêmes chemins** (MLA à rang faible + experts IQ), c'est donc lui qui porte la preuve aujourd'hui |
+reports/rapport-v4-couches-0-1.md:4:dans Drave et **concordent avec llama.cpp** — hyper-connexions à **1e-7**,
+reports/rapport-v4-couches-0-1.md:12:**20 couches HCA** (ratio 128), **3 couches brutes** (0, 1, 43). Les couches 0 et
+reports/r
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# A6.2 — le flux : 16,6 Mo d'activations par passe de 128 jetons, 527 Mo de chargement — et le joint experts, 210 Go par passe, que `/proc/self/io` ne voit pas
+
+> **En une ligne** : sur le petit modèle (0,53 Go, 24 couches), une passe de 128 jetons
+> **écrit 16 592 092 o d'activations** (3,12 % du fichier) pendant qu'elle **lit 502,7 Mio**
+> pour charger le modèle ; la trace ne change **ni la perplexité (22,7321) ni un seul octet
+> lu**. Le flux est donc mesurable **à part** du chargement. Et le calcul sur le 30B montre
+> pourquoi A6.2 s'est trompé de poste : ses **210,6 Go d'experts par passe** (11,4× le
+> fichier de 18,56 Go) sont lus **en RAM**, jamais sur le disque — le disque ne peut voir
+> que les 17,3 Go du chargement.
+>
+> **Ligne de roadmap** : A6.2 (les MoE locaux, le flux) · **Date** : 2026-12-01 · Données :
+> [`flux-a6.2.json`](flux-a6.2.json) · Dispositif :
+> [`work/flux-a6.2/mesure_flux.sh`](../work/flux-a6.2/mesure_flux.sh) et
+> [`work/flux-a6.2/repetitions.sh`](../work/flux-a6.2/repetitions.sh) · Dépouillement :
+> [`work/flux-a6.2/depouille.py`](../work/flux-a6.2/depouille.py).
+
+## 1. Le dispositif
+
+`Qwen2.5-0.5B-Q8_0.gguf` (531 068 480 o, **24 couches**, hidden **89
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cadrage précis de l'item A6.2 HC (mHC V4.1) dans les rapports/roadmap
+
+- **bash** `{"command": "grep -n \"A6\\.2\\|HC\\|mHC\\|hyper\" docs/pilotage/roadmap.md | head -30; echo '--- rapport v41-mhc tail ---'; tail -120 reports/rapport-v41-mhc.md; echo '--- execution v41 tail ---'; tail -100 reports/rapport-execution-v41.md | head -100", "description": "Read A6.2 HC remaining contex … [31 caractères tronqués]`
+
+  ```
+33:| **A6.2, B13, R0.7, I0.1** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 ; I0.1 = l'item 1 de la phase I0 |
+51:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossible** (canaux QSFP0/QSFP1 dans le même triplet, refclk QSFP0 non HSSI) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; le **chronomètre par couche** (23/24 à ±2 %, MLP **84,6 %** ; MoE : **le cache d'abord**, puis le routage à 32 jetons, r 0,84), le **compteur d'octets** (1,097 Go/jeton, 0,773 au lot 4) la **coupe** (1
+… [15620 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work | head -30; find work -maxdepth 2 -type f -size +10G -printf '%s %p\\n' 2>/dev/null | sort -nr | head -10; grep -RIn \"output_hc\\|hc_post\\|build_hc\\|mhc\" tools drave-core/src 2>/dev/null | head -60", "description": "Inspect local V4.1 assets and HC code"}`
+
+  ```
+total 7,0M
+drwxr-xr-x. 1 stephane stephane  242 23 nov 11:35 agent-local
+-rw-r--r--. 1 stephane stephane 1,1K 15 nov 03:23 atomes_cohortes.py
+-rwxr-xr-x. 1 stephane stephane 2,1K  2 nov 16:46 attente_portes.sh
+-rw-r--r--. 1 stephane stephane 2,7K  1 déc 15:31 banc-contenu-run1.log
+-rw-r--r--. 1 stephane stephane 2,7K  1 déc 15:35 banc-contenu-run3b.log
+-rw-r--r--. 1 stephane stephane 2,8K  1 déc 15:41 banc-contenu-run3c.log
+-rw-r--r--. 1 stephane stephane 2,8K  1 déc 15:33 banc-contenu-run3.log
+-rw-r--r--. 1 stephane stephane  46K  1 déc 15:25 banc-contenu-verif.json
+drwxr-xr-x. 1 stephane stephane  562 17 déc 11:40 banc-performance
+-rw-r--r--. 1 stephane stephane 1,9M 30 nov 12:54 bge-m3-build.log
+-rw-r--r--. 1 stephane stephane 130K 30 nov 12:52 bge-m3.log
+-rw-r--r--. 1 stephane stephane 1,4K 30 nov 12:56 bge-test.log
+-rw-------. 1 stephane stephane 4,1K 14 déc 03:03 bilan-nuit-1213.md
+drwxr-xr-x. 1 stephane stephane  362 16 nov 03:27 chantier
+drwxr-xr-x. 1 stephane stephane 1,2K 14 déc 04:50 chrono-couches
+drwxr-xr-x. 1 stephane stephane   84 19 nov 07:54 clean
+drwxr-xr-x. 1 stephane stephane  420 24 nov 20:32 coalescence
+drwxr-xr-x. 1 stephane stephane  168  7 nov 15:06 corpus-
+… [6350 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clarification de l'item A6.2 « reste le HC » : état exact des mesures mHC/V4.1 locales
+
+- **bash** `{"command": "grep -n \"HC\\|hyper\\|hc_\\|mhc\" reports/rapport-flux-a6.2.md reports/rapport-compteur-experts.md reports/rapport-chrono-couches.md reports/rapport-frontiere-coupe.md 2>/dev/null | head -40; echo '--- mhc report head ---'; sed -n 1,80p reports/rapport-v41-mhc.md; echo '--- tests/tools … [277 caractères tronqués]`
+
+  ```
+reports/rapport-flux-a6.2.md:97:| **flux d'activations** | 16,59 Mo / 128 jetons ; 691 337 o par couche ; 99,95 % dense | `TraceFlux::nouveau` `model.rs:2542`, `ecrire` `:2584`, compteur `:2664`, résumé `main.rs:8756` ; deux joints par couche `model.rs:8442-8449` et `:7949-7956` ; lecteurs `tools/analyse_flux.py`, `tools/granularite_flux.py` | le flux **par couche et par temps** (la trace ne porte pas d'horodatage) ; les **sorties d'experts** et les **copies HC** ne sont pas tracées |
+reports/rapport-flux-a6.2.md:99:| **hyper-connexions** | la chaîne mHC (4 copies, Sinkhorn 20) est **implémentée et vérifiée** sur le fichier V4.1 de 365,7 Go | `Hc` `model.rs:2233`, champ `hc` `:3069`, config `gguf.rs:1283` ; `rapport-v41-mhc.md` | **aucun compteur de flux HC** (copies × hidden × raccords) ; **aucun modèle HC local** aujourd'hui (le 365,7 Go n'est plus dans `FastNVMe/models`) |
+reports/rapport-flux-a6.2.md:144:- **Les hyper-connexions ne sont pas mesurées** : la chaîne est vérifiée sur un fichier qui
+reports/rapport-flux-a6.2.md:145:  n'est plus local ; aucun chiffre de flux HC n'est produit ici.
+reports/rapport-flux-a6.2.md:154:3. **Le flux HC** : quand un V4.1 est local, compter `h
+… [7196 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git log --all --oneline --grep=\"A6.2\\|HC\\|mHC\\|hyper\" | head -30; echo '--- manques HC ---'; grep -n \"HC\\|hyper\" docs/pilotage/manques.md | head -30; echo '--- roadmap A6.2 tail ---'; sed -n 76,86p docs/pilotage/roadmap.md", "description": "Check history and manques for HC/A6.2" … [1 caractères tronqués]`
+
+  ```
+2384166c6 A6.2 — correction du placement : la non-équivalence de 1,90 % vient de la coupe 0:12 ; le 0,5B plein est à 0,01 %
+8ccd0643a A6.2 — le chrono à Q4_0 : profil plat (23/24, MLP 85,1 %) mais 20 % plus lent que Q8_0 (31,8 contre 26,5 ms/jeton)
+591b0816e A6.2 — la frontière sur un second modèle : Qwen3-0.6B 14+14 = 28 à +2,45 %, frontière 4 096 o (1024 × 4)
+b648a89da A6.2 — le lot 32 sur le 30B : ×1,64 de temps, ÷4,4 de flux d'experts (0,247 Go/jeton), −0,03 % de PPL
+53e548c25 Roadmap — A6.2 clos pour le matériel actuel : chrono, compteur, frontières et trace v3 mesurés ; HC nommé
+00c9d131d A6.2 — le chrono du MoE à 32 jetons : profil reproductible (r 0,84), le MLP le porte (r 0,96) ; le négatif de 4 jetons était un effet d'échantillon
+27ccfb438 A6.2 — la trace v3 : 2,12 % du fichier au lieu de 3,12 % (−32,0 %), pour +0,12 % de PPL au rejeu
+d26cfbf56 A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %)
+4fddf1822 A6.2 — la coupe 12+12 = 24 à +0,4 % ; frontière 3 584 o/jeton (hidden × 4), 6,75e-6 du flux de poids
+3c9f1c845 A6.2 — compteur d'octets des experts : 1,097 Go/jeton mesuré (dérivé exact), 0,773 au lot 4 (−29,5 %), ind
+… [5592 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des 4 sous-agents (A6.2 HC, bail file, PBKDF2 comptes, portabilité FUSE) pendant la consolidation
+
+- **subagent** `{"description": "A6.2 HC compteur flux V4.1", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission ciblée A6.2 HC (≤20 min, écris directement) : le rapport `reports/rapport-flux-a6.2.md` dit que le flux HC reste non mesuré faute de V4.1 local, ma … [2558 caractères tronqués]`
+- **subagent** `{"description": "A310 bail expiration file exécution", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission ciblée A310 (≤15 min, écris directement) : finition I12 — **bail/expiration de worker** dans la file d'exécution durable. Tu écris UNIQUEM … [2077 caractères tronqués]`
+- **subagent** `{"description": "A311 PBKDF2 comptes renforcé", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission ciblée A311 (≤15 min, écris directement) : finition I12 — **PBKDF2 renforcé/configurable et rotation** dans les comptes persistants. Tu écris UNI … [2202 caractères tronqués]`
+- **subagent** `{"description": "A312 portabilité FUSE", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission ciblée A312 (≤15 min, écris directement) : finition I12 — **portabilité de l'adaptateur FUSE** (recherche libfuse3/fusermount multi-chemins, env, refus  … [1732 caractères tronqués]`
+
+  ```
+started subagent 3a35368a-cb11-4bf1-b092-440551ac295a
+  ```
+
+
+  ```
+started subagent dee95cb2-7b24-42a0-8ae4-7d5dff72658d
+  ```
+
+
+  ```
+started subagent c04338eb-6543-4e58-ba47-bebcd6c24fec
+  ```
+
+
+  ```
+started subagent 0dcf0c84-6c95-4ffa-95ce-3ef74326fe69
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -15; echo \"taille_exit=$?\"; wc -w docs/pilotage/en-cours.md; git remote -v; git status -sb | head -5; git log --oneline origin/s/v7..s/v7 | wc -l", "description": "Check document budgets and push state for item 2"}`
+
+  ```
+2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2779    158   T1   2800  reports/README.md
+    2500    219   T1   2500  docs/pilotage/utilisation.md
+    2499    260   T1   2500  docs/implantation/format-rsn.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+    1976    188   T1   2500  docs/implantation/format-flux.md
+  T0 max : 3994 mots (budget 4 000)
+
+  avertissements :
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+taille_exit=0
+1869 docs/pilotage/en-cours.md
+origin	git@github.com:stephanedenis/drave.git (fetch)
+origin	git@github.com:stephanedenis/drave.git (push)
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/5bfd42
+… [142 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du push/remote et budgets (item 2 déjà vert) pendant les 4 sous-agents
+
+- **bash** `{"command": "git rev-parse HEAD origin/s/v7; git status -sb | head -3; python3 tools/verifie_en_cours.py | tail -1; python3 tools/revue_documentation.py 2>&1 | tail -2; ls reports/*.md | wc -l; ls reports/*.json | wc -l; date '+%Y-%m-%d %H:%M %Z'", "description": "Check remote sync, budgets, docs an … [8 caractères tronqués]`
+
+  ```
+6e5eb9c903c38c4bc47624f67856590a0516d1a9
+6e5eb9c903c38c4bc47624f67856590a0516d1a9
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1126 fiche(s) · 1603 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1126
+1603
+2026-12-17 15:26 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des points d'intégration A6.2 HC (backlog/rapport/roadmap) pendant les sous-agents
+
+- **bash** `{"command": "ls docs/pilotage/backlog/A* 2>/dev/null | head -20; grep -n \"HC\\|hyper\\|flux\" docs/pilotage/backlog/A06* 2>/dev/null | head -40; sed -n 90,160p reports/rapport-flux-a6.2.md; sed -n 110,130p reports/rapport-frontiere-coupe.md", "description": "Inspect A6 backlog and HC lines in A6.2  … [9 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/A2.6-ordonnanceur.md
+docs/pilotage/backlog/A3.2-granularite.md
+docs/pilotage/backlog/A3.3-seuil.md
+docs/pilotage/backlog/A3.4-colab.md
+docs/pilotage/backlog/A5.4-fpga.md
+docs/pilotage/backlog/A6.2-moe-local.md
+docs/pilotage/backlog/A8.0-portes-ppl.md
+docs/pilotage/backlog/A8.3-defaut.md
+## 4. L'inventaire : ce qui est mesuré, ce qui manque
+
+| objet | mesuré aujourd'hui | où (code exact) | manque |
+|---|---|---|---|
+| **chargement** | 17,3 Go lus = le fichier, 7,5 s sur 48 couches | `[modele] N couches chargées en …` `model.rs:4765` ; `/proc/self/io` `tools/mesure_lot_disque.sh` ; fiche `rapport-a6.2-residence.md` | le coût par couche (le loader lit au-delà de la plage : 1,70 Gio pour 1 couche) |
+| **résidence** | cache RAM 4/32 Go : **plus lent** (145,1 → 151,2 → 175,5 s) | `CacheExpertsRam` `model.rs:1583` ; `DRAVE_EXPERTS_RAM` ; fiche A2.6 | un cache **VRAM** Q4_K (le cache existant n'est câblé que pour MXFP4) |
+| **temps par bloc** | **4 postes agrégés** (projets-attn, rope, attention, proj+mlp) | `mdl.prof` `model.rs` / `main.rs:8832` ; `--ppl-profil` = PPL par tranche de 256 positions, pas un temps | **aucun chronomètre par couche** : la couche 0 ne se di
+… [7043 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"Statut\\|I12\\|I09\" docs/pilotage/backlog/I12-adaptateurs-lourds.md | head -15; grep -n \"Finitions\\|limites\\|PBKDF2\\|bail\\|FUSE\" docs/implantation/adaptateurs-i12.md | tail -20; grep -n \"A6\\.2\\|HC\" docs/pilotage/roadmap.md | head -20", "description": "Inspect I12 fi … [50 caractères tronqués]`
+
+  ```
+1:# I12 — Adaptateurs lourds : FUSE, OntoWave, réseau et multi-utilisateur
+3:> **Statut** : mesurée · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
+39:certificat/refusé, révoqué refusé, 5 tests) ; **parcours intégral I12** (mTLS+comptes+
+1:# Contrat des adaptateurs I12 — fichiers, FUSE, OntoWave, file, comptes, TLS
+17:| **FUSE noyau** | [`tools/interactions/adaptateur_fuse.py`](../../tools/interactions/adaptateur_fuse.py) | `monter(socle, point_montage)` en lecture seule via `ctypes`/`libfuse3` (sans en-têtes) : `/`, `/objets/<sha>/{corps.json,texte.txt,annotation.json,provenance.json}`, `/index.json`, `/dictionnaire.json` ; écriture/création = `EROFS`, inconnu = `ENOENT`, démontage propre ; ABI x86_64/glibc uniquement, lib absente → `FUSE_INDISPONIBLE` |
+20:| **comptes/admin** | [`tools/interfaces/comptes.py`](../../tools/interfaces/comptes.py) | comptes persistants JSON atomique 0600 (PBKDF2-HMAC-SHA256 salé, jamais de jeton en clair), rôles/permissions, création/liste/révocation/rotation, CLI `comptes` + routes admin ; `--comptes-fichier`/`DRAVE_COMPTES` exclusif des jetons simples |
+38:- **FUSE** : ABI redéclarée via `ctypes` pour x86_64/glibc, libfuse3 sans 
+… [3693 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des 4 sous-agents (A6.2 HC, bail, PBKDF2, FUSE portable)
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"compteur_flux_hc|a6.2-hc|file_execution|comptes|adaptateur_fuse\" || true; ls -l tools/compteur_flux_hc.py reports/rapport-a6.2-hc.md 2>/dev/null || true", "description": "Wait and check subagent files", "timeoutMs": 75 … [4 caractères tronqués]`
+
+  ```
+2026-12-17 15:27 EST
+ M tools/interactions/file_execution.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la fiche/backlog A6.2 pour l'intégration HC
+
+- **bash** `{"command": "sed -n 1,120p docs/pilotage/backlog/A6.2-moe-local.md; echo '---'; grep -n \"Statut\\|HC\\|flux\\|reste\\|prochaine\" docs/pilotage/backlog/A6.2-moe-local.md | head -40", "description": "Read A6.2 backlog fiche for HC integration"}`
+
+  ```
+# A6.2 — Routage MoE appris (MoE local)
+
+> **Statut** : partiel · **Priorité** : P0 · **Programme** : A · **Dépend de** : — (A6 est le programme, pas une arête) · **Bloqué par** : aucun
+> **Ligne de roadmap** : A6.2 · **Fiche de résultat** : [`rapport-a6.2-residence`](../../../reports/rapport-a6.2-residence.md) (mesuré) ; il reste le **flux**
+> **Résumé** : Faire choisir les experts par les logs, avec une qualité égale et un coût de routage divisé.
+> **Glossaire** : [MoE](../../theorie/glossaire/entrees/moe.md) · [expert](../../theorie/glossaire/entrees/expert.md) · [routeur](../../theorie/glossaire/entrees/routeur.md) · [k-WTA](../../theorie/glossaire/entrees/k-wta.md).
+
+## Le besoin
+
+Le **MoE 18,56 Go tient** (17,3 Go lus) ; le routage appris reste à mesurer **avec le flux**, pas avec le chargement.
+
+## L'état
+
+**A6.2 mesuré** (25/11) : les 17,3 Go lus sont le **chargement** (257 Mio par couche + 1 480 Mio de base), pas les experts ([fiche](../../../reports/rapport-a6.2-residence.md)). A6.1 et A6.3 ont rendu leurs négatifs ; il manque le **flux** — le joint réel du graphe (experts, hyper-connexions, frontières).
+
+## La porte
+
+Qualité égale, coût de routage ÷10, **avec le flux** (
+… [1390 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des sous-agents et vérification des fichiers produits
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"compteur_flux_hc|a6.2-hc|file_execution|comptes|adaptateur_fuse|test_comptes|test_adaptateur_fuse\" || true; ls -l tools/compteur_flux_hc.py reports/rapport-a6.2-hc.md 2>/dev/null || true", "description": "Wait and chec … [41 caractères tronqués]`
+
+  ```
+2026-12-17 15:28 EST
+ M tools/interactions/adaptateur_fuse.py
+ M tools/interactions/file_execution.py
+ M tools/interfaces/comptes.py
+ M tools/tests/interactions/test_file_execution.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats des sous-agents (A6.2 HC en cours)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"compteur_flux_hc|a6.2-hc|file_execution|comptes|adaptateur_fuse|test_comptes|test_adaptateur_fuse\" || true; ls -l tools/compteur_flux_hc.py reports/rapport-a6.2-hc.md 2>/dev/null || true", "description": "Wait and chec … [38 caractères tronqués]`
+
+  ```
+2026-12-17 15:30 EST
+ M tools/interactions/adaptateur_fuse.py
+ M tools/interactions/file_execution.py
+ M tools/interfaces/comptes.py
+ M tools/tests/interactions/test_file_execution.py
+  ```
+
+### 👤 Utilisateur
+
+Agent dee95cb2-7b24-42a0-8ae4-7d5dff72658d sent a message: 
+I12 finition (bail/expiration de worker) terminée, non commitée.
+Design : `FileExecution(..., bail_s=300.0)` ; `reserver(worker, bail_s=None)`/`traiter_un(worker, bail_s=None)` posent `bail_echeance = maintenant + bail_s` (défaut self.bail_s, validé fini > 0 : `CONFIG_INVALIDE` constructeur, `PARAMS_INVALIDE` appel). `liberer_expires()` sous verrou processus+thread+rechargement : job `en_cours` avec `bail_echeance < maintenant` (strict) → `en_attente`, `worker=None`, tentatives conservées si `tentatives < max_tentatives`, sinon `echec` ; audit `bail_expire` ; compteurs `expires/repris/echecs` + jobs. Appelée automatiquement en tête de `reserver`/`traiter_un` (même verrou, sans réentrance flock). Compat anciens snapshots : champ bail absent/None = pas d'expiration (choix conservateur, documenté) ; `terminer` efface le bail ; ordre de reprise trié par id (déterminisme).
+Preuves : `python3 -m unittest tools.tests.interactions.test_file_execution -v` → 8 tests OK en 0,26 s (4 nouveaux : reprise/echec borné + borne stricte, bail long non volé + reprise auto, persistance/relecture + ancien snapshot, validation bail_s) ; `python3 -m tools.interactions.file_execution --porte` verte (bail inclus) ; `bash tools/porte-i12.sh` verte.
+Limites : horloge locale, pas de heartbeat automatique, reprise seulement à l'appel de liberer_expires/reserver/traiter_un, double exécution possible si worker précédent non annulé, anciens snapshots sans bail jamais expirés.
+Fichiers : tools/interactions/file_execution.py, tools/tests/interactions/test_file_execution.py, reports/rapport-i12-file-execution.md (section 17/12 ajoutée, existant conservé). Aucun autre fichier touché par moi.
+
+### 👤 Utilisateur
+
+Background subagent dee95cb2-7b24-42a0-8ae4-7d5dff72658d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Finition I12 terminée, preuves vertes
+
+- **Design/bail** : `bail_s=300` par défaut, `bail_echeance = maintenant + bail_s` persisté dans le job ; `liberer_expires()` reprend les `en_cours` expirés (`< maintenant` strict) sous verrou processus+thread, sinon `echec` après `max_tentatives`, audit `bail_expire`, appelée automatiquement par `reserver`/`traiter_un` ; anciens snapshots sans bail = jamais expirés (documenté).
+- **Preuves** : 8 tests OK en 0,26 s (dont 4 nouveaux), porte `--porte` verte, `bash tools/porte-i12.sh` verte.
+- **Limites** : horloge locale, pas de heartbeat automatique, reprise à l'appel de `liberer_expires`/`reserver`/`traiter_un`, double exécution possible sans annulation de l'ancien worker.
+- **Fichiers** : `tools/interactions/file_execution.py`, `tools/tests/interactions/test_file_execution.py`, `reports/rapport-i12-file-execution.md` (section 17/12 ajoutée). Aucun commit, aucun autre fichier touché.
+
+### 🤖 Assistant
+
+⏵ Attente des autres sous-agents (PBKDF2, FUSE, A6.2 HC)
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"compteur_flux_hc|a6.2-hc|file_execution|comptes|adaptateur_fuse|test_comptes|test_adaptateur_fuse|i12\" || true; ls -l tools/compteur_flux_hc.py reports/rapport-a6.2-hc.md 2>/dev/null || true", "description": "Wait and  … [47 caractères tronqués]`
+
+  ```
+2026-12-17 15:30 EST
+ M reports/rapport-i12-file-execution.md
+ M tools/interactions/adaptateur_fuse.py
+ M tools/interactions/file_execution.py
+ M tools/interfaces/comptes.py
+ M tools/tests/interactions/test_adaptateur_fuse.py
+ M tools/tests/interactions/test_file_execution.py
+?? tools/tests/interactions/test_comptes_pbkdf2.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A6.2 HC et les finitions comptes/FUSE
+
+- **bash** `{"command": "sleep 40; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/compteur_flux_hc.py reports/rapport-a6.2-hc.md 2>/dev/null || true; ls -l tools/tests/test_compteur_flux_hc.py reports/a6.2-hc.json 2>/dev/null || true", "description": "Wait and check A6.2 HC files", "timeoutMs": 60000}`
+
+  ```
+2026-12-17 15:31 EST
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [5897 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des 3 sous-agents restants (HC, PBKDF2, FUSE)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"compteur_flux_hc|a6.2-hc|file_execution|comptes|adaptateur_fuse|test_comptes|test_adaptateur_fuse|i12\" || true; ls -l tools/compteur_flux_hc.py reports/rapport-a6.2-hc.md 2>/dev/null || true", "description": "Wait and  … [52 caractères tronqués]`
+
+  ```
+2026-12-17 15:32 EST
+ M reports/rapport-i12-comptes.md
+ M reports/rapport-i12-file-execution.md
+ M reports/rapport-i12-fuse.md
+ M tools/interactions/adaptateur_fuse.py
+ M tools/interactions/file_execution.py
+ M tools/interfaces/comptes.py
+ M tools/tests/interactions/test_adaptateur_fuse.py
+ M tools/tests/interactions/test_file_execution.py
+?? tools/tests/interactions/test_comptes_pbkdf2.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 0dcf0c84-6c95-4ffa-95ce-3ef74326fe69 sent a message: 
+A312 finition I12 — portabilité adaptateur FUSE terminée (aucun commit, 3 fichiers seulement : tools/interactions/adaptateur_fuse.py, tools/tests/interactions/test_adaptateur_fuse.py, reports/rapport-i12-fuse.md section 17/12).
+Améliorations : recherche libfuse3 DRAVE_LIBFUSE3 (explicite prioritaire/exclusif) → ctypes.util.find_library("fuse3") → multi-chemins (/usr/lib64, /usr/lib/x86_64-linux-gnu, /lib/x86_64-linux-gnu, /lib64, /usr/local/lib, /usr/lib, /lib × .so.4/.3/.so) avec preuve de chaque échec dans chemins_testes+preuve ; env DRAVE_FUSERMOUNT et DRAVE_FUSE_DEV ; probe() enrichi (os, machine, libfuse, libfuse_version=3.18, dev, fusermount, chemins_testes).
+Refus nommés : lib/env invalide ou absente, dev/fusermount absents → FUSE_INDISPONIBLE sans crash ; arch != x86_64 → FUSE_NON_SUPPORTE avec « ABI struct stat non fournie pour l'architecture <arch> (seulement Linux x86_64 glibc) » ; montage réel x86_64 toujours disponible (probe: libfuse3.so.4, /dev/fuse O_RDWR, fusermount3, disponible=true).
+Preuves : python3 -m unittest tools.tests.interactions.test_adaptateur_fuse -v = 11 tests OK (dont 6 nouveaux : env lib absente/répertoire/non-ELF/vide, env fusermount/dev invalides, arch aarch64 mockée, échec de tous candidats, priorité env/argument) en 0,426 s, montage noyau réel + démontage propre verts, aucun montage/processus résiduel ; bash tools/porte-i12.sh = porte I12 verte (code 0).
+Limites : ABI ctypes Linux x86_64/glibc seulement, pas d'en-têtes fuse3 (pas de contrôle d'ABI à la compilation), libfuse2 non pilotée, correctif de version non lu via fuse_version() (3.18).
+
+### 👤 Utilisateur
+
+Background subagent 0dcf0c84-6c95-4ffa-95ce-3ef74326fe69 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Reporting completion and summary.
+
+A312 terminée, sans commit. Compte rendu :
+
+- **Améliorations** : recherche libfuse3 via `DRAVE_LIBFUSE3` (explicite prioritaire/exclusif), puis `ctypes.util.find_library("fuse3")`, puis candidats multi-chemins (`/usr/lib64`, `/usr/lib/x86_64-linux-gnu`, `/lib/x86_64-linux-gnu`, `/lib64`, `/usr/local/lib`, `/usr/lib`, `/lib` × `.so.4/.3/.so`), avec preuve de chaque échec ; `DRAVE_FUSERMOUNT` et `DRAVE_FUSE_DEV` configurables ; `probe()` enrichi (`os`, `machine`, `libfuse`, `libfuse_version=3.18`, `dev_fuse`, `fusermount`, `chemins_testes`).
+- **Refus nommés** : lib/env absente ou invalide → `FUSE_INDISPONIBLE` sans crash ; arch ≠ `x86_64` → `FUSE_NON_SUPPORTE` avec message ABI explicite ; montage noyau réel toujours vert.
+- **Tests** : `python3 -m unittest tools.tests.interactions.test_adaptateur_fuse -v` → **11 tests OK (0,426 s)** ; `bash tools/porte-i12.sh` → **porte I12 verte (code 0)** ; aucun montage/processus résiduel.
+- **Limites** : ABI ctypes Linux x86_64/glibc seulement, pas d'en-têtes fuse3, libfuse2 non pilotée.
+- **Fichiers** : `tools/interactions/adaptateur_fuse.py`, `tools/tests/interactions/test_adaptateur_fuse.py`, `reports/rapport-i12-fuse.md` (section 17/12).
+
+### 🤖 Assistant
+
+⏵ Attente finale de PBKDF2 et A6.2 HC
+
+- **bash** `{"command": "sleep 40; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/compteur_flux_hc.py tools/tests/test_compteur_flux_hc.py reports/rapport-a6.2-hc.md reports/a6.2-hc.json 2>/dev/null || true; git status --short | grep -E \"compteur_flux_hc|a6.2-hc\" || true", "description": "Wait and check A6.2 HC files … [22 caractères tronqués]`
+
+  ```
+2026-12-17 15:33 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent c04338eb-6543-4e58-ba47-bebcd6c24fec sent a message: 
+I12 PBKDF2 terminé (non commité) — défaut 50 000 itérations (×5), configurable constructeur ou DRAVE_PBKDF2_ITERATIONS (argument > env > défaut, invalide → PARAMS_INVALIDE). Mesures PBKDF2-HMAC-SHA256 (médiane 7) : 10k=5,41 ms, 50k=27,19 ms, 100k=52,56 ms ; 100k testé à 14,34 s pour les 3 suites seules (trop proche de ≤15 s), donc 50k retenu.
+Compat/upgrade : comptes 10k et champ iterations absent (=10k historique) vérifiés ; upgrade rotation + première auth réussie (authentifier/verifier_jeton) via nouveau sel/empreinte/iterations, réécriture atomique sous verrou 0600, identité inchangée, clair jamais écrit ; jeton refusé/révoqué/fichier corrompu non réécrits ; format drave.comptes v1 inchangé.
+Tests : 14/14 en 10,56 s (magasin 5, serveur 6, console 3) + nouveau test_comptes_pbkdf2.py 7/7 en 0,56 s = 21/21 en 11,31 s (≤15 s).
+Limites : pas de calibration mémoire/memory-hard (Argon2/scrypt hors périmètre), jeton en clair en mémoire Python pendant vérification, stockage local JSON 0600 + flock.
+Fichiers : tools/interfaces/comptes.py, tools/tests/interactions/test_comptes_pbkdf2.py, reports/rapport-i12-comptes.md (section 17/12).
+
+### 👤 Utilisateur
+
+Background subagent c04338eb-6543-4e58-ba47-bebcd6c24fec finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A311
+
+- **Itérations** : défaut relevé de 10 000 à **50 000** (×5), configurable via `ComptesStore(iterations=...)` ou `DRAVE_PBKDF2_ITERATIONS` (argument > env > défaut, invalide → `PARAMS_INVALIDE`).
+- **Timings mesurés** : 10k = 5,41 ms, 50k = 27,19 ms, 100k = 52,56 ms ; 100k écarté (14,34 s pour les 3 suites seules, trop proche de ≤15 s).
+- **Compat/upgrade** : comptes 10k et champ `iterations` absent vérifiés ; mise à niveau à la rotation et à la première auth réussie (`authentifier`/`verifier_jeton`) avec nouveau sel/empreinte/iterations sous verrou, `0600` conservé, identité inchangée, aucun clair écrit ; refus/révocation/corruption sans réécriture ; format v1 inchangé.
+- **Tests** : `test_comptes_magasin` 5/5, `test_comptes_serveur` 6/6, `test_comptes_console` 3/3 = 14/14 en 10,56 s ; `test_comptes_pbkdf2.py` 7/7 en 0,56 s ; total 21/21 en 11,31 s.
+- **Limites** : pas de calibration mémoire/memory-hard (Argon2/scrypt hors périmètre), jeton en clair en mémoire Python pendant la vérification, stockage local JSON `0600` + `flock`.
+- **Fichiers** : `tools/interfaces/comptes.py`, `tools/tests/interactions/test_comptes_pbkdf2.py`, `reports/rapport-i12-comptes.md` (section 17/12). Aucun commit, aucun autre fichier touché.
+
+### 🤖 Assistant
+
+⏵ Point sur A6.2 HC (processus éventuel) et préparation de l'intégration des finitions I12
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"drave|compteur_flux|grep|mhc_v41|verifier_v41\" | grep -v grep | head -20; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/compteur_flux_hc.py 2>/dev/null || true", "description": "Check whether A6.2 HC subagent is running a heavy process"}`
+
+  ```
+2026-12-17 15:33 EST
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_file_execution tools.tests.interactions.test_comptes_pbkdf2 tools.tests.interactions.test_comptes_magasin tools.tests.interactions.test_adaptateur_fuse >/tmp/t_finitions.log 2>&1; echo \"finitions code=$? $(tail -1 /tmp/t_finitions.log)\ … [154 caractères tronqués]`
+
+  ```
+finitions code=0 OK
+2026-12-17 15:33 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de finalisation A6.2 HC et intégration des finitions I12 (docs + état)
+
+- **send_message** `{"agent_id": "3a35368a-cb11-4bf1-b092-440551ac295a", "message": "Merci de finaliser vite (budget temps) : écris directement `tools/compteur_flux_hc.py`, `tools/tests/test_compteur_flux_hc.py`, `reports/rapport-a6.2-hc.md`, `reports/a6.2-hc.json` avec ce que tu as (config réelle lue via `drave --conf … [176 caractères tronqués]`
+
+  ```
+message delivered to agent 3a35368a-cb11-4bf1-b092-440551ac295a
+  ```
+
+- **bash** `{"command": "grep -n \"e860c41f\\|Ce qu'elle fait\\|Prochaine action\\|Mis à jour\" docs/pilotage/en-cours.md | head -12; sed -n 44,58p docs/pilotage/en-cours.md; wc -w docs/pilotage/en-cours.md", "description": "Inspect current en-cours session lines for update"}`
+
+  ```
+3:**Mis à jour : 2026-12-17, 13 h 45 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 126 f. / 1 603 JSON**)**
+19:- **Ce qu'elle fait** : N1 neural naturel 10× (13/61, F1 0,474) ; N4.9 analogues 9/20 ; N2 re-pin 2,6835 + v4 ; N6.6f preuve Python+Rust 42/42 ; surface neutre, adaptateur, décodage ; N6.7 OCR FR ; N2 plongement + sonde ; D ; budgets docs.
+21:- **Prochaine action** : N1 neural naturel (corpus encore plus grand, objectif contrastif/décodage rôles) ; intégration avec repli seulement si seuil tenu.
+25:### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)*
+27:- **Id** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — [`plan.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md).
+33:- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A309 ; [journée 17/12](../../reports/rapport-journee-17-12.md) · [synthèse vague 2](../../reports/rapport-vague2-programme-i.md) ; clôture 17/12 : 560 tests, 13/13 portes I.
+35:- **
+… [1878 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 30,85p reports/rapport-i12-file-execution.md; echo '--- comptes tail ---'; tail -60 reports/rapport-i12-comptes.md; echo '--- fuse tail ---'; tail -50 reports/rapport-i12-fuse.md", "description": "Read finitions report sections for integration wording"}`
+
+  ```
+- fichier corrompu → `FILE_ILLISIBLE`, jamais de chargement partiel silencieux.
+
+## Ce qui pourrait le rendre faux
+
+- le worker importe le routeur en paresseux : un test qui exécute hors dépôt sans `tools` ne peut
+  pas traiter les jobs (la file reste utilisable, le traitement échoue proprement) ;
+- le verrou `flock` est POSIX (Linux/macOS) ; pas de support Windows natif ;
+- les résultats stockés peuvent être volumineux (tout le JSON de réponse est conservé) : borner
+  la taille côté appelant si nécessaire ;
+- la file n'est pas un ordonnanceur distribué : un seul worker par job garanti par le verrou,
+  pas de lease/expiration de worker mort (un `en_cours` bloqué doit être libéré manuellement
+  ou par une future politique de bail).
+
+## Section 17/12 — Bail/expiration de worker (finition I12)
+
+> **Ajout** : bail par réservation et reprise automatique des `en_cours` orphelins ; la limite
+> « pas de lease/expiration de worker » de la section précédente est levée par ce dispositif.
+
+| mesure | résultat | conditions |
+|---|---|---|
+| bail par réservation | `bail_echeance = maintenant + bail_s` | `reserver(worker, bail_s=None)` et `traiter_un(worker, bail_s=None)` ; défaut `self.bail_s` (
+… [8891 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des finitions I12 (bail, PBKDF2, FUSE) : docs, état, tests et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:80]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# contract\nrep('docs/implantation/adaptateurs-i12.md … [7195 caractères tronqués]`
+
+  ```
+1878 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1126 fiche(s) · 1603 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-17 15:35 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Tests finitions I12 et commit A310/A311/A312
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_file_execution tools.tests.interactions.test_comptes_magasin tools.tests.interactions.test_comptes_serveur tools.tests.interactions.test_comptes_console tools.tests.interactions.test_comptes_pbkdf2 tools.tests.interactions.test_adaptateu … [1043 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1631]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+

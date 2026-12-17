@@ -14,10 +14,10 @@
 | adaptateur | module | contrat |
 |---|---|---|
 | **fichiers** | [`tools/interactions/adaptateur_fichiers.py`](../../tools/interactions/adaptateur_fichiers.py) | `exporter(socle, dossier)` / `importer(dossier)` : arborescence déterministe (`index.json`, `dictionnaire.json`, `objets/<sha>/{corps,texte,annotation,provenance}`), 0700/0600, refus d'un fichier/dossier supplémentaire, hash/id incohérent, JSON cassé, dictionnaire absent/invalide ; import sans réparation ni écriture |
-| **FUSE noyau** | [`tools/interactions/adaptateur_fuse.py`](../../tools/interactions/adaptateur_fuse.py) | `monter(socle, point_montage)` en lecture seule via `ctypes`/`libfuse3` (sans en-têtes) : `/`, `/objets/<sha>/{corps.json,texte.txt,annotation.json,provenance.json}`, `/index.json`, `/dictionnaire.json` ; écriture/création = `EROFS`, inconnu = `ENOENT`, démontage propre ; ABI x86_64/glibc uniquement, lib absente → `FUSE_INDISPONIBLE` |
+| **FUSE noyau** | [`tools/interactions/adaptateur_fuse.py`](../../tools/interactions/adaptateur_fuse.py) | `monter(socle, point_montage)` en lecture seule via `ctypes`/`libfuse3` (sans en-têtes) : `/`, `/objets/<sha>/{corps.json,texte.txt,annotation.json,provenance.json}`, `/index.json`, `/dictionnaire.json` ; écriture/création = `EROFS`, inconnu = `ENOENT`, démontage propre ; `DRAVE_LIBFUSE3`/`DRAVE_FUSERMOUNT`/`DRAVE_FUSE_DEV`, recherche `find_library` + multi-chemins, `probe()` enrichi (version 3.18) ; ABI x86_64/glibc uniquement, lib/arch/env invalide → `FUSE_INDISPONIBLE`/`FUSE_NON_SUPPORTE` |
 | **OntoWave (vue)** | [`tools/interactions/adaptateur_ontowave.py`](../../tools/interactions/adaptateur_ontowave.py) | `vue_ontowave(socle)` → JSON `drave.vue_ontowave` v1 (nœuds objets/dictionnaire/annotations/tokens, arêtes typées triées, `meta.empreinte` vérifiable) ; aucune logique métier, aucune exécution ; la cible OntoWave externe reste hors dépôt |
-| **file d'exécution** | [`tools/interactions/file_execution.py`](../../tools/interactions/file_execution.py) | file JSON durable 0600 (`<file>.lock` flock) : soumission idempotente, réservation, exécution via `commandes.executer`, reprises bornées, annulation, audit, reprise après redémarrage ; aucune logique métier |
-| **comptes/admin** | [`tools/interfaces/comptes.py`](../../tools/interfaces/comptes.py) | comptes persistants JSON atomique 0600 (PBKDF2-HMAC-SHA256 salé, jamais de jeton en clair), rôles/permissions, création/liste/révocation/rotation, CLI `comptes` + routes admin ; `--comptes-fichier`/`DRAVE_COMPTES` exclusif des jetons simples |
+| **file d'exécution** | [`tools/interactions/file_execution.py`](../../tools/interactions/file_execution.py) | file JSON durable 0600 (`<file>.lock` flock) : soumission idempotente, réservation avec **bail d'expiration** (`bail_s=300`), `liberer_expires()` (reprise automatique des `en_cours` orphelins), exécution via `commandes.executer`, reprises bornées, annulation, audit, reprise après redémarrage ; aucune logique métier |
+| **comptes/admin** | [`tools/interfaces/comptes.py`](../../tools/interfaces/comptes.py) | comptes persistants JSON atomique 0600 (PBKDF2-HMAC-SHA256 salé **50 000 itérations** (×5, `DRAVE_PBKDF2_ITERATIONS`), mise à niveau à la rotation et à la première auth réussie, jamais de jeton en clair), rôles/permissions, création/liste/révocation/rotation, CLI `comptes` + routes admin ; `--comptes-fichier`/`DRAVE_COMPTES` exclusif des jetons simples |
 | **TLS/mTLS/CRL** | [`tools/interfaces/tls_extra.py`](../../tools/interfaces/tls_extra.py) | TLS ≥ 1.2 ; `--ca-clients`/`DRAVE_CA_CLIENTS` (vérification mutuelle `CERT_REQUIRED`) ; `--crl`/`DRAVE_CRL` (`VERIFY_CRL_CHECK_LEAF`) ; configurations incohérentes refusées avant écoute |
 | **verrou sessions** | [`tools/interactions/sessions.py`](../../tools/interactions/sessions.py) | `flock` exclusif `<sessions>.lock` 0600 + relecture sous verrou + snapshot atomique 0600 ; magasin mémoire sans verrou fichier ; erreurs → `SESSIONS_ILLISIBLE` |
 
@@ -36,14 +36,17 @@
 ## 3. Limites nommées
 
 - **FUSE** : ABI redéclarée via `ctypes` pour x86_64/glibc, libfuse3 sans en-têtes ; libfuse2
-  non pilotée ; lecture seule.
+  non pilotée ; recherche multi-chemins + `DRAVE_LIBFUSE3`/`DRAVE_FUSERMOUNT`/`DRAVE_FUSE_DEV` ;
+  lecture seule.
 - **OntoWave** : cible externe absente ; seule la vue neutre est livrée (pas un remplacement).
 - **TLS** : ACME/certificats publics non gérés (pas de réseau), CRL fournie manuellement sans
   contrôle automatique d'expiration, pas de rotation à chaud.
-- **Comptes** : stockage local 0600/flock, PBKDF2 10k (compromis local), permission `admin`
+- **Comptes** : stockage local 0600/flock, PBKDF2 50 000 itérations (27,2 ms/hachage,
+  pas de memory-hard ; 100k écarté car 14,34 s pour les 3 suites), permission `admin`
   possible sur rôle custom.
-- **File** : un seul worker par job via verrou, pas de bail d'expiration pour worker mort ;
-  verrou POSIX.
+- **File** : bail d'expiration 300 s par défaut (horloge locale, pas de heartbeat ; reprise à
+  l'appel de `liberer_expires`/`reserver`/`traiter_un`, double exécution possible si l'ancien
+  worker continue) ; verrou POSIX.
 
 ## Rapports
 

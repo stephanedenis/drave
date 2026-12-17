@@ -81,12 +81,14 @@ class FileExecution:
 
     def __init__(self, chemin: pathlib.Path | str | None = None,
                  horloge: Callable[[], float] | None = None,
-                 max_tentatives: int = 3) -> None:
+                 max_tentatives: int = 3, bail_s: float = 300.0) -> None:
         if not isinstance(max_tentatives, int) or isinstance(max_tentatives, bool) or max_tentatives < 1:
             raise Refus("CONFIG_INVALIDE", "max_tentatives doit être un entier >= 1")
+        self._verifier_bail(bail_s, "CONFIG_INVALIDE")
         self.chemin = pathlib.Path(chemin) if chemin else None
         self.horloge = horloge or time.time
         self.max_tentatives = max_tentatives
+        self.bail_s = float(bail_s)
         self._verrou = threading.RLock()
         self._seq = 0
         self._jobs: dict[str, dict] = {}
@@ -172,6 +174,54 @@ class FileExecution:
     def _auditer(self, evenement: dict) -> None:
         self._audit.append(dict(evenement))
 
+    @staticmethod
+    def _verifier_bail(bail_s: Any, code: str = "PARAMS_INVALIDE") -> float:
+        """Valide une durée de bail : entier/flottant fini strictement positif."""
+        if (not isinstance(bail_s, (int, float)) or isinstance(bail_s, bool)
+                or not math.isfinite(float(bail_s)) or float(bail_s) <= 0):
+            raise Refus(code, f"bail_s : nombre fini > 0 attendu ({_court(bail_s)})")
+        return float(bail_s)
+
+    def _liberer_expires_verrouille(self, maintenant: float) -> dict:
+        """Reprend les `en_cours` dont le bail est expiré (bail absent/None = jamais expiré).
+
+        Un job `en_cours` sans bail (ancien snapshot) ou avec bail futur n'est jamais volé.
+        Retourne les compteurs et la liste des jobs repris ; aucun I/O (l'appelant sauve).
+        """
+        repris: list[dict] = []
+        echecs: list[dict] = []
+        for jid in sorted(self._jobs):
+            job = self._jobs[jid]
+            if job.get("etat") != "en_cours":
+                continue
+            echeance = job.get("bail_echeance")
+            if echeance is None:
+                continue
+            if not isinstance(echeance, (int, float)) or isinstance(echeance, bool):
+                continue
+            if not float(echeance) < maintenant:
+                continue
+            ex_worker = job.get("worker")
+            job["bail_echeance"] = None
+            job["maj"] = maintenant
+            if job["tentatives"] < job["max_tentatives"]:
+                job["etat"] = "en_attente"
+                job["worker"] = None
+                self._auditer({"evenement": "bail_expire", "job_id": job["id"],
+                               "worker": ex_worker, "etat": "en_attente",
+                               "tentatives": job["tentatives"], "date": maintenant})
+                repris.append(copy.deepcopy(job))
+            else:
+                job["etat"] = "echec"
+                job["worker"] = None
+                job["erreur"] = {"message": "bail expiré, tentatives épuisées"}
+                self._auditer({"evenement": "bail_expire", "job_id": job["id"],
+                               "worker": ex_worker, "etat": "echec",
+                               "tentatives": job["tentatives"], "date": maintenant})
+                echecs.append(copy.deepcopy(job))
+        return {"expires": len(repris) + len(echecs), "repris": len(repris),
+                "echecs": len(echecs), "jobs": repris, "jobs_echec": echecs}
+
     # -- opérations --------------------------------------------------------
     def soumettre(self, commande: Any, params: Any = None, priorite: int = 0,
                   max_tentatives: int | None = None, idempotence: str | None = None) -> dict:
@@ -207,7 +257,8 @@ class FileExecution:
                        "priorite": priorite, "idempotence": idempotence,
                        "max_tentatives": max_tentatives, "etat": "en_attente",
                        "tentatives": 0, "cree": maintenant, "maj": maintenant,
-                       "worker": None, "resultat": None, "erreur": None}
+                       "worker": None, "bail_echeance": None, "resultat": None,
+                       "erreur": None}
                 self._jobs[jid] = job
                 self._auditer({"evenement": "soumission", "job_id": jid, "date": maintenant})
                 self._sauver()
@@ -233,29 +284,60 @@ class FileExecution:
         except Refus as exc:
             return self._refus("lister", exc.code, exc.message)
 
-    def reserver(self, worker: str = "worker") -> dict:
+    def liberer_expires(self) -> dict:
+        """Reprend sous verrou les jobs `en_cours` dont le bail est expiré."""
+        try:
+            def _faire() -> dict:
+                maintenant = float(self.horloge())
+                res = self._liberer_expires_verrouille(maintenant)
+                if res["expires"]:
+                    self._sauver()
+                return self._env("liberer_expires", True,
+                                 expires=res["expires"], repris=res["repris"],
+                                 echecs=res["echecs"], jobs=res["jobs"],
+                                 jobs_echec=res["jobs_echec"],
+                                 trace=[{"etape": "liberer_expires",
+                                         "expires": res["expires"]}])
+
+            return self._mut_verrouille(_faire)
+        except Refus as exc:
+            return self._refus("liberer_expires", exc.code, exc.message)
+
+    def reserver(self, worker: str = "worker", bail_s: float | None = None) -> dict:
         try:
             if not isinstance(worker, str) or not worker:
                 raise Refus("PARAMS_INVALIDE", "worker : chaîne non vide attendue")
+            if bail_s is None:
+                bail_s = self.bail_s
+            bail_s = self._verifier_bail(bail_s)
 
             def _faire() -> dict:
+                maintenant = float(self.horloge())
+                liberes = self._liberer_expires_verrouille(maintenant)
                 candidats = [j for j in self._jobs.values()
                              if j["etat"] == "en_attente"
                              and j["tentatives"] < j["max_tentatives"]]
                 if not candidats:
+                    if liberes["expires"]:
+                        self._sauver()
                     return self._env("reserver", True, job=None,
-                                     trace=[{"etape": "reserver", "job": None}])
+                                     bail_liberes=liberes["expires"],
+                                     trace=[{"etape": "reserver", "job": None,
+                                             "bail_liberes": liberes["expires"]}])
                 job = sorted(candidats, key=lambda j: (-j["priorite"], j["id"]))[0]
-                maintenant = float(self.horloge())
                 job["etat"] = "en_cours"
                 job["tentatives"] += 1
                 job["worker"] = worker
                 job["maj"] = maintenant
+                job["bail_echeance"] = maintenant + bail_s
                 self._auditer({"evenement": "reservation", "job_id": job["id"],
-                               "worker": worker, "date": maintenant})
+                               "worker": worker, "bail_echeance": job["bail_echeance"],
+                               "date": maintenant})
                 self._sauver()
                 return self._env("reserver", True, job=copy.deepcopy(job),
-                                 trace=[{"etape": "reserver", "job_id": job["id"]}])
+                                 bail_liberes=liberes["expires"],
+                                 trace=[{"etape": "reserver", "job_id": job["id"],
+                                         "bail_liberes": liberes["expires"]}])
 
             return self._mut_verrouille(_faire)
         except Refus as exc:
@@ -279,6 +361,7 @@ class FileExecution:
                 maintenant = float(self.horloge())
                 job["resultat"] = copy.deepcopy(resultat)
                 job["maj"] = maintenant
+                job["bail_echeance"] = None
                 if ok:
                     job["etat"] = "termine"
                     job["erreur"] = None
@@ -325,9 +408,9 @@ class FileExecution:
         except Refus as exc:
             return self._refus("annuler", exc.code, exc.message)
 
-    def traiter_un(self, worker: str = "worker") -> dict:
+    def traiter_un(self, worker: str = "worker", bail_s: float | None = None) -> dict:
         """Réserve un job, l'exécute via le routeur unique, enregistre le résultat/la reprise."""
-        r = self.reserver(worker)
+        r = self.reserver(worker, bail_s=bail_s)
         if not r.get("ok"):
             return r
         job = r.get("job")
@@ -383,11 +466,29 @@ def porte() -> int:
             erreurs.append("persistance : job absent après relecture")
         if chemin.stat().st_mode & 0o777 != 0o600:
             erreurs.append("mode du fichier != 0600")
+        # bail : un en_cours expiré est repris, un bail futur n'est pas volé
+        t_clock = {"t": 2000.0}
+        qb = FileExecution(pathlib.Path(d) / "bail.json", max_tentatives=2,
+                           horloge=lambda: t_clock["t"], bail_s=10.0)
+        jb = qb.soumettre("sante", {})["job"]["id"]
+        rb = qb.reserver("w1", bail_s=5.0)
+        if not (rb["ok"] and rb["job"] and rb["job"]["bail_echeance"] == 2005.0):
+            erreurs.append(f"bail réservation : {rb}")
+        t_clock["t"] = 2004.0
+        if qb.liberer_expires()["expires"] != 0:
+            erreurs.append("bail futur volé")
+        t_clock["t"] = 2006.0
+        lb = qb.liberer_expires()
+        if not (lb["ok"] and lb["expires"] == 1 and lb["repris"] == 1):
+            erreurs.append(f"bail expiré non repris : {lb}")
+        if qb.reserver("w1", bail_s=-1)["refus"]["code"] != "PARAMS_INVALIDE":
+            erreurs.append("bail_s invalide accepté")
         if erreurs:
             for e in erreurs:
                 print(f"  ❌ {e}")
             return 1
-    print("  ✅ porte file d'exécution verte : soumission idempotente, traitement, reprise, 0600")
+    print("  ✅ porte file d'exécution verte : soumission idempotente, traitement, reprise, "
+          "bail/expiration, 0600")
     return 0
 
 

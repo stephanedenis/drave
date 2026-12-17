@@ -1,10 +1,11 @@
 # N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles
 
-**Ligne N** · **Verdict** : ⚠️ **critère 50 % exact / F1 0,5 toujours non atteint**, mais le passage
-au corpus **45 000 paires multi-sources** + mélange synthétique fait progresser le meilleur
-modèle naturel de **9/61 (14,75 %) à 13/61 (21,31 %) exact** sur les 61 phrases réelles, avec
-**F1 0,474** (stable) et des gabarits préservés à **96–98 %**. La pente continue ; le N1
-classique reste le défaut. **Décision : pas d'intégration par défaut**, adapter le repli plus tard.
+**Ligne N** · **Verdict** : ⚠️ **critère 50 % exact / F1 0,5 toujours non atteint** — mais le
+32 000 pas (`lr 2e-5`) **franchit le seuil F1 sur les 61 réelles (0,5046)** et porte la littérature
+à **32/300 (10,67 %, F1 0,380)** et l'externe à **33/500 (6,6 %, F1 0,354)**, au prix de
+l'exact réel (11/61 = 18,03 % contre 13/61 = 21,31 % à 24k). Les gabarits restent à **96–99 %**.
+Le seuil 50 % exact est loin ; le N1 classique reste le défaut. **Décision : pas d'intégration
+par défaut**, garder les checkpoints comme candidats et adapter le repli.
 
 ## Dispositif
 
@@ -37,15 +38,19 @@ classique reste le défaut. **Décision : pas d'intégration par défaut**, adap
 | q28 sans SFT | 0/61 · 0 % · 0 % · 0 | 0/100 · — · — | — | — |
 | **nat10_base_mix_16000** | **12/61 · 19,67 % · 100 % · 0,474** | 23/300 · 7,67 % · 100 % · 0,312 | 27/500 · 5,4 % · 98,8 % · 0,273 | **98,0 % / 97,0 %** |
 | **nat10_continue_mix_24000** | **13/61 · 21,31 % · 100 % · 0,474** | 16/300 · 5,33 % · 100 % · 0,323 | 23/500 · 4,6 % · 99,0 % · 0,294 | 96,0 % / 97,0 % |
+| **nat10_continue_mix_32000** (lr 2e-5) | 11/61 · 18,03 % · 100 % · **0,505** | **32/300 · 10,67 % · 100 % · 0,380** | **33/500 · 6,6 % · 99,6 % · 0,354** | **99,0 % / 96,5 %** |
 | nat10_norm_mix_8000 / 16000 | voir § variante normalisée | — | — | — |
 
 - **Progression vs nuit 16/12** (corpus 16 000, mix 16k/24k) : réel61 **9/61 (14,75 %) → 13/61
-  (21,31 %)** ; F1 réel **0,431 → 0,474** ; littérature **F1 0,295 → 0,323** (exact 5,2 → 5,33 %) ;
-  externe **F1 0,294**, exact 4,6–5,4 % (nouveau jeu, non comparable à l'ancien).
+  (21,31 %)**, F1 réel **0,431 → 0,474 → 0,505** (32k) ; littérature **F1 0,295 → 0,323 → 0,380**
+  et exact 5,2 → 5,33 → **10,67 %** ; externe **F1 0,354**, exact 6,6 % (32k, meilleur) ;
+  **arbitrage** : 32k maximise F1/littérature/externe, 24k maximise l'exact réel (13 vs 11/61).
 - **Gabarits** : 98,0/97,0 (base) et 96,0/97,0 (continue) — le mélange synthétique préserve la
   compétence gabarits malgré 40 000 paires naturelles.
-- **Ce qui reste sous le seuil** : 21,31 % exact < 50 % et F1 0,474 < 0,5 ; la littérature tient
-  à 5–7,7 % exact (F1 0,31–0,32) et l'externe 4,6–5,4 % (F1 0,27–0,29).
+- **Ce qui reste sous le seuil** : le meilleur exact réel est 21,31 % (< 50 %) et si le F1 réel
+  franchit 0,5 à 32k (0,5046), la littérature (10,67 %, F1 0,380) et l'externe (6,6 %, F1 0,354)
+  restent bas ; **le critère pré-enregistré (exact ≥ 50 %, F1 ≥ 0,5, parse ≥ 95 %) n'est pas
+  atteint** ; le critère F1 seul n'est pas le critère.
 - **Variante normalisée** (44 000 paires normalisées, init gabarits, `train_norm_mix`) :
 
 | modèle | 61 réelles norm exact / F1 | test_norm 200 exact / F1 | externe_norm 200 exact / F1 | gabarits norm random / lexical |

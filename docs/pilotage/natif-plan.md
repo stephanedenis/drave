@@ -194,7 +194,8 @@ Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel
   40 000 naturels + 2 500 gabarits + 1 500 rich. **base 16k** : 61 réelles **12/61 (19,67 %)**,
   F1 **0,474**, littérature 300 7,67 %/F1 0,312, externe 500 5,4 %/F1 0,273, gabarits 98/97 % ;
   **continue 24k** : **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/
-  F1 0,294, gabarits 96/97 %. **Critère 50 % exact / F1 0,5 non atteint** ; N1 classique reste
+  F1 0,294, gabarits 96/97 % ; **32k** (lr 2e-5) : réel 11/61 (18,03 %), **F1 0,505**, littérature
+  32/300 (10,67 %), F1 0,380, externe 33/500 (6,6 %), F1 0,354, gabarits 99/96,5 %. **Critère 50 % exact / F1 0,5 non atteint** (F1 seul franchi à 32k) ; N1 classique reste
   défaut. Variante normalisée : 8k réel 4/61 (F1 0,375), test 7/200 (F1 0,187), externe 5/200
   (F1 0,138) ; 16k réel 9/61 (F1 0,425), test 14/200 (F1 0,266), externe 8/200 (F1 0,244), gabarits
   98/96,5 % — apprenable mais reste sous le brut à budget comparable, non retenue. Test littérature

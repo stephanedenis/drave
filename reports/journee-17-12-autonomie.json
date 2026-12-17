@@ -5,7 +5,8 @@
  "ligne": "synthèse N/R/D/docs",
  "commits": [
   "aed66be91",
-  "19fd1278c"
+  "19fd1278c",
+  "6e5eb9c90"
  ],
  "passe": {
   "portes": 112,
@@ -22,7 +23,13 @@
   "n1_naturel_10x": {
    "meilleur": "13/61 exact 21,31 % F1 0,4742",
    "litterature_1000": "62/1000 6,2 % F1 0,3072",
-   "critere": "non atteint"
+   "critere": "non atteint",
+   "32k": {
+    "reel": "11/61 18,03 % F1 0,5046",
+    "litterature": "32/300 10,67 % F1 0,3796",
+    "externe": "33/500 6,6 % F1 0,3544",
+    "gabarits": "99/96,5 %"
+   }
   },
   "normalisation": {
    "8k": "4/61 F1 0,375",
@@ -75,7 +82,7 @@
    "dracula_fr": "bloquée"
   },
   "budgets": {
-   "T0": 3994,
+   "T0": 3999,
    "reports_README": 2776,
    "docs_README": 956
   }

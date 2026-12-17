@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-17 14:25 EST
+- **Heartbeat** : 2026-12-17 15:35 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -125,3 +125,7 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 
 - **N1 naturel 10×** : meilleur continue 24k **13/61 (21,31 %), F1 0,474** ; littérature 1 000 **62/1000 (6,2 %), F1 0,307** ; externe 500 F1 0,294 ; gabarits 96–98 % ; **critère 50 %/F1 0,5 non atteint**, N1 classique reste défaut. **Normalisation** : 8k→16k réel 4→9/61, F1 0,375→0,425 ; test F1 0,187→0,266 ; externe F1 0,138→0,244 ; apprenable mais sous le brut, non retenue. **Adaptateur** sur meilleur checkpoint : 61/61 neural, 0 repli, 13/61 exact, F1 0,4742 ; naturel 30/30, F1 0,347 ; défaut inchangé.
 - **Synthèse** : `reports/rapport-journee-17-12-autonomie.md` + JSON ; commits `aed66be91`, `19fd1278c` puis celui-ci ; passe 112 portes 109 vertes / 2 tolérées / sessions corrigée-rejouée verte ; tous tests/portes documentés.
+
+## Dernier résultat 17/12 — variante 32k
+
+- **q28_nat10_continue_mix_32000** (24k → 32k, lr 2e-5, 8k pas) : réel 61 **11/61 exact (18,03 %), F1 0,5046** ; littérature 300 **32/300 (10,67 %), F1 0,3796** ; externe 500 **33/500 (6,6 %), F1 0,3544** ; gabarits 99,0/96,5 % (F1 0,9973/0,9790). **Le F1 réel franchit 0,5** mais l'exact réel baisse (13→11/61) et reste loin du seuil 50 % : **critère global non atteint**, N1 classique reste défaut ; 24k garde le meilleur exact réel. Fiche/JSON `rapport-n1-neural-naturel-10x.md` mises à jour ; 1 126 fiches / 1 603 JSON ; T0 3 999.

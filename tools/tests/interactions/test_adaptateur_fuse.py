@@ -4,15 +4,18 @@ from __future__ import annotations
 import errno
 import json
 import os
+import platform
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from tools.interactions.adaptateur_fichiers import exporter
 from tools.interactions.adaptateur_fuse import (
     FUSE_INDISPONIBLE,
     FUSE_NON_SUPPORTE,
+    _candidats_libfuse,
     _est_monte,
     monter,
     probe,
@@ -42,6 +45,13 @@ def _socle() -> Socle:
         r = s.enregistrer(t, langue="fr", source="test-fuse")
         assert r["ok"], r
     return s
+
+
+def _env_sans_drave(**valeurs: str):
+    """Contexte patchant os.environ sans aucune variable DRAVE_* héritée."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("DRAVE_")}
+    env.update(valeurs)
+    return mock.patch.dict(os.environ, env, clear=True)
 
 
 class TestAdaptateurFuse(unittest.TestCase):
@@ -76,6 +86,189 @@ class TestAdaptateurFuse(unittest.TestCase):
                    libfuse="/chemin/inexistant/libfuse3.so.4", timeout=2.0)
         self.assertEqual(ctx.exception.code, FUSE_INDISPONIBLE)
         self.assertFalse(_est_monte(self.point))
+
+    # -- portabilité : diagnostic enrichi, env, multi-chemins, arch ------
+    def test_probe_diagnostic_enrichi(self):
+        p = probe()
+        for cle in ("os", "machine", "libfuse", "libfuse_version", "dev_fuse",
+                    "dev_fuse_chemin", "acces_dev_fuse", "fusermount",
+                    "chemins_testes", "preuve"):
+            self.assertIn(cle, p)
+        self.assertTrue(p["os"])
+        self.assertEqual(p["machine"], platform.machine())
+        self.assertIsInstance(p["chemins_testes"], list)
+        self.assertTrue(p["chemins_testes"])
+        for entree in p["chemins_testes"]:
+            self.assertIn("candidat", entree)
+            self.assertIn("ok", entree)
+            self.assertIn("erreur", entree)
+        if p["disponible"]:
+            self.assertTrue(p["libfuse"])
+            self.assertIsNotNone(p["libfuse_version"])
+            self.assertRegex(p["libfuse_version"], r"^\d+\.\d+")
+            self.assertTrue(p["chemins_testes"][-1]["ok"])
+
+    def test_candidats_multi_chemins_et_priorite_env(self):
+        with _env_sans_drave():
+            with mock.patch(
+                "tools.interactions.adaptateur_fuse.ctypes.util.find_library",
+                return_value=None,
+            ):
+                cands, source, err = _candidats_libfuse()
+        self.assertIsNone(err)
+        self.assertIn("multi-chemins", source)
+        for attendu in (
+            "/usr/lib64/libfuse3.so.4",
+            "/usr/lib/x86_64-linux-gnu/libfuse3.so.4",
+            "/lib/x86_64-linux-gnu/libfuse3.so.4",
+            "/usr/local/lib/libfuse3.so.4",
+            "libfuse3.so.4",
+            "libfuse3.so.3",
+            "libfuse3.so",
+        ):
+            self.assertIn(attendu, cands)
+
+        with _env_sans_drave():
+            with mock.patch(
+                "tools.interactions.adaptateur_fuse.ctypes.util.find_library",
+                return_value="libfuse3.so.4",
+            ):
+                cands, source, err = _candidats_libfuse()
+        self.assertEqual(cands[0], "libfuse3.so.4")
+        self.assertIn("find_library", source)
+
+        with _env_sans_drave(DRAVE_LIBFUSE3="/x/libfuse3.so.4"):
+            cands, source, err = _candidats_libfuse()
+            self.assertEqual(cands, ["/x/libfuse3.so.4"])
+            self.assertEqual(source, "env DRAVE_LIBFUSE3")
+            self.assertIsNone(err)
+            # l'argument explicite prime sur l'environnement
+            cands, source, err = _candidats_libfuse("/y/libfuse3.so.4")
+            self.assertEqual(cands, ["/y/libfuse3.so.4"])
+            self.assertIsNone(err)
+
+    def test_probe_env_lib_absente_ou_invalide(self):
+        absent = "/chemin/inexistant/libfuse3.so.4"
+        with _env_sans_drave(DRAVE_LIBFUSE3=absent):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIn(absent, p["preuve"])
+            self.assertEqual(len(p["chemins_testes"]), 1)
+            self.assertFalse(p["chemins_testes"][0]["ok"])
+            self.assertEqual(p["chemins_testes"][0]["erreur"], "absent")
+            with self.assertRaises(Refus) as ctx:
+                monter(self.socle, self.point, timeout=1.0)
+            self.assertEqual(ctx.exception.code, FUSE_INDISPONIBLE)
+            self.assertFalse(_est_monte(self.point))
+
+        # répertoire au lieu d'une bibliothèque : refus nommé sans crash
+        with _env_sans_drave(DRAVE_LIBFUSE3=str(self.racine)):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIn(str(self.racine), p["preuve"])
+
+        # fichier non ELF : refus nommé sans crash
+        faux = self.racine / "fausse_libfuse3.so"
+        faux.write_bytes(b"pas une bibliotheque")
+        with _env_sans_drave(DRAVE_LIBFUSE3=str(faux)):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertTrue(p["chemins_testes"][0]["erreur"])
+
+        # variable vide : refus nommé sans crash
+        with _env_sans_drave(DRAVE_LIBFUSE3=""):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIn("vide", p["preuve"])
+
+        # argument explicite valide prioritaire sur un env invalide
+        p_reel = probe()
+        if p_reel["disponible"]:
+            with _env_sans_drave(DRAVE_LIBFUSE3=absent):
+                p = probe(libfuse=p_reel["libfuse"])
+                self.assertTrue(p["disponible"])
+
+    def test_probe_env_fusermount_et_dev_invalides(self):
+        mauvais_fm = "/chemin/inexistant/fusermount3"
+        with _env_sans_drave(DRAVE_FUSERMOUNT=mauvais_fm):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIsNone(p["fusermount"])
+            self.assertIn(mauvais_fm, p["preuve"])
+        non_exec = self.racine / "fusermount3"
+        non_exec.write_text("x", encoding="utf-8")
+        with _env_sans_drave(DRAVE_FUSERMOUNT=str(non_exec)):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIn("non exécutable", p["preuve"])
+        with _env_sans_drave(DRAVE_FUSERMOUNT=""):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIn("vide", p["preuve"])
+        mauvais_dev = "/chemin/inexistant/fuse"
+        with _env_sans_drave(DRAVE_FUSE_DEV=mauvais_dev):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertFalse(p["dev_fuse"])
+            self.assertFalse(p["acces_dev_fuse"])
+            self.assertEqual(p["dev_fuse_chemin"], mauvais_dev)
+            self.assertIn(mauvais_dev, p["preuve"])
+        with _env_sans_drave(DRAVE_FUSE_DEV=""):
+            p = probe()
+            self.assertFalse(p["disponible"])
+            self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+            self.assertIn("vide", p["preuve"])
+
+    def test_probe_architecture_non_x86_64_refus_nomme(self):
+        with mock.patch(
+            "tools.interactions.adaptateur_fuse.platform.machine",
+            return_value="aarch64",
+        ):
+            p = probe()
+        self.assertFalse(p["disponible"])
+        self.assertEqual(p["code"], FUSE_NON_SUPPORTE)
+        self.assertEqual(p["machine"], "aarch64")
+        self.assertIn("aarch64", p["preuve"])
+        self.assertIn("ABI struct stat", p["preuve"])
+        self.assertIn("non fournie", p["preuve"])
+        with mock.patch(
+            "tools.interactions.adaptateur_fuse.platform.machine",
+            return_value="aarch64",
+        ):
+            with self.assertRaises(Refus) as ctx:
+                monter(self.socle, self.point, timeout=1.0)
+        self.assertEqual(ctx.exception.code, FUSE_NON_SUPPORTE)
+        self.assertFalse(_est_monte(self.point))
+
+    def test_tous_candidats_echouent_preuve_chaque_echec(self):
+        faux = (
+            "/chemin/absent/un/libfuse3.so.4",
+            "/chemin/absent/deux/libfuse3.so.3",
+            "libfuse3_factice.so.4",
+        )
+        with _env_sans_drave():
+            with mock.patch(
+                "tools.interactions.adaptateur_fuse.ctypes.util.find_library",
+                return_value=None,
+            ):
+                with mock.patch(
+                    "tools.interactions.adaptateur_fuse.LIBFUSE_CANDIDATS", faux
+                ):
+                    p = probe()
+        self.assertFalse(p["disponible"])
+        self.assertEqual(p["code"], FUSE_INDISPONIBLE)
+        self.assertEqual([c["candidat"] for c in p["chemins_testes"]], list(faux))
+        self.assertTrue(all((not c["ok"]) and c["erreur"] for c in p["chemins_testes"]))
+        for chemin in faux:
+            self.assertIn(chemin, p["preuve"])
 
     # -- montage réel, ou blocage nommé sans hang ------------------------
     def test_montage_reel_ou_nomme(self):

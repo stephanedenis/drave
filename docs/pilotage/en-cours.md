@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-17, 13 h 45 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 126 f. / 1 603 JSON**)**
+**Mis à jour : 2026-12-17, 15 h 45 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 126 f. / 1 603 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -22,7 +22,7 @@
 - **Bloquants** : aucun.
 - **Journal** : [la session](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/).
 
-### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)*
+### Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(active — reprise 17/12 après-midi)*
 
 - **Id** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — [`plan.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md).
 - **Rôle** : **Programme I** — formats, actions, interactions, socle sémantique neutre (Panini-FS).
@@ -30,9 +30,9 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A309 ; [journée 17/12](../../reports/rapport-journee-17-12.md) · [synthèse vague 2](../../reports/rapport-vague2-programme-i.md) ; clôture 17/12 : 560 tests, 13/13 portes I.
+- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A312 ; finitions I12 (bail worker, PBKDF2 50k, FUSE env/multi-chemins) ; [journée 17/12](../../reports/rapport-journee-17-12.md).
 - **Ce que font les autres** : `5bfd42e1` poursuit N/natif.
-- **Prochaine action** : clôturée ; optionnel : tête DRVM (`torch`/B13-T15), ACME.
+- **Prochaine action** : A6.2 HC (compteur flux V4.1 sur modèle local) ; consolidation/push `s/v7` ; optionnel : tête DRVM (`torch`/B13-T15), ACME.
 - **Bloquants** : B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12.
 - **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 
@@ -58,7 +58,7 @@
 
 **N1 neural — gabarits (15/12).** **100 %** aléatoire (1000/1000), **99,28 %** lexical (1382/1392), bout en bout 400/400, gabarit tenu 83,5 %, hors gabarits 1–3/61 ; QA neural 15 % vs N3 100 % ([fiche](../../reports/rapport-n1-neural.md)).
 
-**N1 neural — naturel 10× (17/12).** Corpus **45 000** paires multi-sources (littérature 41 982 + Wikipédia 3 018 ; 1 000 val, 1 000 test, **500 externe** dont Wikipédia tenu par hash de document), 61 réelles exclues ; mélange 44 000 = 40k nat + 4k synthétique ; variante normalisée (`*_norm`, 12,37 % rôles, 14,82 % faits). **base 16k** : réel **12/61 (19,67 %)**, F1 **0,474**, littérature 7,67 %/F1 0,312, externe 5,4 %/F1 0,273, gabarits 98/97 % ; **continue 24k** : **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/F1 0,294, gabarits 96/97 % ; variante normalisée : 8k réel 4/61 (F1 0,375) → 16k **9/61 (F1 0,425)**, test F1 0,266, externe F1 0,244, gabarits 98/96,5 % — apprenable mais sous le brut, non retenue ; littérature 1000 : **62/1000 (6,2 %), F1 0,307**.
+**N1 neural — naturel 10× (17/12).** 45 000 paires multi-sources, 1 000 val/test, **500 externe**, 61 réelles exclues, mélange 44k (40k nat + 4k synthétique), normalisation 12,37 % rôles / 14,82 % faits. **base 16k** : réel 12/61 (19,67 %), F1 0,474 ; littérature 7,67 %/F1 0,312 ; externe 5,4 %/F1 0,273. **24k** : réel **13/61 (21,31 %)**, F1 0,474 ; littérature 5,33 %/F1 0,323 ; externe 4,6 %/F1 0,294. **32k** : réel 11/61 (18,03 %), **F1 0,505** ; littérature **32/300 (10,67 %), F1 0,380** ; externe **33/500 (6,6 %), F1 0,354** ; gabarits 96–99 % — **critère 50 %/F1 0,5 non atteint** (F1 seul franchi à 32k), N1 classique reste défaut. Normalisée 8k→16k : réel 4→9/61 (F1 0,375→0,425), externe F1 0,138→0,244, non retenue ; littérature 1000 : 62/1000 (6,2 %), F1 0,307.
 
 **N1 — surface neutre, adaptateur, décodage (17/12).** Projection neutre : **0** langue/span/surface dans les corps (2 438 → 0), 171/171 prédications, miroir sémantique **28/64** inchangé, annotation assistée 64/64 non sémantique ([fiche](../../reports/rapport-n1-surface-v2.md)) ; `N1Neural` + repli **8/8**, défaut inchangé, 9/61 réel, 2/28 replis ([fiche](../../reports/rapport-n1-neural-adapter.md)) ; décodage contraint/beam **8/61** vs 9/61 standard (négatif, [fiche](../../reports/rapport-n1-neural-decode.md)).
 

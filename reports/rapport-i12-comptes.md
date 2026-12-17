@@ -10,7 +10,8 @@
   (`{nom, role, permissions, actif, sel, empreinte_jeton, algorithme, iterations, cree,
   modifie}`), écriture temporaire + `fsync` + `os.replace` en mode `0600`, verrou fichier
   inter-processus. Jetons **jamais en clair** : PBKDF2-HMAC-SHA256 salé (sel aléatoire de
-  16 octets, 10 000 itérations en configuration locale), comparaison
+  16 octets, 50 000 itérations par défaut, configurable par constructeur ou
+  `DRAVE_PBKDF2_ITERATIONS` ; voir section 17/12), comparaison
   `hmac.compare_digest`. Rôles `admin`, `operateur`, `lecteur` et rôles personnalisés avec
   permissions explicites. Opérations : création, liste publique (sans `sel` ni
   `empreinte_jeton`), révocation, réactivation, rotation de jeton, changement de
@@ -69,11 +70,42 @@
 - FUSE et OntoWave restent différés (inchangés).
 - Les comptes vivent dans un fichier JSON local `0600` ; la protection repose sur les
   permissions du système de fichiers et le verrou `flock` (un seul écrivain actif à la
-  fois). PBKDF2 à 10 000 itérations est un compromis local ; à durcir si exposition
-  réseau au-delà de TLS local.
+  fois). PBKDF2 à 50 000 itérations (section 17/12) reste un compromis local ; à durcir
+  si exposition réseau au-delà de TLS local.
 - Les routes d'administration supposent le mode comptes ; en mode `--jeton` ou sans
   jeton elles répondent 403 `PERMISSION_REFUSEE` (aucune administration ouverte).
 - Un rôle personnalisé peut porter la permission `admin` : `est_admin` accepte le rôle
   `admin` ou la permission `admin` ; ne pas accorder `admin` par inadvertance.
 - Un jeton fourni explicitement à la création n'est pas comparé aux comptes existants
   (collision volontaire possible) ; les jetons générés sont aléatoires (`secrets`).
+
+## 17/12 — PBKDF2 renforcé/configurable et rotation
+
+- **Avant** : `ITERATIONS = 10_000` (≈ 5,4 ms/hachage) ; comptes historiques à
+  10 000 itérations ou champ `iterations` absent ; rotation réécrivait avec
+  `self.iterations` (10 000 par défaut).
+- **Après** : `ITERATIONS = 50_000` (×5). Configurable par `ComptesStore(iterations=...)`
+  ou variable `DRAVE_PBKDF2_ITERATIONS` (entier > 0 ; priorité argument > env > défaut ;
+  valeur invalide → `PARAMS_INVALIDE`). Le champ absent d'un fichier historique reste
+  interprété comme 10 000 itérations.
+- **Coût mesuré** (PBKDF2-HMAC-SHA256, sel 16 octets, médiane de 7 essais) :
+  10 000 = **5,41 ms**, 50 000 = **27,19 ms**, 100 000 = **52,56 ms**. Le défaut
+  100 000 a été essayé : 14,34 s pour les 3 suites comptes seules, trop proche de la
+  cible ≤ 15 s ; 50 000 retenu (5× le coût historique, marge de temps).
+- **Compatibilité et mise à niveau** : les comptes 10 000 (ou champ `iterations`
+  absent) se vérifient toujours. Mise à niveau à la **rotation** et à la **première
+  authentification réussie** (`authentifier`/`verifier_jeton`) lorsque
+  `rec["iterations"] < self.iterations` : nouveau sel + empreinte + `iterations` cible,
+  réécriture atomique sous verrou fichier, mode `0600` conservé, identité retournée
+  inchangée, clair jamais écrit. Contrôles négatifs : un jeton refusé, un compte
+  révoqué ou un fichier corrompu ne sont jamais réécrits ; format JSON
+  `drave.comptes` v1 et jeu de clés inchangés.
+- **Tests** : `test_comptes_magasin` 5/5, `test_comptes_serveur` 6/6,
+  `test_comptes_console` 3/3 = **14/14 en 10,56 s** ; nouveau
+  `test_comptes_pbkdf2.py` **7/7 en 0,56 s** ; total **21/21 en 11,31 s** (≤ 15 s).
+- **Limites** : pas de calibration mémoire ni de fonction *memory-hard* (PBKDF2 seul,
+  pas de paramètre mémoire ; Argon2/scrypt hors périmètre) ; le jeton en clair reste en
+  mémoire Python le temps de la vérification ; stockage local JSON `0600` protégé par
+  les permissions FS et `flock`.
+- **Fichiers touchés** : `tools/interfaces/comptes.py`,
+  `tools/tests/interactions/test_comptes_pbkdf2.py`, ce rapport.

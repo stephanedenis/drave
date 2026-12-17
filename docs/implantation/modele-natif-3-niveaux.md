@@ -166,7 +166,9 @@ l'annotation séparée (hors corps et hors empreinte). Les formes lexicales rest
   le N3 neural direct reste à ~15 % ; sur **texte naturel** enrichi 10× (45 000 paires multi-sources, 500 externes,
   mélange synthétique), le N1 neural atteint **13/61 exact (21,31 %), F1 0,474**, littérature 1 000
   phrases 6,2 % / F1 0,307, externe F1 0,294, gabarits 96–98 % — **critère 50 % / F1 0,5 non atteint,
-  N1 classique reste défaut** ; variante normalisée (16k : 9/61, F1 0,425, sous le brut) et sonde N2 dans les fiches ; le **corpus riche** (adjectifs, passé composé, relatives, pluriel,
+  N1 classique reste défaut** ; à **32k** (lr 2e-5) F1 réel **0,505**, littérature 32/300 (10,67 %), externe 33/500
+  (6,6 %), exact réel 11/61 (18,03 %) — le F1 seul franchit 0,5, le critère non ; variante normalisée
+  (16k : 9/61, F1 0,425, sous le brut) et sonde N2 dans les fiches ; le **corpus riche** (adjectifs, passé composé, relatives, pluriel,
   négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %) ; voir
   [`rapport-n1-neural-naturel-10x.md`](../../reports/rapport-n1-neural-naturel-10x.md) ;
   [`n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) et la fiche [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).

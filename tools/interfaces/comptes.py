@@ -8,6 +8,12 @@ avec sel aléatoire est écrit, comparé avec `hmac.compare_digest`. Les listes 
 messages de refus n'exposent ni jeton ni empreinte. Un fichier corrompu ou d'un
 schéma inattendu est refusé (`COMPTES_ILLISIBLES`) et jamais réécrit.
 
+Coût PBKDF2 configurable : `ITERATIONS` (défaut renforcé), `ComptesStore(iterations=...)`
+ou environnement `DRAVE_PBKDF2_ITERATIONS` (entier > 0). Les comptes anciens
+(`iterations` plus faible, ou champ absent = 10 000) restent vérifiables et sont
+**mis à niveau à la rotation ou à la première authentification réussie** (nouveau sel,
+nouvelle empreinte, `iterations` cible, réécriture atomique sous verrou `0600`).
+
 Rôles prédéfinis : `admin`, `operateur`, `lecteur` ; un rôle personnalisé est
 accepté avec ses permissions explicites. Refus nommés : `COMPTES_ILLISIBLES`,
 `COMPTE_INCONNU`, `COMPTE_EXISTANT`, `JETON_INVALIDE`, `PARAMS_INVALIDE`,
@@ -42,7 +48,11 @@ from tools.interactions.commun import Refus  # noqa: E402
 SCHEMA = "drave.comptes"
 VERSION = 1
 ALGORITHME = "pbkdf2_hmac_sha256"
-ITERATIONS = 10_000
+# Défaut mesuré le 17/12 : 50 000 ≈ 27 ms/hachage (10 000 ≈ 5,6 ms ; 100 000 ≈ 53 ms
+# mais 14,3 s pour les 3 suites comptes, trop proche de la cible de 15 s).
+ITERATIONS = 50_000
+ITERATIONS_HISTORIQUE = 10_000
+ENV_ITERATIONS = "DRAVE_PBKDF2_ITERATIONS"
 TAILLE_SEL = 16
 ROLES: dict[str, tuple[str, ...]] = {
     "admin": ("admin", "lecture", "ecriture", "sessions"),
@@ -78,6 +88,25 @@ def _verifier_empreinte(jeton: str, sel_hex: str, empreinte_hex: str,
 
 
 # --------------------------------------------------------------------------- validation
+
+def _resoudre_iterations(iterations: Any = None) -> int:
+    """Priorité : argument explicite > `DRAVE_PBKDF2_ITERATIONS` > `ITERATIONS`."""
+    if iterations is None:
+        brut = os.environ.get(ENV_ITERATIONS)
+        if brut is not None and brut.strip() != "":
+            try:
+                iterations = int(brut.strip())
+            except ValueError as exc:
+                raise Refus(
+                    "PARAMS_INVALIDE",
+                    f"{ENV_ITERATIONS} doit être un entier > 0") from exc
+        else:
+            return ITERATIONS
+    if (not isinstance(iterations, int) or isinstance(iterations, bool)
+            or iterations <= 0):
+        raise Refus("PARAMS_INVALIDE", "iterations doit être un entier > 0")
+    return iterations
+
 
 def _valider_nom(nom: Any) -> str:
     if not isinstance(nom, str) or not RE_NOM.match(nom):
@@ -155,13 +184,10 @@ class ComptesStore:
 
     def __init__(self, chemin: str | pathlib.Path | None = None,
                  horloge: Callable[[], float] | None = None,
-                 iterations: int = ITERATIONS) -> None:
+                 iterations: int | None = None) -> None:
         self.chemin = pathlib.Path(chemin) if chemin else None
         self.horloge = horloge or time.time
-        if (not isinstance(iterations, int) or isinstance(iterations, bool)
-                or iterations <= 0):
-            raise Refus("PARAMS_INVALIDE", "iterations doit être un entier > 0")
-        self.iterations = iterations
+        self.iterations = _resoudre_iterations(iterations)
         self._verrou = threading.RLock()
         self._memoire: list[dict] = []
         if self.chemin is not None and self.chemin.exists():
@@ -239,7 +265,8 @@ class ComptesStore:
                 algo = item.get("algorithme", ALGORITHME)
                 if algo != ALGORITHME:
                     raise ValueError("algorithme inconnu")
-                iterations = item.get("iterations", ITERATIONS)
+                # Champ absent (format historique) : ces comptes étaient hachés à 10 000.
+                iterations = item.get("iterations", ITERATIONS_HISTORIQUE)
                 if (not isinstance(iterations, int) or isinstance(iterations, bool)
                         or iterations <= 0):
                     raise ValueError("iterations invalides")
@@ -433,6 +460,48 @@ class ComptesStore:
     modifier_permissions = permissions
 
     # -- authentification --------------------------------------------------
+    @staticmethod
+    def _identite(rec: dict) -> dict:
+        return {
+            "nom": rec["nom"],
+            "role": rec["role"],
+            "permissions": list(rec["permissions"]),
+            "actif": True,
+        }
+
+    def _mettre_a_niveau_authentifie(self, nom: str, jeton: str) -> dict:
+        """Réécrit sel/empreinte/iterations d'un compte vérifié, sous verrou.
+
+        Relit le fichier sous verrou : si le compte a été révoqué, supprimé ou son
+        jeton changé entre-temps, l'authentification est refusée. Le clair n'est
+        jamais écrit ; le fichier garde son mode `0600` (écriture atomique).
+        """
+        with self._verrou_fichier():
+            recs = self._charger()
+            cible = None
+            for rec in recs:
+                if rec["nom"] == nom:
+                    cible = rec
+                    break
+            if cible is None:
+                raise Refus("JETON_INVALIDE", "jeton inconnu")
+            if not _verifier_empreinte(jeton, cible["sel"],
+                                       cible["empreinte_jeton"],
+                                       cible["iterations"]):
+                raise Refus("JETON_INVALIDE", "jeton inconnu")
+            if not cible["actif"]:
+                raise Refus("JETON_INVALIDE",
+                            "jeton invalide ou compte révoqué")
+            if cible["iterations"] < self.iterations:
+                sel = os.urandom(TAILLE_SEL)
+                cible["sel"] = sel.hex()
+                cible["empreinte_jeton"] = _hacher(jeton, sel, self.iterations)
+                cible["algorithme"] = ALGORITHME
+                cible["iterations"] = self.iterations
+                cible["modifie"] = float(self.horloge())
+                self._sauver(recs)
+            return self._identite(cible)
+
     def authentifier(self, jeton: Any) -> dict:
         if not isinstance(jeton, str) or not jeton:
             raise Refus("JETON_INVALIDE", "jeton invalide")
@@ -444,12 +513,10 @@ class ComptesStore:
                     if not rec["actif"]:
                         raise Refus("JETON_INVALIDE",
                                     "jeton invalide ou compte révoqué")
-                    return {
-                        "nom": rec["nom"],
-                        "role": rec["role"],
-                        "permissions": list(rec["permissions"]),
-                        "actif": True,
-                    }
+                    if rec["iterations"] < self.iterations:
+                        return self._mettre_a_niveau_authentifie(
+                            rec["nom"], jeton)
+                    return self._identite(rec)
         raise Refus("JETON_INVALIDE", "jeton inconnu")
 
     def verifier_jeton(self, jeton: Any) -> bool:

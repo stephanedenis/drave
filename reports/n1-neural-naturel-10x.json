@@ -686,6 +686,46 @@
    "parse": 997,
    "parse_taux": 0.997,
    "f1_faits": 0.3072
+  },
+  "q28_nat10_32k_reel64": {
+   "n": 61,
+   "exact": 11,
+   "exact_taux": 0.1803,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.5046
+  },
+  "q28_nat10_32k_naturel": {
+   "n": 300,
+   "exact": 32,
+   "exact_taux": 0.1067,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3796
+  },
+  "q28_nat10_32k_externe": {
+   "n": 500,
+   "exact": 33,
+   "exact_taux": 0.066,
+   "parse": 498,
+   "parse_taux": 0.996,
+   "f1_faits": 0.3544
+  },
+  "q28_nat10_32k_template_random": {
+   "n": 200,
+   "exact": 198,
+   "exact_taux": 0.99,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9973
+  },
+  "q28_nat10_32k_template_lexical": {
+   "n": 200,
+   "exact": 193,
+   "exact_taux": 0.965,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.979
   }
  },
  "verdict": {
@@ -707,6 +747,18 @@
    "taux": 0.062,
    "parse": 0.997,
    "f1": 0.3072
+  },
+  "meilleur_f1_reel": {
+   "modele": "q28_nat10_continue_mix_32000",
+   "exact": "11/61",
+   "exact_taux": 0.1803,
+   "f1": 0.5046
+  },
+  "meilleur_exact_reel": {
+   "modele": "q28_nat10_continue_mix_24000",
+   "exact": "13/61",
+   "exact_taux": 0.2131,
+   "f1": 0.4742
   }
  },
  "limites": [
@@ -818,5 +870,54 @@
   "parse": 997,
   "parse_taux": 0.997,
   "f1_faits": 0.3072
+ },
+ "variante_32k": {
+  "modele": "q28_nat10_continue_mix_32000.pt",
+  "init": "q28_nat10_continue_mix_24000.pt",
+  "pas": 8000,
+  "lr": 2e-05,
+  "resultats": {
+   "q28_nat10_32k_reel64": {
+    "n": 61,
+    "exact": 11,
+    "exact_taux": 0.1803,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.5046
+   },
+   "q28_nat10_32k_naturel": {
+    "n": 300,
+    "exact": 32,
+    "exact_taux": 0.1067,
+    "parse": 300,
+    "parse_taux": 1.0,
+    "f1_faits": 0.3796
+   },
+   "q28_nat10_32k_externe": {
+    "n": 500,
+    "exact": 33,
+    "exact_taux": 0.066,
+    "parse": 498,
+    "parse_taux": 0.996,
+    "f1_faits": 0.3544
+   },
+   "q28_nat10_32k_template_random": {
+    "n": 200,
+    "exact": 198,
+    "exact_taux": 0.99,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9973
+   },
+   "q28_nat10_32k_template_lexical": {
+    "n": 200,
+    "exact": 193,
+    "exact_taux": 0.965,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.979
+   }
+  },
+  "verdict": "F1 réel 0,5046 franchit 0,5 ; exact réel 18,03 % (baisse vs 24k) ; littérature 10,67 %/F1 0,380 ; externe 6,6 %/F1 0,354 ; gabarits 99/96,5 % ; critère global non atteint, non défaut"
  }
 }

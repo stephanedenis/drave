@@ -12,9 +12,13 @@ exactement la surface de :mod:`tools.interactions.adaptateur_fichiers` :
     /objets/<sha256>/provenance.json
 
 Les en-têtes `fuse3` ne sont **pas** installés dans cet environnement : le module
-dialogue directement avec `libfuse3.so.4` (ou `.so.3`) via `ctypes`, en
-redéclarant localement l'ABI minimale (`struct fuse_operations`, `struct stat`
-x86_64 glibc, signatures des callbacks). Le montage est fait par un sous-processus
+dialogue directement avec `libfuse3` via `ctypes`, en redéclarant localement
+l'ABI minimale (`struct fuse_operations`, `struct stat` x86_64 glibc, signatures
+des callbacks). Recherche portable : `DRAVE_LIBFUSE3` (chemin explicite
+prioritaire et exclusif), puis `ctypes.util.find_library("fuse3")`, puis
+candidats multi-chemins (`/usr/lib64`, `/usr/lib/x86_64-linux-gnu`, `/lib/...`,
+`/usr/local/lib`, `libfuse3.so.4/.3`). `DRAVE_FUSERMOUNT` et `DRAVE_FUSE_DEV`
+surchargent le helper de démontage et le périphérique FUSE. Le montage est fait par un sous-processus
 `python3 -m tools.interactions.adaptateur_fuse --servir <export> <point>` lancé par
 :func:`monter` ; le contenu servi est l'export déterministe produit par
 `adaptateur_fichiers.exporter` (mêmes ids, empreintes et décodage), chargé en
@@ -32,11 +36,13 @@ from __future__ import annotations
 
 import argparse
 import ctypes
+import ctypes.util
 import errno
 import json
 import os
 import pathlib
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -57,14 +63,29 @@ VERSION = 1
 FUSE_INDISPONIBLE = "FUSE_INDISPONIBLE"
 FUSE_NON_SUPPORTE = "FUSE_NON_SUPPORTE"
 
-#: Candidats de bibliothèque runtime (les en-têtes `fuse3` sont absents).
-LIBFUSE_CANDIDATS = (
-    "/usr/lib64/libfuse3.so.4",
-    "/usr/lib64/libfuse3.so.3",
-    "libfuse3.so.4",
-    "libfuse3.so.3",
-    "libfuse3.so",
+#: Variables d'environnement de portabilité (priorité aux chemins explicites).
+ENV_LIBFUSE3 = "DRAVE_LIBFUSE3"
+ENV_FUSERMOUNT = "DRAVE_FUSERMOUNT"
+ENV_FUSE_DEV = "DRAVE_FUSE_DEV"
+DEV_FUSE_DEFAUT = "/dev/fuse"
+
+#: SONAME et répertoires candidats (les en-têtes `fuse3` sont absents).
+LIBFUSE_SONAMES = ("libfuse3.so.4", "libfuse3.so.3", "libfuse3.so")
+LIBFUSE_REPERTOIRES = (
+    "/usr/lib64",
+    "/usr/lib/x86_64-linux-gnu",
+    "/lib/x86_64-linux-gnu",
+    "/lib64",
+    "/usr/local/lib",
+    "/usr/lib",
+    "/lib",
 )
+#: Candidats de bibliothèque runtime : multi-chemins puis noms nus (ld.so).
+LIBFUSE_CANDIDATS = tuple(
+    f"{rep}/{nom}"
+    for rep in LIBFUSE_REPERTOIRES
+    for nom in LIBFUSE_SONAMES
+) + LIBFUSE_SONAMES
 
 #: Chemins d'export autorisés (mêmes que `adaptateur_fichiers`).
 FICHIERS_OBJET = ("corps.json", "texte.txt", "annotation.json", "provenance.json")
@@ -89,77 +110,188 @@ _MODE_FILE = _S_IFREG | 0o444
 
 # --------------------------------------------------------------------------- sonde
 
-def _chemin_libfuse(candidat: str | None = None) -> tuple[str | None, str]:
-    """Cherche une libfuse3 chargeable ; rend (chemin, preuve)."""
-    candidats = (candidat,) if candidat else LIBFUSE_CANDIDATS
+def _candidats_libfuse(explicite: str | None = None) -> tuple[list[str], str, str | None]:
+    """Construit les candidats libfuse3 : explicite > env > find_library > multi-chemins.
+
+    Rend `(candidats, source, erreur_config)`. Un chemin explicite (argument ou
+    `DRAVE_LIBFUSE3`) est **prioritaire et exclusif** : s'il est invalide, on ne
+    retombe pas silencieusement sur une autre bibliothèque, on refuse nommément.
+    """
+    if explicite is not None:
+        if not str(explicite).strip():
+            return [], "argument libfuse", "argument libfuse vide"
+        return [str(explicite)], "argument libfuse", None
+    if ENV_LIBFUSE3 in os.environ:
+        val = os.environ.get(ENV_LIBFUSE3, "")
+        if not val.strip():
+            return [], f"env {ENV_LIBFUSE3}", f"{ENV_LIBFUSE3} vide (chemin explicite attendu)"
+        return [val], f"env {ENV_LIBFUSE3}", None
+    candidats: list[str] = []
+    source = "candidats multi-chemins"
+    try:
+        trouve = ctypes.util.find_library("fuse3")
+    except Exception as exc:  # pragma: no cover - find_library ne lève pas en général
+        trouve = None
+        source = f"find_library en échec ({exc})"
+    if trouve:
+        candidats.append(trouve)
+        source = f"ctypes.util.find_library('fuse3')={trouve} + multi-chemins"
+    for c in LIBFUSE_CANDIDATS:
+        if c not in candidats:
+            candidats.append(c)
+    return candidats, source, None
+
+
+def _chemin_libfuse(candidat: str | None = None) -> tuple[str | None, str, list[dict]]:
+    """Cherche une libfuse3 chargeable ; rend (chemin, preuve, chemins testés)."""
+    candidats, source, err_config = _candidats_libfuse(candidat)
+    chemins_testes: list[dict] = []
+    if err_config:
+        return None, f"libfuse3 non chargée : {err_config}", chemins_testes
     erreurs: list[str] = []
     for c in candidats:
-        if c is None:
-            continue
+        entree = {"candidat": c, "ok": False, "erreur": None}
         if os.path.sep in c and not os.path.exists(c):
+            entree["erreur"] = "absent"
+            chemins_testes.append(entree)
             erreurs.append(f"{c}: absent")
             continue
         try:
             ctypes.CDLL(c)
-            return c, f"libfuse3 chargée : {c}"
         except OSError as exc:
+            entree["erreur"] = str(exc)
+            chemins_testes.append(entree)
             erreurs.append(f"{c}: {exc}")
-    return None, "libfuse3 introuvable ou non chargeable (" + "; ".join(erreurs) + ")"
+            continue
+        entree["ok"] = True
+        chemins_testes.append(entree)
+        preuve = f"libfuse3 chargée : {c} (source : {source})"
+        return c, preuve, chemins_testes
+    preuve = (
+        "libfuse3 introuvable ou non chargeable "
+        f"(source : {source} ; " + "; ".join(erreurs) + ")"
+    )
+    return None, preuve, chemins_testes
 
 
-def _trouver_fusermount() -> str | None:
+def _version_libfuse(chemin: str | None) -> str | None:
+    """Lit la version de libfuse3 (symbole `fuse_version`, sinon nom réel)."""
+    if not chemin:
+        return None
+    try:
+        lib = ctypes.CDLL(chemin)
+        fn = getattr(lib, "fuse_version", None)
+        if fn is not None:
+            fn.argtypes = []
+            fn.restype = ctypes.c_int
+            v = int(fn())
+            if v > 0:
+                if v >= 10000:  # FUSE_MAKE_VERSION maj*10000 + min*100 + patch
+                    majeur, reste = divmod(v, 10000)
+                    mineur, correctif = divmod(reste, 100)
+                    return f"{majeur}.{mineur}.{correctif}"
+                majeur, mineur = divmod(v, 100)  # libfuse3 : maj*100 + min
+                return f"{majeur}.{mineur}"
+    except Exception:
+        pass
+    try:
+        base = os.path.basename(os.path.realpath(chemin))
+        m = re.search(r"libfuse3\.so\.(\d+(?:\.\d+)*)", base)
+        if m:
+            return m.group(1)
+    except Exception:
+        pass
+    return None
+
+
+def _chemin_dev_fuse() -> tuple[str, str | None]:
+    """Chemin de /dev/fuse (`DRAVE_FUSE_DEV` prioritaire) ; erreur de config."""
+    if ENV_FUSE_DEV in os.environ:
+        val = os.environ.get(ENV_FUSE_DEV, "")
+        if not val.strip():
+            return "", f"{ENV_FUSE_DEV} vide (chemin de périphérique attendu)"
+        return val, None
+    return DEV_FUSE_DEFAUT, None
+
+
+def _trouver_fusermount() -> tuple[str | None, str]:
+    """Trouve fusermount3/fusermount (`DRAVE_FUSERMOUNT` prioritaire) ; preuve."""
+    if ENV_FUSERMOUNT in os.environ:
+        val = os.environ.get(ENV_FUSERMOUNT, "")
+        if not val.strip():
+            return None, f"{ENV_FUSERMOUNT} vide (chemin explicite attendu)"
+        if not os.path.exists(val):
+            return None, f"{ENV_FUSERMOUNT}={val}: absent"
+        if not os.access(val, os.X_OK):
+            return None, f"{ENV_FUSERMOUNT}={val}: non exécutable"
+        return val, f"{ENV_FUSERMOUNT}={val}"
     for nom in ("fusermount3", "fusermount"):
         p = shutil.which(nom)
         if p:
-            return p
-    return None
+            return p, f"which({nom})={p}"
+    return None, "fusermount3/fusermount absents du PATH"
 
 
 def probe(libfuse: str | None = None) -> dict:
     """Sonde l'environnement FUSE sans monter et sans bloquer.
 
     Rend un dictionnaire avec `disponible`, `code` (`None`,
-    `FUSE_INDISPONIBLE` ou `FUSE_NON_SUPPORTE`) et `preuve`.
+    `FUSE_INDISPONIBLE` ou `FUSE_NON_SUPPORTE`), `preuve`, et le diagnostic
+    détaillé : `os`, `machine`, `libfuse`, `libfuse_version`, `dev_fuse`,
+    `dev_fuse_chemin`, `acces_dev_fuse`, `fusermount`, `chemins_testes`.
     """
     machine = platform.machine()
-    lib, preuve_lib = _chemin_libfuse(libfuse)
-    fusermount = _trouver_fusermount()
-    dev_fuse = os.path.exists("/dev/fuse")
+    os_nom = f"{platform.system()} {platform.release()}".strip()
+    lib, preuve_lib, chemins_testes = _chemin_libfuse(libfuse)
+    version = _version_libfuse(lib)
+    fusermount, preuve_fusermount = _trouver_fusermount()
+    dev_chemin, err_dev = _chemin_dev_fuse()
+    dev_fuse = bool(dev_chemin) and os.path.exists(dev_chemin)
     acces_dev = False
-    preuve_dev = "/dev/fuse absent"
-    if dev_fuse:
+    if err_dev:
+        preuve_dev = f"dev FUSE invalide : {err_dev}"
+    elif not dev_fuse:
+        preuve_dev = f"{dev_chemin} absent"
+    else:
         try:
-            fd = os.open("/dev/fuse", os.O_RDWR | os.O_CLOEXEC)
+            fd = os.open(dev_chemin, os.O_RDWR | os.O_CLOEXEC)
             os.close(fd)
             acces_dev = True
-            preuve_dev = "/dev/fuse ouvrable en O_RDWR"
+            preuve_dev = f"{dev_chemin} ouvrable en O_RDWR"
         except OSError as exc:
-            preuve_dev = f"/dev/fuse non ouvrable : {exc}"
+            preuve_dev = f"{dev_chemin} non ouvrable : {exc}"
 
-    preuves = [preuve_lib, preuve_dev,
-               f"fusermount : {fusermount or 'absent'}",
-               f"architecture : {machine}"]
-    if lib is None or not dev_fuse or not acces_dev or fusermount is None:
-        return {
-            "schema": SCHEMA, "version": VERSION, "disponible": False,
-            "code": FUSE_INDISPONIBLE, "preuve": " ; ".join(preuves),
-            "libfuse": lib, "fusermount": fusermount, "dev_fuse": dev_fuse,
-            "acces_dev_fuse": acces_dev, "machine": machine,
-        }
+    preuves = [
+        preuve_lib,
+        preuve_dev,
+        f"fusermount : {fusermount or 'absent'} ({preuve_fusermount})",
+        f"os : {os_nom}",
+        f"architecture : {machine}",
+    ]
+    diagnostic = {
+        "schema": SCHEMA, "version": VERSION,
+        "os": os_nom, "machine": machine,
+        "libfuse": lib, "libfuse_version": version,
+        "dev_fuse": dev_fuse, "dev_fuse_chemin": dev_chemin,
+        "acces_dev_fuse": acces_dev,
+        "fusermount": fusermount,
+        "chemins_testes": chemins_testes,
+    }
     if machine != "x86_64":
         return {
-            "schema": SCHEMA, "version": VERSION, "disponible": False,
-            "code": FUSE_NON_SUPPORTE,
+            **diagnostic, "disponible": False, "code": FUSE_NON_SUPPORTE,
             "preuve": " ; ".join(preuves + [
-                "ABI struct stat redéclarée seulement pour x86_64 glibc"]),
-            "libfuse": lib, "fusermount": fusermount, "dev_fuse": dev_fuse,
-            "acces_dev_fuse": acces_dev, "machine": machine,
+                f"ABI struct stat non fournie pour l'architecture {machine} "
+                "(seulement Linux x86_64 glibc)"]),
+        }
+    if lib is None or not dev_fuse or not acces_dev or fusermount is None:
+        return {
+            **diagnostic, "disponible": False, "code": FUSE_INDISPONIBLE,
+            "preuve": " ; ".join(preuves),
         }
     return {
-        "schema": SCHEMA, "version": VERSION, "disponible": True,
-        "code": None, "preuve": " ; ".join(preuves),
-        "libfuse": lib, "fusermount": fusermount, "dev_fuse": dev_fuse,
-        "acces_dev_fuse": acces_dev, "machine": machine,
+        **diagnostic, "disponible": True, "code": None,
+        "preuve": " ; ".join(preuves),
     }
 
 
@@ -532,10 +664,12 @@ def _fusermount_un(point: pathlib.Path, timeout: float,
                    fusermount: str | None) -> list[dict]:
     """Tente un démontage propre ; rend l'historique des tentatives."""
     outils = [fusermount] if fusermount else []
-    for nom in ("fusermount3", "fusermount"):
-        p = shutil.which(nom)
-        if p and p not in outils:
-            outils.append(p)
+    # Un chemin explicite DRAVE_FUSERMOUNT reste prioritaire et exclusif.
+    if ENV_FUSERMOUNT not in os.environ:
+        for nom in ("fusermount3", "fusermount"):
+            p = shutil.which(nom)
+            if p and p not in outils:
+                outils.append(p)
     essais: list[dict] = []
     for outil in outils:
         base = os.path.basename(outil)

@@ -39,3 +39,30 @@
 - la file n'est pas un ordonnanceur distribué : un seul worker par job garanti par le verrou,
   pas de lease/expiration de worker mort (un `en_cours` bloqué doit être libéré manuellement
   ou par une future politique de bail).
+
+## Section 17/12 — Bail/expiration de worker (finition I12)
+
+> **Ajout** : bail par réservation et reprise automatique des `en_cours` orphelins ; la limite
+> « pas de lease/expiration de worker » de la section précédente est levée par ce dispositif.
+
+| mesure | résultat | conditions |
+|---|---|---|
+| bail par réservation | `bail_echeance = maintenant + bail_s` | `reserver(worker, bail_s=None)` et `traiter_un(worker, bail_s=None)` ; défaut `self.bail_s` (300 s) ; bail persisté dans le job JSON 0600 |
+| validation `bail_s` | refus nommés | entier/flottant fini > 0 ; sinon `CONFIG_INVALIDE` au constructeur, `PARAMS_INVALIDE` sur `reserver`/`traiter_un`, sans effet de bord |
+| expiration | `bail_echeance < maintenant` (strict) | à l'échéance exacte, bail non expiré |
+| reprise | `en_attente`, `worker=None`, tentatives conservées | si `tentatives < max_tentatives` ; sinon `echec` définitif, plus repris ; audit `bail_expire` (job_id, worker, état, tentatives) |
+| libération automatique | avant de choisir un job | `reserver` et `traiter_un` appellent `liberer_expires()` sous verrou processus+thread ; un `en_cours` au bail futur n'est jamais volé |
+| compatibilité | ancien snapshot sans champ bail | bail `None`/absent = **pas d'expiration** (un `en_cours` hérité n'est jamais repris) ; `terminer` efface le bail |
+| tests | 8 tests, 0,26 s | horloge injectable, déterminisme (ids triés), bail court repris par B, bail long non expiré, borne stricte, échec après `max_tentatives`, persistance/relecture, validation, ancien snapshot |
+
+### Limites du bail
+
+- **horloge locale** (`time.time` par défaut) : pas de synchronisation d'horloge inter-machines ;
+  un décalage d'horloge peut retarder ou avancer la reprise ;
+- **pas de heartbeat automatique** : le worker doit renouveler son bail (ou terminer) avant
+  l'échéance ; sans renouvellement, un `en_cours` expiré reprend après le bail ;
+- un job `en_cours` expiré n'est repris qu'à l'appel de `liberer_expires()` ou du prochain
+  `reserver()`/`traiter_un()` (pas de tâche de fond) ;
+- la reprise réinjecte le job sans annuler le worker précédent : si celui-ci travaille encore,
+  les deux peuvent exécuter la commande (idempotence métier à la charge de la commande) ;
+- les anciens snapshots sans bail ne sont jamais expirés automatiquement (choix conservateur).

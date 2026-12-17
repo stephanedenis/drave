@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 26.1 h |
-| Tours | 11 |
-| Messages | 1016 |
-| Appels d'outils | 1136 |
+| Durée | 31.9 h |
+| Tours | 13 |
+| Messages | 1046 |
+| Appels d'outils | 1173 |
 | Fichiers touchés | 108 |
-| Commandes | 741 |
-| Sous-agents | 87 |
-| Commits | 79 |
+| Commandes | 769 |
+| Sous-agents | 91 |
+| Commits | 80 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -39,6 +39,8 @@
 … [425 caractères tronqués]
 - **complete** — Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports
 … [425 caractères tronqués]
+- **create** — Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires ve
+… [441 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -63,6 +65,10 @@
 **Tour 10** — que reste-t-il à faire
 
 **Tour 11** — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essaie de te rendre au bout du plan avant 17h
+
+**Tour 12** — ensuite?
+
+**Tour 13** — suis ta recommandation, fais les 3 items
 
 ## 2. Déroulé, étape par étape
 
@@ -537,6 +543,61 @@ Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec 
 - Contrat : [`docs/
 … [1637 caractères tronqués]
 
+### Tour 12 — ensuite?
+
+**Synthèse produite :**
+
+⏵ Suite après clôture du programme I : options restantes et prochaine action recommandée
+
+Le plan **Programme I** est terminé (I09/I12 clos, 560 tests, 13/13 portes I). Ensuite, par ordre de valeur :
+
+\## 1. Ce qui reste vraiment dans le périmètre I (optionnel / bloqué externe)
+- **I09 — tête native dans DRVM** : impossible sans `torch` ni gold **B13/T15** ; `drave-n0` numpy est déjà entraîné et le négatif écrit. Bloqué externe nommé.
+- **I12 — finitions** :
+  - FUSE **portable** (ABI x86_64 ctypes aujourd’hui ; libfuse2/en-têtes non pilotés) ;
+  - **ACME/certificats publics** (réseau/compte) — hors dépôt ;
+  - bail d’expiration pour worker mort dans la file d’exécution ;
+  - PBKDF2 10k local → itérations plus fortes/rotation à chaud si besoin.
+- **Hygiène** : budgets documentaires encore au-dessus des seuils (`T0 4119/4000`, `AGENTS.md` 1212/1200, `docs/README.md`, `docs/theorie/carte.md`, `reports/README.md` — ce dernier appartient à `5bfd42e1`).
+- **Publication** : `s/v7` locale ; le `git push` reste une décision humaine.
+
+\## 2. La suite du plan global (roadmap)
+La frontière non bloquée est maintenant : **A6.2, N2, N4**.
+- **A6.2** : reste le **HC** (négatif nommé, pas de V4.1 local) — chantier moteur A, indépendant des fichiers I.
+- **N2 / N4** : portés par la session **`5bfd42e1`** (active, fichiers `natif`/`rsn` en cours) — ne pas dupliquer.
+- La session `5bfd42e1` a modifié beaucoup de fichiers non commités (N1/N2/RSN/porte-n2) : à laisser finir/committer avant toute intervention transversale.
+
+\## 3. Ma recommandation
+- **Option recommandée** : enchaîner sur **A6.2 HC** (ou un autre item libre de la file « jamais en attente ») avec 2 sous-agents, sans toucher aux fichiers de `5bfd42e1`.
+- **Alternative** : faire une passe de **consolidation/push** de `s/v7` et des budgets documentaires avant d’ouvrir un nouveau chantier.
+- **Si tu veux rester sur I** : je peux traiter les finitions I12 (bail worker, FUSE portable, itérations PBKDF2) ou préparer le branchement DRVM pour le jour où `torch`/B13 arrivent.
+
+Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et je lance immédiatement la journée sur ce périmètre.
+
+### Tour 13 — suis ta recommandation, fais les 3 items
+
+*37 appels d'outils.* Actions notables :
+
+- bash — Check time, git status, remote, and active sessions
+- bash — Inspect A6.2 HC references and document budget tool
+- bash — Inspect I12 finish code points
+- create_goal
+- bash — Inspect A6.2 HC references and local V4.1 assets
+- bash — Read A6.2 flux/expert reports and manques
+- bash — Read A6.2 HC remaining context in roadmap and V4.1 reports
+- bash — Inspect local V4.1 assets and HC code
+- bash — Inspect HC evidence and local V4.1 model
+- bash — Check history and manques for HC/A6.2
+- sous-agent — A6.2 HC compteur flux V4.1
+- sous-agent — A310 bail expiration file exécution
+- sous-agent — A311 PBKDF2 comptes renforcé
+- sous-agent — A312 portabilité FUSE
+- … et 20 autres
+
+**Synthèse produite :**
+
+⏵ Collecte du commit finitions et attente du rapport A6.2 HC
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -741,6 +802,10 @@ Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec 
 - tour 11 — A301b I09 drave-n0 compact
 - tour 11 — A308 FUSE noyau ctypes
 - tour 11 — A309 integration I12
+- tour 13 — A6.2 HC compteur flux V4.1
+- tour 13 — A310 bail expiration file exécution
+- tour 13 — A311 PBKDF2 comptes renforcé
+- tour 13 — A312 portabilité FUSE
 
 ### Commandes exécutées (échantillon)
 
@@ -784,7 +849,7 @@ Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec 
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 701 autres
+- … et 729 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1011,4 +1076,5 @@ Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec 
 - ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|archive_sessions|journal_auto" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev
 - Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcour
 - Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths vert
+- Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11
 

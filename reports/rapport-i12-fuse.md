@@ -103,3 +103,65 @@ sont comparés **octet pour octet** à un export de référence
   **5 tests, OK, 0,283 s** (temps réel 0,402 s).
 - `bash tools/porte-i12.sh` : **porte I12 verte** (code 0 ; sessions, tests I12
   2/2, jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, TLS 3/3).
+
+## 17/12 — Portabilité de l'adaptateur FUSE (mission A312)
+
+Fichiers modifiés uniquement : `tools/interactions/adaptateur_fuse.py`,
+`tools/tests/interactions/test_adaptateur_fuse.py`, `reports/rapport-i12-fuse.md`.
+Aucun autre fichier touché, aucun commit.
+
+### Améliorations
+
+- **Recherche libfuse3 portable et prouvée** : priorité à un chemin explicite
+  (`probe(libfuse=...)` puis `DRAVE_LIBFUSE3`, exclusif : un chemin invalide
+  refuse sans retomber sur une autre bibliothèque), puis
+  `ctypes.util.find_library("fuse3")`, puis candidats multi-chemins
+  (`/usr/lib64`, `/usr/lib/x86_64-linux-gnu`, `/lib/x86_64-linux-gnu`,
+  `/lib64`, `/usr/local/lib`, `/usr/lib`, `/lib` × `libfuse3.so.4`/`.3`/`.so`).
+  Chaque candidat testé est consigné (`chemins_testes`: candidat, ok, erreur) et
+  chaque échec apparaît dans `preuve`.
+- **Variables d'environnement** : `DRAVE_LIBFUSE3` (bibliothèque explicite),
+  `DRAVE_FUSERMOUNT` (helper de démontage explicite, prioritaire et exclusif),
+  `DRAVE_FUSE_DEV` (périphérique FUSE, défaut `/dev/fuse`). Valeur vide, chemin
+  absent, non exécutable ou répertoire → refus nommé, jamais de crash.
+- **Diagnostic `probe()` enrichi** : `os`, `machine`, `libfuse`,
+  `libfuse_version` (lisible via `fuse_version()`, ici `3.18`), `dev_fuse`,
+  `dev_fuse_chemin`, `acces_dev_fuse`, `fusermount`, `chemins_testes`, `preuve`.
+- **Refus nommés** : lib absente/invalide ou `/dev/fuse`/`fusermount` absents →
+  `FUSE_INDISPONIBLE` ; architecture non `x86_64` → `FUSE_NON_SUPPORTE` avec
+  message explicite « ABI struct stat non fournie pour l'architecture <arch>
+  (seulement Linux x86_64 glibc) », sans montage ni temporaire résiduel.
+
+Sonde réelle mesurée (branche s/v7, x86_64) :
+`libfuse3.so.4` (source `find_library('fuse3')`, version `3.18`),
+`/dev/fuse` ouvrable en `O_RDWR`, `fusermount3=/usr/bin/fusermount3`,
+`os=Linux 7.3.0-1-default`, `machine=x86_64`, `disponible=true`, `code=null`.
+
+### Preuves tests
+
+- `python3 -m unittest tools.tests.interactions.test_adaptateur_fuse -v` :
+  **11 tests, OK, 0,426 s** (5 tests existants dont montage noyau réel +
+  démontage propre + idempotence, et 6 nouveaux tests de portabilité).
+- Nouveaux tests : `probe` enrichi et `chemins_testes` ; candidats multi-chemins
+  et priorité env/argument ; env `DRAVE_LIBFUSE3` absent, répertoire, fichier non
+  ELF, vide → `FUSE_INDISPONIBLE` + preuve, argument valide prioritaire sur env
+  invalide ; `DRAVE_FUSERMOUNT` absent/non exécutable/vide et `DRAVE_FUSE_DEV`
+  absent/vide → `FUSE_INDISPONIBLE` ; architecture `aarch64` simulée →
+  `FUSE_NON_SUPPORTE` avec message ABI ; tous candidats en échec → preuve de
+  chaque échec. Aucun montage résiduel (`_est_monte` faux, aucun processus
+  `--servir` résiduel, `dossier_export` supprimé).
+- `bash tools/porte-i12.sh` : **porte I12 verte** (code 0 ; sessions, tests I12
+  2/2, jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, TLS 3/3).
+
+### Limites restantes
+
+- ABI `struct stat` / `struct fuse_operations` **redéclarée en ctypes pour Linux
+  x86_64 / glibc seulement** ; pas d'en-têtes `fuse3` installés, donc aucune
+  vérification de dérive d'ABI à la compilation (garde-fous : probe, échec nommé,
+  tests octet pour octet).
+- Seule **libfuse3** est pilotée (`libfuse3.so.4`/`.3`) ; `libfuse2`
+  (`libfuse.so.2`/`fusermount` v2) n'est pas pilotée.
+- La détection de version via `fuse_version()` donne `majeur.mineur` (`3.18`) ;
+  le correctif n'est lu que si le chemin réel de la bibliothèque est résolu.
+- Le helper `fusermount3`/`fusermount` setuid et l'ouverture de `/dev/fuse`
+  restent des prérequis d'environnement (refus nommé sinon).

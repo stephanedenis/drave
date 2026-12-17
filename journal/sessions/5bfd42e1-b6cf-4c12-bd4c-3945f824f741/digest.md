@@ -28050,3 +28050,263 @@ en-cours · 1869 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
 ⏵ Ajustement T0 exact dans la synthèse, ajout au plan, commit et push
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport json\np=Path('reports/rapport-journee-17-12-autonomie.md'); t=p.read_text().replace(\"**T0 3 985 ≤ 4 000**\",\"**T0 3 994 ≤ 4 000**\"); p.write_text(t)\np=Path('reports/journee-17 … [1901 caractères tronqués]`
+
+  ```
+T0 max : 3994 mots (budget 4 000)
+  revue de documentation · 1126 fiche(s) · 1603 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+commit=0
+ create mode 100644 journal/2026-12-17/memoire.md
+ create mode 100644 reports/journee-17-12-autonomie.json
+ create mode 100644 reports/rapport-journee-17-12-autonomie.md
+To github.com:stephanedenis/drave.git
+   19fd1278c..6e5eb9c90  s/v7 -> s/v7
+push=0
+6e5eb9c90 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts
+14:29:23
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement d’une variante supplémentaire 32k pas (lr 2e-5) du meilleur N1 naturel, et validations finales de la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10-32k.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; G=$R/corpus_gran … [1952 caractères tronqués]`
+
+  ```
+32k lancé pid=1317563
+14:29:51
+sessions=0
+tableaux=0
+document=0
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise en attente de la variante 32k et préparation des dernières vérifications
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; while [ ! -f work/n1-neural/nat10_32k.done ]; do sleep 30; done; echo \"=== 32k fini ===\"; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_32k*. … [213 caractères tronqués]`
+
+  ```
+started background job bash-1757
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) de l’entraînement 32k pas
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur l’entraînement 32k à 14 h 41
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_32000.log 2>/dev/null; tail -2 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"nat10_continue_mix_32000|chaine-nat10-32k\" | grep -v grep | head -3 … [48 caractères tronqués]`
+
+  ```
+14:40:18
+pas 3300 · perte 0.0650 · 621s
+[2026-12-17 14:24:39] nat10_norm16 : fin
+[2026-12-17 14:29:51] nat10_32k : début
+1317563       10:27  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10-32k.sh <<'SH' #!/bin/bash set -u cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1 export PYTHONPATH=. PY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; G=$R/corpus_grand; CK=$R/ckpt; EV=$R/evals; LG=$R/logs log() { echo "[$(date '+%F %T')] $*" | tee -a "$R/nuit.log"; } ev() { local modele="$1" data="$2" nom="$3"; shift 3   CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py eval --modele "$modele" --data "$data" \     --json "$EV/$nom.json" --max-octets 320 --device cuda "$@" > "$LG/$nom.log" 2>&1   log "eval $nom rc=$? $(tail -1 "$LG/$nom.log" 2>/dev/null | head -c 140)"; } log "nat10_32k : début" CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py sft --init $CK/q28_nat10_continue_mix_24000.pt --train $N/train_mix10.jsonl \   --sortie $CK/q28_nat10_continue_mix_32000.pt --pas 8000 --lr 2e-5 --seed 1 --device cuda --maxlen 300 \   > $LG/sft_q28_nat10_continue_mix_32000.log 2>&1 && log "sft q28_nat10_continue_mix_32000 ok"
+… [1404 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — fin proche de l’entraînement 32k
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur le 32k à 14 h 51
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_32000.log; tail -3 work/n1-neural/nuit.log; ls work/n1-neural/evals/*nat10_32k*.json 2>/dev/null", "description": "Check 32k progress at 14:51"}`
+
+  ```
+14:50:26
+pas 6500 · perte 0.0837 · 1225s
+[2026-12-17 14:24:39] eval q28_nat10_norm16_template_lexical rc=0 }
+[2026-12-17 14:24:39] nat10_norm16 : fin
+[2026-12-17 14:29:51] nat10_32k : début
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (9 min) — évaluations de la variante 32k
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 550000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les évaluations 32k à 15 h 00
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_32k*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n' … [187 caractères tronqués]`
+
+  ```
+14:59:46
+[2026-12-17 14:24:39] nat10_norm16 : fin
+[2026-12-17 14:29:51] nat10_32k : début
+[2026-12-17 14:55:06] sft q28_nat10_continue_mix_32000 ok
+[2026-12-17 14:56:11] eval q28_nat10_32k_reel64 rc=0 }
+q28_nat10_32k_reel64 {'n': 61, 'exact': 11, 'exact_taux': 0.1803, 'parse_taux': 1.0, 'f1_faits': 0.5046}
+1317563       29:55 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10-32k.sh <<'SH' #!/bin/bash set -u cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1 export PYTHONPATH=. PY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; G=$R/corpus_grand; CK=$R/ckpt; EV=$R/evals; LG=$R/logs log() { echo "[$(date '+%F %T')] $*" | tee -a "$R/nuit.log"; } ev() { local modele="$1" data="$2" nom="$3"; shift 3   CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py eval --modele "$modele" --data "$data" \     --json "$EV/$nom.json" --max-octets 320 --device cuda "$@" > "$LG/$nom.log" 2>&1   log "eval $nom rc=$? $(tail -1 "$LG/$nom.log" 2>/dev/null | head -c 140)"; } log "nat10_32k : début" CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py sft --init $CK/q28_nat10_continue_mix_24000.pt --train $N/train_mix10.jsonl \   --sortie $CK/q28
+… [1489 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — 32k : F1 réel 61 franchit 0,5046 (exact 18,0 %), suite des évaluations
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point 32k à 15 h 11
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_32k*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n' … [98 caractères tronqués]`
+
+  ```
+15:09:54
+[2026-12-17 14:29:51] nat10_32k : début
+[2026-12-17 14:55:06] sft q28_nat10_continue_mix_32000 ok
+[2026-12-17 14:56:11] eval q28_nat10_32k_reel64 rc=0 }
+[2026-12-17 15:07:55] eval q28_nat10_32k_naturel rc=0 }
+q28_nat10_32k_naturel {'n': 300, 'exact': 32, 'exact_taux': 0.1067, 'parse_taux': 1.0, 'f1_faits': 0.3796}
+q28_nat10_32k_reel64 {'n': 61, 'exact': 11, 'exact_taux': 0.1803, 'parse_taux': 1.0, 'f1_faits': 0.5046}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — 32k : littérature 10,67 %, F1 0,380 ; évaluation externe en cours
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (10 min) — fin de l’évaluation externe 32k
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point 32k à 15 h 31
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_32k*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k in ('n' … [181 caractères tronqués]`
+
+  ```
+15:30:09
+[2026-12-17 14:29:51] nat10_32k : début
+[2026-12-17 14:55:06] sft q28_nat10_continue_mix_32000 ok
+[2026-12-17 14:56:11] eval q28_nat10_32k_reel64 rc=0 }
+[2026-12-17 15:07:55] eval q28_nat10_32k_naturel rc=0 }
+q28_nat10_32k_naturel {'n': 300, 'exact': 32, 'exact_taux': 0.1067, 'parse_taux': 1.0, 'f1_faits': 0.3796}
+q28_nat10_32k_reel64 {'n': 61, 'exact': 11, 'exact_taux': 0.1803, 'parse_taux': 1.0, 'f1_faits': 0.5046}
+1317563    01:00:17 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10-32k.sh <<'SH' #!/bin/bash set -u cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1 export PYTHONPATH=. PY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; G=$R/corpus_grand; CK=$R/ckpt; EV=$R/evals; LG=$R/logs log() { echo "[$(date '+%F %T')] $*" | tee -a "$R/nuit.log"; } ev() { local modele="$1" data="$2" nom="$3"; shift 3   CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py eval --modele "$modele" --data "$data" \     --json "$EV/$nom.json" --max-octets 320 --device cuda "$@" > "$LG/$nom.log" 2>&1   log "eval $nom rc=$? $(tail -1 "$LG/$nom.log" 2>/dev/null | head -c 140)"; } log "nat10_32k : début" CUDA_VISIBLE_DEVICES=0 $
+… [1609 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale (7 min) des évaluations 32k
+
+- **job_output** `{"job_id": "bash-1757", "wait": true, "timeout_ms": 420000}`
+
+  ```
+=== 32k fini ===
+[2026-12-17 14:56:11] eval q28_nat10_32k_reel64 rc=0 }
+[2026-12-17 15:07:55] eval q28_nat10_32k_naturel rc=0 }
+[2026-12-17 15:31:04] eval q28_nat10_32k_externe rc=0 }
+[2026-12-17 15:32:41] eval q28_nat10_32k_template_random rc=0 }
+[2026-12-17 15:34:25] eval q28_nat10_32k_template_lexical rc=0 }
+[2026-12-17 15:34:25] nat10_32k : fin
+q28_nat10_32k_externe {'n': 500, 'exact': 33, 'exact_taux': 0.066, 'parse_taux': 0.996, 'f1_faits': 0.3544}
+q28_nat10_32k_naturel {'n': 300, 'exact': 32, 'exact_taux': 0.1067, 'parse_taux': 1.0, 'f1_faits': 0.3796}
+q28_nat10_32k_reel64 {'n': 61, 'exact': 11, 'exact_taux': 0.1803, 'parse_taux': 1.0, 'f1_faits': 0.5046}
+q28_nat10_32k_template_lexical {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse_taux': 1.0, 'f1_faits': 0.979}
+q28_nat10_32k_template_random {'n': 200, 'exact': 198, 'exact_taux': 0.99, 'parse_taux': 1.0, 'f1_faits': 0.9973}
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des résultats 32k (F1 réel 0,505, littérature 10,67 %, externe 6,6 %) dans les fiches/état/roadmap et contrôle T0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nimport json\nfrom pathlib import Path\n# report\np=Path('reports/rapport-n1-neural-naturel-10x.md'); t=p.read_text()\nt=t.replace(\"**Ligne N** · **Verdict** : ⚠️ **critère 50 % exact / F1 0,5 toujours non attein … [8336 caractères tronqués]`
+
+  ```
+en-cours · 1914 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1126 fiche(s) · 1603 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 1 violation(s) :
+     · T0 : 4039 mots (AGENTS + en-cours + une tâche) > budget 4 000
+1914 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Condensation de la ligne N1 naturel dans l’état pour repasser T0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nimport re\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nm=re.search(r\"\\*\\*N1 neural — naturel 10× \\(17/12\\)\\.\\*\\*.*?\\n\\n\", t, re.S)\nnewpar=\"\"\"**N1 neural — nature … [1108 caractères tronqués]`
+
+  ```
+en-cours · 1883 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ❌ 1 violation(s) :
+     · T0 : 4008 mots (AGENTS + en-cours + une tâche) > budget 4 000
+1883 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier resserrement de l’état (suppression de 10 mots)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**500 externe** (Wikipédia tenu par hash), 61 réelles exclues\",\"**500 externe**, 61 réelles exclues\")\nt=t.replace( … [402 caractères tronqués]`
+
+  ```
+en-cours · 1874 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3999 mots (budget 4 000)
+1874 docs/pilotage/en-cours.md
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation des documents 32k, plan et commit/push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport json\np=Path('reports/rapport-journee-17-12-autonomie.md'); t=p.read_text().replace(\"**T0 3 994 ≤ 4 000**\",\"**T0 3 999 ≤ 4 000**\"); p.write_text(t)\np=Path('reports/journee-17 … [1680 caractères tronqués]`

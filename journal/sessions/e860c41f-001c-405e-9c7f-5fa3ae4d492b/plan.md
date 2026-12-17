@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-17 09:35 EST
+- **Heartbeat** : 2026-12-17 15:45 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : terminé
 
@@ -341,3 +341,10 @@ Voir [`plan-autonome-3.md`](plan-autonome-3.md) : A301 I09 (drave-n0 numpy entra
 ## Clôture du 2026-12-17 (09 h 35)
 
 Plan [`plan-autonome-3.md`](plan-autonome-3.md) terminé : **I09 et I12 clos** (I09 par le négatif drave-n0 ; I12 adaptateurs complets dont FUSE noyau, comptes, verrou sessions, file durable, mTLS/CRL) ; A296/A306 durcissements ; **560 tests interaction verts**, 13/13 portes I ; synthèse [`rapport-journee-17-12.md`](../../../reports/rapport-journee-17-12.md).
+
+
+## Reprise du 2026-12-17 après-midi (15 h 25 → 17 h) — 3 items
+
+1. A6.2 HC : compteur flux hyper-connexions V4.1 (sous-agent).
+2. Consolidation/push : budgets déjà verts (T0 3994/4000), remote `origin/s/v7` synchronisé, push après commits.
+3. Finitions I12 : A310 bail worker (8 tests), A311 PBKDF2 50k (21 tests), A312 portabilité FUSE (11 tests).
