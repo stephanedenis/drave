@@ -7,12 +7,12 @@
 | Identifiant | `ece498cf-8e90-4e30-945c-a81260470467` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 28 |
-| Appels d'outils | 55 |
+| Messages | 34 |
+| Appels d'outils | 61 |
 | Fichiers touchés | 3 |
-| Commandes | 31 |
+| Commandes | 37 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [3712 caractères tronqués]
 
-*55 appels d'outils.* Actions notables :
+*61 appels d'outils.* Actions notables :
 
 - bash — List workspace and key N2 files
 - bash — Inventory work/n2ac and work/n2*
@@ -41,11 +41,11 @@
 - bash — Search for N2-related tests and scripts
 - bash — Read original porte-n2 report and list related reports
 - bash — Verify checkpoints and run baseline default gate
-- … et 32 autres
+- … et 38 autres
 
 **Synthèse produite :**
 
-⏵ Exécution de la porte re-pinnée (défaut, archive, chantier, auto-test permutation)
+⏵ Mesure finale propre de la porte re-pinnée (GPU 1) en arrière-plan
 
 ## 3. Travail accompli
 
@@ -90,6 +90,12 @@
 - **T1** Rerun fast N2 guard tests
 - **T1** Fix helper name collision and rerun tests
 - **T1** Run repinned gate nominal, archive, chantier, permutation autotest
+- **T1** Compute v4 verification metrics from existing v3 data
+- **T1** Compute statistical separation for loop rates
+- **T1** Check GPU availability before retrying tests
+- **T1** Run permutation autotest and integrated N2 guard on GPU 1
+- **T1** Check current date and modified files status
+- **T1** Run final clean default gate on GPU 1
 
 ## 4. Mesures et résultats marquants
 
@@ -129,6 +135,8 @@
 - **T1** `8 000 pas × 8 × 512, lr 3e-4, graine 1, perte finale 0,8525, **26 min** de GPU. Le plus récent`
 - **T1** `(`rope2048-20k.pt`) est un modèle du **grand corpus** (`data/wiki_fr/propre/train.txt`, 186 Mo),`
 - **T1** `(831 Mo, pas vs texte, mélange, 200 k), `r11`, `fenetre`, `fenetre-r1`, `r12-2048`,`
+- **T1** `0, 12385 MiB, 16384 MiB, 100 %`
+- **T1** `1, 2 MiB, 16384 MiB, 0 %`
 
 ## 5. Erreurs rencontrées
 

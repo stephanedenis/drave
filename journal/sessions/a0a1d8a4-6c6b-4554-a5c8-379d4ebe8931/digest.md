@@ -1114,3 +1114,117 @@ Created file
 ⏵ Mesure GPU du N1Neural sur 61 phrases réelles et 30 naturelles
 
 - **bash** `{"command": "CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 160 --limite-naturel 30 --sortie work/n1-adapter/mesures_160.json", "description": "Run GPU measurements with max_octets 160 … [23 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", line 233, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", line 187, in main
+    res["reel_61"] = mesurer_jeu(n1, reel, "reel-")
+                     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", line 100, in mesurer_jeu
+    contexte_valide += int(ok_ctx)
+                       ~~~^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'reel-00'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "sed -n '70,115p' work/n1-adapter/mesurer.py", "description": "Inspect measurement loop for variable shadowing"}`
+
+  ```
+paires_effectif.append((pred, ref))
+        # brut : le compact neural, sans repli
+        compact = res_i.get("compact")
+        pred_brut: set = set()
+        ok_p = False
+        if isinstance(compact, str) and compact.strip():
+            try:
+                pred_brut = triplets(lire_compact(compact.strip()))
+                ok_p = True
+            except Exception:
+                pass
+        parse_ok += int(ok_p)
+        exact_brut += int(ok_p and pred_brut == ref)
+        paires_brut.append((pred_brut, ref))
+        if res_i["voie"] == "neurale":
+            n_neurale += 1
+            exact_neurale += int(pred == ref)
+            paires_neurale.append((pred, ref))
+        # validation des occurrences finales
+        for occ in res_i["preds"]:
+            ctx = occ["contexte"]
+            ctx_total += 1
+            span = ctx.get("span")
+            ok_ctx = (isinstance(ctx.get("texte"), str) and isinstance(span, list)
+                      and len(span) == 2
+                      and all(isinstance(x, int) and not isinstance(x, bool) for x in span)
+                      and 0 <= span[0] <= span[1] <= len(ctx["texte"])
+                      and isinstance(ctx.get("langue"),
+… [942 caractères tronqués]
+  ```
+
+- **bash** `{"command": "nl -ba work/n1-adapter/mesurer.py | sed -n '40,110p'", "description": "Number lines around measurement error"}`
+
+  ```
+40	        fp += len(p - a)
+    41	        fn += len(a - p)
+    42	    f1 = (2 * tp / (2 * tp + fp + fn)) if (2 * tp + fp + fn) else 0.0
+    43	    return {"tp": tp, "fp": fp, "fn": fn, "f1": round(f1, 4)}
+    44	
+    45	
+    46	def mesurer_jeu(n1: N1Neural, lignes: list[dict], prefixe_id: str) -> dict:
+    47	    textes = [r["texte"] for r in lignes]
+    48	    sids = [r.get("id") or f"{prefixe_id}{i:03d}" for i, r in enumerate(lignes)]
+    49	    t0 = time.time()
+    50	    res = n1.encoder_textes_lot(textes, sids)
+    51	    duree = round(time.time() - t0, 2)
+    52	    refs = [r["corps"] for r in lignes]
+    53	    voies = collections.Counter(r["voie"] for r in res)
+    54	    raisons = collections.Counter(r["raison"] for r in res if r["voie"] == "classique")
+    55	    parse_ok = 0
+    56	    exact_effectif = 0
+    57	    exact_brut = 0
+    58	    exact_neurale = 0
+    59	    n_neurale = 0
+    60	    contexte_valide = 0
+    61	    ctx_total = 0
+    62	    corps_neutres = 0
+    63	    paires_effectif, paires_brut, paires_neurale = [], [], []
+    64	    ech_paires = []
+    65	    for i, (r, res_i) in enumerate(zip(lignes, res)):
+    66	        ref = triplets(refs[i])
+    67	    
+… [2392 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du calcul booléen de validation de contexte et relance
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", "old_string": "            ok_ctx = (isinstance(ctx.get(\"texte\"), str) and isinstance(span, list)\n                      and len(span) == 2\n                      and all(isinstance(x, int) and not isinstan … [969 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", "old_string": "import json\nimport pathlib\nimport re\nimport subprocess", "new_string": "import json\nimport pathlib\nimport subprocess"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 160 --limite-naturel 30 --sortie work/n1-adapter/mesures_160.json", "description": "Run GPU measurements with max_octets 160 … [23 caractères tronqués]`
+
+  ```
+{"charge": true, "temps_chargement_s": 4.14, "mode_degrade": false, "parametres": 141935400}
+reel_61: n=61 voies={'neurale': 61, 'classique': 0} parse={'n': 61, 'total': 61, 'taux': 1.0} exact_effectif=0/61 exact_neurale=0/61 exact_brut=9/61 f1_effectif=0.0 f1_brut=0.4308 f1_neurale=0.0 dur=124.2s
+  replis: {}
+naturel_30: n=30 voies={'neurale': 28, 'classique': 2} parse={'n': 28, 'total': 30, 'taux': 0.9333} exact_effectif=0/30 exact_neurale=0/28 exact_brut=2/30 f1_effectif=0.0 f1_brut=0.28 f1_neurale=0.0 dur=67.99s
+  replis: {"sortie neurale malformée : item mal formé : 'theme=de r�'": 1, "sortie neurale malformée : item mal formé : 'qualité=où il s'": 1}
+test_reel_court: [('reel-00', 'neurale', 2, 3.0), ('reel-01', 'neurale', 4, 3.51), ('reel-02', 'neurale', 4, 3.04)]
+tests: {'modele_3_niveaux': (0, 'Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions '), 'holdout_n3': (0, 'Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · cha'), 'adapter': (0, 'N1 neural adapter : 8/8 tests OK (sans GPU)')}
+JSON: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesures_160.json
+  ```
+

@@ -1122,3 +1122,129 @@ def test_reel():
 … [360 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ J'écris le module d'extraction, normalisation et contrôle du corpus 10×.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", "content": "#!/usr/bin/env python3\n\"\"\"n1_neural_naturel.py — corpus naturel français 10× pour le N1 neural q28.\n\nBut : construire, à partir de plusieurs sources françaises naturelles, un corpus\n`Q: phr … [38975 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je nettoie le compteur de normalisation et je lance un mini-corpus de contrôle.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", "old_string": "        \"splits\": {},\n        \"global\": {},\n        \"mapping_roles\": {},\n    }\n    tot = collections.Counter()\n    mapping_roles: dict[str, dict] = collections.defaultdict(lambda: {\ … [408 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", "old_string": "                for b in r.get(\"corps\", []):\n                    rb = normaliser_role(b[\"role\"])\n                    m = mapping_roles[rb]\n                    m[\"brut\"] = b[\"role\"]\n … [2198 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", "old_string": "    stats[\"mapping_roles\"] = {\n        k: {\"n\": v[\"n\"], \"exemple_brut\": v[\"brut\"]} for k, v in sorted(mapping_roles.items())\n    }\n    stats[\"roles_bruts_distincts\"] = len({v[\"b … [584 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,tempfile,json,pathlib\nsys.path.insert(0,'.')\nfrom tools.n1_neural_naturel import construire_corpus, normaliser_corpus, SPLITS\nt0=time.time()\nquotas={\"train\":120,\"val\":30,\"test\":30,\"test_externe\":40}\nplafonds={\n \"litt_train_paragraphes\":6 … [2521 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", line 665, in construire_corpus
+    wiki_train_arts, wiki_ext_arts = collecter_articles_wiki(
+                                     ~~~~~~~~~~~~~~~~~~~~~~~^
+        RACINE / "data/wiki_fr/articles.txt",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lignes_max=P.get("wiki_lignes_max"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cap_articles=P.get("wiki_cap_articles"))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", line 241, in collecter_articles_wiki
+    elif doc_wiki_train(titre):
+         ~~~~~~~~~~~~~~^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", line 206, in doc_wiki_train
+    return (h % WIKI_MOD_TRAIN < WIKI_TRAIN_SEUIL) and (h % WIKI_MOD_TENU != 0)
+                ^^^^^^^^^^^^^^
+NameError: name 'WIKI_MOD_TRAIN' is not defined. Did you mean: 'WIKI_MOD_TENU'?
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige la constante wiki manquante puis relance le mini-corpus.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", "old_string": "WIKI_MOD_TENU = 20          # 5 % des documents sont tenus à l'écart du train\nWIKI_MOD_EXTERNE = 200      # 0,5 % (sous-ensemble du précédent) sert au test externe\nWIKI_TRAIN_MOD = 100        … [473 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys,time,tempfile,json,pathlib\nsys.path.insert(0,'.')\nfrom tools.n1_neural_naturel import construire_corpus, normaliser_corpus, SPLITS\nt0=time.time()\nquotas={\"train\":120,\"val\":30,\"test\":30,\"test_externe\":40}\nplafonds={\n \"litt_train_paragraphes\":6 … [2501 caractères tronqués]`
+
+  ```
+time 2.55
+n {'train': 120, 'val': 30, 'test': 30, 'test_externe': 40}
+sources train ['data/corpus_fr_litterature.txt', 'data/corpus_litt_propre/train.txt', 'data/wiki_fr/articles.txt']
+sources externe ['data/corpus_fr_val.txt', 'data/onu/onu_2026.json', 'data/presse/presse_2026.json', 'data/udhr/_fra.txt', 'data/wiki_fr/articles.txt']
+max 288 288
+norm global {'lignes': 220, 'faits': 779, 'faits_role_normalise': 75, 'faits_forme_normalise': 19, 'faits_cible_normalise': 0, 'faits_affectes': 93, 'taux_faits_role_normalise': 0.096277, 'taux_faits_affectes': 0.119384}
+mapping {'complément': {'complement': 26}, 'groupe nominal': {'groupe_nominal': 33}, 'qualité': {'qualite': 16}}
+bilan ext {'wiki_train': {'articles_selectionnes': 689, 'articles_lus': 16}, 'externe_presse': {'cap': 8, 'unites_lues': 37}, 'externe_onu': {'cap': 3, 'unites_lues': 42}, 'externe_udhr': {'cap': 3, 'unites_lues': 8}, 'externe_corpus_fr_val': {'cap': 5, 'unites_lues': 34}, 'wiki_externe': {'articles_selectionnes': 39, 'articles_lus': 7}}
+holdout ext docs 7
+OK mini
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance la génération complète 10× en arrière-plan et j'écris le test pendant ce temps.
+
+- **bash** `{"command": "python3 tools/n1_neural_naturel.py corpus --sortie work/n1-naturel-10x --budget 290", "description": "Generate full natural 10x corpus", "run_in_background": true}`
+
+  ```
+started background job bash-1164
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris le test unitaire et d'intégrité du corpus naturel.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py", "content": "#!/usr/bin/env python3\n\"\"\"test_n1_neural_naturel.py — corpus naturel 10× : format RSN1, exclusions, longueur,\nsources multiples, holdout externe et non-fuite (sans torch, <30 s).\n … [13383 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'état de la génération en arrière-plan.
+
+- **job_output** `{"job_id": "bash-1164", "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la fin de la génération du corpus complet.
+
+- **job_output** `{"job_id": "bash-1164", "wait": true, "timeout_ms": 240000}`

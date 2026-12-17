@@ -7,12 +7,12 @@
 | Identifiant | `057be24c-7c8b-4bc4-9e70-217c9cc3e46f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:45 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 24 |
-| Appels d'outils | 34 |
-| Fichiers touchés | 4 |
-| Commandes | 22 |
+| Messages | 28 |
+| Appels d'outils | 37 |
+| Fichiers touchés | 5 |
+| Commandes | 23 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A … [3672 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*37 appels d'outils.* Actions notables :
 
 - bash — Show branch and status
 - read
@@ -41,11 +41,19 @@
 - bash — Patch serveur.py for accounts integration
 - bash — Patch console.py with comptes subcommands
 - bash — Smoke test store, console, and server
-- … et 13 autres
+- … et 16 autres
 
 **Synthèse produite :**
 
-⏵ Checking shell and HTTP envelope tests after the console/server edits.
+⏵ Done; reporting results and file scope.
+
+Rendu final (non commité) :
+- **API/stockage** : `tools/interfaces/comptes.py` — `ComptesStore` JSON atomique (tmp+fsync+replace, mode 0600, verrou flock), comptes `{nom, role, permissions, actif, sel, empreinte_jeton, algo, iterations, cree, modifie}`, PBKDF2-HMAC-SHA256 salé + `hmac.compare_digest`, rôles `admin`/`operateur`/`lecteur`/custom, création/liste/révocation/réactivation/rotation/permissions, refus nommés, fichier corrompu refusé sans réécriture, aucune fuite de jeton/hash dans les listes.
+- **Serveur** : `--comptes-fichier` / `DRAVE_COMPTES` exclusif de `--jeton`/`--jetons-fichier` ; auth Bearer par comptes (rôles, non-élévation, quota par identité) ; compatibilité totale conservée ; routes admin `GET/POST /api/v1/comptes`, `DELETE /api/v1/comptes/<nom>`, `POST /api/v1/comptes/<nom>/{jeton,reactiver,permissions}` avec refus 401/403/404/422 nommés.
+- **Console** : `comptes creer|lister|revoquer|reactiver|rotation|permissions` sur `--comptes-fichier`/`DRAVE_COMPTES`, `--json` en `drave.reponse`/`drave.comptes`, codes 0/3/5, `serve --comptes-fichier` et shell.
+- **Tests/portes** : nouveaux `test_comptes_{magasin,serveur,console}.py` 14/14 en 7,65 s (dont TLS) ; existants concernés 59/59 (20,66 s) ; porte-interfaces, porte-i12, porte-i10b-parite vertes.
+- **Limites** : FUSE/OntoWave différés ; stockage local 0600/flock, PBKDF2 10k, routes admin fermées hors mode comptes, permission `admin` possible sur rôle custom, jeton explicite non contrôlé en doublon.
+- **Fichiers** : `tools/interfaces/comptes.py`, `serveur.py`, `console.py`, `tools/tests/interactions/test_comptes_*.py`, `reports/rapport-i12-comptes.md`.
 
 ## 3. Travail accompli
 
@@ -57,6 +65,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_comptes_magasin.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_comptes_serveur.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_comptes_console.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-comptes.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -82,6 +91,7 @@
 - **T1** Run I10b parity gate
 - **T1** Run additional shell and HTTP tests
 - **T1** Verify only allowed files changed
+- **T1** Compile new files and check status
 
 ## 5. Erreurs rencontrées
 

@@ -7,12 +7,12 @@
 | Identifiant | `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 30 |
-| Appels d'outils | 48 |
+| Messages | 32 |
+| Appels d'outils | 53 |
 | Fichiers touchés | 4 |
-| Commandes | 26 |
+| Commandes | 29 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4112 caractères tronqués]
 
-*48 appels d'outils.* Actions notables :
+*53 appels d'outils.* Actions notables :
 
 - todo_write
 - read
@@ -41,11 +41,11 @@
 - bash — Run baseline 3-level and holdout tests
 - bash — Check RSN corps validation and known roles usage
 - bash — Preview natural test sample
-- … et 29 autres
+- … et 34 autres
 
 **Synthèse produite :**
 
-⏵ Correction du calcul booléen de validation de contexte et relance
+⏵ Correction des métriques d'occurrences puis relance des mesures
 
 ## 3. Travail accompli
 
@@ -56,7 +56,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py` | 1 | 6 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py` | 1 | 4 |
 
 ### Commandes exécutées (échantillon)
 
@@ -86,6 +86,9 @@
 - **T1** Inspect measurement loop for variable shadowing
 - **T1** Number lines around measurement error
 - **T1** Run GPU measurements with max_octets 160
+- **T1** Rerun GPU measurements with corrected metrics
+- **T1** Inspect measurement JSON details
+- **T1** Run GPU measurements at max_octets 280 for comparison
 
 ## 4. Mesures et résultats marquants
 

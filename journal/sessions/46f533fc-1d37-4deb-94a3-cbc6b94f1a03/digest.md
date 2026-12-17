@@ -685,3 +685,7 @@ def test_naturel():
 … [2790 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du module de décodage contraint (grammaire, greedy, beam, évaluation)
+

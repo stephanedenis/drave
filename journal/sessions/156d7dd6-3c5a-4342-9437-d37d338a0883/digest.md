@@ -1091,3 +1091,155 @@ exemple etat {"jeu": "morpion", "nature": "etat", "corps": {"cases": [null, null
 ⏵ Optimisation du corpus morpion (états profonds, minimax court)
 
 - **bash** `{"command": "python3 - <<'PY'\nimport sys, time, random, json, hashlib\nsys.path.insert(0,'.')\nfrom tools.cas_usage import morpion as MO\n\ndef fp(x): return hashlib.sha256(json.dumps(x, sort_keys=True, ensure_ascii=False, separators=(',',':')).encode()).hexdigest()\n\ndef gen(target=400, mini=4, m … [1278 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-1423]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_kill** `{"job_id": "bash-1423", "reason": "Benchmark trop lent"}`
+
+  ```
+requested cancellation of job bash-1423
+  ```
+
+- **bash** `{"command": "sed -n '1,180p' tools/jeux/pensee.py; echo ---; time python3 - <<'PY'\nimport sys, time\nsys.path.insert(0,'.')\nfrom tools.interactions import natif_multisurface as N\nt=time.time(); p=N._positions_morpion(40, seed=3); print(len(p), round(time.time()-t,2))\nPY", "description": "Inspect … [115 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""pensee.py — l'étage 2 : décider sur la RSN, jamais sur la surface.
+
+Ce module est la **logique de la pensée** des jeux. Il reçoit une RSN d'état
+(produite par l'étage 1), la convertit en état interne, cherche, et rend une RSN
+d'action. Il ne lit **aucune** chaîne de surface : c'est le contrat qui rend
+mesurable l'invariance (« la même position écrite de cinq façons donne le même
+coup »).
+
+Cinq logiques, une par jeu :
+- **morpion** : minimax exact (le jeu est résolu, la valeur de la position vide
+  est 0) ;
+- **échecs** : négamax alpha-bêta, approfondissement itératif, table de
+  transposition, ordre des coups (prises, promotions), budget de temps ;
+- **dames** : négamax alpha-bêta, prises d'abord, budget de temps ;
+- **go** : MCTS (UCT), playouts aléatoires, budget de playouts — le go est le
+  jeu où la recherche exhaustive est hors de portée ;
+- **cartes** : politique (fournir, ne pas surjouer le partenaire, gagner au plus
+  bas), parce que l'information est imparfaite.
+
+Toutes les décisions sont **déterministes** à graine et budget fixés : la
+mesure peut donc être rejouée.
+"""
+from __future__ import annotations
+
+import math
+import random
+import time
+from
+… [5115 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def resous\\|memo\\|cache\\|def coups_legaux\\|def applique\\|def etat_initial\" -n tools/jeux/regles/morpion.py | head -40; sed -n '1,120p' tools/jeux/regles/morpion.py", "description": "Inspect morpion rules and minimax memoization", "workdir": "/home/stephane/Data13TB/steph … [20 caractères tronqués]`
+
+  ```
+11:from functools import lru_cache
+22:def etat_initial(trait: str = "X") -> RSN:
+62:def coups_legaux(rsn: RSN) -> list[RSN]:
+86:def applique(rsn: RSN, coup: RSN) -> RSN:
+98:def applique_indice(rsn: RSN, i: int) -> RSN:
+159:def resous(rsn: RSN) -> tuple[float, int | None]:
+162:    @lru_cache(maxsize=None)
+#!/usr/bin/env python3
+"""regles.morpion — le morpion 3×3 : règles, terminalité, utilité.
+
+Le morpion est le **témoin** de l'étage 2 : il est petit, résolu, et sa valeur
+minimax est connue (0, nulle, depuis la position vide). Il sert donc de
+référence exacte à la recherche : si le minimax ne rend pas 0, c'est le moteur
+de recherche qui est faux, pas le jeu.
+"""
+from __future__ import annotations
+
+from functools import lru_cache
+from typing import Iterable
+
+from ..rsn import Annotation, RSN
+
+N = 3
+LIGNES = ((0, 1, 2), (3, 4, 5), (6, 7, 8),
+          (0, 3, 6), (1, 4, 7), (2, 5, 8),
+          (0, 4, 8), (2, 4, 6))
+
+
+def etat_initial(trait: str = "X") -> RSN:
+    return RSN("morpion", "etat", {"taille": N, "cases": [None] * 9, "trait": trait},
+               Annotation(langue="notation", format="canonique", surface=""))
+
+
+def cases(rsn: RSN) -> list[str | None]:
+    return list(rsn.co
+… [2639 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '150,220p' tools/jeux/regles/morpion.py", "description": "Read resous memoization", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+continue
+        for i, v in enumerate(c):
+            if v is None:
+                cc = list(c)
+                cc[i] = t
+                pile.append((tuple(cc), "O" if t == "X" else "X"))
+    return sorted(vus, key=repr)
+
+
+def resous(rsn: RSN) -> tuple[float, int | None]:
+    """La valeur minimax exacte et le meilleur coup (mémoïsé)."""
+
+    @lru_cache(maxsize=None)
+    def valeur(c: tuple, t: str) -> float:
+        r = RSN("morpion", "etat", {"taille": N, "cases": list(c), "trait": t})
+        if terminal(r):
+            if resultat(r) == "N":
+                return 0.0
+            return -1.0 if resultat(r) != t else 1.0
+        vals = []
+        for i, v in enumerate(c):
+            if v is None:
+                cc = list(c)
+                cc[i] = t
+                vals.append(-valeur(tuple(cc), "O" if t == "X" else "X"))
+        v = max(vals)
+        return 0.0 if v == 0 else v
+
+    c = tuple(cases(rsn))
+    t = trait(rsn)
+    if terminal(rsn):
+        return valeur(c, t), None
+    meilleur, coup = -2.0, None
+    for i, v in enumerate(c):
+        if v is None:
+            cc = list(c)
+            cc[i] = t
+            s = -valeur(tuple(cc), "O" if t == "X" else "X")
+       
+… [85 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Calcul rapide du minimax mémoïsé et distribution des coups optimaux
+
+- **bash** `{"command": "python3 - <<'PY'\nimport time\nfrom functools import lru_cache\nLIGNES=((0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6))\ndef gagnant(c):\n    for a,b,d in LIGNES:\n        if c[a] is not None and c[a]==c[b]==c[d]: return c[a]\n    return None\ndef plein(c): return all(x … [1464 caractères tronqués]`
+
+  ```
+time 0.08 reachable 5478 nonterminal 4520
+{0: 1081, 1: 587, 2: 676, 3: 365, 4: 713, 5: 244, 6: 365, 7: 171, 8: 318}
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys, json, time\nsys.path.insert(0,'.')\nfrom tools.jeux.rsn import RSN, Annotation\nfrom tools.jeux.regles import morpion as M\nfrom tools.cas_usage import morpion as MO\ncases=[None,None,'O',None,None,None,None,None,'X']\nrsn=RSN('morpion','etat',{'taille':3,' … [502 caractères tronqués]`
+
+  ```
+decision True None {'coup': {'case': 0, 'symbole': 'X'}, 'methode': 'minimax exact (mémoïsé)', 'score': 1.0, 'profondeur': 9, 'noeuds': 0} 0.017
+{"jeu": "morpion", "nature": "etat", "corps": {"cases": [null, null, "O", null, null, null, null, null, "X"], "taille": 3, "trait": "X"}, "annotation": {"langue": "notation", "format": "canonique", "confiance": 1.0, "ambiguites": [], "surface": "", "niveau": 4}, "empreinte": "c0a778277c66b4f2efc12776b8fd24a6f25253d7f4c5f82f9a62c9e731b83aa7"}
+coup ok True None
+  ```
+

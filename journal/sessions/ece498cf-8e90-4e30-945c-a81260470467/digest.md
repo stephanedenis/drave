@@ -1507,3 +1507,117 @@ EXIT=0
 ⏵ Exécution de la porte re-pinnée (défaut, archive, chantier, auto-test permutation)
 
 - **bash** `{"command": "set -u\necho '=== APRES — PORTE DEFAUT (reference active 2,6835) ==='\nbash tools/porte-n2.sh --json work/n2-repin/apres-defaut.json 2>&1 | tee work/n2-repin/apres-defaut.log\ncode_defaut=${PIPESTATUS[0]}; echo \"EXIT=$code_defaut\"\necho; echo '=== APRES — ARCHIVE 2,7856 (--archive) == … [932 caractères tronqués]`
+
+  ```
+=== APRES — PORTE DEFAUT (reference active 2,6835) ===
+=== PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+  point        : work/n2-clean-nuit/142m_rope_8k.pt (567 785 178 o)
+  sha256       : c1203b2a133ee354…825f  (référence épinglée : active)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,6835   (25.0 s)
+  val   1 024 : 2,6835   (29.7 s, exécution 2)
+  test  1 024 : 2,7368   (31.6 s)
+  perm. 1 024 : 2113,0265   (26.6 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val · référence active 2,6835 (écart 0,0000)
+  non-régression : 2,6835 ≤ 2,80 — tenue (marge 0,1165)
+  seuil chantier : 2,6835 < 2,50 — non atteint, manque 0,1835 (statut absolu, non appliqué ici)
+  ✅ porte-n2 : non-régression tenue : 2,6835 ≤ 2,80 ; le seuil scientifique reste à 0,1835
+  json         : work/n2-repin/apres-defaut.json
+EXIT=0
+
+=== APRES — ARCHIVE 2,7856 (--archive) ===
+=== 
+… [4412 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des données v3 pour le critère palier 1 v4
+
+- **bash** `{"command": "cat > work/n2-repin/analyse_v4.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"analyse_v4.py — vérifie le critère palier 1 v4 sur les données v3 existantes (sans entraînement).\"\"\"\nimport json, math, pathlib, sys\nRACINE = pathlib.Path(__file__).resolve().parents[2]\nsys.path.insert(0, str( … [9441 caractères tronqués]`
+
+  ```
+EXIT=0
+{
+ "q28_142m": {
+  "textes": 15,
+  "utf8_strict": 15,
+  "octets_invalides": 0,
+  "v14_moyen_global": 0.681,
+  "v14_min_graine": 0.6654,
+  "v14_max_graine": 0.6957,
+  "boucles_total": 1,
+  "taux_boucle": 0.0667,
+  "trigrammes_max": 3,
+  "gv_min_graine": 4,
+  "ciment_moyen": 0.566,
+  "r1_utf8": true,
+  "r2_mots": true,
+  "r3_boucle": true,
+  "r4_syntaxe_gv": true,
+  "ciment_diag_ge_040": true,
+  "passe_v4": true,
+  "passe_v3": true
+ },
+ "palier1_73m": {
+  "textes": 15,
+  "utf8_strict": 15,
+  "octets_invalides": 0,
+  "v14_moyen_global": 0.6236,
+  "v14_min_graine": 0.5875,
+  "v14_max_graine": 0.6542,
+  "boucles_total": 6,
+  "taux_boucle": 0.4,
+  "trigrammes_max": 5,
+  "gv_min_graine": 5,
+  "ciment_moyen": 0.5873,
+  "r1_utf8": true,
+  "r2_mots": true,
+  "r3_boucle": false,
+  "r4_syntaxe_gv": true,
+  "ciment_diag_ge_040": true,
+  "passe_v4": false,
+  "passe_v3": false
+ },
+ "reference_34m": {
+  "textes": 15,
+  "utf8_strict": 13,
+  "octets_invalides": 0,
+  "v14_moyen_global": 0.0638,
+  "v14_min_graine": 0.0441,
+  "v14_max_graine": 0.0885,
+  "boucles_total": 0,
+  "taux_boucle": 0.0,
+  "trigrammes_max": 1,
+  "gv_min_graine": 5,
+  "ciment_moyen": 0.318,
+  "r1_utf8": false,
+  "r2_mots":
+… [1950 caractères tronqués]
+  ```
+
+- **bash** `{"command": "~/gpu-env/bin/python - <<'PY'\nfrom math import comb\ndef fisher(a,b,c,d):\n    # two-sided Fisher exact for [[a,b],[c,d]]\n    n=a+b+c+d; r1=a+b; r2=c+d; c1=a+c\n    def p(a): return comb(r1,a)*comb(r2,c1-a)/comb(n,c1)\n    p0=p(a); lo=max(0,c1-r2); hi=min(r1,c1)\n    return sum(p(x) f … [394 caractères tronqués]`
+
+  ```
+Fisher boucle q28(1/15) vs 73M(6/15): (0.08007662835249042, 0.036877394636015325)
+Wilson q28 loop: (0.011866895493268553, 0.2981652987378003) 73M loop: (0.1982449614134158, 0.6425316987937539)
+  ```
+
+- **bash** `{"command": "nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv", "description": "Check GPU availability before retrying tests"}`
+
+  ```
+index, memory.used [MiB], memory.total [MiB], utilization.gpu [%]
+0, 12385 MiB, 16384 MiB, 100 %
+1, 2 MiB, 16384 MiB, 0 %
+pid, process_name, used_gpu_memory [MiB]
+606249, /home/stephane/gpu-env/bin/python, 3186 MiB
+607583, /home/stephane/gpu-env/bin/python, 8118 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles N2 sur GPU 1 : auto-test permutation et garde intégrée
+
+- **bash** `{"command": "set -u\necho '=== AUTO-TEST PERMUTATION IDENTITE (GPU 1) ==='\nCUDA_VISIBLE_DEVICES=1 N2_PERMUTATION=identite bash tools/porte-n2.sh --json work/n2-repin/apres-permutation-identite.json 2>&1 | tee work/n2-repin/apres-permutation-identite.log\ncode_perm=${PIPESTATUS[0]}; echo \"EXIT=$cod … [417 caractères tronqués]`

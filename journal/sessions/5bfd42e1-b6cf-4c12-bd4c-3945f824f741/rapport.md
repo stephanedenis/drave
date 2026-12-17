@@ -7,13 +7,13 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 63.5 h |
+| Durée | 63.6 h |
 | Tours | 10 |
-| Messages | 909 |
-| Appels d'outils | 1052 |
+| Messages | 916 |
+| Appels d'outils | 1059 |
 | Fichiers touchés | 18 |
-| Commandes | 861 |
-| Sous-agents | 9 |
+| Commandes | 866 |
+| Sous-agents | 10 |
 | Commits | 43 |
 | Compactages de contexte | 2 |
 
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*28 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 13 autres
+- … et 19 autres
 
 **Synthèse produite :**
 
-⏵ N4.9 : les règles analogues donnent 9/20 exact sur les règles inédites — réglage rapide 400/1200 pas
+⏵ Préparation concrete des dossiers de décisions humaines (J4, B13, Panini, R4.4, D)
 
 ## 3. Travail accompli
 
@@ -500,6 +500,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - tour 10 — Décodage structuré RSN1
 - tour 10 — Adaptateur N1Neural + repli
 - tour 10 — N2 porte re-pin et critère
+- tour 10 — N4 règles analogues et N4.10
 
 ### Commandes exécutées (échantillon)
 
@@ -543,7 +544,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 821 autres
+- … et 826 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -671,7 +672,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ## 5. Erreurs rencontrées
 
-38 sorties en erreur ou divergentes. Les premières :
+39 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]

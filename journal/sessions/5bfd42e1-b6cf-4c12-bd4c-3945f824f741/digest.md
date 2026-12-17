@@ -23523,3 +23523,99 @@ sft analogie1600 code=0 }
 ⏵ N4.9 : les règles analogues donnent 9/20 exact sur les règles inédites — réglage rapide 400/1200 pas
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; export PYTHONPATH=.; for cfg in \"analogie400 400 1e-4\" \"analogie1200 1200 1e-4\" \"analogie800lr2 800 2e-4\"; do set -- $cfg; NOM=$1; PAS=$2; LR=$3; CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26- … [609 caractères tronqués]`
+
+  ```
+=== analogie400 sft code=0
+[inedites 0shot] préfixe 10/20 · exact 7/20
+[inedites 1shot] préfixe 1/20 · exact 0/20
+[tenues 0shot] préfixe 15/20 · exact 15/20
+[tenues 1shot] préfixe 0/20 · exact 0/20
+=== analogie1200 sft code=0
+[inedites 0shot] préfixe 3/20 · exact 3/20
+[inedites 1shot] préfixe 0/20 · exact 0/20
+[tenues 0shot] préfixe 17/20 · exact 17/20
+[tenues 1shot] préfixe 4/20 · exact 4/20
+=== analogie800lr2 sft code=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_fewshot.py", line 52, in <module>
+    if __name__=="__main__": main()
+                             ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_fewshot.py", line 35, in main
+    a=ap.parse_args(); m,cfg=charger(a.modele,a.device); res={"modele":a.modele,"jeux":{}}
+                             ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/generer_natif.py", line 21, in charger
+    ck = torch.load(chemin, map_location="cpu", weights_only=False)
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/serialization.py", line 1530, in load
+    with _open_f
+… [541 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 46f533fc-1d37-4deb-94a3-cbc6b94f1a03 ran out of room before it finished.
+Its closing message:
+⏵ Écriture du module de décodage contraint (grammaire, greedy, beam, évaluation)
+
+### 🤖 Assistant
+
+⏵ Sous-agent décodage interrompu : inspection de son état partiel et de l’échec lr 2e-4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -l tools/n1_neural_decode.py tools/tests/test_n1_neural_decode.py 2>/dev/null; ls -l work/n1-decode 2>/dev/null; tail -5 work/n4-sft-142m/sft-analogie800lr2.log 2>/dev/null; date '+%F %T'; git status --short | head -15", "descriptio … [49 caractères tronqués]`
+
+  ```
+total 0
+        non_blocking,
+        ^^^^^^^^^^^^^
+    )
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 15.55 GiB of which 53.31 MiB is free. Process 607583 has 13.89 GiB memory in use. Including non-PyTorch memory, this process has 564.00 MiB memory in use. Of the allocated memory 413.44 MiB is allocated by PyTorch, and 32.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+2026-12-17 09:01:58
+ M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md
+A  reports/rapport-i12-comptes.md
+A  tools/interfaces/comptes.py
+M  tools/interfaces/console.py
+M  tools/interfaces/serveur.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+A  tools/tests/interactions/test_comptes_console.py
+A  tools/tests/interactions/test_comptes_magasin.py
+A  tools/tests/interactions/test_comptes_serveur.
+… [65 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du processus GPU 0 qui occupe 13,9 Go (OOM de l’essai N4)
+
+- **bash** `{"command": "ps -fp 607583 2>/dev/null; ps -eo pid,ppid,etime,pcpu,rss,cmd | grep -E \"python|n1_neural|decode|adapter|porte_n2|n2\" | grep -v grep | head -15; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|⏰\" | head -5", "descri … [52 caractères tronqués]`
+
+  ```
+UID          PID    PPID  C STIME TTY          TIME CMD
+stephane  607583 1408358 99 08:58 ?        00:03:25 /home/stephane/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 160 --limite-naturel 30 --sortie work/n1-adapter/mesures_160.json
+   2277       1  7-09:51:17  0.0 19180 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   2478       1  7-09:51:16  0.1 21600 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+   3352    3217  7-09:51:10  0.2 14144 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ 208625    3217  6-21:55:30  0.3 28824 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+ 607583 1408358       03:19  102 926524 /home/stephane/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 160 --limite-naturel 30 --sortie work/n1-adapter/mesures_160.json
+ 610801 1408358       01:34  100 132460 python3 tools/n1_neural_naturel.py corpus --sortie work/n1-naturel-10x --b
+… [2610 caractères tronqués]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [inactive] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [inactive] — N1 surface encodeur décodeur miroir
+46f533fc-1d37-4deb-94a3-cbc6b94f1a03 [inactive] — Décodage structuré RSN1
+a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [running] — Adaptateur N1Neural + repli
+977989e2-c2f7-4e05-b77e-11e6678e8d35 [running] — Corpus naturel 10x divers
+ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
+  ```
+

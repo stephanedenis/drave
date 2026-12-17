@@ -18,11 +18,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import sys
 from typing import Any
 
 from tools.interfaces import commandes as C
+from tools.interfaces import comptes as CPT
 from tools.interactions import diagnostic as DIAG
 
 
@@ -229,6 +231,44 @@ def construire_parseur() -> argparse.ArgumentParser:
     p = sses.add_parser("fermer", parents=[commun])
     p.add_argument("--session-id", required=True)
 
+    cpt = sous.add_parser("comptes",
+                          help="comptes persistants (rôles, jetons, permissions)",
+                          parents=[commun])
+    cpt.add_argument("--comptes-fichier", default=None,
+                     help="fichier JSON des comptes (ou DRAVE_COMPTES)")
+    scpt = cpt.add_subparsers(dest="sous_comptes", required=True)
+
+    def _parser_compte(nom: str, aide: str) -> argparse.ArgumentParser:
+        pc = scpt.add_parser(nom, help=aide, parents=[commun])
+        pc.add_argument("--comptes-fichier", default=argparse.SUPPRESS,
+                        help="fichier JSON des comptes (ou DRAVE_COMPTES)")
+        return pc
+
+    pc = _parser_compte("creer", "créer un compte et rendre son jeton")
+    pc.add_argument("nom", nargs="?", default=None)
+    pc.add_argument("--nom", dest="nom_opt", default=None)
+    pc.add_argument("--role", default="operateur")
+    pc.add_argument("--permission", action="append", nargs="+", default=None,
+                    metavar="P", help="permission du compte (répétable)")
+    pc.add_argument("--permissions", default=None,
+                    help="liste JSON de permissions (alternative à --permission)")
+    pc.add_argument("--jeton", default=None, help="jeton initial (sinon généré)")
+    _parser_compte("lister", "lister les comptes sans secrets")
+    for nom, aide in (("revoquer", "révoquer un compte"),
+                      ("reactiver", "réactiver un compte"),
+                      ("rotation", "rotation du jeton d'un compte")):
+        pc = _parser_compte(nom, aide)
+        pc.add_argument("nom", nargs="?", default=None)
+        pc.add_argument("--nom", dest="nom_opt", default=None)
+    pc = _parser_compte("permissions", "changer rôle et/ou permissions d'un compte")
+    pc.add_argument("nom", nargs="?", default=None)
+    pc.add_argument("--nom", dest="nom_opt", default=None)
+    pc.add_argument("--role", default=None)
+    pc.add_argument("--permission", action="append", nargs="+", default=None,
+                    metavar="P", help="permission du compte (répétable)")
+    pc.add_argument("--permissions", default=None,
+                    help="liste JSON de permissions")
+
     ex = sous.add_parser("exec", help="exécuter une requête drave.commande JSON", parents=[commun])
     ex.add_argument("--requete", required=True, help="requête JSON")
     sous.add_parser("shell", help="REPL interactive", parents=[commun])
@@ -247,6 +287,9 @@ def construire_parseur() -> argparse.ArgumentParser:
                      help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
     srv.add_argument("--jetons-fichier", default=None,
                      help="JSON {jeton: {nom, permissions}} (ou DRAVE_JETONS_FICHIER)")
+    srv.add_argument("--comptes-fichier", default=None,
+                     help="JSON des comptes persistants (ou DRAVE_COMPTES), exclusif "
+                          "avec --jeton/--jetons-fichier")
     srv.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
     srv.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
     return ap
@@ -440,6 +483,68 @@ def _construire_requete(args: argparse.Namespace) -> dict | None:
     return None
 
 
+def _reponse_comptes(commande: str, statut: str,
+                     resultat: dict | None = None,
+                     refus: dict | None = None) -> dict:
+    return {"schema": C.SCHEMA_REPONSE, "version": 1, "commande": commande,
+            "statut": statut, "resultat": resultat, "rsn": None,
+            "refus": refus, "trace": [], "cout": {}}
+
+
+def _executer_comptes(args: argparse.Namespace) -> int:
+    sc = args.sous_comptes
+    commande = f"comptes.{sc}"
+    chemin = (getattr(args, "comptes_fichier", None)
+              or os.environ.get("DRAVE_COMPTES") or None)
+    if not chemin:
+        print("option --comptes-fichier ou variable DRAVE_COMPTES requise",
+              file=sys.stderr)
+        return 5
+    nom = getattr(args, "nom", None) or getattr(args, "nom_opt", None)
+    try:
+        store = CPT.ComptesStore(chemin=chemin)
+        if sc == "creer":
+            permissions = None
+            if getattr(args, "permissions", None) is not None:
+                permissions = _json_arg(args.permissions, "permissions")
+            elif getattr(args, "permission", None) is not None:
+                permissions = _liste(args.permission)
+            res = store.creer(nom, role=args.role, permissions=permissions,
+                              jeton=args.jeton)
+            resultat = CPT.resultat_operation("creer", res)
+        elif sc == "lister":
+            resultat = CPT.resultat_operation("lister",
+                                              comptes=store.lister())
+        elif sc == "revoquer":
+            resultat = CPT.resultat_operation("revoquer",
+                                              store.revoquer(nom))
+        elif sc == "reactiver":
+            resultat = CPT.resultat_operation("reactiver",
+                                              store.reactiver(nom))
+        elif sc == "rotation":
+            resultat = CPT.resultat_operation("rotation",
+                                              store.rotation(nom))
+        elif sc == "permissions":
+            permissions = None
+            if getattr(args, "permissions", None) is not None:
+                permissions = _json_arg(args.permissions, "permissions")
+            elif getattr(args, "permission", None) is not None:
+                permissions = _liste(args.permission)
+            resultat = CPT.resultat_operation(
+                "permissions",
+                store.permissions(nom, permissions=permissions,
+                                  role=args.role))
+        else:
+            print(f"sous-commande comptes inconnue : {sc}", file=sys.stderr)
+            return 5
+    except CPT.Refus as exc:
+        rep = _reponse_comptes(commande, "refus",
+                               refus=exc.vers_dict())
+        return _sortir(args, rep)
+    rep = _reponse_comptes(commande, "ok", resultat=resultat)
+    return _sortir(args, rep)
+
+
 def _reponse_diagnostic() -> dict:
     d = DIAG.diagnostic()
     return {"schema": "drave.reponse", "version": 1, "commande": "diagnostic",
@@ -454,6 +559,23 @@ def _humain(reponse: dict) -> None:
         print(f"refus {refus.get('code', '?')} : {refus.get('message', '')}", file=sys.stderr)
         return
     res = reponse.get("resultat") or {}
+    if str(reponse.get("commande", "")).startswith("comptes."):
+        if res.get("comptes") is not None:
+            for c in res["comptes"]:
+                print(f"{c['nom']} · role={c['role']} · actif={c['actif']} · "
+                      f"permissions={','.join(c['permissions'])}")
+            if not res["comptes"]:
+                print("comptes.lister : aucun compte")
+        elif res.get("compte") is not None:
+            c = res["compte"]
+            ligne = (f"{c['nom']} · role={c['role']} · actif={c['actif']} · "
+                     f"permissions={','.join(c['permissions'])}")
+            if res.get("jeton") is not None:
+                ligne += f" · jeton={res['jeton']}"
+            print(ligne)
+        else:
+            print(f"{reponse['commande']} : ok")
+        return
     if res.get("surface") is not None and res.get("operation") in ("rendre", "lire", "miroir"):
         if res.get("operation") == "rendre":
             print(res["surface"], end="")
@@ -489,6 +611,8 @@ def _executer(args: argparse.Namespace) -> int:
         return 5
     if args.commande == "shell":
         return shell(json_mode=bool(getattr(args, "json", False)))
+    if args.commande == "comptes":
+        return _executer_comptes(args)
     if args.commande == "serve":
         from tools.interfaces import serveur as S
         hotes = S._decouper_hotes(getattr(args, "hotes", None))
@@ -496,7 +620,8 @@ def _executer(args: argparse.Namespace) -> int:
                  limite_requetes=args.limite_requetes, fenetre_s=args.fenetre,
                  socle_path=args.socle, sessions_path=args.sessions,
                  jetons_fichier=args.jetons_fichier, cert=args.cert, cle=args.cle,
-                 hotes_supplementaires=hotes)
+                 hotes_supplementaires=hotes,
+                 comptes_fichier=getattr(args, "comptes_fichier", None))
         return 0
     if args.commande == "diagnostic":
         return _sortir(args, _reponse_diagnostic())
@@ -536,7 +661,9 @@ def shell(json_mode: bool = False) -> int:
                   "morpion lire|coup|decision, maths calculer|deriver|resoudre, traduire, "
                   "executeur executer, socle enregistrer|lire|decoder|diff|version|candidats, "
                   "promotion detecter|promouvoir, "
-                  "session creer|lister|evenement|executer|annuler|audit|fermer, exec, quitter")
+                  "session creer|lister|evenement|executer|annuler|audit|fermer, "
+                  "comptes creer|lister|revoquer|reactiver|rotation|permissions, "
+                  "exec, quitter")
             continue
         try:
             args = parseur.parse_args(jetons)
@@ -551,6 +678,13 @@ def shell(json_mode: bool = False) -> int:
             print(f"  [json] {ligne}", file=sys.stderr)
         if args.commande == "diagnostic":
             _sortir(args, _reponse_diagnostic())
+            continue
+        if args.commande == "comptes":
+            try:
+                _executer_comptes(args)
+            except SystemExit as exc:
+                if exc.code not in (0, 5):
+                    print(f"erreur d'usage (code {exc.code})", file=sys.stderr)
             continue
         try:
             req = _construire_requete(args)

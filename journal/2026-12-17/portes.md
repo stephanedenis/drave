@@ -1,0 +1,34 @@
+# 2026-12-17 — Portes et vérifications
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 08:57 | `b211e140e` | Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests + porte I12 vertes) | `en-cours.md`, `README.md`, `mesures.md` (+25) |
+
+## Sessions actives ce jour
+
+- `057be24c-7c8b-4bc4-9e70-217c9cc3e46f` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.3 h) → [rapport](../sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/rapport.md) · [digest](../sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md)
+- `117e3ac4-aada-4e6f-b352-977bfcd1b463` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:58, 0.1 h) → [rapport](../sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md) · [digest](../sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/digest.md)
+- `156d7dd6-3c5a-4342-9437-d37d338a0883` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/rapport.md) · [digest](../sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md)
+- `2468e2d5-6f62-431c-996f-09b0e1e24108` — Tu es un sous-agent du (début 2026-12-17 09:02, 0.0 h) → [rapport](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md) · [digest](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md)
+- `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.2 h) → [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md)
+- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 63.6 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
+- `68236421-06c4-420d-902c-e1d0a2e45c41` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/rapport.md) · [digest](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/digest.md)
+- `7a21fee0-62a2-4d87-b59c-8e37f2790ce7` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/rapport.md) · [digest](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md)
+- `977989e2-c2f7-4e05-b77e-11e6678e8d35` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.3 h) → [rapport](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md) · [digest](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md)
+- `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.3 h) → [rapport](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md) · [digest](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 25.3 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.3 h) → [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md)
+
+## Mesures et rapports touchés
+
+- [reports/rapport-i12-verrou-sessions.md](../../reports/rapport-i12-verrou-sessions.md)
+
+<!-- notes -->
+
+<!-- /notes -->

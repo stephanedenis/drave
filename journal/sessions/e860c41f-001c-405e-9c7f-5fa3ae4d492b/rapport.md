@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 25.3 h |
 | Tours | 11 |
-| Messages | 938 |
-| Appels d'outils | 1052 |
+| Messages | 944 |
+| Appels d'outils | 1058 |
 | Fichiers touchés | 108 |
-| Commandes | 675 |
+| Commandes | 679 |
 | Sous-agents | 84 |
-| Commits | 71 |
+| Commits | 72 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -488,7 +488,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 
 ### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
 
-*51 appels d'outils.* Actions notables :
+*57 appels d'outils.* Actions notables :
 
 - bash — Check current date, git state, and autonomous state
 - bash — Inspect remaining plan and roadmap lines
@@ -504,11 +504,11 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sous-agent — A302 I12 verrou sessions
 - sous-agent — A303 I12 comptes persistants admin
 - sous-agent — A304 I12 adaptateurs fichiers OntoWave
-- … et 35 autres
+- … et 40 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit A302 (hook) et suivi des sous-agents A301/A303/A304r
+⏵ Collecte du commit A303 puis intégration mTLS/CRL dans serveur et console
 
 ## 3. Travail accompli
 
@@ -754,7 +754,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 635 autres
+- … et 639 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -973,4 +973,5 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)" 2>&1 | tail -8
 - sed -n 235,320p tools/tests/interactions/test_sessions_concurrence_redemarrage.py; echo '--- A304 files ---'; ls -l tools/interactions/adaptateur_*.py reports/r
 - Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests +
+- Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, c
 

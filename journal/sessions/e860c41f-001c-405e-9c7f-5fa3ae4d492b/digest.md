@@ -25889,3 +25889,185 @@ lock_libre
 ⏵ Commit A302 et relance compacte de l'adaptateur fichiers/OntoWave (A304)
 
 - **bash** `{"command": "git add tools/interactions/sessions.py tools/tests/interactions/test_sessions_verrou_processus.py tools/tests/interactions/test_sessions_concurrence_redemarrage.py reports/rapport-i12-verrou-sessions.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit  … [260 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1427]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **subagent** `{"description": "A304r adaptateurs fichiers OntoWave", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte A304r (écris directement, sans longue exploration, <15 min) : I12 — adaptateurs **fichiers** et **OntoWave**. Tu écris UNIQUEMENT … [2569 caractères tronqués]`
+
+  ```
+started subagent 117e3ac4-aada-4e6f-b352-977bfcd1b463
+  ```
+
+### 🤖 Assistant
+
+⏵ Expérimentation mTLS/CRL (openssl + ssl stdlib) avant d'écrire `tls_extra.py`
+
+- **bash** `{"command": "TMP=$(mktemp -d); cd \"$TMP\" || exit 1\nopenssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.crt -days 2 -subj \"/CN=CA-Test\" >/dev/null 2>&1\nopenssl req -newkey rsa:2048 -nodes -keyout srv.key -out srv.csr -subj \"/CN=127.0.0.1\" >/dev/null 2>&1\ncat > srv.ext <<'EOF'\ns … [3086 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 1107 17 déc 08:59 ca.crt
+-rw-r--r--. 1 stephane stephane 1111 17 déc 08:59 cli.crt
+-rw-r--r--. 1 stephane stephane 1139 17 déc 08:59 srv.crt
+ca_only client got b'ok'
+ca_only srv ok
+load crl err FileNotFoundError [Errno 2] No such file or directory
+ca_plus_crl client exc SSLError [SSL: TLSV1_ALERT_UNKNOWN_CA] tlsv1 alert unknown ca (_ssl.c:2663)
+ca_plus_crl srv SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get certificate CRL (_ssl.c:1035)
+[stderr]
+ls: cannot access 'crl.pem': No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise au point CRL openssl et préparation du module mTLS `tls_extra.py`
+
+- **bash** `{"command": "TMP=$(mktemp -d); cd \"$TMP\" || exit 1\nopenssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.crt -days 2 -subj \"/CN=CA-Test\" >/dev/null 2>&1\nopenssl req -newkey rsa:2048 -nodes -keyout srv.key -out srv.csr -subj \"/CN=127.0.0.1\" >/dev/null 2>&1\nprintf 'subjectAltName=I … [1525 caractères tronqués]`
+
+  ```
+Revoking Certificate 3C1924D8F5841D22AC14C10E931DC7ABC89EBF93.
+Database updated
+Using configuration from ca.cnf
+-rw-r--r--. 1 stephane stephane 601 17 déc 08:59 crl.pem
+load crl via cafile ok
+  ```
+
+### 🤖 Assistant
+
+⏵ A306 — Module mTLS/CRL `tls_extra.py` et tests de handshake (CA client, révocation)
+
+- **bash** `{"command": "cat > tools/interfaces/tls_extra.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"tls_extra.py — I12 : contexte TLS serveur avec mTLS (CA clients) et CRL optionnels.\n\nLe module ne change pas le routeur : il construit le `ssl.SSLContext` utilisé par\n`serveur.creer_serveur`. TLS ≥ 1.2, certif … [8846 caractères tronqués]`
+
+  ```
+test_combinaisons_invalides (tools.tests.interactions.test_tls_extra.TestTlsExtra.test_combinaisons_invalides) ... ok
+test_crl_refuse_client_revoque_et_accepte_autre (tools.tests.interactions.test_tls_extra.TestTlsExtra.test_crl_refuse_client_revoque_et_accepte_autre) ... ok
+test_mtls_accepte_client_valide_refuse_sans_certificat (tools.tests.interactions.test_tls_extra.TestTlsExtra.test_mtls_accepte_client_valide_refuse_sans_certificat) ... ok
+test_tls_simple_sans_mtls (tools.tests.interactions.test_tls_extra.TestTlsExtra.test_tls_simple_sans_mtls) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.154s
+
+OK
+2026-12-17 09:00 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d'avancement : commits A302/A305, fichiers A301/A303/A304 et tests mTLS
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -4 --oneline; git status --short | head -30; ls -l tools/interactions/drave_n0.py tools/interfaces/comptes.py tools/interactions/adaptateur_fichiers.py tools/interactions/adaptateur_ontowave.py 2>/dev/null || true; ls -l tools/tests/interactions/test_i … [176 caractères tronqués]`
+
+  ```
+2026-12-17 09:00 EST
+176bdd173 Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)
+be1c3d5ef Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLISIBLE, test A296 120 surfaces ; plan autonome du jour
+d29959e32 Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45
+5ed7c62c9 Programme I — clôture : corrections audit A300 (en-cours 10 fiches mesurées, plan-interactions final 144/144/9 modules/72 surfaces/494 tests/21 bugs, doublon guide)
+ M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/rapport.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/rapport.md
+ M journal/sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessio
+… [1470 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A302 (hook) et suivi des sous-agents A301/A303/A304r
+
+- **job_output** `{"job_id": "bash-1427", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 b211e140e] Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests + porte I12 vertes)
+ 28 files changed, 1718 insertions(+), 84 deletions(-)
+ create mode 100644 journal/2026-12-17/moteur.md
+ create mode 100644 journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md
+ create mode 100644 reports/rapport-i12-verrou-sessions.md
+ create mode 100644 tools/tests/interactions/test_sessions_verrou_processus.py
+[status: completed, exit code: 0]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [5363 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 057be24c-7c8b-4bc4-9e70-217c9cc3e46f sent a message: 
+A303/I12 comptes persistants + administration : livré, non commité.
+- `tools/interfaces/comptes.py` : `ComptesStore` JSON atomique (tmp+fsync+replace, 0600, flock), comptes {nom, role, permissions, actif, sel, empreinte_jeton, algorithme, iterations, cree, modifie}, PBKDF2-HMAC-SHA256 salé 10k + `hmac.compare_digest`, rôles admin/operateur/lecteur/custom, créer/lister/révoker/réactiver/rotation/permissions, refus nommés (COMPTES_ILLISIBLES, COMPTE_INCONNU, COMPTE_EXISTANT, JETON_INVALIDE, PARAMS_INVALIDE, PERMISSION_REFUSEE), fichier corrompu refusé sans réécriture.
+- `serveur.py` : `--comptes-fichier`/`DRAVE_COMPTES` exclusif de `--jeton`/`--jetons-fichier` ; auth Bearer par comptes (rôles/permissions, non-élévation, quota par identité) ; compat totale mode jeton(s)/sans jeton ; routes admin `GET/POST /api/v1/comptes`, `DELETE /api/v1/comptes/<nom>`, `POST .../<nom>/{jeton,reactiver,permissions}` avec 401/403/404/422 nommés.
+- `console.py` : `comptes creer|lister|revoquer|reactiver|rotation|permissions` sur `--comptes-fichier`/`DRAVE_COMPTES`, `--json` enveloppe `drave.reponse`/`drave.comptes`, codes 0/3/5 ; `serve --comptes-fichier` et shell.
+- Tests dédiés `test_comptes_{magasin,serveur,console}.py` : 14/14 en 7,65 s (<10 s), dont TLS. Existants concernés 59/59 (20,66 s), shell/HTTP extra 29/29 (6,02 s). Portes `porte-interfaces`, `porte-i12`, `porte-i10b-parite` vertes.
+- Limites : FUSE/OntoWave différés ; fichier local 0600/flock, PBKDF2 10k compromis local, routes admin fermées 403 hors mode comptes, un rôle custom peut porter la permission `admin`, jeton fourni explicite non contrôlé en doublon.
+- Fichiers : `tools/interfaces/comptes.py`, `tools/interfaces/serveur.py`, `tools/interfaces/console.py`, `tools/tests/interactions/test_comptes_{magasin,serveur,console}.py`, `reports/rapport-i12-comptes.md`.
+
+### 👤 Utilisateur
+
+Background subagent 057be24c-7c8b-4bc4-9e70-217c9cc3e46f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Done; reporting results and file scope.
+
+Rendu final (non commité) :
+- **API/stockage** : `tools/interfaces/comptes.py` — `ComptesStore` JSON atomique (tmp+fsync+replace, mode 0600, verrou flock), comptes `{nom, role, permissions, actif, sel, empreinte_jeton, algo, iterations, cree, modifie}`, PBKDF2-HMAC-SHA256 salé + `hmac.compare_digest`, rôles `admin`/`operateur`/`lecteur`/custom, création/liste/révocation/réactivation/rotation/permissions, refus nommés, fichier corrompu refusé sans réécriture, aucune fuite de jeton/hash dans les listes.
+- **Serveur** : `--comptes-fichier` / `DRAVE_COMPTES` exclusif de `--jeton`/`--jetons-fichier` ; auth Bearer par comptes (rôles, non-élévation, quota par identité) ; compatibilité totale conservée ; routes admin `GET/POST /api/v1/comptes`, `DELETE /api/v1/comptes/<nom>`, `POST /api/v1/comptes/<nom>/{jeton,reactiver,permissions}` avec refus 401/403/404/422 nommés.
+- **Console** : `comptes creer|lister|revoquer|reactiver|rotation|permissions` sur `--comptes-fichier`/`DRAVE_COMPTES`, `--json` en `drave.reponse`/`drave.comptes`, codes 0/3/5, `serve --comptes-fichier` et shell.
+- **Tests/portes** : nouveaux `test_comptes_{magasin,serveur,console}.py` 14/14 en 7,65 s (dont TLS) ; existants concernés 59/59 (20,66 s) ; porte-interfaces, porte-i12, porte-i10b-parite vertes.
+- **Limites** : FUSE/OntoWave différés ; stockage local 0600/flock, PBKDF2 10k, routes admin fermées hors mode comptes, permission `admin` possible sur rôle custom, jeton explicite non contrôlé en doublon.
+- **Fichiers** : `tools/interfaces/comptes.py`, `serveur.py`, `console.py`, `tools/tests/interactions/test_comptes_*.py`, `reports/rapport-i12-comptes.md`.
+
+### 🤖 Assistant
+
+⏵ Vérification et commit A303 (comptes persistants/admin) avant intégration mTLS
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_comptes_magasin tools.tests.interactions.test_comptes_serveur tools.tests.interactions.test_comptes_console >/tmp/t_a303.log 2>&1; echo \"comptes code=$? $(tail -1 /tmp/t_a303.log)\"; grep -n \"FAIL:\\|ERROR:\" /tmp/t_a303.log | head -10 … [157 caractères tronqués]`
+
+  ```
+comptes code=0 OK
+-rw-------. 1 stephane stephane  5483 17 déc 09:00 reports/rapport-i12-comptes.md
+-rw-------. 1 stephane stephane 18743 17 déc 08:58 tools/interfaces/comptes.py
+2026-12-17 09:01 EST
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('**Mis à jour : 2026-12-17, 09 h 00 HNE','**Mis à jour : 2026-12-17, 09 h 05 HNE')\ns=s.replace('1 101 f. / 1 583 JSON','1 102 f. / 1 583 JSON')\ns=s.replace('|  … [809 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1102 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A303 (comptes persistants/admin) et vérification du périmètre stagé
+
+- **bash** `{"command": "git add tools/interfaces/comptes.py tools/interfaces/serveur.py tools/interfaces/console.py tools/tests/interactions/test_comptes_magasin.py tools/tests/interactions/test_comptes_serveur.py tools/tests/interactions/test_comptes_console.py reports/rapport-i12-comptes.md docs/pilotage/en- … [331 caractères tronqués]`

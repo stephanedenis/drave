@@ -33,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
 from tools.interfaces import commandes as C
+from tools.interfaces import comptes as CPT
 from tools.interactions import diagnostic as DIAG
 
 HOSTS_AUTORISES = frozenset({"127.0.0.1", "localhost", "::1", "[::1]"})
@@ -44,6 +45,8 @@ TYPES_STATIQUES = {
     "/style.css": ("style.css", "text/css; charset=utf-8"),
 }
 RE_SESSION = re.compile(r"^/api/v1/sessions/([^/]+)(?:/(evenement|executer|annuler|audit))?$")
+RE_COMPTE = re.compile(
+    r"^/api/v1/comptes(?:/([^/]+)(?:/(jeton|reactiver|permissions))?)?$")
 
 
 def _nom_hote(valeur: str) -> str:
@@ -104,10 +107,16 @@ def _decouper_hotes(valeur: str | None) -> list[str] | None:
     return [h.strip() for h in valeur.split(",") if h.strip()]
 
 
-def _refus_json(code: str, message: str) -> dict:
-    return {"schema": C.SCHEMA_REPONSE, "version": 1, "commande": "",
+def _refus_json(code: str, message: str, commande: str = "") -> dict:
+    return {"schema": C.SCHEMA_REPONSE, "version": 1, "commande": commande,
             "statut": "refus", "resultat": None, "rsn": None,
             "refus": {"code": code, "message": message}, "trace": [], "cout": {}}
+
+
+def _ok_json(commande: str, resultat: Any) -> dict:
+    return {"schema": C.SCHEMA_REPONSE, "version": 1, "commande": commande,
+            "statut": "ok", "resultat": resultat, "rsn": None,
+            "refus": None, "trace": [], "cout": {}}
 
 
 class ServeurDrave(ThreadingHTTPServer):
@@ -159,6 +168,28 @@ class Handler(BaseHTTPRequestHandler):
         return u.scheme in ("http", "https") and (u.hostname or "").lower() in autorises
 
     def _jeton_verifie(self) -> tuple[bool, tuple[int, str, str] | None]:
+        store = getattr(self.server, "comptes_store", None)
+        if store is not None:
+            entete = self.headers.get("Authorization")
+            if not entete or not entete.startswith("Bearer "):
+                return False, (401, "JETON_MANQUANT",
+                               "en-tête Authorization Bearer requis")
+            fourni = entete[len("Bearer "):].strip()
+            if not fourni:
+                return False, (401, "JETON_MANQUANT",
+                               "en-tête Authorization Bearer requis")
+            try:
+                ident = store.authentifier(fourni)
+            except CPT.Refus as exc:
+                if exc.code == "COMPTES_ILLISIBLES":
+                    return False, (422, "COMPTES_ILLISIBLES",
+                                   "fichier de comptes illisible")
+                return False, (403, "JETON_REFUSE", "jeton refusé")
+            except Exception:  # noqa: BLE001 — jamais de détail secret
+                return False, (422, "COMPTES_ILLISIBLES",
+                               "fichier de comptes illisible")
+            self._identite = ident
+            return True, None
         identites = getattr(self.server, "identites", None)
         if not identites:
             self._identite = {"nom": "anonyme", "permissions": None}
@@ -198,6 +229,27 @@ class Handler(BaseHTTPRequestHandler):
                                {"Retry-After": str(retry)})
             self.server.comptes[cle] = (debut, compte + 1)
         return True, None
+
+    # -- administration des comptes ----------------------------------------
+    def _comptes_admin(self) -> tuple[bool, tuple[int, str, str] | None]:
+        store = getattr(self.server, "comptes_store", None)
+        if store is None:
+            return False, (403, "PERMISSION_REFUSEE",
+                           "administration des comptes indisponible")
+        ident = getattr(self, "_identite", None) or {}
+        if not CPT.est_admin(ident):
+            return False, (403, "PERMISSION_REFUSEE",
+                           "permission administrateur requise")
+        return True, None
+
+    @staticmethod
+    def _statut_refus_admin(code: str) -> int:
+        return {"COMPTE_INCONNU": 404, "PERMISSION_REFUSEE": 403,
+                "JETON_INVALIDE": 403}.get(code, 422)
+
+    def _refus_admin(self, commande: str, exc: CPT.Refus) -> None:
+        self._send(self._statut_refus_admin(exc.code),
+                   _refus_json(exc.code, exc.message, commande))
 
     def _pipeline_api(self) -> bool:
         ok, err = self._jeton_verifie()
@@ -293,6 +345,21 @@ class Handler(BaseHTTPRequestHandler):
                    "rsn": None, "refus": None, "trace": [], "cout": {}}
             self._send(200 if d["ok"] else 500, rep)
             return
+        if chemin == "/api/v1/comptes":
+            ok, err = self._comptes_admin()
+            if not ok:
+                code, refus_code, message = err
+                self._send(code, _refus_json(refus_code, message,
+                                             "comptes.lister"))
+                return
+            try:
+                res = CPT.resultat_operation(
+                    "lister", comptes=self.server.comptes_store.lister())
+            except CPT.Refus as exc:
+                self._refus_admin("comptes.lister", exc)
+                return
+            self._send(200, _ok_json("comptes.lister", res))
+            return
         routes = {
             "/api/v1/sante": ("sante", {}),
             "/api/v1/version": ("version", {}),
@@ -321,6 +388,75 @@ class Handler(BaseHTTPRequestHandler):
         if not self._pipeline_api():
             return
         chemin = urllib.parse.urlsplit(self.path).path
+        m_compte = RE_COMPTE.match(chemin)
+        if chemin == "/api/v1/comptes" or m_compte:
+            longueur = (self.headers.get("Content-Length") or "0").strip()
+            if longueur == "0":
+                payload, err = {}, None
+            else:
+                payload, err = self._lire_json()
+            if err is not None:
+                self._send(err[0], err[1])
+                return
+            if chemin == "/api/v1/comptes":
+                ok, err_adm = self._comptes_admin()
+                if not ok:
+                    code, refus_code, message = err_adm
+                    self._send(code, _refus_json(refus_code, message,
+                                                 "comptes.creer"))
+                    return
+                try:
+                    res = self.server.comptes_store.creer(
+                        payload.get("nom"), role=payload.get("role", "operateur"),
+                        permissions=payload.get("permissions"),
+                        actif=payload.get("actif", True),
+                        jeton=payload.get("jeton"))
+                except CPT.Refus as exc:
+                    self._refus_admin("comptes.creer", exc)
+                    return
+                self._send(200, _ok_json(
+                    "comptes.creer",
+                    CPT.resultat_operation("creer", res)))
+                return
+            if m_compte.group(1) and m_compte.group(2):
+                nom = urllib.parse.unquote(m_compte.group(1))
+                action = m_compte.group(2)
+                commandes_admin = {
+                    "jeton": ("comptes.rotation", "rotation"),
+                    "reactiver": ("comptes.reactiver", "reactiver"),
+                    "permissions": ("comptes.permissions", "permissions"),
+                }
+                commande, operation = commandes_admin[action]
+                ok, err_adm = self._comptes_admin()
+                if not ok:
+                    code, refus_code, message = err_adm
+                    self._send(code, _refus_json(refus_code, message,
+                                                 commande))
+                    return
+                try:
+                    store = self.server.comptes_store
+                    if action == "jeton":
+                        res = store.rotation(nom)
+                    elif action == "reactiver":
+                        res = store.reactiver(nom)
+                    else:
+                        if ("permissions" not in payload
+                                and "role" not in payload):
+                            raise CPT.Refus(
+                                "PARAMS_INVALIDE",
+                                "permissions ou rôle requis")
+                        res = store.permissions(
+                            nom, permissions=payload.get("permissions"),
+                            role=payload.get("role"))
+                except CPT.Refus as exc:
+                    self._refus_admin(commande, exc)
+                    return
+                self._send(200, _ok_json(
+                    commande, CPT.resultat_operation(operation, res)))
+                return
+            self._send(404, _refus_json("CHEMIN_INCONNU",
+                                        f"chemin inconnu : {chemin}"))
+            return
         payload, err = self._lire_json()
         if err is not None:
             self._send(err[0], err[1])
@@ -378,6 +514,24 @@ class Handler(BaseHTTPRequestHandler):
         if not self._pipeline_api():
             return
         chemin = urllib.parse.urlsplit(self.path).path
+        m_compte = RE_COMPTE.match(chemin)
+        if m_compte and m_compte.group(1) and m_compte.group(2) is None:
+            ok, err = self._comptes_admin()
+            if not ok:
+                code, refus_code, message = err
+                self._send(code, _refus_json(refus_code, message,
+                                             "comptes.revoquer"))
+                return
+            nom = urllib.parse.unquote(m_compte.group(1))
+            try:
+                res = self.server.comptes_store.revoquer(nom)
+            except CPT.Refus as exc:
+                self._refus_admin("comptes.revoquer", exc)
+                return
+            self._send(200, _ok_json(
+                "comptes.revoquer",
+                CPT.resultat_operation("revoquer", res)))
+            return
         m = RE_SESSION.match(chemin)
         if m and m.group(2) is None:
             sid = urllib.parse.unquote(m.group(1))
@@ -392,14 +546,34 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
                   jetons: dict | None = None, cert: str | None = None,
                   cle: str | None = None,
                   horloge: Any = None,
-                  hotes_supplementaires: list[str] | None = None) -> ServeurDrave:
+                  hotes_supplementaires: list[str] | None = None,
+                  comptes_fichier: str | pathlib.Path | None = None,
+                  comptes: Any = None) -> ServeurDrave:
     """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
 
     `hotes_supplementaires` enrichit l'allowlist `Host`/`Origin` (noms, IP ou `[::1]`) ;
-    `None` laisse exactement `HOSTS_AUTORISES`.
+    `None` laisse exactement `HOSTS_AUTORISES`. `comptes_fichier` (ou un `ComptesStore`
+    via `comptes`) active l'authentification Bearer par comptes persistants ; il est
+    exclusif avec `jeton`/`jetons`.
     """
     if (cert is None) != (cle is None):
         raise ValueError("cert et cle doivent être fournis ensemble")
+    if comptes_fichier is not None and comptes is not None:
+        raise ValueError("comptes_fichier et comptes sont exclusifs")
+    if (comptes_fichier is not None or comptes is not None) and (
+            jeton is not None or jetons is not None):
+        raise ValueError(
+            "comptes_fichier est exclusif avec jeton et jetons")
+    comptes_store = None
+    if comptes_fichier is not None:
+        comptes_store = CPT.ComptesStore(chemin=comptes_fichier)
+    elif comptes is not None:
+        if isinstance(comptes, CPT.ComptesStore):
+            comptes_store = comptes
+        elif isinstance(comptes, (str, pathlib.Path)):
+            comptes_store = CPT.ComptesStore(chemin=comptes)
+        else:
+            raise ValueError("comptes doit être un ComptesStore ou un chemin")
     hotes_autorises = _normaliser_hotes_supplementaires(hotes_supplementaires)
     if socle_path is not None:
         C.configurer(socle_path=socle_path)
@@ -415,7 +589,9 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
         srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
         srv.tls = True
     identites = None
-    if jetons is not None:
+    if comptes_store is not None:
+        identites = None
+    elif jetons is not None:
         if not isinstance(jetons, dict):
             raise ValueError("jetons doit être un objet {jeton: {nom, permissions}}")
         identites = {}
@@ -432,6 +608,7 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
     elif jeton:
         identites = {str(jeton): {"nom": "operateur", "permissions": None}}
     srv.identites = identites
+    srv.comptes_store = comptes_store
     srv.jeton = jeton or None
     srv.limite_requetes = int(limite_requetes or 0)
     srv.fenetre_s = float(fenetre_s or 60.0)
@@ -447,7 +624,8 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
            socle_path: str | None = None, sessions_path: str | None = None,
            jetons_fichier: str | None = None, cert: str | None = None,
            cle: str | None = None,
-           hotes_supplementaires: list[str] | None = None) -> None:
+           hotes_supplementaires: list[str] | None = None,
+           comptes_fichier: str | None = None) -> None:
     if jeton is None:
         jeton = os.environ.get("DRAVE_API_TOKEN") or None
     if socle_path is None:
@@ -456,8 +634,13 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
         sessions_path = os.environ.get("DRAVE_SESSIONS") or None
     if jetons_fichier is None:
         jetons_fichier = os.environ.get("DRAVE_JETONS_FICHIER") or None
+    if comptes_fichier is None:
+        comptes_fichier = os.environ.get("DRAVE_COMPTES") or None
     if hotes_supplementaires is None:
         hotes_supplementaires = _decouper_hotes(os.environ.get("DRAVE_HOTES"))
+    if comptes_fichier and (jeton is not None or jetons_fichier):
+        raise ValueError(
+            "--comptes-fichier est exclusif avec --jeton et --jetons-fichier")
     jetons = None
     if jetons_fichier:
         if jeton is not None:
@@ -473,11 +656,13 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
     s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
                       fenetre_s=fenetre_s, socle_path=socle_path,
                       sessions_path=sessions_path, jetons=jetons, cert=cert, cle=cle,
-                      hotes_supplementaires=hotes_supplementaires)
+                      hotes_supplementaires=hotes_supplementaires,
+                      comptes_fichier=comptes_fichier or None)
     schema = "https" if s.tls else "http"
     hotes_actifs = getattr(s, "hotes_autorises", HOSTS_AUTORISES)
     print(f"drave-interfaces sur {schema}://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
-          + (" · jeton requis" if (jeton or jetons) else "")
+          + (" · jeton requis" if (jeton or jetons or comptes_fichier) else "")
+          + (" · comptes" if comptes_fichier else "")
           + (" · TLS" if s.tls else "")
           + (" · hôtes+" + ",".join(sorted(hotes_actifs - HOSTS_AUTORISES))
              if hotes_actifs - HOSTS_AUTORISES else ""), flush=True)
@@ -506,6 +691,9 @@ def main(argv: list[str] | None = None) -> int:
                     help="fichier JSON des sessions persistées (ou DRAVE_SESSIONS)")
     ap.add_argument("--jetons-fichier", default=None,
                     help="JSON {jeton: {nom, permissions}} (ou DRAVE_JETONS_FICHIER)")
+    ap.add_argument("--comptes-fichier", default=None,
+                    help="JSON des comptes persistants (ou DRAVE_COMPTES), exclusif "
+                         "avec --jeton/--jetons-fichier")
     ap.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
     ap.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
     a = ap.parse_args(argv)
@@ -513,7 +701,7 @@ def main(argv: list[str] | None = None) -> int:
     servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
            fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions,
            jetons_fichier=a.jetons_fichier, cert=a.cert, cle=a.cle,
-           hotes_supplementaires=hotes)
+           hotes_supplementaires=hotes, comptes_fichier=a.comptes_fichier)
     return 0
 
 
