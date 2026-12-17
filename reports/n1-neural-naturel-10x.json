@@ -1,0 +1,712 @@
+{
+ "schema": "drave.n1-neural-naturel-10x",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N — N1 neural naturel 10×",
+ "corpus": {
+  "stats": {
+   "train": {
+    "n": 45000,
+    "essais": 160487,
+    "rejetes_texte": 70780,
+    "exclus_reel": 0,
+    "doublons": 753,
+    "refus": 1495,
+    "trop_long": 42455,
+    "interdits": 4,
+    "sources": {
+     "data/corpus_litt_propre/train.txt": {
+      "n": 41736,
+      "essais": 139763,
+      "rejetes_texte": 61035,
+      "exclus_reel": 0,
+      "doublons": 328,
+      "refus": 1384,
+      "trop_long": 35280,
+      "interdits": 0
+     },
+     "data/corpus_fr_litterature.txt": {
+      "n": 246,
+      "essais": 2267,
+      "rejetes_texte": 967,
+      "exclus_reel": 0,
+      "doublons": 332,
+      "refus": 20,
+      "trop_long": 702,
+      "interdits": 0
+     },
+     "data/wiki_fr/articles.txt": {
+      "n": 3018,
+      "essais": 18457,
+      "rejetes_texte": 8778,
+      "exclus_reel": 0,
+      "doublons": 93,
+      "refus": 91,
+      "trop_long": 6473,
+      "interdits": 4
+     }
+    },
+    "longueur_min": 50,
+    "longueur_max": 288,
+    "longueur_moyenne": 179.08,
+    "roles_distincts": 24
+   },
+   "val": {
+    "n": 1000,
+    "essais": 3376,
+    "rejetes_texte": 1480,
+    "exclus_reel": 0,
+    "doublons": 1,
+    "refus": 38,
+    "trop_long": 857,
+    "interdits": 0,
+    "sources": {
+     "data/corpus_litt_propre/val.txt": {
+      "n": 1000,
+      "essais": 3376,
+      "rejetes_texte": 1480,
+      "exclus_reel": 0,
+      "doublons": 1,
+      "refus": 38,
+      "trop_long": 857,
+      "interdits": 0
+     }
+    },
+    "longueur_min": 52,
+    "longueur_max": 288,
+    "longueur_moyenne": 178.07,
+    "roles_distincts": 23
+   },
+   "test": {
+    "n": 1000,
+    "essais": 3197,
+    "rejetes_texte": 1372,
+    "exclus_reel": 0,
+    "doublons": 0,
+    "refus": 47,
+    "trop_long": 778,
+    "interdits": 0,
+    "sources": {
+     "data/corpus_litt_propre/test.txt": {
+      "n": 1000,
+      "essais": 3197,
+      "rejetes_texte": 1372,
+      "exclus_reel": 0,
+      "doublons": 0,
+      "refus": 47,
+      "trop_long": 778,
+      "interdits": 0
+     }
+    },
+    "longueur_min": 53,
+    "longueur_max": 288,
+    "longueur_moyenne": 175.12,
+    "roles_distincts": 22
+   },
+   "test_externe": {
+    "n": 500,
+    "essais": 3593,
+    "rejetes_texte": 2003,
+    "exclus_reel": 0,
+    "doublons": 16,
+    "refus": 23,
+    "trop_long": 1051,
+    "interdits": 0,
+    "sources": {
+     "data/presse/presse_2026.json": {
+      "n": 47,
+      "essais": 395,
+      "rejetes_texte": 234,
+      "exclus_reel": 0,
+      "doublons": 2,
+      "refus": 0,
+      "trop_long": 112,
+      "interdits": 0
+     },
+     "data/onu/onu_2026.json": {
+      "n": 5,
+      "essais": 115,
+      "rejetes_texte": 92,
+      "exclus_reel": 0,
+      "doublons": 0,
+      "refus": 0,
+      "trop_long": 18,
+      "interdits": 0
+     },
+     "data/udhr/_fra.txt": {
+      "n": 10,
+      "essais": 60,
+      "rejetes_texte": 18,
+      "exclus_reel": 0,
+      "doublons": 0,
+      "refus": 0,
+      "trop_long": 32,
+      "interdits": 0
+     },
+     "data/corpus_fr_val.txt": {
+      "n": 60,
+      "essais": 757,
+      "rejetes_texte": 595,
+      "exclus_reel": 0,
+      "doublons": 1,
+      "refus": 8,
+      "trop_long": 93,
+      "interdits": 0
+     },
+     "data/wiki_fr/articles.txt": {
+      "n": 378,
+      "essais": 2266,
+      "rejetes_texte": 1064,
+      "exclus_reel": 0,
+      "doublons": 13,
+      "refus": 15,
+      "trop_long": 796,
+      "interdits": 0
+     }
+    },
+    "longueur_min": 65,
+    "longueur_max": 288,
+    "longueur_moyenne": 203.56,
+    "roles_distincts": 22
+   }
+  },
+  "par_source": {
+   "data/corpus_fr_litterature.txt": {
+    "n": 246,
+    "essais": 2267,
+    "rejetes_texte": 967,
+    "exclus_reel": 0,
+    "doublons": 332,
+    "refus": 20,
+    "trop_long": 702,
+    "interdits": 0,
+    "splits": {
+     "train": 246
+    }
+   },
+   "data/corpus_fr_val.txt": {
+    "n": 60,
+    "essais": 757,
+    "rejetes_texte": 595,
+    "exclus_reel": 0,
+    "doublons": 1,
+    "refus": 8,
+    "trop_long": 93,
+    "interdits": 0,
+    "splits": {
+     "test_externe": 60
+    }
+   },
+   "data/corpus_litt_propre/test.txt": {
+    "n": 1000,
+    "essais": 3197,
+    "rejetes_texte": 1372,
+    "exclus_reel": 0,
+    "doublons": 0,
+    "refus": 47,
+    "trop_long": 778,
+    "interdits": 0,
+    "splits": {
+     "test": 1000
+    }
+   },
+   "data/corpus_litt_propre/train.txt": {
+    "n": 41736,
+    "essais": 139763,
+    "rejetes_texte": 61035,
+    "exclus_reel": 0,
+    "doublons": 328,
+    "refus": 1384,
+    "trop_long": 35280,
+    "interdits": 0,
+    "splits": {
+     "train": 41736
+    }
+   },
+   "data/corpus_litt_propre/val.txt": {
+    "n": 1000,
+    "essais": 3376,
+    "rejetes_texte": 1480,
+    "exclus_reel": 0,
+    "doublons": 1,
+    "refus": 38,
+    "trop_long": 857,
+    "interdits": 0,
+    "splits": {
+     "val": 1000
+    }
+   },
+   "data/onu/onu_2026.json": {
+    "n": 5,
+    "essais": 115,
+    "rejetes_texte": 92,
+    "exclus_reel": 0,
+    "doublons": 0,
+    "refus": 0,
+    "trop_long": 18,
+    "interdits": 0,
+    "splits": {
+     "test_externe": 5
+    }
+   },
+   "data/presse/presse_2026.json": {
+    "n": 47,
+    "essais": 395,
+    "rejetes_texte": 234,
+    "exclus_reel": 0,
+    "doublons": 2,
+    "refus": 0,
+    "trop_long": 112,
+    "interdits": 0,
+    "splits": {
+     "test_externe": 47
+    }
+   },
+   "data/udhr/_fra.txt": {
+    "n": 10,
+    "essais": 60,
+    "rejetes_texte": 18,
+    "exclus_reel": 0,
+    "doublons": 0,
+    "refus": 0,
+    "trop_long": 32,
+    "interdits": 0,
+    "splits": {
+     "test_externe": 10
+    }
+   },
+   "data/wiki_fr/articles.txt": {
+    "n": 3396,
+    "essais": 20723,
+    "rejetes_texte": 9842,
+    "exclus_reel": 0,
+    "doublons": 106,
+    "refus": 106,
+    "trop_long": 7269,
+    "interdits": 4,
+    "splits": {
+     "train": 3018,
+     "test_externe": 378
+    }
+   }
+  },
+  "normalisation": {
+   "train": {
+    "lignes": 45000,
+    "faits": 156135,
+    "faits_role_normalise": 19385,
+    "faits_forme_normalise": 4432,
+    "faits_cible_normalise": 29,
+    "faits_affectes": 23247,
+    "lignes_affectees": 18091,
+    "taux_faits_role_normalise": 0.124155,
+    "taux_faits_affectes": 0.14889
+   },
+   "val": {
+    "lignes": 1000,
+    "faits": 3441,
+    "faits_role_normalise": 411,
+    "faits_forme_normalise": 78,
+    "faits_cible_normalise": 0,
+    "faits_affectes": 483,
+    "lignes_affectees": 394,
+    "taux_faits_role_normalise": 0.119442,
+    "taux_faits_affectes": 0.140366
+   },
+   "test": {
+    "lignes": 1000,
+    "faits": 3413,
+    "faits_role_normalise": 435,
+    "faits_forme_normalise": 104,
+    "faits_cible_normalise": 3,
+    "faits_affectes": 523,
+    "lignes_affectees": 412,
+    "taux_faits_role_normalise": 0.127454,
+    "taux_faits_affectes": 0.153238
+   },
+   "test_externe": {
+    "lignes": 500,
+    "faits": 1959,
+    "faits_role_normalise": 167,
+    "faits_forme_normalise": 19,
+    "faits_cible_normalise": 0,
+    "faits_affectes": 184,
+    "lignes_affectees": 155,
+    "taux_faits_role_normalise": 0.085248,
+    "taux_faits_affectes": 0.093925
+   }
+  },
+  "holdout_externe": {
+   "sources_entieres_hors_train": [
+    "data/corpus_fr_val.txt",
+    "data/onu/onu_2026.json",
+    "data/presse/presse_2026.json",
+    "data/udhr/_fra.txt"
+   ],
+   "wiki": {
+    "source": "data/wiki_fr/articles.txt",
+    "hachage": "sha256(titre.encode('utf-8'))[:8] big-endian",
+    "document_tenu": "hash % 20 == 0 (5 %)",
+    "document_externe": "hash % 200 == 0 (0,5 %, inclus dans tenu)",
+    "echantillon_train": "hash % 100 < 8 et hash % 20 != 0 (7 %)",
+    "articles_train_selectionnes": 8341,
+    "articles_externe_selectionnes": 570
+   },
+   "repartition": {
+    "data/presse/presse_2026.json": {
+     "part": 0.2,
+     "cap": 100
+    },
+    "data/onu/onu_2026.json": {
+     "part": 0.08,
+     "cap": 40
+    },
+    "data/udhr/_fra.txt": {
+     "part": 0.08,
+     "cap": 40
+    },
+    "data/corpus_fr_val.txt": {
+     "part": 0.12,
+     "cap": 60
+    }
+   },
+   "documents_externe": [
+    "14e arrondissement de Paris",
+    "1787",
+    "1915",
+    "202 av. J.-C.",
+    "Abbath",
+    "Abbaye Notre-Dame de Boscodon",
+    "Accords d'Arusha (Rwanda)",
+    "Ace of Base",
+    "Achille Valenciennes",
+    "Adolfo Suárez",
+    "Affaire Calas",
+    "Amor",
+    "Amstel Gold Race",
+    "Application contractante",
+    "Barde (druidisme)",
+    "Barre de mesure",
+    "Base de lancement de Taïyuan",
+    "Basse continue",
+    "Bengale",
+    "Berthe de Béhague",
+    "Boys band",
+    "Brice Parain",
+    "Burkina Faso",
+    "Caca",
+    "Castanet (Aveyron)",
+    "Cedric Gibbons",
+    "Cercopithecidae",
+    "Childebrand Ier",
+    "Chéroy",
+    "Claude Tillier",
+    "Constructeur ferroviaire",
+    "Courant triphasé",
+    "Dasypus novemcinctus",
+    "David Perry (programmeur)",
+    "Death",
+    "Développement économique et social",
+    "Entrelacs (ornement)",
+    "Esprit-Saint (Québec)",
+    "Favières (Somme)",
+    "Festival de Cannes 1997",
+    "Fiménil",
+    "Flageolet (légume)",
+    "François Parenteau",
+    "Friedrich Hayek",
+    "Froidefontaine",
+    "Fukushima (ville de la préfecture de Fukushima)",
+    "Geishouse",
+    "George Weah",
+    "Gray Davis",
+    "Guerre du gaz (Bolivie)",
+    "Géographie du Malawi",
+    "Hair (comédie musicale)",
+    "Heteromyidae",
+    "Influence sociale",
+    "Jacopo Ligozzi",
+    "Jacques-Désiré Laval",
+    "Jawbreaker (groupe)",
+    "Jean-François Regnard",
+    "Jean-Michel Truong",
+    "Jinmu",
+    "Kaija Saariaho",
+    "La Bouteille",
+    "La Flûte enchantée",
+    "La Remaudière",
+    "La ricotta",
+    "Langres",
+    "Lapsang souchong",
+    "Larcan",
+    "Last Bronx",
+    "Laurence Parisot",
+    "Laval-en-Brie",
+    "Le Cas Wagner",
+    "Le Chat chapeauté (film)",
+    "Le Poison (film, 1945)",
+    "Lieu commun",
+    "Lingchi",
+    "Liste d'entreprises ferroviaires",
+    "Liste des comtés du Nouveau-Brunswick",
+    "Liste des dirigeants ayant régné sur le Maroc",
+    "Liste des patriarcats chrétiens",
+    "Liste des plantes appelées arbres",
+    "Looking for Richard",
+    "Lède",
+    "Maaloula",
+    "Magnificat (Bach)",
+    "Maison du Jazz",
+    "Marc-Antoine Girard de Saint-Amant",
+    "Marine marchande",
+    "Massif du Mont-Blanc",
+    "Montigny-lès-Condé",
+    "Musique à Petworth",
+    "Nakhon Ratchasima",
+    "Nicole Croisille",
+    "Norme sociale",
+    "Néo-araméen occidental",
+    "Odet",
+    "Orderic Vital",
+    "Palan",
+    "Partis politiques en Suisse",
+    "Peroxyde de benzoyle",
+    "Philosophie",
+    "Pierre Larousse",
+    "Pierre Sonnerat",
+    "Plâtres Lambert",
+    "Plédran",
+    "Poljé",
+    "Prades (Ardèche)",
+    "Précurseur protéique",
+    "Président de la république du Pérou",
+    "René Pellos",
+    "Rio Bravo (film)",
+    "Robert Filliou",
+    "Rotrude de Hesbaye",
+    "Saint-Côme (Québec)",
+    "Saint-Hippolyte (Haut-Rhin)",
+    "Saint-Pierre-d'Irube",
+    "Saint-Thonan",
+    "Saldae",
+    "Sankt Goar",
+    "Scott (Québec)",
+    "Synthétiseur",
+    "T-44",
+    "The Twilight Zone Tower of Terror",
+    "Thieffrain",
+    "Tétraèdre",
+    "UZEB",
+    "Université de Florence",
+    "Viaduc de Rocherolles",
+    "Vincent Candela",
+    "Économie du pétrole au Tchad",
+    "Église catholique au Canada",
+    "Éloquence",
+    "Épouvantail (DC Comics)",
+    "Érysipèle",
+    "Œdipe roi (film)"
+   ]
+  },
+  "maxlen": 288
+ },
+ "evals": {
+  "q28_nat10_base_mix_externe": {
+   "n": 500,
+   "exact": 27,
+   "exact_taux": 0.054,
+   "parse": 494,
+   "parse_taux": 0.988,
+   "f1_faits": 0.2734
+  },
+  "q28_nat10_base_mix_naturel": {
+   "n": 300,
+   "exact": 23,
+   "exact_taux": 0.0767,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.312
+  },
+  "q28_nat10_base_mix_reel64": {
+   "n": 61,
+   "exact": 12,
+   "exact_taux": 0.1967,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4744
+  },
+  "q28_nat10_base_mix_reel64_quick": {
+   "n": 61,
+   "exact": 12,
+   "exact_taux": 0.1967,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4744
+  },
+  "q28_nat10_base_mix_template_lexical": {
+   "n": 200,
+   "exact": 194,
+   "exact_taux": 0.97,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9808
+  },
+  "q28_nat10_base_mix_template_random": {
+   "n": 200,
+   "exact": 196,
+   "exact_taux": 0.98,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9908
+  },
+  "q28_nat10_continue_mix_externe": {
+   "n": 500,
+   "exact": 23,
+   "exact_taux": 0.046,
+   "parse": 495,
+   "parse_taux": 0.99,
+   "f1_faits": 0.2942
+  },
+  "q28_nat10_continue_mix_naturel": {
+   "n": 300,
+   "exact": 16,
+   "exact_taux": 0.0533,
+   "parse": 300,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3232
+  },
+  "q28_nat10_continue_mix_reel64": {
+   "n": 61,
+   "exact": 13,
+   "exact_taux": 0.2131,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4742
+  },
+  "q28_nat10_continue_mix_template_lexical": {
+   "n": 200,
+   "exact": 194,
+   "exact_taux": 0.97,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9869
+  },
+  "q28_nat10_continue_mix_template_random": {
+   "n": 200,
+   "exact": 192,
+   "exact_taux": 0.96,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9863
+  },
+  "q28_nat10_norm_externe": {
+   "n": 200,
+   "exact": 5,
+   "exact_taux": 0.025,
+   "parse": 196,
+   "parse_taux": 0.98,
+   "f1_faits": 0.1379
+  },
+  "q28_nat10_norm_test": {
+   "n": 200,
+   "exact": 7,
+   "exact_taux": 0.035,
+   "parse": 198,
+   "parse_taux": 0.99,
+   "f1_faits": 0.1866
+  },
+  "q28_nat10_norm_reel64": {
+   "n": 61,
+   "exact": 4,
+   "exact_taux": 0.0656,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3754
+  },
+  "q28_nat10_norm_template_random": {
+   "n": 200,
+   "exact": 195,
+   "exact_taux": 0.975,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9826
+  },
+  "q28_nat10_norm_template_lexical": {
+   "n": 200,
+   "exact": 193,
+   "exact_taux": 0.965,
+   "parse": 200,
+   "parse_taux": 1.0,
+   "f1_faits": 0.9729
+  }
+ },
+ "verdict": {
+  "statut": "critere_non_atteint",
+  "meilleur_reel61": {
+   "modele": "q28_nat10_continue_mix_24000",
+   "exact": "13/61",
+   "taux": 0.2131,
+   "f1": 0.4742,
+   "parse": 1.0
+  },
+  "meilleur_f1_litterature": 0.3232,
+  "meilleur_f1_externe": 0.2942,
+  "gabarits_preserves": "96–98 %",
+  "decision": "N1 classique reste défaut ; pas d'intégration par défaut."
+ },
+ "limites": [
+  "cibles N1 classique bruitées",
+  "holdout externe non gold humain",
+  "normalisation 14,8 % faits",
+  "une graine, mélange 10 % non optimisé"
+ ],
+ "variante_normalisee": {
+  "modele": "q28_nat10_norm_mix_8000.pt",
+  "init": "q28_grand_lr5e5_16000.pt",
+  "pas": 8000,
+  "train": "train_norm_mix.jsonl (44000)",
+  "resultats": {
+   "q28_nat10_norm_externe": {
+    "n": 200,
+    "exact": 5,
+    "exact_taux": 0.025,
+    "parse": 196,
+    "parse_taux": 0.98,
+    "f1_faits": 0.1379
+   },
+   "q28_nat10_norm_test": {
+    "n": 200,
+    "exact": 7,
+    "exact_taux": 0.035,
+    "parse": 198,
+    "parse_taux": 0.99,
+    "f1_faits": 0.1866
+   },
+   "q28_nat10_norm_reel64": {
+    "n": 61,
+    "exact": 4,
+    "exact_taux": 0.0656,
+    "parse": 61,
+    "parse_taux": 1.0,
+    "f1_faits": 0.3754
+   },
+   "q28_nat10_norm_template_random": {
+    "n": 200,
+    "exact": 195,
+    "exact_taux": 0.975,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9826
+   },
+   "q28_nat10_norm_template_lexical": {
+    "n": 200,
+    "exact": 193,
+    "exact_taux": 0.965,
+    "parse": 200,
+    "parse_taux": 1.0,
+    "f1_faits": 0.9729
+   }
+  },
+  "verdict": "negatif/inconclusif : sous-entraînée (8k vs 16k/24k), protocole normalisé distinct ; non retenue"
+ }
+}

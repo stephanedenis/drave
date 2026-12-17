@@ -1,0 +1,31 @@
+id_page,oeuvre,source_internet_archive,langue,page_pdf,chemin_pdf,chemin_image,nb_mots_reference,type_page,questions_r03,priorite_minimale_10
+verne1-p030,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,30,work/r44/reel/livre.pdf,work/r44/reel/livre-p30.png,482,prose,aucune,oui
+verne1-p050,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,50,work/r44/reel/livre.pdf,work/r44/reel/livre-p50.png,383,prose,aucune,non
+verne1-p070,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,70,work/r44/reel/livre.pdf,work/r44/reel/livre-p70.png,550,prose,aucune,non
+verne1-p090,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,90,work/r44/reel/livre.pdf,work/r44/reel/livre-p90.png,463,prose,aucune,oui
+verne1-p110,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,110,work/r44/reel/livre.pdf,work/r44/reel/livre-p110.png,413,prose,aucune,non
+verne1-p130,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,130,work/r44/reel/livre.pdf,work/r44/reel/livre-p130.png,465,prose,aucune,non
+verne1-p150,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,150,work/r44/reel/livre.pdf,work/r44/reel/livre-p150.png,414,prose,aucune,non
+verne1-p170,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,170,work/r44/reel/livre.pdf,work/r44/reel/livre-p170.png,471,prose,aucune,non
+verne1-p190,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,190,work/r44/reel/livre.pdf,work/r44/reel/livre-p190.png,408,prose,aucune,non
+verne1-p210,Voyage au centre de la terre,voyageaucentrede00vernuoft,fra,210,work/r44/reel/livre.pdf,work/r44/reel/livre-p210.png,445,prose,aucune,oui
+verne2-p040,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,40,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p40.png,303,prose,aucune,oui
+verne2-p060,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,60,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p60.png,246,prose,aucune,non
+verne2-p080,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,80,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p80.png,278,prose,aucune,non
+verne2-p100,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,100,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p100.png,255,prose,aucune,non
+verne2-p120,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,120,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p120.png,279,prose,aucune,non
+verne2-p140,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,140,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p140.png,306,prose,aucune,non
+verne2-p160,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,160,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p160.png,267,planche_illustree,aucune,oui
+verne2-p180,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,180,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p180.png,248,lexique_2_colonnes,aucune,oui
+verne2-p200,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,200,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p200.png,254,lexique_2_colonnes,aucune,oui
+verne2-p210,Vingt mille lieues sous les mers (1902),vingtmillelieu00vern,fra,210,work/r44/reel/verne2.pdf,work/r44/reel/verne2-p210.png,250,lexique_2_colonnes,aucune,non
+germinal-p040,Germinal (1900),germinal02zola,fra,40,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p40.png,317,prose,aucune,non
+germinal-p060,Germinal (1900),germinal02zola,fra,60,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p60.png,324,prose,aucune,non
+germinal-p080,Germinal (1900),germinal02zola,fra,80,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p80.png,218,prose,aucune,oui
+germinal-p100,Germinal (1900),germinal02zola,fra,100,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p100.png,325,prose,aucune,non
+germinal-p120,Germinal (1900),germinal02zola,fra,120,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p120.png,343,prose,aucune,non
+germinal-p140,Germinal (1900),germinal02zola,fra,140,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p140.png,210,prose,aucune,oui
+germinal-p160,Germinal (1900),germinal02zola,fra,160,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p160.png,332,prose,aucune,non
+germinal-p180,Germinal (1900),germinal02zola,fra,180,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p180.png,333,prose,aucune,oui
+germinal-p200,Germinal (1900),germinal02zola,fra,200,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p200.png,325,prose,aucune,non
+germinal-p220,Germinal (1900),germinal02zola,fra,220,work/r44/reel/germinal.pdf,work/r44/reel/germinal-p220.png,344,prose,aucune,non

@@ -1,0 +1,943 @@
+{
+ "schema": "drave.n2-plongement",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N — N2 plongement neuronal (première mesure bornée)",
+ "dispositif": {
+  "modele": "drave-n0 q28 (NativeModel, octets, 142 M, d_model=896, 6 blocs, fenêtre locale 256, 2 pas de pensée contractante)",
+  "sortie_pooled": "forward()['thought'] (B, S, 896) ; comparaison dernier jeton réel vs moyenne des états réels ; similarité cosinus",
+  "serialisation": "fait = RSN1|role=forme>cible ; requête = RSNQ|demande|role=valeur|profondeur=N ; phrase/compact = corpus brut",
+  "baseline": "TF-IDF mots (IDF documents, tf brut, cosinus), réimplémenté sans sklearn",
+  "controles": "hasard analytique (classement uniforme), 20 permutations des étiquettes de documents (graine 0), noyau symbolique",
+  "entrainement": "aucun (inférence seule, sans gradient)",
+  "graine": 0
+ },
+ "taches": {
+  "gold_requete_rsn_fait": {
+   "description": "requête RSN canonique (RSNQ|demande|filtres) → fait RSN unique (RSN1|role=forme>cible)",
+   "n_requetes": 25,
+   "n_docs": 34,
+   "n_multi_cibles": 2,
+   "cles_pertinentes": [
+    1,
+    2,
+    3
+   ]
+  },
+  "gold_question_fait": {
+   "description": "question naturelle du gold → fait RSN unique (RSN1|role=forme>cible)",
+   "n_requetes": 21,
+   "n_docs": 34,
+   "n_multi_cibles": 1,
+   "cles_pertinentes": [
+    1,
+    2
+   ]
+  },
+  "reel61_texte_rsn": {
+   "description": "phrase réelle (test_reel_64) → son compact RSN1 (61 candidats)",
+   "n_requetes": 61,
+   "n_docs": 61,
+   "n_multi_cibles": 0,
+   "cles_pertinentes": [
+    1
+   ]
+  },
+  "naturel300_texte_rsn": {
+   "description": "phrase littéraire tenue (corpus_naturel/test) → son compact RSN1 (300 candidats)",
+   "n_requetes": 300,
+   "n_docs": 300,
+   "n_multi_cibles": 0,
+   "cles_pertinentes": [
+    1
+   ]
+  }
+ },
+ "symbolique": {
+  "gold_requetes": {
+   "exact": 29,
+   "n": 29,
+   "taux": 1.0
+  },
+  "holdout_questions": {
+   "exact": 20,
+   "n": 20,
+   "taux": 1.0
+  },
+  "holdout_chaines": {
+   "exact": 3,
+   "n": 3,
+   "taux": 1.0
+  }
+ },
+ "baseline_tfidf": {
+  "gold_requete_rsn_fait": {
+   "methode": "tfidf_mots",
+   "n": 25,
+   "m": 34,
+   "top1": 0.08,
+   "top5": 0.6,
+   "mrr": 0.3462,
+   "hasard": {
+    "n": 25,
+    "m": 34,
+    "top1": 0.0329,
+    "top5": 0.1619,
+    "mrr": 0.1288
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.04,
+    "top1_ecart_type": 0.0335,
+    "top5": 0.174,
+    "top5_ecart_type": 0.0623,
+    "mrr": 0.1364,
+    "mrr_ecart_type": 0.037
+   }
+  },
+  "gold_question_fait": {
+   "methode": "tfidf_mots",
+   "n": 21,
+   "m": 34,
+   "top1": 0.0,
+   "top5": 0.8571,
+   "mrr": 0.3088,
+   "hasard": {
+    "n": 21,
+    "m": 34,
+    "top1": 0.0308,
+    "top5": 0.1532,
+    "mrr": 0.1244
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0381,
+    "top1_ecart_type": 0.0323,
+    "top5": 0.1714,
+    "top5_ecart_type": 0.0896,
+    "mrr": 0.1328,
+    "mrr_ecart_type": 0.0421
+   }
+  },
+  "reel61_texte_rsn": {
+   "methode": "tfidf_mots",
+   "n": 61,
+   "m": 61,
+   "top1": 0.9836,
+   "top5": 1.0,
+   "mrr": 0.9918,
+   "hasard": {
+    "n": 61,
+    "m": 61,
+    "top1": 0.0164,
+    "top5": 0.082,
+    "mrr": 0.077
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0156,
+    "top1_ecart_type": 0.0176,
+    "top5": 0.0697,
+    "top5_ecart_type": 0.0311,
+    "mrr": 0.0735,
+    "mrr_ecart_type": 0.0184
+   }
+  },
+  "naturel300_texte_rsn": {
+   "methode": "tfidf_mots",
+   "n": 300,
+   "m": 300,
+   "top1": 1.0,
+   "top5": 1.0,
+   "mrr": 1.0,
+   "hasard": {
+    "n": 300,
+    "m": 300,
+    "top1": 0.0033,
+    "top5": 0.0167,
+    "mrr": 0.0209
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0032,
+    "top1_ecart_type": 0.004,
+    "top5": 0.0168,
+    "top5_ecart_type": 0.0059,
+    "mrr": 0.0211,
+    "mrr_ecart_type": 0.0044
+   }
+  }
+ },
+ "checkpoints": {
+  "q28_base": {
+   "checkpoint": "q28_base",
+   "chemin": "work/nuit-26-11/q28.pt",
+   "parametres": 141935400,
+   "config": {
+    "d_model": 896,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "window": 256,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "rsn_dim": 120
+   },
+   "sha256": "eb9606b1e51b8446f5bd24498437ae9c0d17595182d0c34883a1b720ec5ec52e",
+   "taille_octets": 567776365,
+   "dispositif": "cuda:1",
+   "n_textes_uniques": 802,
+   "max_octets_entree": 183,
+   "duree_inference_s": 8.07,
+   "resultats": [
+    {
+     "tache": "gold_requete_rsn_fait",
+     "methode": "dernier",
+     "n": 25,
+     "m": 34,
+     "top1": 0.28,
+     "top5": 0.8,
+     "mrr": 0.5063,
+     "hasard": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.0329,
+      "top5": 0.1619,
+      "mrr": 0.1288
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.042,
+      "top1_ecart_type": 0.0368,
+      "top5": 0.15,
+      "top5_ecart_type": 0.0504,
+      "mrr": 0.1315,
+      "mrr_ecart_type": 0.0338
+     }
+    },
+    {
+     "tache": "gold_requete_rsn_fait",
+     "methode": "moyenne",
+     "n": 25,
+     "m": 34,
+     "top1": 0.08,
+     "top5": 0.32,
+     "mrr": 0.2141,
+     "hasard": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.0329,
+      "top5": 0.1619,
+      "mrr": 0.1288
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.038,
+      "top1_ecart_type": 0.0322,
+      "top5": 0.18,
+      "top5_ecart_type": 0.0721,
+      "mrr": 0.1341,
+      "mrr_ecart_type": 0.037
+     }
+    },
+    {
+     "tache": "gold_question_fait",
+     "methode": "dernier",
+     "n": 21,
+     "m": 34,
+     "top1": 0.0476,
+     "top5": 0.1429,
+     "mrr": 0.1339,
+     "hasard": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0308,
+      "top5": 0.1532,
+      "mrr": 0.1244
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0286,
+      "top1_ecart_type": 0.0278,
+      "top5": 0.1476,
+      "top5_ecart_type": 0.0705,
+      "mrr": 0.1214,
+      "mrr_ecart_type": 0.0303
+     }
+    },
+    {
+     "tache": "gold_question_fait",
+     "methode": "moyenne",
+     "n": 21,
+     "m": 34,
+     "top1": 0.0952,
+     "top5": 0.2857,
+     "mrr": 0.2065,
+     "hasard": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0308,
+      "top5": 0.1532,
+      "mrr": 0.1244
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0357,
+      "top1_ecart_type": 0.0449,
+      "top5": 0.1548,
+      "top5_ecart_type": 0.0736,
+      "mrr": 0.1305,
+      "mrr_ecart_type": 0.0433
+     }
+    },
+    {
+     "tache": "reel61_texte_rsn",
+     "methode": "dernier",
+     "n": 61,
+     "m": 61,
+     "top1": 0.0328,
+     "top5": 0.1311,
+     "mrr": 0.1088,
+     "hasard": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.077
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0156,
+      "top1_ecart_type": 0.011,
+      "top5": 0.0869,
+      "top5_ecart_type": 0.028,
+      "mrr": 0.0771,
+      "mrr_ecart_type": 0.0099
+     }
+    },
+    {
+     "tache": "reel61_texte_rsn",
+     "methode": "moyenne",
+     "n": 61,
+     "m": 61,
+     "top1": 0.1639,
+     "top5": 0.4098,
+     "mrr": 0.2827,
+     "hasard": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.077
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.009,
+      "top1_ecart_type": 0.011,
+      "top5": 0.0836,
+      "top5_ecart_type": 0.0225,
+      "mrr": 0.0741,
+      "mrr_ecart_type": 0.0116
+     }
+    },
+    {
+     "tache": "naturel300_texte_rsn",
+     "methode": "dernier",
+     "n": 300,
+     "m": 300,
+     "top1": 0.01,
+     "top5": 0.0267,
+     "mrr": 0.0307,
+     "hasard": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0167,
+      "mrr": 0.0209
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0028,
+      "top1_ecart_type": 0.0019,
+      "top5": 0.0183,
+      "top5_ecart_type": 0.0051,
+      "mrr": 0.0213,
+      "mrr_ecart_type": 0.0025
+     }
+    },
+    {
+     "tache": "naturel300_texte_rsn",
+     "methode": "moyenne",
+     "n": 300,
+     "m": 300,
+     "top1": 0.08,
+     "top5": 0.16,
+     "mrr": 0.1298,
+     "hasard": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0167,
+      "mrr": 0.0209
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.004,
+      "top1_ecart_type": 0.0027,
+      "top5": 0.016,
+      "top5_ecart_type": 0.0057,
+      "mrr": 0.0211,
+      "mrr_ecart_type": 0.0028
+     }
+    }
+   ]
+  },
+  "q28_gabarits_16k": {
+   "checkpoint": "q28_gabarits_16k",
+   "chemin": "work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt",
+   "parametres": 141935400,
+   "config": {
+    "d_model": 896,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "window": 256,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "rsn_dim": 120
+   },
+   "sha256": "05674880f16cad0e49726ee2a116ce021192a1346a97569bd882f193ff02b57c",
+   "taille_octets": 567786439,
+   "dispositif": "cuda:1",
+   "n_textes_uniques": 802,
+   "max_octets_entree": 183,
+   "duree_inference_s": 7.82,
+   "resultats": [
+    {
+     "tache": "gold_requete_rsn_fait",
+     "methode": "dernier",
+     "n": 25,
+     "m": 34,
+     "top1": 0.44,
+     "top5": 0.68,
+     "mrr": 0.5737,
+     "hasard": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.0329,
+      "top5": 0.1619,
+      "mrr": 0.1288
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.028,
+      "top1_ecart_type": 0.0312,
+      "top5": 0.168,
+      "top5_ecart_type": 0.0676,
+      "mrr": 0.128,
+      "mrr_ecart_type": 0.0336
+     }
+    },
+    {
+     "tache": "gold_requete_rsn_fait",
+     "methode": "moyenne",
+     "n": 25,
+     "m": 34,
+     "top1": 0.12,
+     "top5": 0.2,
+     "mrr": 0.2235,
+     "hasard": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.0329,
+      "top5": 0.1619,
+      "mrr": 0.1288
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.028,
+      "top1_ecart_type": 0.0337,
+      "top5": 0.182,
+      "top5_ecart_type": 0.0774,
+      "mrr": 0.1318,
+      "mrr_ecart_type": 0.0353
+     }
+    },
+    {
+     "tache": "gold_question_fait",
+     "methode": "dernier",
+     "n": 21,
+     "m": 34,
+     "top1": 0.0,
+     "top5": 0.2381,
+     "mrr": 0.1319,
+     "hasard": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0308,
+      "top5": 0.1532,
+      "mrr": 0.1244
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0333,
+      "top1_ecart_type": 0.0372,
+      "top5": 0.1619,
+      "top5_ecart_type": 0.0663,
+      "mrr": 0.1274,
+      "mrr_ecart_type": 0.0368
+     }
+    },
+    {
+     "tache": "gold_question_fait",
+     "methode": "moyenne",
+     "n": 21,
+     "m": 34,
+     "top1": 0.0952,
+     "top5": 0.1905,
+     "mrr": 0.1825,
+     "hasard": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0308,
+      "top5": 0.1532,
+      "mrr": 0.1244
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0381,
+      "top1_ecart_type": 0.0356,
+      "top5": 0.1786,
+      "top5_ecart_type": 0.0688,
+      "mrr": 0.1328,
+      "mrr_ecart_type": 0.0324
+     }
+    },
+    {
+     "tache": "reel61_texte_rsn",
+     "methode": "dernier",
+     "n": 61,
+     "m": 61,
+     "top1": 0.0492,
+     "top5": 0.1639,
+     "mrr": 0.1217,
+     "hasard": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.077
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0156,
+      "top1_ecart_type": 0.0183,
+      "top5": 0.0779,
+      "top5_ecart_type": 0.0279,
+      "mrr": 0.0742,
+      "mrr_ecart_type": 0.0181
+     }
+    },
+    {
+     "tache": "reel61_texte_rsn",
+     "methode": "moyenne",
+     "n": 61,
+     "m": 61,
+     "top1": 0.377,
+     "top5": 0.6066,
+     "mrr": 0.4938,
+     "hasard": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.077
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0197,
+      "top1_ecart_type": 0.0143,
+      "top5": 0.0877,
+      "top5_ecart_type": 0.0321,
+      "mrr": 0.0789,
+      "mrr_ecart_type": 0.0144
+     }
+    },
+    {
+     "tache": "naturel300_texte_rsn",
+     "methode": "dernier",
+     "n": 300,
+     "m": 300,
+     "top1": 0.0033,
+     "top5": 0.03,
+     "mrr": 0.0264,
+     "hasard": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0167,
+      "mrr": 0.0209
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0022,
+      "top1_ecart_type": 0.0026,
+      "top5": 0.0157,
+      "top5_ecart_type": 0.0064,
+      "mrr": 0.0199,
+      "mrr_ecart_type": 0.0026
+     }
+    },
+    {
+     "tache": "naturel300_texte_rsn",
+     "methode": "moyenne",
+     "n": 300,
+     "m": 300,
+     "top1": 0.16,
+     "top5": 0.29,
+     "mrr": 0.2319,
+     "hasard": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0167,
+      "mrr": 0.0209
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0042,
+      "top1_ecart_type": 0.0036,
+      "top5": 0.0188,
+      "top5_ecart_type": 0.0072,
+      "mrr": 0.0217,
+      "mrr_ecart_type": 0.0038
+     }
+    }
+   ]
+  },
+  "q28_nat_mix_16k": {
+   "checkpoint": "q28_nat_mix_16k",
+   "chemin": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt",
+   "parametres": 141935400,
+   "config": {
+    "d_model": 896,
+    "n_blocks": 6,
+    "n_heads": 4,
+    "window": 256,
+    "max_pos": 2048,
+    "thought_steps": 2,
+    "rsn_dim": 120
+   },
+   "sha256": "6db2a2a5a5743683807f30963d55c31d756c1cac7fb4d3c7864087f07e643252",
+   "taille_octets": 567787966,
+   "dispositif": "cuda:1",
+   "n_textes_uniques": 802,
+   "max_octets_entree": 183,
+   "duree_inference_s": 7.88,
+   "resultats": [
+    {
+     "tache": "gold_requete_rsn_fait",
+     "methode": "dernier",
+     "n": 25,
+     "m": 34,
+     "top1": 0.32,
+     "top5": 0.6,
+     "mrr": 0.4676,
+     "hasard": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.0329,
+      "top5": 0.1619,
+      "mrr": 0.1288
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.046,
+      "top1_ecart_type": 0.0405,
+      "top5": 0.172,
+      "top5_ecart_type": 0.0581,
+      "mrr": 0.1409,
+      "mrr_ecart_type": 0.0385
+     }
+    },
+    {
+     "tache": "gold_requete_rsn_fait",
+     "methode": "moyenne",
+     "n": 25,
+     "m": 34,
+     "top1": 0.12,
+     "top5": 0.36,
+     "mrr": 0.235,
+     "hasard": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.0329,
+      "top5": 0.1619,
+      "mrr": 0.1288
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.028,
+      "top1_ecart_type": 0.0256,
+      "top5": 0.176,
+      "top5_ecart_type": 0.0557,
+      "mrr": 0.1271,
+      "mrr_ecart_type": 0.021
+     }
+    },
+    {
+     "tache": "gold_question_fait",
+     "methode": "dernier",
+     "n": 21,
+     "m": 34,
+     "top1": 0.0476,
+     "top5": 0.1429,
+     "mrr": 0.1271,
+     "hasard": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0308,
+      "top5": 0.1532,
+      "mrr": 0.1244
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.019,
+      "top1_ecart_type": 0.0316,
+      "top5": 0.1214,
+      "top5_ecart_type": 0.0611,
+      "mrr": 0.1095,
+      "mrr_ecart_type": 0.0275
+     }
+    },
+    {
+     "tache": "gold_question_fait",
+     "methode": "moyenne",
+     "n": 21,
+     "m": 34,
+     "top1": 0.0952,
+     "top5": 0.2381,
+     "mrr": 0.2044,
+     "hasard": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0308,
+      "top5": 0.1532,
+      "mrr": 0.1244
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.05,
+      "top1_ecart_type": 0.051,
+      "top5": 0.1762,
+      "top5_ecart_type": 0.0798,
+      "mrr": 0.142,
+      "mrr_ecart_type": 0.0454
+     }
+    },
+    {
+     "tache": "reel61_texte_rsn",
+     "methode": "dernier",
+     "n": 61,
+     "m": 61,
+     "top1": 0.0164,
+     "top5": 0.1311,
+     "mrr": 0.0927,
+     "hasard": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.077
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0197,
+      "top1_ecart_type": 0.0191,
+      "top5": 0.0852,
+      "top5_ecart_type": 0.0267,
+      "mrr": 0.0807,
+      "mrr_ecart_type": 0.0151
+     }
+    },
+    {
+     "tache": "reel61_texte_rsn",
+     "methode": "moyenne",
+     "n": 61,
+     "m": 61,
+     "top1": 0.3115,
+     "top5": 0.541,
+     "mrr": 0.4247,
+     "hasard": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.077
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0123,
+      "top1_ecart_type": 0.0126,
+      "top5": 0.0779,
+      "top5_ecart_type": 0.0264,
+      "mrr": 0.0745,
+      "mrr_ecart_type": 0.0127
+     }
+    },
+    {
+     "tache": "naturel300_texte_rsn",
+     "methode": "dernier",
+     "n": 300,
+     "m": 300,
+     "top1": 0.01,
+     "top5": 0.0333,
+     "mrr": 0.0301,
+     "hasard": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0167,
+      "mrr": 0.0209
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.0043,
+      "top1_ecart_type": 0.0032,
+      "top5": 0.0165,
+      "top5_ecart_type": 0.0073,
+      "mrr": 0.0218,
+      "mrr_ecart_type": 0.0037
+     }
+    },
+    {
+     "tache": "naturel300_texte_rsn",
+     "methode": "moyenne",
+     "n": 300,
+     "m": 300,
+     "top1": 0.18,
+     "top5": 0.38,
+     "mrr": 0.2741,
+     "hasard": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0167,
+      "mrr": 0.0209
+     },
+     "permute": {
+      "tirages": 20,
+      "graine": 0,
+      "top1": 0.002,
+      "top1_ecart_type": 0.0024,
+      "top5": 0.0162,
+      "top5_ecart_type": 0.009,
+      "mrr": 0.0199,
+      "mrr_ecart_type": 0.0039
+     }
+    }
+   ]
+  }
+ },
+ "duree_totale_s": 50.6,
+ "meilleur_neuronal": {
+  "gold_requete_rsn_fait": {
+   "checkpoint": "q28_gabarits_16k",
+   "methode": "dernier",
+   "top1": 0.44,
+   "top5": 0.68,
+   "mrr": 0.5737,
+   "hasard_top1": 0.0329,
+   "hasard_mrr": 0.1288,
+   "permute_top1": 0.028,
+   "permute_mrr": 0.128,
+   "baseline_tfidf_top1": 0.08,
+   "baseline_tfidf_top5": 0.6,
+   "baseline_tfidf_mrr": 0.3462
+  },
+  "gold_question_fait": {
+   "checkpoint": "q28_base",
+   "methode": "moyenne",
+   "top1": 0.0952,
+   "top5": 0.2857,
+   "mrr": 0.2065,
+   "hasard_top1": 0.0308,
+   "hasard_mrr": 0.1244,
+   "permute_top1": 0.0357,
+   "permute_mrr": 0.1305,
+   "baseline_tfidf_top1": 0.0,
+   "baseline_tfidf_top5": 0.8571,
+   "baseline_tfidf_mrr": 0.3088
+  },
+  "reel61_texte_rsn": {
+   "checkpoint": "q28_gabarits_16k",
+   "methode": "moyenne",
+   "top1": 0.377,
+   "top5": 0.6066,
+   "mrr": 0.4938,
+   "hasard_top1": 0.0164,
+   "hasard_mrr": 0.077,
+   "permute_top1": 0.0197,
+   "permute_mrr": 0.0789,
+   "baseline_tfidf_top1": 0.9836,
+   "baseline_tfidf_top5": 1.0,
+   "baseline_tfidf_mrr": 0.9918
+  },
+  "naturel300_texte_rsn": {
+   "checkpoint": "q28_nat_mix_16k",
+   "methode": "moyenne",
+   "top1": 0.18,
+   "top5": 0.38,
+   "mrr": 0.2741,
+   "hasard_top1": 0.0033,
+   "hasard_mrr": 0.0209,
+   "permute_top1": 0.002,
+   "permute_mrr": 0.0199,
+   "baseline_tfidf_top1": 1.0,
+   "baseline_tfidf_top5": 1.0,
+   "baseline_tfidf_mrr": 1.0
+  }
+ },
+ "verdict": "⚠️ Signal neuronal faible mais réel, non exploitable en l'état : le plongement cosinus brut des états cachés q28 (sortie thought, pooling dernier/moyenne) dépasse le hasard et le contrôle permuté sur les 4 tâches, et le SFT améliore le retrieval texte→RSN (moyenne : reel61 top-1 0,164→0,377, MRR 0,283→0,494 ; naturel300 top-1 0,080→0,180, MRR 0,130→0,274). Mais il reste très loin de la baseline TF-IDF sur texte→RSN (reel61 0,984/0,992 ; naturel300 1,000/1,000) et proche du hasard sur question naturelle→fait (top-1 max 0,095 vs hasard 0,031 ; MRR 0,206 vs 0,124 ; TF-IDF MRR 0,309). Seule exception favorable : requête RSN→fait avec pooling dernier jeton et SFT gabarits (top-1 0,440, MRR 0,574 contre TF-IDF 0,080/0,346 et hasard 0,033/0,129), qui peut refléter un appariement lexical/positionnel de la sérialisation plutôt qu'une sémantique N2. Le noyau symbolique reste à 100 % (gold 29/29, holdout 20/20, chaînes 3/3). Conclusion : piste N2 neuronale non réfutée mais non validée ; ne pas l'intégrer au noyau, prochaine étape = probe/projection entraînée ou objectif contrastif dédié sur split tenu.",
+ "limites": [
+  "Effectifs faibles (n=25 requêtes gold, 21 questions, 61 phrases réelles ; 34/61 candidats) : variance d'échantillonnage importante, pas d'intervalle de confiance ni de test de significativité.",
+  "Sérialisation choisie par nous (RSNQ|demande|filtres ; RSN1|role=forme>cible), non vue pour RSNQ à l'entraînement ; le pool 'dernier jeton' peut capter une similarité de suffixe/role partagée avec les faits, et la baseline TF-IDF sac-de-mots ignore l'ordre (elle sous-estime peut-être le signal positionnel).",
+  "Un seul pooling cosinus brut de la sortie thought ; ni états intermédiaires (local/early), ni tête head_rsn (120 d), ni état pré-pensée, ni probe/projection entraînée : on ne mesure pas l'accessibilité linéaire de l'information, seulement l'alignement cosinus natif.",
+  "Fenêtre locale 256 octets : tous les textes évalués font <=183 octets (aucune troncature), mais un fait/requête plus long perdrait ses premiers octets au pooling du dernier jeton.",
+  "Comparaison des checkpoints confondée avec les données SFT (q28_nat_mix_16k est initialisé depuis q28_gabarits_16k) ; q28_base est un contrôle pré-entraîné, pas un contrôle aléatoire.",
+  "Requêtes/questions sans réponse (4 requêtes, 3 questions gold) exclues du retrieval : aucune détection de 'pas de réponse' n'est mesurée ; 2 requêtes gold ont plusieurs faits pertinents.",
+  "Corpus naturels supposés tenus (test_reel_64 exclu du train, corpus_naturel/test séparé), mais un recouvrement de pré-entraînement wiki/littéraire ne peut être totalement exclu ; cibles RSN synthétiques générées par le N1 classique.",
+  "Mesure d'entrée seule (similarité) sans mesure de sortie (génération/restitution) ; inférence GPU partagée (cuda:1, GPU occupés à 99 %), résultats non vérifiés bit-à-bit sur un second run."
+ ],
+ "recommandation": [
+  "Ne pas intégrer ce plongement naïf dans le noyau ni dans N3 ; garder le N2/N3 symbolique comme référence exacte (100 % gold/holdout/chaînes).",
+  "Tester d'abord si l'information est linéairement accessible : probe ridge/MLP léger sur les états poolés (ou head_rsn) entraîné sur les splits train existants (corpus_naturel_grand/train_mix, corpus_grand/train), évalué à l'identique sur reel61/naturel300/gold/holdout.",
+  "Si la probe confirme un signal, entraîner un objectif contrastif dédié (paires phrase↔RSN1, requête↔fait, négatifs durs, split tenu) ou une projection N2 supervisée ; sinon nommer le négatif 'plongement cosinus natif insuffisant' et réorienter vers des représentations dédiées.",
+  "Élargir les jeux de retrieval (candidats plus nombreux, requêtes multi-sauts, questions sans réponse) et ajouter une baseline char n-grammes/ordre pour distinguer similarité lexicale positionnelle et sémantique."
+ ]
+}

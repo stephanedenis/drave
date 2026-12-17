@@ -73,7 +73,7 @@ const CLES_SI: &[&str] = &["kind", "seuil"];
 const CLES_RSN: &[&str] = &["schema", "version", "ports", "blocs"];
 const CLES_RSN_PORT: &[&str] = &["nom", "type", "bloc"];
 const CLES_RSN_BLOC: &[&str] = &["id", "kind"];
-pub const RSN_KINDS: &[&str] = &["identite", "flou"];
+pub const RSN_KINDS: &[&str] = &["identite", "flou", "preuve"];
 pub const IMPLS_CONNUES: &[&str] = &["defaut", "bloque", "flou", "court"];
 
 fn cles_fermees(ou: &str, obj: &Json, connues: &[&str]) -> Result<(), ErreurDrvm> {
@@ -755,6 +755,13 @@ mod tests {
         std::fs::write(&d, entete(VERSION, &manifeste_avec_rsn(rsn_ok))).unwrap();
         Drvm::open(&d).expect("section rsn valide");
         let _ = std::fs::remove_file(&d);
+
+        // N6.6f : le kind `preuve` est déclarable par la section rsn
+        let d_p = std::env::temp_dir().join("drave_drvm_rsn_preuve.bin");
+        let rsn_preuve = r#"{"schema":"RSN","version":0,"ports":[],"blocs":[{"id":"identite","kind":"identite"},{"id":"flou","kind":"flou"},{"id":"preuve","kind":"preuve"}]}"#;
+        std::fs::write(&d_p, entete(VERSION, &manifeste_avec_rsn(rsn_preuve))).unwrap();
+        Drvm::open(&d_p).expect("bloc preuve déclarable");
+        let _ = std::fs::remove_file(&d_p);
 
         // sans section rsn : manifeste toujours valide
         let d2 = std::env::temp_dir().join("drave_drvm_sans_rsn.bin");

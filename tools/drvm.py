@@ -57,7 +57,7 @@ CLES_SI = frozenset({"kind", "seuil"})
 CLES_RSN = frozenset({"schema", "version", "ports", "blocs"})
 CLES_RSN_PORT = frozenset({"nom", "type", "bloc"})
 CLES_RSN_BLOC = frozenset({"id", "kind"})
-RSN_KINDS = frozenset({"identite", "flou"})
+RSN_KINDS = frozenset({"identite", "flou", "preuve"})
 
 # Les profils d'implémentation d'un bloc. Le NOM est public (il est dans le
 # manifeste, donc dans le hash, donc dans la trace) ; l'ALGORITHME est privé.

@@ -7,12 +7,12 @@
 | Identifiant | `8bc9d9b6-4494-48ab-8c5a-b299153a0bc8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:28 |
-| Durée | 0.3 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 23 |
-| Appels d'outils | 31 |
-| Fichiers touchés | 2 |
-| Commandes | 17 |
+| Messages | 39 |
+| Appels d'outils | 48 |
+| Fichiers touchés | 3 |
+| Commandes | 25 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4834 caractères tronqués]
 
-*31 appels d'outils.* Actions notables :
+*48 appels d'outils.* Actions notables :
 
 - bash — List palier1 reports, tools and checkpoints
 - read
@@ -41,11 +41,37 @@
 - bash — Check Python environments and test conventions
 - bash — Check pytest availability and bloc imports
 - bash — Check bloc imports and Heuristique under system python
-- … et 7 autres
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ Attente de fin des contrôles et de la référence 34 M
+⏵ Clôture : livrables v4, verdicts et limites
+
+**Livrables créés**
+- `tools/banc_palier1_critere_v4.py` (nouveau banc v4 : `--graines`, `--modeles`, `--device`, `--controles`, chargeur RoPE, sorties brutes hex/sha256/texte)
+- `tools/tests/test_banc_palier1_v4.py` — 14 tests CPU, **14/14 OK** (unittest + pytest)
+- `reports/palier1-critere-v4-confirmation.json` — sha256 `8895cab7…a07d`, 341 207 o
+- `reports/rapport-palier1-critere-v4-confirmation.md`
+- `work/palier1-v4/` : logs de confirmation, `repro-q28.json`, `reproductibilite.json`, `porte-n2-chantier.log`
+
+**R1–R4 et décision A (25 sorties : 5 prompts × graines 2026/2718/31415/1618/4242)**
+
+| modèle / contrôle | R1 UTF-8 | R2 V14 (min graine) | R3 boucles ; trigr max | R4 GV min | A v4 |
+|---|---|---|---|---|---|
+| q28_142m | ❌ 24/25 | ✅ 0,6786 (0,6111) | ❌ 2/25=8 % ; **4** | ✅ 4/5 | **refusé** (R1,R3) |
+| 142m_rope_8k | ✅ 25/25 | ❌ 0,1139 (0,0717) | ❌ 13/25=52 % ; **60** | ✅ 4/5 | **refusé** (R2,R3) |
+| palier1_73m | ❌ 23/25 | ✅ 0,6299 (0,5359) | ❌ 11/25=44 % ; 9 | ❌ 3/5 | **refusé** |
+| reference_34m (absolu v3) | ✅ 25/25 | ❌ 0,0586 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** (R2) |
+| reference_34m_rope | ✅ 25/25 | ❌ 0,0920 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** (R2) |
+| contrôle aléatoire | ❌ 0/25 | ❌ 0,0000 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** |
+| contrôle unigramme | ❌ 0/25 | ❌ 0,0106 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** |
+
+**Décisions et points clés**
+- **Aucun candidat ne passe A** ; falsification n° 3 de v4 déclenchée (q28 échoue sur les nouvelles graines, R1 troncature à 200 o + R3 trigramme 4 indépendant). Seuils non modifiés (JSON v4 `9c23e044…` vérifié).
+- **B échoue** : re-vérifiée porte N2 mode chantier (code 1 attendu) → val **2,6835** (= val_bis), test 2,7368, permutation 2113,0265, manque **0,1835** à 2,5. **Palier 1 NON validé**.
+- **Reproductibilité** : 2e exécution q28 indépendante → **25/25 sorties identiques octet pour octet**, décisions identiques.
+- **Limite de chargeur** : `mix1024-60k.pt` (34 M) est un checkpoint **RoPE** (sidecar + `entrainer_rope.py`) chargé en absolu en v3/v4 ; au chargeur correct V14 = 0,0920 au lieu de 0,0586, mais refus R2 dans les deux cas — verdict inchangé, chiffres 34 M v3/v4 à corriger dans la documentation future.
+- Aucun fichier protégé modifié, aucun git add/commit/push, aucun processus tué.
 
 ## 3. Travail accompli
 
@@ -55,6 +81,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/banc_palier1_critere_v4.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_banc_palier1_v4.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-palier1-critere-v4-confirmation.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -75,6 +102,14 @@
 - **T1** Run v4 bench CPU tests with unittest and pytest
 - **T1** Verify metric parity and RoPE loader on GPU 1
 - **T1** Run full v4 confirmation bench on GPU 1
+- **T1** Summarize confirmation results and failure details
+- **T1** Run q28 again for reproducibility check
+- **T1** Extract hashes, failure lines and per-seed stats
+- **T1** Compare runs and inject reproducibility into report JSON
+- **T1** Run N2 gate in chantier mode on GPU 1
+- **T1** Inject B verification and rerun CPU tests
+- **T1** Check system date and JSON timestamps
+- **T1** Validate deliverables and check git status
 
 ## 4. Mesures et résultats marquants
 

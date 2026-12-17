@@ -1,0 +1,47 @@
+{
+ "schema": "drave.n1-neural-adapter",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N — adaptateur N1Neural + repli",
+ "tests": {
+  "test_n1_neural_adapter": "8/8 sans GPU",
+  "test_modele_natif_3_niveaux": "22/22",
+  "holdout": "20/20 + 3/3 chaînes",
+  "test_n1_neural_rsn": "6/6"
+ },
+ "mesures": {
+  "reel61_160": {
+   "n": 61,
+   "voies_neurale": 61,
+   "voies_classique": 0,
+   "parse": "61/61",
+   "exact": 9,
+   "exact_taux": 0.1475,
+   "f1": 0.4308,
+   "contexte_valide": "153/153"
+  },
+  "naturel30_160": {
+   "n": 30,
+   "voies_neurale": 28,
+   "voies_classique": 2,
+   "parse": "28/30",
+   "exact_neurale_seule": 2,
+   "f1_neurale_seule": 0.2887,
+   "f1_brut": 0.28,
+   "contexte_valide": "101/101"
+  },
+  "naturel30_280": {
+   "n": 30,
+   "voies_neurale": 30,
+   "voies_classique": 0,
+   "exact": 2,
+   "f1": 0.2718
+  }
+ },
+ "defaut_inchange": true,
+ "limites": [
+  "repli=reference par construction",
+  "qualite naturelle faible",
+  "span phrase entière"
+ ]
+}

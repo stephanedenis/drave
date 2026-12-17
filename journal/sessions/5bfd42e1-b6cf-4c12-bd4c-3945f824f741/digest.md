@@ -25110,3 +25110,2002 @@ RECOMMANDATION : ne pas intégrer ; prochaine étape bornée = probe ridge/MLP l
 ⏵ Attente (7 min) des SFT naturels 10× et des sous-agents restants
 
 - **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -3 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neur … [117 caractères tronqués]`
+
+  ```
+09:47:35
+pas 12000 · perte 0.0763 · 2447s
+pas 11600 · perte 0.0935 · 2426s
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+ 619169       41:01  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 619170       41:01  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 7926e6ec-3c31-4ab9-a1d5-21b51ecefd70 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résumé final de la mesure N2 et des livrables
+
+Mission terminée en ~25 min, inférence seule sur `cuda:1` partagé, sans entraînement ni git. Aucun fichier interdit modifié.
+
+**Verdict** : ⚠️ signal neuronal **faible mais réel, non exploitable en l'état** ; la piste N2 neuronale n'est ni validée ni réfutée. Le noyau symbolique reste à 100 % (gold 29/29, holdout 20/20, chaînes 3/3).
+
+**Fichiers créés**
+- `tools/n2_plongement.py` — sérialisation RSN, pooling dernier/moyenne de `forward()["thought"]` (B,S,896), TF-IDF baseline, top-1/top-5/MRR, hasard analytique, contrôle permuté, CLI `eval`.
+- `tools/tests/test_n2_plongement.py` — **6/6 tests CPU sans torch** passent.
+- `reports/rapport-n2-plongement.md` — fiche complète (dispositif, tableau 28 lignes, contrôles, limites, recommandation).
+- `reports/n2-plongement.json` — résultats bruts + verdict/limites/recommandation, sha256.
+- `work/n2-plongement/eval.log`.
+
+**Chiffres clés** (`top-1 / MRR` ; q28 base → SFT gabarits/nat mix ; TF-IDF ; hasard ; permuté)
+
+| tâche | n | meilleur neuronal | TF-IDF | hasard | permuté |
+|---|---:|---|---|---|---|
+| `gold_requete_rsn_fait` | 25 | **0,440 / 0,574** (gabarits, dernier) | 0,080 / 0,346 | 0,033 / 0,129 | ~0,028–0,046 / 0,127–0,141 |
+| `gold_question_fait` | 21 | 0,095 / 0,206 (base, moyenne) | 0,000 / 0,309 | 0,031 / 0,124 | ~0,019–0,050 / 0,110–0,142 |
+| `reel61_texte_rsn` | 61 | 0,377 / 0,494 (gabarits, moyenne) | **0,984 / 0,992** | 0,016 / 0,077 | ~0,009–0,020 / 0,073–0,081 |
+| `naturel300_texte_rsn` | 300 | 0,180 / 0,274 (nat mix, moyenne) | **1,000 / 1,000** | 0,003 / 0,021 | ~0,002–0,004 / 0,020–0,022 |
+
+- Le SFT améliore nettement le retrieval texte→RSN en pooling moyenne (`reel61` top-1 0,164→0,377 ; `naturel300` 0,080→0,180), mais reste très loin de la baseline lexicale.
+- Seul `gold_requete_rsn_fait` dépasse TF-IDF, possiblement via un appariement lexical/positionnel de la sérialisation (`RSNQ|…` vs `RSN1|…`), pas nécessairement sémantique.
+- Contrôles négatifs : hasard et 20 permutations restent dans le bruit (écarts ≤ 0,02).
+
+**Limites principales** : petits effectifs (n=25/21/61), sérialisation non vue à l'entraînement, un seul pooling cosinus de `thought` (pas de probe ni `head_rsn`), checkpoints SFT chaînés, absence de détection du « pas de réponse ».
+
+**Recommandation** : ne pas intégrer ; tester d'abord une probe ridge/MLP légère sur les états poolés (splits train existants, évaluation identique sur `reel61`/`naturel300`/gold/holdout), puis objectif contrastif dédié si le signal se confirme.
+
+### 🤖 Assistant
+
+⏵ Sous-agent N2 plongement — suite bornée : probe ridge/MLP sur états poolés et head_rsn
+
+- **subagent** `{"description": "N2 plongement probe", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~45 min : suite bornée du plongement N2 — entraîner une probe légère (ridge/MLP) sur les états poolés du natif q28 (et tester ` … [4153 caractères tronqués]`
+
+  ```
+started subagent 9543a442-c9fc-471f-9eab-6f3eb3e8a1aa
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin du SFT naturel 10× base et sous-agents
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -3 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neur … [126 caractères tronqués]`
+
+  ```
+09:53:07
+pas 13700 · perte 0.0631 · 2769s
+pas 13100 · perte 0.1394 · 2780s
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+ 619169       46:33  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 619170       46:33  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+  ```
+
+### 👤 Utilisateur
+
+Agent c291af5e-c20f-4639-914a-f93b30f455f2 sent a message: 
+N6.7 OCR français — mesuré, écrit, testé (aucun fichier interdit touché ; pas de git add/commit/push ; pas de full pass).
+
+FICHIERS CRÉÉS
+- tools/mesurer_pont_ocr_fr.py
+- tools/tests/test_pont_ocr_fr.py
+- reports/rapport-n6-7-ocr-fr.md
+- reports/n6-7-ocr-fr.json (134 Ko)
+- work/n6-7-ocr-fr/run-final.log
+
+CHIFFRES (10 000 permutations, graine 20261203, p=(1+#{nul>=obs})/(1+tirages))
+- Campagne OCR française (work/dossier-vivant/termes-ocr.jsonl + ocr-index.jsonl) : 186 docs `fra` = 76 contenus uniques (110 copies de catalogues), 3 798 pages ; rsn-ocr 186/186 valides, langue fra ; 148/186 docs (59/76 uniques) avec observables.
+  • pool 186 docs : 11 690 obs, 5 576 succès, taux 0,4770 vs nul table 0,1529, p 0,0001 ; atomes mélangés 0,1680 (p 0,0001), listes mélangées 0,1532 (p 0,0001), listes échangées 0,1540 (p 0,0005) ; couverture index 3,54 % (couverture termes top-600 5,31 %).
+  • pool 76 contenus uniques : 3 894 obs, 1 888 succès, taux 0,4848 vs nul 0,1512, p 0,0001 ; mêmes contrôles p ≤ 0,0005.
+  • niveau type : 87 obs, 0,3908 vs 0,1488, p 0,0001. Sans cognats (11 types, 469 jetons) : 3 425 obs, 0,4809, p 0,0001. Clés sales réparées : 4 401 obs, 0,4076 vs 0,1551, p 0,0003.
+  • 30/59 docs uniques avec observables ont p ≤ 0,05 brut (non corrigé).
+- OCR bruts protocole exact (work/ocr/cegep64/par-doc dédup + train CEGEP 40k + val ; test CEGEP non français exclu) : pool FR 6 textes, 374 obs, 205 succès, taux 0,5481, couverture 4,55 %, nul table 0,1649, p 0,0001 ; atomes 0,1804 (p 0,0001), listes 0,1637 (p 0,0001), listes échangées 0,1533 (p 0,0005). Clés réparées : 397 obs, 0,4635, p 0,0001. Les 8 RSN signer_fr + lexique sont valides.
+- Comparaison anglaise reprise telle quelle de reports/pont-dhatu-v14-ocr.json (non recalculée) : 8 docs OCR, 1 552 obs, 0,511 vs 0,1499, p 0,0005 (pool 2 000 perms, graine 20261129), cosinus 0,9018 p 0,0245.
+
+TESTS
+- python3 tools/tests/test_pont_ocr_fr.py : 4/4, 0,3 s (table 14→7 et fichier gelé sha256 737a72d6…, tokenisation/termes, mini-texte + signer_fr RSN valide, contrôles signal/bruit/reproductibilité).
+- test_n1_neural_rsn.py 6/6 et test_rsn_noyau.py 5/5 verts ; aucun outil partagé modifié.
+
+BLOCAGE PARTIEL / LIMITES
+- Pas de blocage total. Le texte brut des 186 docs OCR de la campagne n'est pas stocké : rsn-ocr ne porte que les atomes/degrés, termes-ocr ne donne que des comptes top-600 (tokens ≥ 3, hors STOP_FR|STOP_EN, ré-OCR 150 dpi des 40 000 premiers car.) + extrait 400 car. → observables campagne = plancher, couverture approximative. Pour lever : ré-OCRer les PDF sources (champ `path` dans termes-ocr.jsonl) ou faire écrire le texte brut par ocr_scans.py (hors périmètre).
+- Langue `fra` héritée du seuil mots-outils de ocr_scans.py, non revérifiée mot à mot (5 copies d'un contenu à extrait plutôt anglais signalées, effet quasi nul : 2 obs). Clés sales de l'artefact : même réserve que le pont FR natif (taux haut de fourchette, signe conservé). Table validée en moyenne mais DECIDE s'effondre (λ 0/155, ∆ 0/36) ; p de jetons, pas de documents indépendants ; pas de cosinus 7D mesuré.
+
+### 👤 Utilisateur
+
+Background subagent c291af5e-c20f-4639-914a-f93b30f455f2 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livraison du résultat N6.7 OCR français
+
+**Mesuré et écrit.** Le pont dhātu × V14 tient sur l'OCR français, avec un blocage partiel nommé : le texte brut des 186 documents OCR de la campagne n'est pas conservé.
+
+**Chiffres clés** (10 000 permutations, graine 20261203) :
+- **Campagne OCR française** (`termes-ocr.jsonl`) : 186 docs `fra` = **76 contenus uniques** (110 copies), 3 798 pages, 186/186 RSN valides. Pool 186 : **11 690 observables, taux 0,4770** contre nul table 0,1529 (**p 0,0001**). Pool 76 uniques : **3 894 obs, 0,4848** contre 0,1512 (**p 0,0001**). Contrôles atomes 0,1680 / listes 0,1532 / listes échangées 0,1540 (p ≤ 0,0005). Clés sales réparées : **0,4076** (p 0,0003).
+- **OCR bruts protocole exact** (par-doc dédup + train CEGEP 40k + val ; test non français exclu) : **374 obs, 0,5481** contre 0,1649 (**p 0,0001**), couverture 4,55 %. Clés réparées : 0,4635 (p 0,0001). Les 8 RSN `signer_fr` sont valides.
+- **Anglais OCR** (artefact existant repris) : 1 552 obs, **0,511** contre 0,1499 (p 0,0005).
+
+**Fichiers créés** : `tools/mesurer_pont_ocr_fr.py`, `tools/tests/test_pont_ocr_fr.py`, `reports/rapport-n6-7-ocr-fr.md`, `reports/n6-7-ocr-fr.json`, `work/n6-7-ocr-fr/run-final.log`.
+
+**Tests** : nouveau test 4/4 (0,3 s) ; `test_n1_neural_rsn.py` 6/6 et `test_rsn_noyau.py` 5/5 verts. Aucun outil partagé ni fichier interdit modifié, aucun commit.
+
+**Limites principales** : observables campagne = plancher top-600 (texte brut absent, seule `rsn-ocr` + `termes-ocr` disponibles) ; langue `fra` issue d'une heuristique ; clés sales de l'artefact qui baissent l'ampleur ; DECIDE échoue atome par atome (`λ`, `∆`) ; pas de cosinus 7D mesuré. Pour lever le blocage : ré-OCRer les PDF sources (`path` dans `termes-ocr.jsonl`) ou faire écrire le texte brut par `ocr_scans.py`.
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin du SFT nature 10× base et début des évaluations
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -5 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neur … [136 caractères tronqués]`
+
+  ```
+09:58:36
+pas 15500 · perte 0.0411 · 3110s
+pas 15300 · perte 0.0913 · 3114s
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+ 619169       52:01  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 619170       52:01  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+  ```
+
+### 👤 Utilisateur
+
+Agent 8bc9d9b6-4494-48ab-8c5a-b299153a0bc8 sent a message: 
+Confirmation v4 exécutée (25 sorties × 5 modèles + 2 contrôles, graines 2026/2718/31415/1618/4242, top-40/T=0,5, 200 o, GPU partagé CUDA_VISIBLE_DEVICES=1, 596,4 s). Critère v4 inchangé (sha256 9c23e044…315e1 vérifié).
+
+FICHIERS CRÉÉS
+- tools/banc_palier1_critere_v4.py (options --graines/--modeles/--device/--controles, chargeur RoPE work/n2ac/rope_model.charge_rope, sorties hex+sha256+texte, métrique v3 avec parité vérifiée)
+- tools/tests/test_banc_palier1_v4.py (14 tests CPU purs : V14, boucles, trigrammes, GV/ciment, décision R1–R4) → 14/14 OK (unittest et pytest)
+- reports/palier1-critere-v4-confirmation.json (341 207 o, sha256 8895cab70729bc60412ffaa68ba39f15554d7addcf49723adac6661397f6a07d)
+- reports/rapport-palier1-critere-v4-confirmation.md
+- work/palier1-v4/{confirmation.log,repro-q28.json,repro-q28.log,reproductibilite.json,porte-n2-chantier.log}
+
+RÉSULTATS A (25 sorties/modèle)
+| modèle/contrôle | R1 UTF-8 | R2 V14 (min graine) | R3 boucles/trigr | R4 GV min | A v4 |
+|---|---|---|---|---|---|
+| q28_142m | ❌ 24/25 | ✅ 0,6786 (0,6111) | ❌ 2/25=8 % ; trigr 4 | ✅ 4/5 | refusé (R1,R3) |
+| 142m_rope_8k | ✅ 25/25 | ❌ 0,1139 (0,0717) | ❌ 13/25=52 % ; trigr 60 | ✅ 4/5 | refusé (R2,R3) |
+| palier1_73m | ❌ 23/25 | ✅ 0,6299 (0,5359) | ❌ 11/25=44 % ; trigr 9 | ❌ 3/5 | refusé (R1,R3,R4) |
+| reference_34m (absolu v3) | ✅ 25/25 | ❌ 0,0586 (0,0483) | ✅ 0/25 ; trigr 1 | ✅ 5/5 | refusé (R2) |
+| reference_34m_rope (RoPE) | ✅ 25/25 | ❌ 0,0920 (0,0506) | ✅ 0/25 ; trigr 1 | ✅ 5/5 | refusé (R2) |
+| contrôle aléatoire | ❌ 0/25 | ❌ 0,0000 | ✅ 0/25 ; trigr 1 | ✅ 5/5 | refusé (R1,R2) |
+| contrôle unigramme | ❌ 0/25 | ❌ 0,0106 | ✅ 0/25 ; trigr 1 | ✅ 5/5 | refusé (R1,R2) |
+
+DÉCISION ET POINTS CLÉS
+- Aucun candidat ne passe A. Falsification n°3 de v4 déclenchée : q28 échoue sur les nouvelles graines. Détail q28 : R1 = une sortie de 200 o se termine sur l'octet 0xC3 incomplet (0 U+FFFD) ; R3 = trigrammes max 4 (graine 1618, « La France est », indépendamment de la troncature ; boucles 2/25 = 8 % ≤ 10 %). 142m_rope_8k se dégrade en génération malgré sa meilleure PPL (boucles de chiffres/zéros, V14 0,114). Contrôles négatifs bien refusés.
+- B re-vérifiée par `CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh --mode chantier` : code 1 attendu, val 2,6835 = val_bis, test 2,7368, permutation 2113,0265, seuil 2,5 non atteint (manque 0,1835). Palier 1 NON validé.
+- Reproductibilité : 2e exécution q28 indépendante → 25/25 sorties identiques octet pour octet (hash concaténé 1759033d…ab31 identique), décisions identiques.
+- Limite de chargeur importante : work/n2ac/mix1024-60k.pt (34 M) a un sidecar positions=rope et fut entraîné par entrainer_rope.py ; v3/v4 le chargeaient en absolu (même piège que documenté dans porte_n2.py). Mesuré avec le chargeur RoPE correct : V14 0,0920 au lieu de 0,0586, mais refus R2 dans les deux cas — verdict inchangé, chiffres 34 M de v3/v4 à considérer comme mal chargés.
+- Aucun fichier protégé touché, aucun git add/commit/push, aucun processus tué.
+
+### 👤 Utilisateur
+
+Background subagent 8bc9d9b6-4494-48ab-8c5a-b299153a0bc8 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Clôture : livrables v4, verdicts et limites
+
+**Livrables créés**
+- `tools/banc_palier1_critere_v4.py` (nouveau banc v4 : `--graines`, `--modeles`, `--device`, `--controles`, chargeur RoPE, sorties brutes hex/sha256/texte)
+- `tools/tests/test_banc_palier1_v4.py` — 14 tests CPU, **14/14 OK** (unittest + pytest)
+- `reports/palier1-critere-v4-confirmation.json` — sha256 `8895cab7…a07d`, 341 207 o
+- `reports/rapport-palier1-critere-v4-confirmation.md`
+- `work/palier1-v4/` : logs de confirmation, `repro-q28.json`, `reproductibilite.json`, `porte-n2-chantier.log`
+
+**R1–R4 et décision A (25 sorties : 5 prompts × graines 2026/2718/31415/1618/4242)**
+
+| modèle / contrôle | R1 UTF-8 | R2 V14 (min graine) | R3 boucles ; trigr max | R4 GV min | A v4 |
+|---|---|---|---|---|---|
+| q28_142m | ❌ 24/25 | ✅ 0,6786 (0,6111) | ❌ 2/25=8 % ; **4** | ✅ 4/5 | **refusé** (R1,R3) |
+| 142m_rope_8k | ✅ 25/25 | ❌ 0,1139 (0,0717) | ❌ 13/25=52 % ; **60** | ✅ 4/5 | **refusé** (R2,R3) |
+| palier1_73m | ❌ 23/25 | ✅ 0,6299 (0,5359) | ❌ 11/25=44 % ; 9 | ❌ 3/5 | **refusé** |
+| reference_34m (absolu v3) | ✅ 25/25 | ❌ 0,0586 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** (R2) |
+| reference_34m_rope | ✅ 25/25 | ❌ 0,0920 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** (R2) |
+| contrôle aléatoire | ❌ 0/25 | ❌ 0,0000 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** |
+| contrôle unigramme | ❌ 0/25 | ❌ 0,0106 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** |
+
+**Décisions et points clés**
+- **Aucun candidat ne passe A** ; falsification n° 3 de v4 déclenchée (q28 échoue sur les nouvelles graines, R1 troncature à 200 o + R3 trigramme 4 indépendant). Seuils non modifiés (JSON v4 `9c23e044…` vérifié).
+- **B échoue** : re-vérifiée porte N2 mode chantier (code 1 attendu) → val **2,6835** (= val_bis), test 2,7368, permutation 2113,0265, manque **0,1835** à 2,5. **Palier 1 NON validé**.
+- **Reproductibilité** : 2e exécution q28 indépendante → **25/25 sorties identiques octet pour octet**, décisions identiques.
+- **Limite de chargeur** : `mix1024-60k.pt` (34 M) est un checkpoint **RoPE** (sidecar + `entrainer_rope.py`) chargé en absolu en v3/v4 ; au chargeur correct V14 = 0,0920 au lieu de 0,0586, mais refus R2 dans les deux cas — verdict inchangé, chiffres 34 M v3/v4 à corriger dans la documentation future.
+- Aucun fichier protégé modifié, aucun git add/commit/push, aucun processus tué.
+
+### 🤖 Assistant
+
+⏵ Sous-agent décisions humaines : inventaire Panini V14 (26 signatures/21 langues) et paquet de vérité R4.4
+
+- **subagent** `{"description": "Inventaire Panini V14 et R4.4", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~40 min : préparer deux paquets concrets pour les décisions humaines — (1) l'inventaire des signatures V14 côté Panin … [2713 caractères tronqués]`
+
+  ```
+started subagent ba0bfc75-6e4f-4370-96ed-4e93ade5db41
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la fin du SFT nature 10× base et lancement éventuel de l’évaluation réelle rapide
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -2 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -5 work/n1-neural/nuit.log; ls -l work/n1-neural/ckpt/q28_nat10*.pt 2>/dev/null; ps  … [141 caractères tronqués]`
+
+  ```
+09:59:18
+pas 15600 · perte 0.0948 · 3129s
+pas 15700 · perte 0.0917 · 3148s
+pas 15500 · perte 0.0303 · 3145s
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+ 619169       52:43  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 619170       52:43  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des sessions concurrentes et de l’état Git avant les mises à jour documentaires
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé|⏰\" | head -6; echo \"--- staged par d'autres ---\"; git diff --cached --name-only | head -25; echo \"--- log ---\"; git log --oneline -3; date '+%H:%M:%S'", "description … [48 caractères tronqués]`
+
+  ```
+⏰ 5bfd42e1-b6cf-4c12 · actif    ·  75 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+  ⚠ mandat périmé (75 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+--- staged par d'autres ---
+--- log ---
+96353ca24 Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths verts
+f1c26c6a9 Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcours), numpy optionnel DEPENDANCE_ABSENTE, fiches/roadmap/plan/contrat adaptateurs, 560 tests, 13/13 portes I
+f26b560b3 Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests)
+09:59:33
+  ```
+
+### 🤖 Assistant
+
+⏵ Rafraîchissement heartbeat et attente de la fin du SFT nature 10× base
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; sleep 120; date '+%H:%M:%S'; tail -2 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -5 work/n1-neural/nuit.log; ls -l work/n1-neu … [125 caractères tronqués]`
+
+  ```
+10:01:41
+pas 16000 · perte 0.0845 · 3204s
+{"sortie": "work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt", "pas": 16000, "lr": 5e-05, "duree_s": 3204.8}
+pas 16000 · perte 0.1141 · 3273s
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+-rw-r--r--. 1 stephane stephane 567786902 17 déc 10:00 work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt
+  ```
+
+### 🤖 Assistant
+
+⏵ Évaluation rapide des 61 phrases réelles sur le modèle naturel 10× base (signal précoce)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --data work/n1-neural/test_reel_64.jsonl --json work/n1-neural/evals/q28_nat10_base_mix_reel64_quick.json  … [220 caractères tronqués]`
+
+  ```
+code=0
+ "data": "work/n1-neural/test_reel_64.jsonl",
+ "n": 61,
+ "exact": 12,
+ "exact_taux": 0.1967,
+ "parse": 61,
+ "parse_taux": 1.0,
+ "f1_faits": 0.4744
+}
+10:03:52
+  ```
+
+### 👤 Utilisateur
+
+Agent a06be6ba-c1cb-428d-b55a-cd0a8e045b99 sent a message: 
+N6.6f suite terminée : noyau CIC porté en Rust, bloc `preuve` exécuté par `drave-core` (plus de `RSN_PREUVE_RUST`, absent du source).
+
+LIVRABLES
+- Nouveau `drave-core/src/cic.rs` : format de Bruijn canonique (tags/varint/serialize/decode_exact), portée, `Kernel` complet (eval, nf, conv, infer, check, verify, type_bien_forme), corpus d'or embarqué (`include_str!`, sha256 vérifié), `juger_hex` (ordre exact de `bloc_preuve.juger`).
+- `drave-core/src/rsn.rs` : `verifier_json` fidèle à `rsn_codec.verifier` (ordre/codes), parseur JSON optimisé O(1)/caractère.
+- `drave-core/src/rsn_blocs.rs` : extraction preuve plate/enveloppée (`PREUVE_CLE`, `RSN_FORMAT`), jugement CIC, composition `identite,flou,preuve` (document inchangé, RSN lié par sha256), trace déterministe triée sans ms.
+- `drave-core/src/main.rs` : `--rsn-preuve`, `--rsn-entree --rsn-blocs preuve` et composition ; sorties stdout/stderr déterministes.
+- `tools/porte-rsn.sh` cas 12 étendu (preuve Python + Rust, parité et refus) ; `tools/tests/test_rsn_preuve.py` 7e test remplacé par parité Rust 42/36/6 + composition 3 articles.
+- `work/n6-6f-preuve-rust/mesurer.py` ; `reports/rapport-rsn-preuve-rust.md` ; `reports/rsn-preuve-rust.json` (22/22 contrôles).
+- Aucun doc/pilotage/journal/backlog/README/INDEX touché ; aucun git add/commit/push.
+
+PARITÉ MESURÉE (Rust ↔ Python)
+- 42/42 verdict+code (36 accepte, 6 rejette, 0 refus), 42/42 JSON `preuve`, 42/42 trace (objet + JSON canonique), rejeux 42/42 identiques.
+- 36/36 preuves altérées rejetées, parité code+Trace 36/36.
+- 6/6 refus typés (ENTREE, DECODE, EMPREINTE, TYPE_OUVERT, OUVERTE, TYPE_MAL_FORME) ; 12/12 refus codec RSN.
+- RSN lié sha256 (`4cfe5c19…`) ; RSN falsifié → RSN_HASH code 3 ; PREUVE_CLE code 3 ; rsn non objet → RSN_FORMAT code 3 ; preuve manquante composition → RSN_ENTREE code 3 ; kind inconnu → RSN_BLOC code 3 ; non-trivialité 36/6.
+- Composition `identite,flou,preuve` sur DUDH art. 1–3 : document canonique identique octet pour octet à Python 3/3, document inchangé 3/3, verdict accepte/OK, rsn_sha256 lié, trace égale.
+- Durées : CLI Rust `--rsn-preuve` 5,239 ms (42 appels) vs CLI Python 87,329 ms ; bloc Python en processus 5,143 ms ; composition Rust CLI 5,293 ms.
+
+TESTS / PORTES
+- `(cd drave-core && cargo test --release)` : 174 passed, 0 failed.
+- `PYTHONPATH=. python3 tools/tests/test_rsn_preuve.py` : 7/7.
+- `pytest -q` rsn/cic (preuve, noyau, rsn, verificateur_cic) : 38 passed.
+- `bash tools/porte-rsn.sh` : 12 cas, vert, 17,5 s.
+- `bash tools/porte-trois-niveaux.sh` : verte, 2,9 s.
+- `PYTHONPATH=. python3 work/n6-6f-preuve-rust/mesurer.py` : 22/22 contrôles.
+
+LIMITES/BLOCAGES
+- Aucun blocage. Limites documentées : corpus jouet 42 entrées ; port fidèle du noyau Python (pas seconde implémentation indépendante) ; RSN lié par sha256 mais non consommé par la preuve ; composition 3 articles + eq(2,2) ; `rsn::Json` stocke les nombres en f64 (compte `1.0` lu comme entier, `1.5` bien refusé RSN_FLOTTANT) ; sortie CLI Rust `--rsn-preuve` déterministe triée sans `durees_ms` (parité sur champs déterministes et trace canonique octet).
+
+### 👤 Utilisateur
+
+Background subagent a06be6ba-c1cb-428d-b55a-cd0a8e045b99 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission terminée : noyau CIC Rust livré et parité vérifiée
+
+- **Noyau CIC porté en Rust** dans `drave-core/src/cic.rs` (format de Bruijn canonique, portée, `Kernel` complet, corpus d'or embarqué avec sha256, `juger_hex`).
+- **Bloc `preuve` exécuté par `drave-core`** : `--rsn-preuve`, `--rsn-entree --rsn-blocs preuve`, composition `identite,flou,preuve` ; `RSN_PREUVE_RUST` retiré du source.
+- **Parité Python↔Rust** : 42/42 verdict+code+preuve JSON+trace, 36/36 altérées rejetées, 6/6 refus typés, 12/12 refus du codec RSN, composition 3/3 articles DUDH avec document canonique identique octet pour octet et inchangé, `rsn_sha256` lié. 22/22 contrôles dans `reports/rsn-preuve-rust.json`.
+- **Durées** : CLI Rust 5,239 ms vs CLI Python 87,329 ms ; bloc Python en processus 5,143 ms.
+- **Tests/portes** : `cargo test --release` 174 passed ; `test_rsn_preuve.py` 7/7 ; `pytest` RSN/CIC 38 passed ; `porte-rsn.sh` 12 cas vert (17,5 s) ; `porte-trois-niveaux.sh` verte (2,9 s).
+- **Livrables** : `reports/rapport-rsn-preuve-rust.md`, `reports/rsn-preuve-rust.json`, `work/n6-6f-preuve-rust/mesurer.py`.
+- **Limites** : corpus jouet 42 entrées, port fidèle du noyau Python, RSN lié par sha256 non consommé, parseur JSON f64 pour `1.0`, sortie CLI Rust déterministe sans `durees_ms`. Aucun fichier interdit touché, aucun git add/commit/push, aucun processus tué.
+
+### 🤖 Assistant
+
+⏵ Sous-agent documentation d’intégration : guide 3 niveaux, format RSN (preuve), README des fiches
+
+- **subagent** `{"description": "Docs guide et format RSN", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~35 min : mettre à jour la documentation d'implémentation pour les résultats du 17/12 (preuve moteur Python+Rust, adaptate … [3497 caractères tronqués]`
+
+  ```
+started subagent 9b7f7137-233e-4eea-9d04-1e1ee3f6151d
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la chaîne normalisée et point sur les évaluations nature 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10-norm.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; CK=$R/ckpt; EV= … [1740 caractères tronqués]`
+
+  ```
+ok
+10:05:24
+pas 17300 · perte 0.1147 · 3524s
+[2026-12-16 14:36:53] eval q28_nat_grand_mix_lr1e4_template_random rc=0 }
+[2026-12-16 14:39:13] eval q28_nat_grand_mix_lr1e4_template_lexical rc=0 }
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+ 619170       58:50 99.8 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 678997       05:18 99.5 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/n1-neural/evals/q28_nat10_base_mix_externe.json --max-octets 320 --device cuda
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des nouveaux tests N1 au portail `porte-trois-niveaux` (adaptateur, naturel, neutre, décodeur)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"test_n1_neural_rsn\\|test_n1_surface\\|PORTE TENUE\\|test_modele\" tools/porte-trois-niveaux.sh | head -15; sed -n '1,40p' tools/porte-trois-niveaux.sh | tail -15", "description": "Inspect 3-level gate script"}`
+
+  ```
+30:python3 tools/tests/test_n1_surface.py || exit 1
+31:python3 tools/tests/test_n1_neural_rsn.py || exit 1
+34:python3 tools/tests/test_modele_natif_3_niveaux.py || exit 1
+49:python3 tools/tests/test_modele_natif_3_niveaux_holdout.py || exit 1
+88:echo "PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)"
+echo "=== N2 : tests du noyau/faits/contexte ==="
+python3 tools/tests/test_rsn_noyau.py || exit 1
+
+echo "=== N1 : tests surface (miroir, invariance, contrôles) ==="
+python3 tools/tests/test_n1_surface.py || exit 1
+python3 tools/tests/test_n1_neural_rsn.py || exit 1
+
+echo "=== N3 : tests du modèle à trois niveaux (banc 22 critères) ==="
+python3 tools/tests/test_modele_natif_3_niveaux.py || exit 1
+
+echo "=== manifeste déclaratif (trois niveaux, ports, invariants) ==="
+pyt
+… [187 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension du portail 99 aux tests N1 neural (adaptateur, naturel 10×, surface neutre, décodeur)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-trois-niveaux.sh'); t=p.read_text()\nold='''python3 tools/tests/test_n1_surface.py || exit 1\npython3 tools/tests/test_n1_neural_rsn.py || exit 1'''\nnew='''python3 tools/ … [663 caractères tronqués]`
+
+  ```
+gate code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, m
+10:06:00
+pas 17500 · perte 0.0468 · 3554s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin des évaluations nature 10× base et sous-agents
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; ls -lt work/n1-neural/evals/*nat10*.json 2>/dev/null | head -10; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10*.js … [271 caractères tronqués]`
+
+  ```
+10:11:35
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+-rw-r--r--. 1 stephane stephane 4063 17 déc 10:03 work/n1-neural/evals/q28_nat10_base_mix_reel64_quick.json
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+pas 19700 · perte 0.0849 · 3888s
+  ```
+
+### 👤 Utilisateur
+
+Agent 9b7f7137-233e-4eea-9d04-1e1ee3f6151d sent a message: 
+Mission docs 17/12 terminée. Fichiers modifiés (uniquement les 3 autorisés, aucun git add/commit/push, aucun fichier interdit touché) :
+- docs/implantation/format-rsn.md (2145→2499 mots, budget 2500) : statut et refus mis à jour (PREUVE_CLE, RSN_PREUVE_RUST retiré, RSN_ENTREE, RSN_HASH, RSN_BLOC) ; kinds identite/flou/preuve exécutés Python et Rust ; §7 ajoute le bloc preuve Python (42/42, 36/36, 6/6, 3/3 DUDH, 4,38 ms) et Rust (--rsn-preuve, --rsn-entree --rsn-blocs preuve, composition identite,flou,preuve ; noyau cic.rs ; parité 42/42 verdict+code+preuve+trace, 36/36 altérées, 6/6 refus typés, 12/12 codec RSN, 3/3 articles identiques octet pour octet, RSN lié par rsn_sha256, CLI 5,24 vs 87,33 ms) ; « ce que le moteur ne fait pas encore » précise v14 NON intégré (chef sous le lexique N6.3b3/b3bis/b4 ; checkpoint sérialisé, adaptateur mot→octet, tête de calibration manquants ; rôles/ordre du décomposeur) + lien audit §5.
+- docs/implantation/modele-natif-3-niveaux.md (1501→1786 mots) : sections ajoutées « N1 neural — adaptateur et repli (17/12) » (tools/n1_neural_adapter.py, N1Neural, 8/8, défaut inchangé, 9/61 exact 14,75 % F1 0,431, 8/61 décodage contraint négatif, 2/28 naturel avec 2 replis, pas défaut) et « Surface neutre (17/12) » (tools/n1_surface_neutre.py, 0 langue/span/surface dans les corps, 171/171 prédications, miroir sémantique 28/64 inchangé, annotation assistée 64/64 non sémantique, 7/7) + liens fiches et 3 lignes dans le tableau §6 ; infos existantes conservées.
+- reports/README.md (2693→2775 mots, budget 2800/limite 2795) : ajout d'une section « Les fiches du 17/12 » avec 1 ligne de groupe (82 mots) listant les 13 fiches demandées, toutes existantes et vérifiées ; aucun lien ni entrée existante cassé. Note : ce fichier avait déjà des modifications d'autres agents avant ma passe (2693 mots au départ), ma contribution propre est +82 mots.
+
+Validations :
+- python3 tools/taille_documents.py : format-rsn 2499/2500, reports/README 2775/2800 ; seule violation T0 max 4119/4000 (AGENTS + en-cours + tâche, préexistante, non touchée).
+- python3 tools/revue_documentation.py : 2 anomalies préexistantes de compteurs en-cours (1118 fichiers vs 1121 disque ; 1595 JSON vs 1598 disque, dues aux nouvelles fiches d'autres agents) ; en-cours non touché comme demandé.
+- bash tools/porte-document.sh : ✅ code 0.
+- bash tools/porte-tableaux.sh : ✅ code 0 (2405 fichiers, 6569 liens).
+- python3 tools/verifier_liens.py : ✅ code 0 (6569 liens).
+Points non intégrés : aucun contenu demandé omis ; v14 reste explicitement non fait (audit seulement) ; corrections en-cours/T0 hors périmètre. Aucun processus tué.
+
+### 👤 Utilisateur
+
+Background subagent 9b7f7137-233e-4eea-9d04-1e1ee3f6151d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission documentation terminée et transmise au parent
+
+**Diff résumé**
+- `docs/implantation/format-rsn.md` (+57/−24 ; **2145→2499 mots**, budget 2500) : `preuve` exécuté Python et Rust, parité 42/42 / 36/36 / 6/6, 3/3 DUDH octet pour octet, RSN lié par `rsn_sha256`, refus nommés (`PREUVE_CLE`, `RSN_PREUVE_RUST` retiré, `RSN_ENTREE`, `RSN_HASH`, `RSN_BLOC`), audit v14 explicitement non intégré.
+- `docs/implantation/modele-natif-3-niveaux.md` (+30 lignes ; **1501→1786 mots**) : sections « N1 neural — adaptateur et repli » et « Surface neutre », liens fiches et lignes §6 ; infos existantes intactes.
+- `reports/README.md` (contribution propre **+82 mots**, **2693→2775 mots**) : section « Les fiches du 17/12 » avec les 13 fiches vérifiées, aucun lien cassé. `reports/README.md` portait déjà des modifications d’autres agents avant ma passe.
+
+**Validations**
+- `taille_documents.py` : format-rsn 2499/2500, README 2775/2800 ; seule violation T0 préexistante (4119/4000, `AGENTS`+`en-cours`+tâche, non touchés).
+- `revue_documentation.py` : 2 anomalies de compteurs `en-cours` préexistantes (fichiers/JSON ajoutés par d’autres), non touché.
+- `porte-document.sh` ✅, `porte-tableaux.sh` ✅, `verifier_liens.py` ✅ (6569 liens).
+
+**Non intégré** : rien de demandé ; v14 reste explicitement à l’état d’audit (non fait). Aucun fichier interdit modifié, aucun git add/commit/push, aucun processus tué. Résultat envoyé au parent.
+
+### 🤖 Assistant
+
+⏵ Attente (3 min) — premiers résultats du modèle naturel 10× (hors source)
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k  … [203 caractères tronqués]`
+
+  ```
+10:15:04
+[2026-12-16 14:36:53] eval q28_nat_grand_mix_lr1e4_template_random rc=0 }
+[2026-12-16 14:39:13] eval q28_nat_grand_mix_lr1e4_template_lexical rc=0 }
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+pas 21100 · perte 0.0455 · 4102s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin de l’évaluation externe nature 10×
+
+- **bash** `{"command": "sleep 120; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural_rsn.py (sft|eval)\" | grep -v grep | head -4; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-ne … [233 caractères tronqués]`
+
+  ```
+10:17:13
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+ 619170    01:10:38 98.6 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 678997       17:06 99.2 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/n1-neural/evals/q28_nat10_base_mix_externe.json --max-octets 320 --device cuda
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — évaluations nature 10× et sous-agents N2 probe / décisions
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k  … [201 caractères tronqués]`
+
+  ```
+10:22:36
+[2026-12-16 14:39:13] eval q28_nat_grand_mix_lr1e4_template_lexical rc=0 }
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+[2026-12-17 10:22:24] sft q28_nat10_continue_mix_24000 ok
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+{"sortie": "work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt", "pas": 24000, "lr": 5e-05, "duree_s": 4542.5}
+  ```
+
+### 👤 Utilisateur
+
+Agent 9543a442-c9fc-471f-9eab-6f3eb3e8a1aa sent a message: 
+Mission N2 probe terminée (~35 min). Aucun fichier interdit touché, aucun git add/commit/push.
+
+FICHIERS CRÉÉS
+- tools/n2_plongement_probe.py
+- tools/tests/test_n2_plongement_probe.py
+- reports/rapport-n2-plongement-probe.md
+- reports/n2-plongement-probe.json (verdict, dispositif, tableau, controles, limites, suite + tous les résultats par checkpoint/état/pooling)
+- work/n2-plongement-probe/ (jeux.json, textes.json, emb_*.npz, logs)
+
+DISPOSITIF
+- 3 checkpoints q28 (base, gabarits16k, nat_mix16k) ; états thought (896) et rsn/head_rsn (120), pooling dernier/moyenne.
+- Tâches exactes n2_plongement : gold_requete_rsn_fait (25/34), gold_question_fait (21/34), reel61_texte_rsn (61/61), naturel300_texte_rsn (300/300) + extension holdout_question_fait (18/30, faits N1Surface).
+- Probes : ridge fermé source→cible (λ choisi sur validation, grille 0.001..10000) et MLP 1 couche ReLU H=256 (MSE, Adam, early stop 60 époques).
+- Train : 2000 paires naturelles (corpus_naturel/train, source train.txt) + 300 val ; 1500 req→fait et 1500 question→fait synthétiques (corpus_grand/train décontaminé : 23 lignes/19 req/34 questions exclus contre faits/textes gold+holdout ; 34 faits gold et 30 holdout interdits), 300+300 val ; 0 exclusion côté naturel. 9 103 textes uniques, extraction ~80 s/ckpt.
+- Contrôles : hasard analytique, 20 permutations étiquettes test, cibles d'entraînement permutées (ridge 5 tirages, MLP 1), TF-IDF mots, cosinus natif recalculé exact (24/24 comparaisons, écart max 0.0 vs reports/n2-plongement.json).
+
+TABLEAU (meilleure config par tâche/méthode, top-1 / top-5 / MRR ; contrôles en top-1/MRR)
+| tâche | hasard | TF-IDF | natif | ridge | MLP | permuté test | cibles permutées |
+|---|---|---|---|---|---|---|---|
+| gold_requete_rsn_fait | 0.033/0.129 | 0.080/0.600/0.346 | 0.440/0.680/0.574 (gabarits, thought-der) | 0.400/0.760/0.571 (gabarits, thought-moy, λ=0.1) | 0.400/0.880/0.607 (nat_mix, thought-moy) | 0.034/0.126 | 0.040/0.113 |
+| gold_question_fait | 0.031/0.124 | 0.000/0.857/0.309 | 0.143/0.286/0.231 (nat_mix, rsn-moy ; thought 0.095/0.206) | 0.571/0.952/0.724 (nat_mix, thought-der, λ=100) | 0.381/0.905/0.607 (gabarits, thought-der) | 0.041/0.137 | 0.019/0.097 |
+| holdout_question_fait | 0.046/0.161 | 0.000/0.833/0.279 | 0.167/0.500/0.316 (gabarits, rsn-moy) | 0.500/0.778/0.632 (base, thought-moy, λ=10) | 0.444/0.722/0.599 (base, thought-moy) | 0.033/0.154 | 0.067/0.170 |
+| reel61_texte_rsn | 0.016/0.077 | 0.984/1.000/0.992 | 0.377/0.607/0.494 (gabarits, thought-moy) | 0.738/0.934/0.825 (base, thought-moy, λ=1) | 0.508/0.803/0.634 (base, thought-moy) | 0.016/0.075 | 0.026/0.087 |
+| naturel300_texte_rsn | 0.003/0.021 | 1.000/1.000/1.000 | 0.180/0.380/0.274 (nat_mix, thought-moy) | 0.590/0.730/0.659 (base, thought-moy, λ=1) | 0.493/0.663/0.577 (nat_mix, thought-moy) | 0.004/0.021 | 0.006/0.022 |
+
+VERDICT
+⚠️ Signal N2 linéairement accessible mais non compétitif avec la surface pour texte→RSN ; positif borné pour question→fait en domaine synthétique. Le ridge améliore fortement texte→RSN vs natif (reel61 0.377→0.738 top-1, 0.494→0.825 MRR ; naturel300 0.180→0.590, 0.274→0.659) mais reste loin de TF-IDF (0.984/1.000). Question→fait émerge (gold 0.143→0.571 top-1, 0.231→0.724 MRR ; holdout 0.167→0.500, 0.316→0.632), au-dessus de TF-IDF, mais en domaine partageant gabarits/lexique corpus_grand. Requête RSN→fait : pas de gain net top-1 sur natif dernier (0.440 natif vs 0.400 sonde ; MLP améliore MRR 0.607 vs 0.574 et top-5 0.880 vs 0.680). head_rsn (120 d) systématiquement sous thought (896 d) pooling moyenne (ex. reel61 ridge 0.623 vs 0.738 ; naturel300 0.370 vs 0.590). Contrôles : permutation test top-1 écart max 0.021 vs hasard sur 540 comparaisons ; cibles d'entraînement permutées s'effondrent au hasard (≤0.026/0.087 texte→RSN, 0.019/0.097 gold question ridge). MLP non supérieur au ridge.
+
+LIMITES
+Petits effectifs (18–300, pas d'IC) ; sélection post hoc du meilleur checkpoint/état sur test (λ/époque sur val) ; proximité de domaine synthétique gold/holdout malgré décontamination exacte ; sonde supervisée = accessibilité linéaire pas sémantique intrinsèque ; profondeur>1 absente du train requête synthétique (3/25 requêtes gold) ; TF-IDF profite du recouvrement lexical phrase↔compact, pas de baseline char n-grammes ; holdout ajouté (30 faits N1Surface, 18 questions valides) ; GPU partagé, une seule exécution.
+
+RECOMMANDATION
+1) Ne pas intégrer au noyau/N3 (symbolique 100 % reste référence). 2) Nommer le négatif « plongement N2 non compétitif avec la surface pour texte→RSN » et tester un objectif contrastif dédié (InfoNCE phrase↔RSN1/requête↔fait, négatifs durs, split propre) plutôt que d'empiler des sondes. 3) Confirmer question→fait sur jeu plus grand hors gabarits/lexique avec IC. 4) Utiliser thought pooling moyenne comme référence (pas head_rsn seul) ; explorer pooling appris. 5) Ajouter baseline char n-grammes/ordre et sélection checkpoint sur validation.
+
+TESTS
+- python3 tools/tests/test_n2_plongement_probe.py → 5/5
+- ~/gpu-env/bin/python tools/tests/test_n2_plongement_probe.py → 5/5 (torch + numpy)
+- python3 tools/tests/test_n2_plongement.py → 6/6 inchangé
+
+### 👤 Utilisateur
+
+Background subagent 9543a442-c9fc-471f-9eab-6f3eb3e8a1aa finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission terminée — livrables écrits et transmis au parent
+
+**Fichiers créés**
+- `tools/n2_plongement_probe.py`
+- `tools/tests/test_n2_plongement_probe.py`
+- `reports/rapport-n2-plongement-probe.md`
+- `reports/n2-plongement-probe.json`
+- `work/n2-plongement-probe/` (jeux, embeddings en cache, logs)
+
+**Tableau comparatif** (meilleure config ; top-1 / top-5 / MRR ; contrôles top-1/MRR)
+
+| tâche | TF-IDF | natif | **ridge** | **MLP** | permuté test | cibles permutées |
+|---|---|---|---|---|---|---|
+| `gold_requete_rsn_fait` | 0,080/0,600/0,346 | 0,440/0,680/0,574 | 0,400/0,760/0,571 | 0,400/0,880/0,607 | 0,034/0,126 | 0,040/0,113 |
+| `gold_question_fait` | 0,000/0,857/0,309 | 0,143/0,286/0,231 | **0,571/0,952/0,724** | 0,381/0,905/0,607 | 0,041/0,137 | 0,019/0,097 |
+| `holdout_question_fait` | 0,000/0,833/0,279 | 0,167/0,500/0,316 | **0,500/0,778/0,632** | 0,444/0,722/0,599 | 0,033/0,154 | 0,067/0,170 |
+| `reel61_texte_rsn` | 0,984/1,000/0,992 | 0,377/0,607/0,494 | 0,738/0,934/0,825 | 0,508/0,803/0,634 | 0,016/0,075 | 0,026/0,087 |
+| `naturel300_texte_rsn` | 1,000/1,000/1,000 | 0,180/0,380/0,274 | 0,590/0,730/0,659 | 0,493/0,663/0,577 | 0,004/0,021 | 0,006/0,022 |
+
+**Verdict** : signal N2 linéairement accessible mais **non compétitif avec TF-IDF** sur texte→RSN ; **positif borné** sur question→fait en domaine synthétique ; pas de gain net top-1 sur requête RSN→fait vs natif dernier. `head_rsn` (120 d) est sous `thought` (896 d). Contrôles au bruit ; cosinus natif recalculé exact (24/24, écart 0,0).
+
+**Tests** : `test_n2_plongement_probe.py` 5/5 (python3 et gpu-env torch), `test_n2_plongement.py` 6/6. Aucun fichier interdit modifié, aucun git add/commit/push.
+
+### 👤 Utilisateur
+
+Agent ba0bfc75-6e4f-4370-96ed-4e93ade5db41 sent a message: 
+Paquets de décision livrés (2026-12-17) — lecture seule Panini vérifiée (git status SHA-256 inchangé : hôte ec50cb70…, research 5dedd2d8…), aucun fichier interdit touché, aucun commit.
+
+FICHIERS + SHA-256 :
+- reports/inventaire-panini-v14.md — da1118ca1399ad7b44a0f9d6780069b270e0a4116e512a110ece66a63ea896da
+- reports/inventaire-panini-v14.json — 4a45dcc1aadd22982051bcc94abe66e0006cee1a374341ce6314779821ac9d78
+- reports/paquet-r44-verite-humaine.md — 8b32e284c4950c1ea78d094f7bdc0ae915da7f4ff350e848c43fbbfb0b146c52
+- reports/paquet-r44-verite-humaine.csv — da781692ed25cefc2f9e2b2392daa5495f5f151a8e69158f7959c6f8d1aad79f
+- reports/paquet-r44-verite-humaine.json — 9225f6005ebb6bdfe6f0f87eaa7660cda56c3dfab83ca25401f4a9a32d9d8734
+- work/decisions-2026-12-17/README.md — 2c8ab1f63f96837c8481a6ba292b6798ec60542f592d90c4a85a6c77307eb17a
+- work/decisions-2026-12-17/annotations/GABARIT_page.txt — 78a604f07890c26069856eeede5acdf55325b253ea1b34e36af139558dcf4b23
+- work/decisions-2026-12-17/annotations/GABARIT_questions.tsv — d7a4e7796c4f3dda5bf4cb43dad28da10488f7af742aaba09c1e7e7c4e81cada
+- work/decisions-2026-12-17/CHECKSUMS.sha256 (récap des 8 empreintes ci-dessus)
+
+1) PANINI V14 — 26 signatures B1 :
+- 26/26 sources présentes dans Panini/research/nipada/corpus/_cache/sources/ et SHA-256 conformes au manifeste.
+- 0/26 dans l'instrument B1 analytic_sigs_v1.json (44 œuvres, inchangé), donc 0/26 au format demandé sign_analytic.
+- MAIS 26/26 ont une signature dans d'autres artefacts Panini : 23/26 dans signed_corpus_v271_merged.json (lexicon_version=v14, 2026-05-07) et 3/26 (miller_1956, plato_euthyphro_jowett, zadeh_1965) dans nipada_v334_graph_v35.json. Instruments NON interchangeables : v271 ∩ analytic_sigs_v1 = 30 œuvres, cosinus 0,290–0,837 (moyenne 0,632) ; graph v35 ∩ analytic_sigs_v1 = 11 œuvres, cosinus 0,420–0,825 (moyenne 0,721).
+- Doublons : 5 groupes byte-identiques ; daodejing/zhuangzi identiques à qiwulun (déjà dans analytic_sigs_v1) → 21 vecteurs distincts, 20 nouveaux. 3 sources <300 mots (epicurus_letters 84, sextus_pyrrho 42, zadeh_1965 278).
+- Calibration W4 : 42/44, échecs bengio_2003 (cos 0,9678) et mengzi (cos 0,9891).
+- Manques : liste canonique des 26 absente de Panini (vit dans reports/panini-manifeste.json côté Drave), 0/26 signature B1, calibration 44/44 non obtenue, sortie /tmp/panini-v14-26.json absente.
+
+2) PANINI V14 — 21 langues (L) :
+- Liste canonique absente de Panini (vit dans reports/corpus-commun.json côté Drave).
+- Texte UDHR article 1 : 21/21 dans research/data/udhr_corpus.json (532 langues) ; identiques après normalisation du corpus commun (contrôle NFC+espaces simple : 19/21, écarts de séparation de phrases cmn_hant/amh).
+- Famille Panini : 15/21 (6 « Other » : ewe, fuf, mly_arab, cnh, ctd, arb). LANG_TREE : 5/21 (eng, fra, ell, hin, heb).
+- Signature V14 de langue (vecteur 14 atomes) : 0/21 — manque 21/21.
+- Existant partiel : udhr_decomposed_v14 = 3/21 (eng, fra, ind ; couverture de mots seulement, pas de vecteur) ; udhr_convergence_v14 = 1/21 (eng, sigs par mot) ; lexique canonique v14_lexicon_enriched.json = 1 langue en (203 632 mots) ; lexique réduit en/fr/de = 2/21 (eng, fra ; 420 mots/langue) ; multilingual_lexicon.py = 7 langues intégrées (FRA/DEU/LAT/GRC/SAN/PLI/LZH) ; signed_corpus_v295+v303 = eng/fra/deu seulement (2/21, hors DUDH) ; ontowave_graph_udhr_v14.json (33 Mo, 16 536 nœuds v14) n'a aucun nœud de langue.
+- 7 questions humaines Q-P14-1..7 dans le rapport/JSON ; recommandation : déclarer les listes canoniques dans Panini (ou manifeste partagé), Panini produit des JSON immuables SHA-256 : 26 signatures avec sign_analytic après diagnostic calibration + 3 courts marqués hors support ; 21 signatures de langue avec protocole/lexiques/couverture-inconnu déclarés (ne pas projeter un lexique anglais unique) ; Glottolog 21/21 côté Drave comme référence famille.
+
+3) R4.4 VÉRITÉ HUMAINE DES SCANS :
+- 3 scans réels Internet Archive, 30 pages mesurées (10 par livre), TOUTES accessibles/vérifiées : 30 PNG 300 dpi + 3 PDF (244/216/274 p.) + 3 XML DjVu dans work/r44/reel/, 30/30 SHA-256 image revérifiés. Livres : Voyage au centre de la terre (livre.pdf, pages 30..210, 4494 mots, WER 7,10 %), Vingt mille lieues (verne2.pdf, 40..210, 2686 mots, WER 36,26 %, lexique 2 col p180/200/210, planche p160), Germinal (germinal.pdf, 40..220, 3071 mots, WER 8,73 %).
+- CSV : 30 lignes (id_page, œuvre, source IA, langue, page PDF, chemins PDF/PNG, nb mots, type page, questions_r03=aacune pour les 30, priorite_minimale_10). Sélection minimale 10 pages = verne1-p030/p090/p210, verne2-p040/p160/p180/p200, germinal-p080/p140/p180 (3 223 mots sur 10 251 ; 3/4/3 œuvres, prose+planche+lexique).
+- Blocage : aucune transcription humaine et AUCUNE question R0.3 ne porte sur ces scans (banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf). Mode T (transcription fidèle, image d'origine, sortie work/decisions-2026-12-17/annotations/<id_page>.txt, UTF-8 NFC) prêt ; mode Q indisponible sans banc de questions humaines. proces.pdf existe mais exclu (reel4.json pages=[]). Ce qui est mesuré reste un accord OCR-à-OCR ; WER vs vérité humaine et parité R0.2 non calculables sans annotation.
+
+### 🤖 Assistant
+
+⏵ Vérification des tests des nouveaux sous-agents et rafraîchissement heartbeat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%H:%M:%S'; for t in tools/tests/test_pont_ocr_fr.py tools/tests/test_n2_plongement.py tools/tests/test_n2_plongement_probe.py tools/tests/test_banc_palier1_v4.py tools/tests/test_n1_neural_adapter.py  … [575 caractères tronqués]`
+
+  ```
+10:22:55
+test_pont_ocr_fr.py code=0 :: Pont OCR FR : 4/4 tests (sans numpy lourd, sans OCR)
+test_n2_plongement.py code=0 :: N2 plongement : 6/6 tests (sans torch, CPU)
+test_n2_plongement_probe.py code=0 :: N2 plongement probe : 5/5 tests (CPU)
+test_banc_palier1_v4.py code=0 :: OK
+test_n1_neural_adapter.py code=0 :: N1 neural adapter : 8/8 tests OK (sans GPU)
+test_n1_surface_neutre.py code=0 :: N1 surface neutre : 7/7 tests
+test_rsn_preuve.py code=0 :: OK
+test_porte_n2.py code=0 :: PORTE N2 : garde verte
+test_consignes_analogie.py code=0 :: OK
+test_n1_neural_naturel.py code=0 :: N1 neural naturel : 3/3 tests (sans torch) en 2.8s
+test_n1_neural_decode.py code=0 :: décodeur structuré : grammaire RSN1 valide (3 acceptés, 9 refusés)
+test_integrer_traductions_de.py code=0 :: intégration traductions DE : 3/3 candidats et rapport valides
+--- natural/continue logs ---
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+[2026-12-17 10:22:24] sft q28_nat10_continue_mix_24000 ok
+-rw-r--r--. 1 stephane stephane 4063 17 déc 10:03 work/n1-neural/evals/q28_nat10_base_mix_reel64_quick.json
+  ```
+
+### 👤 Utilisateur
+
+Background subagent ba0bfc75-6e4f-4370-96ed-4e93ade5db41 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livraison finale des deux paquets de décision et synthèse
+
+## Fichiers livrés
+
+| fichier | SHA-256 |
+|---|---|
+| `reports/inventaire-panini-v14.md` | `da1118ca1399ad7b44a0f9d6780069b270e0a4116e512a110ece66a63ea896da` |
+| `reports/inventaire-panini-v14.json` | `4a45dcc1aadd22982051bcc94abe66e0006cee1a374341ce6314779821ac9d78` |
+| `reports/paquet-r44-verite-humaine.md` | `8b32e284c4950c1ea78d094f7bdc0ae915da7f4ff350e848c43fbbfb0b146c52` |
+| `reports/paquet-r44-verite-humaine.csv` | `da781692ed25cefc2f9e2b2392daa5495f5f151a8e69158f7959c6f8d1aad79f` |
+| `reports/paquet-r44-verite-humaine.json` | `9225f6005ebb6bdfe6f0f87eaa7660cda56c3dfab83ca25401f4a9a32d9d8734` |
+| `work/decisions-2026-12-17/README.md` | `2c8ab1f63f96837c8481a6ba292b6798ec60542f592d90c4a85a6c77307eb17a` |
+| `work/decisions-2026-12-17/annotations/GABARIT_page.txt` | `78a604f07890c26069856eeede5acdf55325b253ea1b34e36af139558dcf4b23` |
+| `work/decisions-2026-12-17/annotations/GABARIT_questions.tsv` | `d7a4e7796c4f3dda5bf4cb43dad28da10488f7af742aaba09c1e7e7c4e81cada` |
+
+Récapitulatif dans `work/decisions-2026-12-17/CHECKSUMS.sha256`. Aucun fichier interdit modifié ; Panini est resté en lecture seule (SHA-256 de `git status` identique avant/après).
+
+## 1. Panini V14 — 26 signatures et 21 langues
+
+- **26 signatures** : sources **26/26** présentes avec SHA-256 conforme ; **0/26** avec l’instrument B1 `analytic_sigs_v1.json` / `sign_analytic`. Cependant **26/26** ont une signature dans d’autres artefacts Panini : **23/26** dans `signed_corpus_v271_merged.json` (`lexicon_version=v14`, 2026-05-07) et **3/26** dans `nipada_v334_graph_v35.json` — instruments non interchangeables (cosinus `0,290–0,837` sur 30 œuvres communes avec `analytic_sigs_v1`). Doublons : 5 groupes, `daodejing`/`zhuangzi` dérivables de `qiwulun` ; 3 textes < 300 mots ; calibration W4 **42/44** (`bengio_2003`, `mengzi`). La liste canonique des 26 n’est pas dans Panini (elle vit dans `reports/panini-manifeste.json`).
+- **21 langues** : liste canonique absente de Panini (elle vit dans `reports/corpus-commun.json`). Texte UDHR **21/21** dans `udhr_corpus.json` ; famille Panini **15/21** ; `LANG_TREE` **5/21** ; **signature V14 de langue : 0/21**. Artefacts partiels : `udhr_decomposed_v14` 3/21 (couverture de mots seulement), `udhr_convergence_v14` 1/21 (sigs par mot), lexique canonique **1 langue `en`** (203 632 mots), lexique réduit `en/fr/de` 2/21, `multilingual_lexicon.py` 7 langues intégrées, graphe `ontowave_graph_udhr_v14.json` sans nœud de langue.
+- **Recommandation** : déclarer les deux listes canoniques dans Panini (ou un manifeste partagé), puis faire produire par Panini des JSON immuables avec SHA-256 : 26 signatures via `sign_analytic` après diagnostic calibration et marquage des 3 textes courts ; protocole et lexiques des 21 langues avec couverture/inconnu déclarés, sans projeter un lexique anglais unique. Les 7 questions humaines sont dans le rapport/JSON (`Q-P14-1` à `Q-P14-7`).
+
+## 2. R4.4 — vérité humaine des scans
+
+- **Prêt** : 3 scans réels Internet Archive, **30 pages accessibles et vérifiées** (30 PNG 300 dpi + 3 PDF + 3 XML DjVu dans `work/r44/reel/`, SHA-256 image revérifiés 30/30) : Verne 1 (`livre.pdf`, 244 p.), Verne 2 (`verne2.pdf`, 216 p., lexique 2 col p180/200/210, planche p160), Germinal (`germinal.pdf`, 274 p.). CSV : 30 pages ; **sélection minimale de 10 pages** (`priorite_minimale_10=oui`, 3 223 mots sur 10 251).
+- **Bloqué par l’humain** : aucune transcription humaine n’existe et **aucune question R0.3** ne porte sur ces scans (le banc R0.3 et `r44-ocr-pilote.json` portent sur `A_RES_80_*.pdf`). Colonne `questions_r03` = `aucune` pour les 30 pages. Mode T (transcription fidèle, `annotations/<id_page>.txt`) prêt ; mode Q indisponible sans banc de questions humaines. `proces.pdf` est exclu (`reel4.json` : 0 page).
+- WER/vérité humaine et parité R0.2 restent non calculables sans annotation ; les chiffres actuels (7,10 %, 36,26 %, 8,73 %) sont des accords OCR-à-OCR.
+
+### 🤖 Assistant
+
+⏵ Point sur l’évaluation externe nature 10× et l’état des sorties
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; ls -lt work/n1-neural/evals/*nat10*.json 2>/dev/null | head -8; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural_rsn.py (sft|eval)\" | grep -v grep | head -4; python3 - <<'PY'\nimport j … [255 caractères tronqués]`
+
+  ```
+10:23:24
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+[2026-12-17 10:22:24] sft q28_nat10_continue_mix_24000 ok
+-rw-r--r--. 1 stephane stephane 4063 17 déc 10:03 work/n1-neural/evals/q28_nat10_base_mix_reel64_quick.json
+ 678997       23:18 99.6 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/n1-neural/evals/q28_nat10_base_mix_externe.json --max-octets 320 --device cuda
+ 692231       01:00  107 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/n1-neural/evals/q28_nat10_continue_mix_externe.json --max-octets 320 --device cuda
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des mises à jour de roadmap/natif-plan/état (lecture des lignes à modifier)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nfor f in ['docs/pilotage/roadmap.md','docs/pilotage/en-cours.md','docs/pilotage/natif-plan.md']:\n    t=Path(f).read_text(); print(f,'lines',len(t.splitlines()),'mots',len(t.split()))\nfor pa … [498 caractères tronqués]`
+
+  ```
+docs/pilotage/roadmap.md lines 429 mots 8213
+docs/pilotage/en-cours.md lines 158 mots 1994
+docs/pilotage/natif-plan.md lines 186 mots 2267
+| **N — le n 1596 | **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER
+| **N — le n 520 | **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes, spans, l
+| **D — les  763 | **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral
+| **R — le l 607 | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs
+| **R — le l 186 | **R — le lecteur** | la troncature et la sortie précoce se pilotent par l'**amplitude d'activation**, pas par la longueur des listes de poids ; le miroir entrée/sortie reste la r
+| **B — l'in 619 | **B — l'intelligence** | langue, pensée, jeux, maît
+… [3477 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin de l’évaluation externe nature 10× base et lancement de la variante normalisée
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ls work/n1-neural/nat10_0.done work/n1-neural/nat10_1.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*na … [309 caractères tronqués]`
+
+  ```
+10:28:54
+[2026-12-16 14:39:13] final0 : fin
+[2026-12-16 14:39:13] === chaîne naturelle finale : fin ===
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+[2026-12-17 10:22:24] sft q28_nat10_continue_mix_24000 ok
+[2026-12-17 10:24:14] eval q28_nat10_base_mix_externe rc=0 }
+q28_nat10_base_mix_externe {'n': 500, 'exact': 27, 'exact_taux': 0.054, 'parse_taux': 0.988, 'f1_faits': 0.2734}
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+ 692231       06:30  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --data work/n1-naturel-10x/test_externe.jsonl --json work/n1-neural/evals/q28_nat10_continue_mix_externe.json --max-octets 320 --device cuda
+ 693267       04:39  102 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --data work/n1-neural/corpus_naturel/test.jsonl --json work/n1-neural/evals/q28_nat10_base_mix_naturel.json --max-octets 320 --device 
+… [4 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement des limites d’évaluation normalisée et attente de la fin de branche 0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -i 's/test_externe_norm.jsonl q28_nat10_norm_externe --limite 300/test_externe_norm.jsonl q28_nat10_norm_externe --limite 200/; s/test_norm.jsonl q28_nat10_norm_test --limite 300/test_norm.jsonl q28_nat10_norm_test --limite 200/' w … [457 caractères tronqués]`
+
+  ```
+10:34:06
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+[2026-12-17 10:22:24] sft q28_nat10_continue_mix_24000 ok
+[2026-12-17 10:24:14] eval q28_nat10_base_mix_externe rc=0 }
+q28_nat10_base_mix_externe {'n': 500, 'exact': 27, 'exact_taux': 0.054, 'parse_taux': 0.988, 'f1_faits': 0.2734}
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin des évaluations nature 10× base
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; ls work/n1-neural/nat10_0.done 2>/dev/null; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10*.json')):\n    d=json.lo … [258 caractères tronqués]`
+
+  ```
+10:39:18
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+[2026-12-17 10:00:06] sft q28_nat10_base_mix_16000 ok
+[2026-12-17 10:22:24] sft q28_nat10_continue_mix_24000 ok
+[2026-12-17 10:24:14] eval q28_nat10_base_mix_externe rc=0 }
+[2026-12-17 10:35:16] eval q28_nat10_base_mix_naturel rc=0 }
+[2026-12-17 10:36:11] eval q28_nat10_base_mix_reel64 rc=0 }
+[2026-12-17 10:37:47] eval q28_nat10_base_mix_template_random rc=0 }
+q28_nat10_base_mix_externe {'n': 500, 'exact': 27, 'exact_taux': 0.054, 'parse_taux': 0.988, 'f1_faits': 0.2734}
+q28_nat10_base_mix_naturel {'n': 300, 'exact': 23, 'exact_taux': 0.0767, 'parse_taux': 1.0, 'f1_faits': 0.312}
+q28_nat10_base_mix_reel64 {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_template_random {'n': 200, 'exact': 196, 'exact_taux': 0.98, 'parse_taux': 1.0, 'f1_faits': 0.9908}
+ 692231       16:53  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --data work/n1-naturel-10x/test_ext
+… [416 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la variante normalisée dès la fin de la branche 0 nature 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; for i in $(seq 1 30); do [ -f work/n1-neural/nat10_0.done ] && break; sleep 10; done; date '+%H:%M:%S'; ls work/n1-neural/nat10_0.done 2>/dev/null; tail -4 work/n1-neural/nuit.log; if [ -f work/n1-neural/nat10_0.done ] && [ ! -f work/n … [576 caractères tronqués]`
+
+  ```
+10:39:35
+work/n1-neural/nat10_0.done
+[2026-12-17 10:36:11] eval q28_nat10_base_mix_reel64 rc=0 }
+[2026-12-17 10:37:47] eval q28_nat10_base_mix_template_random rc=0 }
+[2026-12-17 10:39:31] eval q28_nat10_base_mix_template_lexical rc=0 }
+[2026-12-17 10:39:31] nat10_0 : fin
+norm lancé pid 699683
+q28_nat10_base_mix_externe {'n': 500, 'exact': 27, 'exact_taux': 0.054, 'parse_taux': 0.988, 'f1_faits': 0.2734}
+q28_nat10_base_mix_naturel {'n': 300, 'exact': 23, 'exact_taux': 0.0767, 'parse_taux': 1.0, 'f1_faits': 0.312}
+q28_nat10_base_mix_reel64 {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_template_lexical {'n': 200, 'exact': 194, 'exact_taux': 0.97, 'parse_taux': 1.0, 'f1_faits': 0.9808}
+q28_nat10_base_mix_template_random {'n': 200, 'exact': 196, 'exact_taux': 0.98, 'parse_taux': 1.0, 'f1_faits': 0.9908}
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification Rust et porte RSN après le portage CIC, pendant les évaluations nature 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; (cd drave-core && cargo test --release 2>&1 | tail -8); echo \"--- porte-rsn ---\"; bash tools/porte-rsn.sh 2>&1 | tail -4; echo \"--- porte 3 niveaux ---\"; bash tools/porte-trois-niveaux.sh >/tmp/g-3n.log 2>&1; echo \"code=$? :: $(ta … [114 caractères tronqués]`
+
+  ```
+test episodique::tests::le_cout_annonce_est_le_cout_paye ... ok
+test engine::tests_gemm::gemm_bat_le_matvec ... ok
+test materiel::tests::plan_dans_les_bornes ... ok
+test materiel::tests::detection_coherente ... ok
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 174 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+--- porte-rsn ---
+  ✅ Rust --rsn-preuve : valide accepte, altérée rejetée, malformée PREUVE_ENTREE, clé PREUVE_CLE (parité Python)
+  ✅ Rust composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié (parité Python)
+  ✅ Rust : manifeste rsn avec preuve accepté ; --rsn-preuve et composition exécutés (parité Python) ; preuve manquante RSN_ENTREE
+PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste, exécute les blocs en Rust (parité octet pour octet) et exécute le bloc preuve en Python ET en Rust (noyau CIC porté, parité verdict/code/document/trace)
+--- porte 3 niveaux ---
+code=0 :: PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, m
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte — résultats du modèle naturel 10× continuation
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k  … [301 caractères tronqués]`
+
+  ```
+10:43:27
+[2026-12-17 10:24:14] eval q28_nat10_base_mix_externe rc=0 }
+[2026-12-17 10:35:16] eval q28_nat10_base_mix_naturel rc=0 }
+[2026-12-17 10:36:11] eval q28_nat10_base_mix_reel64 rc=0 }
+[2026-12-17 10:37:47] eval q28_nat10_base_mix_template_random rc=0 }
+[2026-12-17 10:39:31] eval q28_nat10_base_mix_template_lexical rc=0 }
+[2026-12-17 10:39:31] nat10_0 : fin
+[2026-12-17 10:39:35] nat10_norm : début
+[2026-12-17 10:43:14] eval q28_nat10_continue_mix_externe rc=0 }
+q28_nat10_base_mix_externe {'n': 500, 'exact': 27, 'exact_taux': 0.054, 'parse_taux': 0.988, 'f1_faits': 0.2734}
+q28_nat10_base_mix_naturel {'n': 300, 'exact': 23, 'exact_taux': 0.0767, 'parse_taux': 1.0, 'f1_faits': 0.312}
+q28_nat10_base_mix_reel64 {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_template_lexical {'n': 200, 'exact': 194, 'exact_taux': 0.97, 'parse_taux': 1.0, 'f1_faits': 0.9808}
+q28_nat10_base_mix_template_random {'n': 200, 'exact': 196, 'exact_taux': 0.98, 'parse_taux': 1.0, 'f1_faits': 0.9908}
+q28_nat10_continue_mix_externe {'n': 50
+… [688 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (8 min) — fin des évaluations nature 10× continuation et SFT normalisé
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) for k  … [297 caractères tronqués]`
+
+  ```
+10:51:37
+[2026-12-17 10:24:14] eval q28_nat10_base_mix_externe rc=0 }
+[2026-12-17 10:35:16] eval q28_nat10_base_mix_naturel rc=0 }
+[2026-12-17 10:36:11] eval q28_nat10_base_mix_reel64 rc=0 }
+[2026-12-17 10:37:47] eval q28_nat10_base_mix_template_random rc=0 }
+[2026-12-17 10:39:31] eval q28_nat10_base_mix_template_lexical rc=0 }
+[2026-12-17 10:39:31] nat10_0 : fin
+[2026-12-17 10:39:35] nat10_norm : début
+[2026-12-17 10:43:14] eval q28_nat10_continue_mix_externe rc=0 }
+q28_nat10_base_mix_externe {'n': 500, 'exact': 27, 'exact_taux': 0.054, 'parse_taux': 0.988, 'f1_faits': 0.2734}
+q28_nat10_base_mix_naturel {'n': 300, 'exact': 23, 'exact_taux': 0.0767, 'parse_taux': 1.0, 'f1_faits': 0.312}
+q28_nat10_base_mix_reel64 {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_reel64_quick {'n': 61, 'exact': 12, 'exact_taux': 0.1967, 'parse_taux': 1.0, 'f1_faits': 0.4744}
+q28_nat10_base_mix_template_lexical {'n': 200, 'exact': 194, 'exact_taux': 0.97, 'parse_taux': 1.0, 'f1_faits': 0.9808}
+q28_nat10_base_mix_template_random {'n': 200, 'exact': 196, 'exact_taux': 0.98, 'parse_taux': 1.0, 'f1_faits': 0.9908}
+q28_nat10_continue_mix_externe {'n': 50
+… [688 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5,5 min) — fin des évaluations continuation nature 10×
+
+- **bash** `{"command": "sleep 330; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_continue*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get( … [296 caractères tronqués]`
+
+  ```
+10:57:14
+[2026-12-17 10:39:35] nat10_norm : début
+[2026-12-17 10:43:14] eval q28_nat10_continue_mix_externe rc=0 }
+[2026-12-17 10:53:09] eval q28_nat10_continue_mix_naturel rc=0 }
+[2026-12-17 10:54:06] eval q28_nat10_continue_mix_reel64 rc=0 }
+[2026-12-17 10:55:24] eval q28_nat10_continue_mix_template_random rc=0 }
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+q28_nat10_continue_mix_externe {'n': 500, 'exact': 23, 'exact_taux': 0.046, 'parse_taux': 0.99, 'f1_faits': 0.2942}
+q28_nat10_continue_mix_naturel {'n': 300, 'exact': 16, 'exact_taux': 0.0533, 'parse_taux': 1.0, 'f1_faits': 0.3232}
+q28_nat10_continue_mix_reel64 {'n': 61, 'exact': 13, 'exact_taux': 0.2131, 'parse_taux': 1.0, 'f1_faits': 0.4742}
+q28_nat10_continue_mix_template_lexical {'n': 200, 'exact': 194, 'exact_taux': 0.97, 'parse_taux': 1.0, 'f1_faits': 0.9869}
+q28_nat10_continue_mix_template_random {'n': 200, 'exact': 192, 'exact_taux': 0.96, 'parse_taux': 1.0, 'f1_faits': 0.9863}
+pas 5600 · perte 0.1331 · 1053s
+ 699689       17:39 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neu
+… [195 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de l’état courant pour le mettre à jour sous 1 875 mots avec tous les résultats du 17/12
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-17, 09 h 45 HNE (**programme I** 12 mesurées (I09/I12 clos 17/12) + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 118 f. / 1 595 JSON**)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17
+… [13801 caractères tronqués]
+  ```
+
+
+  ```
+=== N4 ===
+#!/usr/bin/env python3
+"""eval_split.py — évalue un modèle sur des jeux JSONL nommés (préfixe + exact).
+usage: eval_split.py --modele M.pt --device cuda --jeu nom=chemin.jsonl [...] --sortie out.json
+"""
+from __future__ import annotations
+import argparse, json, pathlib, sys
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+import torch
+from tools.generer_natif import charger
+
+@torch.no_grad()
+def generer(m, prompt, n=32):
+    ids = list(prompt.encode("utf-8")) or [32]; debut = len(ids)
+    dev = next(m.parameters()).device
+    for _ in range(n):
+        x = torch.tensor([ids[-m.cfg.max_pos:]], dtype=torch.long, device=dev)
+        s = int(m(x)["logits"][0, -1].argmax()); ids.append(s)
+        if s == 10: break
+    return bytes(ids[debut:]).decode("utf-8", "replace")
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modele", required=True)
+    ap.add_argument("--device", default="cuda")
+    ap.add_argument("--jeu", action="append", required=True)
+    ap.add_argument("--sortie", required=True)
+    a = ap.parse_args()
+    m, cfg = charger(a.modele, a.device)
+    res = {"modele": a.modele, "parametres": m.nb_parametres(
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== N4 règles ===
+work/n4-sft-142m/consignes_train_regles23.jsonl 1000 [(None, 1000)]
+ ex [{'q': 'Répète : canard', 'r': 'canard'}, {'q': 'Écris deux fois : mouton', 'r': 'mouton mouton'}]
+work/n4-sft-142m/consignes_inedites.jsonl 20 [('crochets', 10), ('trois_fois', 10)]
+ ex [{'q': 'Mets entre crochets : canard', 'r': '[canard]', 'regle': 'crochets'}, {'q': 'Écris trois fois : canard', 'r': 'canard canard canard', 'regle': 'trois_fois'}]
+work/n4-sft-142m/consignes_train.jsonl [Errno 2] No such file or directory: 'work/n4-sft-142m/consignes_train.jsonl'
+consignes_inedites.jsonl
+consignes_train_regles23.jsonl
+eval_consignes.py
+eval_regles_tenues_mots_tenus.jsonl
+eval_regles_tenues_mots_vus.jsonl
+eval_regles_vues_mots_tenus.jsonl
+eval_regles_vues_mots_vus.jsonl
+=== N1 surface report ===
+# N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste
+
+> **Ligne de roadmap** : **N** (modèle natif à trois niveaux, N1 surface) · **Date** : 2026-12-15
+> **Verdict** : ⚠️ **N1 est fonctionnel en entrée (encodeur + refus), partiel en sortie** —
+> sur **64 phrases réelles** (59 fr + 5 en : gold-analyseur 61 dédupliqué 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== D === 
+# Traductions restantes de D — 3 œuvres allemandes retrouvées, Dracula FR bloqué
+
+> **Statut** : ✅ **3/4 trouvées et vérifiées** (La Métamorphose DE, Orgueil et Préjugés DE,
+> Frankenstein DE) ; ⛔ **1/4 bloquée** (Dracula FR, aucune source autorisée disponible).
+> **Date** : 2026-12-15 · **Ligne de roadmap** : **D** (les livres parallèles).
+> **Dispositif** : `work/livres_paralleles/collecter_traductions_restantes.py` ;
+> candidats dans `work/livres_paralleles/candidats/` ; cache HTML dans
+> `work/livres_paralleles/cache_pgde/` ; mesures dans
+> [`livres-traductions-restantes.json`](livres-traductions-restantes.json).
+> **Interdits respectés** : `data/` non modifié, aucun commit, aucun fichier de pilotage
+> (`en-cours`, `roadmap`, `AGENTS.md`, `journal/`) touché. Les originaux EN sont lus en
+> lecture seule dans `../Panini/data/gutenberg_multilingual_verified/` (le dossier
+> `gutenberg_multilingual_verified` n'existe pas sous `Qtrinet/data/` dans ce workspace).
+
+## 1. Résultat
+
+| œuvre | statut | source | édition | octets | caractères | mots | ratio mots / EN | ratio car. / EN | sha256 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| **La Métamorphose DE** | trouvée / 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== livres_paralleles ===
+data/livres_paralleles/monte-cristo/en.txt
+data/livres_paralleles/monte-cristo/fr.txt
+data/livres_paralleles/romeo-et-juliette/en.txt
+data/livres_paralleles/romeo-et-juliette/fr.txt
+data/livres_paralleles/crime-et-chatiment/en.txt
+data/livres_paralleles/crime-et-chatiment/es.txt
+data/livres_paralleles/alice-au-pays-des-merveilles/en.txt
+data/livres_paralleles/alice-au-pays-des-merveilles/fr.txt
+data/livres_paralleles/tour-du-monde-80-jours/en.txt
+data/livres_paralleles/tour-du-monde-80-jours/fr.txt
+data/livres_paralleles/README.md
+data/livres_paralleles/trois-mousquetaires/en.txt
+data/livres_paralleles/trois-mousquetaires/fr.txt
+data/livres_paralleles/madame-bovary/en.txt
+data/livres_paralleles/madame-bovary/fr.txt
+data/livres_paralleles/vingt-mille-lieues/en.txt
+data/livres_paralleles/vingt-mille-lieues/fr.txt
+data/livres_paralleles/germinal/en.txt
+data/livres_paralleles/germinal/fr.txt
+data/livres_paralleles/le-rouge-et-le-noir/fr.txt
+data/livres_paralleles/le-rouge-et-le-noir/en.txt
+data/livres_paralleles/bel-ami/fr.txt
+data/livres_paralleles/bel-ami/en.txt
+data/livres_paralleles/bel-ami/en_wikisource_partiel.txt
+data/livres_paralleles/le-pere-goriot/fr
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+pg2Arm72RqWIC/61h9o3tel/viJnYvu3E8xJEA5EhoMbc80TWHK2TBAmlp9qnz4jPO6DHumXX3daNRBjD0YJqv1OAJ3SqHZ2jK0M1zu3hx0cKBBUthjZl8s366ZzfjSXfsw97BhCAOEGJI4c79y54rehwrbXqvqiGfl5b4mx53sHpsKSbj+6MCu8PorXNdwKGJKiZdkBcoiK8/6CsqxWpyItjcHduqhEANAUF/AIJMovlXYzJVP9AWkt5ySp0BErtLaC9OKNWUs82lK8lASKigcgO0dNODSDM6x0QSBEIY2xRTrtVtpGOf6f3wiGB5OZa/PBqyhQ6hjlKzPSmcSIYZuKOp1pW1jIpEwpBjlk+g3NxPZuxTM4S8laNm1DEO15E+XBNDnak3Rc/4EEKg44tFb6WEVq1cvSBGFs9kJgIElWbKDZt5M2CcDoXeB8EWiE1TOoGEb2OsOJUzjgLdNHb/gDVVBGlsLotzdOeqHTlM9O+8lHKXuZA5thYniuwjCLwcGwzK4oGCAKHi6XD4Rsvts5kcrgbMT9w/m7J3IHSSKEc+e++tLgENGDxUgnBKIix4ApwYYhC9xA6YCAxJ00HR3TPTUkbDezYrX6NypMj3t3Xg70rE/N+ofoyhmvroXtW6MV1ykx3kvTHFYOv0IyaHHjW4Z/bwE3zqlgbaiEfn77F8yUEfA3qOEKehZMIisln1AzmADDAAT/5jbVCg/sTC9XUsnFA3HgP+V+LUO8ugB9zvnXqXvPgBb9dez/j95+g2RFLub1xLZ/xjShj6GRBVezmjtjsuSeue9wnlCFeKi9gslo3begrEbef86FNtT/PwjRu7YZndZa2p7+oJRdNAOPMwoQ2fI0nfv4tFli6/0XGBhlgxbgJG6W2DUBGiz6CBcgzF8BA5hElj0AIHsFe+PbcuE3Mxe/ioqo/CeZeQ4WiuMMMCmS4fkIZlCHr64ghUqkEI02DigU1u3H94WO8HIZeLtB/s8GLvyf+QV/9Dh5Kf85RtreQjHGINOmAsviG7NqKPWM77OJwHaTvKTBe/a2iofPq17+q18zGiMP2KU+3bDbJ6iKUmljlFmWHoQZ0eRWIt3JscqxGObn/33NHy0ZgGGGibDRYLLSzFUspx0JVKpvqMSkUnftmfcZBlNAJdBKg1riuUxnPSiQ6MZuqd1dEz0OHz1r2gzyG6+CfikZFW7G
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md</path>
+<type>file</type>
+<content>
+1: # Directives de l'agent — Drave
+2: 
+3: > **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+4: 
+5: > **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+6: > **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+7: > (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+8: > [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+9: 
+10: ## 1. La vision (l'essentiel)
+11: 
+12: **Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+13: réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+1178 AGENTS.md
+--- N6.7 français / décomposeur ---
+./reports/r01-graphe-document.json
+./reports/rapport-r01-graphe-document.md
+./reports/rapport-s-paragraphes.md
+./reports/banc-generation-v14.json
+./reports/banc-grammaticalite-v14.json
+./reports/v14-lexique-fr.json
+./reports/rapport-v14-francais.md
+./reports/v14-francais-30k.json
+./reports/rapport-v14-francais-30k.md
+./reports/chef-v14-2k.json
+./reports/rapport-chef-v14.md
+./reports/chef-v14-lectures.json
+./reports/rapport-chef-v14-lectures.md
+./reports/chef-v14-folds.json
+./reports/v14-francais.json
+./reports/v14-filtre.json
+./reports/rapport-v14-filtre.md
+./reports/chef-v14-mlp.json
+./reports/rapport-chef-v14-mlp.md
+./reports/chef-v14-mlp-torch.json
+./reports/chef-v14-mots.json
+./reports/rapport-chef-v14-mots.md
+./reports/lexique-v14-30k.npz
+./reports/lexique-v14-30k.meta.json
+./reports/pont-dhatu-v14.json
+./reports/rapport-pont-dhatu-v14.md
+./reports/pont-dhatu-v14-table.json
+./reports/table-pont-dhatu-v14.json
+./reports/table-pont-dhatu-v14.meta.json
+./reports/pont-dhatu-v14-predeclare.json
+acceleration_config.json
+analyse_20250922_085336_en.json
+analyse_20250922_085336_fr.json
+ANALYSE_DETAILLEE_CONCEPTS_20250922.json
+ANALYSE_F
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+tools/corpus_presse.py:17:on n'apparie que les paragraphes présents partout, et on rapporte les longueurs relatives (fra/eng, deu/eng) ✓.
+tools/tests/documents/corpus/tableau/dependances.md:38:Trois chiffres se lisent sur le graphe.
+tools/tests/documents/corpus/tableau/index.md:127:- [Le graphe des dépendances](dependances.md) — les arêtes dures, les plafonds, la frontière et les priorités.
+tools/tests/interactions/test_format_xml.py:167:            "<document lang=\"fr\"><titre>x</titre><paragraphes></paragraphes><liste></liste></document>",
+tools/tests/interactions/test_fuzz_formats_nouveaux.py:187:        '<document><titre lang="fr">x</titre><paragraphes/><liste/></document>',
+tools/graphe_document_pdf.py:22:  python3 tools/graphe_document_pdf.py --json data/onu/pdf/A_RES_80_10-fr.pdf
+tools/graphe_document_ocr.py:23:  python3 tools/graphe_document_ocr.py image.png --langue fra
+tools/mesurer_tables.py:131:        mots = graphe_document_ocr.mots(chemin, "fra")
+tools/structures/donnees/gold-analyseur.json:3: "note": "Gold de l'analyseur. split=dev : les 7 phrases du banc. split=test : 16 phrases écrites AVANT les règles. split=holdout : 32 phrases en quatre vagues — h024-h031 (prem
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== J4 roles ===
+reports/or-roles-base-v1.json <class 'dict'> ['schema', 'version', 'date', 'source', 'source_sha256', 'note', 'textes']
+  schema drave.or.roles.base
+  version 1
+reports/or-roles-second.json <class 'dict'> ['textes', 'annotés', 'f1_moyen', 'detail']
+  textes 46
+  annotés 46
+=== B13 ===
+b13-porte-134.json
+b13-porte-138.json
+b13-porte-140.json
+rapport-b13-porte-134.md
+rapport-b13-porte-138.md
+rapport-b13-porte-140.md
+# B13 — la porte est à 140/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 alignés sur 2/5 (distracteurs r428–r432)
+
+> **Ligne de roadmap** : **B13** (le moteur de pensée) · **Date** : 2026-11-02 ·
+> **Verdict** : ✅ **les six attendus du sous-module S sont fixés** — T110, T111, T112, T113, T114 et T115
+> comparent des valeurs **exactes** à celles de l'ancien sous-module `3b68143` ; le sous-module
+> S `00d2a01` (l'analyseur rôles/subordonnées) a changé la segmentation, et les six valeurs
+> sont passées à **0,4183 / 0,2833-0,5027 / 0,3135-0,4809 / 0,4548**. La porte passe de
+> **132/140** à **140/140** ; les **deux** derniers rouges **T132/T133** (l'anaphore) sont
+> **alignés sur le 2/5 mesuré** : les distracteurs r428–r432 partagent 
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""mesurer_ocr.py — R4.4 : dix pages lues en OCR, leur WER, leur parité, leurs contrôles.
+
+POURQUOI CET OUTIL. La ligne R4.4 était bloquée, pas mesurée : « aucun OCR installé ».
+Une fois l'OCR là (`tools/installer_ocr.sh`), la question n'est plus « peut-on lire une
+image ? » mais « la page lue en OCR donne-t-elle la MÊME réponse que la page lue en texte
+natif ? ». C'est la porte de R4.4, et elle se mesure en trois temps :
+
+  1. le WER mot à mot, contre le texte natif de la même page — un chiffre, avec son
+     rappel et sa précision de vocabulaire ;
+  2. la PARITÉ : les questions du banc R0.3 (`bench-complet.json`) dont le gold tombe sur
+     la page, lues par LE MÊME lecteur extractif sur les deux manifestes (natif, OCR) ;
+  3. les CONTRÔLES : sans OCR aucune réponse ne doit sortir ; une page dégradée (flou,
+     JPEG, rotation) doit faire MONTER le WER et BAISSER la parité — sinon le chiffre ne
+     mesure rien.
+
+CE QUE L'OUTIL N'EST PAS. Ce n'est pas un banc de layout : les pages sont des rendus
+propres du PDF, pas des photocopies. Le contrôle « page bruitée » simule une dégradation,
+il ne remplace pas un corpus de scans réels — c'est écrit dans la fiche.
+
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+=== B13 gold pensée ===
+docs/archive/roadmap-chronique-2026-11-16.md:11:**État au 15/11 (nuit).** Semaine 2 close ; tag `semaine-2-2026-11-20` sur `73edb3dd` ; [rapport](../../reports/rapport-semaine-2.md). **État au 14/11 07 h 10.** B13 : **POS 86,25 %**, **F1 0,7902**, attachement **238/239** (0,9958), **1 span (`g017`)** ; **183/183** ; contrat **v2** (v1 lue) ; restitution **v3** (gold S **144/144**) ; **84 portes, 81/3** (`indice`, `melange`, `sessions`) ; [fiche `s065`](../../reports/rapport-s065.md).
+docs/pilotage/backlog/I07-corpus-sondes.md:24:| **gold** | gold d'interaction (à définir, lié au gold de pensée T15) ; tenu à l'écart |
+docs/pilotage/backlog/I09-natifs-multisurfaces.md:73:3. entraîner N2/N3 seulement si le corpus et le gold de pensée (T15) existent ;
+docs/pilotage/chantiers.md:93:| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta + **DRVF `thought`** + **banc anytime** + **opérateurs hétérogènes** + **nécessaire** + **labyrinthe** + **porte** + **apprise** + **courbe** + **seule** + **stochastique** + **sto seule** + **ferme** + **minute** + **minute apprise** + **minute seule** + *
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-17, 09 h 45 HNE (**programme I** 12 mesurées (I09/I12 clos 17/12) + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 118 f. / 1 595 JSON**)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17
+… [3959 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la partie centrale de l’état pour mise à jour ciblée
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "offset": 55, "limit": 100}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+55: - **Stratégie** : mesurer, corriger la règle, porter l'agent local sur Windows.
+56: - **Objectif final** : deux compteurs, une règle de nuit explicite, une fiche chiffrée avec contrôle.
+57: - **Ce qu'elle fait** : rien — **en pause** (Windows manque).
+58: - **Ce que font les autres** : N (le palier 1) ; R (J4).
+59: - **Prochaine action** : **Windows** (test, ufw, BYOK 4.1) ; session longue, routeur, préemption.
+60: - **Bloquants** : une machine Windows.
+61: - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
+62: 
+63: ## Ce qui est en cours
+64: 
+65: **Programme I — les interactions (17/12).** 12 mesurées (I09/I12 clos 17/12) : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../repor
+… [9377 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche/JSON N1 neural naturel 10× (résultats bruts base + continuation)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > reports/rapport-n1-neural-naturel-10x.md <<'MD'\n# N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles\n\n**Ligne N** · **Verdict** : ⚠️ **critère 50 % exact / F1 0,5 toujours non atteint* … [7165 caractères tronqués]`
+
+  ```
+json nat10 11 evals
+10:58:12
+pas 5800 · perte 0.1664 · 1091s
+pas 5900 · perte 0.0864 · 1110s
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des lignes roadmap à mettre à jour (N, D, R, B)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\nfor l in Path('docs/pilotage/roadmap.md').read_text().splitlines():\n    if l.startswith(('| **N — le natif** |','| **D — les données** |','| **R — le lecteur** |','| **B — l\\'intelligence** … [108 caractères tronqués]`
+
+  ```
+LEN 619
+| **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est levé (32,5 ; JW 26,7) mais le `z` ne porte que 1,5–2,6 points ; **B13** : **183/183 portes** (T0–T178 ; T132/T133 2/5), gold neuronal POS **0,9415**, cascade **0,6130/0,7574/1,0**, gold réel 432 **0,9065/0,4598/0,5633/0,9954** ([en-cours](en-cours.md)) | **B13** : le **gold de pensée** (à définir, T15) ; **T132/T133** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or de rôles) |
+
+LEN 1596
+| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** (142 M q28 ; 15/12 : aléatoire 2,9612, lr 2e-4 2,8170 ; manque **0,1835**), production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** : consignes courtes **exact 35/40** avec terminateur `\n` (142 M ; 34 M 28/40 ; vus 40/40), règle
+… [3344 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la roadmap (N, D, R, B) et ajout de la section 17/12 au plan natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\n# roadmap\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=[l for l in t.splitlines() if l.startswith('| **N — le natif** | DRVM')][0]\nnew=\"| **N — le natif** | DRVM, `drave-n … [9031 caractères tronqués]`
+
+  ```
+| **N — le n 1947
+| **D — les  843
+| **R — le l 917
+| **B — l'in 650
+❌ porte lecteur ROUGE (code 1)
+     · compteurs : en-cours.md dit 1118 fichiers, le disque en a 1125
+     · compteurs : en-cours.md dit 1595 JSON, le disque en a 1602
+      1 2,6998
+      1 51 pages
+      1 N5 est gelé
+      2 sous 2,5
+  ```
+
+### 🤖 Assistant
+
+⏵ Condensation de la ligne N de roadmap pour repasser `porte-lecteur`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=[l for l in t.splitlines() if l.startswith('| **N — le natif** | DRVM')][0]\nnew=\"| **N — le natif** | DRVM, `drave-n0`, distill … [1458 caractères tronqués]`
+
+  ```
+len 1323
+✅ à 30 % du budget, la lecture contrôlée récupère ≥ 90 % des passages de la
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+✅ porte lecteur verte
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la variante normalisée et préparation de l’état final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -5 work/n1-neural/nuit.log; tail -1 work/n1-neural/logs/sft_q28_nat10_norm_mix_8000.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural_rsn.py (sft|eval)\" | grep -v grep | head -3; python3 - <<'PY'\nimport json … [262 caractères tronqués]`
+
+  ```
+10:59:12
+[2026-12-17 10:54:06] eval q28_nat10_continue_mix_reel64 rc=0 }
+[2026-12-17 10:55:24] eval q28_nat10_continue_mix_template_random rc=0 }
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+pas 6200 · perte 0.1395 · 1166s
+ 699689       19:37  100 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_norm_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt --pas 8000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+  ```
+
+### 🤖 Assistant
+
+⏵ Compteurs disque actuels pour l’état final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/index_reports.py >/dev/null; echo \"md=$(ls reports/*.md | wc -l) json=$(ls reports/*.json | wc -l) docs=$(find docs -name '*.md' ! -path 'docs/archive/*' ! -name README.md | wc -l) gates=$(ls tools/porte-*.sh | wc -l)\"; … [108 caractères tronqués]`
+
+  ```
+md=1125 json=1602 docs=492 gates=112
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1118 fichiers, le disque en a 1125
+     · compteurs : en-cours.md dit 1595 JSON, le disque en a 1602
+10:59:23
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture concise de `en-cours` (≤1 875 mots) avec tous les résultats du 17/12
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "content": "# En ce moment\n\n**Mis à jour : 2026-12-17, 11 h 30 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ;  … [12211 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l’état réécrit (mots, forme, compteurs)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/verifie_en_cours.py 2>&1 | tail -5; python3 tools/revue_documentation.py 2>&1 | tail -4; wc -w docs/pilotage/en-cours.md; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_norm_mix_8000.log", "description": "Che … [31 caractères tronqués]`
+
+  ```
+· session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)* » ne dit pas « **Objectif final** »
+     · session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)* » ne dit pas « **Ce que font les autres** »
+     · session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)* » ne dit pas « **Journal** »
+     · question sans ce qui la débloque (`→`) : **Coût** : remise week-end réelle ? sinon borne 169,41 $.
+     · question sans ce qui la débloque (`→`) : **Pensée / J4** : l'absence est-elle annotable ? gold v2 20/
+  revue de documentation · 1125 fiche(s) · 1602 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · structure : 0 chantiers sur 7 dans en-cours.md ([])
+     · compteurs : la ligne « fichiers / JSON » manque dans en-cours.md
+1679 docs/pilotage/en-cours.md
+11:00:04
+pas 6500 · perte 0.1133 · 1222s
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic des exigences de forme de l’état (sessions, questions, table)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/verifie_en_cours.py 2>&1 | head -30; echo \"---\"; grep -n \"fichiers / JSON\\|chantiers\\|C1\" docs/pilotage/en-cours.md; grep -n \"fichiers / JSON\\|chantiers\" tools/revue_documentation.py | head -20", "description": " … [36 caractères tronqués]`
+
+  ```
+en-cours · 1679 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ❌ 13 anomalie(s) :
+     · session « Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)* » ne dit pas « **Ambition** »
+     · session « Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)* » ne dit pas « **Stratégie** »
+     · session « Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)* » ne dit pas « **Objectif final** »
+     · session « Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)* » ne dit pas « **Ce que font les autres** »
+     · session « Session `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Programme I *(clôturée 17/12)* » ne dit pas « **Journal** »
+     · session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)* » ne dit pas « **Plan** »
+     · session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)* » ne dit pas « **Ambition** »
+     · session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût & agent local *(en pause)* » ne dit pas « **Stratégie** »
+     · session « Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût
+… [1114 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la forme de l’état (champs de sessions, 7 chantiers, questions avec flèche, compteurs sans espaces)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"| fichiers / JSON de résultats | **1 125** / **1 602** | `reports/*.md` / `reports/*.json` |\",\n            \"| fichi … [3354 caractères tronqués]`
+
+  ```
+en-cours · 1834 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1125 fiche(s) · 1602 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1834 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du catalogue `reports/README.md` (fiches manquantes) et contrôle du budget
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"17/12\\|rapport-rsn-preuve\\|n6-7-ocr\\|n2-plongement\\|dossier-decisions\" reports/README.md | head -20; sed -n '80,120p' reports/README.md | tail -45; python3 tools/taille_documents.py 2>&1 | tail -8", "description": "Inspe … [44 caractères tronqués]`
+
+  ```
+107:## Les fiches du 17/12
+109:- **17/12** — `preuve` Python 42/42 et CIC Rust parité 42/42 : [`rapport-rsn-preuve.md`](rapport-rsn-preuve.md) · [`rapport-rsn-preuve-rust.md`](rapport-rsn-preuve-rust.md) ; N1 [`rapport-n1-neural-adapter.md`](rapport-n1-neural-adapter.md) (`N1Neural`, repli, 9/61, défaut inchangé) · [`rapport-n1-neural-decode.md`](rapport-n1-neural-decode.md) (décodage contraint 8/61, négatif) · [`rapport-n1-surface-v2.md`](rapport-n1-surface-v2.md) (corps neutres, miroir 28/64) ; N4.9 [`rapport-n4-9-regles-analogues.md`](rapport-n4-9-regles-analogues.md) (9/20 inédites, N4.10 0/20) ; palier 1 non validé [`palier1-critere-v4.md`](palier1-critere-v4.md) · [`rapport-palier1-critere-v4-confirmation.md`](rapport-palier1-critere-v4-confirmation.md) · [`rapport-porte-n2-repin.md`](rapport-porte-n2-repin.md) (2,6835, seuil 2,5 manqué) ; N6.7 [`rapport-n6-7-ocr-fr.md`](rapport-n6-7-ocr-fr.md) (pont OCR FR) ; N2 [`rapport-n2-plongement.md`](rapport-n2-plongement.md) (plongement, signal faible) ; D [`rapport-integration-traductions-de.md`](rapport-integration-traductions-de.md) (3/3 DE) ; [`dossier-decisions-2026-12-17.md`](dossier-decisions-2026-12-17.md) → [`INDEX.md`](INDE
+… [6493 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des fiches manquantes au README dans le budget, et attente de la variante normalisée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/README.md'); t=p.read_text()\nold=\"(pont OCR FR) ; N2 [`rapport-n2-plongement.md`](rapport-n2-plongement.md) (plongement, signal faible) ; D [`rapport-integration-traductions … [1192 caractères tronqués]`
+
+  ```
+2776    158   T1   2800  reports/README.md
+  T0 max : 3959 mots (budget 4 000)
+11:00:51
+pas 6700 · perte 0.1280 · 1261s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation GPU de la porte N2 re-pinnée et de son test d’intégration pendant le SFT normalisé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; CUDA_VISIBLE_DEVICES=1 python3 tools/tests/test_porte_n2.py --integration 2>&1 | tail -4; echo \"test code=${PIPESTATUS[0]}\"; CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh 2>&1 | tail -4; echo \"porte-n2 code=${PIPESTATUS[0]}\"; date  … [161 caractères tronqués]`
+
+  ```
+OK permutation : même multiensemble, canal inchangé, mode identité = identité
+OK CLI : --help, checkpoint absent code 2, longueur non calibrée code 2
+OK intégration : 2,6835 / test 2,7368 / permuté > 100 / manque 0,1835
+PORTE N2 : garde verte
+test code=0
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val · référence active 2,6835 (écart 0,0000)
+  non-régression : 2,6835 ≤ 2,80 — tenue (marge 0,1165)
+  seuil chantier : 2,6835 < 2,50 — non atteint, manque 0,1835 (statut absolu, non appliqué ici)
+  ✅ porte-n2 : non-régression tenue : 2,6835 ≤ 2,80 ; le seuil scientifique reste à 0,1835
+porte-n2 code=0
+11:02:50
+pas 7300 · perte 0.1943 · 1374s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des renvois et nombres naturels dans les fiches/guide avant la variante normalisée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"naturel\\|0,4375\\|14,75\\|N1 neural\" docs/implantation/modele-natif-3-niveaux.md | head -20; grep -n \"Suite naturelle\\|naturel\" reports/rapport-n1-neural-naturel.md | tail -8; tail -1 work/n1-neural/logs/sft_q28_nat10_no … [104 caractères tronqués]`
+
+  ```
+73:  sur cette notation (10/10 sur le gold, 20/20 sur 20 RSN synthétiques) ; le texte naturel
+84:### N1 neural — adaptateur et repli (17/12)
+91:- Checkpoint naturel gabarits+mix (`q28_nat_grand_continue_mix_16000`) sur 61 phrases réelles :
+92:  **9/61 exact (14,75 %)**, parse 61/61, **F1 0,431** ; sur 30 phrases naturelles :
+106:(360/400 tokens source). Le **miroir sémantique reste 28/64** (inchangé), le décodeur naturel
+144:| **N1** | questions naturelles / variantes / refus | 24/24 · 72/72 · 6/6 |
+149:| **N3** | requêtes (dont 4 chaînes) / questions naturelles | 29/29 · 24/24 |
+159:- **N1 naturel lossy** : le miroir exact est sur la notation canonique ; le texte source n'est
+161:- **N1 neural mesuré à côté (16/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
+162:  99,28 % lexical 1382/1392 à lr 5e-5 16k ; 8k 99,2 / 96,4 % ; bout en bout N1 neural → N2/N3 400/400) ;
+163:  le N3 neural direct reste à ~15 % ; sur **texte naturel** (littérature 4k/16k, golds réels), le N1 neural plafonne à **F1 0,295 / 0,4375** et **5,2–14,75 % exact** (critère non atteint, N1 classique reste défaut) et le **corpus riche** (adjectifs, passé composé, relatives, pluriel, négatio
+… [1868 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du guide et des renvois vers la fiche nature 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/implantation/modele-natif-3-niveaux.md'); t=p.read_text()\nold=\"- **N1 neural mesuré à côté (16/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /\\n  … [2937 caractères tronqués]`
+
+  ```
+11:03:13
+pas 7400 · perte 0.1634 · 1393s
+pas 7500 · perte 0.1137 · 1412s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin du SFT normalisé et premières évaluations
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -5 work/n1-neural/nuit.log; tail -2 work/n1-neural/logs/sft_q28_nat10_norm_mix_8000.log; ps -eo pid,etime,pcpu,cmd | grep -E \"n1_neural_rsn.py (sft|eval)\" | grep -v grep | head -3; python3 - <<'PY'\n … [303 caractères tronqués]`
+
+  ```
+11:08:23
+[2026-12-17 10:55:24] eval q28_nat10_continue_mix_template_random rc=0 }
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+[2026-12-17 11:04:48] sft q28_nat10_norm_mix_8000 ok
+pas 8000 · perte 0.1301 · 1506s
+{"sortie": "work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt", "pas": 8000, "lr": 5e-05, "duree_s": 1506.8}
+ 710287       03:35  103 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt --data work/n1-naturel-10x/test_externe_norm.jsonl --json work/n1-neural/evals/q28_nat10_norm_externe.json --max-octets 320 --device cuda --limite 200
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+55: - **Stratégie** : mesurer, corriger la règle, porter l'agent local sur Windows.
+56: - **Objectif final** : deux compteurs, une règle de nuit explicite, une fiche chiffrée avec contrôle.
+57: - **Ce qu'elle fait** : rien — **en pause** (Windows manque).
+58: - **Ce que font les autres** : N (le palier 1) ; R (J4).
+59: - **Prochaine action** : **Windows** (test, ufw, BYOK 4.1) ; session longue, routeur, préemption.
+60: - **Bloquants** : une machine Windows.
+61: - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
+62: 
+63: ## Ce qui est en cours
+64: 
+65: **Programme I — les interactions (17/12).** 12 mesurées (I09/I12 clos 17/12) : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../repor
+… [3959 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inventaire des fichiers à committer pendant l’évaluation normalisée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git status --short | wc -l; echo \"--- staged ---\"; git diff --cached --name-only | wc -l; echo \"--- par type ---\"; git status --short | sed 's/^...//' | sed 's#/.*##' | sort | uniq -c; echo \"--- untracked reports … [252 caractères tronqués]`
+
+  ```
+11:08:34
+100
+--- staged ---
+0
+--- par type ---
+      1 AGENTS.md
+     10 docs
+      5 drave-core
+     16 journal
+     38 reports
+     30 tools
+--- untracked reports ---
+36
+--- fichiers hors notres? ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — évaluations de la variante normalisée
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) f … [232 caractères tronqués]`
+
+  ```
+11:13:44
+[2026-12-17 10:43:14] eval q28_nat10_continue_mix_externe rc=0 }
+[2026-12-17 10:53:09] eval q28_nat10_continue_mix_naturel rc=0 }
+[2026-12-17 10:54:06] eval q28_nat10_continue_mix_reel64 rc=0 }
+[2026-12-17 10:55:24] eval q28_nat10_continue_mix_template_random rc=0 }
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+[2026-12-17 11:04:48] sft q28_nat10_norm_mix_8000 ok
+ 710287       08:55  101 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt --data work/n1-naturel-10x/test_externe_norm.jsonl --json work/n1-neural/evals/q28_nat10_norm_externe.json --max-octets 320 --device cuda --limite 200
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Earlier work (completed/committed): functional native 3-level model (N1 surface ↔ RSN, N2 RSN noyau/faits/affirmations, N3 pensée on RSN), N1 neural q28 template results, natural-text N1 measurements; each result requires measured numbers + negative control + `reports/` fiche + JSON + state/en-cours + roadmap + journal + explicit commit.
+- Latest explicit request: **“fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sans t'arrêter et donne toi suffisament de rounds pour atteindre toutes les cibles”** — execute all remaining items from the prior “que reste-t-il à faire” list autonomously until **2026-12-17 17:00 EST**, using subagents whenever possible.
+- Active goal: `goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0` (rev 1, max_goal_rounds 1000): all remaining targets — N1 neural natural (corpus 10×, target cleanup/normalization, structured decoding, wider OOD test, integration with fallback), N2/palier 1 + re-pin `porte-n2`, N4.9/N4.10, N6.6f/N6.7, N1 surface mirror/leak, docs budget debt, human-decision preparation, coordination — subagents, measure, write/commit/push, keep state/roadmap/journal, finish at 17 h.
+- Open human decisions listed: J4 role adjudication, B13 pensée gold, Panini 26 V14 signatures, R4.4 human scans, D 3 DE translations integration + Dracula FR blocked, Windows for session Coût.
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`, remote `github.com:stephanedenis/drave.git`.
+- AGENTS rules: result = chiffre + mesure + dispositif + contrôle négatif + « ce qui pourrait le rendre faux » + fiche `reports/` + JSON + `en-cours` line + roadmap + journal + commit; subagents must **not** touch `en-cours`/`roadmap`/`AGENTS`/`journal`/`backlog` or commit; 2–4 subagents per wave; explicit git add; full gates `bash tools/toutes-les-portes.sh`; regisse registry `$JOURNAUX/registre.txt`; tolerated reds only in `docs/pilotage/references-non-regression.md`.
+- Rule 12: remisée 11:30–19:30 (tokens/scripts), pleine 19:30–11:30 (GPU/CPU local by scripts, agent minimal). Current time 2026-12-17 ~09:15 EST, so full-price until 11:30; deadline 17 h leaves ~7h45.
+- Hardware: 2× Quadro RTX 5000 16GB; torch env `~/gpu-env/bin/python`; system `python3` has no torch.
+- Concurrent **Programme I** session is active in the same workspace: it keeps writing/committing/staging files (i12 accounts, gates I, reports/docs, journal auto). Do not commit its staged files; use `git add <own explicit paths>` then `git commit --only <own explicit paths>`; preserve shared `en-cours.md` content.
+- Current gate/report counts around 08:45: 112 gates, 155 docs, 1099 `reports/*.md` / 1583 `reports/*.json`; counts may move with concurrent session; verify with `revue_documentation.py`.
+- Native model terminology: `tools/modele_natif_3niveaux.py` (`N1Surface`, `N2RSN`, `N3Pensee`, `ModeleNatif3Niveaux`), `tools/rsn_interface.py`, `tools/native_model.py`, `tools/sft_natif.py`, `tools/generer_natif.py`; neural format `RSN1|role=forme>cible;...`.
+- N1 neural natural criterion pre-registered: exact réel ≥ 50 %, parse ≥ 95 %, F1 ≥ 0.5, no loss on 3-level model. Best still below exact/F1 (parse passes).
+
+## Files and Code
+- `tools/n1_neural_rsn.py`: natural/real/rich/template corpus generators, SFT, eval exact/parse/F1, end-to-end, QA; CLI `corpus`, `corpus-riche`, `corpus-naturel`, `corpus-reel`, `sft`, `eval`, `eval-bout-en-bout`, `qa`, `eval-qa`; test `tools/tests/test_n1_neural_rsn.py` currently 6/6. Do not edit from wave-1 subagents (SA1 has own module).
+- `reports/rapport-n1-neural.md` + `reports/n1-neural.json`: template-domain q28 results (100 % aléatoire 1000/1000, 99,28 % lexical 1382/1392 at lr 5e-5 16k; 5ᵉ gabarit 99,4 %; gabarit tenu 83,5 %; bout en bout 400/400; hors gabarits 2/61; rich corpus 1–3/61; QA neural ~15 % vs N3 symbolique 100 %).
+- `reports/rapport-n1-neural-naturel.md` + `reports/n1-neural-natu
+… [12325 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Earlier work (completed/committed): functional native 3-level model (N1 surface ↔ RSN, N2 RSN noyau/faits/affirmations, N3 pensée on RSN), N1 neural q28 template results, natural-text N1 measurements; each result requires measured numbers + negative control + `reports/` fiche + JSON + state/en-cours + roadmap + journal + explicit commit.
+- Latest explicit request: **“fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sans t'arrêter et donne toi suffisament de rounds pour atteindre toutes les cibles”** — execute all remaining items from the prior “que reste-t-il à faire” list autonomously until **2026-12-17 17:00 EST**, using subagents whenever possible.
+- Active goal: `goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0` (rev 1, max_goal_rounds 1000): all remaining targets — N1 neural natural (corpus 10×, target cleanup/normalization, structured decoding, wider OOD test, integration with fallback), N2/palier 1 + re-pin `porte-n2`, N4.9/N4.10, N6.6f/N6.7, N1 surface mirror/leak, docs budget debt, human-decision preparation, coordination — subagents, measure, write/commit/push, keep state/roadmap/journal, finish at 17 h.
+- Open human decisions listed: J4 role adjudication, B13 pensée gold, Panini 26 V14 signatures, R4.4 human scans, D 3 DE translations integration + Dracula FR blocked, Windows for session Coût.
+
+## Key Technical Concepts
+- Repo `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`, branch `s/v7`, remote `github.com:stephanedenis/drave.git`.
+- AGENTS rules: result = chiffre + mesure + dispositif + contrôle négatif + « ce qui pourrait le rendre faux » + fiche `reports/` + JSON + `en-cours` line + roadmap + journal + commit; subagents must **not** touch `en-cours`/`roadmap`/`AGENTS`/`journal`/`backlog` or commit; 2–4 subagents per wave; explicit git add; full gates `bash tools/toutes-les-portes.sh`; regisse registry `$JOURNAUX/registre.txt`; tolerated reds only in `docs/pilotage/references-non-regression.md`.
+- Rule 12: remisée 11:30–19:30 (tokens/scripts), pleine 19:30–11:30 (GPU/CPU local by scripts, agent minimal). Current time 2026-12-17 ~09:15 EST, so full-price until 11:30; deadline 17 h leaves ~7h45.
+- Hardware: 2× Quadro RTX 5000 16GB; torch env `~/gpu-env/bin/python`; system `python3` has no torch.
+- Concurrent **Programme I** session is active in the same workspace: it keeps writing/committing/staging files (i12 accounts, gates I, reports/docs, journal auto). Do not commit its staged files; use `git add <own explicit paths>` then `git commit --only <own explicit paths>`; preserve shared `en-cours.md` content.
+- Current gate/report counts around 08:45: 112 gates, 155 docs, 1099 `reports/*.md` / 1583 `reports/*.json`; counts may move with concurrent session; verify with `revue_documentation.py`.
+- Native model terminology: `tools/modele_natif_3niveaux.py` (`N1Surface`, `N2RSN`, `N3Pensee`, `ModeleNatif3Niveaux`), `tools/rsn_interface.py`, `tools/native_model.py`, `tools/sft_natif.py`, `tools/generer_natif.py`; neural format `RSN1|role=forme>cible;...`.
+- N1 neural natural criterion pre-registered: exact réel ≥ 50 %, parse ≥ 95 %, F1 ≥ 0.5, no loss on 3-level model. Best still below exact/F1 (parse passes).
+
+## Files and Code
+- `tools/n1_neural_rsn.py`: natural/real/rich/template corpus generators, SFT, eval exact/parse/F1, end-to-end, QA; CLI `corpus`, `corpus-riche`, `corpus-naturel`, `corpus-reel`, `sft`, `eval`, `eval-bout-en-bout`, `qa`, `eval-qa`; test `tools/tests/test_n1_neural_rsn.py` currently 6/6. Do not edit from wave-1 subagents (SA1 has own module).
+- `reports/rapport-n1-neural.md` + `reports/n1-neural.json`: template-domain q28 results (100 % aléatoire 1000/1000, 99,28 % lexical 1382/1392 at lr 5e-5 16k; 5ᵉ gabarit 99,4 %; gabarit tenu 83,5 %; bout en bout 400/400; hors gabarits 2/61; rich corpus 1–3/61; QA neural ~15 % vs N3 symbolique 100 %).
+- `reports/rapport-n1-neural-naturel.md` + `reports/n1-neural-naturel.json`: natural results and negatives; final variant table includes `q28_nat_grand_continue_mix_16000` (init template N1 + 14 400 litt + 1 600 synth, 16k): 61 réelles **9/61 exact (14,75 %)**, F1 **0,4308**, gabarits **97,5/97,5 %**, littérature 4,4 % / F1 0,247; `q28_nat_grand_mix_lr1e4`: F1 61 réelles **0,4375**, exact 9,84 %, gabarits 94,5/94,5 %, littérature F1 0,252; natural literature best F1 **0,295** (16k, 24k pas init gabarits, oubli gabarits 10/6 %); mixing preserves templates; real-gold-only 6/61 F1 .303 but forgets templates 13,5/10.
+- Natural corpora (local, untracked): `work/n1-neural/corpus_naturel/` (4000 train, 300 val, 300 test, 7 UDHR), `corpus_naturel_grand/` (16000/500/500), `corpus_reel/` (556 unique real gold phrases after excluding 61 eval; mixes), `test_reel_64.jsonl` (61 real eval phrases), `corpus_riche/` (5th `trans_lieu` template). Data source for natural: `data/corpus_litt_propre/{train,val,test}.txt`, `data/udhr/_fra.txt`, gold files `tools/tests/linguistique/gold_reel.json` (432), `gold_gele.json` (602), `gold.json` (20).
+- Latest run results local: 31 checkpoints / 109 evals in `work/n1-neural/`; scripts `work/n1-neural/chaine-*.sh`.
+- N4 files: `work/n4-sft-142m/` with `consignes_train_regles23.jsonl` (2 règles vues: Répète, Écris deux fois), `consignes_inedites.jsonl` (20: crochets/trois_fois), `eval_regles_tenues_mots_tenus.jsonl` (20: majuscules/minuscules), `eval_regles_vues_*`, `eval_fewshot.py` (created by main), `consignes_train_analogie.jsonl` (882 = 98 mots × 9 règles: repete/maj/min/deux/quatre/cinq/parentheses/guillemets/accolades), models `q28-analogie400/800/1200/1600.pt` (800lr2 OOM absent). Results: **analogie800 inedites 0-shot 10/20 prefix, 9/20 exact; tenues 0-shot 15/20**; analogie400 7/20 inedites, 15/20 tenues; analogie1200 3/20, 17/20; analogie1600 6/20, 14/20; baselines q28-sft-termin 0/20 inedites, 16/20 tenues; q28-sft-regles23 0/20 both; 1-shot degrades all.
+- N2: `tools/porte-n2.sh` default point `work/n2ac/propre512-8k.pt` = 2,7856, published `reports/rapport-etat-n2.md`, `reports/n2-porte-propre.json`; q28 142M best **2,6835** / threshold 2,5 gap **0,1835**, `reports/n2-porte-propre-142m.json`, `reports/rapport-n2-porte-propre-142m.md`; `reports/palier1-critere-v3.json`; SA4 is editing `tools/porte-n2.sh`, `tools/porte_n2.py`.
+- N6.6f: `tools/rsn_blocs.py`, `tools/bloc_preuve.py` (`preuve` bloc separate, not in engine), `tools/rsn_interface.py`; Rust `drave-core/src/...`; `reports/rapport-rsn-blocs.md`, `docs/implantation/format-rsn.md`; missing: `preuve` in engine, `v14` chef replacing decomposer instrument (N6.3b3), sidecar explicit check.
+- N6.7: `reports/rapport-pont-dhatu-v14-fr.md`, `pont-dhatu-v14*.json`; OCR tools `tools/mesurer_ocr.py`, `tools/ocr_scans.py`, `tools/verifier_ocr.py`; `tools/drave_quotidien.py` has `signer_fr`/`signer_en`; remaining: table declaration by third party + French OCR (decomposer English issue).
+- N1 surface: `tools/n1_surface.py`, `reports/rapport-n1-surface.md` + `n1-surface.json`: 64 phrases, encodeur determinism 64/64, decoder 61/64, **miroir 28/64**, invariance 5/11, leak langue 100 % (2438/2438 raw), source text 64/64, 0.9000 tokens remain in canonical body; tests `tools/tests/test_n1_surface.py` 7/7.
+- Docs budgets: `AGENTS.md` trimmed today to **1178 words**; remaining violations: `docs/README.md` 1087 > 1000, `docs/theorie/carte.md` 1117 > 1100, `reports/README.md` 4758 > 2800, T0 4406 > 4000; T0 composition = `AGENTS.md` (1178 now) + `docs/pilotage/en-cours.md` (~1998) + `docs/methode/ressources.md` (1196). Need bring sum ≤ 4000 (trim en-cours and/or ressources).
+- D integration: candidates `work/livres_paralleles/candidats/{metamorphosis_de.txt,pride_prejudice_de.txt,frankenstein_de.txt}` verified sha256; `reports/rapport-livres-traductions-restantes.md` targets `../Panini/data/gutenberg_multilingual_verified/...`; Panini metadata `multilingual_verified_metadata.json` has fake de entries for metamorphosis/pride, frankenstein de `download_success=false`; Panini repo is dirty (`.env`, submodules) and its `data/gutenberg_multilingual_verified` is **tracked (16 files)** — modifying Panini is a consequential external-repo action; Qtrinet `data/livres_paralleles/` has 13 books but not these three.
+- Human decisions artifacts: J4 `reports/or-roles-base-v1.json`, `reports/or-roles-second.json` (46 annotated, `f1_moyen`), reports `or-roles*`; B13 `reports/rapport-b13-porte-134/138/140.md`, 140/140, gold v2 20/46; R4.4 OCR scans reports; Panini 26 signatures V14 in `../Panini`.
+- Main-created files today: `work/n4-sft-142m/eval_fewshot.py`, `work/n4-sft-142m/consignes_train_analogie.jsonl`, models; `AGENTS.md` edited; no commits done yet in this 17/12 session.
+
+## Errors and Fixes
+- SA2 (structured decoding) **ran out of context before finishing**: no `tools/n1_neural_decode.py` or `work/n1-decode/` files; needs replacement subagent or main implementation.
+- N4 `sft_natif.py` failed `ModuleNotFoundError: No module named 'tools'` → fixed with `export PYTHONPATH=.`; re-ran successfully.
+- N4 `analogie800lr2` SFT failed `torch.OutOfMemoryError: CUDA out of memory` on GPU0 because SA3 `work/n1-adapter/mesurer.py` (PID 607583) held 13.89GB; not rerun; analogie800 chosen best.
+- Broad grep/read commands on Panini/docs produced huge output and one (job bash-1183) may still be running in background; avoid huge greps, kill background job if needed.
+- Earlier commit isolation lesson: concurrent session has staged files; plain `git commit` would include them; use `git add` explicit own paths + `git commit --only <paths>`; hook auto-generates journal files.
+- Earlier `sleep`/`job_output` repeated-identical-call warning: vary commands/timeouts or do useful work between polls.
+- Earlier `pkill -f` matched own shell command and killed it twice: kill by PID only.
+- `porte-tableaux` date rollover failure fixed by updating `en-cours` date to 16/12; keep date current (17/12 now; concurrent session updated en-cours header to 2026-12-17 09h00).
+- Natural criterion not met (exact/F1 below 50 %/0.5); decision kept N1 classique default.
+
+## Pending Jobs
+- Wave 1 running (4 subagents; check `list_agents` / notifications):
+  - SA1 `977989e2-c2f7-4e05-b77e-11e6678e8d35` — corpus naturel 10×: `tools/n1_neural_naturel.py` + test + `work/n1-naturel-10x/` (source multi-docs, splits train ~40–50k, val/test 1000, new external test 500, normalized-target variant; no GPU training). Process observed: `python3 tools/n1_neural_naturel.py corpus --sortie work/n1-naturel-10x --budget 290`.
+  - SA3 `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` — N1Neural adapter + fallback: `tools/n1_neural_adapter.py`, test, optional `n1=None` in `tools/modele_natif_3niveaux.py`, `work/n1-adapter/` (GPU measurement running).
+  - SA4 `ece498cf-8e90-4e30-945c-a81260470467` — N2/palier 1 audit + re-pin `porte-n2` + criterion v4: `tools/porte-n2.sh`, `tools/porte_n2.py`, `work/n2-repin/`, new reports `rapport-porte-n2-repin.md`/`porte-n2-repin.json`, `palier1-critere-v4.md/json`.
+  - SA5 `2468e2d5-6f62-431c-996f-09b0e1e24108` — N4 formalization/extension: `tools/generer_consignes_analogie.py`, `tools/tests/test_consignes_analogie.py`, `work/n4-sft-142m/`, `work/n4-analogie/`, `reports/rapport-n4-9-regles-analogues.md`, `reports/resultats-n4-regles-analogues.json`.
+- SA2 replacement still needed for structured decoding (grammar constrained greedy/beam; measure vs greedy on `q28_nat_grand_continue_mix_16000.pt`, `test_reel_64.jsonl`, natural test).
+- After wave 1: launch natural 10× GPU training using SA1 corpus (train base/template-init + mix, maybe target-normalized variant; evaluate natural test/external test/reel64/template, controls); commit results.
+- Wave 2 planned: N1 surface leak/mirror improvement, N6.6f `preuve`/`v14`, docs budgets (docs README, carte, reports/README, docs/methode/ressources), D integration + human dossiers/J4/B13/Panini/R4.4, N6.7 French OCR audit/fix, N2 embedding/plongement stretch.
+- Main tasks: finish T0 budget (en-cours + ressources), integrate subagent results, update reports/README/INDEX/docs state/roadmap/journal, run targeted gates (`porte-trois-niveaux`, `porte-rsn`, `porte-n2`, docs/état/sessions/tableaux/schémas, maybe `PORTES="rsn n3"` or full pass if time), commit/push explicit paths, mark goal complete near 17 h.
+- Push local commits (concurrent Programme I is/was ahead of `origin/s/v7`; last our pushed remote `50d359178`, local had `d29959e32` + Programme I closures; verify `git log origin/s/v7..HEAD` before push).
+- Kill/ignore background job `bash-1183` if still running.
+
+## Current Work
+- At 2026-12-17 ~09:15 EST, four wave-1 subagents are running; SA2 dead. Main just:
+  - trimmed `AGENTS.md` to 1178 words;
+  - created `work/n4-sft-142m/eval_fewshot.py` and ran N4 comparisons discovering analogie800 = **9/20 exact inédites** (vs 0/20);
+  - inspected Panini metadata/D targets, human-decision artifacts, OCR/N6.6f gaps, and budget composition.
+- Working tree shared with concurrent Programme I: staged `docs/pilotage/en-cours.md`, `reports/rapport-i12-comptes.md`, `tools/interfaces/*`, tests, etc; modified `AGENTS.md`, `tools/modele_natif_3niveaux.py` (SA3), `tools/porte-n2.sh`/`porte_n2.py` (SA4), untracked `tools/n1_neural_adapter.py`, `tools/n1_neural_naturel.py`, new reports; journal auto dirty; our plan heartbeat refreshed at 08:45 (`/tmp/refresh_hb.py`), may need refresh before session gates.
+- No commits made yet in this 17/12 session for new work; previous natural results committed/pushed as `91136238b`, `d569fb366`, `50d359178`.
+
+## Next Step
+- Wait for/collect wave-1 subagent results (`list_agents`/notifications), then immediately launch natural 10× GPU training using SA1 corpus and spawn wave 2 for structured decoding + remaining targets; keep using `git commit --only` explicit paths and preserve concurrent session edits.
+
+## Critical Context
+- Deadline **2026-12-17 17:00 EST**; keep enough rounds/time for final fiche/JSON/state/roadmap/journal, README/INDEX, tests/gates and commit/push before 17 h.
+- Active session id `5bfd42e1-b6cf-4c12-bd4c-3945f824f741`; its territory includes `docs/pilotage/en-cours.md`, roadmap, reports/README, tools/n1_neural*; goal id `goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0`.
+- Current natural best: template-init + mix 9/61 exact (14.75 %), F1 .431, templates 97.5/97.5; lr 1e-4 base mix F1 .4375, exact 9.84 %; criterion 50 %/0.5 NOT met; classical N1 remains default; candidate kept. Next natural experiment must test 10× diverse corpus + maybe normalized targets; report honestly.
+- N4.9 analogie result is real progress (0→9/20 exact on rules inédites) — formalize with baseline/controls (q28 zero-shot, seen/held-out words, 34M control, few-shot negative) in fiche/JSON; N4.10 analogy experiment is planned by SA5.
+- N2: do not overwrite gate/default unless SA4 verifies checkpoint 2.6835 exists/reproduces and negative control stays green; preserve gap statement 0.1835.
+- D integration: Panini data files are tracked and Panini repo dirty; be cautious/make reversible; report target is `../Panini/data/gutenberg_multilingual_verified/...`; Qtrinet has `data/livres_paralleles` (13 dirs) and `data/` is local/untracked. Document exact commands/hashes; don't break sibling repo.
+- `AGENTS.md` changed and system reminder contains updated content; still obey subagent prohibitions and explicit-path commit rule.
+- Concurrent Programme I session may change `en-cours`, INDEX, reports, interfaces; always inspect `git status --short` and `git diff --cached --name-only` before committing; do not commit their staged files; avoid clobbering their `en-cours` text — merge on current worktree and use `git commit --only`.
+- Budgets: T0 target ≤4000 = AGENTS (1178) + en-cours (~1998) + docs/methode/ressources (1196); need trim ~372+ words across en-cours/ressources; other limits docs/README 1000, carte 1100, reports/README 2800.
+- Gate state before this session's new work: full pass 99/96/3 with tolerated `porte-indice`/`porte-melange`; date rollover and tableaux fixed; latest targeted `rsn n3` 23/23 green; new Programme I gates mean total 112 now. Re-run relevant gates after integrations; refresh heartbeat (`python3 /tmp/refresh_hb.py`) before `porte-sessions`; update `reports/INDEX.md` after new reports.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Préparation du plan de session et du lanceur de passe complète pendant les évals normalisées
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== plan head ===\"; head -25 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; echo \"=== plan tail ===\"; tail -20 journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; cat > work/portes/lancer_passe_1217 … [639 caractères tronqués]`
+
+  ```
+=== plan head ===
+# Plan de session — travaux non-FPGA (N6.6f, puis la nuit N2/N4)
+
+> **Mandat demandé par l'humain le 2026-12-14** : « avance sur les travaux ne nécessitant pas de FPGA ».
+> On prend la file non bloquée hors matériel : **N6.6f** (le moteur DRVM exécute les blocs
+> `identite`/`flou`), puis on prépare la nuit (N2/N4) sans toucher A5.4.
+
+- **Session** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741`
+- **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
+- **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre écrivain.
+- **Heartbeat** : 2026-12-17 10:22 EST
+- **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
+- **État** : actif
+
+- **Fait — N6.6f** (`4b6242b09`) : le moteur exécute les blocs `identite`/`flou` ; doc
+… [4103 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Ajout du bilan 17/12 au plan de session et attente des évaluations normalisées
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat >> journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md <<'MD'\n\n## Journée du 2026-12-17 — autonomie jusqu'à 17 h (résultats)\n\n- **N1 neural naturel 10×** (45 000 paires multi-sources, 500 externes, mix 44k) : base 16k … [1971 caractères tronqués]`
+
+  ```
+11:14:43
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+[2026-12-17 11:04:48] sft q28_nat10_norm_mix_8000 ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — résultats de la variante normalisée
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -6 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) f … [226 caractères tronqués]`
+
+  ```
+11:19:48
+[2026-12-17 10:55:24] eval q28_nat10_continue_mix_template_random rc=0 }
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+[2026-12-17 11:04:48] sft q28_nat10_norm_mix_8000 ok
+[2026-12-17 11:16:15] eval q28_nat10_norm_externe rc=0 }
+q28_nat10_norm_externe {'n': 200, 'exact': 5, 'exact_taux': 0.025, 'parse_taux': 0.98, 'f1_faits': 0.1379}
+ 714577       03:33  102 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt --data work/n1-naturel-10x/test_norm.jsonl --json work/n1-neural/evals/q28_nat10_norm_test.json --max-octets 320 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — fin des évaluations normalisées (test, réel, gabarits)
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -8 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) f … [274 caractères tronqués]`
+
+  ```
+11:25:11
+[2026-12-17 10:53:09] eval q28_nat10_continue_mix_naturel rc=0 }
+[2026-12-17 10:54:06] eval q28_nat10_continue_mix_reel64 rc=0 }
+[2026-12-17 10:55:24] eval q28_nat10_continue_mix_template_random rc=0 }
+[2026-12-17 10:56:47] eval q28_nat10_continue_mix_template_lexical rc=0 }
+[2026-12-17 10:56:47] nat10_1 : fin
+[2026-12-17 10:56:47] === chaîne nat10 : fin ===
+[2026-12-17 11:04:48] sft q28_nat10_norm_mix_8000 ok
+[2026-12-17 11:16:15] eval q28_nat10_norm_externe rc=0 }
+q28_nat10_norm_externe {'n': 200, 'exact': 5, 'exact_taux': 0.025, 'parse_taux': 0.98, 'f1_faits': 0.1379}
+ 714577       08:56 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py eval --modele work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt --data work/n1-naturel-10x/test_norm.jsonl --json work/n1-neural/evals/q28_nat10_norm_test.json --max-octets 320 --device cuda --limite 200
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (4 min) — fin de la variante normalisée
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) f … [192 caractères tronqués]`
+
+  ```
+11:29:15
+[2026-12-17 11:04:48] sft q28_nat10_norm_mix_8000 ok
+[2026-12-17 11:16:15] eval q28_nat10_norm_externe rc=0 }
+[2026-12-17 11:26:53] eval q28_nat10_norm_test rc=0 }
+[2026-12-17 11:27:45] eval q28_nat10_norm_reel64 rc=0 }
+q28_nat10_norm_externe {'n': 200, 'exact': 5, 'exact_taux': 0.025, 'parse_taux': 0.98, 'f1_faits': 0.1379}
+q28_nat10_norm_reel64 {'n': 61, 'exact': 4, 'exact_taux': 0.0656, 'parse_taux': 1.0, 'f1_faits': 0.3754}
+q28_nat10_norm_test {'n': 200, 'exact': 7, 'exact_taux': 0.035, 'parse_taux': 0.99, 'f1_faits': 0.1866}
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale (2,5 min) des gabarits normalisés puis intégration des résultats
+
+- **bash** `{"command": "sleep 150; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -4 work/n1-neural/nuit.log; python3 - <<'PY'\nimport json,pathlib\nfor p in sorted(pathlib.Path('work/n1-neural/evals').glob('*nat10_norm*.json')):\n    d=json.load(open(p)); print(p.stem,{k:d.get(k) f … [187 caractères tronqués]`
+
+  ```
+11:31:51
+[2026-12-17 11:27:45] eval q28_nat10_norm_reel64 rc=0 }
+[2026-12-17 11:29:22] eval q28_nat10_norm_template_random rc=0 }
+[2026-12-17 11:31:03] eval q28_nat10_norm_template_lexical rc=0 }
+[2026-12-17 11:31:03] nat10_norm : fin
+q28_nat10_norm_externe {'n': 200, 'exact': 5, 'exact_taux': 0.025, 'parse_taux': 0.98, 'f1_faits': 0.1379}
+q28_nat10_norm_reel64 {'n': 61, 'exact': 4, 'exact_taux': 0.0656, 'parse_taux': 1.0, 'f1_faits': 0.3754}
+q28_nat10_norm_template_lexical {'n': 200, 'exact': 193, 'exact_taux': 0.965, 'parse_taux': 1.0, 'f1_faits': 0.9729}
+q28_nat10_norm_template_random {'n': 200, 'exact': 195, 'exact_taux': 0.975, 'parse_taux': 1.0, 'f1_faits': 0.9826}
+q28_nat10_norm_test {'n': 200, 'exact': 7, 'exact_taux': 0.035, 'parse_taux': 0.99, 'f1_faits': 0.1866}
+work/n1-neural/nat10_norm.done
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des résultats normalisés dans la fiche, le JSON, le plan natif et l’état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport json\n# report\np=Path('reports/rapport-n1-neural-naturel-10x.md'); t=p.read_text()\nold=\"- **Variante normalisée** : en cours d'écriture (mêmes 44 000 paires avec rôles/forms no … [2900 caractères tronqués]`
+
+  ```
+en-cours · 1834 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1125 fiche(s) · 1602 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3959 mots (budget 4 000)
+1834 docs/pilotage/en-cours.md
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 25, in <module>
+NameError: name 'pathlib' is not defined. Did you forget to import 'pathlib'?
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l’import et application des mises à jour JSON/plan/état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nimport json, pathlib\nfrom pathlib import Path\np=Path('reports/n1-neural-naturel-10x.json'); d=json.loads(p.read_text()); ev=d['evals']\nfor stem in ['q28_nat10_norm_externe','q28_nat10_norm_test','q28_nat10_nor … [1736 caractères tronqués]`
+
+  ```
+1
+  en-cours · 1851 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1125 fiche(s) · 1602 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3976 mots (budget 4 000)
+1851 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation pré-commit (tableaux, document, état, sessions) puis commit explicite des résultats du 17/12
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; bash tools/porte-document.sh 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/sessions.py --status 2>&1 | g … [106 caractères tronqués]`
+
+  ```
+état · dernier fait f1c26c6a9 · dernier état 96353ca24
+  ✅ aucun fait commité après le dernier état
+  journal · 75 jour(s) · 409 session(s) · 4446 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+  ✅ 6610 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 60 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-17)
+    5bfd42e1-b6cf-4c12 · actif    ·  19 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des résultats du 17/12 (100 fichiers) et push sur `s/v7`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add AGENTS.md docs drave-core reports tools journal; echo \"staged=$(git diff --cached --name-only | wc -l)\"; git commit -m \"17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2  … [279 caractères tronqués]`

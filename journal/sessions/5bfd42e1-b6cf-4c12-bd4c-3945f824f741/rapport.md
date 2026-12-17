@@ -7,15 +7,15 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 64.2 h |
+| Durée | 66.1 h |
 | Tours | 10 |
-| Messages | 975 |
-| Appels d'outils | 1106 |
-| Fichiers touchés | 20 |
-| Commandes | 899 |
-| Sous-agents | 17 |
-| Commits | 43 |
-| Compactages de contexte | 2 |
+| Messages | 1049 |
+| Appels d'outils | 1163 |
+| Fichiers touchés | 21 |
+| Commandes | 950 |
+| Sous-agents | 20 |
+| Commits | 44 |
+| Compactages de contexte | 3 |
 
 ## Objectifs déclarés
 
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*82 appels d'outils.* Actions notables :
+*139 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 61 autres
+- … et 116 autres
 
 **Synthèse produite :**
 
-⏵ Attente (7 min) des SFT naturels 10× et des sous-agents restants
+⏵ Commit des résultats du 17/12 (100 fichiers) et push sur `s/v7`
 
 ## 3. Travail accompli
 
@@ -490,6 +490,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/integrer_traductions_de.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -510,6 +511,9 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - tour 10 — N2 plongement neuronal
 - tour 10 — Confirmation critère palier 1 v4
 - tour 10 — N6.6f preuve Rust CIC
+- tour 10 — N2 plongement probe
+- tour 10 — Inventaire Panini V14 et R4.4
+- tour 10 — Docs guide et format RSN
 
 ### Commandes exécutées (échantillon)
 
@@ -553,7 +557,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 859 autres
+- … et 910 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -681,7 +685,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ## 5. Erreurs rencontrées
 
-39 sorties en erreur ou divergentes. Les premières :
+42 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : digest.md rapport.md session.v4.jsonl.zstd ---  journal/sessions/c6ec667f-0ebb-46fc-bd50-1cc931237ffc/rapport.md | 2 +-  tools/structures                                                 | 0  9 files c
 - **T1** : tools/porte-drvm-listes.sh tools/porte-n3-court.sh tools/porte-n3-moteurs.sh tools/porte-n3-route.sh tools/porte-n3-variante.sh tools/porte-rsn.sh --- [exit code: 1]
@@ -744,4 +748,5 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; python3 - <<'PY' from pathlib import Path import re p=Path('journal/sessions/5bf
 - N — N1 neural naturel, variantes finales : init gabarits + mélange = 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 % ; lr 1e-4 mix base : F1 0,4375, exact 
 - Journal — heartbeat session 5bfd42e1 à 16 h 30 ; N1 neural naturel : critère non atteint, meilleur compromis 9/61 exact (14,75 %), F1 0,431, gabarits 97,5/97,5 
+- 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/
 

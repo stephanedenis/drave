@@ -4,7 +4,11 @@
 Ce fichier ne porte **pas** la documentation d'usage : elle est dans `tools/porte-n2.sh`, qui est
 l'entrée de la porte (globée par `tools/toutes-les-portes.sh`). Il exécute le mètre **existant**
 `work/n2ac/eval_longueurs.py --rope` — jamais `tools/eval_n2_propre.py`, qui charge l'architecture
-à positions absolues et rend 8,02 sur le checkpoint de la porte (2,7856 au mètre RoPE).
+à positions absolues et rend 8,02 sur l'ancien checkpoint de la porte (2,7856 au mètre RoPE).
+
+Référence active (re-pin du 2026-12-16) : `work/n2-clean-nuit/142m_rope_8k.pt` (142 M q28,
+8 000 pas sur `data/corpus_propre`), val 2,6835 / test 2,7368. L'ancien point 2,7856
+(`work/n2ac/propre512-8k.pt`, 34 M) est conservé comme **archive** et rejouable par `--archive`.
 
 Découpage : la porte est en bash (usage, artefacts, codes) et le corps ici (sous-processus du
 mètre, permutation, JSON) pour que les comparaisons de flottants et le JSON ne soient pas écrits
@@ -27,17 +31,33 @@ from datetime import datetime, timezone
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 
-# — la référence épinglée (le checkpoint de la porte publiée, 03/11 02:01) —
-REF_PT = "work/n2ac/propre512-8k.pt"
-REF_SHA = "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc"
-REF_OCTETS = 137248474
-REF_PARAMS = 34301224
+# — la référence active, re-pinnée le 2026-12-16 : le meilleur point validé de la porte propre —
+# 142 M q28 + 8 000 pas sur data/corpus_propre (work/n2-clean-nuit/142m_rope_8k.pt) :
+# PPL RoPE 1 024 = 2,6835 en validation, 2,7368 en test (reports/n2-porte-propre-142m.json,
+# reproduit par la porte avant re-pin dans work/n2-repin/avant-142m.json).
+REF_PT = "work/n2-clean-nuit/142m_rope_8k.pt"
+REF_SHA = "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f"
+REF_OCTETS = 567785178
+REF_PARAMS = 141935400
 REF_WINDOW = 512
 REF_POSITIONS = "rope"
 REF_CORPUS = "data/corpus_propre/train.txt"
-REF_VAL_1024 = 2.7856          # publié : reports/n2-porte-propre.json
-REF_TEST_1024 = 2.8566         # publié ; informatif
+REF_VAL_1024 = 2.6835          # repin : reports/n2-porte-propre-142m.json
+REF_TEST_1024 = 2.7368         # repin ; informatif
 TOL_REF = 0.01                 # dérive tolérée du chiffre publié (mètre ou checkpoint)
+
+# — la référence archivée (porte publiée du 03/11 02:01, conservée pour l'archive et --archive) —
+ARCHIVE_PT = "work/n2ac/propre512-8k.pt"
+ARCHIVE_SHA = "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc"
+ARCHIVE_OCTETS = 137248474
+ARCHIVE_PARAMS = 34301224
+ARCHIVE_WINDOW = 512
+ARCHIVE_POSITIONS = "rope"
+ARCHIVE_CORPUS = "data/corpus_propre/train.txt"
+ARCHIVE_VAL_1024 = 2.7856      # publié : reports/n2-porte-propre.json
+ARCHIVE_TEST_1024 = 2.8566     # publié ; informatif
+
+METER_POSITIONS = "rope"
 
 # — le corpus propre (reports/corpus-propre.json ; fichiers non suivis) —
 CORPUS = "data/corpus_propre"
@@ -56,12 +76,32 @@ SEUIL_CHANTIER = 2.5
 
 LIMITES = [
     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
-    "2,7856 est le meilleur de quatre longueurs choisi sur la validation ; le test (2,8566) est la mesure honnête, il manque 0,36.",
+    "2,6835 est le meilleur point validé (142 M q28, 8 000 pas) ; le test (2,7368) est la mesure honnête, il manque 0,2368 (0,1835 en validation).",
     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+    "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active.",
 ]
+
+
+def reference_epinglee(nom: str = "active") -> dict:
+    """La référence active (142 M q28, 2,6835) ou l'archive (34 M, 2,7856)."""
+    if nom == "archive":
+        return {
+            "nom": "archive", "pt": ARCHIVE_PT, "sha256": ARCHIVE_SHA,
+            "octets": ARCHIVE_OCTETS, "params": ARCHIVE_PARAMS,
+            "window": ARCHIVE_WINDOW, "positions": ARCHIVE_POSITIONS,
+            "corpus": ARCHIVE_CORPUS, "val": ARCHIVE_VAL_1024,
+            "test": ARCHIVE_TEST_1024,
+        }
+    return {
+        "nom": "active", "pt": REF_PT, "sha256": REF_SHA,
+        "octets": REF_OCTETS, "params": REF_PARAMS,
+        "window": REF_WINDOW, "positions": REF_POSITIONS,
+        "corpus": REF_CORPUS, "val": REF_VAL_1024,
+        "test": REF_TEST_1024,
+    }
 
 
 def fr(x: float, n: int = 4) -> str:
@@ -137,7 +177,10 @@ def dossier_permute(tmp: pathlib.Path) -> pathlib.Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser(add_help=False)
-    ap.add_argument("point", nargs="?", default=REF_PT)
+    ap.add_argument("point", nargs="?", default=None)
+    ap.add_argument("--archive", action="store_true",
+                    help="rejouer la référence archivée 2,7856 (propre512-8k) au lieu de "
+                         "la référence active 2,6835 (142m_rope_8k)")
     ap.add_argument("--mode", choices=("non-regression", "chantier", "mesure"),
                     default="non-regression")
     ap.add_argument("--json", default=None)
@@ -149,18 +192,20 @@ def main() -> None:
     t_debut = time.time()
     py = os.environ.get("N2_PYTHON") or f"{os.environ.get('HOME', '')}/gpu-env/bin/python"
 
-    point = pathlib.Path(a.point)
+    ref = reference_epinglee("archive" if a.archive else "active")
+    point_arg = a.point if a.point is not None else ref["pt"]
+    point = pathlib.Path(point_arg)
     if not point.is_absolute():
         point = RACINE / point
     if not point.is_file():
-        echec(f"checkpoint absent : {a.point}")
+        echec(f"checkpoint absent : {point_arg}")
     if a.longueur != 1024 and a.mode != "mesure":
         echec(f"les seuils sont calibrés à 1 024 octets, pas à {a.longueur} : utiliser --mode mesure", 2)
 
     t_sha = time.time()
     sha_pt = sha256(point)
     octets_pt = point.stat().st_size
-    reference = sha_pt == REF_SHA
+    reference = sha_pt == ref["sha256"]
     sidecar = None
     sidecar_pt = point.with_name(point.name + ".json")
     if sidecar_pt.is_file():
@@ -183,12 +228,12 @@ def main() -> None:
     if sidecar is None:
         conformes.append("sidecar .pt.json absent")
     else:
-        for cle, attendu in (("parametres", REF_PARAMS), ("window", REF_WINDOW),
-                             ("positions", REF_POSITIONS), ("corpus", REF_CORPUS)):
+        for cle, attendu in (("parametres", ref["params"]), ("window", ref["window"]),
+                             ("positions", ref["positions"]), ("corpus", ref["corpus"])):
             if sidecar.get(cle) != attendu:
                 conformes.append(f"sidecar {cle}={sidecar.get(cle)!r} (attendu {attendu!r})")
-    if reference and octets_pt != REF_OCTETS:
-        conformes.append(f"taille {mille(octets_pt)} o (attendu {mille(REF_OCTETS)} o)")
+    if reference and octets_pt != ref["octets"]:
+        conformes.append(f"taille {mille(octets_pt)} o (attendu {mille(ref['octets'])} o)")
     identite_conforme = reference and not conformes
 
     # — les mesures (le mètre est appelé 4 fois : une charge de modèle par appel) —
@@ -197,9 +242,9 @@ def main() -> None:
     try:
         l = a.longueur
         print("=== PORTE N2 — perplexité RoPE à %s octets sur le corpus propre ===" % mille(l))
-        print(f"  point        : {a.point} ({mille(octets_pt)} o)")
+        print(f"  point        : {point_arg} ({mille(octets_pt)} o)")
         print(f"  sha256       : {sha_pt[:16]}…{sha_pt[-4:]}"
-              + ("  (référence épinglée)" if reference else "  (HORS RÉFÉRENCE)"))
+              + (f"  (référence épinglée : {ref['nom']})" if reference else "  (HORS RÉFÉRENCE)"))
         if sidecar is not None:
             champs = [str(sidecar.get("modele", "?")),
                       f"{mille(int(sidecar.get('parametres', 0)))} paramètres"]
@@ -249,19 +294,20 @@ def main() -> None:
     else:
         test_sup = None
 
-    ecart_ref = (abs(mesures["val"] - REF_VAL_1024)
+    ecart_ref = (abs(mesures["val"] - ref["val"])
                  if reference and a.longueur == 1024 else None)
     if ecart_ref is not None and ecart_ref > TOL_REF:
         anomalies.append(("coherence",
-                          f"le chiffre publié est {fr(REF_VAL_1024)} ; la mesure donne "
+                          f"le chiffre publié est {fr(ref['val'])} ; la mesure donne "
                           f"{fr(mesures['val'])} (écart {fr(ecart_ref)} > {fr(TOL_REF, 2)}) "
                           f"— le mètre ou le checkpoint a bougé"))
     if a.mode in ("non-regression", "chantier"):
         if not reference:
             anomalies.append(("identite",
-                              f"checkpoint hors référence ({sha_pt[:16]}… ; référence {REF_SHA[:16]}…) : "
-                              f"la non-régression ne porte que sur {REF_PT} ; "
-                              f"utiliser --mode mesure pour un chiffre sans verdict"))
+                              f"checkpoint hors référence ({sha_pt[:16]}… ; référence {ref['nom']} "
+                              f"{ref['sha256'][:16]}…) : la non-régression ne porte que sur "
+                              f"{ref['pt']} ; utiliser --mode mesure pour un chiffre sans verdict"
+                              + (" (ou --archive pour l'ancien point 2,7856)" if ref["nom"] == "active" else "")))
         elif not identite_conforme:
             anomalies.append(("identite", "identité de la référence non conforme : "
                               + " ; ".join(conformes)))
@@ -289,7 +335,7 @@ def main() -> None:
         morceaux.append("permutation " + ("sensible" if mesures["permute"] > PERM_SEUIL else "INSENSIBLE"))
         morceaux.append("test " + ("au-dessus du val" if test_sup else "SOUS le val"))
     if ecart_ref is not None:
-        morceaux.append(f"référence {fr(REF_VAL_1024)} (écart {fr(ecart_ref)})")
+        morceaux.append(f"référence {ref['nom']} {fr(ref['val'])} (écart {fr(ecart_ref)})")
     if morceaux:
         print("  contrôles    : " + " · ".join(morceaux))
 
@@ -304,7 +350,7 @@ def main() -> None:
 
     if sidecar is None:
         avertissements.append("sidecar .pt.json absent : architecture non vérifiée")
-    elif sidecar.get("positions") != REF_POSITIONS:
+    elif sidecar.get("positions") != METER_POSITIONS:
         avertissements.append(
             "le mètre --rope ne mesure pas l'architecture du checkpoint "
             f"(sidecar : positions={sidecar.get('positions')!r}, "
@@ -339,25 +385,43 @@ def main() -> None:
             sortie = RACINE / sortie
         sortie.parent.mkdir(parents=True, exist_ok=True)
         json_ck = {
-            "chemin": a.point,
+            "chemin": point_arg,
             "octets": octets_pt,
             "sha256": sha_pt,
             "reference": reference,
-            "sha256_attendu": REF_SHA,
+            "reference_nom": ref["nom"] if reference else None,
+            "sha256_attendu": ref["sha256"],
             "sidecar": sidecar,
             "sidecar_conforme": (not conformes) if reference else None,
             "metre_conforme": (sidecar is not None
-                               and sidecar.get("positions") == REF_POSITIONS),
+                               and sidecar.get("positions") == METER_POSITIONS),
         }
         if reference and conformes:
             json_ck["ecarts_identite"] = conformes
+        ref_json = {
+            "nom": ref["nom"], "pt": ref["pt"], "sha256": ref["sha256"],
+            "octets": ref["octets"], "parametres": ref["params"],
+            "window": ref["window"], "positions": ref["positions"],
+            "corpus": ref["corpus"], "val_1024": ref["val"],
+            "test_1024": ref["test"], "tolerance": TOL_REF,
+        }
+        arch = reference_epinglee("archive")
+        arch_json = {
+            "nom": arch["nom"], "pt": arch["pt"], "sha256": arch["sha256"],
+            "octets": arch["octets"], "parametres": arch["params"],
+            "window": arch["window"], "positions": arch["positions"],
+            "corpus": arch["corpus"], "val_1024": arch["val"],
+            "test_1024": arch["test"],
+        }
         donnees = {
             "porte": "porte-n2",
-            "version": 1,
+            "version": 2,
             "date_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "duree_s": round(time.time() - t_debut, 1),
             "mode": a.mode,
             "commande": " ".join(["tools/porte-n2.sh"] + sys.argv[1:]),
+            "reference_active": ref_json,
+            "archive": arch_json,
             "checkpoint": json_ck,
             "corpus": {
                 "repertoire": CORPUS,
@@ -380,8 +444,9 @@ def main() -> None:
                                  "sensible": mesures["permute"] > PERM_SEUIL}
                                 if not a.sans_controle else None),
                 "test_superieur_val": test_sup,
-                "reference": ({"attendu_val_1024": REF_VAL_1024, "ecart": ecart_ref,
-                               "attendu_test_1024": REF_TEST_1024,
+                "reference": ({"nom": ref["nom"],
+                               "attendu_val_1024": ref["val"], "ecart": ecart_ref,
+                               "attendu_test_1024": ref["test"],
                                "test": mesures.get("test"),
                                "tolerance": TOL_REF,
                                "coherente": ecart_ref <= TOL_REF}

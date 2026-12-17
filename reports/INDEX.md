@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1095 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1122 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -13,10 +13,14 @@
 | [bilan-b11.md](bilan-b11.md) | Bilan B11 — ce qui tient, ce qui ne tient pas |
 | [bilan-multi-materiel.md](bilan-multi-materiel.md) | Bilan multi-matériel — CPU, FPGA, GPU |
 | [campagne-benefices.md](campagne-benefices.md) | Campagne 24 h — où Drave est à son meilleur, tâche par tâche |
+| [dossier-decisions-2026-12-17.md](dossier-decisions-2026-12-17.md) | Dossier de décisions humaines — point du 2026-12-17 17 h |
 | [fiche-modele-natif.md](fiche-modele-natif.md) | Fiche du modèle natif — `drave-n0-rope` (34,3 M) |
 | [fiche-nuit-17-10.md](fiche-nuit-17-10.md) | La nuit du 17 au 18 octobre : la couche commune entrée-sortie, de 2 langues à 448 |
 | [inventaire-donnees-entrainement.md](inventaire-donnees-entrainement.md) | L'inventaire local des données pour l'entraînement |
+| [inventaire-panini-v14.md](inventaire-panini-v14.md) | Inventaire Panini V14 — 26 signatures B1 et 21 langues du corpus commun |
 | [note-panini-334.md](note-panini-334.md) | Note pour Panini/NIPADA — le §334 : votre loi reproduite, votre β époque non, et pourquoi |
+| [palier1-critere-v4.md](palier1-critere-v4.md) | N — critère du palier 1 **v4** (proposition pré-enregistrée) : génération q28 conforme sur les données v3, porte N2 non atteinte (2,6835 vs 2,5, manque 0,1835) |
+| [paquet-r44-verite-humaine.md](paquet-r44-verite-humaine.md) | R4.4 — Paquet de vérité humaine des scans réels |
 | [rapport-0x2840-global.md](rapport-0x2840-global.md) | `0x2840` est global : 6 lectures identiques (2 canaux × 3 offsets) |
 | [rapport-0x2840-introuvable.md](rapport-0x2840-introuvable.md) | `0x2840` introuvable dans le RTL (valeur interne du PMA) |
 | [rapport-0x2840.md](rapport-0x2840.md) | `0x2840` = bits 6, 11, 13 — la PLL n'est pas verrouillée (bits 2/3 = 0) |
@@ -342,6 +346,7 @@
 | [rapport-i07-corpus-interactions.md](rapport-i07-corpus-interactions.md) | I07 — Corpus et sondes : invariance 12/12, sonde format 0,1667 (fuite attrapée 1,0), classe 1,0 → mélangée 0,0 |
 | [rapport-i07-robustesse.md](rapport-i07-robustesse.md) | I07 robustesse (A3) — 60 documents, 3 classes, 5 folds : sonde format 0,1667, classe 1,0 → mélangée 0,0 |
 | [rapport-i08-promotion.md](rapport-i08-promotion.md) | I08 — Promotion par le fait : `dragon` résorbe 3 patchs, 6/6 ré-encodages fidèles, extension conservatrice, 8/8 refus |
+| [rapport-i09-drave-n0.md](rapport-i09-drave-n0.md) | I09 / A301b — `drave-n0` : petit modèle numpy entraîné (MLP 1 couche cachée) |
 | [rapport-i09-natifs-multisurfaces.md](rapport-i09-natifs-multisurfaces.md) | I09 — Ports natifs multi-surfaces (partiel) : A/B négatif écrit, classique conservé, φ invariant 12/12 |
 | [rapport-i09b-drvm.md](rapport-i09b-drvm.md) | I09b (A2) — DRVM réel en features : A/B négatif (classique 1,0 vs 0,3333 / 0,5 / 0,5) |
 | [rapport-i10-interfaces.md](rapport-i10-interfaces.md) | I10 — Interfaces : parité console/API 12/12, refus 4/4, sécurité 15/15, UI sans CDN |
@@ -350,7 +355,14 @@
 | [rapport-i10d-concurrence.md](rapport-i10d-concurrence.md) | I10d — Concurrence HTTP locale : 160/160 commandes, 40 sessions uniques, 40/40 refus, pics max ~1 s |
 | [rapport-i10e-securite.md](rapport-i10e-securite.md) | Rapport I10e — audit sécurité (A39) |
 | [rapport-i11-cas-usage.md](rapport-i11-cas-usage.md) | I11 — Cas d'usage pilotes : morpion 12/12 sans perte, maths 6/6 + refus 4/4, traduction honnête |
+| [rapport-i12-adaptateurs-fichiers.md](rapport-i12-adaptateurs-fichiers.md) | I12 (partiel) — Adaptateurs fichiers et OntoWave : 24 tests, 10/10 objets fidèles, 42 fichiers / 9 304 octets |
 | [rapport-i12-adaptateurs.md](rapport-i12-adaptateurs.md) | I12 (partiel) — Réseau, sessions, rôles et persistance : jeton 5/5, quota 4/4, sessions 11/11, multi-utilisateurs 8/8, TLS 3/3, persistance 5/5, sessions persistées 8/8 |
+| [rapport-i12-comptes.md](rapport-i12-comptes.md) | Rapport I12 — comptes persistants + administration |
+| [rapport-i12-file-execution.md](rapport-i12-file-execution.md) | I12 — File d'exécution durable (A305) |
+| [rapport-i12-fuse.md](rapport-i12-fuse.md) | Rapport I12 — adaptateur FUSE noyau minimal (lecture seule) |
+| [rapport-i12-parcours.md](rapport-i12-parcours.md) | Rapport I12 — parcours d'intégration de bout en bout (A309) |
+| [rapport-i12-tls-mtls.md](rapport-i12-tls-mtls.md) | I12 — TLS : mTLS (CA clients) et révocation CRL (A306) |
+| [rapport-i12-verrou-sessions.md](rapport-i12-verrou-sessions.md) | I12/A302 — Verrou inter-processus du magasin de sessions |
 | [rapport-i2c-qsfp.md](rapport-i2c-qsfp.md) | Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA |
 | [rapport-id-registre.md](rapport-id-registre.md) | `0x2840 & 0x1F = 0` — ce n'est pas un registre ID |
 | [rapport-idcode-cartes.md](rapport-idcode-cartes.md) | Les trois cartes répondent le même IDCODE (`0x029070dd`) |
@@ -365,10 +377,12 @@
 | [rapport-indices-semantiques-27b.md](rapport-indices-semantiques-27b.md) | Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien |
 | [rapport-inference.md](rapport-inference.md) | Inférence complète en Rust — Qwen2.5-0.5B sans GPU, sans BLAS, sans dépendance |
 | [rapport-inkling-2-mini.md](rapport-inkling-2-mini.md) | Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer |
+| [rapport-integration-traductions-de.md](rapport-integration-traductions-de.md) | D — intégration des 3 traductions allemandes vérifiées dans le corpus Panini |
 | [rapport-inventaire-panini.md](rapport-inventaire-panini.md) | Inventaire Panini — état daté du 7 novembre 2026 |
 | [rapport-inversion-voies.md](rapport-inversion-voies.md) | Inversion des voies : aucun changement ; le driver NIC est propre |
 | [rapport-j4-seconds-cadres.md](rapport-j4-seconds-cadres.md) | J4 — les seconds cadres : un second annotateur ne confirme pas l'or de rôles (F1 0,71), et certains désaccords sont les erreurs de l'or |
 | [rapport-jeux-symboliques.md](rapport-jeux-symboliques.md) | B5/B6 — les jeux symboliques : 112 surfaces, 100 % au niveau 4, 33/33 paires invariantes |
+| [rapport-journee-17-12.md](rapport-journee-17-12.md) | Journée du 2026-12-17 — clôture du programme I (I09/I12) et durcissements |
 | [rapport-kv-attention.md](rapport-kv-attention.md) | A7.11 — le KV int8 change 2,3 % des argmax d'attention |
 | [rapport-kv-cache-fenetre.md](rapport-kv-cache-fenetre.md) | A7.22 — fenêtre f32 glissante : pire que le cache mixte |
 | [rapport-kv-cache-int8-128.md](rapport-kv-cache-int8-128.md) | A7.18 — cache KV int8 sur 128 jetons : la divergence commence à 77 |
@@ -458,8 +472,12 @@
 | [rapport-multicibles.md](rapport-multicibles.md) | Multi-cibles du gold et mesure d'attachement — 43 GP, +2 exact en V2 et V3 |
 | [rapport-multilingue.md](rapport-multilingue.md) | B15 — M1 sur 66 langues : invariance et exactitude |
 | [rapport-mur-memoire-4bits.md](rapport-mur-memoire-4bits.md) | Le mur mémoire, et ce que les 4 bits achètent vraiment |
+| [rapport-n1-neural-adapter.md](rapport-n1-neural-adapter.md) | N1 neural — adaptateur `N1Neural` avec repli classique, défaut inchangé |
+| [rapport-n1-neural-decode.md](rapport-n1-neural-decode.md) | N1 neural — décodage structuré RSN1 : la grammaire sécurise, ne gagne pas |
+| [rapport-n1-neural-naturel-10x.md](rapport-n1-neural-naturel-10x.md) | N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles |
 | [rapport-n1-neural-naturel.md](rapport-n1-neural-naturel.md) | N1 neural sur texte naturel — corpus littéraire, golds réels et critère non atteint |
 | [rapport-n1-neural.md](rapport-n1-neural.md) | N1 neural — le natif q28 apprend surface → RSN (nuit 15→16/12) |
+| [rapport-n1-surface-v2.md](rapport-n1-surface-v2.md) | N1 — projection neutre de la RSN v1 : la fuite de surface tombe à 0 dans les corps, le miroir sémantique reste **28/64** |
 | [rapport-n1-surface.md](rapport-n1-surface.md) | N1 — la surface réelle : encodeur 64/64 déterministe, décodeur 61/64, miroir exact **28/64** (négatif nommé) ; la fuite de surface reste |
 | [rapport-n2-200k.md](rapport-n2-200k.md) | N2.ae — 200 000 pas sur le mélange 1 Go : −0,33 en domaine, −1,06 en largeur, et la porte 2,5 à un million de pas |
 | [rapport-n2-34m-distille.md](rapport-n2-34m-distille.md) | N2.r — Le 34,3 M distillé : **3,69**, le meilleur modèle de la nuit, et la courbe plate |
@@ -495,6 +513,8 @@
 | [rapport-n2-multilingue-distille.md](rapport-n2-multilingue-distille.md) | N2.o — La distillation multilingue : dix langues s'améliorent, la dilution reste |
 | [rapport-n2-multilingue.md](rapport-n2-multilingue.md) | N2.k — Dix langues : la base multilingue paie **0,60 bit/octet** en français et en gagne **0,8 à 3,2** ailleurs |
 | [rapport-n2-pas-vs-texte.md](rapport-n2-pas-vs-texte.md) | N2.ab — Plus de pas paie ; plus de texte paie en largeur, pas en français |
+| [rapport-n2-plongement-probe.md](rapport-n2-plongement-probe.md) | N2 plongement — probe légère sur les états poolés q28 |
+| [rapport-n2-plongement.md](rapport-n2-plongement.md) | N2 plongement neuronal — première mesure bornée (retrieval RSN ↔ espace q28) |
 | [rapport-n2-porte-propre-142m.md](rapport-n2-porte-propre-142m.md) | N2 — la porte propre : **2,6835** au 142 M q28, le prior pré-entraîné porte le gain (aléatoire 2,9612, lr 2e-4 2,8170) ; le seuil 2,5 manque de **0,1835** |
 | [rapport-n2-porte-propre.md](rapport-n2-porte-propre.md) | N2 — La porte < 2,5 sur le corpus propre, attaquée avec la fenêtre |
 | [rapport-n2-production-fenetre.md](rapport-n2-production-fenetre.md) | N2 — La production à fenêtre entraînée (512 / 1 024 / 2 048) et le compute qui va avec |
@@ -527,10 +547,12 @@
 | [rapport-n3.5f-positions.md](rapport-n3.5f-positions.md) | N3.5f — la position est vérifiée à chaque pas |
 | [rapport-n3.6-service-briques.md](rapport-n3.6-service-briques.md) | N3.6 — le pont, le placement et le seuil composent dans le service |
 | [rapport-n4-10-split-regles.md](rapport-n4-10-split-regles.md) | N4.10 — split par règle : **0 transfert zéro-shot** — 2 règles vues → 20/20 et 98/98 sur elles, **0/20 et 0/98** sur les 2 règles tenues |
+| [rapport-n4-9-regles-analogues.md](rapport-n4-9-regles-analogues.md) | N4.9 — règles analogues : **9/20 exact sur règles inédites** (0/10 crochets, 9/10 trois_fois) contre 0/20 avant ; N4.10 analogie de casse : **0/20** (négatif) |
 | [rapport-n4-9-terminateur.md](rapport-n4-9-terminateur.md) | N4.9 — l'arrêt s'apprend : jeton de fin `\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20 |
 | [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
 | [rapport-n4-dessin-b.md](rapport-n4-dessin-b.md) | N4 — le chemin court entraîné (dessin B) : ÷1,2 à ÷1,9 selon la profondeur, et deux corrections de mesure |
 | [rapport-n4-porte-execution.md](rapport-n4-porte-execution.md) | N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24) |
+| [rapport-n6-7-ocr-fr.md](rapport-n6-7-ocr-fr.md) | Le pont dhātu × V14 sur les textes OCR français — mesuré sur les termes de la campagne et sur les OCR bruts CEGEP (N6.7) |
 | [rapport-natif-exploitable.md](rapport-natif-exploitable.md) | Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11) |
 | [rapport-natif-listes-12m.md](rapport-natif-listes-12m.md) | Natif — le préfixe imposé gagne à l'échelle (2,3409 contre 2,3576 après coup et 2,3963 au hasard), mais 10 % de FFN coûte +10,8 % de bpb ; le format ne paie qu'en dessous de ~11 Mo |
 | [rapport-natif-numpy.md](rapport-natif-numpy.md) | L'inférence numpy du natif — 4/4 de parité, sans torch |
@@ -621,6 +643,7 @@
 | [rapport-page-s-mesure.md](rapport-page-s-mesure.md) | La page `/` de S : 369/0 contre 359/99 — la recette, et pourquoi « 0 » n'est pas « zéro verdict » |
 | [rapport-palier1-banc.md](rapport-palier1-banc.md) | Le banc du palier 1 — 50 octets sur trois prompts |
 | [rapport-palier1-critere-v3.md](rapport-palier1-critere-v3.md) | N — critère palier 1 v3 : **q28 142 M PASSE (2/3 graines)**, 73 M et 34 M refusés (0/3), contrôles refusés |
+| [rapport-palier1-critere-v4-confirmation.md](rapport-palier1-critere-v4-confirmation.md) | N — confirmation du critère palier 1 v4 : q28 et 142 M RoPE **refusés en A**, B échoue (2,6835 > 2,5), palier 1 **NON validé** |
 | [rapport-palier1-critere.md](rapport-palier1-critere.md) | N — le critère du palier 1 réécrit (v2) : le 142 M q28 échoue d'une seule règle (une boucle de 8 octets), le 73 M de deux, la référence 34 M sur les mots |
 | [rapport-palier1-resumes.md](rapport-palier1-resumes.md) | Le palier 1 : les résumés Wikipédia, 3,69 Go — à 20 000 pas, il mène `wiki_big` |
 | [rapport-panini-334.md](rapport-panini-334.md) | J12.1 — Le §334 et les 44 œuvres : le retrieval et la prédiction de l'époque vs la filiation |
@@ -875,6 +898,7 @@
 | [rapport-pont-generatif.md](rapport-pont-generatif.md) | Le pont GÉNÉRATIF : le réseau naît, l'attrition le RÉDUIT |
 | [rapport-pont-semantique.md](rapport-pont-semantique.md) | Rapport — le pont linguistique-sémantique, mesuré |
 | [rapport-pool-tampons.md](rapport-pool-tampons.md) | Le pool de tampons : neutre en temps — et l'hypothèse qui l'avait motivé est réfutée |
+| [rapport-porte-n2-repin.md](rapport-porte-n2-repin.md) | N2 — re-pin de la porte propre sur **2,6835** (142 M q28) : val 2,6835 / test 2,7368 reproduits, seuil 2,5 manqué de **0,1835**, archive 2,7856 conservée |
 | [rapport-porte-n2.md](rapport-porte-n2.md) | N2 — la porte propre outillée : 2,7856 reproduit, `tools/porte-n2.sh` verte en non-régression, seuil 2,5 manqué de 0,2856 |
 | [rapport-porte-rsn.md](rapport-porte-rsn.md) | La porte RSN — le moteur refuse un sens invalide |
 | [rapport-portes-p0-p9.md](rapport-portes-p0-p9.md) | Les deux portes, phase par phase (P0 → P9) |
@@ -994,6 +1018,8 @@
 | [rapport-rsn-blocs.md](rapport-rsn-blocs.md) | N6.6f — le moteur DRVM exécute les blocs `identite` et `flou` : document RSN valide, trace déterministe, 11/11 contrôles |
 | [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
 | [rapport-rsn-manifeste-rust.md](rapport-rsn-manifeste-rust.md) | N6.6f suite — section `rsn` du manifeste DRVM et blocs `identite`/`flou` exécutés par le moteur Rust |
+| [rapport-rsn-preuve-rust.md](rapport-rsn-preuve-rust.md) | N6.6f suite — le noyau CIC porté en Rust : le bloc `preuve` exécuté par `drave-core` |
+| [rapport-rsn-preuve.md](rapport-rsn-preuve.md) | N6.6f — le bloc `preuve` dans le moteur Python, la parité 42/42 avec le bloc séparé, et le chef v14 audité |
 | [rapport-rsn.md](rapport-rsn.md) | La RSN — la fondation est posée et mesurée |
 | [rapport-rx-fpga.md](rapport-rx-fpga.md) | La direction **NIC → FPGA** est morte : le module du FPGA ne reçoit rien |
 | [rapport-s-analyseur-roles.md](rapport-s-analyseur-roles.md) | S — Le contexte tranche les homographes : 54/55 types, 131/131 rôles, 55 structures au corpus |
@@ -1090,6 +1116,7 @@
 | [rapport-v4-yarn-compresse.md](rapport-v4-yarn-compresse.md) | V4-Flash : la rotation des couches compressées était le RoPE simple |
 | [rapport-v41-couches-brouillon.md](rapport-v41-couches-brouillon.md) | V4.1 — les couches du brouillon sont dans le fichier |
 | [rapport-v41-mhc.md](rapport-v41-mhc.md) | V4.1 : la chaîne mHC **retardée**, et les trois égalités vérifiées sur le vrai modèle |
+| [rapport-vague2-programme-i.md](rapport-vague2-programme-i.md) | Vague 2 — Programme I : synthèse autonome A13–A298 |
 | [rapport-val-tiers.md](rapport-val-tiers.md) | Le val tiers tranche : v1 gagne aussi sur wikitext2 (6,87 contre 7,09) — et la cause est la propreté, pas le volume |
 | [rapport-valeur-unaire.md](rapport-valeur-unaire.md) | Drave — éliminer la valeur par répétition d'adresse ? |
 | [rapport-variance-graines.md](rapport-variance-graines.md) | La variance du run-à-run : trois graines de `wiki_big` à 30 000 pas |

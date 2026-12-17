@@ -1,0 +1,5844 @@
+{
+ "outil": "tools/mesurer_pont_ocr_fr.py",
+ "date": "2026-12-17",
+ "objet": "le pont dhātu × V14 sur les textes OCR français (N6.7)",
+ "graine": 20261203,
+ "n_perm": 10000,
+ "formule_p": "p = (1 + #{nul >= observé}) / (1 + tirages)",
+ "population": "mots de contenu : jetons de longueur >= 2 hors stopwords du pont FR",
+ "tokenisation": {
+  "regex": "[^\\W\\d_]+",
+  "unicode": "NFC",
+  "minuscule": true,
+  "ponctuation": "retirée (l'élision coupe : l'homme -> l + homme)",
+  "note_campagne": "termes-ocr.jsonl est un index top-600 par document, tokens de longueur >= 3 hors STOP_FR|STOP_EN avant tokenisation FR ; les observables campagne sont un plancher"
+ },
+ "table": {
+  "MAPPING": {
+   "∃": "LOCATE",
+   "∆": "DECIDE",
+   "∼": "GROUP",
+   "↗": "COMM",
+   "⊙": "COMM",
+   "⧖": "SEQ",
+   "◇": "DECIDE",
+   "№": "ITER",
+   "⊕": "LOCATE",
+   "⊗": "TRANS",
+   "λ": "DECIDE",
+   "⊞": "GROUP",
+   "≍": "GROUP",
+   "≡": "GROUP"
+  },
+  "tailles_groupes": {
+   "COMM": 2,
+   "ITER": 1,
+   "TRANS": 1,
+   "DECIDE": 3,
+   "LOCATE": 2,
+   "GROUP": 4,
+   "SEQ": 1
+  },
+  "table_gelee": "reports/table-pont-dhatu-v14.json",
+  "sha256_table_gelee": "737a72d66ecb6f9b7aeaeb25af58b56352d066b7117ca9a0e755b96ed8ed699c",
+  "egale_a_MAPPING": true
+ },
+ "entrees": {
+  "artefact": {
+   "meta": "reports/lexique-v14-30k.meta.json",
+   "sha256_meta": "3416c8010a12173a70153c142dbaf62414ddb64b89784e8534dd7fbb19ffc53e",
+   "npz": "reports/lexique-v14-30k.npz",
+   "sha256_npz": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+   "mots": 22999,
+   "format": "LEXVIE",
+   "version": 0,
+   "provenance": "OpenSubtitles en-fr.tmx.gz → projections parallèles (N6.3a)"
+  },
+  "outils": {
+   "tools/dhatu_v14.py": "dde0efc972bd1eb2028fd67af34c653361f97194e9e4af733679df0afdf1330b",
+   "tools/dhatu_v14_fr.py": "d5fc9510a72dd1be780801685d909ea0ed4cb780fcf6174d6f85a5525f350ac9",
+   "tools/lexique_v14.py": "3d5dfab50bbc1d4eeb056269a909fef51c32511c736f46baa7e442c99ea56534",
+   "tools/drave_quotidien.py": "65e2561a3850a802338c590a080e43f20299c7367a37f938b29a1e80dc4831b9",
+   "tools/ocr_termes.py": "c117ef5e98b81716afc0ec72fa9fc0a71a87393a81a41ce142816411e1e3d732"
+  },
+  "listes_fr": {
+   "tailles": {
+    "COMM": 22,
+    "ITER": 17,
+    "TRANS": 17,
+    "DECIDE": 18,
+    "LOCATE": 22,
+    "GROUP": 18,
+    "SEQ": 18
+   },
+   "union": 128,
+   "dans_artefact": 93,
+   "stopwords": 71
+  }
+ },
+ "campagne_ocr_fr": {
+  "source": "work/dossier-vivant/termes-ocr.jsonl + ocr-index.jsonl + rsn-ocr/",
+  "sha256_termes_ocr": "d195b8123990585eadac53fdfbf68011c0a15422440a268a455f7443572f93e2",
+  "sha256_ocr_index": "5fa6baa7b425d2c09ffcaf92c106be75d1221f67fa9ea722144526345d9366be",
+  "documents_fra_indexes": 186,
+  "contenus_uniques": 76,
+  "copies_en_double": 110,
+  "documents_avec_observables_186": 148,
+  "documents_avec_observables_76": 59,
+  "rsn_fra": {
+   "ok": 186,
+   "refusees": 0,
+   "absentes": 0
+  },
+  "documents_suspects_langue": [
+   {
+    "id": "93fddf5424895ca8",
+    "fr": 7,
+    "en": 19,
+    "relpath": "Divers/Biblio/My Kindle Content/555567217-site.pdf",
+    "extrait": "<4@ protected planet” Réserve naturelle de l'Abbaye-Cistercienne-de- Rougemont in canada de cee . The designations emplo"
+   },
+   {
+    "id": "c9e8b829c4e89a13",
+    "fr": 7,
+    "en": 19,
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Inconnu(e), 555567217 site.pdf",
+    "extrait": "<4@ protected planet” Réserve naturelle de l'Abbaye-Cistercienne-de- Rougemont in canada de cee . The designations emplo"
+   },
+   {
+    "id": "26e3ff083d7edf54",
+    "fr": 7,
+    "en": 19,
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/[Inconnu(e)] 555567217-site (524)/[Inconnu(e)] 555567217-site - Inconnu(e).pdf",
+    "extrait": "<4@ protected planet” Réserve naturelle de l'Abbaye-Cistercienne-de- Rougemont in canada de cee . The designations emplo"
+   },
+   {
+    "id": "14a1cfc3f157bbeb",
+    "fr": 7,
+    "en": 19,
+    "relpath": "catalogue/Inconnu(e)/555567217-site (171)/555567217-site - Inconnu(e).pdf",
+    "extrait": "<4@ protected planet” Réserve naturelle de l'Abbaye-Cistercienne-de- Rougemont in canada de cee . The designations emplo"
+   },
+   {
+    "id": "5bcf96dbf85990e9",
+    "fr": 7,
+    "en": 19,
+    "relpath": "catalogue/Inconnu(e)/001.0 Inconnu(e), 555567217 site (5605)/001.0 Inconnu(e), 555567217 site - Inconnu(e).pdf",
+    "extrait": "<4@ protected planet” Réserve naturelle de l'Abbaye-Cistercienne-de- Rougemont in canada de cee . The designations emplo"
+   }
+  ],
+  "pool_186": {
+   "observables": 11690,
+   "succes": 5576,
+   "taux": 0.477,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1529,
+     "p": 0.0001,
+     "min": 0.0012,
+     "max": 0.447,
+     "ecart_type": 0.0704,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.168,
+     "p": 0.0001,
+     "min": 0.1552,
+     "max": 0.1807,
+     "ecart_type": 0.0032,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1532,
+     "p": 0.0001,
+     "min": 0.0233,
+     "max": 0.3888,
+     "ecart_type": 0.049,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.154,
+     "p": 0.0005,
+     "min": 0.0012,
+     "max": 0.477,
+     "ecart_type": 0.0798,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 1006,
+     "succes": 561,
+     "taux": 0.5577
+    },
+    "ITER": {
+     "observables": 565,
+     "succes": 427,
+     "taux": 0.7558
+    },
+    "TRANS": {
+     "observables": 1755,
+     "succes": 627,
+     "taux": 0.3573
+    },
+    "DECIDE": {
+     "observables": 616,
+     "succes": 24,
+     "taux": 0.039
+    },
+    "LOCATE": {
+     "observables": 4302,
+     "succes": 2084,
+     "taux": 0.4844
+    },
+    "GROUP": {
+     "observables": 1777,
+     "succes": 1060,
+     "taux": 0.5965
+    },
+    "SEQ": {
+     "observables": 1669,
+     "succes": 793,
+     "taux": 0.4751
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 4302,
+     "succes": 2084,
+     "taux": 0.4844
+    },
+    "∆": {
+     "observables": 116,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 635,
+     "succes": 336,
+     "taux": 0.5291
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 1006,
+     "succes": 561,
+     "taux": 0.5577
+    },
+    "⧖": {
+     "observables": 1669,
+     "succes": 793,
+     "taux": 0.4751
+    },
+    "◇": {
+     "observables": 24,
+     "succes": 24,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 565,
+     "succes": 427,
+     "taux": 0.7558
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 1755,
+     "succes": 627,
+     "taux": 0.3573
+    },
+    "λ": {
+     "observables": 476,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 1142,
+     "succes": 724,
+     "taux": 0.634
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "documents": 186,
+   "pages": 3798,
+   "termes_indexes": 241126,
+   "mots_contenu_top600": 219947,
+   "n_index": 330488,
+   "types_observables": 87,
+   "couverture_index": 0.0354,
+   "couverture_termes": 0.0531,
+   "documents_avec_observables": 148
+  },
+  "pool_76_uniques": {
+   "observables": 3894,
+   "succes": 1888,
+   "taux": 0.4848,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1512,
+     "p": 0.0001,
+     "min": 0.001,
+     "max": 0.4389,
+     "ecart_type": 0.0705,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1676,
+     "p": 0.0001,
+     "min": 0.1466,
+     "max": 0.1898,
+     "ecart_type": 0.0057,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1542,
+     "p": 0.0001,
+     "min": 0.0229,
+     "max": 0.386,
+     "ecart_type": 0.0496,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1546,
+     "p": 0.0005,
+     "min": 0.001,
+     "max": 0.4848,
+     "ecart_type": 0.0793,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 413,
+     "succes": 263,
+     "taux": 0.6368
+    },
+    "ITER": {
+     "observables": 212,
+     "succes": 151,
+     "taux": 0.7123
+    },
+    "TRANS": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "DECIDE": {
+     "observables": 199,
+     "succes": 8,
+     "taux": 0.0402
+    },
+    "LOCATE": {
+     "observables": 1377,
+     "succes": 671,
+     "taux": 0.4873
+    },
+    "GROUP": {
+     "observables": 565,
+     "succes": 317,
+     "taux": 0.5611
+    },
+    "SEQ": {
+     "observables": 565,
+     "succes": 278,
+     "taux": 0.492
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 1377,
+     "succes": 671,
+     "taux": 0.4873
+    },
+    "∆": {
+     "observables": 36,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 230,
+     "succes": 102,
+     "taux": 0.4435
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 413,
+     "succes": 263,
+     "taux": 0.6368
+    },
+    "⧖": {
+     "observables": 565,
+     "succes": 278,
+     "taux": 0.492
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 212,
+     "succes": 151,
+     "taux": 0.7123
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "λ": {
+     "observables": 155,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 335,
+     "succes": 215,
+     "taux": 0.6418
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "documents": 76,
+   "pages": 1270,
+   "termes_indexes": 82060,
+   "mots_contenu_top600": 75375,
+   "n_index": 115145,
+   "types_observables": 87,
+   "couverture_index": 0.0338,
+   "couverture_termes": 0.0517,
+   "documents_avec_observables": 59
+  },
+  "pool_sans_suspects_langue": {
+   "observables": 3892,
+   "succes": 1888,
+   "taux": 0.4851,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1512,
+     "p": 0.0001,
+     "min": 0.001,
+     "max": 0.4391,
+     "ecart_type": 0.0706,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1677,
+     "p": 0.0001,
+     "min": 0.1475,
+     "max": 0.1894,
+     "ecart_type": 0.0057,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1542,
+     "p": 0.0001,
+     "min": 0.0229,
+     "max": 0.3862,
+     "ecart_type": 0.0496,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1546,
+     "p": 0.0005,
+     "min": 0.001,
+     "max": 0.4851,
+     "ecart_type": 0.0793,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 411,
+     "succes": 263,
+     "taux": 0.6399
+    },
+    "ITER": {
+     "observables": 212,
+     "succes": 151,
+     "taux": 0.7123
+    },
+    "TRANS": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "DECIDE": {
+     "observables": 199,
+     "succes": 8,
+     "taux": 0.0402
+    },
+    "LOCATE": {
+     "observables": 1377,
+     "succes": 671,
+     "taux": 0.4873
+    },
+    "GROUP": {
+     "observables": 565,
+     "succes": 317,
+     "taux": 0.5611
+    },
+    "SEQ": {
+     "observables": 565,
+     "succes": 278,
+     "taux": 0.492
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 1377,
+     "succes": 671,
+     "taux": 0.4873
+    },
+    "∆": {
+     "observables": 36,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 230,
+     "succes": 102,
+     "taux": 0.4435
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 411,
+     "succes": 263,
+     "taux": 0.6399
+    },
+    "⧖": {
+     "observables": 565,
+     "succes": 278,
+     "taux": 0.492
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 212,
+     "succes": 151,
+     "taux": 0.7123
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "λ": {
+     "observables": 155,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 335,
+     "succes": 215,
+     "taux": 0.6418
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "documents": 75,
+   "pages": 1268,
+   "termes_indexes": 81957,
+   "mots_contenu_top600": 75272,
+   "n_index": 115042,
+   "types_observables": 87,
+   "couverture_index": 0.0338,
+   "couverture_termes": 0.0517,
+   "documents_avec_observables": 58
+  },
+  "niveau_type": {
+   "observables": 87,
+   "succes": 34,
+   "taux": 0.3908,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1488,
+     "p": 0.0001,
+     "min": 0.0115,
+     "max": 0.3678,
+     "ecart_type": 0.0515,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1535,
+     "p": 0.0001,
+     "min": 0.0345,
+     "max": 0.3103,
+     "ecart_type": 0.0373,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1538,
+     "p": 0.0001,
+     "min": 0.0345,
+     "max": 0.2989,
+     "ecart_type": 0.0373,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1487,
+     "p": 0.0005,
+     "min": 0.0115,
+     "max": 0.3908,
+     "ecart_type": 0.0585,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 10,
+     "succes": 4,
+     "taux": 0.4
+    },
+    "ITER": {
+     "observables": 5,
+     "succes": 3,
+     "taux": 0.6
+    },
+    "TRANS": {
+     "observables": 13,
+     "succes": 5,
+     "taux": 0.3846
+    },
+    "DECIDE": {
+     "observables": 5,
+     "succes": 1,
+     "taux": 0.2
+    },
+    "LOCATE": {
+     "observables": 28,
+     "succes": 10,
+     "taux": 0.3571
+    },
+    "GROUP": {
+     "observables": 17,
+     "succes": 6,
+     "taux": 0.3529
+    },
+    "SEQ": {
+     "observables": 9,
+     "succes": 5,
+     "taux": 0.5556
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 28,
+     "succes": 10,
+     "taux": 0.3571
+    },
+    "∆": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 8,
+     "succes": 2,
+     "taux": 0.25
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 10,
+     "succes": 4,
+     "taux": 0.4
+    },
+    "⧖": {
+     "observables": 9,
+     "succes": 5,
+     "taux": 0.5556
+    },
+    "◇": {
+     "observables": 1,
+     "succes": 1,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 5,
+     "succes": 3,
+     "taux": 0.6
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 13,
+     "succes": 5,
+     "taux": 0.3846
+    },
+    "λ": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 9,
+     "succes": 4,
+     "taux": 0.4444
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "note": "un type = un mot (première occurrence), pool 76 contenus uniques"
+  },
+  "sans_cognats": {
+   "observables": 3425,
+   "succes": 1647,
+   "taux": 0.4809,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1472,
+     "p": 0.0001,
+     "min": 0.0012,
+     "max": 0.4467,
+     "ecart_type": 0.0694,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 255,
+     "succes": 201,
+     "taux": 0.7882
+    },
+    "ITER": {
+     "observables": 153,
+     "succes": 127,
+     "taux": 0.8301
+    },
+    "TRANS": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "DECIDE": {
+     "observables": 199,
+     "succes": 8,
+     "taux": 0.0402
+    },
+    "LOCATE": {
+     "observables": 1170,
+     "succes": 516,
+     "taux": 0.441
+    },
+    "GROUP": {
+     "observables": 520,
+     "succes": 317,
+     "taux": 0.6096
+    },
+    "SEQ": {
+     "observables": 565,
+     "succes": 278,
+     "taux": 0.492
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 1170,
+     "succes": 516,
+     "taux": 0.441
+    },
+    "∆": {
+     "observables": 36,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 213,
+     "succes": 102,
+     "taux": 0.4789
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 255,
+     "succes": 201,
+     "taux": 0.7882
+    },
+    "⧖": {
+     "observables": 565,
+     "succes": 278,
+     "taux": 0.492
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 153,
+     "succes": 127,
+     "taux": 0.8301
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "λ": {
+     "observables": 155,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 307,
+     "succes": 215,
+     "taux": 0.7003
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "retires": 469,
+   "types_cognats": [
+    "action",
+    "collection",
+    "condition",
+    "message",
+    "phrase",
+    "place",
+    "position",
+    "possible",
+    "structure",
+    "total",
+    "type"
+   ],
+   "taux_cognats": 0.5139,
+   "note": "mots présents dans les listes anglaises LEXIQUE retirés"
+  },
+  "cles_normalisees": {
+   "observables": 4401,
+   "succes": 1794,
+   "taux": 0.4076,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1551,
+     "p": 0.0003,
+     "min": 0.0009,
+     "max": 0.4231,
+     "ecart_type": 0.0636,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 718,
+     "succes": 263,
+     "taux": 0.3663
+    },
+    "ITER": {
+     "observables": 212,
+     "succes": 151,
+     "taux": 0.7123
+    },
+    "TRANS": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "DECIDE": {
+     "observables": 199,
+     "succes": 8,
+     "taux": 0.0402
+    },
+    "LOCATE": {
+     "observables": 1461,
+     "succes": 551,
+     "taux": 0.3771
+    },
+    "GROUP": {
+     "observables": 563,
+     "succes": 223,
+     "taux": 0.3961
+    },
+    "SEQ": {
+     "observables": 685,
+     "succes": 398,
+     "taux": 0.581
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 1461,
+     "succes": 551,
+     "taux": 0.3771
+    },
+    "∆": {
+     "observables": 36,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 230,
+     "succes": 102,
+     "taux": 0.4435
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 718,
+     "succes": 263,
+     "taux": 0.3663
+    },
+    "⧖": {
+     "observables": 685,
+     "succes": 398,
+     "taux": 0.581
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 212,
+     "succes": 151,
+     "taux": 0.7123
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 563,
+     "succes": 200,
+     "taux": 0.3552
+    },
+    "λ": {
+     "observables": 155,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 333,
+     "succes": 121,
+     "taux": 0.3634
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "formes_normalisees": 22842,
+   "note": "clés de bord de l'artefact réparées et doublons fusionnés par moyenne ; pool 76 contenus uniques, contrôle table seul"
+  },
+  "controle_constante": {
+   "atome": "∃",
+   "dhatu": "LOCATE",
+   "choix": "atome dominant le plus fréquent des observables réunies",
+   "frequence_atome_pool": 1377,
+   "observables_pool": 3894,
+   "taux": {
+    "_pool": 0.1859
+   },
+   "marge_dhatu": {
+    "_pool": 0.1859
+   },
+   "coherent": {
+    "_pool": true
+   },
+   "meilleur_dhatu_constant": {
+    "dhatu": "COMM",
+    "taux": 0.2594,
+    "note": "borne haute d'un prédicteur constant : toujours en dessous du taux observé"
+   }
+  },
+  "par_document_76": [
+   {
+    "termes_indexes": 3340,
+    "types_termes": 600,
+    "jetons_reconstruits": 3503,
+    "mots_contenu_top600": 3055,
+    "observables": 309,
+    "types_observables": 38,
+    "couverture_termes": 0.1011,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 PDOC 2016, Cahier d'activités Python pour les kids Eyrolles.pdf",
+    "pages": 40,
+    "n_index": 4025,
+    "couverture_index": 0.0768,
+    "langue": "fra",
+    "hash_ocr": "fecd3ad09bc6f1c3231b680145dead52101b493192d3fd99b765a4083da5d933",
+    "couverture_declaree": 0.7313,
+    "extrait_fr": 26,
+    "extrait_en": 2,
+    "id": "ee621851d8111635",
+    "copies": 4,
+    "mesure": {
+     "observables": 309,
+     "succes": 196,
+     "taux": 0.6343,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.15,
+       "p": 0.0026,
+       "min": 0.0,
+       "max": 0.6796,
+       "ecart_type": 0.1619,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 3091,
+    "types_termes": 600,
+    "jetons_reconstruits": 3295,
+    "mots_contenu_top600": 2885,
+    "observables": 238,
+    "types_observables": 32,
+    "couverture_termes": 0.0825,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Le Chinois sans peine, tome 1 by Assimil - Collection Sans Peine (z-lib.org).pdf",
+    "pages": 40,
+    "n_index": 3822,
+    "couverture_index": 0.0623,
+    "langue": "fra",
+    "hash_ocr": "1729998dded39f95c5428c18ea14005c36d256aeea12e8a98e5e2934182d7386",
+    "couverture_declaree": 0.5933,
+    "extrait_fr": 12,
+    "extrait_en": 0,
+    "id": "ae02f90635940958",
+    "copies": 3,
+    "mesure": {
+     "observables": 238,
+     "succes": 141,
+     "taux": 0.5924,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1362,
+       "p": 0.0034,
+       "min": 0.0,
+       "max": 0.7059,
+       "ecart_type": 0.1324,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2694,
+    "types_termes": 600,
+    "jetons_reconstruits": 2819,
+    "mots_contenu_top600": 2424,
+    "observables": 217,
+    "types_observables": 33,
+    "couverture_termes": 0.0895,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/[EYROLLES] Etre un pro de l'e-mail.pdf",
+    "pages": 40,
+    "n_index": 3741,
+    "couverture_index": 0.058,
+    "langue": "fra",
+    "hash_ocr": "6474187fbe5f022507be12284bc38b41a70a910a264953c17757bc40657cb1f2",
+    "couverture_declaree": 0.6525,
+    "extrait_fr": 25,
+    "extrait_en": 3,
+    "id": "86bd3f1f7eca4d90",
+    "copies": 1,
+    "mesure": {
+     "observables": 217,
+     "succes": 125,
+     "taux": 0.576,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1632,
+       "p": 0.0001,
+       "min": 0.0,
+       "max": 0.5622,
+       "ecart_type": 0.1036,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2671,
+    "types_termes": 600,
+    "jetons_reconstruits": 2806,
+    "mots_contenu_top600": 2464,
+    "observables": 212,
+    "types_observables": 35,
+    "couverture_termes": 0.086,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Inconnu(e) 2016, Python pour les kids Eyrolles.pdf",
+    "pages": 40,
+    "n_index": 3771,
+    "couverture_index": 0.0562,
+    "langue": "fra",
+    "hash_ocr": "0c47a6927f3d646693992bcaa0635d103513e969f263d79ce08b5f472a14476a",
+    "couverture_declaree": 0.6727,
+    "extrait_fr": 26,
+    "extrait_en": 1,
+    "id": "5d1fb08e6584896d",
+    "copies": 3,
+    "mesure": {
+     "observables": 212,
+     "succes": 93,
+     "taux": 0.4387,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1376,
+       "p": 0.0002,
+       "min": 0.0,
+       "max": 0.4387,
+       "ecart_type": 0.0776,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2605,
+    "types_termes": 600,
+    "jetons_reconstruits": 2663,
+    "mots_contenu_top600": 2323,
+    "observables": 198,
+    "types_observables": 34,
+    "couverture_termes": 0.0852,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Sautoy, Le mystère des nombres.pdf",
+    "pages": 40,
+    "n_index": 3792,
+    "couverture_index": 0.0522,
+    "langue": "fra",
+    "hash_ocr": "fbf1ce20700de922ac9c487abc88b6fc23c2cf89c24e42621fdb17c98b3aebdc",
+    "couverture_declaree": 0.7288,
+    "extrait_fr": 19,
+    "extrait_en": 2,
+    "id": "85bd5c4d6e7942d6",
+    "copies": 3,
+    "mesure": {
+     "observables": 198,
+     "succes": 115,
+     "taux": 0.5808,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1321,
+       "p": 0.0004,
+       "min": 0.0,
+       "max": 0.6212,
+       "ecart_type": 0.0943,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2849,
+    "types_termes": 600,
+    "jetons_reconstruits": 3045,
+    "mots_contenu_top600": 2561,
+    "observables": 192,
+    "types_observables": 28,
+    "couverture_termes": 0.075,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Le Japonais Sans Peine Tome 1 by Assimil (z lib.org).pdf",
+    "pages": 40,
+    "n_index": 3765,
+    "couverture_index": 0.051,
+    "langue": "fra",
+    "hash_ocr": "3b2fa260ccfc73590fc6f020f6771897202acd2dfd268936523103152d7c1825",
+    "couverture_declaree": 0.7609,
+    "extrait_fr": 35,
+    "extrait_en": 1,
+    "id": "f15cb56cceb26376",
+    "copies": 2,
+    "mesure": {
+     "observables": 192,
+     "succes": 107,
+     "taux": 0.5573,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1472,
+       "p": 0.0017,
+       "min": 0.0,
+       "max": 0.6719,
+       "ecart_type": 0.1116,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2636,
+    "types_termes": 600,
+    "jetons_reconstruits": 2765,
+    "mots_contenu_top600": 2388,
+    "observables": 156,
+    "types_observables": 33,
+    "couverture_termes": 0.0653,
+    "source": "Biblio",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/150 Inconnu(e) 2022, La vie la mort (Jacques Derrida) (z lib.org) (2330)/150 Inconnu(e) 2022, La vie la mort (Jacqu - Inconnu(e).pdf",
+    "pages": 40,
+    "n_index": 3838,
+    "couverture_index": 0.0406,
+    "langue": "fra",
+    "hash_ocr": "acac5a559af2b1d45938f30793a53f3b99d59dc6b21ea7c7dc116ec91b9c3210",
+    "couverture_declaree": 0.5904,
+    "extrait_fr": 19,
+    "extrait_en": 0,
+    "id": "b21e396430a652df",
+    "copies": 1,
+    "mesure": {
+     "observables": 156,
+     "succes": 67,
+     "taux": 0.4295,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1335,
+       "p": 0.008299,
+       "min": 0.0,
+       "max": 0.5513,
+       "ecart_type": 0.1002,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2368,
+    "types_termes": 600,
+    "jetons_reconstruits": 2416,
+    "mots_contenu_top600": 2183,
+    "observables": 154,
+    "types_observables": 33,
+    "couverture_termes": 0.0705,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/TCoq-MéthdesInformatique.pdf",
+    "pages": 40,
+    "n_index": 3356,
+    "couverture_index": 0.0459,
+    "langue": "fra",
+    "hash_ocr": "d32ec020149033b437c58d367e4dc989e58d991e3b7c9648aeb7f1971f93dce2",
+    "couverture_declaree": 0.6445,
+    "extrait_fr": 26,
+    "extrait_en": 1,
+    "id": "0776657a70f275eb",
+    "copies": 4,
+    "mesure": {
+     "observables": 154,
+     "succes": 61,
+     "taux": 0.3961,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.154,
+       "p": 0.0033,
+       "min": 0.0,
+       "max": 0.474,
+       "ecart_type": 0.078,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2353,
+    "types_termes": 600,
+    "jetons_reconstruits": 2397,
+    "mots_contenu_top600": 2174,
+    "observables": 150,
+    "types_observables": 33,
+    "couverture_termes": 0.069,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/split_TCoq-MéthdesInformatique1.pdf",
+    "pages": 40,
+    "n_index": 3304,
+    "couverture_index": 0.0454,
+    "langue": "fra",
+    "hash_ocr": "beffd4e6df3a9653b75bbcdad14945ef6e5df7c2c7edf0896d98651ee55e50b4",
+    "couverture_declaree": 0.65,
+    "extrait_fr": 26,
+    "extrait_en": 1,
+    "id": "c480aaa5d2eb5c9e",
+    "copies": 5,
+    "mesure": {
+     "observables": 150,
+     "succes": 61,
+     "taux": 0.4067,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1549,
+       "p": 0.0028,
+       "min": 0.0,
+       "max": 0.4867,
+       "ecart_type": 0.0789,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2558,
+    "types_termes": 600,
+    "jetons_reconstruits": 2700,
+    "mots_contenu_top600": 2359,
+    "observables": 146,
+    "types_observables": 25,
+    "couverture_termes": 0.0619,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Conduire un projet informatique - Eyrolles.pdf",
+    "pages": 40,
+    "n_index": 3667,
+    "couverture_index": 0.0398,
+    "langue": "fra",
+    "hash_ocr": "49917a4022c48fcd5563b31e8de540f2ebb4cc0461bb1f92284955bd68281fa6",
+    "couverture_declaree": 0.6084,
+    "extrait_fr": 24,
+    "extrait_en": 0,
+    "id": "625f7e202ec59122",
+    "copies": 5,
+    "mesure": {
+     "observables": 146,
+     "succes": 77,
+     "taux": 0.5274,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2148,
+       "p": 0.0005,
+       "min": 0.0,
+       "max": 0.5479,
+       "ecart_type": 0.1219,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2794,
+    "types_termes": 600,
+    "jetons_reconstruits": 3008,
+    "mots_contenu_top600": 2558,
+    "observables": 143,
+    "types_observables": 24,
+    "couverture_termes": 0.0559,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2007, ASSiMiL le chinois sans peine (tome 2) by Philippe Kantor (z.pdf",
+    "pages": 40,
+    "n_index": 4050,
+    "couverture_index": 0.0353,
+    "langue": "fra",
+    "hash_ocr": "d6c964ef2788c801eebe16af644da7542fb41c41fc1ed7384645713b797d8de4",
+    "couverture_declaree": 0.5663,
+    "extrait_fr": 14,
+    "extrait_en": 0,
+    "id": "b2084b26efdcf02d",
+    "copies": 3,
+    "mesure": {
+     "observables": 143,
+     "succes": 67,
+     "taux": 0.4685,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1512,
+       "p": 0.011899,
+       "min": 0.0,
+       "max": 0.6224,
+       "ecart_type": 0.1193,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2365,
+    "types_termes": 600,
+    "jetons_reconstruits": 2422,
+    "mots_contenu_top600": 2162,
+    "observables": 140,
+    "types_observables": 28,
+    "couverture_termes": 0.0648,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/Dictionnaire étymologique de la langue grecque  Histoire des mots (Pierre Chantraine) (z-lib.org).pdf",
+    "pages": 40,
+    "n_index": 3809,
+    "couverture_index": 0.0368,
+    "langue": "fra",
+    "hash_ocr": "deeaafa809ddb293e984de127ba79216a870cc5011565b3e5d6fd59d427f693b",
+    "couverture_declaree": 0.6189,
+    "extrait_fr": 16,
+    "extrait_en": 1,
+    "id": "c7fbabc5cdef3ccc",
+    "copies": 1,
+    "mesure": {
+     "observables": 140,
+     "succes": 80,
+     "taux": 0.5714,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1637,
+       "p": 0.0017,
+       "min": 0.0,
+       "max": 0.6571,
+       "ecart_type": 0.1192,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2224,
+    "types_termes": 600,
+    "jetons_reconstruits": 2488,
+    "mots_contenu_top600": 1971,
+    "observables": 135,
+    "types_observables": 29,
+    "couverture_termes": 0.0685,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/[EYROLLES] J'aide mon enfant dyslexique.pdf",
+    "pages": 40,
+    "n_index": 3333,
+    "couverture_index": 0.0405,
+    "langue": "fra",
+    "hash_ocr": "79a008e9e9433380e8ebf9de501cf0cc2046480c18095c3a63c6e32cfeecc4e6",
+    "couverture_declaree": 0.6499,
+    "extrait_fr": 14,
+    "extrait_en": 1,
+    "id": "a4f6a895d1e8e0a3",
+    "copies": 4,
+    "mesure": {
+     "observables": 135,
+     "succes": 44,
+     "taux": 0.3259,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1458,
+       "p": 0.017698,
+       "min": 0.0148,
+       "max": 0.4296,
+       "ecart_type": 0.0751,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2723,
+    "types_termes": 600,
+    "jetons_reconstruits": 2887,
+    "mots_contenu_top600": 2406,
+    "observables": 129,
+    "types_observables": 34,
+    "couverture_termes": 0.0536,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Enseignants efficaces by Thomas Gordon, Noël Burch (z-lib.org).pdf",
+    "pages": 40,
+    "n_index": 3884,
+    "couverture_index": 0.0332,
+    "langue": "fra",
+    "hash_ocr": "28219b625e341e616afbffcadbbfa21a7eb167564482c7915058f167fb5a1bfc",
+    "couverture_declaree": 0.7058,
+    "extrait_fr": 23,
+    "extrait_en": 0,
+    "id": "8dd9014a86780474",
+    "copies": 2,
+    "mesure": {
+     "observables": 129,
+     "succes": 57,
+     "taux": 0.4419,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1658,
+       "p": 0.0022,
+       "min": 0.0,
+       "max": 0.5271,
+       "ecart_type": 0.0763,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2510,
+    "types_termes": 600,
+    "jetons_reconstruits": 2712,
+    "mots_contenu_top600": 2234,
+    "observables": 117,
+    "types_observables": 29,
+    "couverture_termes": 0.0524,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/La MEGA boite a outils du manager leader - Pascale Bélorgey, Nathalie Van Laethem.pdf",
+    "pages": 40,
+    "n_index": 3788,
+    "couverture_index": 0.0309,
+    "langue": "fra",
+    "hash_ocr": "75aa4d10bd9c91b7b665dcc9e70efcbaa989675f30300fdd0ecf7b3c3cec0efa",
+    "couverture_declaree": 0.6172,
+    "extrait_fr": 4,
+    "extrait_en": 1,
+    "id": "7b905367e5355a18",
+    "copies": 3,
+    "mesure": {
+     "observables": 117,
+     "succes": 55,
+     "taux": 0.4701,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1423,
+       "p": 0.0017,
+       "min": 0.0,
+       "max": 0.5726,
+       "ecart_type": 0.0882,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2602,
+    "types_termes": 600,
+    "jetons_reconstruits": 2693,
+    "mots_contenu_top600": 2231,
+    "observables": 117,
+    "types_observables": 29,
+    "couverture_termes": 0.0524,
+    "source": "Biblio",
+    "relpath": "collection/100 Philosophie Psychologie/150 Psychologie/150 Inconnu(e) 2016, Larchéologie du savoir by Michel Foucault (z lib.org).pdf",
+    "pages": 40,
+    "n_index": 3691,
+    "couverture_index": 0.0317,
+    "langue": "fra",
+    "hash_ocr": "c9cd4b02609ab02f75504aaf086e63bde36e01ce2edec84cfc221713faab82ad",
+    "couverture_declaree": 0.6758,
+    "extrait_fr": 19,
+    "extrait_en": 0,
+    "id": "8a057fd0dbce3a4f",
+    "copies": 3,
+    "mesure": {
+     "observables": 117,
+     "succes": 57,
+     "taux": 0.4872,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1464,
+       "p": 0.0002,
+       "min": 0.0,
+       "max": 0.5128,
+       "ecart_type": 0.0785,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2588,
+    "types_termes": 600,
+    "jetons_reconstruits": 2853,
+    "mots_contenu_top600": 2087,
+    "observables": 114,
+    "types_observables": 25,
+    "couverture_termes": 0.0546,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Kant - critique de la raison pure vol1.PDF",
+    "pages": 40,
+    "n_index": 4083,
+    "couverture_index": 0.0279,
+    "langue": "fra",
+    "hash_ocr": "12f365b635773ce7ec38f008e732252687534d31cae8ae53ed4c5c2205545045",
+    "couverture_declaree": 0.6641,
+    "extrait_fr": 15,
+    "extrait_en": 1,
+    "id": "325908c2c93ee4c8",
+    "copies": 5,
+    "mesure": {
+     "observables": 114,
+     "succes": 43,
+     "taux": 0.3772,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1428,
+       "p": 0.005999,
+       "min": 0.0,
+       "max": 0.4825,
+       "ecart_type": 0.0779,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2701,
+    "types_termes": 600,
+    "jetons_reconstruits": 2767,
+    "mots_contenu_top600": 2424,
+    "observables": 113,
+    "types_observables": 34,
+    "couverture_termes": 0.0466,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/[EYROLLES] Strategie de contenu mobile.pdf",
+    "pages": 40,
+    "n_index": 3823,
+    "couverture_index": 0.0296,
+    "langue": "fra",
+    "hash_ocr": "c8f14d81b4cb5432f8216772591faa227bc80252272a2a08f1854452fbb517cd",
+    "couverture_declaree": 0.7165,
+    "extrait_fr": 31,
+    "extrait_en": 2,
+    "id": "b69def7c6ef68c9f",
+    "copies": 1,
+    "mesure": {
+     "observables": 113,
+     "succes": 43,
+     "taux": 0.3805,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1558,
+       "p": 0.019298,
+       "min": 0.0,
+       "max": 0.5752,
+       "ecart_type": 0.0873,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2106,
+    "types_termes": 600,
+    "jetons_reconstruits": 2251,
+    "mots_contenu_top600": 1859,
+    "observables": 109,
+    "types_observables": 25,
+    "couverture_termes": 0.0586,
+    "source": "Biblio",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2009, Dictionnaire des symboles musulmans Rites, mystique et (922)/004.0 Inconnu(e) 2009, Dictionnaire des sy - Inconnu(e).pdf",
+    "pages": 40,
+    "n_index": 4035,
+    "couverture_index": 0.027,
+    "langue": "fra",
+    "hash_ocr": "f3c59b0d04df8f80b7222eda545468d0f85aa0a2d316195bd3046f2221aa47d9",
+    "couverture_declaree": 0.5274,
+    "extrait_fr": 21,
+    "extrait_en": 1,
+    "id": "8b1454a4f49b76f8",
+    "copies": 1,
+    "mesure": {
+     "observables": 109,
+     "succes": 33,
+     "taux": 0.3028,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1437,
+       "p": 0.039196,
+       "min": 0.0,
+       "max": 0.4954,
+       "ecart_type": 0.081,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2744,
+    "types_termes": 600,
+    "jetons_reconstruits": 2995,
+    "mots_contenu_top600": 2407,
+    "observables": 85,
+    "types_observables": 24,
+    "couverture_termes": 0.0353,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/La Physique quantique - Un guide d'initiation au monde subatomique.pdf",
+    "pages": 38,
+    "n_index": 3988,
+    "couverture_index": 0.0213,
+    "langue": "fra",
+    "hash_ocr": "1a6609b0ccf7e023d5ce2ced4f566d73ae3dca9614157d9228f8a354e11acbdd",
+    "couverture_declaree": 0.6475,
+    "extrait_fr": 24,
+    "extrait_en": 0,
+    "id": "d48fe5e3939c1c58",
+    "copies": 5,
+    "mesure": {
+     "observables": 85,
+     "succes": 28,
+     "taux": 0.3294,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1289,
+       "p": 0.013099,
+       "min": 0.0,
+       "max": 0.4353,
+       "ecart_type": 0.0747,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2818,
+    "types_termes": 600,
+    "jetons_reconstruits": 2892,
+    "mots_contenu_top600": 2627,
+    "observables": 84,
+    "types_observables": 21,
+    "couverture_termes": 0.032,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Electronique.pdf",
+    "pages": 40,
+    "n_index": 3524,
+    "couverture_index": 0.0238,
+    "langue": "fra",
+    "hash_ocr": "dac2dcb2b20e323459fb0d18418d8d8fc6e2bb5e7d9363919c3cc1715e2c1894",
+    "couverture_declaree": 0.5892,
+    "extrait_fr": 15,
+    "extrait_en": 0,
+    "id": "02aa29c0d3a47a26",
+    "copies": 5,
+    "mesure": {
+     "observables": 84,
+     "succes": 41,
+     "taux": 0.4881,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1409,
+       "p": 0.0016,
+       "min": 0.0,
+       "max": 0.5238,
+       "ecart_type": 0.0864,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2386,
+    "types_termes": 600,
+    "jetons_reconstruits": 2512,
+    "mots_contenu_top600": 2195,
+    "observables": 79,
+    "types_observables": 21,
+    "couverture_termes": 0.036,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Polynômes orthogonaux et approximants de Padé  logiciels by André Draux, Patrick van Ingelandt (z-lib.org).pdf",
+    "pages": 40,
+    "n_index": 2986,
+    "couverture_index": 0.0265,
+    "langue": "fra",
+    "hash_ocr": "8474bb17cb975ca7d45cb693b2d98615f2859d1b4a12a815aae27530f544fcc8",
+    "couverture_declaree": 0.5306,
+    "extrait_fr": 20,
+    "extrait_en": 0,
+    "id": "b5feefa2202f4455",
+    "copies": 7,
+    "mesure": {
+     "observables": 79,
+     "succes": 31,
+     "taux": 0.3924,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1781,
+       "p": 0.073793,
+       "min": 0.0,
+       "max": 0.6203,
+       "ecart_type": 0.127,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2922,
+    "types_termes": 600,
+    "jetons_reconstruits": 2952,
+    "mots_contenu_top600": 2747,
+    "observables": 75,
+    "types_observables": 19,
+    "couverture_termes": 0.0273,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Dunod_-_Optique_en_26_Fiches.pdf",
+    "pages": 40,
+    "n_index": 3447,
+    "couverture_index": 0.0218,
+    "langue": "fra",
+    "hash_ocr": "460ef2db07546884d4ce1f4de0bec33bd814d4a03be3020762b6432c232e730c",
+    "couverture_declaree": 0.653,
+    "extrait_fr": 11,
+    "extrait_en": 0,
+    "id": "0a4f14f93e8d03a8",
+    "copies": 5,
+    "mesure": {
+     "observables": 75,
+     "succes": 27,
+     "taux": 0.36,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1544,
+       "p": 0.055594,
+       "min": 0.0,
+       "max": 0.5733,
+       "ecart_type": 0.1197,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2828,
+    "types_termes": 600,
+    "jetons_reconstruits": 2935,
+    "mots_contenu_top600": 2674,
+    "observables": 74,
+    "types_observables": 15,
+    "couverture_termes": 0.0277,
+    "source": "Biblio",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2011, La maison de A a Z by Gerard Calvat (z lib.org) (912)/004.0 Inconnu(e) 2011, La maison de A a Z - Inconnu(e).pdf",
+    "pages": 40,
+    "n_index": 3809,
+    "couverture_index": 0.0194,
+    "langue": "fra",
+    "hash_ocr": "23738004ce5ad53ac5041df618628af2b5c6965d593fe3ca7ed642c6ea7ae833",
+    "couverture_declaree": 0.5534,
+    "extrait_fr": 18,
+    "extrait_en": 3,
+    "id": "461650ee6fd59e8e",
+    "copies": 1,
+    "mesure": {
+     "observables": 74,
+     "succes": 44,
+     "taux": 0.5946,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1826,
+       "p": 0.017398,
+       "min": 0.0,
+       "max": 0.7703,
+       "ecart_type": 0.1464,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 2350,
+    "types_termes": 600,
+    "jetons_reconstruits": 2528,
+    "mots_contenu_top600": 2278,
+    "observables": 65,
+    "types_observables": 12,
+    "couverture_termes": 0.0285,
+    "source": "pdf",
+    "relpath": "f205539392.pdf",
+    "pages": 40,
+    "n_index": 2769,
+    "couverture_index": 0.0235,
+    "langue": "fra",
+    "hash_ocr": "86dd393ce2db7279bfae9eaf08e7271c6949624c2b98ebe10d2d09ec7c1bf30e",
+    "couverture_declaree": 0.6252,
+    "extrait_fr": 11,
+    "extrait_en": 0,
+    "id": "8cf4b93aba7e1f42",
+    "copies": 1,
+    "mesure": {
+     "observables": 65,
+     "succes": 22,
+     "taux": 0.3385,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1215,
+       "p": 0.079592,
+       "min": 0.0,
+       "max": 0.5692,
+       "ecart_type": 0.1209,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 1407,
+    "types_termes": 600,
+    "jetons_reconstruits": 1481,
+    "mots_contenu_top600": 1249,
+    "observables": 63,
+    "types_observables": 21,
+    "couverture_termes": 0.0504,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/MachineConsciente.pdf",
+    "pages": 5,
+    "n_index": 2075,
+    "couverture_index": 0.0304,
+    "langue": "fra",
+    "hash_ocr": "5eb9d4c7513b2e1f6f323b951967d311b16fba10fa6e01645b74adcb9b300bbe",
+    "couverture_declaree": 0.6515,
+    "extrait_fr": 20,
+    "extrait_en": 0,
+    "id": "38e2dcf921fdec24",
+    "copies": 4,
+    "mesure": {
+     "observables": 63,
+     "succes": 35,
+     "taux": 0.5556,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1566,
+       "p": 0.0012,
+       "min": 0.0,
+       "max": 0.6349,
+       "ecart_type": 0.0985,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 545,
+    "types_termes": 256,
+    "jetons_reconstruits": 572,
+    "mots_contenu_top600": 507,
+    "observables": 43,
+    "types_observables": 12,
+    "couverture_termes": 0.0848,
+    "source": "pdf",
+    "relpath": "f14172280.pdf",
+    "pages": 40,
+    "n_index": 545,
+    "couverture_index": 0.0789,
+    "langue": "fra",
+    "hash_ocr": "601b19c3480733f3d7d416abede0fa4e890f14aecfcaeb5bb40607fd82ee83dd",
+    "couverture_declaree": 0.5808,
+    "extrait_fr": 12,
+    "extrait_en": 2,
+    "id": "1ffbce54546f6512",
+    "copies": 1,
+    "mesure": {
+     "observables": 43,
+     "succes": 39,
+     "taux": 0.907,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.0908,
+       "p": 0.0002,
+       "min": 0.0,
+       "max": 0.907,
+       "ecart_type": 0.1425,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 1590,
+    "types_termes": 600,
+    "jetons_reconstruits": 1620,
+    "mots_contenu_top600": 1527,
+    "observables": 37,
+    "types_observables": 15,
+    "couverture_termes": 0.0242,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Intelligence artificielle et informatique théorique - Cépaduès.pdf",
+    "pages": 40,
+    "n_index": 2302,
+    "couverture_index": 0.0161,
+    "langue": "fra",
+    "hash_ocr": "8fc576a5def21ca54575f77c483967e0ce14f5191dbe22d6cd9858b123f124f2",
+    "couverture_declaree": 0.5028,
+    "extrait_fr": 9,
+    "extrait_en": 0,
+    "id": "ba1aef33616bf85f",
+    "copies": 5,
+    "mesure": {
+     "observables": 37,
+     "succes": 22,
+     "taux": 0.5946,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1877,
+       "p": 0.004,
+       "min": 0.0,
+       "max": 0.7027,
+       "ecart_type": 0.1395,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 875,
+    "types_termes": 557,
+    "jetons_reconstruits": 952,
+    "mots_contenu_top600": 817,
+    "observables": 32,
+    "types_observables": 17,
+    "couverture_termes": 0.0392,
+    "source": "pdf",
+    "relpath": "f212686744.pdf",
+    "pages": 4,
+    "n_index": 875,
+    "couverture_index": 0.0366,
+    "langue": "fra",
+    "hash_ocr": "da0fb1b1ba97dc9754a91b261c679f4e87fd507140eff0429a2ada91cc198efc",
+    "couverture_declaree": 0.6405,
+    "extrait_fr": 12,
+    "extrait_en": 0,
+    "id": "e0061ca6ff8d07ee",
+    "copies": 4,
+    "mesure": {
+     "observables": 32,
+     "succes": 18,
+     "taux": 0.5625,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.112,
+       "p": 0.003,
+       "min": 0.0,
+       "max": 0.625,
+       "ecart_type": 0.1167,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 792,
+    "types_termes": 396,
+    "jetons_reconstruits": 832,
+    "mots_contenu_top600": 758,
+    "observables": 20,
+    "types_observables": 8,
+    "couverture_termes": 0.0264,
+    "source": "pdf",
+    "relpath": "f281803872.pdf",
+    "pages": 2,
+    "n_index": 792,
+    "couverture_index": 0.0253,
+    "langue": "fra",
+    "hash_ocr": "d4a6f5cf3b09d3efae990b9e93321ecb6f1e91bba56777a4435c4817d7dbf724",
+    "couverture_declaree": 0.7257,
+    "extrait_fr": 12,
+    "extrait_en": 0,
+    "id": "d008add0b18fadd8",
+    "copies": 1,
+    "mesure": {
+     "observables": 20,
+     "succes": 10,
+     "taux": 0.5,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1279,
+       "p": 0.025997,
+       "min": 0.0,
+       "max": 0.65,
+       "ecart_type": 0.1318,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 351,
+    "types_termes": 281,
+    "jetons_reconstruits": 357,
+    "mots_contenu_top600": 351,
+    "observables": 12,
+    "types_observables": 6,
+    "couverture_termes": 0.0342,
+    "source": "pdf",
+    "relpath": "f212708504.pdf",
+    "pages": 1,
+    "n_index": 351,
+    "couverture_index": 0.0342,
+    "langue": "fra",
+    "hash_ocr": "e30b14ff80cc3341ff2d6fbb42af885f637acac2fc3db54a6ac6976533e01b4f",
+    "couverture_declaree": 0.3964,
+    "extrait_fr": 12,
+    "extrait_en": 1,
+    "id": "1aa9aab0588a988b",
+    "copies": 1,
+    "mesure": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1872,
+       "p": 0.064194,
+       "min": 0.0,
+       "max": 0.9167,
+       "ecart_type": 0.192,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 293,
+    "types_termes": 181,
+    "jetons_reconstruits": 304,
+    "mots_contenu_top600": 286,
+    "observables": 11,
+    "types_observables": 3,
+    "couverture_termes": 0.0385,
+    "source": "pdf",
+    "relpath": "f299103872.pdf",
+    "pages": 1,
+    "n_index": 293,
+    "couverture_index": 0.0375,
+    "langue": "fra",
+    "hash_ocr": "2e294e91de9bded9211a067ae831bdbd9c603b24635defbc9d4ec5c3942bef2c",
+    "couverture_declaree": 0.6667,
+    "extrait_fr": 12,
+    "extrait_en": 0,
+    "id": "328e3e71e511766d",
+    "copies": 1,
+    "mesure": {
+     "observables": 11,
+     "succes": 4,
+     "taux": 0.3636,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.0968,
+       "p": 0.20328,
+       "min": 0.0,
+       "max": 0.7273,
+       "ecart_type": 0.1662,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 882,
+    "types_termes": 474,
+    "jetons_reconstruits": 943,
+    "mots_contenu_top600": 827,
+    "observables": 11,
+    "types_observables": 6,
+    "couverture_termes": 0.0133,
+    "source": "Biblio",
+    "relpath": "collection/700 Arts/700.0 Design UX/700.0 PJM 2019, media.ashx.pdf",
+    "pages": 6,
+    "n_index": 882,
+    "couverture_index": 0.0125,
+    "langue": "fra",
+    "hash_ocr": "ad0160c892fc2eb8aead4e5a67a5a5d42b9595340872bec5efa4665f8bbbbd10",
+    "couverture_declaree": 0.6252,
+    "extrait_fr": 22,
+    "extrait_en": 0,
+    "id": "e87a01bb406d8a27",
+    "copies": 3,
+    "mesure": {
+     "observables": 11,
+     "succes": 7,
+     "taux": 0.6364,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1739,
+       "p": 0.051495,
+       "min": 0.0,
+       "max": 0.7273,
+       "ecart_type": 0.1772,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 164,
+    "types_termes": 136,
+    "jetons_reconstruits": 172,
+    "mots_contenu_top600": 156,
+    "observables": 9,
+    "types_observables": 7,
+    "couverture_termes": 0.0577,
+    "source": "pdf",
+    "relpath": "f212686104__SITE_G_311N_311ALOGIE_arbre_g...gie_guide_g_351n_351alogique.pdf",
+    "pages": 1,
+    "n_index": 164,
+    "couverture_index": 0.0549,
+    "langue": "fra",
+    "hash_ocr": "e15a3093841b35783e9d131450cc09ad8a4778f36cea8f3f8db3de49469115d8",
+    "couverture_declaree": 0.5686,
+    "extrait_fr": 11,
+    "extrait_en": 0,
+    "id": "a86ebe0a83361119",
+    "copies": 1,
+    "mesure": {
+     "observables": 9,
+     "succes": 5,
+     "taux": 0.5556,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1977,
+       "p": 0.017898,
+       "min": 0.0,
+       "max": 0.6667,
+       "ecart_type": 0.1346,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 608,
+    "types_termes": 126,
+    "jetons_reconstruits": 611,
+    "mots_contenu_top600": 607,
+    "observables": 9,
+    "types_observables": 3,
+    "couverture_termes": 0.0148,
+    "source": "pdf",
+    "relpath": "f212678328_arReportViewerHTML.pdf",
+    "pages": 5,
+    "n_index": 608,
+    "couverture_index": 0.0148,
+    "langue": "fra",
+    "hash_ocr": "5c7428ecd8e39c6344f9854dbf25a7fc542f1d0b40a533f2e07398763b26dff0",
+    "couverture_declaree": 0.7002,
+    "extrait_fr": 4,
+    "extrait_en": 0,
+    "id": "c3a4e4656e0082f4",
+    "copies": 1,
+    "mesure": {
+     "observables": 9,
+     "succes": 4,
+     "taux": 0.4444,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.184,
+       "p": 0.338366,
+       "min": 0.0,
+       "max": 0.8889,
+       "ecart_type": 0.2251,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 363,
+    "types_termes": 122,
+    "jetons_reconstruits": 367,
+    "mots_contenu_top600": 363,
+    "observables": 9,
+    "types_observables": 3,
+    "couverture_termes": 0.0248,
+    "source": "pdf",
+    "relpath": "f213328376_arReportViewerHTML.pdf",
+    "pages": 3,
+    "n_index": 363,
+    "couverture_index": 0.0248,
+    "langue": "fra",
+    "hash_ocr": "b7892a86ab8cb4798daec41e33bc4a32d53170ce65dd7145baac0a87a00674a7",
+    "couverture_declaree": 0.6774,
+    "extrait_fr": 4,
+    "extrait_en": 0,
+    "id": "59163a5fd4791b8e",
+    "copies": 1,
+    "mesure": {
+     "observables": 9,
+     "succes": 4,
+     "taux": 0.4444,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.184,
+       "p": 0.338366,
+       "min": 0.0,
+       "max": 0.8889,
+       "ecart_type": 0.2251,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 203,
+    "types_termes": 144,
+    "jetons_reconstruits": 214,
+    "mots_contenu_top600": 196,
+    "observables": 8,
+    "types_observables": 5,
+    "couverture_termes": 0.0408,
+    "source": "pdf",
+    "relpath": "f213306296_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_A.pdf",
+    "pages": 1,
+    "n_index": 203,
+    "couverture_index": 0.0394,
+    "langue": "fra",
+    "hash_ocr": "f7a5569b7d9e9300d8e08b5a4279bc2bcc477386e13b17c4c0ab2453d3ceccaa",
+    "couverture_declaree": 0.6203,
+    "extrait_fr": 23,
+    "extrait_en": 2,
+    "id": "e00c6f36bcb922b4",
+    "copies": 1,
+    "mesure": {
+     "observables": 8,
+     "succes": 1,
+     "taux": 0.125,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1948,
+       "p": 0.664934,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2006,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 143,
+    "types_termes": 108,
+    "jetons_reconstruits": 152,
+    "mots_contenu_top600": 142,
+    "observables": 7,
+    "types_observables": 5,
+    "couverture_termes": 0.0493,
+    "source": "pdf",
+    "relpath": "Henri_Stierlin_-_L'_art_antique_au_Proche-Orient.pdf",
+    "pages": 1,
+    "n_index": 143,
+    "couverture_index": 0.049,
+    "langue": "fra",
+    "hash_ocr": "33a127f313b7a613ad321d43bb973c9adf7a9ea554adfcf4487c346f1df1d28b",
+    "couverture_declaree": 0.6788,
+    "extrait_fr": 10,
+    "extrait_en": 0,
+    "id": "1ae6651d49e4aa09",
+    "copies": 1,
+    "mesure": {
+     "observables": 7,
+     "succes": 5,
+     "taux": 0.7143,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.0921,
+       "p": 0.0008,
+       "min": 0.0,
+       "max": 0.7143,
+       "ecart_type": 0.1416,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 170,
+    "types_termes": 137,
+    "jetons_reconstruits": 179,
+    "mots_contenu_top600": 163,
+    "observables": 6,
+    "types_observables": 5,
+    "couverture_termes": 0.0368,
+    "source": "pdf",
+    "relpath": "f213305288_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_A.pdf",
+    "pages": 1,
+    "n_index": 170,
+    "couverture_index": 0.0353,
+    "langue": "fra",
+    "hash_ocr": "0af12f1d8a172f59a0886c769dcee286b4a14adf67ceac7ec299d36fd2f00447",
+    "couverture_declaree": 0.5975,
+    "extrait_fr": 21,
+    "extrait_en": 2,
+    "id": "813c1aa38da8f884",
+    "copies": 1,
+    "mesure": {
+     "observables": 6,
+     "succes": 1,
+     "taux": 0.1667,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1888,
+       "p": 0.664934,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.1819,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 150,
+    "types_termes": 118,
+    "jetons_reconstruits": 158,
+    "mots_contenu_top600": 143,
+    "observables": 6,
+    "types_observables": 4,
+    "couverture_termes": 0.042,
+    "source": "pdf",
+    "relpath": "f213306800_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_P.pdf",
+    "pages": 1,
+    "n_index": 150,
+    "couverture_index": 0.04,
+    "langue": "fra",
+    "hash_ocr": "bcf273887934195d99ea9ddf67c5cba93d38528b1c2c51efebf7ddcb2d64d02f",
+    "couverture_declaree": 0.6525,
+    "extrait_fr": 14,
+    "extrait_en": 0,
+    "id": "73e9270d011ad09e",
+    "copies": 1,
+    "mesure": {
+     "observables": 6,
+     "succes": 1,
+     "taux": 0.1667,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2007,
+       "p": 0.60464,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2111,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 167,
+    "types_termes": 134,
+    "jetons_reconstruits": 173,
+    "mots_contenu_top600": 159,
+    "observables": 6,
+    "types_observables": 5,
+    "couverture_termes": 0.0377,
+    "source": "pdf",
+    "relpath": "f213305816_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_A.pdf",
+    "pages": 1,
+    "n_index": 167,
+    "couverture_index": 0.0359,
+    "langue": "fra",
+    "hash_ocr": "ac579860386d3bbd635e4f6c8096b7c5adc4719bbcd16a4bcd72485206e51d8d",
+    "couverture_declaree": 0.5577,
+    "extrait_fr": 18,
+    "extrait_en": 2,
+    "id": "c8334fa1595ceba6",
+    "copies": 1,
+    "mesure": {
+     "observables": 6,
+     "succes": 1,
+     "taux": 0.1667,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2136,
+       "p": 0.723028,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.189,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 167,
+    "types_termes": 132,
+    "jetons_reconstruits": 175,
+    "mots_contenu_top600": 162,
+    "observables": 6,
+    "types_observables": 5,
+    "couverture_termes": 0.037,
+    "source": "Biblio",
+    "relpath": "catalogue_OLD_20260419/.caltrash/b/30/P__Daniel Cournoyer architecte_Projets_Edi - Client07.pdf",
+    "pages": 1,
+    "n_index": 167,
+    "couverture_index": 0.0359,
+    "langue": "fra",
+    "hash_ocr": "9c62d2912e78c2020db50507678dccdfc58c812b5c4b97141b2569c597e1d5e3",
+    "couverture_declaree": 0.6076,
+    "extrait_fr": 22,
+    "extrait_en": 2,
+    "id": "b8a6b6fc59d2ba61",
+    "copies": 5,
+    "mesure": {
+     "observables": 6,
+     "succes": 1,
+     "taux": 0.1667,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1888,
+       "p": 0.664934,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.1819,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 131,
+    "types_termes": 104,
+    "jetons_reconstruits": 138,
+    "mots_contenu_top600": 125,
+    "observables": 4,
+    "types_observables": 3,
+    "couverture_termes": 0.032,
+    "source": "pdf",
+    "relpath": "f205607208_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_A.pdf",
+    "pages": 1,
+    "n_index": 131,
+    "couverture_index": 0.0305,
+    "langue": "fra",
+    "hash_ocr": "450c9875c5588aa3cf9f1f980ce5a05d358cccb79aa9eb5a3aea7462f26a0510",
+    "couverture_declaree": 0.6066,
+    "extrait_fr": 7,
+    "extrait_en": 0,
+    "id": "1e89ea8086e647e7",
+    "copies": 1,
+    "mesure": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1946,
+       "p": 0.50415,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2362,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 109,
+    "types_termes": 88,
+    "jetons_reconstruits": 115,
+    "mots_contenu_top600": 102,
+    "observables": 4,
+    "types_observables": 3,
+    "couverture_termes": 0.0392,
+    "source": "pdf",
+    "relpath": "f205937256_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_A.pdf",
+    "pages": 1,
+    "n_index": 109,
+    "couverture_index": 0.0367,
+    "langue": "fra",
+    "hash_ocr": "b78e115c8bd196183f24c81567ee70dc91ef11c96fa7c2f122b36f7918e2698c",
+    "couverture_declaree": 0.5657,
+    "extrait_fr": 5,
+    "extrait_en": 1,
+    "id": "99bb4acab4d90b55",
+    "copies": 1,
+    "mesure": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1946,
+       "p": 0.50415,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2362,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 138,
+    "types_termes": 109,
+    "jetons_reconstruits": 147,
+    "mots_contenu_top600": 131,
+    "observables": 4,
+    "types_observables": 3,
+    "couverture_termes": 0.0305,
+    "source": "pdf",
+    "relpath": "f206375248_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_A.pdf",
+    "pages": 1,
+    "n_index": 138,
+    "couverture_index": 0.029,
+    "langue": "fra",
+    "hash_ocr": "eb01741888a42dc9e0d16114d042f09f0d598d40c904da19268b59e1c02fe5a9",
+    "couverture_declaree": 0.6048,
+    "extrait_fr": 7,
+    "extrait_en": 1,
+    "id": "2313609f03566918",
+    "copies": 1,
+    "mesure": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1946,
+       "p": 0.50415,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2362,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 126,
+    "types_termes": 102,
+    "jetons_reconstruits": 132,
+    "mots_contenu_top600": 119,
+    "observables": 4,
+    "types_observables": 3,
+    "couverture_termes": 0.0336,
+    "source": "pdf",
+    "relpath": "f282038480_P_Daniel_Cournoyer_architecte_Projets_E_difice_915_Saint-Pierre_O_St-Hyacinthe_P.pdf",
+    "pages": 1,
+    "n_index": 126,
+    "couverture_index": 0.0317,
+    "langue": "fra",
+    "hash_ocr": "a0a3b82a2fcc0776521492f0f9ff39e4c0b33c000d560324c9754fb77b637d32",
+    "couverture_declaree": 0.569,
+    "extrait_fr": 5,
+    "extrait_en": 1,
+    "id": "75513dc5b9da920e",
+    "copies": 1,
+    "mesure": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1946,
+       "p": 0.50415,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2362,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 105,
+    "types_termes": 86,
+    "jetons_reconstruits": 111,
+    "mots_contenu_top600": 99,
+    "observables": 4,
+    "types_observables": 3,
+    "couverture_termes": 0.0404,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 client07 2025, P Daniel Cournoyer architecte Projets Édifice 915 Saint-Pierre O.pdf",
+    "pages": 1,
+    "n_index": 105,
+    "couverture_index": 0.0381,
+    "langue": "fra",
+    "hash_ocr": "9817328961b6bed1b1401cf15abb68f58b858027aec80ec50592082f2522070e",
+    "couverture_declaree": 0.6316,
+    "extrait_fr": 27,
+    "extrait_en": 0,
+    "id": "52b1dbeaad1de4d1",
+    "copies": 3,
+    "mesure": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1946,
+       "p": 0.50415,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2362,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 138,
+    "types_termes": 109,
+    "jetons_reconstruits": 146,
+    "mots_contenu_top600": 131,
+    "observables": 4,
+    "types_observables": 3,
+    "couverture_termes": 0.0305,
+    "source": "Biblio",
+    "relpath": "catalogue_OLD_20260419/.caltrash/b/29/P__Daniel Cournoyer architecte_Projets_Edi - Client07.pdf",
+    "pages": 1,
+    "n_index": 138,
+    "couverture_index": 0.029,
+    "langue": "fra",
+    "hash_ocr": "a6ce278b58b36546348e48319f62f2a4fb12191c0993d98037a0ef93030c4d57",
+    "couverture_declaree": 0.5968,
+    "extrait_fr": 7,
+    "extrait_en": 1,
+    "id": "559922257b07ee3d",
+    "copies": 5,
+    "mesure": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1946,
+       "p": 0.50415,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2362,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 82,
+    "types_termes": 69,
+    "jetons_reconstruits": 85,
+    "mots_contenu_top600": 82,
+    "observables": 3,
+    "types_observables": 3,
+    "couverture_termes": 0.0366,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/2014-07-02 SDenis - relevé de notes.pdf",
+    "pages": 1,
+    "n_index": 82,
+    "couverture_index": 0.0366,
+    "langue": "fra",
+    "hash_ocr": "dc3318f74069bbc45801d4f60a407e982a7fcddc76c13cb5cae82f3eac0f276a",
+    "couverture_declaree": 0.5,
+    "extrait_fr": 10,
+    "extrait_en": 1,
+    "id": "950d61e7ea3702cc",
+    "copies": 5,
+    "mesure": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1658,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2067,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 168,
+    "types_termes": 132,
+    "jetons_reconstruits": 170,
+    "mots_contenu_top600": 162,
+    "observables": 3,
+    "types_observables": 1,
+    "couverture_termes": 0.0185,
+    "source": "pdf",
+    "relpath": "f213327584_CA_lA_britA_s_et_personnages_historiques_a_fi...es_site_gA_nA_alogie_services_en.pdf",
+    "pages": 1,
+    "n_index": 168,
+    "couverture_index": 0.0179,
+    "langue": "fra",
+    "hash_ocr": "6f3e2094194955f7bcfc6207e59f68c4a6bc53a0404a3257242314b405203f8d",
+    "couverture_declaree": 0.4392,
+    "extrait_fr": 7,
+    "extrait_en": 0,
+    "id": "d8f901cddd64fe01",
+    "copies": 1,
+    "mesure": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2781,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.4481,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 306,
+    "types_termes": 245,
+    "jetons_reconstruits": 309,
+    "mots_contenu_top600": 303,
+    "observables": 3,
+    "types_observables": 3,
+    "couverture_termes": 0.0099,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Plans annotés.pdf",
+    "pages": 4,
+    "n_index": 306,
+    "couverture_index": 0.0098,
+    "langue": "fra",
+    "hash_ocr": "32dcd06a597984d6a819cf92fa3669e7e7960e1cd1323773241881734a909086",
+    "couverture_declaree": 0.3445,
+    "extrait_fr": 13,
+    "extrait_en": 2,
+    "id": "50c8db6cd056b357",
+    "copies": 3,
+    "mesure": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1427,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.1976,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 147,
+    "types_termes": 129,
+    "jetons_reconstruits": 150,
+    "mots_contenu_top600": 144,
+    "observables": 3,
+    "types_observables": 3,
+    "couverture_termes": 0.0208,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2025, Scan0001.pdf",
+    "pages": 1,
+    "n_index": 147,
+    "couverture_index": 0.0204,
+    "langue": "fra",
+    "hash_ocr": "978edac2264ee1be24ef9571ba6a076c2d213e96e1a42f6747b04eca17d0eb11",
+    "couverture_declaree": 0.5909,
+    "extrait_fr": 16,
+    "extrait_en": 5,
+    "id": "2bdcad5d728bcc60",
+    "copies": 3,
+    "mesure": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.19,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 0.3333,
+       "ecart_type": 0.165,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 310,
+    "types_termes": 230,
+    "jetons_reconstruits": 312,
+    "mots_contenu_top600": 306,
+    "observables": 3,
+    "types_observables": 3,
+    "couverture_termes": 0.0098,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Plan.pdf",
+    "pages": 4,
+    "n_index": 310,
+    "couverture_index": 0.0097,
+    "langue": "fra",
+    "hash_ocr": "36b1eb07afd8d6361d0eaae086aac6982a53ac9e281df141223ca7f81dc1cb96",
+    "couverture_declaree": 0.3651,
+    "extrait_fr": 11,
+    "extrait_en": 2,
+    "id": "bb33cb8bdb5e3f8a",
+    "copies": 3,
+    "mesure": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1427,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.1976,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 1557,
+    "types_termes": 600,
+    "jetons_reconstruits": 1565,
+    "mots_contenu_top600": 1553,
+    "observables": 2,
+    "types_observables": 1,
+    "couverture_termes": 0.0013,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/Informatique/IA/Introductory techniques for 3-D computer vision by Trucco, Alessandro Verri (z-lib.org).pdf",
+    "pages": 40,
+    "n_index": 4408,
+    "couverture_index": 0.0005,
+    "langue": "fra",
+    "hash_ocr": "d401dbdb9b9f0e02642072fb690e5b0959cb4f595be1f050513a4493f4355948",
+    "couverture_declaree": 0.0862,
+    "extrait_fr": 2,
+    "extrait_en": 0,
+    "id": "f0ad6f4befae6c0c",
+    "copies": 1,
+    "mesure": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1436,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.3507,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 103,
+    "types_termes": 76,
+    "jetons_reconstruits": 107,
+    "mots_contenu_top600": 103,
+    "observables": 2,
+    "types_observables": 1,
+    "couverture_termes": 0.0194,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/555567217-site.pdf",
+    "pages": 2,
+    "n_index": 103,
+    "couverture_index": 0.0194,
+    "langue": "fra",
+    "hash_ocr": "b5fdf6f8f71c9cdcf801b701a99eb82bfbbac771aea78424a1c7640b678a6c8b",
+    "couverture_declaree": 0.4091,
+    "extrait_fr": 7,
+    "extrait_en": 19,
+    "id": "93fddf5424895ca8",
+    "copies": 5,
+    "mesure": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2906,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.454,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 407,
+    "types_termes": 216,
+    "jetons_reconstruits": 415,
+    "mots_contenu_top600": 405,
+    "observables": 2,
+    "types_observables": 2,
+    "couverture_termes": 0.0049,
+    "source": "pdf",
+    "relpath": "f159391424.pdf",
+    "pages": 1,
+    "n_index": 407,
+    "couverture_index": 0.0049,
+    "langue": "fra",
+    "hash_ocr": "bec13f509be02d09077359aaa46359ccb9f43ce92048af41423bacf671f8d7f5",
+    "couverture_declaree": 0.4343,
+    "extrait_fr": 11,
+    "extrait_en": 0,
+    "id": "787b8a694abfe165",
+    "copies": 1,
+    "mesure": {
+     "observables": 2,
+     "succes": 2,
+     "taux": 1.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1431,
+       "p": 0.010499,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2372,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 1651,
+    "types_termes": 600,
+    "jetons_reconstruits": 1655,
+    "mots_contenu_top600": 1639,
+    "observables": 1,
+    "types_observables": 1,
+    "couverture_termes": 0.0006,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/Informatique/SW Engineering/Information and self-organization (Hermann Haken) (z-lib.org).pdf",
+    "pages": 40,
+    "n_index": 4231,
+    "couverture_index": 0.0002,
+    "langue": "fra",
+    "hash_ocr": "1ee8651703f477df24b19c113bef157e63a8e65b5507f1289581147c9bbd1de2",
+    "couverture_declaree": 0.0888,
+    "extrait_fr": 2,
+    "extrait_en": 0,
+    "id": "73a97aefd86ce845",
+    "copies": 1,
+    "mesure": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.0718,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2582,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 181,
+    "types_termes": 128,
+    "jetons_reconstruits": 182,
+    "mots_contenu_top600": 181,
+    "observables": 1,
+    "types_observables": 1,
+    "couverture_termes": 0.0055,
+    "source": "pdf",
+    "relpath": "f167912448.pdf",
+    "pages": 1,
+    "n_index": 181,
+    "couverture_index": 0.0055,
+    "langue": "fra",
+    "hash_ocr": "548c7ddfca18c4c073535c4164311c84d3d51bf874ab11dfad9e6230e98712cd",
+    "couverture_declaree": 0.0952,
+    "extrait_fr": 8,
+    "extrait_en": 4,
+    "id": "b7c60ac5ba25544a",
+    "copies": 1,
+    "mesure": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2124,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.409,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 165,
+    "types_termes": 125,
+    "jetons_reconstruits": 165,
+    "mots_contenu_top600": 164,
+    "observables": 1,
+    "types_observables": 1,
+    "couverture_termes": 0.0061,
+    "source": "pdf",
+    "relpath": "f167911712.pdf",
+    "pages": 1,
+    "n_index": 165,
+    "couverture_index": 0.0061,
+    "langue": "fra",
+    "hash_ocr": "6c9d88d2d2150b9ed189c53301a0624d05eeb31dc67ee79876636381a812683a",
+    "couverture_declaree": 0.135,
+    "extrait_fr": 3,
+    "extrait_en": 0,
+    "id": "7bfa4da618cdab3a",
+    "copies": 1,
+    "mesure": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2781,
+       "p": 1.0,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.4481,
+       "tirages": 10000
+      }
+     }
+    }
+   },
+   {
+    "termes_indexes": 17,
+    "types_termes": 17,
+    "jetons_reconstruits": 17,
+    "mots_contenu_top600": 17,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/Romeo_Layout_v100.pdf",
+    "pages": 1,
+    "n_index": 17,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "3907472e8fbf52d92d21bafe8e907c035c644dbd32d0771b847dca8e0a75c185",
+    "couverture_declaree": 0.1765,
+    "extrait_fr": 3,
+    "extrait_en": 1,
+    "id": "fe809db1a13f3b5d",
+    "copies": 4,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 16,
+    "types_termes": 16,
+    "jetons_reconstruits": 16,
+    "mots_contenu_top600": 16,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/MMA7361 Module Schematic .pdf",
+    "pages": 1,
+    "n_index": 16,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "1bd8213cccbe10e049ee112458a4d168b7fc1d4a84b464495abf082bc82a6beb",
+    "couverture_declaree": 0.125,
+    "extrait_fr": 0,
+    "extrait_en": 0,
+    "id": "d6f38e558d341f5e",
+    "copies": 4,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 24,
+    "types_termes": 24,
+    "jetons_reconstruits": 24,
+    "mots_contenu_top600": 24,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/w3classdia.pdf",
+    "pages": 1,
+    "n_index": 24,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "1d1840bc64c276000ff989a5925ea5f0c515d445b75fffe56d343c8821e08639",
+    "couverture_declaree": 0.1667,
+    "extrait_fr": 1,
+    "extrait_en": 0,
+    "id": "ee55383d8ff0ff69",
+    "copies": 5,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 3,
+    "types_termes": 3,
+    "jetons_reconstruits": 3,
+    "mots_contenu_top600": 3,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Bibliotheque",
+    "relpath": "Divers/Biblio/My Kindle Content/4586-2.pdf",
+    "pages": 1,
+    "n_index": 3,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "74b5c101d5937edc4e36574a488a2d55ab3a4a57636525f0fb684af2e63dca32",
+    "couverture_declaree": 0.25,
+    "extrait_fr": 0,
+    "extrait_en": 0,
+    "id": "7bbc5f6d909221d1",
+    "copies": 4,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 76,
+    "types_termes": 70,
+    "jetons_reconstruits": 76,
+    "mots_contenu_top600": 76,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f206619912.pdf",
+    "pages": 1,
+    "n_index": 76,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "b570d463b5845557b8cc991247591fe0c16ff3aa6fbf8ef94e49ba532497b9ba",
+    "couverture_declaree": 0.1316,
+    "extrait_fr": 8,
+    "extrait_en": 3,
+    "id": "c7aaf6bd4f2c6614",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 374,
+    "types_termes": 176,
+    "jetons_reconstruits": 376,
+    "mots_contenu_top600": 374,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f159446360.pdf",
+    "pages": 1,
+    "n_index": 374,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "95bcb951ab3417242a72e7d19309e49c925131deea18ba462139213fe0ca596f",
+    "couverture_declaree": 0.3943,
+    "extrait_fr": 5,
+    "extrait_en": 0,
+    "id": "b3b8c11248dfb2b9",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 12,
+    "types_termes": 7,
+    "jetons_reconstruits": 12,
+    "mots_contenu_top600": 12,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f159571240_gamuts_eps.pdf",
+    "pages": 1,
+    "n_index": 12,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "0a7f33fbf5a2c479b53ed4d38f8141959d06e174bd744cc13953d8cfb96d215b",
+    "couverture_declaree": 0.0,
+    "extrait_fr": 0,
+    "extrait_en": 0,
+    "id": "8ef50095bb005c25",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 306,
+    "types_termes": 176,
+    "jetons_reconstruits": 307,
+    "mots_contenu_top600": 305,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f159817904.pdf",
+    "pages": 1,
+    "n_index": 306,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "4f3f187136ea00f88702c37b594b859f12986bc327662ab1490b135c4226771a",
+    "couverture_declaree": 0.3039,
+    "extrait_fr": 7,
+    "extrait_en": 0,
+    "id": "d3fbb7489aed9813",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 318,
+    "types_termes": 160,
+    "jetons_reconstruits": 324,
+    "mots_contenu_top600": 317,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f160041144.pdf",
+    "pages": 1,
+    "n_index": 318,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "d33d8231d8548052d247ca0b15287b20fd0395f4c12a459686d72801e8fd7c32",
+    "couverture_declaree": 0.3779,
+    "extrait_fr": 3,
+    "extrait_en": 0,
+    "id": "b21be3bd6dfa4535",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 10,
+    "types_termes": 10,
+    "jetons_reconstruits": 10,
+    "mots_contenu_top600": 10,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f167417136.pdf",
+    "pages": 1,
+    "n_index": 10,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "1f8e680e32b5c7f9ea4ec505e6f150a9e9e287d4fbc9083cd2276bc43a5f5d44",
+    "couverture_declaree": 0.2222,
+    "extrait_fr": 6,
+    "extrait_en": 0,
+    "id": "4d39e951f210e470",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 298,
+    "types_termes": 185,
+    "jetons_reconstruits": 301,
+    "mots_contenu_top600": 298,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f159416552.pdf",
+    "pages": 1,
+    "n_index": 298,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "83c1993d476a56623368bfc0d0cb4516586040f46774f1568d0e6a42d2a8037e",
+    "couverture_declaree": 0.2989,
+    "extrait_fr": 3,
+    "extrait_en": 0,
+    "id": "4b29bcf8ab6b94b1",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 7,
+    "types_termes": 7,
+    "jetons_reconstruits": 7,
+    "mots_contenu_top600": 7,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f168781728.pdf",
+    "pages": 1,
+    "n_index": 7,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "7433b8440e53d6e80867528b99af241ad3fb9f74af23f91fdc4b55ed2888333f",
+    "couverture_declaree": 0.0,
+    "extrait_fr": 0,
+    "extrait_en": 0,
+    "id": "37c5164f1f454af4",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 33,
+    "types_termes": 31,
+    "jetons_reconstruits": 34,
+    "mots_contenu_top600": 32,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f213325760.pdf",
+    "pages": 1,
+    "n_index": 33,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "a5e6c2d23d41cb060baec36fce7a3715c1cc2ef657a6be0b260c9e0aae6c9866",
+    "couverture_declaree": 0.4062,
+    "extrait_fr": 20,
+    "extrait_en": 4,
+    "id": "1c3e6ec58ae332c5",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 33,
+    "types_termes": 30,
+    "jetons_reconstruits": 35,
+    "mots_contenu_top600": 33,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "pdf",
+    "relpath": "f202028024_Radar_de_positionnement_facilitation_visuelle.png.pdf",
+    "pages": 1,
+    "n_index": 33,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "856642f7ef89ff5b3f87e8a09745dfdc2485cffbe0960432ad34a4c44ba267cf",
+    "couverture_declaree": 0.7333,
+    "extrait_fr": 18,
+    "extrait_en": 0,
+    "id": "00ef43742237f5ce",
+    "copies": 1,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 4,
+    "types_termes": 4,
+    "jetons_reconstruits": 4,
+    "mots_contenu_top600": 4,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf",
+    "pages": 40,
+    "n_index": 4,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "3b6cdfd0a1937487ad9d5160ac82f0b77635217fe1fd8c46da913eb7c6446479",
+    "couverture_declaree": 0.5,
+    "extrait_fr": 0,
+    "extrait_en": 0,
+    "id": "4167db004ad76d13",
+    "copies": 5,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 6,
+    "types_termes": 6,
+    "jetons_reconstruits": 6,
+    "mots_contenu_top600": 6,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2025, CarreMaison.pdf",
+    "pages": 1,
+    "n_index": 6,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "1ad6016bfab8ec75cb445da86bc01974904c9911e8b0aaad5774faebdc5036c6",
+    "couverture_declaree": 0.8333,
+    "extrait_fr": 4,
+    "extrait_en": 1,
+    "id": "c9eee95870ce84d2",
+    "copies": 3,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   },
+   {
+    "termes_indexes": 3,
+    "types_termes": 3,
+    "jetons_reconstruits": 3,
+    "mots_contenu_top600": 3,
+    "observables": 0,
+    "types_observables": 0,
+    "couverture_termes": 0.0,
+    "source": "Biblio",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2025, CarreMaison template.pdf",
+    "pages": 1,
+    "n_index": 3,
+    "couverture_index": 0.0,
+    "langue": "fra",
+    "hash_ocr": "fd75fe0d2fcdc358977eed95e122dece63bcb95832840a8a2981dc95bfe9b836",
+    "couverture_declaree": 0.0,
+    "extrait_fr": 9,
+    "extrait_en": 3,
+    "id": "6c5b96d1d05a12f0",
+    "copies": 3,
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {}
+    }
+   }
+  ],
+  "duree_s": 198.84
+ },
+ "textes_ocr_bruts": {
+  "source": "work/ocr/cegep64/par-doc (dédup sha256), work/ocr/cegep64/propre/{train,val}, data/corpus_ocr_cegep/test",
+  "protocole": "règles exactes de tools/dhatu_v14_fr.py : tokeniser, est_contenu, lexique V14, FRANCAIS ; plafond 40 000 caractères ; signer_fr + codec RSN",
+  "textes": {
+   "pardoc_01_DOC": {
+    "nom": "pardoc_01_DOC",
+    "chemin": "work/ocr/cegep64/par-doc/01_DOC.txt",
+    "sha256_fichier": "7ceb214210b97112f7baab04f985c95e91aba7d6a56fbfb2626920dbd4739024",
+    "sha256_texte": "7ceb214210b97112f7baab04f985c95e91aba7d6a56fbfb2626920dbd4739024",
+    "famille": "par-doc",
+    "mesure": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null,
+     "controles": {},
+     "par_dhatu_predit": {},
+     "par_atome": {},
+     "jetons": 40,
+     "mots_contenu": 28,
+     "couverts_artefact": 3,
+     "types_contenu": 25,
+     "couverture": 0.0,
+     "couverture_artefact": 0.1071,
+     "types_observables": 0,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 0,
+     "meta_bridge": {
+      "caracteres": 210,
+      "jetons": 40,
+      "mots_contenu": 28,
+      "types_contenu": 25,
+      "couverts_artefact": 3,
+      "types_observables": 0,
+      "observables": 0,
+      "couverture": 0.0,
+      "couverture_artefact": 0.1071
+     },
+     "langue_indice": {
+      "fr_mots_outils": 4,
+      "en_mots_outils": 2,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 18,
+      "atomes_distincts": 2,
+      "couverture": 0.1667,
+      "inconnu": 0.8333,
+      "hash": "cdf8ca1e739ff2004266b251fade969848b826117833ab3fdd7d8dce3cbf6a20",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "pardoc_02_Choquette c. Chagnon": {
+    "nom": "pardoc_02_Choquette c. Chagnon",
+    "chemin": "work/ocr/cegep64/par-doc/02_Choquette c. Chagnon.txt",
+    "sha256_fichier": "8568cf8d6899ec092a9e3b0d6a05b23581db04509387ca50047967b853543568",
+    "sha256_texte": "8568cf8d6899ec092a9e3b0d6a05b23581db04509387ca50047967b853543568",
+    "famille": "par-doc",
+    "mesure": {
+     "observables": 9,
+     "succes": 2,
+     "taux": 0.2222,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1576,
+       "p": 0.452855,
+       "min": 0.0,
+       "max": 0.7778,
+       "ecart_type": 0.1545,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "ITER": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "TRANS": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "DECIDE": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "LOCATE": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "GROUP": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "SEQ": {
+       "observables": 2,
+       "succes": 2,
+       "taux": 1.0
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "∆": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "∼": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⧖": {
+       "observables": 2,
+       "succes": 2,
+       "taux": 1.0
+      },
+      "◇": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "№": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "λ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊞": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 1256,
+     "mots_contenu": 680,
+     "couverts_artefact": 405,
+     "types_contenu": 278,
+     "couverture": 0.0132,
+     "couverture_artefact": 0.5956,
+     "types_observables": 6,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 9,
+     "meta_bridge": {
+      "caracteres": 7575,
+      "jetons": 1256,
+      "mots_contenu": 680,
+      "types_contenu": 278,
+      "couverts_artefact": 405,
+      "types_observables": 6,
+      "observables": 9,
+      "couverture": 0.0132,
+      "couverture_artefact": 0.5956
+     },
+     "langue_indice": {
+      "fr_mots_outils": 277,
+      "en_mots_outils": 7,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 585,
+      "atomes_distincts": 12,
+      "couverture": 0.6974,
+      "inconnu": 0.3026,
+      "hash": "ffac5db0789a546f6852b78fcacd9fe110c634bf9ace99eb6ede2d4fb4357524",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "pardoc_05_DOC1": {
+    "nom": "pardoc_05_DOC1",
+    "chemin": "work/ocr/cegep64/par-doc/05_DOC1.txt",
+    "sha256_fichier": "0448a973889f56c9b2613defaf13fa53cc4a2973c62cf7da7ef1c7732ff47242",
+    "sha256_texte": "0448a973889f56c9b2613defaf13fa53cc4a2973c62cf7da7ef1c7732ff47242",
+    "famille": "par-doc",
+    "mesure": {
+     "observables": 114,
+     "succes": 52,
+     "taux": 0.4561,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1558,
+       "p": 0.011499,
+       "min": 0.0,
+       "max": 0.7018,
+       "ecart_type": 0.103,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 12,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "ITER": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "TRANS": {
+       "observables": 30,
+       "succes": 26,
+       "taux": 0.8667
+      },
+      "DECIDE": {
+       "observables": 12,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "LOCATE": {
+       "observables": 45,
+       "succes": 12,
+       "taux": 0.2667
+      },
+      "GROUP": {
+       "observables": 11,
+       "succes": 11,
+       "taux": 1.0
+      },
+      "SEQ": {
+       "observables": 4,
+       "succes": 3,
+       "taux": 0.75
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 45,
+       "succes": 12,
+       "taux": 0.2667
+      },
+      "∆": {
+       "observables": 12,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "∼": {
+       "observables": 7,
+       "succes": 7,
+       "taux": 1.0
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 12,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⧖": {
+       "observables": 4,
+       "succes": 3,
+       "taux": 0.75
+      },
+      "◇": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "№": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 30,
+       "succes": 26,
+       "taux": 0.8667
+      },
+      "λ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊞": {
+       "observables": 4,
+       "succes": 4,
+       "taux": 1.0
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 3943,
+     "mots_contenu": 2347,
+     "couverts_artefact": 1381,
+     "types_contenu": 682,
+     "couverture": 0.0486,
+     "couverture_artefact": 0.5884,
+     "types_observables": 23,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 114,
+     "meta_bridge": {
+      "caracteres": 25470,
+      "jetons": 3943,
+      "mots_contenu": 2347,
+      "types_contenu": 682,
+      "couverts_artefact": 1381,
+      "types_observables": 23,
+      "observables": 114,
+      "couverture": 0.0486,
+      "couverture_artefact": 0.5884
+     },
+     "langue_indice": {
+      "fr_mots_outils": 242,
+      "en_mots_outils": 4,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 2208,
+      "atomes_distincts": 12,
+      "couverture": 0.6418,
+      "inconnu": 0.3582,
+      "hash": "c10dc3ffaf7ca719b57fd7883d09de1f333dff3315174d570362a39fc670e87f",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "pardoc_06_DOC2": {
+    "nom": "pardoc_06_DOC2",
+    "chemin": "work/ocr/cegep64/par-doc/06_DOC2.txt",
+    "sha256_fichier": "ce3278ad842d24e0bbcacb4cfd47e921197a9bf4e85d0f66a5a76abe41372854",
+    "sha256_texte": "ce3278ad842d24e0bbcacb4cfd47e921197a9bf4e85d0f66a5a76abe41372854",
+    "famille": "par-doc",
+    "mesure": {
+     "observables": 90,
+     "succes": 27,
+     "taux": 0.3,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.115,
+       "p": 0.074293,
+       "min": 0.0,
+       "max": 0.7333,
+       "ecart_type": 0.1426,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 4,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "ITER": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "TRANS": {
+       "observables": 13,
+       "succes": 9,
+       "taux": 0.6923
+      },
+      "DECIDE": {
+       "observables": 3,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "LOCATE": {
+       "observables": 60,
+       "succes": 13,
+       "taux": 0.2167
+      },
+      "GROUP": {
+       "observables": 8,
+       "succes": 3,
+       "taux": 0.375
+      },
+      "SEQ": {
+       "observables": 2,
+       "succes": 2,
+       "taux": 1.0
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 60,
+       "succes": 13,
+       "taux": 0.2167
+      },
+      "∆": {
+       "observables": 3,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "∼": {
+       "observables": 5,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 4,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⧖": {
+       "observables": 2,
+       "succes": 2,
+       "taux": 1.0
+      },
+      "◇": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "№": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 13,
+       "succes": 9,
+       "taux": 0.6923
+      },
+      "λ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊞": {
+       "observables": 3,
+       "succes": 3,
+       "taux": 1.0
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 2994,
+     "mots_contenu": 1842,
+     "couverts_artefact": 969,
+     "types_contenu": 489,
+     "couverture": 0.0489,
+     "couverture_artefact": 0.5261,
+     "types_observables": 16,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 90,
+     "meta_bridge": {
+      "caracteres": 19101,
+      "jetons": 2994,
+      "mots_contenu": 1842,
+      "types_contenu": 489,
+      "couverts_artefact": 969,
+      "types_observables": 16,
+      "observables": 90,
+      "couverture": 0.0489,
+      "couverture_artefact": 0.5261
+     },
+     "langue_indice": {
+      "fr_mots_outils": 233,
+      "en_mots_outils": 1,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 1688,
+      "atomes_distincts": 12,
+      "couverture": 0.5972,
+      "inconnu": 0.4028,
+      "hash": "238946e6edaa2a3038c8dbad14f401a3ba505a858ea952d693d464fc3f61dadc",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "pardoc_07_Assurance pour stagiaires-B2344-11403": {
+    "nom": "pardoc_07_Assurance pour stagiaires-B2344-11403",
+    "chemin": "work/ocr/cegep64/par-doc/07_Assurance pour stagiaires-B2344-11403.txt",
+    "sha256_fichier": "3bf071e129bf357d8a40150453a3a493a3ddab7aac6f1726157de919ae6ca4df",
+    "sha256_texte": "3bf071e129bf357d8a40150453a3a493a3ddab7aac6f1726157de919ae6ca4df",
+    "famille": "par-doc",
+    "mesure": {
+     "observables": 4,
+     "succes": 3,
+     "taux": 0.75,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.2152,
+       "p": 0.163184,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.3037,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "ITER": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "TRANS": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "DECIDE": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "LOCATE": {
+       "observables": 3,
+       "succes": 3,
+       "taux": 1.0
+      },
+      "GROUP": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "SEQ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 3,
+       "succes": 3,
+       "taux": 1.0
+      },
+      "∆": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "∼": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⧖": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "◇": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "№": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "λ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊞": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 283,
+     "mots_contenu": 176,
+     "couverts_artefact": 105,
+     "types_contenu": 128,
+     "couverture": 0.0227,
+     "couverture_artefact": 0.5966,
+     "types_observables": 4,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 4,
+     "meta_bridge": {
+      "caracteres": 2021,
+      "jetons": 283,
+      "mots_contenu": 176,
+      "types_contenu": 128,
+      "couverts_artefact": 105,
+      "types_observables": 4,
+      "observables": 4,
+      "couverture": 0.0227,
+      "couverture_artefact": 0.5966
+     },
+     "langue_indice": {
+      "fr_mots_outils": 74,
+      "en_mots_outils": 2,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 158,
+      "atomes_distincts": 10,
+      "couverture": 0.6709,
+      "inconnu": 0.3291,
+      "hash": "8c81f7f10b41b6af061822a2cb96d04144ee31cfd5beb079efcb43c97f255a3c",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "cegep_train_40k": {
+    "nom": "cegep_train_40k",
+    "chemin": "work/ocr/cegep64/propre/train.txt",
+    "sha256_fichier": "f57154df3ca5ecbd487c649c9177fddc7b4ffc2073f3488b8a2d1ad436d3da47",
+    "sha256_texte": "eea8d3a63d6b386619aff2f761e9d83d3d995f84884eb7026457c0c7309d75ec",
+    "famille": "cegep",
+    "mesure": {
+     "observables": 192,
+     "succes": 120,
+     "taux": 0.625,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1643,
+       "p": 0.0001,
+       "min": 0.0,
+       "max": 0.5781,
+       "ecart_type": 0.1029,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 45,
+       "succes": 40,
+       "taux": 0.8889
+      },
+      "ITER": {
+       "observables": 8,
+       "succes": 6,
+       "taux": 0.75
+      },
+      "TRANS": {
+       "observables": 13,
+       "succes": 5,
+       "taux": 0.3846
+      },
+      "DECIDE": {
+       "observables": 12,
+       "succes": 3,
+       "taux": 0.25
+      },
+      "LOCATE": {
+       "observables": 57,
+       "succes": 25,
+       "taux": 0.4386
+      },
+      "GROUP": {
+       "observables": 33,
+       "succes": 25,
+       "taux": 0.7576
+      },
+      "SEQ": {
+       "observables": 24,
+       "succes": 16,
+       "taux": 0.6667
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 57,
+       "succes": 25,
+       "taux": 0.4386
+      },
+      "∆": {
+       "observables": 9,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "∼": {
+       "observables": 8,
+       "succes": 2,
+       "taux": 0.25
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 45,
+       "succes": 40,
+       "taux": 0.8889
+      },
+      "⧖": {
+       "observables": 24,
+       "succes": 16,
+       "taux": 0.6667
+      },
+      "◇": {
+       "observables": 3,
+       "succes": 3,
+       "taux": 1.0
+      },
+      "№": {
+       "observables": 8,
+       "succes": 6,
+       "taux": 0.75
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 13,
+       "succes": 5,
+       "taux": 0.3846
+      },
+      "λ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊞": {
+       "observables": 25,
+       "succes": 23,
+       "taux": 0.92
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 6578,
+     "mots_contenu": 3897,
+     "couverts_artefact": 2023,
+     "types_contenu": 2105,
+     "couverture": 0.0493,
+     "couverture_artefact": 0.5191,
+     "types_observables": 44,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 192,
+     "meta_bridge": {
+      "caracteres": 40000,
+      "jetons": 6578,
+      "mots_contenu": 3897,
+      "types_contenu": 2105,
+      "couverts_artefact": 2023,
+      "types_observables": 44,
+      "observables": 192,
+      "couverture": 0.0493,
+      "couverture_artefact": 0.5191
+     },
+     "langue_indice": {
+      "fr_mots_outils": 212,
+      "en_mots_outils": 8,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 3219,
+      "atomes_distincts": 12,
+      "couverture": 0.6381,
+      "inconnu": 0.3619,
+      "hash": "39ac88f36ac6208d8930ee3f3625b438faf89481ff8965fcb50ae0f4d1399095",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "cegep_val": {
+    "nom": "cegep_val",
+    "chemin": "work/ocr/cegep64/propre/val.txt",
+    "sha256_fichier": "dd605833f27eab63df46de3437b1e74b479c2c3abcd6ea683365647063ccd0e1",
+    "sha256_texte": "dd605833f27eab63df46de3437b1e74b479c2c3abcd6ea683365647063ccd0e1",
+    "famille": "cegep",
+    "mesure": {
+     "observables": 55,
+     "succes": 28,
+     "taux": 0.5091,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.1834,
+       "p": 0.0042,
+       "min": 0.0,
+       "max": 0.6182,
+       "ecart_type": 0.1137,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "ITER": {
+       "observables": 3,
+       "succes": 1,
+       "taux": 0.3333
+      },
+      "TRANS": {
+       "observables": 9,
+       "succes": 7,
+       "taux": 0.7778
+      },
+      "DECIDE": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "LOCATE": {
+       "observables": 21,
+       "succes": 7,
+       "taux": 0.3333
+      },
+      "GROUP": {
+       "observables": 17,
+       "succes": 12,
+       "taux": 0.7059
+      },
+      "SEQ": {
+       "observables": 2,
+       "succes": 1,
+       "taux": 0.5
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 21,
+       "succes": 7,
+       "taux": 0.3333
+      },
+      "∆": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "∼": {
+       "observables": 6,
+       "succes": 1,
+       "taux": 0.1667
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⧖": {
+       "observables": 2,
+       "succes": 1,
+       "taux": 0.5
+      },
+      "◇": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "№": {
+       "observables": 3,
+       "succes": 1,
+       "taux": 0.3333
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 9,
+       "succes": 7,
+       "taux": 0.7778
+      },
+      "λ": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⊞": {
+       "observables": 11,
+       "succes": 11,
+       "taux": 1.0
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 1766,
+     "mots_contenu": 1094,
+     "couverts_artefact": 655,
+     "types_contenu": 680,
+     "couverture": 0.0503,
+     "couverture_artefact": 0.5987,
+     "types_observables": 23,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 55,
+     "meta_bridge": {
+      "caracteres": 12159,
+      "jetons": 1766,
+      "mots_contenu": 1094,
+      "types_contenu": 680,
+      "couverts_artefact": 655,
+      "types_observables": 23,
+      "observables": 55,
+      "couverture": 0.0503,
+      "couverture_artefact": 0.5987
+     },
+     "langue_indice": {
+      "fr_mots_outils": 145,
+      "en_mots_outils": 7,
+      "francais_probable": true
+     },
+     "signer_fr": {
+      "jetons": 971,
+      "atomes_distincts": 12,
+      "couverture": 0.6632,
+      "inconnu": 0.3368,
+      "hash": "731e56aa8a1ef80fcf1f72aa679b3e16efbfe9b1a3239ca87895091f2d221dd5",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   },
+   "cegep_test": {
+    "nom": "cegep_test",
+    "chemin": "data/corpus_ocr_cegep/test.txt",
+    "sha256_fichier": "1c9ab73459c1e44ae7c1e23e46210091c54a5be360df698bdad150e9c1153b84",
+    "sha256_texte": "1c9ab73459c1e44ae7c1e23e46210091c54a5be360df698bdad150e9c1153b84",
+    "famille": "cegep",
+    "mesure": {
+     "observables": 6,
+     "succes": 1,
+     "taux": 0.1667,
+     "controles": {
+      "table_permutee": {
+       "nul": 0.236,
+       "p": 0.627437,
+       "min": 0.0,
+       "max": 1.0,
+       "ecart_type": 0.2216,
+       "tirages": 10000
+      }
+     },
+     "par_dhatu_predit": {
+      "COMM": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "ITER": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "TRANS": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "DECIDE": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "LOCATE": {
+       "observables": 1,
+       "succes": 1,
+       "taux": 1.0
+      },
+      "GROUP": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "SEQ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "par_atome": {
+      "∃": {
+       "observables": 1,
+       "succes": 1,
+       "taux": 1.0
+      },
+      "∆": {
+       "observables": 1,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "∼": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "↗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊙": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⧖": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "◇": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "№": {
+       "observables": 2,
+       "succes": 0,
+       "taux": 0.0
+      },
+      "⊕": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊗": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "λ": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "⊞": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≍": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      },
+      "≡": {
+       "observables": 0,
+       "succes": 0,
+       "taux": null
+      }
+     },
+     "jetons": 1704,
+     "mots_contenu": 1482,
+     "couverts_artefact": 358,
+     "types_contenu": 592,
+     "couverture": 0.004,
+     "couverture_artefact": 0.2416,
+     "types_observables": 4,
+     "observables_hors_contenu": 0,
+     "observables_tous_jetons": 6,
+     "meta_bridge": {
+      "caracteres": 10355,
+      "jetons": 1704,
+      "mots_contenu": 1482,
+      "types_contenu": 592,
+      "couverts_artefact": 358,
+      "types_observables": 4,
+      "observables": 6,
+      "couverture": 0.004,
+      "couverture_artefact": 0.2416
+     },
+     "langue_indice": {
+      "fr_mots_outils": 49,
+      "en_mots_outils": 87,
+      "francais_probable": false
+     },
+     "signer_fr": {
+      "jetons": 1101,
+      "atomes_distincts": 11,
+      "couverture": 0.3233,
+      "inconnu": 0.6767,
+      "hash": "72eac3692f1e8018d8657674af3630989b8dc43d4a82b76c304d3971f8a2741a",
+      "rsn_valide": true,
+      "refus": []
+     }
+    }
+   }
+  },
+  "pool_ocr_brut_francais": {
+   "observables": 374,
+   "succes": 205,
+   "taux": 0.5481,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1649,
+     "p": 0.0001,
+     "min": 0.0027,
+     "max": 0.508,
+     "ecart_type": 0.081,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1804,
+     "p": 0.0001,
+     "min": 0.1123,
+     "max": 0.254,
+     "ecart_type": 0.0192,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1637,
+     "p": 0.0001,
+     "min": 0.0053,
+     "max": 0.516,
+     "ecart_type": 0.0706,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1533,
+     "p": 0.0005,
+     "min": 0.0027,
+     "max": 0.5481,
+     "ecart_type": 0.0899,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 62,
+     "succes": 40,
+     "taux": 0.6452
+    },
+    "ITER": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "TRANS": {
+     "observables": 54,
+     "succes": 38,
+     "taux": 0.7037
+    },
+    "DECIDE": {
+     "observables": 25,
+     "succes": 3,
+     "taux": 0.12
+    },
+    "LOCATE": {
+     "observables": 127,
+     "succes": 47,
+     "taux": 0.3701
+    },
+    "GROUP": {
+     "observables": 62,
+     "succes": 48,
+     "taux": 0.7742
+    },
+    "SEQ": {
+     "observables": 32,
+     "succes": 22,
+     "taux": 0.6875
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 127,
+     "succes": 47,
+     "taux": 0.3701
+    },
+    "∆": {
+     "observables": 21,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 22,
+     "succes": 10,
+     "taux": 0.4545
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 62,
+     "succes": 40,
+     "taux": 0.6452
+    },
+    "⧖": {
+     "observables": 32,
+     "succes": 22,
+     "taux": 0.6875
+    },
+    "◇": {
+     "observables": 3,
+     "succes": 3,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 54,
+     "succes": 38,
+     "taux": 0.7037
+    },
+    "λ": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 40,
+     "succes": 38,
+     "taux": 0.95
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "textes": [
+    "pardoc_01_DOC",
+    "pardoc_02_Choquette c. Chagnon",
+    "pardoc_05_DOC1",
+    "pardoc_07_Assurance pour stagiaires-B2344-11403",
+    "cegep_train_40k",
+    "cegep_val"
+   ],
+   "documents": 6,
+   "caracteres": 87435,
+   "mots_contenu": 8222,
+   "couverture": 0.0455
+  },
+  "pool_ocr_brut_tous_sauf_test": {
+   "observables": 464,
+   "succes": 232,
+   "taux": 0.5,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1552,
+     "p": 0.0006,
+     "min": 0.0022,
+     "max": 0.5172,
+     "ecart_type": 0.0828,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1749,
+     "p": 0.0001,
+     "min": 0.1207,
+     "max": 0.2371,
+     "ecart_type": 0.0166,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1614,
+     "p": 0.0005,
+     "min": 0.0022,
+     "max": 0.5496,
+     "ecart_type": 0.0776,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1537,
+     "p": 0.0024,
+     "min": 0.0022,
+     "max": 0.569,
+     "ecart_type": 0.0967,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 66,
+     "succes": 40,
+     "taux": 0.6061
+    },
+    "ITER": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "TRANS": {
+     "observables": 67,
+     "succes": 47,
+     "taux": 0.7015
+    },
+    "DECIDE": {
+     "observables": 28,
+     "succes": 3,
+     "taux": 0.1071
+    },
+    "LOCATE": {
+     "observables": 187,
+     "succes": 60,
+     "taux": 0.3209
+    },
+    "GROUP": {
+     "observables": 70,
+     "succes": 51,
+     "taux": 0.7286
+    },
+    "SEQ": {
+     "observables": 34,
+     "succes": 24,
+     "taux": 0.7059
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 187,
+     "succes": 60,
+     "taux": 0.3209
+    },
+    "∆": {
+     "observables": 24,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 27,
+     "succes": 10,
+     "taux": 0.3704
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 66,
+     "succes": 40,
+     "taux": 0.6061
+    },
+    "⧖": {
+     "observables": 34,
+     "succes": 24,
+     "taux": 0.7059
+    },
+    "◇": {
+     "observables": 3,
+     "succes": 3,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 67,
+     "succes": 47,
+     "taux": 0.7015
+    },
+    "λ": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 43,
+     "succes": 41,
+     "taux": 0.9535
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "textes": [
+    "pardoc_01_DOC",
+    "pardoc_02_Choquette c. Chagnon",
+    "pardoc_05_DOC1",
+    "pardoc_06_DOC2",
+    "pardoc_07_Assurance pour stagiaires-B2344-11403",
+    "cegep_train_40k",
+    "cegep_val"
+   ],
+   "documents": 7,
+   "caracteres": 106536,
+   "mots_contenu": 10064,
+   "couverture": 0.0461
+  },
+  "pool_ocr_brut_sans_doc1_doc2": {
+   "observables": 260,
+   "succes": 153,
+   "taux": 0.5885,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1689,
+     "p": 0.0001,
+     "min": 0.0,
+     "max": 0.5577,
+     "ecart_type": 0.0932,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1905,
+     "p": 0.0001,
+     "min": 0.1077,
+     "max": 0.2846,
+     "ecart_type": 0.0235,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1677,
+     "p": 0.0001,
+     "min": 0.0038,
+     "max": 0.5115,
+     "ecart_type": 0.0747,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1538,
+     "p": 0.0005,
+     "min": 0.0,
+     "max": 0.5885,
+     "ecart_type": 0.0924,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 50,
+     "succes": 40,
+     "taux": 0.8
+    },
+    "ITER": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "TRANS": {
+     "observables": 24,
+     "succes": 12,
+     "taux": 0.5
+    },
+    "DECIDE": {
+     "observables": 13,
+     "succes": 3,
+     "taux": 0.2308
+    },
+    "LOCATE": {
+     "observables": 82,
+     "succes": 35,
+     "taux": 0.4268
+    },
+    "GROUP": {
+     "observables": 51,
+     "succes": 37,
+     "taux": 0.7255
+    },
+    "SEQ": {
+     "observables": 28,
+     "succes": 19,
+     "taux": 0.6786
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 82,
+     "succes": 35,
+     "taux": 0.4268
+    },
+    "∆": {
+     "observables": 9,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 15,
+     "succes": 3,
+     "taux": 0.2
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 50,
+     "succes": 40,
+     "taux": 0.8
+    },
+    "⧖": {
+     "observables": 28,
+     "succes": 19,
+     "taux": 0.6786
+    },
+    "◇": {
+     "observables": 3,
+     "succes": 3,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 24,
+     "succes": 12,
+     "taux": 0.5
+    },
+    "λ": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 36,
+     "succes": 34,
+     "taux": 0.9444
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "textes": [
+    "pardoc_01_DOC",
+    "pardoc_02_Choquette c. Chagnon",
+    "pardoc_07_Assurance pour stagiaires-B2344-11403",
+    "cegep_train_40k",
+    "cegep_val"
+   ],
+   "documents": 5,
+   "caracteres": 61965,
+   "mots_contenu": 5875,
+   "couverture": 0.0443
+  },
+  "pool_ocr_brut_francais_cles_normalisees": {
+   "observables": 397,
+   "succes": 184,
+   "taux": 0.4635,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1667,
+     "p": 0.0001,
+     "min": 0.0025,
+     "max": 0.461,
+     "ecart_type": 0.0692,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 81,
+     "succes": 40,
+     "taux": 0.4938
+    },
+    "ITER": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "TRANS": {
+     "observables": 54,
+     "succes": 38,
+     "taux": 0.7037
+    },
+    "DECIDE": {
+     "observables": 25,
+     "succes": 3,
+     "taux": 0.12
+    },
+    "LOCATE": {
+     "observables": 135,
+     "succes": 33,
+     "taux": 0.2444
+    },
+    "GROUP": {
+     "observables": 44,
+     "succes": 27,
+     "taux": 0.6136
+    },
+    "SEQ": {
+     "observables": 46,
+     "succes": 36,
+     "taux": 0.7826
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 135,
+     "succes": 33,
+     "taux": 0.2444
+    },
+    "∆": {
+     "observables": 21,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 22,
+     "succes": 10,
+     "taux": 0.4545
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 81,
+     "succes": 40,
+     "taux": 0.4938
+    },
+    "⧖": {
+     "observables": 46,
+     "succes": 36,
+     "taux": 0.7826
+    },
+    "◇": {
+     "observables": 3,
+     "succes": 3,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 12,
+     "succes": 7,
+     "taux": 0.5833
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 54,
+     "succes": 38,
+     "taux": 0.7037
+    },
+    "λ": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 22,
+     "succes": 17,
+     "taux": 0.7727
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "textes": [
+    "pardoc_01_DOC",
+    "pardoc_02_Choquette c. Chagnon",
+    "pardoc_05_DOC1",
+    "pardoc_07_Assurance pour stagiaires-B2344-11403",
+    "cegep_train_40k",
+    "cegep_val"
+   ],
+   "formes_normalisees": 22842,
+   "note": "clés de bord réparées et doublons fusionnés par moyenne ; pool ocr brut FR, contrôle table seul"
+  },
+  "test_cegep_non_francais": {
+   "observables": 6,
+   "succes": 1,
+   "taux": 0.1667,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.236,
+     "p": 0.627437,
+     "min": 0.0,
+     "max": 1.0,
+     "ecart_type": 0.2216,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "ITER": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "TRANS": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "DECIDE": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "LOCATE": {
+     "observables": 1,
+     "succes": 1,
+     "taux": 1.0
+    },
+    "GROUP": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "SEQ": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 1,
+     "succes": 1,
+     "taux": 1.0
+    },
+    "∆": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⧖": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "◇": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "№": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "λ": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊞": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "jetons": 1704,
+   "mots_contenu": 1482,
+   "couverts_artefact": 358,
+   "types_contenu": 592,
+   "couverture": 0.004,
+   "couverture_artefact": 0.2416,
+   "types_observables": 4,
+   "observables_hors_contenu": 0,
+   "observables_tous_jetons": 6,
+   "meta_bridge": {
+    "caracteres": 10355,
+    "jetons": 1704,
+    "mots_contenu": 1482,
+    "types_contenu": 592,
+    "couverts_artefact": 358,
+    "types_observables": 4,
+    "observables": 6,
+    "couverture": 0.004,
+    "couverture_artefact": 0.2416
+   },
+   "langue_indice": {
+    "fr_mots_outils": 49,
+    "en_mots_outils": 87,
+    "francais_probable": false
+   },
+   "signer_fr": {
+    "jetons": 1101,
+    "atomes_distincts": 11,
+    "couverture": 0.3233,
+    "inconnu": 0.6767,
+    "hash": "72eac3692f1e8018d8657674af3630989b8dc43d4a82b76c304d3971f8a2741a",
+    "rsn_valide": true,
+    "refus": []
+   }
+  },
+  "duree_s": 12.65
+ },
+ "anglais_reference": {
+  "disponible": true,
+  "note": "artefact existant repris tel quel (8 textes OCR anglais, décomposeur Panini) ; non recalculé ici",
+  "graphe": "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json",
+  "table": {
+   "∃": "LOCATE",
+   "∆": "DECIDE",
+   "∼": "GROUP",
+   "↗": "COMM",
+   "⊙": "COMM",
+   "⧖": "SEQ",
+   "◇": "DECIDE",
+   "№": "ITER",
+   "⊕": "LOCATE",
+   "⊗": "TRANS",
+   "λ": "DECIDE",
+   "⊞": "GROUP",
+   "≍": "GROUP",
+   "≡": "GROUP"
+  },
+  "sha256_json": "8ffcbb049d013aa3538ad0eff238dfc920fe5c1eb976685f9cfcbee41cead3b4",
+  "sha256_pool": "4e83c1e55f4c769ab11b2ecef569082048677d3af99a4da8ad3ebc987eecd049",
+  "documents": {
+   "26f898a3a18e9c3d": {
+    "observables": 237,
+    "taux": 0.4473,
+    "nul_table": 0.1428,
+    "p_table": 0.00029997000299970003,
+    "nul_melange": 0.1873,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.951,
+    "p_cosinus": 0.004399560043995601,
+    "caracteres": 38029,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "ed6a0d53bfdd3d0e8182c6434274d8ade853f64230666062be9e52bc0dc3a953",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "36f87807c095caf7": {
+    "observables": 235,
+    "taux": 0.634,
+    "nul_table": 0.1185,
+    "p_table": 9.999000099990002e-05,
+    "nul_melange": 0.1723,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.7843,
+    "p_cosinus": 0.04889511048895111,
+    "caracteres": 40000,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "4ef4f1ed0b068061ea0501a06abcd2e8533fbb5b28d124c8299d33d4e76be6ff",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "414fb008d9c7e98a": {
+    "observables": 241,
+    "taux": 0.4025,
+    "nul_table": 0.1761,
+    "p_table": 0.004999500049995001,
+    "nul_melange": 0.1576,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.7285,
+    "p_cosinus": 0.4881511848815118,
+    "caracteres": 40000,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "7c49d4935f1cb3f8de14753a9810e5de23a847f77a7404b60476154ccfec2472",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "58e71f3116cc5fc4": {
+    "observables": 218,
+    "taux": 0.4541,
+    "nul_table": 0.1553,
+    "p_table": 0.00039996000399960006,
+    "nul_melange": 0.1452,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.8195,
+    "p_cosinus": 0.17548245175482452,
+    "caracteres": 40000,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "c08caf3ff0c7c7d50ff2c2fffc614789b58362aa4c2883e3b3c2844db53ffe20",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "5e33ec1b24254682": {
+    "observables": 83,
+    "taux": 0.759,
+    "nul_table": 0.1577,
+    "p_table": 9.999000099990002e-05,
+    "nul_melange": 0.1601,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.8086,
+    "p_cosinus": 0.2238776122387761,
+    "caracteres": 25311,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "c19a20fc5b99de05b64c6f62306ae91fc1b1cefe5642a87519ccc7529901bbd5",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "6d64aec2dcb2f61e": {
+    "observables": 260,
+    "taux": 0.5769,
+    "nul_table": 0.1613,
+    "p_table": 0.00029997000299970003,
+    "nul_melange": 0.1647,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.7891,
+    "p_cosinus": 0.21597840215978403,
+    "caracteres": 40000,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "3465e25069b3b5c1699b07ff4a70768ebeee817669ca19485458cc448d737fec",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "a2b27903dfe66dd1": {
+    "observables": 112,
+    "taux": 0.4643,
+    "nul_table": 0.1703,
+    "p_table": 0.00029997000299970003,
+    "nul_melange": 0.1715,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.7806,
+    "p_cosinus": 0.24017598240175983,
+    "caracteres": 40000,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "73812b3f2a29e6982b5f0c455bc9c99a9d2a707dad9cbdf27d732a7d55793b07",
+    "n_perm": 10000,
+    "graine": 20261129
+   },
+   "d1808a8e53eddc8b": {
+    "observables": 166,
+    "taux": 0.4639,
+    "nul_table": 0.1328,
+    "p_table": 0.0024997500249975004,
+    "nul_melange": 0.161,
+    "p_melange": 9.999000099990002e-05,
+    "cosinus": 0.8372,
+    "p_cosinus": 0.0362963703629637,
+    "caracteres": 33811,
+    "texte_work_ocr_eng_present": true,
+    "sha256_texte_work_ocr_eng": "b8a4c18e9e072dbe9e96973ae524d3a9923f202fb9badaf453a7cdaa62311498",
+    "n_perm": 10000,
+    "graine": 20261129
+   }
+  },
+  "pool": {
+   "observables": 1552,
+   "couverture_atomes": 8427,
+   "succes": 793,
+   "taux": 0.511,
+   "p_table": 0.0004997501249375312,
+   "nul_table": 0.1499,
+   "p_melange": 0.0004997501249375312,
+   "nul_melange": 0.1669,
+   "cosinus": 0.9018,
+   "nul_cosinus": 0.69,
+   "p_cosinus": 0.02448775612193903,
+   "vecteur_mots": {
+    "COMM": 384,
+    "ITER": 189,
+    "TRANS": 316,
+    "DECIDE": 134,
+    "LOCATE": 97,
+    "GROUP": 308,
+    "SEQ": 174
+   },
+   "vecteur_atomes": {
+    "COMM": 2290,
+    "ITER": 458,
+    "TRANS": 1880,
+    "DECIDE": 745,
+    "LOCATE": 1690,
+    "GROUP": 884,
+    "SEQ": 480
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 384,
+     "atomes": 2290,
+     "succes": 219,
+     "observables": 441
+    },
+    "ITER": {
+     "mots": 189,
+     "atomes": 458,
+     "succes": 72,
+     "observables": 83
+    },
+    "TRANS": {
+     "mots": 316,
+     "atomes": 1880,
+     "succes": 205,
+     "observables": 291
+    },
+    "DECIDE": {
+     "mots": 134,
+     "atomes": 745,
+     "succes": 3,
+     "observables": 140
+    },
+    "LOCATE": {
+     "mots": 97,
+     "atomes": 1690,
+     "succes": 40,
+     "observables": 152
+    },
+    "GROUP": {
+     "mots": 308,
+     "atomes": 884,
+     "succes": 122,
+     "observables": 249
+    },
+    "SEQ": {
+     "mots": 174,
+     "atomes": 480,
+     "succes": 132,
+     "observables": 196
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 2000
+  }
+ },
+ "limites": [
+  "les textes bruts des 186 documents OCR français de la campagne ne sont pas stockés : seuls rsn-ocr/ (atomes, degrés) et termes-ocr.jsonl (top-600 termes + extrait 400 car.) le sont",
+  "termes-ocr.jsonl a été produit par une ré-OCR à 150 dpi des 40 000 premiers caractères ; tokenisation amont (>= 3 car., STOP_FR|STOP_EN) et troncature top-600 : observables plancher",
+  "le libellé de langue fra vient de ocr_scans.py (mots-outils sur 4 000 car.), non vérifié mot à mot ; 5 copies d'un contenu à extrait plutôt anglais sont signalées",
+  "l'artefact V14 français est une projection apprise (corr. 0,340) ; les listes FR sont petites (128 mots, 35 absents de l'artefact) et de la main de la table",
+  "mesures par document et p-values non corrigées pour tests multiples ; les copies de documents gonflent les effectifs (contrôle par 76 contenus uniques fourni)",
+  "le p de permutation est conditionnel à la table déclarée (teste si cette table bat les tables au hasard)",
+  "la sensibilité clés réparées (ponctuation de bord retirée) est fournie dans le JSON ; elle baisse le taux comme dans le pont FR natif"
+ ],
+ "blocages": [
+  "aucun blocage total : la mesure est possible sur les termes OCR de la campagne (186 fra, 76 uniques) et sur les textes OCR bruts CEGEP/par-doc",
+  "pour un protocole strictement identique sur les 186 docs de la campagne : ré-OCR des PDF sources (chemins dans termes-ocr.jsonl) ou restauration du texte brut par ocr_scans.py (actuellement non écrit dans rsn-ocr/)",
+  "comparaison anglaise non recalculée : charger_decomposeur() (graphe Panini 33 Mo) non appelé ; artefact reports/pont-dhatu-v14-ocr.json repris"
+ ],
+ "duree_s": 211.77
+}

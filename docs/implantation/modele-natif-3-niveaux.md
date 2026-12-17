@@ -81,6 +81,33 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
   mesurée dans [`rapport-n1-surface.md`](../../reports/rapport-n1-surface.md) (langue 100 %,
   texte source 64/64 dans le RSN v1 brut ; le corps neutre du modèle n'a aucune de ces clés).
 
+### N1 neural — adaptateur et repli (17/12)
+
+- [`tools/n1_neural_adapter.py`](../../tools/n1_neural_adapter.py) expose **`N1Neural`**
+  (checkpoint q28, `encoder_texte` compatible `N1Surface`, chargement paresseux de torch) avec
+  **repli automatique** sur `N1Surface` si sortie vide, erreur, échec de lecture ou aucune
+  prédication valide ; contextes N2 valides `{texte, span, langue, version:"n1-neural", source_id}`.
+  Tests **8/8** sans GPU ; **défaut inchangé** (`ModeleNatif3Niveaux()` = 22/22, holdout 20/20 + 3/3).
+- Checkpoint naturel gabarits+mix (`q28_nat_grand_continue_mix_16000`) sur 61 phrases réelles :
+  **9/61 exact (14,75 %)**, parse 61/61, **F1 0,431** ; sur 30 phrases naturelles :
+  **28 voies neurales / 2 replis**, **2/28** exact neurale seule (F1 0,289).
+- Décodage contraint par la grammaire RSN1 (greedy masqué, beam 2) : parse 100 %, **8/61 exact**
+  (13,1 %), F1 0,373 / 0,378 — **négatif nommé**, ne bat pas le greedy standard. L'adaptateur
+  **n'est pas le défaut** ; fiches
+  [`rapport-n1-neural-adapter.md`](../../reports/rapport-n1-neural-adapter.md) et
+  [`rapport-n1-neural-decode.md`](../../reports/rapport-n1-neural-decode.md).
+
+### Surface neutre (17/12)
+
+[`tools/n1_surface_neutre.py`](../../tools/n1_surface_neutre.py) projette la RSN vers un corps
+neutre `{type, role, forme, cible}` : sur les 64 phrases réelles, **0 langue / 0 span / 0 fait de
+surface** dans les corps, **171/171 prédications conservées** (64/64), surface déplacée dans
+l'annotation séparée (hors corps et hors empreinte). Les formes lexicales restent du contenu
+(360/400 tokens source). Le **miroir sémantique reste 28/64** (inchangé), le décodeur naturel
+61/64 ; l'annotation assistée restaure **64/64** le texte et l'état, mais c'est une
+**restitution de surface**, pas une reconstruction sémantique. Test **7/7** ; fiche
+[`rapport-n1-surface-v2.md`](../../reports/rapport-n1-surface-v2.md).
+
 ### N2 — RSN (`N2RSN`, `RSNNatif`, `Noyau`, `RSNFormel`)
 
 - **Noyau formel** : `assert_`, `query` (tri-état strict `prouve`/`refute`/`inconnu`,
@@ -131,9 +158,14 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
   niveaux, pas une mesure de langue générale.
 - **N1 naturel lossy** : le miroir exact est sur la notation canonique ; le texte source n'est
   pas reconstruit (28/64) et le format RSN v1 fuit la surface (fiche N1).
-- **N1 neural mesuré à côté (16/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
+- **N1 neural mesuré à côté (16–17/12)** : le SFT q28 apprend surface → `RSN1` (100 % aléatoire 1000/1000 /
   99,28 % lexical 1382/1392 à lr 5e-5 16k ; 8k 99,2 / 96,4 % ; bout en bout N1 neural → N2/N3 400/400) ;
-  le N3 neural direct reste à ~15 % ; sur **texte naturel** (littérature 4k/16k, golds réels), le N1 neural plafonne à **F1 0,295 / 0,4375** et **5,2–14,75 % exact** (critère non atteint, N1 classique reste défaut) et le **corpus riche** (adjectifs, passé composé, relatives, pluriel, négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %), donc N2/N3 restent symboliques et il faudra un corpus naturel ; voir
+  le N3 neural direct reste à ~15 % ; sur **texte naturel** enrichi 10× (45 000 paires multi-sources, 500 externes,
+  mélange synthétique), le N1 neural atteint **13/61 exact (21,31 %), F1 0,474**, littérature F1 0,323, externe
+  F1 0,294, gabarits 96–98 % — **critère 50 % / F1 0,5 non atteint, N1 classique reste défaut** ; variante
+  normalisée et sonde N2 dans les fiches ; le **corpus riche** (adjectifs, passé composé, relatives, pluriel,
+  négation, adverbes) donne 99,17 % en gabarit mais seulement **1–3/61** exact hors gabarits (parse 88–95 %) ; voir
+  [`rapport-n1-neural-naturel-10x.md`](../../reports/rapport-n1-neural-naturel-10x.md) ;
   [`n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) et la fiche [`rapport-n1-neural.md`](../../reports/rapport-n1-neural.md).
   N1 classique reste le bloc par défaut ; le natif `drave-n0` q28 garde sa porte propre 2,6835.
 - **Questions naturelles** : quatre gabarits déterministes, pas une NLU générale.
@@ -155,4 +187,7 @@ RSN rend `statut="inconnu"` (refus), jamais une invention.
 | [`../../tools/tests/test_modele_natif_3_niveaux_holdout.py`](../../tools/tests/test_modele_natif_3_niveaux_holdout.py) · [`holdout.json`](../../tools/tests/trois_niveaux/holdout.json) | la validation hors gold (20/20 + 3/3 chaînes) |
 | [`../../reports/rapport-modele-natif-3-niveaux.md`](../../reports/rapport-modele-natif-3-niveaux.md) | la fiche de résultat et ses limites |
 | [`../../tools/n1_neural_rsn.py`](../../tools/n1_neural_rsn.py) · [`../../tools/tests/test_n1_neural_rsn.py`](../../tools/tests/test_n1_neural_rsn.py) | N1 neural (corpus `RSN1`, SFT, éval, bout en bout, QA) ; test 3/3 |
-| [`../../reports/rapport-n1-neural.md`](../../reports/rapport-n1-neural.md) · [`../../reports/rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel.md) | la fiche N1 neural (gabarits) · la fiche N1 neural sur texte naturel (critère non atteint) |
+| [`../../reports/rapport-n1-neural.md`](../../reports/rapport-n1-neural.md) · [`../../reports/rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel.md) · [`../../reports/rapport-n1-neural-naturel-10x.md`](../../reports/rapport-n1-neural-naturel-10x.md) | fiches N1 neural (gabarits, naturel 16/12, naturel 10× 45k 17/12 : 13/61, F1 0,474) |
+| [`../../tools/n1_neural_adapter.py`](../../tools/n1_neural_adapter.py) · [`../../tools/n1_neural_decode.py`](../../tools/n1_neural_decode.py) | adaptateur `N1Neural` avec repli classique · décodage contraint RSN1 (greedy masqué, beam) |
+| [`../../reports/rapport-n1-neural-adapter.md`](../../reports/rapport-n1-neural-adapter.md) · [`../../reports/rapport-n1-neural-decode.md`](../../reports/rapport-n1-neural-decode.md) | fiches adaptateur N1 neural (9/61, défaut inchangé) · décodage contraint (8/61, négatif) |
+| [`../../tools/n1_surface_neutre.py`](../../tools/n1_surface_neutre.py) · [`../../reports/rapport-n1-surface-v2.md`](../../reports/rapport-n1-surface-v2.md) | projection neutre N1 (0 fuite dans les corps, 171/171 prédications) · sa fiche |

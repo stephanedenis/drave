@@ -503,8 +503,9 @@ class N3Pensee:
 class ModeleNatif3Niveaux:
     """Le modèle : N1 surface + N2 RSN à trois niveaux + N3 pensée sur RSN seule."""
 
-    def __init__(self) -> None:
-        self.n1 = N1Surface()
+    def __init__(self, n1=None) -> None:
+        # N1 injectable (ex. N1Neural avec repli) ; par défaut N1Surface, comportement inchangé.
+        self.n1 = n1 if n1 is not None else N1Surface()
         self.n2 = N2RSN()
         self.vues_n3 = []
 

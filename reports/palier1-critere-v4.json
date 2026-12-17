@@ -1,0 +1,307 @@
+{
+ "schema": "drave.palier1-critere-v4",
+ "version": 1,
+ "date": "2026-12-17",
+ "statut": "proposition pré-enregistrée — vérifiée rétroactivement sur les données v3, pas encore mesurée sur les graines de confirmation",
+ "ligne": "N — palier 1",
+ "critere": {
+  "nom": "palier 1 v4 — proposition pré-enregistrée le 2026-12-17",
+  "principe": "deux conditions conjointes et falsifiables : (A) critère de génération joint sur des sorties pré-enregistrées, (B) porte N2 < 2,5 sur le même checkpoint épinglé. Le palier 1 est atteint ssi A ET B, et si tous les contrôles négatifs échouent.",
+  "A_generation": {
+   "protocole": {
+    "regime": "top40_0.5",
+    "top_k": 40,
+    "temperature": 0.5,
+    "octets": 200,
+    "prompts": [
+     "La France est",
+     "Le chat",
+     "Dans la ville",
+     "Le gouvernement a décidé",
+     "Paris est"
+    ],
+    "graines_developpement": [
+     1234,
+     7,
+     42
+    ],
+    "graines_confirmation": [
+     2026,
+     2718,
+     31415,
+     1618,
+     4242
+    ],
+    "sorties_par_modele_confirmation": 25,
+    "decode": "top-40 / T=0,5 ; greedy mesuré mais non jugeant ; 50 octets rapportés pour la continuité",
+    "juge": "tools/bloc_linguistique.Heuristique (mots V14, GV, ciment) ; le ciment est un diagnostic, pas une règle"
+   },
+   "definition_boucle": "cycle consécutif >= 12 octets OU segment >= 16 octets répété >= 3 fois (non chevauchant)",
+   "regles": [
+    "R1 UTF-8 : toutes les sorties strictes, 0 octet invalide",
+    "R2 mots : mots pleins V14 de la génération >= 0,50 en moyenne globale ET >= 0,50 à chaque graine",
+    "R3 dégénérescence : taux de sorties en boucle <= 10 % (<= 1/15 en développement, <= 2/25 en confirmation) ET trigrammes de mots générés <= 3 sur chaque sortie",
+    "R4 syntaxe : >= 4/5 sorties avec au moins une GV à chaque graine ; ciment moyen >= 0,40 rapporté en diagnostic (non décisif)"
+   ],
+   "decision_A": "toutes les sorties de toutes les graines pré-enregistrées satisfont R1 à R4 (ET joint sur l'ensemble ; plus de vote de majorité par graine)",
+   "pourquoi_joint": "v3 votait par graine (>= 2/3) et q28 passait 2/3 avec une boucle réelle à la graine 42 ; le vote laissait une majorité fragile. v4 agrège toutes les sorties : une boucle isolée est tolérée, une dégénérescence systématique non."
+  },
+  "B_porte_n2": {
+   "commande": "bash tools/porte-n2.sh --mode chantier",
+   "checkpoint": {
+    "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+    "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+    "octets": 567785178,
+    "parametres": 141935400,
+    "window": 512,
+    "positions": "rope",
+    "corpus": "data/corpus_propre/train.txt"
+   },
+   "regles": [
+    "identité du checkpoint : sha256 + taille + sidecar conformes",
+    "PPL val à 1 024 octets < 2,5 (mode chantier, code 0)",
+    "déterminisme val == val_bis",
+    "contrôle négatif permutation des octets (graine 0, même canal) > 100",
+    "test à 1 024 octets rapporté et > val (informatif)"
+   ],
+   "mesure_actuelle": {
+    "val_1024": 2.6835,
+    "test_1024": 2.7368,
+    "seuil": 2.5,
+    "manque_val": 0.1835,
+    "manque_test": 0.2368,
+    "atteint": false
+   }
+  },
+  "decision_palier1": "palier 1 atteint ssi A (sur le checkpoint candidat épinglé) ET B (même checkpoint) ET contrôles négatifs refusés. Aujourd'hui : A passe rétroactivement sur le q28 de base (3 graines de développement) mais n'est pas encore mesuré sur 142m_rope_8k ; B échoue sur 142m_rope_8k (2,6835 > 2,5, manque 0,1835). Le palier 1 n'est donc PAS validé, même si la génération q28 est conforme à A."
+ },
+ "non_arbitraire": {
+  "principe": "chaque seuil est ancré sur l'écart mesuré entre q28, le petit modèle 34 M, le palier 1 73 M et les contrôles ; on donne l'intervalle de seuils qui préserve la séparation.",
+  "mesures_v3": {
+   "v14_34m_max": 0.0885,
+   "v14_73m_min": 0.5875,
+   "v14_q28_min": 0.6654,
+   "v14_q28_moyen": 0.681,
+   "v14_73m_moyen": 0.6236,
+   "v14_34m_moyen": 0.0638,
+   "taux_boucle_q28": 0.0667,
+   "taux_boucle_73m": 0.4,
+   "taux_boucle_34m": 0.0,
+   "trigrammes_max_q28": 3,
+   "trigrammes_max_73m": 5,
+   "trigrammes_max_34m": 1,
+   "ciment_aleatoire": 0.8213,
+   "ciment_unigramme": 0.3939,
+   "ciment_q28": 0.566,
+   "ciment_73m": 0.5873,
+   "ciment_34m": 0.318
+  },
+  "ancrages": {
+   "R2_v14": "seuil 0,50 déjà pré-enregistré en v2 (ancré sur le banc du 01/12 : 73 M 0,5455, 34 M 0,1005) ; il est ~5,6x le meilleur petit modèle 34 M (max 0,0885) et laisse 0,1654 de marge sous le minimum de q28 (0,6654). Intervalle qui sépare 34 M de 73 M : (0,0885 ; 0,5875].",
+   "R3_boucle": "seuil 10 % placé entre le taux observé de q28 (1/15 = 6,67 %) et celui du 73 M (6/15 = 40 %) : 1,5x au-dessus de q28, 4x sous le 73 M ; en confirmation 25 sorties, 10 % = <= 2 boucles. Les trigrammes <= 3 séparent q28 (max 3) du 73 M (max 5) ; seuil 3 ou 4 sépare encore.",
+   "R4_syntaxe": ">= 4/5 GV est un plancher : il ne discrimine pas les candidats (34 M et contrôles l'atteignent aussi), il garde seulement une sortie structurée. Le ciment est retiré des règles décisives car il n'est pas monotone avec la qualité : aléatoire 0,8213 > q28 0,5660 ; il reste rapporté.",
+   "R1_utf8": "règle binaire de correction, sans seuil à choisir."
+  },
+  "separations": {
+   "q28_vs_34m": "R1/R2 : UTF-8 15/15 contre 13/15, V14 0,6810 contre 0,0638 (facteur 10,7)",
+   "q28_vs_73m": "R3 : boucles 6,7 % contre 40 %, trigrammes max 3 contre 5 (le V14 seul ne sépare pas : 0,6810 contre 0,6236)",
+   "q28_vs_controles": "R1/R2 : UTF-8 15/15 contre 0/5, V14 0,6810 contre 0,0000 (aléatoire) et 0,0143 (unigramme)",
+   "test_fisher_boucle_q28_vs_73m": "p bilatéral 0,080 (unilatéral 0,037) sur 15 sorties : séparation indicative, à confirmer sur 25 sorties ; IC 95 % Wilson q28 [1,2 % ; 29,8 %], 73 M [19,8 % ; 64,3 %]"
+  }
+ },
+ "verification_sur_donnees_presentes": {
+  "source": "reports/palier1-critere-v3.json (5 prompts x 3 graines = 15 sorties par modèle) ; recalcul des boucles/segments/trigrammes sur les textes sauvés par work/n2-repin/analyse_v4.py, sans entraînement ni GPU",
+  "regles_v4_appliquees": "R1 toutes sorties strictes ; R2 moyenne V14 >= 0,50 et chaque graine >= 0,50 ; R3 boucles <= 10 % (<= 1/15) et trigrammes max <= 3 ; R4 chaque graine >= 4/5 GV",
+  "modeles": {
+   "q28_142m": {
+    "checkpoint": "work/nuit-26-11/q28.pt",
+    "textes": 15,
+    "utf8_strict": 15,
+    "octets_invalides": 0,
+    "v14_moyen_global": 0.681,
+    "v14_min_graine": 0.6654,
+    "v14_max_graine": 0.6957,
+    "boucles": 1,
+    "taux_boucle": 0.0667,
+    "trigrammes_max": 3,
+    "gv_min_graine": 4,
+    "ciment_moyen": 0.566,
+    "r1_utf8": true,
+    "r2_mots": true,
+    "r3_boucle": true,
+    "r4_syntaxe_gv": true,
+    "passe_v4": true,
+    "passe_v3": true,
+    "detail_boucle": "graine 42, « Le gouvernement a décidé » : cycle consécutif de 28 o « u Parlement du Royaume-Uni a » (segment 28 o, 2 occurrences, trigrammes 2) — une seule sortie sur 15"
+   },
+   "palier1_73m": {
+    "checkpoint": "work/n2ac/mix1024-100m-palier1.pt",
+    "textes": 15,
+    "utf8_strict": 15,
+    "octets_invalides": 0,
+    "v14_moyen_global": 0.6236,
+    "v14_min_graine": 0.5875,
+    "v14_max_graine": 0.6542,
+    "boucles": 6,
+    "taux_boucle": 0.4,
+    "trigrammes_max": 5,
+    "gv_min_graine": 5,
+    "ciment_moyen": 0.5873,
+    "r1_utf8": true,
+    "r2_mots": true,
+    "r3_boucle": false,
+    "r4_syntaxe_gv": true,
+    "passe_v4": false,
+    "passe_v3": false,
+    "motif_refus": "6 boucles sur 15 (40 %) et trigrammes max 5 > 3 ; V14 pourtant >= 0,50"
+   },
+   "reference_34m": {
+    "checkpoint": "work/n2ac/mix1024-60k.pt",
+    "textes": 15,
+    "utf8_strict": 13,
+    "octets_invalides": 0,
+    "v14_moyen_global": 0.0638,
+    "v14_min_graine": 0.0441,
+    "v14_max_graine": 0.0885,
+    "boucles": 0,
+    "taux_boucle": 0.0,
+    "trigrammes_max": 1,
+    "gv_min_graine": 5,
+    "ciment_moyen": 0.318,
+    "r1_utf8": false,
+    "r2_mots": false,
+    "r3_boucle": true,
+    "r4_syntaxe_gv": true,
+    "passe_v4": false,
+    "passe_v3": false,
+    "motif_refus": "UTF-8 13/15 (graine 1234 : 3/5 strict) et V14 0,0638 < 0,50"
+   }
+  },
+  "controles": {
+   "aleatoire": {
+    "graine": 1234,
+    "textes": 5,
+    "utf8_strict": 0,
+    "octets_invalides": 473,
+    "v14_moyen_global": 0.0,
+    "boucles": 0,
+    "taux_boucle": 0.0,
+    "trigrammes_max": 1,
+    "gv": 5,
+    "ciment_moyen": 0.8213,
+    "r1_utf8": false,
+    "r2_mots": false,
+    "r3_boucle": true,
+    "r4_syntaxe_gv": true,
+    "passe_v4": false,
+    "motif_refus": "R1 (0/5 strict) et R2 (V14 0,0000) ; ciment 0,8213 élevé mais non décisif"
+   },
+   "unigramme": {
+    "graine": 1234,
+    "textes": 5,
+    "utf8_strict": 0,
+    "octets_invalides": 68,
+    "v14_moyen_global": 0.0143,
+    "boucles": 0,
+    "taux_boucle": 0.0,
+    "trigrammes_max": 1,
+    "gv": 5,
+    "ciment_moyen": 0.3939,
+    "r1_utf8": false,
+    "r2_mots": false,
+    "r3_boucle": true,
+    "r4_syntaxe_gv": true,
+    "passe_v4": false,
+    "motif_refus": "R1 (0/5 strict) et R2 (V14 0,0143)"
+   }
+  },
+  "lecture": "sur les données v3, A (v4) classe q28 PASS, 73 M REFUSÉ, 34 M REFUSÉ, aléatoire REFUSÉ, unigramme REFUSÉ — même verdict que v3 mais avec une règle jointe non majoritaire, un seuil de boucle ancré et le ciment retiré comme règle décisive. B (porte N2) échoue toujours : 2,6835 > 2,5 (manque 0,1835 en val, 0,2368 en test)."
+ },
+ "porte_n2_mesures": {
+  "reference_active": {
+   "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+   "init": "work/nuit-26-11/q28.pt",
+   "recette": "q28 + 8 000 pas RoPE sur data/corpus_propre (seq/window 512, lot 8, lr 1e-4, graine 1)",
+   "val_1024": 2.6835,
+   "test_1024": 2.7368,
+   "manque_val_2_5": 0.1835,
+   "manque_test_2_5": 0.2368,
+   "gain_vs_archive_2_7856": 0.1021,
+   "part_ecart_comblee": 0.3575,
+   "source": "reports/n2-porte-propre-142m.json, reproduit par tools/porte-n2.sh (re-pin 2026-12-17)"
+  },
+  "archive": {
+   "chemin": "work/n2ac/propre512-8k.pt",
+   "val_1024": 2.7856,
+   "test_1024": 2.8566,
+   "manque_val_2_5": 0.2856
+  },
+  "autres_bras": {
+   "34m_lr1e4": {
+    "val": 2.7551,
+    "test": 2.7773
+   },
+   "73m_init_palier1": {
+    "val": 2.9303,
+    "test": 2.9484
+   },
+   "73m_random": {
+    "val": 2.8533,
+    "test": 2.8886
+   },
+   "142m_random": {
+    "val": 2.9612,
+    "test": 3.0551
+   },
+   "142m_lr2": {
+    "val": 2.817,
+    "test": 2.8876
+   }
+  },
+  "note": "Le q28 de base mesuré par le banc de génération v3 (work/nuit-26-11/q28.pt, PPL sidecar 2,760 sur wiki_mix) et le checkpoint de la porte N2 (142m_rope_8k.pt, q28 + 8 000 pas sur corpus_propre, 2,6835) sont deux checkpoints différents : v4 exige de mesurer A sur le même checkpoint que B avant de conclure."
+ },
+ "controles_negatifs_et_falsifiabilite": {
+  "controles_obligatoires_en_confirmation": [
+   "poids au hasard (architecture q28, graine de poids 1234) sur les 5 graines de confirmation : doit échouer A (R1 ou R2)",
+   "unigramme d'octets du corpus (5 graines de confirmation) : doit échouer A (R1 ou R2)",
+   "baselines 73 M (work/n2ac/mix1024-100m-palier1.pt) et 34 M (work/n2ac/mix1024-60k.pt) : doivent échouer A",
+   "porte N2 négative : N2_PERMUTATION=identite doit sortir code 1 « le mètre ne mesure plus l'ordre » ; corpus/sidecar modifiés sortent 2"
+  ],
+  "ce_qui_falsifie_v4": [
+   "un contrôle négatif (aléatoire ou unigramme) passe A sur les 25 sorties de confirmation -> le critère ne mesure pas la langue",
+   "un petit modèle (73 M ou 34 M) passe A alors que q28 échoue -> le critère ne distingue pas les candidats",
+   "q28 échoue A sur les 5 nouvelles graines -> la prédiction « le q28 atteint la génération du palier 1 » est réfutée",
+   "B reste >= 2,5 : le palier 1 n'est pas atteint même si A passe",
+   "un seuil est modifié après avoir vu les sorties de confirmation -> v4 est caduc",
+   "un checkpoint change de sha256/sidecar ou le corpus change -> la mesure n'est pas établie (code 2/1)"
+  ],
+  "pre_enregistrement": "committer ce JSON (et le md) avant toute mesure sur les graines de confirmation ; figer le sha256 du JSON dans le commit ou le journal ; ne pas modifier les seuils ensuite."
+ },
+ "limites": [
+  "v4 est proposé après avoir vu les 3 graines de développement v3 (1234, 7, 42) : l'ajustement est assumé et la confirmation sur 5 graines neuves (2026, 2718, 31415, 1618, 4242) est obligatoire",
+  "5 prompts fixes seulement : une boucle déclenchée par un autre prompt n'est pas couverte",
+  "juge heuristique (bl.Heuristique), pas le gold ; le ciment n'est pas monotone avec la qualité",
+  "R4 (GV) ne discrimine pas les modèles ; la séparation repose sur R1/R2 (34 M, contrôles) et R3 (73 M)",
+  "la séparation des boucles q28/73 M sur 15 sorties n'est qu'indicative (Fisher bilatéral 0,080) ; 25 sorties de confirmation donneront plus de puissance",
+  "q28 (base, 100 k pas, fenêtre 256 absolue) et 142m_rope_8k (RoPE, fenêtre 512, +8 k pas corpus_propre) sont deux checkpoints : A n'a pas encore été mesuré sur ce dernier",
+  "une seule graine d'entraînement pour 142m_rope_8k ; corpus_propre petit (3,24 Mo, ~10 époques) ; PPL 2,6835 ponctuelle",
+  "les artefacts work/ et data/ ne sont pas versionnés : la mesure est locale à Hauru"
+ ],
+ "commandes": {
+  "porte_n2_active": "bash tools/porte-n2.sh",
+  "porte_n2_chantier": "bash tools/porte-n2.sh --mode chantier",
+  "porte_n2_archive": "bash tools/porte-n2.sh --archive",
+  "garde_n2": "python3 tools/tests/test_porte_n2.py --integration",
+  "verification_retroactive_v4": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere-v3.json'))\ndef juge(ag):\n    textes=sum(x['textes'] for x in ag); strict=sum(x['utf8_strict'] for x in ag)\n    inv=sum(x['octets_invalides'] for x in ag)\n    v14=[x['mots_valides_v14_generation'] for x in ag]\n    boucles=sum(x['boucles'] for x in ag)\n    trig=max(x['repetition_trigrammes_generation_max'] for x in ag)\n    gv=min(x['sorties_avec_gv'] for x in ag)\n    r1=strict==textes and inv==0\n    r2=sum(v14)/len(v14)>=0.50 and min(v14)>=0.50\n    r3=boucles/textes<=0.10 and trig<=3\n    r4=gv>=4\n    return (r1,r2,r3,r4,all((r1,r2,r3,r4)))\nfor nom,m in d['modeles'].items():\n    print(nom, juge([g['agregat'] for g in m['graines'].values()]))\nfor nom,c in d['controles'].items():\n    print(nom, juge([c['agregat']]))\nPY",
+  "confirmation_proposee": "PYTHONPATH=. CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/banc_palier1_critere_v3.py --graines 2026,2718,31415,1618,4242 --modeles q28_142m,palier1_73m,reference_34m --controles --sortie reports/palier1-critere-v4-confirmation.json",
+  "avertissement_confirmation": "la confirmation exige d'abord d'ajouter au banc les options --graines et --modeles (ou un banc v4) et de mesurer A sur 142m_rope_8k avec le chargeur RoPE (work/n2ac/rope_model.py) ; ne pas lancer avant que ce critère soit committé."
+ },
+ "fichiers": {
+  "v3": "reports/palier1-critere-v3.json",
+  "rapport_v3": "reports/rapport-palier1-critere-v3.md",
+  "n2_142m": "reports/n2-porte-propre-142m.json",
+  "rapport_n2_142m": "reports/rapport-n2-porte-propre-142m.md",
+  "porte_n2": "tools/porte-n2.sh",
+  "calculs_locaux": "work/n2-repin/analyse_v4.py (non suivi), work/n2-repin/v4-calculs.json (non suivi)"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "schema": "drave.integration-traductions-de",
+ "version": 1,
+ "date": "2026-12-17",
+ "panini": "/home/stephane/Data13TB/stephane/GitHub/Panini",
+ "appliquer": true,
+ "travaux": [
+  {
+   "oeuvre": "metamorphosis",
+   "candidat_sha256": "739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b",
+   "octets": 123737,
+   "caracteres": 121089,
+   "mots": 19158,
+   "cible": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt",
+   "cible_existait": true,
+   "ancien_sha256": "b7819f02d45517e88857cc63a2a193dc2d1706916be8157d4edaed6442b3183d",
+   "ancien_octets": 809302,
+   "source_url": "https://projekt-gutenberg.org/authors/franz-kafka/books/die-verwandlung/",
+   "edition": "Projekt Gutenberg-DE, Kafka, Die Verwandlung, 1915 (2 pages, 117 paragraphes)",
+   "sauvegarde": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/backups/2026-12-17/metamorphosis_de.txt.faux",
+   "ecrit": true,
+   "verifie_sha256": true
+  },
+  {
+   "oeuvre": "pride_prejudice",
+   "candidat_sha256": "91694e206cbe9a654b3ce5c04237fc8b0c86f62633da19f65b231b0729a57251",
+   "octets": 662639,
+   "caracteres": 647891,
+   "mots": 98951,
+   "cible": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt",
+   "cible_existait": true,
+   "ancien_sha256": "7ecb19f643cddb6cd82ab793ee4f7a61392e87322c91af0d611bcba89d85ad53",
+   "ancien_octets": 705378,
+   "source_url": "https://projekt-gutenberg.org/authors/jane-austen/books/stolz-und-vorurtheil/",
+   "edition": "Projekt Gutenberg-DE, Louise Marezoll, 1830, 3 vol., 61 chapitres",
+   "sauvegarde": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/backups/2026-12-17/pride_prejudice_de.txt.faux",
+   "ecrit": true,
+   "verifie_sha256": true
+  },
+  {
+   "oeuvre": "frankenstein",
+   "candidat_sha256": "b3810026bea7b55acd31a5c780d6a7b5b33380bfca859899283787c0c4cb702d",
+   "octets": 425659,
+   "caracteres": 418061,
+   "mots": 66481,
+   "cible": "/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt",
+   "cible_existait": false,
+   "ancien_sha256": null,
+   "ancien_octets": null,
+   "source_url": "https://projekt-gutenberg.org/authors/mary-shelley/books/frankenstein/",
+   "edition": "Projekt Gutenberg-DE, Heinz Widtmann, 1908 (30 pages)",
+   "ecrit": true,
+   "verifie_sha256": true
+  }
+ ],
+ "dracula_fr": {
+  "statut": "bloque",
+  "raison": "aucune source libre valide"
+ },
+ "collection_summary": {
+  "total_works": 6,
+  "total_characters": 4592728,
+  "languages": [
+   "en",
+   "fr",
+   "de"
+  ]
+ },
+ "verifie": true
+}

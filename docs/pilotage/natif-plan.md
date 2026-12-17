@@ -184,3 +184,53 @@ loin du seuil ; sans mélange synthétique les gabarits sont **oubliés** (10–
 ils tiennent à **96,5 / 98,5 %**. **Décision : N1 classique reste le défaut, pas d'intégration** ;
 prochaine étape : corpus naturel 10× plus divers et décodage structuré par rôles.
 Fiche : [`rapport-n1-neural-naturel.md`](../../reports/rapport-n1-neural-naturel.md).
+
+## 10. Résultat du 17/12 — N1 naturel 10×, N4 analogies, N6.6f preuve, N2 re-pin/v4, N6.7 OCR
+
+- **N1 neural naturel 10×** ([fiche](../../reports/rapport-n1-neural-naturel-10x.md)) : corpus 45 000
+  paires multi-sources (littérature 41 982 + Wikipédia 3 018), 1 000 val, 1 000 test, 500 externe
+  (Wikipédia tenu par hash de document, presse/ONU/UDHR/corpus_fr_val jamais vus), 61 réelles
+  exclues ; variante normalisée (`*_norm`, 12,37 % de rôles changés). `train_mix10` 44 000 =
+  40 000 naturels + 2 500 gabarits + 1 500 rich. **base 16k** : 61 réelles **12/61 (19,67 %)**,
+  F1 **0,474**, littérature 300 7,67 %/F1 0,312, externe 500 5,4 %/F1 0,273, gabarits 98/97 % ;
+  **continue 24k** : **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/
+  F1 0,294, gabarits 96/97 %. **Critère 50 % exact / F1 0,5 non atteint** ; N1 classique reste
+  défaut. Variante normalisée 8k : réel 4/61 (F1 0,375), test 7/200 (F1 0,187), externe 5/200
+  (F1 0,138), gabarits 97,5/96,5 % — sous-entraînée (8k vs 16k/24k), négatif/inconclusif, non retenue.
+- **N4.9 règles analogues** ([fiche](../../reports/rapport-n4-9-regles-analogues.md)) : règles
+  analogues (parenthèses/guillemets/accolades, 4/5 fois) → **inédites 10/20 préfixe, 9/20 exact**
+  (0/10 crochets + 9/10 trois_fois) contre 0/20 ; tenues 16→15/20 ; 34 M 9/20 préf/3 exact ;
+  **N4.10 analogie casse 0/20** (négatif).
+- **N2 porte re-pinnée + critère v4** ([re-pin](../../reports/rapport-porte-n2-repin.md) ·
+  [v4](../../reports/palier1-critere-v4.md) · [confirmation](../../reports/rapport-palier1-critere-v4-confirmation.md)) :
+  porte sur `work/n2-clean-nuit/142m_rope_8k.pt` val **2,6835**, test **2,7368**, manque **0,1835** ;
+  archive 2,7856 conservée ; v4 **A refusé pour tous** (q28 R1 24/25 + trigrammes 4 ; 142m R2/R3 ;
+  73 M/34 M refusés ; contrôles refusés), **B échoue** → palier 1 **non validé** ; note : 34 M est
+  un checkpoint RoPE à charger avec `charge_rope`.
+- **N6.6f preuve** ([Python](../../reports/rapport-rsn-preuve.md) ·
+  [Rust](../../reports/rapport-rsn-preuve-rust.md)) : `preuve` exécuté en Python et Rust ; parité
+  **42/42** verdict+code+preuve+trace, **36/36** altérées rejetées, **6/6** refus typés, **3/3**
+  articles DUDH document identique octet pour octet, RSN lié par sha256, 22/22 contrôles,
+  `porte-rsn` **12 cas**, `cargo test --release` **174** ; `v14` : audit seulement (chef sous le
+  lexique, checkpoint/adaptateur/calibration manquants).
+- **N1 surface neutre / adaptateur / décodage** : projection neutre **0** fuite langue/span/surface
+  (2 438 → 0), 171/171 prédications conservées, miroir sémantique 28/64 inchangé, annotation
+  assistée 64/64 non sémantique ([fiche](../../reports/rapport-n1-surface-v2.md)) ; `N1Neural`
+  avec repli **8/8**, défaut inchangé, 9/61 réel, 2/28 replis
+  ([fiche](../../reports/rapport-n1-neural-adapter.md)) ; décodage contraint/beam **8/61** contre
+  9/61 standard (négatif, [fiche](../../reports/rapport-n1-neural-decode.md)).
+- **N6.7 OCR FR** ([fiche](../../reports/rapport-n6-7-ocr-fr.md)) : 186 docs `fra` (76 contenus
+  uniques, 3 798 pages), **11 690 observables**, taux **0,4770** vs nul 0,1529 (p 0,0001) ;
+  contenus uniques 3 894 obs, 0,4848 vs 0,1512 (p 0,0001) ; OCR bruts 374 obs, 0,5481 vs 0,1649
+  (p 0,0001) ; anglais 0,511 ; blocage nommé : texte brut de la campagne non conservé.
+- **N2 plongement** ([cosinus](../../reports/rapport-n2-plongement.md) ·
+  [sonde](../../reports/rapport-n2-plongement-probe.md)) : signal natif faible mais réel ;
+  sonde ridge texte→RSN reel61 **0,738/0,825** (contre TF-IDF 0,984/0,992), naturel300
+  **0,590/0,659** (contre 1,0) ; question→fait **0,571/0,724** (gold) et 0,500/0,632 (holdout)
+  au-dessus de TF-IDF, en domaine synthétique ; contrôles au hasard ; pas d'intégration.
+- **D / décisions / docs** : 3 traductions DE intégrées dans Panini (sauvegardes Qtrinet,
+  métadonnées, sha256 ; Panini non committé ; Dracula FR bloquée,
+  [fiche](../../reports/rapport-integration-traductions-de.md)) ; dossier décisions
+  ([J4/B13/Panini/R4.4/D/Windows](../../reports/dossier-decisions-2026-12-17.md)) ; budgets docs
+  réduits (reports/README 2 775, docs/README 956, carte 1 060, ressources 946, continuité 947,
+  contexte 934), T0 encore à réduire par `en-cours`.

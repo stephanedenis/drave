@@ -1,0 +1,359 @@
+{
+ "schema": "drave.rsn-preuve-rust",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N6.6f",
+ "dispositif": {
+  "moteur_rust": "drave-core --rsn-preuve / --rsn-entree --rsn-blocs identite,flou,preuve",
+  "noyau": "drave-core/src/cic.rs (port de tools/verificateur_cic.py, corpus embarqué)",
+  "reference_python": "tools/rsn_blocs.py (executer_preuve, executer_sur_entree), tools/bloc_preuve.py:juger",
+  "corpus": "tools/tests/cic/corpus_dor_cic_v1.json (sha256 3018f6f4…aaec)",
+  "composition": "data/udhr/articles.jsonl (eng, articles 1..3), preuve eq(2,2)"
+ },
+ "parite_corpus": {
+  "entrees": 42,
+  "accords_verdict_code": 42,
+  "accords_preuve_json": 42,
+  "accords_trace": 42,
+  "verdicts": {
+   "accepte": 36,
+   "rejette": 6,
+   "refus": 0
+  },
+  "rejeux_rust_identiques": 42,
+  "non_trivialite": {
+   "accepte_tout": 36,
+   "rejette_tout": 6
+  }
+ },
+ "preuves_alterees": {
+  "cas": 36,
+  "rejetees_rust": 36,
+  "parite_code_et_trace": 36
+ },
+ "refus_types": {
+  "cas": 6,
+  "parite": 6,
+  "details": {
+   "PREUVE_ENTREE": {
+    "attendu": "PREUVE_ENTREE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_ENTREE",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_ENTREE",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_DECODE": {
+    "attendu": "PREUVE_DECODE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_DECODE",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_DECODE",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_EMPREINTE": {
+    "attendu": "PREUVE_EMPREINTE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_EMPREINTE",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_EMPREINTE",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_TYPE_OUVERT": {
+    "attendu": "PREUVE_TYPE_OUVERT",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_TYPE_OUVERT",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_TYPE_OUVERT",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_OUVERTE": {
+    "attendu": "PREUVE_OUVERTE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_OUVERTE",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_OUVERTE",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_TYPE_MAL_FORME": {
+    "attendu": "PREUVE_TYPE_MAL_FORME",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_TYPE_MAL_FORME",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_TYPE_MAL_FORME",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   }
+  }
+ },
+ "rsn_lie": {
+  "rsn_valide": true,
+  "rsn_sha256_lie": true,
+  "parite_python": true,
+  "rsn_sha256": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1"
+ },
+ "rsn_codec_refus": {
+  "cas": 12,
+  "parite": 12,
+  "details": {
+   "valide": {
+    "python_refus": [],
+    "rust": "OK",
+    "parite": true
+   },
+   "format": {
+    "python_refus": [
+     "RSN_FORMAT"
+    ],
+    "rust": "REFUS RSN : RSN_FORMAT (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "version": {
+    "python_refus": [
+     "RSN_VERSION"
+    ],
+    "rust": "REFUS RSN : RSN_VERSION (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "cle": {
+    "python_refus": [
+     "RSN_CLE"
+    ],
+    "rust": "REFUS RSN : RSN_CLE (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "atome": {
+    "python_refus": [
+     "RSN_ATOME"
+    ],
+    "rust": "REFUS RSN : RSN_ATOME (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "compte_negatif": {
+    "python_refus": [
+     "RSN_COMPTE"
+    ],
+    "rust": "REFUS RSN : RSN_COMPTE (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "flottant": {
+    "python_refus": [
+     "RSN_FLOTTANT"
+    ],
+    "rust": "REFUS RSN : RSN_FLOTTANT (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "ordre": {
+    "python_refus": [
+     "RSN_ORDRE"
+    ],
+    "rust": "REFUS RSN : RSN_ORDRE (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "niveaux": {
+    "python_refus": [
+     "RSN_NIVEAUX"
+    ],
+    "rust": "REFUS RSN : RSN_NIVEAUX (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "hash": {
+    "python_refus": [
+     "RSN_HASH"
+    ],
+    "rust": "REFUS RSN : RSN_HASH (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "produit": {
+    "python_refus": [
+     "RSN_PRODUIT"
+    ],
+    "rust": "REFUS RSN : RSN_PRODUIT (document RSN de la preuve refusé)",
+    "parite": true
+   },
+   "fuite": {
+    "python_refus": [
+     "RSN_CLE",
+     "RSN_FUITE"
+    ],
+    "rust": "REFUS RSN : RSN_CLE,RSN_FUITE (document RSN de la preuve refusé)",
+    "parite": true
+   }
+  }
+ },
+ "refus_nommes": {
+  "rsn_falsifie": {
+   "rust_code": 3,
+   "rust_nomme": true,
+   "python": {
+    "refus": true,
+    "code": "RSN_HASH"
+   }
+  },
+  "cle_inconnue": {
+   "rust_code": 3,
+   "rust_nomme": true,
+   "python": {
+    "refus": true,
+    "code": "PREUVE_CLE"
+   }
+  },
+  "rsn_non_objet": {
+   "rust_code": 3,
+   "rust_nomme": true,
+   "python_refus": true
+  }
+ },
+ "refus_composition": {
+  "preuve_manquante": {
+   "rust_code": 3,
+   "rust_nomme": true,
+   "python": {
+    "refus": true,
+    "code": "RSN_ENTREE",
+    "message": "clé absente : preuve"
+   }
+  },
+  "kind_inconnu": {
+   "rust_code": 3,
+   "rust_nomme": true
+  }
+ },
+ "composition_articles": [
+  {
+   "article": 1,
+   "jetons": 30,
+   "hash": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+   "document_identique_sans_preuve": true,
+   "document_egal_format_rsn": true,
+   "canonique_rust_egal_python_octet": true,
+   "trace_rust_egale_python": true,
+   "blocs_trace": [
+    "identite",
+    "flou",
+    "preuve"
+   ],
+   "verdict": "accepte",
+   "code": "OK",
+   "rsn_valide": true,
+   "rsn_sha256_lie": true,
+   "ms_rust_cli": 5.783,
+   "ms_preuve_python": 0.151
+  },
+  {
+   "article": 2,
+   "jetons": 77,
+   "hash": "47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466",
+   "document_identique_sans_preuve": true,
+   "document_egal_format_rsn": true,
+   "canonique_rust_egal_python_octet": true,
+   "trace_rust_egale_python": true,
+   "blocs_trace": [
+    "identite",
+    "flou",
+    "preuve"
+   ],
+   "verdict": "accepte",
+   "code": "OK",
+   "rsn_valide": true,
+   "rsn_sha256_lie": true,
+   "ms_rust_cli": 5.715,
+   "ms_preuve_python": 0.211
+  },
+  {
+   "article": 3,
+   "jetons": 12,
+   "hash": "c3b414545fb15a22b8577c7a77910a95a373148f2a3f02e8c60c717298045eec",
+   "document_identique_sans_preuve": true,
+   "document_egal_format_rsn": true,
+   "canonique_rust_egal_python_octet": true,
+   "trace_rust_egale_python": true,
+   "blocs_trace": [
+    "identite",
+    "flou",
+    "preuve"
+   ],
+   "verdict": "accepte",
+   "code": "OK",
+   "rsn_valide": true,
+   "rsn_sha256_lie": true,
+   "ms_rust_cli": 4.382,
+   "ms_preuve_python": 0.137
+  }
+ ],
+ "durees": {
+  "rust_preuve_42_ms": 220.043,
+  "rust_preuve_moyen_cli_ms": 5.239,
+  "python_preuve_moyen_mural_ms": 5.203,
+  "python_preuve_moyen_bloc_ms": 5.143,
+  "python_cli_preuve_moyen_ms": 87.329,
+  "rust_composition_moyen_cli_ms": 5.293
+ },
+ "controles": {
+  "parite_42_verdict_code": true,
+  "parite_42_preuve_json": true,
+  "parite_42_trace": true,
+  "verdicts_36_acceptes_6_rejetes_0_refus": true,
+  "rejeux_rust_identiques_42": true,
+  "alterees_36_rejetees": true,
+  "alterees_36_parite_code_et_trace": true,
+  "refus_types_6_parite": true,
+  "rsn_lie_sha256_et_parite": true,
+  "rsn_falsifie_refuse_RSN_HASH_code3": true,
+  "cle_inconnue_refusee_PREUVE_CLE_code3": true,
+  "rsn_non_objet_refuse_RSN_FORMAT_code3": true,
+  "rsn_codec_12_refus_parite": true,
+  "composition_3_articles_document_inchange": true,
+  "composition_3_articles_egal_format_rsn": true,
+  "composition_3_articles_canonique_octet_egal": true,
+  "composition_3_articles_trace_egale": true,
+  "composition_3_articles_verdict_accepte_rsn_lie": true,
+  "composition_preuve_manquante_RSN_ENTREE_code3": true,
+  "composition_kind_inconnu_RSN_BLOC_code3": true,
+  "plus_de_refus_RSN_PREUVE_RUST_dans_le_source": true,
+  "non_trivialite_accepte_tout_rejette_tout": true
+ },
+ "controles_vrais": "22/22",
+ "limites": [
+  "corpus CIC jouet (42 entrées) : la parité vérifie le port fidèle du noyau sur ce corpus, pas une preuve de correction générale",
+  "le noyau Rust est un port du noyau Python (même sémantique de de Bruijn, mêmes étiquettes) ; il n'est pas une seconde implémentation indépendante",
+  "le document RSN est lié par sha256 (vérifié puis recopié dans la sortie) ; la preuve CIC ne porte pas sur le document",
+  "la composition porte sur 3 articles anglais et une seule preuve eq(2,2)",
+  "Rust CLI inclut le démarrage du processus et le parsing du corpus embarqué (46 Ko) : ses durées ne sont pas comparables au seul bloc Python en processus"
+ ]
+}

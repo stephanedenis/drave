@@ -1326,3 +1326,169 @@ RSN 3 niveaux : 5/5 tests
   ```
 
 - **job_output** `{"job_id": "bash-1479", "wait": true, "timeout_ms": 120000}`
+
+  ```
+EXIT:0
+[lexique] 22999 mots · aaa505f70c333ece…
+[campagne] 186 docs fra / 76 contenus uniques…
+[campagne] pool 186 : 11690 obs · taux 0.477 · p table 0.0001 · 195.73 s
+[campagne] pool 76 uniques : 3894 obs · taux 0.4848 · p table 0.0001
+[ocr brut] par-doc + CEGEP (protocole exact)…
+[ocr brut] pool FR : 374 obs · taux 0.5481 · p table 0.0001 · 12.07 s
+[json] /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n6-7-ocr-fr.json (129339 o)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture et synthèse des résultats complets du pont OCR français
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/n6-7-ocr-fr.json',encoding='utf-8'))\nprint('table',d['table']['tailles_groupes'],'gele egale',d['table']['egale_a_MAPPING'],'sha',d['table']['sha256_table_gelee'][:16])\nprint('n_perm',d['n_perm'],'graine',d['graine'],'duree',d[' … [4354 caractères tronqués]`
+
+  ```
+table {'COMM': 2, 'ITER': 1, 'TRANS': 1, 'DECIDE': 3, 'LOCATE': 2, 'GROUP': 4, 'SEQ': 1} gele egale True sha 737a72d66ecb6f9b
+n_perm 10000 graine 20261203 duree 208.06
+
+== CAMPAGNE ==
+documents_fra_indexes 186
+contenus_uniques 76
+copies_en_double 110
+documents_avec_observables_186 148
+documents_avec_observables_76 59
+rsn_fra {'ok': 186, 'refusees': 0, 'absentes': 0}
+suspects 5 [('93fddf5424895ca8', 7, 19, 'Divers/Biblio/My Kindle Content/555567217-site.pdf'), ('c9e8b829c4e89a13', 7, 19, 'collection/000 Informatique/001 Connaissance/001.0'), ('26e3ff083d7edf54', 7, 19, 'catalogue_OLD_20260419/Inconnu(e)/[Inconnu(e)] 555'), ('14a1cfc3f157bbeb', 7, 19, 'catalogue/Inconnu(e)/555567217-site (171)/55556721'), ('5bcf96dbf85990e9', 7, 19, 'catalogue/Inconnu(e)/001.0 Inconnu(e), 555567217 s')]
+
+-- pool_186 docs 186 pages 3798 n_index 330488 contenu 219947 obs 11690 succ 5576 taux 0.477 types 87 couv_idx 0.0354 couv_termes 0.0531
+controls: {'table_permutee': {'nul': 0.1529, 'p': 0.0001, 'min': 0.0012, 'max': 0.447, 'ecart_type': 0.0704}, 'atomes_melanges': {'nul': 0.168, 'p': 0.0001, 'min': 0.1552, 'max': 0.1807, 'ecart_type': 0.0032}, 'listes_melangees': {'nul': 0.1532, 'p': 0.0001, 'min': 
+… [12776 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/n6-7-ocr-fr.json',encoding='utf-8'))\na=d['anglais_reference']\nprint('eng per-doc n_perm/graine:', {k:(v['n_perm'],v['graine']) for k,v in a['documents'].items()})\nprint('eng pool n_perm/graine:', a['pool'].get('n_perm'), a['poo … [1083 caractères tronqués]`
+
+  ```
+eng per-doc n_perm/graine: {'26f898a3a18e9c3d': (10000, 20261129), '36f87807c095caf7': (10000, 20261129), '414fb008d9c7e98a': (10000, 20261129), '58e71f3116cc5fc4': (10000, 20261129), '5e33ec1b24254682': (10000, 20261129), '6d64aec2dcb2f61e': (10000, 20261129), 'a2b27903dfe66dd1': (10000, 20261129), 'd1808a8e53eddc8b': (10000, 20261129)}
+eng pool n_perm/graine: 2000 20261129
+pardoc_05_DOC1 succes 52 obs 114 taux 0.4561
+pardoc_06_DOC2 succes 27 obs 90 taux 0.3
+cegep_train_40k succes 120 obs 192 taux 0.625
+cegep_val succes 28 obs 55 taux 0.5091
+raw pool success 205 374
+par_dhatu raw {'COMM': (62, 40, 0.6452), 'ITER': (12, 7, 0.5833), 'TRANS': (54, 38, 0.7037), 'DECIDE': (25, 3, 0.12), 'LOCATE': (127, 47, 0.3701), 'GROUP': (62, 48, 0.7742), 'SEQ': (32, 22, 0.6875)}
+pool76 par_dhatu {'COMM': (413, 263, 0.6368), 'ITER': (212, 151, 0.7123), 'TRANS': (563, 200, 0.3552), 'DECIDE': (199, 8, 0.0402), 'LOCATE': (1377, 671, 0.4873), 'GROUP': (565, 317, 0.5611), 'SEQ': (565, 278, 0.492)}
+sans_cognats {'observables': 3425, 'succes': 1647, 'taux': 0.4809, 'retires': 469, 'taux_cognats': 0.5139, 'types_cognats': ['action', 'collection', 'condition', 'message', 'phrase', 'place', 'position', 'possi
+… [1673 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, sys, time\nsys.path.insert(0,'.')\nfrom tools.dhatu_v14_fr import lexique_normalise, mesurer, GRAINE, FRANCAIS, MAPPING\nfrom tools.lexique_v14 import charger\nfrom tools.mesurer_pont_ocr_fr import observables_depuis_termes\nt0=time.time()\nlex=ch … [1208 caractères tronqués]`
+
+  ```
+normalised forms 22842 dt 0.42
+reps 76
+obs repaired 4401 types 90 dt build 0.57
+repaired pool76 obs 4401 succ 1794 taux 0.4076 nul 0.1551 p 0.0003 dt 3.38
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la sensibilité « clés réparées » et relance complète du JSON
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/mesurer_pont_ocr_fr.py')\ns=p.read_text(encoding='utf-8')\ns=s.replace(\"    ATOMES, GRAINE, IDX, N_PERM, STOPWORDS, controle_constante, dhatau_fr,\\n    est_contenu, mesurer, mesurer_texte, normaliser, tokeniser,\\n)\",\n          … [5936 caractères tronqués]`
+
+  ```
+ok
+compiled
+  ```
+
+- **bash** `{"command": "python3 tools/mesurer_pont_ocr_fr.py --json reports/n6-7-ocr-fr.json > work/n6-7-ocr-fr/run-final.log 2>&1; echo EXIT:$?; tail -20 work/n6-7-ocr-fr/run-final.log", "description": "Rerun full measurement with repaired-keys sensitivity", "run_in_background": true}`
+
+  ```
+started background job bash-1494
+  ```
+
+- **job_output** `{"job_id": "bash-1494", "wait": true, "timeout_ms": 240000}`
+
+  ```
+EXIT:0
+[lexique] 22999 mots · aaa505f70c333ece…
+[campagne] 186 docs fra / 76 contenus uniques…
+[campagne] pool 186 : 11690 obs · taux 0.477 · p table 0.0001 · 198.84 s
+[campagne] pool 76 uniques : 3894 obs · taux 0.4848 · p table 0.0001
+[ocr brut] par-doc + CEGEP (protocole exact)…
+[ocr brut] pool FR : 374 obs · taux 0.5481 · p table 0.0001 · 12.65 s
+[json] /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/n6-7-ocr-fr.json (134136 o)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/n6-7-ocr-fr.json',encoding='utf-8'))\nc=d['campagne_ocr_fr']; b=d['textes_ocr_bruts']\nprint('campagne cles_normalisees:', {k:c['cles_normalisees'][k] for k in ['observables','succes','taux','formes_normalisees','controles']})\npr … [330 caractères tronqués]`
+
+  ```
+campagne cles_normalisees: {'observables': 4401, 'succes': 1794, 'taux': 0.4076, 'formes_normalisees': 22842, 'controles': {'table_permutee': {'nul': 0.1551, 'p': 0.0003, 'min': 0.0009, 'max': 0.4231, 'ecart_type': 0.0636, 'tirages': 10000}}}
+raw cles_normalisees: {'observables': 397, 'succes': 184, 'taux': 0.4635, 'formes_normalisees': 22842, 'controles': {'table_permutee': {'nul': 0.1667, 'p': 0.0001, 'min': 0.0025, 'max': 0.461, 'ecart_type': 0.0692, 'tirages': 10000}}}
+duree 211.77
+test_ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de rapport N6.7 OCR français
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n6-7-ocr-fr.md", "content": "# Le pont dhātu × V14 sur les textes OCR français — mesuré sur les termes de la campagne et sur les OCR bruts CEGEP (N6.7)\n\n> **Statut** : ✅ **mesuré le 2026-12-17** — **campagne OCR françai … [17701 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n6-7-ocr-fr.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n6-7-ocr-fr.md", "old_string": "toutes `langue: fra`, 186 vérifiées par `tool.rsn_codec.verifier`), et `work/dossier-vivant/termes-ocr.jsonl`", "new_string": "toutes `langue: fra`, 186 vérifiées par `tools.rsn_codec.verif … [50 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n6-7-ocr-fr.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_pont_ocr_fr.py && echo '--- files ---' && git status --short -- tools/mesurer_pont_ocr_fr.py tools/tests/test_pont_ocr_fr.py reports/rapport-n6-7-ocr-fr.md reports/n6-7-ocr-fr.json work/n6-7-ocr-fr && ls -la reports/rapport-n6-7-ocr-fr.md reports/n6-7-ocr-fr.jso … [216 caractères tronqués]`
+
+  ```
+OK table 14 -> 7 : 14 atomes, 7 dhātu, fichier gelé identique (sha256 737a72d6…)
+OK termes : tokenisation FR, comptes, filtres stopword/listes, plancher top-600
+OK texte mini + signer_fr : 4 observables, RSN valide
+OK contrôles : signal p<=0,02, bruit p>0,05, reproductible
+Pont OCR FR : 4/4 tests (sans numpy lourd, sans OCR)
+--- files ---
+?? reports/n6-7-ocr-fr.json
+?? reports/rapport-n6-7-ocr-fr.md
+?? tools/mesurer_pont_ocr_fr.py
+?? tools/tests/test_pont_ocr_fr.py
+-rw-r--r--. 1 stephane stephane 134136 17 déc 09:48 reports/n6-7-ocr-fr.json
+-rw-------. 1 stephane stephane  18109 17 déc 09:50 reports/rapport-n6-7-ocr-fr.md
+-rw-------. 1 stephane stephane  30352 17 déc 09:45 tools/mesurer_pont_ocr_fr.py
+-rw-------. 1 stephane stephane   6884 17 déc 09:40 tools/tests/test_pont_ocr_fr.py
+-rw-r--r--. 1 stephane stephane    452 17 déc 09:48 work/n6-7-ocr-fr/run-final.log
+0
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "N6.7 OCR français — mesuré, écrit, testé (aucun fichier interdit touché ; pas de git add/commit/push ; pas de full pass).\n\nFICHIERS CRÉÉS\n- tools/mesurer_pont_ocr_fr.py\n- tools/tests/test_pont_ocr_fr.py\n- reports/rapport-n6-7-ocr- … [2867 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison du résultat N6.7 OCR français
+
+**Mesuré et écrit.** Le pont dhātu × V14 tient sur l'OCR français, avec un blocage partiel nommé : le texte brut des 186 documents OCR de la campagne n'est pas conservé.
+
+**Chiffres clés** (10 000 permutations, graine 20261203) :
+- **Campagne OCR française** (`termes-ocr.jsonl`) : 186 docs `fra` = **76 contenus uniques** (110 copies), 3 798 pages, 186/186 RSN valides. Pool 186 : **11 690 observables, taux 0,4770** contre nul table 0,1529 (**p 0,0001**). Pool 76 uniques : **3 894 obs, 0,4848** contre 0,1512 (**p 0,0001**). Contrôles atomes 0,1680 / listes 0,1532 / listes échangées 0,1540 (p ≤ 0,0005). Clés sales réparées : **0,4076** (p 0,0003).
+- **OCR bruts protocole exact** (par-doc dédup + train CEGEP 40k + val ; test non français exclu) : **374 obs, 0,5481** contre 0,1649 (**p 0,0001**), couverture 4,55 %. Clés réparées : 0,4635 (p 0,0001). Les 8 RSN `signer_fr` sont valides.
+- **Anglais OCR** (artefact existant repris) : 1 552 obs, **0,511** contre 0,1499 (p 0,0005).
+
+**Fichiers créés** : `tools/mesurer_pont_ocr_fr.py`, `tools/tests/test_pont_ocr_fr.py`, `reports/rapport-n6-7-ocr-fr.md`, `reports/n6-7-ocr-fr.json`, `work/n6-7-ocr-fr/run-final.log`.
+
+**Tests** : nouveau test 4/4 (0,3 s) ; `test_n1_neural_rsn.py` 6/6 et `test_rsn_noyau.py` 5/5 verts. Aucun outil partagé ni fichier interdit modifié, aucun commit.
+
+**Limites principales** : observables campagne = plancher top-600 (texte brut absent, seule `rsn-ocr` + `termes-ocr` disponibles) ; langue `fra` issue d'une heuristique ; clés sales de l'artefact qui baissent l'ampleur ; DECIDE échoue atome par atome (`λ`, `∆`) ; pas de cosinus 7D mesuré. Pour lever le blocage : ré-OCRer les PDF sources (`path` dans `termes-ocr.jsonl`) ou faire écrire le texte brut par `ocr_scans.py`.
+

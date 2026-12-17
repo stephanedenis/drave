@@ -1,0 +1,109 @@
+{
+ "schema": "drave.n1-neural-decode",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N — N1 neural, décodage structuré RSN1",
+ "modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt",
+ "dispositif": "automate de grammaire RSN1 (préfixe RSN1|, items role=forme>cible, ';' ou '\\n' final), greedy contraint vs beam largeur 2 vs greedy standard ; 61 phrases réelles",
+ "tests": "tools/tests/test_n1_neural_decode.py (3 valides / 9 invalides, masque forcé)",
+ "resultats": {
+  "standard": {
+   "mode": "standard",
+   "data": "work/n1-neural/test_reel_64.jsonl",
+   "n": 61,
+   "exact": 9,
+   "exact_taux": 0.1475,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.4308,
+   "duree_s": 102.0,
+   "echecs_ex": [
+    {
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;qualite=qui dort sur le toit se réveille>la",
+     "parse": true
+    },
+    {
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|agent=j'ai>vu;moyen=avec le télescope>vu;patient=l'homme>vu;predicat=avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "texte": "Il a couru pour attraper le bus.",
+     "attendu": "RSN1|agent=il>couru;but=pour attraper le bus>couru",
+     "obtenu": "RSN1|agent=il>couru;but=pour attraper le bus>couru;patient=le bus>couru",
+     "parse": true
+    }
+   ]
+  },
+  "contraint": {
+   "mode": "contraint",
+   "data": "work/n1-neural/test_reel_64.jsonl",
+   "n": 61,
+   "exact": 8,
+   "exact_taux": 0.1311,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.373,
+   "duree_s": 105.3,
+   "echecs_ex": [
+    {
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;possession=de la voisine>chat;qualite=qui dort se réveille>la",
+     "parse": true
+    },
+    {
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|instrument=avec le télescope>vu;moyen=avec le télescope>vu;patient=l'homme avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>a;lieu=dans le parc>a;patient=l'homme>femme;predicat=a>femme;predicat=a>femme",
+     "parse": true
+    }
+   ]
+  },
+  "beam": {
+   "mode": "beam",
+   "data": "work/n1-neural/test_reel_64.jsonl",
+   "n": 61,
+   "exact": 8,
+   "exact_taux": 0.1311,
+   "parse": 61,
+   "parse_taux": 1.0,
+   "f1_faits": 0.3779,
+   "duree_s": 192.5,
+   "echecs_ex": [
+    {
+     "texte": "Le chat de la voisine qui dort sur le toit se réveille.",
+     "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se réveille>réveille",
+     "obtenu": "RSN1|possession=de la voisine>chat;possession=de la voisine>chat;qualite=qui dort se réveille>la",
+     "parse": true
+    },
+    {
+     "texte": "J'ai vu l'homme avec le télescope.",
+     "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu",
+     "obtenu": "RSN1|instrument=avec le télescope>vu;moyen=avec le télescope>vu;patient=l'homme avec le télescope>vu",
+     "parse": true
+    },
+    {
+     "texte": "La femme a vu l'homme dans le parc.",
+     "attendu": "RSN1|agent=la femme>vu;lieu=dans le parc>vu;patient=l'homme>femme;predicat=a vu>femme",
+     "obtenu": "RSN1|agent=la femme>a;lieu=dans le parc>a;patient=l'homme>femme;predicat=a>femme;predicat=a>femme",
+     "parse": true
+    }
+   ]
+  }
+ },
+ "controles_negatifs": [
+  "grammaire refuse 9 chaînes malformées (préfixe, champs vides, double ;, newline avant fin, texte après fin)",
+  "greedy standard a déjà parse 61/61 et exact 9/61 ; la contrainte ne peut pas améliorer le contenu sémantique"
+ ],
+ "verdict": "NÉGATIF : le décodage contraint garde parse 100 % mais perd 1 exact (8/61 vs 9/61) et baisse le F1 (0,373 vs 0,431) ; le beam largeur 2 reste à 8/61 (F1 0,378) et coûte ~2× plus longtemps. La grammaire sécurise la syntaxe (déjà acquise par le modèle) sans améliorer le sens."
+}

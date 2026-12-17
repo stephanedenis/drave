@@ -334,4 +334,155 @@ else
   echo "  ⚠️ binaire Rust absent : les refus Rust sont sautés"
 fi
 
-echo "PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute les blocs en Rust (parité octet pour octet)"
+echo "=== 12. le bloc preuve dans le moteur (N6.6f) ==="
+python3 - "$T" <<'PY' || exit 2
+import hashlib, json, pathlib, sys
+sys.path.insert(0, '.')
+from tools import drvm
+T = pathlib.Path(sys.argv[1])
+d = json.load(open('tools/tests/cic/corpus_dor_cic_v1.json', encoding='utf-8'))
+ok = next(e for e in d['entrees'] if e['nom'] == 'eq(2,2)')
+p = {k: ok[k] for k in ('preuve_hex', 'type_hex', 'empreinte')}
+(T / 'preuve-ok.json').write_text(json.dumps(p, ensure_ascii=False), encoding='utf-8')
+a = dict(p); b = bytearray.fromhex(a['preuve_hex']); b[0] ^= 1; a['preuve_hex'] = b.hex()
+(T / 'preuve-alt.json').write_text(json.dumps(a, ensure_ascii=False), encoding='utf-8')
+(T / 'preuve-mal.json').write_text(json.dumps({'preuve_hex': 'zz', 'type_hex': '', 'empreinte': ''}))
+(T / 'preuve-cle.json').write_text(json.dumps({**p, 'extra': 1}))
+rsn = {"schema": "RSN", "version": 0,
+       "ports": [{"nom": "sens", "type": "rsn", "bloc": "identite"}],
+       "blocs": [{"id": "identite", "kind": "identite"}, {"id": "flou", "kind": "flou"},
+                 {"id": "preuve", "kind": "preuve"}]}
+m = {"format": "DRVM", "version": 0, "model": {"name": "rsn-preuve-test"},
+     "graph": {"blocks": [{"id": "b0", "kind": "input", "inputs": [], "outputs": []}],
+               "regions": [{"id": "r0", "blocks": ["b0"]}], "routes": [], "heads": [],
+               "thought": None, "bridge": None},
+     "execution": {"activation": "DRVF", "placement": "local"}, "rsn": rsn,
+     "tensors": [{"name": "b0.w", "bloc": "b0", "dtype": "f32", "shape": [1],
+                  "offset": 0, "nbytes": 4, "quant": None, "sparsity": 0.0}]}
+mj = drvm._canonique(m)
+mj_pad = mj + b"\0" * (drvm._aligne(len(mj)) - len(mj))
+payload = b"\x00\x00\x80\x3f"
+header = drvm.HEADER.pack(
+    drvm.MAGIC, drvm.VERSION, drvm.HEADER.size,
+    len(mj), drvm.HEADER.size + len(mj_pad), drvm.HEADER.size + len(mj_pad) + len(payload),
+    hashlib.sha256(mj).digest(), hashlib.sha256(payload).digest())
+(T / 'rsn-preuve.drvm').write_bytes(header + mj_pad + payload)
+with drvm.read_drvm(T / 'rsn-preuve.drvm') as f:
+    assert f.manifest['rsn'] == rsn
+PY
+python3 tools/rsn_blocs.py --preuve "$T/preuve-ok.json" > "$T/py-preuve.json" 2> "$T/py-preuve.err" \
+  || { echo "  ❌ Python refuse une preuve valide"; cat "$T/py-preuve.err"; exit 1; }
+python3 tools/drvm_infere.py --rsn-preuve "$T/preuve-ok.json" --json > "$T/engine-preuve.json" \
+  2> "$T/engine-preuve.err" || { echo "  ❌ le moteur refuse une preuve valide"; cat "$T/engine-preuve.err"; exit 1; }
+python3 tools/drvm_infere.py --rsn-preuve "$T/preuve-alt.json" --json > "$T/engine-alt.json" \
+  2> "$T/engine-alt.err" || { echo "  ❌ le moteur plante sur une preuve altérée"; cat "$T/engine-alt.err"; exit 1; }
+python3 tools/drvm_infere.py --rsn-preuve "$T/preuve-mal.json" --json > "$T/engine-mal.json" \
+  2> "$T/engine-mal.err" || { echo "  ❌ le moteur plante sur une preuve malformée"; cat "$T/engine-mal.err"; exit 1; }
+python3 tools/rsn_blocs.py --preuve "$T/preuve-cle.json" > /dev/null 2> "$T/preuve-cle.err"; code=$?
+[ "$code" -eq 3 ] && grep -q "REFUS RSN : PREUVE_CLE" "$T/preuve-cle.err" \
+  || { echo "  ❌ clé inconnue non refusée PREUVE_CLE (code $code)"; cat "$T/preuve-cle.err"; exit 1; }
+engine --rsn-fichier "$T/art1.txt" --rsn-blocs identite,flou,preuve \
+  --preuve-fichier "$T/preuve-ok.json" --json > "$T/compose-preuve.json" 2> "$T/compose-preuve.err" \
+  || { echo "  ❌ composition identite,flou,preuve échoue"; cat "$T/compose-preuve.err"; exit 1; }
+engine --rsn-fichier "$T/art1.txt" --rsn-blocs identite,flou,preuve --json \
+  > /dev/null 2> "$T/compose-sans-preuve.err"; code=$?
+[ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_ENTREE (clé absente : preuve)" "$T/compose-sans-preuve.err" \
+  || { echo "  ❌ preuve manquante non refusée RSN_ENTREE (code $code)"; cat "$T/compose-sans-preuve.err"; exit 1; }
+python3 - "$T" <<'PY' || exit 1
+import json, pathlib, sys
+T = pathlib.Path(sys.argv[1])
+py = json.loads((T / 'py-preuve.json').read_text(encoding='utf-8'))
+eng = json.loads((T / 'engine-preuve.json').read_text(encoding='utf-8'))
+alt = json.loads((T / 'engine-alt.json').read_text(encoding='utf-8'))
+mal = json.loads((T / 'engine-mal.json').read_text(encoding='utf-8'))
+assert py['preuve']['verdict'] == 'accepte' and py['preuve']['code'] == 'OK', py
+assert eng['preuve'] == py['preuve'], (eng['preuve'], py['preuve'])
+assert alt['preuve']['verdict'] != 'accepte', alt
+assert mal['preuve'] == {'verdict': 'refus', 'code': 'PREUVE_ENTREE', 'rsn_valide': False}, mal
+base = json.loads((T / 'exec1.json').read_text(encoding='utf-8'))
+comp = json.loads((T / 'compose-preuve.json').read_text(encoding='utf-8'))
+assert comp['document'] == base['document'], 'document modifié par le bloc preuve'
+assert comp['preuve']['verdict'] == 'accepte' and comp['preuve']['rsn_valide'] is True
+assert comp['preuve']['rsn_sha256'] == comp['document']['sha256']
+assert [b['kind'] for b in comp['trace']['blocs']] == ['identite', 'flou', 'preuve']
+assert comp['trace']['blocs'][-1]['sortie']['verdict'] == 'accepte'
+print('  ✅ preuve Python == bloc séparé : valide accepte, altérée rejetée, malformée PREUVE_ENTREE, clé inconnue PREUVE_CLE (code 3)')
+print('  ✅ composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié par sha256')
+PY
+if [ -x "$RUST_BIN" ]; then
+  "$RUST_BIN" --drvm-inspect "$T/rsn-preuve.drvm" > /dev/null 2> "$T/rust-rsn-preuve.err" \
+    || { echo "  ❌ Rust refuse un manifeste rsn avec le bloc preuve"; cat "$T/rust-rsn-preuve.err"; exit 1; }
+  "$RUST_BIN" --rsn-preuve "$T/preuve-ok.json" > "$T/rs-preuve-ok.json" 2> "$T/rs-preuve-ok.err" \
+    || { echo "  ❌ Rust --rsn-preuve refuse une preuve valide"; cat "$T/rs-preuve-ok.err"; exit 1; }
+  "$RUST_BIN" --rsn-preuve "$T/preuve-alt.json" > "$T/rs-preuve-alt.json" 2> "$T/rs-preuve-alt.err" \
+    || { echo "  ❌ Rust --rsn-preuve plante sur une preuve altérée"; cat "$T/rs-preuve-alt.err"; exit 1; }
+  "$RUST_BIN" --rsn-preuve "$T/preuve-mal.json" > "$T/rs-preuve-mal.json" 2> "$T/rs-preuve-mal.err" \
+    || { echo "  ❌ Rust --rsn-preuve plante sur une preuve malformée"; cat "$T/rs-preuve-mal.err"; exit 1; }
+  "$RUST_BIN" --rsn-preuve "$T/preuve-cle.json" > /dev/null 2> "$T/rs-preuve-cle.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "REFUS RSN : PREUVE_CLE" "$T/rs-preuve-cle.err" \
+    || { echo "  ❌ Rust : clé inconnue non refusée PREUVE_CLE (code $code)"; cat "$T/rs-preuve-cle.err"; exit 1; }
+  python3 - "$T" <<'PY' || exit 1
+import json, pathlib, sys
+T = pathlib.Path(sys.argv[1])
+py = json.loads((T / 'py-preuve.json').read_text(encoding='utf-8'))
+rr = json.loads((T / 'rs-preuve-ok.json').read_text(encoding='utf-8'))
+assert rr['preuve'] == py['preuve'], (rr['preuve'], py['preuve'])
+assert rr['trace'] == py['trace'], (rr['trace'], py['trace'])
+alt = json.loads((T / 'rs-preuve-alt.json').read_text(encoding='utf-8'))
+assert alt['preuve']['verdict'] != 'accepte'
+assert alt['preuve'] == json.loads((T / 'engine-alt.json').read_text(encoding='utf-8'))['preuve']
+mal = json.loads((T / 'rs-preuve-mal.json').read_text(encoding='utf-8'))
+assert mal['preuve'] == {'verdict': 'refus', 'code': 'PREUVE_ENTREE', 'rsn_valide': False}, mal
+print('  ✅ Rust --rsn-preuve : valide accepte, altérée rejetée, malformée PREUVE_ENTREE, clé PREUVE_CLE (parité Python)')
+PY
+  python3 - "$T" <<'PY' || exit 2
+import json, pathlib, sys
+sys.path.insert(0, '.')
+from tools.rsn_blocs import executer_sur_entree
+from tools.rsn_codec import canonique
+T = pathlib.Path(sys.argv[1])
+e = json.loads((T / 'entree1.json').read_text(encoding='utf-8'))
+p = json.loads((T / 'preuve-ok.json').read_text(encoding='utf-8'))
+e['preuve'] = p
+(T / 'entree1-preuve.json').write_text(json.dumps(e, ensure_ascii=False), encoding='utf-8')
+r = executer_sur_entree(e, ['identite', 'flou', 'preuve'])
+(T / 'py-comp-preuve.json').write_text(json.dumps(r['trace'], ensure_ascii=False), encoding='utf-8')
+(T / 'py-comp-preuve.canon').write_text(canonique(r['doc']) + '\n', encoding='utf-8')
+out = r['sorties']['preuve']
+assert out['verdict'] == 'accepte' and out['rsn_valide'] is True
+assert out['rsn_sha256'] == r['doc']['sha256']
+PY
+  "$RUST_BIN" --rsn-entree "$T/entree1-preuve.json" --rsn-blocs identite,flou,preuve \
+    > "$T/rs-comp-preuve.canon" 2> "$T/rs-comp-preuve.err" \
+    || { echo "  ❌ Rust : composition identite,flou,preuve échoue"; cat "$T/rs-comp-preuve.err"; exit 1; }
+  cmp -s "$T/rs-comp-preuve.canon" "$T/py-comp-preuve.canon" \
+    || { echo "  ❌ Rust : document de composition preuve != Python"; \
+         diff -u "$T/py-comp-preuve.canon" "$T/rs-comp-preuve.canon" | head -5; exit 1; }
+  python3 - "$T" <<'PY' || exit 1
+import json, pathlib, sys
+T = pathlib.Path(sys.argv[1])
+lig = [l for l in (T / 'rs-comp-preuve.err').read_text(encoding='utf-8').splitlines()
+       if l.startswith('RSN TRACE : ')]
+assert len(lig) == 1
+tr = json.loads(lig[0].split('RSN TRACE : ', 1)[1])
+py = json.loads((T / 'py-comp-preuve.json').read_text(encoding='utf-8'))
+assert tr == py, (tr, py)
+assert [b['kind'] for b in tr['blocs']] == ['identite', 'flou', 'preuve']
+out = tr['blocs'][-1]['sortie']
+assert out['verdict'] == 'accepte' and out['rsn_valide'] is True
+doc = json.loads((T / 'rs-comp-preuve.canon').read_text(encoding='utf-8'))
+base = json.loads((T / 'py1.canon').read_text(encoding='utf-8'))
+assert doc == base, 'document modifié par le bloc preuve'
+assert out['rsn_sha256'] == doc['sha256']
+print('  ✅ Rust composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié (parité Python)')
+PY
+  "$RUST_BIN" --rsn-entree "$T/entree1.json" --rsn-blocs identite,flou,preuve \
+    > /dev/null 2> "$T/rust-preuve-sans.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "REFUS RSN : RSN_ENTREE (clé absente : preuve)" "$T/rust-preuve-sans.err" \
+    || { echo "  ❌ Rust : preuve manquante non refusée RSN_ENTREE (code $code)"; cat "$T/rust-preuve-sans.err"; exit 1; }
+  echo "  ✅ Rust : manifeste rsn avec preuve accepté ; --rsn-preuve et composition exécutés (parité Python) ; preuve manquante RSN_ENTREE"
+else
+  echo "  ⚠️ binaire Rust absent : les cas preuve Rust sont sautés"
+fi
+
+echo "PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste, exécute les blocs en Rust (parité octet pour octet) et exécute le bloc preuve en Python ET en Rust (noyau CIC porté, parité verdict/code/document/trace)"

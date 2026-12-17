@@ -404,10 +404,26 @@ impl<'a> Parseur<'a> {
                     }
                 }
                 _ => {
-                    let reste = std::str::from_utf8(&self.b[self.i..]).map_err(|_| "UTF-8 invalide")?;
-                    let ch = reste.chars().next().ok_or("fin")?;
+                    let b0 = self.b[self.i];
+                    let len = if b0 < 0x80 {
+                        1
+                    } else if b0 & 0xE0 == 0xC0 {
+                        2
+                    } else if b0 & 0xF0 == 0xE0 {
+                        3
+                    } else {
+                        4
+                    };
+                    if self.i + len > self.b.len() {
+                        return Err("UTF-8 invalide".into());
+                    }
+                    let ch = std::str::from_utf8(&self.b[self.i..self.i + len])
+                        .map_err(|_| "UTF-8 invalide")?
+                        .chars()
+                        .next()
+                        .ok_or("fin")?;
                     s.push(ch);
-                    self.i += ch.len_utf8();
+                    self.i += len;
                 }
             }
         }
@@ -540,6 +556,173 @@ pub fn valider_document(texte: &str) -> Result<(Vec<(String, u64)>, String, Vec<
         e.dedup();
         Err(e)
     }
+}
+
+// ── Vérification fidèle de `tools/rsn_codec.py:verifier` (bloc `preuve`) ────────────
+
+fn canonique_json(v: &Json) -> String {
+    match v {
+        Json::Null => "null".into(),
+        Json::Bool(b) => if *b { "true".into() } else { "false".into() },
+        Json::Num(x) => {
+            if x.is_finite() && x.fract() == 0.0 && x.abs() < 1e16 {
+                format!("{}", *x as i64)
+            } else {
+                format!("{}", x)
+            }
+        }
+        Json::Str(s) => format!("\"{}\"", echappe(s)),
+        Json::Arr(a) => {
+            let xs: Vec<String> = a.iter().map(canonique_json).collect();
+            format!("[{}]", xs.join(","))
+        }
+        Json::Obj(o) => {
+            let mut v = o.clone();
+            v.sort_by(|a, b| a.0.cmp(&b.0));
+            let xs: Vec<String> = v
+                .iter()
+                .map(|(k, val)| format!("\"{}\":{}", echappe(k), canonique_json(val)))
+                .collect();
+            format!("{{{}}}", xs.join(","))
+        }
+    }
+}
+
+fn est_symbole_rsn(s: &str) -> bool {
+    PREMIERS.iter().any(|(sym, _)| *sym == s)
+}
+
+/// Les refus du codec, dans l'ordre et avec les codes de `rsn_codec.verifier(doc)`.
+/// Une liste vide = le document est valide.
+pub fn verifier_json(doc: &Json) -> Vec<String> {
+    let obj = match doc {
+        Json::Obj(o) => o,
+        _ => return vec!["RSN_FORMAT".into()],
+    };
+    let mut e: Vec<String> = Vec::new();
+    match champ(obj, "format") {
+        Some(Json::Str(s)) if s == "RSN" => {}
+        _ => e.push("RSN_FORMAT".into()),
+    }
+    match champ(obj, "version") {
+        Some(Json::Num(v)) if *v == 0.0 => {}
+        _ => e.push("RSN_VERSION".into()),
+    }
+    let cles: Vec<&str> = obj.iter().map(|(k, _)| k.as_str()).collect();
+    let attendues = ["format", "version", "corps", "annotation", "identites", "sha256"];
+    if cles.iter().any(|k| !attendues.contains(k)) {
+        e.push("RSN_CLE".into());
+    }
+    if attendues.iter().any(|k| !cles.contains(k)) {
+        e.push("RSN_CLE".into());
+    }
+    let corps = match champ(obj, "corps") {
+        Some(Json::Obj(o)) => o,
+        _ => {
+            e.push("RSN_CLE".into());
+            return e;
+        }
+    };
+    if corps.iter().any(|(k, _)| {
+        ["annotation", "degres", "langue", "confiance", "statut_l3"].contains(&k.as_str())
+    }) {
+        e.push("RSN_FUITE".into());
+    }
+    if corps
+        .iter()
+        .any(|(k, _)| !["atomes", "ordre", "niveaux"].contains(&k.as_str()))
+    {
+        e.push("RSN_CLE".into());
+    }
+    let vide: Vec<(String, Json)> = Vec::new();
+    let atomes_obj: &[(String, Json)] = match champ(corps, "atomes") {
+        None => &vide,
+        Some(Json::Obj(o)) => o,
+        Some(_) => {
+            e.push("RSN_COMPTE".into());
+            &vide
+        }
+    };
+    let mut atomes: Vec<(String, u64)> = Vec::new();
+    for (s, n) in atomes_obj {
+        if !est_symbole_rsn(s) {
+            e.push("RSN_ATOME".into());
+        }
+        match n {
+            Json::Num(x) if !x.is_finite() => e.push("RSN_COMPTE".into()),
+            Json::Num(x) if x.fract() != 0.0 => e.push("RSN_FLOTTANT".into()),
+            Json::Num(x) if *x < 0.0 => e.push("RSN_COMPTE".into()),
+            Json::Num(x) => atomes.push((s.clone(), *x as u64)),
+            _ => e.push("RSN_COMPTE".into()),
+        }
+    }
+    let ordre = match champ(corps, "ordre") {
+        Some(Json::Str(s)) => Some(s.as_str()),
+        _ => None,
+    };
+    let ordre_valide = match ordre {
+        Some(s) => s
+            .chars()
+            .all(|c| c == '·' || est_symbole_rsn(&c.to_string())),
+        None => false,
+    };
+    if !ordre_valide {
+        e.push("RSN_ORDRE".into());
+    }
+    let niveaux: Option<Vec<&str>> = match champ(corps, "niveaux") {
+        Some(Json::Arr(a)) => {
+            let mut v = Vec::new();
+            let mut ok = true;
+            for x in a {
+                if let Json::Str(s) = x {
+                    v.push(s.as_str());
+                } else {
+                    ok = false;
+                    break;
+                }
+            }
+            if ok {
+                Some(v)
+            } else {
+                None
+            }
+        }
+        _ => None,
+    };
+    match (niveaux, ordre) {
+        (None, _) => e.push("RSN_NIVEAUX".into()),
+        (Some(v), Some(o)) if v.len() != o.chars().count() => e.push("RSN_NIVEAUX".into()),
+        _ => {}
+    }
+    if e.is_empty() {
+        let h = crate::sha256::hex_digest(canonique_json(&Json::Obj(corps.clone())).as_bytes());
+        let id_ = match champ(obj, "identites") {
+            Some(Json::Obj(o)) => Some(o.as_slice()),
+            _ => None,
+        };
+        let id_hash = id_.and_then(|o| match champ(o, "hash") {
+            Some(Json::Str(s)) => Some(s.as_str()),
+            _ => None,
+        });
+        let sha_doc = match champ(obj, "sha256") {
+            Some(Json::Str(s)) => Some(s.as_str()),
+            _ => None,
+        };
+        if id_hash != Some(h.as_str()) || sha_doc != Some(h.as_str()) {
+            e.push("RSN_HASH".into());
+        }
+        let id_prod = id_.and_then(|o| match champ(o, "produit") {
+            Some(Json::Str(s)) => Some(s.as_str()),
+            _ => None,
+        });
+        match (id_prod, produit(&atomes)) {
+            (Some(p), Some(rp)) if p == rp => {}
+            _ => e.push("RSN_PRODUIT".into()),
+        }
+    }
+    e.sort();
+    e.dedup();
+    e
 }
 
 #[cfg(test)]

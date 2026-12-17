@@ -1,0 +1,8068 @@
+{
+ "schema": "drave.n2-plongement-probe",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N — N2 plongement neuronal (probe légère sur états poolés q28)",
+ "dispositif": {
+  "modele": "drave-n0 q28 (NativeModel, octets, d_model=896, thought=896, rsn=120)",
+  "etats": "thought (896) et rsn/head_rsn (120), pooling dernier ou moyenne des positions réelles",
+  "probe_ridge": "projection linéaire source→cible, ridge fermé avec intercept, λ choisi sur validation (val naturel / val synthétique) par MRR",
+  "probe_mlp": "MLP 1 couche cachée ReLU (H=256), MSE, Adam lr=1e-3 wd=1e-4, arrêt anticipé (patience 8, 60 époques max), entrées standardisées",
+  "score": "cosinus entre requête projetée et document cible (comparable au cosinus natif et TF-IDF) ; score euclidien négatif en contrôle",
+  "metriques": "top-1, top-5, MRR ; hasard analytique ; 20 permutations des étiquettes de test (graine 0) ; contrôle des cibles d'entraînement permutées (ridge: 5 tirages, MLP: 1 tirage)",
+  "splits": {
+   "naturel": "work/n1-neural/corpus_naturel/train.jsonl (source train.txt) et val.jsonl (val.txt) ; test = corpus_naturel/test.jsonl (test.txt) et test_reel_64.jsonl, tenus à part",
+   "synthetique_gold": "work/n1-neural/corpus_grand/train.jsonl et val.jsonl décontaminés des faits/textes gold et holdout ; gold et holdout intégralement tenus à part"
+  },
+  "controles": "hasard analytique, permutations des étiquettes de test, cibles d'entraînement permutées, baseline TF-IDF, cosinus natif recalculé",
+  "tirages_perm": 20,
+  "graine": 0
+ },
+ "decontamination": {
+  "naturel_train": {
+   "lignes_vues": 2000,
+   "exclues": 0,
+   "n": 2000
+  },
+  "naturel_val": {
+   "lignes_vues": 300,
+   "exclues": 0,
+   "n": 300
+  },
+  "synthetique_train": {
+   "lignes_vues": 1557,
+   "lignes_exclues_texte": 0,
+   "lignes_exclues_fait": 23,
+   "requetes_exclues_fuite": 19,
+   "questions_exclues_fuite": 34,
+   "n_requete": 1500,
+   "n_question": 1500
+  },
+  "synthetique_val": {
+   "lignes_vues": 318,
+   "lignes_exclues_texte": 0,
+   "lignes_exclues_fait": 4,
+   "requetes_exclues_fuite": 3,
+   "questions_exclues_fuite": 14,
+   "n_requete": 300,
+   "n_question": 300
+  },
+  "faits_interdits_gold": 34,
+  "faits_interdits_holdout": 30,
+  "textes_interdits": 878
+ },
+ "donnees": {
+  "n_textes_uniques": 9103,
+  "paires_train": {
+   "naturel": 2000,
+   "synthetique_requete": 1500,
+   "synthetique_question": 1500
+  },
+  "paires_val": {
+   "naturel": 300,
+   "synthetique_requete": 300,
+   "synthetique_question": 300
+  },
+  "taches": {
+   "gold_requete_rsn_fait": {
+    "n_requetes": 25,
+    "n_docs": 34
+   },
+   "gold_question_fait": {
+    "n_requetes": 21,
+    "n_docs": 34
+   },
+   "reel61_texte_rsn": {
+    "n_requetes": 61,
+    "n_docs": 61
+   },
+   "naturel300_texte_rsn": {
+    "n_requetes": 300,
+    "n_docs": 300
+   },
+   "holdout_question_fait": {
+    "n_requetes": 18,
+    "n_docs": 30
+   }
+  }
+ },
+ "baseline_tfidf": {
+  "gold_requete_rsn_fait": {
+   "methode": "tfidf_mots",
+   "n": 25,
+   "m": 34,
+   "top1": 0.08,
+   "top5": 0.6,
+   "mrr": 0.3462,
+   "hasard": {
+    "n": 25,
+    "m": 34,
+    "top1": 0.0329,
+    "top5": 0.1619,
+    "mrr": 0.1288
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.04,
+    "top1_ecart_type": 0.0335,
+    "top5": 0.174,
+    "top5_ecart_type": 0.0623,
+    "mrr": 0.1364,
+    "mrr_ecart_type": 0.037
+   }
+  },
+  "gold_question_fait": {
+   "methode": "tfidf_mots",
+   "n": 21,
+   "m": 34,
+   "top1": 0.0,
+   "top5": 0.8571,
+   "mrr": 0.3088,
+   "hasard": {
+    "n": 21,
+    "m": 34,
+    "top1": 0.0308,
+    "top5": 0.1532,
+    "mrr": 0.1244
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0381,
+    "top1_ecart_type": 0.0323,
+    "top5": 0.1714,
+    "top5_ecart_type": 0.0896,
+    "mrr": 0.1328,
+    "mrr_ecart_type": 0.0421
+   }
+  },
+  "reel61_texte_rsn": {
+   "methode": "tfidf_mots",
+   "n": 61,
+   "m": 61,
+   "top1": 0.9836,
+   "top5": 1.0,
+   "mrr": 0.9918,
+   "hasard": {
+    "n": 61,
+    "m": 61,
+    "top1": 0.0164,
+    "top5": 0.082,
+    "mrr": 0.077
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0156,
+    "top1_ecart_type": 0.0176,
+    "top5": 0.0697,
+    "top5_ecart_type": 0.0311,
+    "mrr": 0.0735,
+    "mrr_ecart_type": 0.0184
+   }
+  },
+  "naturel300_texte_rsn": {
+   "methode": "tfidf_mots",
+   "n": 300,
+   "m": 300,
+   "top1": 1.0,
+   "top5": 1.0,
+   "mrr": 1.0,
+   "hasard": {
+    "n": 300,
+    "m": 300,
+    "top1": 0.0033,
+    "top5": 0.0167,
+    "mrr": 0.0209
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0032,
+    "top1_ecart_type": 0.004,
+    "top5": 0.0168,
+    "top5_ecart_type": 0.0059,
+    "mrr": 0.0211,
+    "mrr_ecart_type": 0.0044
+   }
+  },
+  "holdout_question_fait": {
+   "methode": "tfidf_mots",
+   "n": 18,
+   "m": 30,
+   "top1": 0.0,
+   "top5": 0.8333,
+   "mrr": 0.2792,
+   "hasard": {
+    "n": 18,
+    "m": 30,
+    "top1": 0.0463,
+    "top5": 0.2214,
+    "mrr": 0.161
+   },
+   "permute": {
+    "tirages": 20,
+    "graine": 0,
+    "top1": 0.0389,
+    "top1_ecart_type": 0.053,
+    "top5": 0.1944,
+    "top5_ecart_type": 0.1002,
+    "mrr": 0.1502,
+    "mrr_ecart_type": 0.0528
+   }
+  }
+ },
+ "resultats": {
+  "q28_base": {
+   "thought_dernier": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.28,
+      "top5": 0.8,
+      "mrr": 0.5063,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.042,
+       "top1_ecart_type": 0.0368,
+       "top5": 0.15,
+       "top5_ecart_type": 0.0504,
+       "mrr": 0.1315,
+       "mrr_ecart_type": 0.0338
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0476,
+      "top5": 0.1429,
+      "mrr": 0.1339,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0286,
+       "top1_ecart_type": 0.0278,
+       "top5": 0.1476,
+       "top5_ecart_type": 0.0705,
+       "mrr": 0.1214,
+       "mrr_ecart_type": 0.0303
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0328,
+      "top5": 0.1311,
+      "mrr": 0.1088,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0156,
+       "top1_ecart_type": 0.011,
+       "top5": 0.0869,
+       "top5_ecart_type": 0.028,
+       "mrr": 0.0771,
+       "mrr_ecart_type": 0.0099
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.01,
+      "top5": 0.0267,
+      "mrr": 0.0307,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0028,
+       "top1_ecart_type": 0.0019,
+       "top5": 0.0183,
+       "top5_ecart_type": 0.0051,
+       "mrr": 0.0213,
+       "mrr_ecart_type": 0.0025
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.1667,
+      "top5": 0.2778,
+      "mrr": 0.2351,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0611,
+       "top1_ecart_type": 0.0631,
+       "top5": 0.2472,
+       "top5_ecart_type": 0.0869,
+       "mrr": 0.1815,
+       "mrr_ecart_type": 0.0588
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1000.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0267,
+       "mrr": 0.0282
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0656,
+       "top5": 0.1803,
+       "mrr": 0.1368,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0156,
+        "top1_ecart_type": 0.0168,
+        "top5": 0.0787,
+        "top5_ecart_type": 0.0246,
+        "mrr": 0.0778,
+        "mrr_ecart_type": 0.0152
+       },
+       "score_euclidien": {
+        "top1": 0.0984,
+        "top5": 0.1803,
+        "mrr": 0.1517
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0131,
+       "top1_ecart_type": 0.0123,
+       "top5": 0.0787,
+       "top5_ecart_type": 0.0066,
+       "mrr": 0.0705,
+       "mrr_ecart_type": 0.0079,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1000.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0267,
+       "mrr": 0.0282
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.02,
+       "mrr": 0.0255,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0033,
+        "top1_ecart_type": 0.0026,
+        "top5": 0.0162,
+        "top5_ecart_type": 0.005,
+        "mrr": 0.021,
+        "mrr_ecart_type": 0.0019
+       },
+       "score_euclidien": {
+        "top1": 0.0067,
+        "top5": 0.02,
+        "mrr": 0.0279
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0021,
+       "top5": 0.0153,
+       "top5_ecart_type": 0.0016,
+       "mrr": 0.0206,
+       "mrr_ecart_type": 0.0018,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.2567,
+       "top5": 0.55,
+       "mrr": 0.391
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.24,
+       "top5": 0.72,
+       "mrr": 0.4632,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.046,
+        "top1_ecart_type": 0.0405,
+        "top5": 0.18,
+        "top5_ecart_type": 0.0559,
+        "mrr": 0.1414,
+        "mrr_ecart_type": 0.0268
+       },
+       "score_euclidien": {
+        "top1": 0.28,
+        "top5": 0.76,
+        "mrr": 0.4788
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.024,
+       "top1_ecart_type": 0.0196,
+       "top5": 0.2,
+       "top5_ecart_type": 0.0669,
+       "mrr": 0.1349,
+       "mrr_ecart_type": 0.0317,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.3033,
+       "top5": 0.6533,
+       "mrr": 0.4607
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2857,
+       "top5": 0.7143,
+       "mrr": 0.4563,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0454,
+        "top5": 0.2,
+        "top5_ecart_type": 0.0923,
+        "mrr": 0.1368,
+        "mrr_ecart_type": 0.0541
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.7143,
+        "mrr": 0.4557
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0571,
+       "top1_ecart_type": 0.0467,
+       "top5": 0.1905,
+       "top5_ecart_type": 0.0904,
+       "mrr": 0.1552,
+       "mrr_ecart_type": 0.0459,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.3033,
+       "top5": 0.6533,
+       "mrr": 0.4607
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.3333,
+       "top5": 0.6667,
+       "mrr": 0.4793,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0528,
+        "top1_ecart_type": 0.048,
+        "top5": 0.2056,
+        "top5_ecart_type": 0.0948,
+        "mrr": 0.16,
+        "mrr_ecart_type": 0.0531
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.6667,
+        "mrr": 0.4786
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0444,
+       "top1_ecart_type": 0.0648,
+       "top5": 0.2444,
+       "top5_ecart_type": 0.1144,
+       "mrr": 0.1567,
+       "mrr_ecart_type": 0.0575,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 1,
+       "val_mse": 29.6864
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.1148,
+       "mrr": 0.0849,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.018,
+        "top1_ecart_type": 0.0126,
+        "top5": 0.0877,
+        "top5_ecart_type": 0.0149,
+        "mrr": 0.0791,
+        "mrr_ecart_type": 0.0094
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.1148,
+        "mrr": 0.0861
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.082,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0782,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 1,
+       "val_mse": 29.6864
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0267,
+       "mrr": 0.0218,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0032,
+        "top1_ecart_type": 0.002,
+        "top5": 0.0162,
+        "top5_ecart_type": 0.0044,
+        "mrr": 0.0208,
+        "mrr_ecart_type": 0.0014
+       },
+       "score_euclidien": {
+        "top1": 0.0033,
+        "top5": 0.0267,
+        "mrr": 0.0224
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0167,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0212,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 17,
+       "val_mse": 0.3815
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.28,
+       "top5": 0.68,
+       "mrr": 0.4578,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.042,
+        "top1_ecart_type": 0.0322,
+        "top5": 0.158,
+        "top5_ecart_type": 0.0529,
+        "mrr": 0.1347,
+        "mrr_ecart_type": 0.0291
+       },
+       "score_euclidien": {
+        "top1": 0.2,
+        "top5": 0.68,
+        "mrr": 0.418
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.04,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1415,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 9,
+       "val_mse": 3957.573
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0952,
+       "top5": 0.619,
+       "mrr": 0.3013,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0357,
+        "top1_ecart_type": 0.0395,
+        "top5": 0.1571,
+        "top5_ecart_type": 0.0929,
+        "mrr": 0.1274,
+        "mrr_ecart_type": 0.0467
+       },
+       "score_euclidien": {
+        "top1": 0.1429,
+        "top5": 0.5714,
+        "mrr": 0.3192
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0476,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1429,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1346,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 9,
+       "val_mse": 3957.573
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2222,
+       "top5": 0.6667,
+       "mrr": 0.3708,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0528,
+        "top1_ecart_type": 0.048,
+        "top5": 0.225,
+        "top5_ecart_type": 0.1061,
+        "mrr": 0.1641,
+        "mrr_ecart_type": 0.056
+       },
+       "score_euclidien": {
+        "top1": 0.1667,
+        "top5": 0.6667,
+        "mrr": 0.3484
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.3333,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.2046,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "thought_moyenne": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.08,
+      "top5": 0.32,
+      "mrr": 0.2141,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.038,
+       "top1_ecart_type": 0.0322,
+       "top5": 0.18,
+       "top5_ecart_type": 0.0721,
+       "mrr": 0.1341,
+       "mrr_ecart_type": 0.037
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0952,
+      "top5": 0.2857,
+      "mrr": 0.2065,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0357,
+       "top1_ecart_type": 0.0449,
+       "top5": 0.1548,
+       "top5_ecart_type": 0.0736,
+       "mrr": 0.1305,
+       "mrr_ecart_type": 0.0433
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.1639,
+      "top5": 0.4098,
+      "mrr": 0.2827,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.009,
+       "top1_ecart_type": 0.011,
+       "top5": 0.0836,
+       "top5_ecart_type": 0.0225,
+       "mrr": 0.0741,
+       "mrr_ecart_type": 0.0116
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.08,
+      "top5": 0.16,
+      "mrr": 0.1298,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.004,
+       "top1_ecart_type": 0.0027,
+       "top5": 0.016,
+       "top5_ecart_type": 0.0057,
+       "mrr": 0.0211,
+       "mrr_ecart_type": 0.0028
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.0556,
+      "top5": 0.2778,
+      "mrr": 0.2163,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0611,
+       "top1_ecart_type": 0.0606,
+       "top5": 0.2361,
+       "top5_ecart_type": 0.0911,
+       "mrr": 0.1714,
+       "mrr_ecart_type": 0.0557
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.58,
+       "top5": 0.7367,
+       "mrr": 0.6522
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.7377,
+       "top5": 0.9344,
+       "mrr": 0.8253,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0156,
+        "top1_ecart_type": 0.0168,
+        "top5": 0.0803,
+        "top5_ecart_type": 0.037,
+        "mrr": 0.0755,
+        "mrr_ecart_type": 0.0191
+       },
+       "score_euclidien": {
+        "top1": 0.7213,
+        "top5": 0.9344,
+        "mrr": 0.8072
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0262,
+       "top1_ecart_type": 0.0222,
+       "top5": 0.0885,
+       "top5_ecart_type": 0.0266,
+       "mrr": 0.0873,
+       "mrr_ecart_type": 0.0241,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.58,
+       "top5": 0.7367,
+       "mrr": 0.6522
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.59,
+       "top5": 0.73,
+       "mrr": 0.6587,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0038,
+        "top1_ecart_type": 0.0043,
+        "top5": 0.017,
+        "top5_ecart_type": 0.0076,
+        "mrr": 0.0213,
+        "mrr_ecart_type": 0.0049
+       },
+       "score_euclidien": {
+        "top1": 0.5833,
+        "top5": 0.7333,
+        "mrr": 0.6569
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.006,
+       "top1_ecart_type": 0.0025,
+       "top5": 0.018,
+       "top5_ecart_type": 0.005,
+       "mrr": 0.0223,
+       "mrr_ecart_type": 0.0026,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.2367,
+       "top5": 0.5367,
+       "mrr": 0.3804
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.4,
+       "top5": 0.72,
+       "mrr": 0.5676,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.026,
+        "top1_ecart_type": 0.0291,
+        "top5": 0.13,
+        "top5_ecart_type": 0.055,
+        "mrr": 0.1116,
+        "mrr_ecart_type": 0.0317
+       },
+       "score_euclidien": {
+        "top1": 0.44,
+        "top5": 0.76,
+        "mrr": 0.5924
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.08,
+       "top5_ecart_type": 0.0438,
+       "mrr": 0.0891,
+       "mrr_ecart_type": 0.0121,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2667,
+       "top5": 0.5367,
+       "mrr": 0.3949
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2857,
+       "top5": 0.6667,
+       "mrr": 0.452,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0286,
+        "top1_ecart_type": 0.035,
+        "top5": 0.1571,
+        "top5_ecart_type": 0.0784,
+        "mrr": 0.1234,
+        "mrr_ecart_type": 0.046
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.7619,
+        "mrr": 0.474
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.019,
+       "top1_ecart_type": 0.0233,
+       "top5": 0.1619,
+       "top5_ecart_type": 0.0646,
+       "mrr": 0.1255,
+       "mrr_ecart_type": 0.0228,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2667,
+       "top5": 0.5367,
+       "mrr": 0.3949
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.5,
+       "top5": 0.7778,
+       "mrr": 0.6324,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0689,
+        "top5": 0.2028,
+        "top5_ecart_type": 0.1029,
+        "mrr": 0.1537,
+        "mrr_ecart_type": 0.0726
+       },
+       "score_euclidien": {
+        "top1": 0.4444,
+        "top5": 0.7778,
+        "mrr": 0.594
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0667,
+       "top1_ecart_type": 0.0222,
+       "top5": 0.2222,
+       "top5_ecart_type": 0.0861,
+       "mrr": 0.1696,
+       "mrr_ecart_type": 0.0251,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 50,
+       "val_mse": 0.0148
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.5082,
+       "top5": 0.8033,
+       "mrr": 0.6336,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0164,
+        "top1_ecart_type": 0.0156,
+        "top5": 0.068,
+        "top5_ecart_type": 0.0402,
+        "mrr": 0.0739,
+        "mrr_ecart_type": 0.0196
+       },
+       "score_euclidien": {
+        "top1": 0.3934,
+        "top5": 0.7213,
+        "mrr": 0.5297
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0984,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0864,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 50,
+       "val_mse": 0.0148
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.4533,
+       "top5": 0.6533,
+       "mrr": 0.5524,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0037,
+        "top1_ecart_type": 0.0038,
+        "top5": 0.0165,
+        "top5_ecart_type": 0.0068,
+        "mrr": 0.0208,
+        "mrr_ecart_type": 0.0043
+       },
+       "score_euclidien": {
+        "top1": 0.3267,
+        "top5": 0.5233,
+        "mrr": 0.428
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0133,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0161,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 32,
+       "val_mse": 0.0134
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.32,
+       "top5": 0.76,
+       "mrr": 0.5066,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.022,
+        "top1_ecart_type": 0.0322,
+        "top5": 0.148,
+        "top5_ecart_type": 0.0913,
+        "mrr": 0.1125,
+        "mrr_ecart_type": 0.0389
+       },
+       "score_euclidien": {
+        "top1": 0.24,
+        "top5": 0.8,
+        "mrr": 0.4771
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.04,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0809,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 40,
+       "val_mse": 0.0121
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2857,
+       "top5": 0.8095,
+       "mrr": 0.4678,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0286,
+        "top1_ecart_type": 0.035,
+        "top5": 0.1714,
+        "top5_ecart_type": 0.0957,
+        "mrr": 0.1248,
+        "mrr_ecart_type": 0.0468
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.7143,
+        "mrr": 0.4949
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0476,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1905,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1277,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 40,
+       "val_mse": 0.0121
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.4444,
+       "top5": 0.7222,
+       "mrr": 0.5987,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.05,
+        "top1_ecart_type": 0.0524,
+        "top5": 0.2139,
+        "top5_ecart_type": 0.0982,
+        "mrr": 0.1602,
+        "mrr_ecart_type": 0.0597
+       },
+       "score_euclidien": {
+        "top1": 0.3889,
+        "top5": 0.7222,
+        "mrr": 0.5465
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1667,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1431,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "rsn_dernier": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.36,
+      "top5": 0.72,
+      "mrr": 0.5474,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.042,
+       "top1_ecart_type": 0.0296,
+       "top5": 0.174,
+       "top5_ecart_type": 0.0661,
+       "mrr": 0.1352,
+       "mrr_ecart_type": 0.029
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0476,
+      "top5": 0.1429,
+      "mrr": 0.1423,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0286,
+       "top1_ecart_type": 0.0278,
+       "top5": 0.1476,
+       "top5_ecart_type": 0.0541,
+       "mrr": 0.1219,
+       "mrr_ecart_type": 0.0262
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.082,
+      "mrr": 0.0804,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0172,
+       "top1_ecart_type": 0.0168,
+       "top5": 0.0861,
+       "top5_ecart_type": 0.0253,
+       "mrr": 0.0766,
+       "mrr_ecart_type": 0.0142
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.02,
+      "mrr": 0.0254,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0028,
+       "top1_ecart_type": 0.0022,
+       "top5": 0.017,
+       "top5_ecart_type": 0.0063,
+       "mrr": 0.0207,
+       "mrr_ecart_type": 0.0023
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.1667,
+      "top5": 0.4444,
+      "mrr": 0.2812,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0611,
+       "top1_ecart_type": 0.0524,
+       "top5": 0.2389,
+       "top5_ecart_type": 0.088,
+       "mrr": 0.1761,
+       "mrr_ecart_type": 0.0442
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0267,
+       "mrr": 0.0254
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.1148,
+       "mrr": 0.0968,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.023,
+        "top1_ecart_type": 0.0159,
+        "top5": 0.0828,
+        "top5_ecart_type": 0.0229,
+        "mrr": 0.0795,
+        "mrr_ecart_type": 0.013
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.084
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.023,
+       "top1_ecart_type": 0.0131,
+       "top5": 0.0721,
+       "top5_ecart_type": 0.008,
+       "mrr": 0.0784,
+       "mrr_ecart_type": 0.0096,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0267,
+       "mrr": 0.0254
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0267,
+       "mrr": 0.0271,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0035,
+        "top1_ecart_type": 0.0039,
+        "top5": 0.0158,
+        "top5_ecart_type": 0.0067,
+        "mrr": 0.021,
+        "mrr_ecart_type": 0.0038
+       },
+       "score_euclidien": {
+        "top1": 0.0067,
+        "top5": 0.02,
+        "mrr": 0.0266
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.006,
+       "top1_ecart_type": 0.0057,
+       "top5": 0.0227,
+       "top5_ecart_type": 0.0053,
+       "mrr": 0.0246,
+       "mrr_ecart_type": 0.0042,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 0.1,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.1467,
+       "top5": 0.38,
+       "mrr": 0.2672
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.28,
+       "top5": 0.68,
+       "mrr": 0.4952,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.038,
+        "top1_ecart_type": 0.0346,
+        "top5": 0.19,
+        "top5_ecart_type": 0.0799,
+        "mrr": 0.1367,
+        "mrr_ecart_type": 0.0356
+       },
+       "score_euclidien": {
+        "top1": 0.16,
+        "top5": 0.68,
+        "mrr": 0.4045
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.04,
+       "top1_ecart_type": 0.0358,
+       "top5": 0.192,
+       "top5_ecart_type": 0.0392,
+       "mrr": 0.1398,
+       "mrr_ecart_type": 0.0307,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2033,
+       "top5": 0.4367,
+       "mrr": 0.3224
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1429,
+       "top5": 0.381,
+       "mrr": 0.2678,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0372,
+        "top5": 0.1619,
+        "top5_ecart_type": 0.0713,
+        "mrr": 0.1247,
+        "mrr_ecart_type": 0.036
+       },
+       "score_euclidien": {
+        "top1": 0.0952,
+        "top5": 0.2381,
+        "mrr": 0.2132
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0381,
+       "top1_ecart_type": 0.019,
+       "top5": 0.1524,
+       "top5_ecart_type": 0.0356,
+       "mrr": 0.1366,
+       "mrr_ecart_type": 0.0199,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2033,
+       "top5": 0.4367,
+       "mrr": 0.3224
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.1111,
+       "top5": 0.6111,
+       "mrr": 0.322,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0528,
+        "top1_ecart_type": 0.0447,
+        "top5": 0.2417,
+        "top5_ecart_type": 0.0918,
+        "mrr": 0.1685,
+        "mrr_ecart_type": 0.0483
+       },
+       "score_euclidien": {
+        "top1": 0.1111,
+        "top5": 0.5556,
+        "mrr": 0.3308
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1667,
+       "top5_ecart_type": 0.0609,
+       "mrr": 0.1321,
+       "mrr_ecart_type": 0.0175,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 6,
+       "val_mse": 0.1781
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0492,
+       "top5": 0.082,
+       "mrr": 0.1084,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0139,
+        "top1_ecart_type": 0.013,
+        "top5": 0.0836,
+        "top5_ecart_type": 0.0193,
+        "mrr": 0.0753,
+        "mrr_ecart_type": 0.0104
+       },
+       "score_euclidien": {
+        "top1": 0.0328,
+        "top5": 0.082,
+        "mrr": 0.0896
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0328,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0984,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.098,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 6,
+       "val_mse": 0.1781
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.02,
+       "mrr": 0.0217,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0038,
+        "top1_ecart_type": 0.0035,
+        "top5": 0.0173,
+        "top5_ecart_type": 0.0044,
+        "mrr": 0.0216,
+        "mrr_ecart_type": 0.0032
+       },
+       "score_euclidien": {
+        "top1": 0.0033,
+        "top5": 0.02,
+        "mrr": 0.0241
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0133,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.018,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 32,
+       "val_mse": 0.1289
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.28,
+       "top5": 0.64,
+       "mrr": 0.4633,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.046,
+        "top1_ecart_type": 0.0478,
+        "top5": 0.172,
+        "top5_ecart_type": 0.084,
+        "mrr": 0.1418,
+        "mrr_ecart_type": 0.0433
+       },
+       "score_euclidien": {
+        "top1": 0.12,
+        "top5": 0.64,
+        "mrr": 0.3852
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.04,
+       "top1_ecart_type": 0.0,
+       "top5": 0.24,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1656,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 38,
+       "val_mse": 0.1067
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1905,
+       "top5": 0.4286,
+       "mrr": 0.3086,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0214,
+        "top1_ecart_type": 0.0281,
+        "top5": 0.1381,
+        "top5_ecart_type": 0.0902,
+        "mrr": 0.1144,
+        "mrr_ecart_type": 0.0378
+       },
+       "score_euclidien": {
+        "top1": 0.0952,
+        "top5": 0.4286,
+        "mrr": 0.2484
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1429,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0982,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 38,
+       "val_mse": 0.1067
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.1667,
+       "top5": 0.6111,
+       "mrr": 0.3839,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0611,
+        "top1_ecart_type": 0.0524,
+        "top5": 0.2444,
+        "top5_ecart_type": 0.0754,
+        "mrr": 0.1722,
+        "mrr_ecart_type": 0.048
+       },
+       "score_euclidien": {
+        "top1": 0.2222,
+        "top5": 0.5556,
+        "mrr": 0.384
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1667,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1393,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "rsn_moyenne": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.16,
+      "top5": 0.28,
+      "mrr": 0.2635,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.028,
+       "top1_ecart_type": 0.0256,
+       "top5": 0.162,
+       "top5_ecart_type": 0.0764,
+       "mrr": 0.1283,
+       "mrr_ecart_type": 0.0354
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0952,
+      "top5": 0.3333,
+      "mrr": 0.2151,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.031,
+       "top1_ecart_type": 0.0311,
+       "top5": 0.169,
+       "top5_ecart_type": 0.0789,
+       "mrr": 0.1286,
+       "mrr_ecart_type": 0.0339
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.1311,
+      "top5": 0.5246,
+      "mrr": 0.2958,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0172,
+       "top1_ecart_type": 0.0132,
+       "top5": 0.0795,
+       "top5_ecart_type": 0.0285,
+       "mrr": 0.0788,
+       "mrr_ecart_type": 0.0139
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0933,
+      "top5": 0.1867,
+      "mrr": 0.1467,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0042,
+       "top1_ecart_type": 0.0028,
+       "top5": 0.017,
+       "top5_ecart_type": 0.0067,
+       "mrr": 0.0213,
+       "mrr_ecart_type": 0.0028
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.0,
+      "top5": 0.3333,
+      "mrr": 0.2023,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0528,
+       "top1_ecart_type": 0.0511,
+       "top5": 0.2444,
+       "top5_ecart_type": 0.106,
+       "mrr": 0.171,
+       "mrr_ecart_type": 0.0589
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.32,
+       "top5": 0.53,
+       "mrr": 0.4248
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.623,
+       "top5": 0.8689,
+       "mrr": 0.7298,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0164,
+        "top1_ecart_type": 0.018,
+        "top5": 0.0713,
+        "top5_ecart_type": 0.0255,
+        "mrr": 0.0761,
+        "mrr_ecart_type": 0.0188
+       },
+       "score_euclidien": {
+        "top1": 0.623,
+        "top5": 0.8525,
+        "mrr": 0.7365
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0197,
+       "top1_ecart_type": 0.0161,
+       "top5": 0.0951,
+       "top5_ecart_type": 0.0123,
+       "mrr": 0.0858,
+       "mrr_ecart_type": 0.009,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.32,
+       "top5": 0.53,
+       "mrr": 0.4248
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.37,
+       "top5": 0.57,
+       "mrr": 0.4647,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0038,
+        "top1_ecart_type": 0.0043,
+        "top5": 0.0172,
+        "top5_ecart_type": 0.0064,
+        "mrr": 0.0217,
+        "mrr_ecart_type": 0.0043
+       },
+       "score_euclidien": {
+        "top1": 0.39,
+        "top5": 0.5567,
+        "mrr": 0.4723
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0053,
+       "top1_ecart_type": 0.0016,
+       "top5": 0.016,
+       "top5_ecart_type": 0.0044,
+       "mrr": 0.0227,
+       "mrr_ecart_type": 0.0014,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.15,
+       "top5": 0.36,
+       "mrr": 0.2624
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.24,
+       "top5": 0.76,
+       "mrr": 0.4399,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.042,
+        "top1_ecart_type": 0.0346,
+        "top5": 0.156,
+        "top5_ecart_type": 0.0902,
+        "mrr": 0.1306,
+        "mrr_ecart_type": 0.0474
+       },
+       "score_euclidien": {
+        "top1": 0.2,
+        "top5": 0.76,
+        "mrr": 0.4424
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.032,
+       "top1_ecart_type": 0.0299,
+       "top5": 0.104,
+       "top5_ecart_type": 0.048,
+       "mrr": 0.1086,
+       "mrr_ecart_type": 0.0227,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.15,
+       "top5": 0.3367,
+       "mrr": 0.2623
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1905,
+       "top5": 0.7143,
+       "mrr": 0.3748,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0214,
+        "top1_ecart_type": 0.0281,
+        "top5": 0.1548,
+        "top5_ecart_type": 0.0876,
+        "mrr": 0.1211,
+        "mrr_ecart_type": 0.0351
+       },
+       "score_euclidien": {
+        "top1": 0.1429,
+        "top5": 0.6667,
+        "mrr": 0.3548
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0286,
+       "top1_ecart_type": 0.0381,
+       "top5": 0.1524,
+       "top5_ecart_type": 0.0555,
+       "mrr": 0.1227,
+       "mrr_ecart_type": 0.0318,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.15,
+       "top5": 0.3367,
+       "mrr": 0.2623
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.3333,
+       "top5": 0.7222,
+       "mrr": 0.5089,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0417,
+        "top1_ecart_type": 0.0579,
+        "top5": 0.1917,
+        "top5_ecart_type": 0.0887,
+        "mrr": 0.1457,
+        "mrr_ecart_type": 0.0527
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.7778,
+        "mrr": 0.5097
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0497,
+       "top5": 0.3222,
+       "top5_ecart_type": 0.0648,
+       "mrr": 0.182,
+       "mrr_ecart_type": 0.0455,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 57,
+       "val_mse": 0.0041
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.4098,
+       "top5": 0.7213,
+       "mrr": 0.5585,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0172,
+        "top1_ecart_type": 0.0168,
+        "top5": 0.0811,
+        "top5_ecart_type": 0.0235,
+        "mrr": 0.0768,
+        "mrr_ecart_type": 0.0154
+       },
+       "score_euclidien": {
+        "top1": 0.3934,
+        "top5": 0.6721,
+        "mrr": 0.5335
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0328,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0984,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0961,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 57,
+       "val_mse": 0.0041
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.29,
+       "top5": 0.4967,
+       "mrr": 0.3858,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.004,
+        "top1_ecart_type": 0.0029,
+        "top5": 0.0163,
+        "top5_ecart_type": 0.0074,
+        "mrr": 0.0212,
+        "mrr_ecart_type": 0.0038
+       },
+       "score_euclidien": {
+        "top1": 0.2433,
+        "top5": 0.4233,
+        "mrr": 0.3393
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0267,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0221,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 59,
+       "val_mse": 0.0044
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.2,
+       "top5": 0.72,
+       "mrr": 0.413,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.038,
+        "top1_ecart_type": 0.0368,
+        "top5": 0.146,
+        "top5_ecart_type": 0.0741,
+        "mrr": 0.1271,
+        "mrr_ecart_type": 0.0483
+       },
+       "score_euclidien": {
+        "top1": 0.2,
+        "top5": 0.68,
+        "mrr": 0.4207
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.04,
+       "top1_ecart_type": 0.0,
+       "top5": 0.16,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1281,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 56,
+       "val_mse": 0.0041
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2381,
+       "top5": 0.619,
+       "mrr": 0.4283,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0262,
+        "top1_ecart_type": 0.0319,
+        "top5": 0.169,
+        "top5_ecart_type": 0.076,
+        "mrr": 0.1223,
+        "mrr_ecart_type": 0.0394
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.8095,
+        "mrr": 0.5176
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0476,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0892,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 56,
+       "val_mse": 0.0041
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2778,
+       "top5": 0.7222,
+       "mrr": 0.4731,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0556,
+        "top1_ecart_type": 0.0824,
+        "top5": 0.2111,
+        "top5_ecart_type": 0.094,
+        "mrr": 0.1613,
+        "mrr_ecart_type": 0.0714
+       },
+       "score_euclidien": {
+        "top1": 0.2778,
+        "top5": 0.6667,
+        "mrr": 0.4528
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.1111,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2778,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.2198,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   }
+  },
+  "q28_gabarits_16k": {
+   "thought_dernier": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.44,
+      "top5": 0.68,
+      "mrr": 0.5737,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.028,
+       "top1_ecart_type": 0.0312,
+       "top5": 0.168,
+       "top5_ecart_type": 0.0676,
+       "mrr": 0.128,
+       "mrr_ecart_type": 0.0336
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0,
+      "top5": 0.2381,
+      "mrr": 0.1319,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0333,
+       "top1_ecart_type": 0.0372,
+       "top5": 0.1619,
+       "top5_ecart_type": 0.0663,
+       "mrr": 0.1274,
+       "mrr_ecart_type": 0.0368
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0492,
+      "top5": 0.1639,
+      "mrr": 0.1217,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0156,
+       "top1_ecart_type": 0.0183,
+       "top5": 0.0779,
+       "top5_ecart_type": 0.0279,
+       "mrr": 0.0742,
+       "mrr_ecart_type": 0.0181
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.03,
+      "mrr": 0.0264,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0022,
+       "top1_ecart_type": 0.0026,
+       "top5": 0.0157,
+       "top5_ecart_type": 0.0064,
+       "mrr": 0.0199,
+       "mrr_ecart_type": 0.0026
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.1111,
+      "top5": 0.1667,
+      "mrr": 0.1936,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0444,
+       "top1_ecart_type": 0.0515,
+       "top5": 0.1917,
+       "top5_ecart_type": 0.0986,
+       "mrr": 0.1504,
+       "mrr_ecart_type": 0.0519
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0167,
+       "top5": 0.0233,
+       "mrr": 0.0345
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.0984,
+       "mrr": 0.0833,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0197,
+        "top1_ecart_type": 0.0133,
+        "top5": 0.0795,
+        "top5_ecart_type": 0.0428,
+        "mrr": 0.0817,
+        "mrr_ecart_type": 0.0199
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.0984,
+        "mrr": 0.0845
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0066,
+       "top5": 0.1082,
+       "top5_ecart_type": 0.0222,
+       "mrr": 0.0794,
+       "mrr_ecart_type": 0.0089,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0167,
+       "top5": 0.0233,
+       "mrr": 0.0345
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0,
+       "top5": 0.0167,
+       "mrr": 0.0218,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0017,
+        "top1_ecart_type": 0.0025,
+        "top5": 0.0153,
+        "top5_ecart_type": 0.0074,
+        "mrr": 0.0191,
+        "mrr_ecart_type": 0.0035
+       },
+       "score_euclidien": {
+        "top1": 0.0,
+        "top5": 0.02,
+        "mrr": 0.022
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0027,
+       "top1_ecart_type": 0.0025,
+       "top5": 0.0127,
+       "top5_ecart_type": 0.0044,
+       "mrr": 0.0197,
+       "mrr_ecart_type": 0.0022,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.29,
+       "top5": 0.5767,
+       "mrr": 0.4198
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.2,
+       "top5": 0.52,
+       "mrr": 0.3528,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.042,
+        "top1_ecart_type": 0.0322,
+        "top5": 0.178,
+        "top5_ecart_type": 0.0908,
+        "mrr": 0.1388,
+        "mrr_ecart_type": 0.0407
+       },
+       "score_euclidien": {
+        "top1": 0.2,
+        "top5": 0.52,
+        "mrr": 0.3547
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.032,
+       "top1_ecart_type": 0.0299,
+       "top5": 0.144,
+       "top5_ecart_type": 0.0543,
+       "mrr": 0.1307,
+       "mrr_ecart_type": 0.0291,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.3167,
+       "top5": 0.67,
+       "mrr": 0.4756
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2857,
+       "top5": 0.7619,
+       "mrr": 0.5003,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.034,
+        "top5": 0.1571,
+        "top5_ecart_type": 0.0826,
+        "mrr": 0.1284,
+        "mrr_ecart_type": 0.0437
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.7619,
+        "mrr": 0.5008
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0095,
+       "top1_ecart_type": 0.019,
+       "top5": 0.1143,
+       "top5_ecart_type": 0.0486,
+       "mrr": 0.0985,
+       "mrr_ecart_type": 0.0207,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.3167,
+       "top5": 0.67,
+       "mrr": 0.4756
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2222,
+       "top5": 0.6667,
+       "mrr": 0.4059,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0472,
+        "top1_ecart_type": 0.0535,
+        "top5": 0.1889,
+        "top5_ecart_type": 0.0969,
+        "mrr": 0.1512,
+        "mrr_ecart_type": 0.0623
+       },
+       "score_euclidien": {
+        "top1": 0.2222,
+        "top5": 0.6667,
+        "mrr": 0.406
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0333,
+       "top1_ecart_type": 0.0272,
+       "top5": 0.1778,
+       "top5_ecart_type": 0.1077,
+       "mrr": 0.1381,
+       "mrr_ecart_type": 0.0393,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 2,
+       "val_mse": 0.6744
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.0984,
+       "mrr": 0.0764,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0131,
+        "top1_ecart_type": 0.0084,
+        "top5": 0.0852,
+        "top5_ecart_type": 0.0224,
+        "mrr": 0.0762,
+        "mrr_ecart_type": 0.0076
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.0984,
+        "mrr": 0.0788
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0656,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0769,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 2,
+       "val_mse": 0.6744
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0367,
+       "mrr": 0.0292,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0035,
+        "top1_ecart_type": 0.0029,
+        "top5": 0.0152,
+        "top5_ecart_type": 0.0078,
+        "mrr": 0.0206,
+        "mrr_ecart_type": 0.0035
+       },
+       "score_euclidien": {
+        "top1": 0.0067,
+        "top5": 0.0367,
+        "mrr": 0.0297
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0133,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0185,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 21,
+       "val_mse": 0.4043
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.24,
+       "top5": 0.56,
+       "mrr": 0.398,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.05,
+        "top1_ecart_type": 0.0417,
+        "top5": 0.168,
+        "top5_ecart_type": 0.0665,
+        "mrr": 0.141,
+        "mrr_ecart_type": 0.0429
+       },
+       "score_euclidien": {
+        "top1": 0.28,
+        "top5": 0.56,
+        "mrr": 0.4212
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.16,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1087,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 29,
+       "val_mse": 0.3304
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.381,
+       "top5": 0.9048,
+       "mrr": 0.607,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0405,
+        "top1_ecart_type": 0.0589,
+        "top5": 0.1476,
+        "top5_ecart_type": 0.1064,
+        "mrr": 0.1293,
+        "mrr_ecart_type": 0.0626
+       },
+       "score_euclidien": {
+        "top1": 0.381,
+        "top5": 0.9048,
+        "mrr": 0.603
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0476,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1429,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1332,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 29,
+       "val_mse": 0.3304
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.3333,
+       "top5": 0.5556,
+       "mrr": 0.4484,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0556,
+        "top1_ecart_type": 0.0609,
+        "top5": 0.2139,
+        "top5_ecart_type": 0.1101,
+        "mrr": 0.159,
+        "mrr_ecart_type": 0.0621
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.5556,
+        "mrr": 0.4489
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2222,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1363,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "thought_moyenne": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.12,
+      "top5": 0.2,
+      "mrr": 0.2235,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.028,
+       "top1_ecart_type": 0.0337,
+       "top5": 0.182,
+       "top5_ecart_type": 0.0774,
+       "mrr": 0.1318,
+       "mrr_ecart_type": 0.0353
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0952,
+      "top5": 0.1905,
+      "mrr": 0.1825,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0381,
+       "top1_ecart_type": 0.0356,
+       "top5": 0.1786,
+       "top5_ecart_type": 0.0688,
+       "mrr": 0.1328,
+       "mrr_ecart_type": 0.0324
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.377,
+      "top5": 0.6066,
+      "mrr": 0.4938,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0197,
+       "top1_ecart_type": 0.0143,
+       "top5": 0.0877,
+       "top5_ecart_type": 0.0321,
+       "mrr": 0.0789,
+       "mrr_ecart_type": 0.0144
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.16,
+      "top5": 0.29,
+      "mrr": 0.2319,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0042,
+       "top1_ecart_type": 0.0036,
+       "top5": 0.0188,
+       "top5_ecart_type": 0.0072,
+       "mrr": 0.0217,
+       "mrr_ecart_type": 0.0038
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.0556,
+      "top5": 0.5556,
+      "mrr": 0.2803,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0417,
+       "top1_ecart_type": 0.0426,
+       "top5": 0.1639,
+       "top5_ecart_type": 0.1236,
+       "mrr": 0.1439,
+       "mrr_ecart_type": 0.0572
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.5133,
+       "top5": 0.7067,
+       "mrr": 0.6016
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.7377,
+       "top5": 0.9016,
+       "mrr": 0.8097,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0123,
+        "top1_ecart_type": 0.0145,
+        "top5": 0.0738,
+        "top5_ecart_type": 0.0338,
+        "mrr": 0.07,
+        "mrr_ecart_type": 0.0174
+       },
+       "score_euclidien": {
+        "top1": 0.7049,
+        "top5": 0.9016,
+        "mrr": 0.7866
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0207,
+       "top5": 0.0787,
+       "top5_ecart_type": 0.0123,
+       "mrr": 0.079,
+       "mrr_ecart_type": 0.0125,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.5133,
+       "top5": 0.7067,
+       "mrr": 0.6016
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.48,
+       "top5": 0.66,
+       "mrr": 0.5706,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.003,
+        "top1_ecart_type": 0.0033,
+        "top5": 0.0152,
+        "top5_ecart_type": 0.0048,
+        "mrr": 0.0204,
+        "mrr_ecart_type": 0.0033
+       },
+       "score_euclidien": {
+        "top1": 0.4933,
+        "top5": 0.6667,
+        "mrr": 0.5759
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0027,
+       "top1_ecart_type": 0.0033,
+       "top5": 0.016,
+       "top5_ecart_type": 0.0071,
+       "mrr": 0.0205,
+       "mrr_ecart_type": 0.0038,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 0.1,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.2767,
+       "top5": 0.5933,
+       "mrr": 0.4222
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.4,
+       "top5": 0.76,
+       "mrr": 0.5708,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.026,
+        "top1_ecart_type": 0.0341,
+        "top5": 0.15,
+        "top5_ecart_type": 0.0736,
+        "mrr": 0.1241,
+        "mrr_ecart_type": 0.0398
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.8,
+        "mrr": 0.5527
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.024,
+       "top1_ecart_type": 0.032,
+       "top5": 0.104,
+       "top5_ecart_type": 0.0543,
+       "mrr": 0.1111,
+       "mrr_ecart_type": 0.0358,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2967,
+       "top5": 0.62,
+       "mrr": 0.4391
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.3333,
+       "top5": 0.9048,
+       "mrr": 0.5519,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0405,
+        "top1_ecart_type": 0.0483,
+        "top5": 0.15,
+        "top5_ecart_type": 0.112,
+        "mrr": 0.1293,
+        "mrr_ecart_type": 0.0564
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.8571,
+        "mrr": 0.5179
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0095,
+       "top1_ecart_type": 0.019,
+       "top5": 0.1048,
+       "top5_ecart_type": 0.0356,
+       "mrr": 0.0972,
+       "mrr_ecart_type": 0.021,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2967,
+       "top5": 0.62,
+       "mrr": 0.4391
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.3889,
+       "top5": 0.7778,
+       "mrr": 0.5588,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0278,
+        "top1_ecart_type": 0.0412,
+        "top5": 0.1972,
+        "top5_ecart_type": 0.1001,
+        "mrr": 0.1384,
+        "mrr_ecart_type": 0.0511
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.7778,
+        "mrr": 0.5552
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0667,
+       "top1_ecart_type": 0.0416,
+       "top5": 0.2,
+       "top5_ecart_type": 0.0567,
+       "mrr": 0.1679,
+       "mrr_ecart_type": 0.0363,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 36,
+       "val_mse": 0.0143
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.459,
+       "top5": 0.7705,
+       "mrr": 0.588,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0115,
+        "top1_ecart_type": 0.0138,
+        "top5": 0.0721,
+        "top5_ecart_type": 0.0308,
+        "mrr": 0.0709,
+        "mrr_ecart_type": 0.0158
+       },
+       "score_euclidien": {
+        "top1": 0.4262,
+        "top5": 0.7213,
+        "mrr": 0.5549
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1148,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0799,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 36,
+       "val_mse": 0.0143
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.3533,
+       "top5": 0.5767,
+       "mrr": 0.4561,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0028,
+        "top1_ecart_type": 0.0032,
+        "top5": 0.0138,
+        "top5_ecart_type": 0.006,
+        "mrr": 0.0196,
+        "mrr_ecart_type": 0.003
+       },
+       "score_euclidien": {
+        "top1": 0.31,
+        "top5": 0.5333,
+        "mrr": 0.4192
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0267,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0243,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 34,
+       "val_mse": 0.0115
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.44,
+       "top5": 0.76,
+       "mrr": 0.5994,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.032,
+        "top1_ecart_type": 0.0349,
+        "top5": 0.168,
+        "top5_ecart_type": 0.0816,
+        "mrr": 0.1286,
+        "mrr_ecart_type": 0.0474
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.8,
+        "mrr": 0.5336
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.04,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1295,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 39,
+       "val_mse": 0.0105
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.381,
+       "top5": 0.9524,
+       "mrr": 0.575,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0357,
+        "top1_ecart_type": 0.0449,
+        "top5": 0.1452,
+        "top5_ecart_type": 0.1027,
+        "mrr": 0.1245,
+        "mrr_ecart_type": 0.0559
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.9048,
+        "mrr": 0.5552
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0952,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0865,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 39,
+       "val_mse": 0.0105
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.3889,
+       "top5": 0.9444,
+       "mrr": 0.5722,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0306,
+        "top1_ecart_type": 0.0411,
+        "top5": 0.1917,
+        "top5_ecart_type": 0.1001,
+        "mrr": 0.1404,
+        "mrr_ecart_type": 0.0486
+       },
+       "score_euclidien": {
+        "top1": 0.2778,
+        "top5": 0.8333,
+        "mrr": 0.5403
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1111,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.117,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "rsn_dernier": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.28,
+      "top5": 0.68,
+      "mrr": 0.4789,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.038,
+       "top1_ecart_type": 0.0296,
+       "top5": 0.172,
+       "top5_ecart_type": 0.0859,
+       "mrr": 0.1338,
+       "mrr_ecart_type": 0.0335
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0476,
+      "top5": 0.3333,
+      "mrr": 0.1923,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.019,
+       "top1_ecart_type": 0.0278,
+       "top5": 0.1548,
+       "top5_ecart_type": 0.0561,
+       "mrr": 0.1171,
+       "mrr_ecart_type": 0.0291
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0328,
+      "top5": 0.0984,
+      "mrr": 0.1068,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0148,
+       "top1_ecart_type": 0.0155,
+       "top5": 0.0754,
+       "top5_ecart_type": 0.0338,
+       "mrr": 0.0748,
+       "mrr_ecart_type": 0.0146
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.01,
+      "top5": 0.0267,
+      "mrr": 0.0295,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0038,
+       "top1_ecart_type": 0.0032,
+       "top5": 0.0168,
+       "top5_ecart_type": 0.0057,
+       "mrr": 0.0214,
+       "mrr_ecart_type": 0.0037
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.1111,
+      "top5": 0.2778,
+      "mrr": 0.2447,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0472,
+       "top1_ecart_type": 0.0505,
+       "top5": 0.2222,
+       "top5_ecart_type": 0.093,
+       "mrr": 0.1571,
+       "mrr_ecart_type": 0.0501
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0133,
+       "mrr": 0.0244
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0,
+       "top5": 0.1148,
+       "mrr": 0.0824,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0148,
+        "top1_ecart_type": 0.0163,
+        "top5": 0.0902,
+        "top5_ecart_type": 0.0267,
+        "mrr": 0.0777,
+        "mrr_ecart_type": 0.014
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.0802
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.023,
+       "top1_ecart_type": 0.008,
+       "top5": 0.0951,
+       "top5_ecart_type": 0.0191,
+       "mrr": 0.085,
+       "mrr_ecart_type": 0.0121,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0133,
+       "mrr": 0.0244
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.01,
+       "top5": 0.0233,
+       "mrr": 0.026,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.003,
+        "top1_ecart_type": 0.0026,
+        "top5": 0.0163,
+        "top5_ecart_type": 0.0048,
+        "mrr": 0.0209,
+        "mrr_ecart_type": 0.0026
+       },
+       "score_euclidien": {
+        "top1": 0.0067,
+        "top5": 0.02,
+        "mrr": 0.0246
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0027,
+       "top1_ecart_type": 0.0033,
+       "top5": 0.0153,
+       "top5_ecart_type": 0.0045,
+       "mrr": 0.0197,
+       "mrr_ecart_type": 0.003,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.1867,
+       "top5": 0.4267,
+       "mrr": 0.3044
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.16,
+       "top5": 0.6,
+       "mrr": 0.3591,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.048,
+        "top1_ecart_type": 0.0412,
+        "top5": 0.164,
+        "top5_ecart_type": 0.0605,
+        "mrr": 0.1407,
+        "mrr_ecart_type": 0.0336
+       },
+       "score_euclidien": {
+        "top1": 0.2,
+        "top5": 0.68,
+        "mrr": 0.3664
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.048,
+       "top1_ecart_type": 0.0299,
+       "top5": 0.176,
+       "top5_ecart_type": 0.0408,
+       "mrr": 0.1351,
+       "mrr_ecart_type": 0.0235,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.1733,
+       "top5": 0.4733,
+       "mrr": 0.314
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2381,
+       "top5": 0.6667,
+       "mrr": 0.4076,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0238,
+        "top1_ecart_type": 0.0412,
+        "top5": 0.1595,
+        "top5_ecart_type": 0.0757,
+        "mrr": 0.1229,
+        "mrr_ecart_type": 0.0474
+       },
+       "score_euclidien": {
+        "top1": 0.1905,
+        "top5": 0.6667,
+        "mrr": 0.38
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0286,
+       "top1_ecart_type": 0.0233,
+       "top5": 0.1429,
+       "top5_ecart_type": 0.0522,
+       "mrr": 0.1359,
+       "mrr_ecart_type": 0.0155,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.1733,
+       "top5": 0.4733,
+       "mrr": 0.314
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.1667,
+       "top5": 0.5556,
+       "mrr": 0.3439,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0278,
+        "top1_ecart_type": 0.0278,
+        "top5": 0.2083,
+        "top5_ecart_type": 0.0894,
+        "mrr": 0.1442,
+        "mrr_ecart_type": 0.0336
+       },
+       "score_euclidien": {
+        "top1": 0.2222,
+        "top5": 0.5,
+        "mrr": 0.3678
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0333,
+       "top1_ecart_type": 0.0272,
+       "top5": 0.1667,
+       "top5_ecart_type": 0.0703,
+       "mrr": 0.1363,
+       "mrr_ecart_type": 0.0357,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 4,
+       "val_mse": 0.2345
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.1311,
+       "mrr": 0.0905,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0148,
+        "top1_ecart_type": 0.0155,
+        "top5": 0.0795,
+        "top5_ecart_type": 0.0222,
+        "mrr": 0.0768,
+        "mrr_ecart_type": 0.013
+       },
+       "score_euclidien": {
+        "top1": 0.0328,
+        "top5": 0.082,
+        "mrr": 0.0888
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1148,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0817,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 4,
+       "val_mse": 0.2345
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0267,
+       "mrr": 0.0255,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0042,
+        "top1_ecart_type": 0.003,
+        "top5": 0.017,
+        "top5_ecart_type": 0.0046,
+        "mrr": 0.0213,
+        "mrr_ecart_type": 0.0028
+       },
+       "score_euclidien": {
+        "top1": 0.0033,
+        "top5": 0.0233,
+        "mrr": 0.024
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.01,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0181,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 29,
+       "val_mse": 0.1399
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.16,
+       "top5": 0.48,
+       "mrr": 0.3016,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.044,
+        "top1_ecart_type": 0.0332,
+        "top5": 0.144,
+        "top5_ecart_type": 0.048,
+        "mrr": 0.1297,
+        "mrr_ecart_type": 0.032
+       },
+       "score_euclidien": {
+        "top1": 0.12,
+        "top5": 0.44,
+        "mrr": 0.2627
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1246,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 39,
+       "val_mse": 0.1117
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1905,
+       "top5": 0.6667,
+       "mrr": 0.4002,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0238,
+        "top1_ecart_type": 0.0282,
+        "top5": 0.1762,
+        "top5_ecart_type": 0.0675,
+        "mrr": 0.1284,
+        "mrr_ecart_type": 0.0345
+       },
+       "score_euclidien": {
+        "top1": 0.1429,
+        "top5": 0.7143,
+        "mrr": 0.3517
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0952,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2381,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1965,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 39,
+       "val_mse": 0.1117
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.1111,
+       "top5": 0.6111,
+       "mrr": 0.3276,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0444,
+        "top5": 0.1722,
+        "top5_ecart_type": 0.0859,
+        "mrr": 0.141,
+        "mrr_ecart_type": 0.0415
+       },
+       "score_euclidien": {
+        "top1": 0.1111,
+        "top5": 0.5556,
+        "mrr": 0.3177
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1667,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1369,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "rsn_moyenne": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.04,
+      "top5": 0.36,
+      "mrr": 0.1918,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.03,
+       "top1_ecart_type": 0.0332,
+       "top5": 0.146,
+       "top5_ecart_type": 0.0707,
+       "mrr": 0.1248,
+       "mrr_ecart_type": 0.0333
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0952,
+      "top5": 0.2381,
+      "mrr": 0.2241,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0286,
+       "top1_ecart_type": 0.0316,
+       "top5": 0.1714,
+       "top5_ecart_type": 0.0728,
+       "mrr": 0.129,
+       "mrr_ecart_type": 0.0332
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.2131,
+      "top5": 0.459,
+      "mrr": 0.3445,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0172,
+       "top1_ecart_type": 0.0168,
+       "top5": 0.0877,
+       "top5_ecart_type": 0.0239,
+       "mrr": 0.0796,
+       "mrr_ecart_type": 0.0152
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.09,
+      "top5": 0.18,
+      "mrr": 0.1402,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0043,
+       "top1_ecart_type": 0.003,
+       "top5": 0.0182,
+       "top5_ecart_type": 0.0058,
+       "mrr": 0.022,
+       "mrr_ecart_type": 0.0031
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.1667,
+      "top5": 0.5,
+      "mrr": 0.3163,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0361,
+       "top1_ecart_type": 0.0363,
+       "top5": 0.2056,
+       "top5_ecart_type": 0.0862,
+       "mrr": 0.1525,
+       "mrr_ecart_type": 0.0392
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.21,
+       "top5": 0.4433,
+       "mrr": 0.3242
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.2787,
+       "top5": 0.6885,
+       "mrr": 0.4403,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.018,
+        "top1_ecart_type": 0.0136,
+        "top5": 0.082,
+        "top5_ecart_type": 0.032,
+        "mrr": 0.0775,
+        "mrr_ecart_type": 0.0144
+       },
+       "score_euclidien": {
+        "top1": 0.3934,
+        "top5": 0.7377,
+        "mrr": 0.5256
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.023,
+       "top1_ecart_type": 0.0167,
+       "top5": 0.0852,
+       "top5_ecart_type": 0.03,
+       "mrr": 0.0822,
+       "mrr_ecart_type": 0.0179,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.21,
+       "top5": 0.4433,
+       "mrr": 0.3242
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.2433,
+       "top5": 0.4467,
+       "mrr": 0.3421,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0037,
+        "top1_ecart_type": 0.0026,
+        "top5": 0.0158,
+        "top5_ecart_type": 0.0085,
+        "mrr": 0.0209,
+        "mrr_ecart_type": 0.0036
+       },
+       "score_euclidien": {
+        "top1": 0.2433,
+        "top5": 0.4467,
+        "mrr": 0.339
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0013,
+       "top1_ecart_type": 0.0016,
+       "top5": 0.0193,
+       "top5_ecart_type": 0.0013,
+       "mrr": 0.0206,
+       "mrr_ecart_type": 0.0011,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.13,
+       "top5": 0.3633,
+       "mrr": 0.2521
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.24,
+       "top5": 0.76,
+       "mrr": 0.4506,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.02,
+        "top1_ecart_type": 0.0268,
+        "top5": 0.152,
+        "top5_ecart_type": 0.0652,
+        "mrr": 0.1195,
+        "mrr_ecart_type": 0.0366
+       },
+       "score_euclidien": {
+        "top1": 0.28,
+        "top5": 0.84,
+        "mrr": 0.474
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.096,
+       "top5_ecart_type": 0.0408,
+       "mrr": 0.085,
+       "mrr_ecart_type": 0.0153,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.1433,
+       "top5": 0.4367,
+       "mrr": 0.2863
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.3333,
+       "top5": 0.9524,
+       "mrr": 0.5479,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0262,
+        "top1_ecart_type": 0.0281,
+        "top5": 0.1643,
+        "top5_ecart_type": 0.1004,
+        "mrr": 0.1229,
+        "mrr_ecart_type": 0.041
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.9048,
+        "mrr": 0.5265
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0095,
+       "top1_ecart_type": 0.019,
+       "top5": 0.1238,
+       "top5_ecart_type": 0.0486,
+       "mrr": 0.0922,
+       "mrr_ecart_type": 0.0248,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.1433,
+       "top5": 0.4367,
+       "mrr": 0.2863
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0556,
+       "top5": 0.6667,
+       "mrr": 0.3117,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0509,
+        "top5": 0.1972,
+        "top5_ecart_type": 0.0833,
+        "mrr": 0.1426,
+        "mrr_ecart_type": 0.0405
+       },
+       "score_euclidien": {
+        "top1": 0.0556,
+        "top5": 0.6111,
+        "mrr": 0.3052
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0667,
+       "top1_ecart_type": 0.0648,
+       "top5": 0.2333,
+       "top5_ecart_type": 0.0416,
+       "mrr": 0.1799,
+       "mrr_ecart_type": 0.0525,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 55,
+       "val_mse": 0.0047
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.2787,
+       "top5": 0.5574,
+       "mrr": 0.4198,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0148,
+        "top1_ecart_type": 0.0146,
+        "top5": 0.0828,
+        "top5_ecart_type": 0.0379,
+        "mrr": 0.075,
+        "mrr_ecart_type": 0.0187
+       },
+       "score_euclidien": {
+        "top1": 0.2787,
+        "top5": 0.5738,
+        "mrr": 0.4088
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.082,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0784,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 55,
+       "val_mse": 0.0047
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.2,
+       "top5": 0.37,
+       "mrr": 0.2908,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0027,
+        "top1_ecart_type": 0.0034,
+        "top5": 0.0162,
+        "top5_ecart_type": 0.0075,
+        "mrr": 0.02,
+        "mrr_ecart_type": 0.0039
+       },
+       "score_euclidien": {
+        "top1": 0.16,
+        "top5": 0.3633,
+        "mrr": 0.2593
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0133,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0208,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 54,
+       "val_mse": 0.004
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.44,
+       "top5": 0.76,
+       "mrr": 0.5941,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.034,
+        "top1_ecart_type": 0.0364,
+        "top5": 0.162,
+        "top5_ecart_type": 0.0774,
+        "mrr": 0.1263,
+        "mrr_ecart_type": 0.0352
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.72,
+        "mrr": 0.5391
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.16,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.112,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 55,
+       "val_mse": 0.0036
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.3333,
+       "top5": 0.9048,
+       "mrr": 0.5381,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0286,
+        "top1_ecart_type": 0.0381,
+        "top5": 0.1643,
+        "top5_ecart_type": 0.0897,
+        "mrr": 0.1252,
+        "mrr_ecart_type": 0.0452
+       },
+       "score_euclidien": {
+        "top1": 0.381,
+        "top5": 0.9524,
+        "mrr": 0.559
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0952,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0974,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 55,
+       "val_mse": 0.0036
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.1111,
+       "top5": 0.7778,
+       "mrr": 0.3582,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0389,
+        "top1_ecart_type": 0.0434,
+        "top5": 0.1917,
+        "top5_ecart_type": 0.0595,
+        "mrr": 0.1434,
+        "mrr_ecart_type": 0.0389
+       },
+       "score_euclidien": {
+        "top1": 0.1111,
+        "top5": 0.7222,
+        "mrr": 0.3585
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.3889,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.2029,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   }
+  },
+  "q28_nat_mix_16k": {
+   "thought_dernier": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.32,
+      "top5": 0.6,
+      "mrr": 0.4676,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.046,
+       "top1_ecart_type": 0.0405,
+       "top5": 0.172,
+       "top5_ecart_type": 0.0581,
+       "mrr": 0.141,
+       "mrr_ecart_type": 0.0385
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0476,
+      "top5": 0.1429,
+      "mrr": 0.1271,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.019,
+       "top1_ecart_type": 0.0316,
+       "top5": 0.1214,
+       "top5_ecart_type": 0.0611,
+       "mrr": 0.1095,
+       "mrr_ecart_type": 0.0275
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.1311,
+      "mrr": 0.0927,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0197,
+       "top1_ecart_type": 0.0191,
+       "top5": 0.0852,
+       "top5_ecart_type": 0.0267,
+       "mrr": 0.0807,
+       "mrr_ecart_type": 0.0151
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.01,
+      "top5": 0.0333,
+      "mrr": 0.0301,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0043,
+       "top1_ecart_type": 0.0032,
+       "top5": 0.0165,
+       "top5_ecart_type": 0.0073,
+       "mrr": 0.0218,
+       "mrr_ecart_type": 0.0037
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.0556,
+      "top5": 0.2222,
+      "mrr": 0.1558,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0417,
+       "top1_ecart_type": 0.0426,
+       "top5": 0.2139,
+       "top5_ecart_type": 0.0883,
+       "mrr": 0.1513,
+       "mrr_ecart_type": 0.0478
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0533,
+       "mrr": 0.0408
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.0984,
+       "mrr": 0.0916,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0172,
+        "top1_ecart_type": 0.0142,
+        "top5": 0.0779,
+        "top5_ecart_type": 0.0288,
+        "mrr": 0.0772,
+        "mrr_ecart_type": 0.0157
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.0984,
+        "mrr": 0.0911
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0197,
+       "top1_ecart_type": 0.0161,
+       "top5": 0.0787,
+       "top5_ecart_type": 0.0123,
+       "mrr": 0.0767,
+       "mrr_ecart_type": 0.0138,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0533,
+       "mrr": 0.0408
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0533,
+       "mrr": 0.0368,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0035,
+        "top1_ecart_type": 0.0029,
+        "top5": 0.0145,
+        "top5_ecart_type": 0.0059,
+        "mrr": 0.0209,
+        "mrr_ecart_type": 0.0035
+       },
+       "score_euclidien": {
+        "top1": 0.0033,
+        "top5": 0.0533,
+        "mrr": 0.036
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0067,
+       "top1_ecart_type": 0.0047,
+       "top5": 0.02,
+       "top5_ecart_type": 0.0079,
+       "mrr": 0.024,
+       "mrr_ecart_type": 0.0048,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.2833,
+       "top5": 0.6033,
+       "mrr": 0.4174
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.32,
+       "top5": 0.64,
+       "mrr": 0.4718,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.04,
+        "top1_ecart_type": 0.0335,
+        "top5": 0.18,
+        "top5_ecart_type": 0.0687,
+        "mrr": 0.1401,
+        "mrr_ecart_type": 0.036
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.64,
+        "mrr": 0.4887
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.056,
+       "top1_ecart_type": 0.0543,
+       "top5": 0.192,
+       "top5_ecart_type": 0.0466,
+       "mrr": 0.1538,
+       "mrr_ecart_type": 0.0497,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.3367,
+       "top5": 0.69,
+       "mrr": 0.4936
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.5714,
+       "top5": 0.9524,
+       "mrr": 0.7243,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0405,
+        "top1_ecart_type": 0.0406,
+        "top5": 0.1524,
+        "top5_ecart_type": 0.0791,
+        "mrr": 0.1371,
+        "mrr_ecart_type": 0.0482
+       },
+       "score_euclidien": {
+        "top1": 0.5238,
+        "top5": 0.9524,
+        "mrr": 0.6926
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.019,
+       "top1_ecart_type": 0.0381,
+       "top5": 0.0762,
+       "top5_ecart_type": 0.0381,
+       "mrr": 0.0972,
+       "mrr_ecart_type": 0.0292,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 100.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.3367,
+       "top5": 0.69,
+       "mrr": 0.4936
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2222,
+       "top5": 0.7222,
+       "mrr": 0.4217,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.025,
+        "top1_ecart_type": 0.0372,
+        "top5": 0.1972,
+        "top5_ecart_type": 0.0775,
+        "mrr": 0.1376,
+        "mrr_ecart_type": 0.0352
+       },
+       "score_euclidien": {
+        "top1": 0.2222,
+        "top5": 0.6667,
+        "mrr": 0.4254
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0351,
+       "top5": 0.2222,
+       "top5_ecart_type": 0.0994,
+       "mrr": 0.1591,
+       "mrr_ecart_type": 0.0387,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 0,
+       "val_mse": 0.832
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0,
+       "top5": 0.0984,
+       "mrr": 0.0739,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0197,
+        "top1_ecart_type": 0.0084,
+        "top5": 0.0795,
+        "top5_ecart_type": 0.0149,
+        "mrr": 0.0779,
+        "mrr_ecart_type": 0.0046
+       },
+       "score_euclidien": {
+        "top1": 0.0,
+        "top5": 0.0984,
+        "mrr": 0.0734
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0656,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0697,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 0,
+       "val_mse": 0.832
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.01,
+       "top5": 0.0267,
+       "mrr": 0.0294,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0037,
+        "top1_ecart_type": 0.0026,
+        "top5": 0.015,
+        "top5_ecart_type": 0.0039,
+        "mrr": 0.0205,
+        "mrr_ecart_type": 0.0022
+       },
+       "score_euclidien": {
+        "top1": 0.01,
+        "top5": 0.0267,
+        "mrr": 0.0291
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0167,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0192,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 18,
+       "val_mse": 0.3836
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.36,
+       "top5": 0.68,
+       "mrr": 0.5126,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.04,
+        "top1_ecart_type": 0.0283,
+        "top5": 0.19,
+        "top5_ecart_type": 0.068,
+        "mrr": 0.1424,
+        "mrr_ecart_type": 0.03
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.68,
+        "mrr": 0.5132
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.04,
+       "top1_ecart_type": 0.0,
+       "top5": 0.08,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1168,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 10,
+       "val_mse": 0.6037
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2381,
+       "top5": 0.6667,
+       "mrr": 0.4321,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0381,
+        "top1_ecart_type": 0.0387,
+        "top5": 0.1548,
+        "top5_ecart_type": 0.102,
+        "mrr": 0.1317,
+        "mrr_ecart_type": 0.0517
+       },
+       "score_euclidien": {
+        "top1": 0.2381,
+        "top5": 0.6667,
+        "mrr": 0.4399
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0952,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.084,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 10,
+       "val_mse": 0.6037
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.3333,
+       "top5": 0.5556,
+       "mrr": 0.4583,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0278,
+        "top1_ecart_type": 0.0278,
+        "top5": 0.1806,
+        "top5_ecart_type": 0.0783,
+        "mrr": 0.1394,
+        "mrr_ecart_type": 0.0342
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.5556,
+        "mrr": 0.4588
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1111,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1518,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "thought_moyenne": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.12,
+      "top5": 0.36,
+      "mrr": 0.235,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.028,
+       "top1_ecart_type": 0.0256,
+       "top5": 0.176,
+       "top5_ecart_type": 0.0557,
+       "mrr": 0.1271,
+       "mrr_ecart_type": 0.0211
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0952,
+      "top5": 0.2381,
+      "mrr": 0.2044,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.05,
+       "top1_ecart_type": 0.051,
+       "top5": 0.1762,
+       "top5_ecart_type": 0.0798,
+       "mrr": 0.142,
+       "mrr_ecart_type": 0.0454
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.3115,
+      "top5": 0.541,
+      "mrr": 0.4247,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0123,
+       "top1_ecart_type": 0.0126,
+       "top5": 0.0779,
+       "top5_ecart_type": 0.0264,
+       "mrr": 0.0745,
+       "mrr_ecart_type": 0.0127
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.18,
+      "top5": 0.38,
+      "mrr": 0.2741,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.002,
+       "top1_ecart_type": 0.0024,
+       "top5": 0.0162,
+       "top5_ecart_type": 0.009,
+       "mrr": 0.0199,
+       "mrr_ecart_type": 0.0039
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.0556,
+      "top5": 0.5,
+      "mrr": 0.2421,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0417,
+       "top1_ecart_type": 0.0493,
+       "top5": 0.2028,
+       "top5_ecart_type": 0.1115,
+       "mrr": 0.1484,
+       "mrr_ecart_type": 0.0504
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.5067,
+       "top5": 0.6967,
+       "mrr": 0.5968
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.6393,
+       "top5": 0.8525,
+       "mrr": 0.7332,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0115,
+        "top1_ecart_type": 0.0128,
+        "top5": 0.0648,
+        "top5_ecart_type": 0.0277,
+        "mrr": 0.0699,
+        "mrr_ecart_type": 0.0144
+       },
+       "score_euclidien": {
+        "top1": 0.6557,
+        "top5": 0.8525,
+        "mrr": 0.7474
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0104,
+       "top5": 0.082,
+       "top5_ecart_type": 0.0293,
+       "mrr": 0.079,
+       "mrr_ecart_type": 0.0108,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.5067,
+       "top5": 0.6967,
+       "mrr": 0.5968
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.5467,
+       "top5": 0.7,
+       "mrr": 0.6255,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0042,
+        "top1_ecart_type": 0.003,
+        "top5": 0.0153,
+        "top5_ecart_type": 0.0058,
+        "mrr": 0.0211,
+        "mrr_ecart_type": 0.0033
+       },
+       "score_euclidien": {
+        "top1": 0.5333,
+        "top5": 0.7067,
+        "mrr": 0.6159
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.006,
+       "top1_ecart_type": 0.0049,
+       "top5": 0.0187,
+       "top5_ecart_type": 0.0078,
+       "mrr": 0.0245,
+       "mrr_ecart_type": 0.0058,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.2767,
+       "top5": 0.58,
+       "mrr": 0.4221
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.4,
+       "top5": 0.84,
+       "mrr": 0.5706,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.036,
+        "top1_ecart_type": 0.0398,
+        "top5": 0.142,
+        "top5_ecart_type": 0.0613,
+        "mrr": 0.1247,
+        "mrr_ecart_type": 0.0438
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.84,
+        "mrr": 0.5538
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.056,
+       "top1_ecart_type": 0.0408,
+       "top5": 0.152,
+       "top5_ecart_type": 0.0926,
+       "mrr": 0.1384,
+       "mrr_ecart_type": 0.0559,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2567,
+       "top5": 0.5667,
+       "mrr": 0.4047
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.381,
+       "top5": 0.8095,
+       "mrr": 0.5445,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0381,
+        "top1_ecart_type": 0.0415,
+        "top5": 0.1738,
+        "top5_ecart_type": 0.0742,
+        "mrr": 0.1312,
+        "mrr_ecart_type": 0.0496
+       },
+       "score_euclidien": {
+        "top1": 0.381,
+        "top5": 0.7619,
+        "mrr": 0.5427
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0286,
+       "top1_ecart_type": 0.0381,
+       "top5": 0.1238,
+       "top5_ecart_type": 0.0381,
+       "mrr": 0.1144,
+       "mrr_ecart_type": 0.0425,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.2567,
+       "top5": 0.5667,
+       "mrr": 0.4047
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2778,
+       "top5": 0.6111,
+       "mrr": 0.4663,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0611,
+        "top1_ecart_type": 0.0841,
+        "top5": 0.1861,
+        "top5_ecart_type": 0.1043,
+        "mrr": 0.158,
+        "mrr_ecart_type": 0.0768
+       },
+       "score_euclidien": {
+        "top1": 0.3333,
+        "top5": 0.6111,
+        "mrr": 0.4892
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0497,
+       "top5": 0.1333,
+       "top5_ecart_type": 0.0444,
+       "mrr": 0.1344,
+       "mrr_ecart_type": 0.0432,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 36,
+       "val_mse": 0.0179
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.5246,
+       "top5": 0.7541,
+       "mrr": 0.6319,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0107,
+        "top1_ecart_type": 0.0119,
+        "top5": 0.0787,
+        "top5_ecart_type": 0.0354,
+        "mrr": 0.0712,
+        "mrr_ecart_type": 0.0159
+       },
+       "score_euclidien": {
+        "top1": 0.4426,
+        "top5": 0.7049,
+        "mrr": 0.5653
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0492,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0558,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 36,
+       "val_mse": 0.0179
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.4933,
+       "top5": 0.6633,
+       "mrr": 0.5766,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.004,
+        "top1_ecart_type": 0.002,
+        "top5": 0.018,
+        "top5_ecart_type": 0.0065,
+        "mrr": 0.0218,
+        "mrr_ecart_type": 0.0028
+       },
+       "score_euclidien": {
+        "top1": 0.4433,
+        "top5": 0.6533,
+        "mrr": 0.5456
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0233,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0217,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 27,
+       "val_mse": 0.0137
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.4,
+       "top5": 0.88,
+       "mrr": 0.607,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.034,
+        "top1_ecart_type": 0.0364,
+        "top5": 0.146,
+        "top5_ecart_type": 0.0719,
+        "mrr": 0.1255,
+        "mrr_ecart_type": 0.0413
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.88,
+        "mrr": 0.5839
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.04,
+       "top1_ecart_type": 0.0,
+       "top5": 0.16,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1132,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 36,
+       "val_mse": 0.0123
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2857,
+       "top5": 0.8095,
+       "mrr": 0.5301,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.034,
+        "top5": 0.1643,
+        "top5_ecart_type": 0.0871,
+        "mrr": 0.1265,
+        "mrr_ecart_type": 0.0445
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.8095,
+        "mrr": 0.4985
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1905,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1105,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 36,
+       "val_mse": 0.0123
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2778,
+       "top5": 0.7222,
+       "mrr": 0.4558,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0417,
+        "top1_ecart_type": 0.07,
+        "top5": 0.175,
+        "top5_ecart_type": 0.0866,
+        "mrr": 0.1432,
+        "mrr_ecart_type": 0.0676
+       },
+       "score_euclidien": {
+        "top1": 0.2222,
+        "top5": 0.6111,
+        "mrr": 0.4227
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1111,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1405,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "rsn_dernier": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.28,
+      "top5": 0.52,
+      "mrr": 0.385,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.026,
+       "top1_ecart_type": 0.0262,
+       "top5": 0.154,
+       "top5_ecart_type": 0.057,
+       "mrr": 0.1236,
+       "mrr_ecart_type": 0.0294
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.0476,
+      "top5": 0.1429,
+      "mrr": 0.1185,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0238,
+       "top1_ecart_type": 0.0238,
+       "top5": 0.1286,
+       "top5_ecart_type": 0.0585,
+       "mrr": 0.1108,
+       "mrr_ecart_type": 0.0235
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.0164,
+      "top5": 0.0984,
+      "mrr": 0.0844,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0172,
+       "top1_ecart_type": 0.0176,
+       "top5": 0.0902,
+       "top5_ecart_type": 0.0277,
+       "mrr": 0.079,
+       "mrr_ecart_type": 0.0178
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.0033,
+      "top5": 0.0367,
+      "mrr": 0.0257,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0042,
+       "top1_ecart_type": 0.0043,
+       "top5": 0.0168,
+       "top5_ecart_type": 0.0065,
+       "mrr": 0.0216,
+       "mrr_ecart_type": 0.0041
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.0,
+      "top5": 0.2222,
+      "mrr": 0.1622,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0472,
+       "top1_ecart_type": 0.0505,
+       "top5": 0.2167,
+       "top5_ecart_type": 0.0944,
+       "mrr": 0.1595,
+       "mrr_ecart_type": 0.0512
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.04,
+       "mrr": 0.0356
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.1148,
+       "mrr": 0.0805,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0189,
+        "top1_ecart_type": 0.0078,
+        "top5": 0.0844,
+        "top5_ecart_type": 0.028,
+        "mrr": 0.0784,
+        "mrr_ecart_type": 0.0101
+       },
+       "score_euclidien": {
+        "top1": 0.0328,
+        "top5": 0.1148,
+        "mrr": 0.095
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.023,
+       "top1_ecart_type": 0.008,
+       "top5": 0.0951,
+       "top5_ecart_type": 0.0191,
+       "mrr": 0.0849,
+       "mrr_ecart_type": 0.008,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 10.0,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.04,
+       "mrr": 0.0356
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0067,
+       "top5": 0.0233,
+       "mrr": 0.0277,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0033,
+        "top1_ecart_type": 0.0021,
+        "top5": 0.0173,
+        "top5_ecart_type": 0.0052,
+        "mrr": 0.0214,
+        "mrr_ecart_type": 0.0026
+       },
+       "score_euclidien": {
+        "top1": 0.0,
+        "top5": 0.0167,
+        "mrr": 0.0213
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0021,
+       "top5": 0.0167,
+       "top5_ecart_type": 0.0047,
+       "mrr": 0.0216,
+       "mrr_ecart_type": 0.0014,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 1.0,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.1333,
+       "top5": 0.3733,
+       "mrr": 0.2529
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.32,
+       "top5": 0.68,
+       "mrr": 0.4885,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.038,
+        "top1_ecart_type": 0.0322,
+        "top5": 0.172,
+        "top5_ecart_type": 0.0821,
+        "mrr": 0.1373,
+        "mrr_ecart_type": 0.0358
+       },
+       "score_euclidien": {
+        "top1": 0.28,
+        "top5": 0.6,
+        "mrr": 0.4369
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.048,
+       "top1_ecart_type": 0.0299,
+       "top5": 0.144,
+       "top5_ecart_type": 0.032,
+       "mrr": 0.1271,
+       "mrr_ecart_type": 0.0243,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.18,
+       "top5": 0.4567,
+       "mrr": 0.3125
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1905,
+       "top5": 0.5714,
+       "mrr": 0.3855,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0381,
+        "top1_ecart_type": 0.049,
+        "top5": 0.1595,
+        "top5_ecart_type": 0.0869,
+        "mrr": 0.1292,
+        "mrr_ecart_type": 0.0543
+       },
+       "score_euclidien": {
+        "top1": 0.0476,
+        "top5": 0.4286,
+        "mrr": 0.2771
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.019,
+       "top1_ecart_type": 0.0233,
+       "top5": 0.1143,
+       "top5_ecart_type": 0.0571,
+       "mrr": 0.0979,
+       "mrr_ecart_type": 0.0296,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.18,
+       "top5": 0.4567,
+       "mrr": 0.3125
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0556,
+       "top5": 0.4444,
+       "mrr": 0.2553,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0369,
+        "top5": 0.1889,
+        "top5_ecart_type": 0.0868,
+        "mrr": 0.1476,
+        "mrr_ecart_type": 0.0371
+       },
+       "score_euclidien": {
+        "top1": 0.2778,
+        "top5": 0.3889,
+        "mrr": 0.356
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0703,
+       "top5": 0.1333,
+       "top5_ecart_type": 0.0567,
+       "mrr": 0.142,
+       "mrr_ecart_type": 0.0566,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 6,
+       "val_mse": 0.1555
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.0984,
+       "mrr": 0.0774,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.018,
+        "top1_ecart_type": 0.0126,
+        "top5": 0.0828,
+        "top5_ecart_type": 0.0304,
+        "mrr": 0.0796,
+        "mrr_ecart_type": 0.0113
+       },
+       "score_euclidien": {
+        "top1": 0.0164,
+        "top5": 0.1148,
+        "mrr": 0.0841
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0656,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0723,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 6,
+       "val_mse": 0.1555
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0238,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0028,
+        "top1_ecart_type": 0.0024,
+        "top5": 0.0158,
+        "top5_ecart_type": 0.0047,
+        "mrr": 0.0206,
+        "mrr_ecart_type": 0.0022
+       },
+       "score_euclidien": {
+        "top1": 0.0,
+        "top5": 0.0333,
+        "mrr": 0.0235
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0033,
+       "top1_ecart_type": 0.0,
+       "top5": 0.01,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0196,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 27,
+       "val_mse": 0.1317
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.28,
+       "top5": 0.76,
+       "mrr": 0.4989,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.05,
+        "top1_ecart_type": 0.0377,
+        "top5": 0.184,
+        "top5_ecart_type": 0.0557,
+        "mrr": 0.1466,
+        "mrr_ecart_type": 0.034
+       },
+       "score_euclidien": {
+        "top1": 0.36,
+        "top5": 0.64,
+        "mrr": 0.5052
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.08,
+       "top1_ecart_type": 0.0,
+       "top5": 0.12,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1457,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 46,
+       "val_mse": 0.1068
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1905,
+       "top5": 0.619,
+       "mrr": 0.3705,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0333,
+        "top1_ecart_type": 0.0305,
+        "top5": 0.15,
+        "top5_ecart_type": 0.0742,
+        "mrr": 0.1275,
+        "mrr_ecart_type": 0.0372
+       },
+       "score_euclidien": {
+        "top1": 0.1429,
+        "top5": 0.5714,
+        "mrr": 0.3287
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1429,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0929,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 46,
+       "val_mse": 0.1068
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2222,
+       "top5": 0.5,
+       "mrr": 0.3442,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0472,
+        "top1_ecart_type": 0.0535,
+        "top5": 0.2,
+        "top5_ecart_type": 0.0793,
+        "mrr": 0.1525,
+        "mrr_ecart_type": 0.056
+       },
+       "score_euclidien": {
+        "top1": 0.2222,
+        "top5": 0.5556,
+        "mrr": 0.3828
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1111,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1345,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   },
+   "rsn_moyenne": {
+    "natif": {
+     "gold_requete_rsn_fait": {
+      "n": 25,
+      "m": 34,
+      "top1": 0.24,
+      "top5": 0.36,
+      "mrr": 0.3322,
+      "hasard": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.0329,
+       "top5": 0.1619,
+       "mrr": 0.1288
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.028,
+       "top1_ecart_type": 0.0312,
+       "top5": 0.156,
+       "top5_ecart_type": 0.0535,
+       "mrr": 0.1237,
+       "mrr_ecart_type": 0.0276
+      }
+     },
+     "gold_question_fait": {
+      "n": 21,
+      "m": 34,
+      "top1": 0.1429,
+      "top5": 0.2857,
+      "mrr": 0.2312,
+      "hasard": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.0308,
+       "top5": 0.1532,
+       "mrr": 0.1244
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0452,
+       "top1_ecart_type": 0.0352,
+       "top5": 0.1714,
+       "top5_ecart_type": 0.068,
+       "mrr": 0.1388,
+       "mrr_ecart_type": 0.036
+      }
+     },
+     "reel61_texte_rsn": {
+      "n": 61,
+      "m": 61,
+      "top1": 0.1639,
+      "top5": 0.4426,
+      "mrr": 0.3063,
+      "hasard": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.0164,
+       "top5": 0.082,
+       "mrr": 0.077
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0156,
+       "top5": 0.0861,
+       "top5_ecart_type": 0.0302,
+       "mrr": 0.077,
+       "mrr_ecart_type": 0.011
+      }
+     },
+     "naturel300_texte_rsn": {
+      "n": 300,
+      "m": 300,
+      "top1": 0.14,
+      "top5": 0.2567,
+      "mrr": 0.209,
+      "hasard": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.0033,
+       "top5": 0.0167,
+       "mrr": 0.0209
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0037,
+       "top1_ecart_type": 0.0038,
+       "top5": 0.0147,
+       "top5_ecart_type": 0.0087,
+       "mrr": 0.0205,
+       "mrr_ecart_type": 0.0045
+      }
+     },
+     "holdout_question_fait": {
+      "n": 18,
+      "m": 30,
+      "top1": 0.1111,
+      "top5": 0.3333,
+      "mrr": 0.2438,
+      "hasard": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.0463,
+       "top5": 0.2214,
+       "mrr": 0.161
+      },
+      "permute": {
+       "tirages": 20,
+       "graine": 0,
+       "top1": 0.0472,
+       "top1_ecart_type": 0.0563,
+       "top5": 0.1889,
+       "top5_ecart_type": 0.113,
+       "mrr": 0.1473,
+       "mrr_ecart_type": 0.0599
+      }
+     }
+    },
+    "ridge": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.2867,
+       "top5": 0.48,
+       "mrr": 0.3855
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.4918,
+       "top5": 0.7213,
+       "mrr": 0.5945,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0123,
+        "top1_ecart_type": 0.0114,
+        "top5": 0.0689,
+        "top5_ecart_type": 0.0322,
+        "mrr": 0.0686,
+        "mrr_ecart_type": 0.0159
+       },
+       "score_euclidien": {
+        "top1": 0.459,
+        "top5": 0.7377,
+        "mrr": 0.5847
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0197,
+       "top1_ecart_type": 0.0066,
+       "top5": 0.0754,
+       "top5_ecart_type": 0.0167,
+       "mrr": 0.0762,
+       "mrr_ecart_type": 0.0095,
+       "tirages": 5
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.2867,
+       "top5": 0.48,
+       "mrr": 0.3855
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.3133,
+       "top5": 0.5467,
+       "mrr": 0.4168,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0048,
+        "top1_ecart_type": 0.0036,
+        "top5": 0.0163,
+        "top5_ecart_type": 0.007,
+        "mrr": 0.0213,
+        "mrr_ecart_type": 0.004
+       },
+       "score_euclidien": {
+        "top1": 0.3033,
+        "top5": 0.5567,
+        "mrr": 0.4155
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.004,
+       "top1_ecart_type": 0.0039,
+       "top5": 0.02,
+       "top5_ecart_type": 0.0067,
+       "mrr": 0.022,
+       "mrr_ecart_type": 0.0043,
+       "tirages": 5
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "lambda": 0.1,
+      "val": {
+       "n": 300,
+       "m": 161,
+       "top1": 0.1967,
+       "top5": 0.3833,
+       "mrr": 0.3061
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.28,
+       "top5": 0.72,
+       "mrr": 0.4925,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.032,
+        "top1_ecart_type": 0.0392,
+        "top5": 0.152,
+        "top5_ecart_type": 0.064,
+        "mrr": 0.1269,
+        "mrr_ecart_type": 0.0401
+       },
+       "score_euclidien": {
+        "top1": 0.2,
+        "top5": 0.8,
+        "mrr": 0.447
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.048,
+       "top1_ecart_type": 0.0299,
+       "top5": 0.184,
+       "top5_ecart_type": 0.0196,
+       "mrr": 0.1391,
+       "mrr_ecart_type": 0.0192,
+       "tirages": 5
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.1867,
+       "top5": 0.3933,
+       "mrr": 0.3006
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.1905,
+       "top5": 0.8095,
+       "mrr": 0.4747,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0262,
+        "top1_ecart_type": 0.0383,
+        "top5": 0.1667,
+        "top5_ecart_type": 0.0804,
+        "mrr": 0.1254,
+        "mrr_ecart_type": 0.0422
+       },
+       "score_euclidien": {
+        "top1": 0.2381,
+        "top5": 0.8095,
+        "mrr": 0.4857
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0571,
+       "top1_ecart_type": 0.0356,
+       "top5": 0.1619,
+       "top5_ecart_type": 0.0883,
+       "mrr": 0.1347,
+       "mrr_ecart_type": 0.0414,
+       "tirages": 5
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "lambda": 0.001,
+      "val": {
+       "n": 300,
+       "m": 275,
+       "top1": 0.1867,
+       "top5": 0.3933,
+       "mrr": 0.3006
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2222,
+       "top5": 0.7778,
+       "mrr": 0.4324,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0611,
+        "top1_ecart_type": 0.0606,
+        "top5": 0.15,
+        "top5_ecart_type": 0.1153,
+        "mrr": 0.1555,
+        "mrr_ecart_type": 0.0651
+       },
+       "score_euclidien": {
+        "top1": 0.2778,
+        "top5": 0.7222,
+        "mrr": 0.445
+       }
+      },
+      "controle_cibles_permutees": {
+       "top1": 0.0556,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1333,
+       "top5_ecart_type": 0.0272,
+       "mrr": 0.1262,
+       "mrr_ecart_type": 0.01,
+       "tirages": 5
+      }
+     }
+    },
+    "mlp": {
+     "reel61_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 58,
+       "val_mse": 0.0058
+      },
+      "resultat": {
+       "n": 61,
+       "m": 61,
+       "top1": 0.3115,
+       "top5": 0.6393,
+       "mrr": 0.4582,
+       "hasard": {
+        "n": 61,
+        "m": 61,
+        "top1": 0.0164,
+        "top5": 0.082,
+        "mrr": 0.077
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0139,
+        "top1_ecart_type": 0.0166,
+        "top5": 0.0754,
+        "top5_ecart_type": 0.0325,
+        "mrr": 0.072,
+        "mrr_ecart_type": 0.0187
+       },
+       "score_euclidien": {
+        "top1": 0.3279,
+        "top5": 0.623,
+        "mrr": 0.4697
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0164,
+       "top1_ecart_type": 0.0,
+       "top5": 0.082,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0719,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "naturel300_texte_rsn": {
+      "sonde": "naturel",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 58,
+       "val_mse": 0.0058
+      },
+      "resultat": {
+       "n": 300,
+       "m": 300,
+       "top1": 0.2767,
+       "top5": 0.4833,
+       "mrr": 0.3859,
+       "hasard": {
+        "n": 300,
+        "m": 300,
+        "top1": 0.0033,
+        "top5": 0.0167,
+        "mrr": 0.0209
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0032,
+        "top1_ecart_type": 0.0031,
+        "top5": 0.0153,
+        "top5_ecart_type": 0.007,
+        "mrr": 0.0202,
+        "mrr_ecart_type": 0.0038
+       },
+       "score_euclidien": {
+        "top1": 0.2267,
+        "top5": 0.4633,
+        "mrr": 0.3438
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0067,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.0162,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_requete_rsn_fait": {
+      "sonde": "synthetique_requete",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 56,
+       "val_mse": 0.0045
+      },
+      "resultat": {
+       "n": 25,
+       "m": 34,
+       "top1": 0.44,
+       "top5": 0.8,
+       "mrr": 0.5949,
+       "hasard": {
+        "n": 25,
+        "m": 34,
+        "top1": 0.0329,
+        "top5": 0.1619,
+        "mrr": 0.1288
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.036,
+        "top1_ecart_type": 0.0332,
+        "top5": 0.152,
+        "top5_ecart_type": 0.056,
+        "mrr": 0.1294,
+        "mrr_ecart_type": 0.0363
+       },
+       "score_euclidien": {
+        "top1": 0.28,
+        "top5": 0.8,
+        "mrr": 0.4982
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.08,
+       "top1_ecart_type": 0.0,
+       "top5": 0.2,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.168,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "gold_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 56,
+       "val_mse": 0.004
+      },
+      "resultat": {
+       "n": 21,
+       "m": 34,
+       "top1": 0.2857,
+       "top5": 0.8095,
+       "mrr": 0.5089,
+       "hasard": {
+        "n": 21,
+        "m": 34,
+        "top1": 0.0308,
+        "top5": 0.1532,
+        "mrr": 0.1244
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0357,
+        "top1_ecart_type": 0.0395,
+        "top5": 0.1738,
+        "top5_ecart_type": 0.0907,
+        "mrr": 0.1296,
+        "mrr_ecart_type": 0.0428
+       },
+       "score_euclidien": {
+        "top1": 0.2857,
+        "top5": 0.8571,
+        "mrr": 0.4819
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0476,
+       "top1_ecart_type": 0.0,
+       "top5": 0.0952,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1251,
+       "mrr_ecart_type": 0.0
+      }
+     },
+     "holdout_question_fait": {
+      "sonde": "synthetique_question",
+      "meta": {
+       "backend": "torch",
+       "hidden": 256,
+       "epochs_max": 60,
+       "epoch_meilleur": 56,
+       "val_mse": 0.004
+      },
+      "resultat": {
+       "n": 18,
+       "m": 30,
+       "top1": 0.2778,
+       "top5": 0.7778,
+       "mrr": 0.475,
+       "hasard": {
+        "n": 18,
+        "m": 30,
+        "top1": 0.0463,
+        "top5": 0.2214,
+        "mrr": 0.161
+       },
+       "permute": {
+        "tirages": 20,
+        "graine": 0,
+        "top1": 0.0472,
+        "top1_ecart_type": 0.0687,
+        "top5": 0.1944,
+        "top5_ecart_type": 0.1047,
+        "mrr": 0.1519,
+        "mrr_ecart_type": 0.0696
+       },
+       "score_euclidien": {
+        "top1": 0.2778,
+        "top5": 0.7222,
+        "mrr": 0.4809
+       }
+      },
+      "controle_cibles_permutees": {
+       "tirages": 1,
+       "top1": 0.0,
+       "top1_ecart_type": 0.0,
+       "top5": 0.1667,
+       "top5_ecart_type": 0.0,
+       "mrr": 0.1234,
+       "mrr_ecart_type": 0.0
+      }
+     }
+    }
+   }
+  }
+ },
+ "verification_natif": {
+  "verifie": true,
+  "n_compare": 24,
+  "ecart_max": 0.0
+ },
+ "duree_eval_s": 290.6,
+ "tableau": {
+  "description": "Meilleure configuration par tâche et méthode (max MRR, puis top-1) ; détails complets dans resultats.",
+  "lignes": [
+   {
+    "tache": "gold_requete_rsn_fait",
+    "n_requetes": 25,
+    "n_docs": 34,
+    "hasard_top1": 0.0329,
+    "hasard_mrr": 0.1288,
+    "tfidf_top1": 0.08,
+    "tfidf_top5": 0.6,
+    "tfidf_mrr": 0.3462,
+    "natif": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "thought_dernier",
+     "top1": 0.44,
+     "top5": 0.68,
+     "mrr": 0.5737,
+     "hasard_top1": 0.0329,
+     "hasard_mrr": 0.1288,
+     "permute_test_top1": 0.028,
+     "permute_test_mrr": 0.128
+    },
+    "ridge": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "thought_moyenne",
+     "top1": 0.4,
+     "top5": 0.76,
+     "mrr": 0.5708,
+     "hasard_top1": 0.0329,
+     "hasard_mrr": 0.1288,
+     "permute_test_top1": 0.026,
+     "permute_test_mrr": 0.1241,
+     "cibles_entrainement_permutees": {
+      "top1": 0.024,
+      "top1_ecart_type": 0.032,
+      "top5": 0.104,
+      "top5_ecart_type": 0.0543,
+      "mrr": 0.1111,
+      "mrr_ecart_type": 0.0358,
+      "tirages": 5
+     },
+     "lambda": 0.1
+    },
+    "mlp": {
+     "checkpoint": "q28_nat_mix_16k",
+     "etat": "thought_moyenne",
+     "top1": 0.4,
+     "top5": 0.88,
+     "mrr": 0.607,
+     "hasard_top1": 0.0329,
+     "hasard_mrr": 0.1288,
+     "permute_test_top1": 0.034,
+     "permute_test_mrr": 0.1255,
+     "cibles_entrainement_permutees": {
+      "tirages": 1,
+      "top1": 0.04,
+      "top1_ecart_type": 0.0,
+      "top5": 0.16,
+      "top5_ecart_type": 0.0,
+      "mrr": 0.1132,
+      "mrr_ecart_type": 0.0
+     },
+     "epoch_meilleur": 27
+    }
+   },
+   {
+    "tache": "gold_question_fait",
+    "n_requetes": 21,
+    "n_docs": 34,
+    "hasard_top1": 0.0308,
+    "hasard_mrr": 0.1244,
+    "tfidf_top1": 0.0,
+    "tfidf_top5": 0.8571,
+    "tfidf_mrr": 0.3088,
+    "natif": {
+     "checkpoint": "q28_nat_mix_16k",
+     "etat": "rsn_moyenne",
+     "top1": 0.1429,
+     "top5": 0.2857,
+     "mrr": 0.2312,
+     "hasard_top1": 0.0308,
+     "hasard_mrr": 0.1244,
+     "permute_test_top1": 0.0452,
+     "permute_test_mrr": 0.1388
+    },
+    "ridge": {
+     "checkpoint": "q28_nat_mix_16k",
+     "etat": "thought_dernier",
+     "top1": 0.5714,
+     "top5": 0.9524,
+     "mrr": 0.7243,
+     "hasard_top1": 0.0308,
+     "hasard_mrr": 0.1244,
+     "permute_test_top1": 0.0405,
+     "permute_test_mrr": 0.1371,
+     "cibles_entrainement_permutees": {
+      "top1": 0.019,
+      "top1_ecart_type": 0.0381,
+      "top5": 0.0762,
+      "top5_ecart_type": 0.0381,
+      "mrr": 0.0972,
+      "mrr_ecart_type": 0.0292,
+      "tirages": 5
+     },
+     "lambda": 100.0
+    },
+    "mlp": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "thought_dernier",
+     "top1": 0.381,
+     "top5": 0.9048,
+     "mrr": 0.607,
+     "hasard_top1": 0.0308,
+     "hasard_mrr": 0.1244,
+     "permute_test_top1": 0.0405,
+     "permute_test_mrr": 0.1293,
+     "cibles_entrainement_permutees": {
+      "tirages": 1,
+      "top1": 0.0476,
+      "top1_ecart_type": 0.0,
+      "top5": 0.1429,
+      "top5_ecart_type": 0.0,
+      "mrr": 0.1332,
+      "mrr_ecart_type": 0.0
+     },
+     "epoch_meilleur": 29
+    }
+   },
+   {
+    "tache": "reel61_texte_rsn",
+    "n_requetes": 61,
+    "n_docs": 61,
+    "hasard_top1": 0.0164,
+    "hasard_mrr": 0.077,
+    "tfidf_top1": 0.9836,
+    "tfidf_top5": 1.0,
+    "tfidf_mrr": 0.9918,
+    "natif": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "thought_moyenne",
+     "top1": 0.377,
+     "top5": 0.6066,
+     "mrr": 0.4938,
+     "hasard_top1": 0.0164,
+     "hasard_mrr": 0.077,
+     "permute_test_top1": 0.0197,
+     "permute_test_mrr": 0.0789
+    },
+    "ridge": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "top1": 0.7377,
+     "top5": 0.9344,
+     "mrr": 0.8253,
+     "hasard_top1": 0.0164,
+     "hasard_mrr": 0.077,
+     "permute_test_top1": 0.0156,
+     "permute_test_mrr": 0.0755,
+     "cibles_entrainement_permutees": {
+      "top1": 0.0262,
+      "top1_ecart_type": 0.0222,
+      "top5": 0.0885,
+      "top5_ecart_type": 0.0266,
+      "mrr": 0.0873,
+      "mrr_ecart_type": 0.0241,
+      "tirages": 5
+     },
+     "lambda": 1.0
+    },
+    "mlp": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "top1": 0.5082,
+     "top5": 0.8033,
+     "mrr": 0.6336,
+     "hasard_top1": 0.0164,
+     "hasard_mrr": 0.077,
+     "permute_test_top1": 0.0164,
+     "permute_test_mrr": 0.0739,
+     "cibles_entrainement_permutees": {
+      "tirages": 1,
+      "top1": 0.0164,
+      "top1_ecart_type": 0.0,
+      "top5": 0.0984,
+      "top5_ecart_type": 0.0,
+      "mrr": 0.0864,
+      "mrr_ecart_type": 0.0
+     },
+     "epoch_meilleur": 50
+    }
+   },
+   {
+    "tache": "naturel300_texte_rsn",
+    "n_requetes": 300,
+    "n_docs": 300,
+    "hasard_top1": 0.0033,
+    "hasard_mrr": 0.0209,
+    "tfidf_top1": 1.0,
+    "tfidf_top5": 1.0,
+    "tfidf_mrr": 1.0,
+    "natif": {
+     "checkpoint": "q28_nat_mix_16k",
+     "etat": "thought_moyenne",
+     "top1": 0.18,
+     "top5": 0.38,
+     "mrr": 0.2741,
+     "hasard_top1": 0.0033,
+     "hasard_mrr": 0.0209,
+     "permute_test_top1": 0.002,
+     "permute_test_mrr": 0.0199
+    },
+    "ridge": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "top1": 0.59,
+     "top5": 0.73,
+     "mrr": 0.6587,
+     "hasard_top1": 0.0033,
+     "hasard_mrr": 0.0209,
+     "permute_test_top1": 0.0038,
+     "permute_test_mrr": 0.0213,
+     "cibles_entrainement_permutees": {
+      "top1": 0.006,
+      "top1_ecart_type": 0.0025,
+      "top5": 0.018,
+      "top5_ecart_type": 0.005,
+      "mrr": 0.0223,
+      "mrr_ecart_type": 0.0026,
+      "tirages": 5
+     },
+     "lambda": 1.0
+    },
+    "mlp": {
+     "checkpoint": "q28_nat_mix_16k",
+     "etat": "thought_moyenne",
+     "top1": 0.4933,
+     "top5": 0.6633,
+     "mrr": 0.5766,
+     "hasard_top1": 0.0033,
+     "hasard_mrr": 0.0209,
+     "permute_test_top1": 0.004,
+     "permute_test_mrr": 0.0218,
+     "cibles_entrainement_permutees": {
+      "tirages": 1,
+      "top1": 0.0033,
+      "top1_ecart_type": 0.0,
+      "top5": 0.0233,
+      "top5_ecart_type": 0.0,
+      "mrr": 0.0217,
+      "mrr_ecart_type": 0.0
+     },
+     "epoch_meilleur": 36
+    }
+   },
+   {
+    "tache": "holdout_question_fait",
+    "n_requetes": 18,
+    "n_docs": 30,
+    "hasard_top1": 0.0463,
+    "hasard_mrr": 0.161,
+    "tfidf_top1": 0.0,
+    "tfidf_top5": 0.8333,
+    "tfidf_mrr": 0.2792,
+    "natif": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "rsn_moyenne",
+     "top1": 0.1667,
+     "top5": 0.5,
+     "mrr": 0.3163,
+     "hasard_top1": 0.0463,
+     "hasard_mrr": 0.161,
+     "permute_test_top1": 0.0361,
+     "permute_test_mrr": 0.1525
+    },
+    "ridge": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "top1": 0.5,
+     "top5": 0.7778,
+     "mrr": 0.6324,
+     "hasard_top1": 0.0463,
+     "hasard_mrr": 0.161,
+     "permute_test_top1": 0.0333,
+     "permute_test_mrr": 0.1537,
+     "cibles_entrainement_permutees": {
+      "top1": 0.0667,
+      "top1_ecart_type": 0.0222,
+      "top5": 0.2222,
+      "top5_ecart_type": 0.0861,
+      "mrr": 0.1696,
+      "mrr_ecart_type": 0.0251,
+      "tirages": 5
+     },
+     "lambda": 10.0
+    },
+    "mlp": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "top1": 0.4444,
+     "top5": 0.7222,
+     "mrr": 0.5987,
+     "hasard_top1": 0.0463,
+     "hasard_mrr": 0.161,
+     "permute_test_top1": 0.05,
+     "permute_test_mrr": 0.1602,
+     "cibles_entrainement_permutees": {
+      "tirages": 1,
+      "top1": 0.0556,
+      "top1_ecart_type": 0.0,
+      "top5": 0.1667,
+      "top5_ecart_type": 0.0,
+      "mrr": 0.1431,
+      "mrr_ecart_type": 0.0
+     },
+     "epoch_meilleur": 40
+    }
+   }
+  ],
+  "meilleur_ridge_par_famille_etat": {
+   "gold_requete_rsn_fait": {
+    "thought": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "thought_moyenne",
+     "lambda": 0.1,
+     "top1": 0.4,
+     "top5": 0.76,
+     "mrr": 0.5708
+    },
+    "rsn": {
+     "checkpoint": "q28_base",
+     "etat": "rsn_dernier",
+     "lambda": 0.1,
+     "top1": 0.28,
+     "top5": 0.68,
+     "mrr": 0.4952
+    }
+   },
+   "gold_question_fait": {
+    "thought": {
+     "checkpoint": "q28_nat_mix_16k",
+     "etat": "thought_dernier",
+     "lambda": 100.0,
+     "top1": 0.5714,
+     "top5": 0.9524,
+     "mrr": 0.7243
+    },
+    "rsn": {
+     "checkpoint": "q28_gabarits_16k",
+     "etat": "rsn_moyenne",
+     "lambda": 0.001,
+     "top1": 0.3333,
+     "top5": 0.9524,
+     "mrr": 0.5479
+    }
+   },
+   "reel61_texte_rsn": {
+    "thought": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "lambda": 1.0,
+     "top1": 0.7377,
+     "top5": 0.9344,
+     "mrr": 0.8253
+    },
+    "rsn": {
+     "checkpoint": "q28_base",
+     "etat": "rsn_moyenne",
+     "lambda": 0.001,
+     "top1": 0.623,
+     "top5": 0.8689,
+     "mrr": 0.7298
+    }
+   },
+   "naturel300_texte_rsn": {
+    "thought": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "lambda": 1.0,
+     "top1": 0.59,
+     "top5": 0.73,
+     "mrr": 0.6587
+    },
+    "rsn": {
+     "checkpoint": "q28_base",
+     "etat": "rsn_moyenne",
+     "lambda": 0.001,
+     "top1": 0.37,
+     "top5": 0.57,
+     "mrr": 0.4647
+    }
+   },
+   "holdout_question_fait": {
+    "thought": {
+     "checkpoint": "q28_base",
+     "etat": "thought_moyenne",
+     "lambda": 10.0,
+     "top1": 0.5,
+     "top5": 0.7778,
+     "mrr": 0.6324
+    },
+    "rsn": {
+     "checkpoint": "q28_base",
+     "etat": "rsn_moyenne",
+     "lambda": 0.001,
+     "top1": 0.3333,
+     "top5": 0.7222,
+     "mrr": 0.5089
+    }
+   }
+  }
+ },
+ "controles": {
+  "verification_natif": {
+   "verifie": true,
+   "n_compare": 24,
+   "ecart_max": 0.0
+  },
+  "hasard_analytique": "identique à n2_plongement (classement uniforme)",
+  "permutations_test": "20 permutations des étiquettes de test (graine 0) : écart top-1 max au hasard = 0.0213 sur 540 comparaisons ; top-5 max 0.0714 (holdout n=18)",
+  "cibles_entrainement_permutees": {
+   "gold_requete_rsn_fait": {
+    "ridge_top1": 0.024,
+    "ridge_mrr": 0.1111,
+    "mlp_top1": 0.04,
+    "mlp_mrr": 0.1132
+   },
+   "gold_question_fait": {
+    "ridge_top1": 0.019,
+    "ridge_mrr": 0.0972,
+    "mlp_top1": 0.0476,
+    "mlp_mrr": 0.1332
+   },
+   "reel61_texte_rsn": {
+    "ridge_top1": 0.0262,
+    "ridge_mrr": 0.0873,
+    "mlp_top1": 0.0164,
+    "mlp_mrr": 0.0864
+   },
+   "naturel300_texte_rsn": {
+    "ridge_top1": 0.006,
+    "ridge_mrr": 0.0223,
+    "mlp_top1": 0.0033,
+    "mlp_mrr": 0.0217
+   },
+   "holdout_question_fait": {
+    "ridge_top1": 0.0667,
+    "ridge_mrr": 0.1696,
+    "mlp_top1": 0.0556,
+    "mlp_mrr": 0.1431
+   }
+  },
+  "baselines": "TF-IDF mots (n2_plongement) + cosinus natif recalculé (identique au rapport N2 : 24/24 comparaisons, écart max 0.0) + hasard analytique + permutations de test + cibles d'entraînement permutées"
+ },
+ "verdict": "⚠️ Signal N2 linéairement accessible mais non compétitif avec la surface pour texte→RSN ; positif borné pour question→fait en domaine synthétique. La sonde (ridge surtout ; MLP non supérieur) améliore nettement texte→RSN (reel61 top-1 0.377→0.738, MRR 0.494→0.825 ; naturel300 0.180→0.590, MRR 0.274→0.659) et fait émerger question→fait (gold top-1 0.143→0.571, MRR 0.231→0.724 ; holdout 0.167→0.500, MRR 0.316→0.632), mais reste loin de TF-IDF sur texte→RSN (0.984/1.000 top-1) et ne dépasse pas le meilleur cosinus natif en top-1 sur requête RSN→fait (0.440 natif vs 0.400 sonde ; MRR 0.607 MLP vs 0.574 natif). Les contrôles (hasard, permutations de test, cibles d'entraînement permutées) restent au bruit. Négatifs nommés : « plongement N2 non compétitif avec le lexical pour texte→RSN » et « sonde requête→fait sans gain net en top-1 sur le cosinus natif » ; head_rsn (120 d) est systématiquement sous thought (896 d) avec pooling moyenne.",
+ "limites": [
+  "Petits effectifs : 25/21/61/300 requêtes (gold/holdout 18–21) ; pas d'intervalle de confiance ni de test de significativité ; quelques requêtes déplacent le top-1.",
+  "Sélection post hoc : les tableaux « meilleur » choisissent checkpoint/état/pooling sur le test (le λ est choisi sur validation) ; le JSON complet donne toutes les configurations ; le classement change entre gold et holdout (gold : q28_nat_mix thought_dernier ; holdout : q28_base thought_moyenne).",
+  "Domaine synthétique proche : l'entraînement des sondes gold/holdout vient de corpus_grand, qui partage gabarits et lexique avec gold/holdout. La décontamination exacte exclut faits/textes/requêtes/questions (23 lignes, 19 requêtes, 34 questions en train ; 4/3/14 en val ; 34 faits gold + 30 faits holdout interdits), mais la proximité de domaine reste : le positif question→fait est en-domaine, pas une généralisation sémantique zero-shot.",
+  "Sonde supervisée : une projection linéaire/MLP mesure l'accessibilité de l'information, pas la qualité sémantique intrinsèque du modèle ; le MLP (H=256, MSE) n'a pas été réglé finement et ne bat pas le ridge.",
+  "Requêtes RSN : l'entraînement synthétique ne couvre pas le champ profondeur>1 (3 des 25 requêtes gold) et le cosinus natif dernier jeton sur les gabarits reste le meilleur top-1.",
+  "head_rsn (120 d) perd de l'information linéaire par rapport à thought (896 d) : les résultats rsn sont systématiquement inférieurs (sauf cas isolés), mais le pooling moyenne reste supérieur au pooling dernier pour texte→RSN.",
+  "TF-IDF bénéficie du recouvrement lexical entre phrase et compact RSN (surface réutilisée) ; aucune baseline char n-grammes/ordre n'est fournie pour séparer appariement positionnel et sémantique.",
+  "Tâche holdout ajoutée hors dispositif N2 initial : 30 faits extraits par N1Surface heuristique, 18 questions valides (2 sans réponse et doublons conservés), effectif très faible.",
+  "GPU partagé (cuda:1) pendant l'extraction ; embeddings mis en cache et réutilisés ; le cosinus natif recalculé coïncide exactement avec le rapport N2 (24/24, écart max 0.0) ; une seule exécution (pas de vérification bit-à-bit inter-run)."
+ ],
+ "suite": [
+  "Ne pas intégrer ces sondes au noyau/N3 ; le noyau symbolique reste la référence exacte (100 % gold/holdout/chaînes du rapport N2).",
+  "Nommer le négatif « plongement N2 non compétitif avec la surface pour texte→RSN » et tester un objectif contrastif dédié (InfoNCE paires phrase↔RSN1, requête↔fait, négatifs durs, split propre, éventuellement 16k paires naturelles décontaminées) plutôt que d'empiler des sondes supervisées sur thought.",
+  "Pour question→fait, confirmer le positif borné sur un jeu plus grand et hors gabarits (questions reformulées, lexique/fait disjoints du synthétique) avec intervalles de confiance et protocole held-out-fact/LOO.",
+  "Explorer le pooling appris/attention et les états intermédiaires plutôt que head_rsn seul ; conserver thought pooling moyenne comme référence de probe.",
+  "Ajouter une baseline lexicale ordre-sensible (char n-grammes/TF-IDF sous mots) et une sonde sur features lexicales pour chiffrer la part d'appariement de surface dans texte→RSN.",
+  "Documenter les courbes λ/époques et la sélection de checkpoint sur validation plutôt que sur test pour éviter le biais du meilleur post hoc."
+ ],
+ "recommandation": [
+  "Ne pas intégrer ces sondes au noyau/N3 ; le noyau symbolique reste la référence exacte (100 % gold/holdout/chaînes du rapport N2).",
+  "Nommer le négatif « plongement N2 non compétitif avec la surface pour texte→RSN » et tester un objectif contrastif dédié (InfoNCE paires phrase↔RSN1, requête↔fait, négatifs durs, split propre, éventuellement 16k paires naturelles décontaminées) plutôt que d'empiler des sondes supervisées sur thought.",
+  "Pour question→fait, confirmer le positif borné sur un jeu plus grand et hors gabarits (questions reformulées, lexique/fait disjoints du synthétique) avec intervalles de confiance et protocole held-out-fact/LOO.",
+  "Explorer le pooling appris/attention et les états intermédiaires plutôt que head_rsn seul ; conserver thought pooling moyenne comme référence de probe.",
+  "Ajouter une baseline lexicale ordre-sensible (char n-grammes/TF-IDF sous mots) et une sonde sur features lexicales pour chiffrer la part d'appariement de surface dans texte→RSN.",
+  "Documenter les courbes λ/époques et la sélection de checkpoint sur validation plutôt que sur test pour éviter le biais du meilleur post hoc."
+ ]
+}

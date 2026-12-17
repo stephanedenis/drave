@@ -94,6 +94,7 @@ mod bus;
 mod sha256;
 mod rsn;
 mod rsn_blocs;
+mod cic;
 
 use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
 use gguf::Gguf;
@@ -146,8 +147,40 @@ fn main() {
         });
         match rsn_blocs::executer_entree(&t, blocs) {
             Ok(r) => {
-                println!("{}", r.document_canonique);
+                if r.preuve_seule {
+                    println!("{}", r.preuve_json.clone().unwrap_or_default());
+                } else {
+                    println!("{}", r.document_canonique);
+                }
                 eprintln!("RSN TRACE : {}", r.trace_json);
+            }
+            Err(e) => {
+                eprintln!("REFUS RSN : {} ({})", e.code, e.message);
+                std::process::exit(3);
+            }
+        }
+        return;
+    }
+    // N6.6f : le bloc `preuve` seul (noyau CIC porté en Rust). Sortie JSON déterministe
+    // (sans durée) : {blocs, preuve, schema, trace, version}, clés triées, même contenu
+    // que la sortie Python `rsn_blocs.py --preuve` moins `durees_ms`.
+    if args.get(1).map(|s| s.as_str()) == Some("--rsn-preuve") {
+        let f = match args.get(2) {
+            Some(f) => f.clone(),
+            None => {
+                eprintln!("usage: drave --rsn-preuve ENTREE.json [--rsn-blocs preuve]");
+                std::process::exit(2);
+            }
+        };
+        let blocs = args.iter().position(|a| a == "--rsn-blocs")
+            .and_then(|i| args.get(i + 1)).map(|s| s.as_str());
+        let t = std::fs::read_to_string(&f).unwrap_or_else(|e| {
+            eprintln!("REFUS RSN : RSN_LISIBLE ({e})");
+            std::process::exit(3);
+        });
+        match rsn_blocs::executer_preuve_entree(&t, blocs) {
+            Ok(r) => {
+                println!("{}", r.resultat_json.unwrap_or_default());
             }
             Err(e) => {
                 eprintln!("REFUS RSN : {} ({})", e.code, e.message);

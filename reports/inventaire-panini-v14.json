@@ -1,0 +1,1950 @@
+{
+ "titre": "Inventaire Panini V14 — 26 signatures B1 et 21 langues du corpus commun",
+ "version": "1.0",
+ "date": "2026-12-17",
+ "ligne_roadmap": [
+  "R0.7 (bloc L)",
+  "B1 (Panini, signatures externes)"
+ ],
+ "perimetre": {
+  "depot_lu": "../Panini (lecture seule stricte)",
+  "chemins": [
+   "ECOSYSTEME.md",
+   "docs/",
+   "research/data/",
+   "research/spec/",
+   "research/src/nipada/",
+   "research/nipada/falsification/",
+   "research/nipada/corpus/",
+   "research/philosophy-theory/"
+  ],
+  "methode": "lecture Python/JSON, grep borné (md/json/py <= 500 Ko, hors caches/venv/.git), noms de fichiers ; aucune écriture dans Panini, aucun git add/commit/push, aucune exécution de tests Panini"
+ },
+ "lecture_seule": {
+  "engagements": "aucune écriture, aucun git add/commit/push dans Panini ; aucun fichier Panini modifié",
+  "heads": {
+   "panini_hote_head": "2f9860f38489e4853688c52f4051507b9aaed1b5",
+   "panini_research_head": "f2f790de131c94bfc85d9113a163358674c59a3f"
+  },
+  "git_status_sha256": {
+   "panini_hote_status_sha256": "8ba70fe1bbfe166f525696663e372ab79d3085dd2bc3a970b3b09c619d2f8bf7",
+   "panini_research_status_sha256": "7276fb712dd0449b23d53368c18c09c2e84fd8bca23fb51d0053c58b80dac012"
+  },
+  "note": "aucune commande d’écriture n’a été exécutée dans Panini ; les SHA-256 ci-dessus sont ceux des fichiers lus au 2026-12-17"
+ },
+ "resume_executif": {
+  "canon_v14": "14 atomes définis dans research/src/nipada/core/hardware_mapping.py (V14_ATOMS), symbole et rôle dans research/philosophy-theory/GRILLE_ABLATION_V14_v0.1.md",
+  "signatures_26": {
+   "demandees": 26,
+   "avec_instrument_reference_analytic_sigs_v1": 0,
+   "avec_une_signature_Panini_quelconque": 26,
+   "dans_v271": 23,
+   "dans_graph_v35": 9,
+   "derivees_par_doublon_qiwulun": 2,
+   "vecteurs_distincts_attendus": 21,
+   "vecteurs_nouveaux_distincts": 20,
+   "sources_presentes_sha_conforme": 26
+  },
+  "langues_21": {
+   "langues": 21,
+   "present_Panini": 21,
+   "famille_connue": 15,
+   "lang_tree": 5,
+   "udhr_decomposed_v14": 3,
+   "udhr_convergence_v14": 1,
+   "lexique_canonique_en": 1,
+   "lexique_reduit_en_fr_de": 2,
+   "documents_v295_v303_langue": 2,
+   "texte_exact_nfc_espaces": 19,
+   "signature_v14_de_langue": 0
+  },
+  "verdict": "Panini n’a ni la liste canonique ni les 26 signatures au format B1 (instrument analytic_sigs_v1), ni les signatures V14 des 21 langues. 26/26 textes ont une source conforme et une signature dans d’autres artefacts Panini (instruments différents) ; les 21 textes UDHR sont présents dans udhr_corpus.json mais aucune signature V14 de langue n’existe."
+ },
+ "canon_v14": {
+  "atomes": [
+   "ÊTRE",
+   "DIFFÉRENCE",
+   "RAPPORT",
+   "ORIENTATION",
+   "SUJET",
+   "TEMPS",
+   "MODALITÉ",
+   "NOMBRE",
+   "ESPACE",
+   "OPÉRATION",
+   "FONCTION",
+   "STRUCTURE",
+   "SYMÉTRIE",
+   "ÉQUATION"
+  ],
+  "source_liste": "research/src/nipada/core/hardware_mapping.py (V14_ATOMS)",
+  "source_semantique": "research/philosophy-theory/GRILLE_ABLATION_V14_v0.1.md",
+  "extracteur_reference_B1": "research/src/nipada/signing/analytical_projection.py (sign_analytic, WordNet/supersenses, nécessite le venv Panini)",
+  "regle": "une signature = 14 clés exactes, flottants >= 0, somme 1 ± 1e-6"
+ },
+ "signatures_26": {
+  "demande": {
+   "manifeste_externe": "reports/panini-manifeste.json (W4, 2026-11-15)",
+   "protocole": "reports/protocole-date.json (B1)",
+   "outil": "tools/panini_signatures_26.py",
+   "commande_prevue": "cd ../Panini/research && .venv/bin/python ../../Qtrinet/tools/panini_signatures_26.py --manifeste ../../Qtrinet/reports/panini-manifeste.json --sortie /tmp/panini-v14-26.json",
+   "calibration_attendue": "44/44 contre analytic_sigs_v1.json ; W4 signale des échecs (calibration.mesure)"
+  },
+  "calibration_w4": {
+   "n": 44,
+   "ok": 42,
+   "echecs": [
+    "bengio_2003",
+    "mengzi"
+   ],
+   "seuil": {
+    "cos": 0.99,
+    "l2": 0.01,
+    "regle": "cos >= 0,99 ou L2 <= 0,01"
+   },
+   "min_cos": 0.967836,
+   "max_l2": 0.105334,
+   "par_oeuvre": {
+    "2_esdras": {
+     "cos": 0.994596,
+     "l2": 0.036377,
+     "mots": 3733,
+     "ok": true
+    },
+    "aristotle_categories": {
+     "cos": 0.995625,
+     "l2": 0.030335,
+     "mots": 17525,
+     "ok": true
+    },
+    "aristotle_de_caelo": {
+     "cos": 0.991951,
+     "l2": 0.040372,
+     "mots": 13559,
+     "ok": true
+    },
+    "aristotle_nicomachean_ethics": {
+     "cos": 0.998294,
+     "l2": 0.019312,
+     "mots": 116372,
+     "ok": true
+    },
+    "aristotle_parts_of_animals": {
+     "cos": 0.996259,
+     "l2": 0.027796,
+     "mots": 7548,
+     "ok": true
+    },
+    "aristotle_posterior_analytics": {
+     "cos": 0.998157,
+     "l2": 0.021973,
+     "mots": 941,
+     "ok": true
+    },
+    "aristotle_prior_analytics": {
+     "cos": 0.997292,
+     "l2": 0.024428,
+     "mots": 422,
+     "ok": true
+    },
+    "bengio_2003": {
+     "cos": 0.967836,
+     "l2": 0.105334,
+     "mots": 6607,
+     "ok": false
+    },
+    "book_of_enoch": {
+     "cos": 0.999797,
+     "l2": 0.007244,
+     "mots": 827,
+     "ok": true
+    },
+    "curry_1930": {
+     "cos": 0.992348,
+     "l2": 0.040637,
+     "mots": 18585,
+     "ok": true
+    },
+    "daniel_book": {
+     "cos": 0.999989,
+     "l2": 0.001694,
+     "mots": 483,
+     "ok": true
+    },
+    "dn1_brahmajala": {
+     "cos": 0.99762,
+     "l2": 0.022696,
+     "mots": 12773,
+     "ok": true
+    },
+    "ezekiel_book": {
+     "cos": 0.999998,
+     "l2": 0.000859,
+     "mots": 1506,
+     "ok": true
+    },
+    "hosea_book": {
+     "cos": 0.99999,
+     "l2": 0.001648,
+     "mots": 328,
+     "ok": true
+    },
+    "isaiah_book": {
+     "cos": 0.999998,
+     "l2": 0.000685,
+     "mots": 1579,
+     "ok": true
+    },
+    "jeremiah_book": {
+     "cos": 0.999998,
+     "l2": 0.000813,
+     "mots": 1609,
+     "ok": true
+    },
+    "kleene_1936": {
+     "cos": 0.996225,
+     "l2": 0.028776,
+     "mots": 1129,
+     "ok": true
+    },
+    "lukasiewicz_1920": {
+     "cos": 0.999539,
+     "l2": 0.010488,
+     "mots": 451,
+     "ok": true
+    },
+    "mengzi": {
+     "cos": 0.989115,
+     "l2": 0.049993,
+     "mots": 304,
+     "ok": false
+    },
+    "mikolov_2013": {
+     "cos": 0.999192,
+     "l2": 0.013434,
+     "mots": 600,
+     "ok": true
+    },
+    "miller_evidence_prophecy": {
+     "cos": 0.99764,
+     "l2": 0.022839,
+     "mots": 35989,
+     "ok": true
+    },
+    "mn2_sabbasava": {
+     "cos": 0.991115,
+     "l2": 0.042778,
+     "mots": 2055,
+     "ok": true
+    },
+    "mn35_culasaccaka": {
+     "cos": 0.998134,
+     "l2": 0.020954,
+     "mots": 555,
+     "ok": true
+    },
+    "nostradamus_centuries": {
+     "cos": 0.998802,
+     "l2": 0.016051,
+     "mots": 11008,
+     "ok": true
+    },
+    "plato_charmides": {
+     "cos": 0.994491,
+     "l2": 0.034169,
+     "mots": 10668,
+     "ok": true
+    },
+    "plato_gorgias": {
+     "cos": 0.996253,
+     "l2": 0.029379,
+     "mots": 12462,
+     "ok": true
+    },
+    "plato_gorgias_jowett": {
+     "cos": 0.996253,
+     "l2": 0.029379,
+     "mots": 12462,
+     "ok": true
+    },
+    "plato_laws": {
+     "cos": 0.998057,
+     "l2": 0.020972,
+     "mots": 241637,
+     "ok": true
+    },
+    "plato_meno": {
+     "cos": 0.995989,
+     "l2": 0.029587,
+     "mots": 12772,
+     "ok": true
+    },
+    "plato_meno_jowett": {
+     "cos": 0.995989,
+     "l2": 0.029587,
+     "mots": 12772,
+     "ok": true
+    },
+    "plato_phaedo": {
+     "cos": 0.995139,
+     "l2": 0.031995,
+     "mots": 13271,
+     "ok": true
+    },
+    "plato_phaedrus_jowett": {
+     "cos": 0.995899,
+     "l2": 0.029759,
+     "mots": 22970,
+     "ok": true
+    },
+    "plato_philebus_jowett": {
+     "cos": 0.995722,
+     "l2": 0.030431,
+     "mots": 11803,
+     "ok": true
+    },
+    "plato_republic_jowett": {
+     "cos": 0.998659,
+     "l2": 0.017292,
+     "mots": 255752,
+     "ok": true
+    },
+    "plato_sophist": {
+     "cos": 0.996164,
+     "l2": 0.028704,
+     "mots": 11451,
+     "ok": true
+    },
+    "plato_symposium_jowett": {
+     "cos": 0.996378,
+     "l2": 0.028071,
+     "mots": 19077,
+     "ok": true
+    },
+    "plato_theaetetus_jowett": {
+     "cos": 0.998118,
+     "l2": 0.020641,
+     "mots": 68786,
+     "ok": true
+    },
+    "qiwulun": {
+     "cos": 0.999693,
+     "l2": 0.008663,
+     "mots": 788,
+     "ok": true
+    },
+    "quillian_1968": {
+     "cos": 0.997719,
+     "l2": 0.022555,
+     "mots": 11411,
+     "ok": true
+    },
+    "russell_parousia_1878": {
+     "cos": 0.998512,
+     "l2": 0.01772,
+     "mots": 85159,
+     "ok": true
+    },
+    "schank_1972": {
+     "cos": 0.997715,
+     "l2": 0.022082,
+     "mots": 11553,
+     "ok": true
+    },
+    "sibylline_oracles": {
+     "cos": 0.99878,
+     "l2": 0.01697,
+     "mots": 1151,
+     "ok": true
+    },
+    "voluspa": {
+     "cos": 0.998636,
+     "l2": 0.017762,
+     "mots": 8562,
+     "ok": true
+    },
+    "zechariah_book": {
+     "cos": 0.99999,
+     "l2": 0.001648,
+     "mots": 342,
+     "ok": true
+    }
+   }
+  },
+  "constat": {
+   "instrument_reference_donnees": "44 signatures dans analytic_sigs_v1.json (SHA-256 8aa9c1d5…) — 0/26",
+   "autres_artefacts": "23/26 dans signed_corpus_v271_merged.json (lexicon_version=v14, 2026-05-07) ; 3/26 dans nipada_v334_graph_v35.json (v14_signature)",
+   "union": "26/26 ont une signature Panini quelque part, mais aucun via l’instrument B1",
+   "difference_instruments": "v271 ∩ analytic_sigs_v1 = 30 œuvres, cosinus 0,290–0,837 (moyenne 0,632) ; v271 ∩ graph_v35 = 8 œuvres, cosinus 1,0 ; graph_v35 ∩ analytic_sigs_v1 = 11 œuvres, cosinus 0,420–0,825 (moyenne 0,721, W4)",
+   "doublons": "5 groupes de sources byte-identiques (10 textes) ; daodejing et zhuangzi identiques à qiwulun (déjà dans analytic_sigs_v1) ; 21 vecteurs distincts, 20 nouveaux",
+   "textes_courts": "3 sources < 300 mots (epicurus_letters 84, sextus_pyrrho 42, zadeh_1965 278)",
+   "sources": "26/26 fichiers research/nipada/corpus/_cache/sources/<id>.txt présents, SHA-256 conformes au manifeste"
+  },
+  "liste": [
+   {
+    "id": "apastamba_grhya_sutra",
+    "annee": -400,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 770,
+    "usage": 1,
+    "paires": [
+     "G1-05"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "f7443b99845c0bd7643d648fcc3323f51deed449166e869f2b627f3defdc4f8e",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "hiranyakesi_grhya_sutra"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "baudhayana_dharmasutra",
+    "annee": -400,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 626,
+    "usage": 3,
+    "paires": [
+     "G1-01",
+     "G3-18",
+     "G3-19"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "62a07681bbbc311e807d2e488883557601bd7f48210fd9d1b6b092ddf65a4fcd",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "vasistha_dharmasutra"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "brihadaranyaka_upanishad",
+    "annee": -700,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 596,
+    "usage": 3,
+    "paires": [
+     "G1-18",
+     "G2-16",
+     "G3-19"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "189b4a8f4085090fc8178c37c102564ef8c88348d5acaa9061f501f702c6be7a",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "burnet_early_greek_philosophy",
+    "annee": 1930,
+    "langue": "en",
+    "famille": "GRECO",
+    "mots": 79972,
+    "usage": 1,
+    "paires": [
+     "G1-14"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "83de9c2359fc7b3b886e237935ad67ae6e5483f403258d7b5cce4c74e257bd7a",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "chandogya_upanishad",
+    "annee": -700,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 890,
+    "usage": 3,
+    "paires": [
+     "G1-17",
+     "G2-15",
+     "G3-18"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "18f4886716914654f550e11cbd892504abdc993055aac8e4206bba5583109d72",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "isa_upanishad"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "daodejing",
+    "annee": -350,
+    "langue": "lzh",
+    "famille": "CHINESE",
+    "mots": 788,
+    "usage": 4,
+    "paires": [
+     "G1-07",
+     "G1-08",
+     "G2-20",
+     "G3-20"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "0d877881c8a644a3fb1ae4e635ffb508c79830281963652a9af07f005a110407",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "qiwulun",
+     "zhuangzi"
+    ],
+    "signature_deja_derivable_via": [
+     "qiwulun"
+    ],
+    "statut_pour_B1": "source identique à qiwulun (déjà signé dans analytic_sigs_v1) ; signature dérivable"
+   },
+   {
+    "id": "epicurus_letters",
+    "annee": -300,
+    "langue": "grc",
+    "famille": "GRECO",
+    "mots": 84,
+    "usage": 2,
+    "paires": [
+     "G1-09",
+     "G1-10"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "2cfe388584a9a7e286b4c04b8dbb2bb66b63afa67b943ffa9837585333f5542d",
+    "seuil_300": false,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "hiranyakesi_grhya_sutra",
+    "annee": -400,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 770,
+    "usage": 1,
+    "paires": [
+     "G1-03"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "f7443b99845c0bd7643d648fcc3323f51deed449166e869f2b627f3defdc4f8e",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "apastamba_grhya_sutra"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "holbach_systeme_en",
+    "annee": 1770,
+    "langue": "eng",
+    "famille": "EUROPE_MODERN",
+    "mots": 123805,
+    "usage": 1,
+    "paires": [
+     "G3-06"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "d556f3b3a81d31e7ac0bd8760c7c580bf95f42788ce358eab0d4b6ac330b3d8a",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "hume_dialogues_nhr",
+    "annee": 1779,
+    "langue": "eng",
+    "famille": "EUROPE_MODERN",
+    "mots": 39012,
+    "usage": 1,
+    "paires": [
+     "G3-07"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "8de70402b8e299baf5674c2d2c77d3a447959e63cc3e480d621edb1f401394b3",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "ingersoll_works",
+    "annee": 1879,
+    "langue": "eng",
+    "famille": "EUROPE_MODERN",
+    "mots": 98782,
+    "usage": 1,
+    "paires": [
+     "G1-16"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "87da679106d6cb20401d9c55ca36fd592964b8356a07fc1d079b42283f77c83b",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "isa_upanishad",
+    "annee": -500,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 890,
+    "usage": 3,
+    "paires": [
+     "G2-15",
+     "G2-16",
+     "G2-17"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "18f4886716914654f550e11cbd892504abdc993055aac8e4206bba5583109d72",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "chandogya_upanishad"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "liji",
+    "annee": -300,
+    "langue": "lzh",
+    "famille": "CHINESE",
+    "mots": 680,
+    "usage": 1,
+    "paires": [
+     "G2-20"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "cc52fa05fd4af0f2da825cae2bebc0bd694687a5e7fc9176639ca14534548af7",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "lucretius_drn",
+    "annee": -55,
+    "langue": "eng",
+    "famille": "GRECO",
+    "mots": 1555,
+    "usage": 1,
+    "paires": [
+     "G3-06"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "c13421704ad63ec73e5362af1294573d49932a25d5d4f21f021328e9ec293ad9",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "mandukya_upanishad",
+    "annee": -300,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 1343,
+    "usage": 4,
+    "paires": [
+     "G1-11",
+     "G1-12",
+     "G1-13",
+     "G2-17"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "dd3f225708ec04dcfde5098763e54375e4e2a3928a50ace6155659ae7da0e4ce",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "miller_1956",
+    "annee": 1956,
+    "langue": "eng",
+    "famille": "COGNITIVE_SCIENCE",
+    "mots": 8883,
+    "usage": 1,
+    "paires": [
+     "G1-15"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "55d7fcf2e9dbad070585b90b5e04a73c29e56d6cf4901586c5823d1fad5b3f19",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": false,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "nipada_v334_graph_v35 (v14_signature)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "paraskara_grhya_sutra",
+    "annee": -400,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 848,
+    "usage": 1,
+    "paires": [
+     "G1-04"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "e0bcd4dd8d3e8276d0747dcd5cb7470f05cb5f8420d25b83c6f078606eb5e71e",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "sankhayana_grhya_sutra"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "plato_crito",
+    "annee": -399,
+    "langue": "grc",
+    "famille": "GRECO",
+    "mots": 5398,
+    "usage": 2,
+    "paires": [
+     "G1-01",
+     "G1-04"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "426278acead88b30c863b1c57addc22bcb686fe8ae00e7eb24cec34545fbffa9",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "plato_euthyphro_jowett",
+    "annee": -399,
+    "langue": "grc",
+    "famille": "GRECO",
+    "mots": 12242,
+    "usage": 2,
+    "paires": [
+     "G1-02",
+     "G1-05"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "4bee16ab376a2de9dbc2ec45156ab878c471845b4f33e48e95daaf62d91d1fdd",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": false,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "nipada_v334_graph_v35 (v14_signature)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "sankhayana_grhya_sutra",
+    "annee": -400,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 848,
+    "usage": 1,
+    "paires": [
+     "G1-06"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "e0bcd4dd8d3e8276d0747dcd5cb7470f05cb5f8420d25b83c6f078606eb5e71e",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "paraskara_grhya_sutra"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "sextus_pyrrho",
+    "annee": 190,
+    "langue": "grc",
+    "famille": "GRECO",
+    "mots": 42,
+    "usage": 3,
+    "paires": [
+     "G3-13",
+     "G3-14",
+     "G3-15"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "cc20b37774b0655ed6b81794120906e6266cbc8e68a8bbcb2a6c280bdd7614c8",
+    "seuil_300": false,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "vasistha_dharmasutra",
+    "annee": -400,
+    "langue": "san",
+    "famille": "INDIAN",
+    "mots": 626,
+    "usage": 1,
+    "paires": [
+     "G1-02"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "62a07681bbbc311e807d2e488883557601bd7f48210fd9d1b6b092ddf65a4fcd",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "baudhayana_dharmasutra"
+    ],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "xiaojing",
+    "annee": -300,
+    "langue": "lzh",
+    "famille": "CHINESE",
+    "mots": 908,
+    "usage": 2,
+    "paires": [
+     "G1-13",
+     "G2-19"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "5ca04958d68f0555629c72cd5d02ea46815ed569bdbf798d18f251247220d5c5",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "yueji",
+    "annee": -200,
+    "langue": "lzh",
+    "famille": "CHINESE",
+    "mots": 1166,
+    "usage": 4,
+    "paires": [
+     "G1-19",
+     "G2-18",
+     "G2-19",
+     "G3-20"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "581a7e47811fc049091af42218227b7a8815305bc2dfe072050faa1420432a78",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "zadeh_1965",
+    "annee": 1965,
+    "langue": "eng",
+    "famille": "FORMAL_LOGIC",
+    "mots": 278,
+    "usage": 1,
+    "paires": [
+     "G1-15"
+    ],
+    "dans_655": true,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "cd9baea89c32f3bf464ce6a1ed152b61131d5adeecaa73ad38febe8a31757305",
+    "seuil_300": false,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": false,
+    "signature_graph_v35": true,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "nipada_v334_graph_v35 (v14_signature)",
+    "duplication_source_de": [],
+    "signature_deja_derivable_via": [],
+    "statut_pour_B1": "à signer avec l’instrument B1 (sign_analytic) / décision humaine sur l’instrument"
+   },
+   {
+    "id": "zhuangzi",
+    "annee": -300,
+    "langue": "lzh",
+    "famille": "CHINESE",
+    "mots": 788,
+    "usage": 1,
+    "paires": [
+     "G2-18"
+    ],
+    "dans_655": false,
+    "source_presente": true,
+    "source_sha256_conforme": true,
+    "source_sha256": "0d877881c8a644a3fb1ae4e635ffb508c79830281963652a9af07f005a110407",
+    "seuil_300": true,
+    "dans_analytic_sigs_v1": false,
+    "signature_v271": true,
+    "signature_graph_v35": false,
+    "signature_panini_disponible_hors_instrument_b1": true,
+    "instrument_si_present": "signed_corpus_v271 (lexicon_version=v14)",
+    "duplication_source_de": [
+     "daodejing",
+     "qiwulun"
+    ],
+    "signature_deja_derivable_via": [
+     "qiwulun"
+    ],
+    "statut_pour_B1": "source identique à qiwulun (déjà signé dans analytic_sigs_v1) ; signature dérivable"
+   }
+  ],
+  "manques": [
+   "0/26 signature avec l’instrument B1 analytic_sigs_v1/sign_analytic",
+   "liste canonique absente de Panini (elle vit dans reports/panini-manifeste.json côté Drave)",
+   "fichier de sortie /tmp/panini-v14-26.json absent",
+   "calibration 44/44 non obtenue (échecs W4) ; 3 textes hors support <300 mots"
+  ]
+ },
+ "langues_21": {
+  "demande": {
+   "liste_source": "reports/corpus-commun.json (J2.2, 2026-11-07) — 20 langues stratifiées + fra pivot, 5 familles, 10 écritures, article 1 UDHR, 2 phrases/textes",
+   "but": "signature V14 des 21 langues pour L (confrontation atomes ↔ généalogie)",
+   "attendu": "un vecteur 14 atomes par langue, protocole et extracteur déclarés, couverture/inconnus déclarés"
+  },
+  "constat": {
+   "texte_udhr": "21/21 présents dans research/data/udhr_corpus.json (532 langues) ; identiques après la normalisation du corpus commun (rapport J2.2) ; contrôle NFC+espaces simple 19/21 (écarts de séparation de phrases sur udhr_cmn_hant et udhr_amh)",
+   "familles": "15/21 étiquetées dans Panini ; 6 « Other » : ewe, fuf, mly_arab, cnh, ctd, arb",
+   "lang_tree": "5/21 (eng, fra, ell, hin, heb) sur 29 langues",
+   "signature_v14_de_langue": "0/21",
+   "artefacts_v14_udhr": "udhr_decomposed_v14.json = 11 langues traitées (couverture de mots seulement, pas de vecteur 14) → 3/21 (eng, fra, ind) ; udhr_convergence_v14.json = 4 langues, signatures par mot → 1/21 (eng)",
+   "lexiques": "v14_lexicon_enriched.json (data/ et spec/, identiques) = 1 langue en (203 632 mots) ; v14_lexicons_enriched.json = 3 langues en/fr/de (420 mots/langue) ; multilingual_lexicon.py = 7 langues intégrées (FRA, DEU, LAT, GRC, SAN, PLI, LZH) ; expand_udhr_lexicon.py = 8 langues ciblées (eng/fra/deu/lat/ita/spa/nld/grc)",
+   "corpus_signes_multilingues": "signed_corpus_v295_multilingual.json (32 docs : eng 28, fra 3, deu 1) et v303 (5 docs : eng 3, fra 1, deu 1) ; 2/21 en langues présentes (eng, fra) mais aucun n’est la DUDH ni une signature de langue",
+   "graphe_udhr_v14": "ontowave_graph_udhr_v14.json (33,2 Mo, 25 343 nœuds, 16 536 avec v14 14 atomes) ne contient aucun nœud de langue ni signature de langue"
+  },
+  "liste": [
+   {
+    "id_texte": "udhr_eng",
+    "iso3": "eng",
+    "langue": "English",
+    "script": "Latn",
+    "famille_drave": "Indo-European",
+    "cle_panini": "eng",
+    "panini_present": true,
+    "panini_famille": "Indo-European",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": true,
+    "udhr_decomposed_v14_couverture": {
+     "tokens": 30,
+     "found": 21,
+     "coverage": 0.7
+    },
+    "udhr_convergence_v14_mots_signes": 19,
+    "cle_lexique": "en",
+    "lexique_v14_canonique_en": true,
+    "lexique_v14_reduit_en_fr_de": true,
+    "documents_v295_v303_dans_cette_langue": 31,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_hin",
+    "iso3": "hin",
+    "langue": "Hindi",
+    "script": "Deva",
+    "famille_drave": "Indo-European",
+    "cle_panini": "hin",
+    "panini_present": true,
+    "panini_famille": "Indo-European",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": true,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_bel",
+    "iso3": "bel",
+    "langue": "Belarusan",
+    "script": "Cyrl",
+    "famille_drave": "Indo-European",
+    "cle_panini": "bel",
+    "panini_present": true,
+    "panini_famille": "Indo-European",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_ell_monotonic",
+    "iso3": "ell",
+    "langue": "Greek (monotonic)",
+    "script": "Grek",
+    "famille_drave": "Indo-European",
+    "cle_panini": "ell_monotonic",
+    "panini_present": true,
+    "panini_famille": "Indo-European",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": true,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_kin",
+    "iso3": "kin",
+    "langue": "Rwanda",
+    "script": "Latn",
+    "famille_drave": "Atlantic-Congo",
+    "cle_panini": "kin",
+    "panini_present": true,
+    "panini_famille": "Niger-Congo",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_ewe",
+    "iso3": "ewe",
+    "langue": "Éwé",
+    "script": "Latn",
+    "famille_drave": "Atlantic-Congo",
+    "cle_panini": "ewe",
+    "panini_present": true,
+    "panini_famille": "Other",
+    "panini_famille_connue": false,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_ibo",
+    "iso3": "ibo",
+    "langue": "Igbo",
+    "script": "Latn",
+    "famille_drave": "Atlantic-Congo",
+    "cle_panini": "ibo",
+    "panini_present": true,
+    "panini_famille": "Niger-Congo",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_fuf_adlm",
+    "iso3": "fuf",
+    "langue": "Pular (Adlam)",
+    "script": "Adlm",
+    "famille_drave": "Atlantic-Congo",
+    "cle_panini": "fuf_adlm",
+    "panini_present": true,
+    "panini_famille": "Other",
+    "panini_famille_connue": false,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_ind",
+    "iso3": "ind",
+    "langue": "Indonesian",
+    "script": "Latn",
+    "famille_drave": "Austronesian",
+    "cle_panini": "ind",
+    "panini_present": true,
+    "panini_famille": "Austronesian",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": {
+     "tokens": 26,
+     "found": 3,
+     "coverage": 0.11538461538461539
+    },
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_tgl",
+    "iso3": "tgl",
+    "langue": "Tagalog",
+    "script": "Latn",
+    "famille_drave": "Austronesian",
+    "cle_panini": "tgl",
+    "panini_present": true,
+    "panini_famille": "Austronesian",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_mly_arab",
+    "iso3": "zlm",
+    "langue": "Malay (Arabic)",
+    "script": "Arab",
+    "famille_drave": "Austronesian",
+    "cle_panini": "mly_arab",
+    "panini_present": true,
+    "panini_famille": "Other",
+    "panini_famille_connue": false,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_jav",
+    "iso3": "jav",
+    "langue": "Javanese (Latin)",
+    "script": "Latn",
+    "famille_drave": "Austronesian",
+    "cle_panini": "jav",
+    "panini_present": true,
+    "panini_famille": "Austronesian",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_mya",
+    "iso3": "mya",
+    "langue": "Burmese",
+    "script": "Mymr",
+    "famille_drave": "Sino-Tibetan",
+    "cle_panini": "mya",
+    "panini_present": true,
+    "panini_famille": "Sino-Tibetan",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_cmn_hant",
+    "iso3": "cmn",
+    "langue": "Chinese, Mandarin (Traditional)",
+    "script": "Hant",
+    "famille_drave": "Sino-Tibetan",
+    "cle_panini": "cmn_hant",
+    "panini_present": true,
+    "panini_famille": "Sino-Tibetan",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": false,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_cnh",
+    "iso3": "cnh",
+    "langue": "Chin, Haka",
+    "script": "Latn",
+    "famille_drave": "Sino-Tibetan",
+    "cle_panini": "cnh",
+    "panini_present": true,
+    "panini_famille": "Other",
+    "panini_famille_connue": false,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_ctd",
+    "iso3": "ctd",
+    "langue": "Chin, Tedim",
+    "script": "Latn",
+    "famille_drave": "Sino-Tibetan",
+    "cle_panini": "ctd",
+    "panini_present": true,
+    "panini_famille": "Other",
+    "panini_famille_connue": false,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_arb",
+    "iso3": "arb",
+    "langue": "Arabic, Standard",
+    "script": "Arab",
+    "famille_drave": "Afro-Asiatic",
+    "cle_panini": "arb",
+    "panini_present": true,
+    "panini_famille": "Other",
+    "panini_famille_connue": false,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_amh",
+    "iso3": "amh",
+    "langue": "Amharic",
+    "script": "Ethi",
+    "famille_drave": "Afro-Asiatic",
+    "cle_panini": "amh",
+    "panini_present": true,
+    "panini_famille": "Afro-Asiatic",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": false,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_heb",
+    "iso3": "heb",
+    "langue": "Hebrew",
+    "script": "Hebr",
+    "famille_drave": "Afro-Asiatic",
+    "cle_panini": "heb",
+    "panini_present": true,
+    "panini_famille": "Afro-Asiatic",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": true,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_hau_NE",
+    "iso3": "hau",
+    "langue": "Hausa (Niger)",
+    "script": "Latn",
+    "famille_drave": "Afro-Asiatic",
+    "cle_panini": "hau_NE",
+    "panini_present": true,
+    "panini_famille": "Afro-Asiatic",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": false,
+    "udhr_decomposed_v14_couverture": null,
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": null,
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": false,
+    "documents_v295_v303_dans_cette_langue": 0,
+    "signature_v14_de_langue_14_atomes": false
+   },
+   {
+    "id_texte": "udhr_fra",
+    "iso3": "fra",
+    "langue": "French",
+    "script": "Latn",
+    "famille_drave": "Indo-European",
+    "cle_panini": "fra",
+    "panini_present": true,
+    "panini_famille": "Indo-European",
+    "panini_famille_connue": true,
+    "texte_exact_nfc_espaces": true,
+    "lang_tree": true,
+    "udhr_decomposed_v14_couverture": {
+     "tokens": 34,
+     "found": 10,
+     "coverage": 0.29411764705882354
+    },
+    "udhr_convergence_v14_mots_signes": null,
+    "cle_lexique": "fr",
+    "lexique_v14_canonique_en": false,
+    "lexique_v14_reduit_en_fr_de": true,
+    "documents_v295_v303_dans_cette_langue": 4,
+    "signature_v14_de_langue_14_atomes": false
+   }
+  ],
+  "manques": [
+   "0/21 signature V14 de langue (vecteur 14 atomes) — manque 21/21",
+   "protocole de signature de langue déclaré (corpus exact, tokenisation, normalisation, seuil, gestion de l’inconnu)",
+   "lexiques V14 pour 21 langues (le lexique canonique n’a que l’anglais ; 19 langues sans lexique canonique ; 2 avec un lexique réduit en/fr, 2 avec des documents multilingues hors DUDH)",
+   "étiquettes de famille pour 6/21 langues et LANG_TREE pour 16/21 langues",
+   "liste canonique des 21 langues absente de Panini (elle vit dans reports/corpus-commun.json côté Drave)"
+  ]
+ },
+ "fichiers_candidats": [
+  {
+   "chemin": "research/src/nipada/core/hardware_mapping.py",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 27304,
+   "sha256": "89165fa33e5c5fd6ffcd419fed30e52d57a34ef46fa180bccc868a1bc3b3424f",
+   "contenu": "liste canonique V14_ATOMS (14) + DHATUS (9)",
+   "format": "Python",
+   "langues_couvertes": "— (définition)"
+  },
+  {
+   "chemin": "research/philosophy-theory/GRILLE_ABLATION_V14_v0.1.md",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 8233,
+   "sha256": "3fb28ff8736f660bfa81b0ef136446212ae3e72cbf76b9ad2038555afb194780",
+   "contenu": "sémantique, symboles, nombres premiers, prédictions d’ablation",
+   "format": "Markdown",
+   "langues_couvertes": "—"
+  },
+  {
+   "chemin": "research/src/nipada/signing/analytical_projection.py",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 4040,
+   "sha256": "30b22eb97a8c8648be2ca20935c73526ddcf101a7f7b16dfcb31444f0ef1777f",
+   "contenu": "extracteur sign_analytic (WordNet/supersenses → V14) ; instrument de référence B1",
+   "format": "Python",
+   "langues_couvertes": "eng (WordNet anglais)"
+  },
+  {
+   "chemin": "research/src/nipada/signing/language_genealogy.py",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 15731,
+   "sha256": "89b025d273afdd15ab110516c62494f4fb338cf95816141685569114a8635922",
+   "contenu": "LANG_TREE (29 langues) + lang_distance",
+   "format": "Python",
+   "langues_couvertes": "29 langues ; 5/21"
+  },
+  {
+   "chemin": "research/nipada/falsification/analytic_sigs_v1.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 22381,
+   "sha256": "8aa9c1d50d89e4dc13a8b9bdbf0ae77d4e5a6da4bed00ecd126284f0f7a5519e",
+   "contenu": "44 signatures V14 de référence (14 atomes, somme 1)",
+   "format": "JSON {œuvre:{atome:float}}",
+   "langues_couvertes": "44 œuvres ; 0/26 demandées"
+  },
+  {
+   "chemin": "research/nipada/corpus/signed_corpus_v271_merged.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 8792812,
+   "sha256": "b51c3e7264719e6deb94c8dce4a40c501e6c2261d3a7fb5354f4520a439d50f1",
+   "contenu": "corpus fusionné §271 : 149 textes signés V14 (lexicon_version=v14)",
+   "format": "JSON {signed:[{local_id,lang,v14_signature,...}]}",
+   "langues_couvertes": "149 docs (dont 3 via graph_node_id sans local_id) ; champ lang : eng 101, None 39 (renseigné via language_original pour certains), grc 3, fra 3, en 2, ara 1 ; 23/26 demandées"
+  },
+  {
+   "chemin": "research/nipada/corpus/signed_corpus_v270_merged.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 8767983,
+   "sha256": "28ce50bfe54a1f7328b188d444252674924ad4f8506bfbaead27e0756e4d0e94",
+   "contenu": "corpus fusionné §270a : 120 textes signés (prédécesseur de v271)",
+   "format": "JSON",
+   "langues_couvertes": "120 docs ; 22/26 demandées"
+  },
+  {
+   "chemin": "research/nipada/falsification/nipada_v334_graph_v35.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 3247193,
+   "sha256": "9ddf050aa1699a3c345c6b9e8ad973b8096d6003219b069dd6a6f51489793cfe",
+   "contenu": "graphe §334 v35 : 1 753 nœuds, 57 nœuds avec v14_signature",
+   "format": "JSON {nodes:{id:{...,v14_signature}}}",
+   "langues_couvertes": "57 signatures ; 12 étiquettes de langue ; 9/26 demandées"
+  },
+  {
+   "chemin": "research/nipada/falsification/nipada_v243_graph_v14.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 3920074,
+   "sha256": "e7fd5e39463398994c8fc375531a7b89264c8a83b2898e7c486ce89c85ff4fe6",
+   "contenu": "graphe v14 : 1 764 nœuds, 37 nœuds avec v14_signature",
+   "format": "JSON",
+   "langues_couvertes": "37 signatures"
+  },
+  {
+   "chemin": "research/nipada/falsification/nipada_v243c_graph_v14c.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 3916776,
+   "sha256": "42d7c95e1c8095668f82dbfc107198181cd1de141e41d77124cd2a03bf1aeda1",
+   "contenu": "graphe v14c : 1 764 nœuds, 37 nœuds avec v14_signature",
+   "format": "JSON",
+   "langues_couvertes": "37 signatures"
+  },
+  {
+   "chemin": "research/nipada/falsification/structured_sigs_v1.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 209876,
+   "sha256": "b3de5670117a90a99356e6cb2e71e1748f1f411b8083742854d1a78a723319e1",
+   "contenu": "signatures structurées : 39 œuvres, sig14 + sig56 + pos/dep/etc.",
+   "format": "JSON",
+   "langues_couvertes": "39 œuvres (autre instrument)"
+  },
+  {
+   "chemin": "research/nipada/falsification/modern_sigs_v1.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 11777,
+   "sha256": "b51803447ec6608ca288ca0b81e9f6d23a0af6b7ee0bb5bb691e9d836fe8dbd0",
+   "contenu": "35 œuvres × 14 atomes (instrument modernisé)",
+   "format": "JSON",
+   "langues_couvertes": "35 œuvres"
+  },
+  {
+   "chemin": "research/nipada/falsification/modern_corpus_sigs_v2.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 15043,
+   "sha256": "8cdc7b08e1fb7108c2f9d9172d97fcb36211796c2c99e20646c79d5e05c353f9",
+   "contenu": "39 œuvres × signature 14 atomes (v2)",
+   "format": "JSON",
+   "langues_couvertes": "39 œuvres"
+  },
+  {
+   "chemin": "research/nipada/falsification/pairs334_axes_v1.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 203783,
+   "sha256": "8de7a6797d5316293bd29c3e5ac070d2ef5582acdeb96b286397237540528777",
+   "contenu": "655 paires §334 (d_topo, d_lex, d_H, cos, trad, lang) — entrée du protocole B1",
+   "format": "JSON",
+   "langues_couvertes": "—"
+  },
+  {
+   "chemin": "research/nipada/falsification/nipada_v150_validation.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 11112,
+   "sha256": "353168c2fd3846c9238168628ecf9c2956ef519b4589195b035a714bb3a80b9d",
+   "contenu": "validation v150 (avertissement β époque vs filiation)",
+   "format": "JSON",
+   "langues_couvertes": "—"
+  },
+  {
+   "chemin": "research/nipada/corpus/signed_corpus_v295_multilingual.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 50929,
+   "sha256": "13643ce6288bf3740d026784dc089d4058f3277de9f46328b6e41e38942da629",
+   "contenu": "corpus multilingue §295 : 32 textes signés V14",
+   "format": "JSON",
+   "langues_couvertes": "deu 1, eng 28, fra 3 ; 2/21 en langues présentes (hors UDHR)"
+  },
+  {
+   "chemin": "research/nipada/corpus/signed_corpus_v303_multilingual.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 7573,
+   "sha256": "961fcf02b643a7f8400d217ec6e38c1b15d2dc416d8b3a69c9bcbded9e5e1bb2",
+   "contenu": "corpus multilingue étendu §303 : 5 textes",
+   "format": "JSON",
+   "langues_couvertes": "eng 3, fra 1, deu 1"
+  },
+  {
+   "chemin": "research/data/v14_lexicon_enriched.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 3869584,
+   "sha256": "4cc1b9d9ebc8bc58e3182a5f0238053b49cba1cafd64dc3b3fbd5f2d6e8d5b21",
+   "contenu": "lexique V14 enrichi : {lang:{ATOME:[mots]}}",
+   "format": "JSON",
+   "langues_couvertes": "1 langue: en (203 632 mots)"
+  },
+  {
+   "chemin": "research/spec/lexicon_enriched.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 3869584,
+   "sha256": "4cc1b9d9ebc8bc58e3182a5f0238053b49cba1cafd64dc3b3fbd5f2d6e8d5b21",
+   "contenu": "copie identique du lexique enrichi dans spec/",
+   "format": "JSON",
+   "langues_couvertes": "1 langue: en (203 632 mots)"
+  },
+  {
+   "chemin": "research/src/nipada/compute/v14_lexicons_enriched.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 20563,
+   "sha256": "3a1e24d6cd002a82f431765a0a28e9220b1c218fecf1bd08b36fa6fa949a7fed",
+   "contenu": "lexiques V14 réduits (calcul) : {lang:{ATOME:[mots]}}",
+   "format": "JSON",
+   "langues_couvertes": "3 langues en/fr/de (420 mots/langue)"
+  },
+  {
+   "chemin": "research/src/nipada/compute/v14_lexicons_wiki_distinctive.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 2766,
+   "sha256": "c5d8813b25de370424e0fe247e1dbc6e73ce907a3a0d7c033c3eb578a327e53b",
+   "contenu": "lexique distinctif Wikipedia",
+   "format": "JSON",
+   "langues_couvertes": "1 langue: en"
+  },
+  {
+   "chemin": "research/data/udhr_corpus.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 235085,
+   "sha256": "531bc75c4d926cabc477165a6c7cd1ea70869ee0aa82d203053f30676d9cf190",
+   "contenu": "corpus UDHR article 1, 532 langues (texte + famille/branche/tradition)",
+   "format": "JSON udhr-v2.0-xml",
+   "langues_couvertes": "532 langues ; 21/21 présentes ; famille 15/21"
+  },
+  {
+   "chemin": "research/data/udhr_decomposed_v14.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 2409,
+   "sha256": "8f38ebea9fb97631d7e2f2d27726e16bc5900cf5903daba760ca34733205e04a",
+   "contenu": "diagnostic de couverture V14 sur 11 langues UDHR (pas de vecteur 14)",
+   "format": "JSON",
+   "langues_couvertes": "11 langues ; 3/21 (eng, fra, ind)"
+  },
+  {
+   "chemin": "research/data/udhr_convergence_v14.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 6045,
+   "sha256": "2625911da45a9ac7811b9ec020ff0ba48b564b504d8be8d97248adf50bf28ee2",
+   "contenu": "signatures V14 par mot sur 4 langues UDHR (pas d’agrégat langue)",
+   "format": "JSON",
+   "langues_couvertes": "4 langues ; 1/21 (eng)"
+  },
+  {
+   "chemin": "research/data/udhr_universal_graph.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 12508,
+   "sha256": "45d6ce8ea89c58de6e78282c9862534d6fcc045284488f03ffc6a78265e283f1",
+   "contenu": "graphe universel UDHR : concepts V14 + liens LANG_deu/eng/fra/lat",
+   "format": "JSON",
+   "langues_couvertes": "4 langues liées ; 2/21 (eng, fra)"
+  },
+  {
+   "chemin": "research/data/author_v14_profiles.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 5604,
+   "sha256": "1e163ff352a71947ee2d5d7c6f0b2699402cb108b9cd72213ee2e332ce93787e",
+   "contenu": "profils V14 de 5 auteurs (profils de mots, atomes partiels)",
+   "format": "JSON",
+   "langues_couvertes": "5 auteurs ; en"
+  },
+  {
+   "chemin": "research/data/author_profiles/profiles",
+   "existe": true,
+   "type": "repertoire",
+   "nombre_fichiers": 58,
+   "contenu": "58 profils d’auteurs avec aggregate_v14 (34 complets 14 atomes, 19 partiels 9 atomes, 5 vides)",
+   "format": "58 JSON",
+   "langues_couvertes": "fr 20, en 37, None 1 ; 3 731 519 mots",
+   "nombre_fichiers_json": 58
+  },
+  {
+   "chemin": "research/spec/author_profiles",
+   "existe": true,
+   "type": "repertoire",
+   "nombre_fichiers": 56,
+   "contenu": "56 JSON + dossier derived : profils grammaticaux, pas des signatures V14",
+   "format": "JSON",
+   "langues_couvertes": "—",
+   "nombre_fichiers_json": 56,
+   "note": "+ dossier derived (1 entrée)"
+  },
+  {
+   "chemin": "research/nipada/encyclopedia/v2/ontowave_graph_udhr_v14.json",
+   "existe": true,
+   "type": "fichier",
+   "taille_octets": 33216802,
+   "sha256": "f473b5ab361414eb1f741c68175a013a43208e2c5c1e72b11c1bc567c99a69a1",
+   "contenu": "graphe encyclopédique V14 (33,2 Mo) : 25 343 nœuds dont 16 536 avec v14 14 atomes",
+   "format": "JSON volumineux",
+   "langues_couvertes": "aucun nœud de langue UDHR ; pas de signature de langue"
+  },
+  {
+   "chemin": "research/nipada/corpus/_cache/sources",
+   "existe": true,
+   "type": "repertoire",
+   "nombre_fichiers": 102,
+   "contenu": "sources texte du §334 ; 26/26 textes demandés présents et SHA-256 conformes",
+   "format": "répertoire .txt",
+   "langues_couvertes": "—",
+   "nombre_fichiers_txt": 102
+  }
+ ],
+ "cote_drave": [
+  {
+   "chemin": "reports/panini-manifeste.json",
+   "taille_octets": 76435,
+   "sha256": "0d29908f5172e08b1963eddc602a6050dc6ffe2181683731d0bf721700e8e2f7"
+  },
+  {
+   "chemin": "reports/protocole-date.json",
+   "taille_octets": 79858,
+   "sha256": "4f4ce0dcb11ad38deb57bad236e7b937ab1a66c4c5e2d2b5679a59547cb8e222"
+  },
+  {
+   "chemin": "reports/corpus-commun.json",
+   "taille_octets": 52238,
+   "sha256": "e412d9e4c530a0a468a2f1b1c6914cc6291ba0859ed11c88c01ec31a107c24ab"
+  },
+  {
+   "chemin": "reports/genealogie-deux-faces.json",
+   "taille_octets": 108429,
+   "sha256": "13321d1863fbd737d4bcf9541c87e50799da83f000aff9864dcf3d14220b437b"
+  },
+  {
+   "chemin": "tools/panini_signatures_26.py",
+   "taille_octets": 8936,
+   "sha256": "c486608f28dbd5be396f43355dced15a227b6602806437f4837fc73128a88824"
+  }
+ ],
+ "questions_humaines": [
+  {
+   "id": "Q-P14-1",
+   "sujet": "Panini V14 — liste canonique des 26 signatures",
+   "question": "Où doit vivre la liste canonique des 26 textes B1 (manifeste + SHA-256 + instrument attendu) ? On propose de la publier dans Panini/research/data/ ou dans un manifeste partagé, puis de la référencer depuis Drave.",
+   "options": [
+    "publier un manifeste dans Panini/research/data/ (source unique) avant signature",
+    "garder reports/panini-manifeste.json côté Drave et demander à Panini de le copier",
+    "autre"
+   ],
+   "recommandation": "publier un manifeste immuable dans Panini (données + SHA-256), Drave le référence"
+  },
+  {
+   "id": "Q-P14-2",
+   "sujet": "Panini V14 — instrument pour les 26 signatures",
+   "question": "Accepte-t-on les signatures existantes (23/26 dans signed_corpus_v271_merged.json, 3/26 dans le graphe v35) ou exige-t-on une extraction fraîche avec l’extracteur de référence sign_analytic (analytic_sigs_v1) ?",
+   "options": [
+    "extraire les 26 avec sign_analytic (recommandé pour B1)",
+    "utiliser les 23 v271 + 3 v35 après calibration contre analytic_sigs_v1",
+    "mixte documenté"
+   ],
+   "recommandation": "extraire les 26 avec sign_analytic ; les artefacts v271/graph v35 sont un instrument différent (cosinus 0,29–0,84 sur 30 œuvres communes avec analytic_sigs_v1) et ne doivent pas être mélangés sans calibration"
+  },
+  {
+   "id": "Q-P14-3",
+   "sujet": "Panini V14 — calibration et textes courts",
+   "question": "La calibration W4 échoue sur 2/44 œuvres de référence (voir calibration.mesure.echecs) et 3/26 textes demandés ont moins de 300 mots (epicurus_letters 84, sextus_pyrrho 42, zadeh_1965 278). Que fait-on ?",
+   "options": [
+    "signer les 26, marquer les 3 courts hors support et faire trancher la calibration 2/44 par Panini",
+    "signer seulement les 23 textes ≥300 mots",
+    "attendre la réparation de l’extracteur"
+   ],
+   "recommandation": "signer les 26 pour traçabilité, marquer les 3 courts hors calibration, faire diagnostiquer les 2 échecs de calibration par Panini"
+  },
+  {
+   "id": "Q-P14-4",
+   "sujet": "Panini L — objet « signature V14 des 21 langues »",
+   "question": "Qu’est-ce qu’une signature V14 de langue : un vecteur 14 atomes agrégé sur l’article 1 UDHR (2 phrases par langue) ou sur un corpus parallèle plus long (30 articles Drave, autre corpus) ?",
+   "options": [
+    "article 1 UDHR (21 textes, 2 phrases) avec déclaration des limites",
+    "corpus parallèle plus long (30 articles ou autre)",
+    "les deux (article 1 + contrôle)"
+   ],
+   "recommandation": "définir un protocole unique avec le corpus commun 21 textes, et exiger un contrôle de taille (l’article 1 fait 2 phrases : signature fragile)"
+  },
+  {
+   "id": "Q-P14-5",
+   "sujet": "Panini L — méthode et lexiques pour les 21 langues",
+   "question": "Quelle méthode d’extraction pour les 21 langues, alors que le lexique canonique V14 n’existe qu’en anglais (1 langue), le lexique réduit en en/fr/de (3), les lexiques intégrés en 7 langues (fra/deu/lat/grc/san/pli/lzh) et que sign_analytic s’appuie sur WordNet anglais ?",
+   "options": [
+    "construire/importer des lexiques V14 pour les 21 langues puis projection lexicale déclarée",
+    "utiliser sign_analytic (WordNet) uniquement là où c’est valide et marquer inconnu ailleurs",
+    "demander à Panini de définir la méthode et de publier les lexiques manquants"
+   ],
+   "recommandation": "demander à Panini de définir la méthode par langue et de déclarer les couvertures/inconnus ; ne pas produire 21 vecteurs avec un lexique anglais unique sans contrôle"
+  },
+  {
+   "id": "Q-P14-6",
+   "sujet": "Panini L — familles et généalogie des 21 langues",
+   "question": "Valide-t-on l’usage de Glottolog (21/21) côté Drave comme référence de famille, Panini n’étiquetant que 15/21 langues (6 « Other » : ewe, fuf, mly_arab, cnh, ctd, arb) et LANG_TREE n’en couvrant que 5/21 (eng, fra, ell, hin, heb) ?",
+   "options": [
+    "référence Glottolog côté Drave, Panini complète ses métadonnées et LANG_TREE",
+    "attendre que Panini couvre 21/21",
+    "rester sur 5/21 avec limite nommée"
+   ],
+   "recommandation": "utiliser Glottolog comme référence de famille (déjà 21/21) et demander à Panini de compléter ses métadonnées/LANG_TREE ou de déclarer l’écart"
+  },
+  {
+   "id": "Q-P14-7",
+   "sujet": "Panini — périmètre et propriété de la modification",
+   "question": "Ces deux enrichissements Panini (manifeste des 26, protocole 21 langues) doivent-ils être réalisés par un agent Panini (dépôt en lecture seule pour ce sous-agent), et sous quel format partagé (JSON immuable + SHA-256 + provenance) ?",
+   "options": [
+    "oui, agent Panini dédié, sortie hors Panini ou commité côté Panini selon la règle du dépôt",
+    "non, Drave porte le manifeste et Panini ne reçoit que des demandes"
+   ],
+   "recommandation": "confier l’écriture d’un manifeste partagé à un agent Panini avec commit explicite ; Drave ne modifie pas Panini et ne consomme que des JSON immuables avec SHA-256"
+  }
+ ],
+ "recommandation": {
+  "principe": "déclarer les listes canoniques et le protocole dans Panini (ou un manifeste partagé versionné), puis produire des JSON immuables avec SHA-256, provenance et couverture déclarée ; Drave ne référence que ces artefacts, ne recalcule pas l’instrument et ne modifie rien dans Panini",
+  "etapes": [
+   "1. Panini publie un manifeste des 26 textes (ids, SHA-256 des sources, instrument attendu, règle de calibration) — référence unique.",
+   "2. Panini lance tools/panini_signatures_26.py dans son venv et dépose le JSON hors de l’arborescence (ou le committe selon sa règle) ; les 3 textes <300 mots restent dans le JSON avec un drapeau hors support ; les 2 échecs de calibration sont diagnostiqués avant de lancer le test B1.",
+   "3. Panini publie un manifeste des 21 langues (ids, clés UDHR, famille, écriture, source) et un protocole de signature de langue ; produit un JSON 14 atomes × 21 langues avec couverture/inconnu, ou refuse explicitement les langues sans lexique.",
+   "4. Panini complète famille (6/21) et LANG_TREE (5/21) ou déclare l’écart ; Drave fournit Glottolog 21/21 comme référence de famille.",
+   "5. Drave archive les JSON reçus (SHA-256) et rejoue B1 et la confrontation L seulement sur ces artefacts."
+  ],
+  "ne_pas_faire": [
+   "ne pas mélanger analytic_sigs_v1, signed_corpus_v271 et graph v35 sans calibration",
+   "ne pas produire des 21 signatures de langue en projetant un lexique anglais unique",
+   "ne pas modifier Panini depuis Drave (lecture seule stricte)"
+  ]
+ },
+ "fichiers_livres": {
+  "markdown": "reports/inventaire-panini-v14.md",
+  "json": "reports/inventaire-panini-v14.json"
+ }
+}

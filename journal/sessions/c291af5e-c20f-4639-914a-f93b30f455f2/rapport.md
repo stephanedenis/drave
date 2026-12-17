@@ -7,12 +7,12 @@
 | Identifiant | `c291af5e-c20f-4639-914a-f93b30f455f2` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:27 |
-| Durée | 0.3 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 35 |
-| Appels d'outils | 53 |
-| Fichiers touchés | 2 |
-| Commandes | 38 |
+| Messages | 43 |
+| Appels d'outils | 61 |
+| Fichiers touchés | 3 |
+| Commandes | 42 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4422 caractères tronqués]
 
-*53 appels d'outils.* Actions notables :
+*61 appels d'outils.* Actions notables :
 
 - bash — List OCR/V14 artifacts in reports, tools, work
 - read
@@ -41,11 +41,24 @@
 - bash — Summarize French OCR index statistics
 - job_output
 - bash — Inspect French OCR corpora and manifests
-- … et 30 autres
+- … et 37 autres
 
 **Synthèse produite :**
 
-⏵ Lecture et synthèse des résultats complets du pont OCR français
+⏵ Livraison du résultat N6.7 OCR français
+
+**Mesuré et écrit.** Le pont dhātu × V14 tient sur l'OCR français, avec un blocage partiel nommé : le texte brut des 186 documents OCR de la campagne n'est pas conservé.
+
+**Chiffres clés** (10 000 permutations, graine 20261203) :
+- **Campagne OCR française** (`termes-ocr.jsonl`) : 186 docs `fra` = **76 contenus uniques** (110 copies), 3 798 pages, 186/186 RSN valides. Pool 186 : **11 690 observables, taux 0,4770** contre nul table 0,1529 (**p 0,0001**). Pool 76 uniques : **3 894 obs, 0,4848** contre 0,1512 (**p 0,0001**). Contrôles atomes 0,1680 / listes 0,1532 / listes échangées 0,1540 (p ≤ 0,0005). Clés sales réparées : **0,4076** (p 0,0003).
+- **OCR bruts protocole exact** (par-doc dédup + train CEGEP 40k + val ; test non français exclu) : **374 obs, 0,5481** contre 0,1649 (**p 0,0001**), couverture 4,55 %. Clés réparées : 0,4635 (p 0,0001). Les 8 RSN `signer_fr` sont valides.
+- **Anglais OCR** (artefact existant repris) : 1 552 obs, **0,511** contre 0,1499 (p 0,0005).
+
+**Fichiers créés** : `tools/mesurer_pont_ocr_fr.py`, `tools/tests/test_pont_ocr_fr.py`, `reports/rapport-n6-7-ocr-fr.md`, `reports/n6-7-ocr-fr.json`, `work/n6-7-ocr-fr/run-final.log`.
+
+**Tests** : nouveau test 4/4 (0,3 s) ; `test_n1_neural_rsn.py` 6/6 et `test_rsn_noyau.py` 5/5 verts. Aucun outil partagé ni fichier interdit modifié, aucun commit.
+
+**Limites principales** : observables campagne = plancher top-600 (texte brut absent, seule `rsn-ocr` + `termes-ocr` disponibles) ; langue `fra` issue d'une heuristique ; clés sales de l'artefact qui baissent l'ampleur ; DECIDE échoue atome par atome (`λ`, `∆`) ; pas de cosinus 7D mesuré. Pour lever le blocage : ré-OCRer les PDF sources (`path` dans `termes-ocr.jsonl`) ou faire écrire le texte brut par `ocr_scans.py`.
 
 ## 3. Travail accompli
 
@@ -55,6 +68,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/mesurer_pont_ocr_fr.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_pont_ocr_fr.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n6-7-ocr-fr.md` | 1 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -96,6 +110,9 @@
 - **T1** Summarize full JSON results for report
 - **T1** Get remaining exact figures and check git status
 - **T1** Quick sensitivity check with repaired lexicon keys
+- **T1** Add repaired-key sensitivity to measurement tool
+- **T1** Rerun full measurement with repaired-keys sensitivity
+- … et 2 autres
 
 ## 4. Mesures et résultats marquants
 

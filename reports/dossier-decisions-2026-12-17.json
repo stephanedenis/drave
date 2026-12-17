@@ -1,0 +1,77 @@
+{
+ "schema": "drave.dossier-decisions",
+ "version": 1,
+ "date": "2026-12-17",
+ "decisions": [
+  {
+   "id": "J4",
+   "question": "Arbitrer 41 désaccords sur 46 textes (F1 moyen 0,7085)",
+   "preuve": "reports/j4-roles-desaccords.csv",
+   "options": [
+    "adopter second annotateur",
+    "arbitrer 41 lignes",
+    "garder base"
+   ],
+   "recommandation": "(b) arbitrer 10 cas F1<=0.57 puis (a)",
+   "bloquant": false
+  },
+  {
+   "id": "B13",
+   "question": "L'absence est-elle annotable ? gold de pensée T15",
+   "preuve": "gold v2 20/46 ; B13 183/183",
+   "options": [
+    "gold v3 + colonne absence",
+    "règle d'abord",
+    "rester v2"
+   ],
+   "recommandation": "gold v3 minimal 46 textes + grille absence 3 valeurs",
+   "bloquant": false
+  },
+  {
+   "id": "Panini/L",
+   "question": "26 signatures V14 à déclarer/valider ; signature V14 des 21 langues",
+   "preuve": "artefacts ../Panini/research/data, PROPAGATION_V14_v0.4.0.md ; pas de source unique '26 signatures' dans Qtrinet",
+   "options": [
+    "déclarer côté Panini",
+    "inventaire auto",
+    "reporter"
+   ],
+   "recommandation": "inventaire auto puis déclaration humaine ; ne pas modifier Panini sans arbitrage (D déjà modifié)",
+   "bloquant": false
+  },
+  {
+   "id": "R4.4",
+   "question": "Vérité humaine sur 10 pages de scans réels",
+   "preuve": "reports/rapport-r44-scans.md : WER Verne 1 7,10%, parité non mesurable sans vérité humaine",
+   "options": [
+    "annoter 10 pages",
+    "accepter limite",
+    "chercher couche IA"
+   ],
+   "recommandation": "annoter 10 pages (~1 h) sinon limite assumée",
+   "bloquant": false
+  },
+  {
+   "id": "D",
+   "question": "Valider/commiter les 3 traductions DE dans Panini ; Dracula FR bloqué",
+   "preuve": "reports/rapport-integration-traductions-de.md ; Panini modifié non committé",
+   "options": [
+    "valider/commiter",
+    "relire éditions PG-DE",
+    "laisser"
+   ],
+   "recommandation": "valider le diff Panini ; Dracula FR reste bloqué",
+   "bloquant": false
+  },
+  {
+   "id": "Windows",
+   "question": "Machine Windows pour la session Coût",
+   "preuve": "session a9775987 en pause",
+   "options": [
+    "fournir Windows"
+   ],
+   "recommandation": "aucune action agent possible",
+   "bloquant": true
+  }
+ ]
+}

@@ -986,3 +986,1092 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs h
 Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs": file has not been read — read the file, then retry
   ```
 
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "offset": 80, "limit": 150}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs</path>
+<type>file</type>
+<content>
+80: mod engine;
+81: mod engram;
+82: mod formats;
+83: mod gguf;
+84: mod list;
+85: mod materiel;
+86: mod model;
+87: mod gpu;
+88: mod placement;
+89: mod tokenizer;
+90: mod topologie;
+91: mod trace_globale;
+92: mod episodique;
+93: mod bus;
+94: mod sha256;
+95: mod rsn;
+96: mod rsn_blocs;
+97: 
+98: use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
+99: use gguf::Gguf;
+100: use list::{dense_bits, BitmapSign, DenseQ4, DenseQ8, FusedSign, PushMat, SignedDelta, SparseK};
+101: use std::time::Instant;
+102: 
+103: fn fmt_bits(b: u64, n: usize) -> String {
+104:     format!("{:8.3} b/poids  ({:7.2} Mo)", b as f64 / n as f64, b as f64 / 8.0 / 1e6)
+105: }
+106: 
+107: 
+108: /// **Le rapport de l'adaptateur hebbien différentiel, en UN SEUL endroit.**
+109: ///
+110: /// Il était posé dans `run_infer` seulement : en `--ppl` il ne s'imprimait pas,
+111: /// donc `D` n'était jamais sauvé, donc le test hors échantillon chargeait un
+112: /// adaptateur NUL et rendait deux perplexités identiques. Un moteur à deux
+113: /// chemins qui doivent porter la même chose finit par n'en porter qu'un 
+… [6522 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Adaptation de `rsn_blocs.rs` : extraction preuve, jugement CIC et composition
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "struct Entree {\n    atomes: BTreeMap<String, u64>,\n    ordre: String,\n    niveaux: Vec<String>,\n    degres: BTreeMap<String, f64>,\n    inconnus: u64,\n    contenus: u64,\n    jetons: u64, … [1955 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "offset": 110, "limit": 160}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs</path>
+<type>file</type>
+<content>
+110:     "atomes", "ordre", "niveaux", "degres", "inconnus", "contenus",
+111:     "confiance", "fonction", "langue", "jetons",
+112: ];
+113: const CLES_PREUVE: &[&str] = &["preuve_hex", "type_hex", "empreinte"];
+114: 
+115: fn parse_entree_racine(root: &Json) -> Result<Entree, RefusRsn> {
+116:     let o = match root {
+117:         Json::Obj(o) => o,
+118:         _ => return Err(RefusRsn::new("RSN_ENTREE", "l'entrée doit être un objet")),
+119:     };
+120:     for (k, _) in o {
+121:         if k == "preuve" {
+122:             continue;
+123:         }
+124:         if !CLES_ENTREE.contains(&k.as_str()) {
+125:             return Err(RefusRsn::new("RSN_ENTREE", format!("clé inconnue dans l'entrée : {k}")));
+126:         }
+127:     }
+128:     let preuve = champ(o, "preuve").cloned();
+129:     let mut atomes = BTreeMap::new();
+130:     match requis(&o, "atomes")? {
+131:         Json::Obj(a) => {
+132:             for (s, v) in a {
+133:                 if !symbole_connu(s) {
+134:                     return Err(RefusRsn::new("RSN_ATOME", format!("atome inconnu : {s}")));
+135:    
+… [6391 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np=Path('drave-core/src/rsn_blocs.rs')\ns=p.read_text()\ns=s.replace('requis(&o, ','requis(o, ').replace('champ(&o, ','champ(o, ')\ns=s.replace(\"\"\"    Ok(Entree { atomes, ordre, niveaux,  … [1216 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "offset": 248, "limit": 130}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs</path>
+<type>file</type>
+<content>
+248: }
+249: 
+250: #[derive(Debug)]
+251: pub struct Execution {
+252:     pub document_canonique: String,
+253:     pub trace_json: String,
+254:     pub hash: String,
+255:     pub produit: String,
+256: }
+257: 
+258: /// Exécute les blocs `identite` et `flou` sur une entrée structurée JSON.
+259: pub fn executer_entree(texte: &str, blocs: Option<&str>) -> Result<Execution, RefusRsn> {
+260:     let config = parse_blocs(blocs)?;
+261:     if config.iter().any(|(_, kind)| kind == "preuve") {
+262:         // Le kind `preuve` est déclarable (manifeste, --rsn-blocs) mais le noyau CIC
+263:         // n'est pas porté en Rust : refus nommé, jamais ignoré.
+264:         return Err(RefusRsn::new(
+265:             "RSN_PREUVE_RUST",
+266:             "le bloc preuve n'est pas exécuté par le moteur Rust (noyau CIC non porté) : \
+267:              utiliser tools/rsn_blocs.py --preuve",
+268:         ));
+269:     }
+270:     let e = parse_entree(texte)?;
+271:     let atomes_pos: Vec<(String, u64)> = e.atomes.iter()
+272:         .filter(|(_, n)| **n > 0).map(|(k, n)| (k.clone(), *n)).collect()
+… [4766 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "#[derive(Debug)]\npub struct Execution {\n    pub document_canonique: String,\n    pub trace_json: String,\n    pub hash: String,\n    pub produit: String,\n}\n\n/// Exécute les blocs `identit … [10809 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "grep -n \"let e = e\\|let mut trace_blocs\\|Ok(Execution\" drave-core/src/rsn_blocs.rs", "description": "Locate trace and return in rsn_blocs"}`
+
+  ```
+447:    Ok(Execution {
+536:    let e = e;
+607:    let mut trace_blocs = Vec::new();
+625:    Ok(Execution { document_canonique: document, trace_json, hash, produit: prod })
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "offset": 530, "limit": 100}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs</path>
+<type>file</type>
+<content>
+530:             }
+531:             None => return Err(RefusRsn::new("RSN_ENTREE", "clé absente : preuve")),
+532:         }
+533:     } else {
+534:         None
+535:     };
+536:     let e = e;
+537:     let atomes_pos: Vec<(String, u64)> = e.atomes.iter()
+538:         .filter(|(_, n)| **n > 0).map(|(k, n)| (k.clone(), *n)).collect();
+539:     let corps = canonique(&atomes_pos, &e.ordre, &e.niveaux);
+540:     let hash = crate::sha256::hex_digest(corps.as_bytes());
+541:     let prod = produit(&atomes_pos)
+542:         .ok_or_else(|| RefusRsn::new("RSN_ATOME", "symbole inconnu dans atomes"))?;
+543:     let refus = crate::rsn::valider(&atomes_pos, &e.ordre, &e.niveaux,
+544:                                     Some(&hash), Some(&prod));
+545:     if !refus.is_empty() {
+546:         return Err(RefusRsn::new(&refus.join(","), "document RSN refusé"));
+547:     }
+548: 
+549:     // bloc `flou` : les degrés bruts fixent le statut, l'annotation est arrondie.
+550:     let denom = e.contenus.max(1) as f64;
+551:     let ratio = e.inconnus as f64 / denom;
+552:     let inconnu = arrondi
+… [3187 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "    let e = e;\n    let atomes_pos: Vec<(String, u64)> = e.atomes.iter()", "new_string": "    let atomes_pos: Vec<(String, u64)> = e.atomes.iter()"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "    let mut trace_blocs = Vec::new();\n    for (id, kind) in &config {\n        let sortie = if kind == \"identite\" {\n            format!(\"{{\\\"hash\\\":\\\"{}\\\",\\\"produit_chiffres\\\" … [3053 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "mod sha256;\nmod rsn;\nmod rsn_blocs;", "new_string": "mod sha256;\nmod rsn;\nmod rsn_blocs;\nmod cic;"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs", "old_string": "        match rsn_blocs::executer_entree(&t, blocs) {\n            Ok(r) => {\n                println!(\"{}\", r.document_canonique);\n                eprintln!(\"RSN TRACE : {}\", r.trace_json);\ … [2028 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/main.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Compilation de contrôle du noyau Rust et des nouveaux branchements
+
+- **bash** `{"command": "cargo check --tests 2>&1 | tail -80", "description": "Compile-check drave-core with tests", "timeoutMs": 180000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core"}`
+
+  ```
+|
+9679 | fn sample(logits: &[f32], temp: f32) -> u32 {
+     |    ^^^^^^
+
+warning: fields `module`, `f_proj_warp`, `f_proj_lot`, and `f_proj_lot_dp4a` are never read
+   --> src/gpu.rs:154:5
+    |
+152 | pub struct Gpu {
+    |            --- fields in this struct
+153 |     ctx: *mut c_void,
+154 |     module: *mut c_void,
+    |     ^^^^^^
+...
+158 |     f_proj_warp: *mut c_void,
+    |     ^^^^^^^^^^^
+159 |     f_tete_lot: *mut c_void,
+160 |     f_proj_lot: *mut c_void,
+    |     ^^^^^^^^^^
+161 |     f_tete_lot_dp4a: *mut c_void,
+162 |     f_proj_lot_dp4a: *mut c_void,
+    |     ^^^^^^^^^^^^^^^
+
+warning: methods `kv_ecrire`, `proj_lot`, and `proj_lot_dp4a` are never used
+    --> src/gpu.rs:626:12
+     |
+ 186 | impl Gpu {
+     | -------- methods in this implementation
+...
+ 626 |     pub fn kv_ecrire(&self, m: &mut KvGpu, kvh: usize, pos: usize,
+     |            ^^^^^^^^^
+...
+1567 |     pub fn proj_lot(&self, m: &MatriceGpu, x: &[i32], b: usize, sx: f32) -> Option<Vec<f32>> {
+     |            ^^^^^^^^
+...
+1639 |     pub fn proj_lot_dp4a(&self, m: &MatriceGpu, x: &[i8], b: usize, sx: f32) -> Option<Vec<f32>> {
+     |            ^^^^^^^^^^^^^
+
+warning: method `est_vide` is never used
+   --
+… [1363 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des tests Rust pour valider le noyau CIC et repérer les anciens tests
+
+- **bash** `{"command": "cargo test --release 2>&1 | tail -120", "description": "Build and run release Rust tests", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core"}`
+
+  ```
+test model::tests_kimi_k3::situ_borne_la_porte ... ok
+test model::tests_kimi_k3::porte_kda_toujours_negative_et_bornée ... ok
+test model::tests_hc::diagnostic_yarn_v4flash ... ok
+test episodique::tests::consolider_avec_un_seuil_haut_ne_fusionne_rien ... ok
+test model::tests_kv::aller_retour_kv ... ok
+test list::tests_q4::avx2_egale_scalaire ... ok
+test model::tests_router::biais_de_selection_hors_des_poids ... ok
+test model::tests_router::facteur_dechelle_apres_renormalisation ... ok
+test liste_h::tests::un_tenseur_vide_est_refuse_proprement ... ok
+test model::tests_router::routage_par_table_des_jetons ... ok
+test model::tests_router::quatre_conventions_sur_les_memes_logits ... ok
+test model::tests_noeud_partiel::mapping_dun_autre_modele_est_refuse ... ok
+test placement::tests::choisir_respecte_la_place ... ok
+test placement::tests::la_bande_des_experts_reproduit_les_mesures ... ok
+test placement::tests::la_perte_decide_aussi ... ok
+test model::tests_noeud_partiel::traduction_par_numero_de_cluster ... ok
+test placement::tests::la_regle_place_perte_choisit_le_kv_par_couche ... ok
+test placement::tests::la_tete_en_4_bits_est_refusee_par_un_budget_de_5_pour_cent ... ok
+test placement:
+… [5875 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des tests Rust : exécution réelle de `preuve`, refus et composition
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('drave-core/src/rsn_blocs.rs')\ns=p.read_text()\nold='''    #[test]\n    fn preuve_refusee_nommement_en_rust() {\n        // le kind `preuve` est déclarable mais le noyau CIC n'est pas porté en Rust :\n        // refus nommé, jamais ign … [7550 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Recompilation et exécution des tests Rust après mise à jour
+
+- **bash** `{"command": "cargo test --release 2>&1 | grep -E \"error|FAILED|panicked|test result|preuve|corpus_|cycles|warning: unused\" | tail -80", "description": "Run release Rust tests after updates", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core"}`
+
+  ```
+warning: unused import: `ecrire`
+warning: unused import: `ecrire`
+warning: unused import: `crate::gguf::Gguf`
+warning: unused imports: `GGML_IQ1_M`, `GGML_IQ1_S`, `GGML_IQ2_XXS`, and `GGML_IQ3_XXS`
+warning: unused import: `ecrire`
+warning: unused attribute
+     = warning: this was previously accepted by the compiler but is being phased out; it will become a hard error in a future release!
+warning: unused variable: `t`
+warning: unused variable: `se`
+warning: unused variable: `j`
+warning: unused variable: `id`
+warning: unused variable: `plan`
+warning: unused variable: `cfg`
+warning: unused variable: `clusters`
+warning: unused variable: `ctx`
+warning: unused variable: `arch`
+warning: unused variable: `arch`
+warning: unused variable: `q_lora`
+warning: unused variable: `tk5`
+warning: unused variable: `attn_all`
+warning: unused variable: `attn_idx`
+warning: unused variable: `mg`
+warning: unused variable: `mu`
+warning: unused variable: `md`
+warning: unused variable: `bg`
+warning: unused variable: `base_rot`
+warning: unused variable: `jeton`
+warning: unused variable: `charge`
+warning: unused variable: `ua`
+test cic::tests::corpus_refus_types ... ok
+test cic::tests::corpus_42_verdicts_et_co
+… [555 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "offset": 805, "limit": 30}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs</path>
+<type>file</type>
+<content>
+805:         let err = executer_preuve_entree(&entree, None).unwrap_err();
+806:         assert_eq!(err.code, "RSN_FORMAT");
+807: 
+808:         // composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié
+809:         let entree = entree_simple().trim_end_matches('}').to_string()
+810:             + &format!(",\"preuve\":{p}}}");
+811:         let comp = executer_entree(&entree, Some("identite,flou,preuve")).unwrap();
+812:         assert_eq!(comp.document_canonique, base.document_canonique);
+813:         assert_eq!(comp.hash, base.hash);
+814:         let pj = comp.preuve_json.as_ref().unwrap();
+815:         assert!(pj.contains("\"rsn_valide\":true"), "{pj}");
+816:         assert!(pj.contains(&format!("\"rsn_sha256\":\"{}\"", comp.hash)), "{pj}");
+817:         assert!(pj.contains("\"verdict\":\"accepte\""), "{pj}");
+818:         assert!(comp.trace_json.contains("\"kind\":\"preuve\""));
+819:         assert!(comp.trace_json.ends_with("}}"));
+820: 
+821:         // preuve absente en composition -> RSN_ENTREE (clé absente : preuve)
+822:         let err = ex
+… [968 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "        assert!(comp.trace_json.contains(\"\\\"kind\\\":\\\"preuve\\\"\"));\n        assert!(comp.trace_json.ends_with(\"}}\"));", "new_string": "        assert!(comp.trace_json.contains(\n    … [305 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+- **bash** `{"command": "cargo test --release 2>&1 | grep -E \"FAILED|panicked|test result|preuve|corpus_|error\\[|^error\" | tail -40 && cargo build --release 2>&1 | tail -5", "description": "Run Rust tests and build release binary", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtri … [16 caractères tronqués]`
+
+  ```
+test cic::tests::corpus_42_verdicts_et_codes ... ok
+test cic::tests::corpus_refus_types ... ok
+test rsn_blocs::tests::preuve_lie_rsn_et_composition ... FAILED
+test rsn_blocs::tests::preuve_executee_et_refus_nommes ... ok
+test cic::tests::corpus_sha_et_environnement ... ok
+---- rsn_blocs::tests::preuve_lie_rsn_et_composition stdout ----
+thread 'rsn_blocs::tests::preuve_lie_rsn_et_composition' (671030) panicked at src/rsn_blocs.rs:839:9:
+    rsn_blocs::tests::preuve_lie_rsn_et_composition
+test result: FAILED. 173 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
+error: test failed, to rerun pass `--bin drave`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 77 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 58.83s
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "offset": 828, "limit": 20}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs</path>
+<type>file</type>
+<content>
+828:         assert!(err.message.contains("clé absente : preuve"));
+829: 
+830:         // preuve fournie hors composition -> RSN_ENTREE (clé inconnue dans l'entrée : preuve)
+831:         let err = executer_entree(&entree, Some("identite,flou")).unwrap_err();
+832:         assert_eq!(err.code, "RSN_ENTREE");
+833:         assert!(err.message.contains("clé inconnue dans l'entrée : preuve"));
+834: 
+835:         // clé inconnue dans le contrat de preuve en composition -> PREUVE_CLE
+836:         let entree_bad = entree_simple().trim_end_matches('}').to_string()
+837:             + &format!(",\"preuve\":{}}}", preuve_eq22().trim_end_matches('}').to_string() + ",\"extra\":1");
+838:         let err = executer_entree(&entree_bad, Some("identite,flou,preuve")).unwrap_err();
+839:         assert_eq!(err.code, "PREUVE_CLE");
+840:     }
+841: 
+842:     #[test]
+843:     fn flottants_comme_python() {
+844:         assert_eq!(python_float_repr(0.0), "0.0");
+845:         assert_eq!(python_float_repr(1.0), "1.0");
+846:         assert_eq!(python_float_repr(0.187228), "0.187228");
+847:       
+… [126 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs", "old_string": "        let entree_bad = entree_simple().trim_end_matches('}').to_string()\n            + &format!(\",\\\"preuve\\\":{}}}\", preuve_eq22().trim_end_matches('}').to_string() + \",\\\"extra\\\": … [561 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation des tests Rust et première comparaison CLI Python/Rust
+
+- **bash** `{"command": "cargo test --release 2>&1 | grep -E \"FAILED|panicked|test result|error\\[|^error\" | tail -20 && cargo build --release 2>&1 | tail -2", "description": "Run Rust tests and rebuild release binary", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-cor … [3 caractères tronqués]`
+
+  ```
+test result: ok. 174 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+warning: `drave-core` (bin "drave") generated 77 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 56.94s
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide de parité Rust/Python sur `preuve` et composition
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, subprocess, pathlib, sys, tempfile\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import executer_preuve, instrumenter, executer_blocs, charger_instrument\nRUST='drave-core/target/release/drave'\nT=pathlib.Path('work/n6-6f-preuve-rust'); T.mkdir(exist_ok=Tr … [1011 caractères tronqués]`
+
+  ```
+rust code 0 err 
+rust preuve {'code': 'OK', 'rsn_valide': False, 'verdict': 'accepte'}
+py preuve {'verdict': 'accepte', 'code': 'OK', 'rsn_valide': False}
+rust trace {'blocs': [{'id': 'preuve', 'kind': 'preuve', 'sortie': {'code': 'OK', 'rsn_valide': False, 'verdict': 'accepte'}}], 'hash': None, 'produit': None}
+py trace {'blocs': [{'id': 'preuve', 'kind': 'preuve', 'sortie': {'verdict': 'accepte', 'code': 'OK', 'rsn_valide': False}}], 'hash': None, 'produit': None}
+preuve eq True
+trace eq True
+comp rust code 0 err RSN TRACE : {"blocs":[{"id":"identite","kind":"identite","sortie":{"hash":"b5c4a5b80375778825d8a1af47d75376b3ce894d6c87d96cae46d2970dcccbd5","produit_chiffres":1}},{"id":"flou","kind":"flou","sortie":{"couverture":1.0,"inconnu":0.0,"statut_l3":{"faux":0,"inconnu":0,"vrai":1}}},{"id":"preuve","kind":
+stdout {"annotation":{"confiance":null,"couverture":1.0,"degres":{"∃":1.0},"fonction":0.0,"inconnu":0.0,"langue":"eng","statut_l3":{"∃":"vrai"}},"corps":{"atomes":{"∃":1},"niveaux":["a"],"ordre":"∃"},"format
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification exhaustive de la parité 42 cas + altérations + refus
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, subprocess, pathlib, sys, tempfile, time\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import executer_preuve\nfrom tools.bloc_preuve import charger, juger\nRUST='drave-core/target/release/drave'\nenv=charger(); noyau=env['noyau']; entrees=env['entrees']\n … [4107 caractères tronqués]`
+
+  ```
+42 acc/trace 42 trace canonical eq 42 total ms 2465.4
+alt 36 rej 36 parite 36
+refus 6 /6
+cle 3 REFUS RSN : PREUVE_CLE (clé inconnue dans la preuve : extra)
+rsn lien True {'code': 'OK', 'rsn_sha256': '4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1', 'rsn_valide': True, 'verdict': 'accepte'}
+rsn fausse 3 REFUS RSN : RSN_HASH (document RSN de la preuve refusé)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la composition `identite,flou,preuve` sur les 3 articles DUDH
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, subprocess, pathlib, sys, tempfile, time\nsys.path.insert(0,'.')\nfrom tools.rsn_blocs import charger_instrument, instrumenter, executer_sur_entree\nfrom tools.rsn_codec import canonique\nRUST='drave-core/target/release/drave'\np=json.load(open('work/n6-6f … [2436 caractères tronqués]`
+
+  ```
+1 doc eq True base==comp True trace eq True preuve {'verdict': 'accepte', 'code': 'OK', 'rsn_valide': True, 'rsn_sha256': '4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1'} rsn_lie True ms 42.4
+ sans preuve 3 REFUS RSN : RSN_ENTREE (clé absente : preuve)
+2 doc eq True base==comp True trace eq True preuve {'verdict': 'accepte', 'code': 'OK', 'rsn_valide': True, 'rsn_sha256': '47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466'} rsn_lie True ms 44.0
+ sans preuve 3 REFUS RSN : RSN_ENTREE (clé absente : preuve)
+3 doc eq True base==comp True trace eq True preuve {'verdict': 'accepte', 'code': 'OK', 'rsn_valide': True, 'rsn_sha256': 'c3b414545fb15a22b8577c7a77910a95a373148f2a3f02e8c60c717298045eec'} rsn_lie True ms 37.7
+ sans preuve 3 REFUS RSN : RSN_ENTREE (clé absente : preuve)
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des tests Python pour verrouiller la parité Rust du bloc `preuve`
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py", "old_string": "  6. la section `rsn` du manifeste déclare `preuve` (Python), et le Rust refuse nommément\n     l'exécution du noyau CIC (RSN_PREUVE_RUST) au lieu de l'ignorer.\n\"\"\"", "new_string": "  6 … [274 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py", "old_string": "    @unittest.skipUnless(RUST_BIN.exists(), \"binaire Rust absent\")\n    def test_rust_refuse_preuve_nommement(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            t = p … [8912 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du cas 12 de `porte-rsn.sh` pour la parité Rust du bloc `preuve`
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh", "old_string": "if [ -x \"$RUST_BIN\" ]; then\n  \"$RUST_BIN\" --drvm-inspect \"$T/rsn-preuve.drvm\" > /dev/null 2> \"$T/rust-rsn-preuve.err\" \\\n    || { echo \"  ❌ Rust refuse un manifeste rsn avec le bloc preuve\" … [6209 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests Python, `porte-rsn` et `porte-trois-niveaux`
+
+- **bash** `{"command": "PYTHONPATH=. python3 tools/tests/test_rsn_preuve.py 2>&1 | tail -30", "description": "Run updated test_rsn_preuve.py", "timeoutMs": 180000}`
+
+  ```
+test_cle_inconnue_et_liaison_rsn (__main__.TestPreuveMoteur.test_cle_inconnue_et_liaison_rsn) ... ok
+test_composition_identite_flou_preuve (__main__.TestPreuveMoteur.test_composition_identite_flou_preuve) ... ok
+test_manifeste_rsn_declare_preuve (__main__.TestPreuveMoteur.test_manifeste_rsn_declare_preuve) ... ok
+test_parite_42_avec_bloc_separe (__main__.TestPreuveMoteur.test_parite_42_avec_bloc_separe) ... ok
+test_preuves_alterees_36 (__main__.TestPreuveMoteur.test_preuves_alterees_36) ... ok
+test_rejeu_et_refus_nommes (__main__.TestPreuveMoteur.test_rejeu_et_refus_nommes) ... ok
+test_rust_execute_preuve_parite (__main__.TestPreuveMoteur.test_rust_execute_preuve_parite) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 6.564s
+
+OK
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. python3 -m pytest -q tools/tests/test_rsn_preuve.py tools/tests/test_rsn_noyau.py tools/tests/test_rsn.py tools/tests/test_verificateur_cic.py 2>&1 | tail -20", "description": "Run pytest RSN and CIC suites", "timeoutMs": 180000}`
+
+  ```
+......................................                                   [100%]
+38 passed in 11.90s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des portes `porte-rsn.sh` et `porte-trois-niveaux.sh`
+
+- **bash** `{"command": "bash tools/porte-rsn.sh 2>&1 | tail -40", "description": "Run porte-rsn.sh", "timeoutMs": 300000}`
+
+  ```
+=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ===
+=== 1. document valide ===
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+=== 6. le moteur Rust : --rsn refuse AVANT le chargement ===
+tools/porte-rsn.sh: line 66: 674632 Aborted                    (core dumped) "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err"
+  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide
+=== 7. le moteur EXÉCUTE les blocs identite et flou (N6.6f) ===
+  ✅ identite et flou exécutés : document valide, déterministe, identique au codec (N6.1a)
+  ✅ mélange : même produit, hash différent, mêmes degrés
+=== 8. les refus des blocs (N6.6f) ===
+  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)
+=== 9. la section rsn du manifeste DRVM est lue et validée (Python et Rust) ===
+  ✅ Python : rsn valide accept
+… [1472 caractères tronqués]
+  ```
+
+- **bash** `{"command": "bash tools/porte-trois-niveaux.sh 2>&1 | tail -30", "description": "Run porte-trois-niveaux.sh", "timeoutMs": 180000}`
+
+  ```
+OK noyau refus : 4 preuves invalides + flottant
+OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre
+OK déterminisme et rejeu (2 exécutions identiques)
+RSN 3 niveaux : 5/5 tests
+=== N1 : tests surface (miroir, invariance, contrôles) ===
+OK déterminisme (2 runs = même empreinte RSN et canonique)
+OK encodeur : 36 candidats, 3 prédications canoniques
+OK refus du vide (0 candidat, statut refus, décodeur vide)
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir échoue
+N1 surface : 7/7 tests
+OK compact : 3 allers-retours, 5 refus
+OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides
+OK questions/QA : 3 questions, construction QA
+OK riche : 8 gabarits génèrent une phrase
+OK naturel : exclusion 61 phrases, 4 jeux, format et longueur
+OK réel : golds réels hors 61, format et longueur
+N1 neural RSN : 6/6 tests (sans torch)
+=== N3 : tests du modèle à trois niveaux (banc 22 critères) ===
+Modèle natif 3 niveaux : manifeste N1/N2/N3 va
+… [1225 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du reproducteur de mesures Rust/Python et du JSON de résultats
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "content": "#!/usr/bin/env python3\n\"\"\"mesurer.py — N6.6f : parité Python/Rust du bloc `preuve` (noyau CIC porté en Rust).\n\nMesure et écrit `reports/rsn-preuve-rust.json` :\n  1. les 42 entrées du … [22410 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage du script de mesure avant exécution
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        accords_vc = 0\n        accords_preuve = 0\n        accords_trace = 0\n        rejeux = 0\n        verdicts = {\"accepte\": 0, \"rejette\": 0, \"refus\": 0}\n        durees_rust_ … [5588 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du reproducteur et génération de `reports/rsn-preuve-rust.json`
+
+- **bash** `{"command": "python3 -m py_compile work/n6-6f-preuve-rust/mesurer.py && PYTHONPATH=. python3 work/n6-6f-preuve-rust/mesurer.py 2>&1 | tail -30", "description": "Run measurement script for Rust/Python parity", "timeoutMs": 300000}`
+
+  ```
+42 cas : 42/42 verdict+code · 42/42 preuve JSON · 42/42 trace · rejeux 42/42
+altérées : 36/36 rejetées · parité 36/36 · refus typés 6/6
+composition : 3/3 canonique octet · document inchangé 3/3
+durées : Rust CLI 42.691 ms · Python bloc 5.571 ms · Python CLI 89.042 ms
+contrôles : 20/21 · échecs ['plus_de_refus_RSN_PREUVE_RUST_dans_le_source']
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-preuve-rust.json
+  ```
+
+- **bash** `{"command": "grep -rn \"RSN_PREUVE_RUST\" drave-core/src tools/porte-rsn.sh tools/tests/test_rsn_preuve.py || true", "description": "Find remaining RSN_PREUVE_RUST references"}`
+
+  ```
+drave-core/src/cic.rs:7://! `RSN_PREUVE_RUST`. Ce module est le port fidèle du noyau Python, sans dépendance.
+  ```
+
+### 🤖 Assistant
+
+⏵ Retrait de la dernière mention littérale de l'ancien refus dans le source
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/cic.rs", "old_string": "//! réduction. Tant que ce noyau n'était pas porté, le moteur Rust refusait nommément\n//! `RSN_PREUVE_RUST`. Ce module est le port fidèle du noyau Python, sans dépendance.", "new_string": "//! rédu … [153 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/cic.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse de la durée CLI Rust (démarrage vs traitement)
+
+- **bash** `{"command": "ls -lh drave-core/target/release/drave; echo '{\"preuve_hex\":\"0a070706\",\"type_hex\":\"0905070706070706\",\"empreinte\":\"f62bb346b8bb97f1870197e9870c1c2e1040be250f37121958cd32c6abca4813\"}' > /tmp/p.json; time drave-core/target/release/drave --rsn-preuve /tmp/p.json > /dev/null; tim … [538 caractères tronqués]`
+
+  ```
+-rwxr-xr-x. 2 stephane stephane 3,4M 17 déc 09:51 drave-core/target/release/drave
+drave-core/target/release/drave 37.79 min 34.83
+true 1.36 min 0.9
+[stderr]
+
+real	0m0,042s
+user	0m0,039s
+sys	0m0,003s
+
+real	0m0,021s
+user	0m0,018s
+sys	0m0,003s
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport subprocess,time\nfor name,cmd in [\n ('sha',['drave-core/target/release/drave','--sha256','--texte','x']),\n ('preuve',['drave-core/target/release/drave','--rsn-preuve','/tmp/p.json']),\n ('doc',['drave-core/target/release/drave','--rsn-doc','reports/format-rsn. … [301 caractères tronqués]`
+
+  ```
+sha 2.96
+preuve 40.79
+doc 17.9
+true 0.85
+  ```
+
+### 🤖 Assistant
+
+⏵ Optimisation du parseur JSON RSN (lecture des chaînes UTF-8 en O(1))
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs", "old_string": "                _ => {\n                    let reste = std::str::from_utf8(&self.b[self.i..]).map_err(|_| \"UTF-8 invalide\")?;\n                    let ch = reste.chars().next().ok_or(\"fin\")?;\n … [973 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn.rs has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Reconstruction finale et tests Rust après optimisation
+
+- **bash** `{"command": "cargo test --release 2>&1 | grep -E \"FAILED|panicked|test result|error\\[|^error\" | tail -20 && cargo build --release 2>&1 | tail -2", "description": "Rebuild and run all Rust release tests", "timeoutMs": 300000, "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core"}`
+
+  ```
+test result: ok. 174 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+warning: `drave-core` (bin "drave") generated 77 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 58.49s
+  ```
+
+### 🤖 Assistant
+
+⏵ Régénération des mesures finales après optimisation
+
+- **bash** `{"command": "rm -f work/n6-6f-preuve-rust/p.json work/n6-6f-preuve-rust/comp.json && PYTHONPATH=. python3 work/n6-6f-preuve-rust/mesurer.py 2>&1 | tail -20 && ls -la work/n6-6f-preuve-rust", "description": "Run final measurements and produce JSON report", "timeoutMs": 300000}`
+
+  ```
+42 cas : 42/42 verdict+code · 42/42 preuve JSON · 42/42 trace · rejeux 42/42
+altérées : 36/36 rejetées · parité 36/36 · refus typés 6/6
+composition : 3/3 canonique octet · document inchangé 3/3
+durées : Rust CLI 5.257 ms · Python bloc 5.595 ms · Python CLI 89.355 ms
+contrôles : 21/21 · échecs []
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-preuve-rust.json
+total 24
+drwxr-xr-x. 1 stephane stephane    42 17 déc 09:59 .
+drwxr-xr-x. 1 stephane stephane  7902 17 déc 09:56 ..
+-rw-------. 1 stephane stephane 20608 17 déc 09:56 mesurer.py
+drwxr-xr-x. 1 stephane stephane    46 17 déc 09:56 __pycache__
+  ```
+
+- **bash** `{"command": "rm -rf work/n6-6f-preuve-rust/__pycache__ && chmod 755 work/n6-6f-preuve-rust/mesurer.py && python3 - <<'PY'\nimport json\nd=json.load(open('reports/rsn-preuve-rust.json'))\nprint(json.dumps({k:d[k] for k in ('schema','date','parite_corpus','preuves_alterees','refus_types','rsn_lie','du … [342 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.rsn-preuve-rust",
+ "date": "2026-12-17",
+ "parite_corpus": {
+  "entrees": 42,
+  "accords_verdict_code": 42,
+  "accords_preuve_json": 42,
+  "accords_trace": 42,
+  "verdicts": {
+   "accepte": 36,
+   "rejette": 6,
+   "refus": 0
+  },
+  "rejeux_rust_identiques": 42,
+  "non_trivialite": {
+   "accepte_tout": 36,
+   "rejette_tout": 6
+  }
+ },
+ "preuves_alterees": {
+  "cas": 36,
+  "rejetees_rust": 36,
+  "parite_code_et_trace": 36
+ },
+ "refus_types": {
+  "cas": 6,
+  "parite": 6,
+  "details": {
+   "PREUVE_ENTREE": {
+    "attendu": "PREUVE_ENTREE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_ENTREE",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_ENTREE",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_DECODE": {
+    "attendu": "PREUVE_DECODE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_DECODE",
+     "rsn_valide": false
+    },
+    "rust": {
+     "code": "PREUVE_DECODE",
+     "rsn_valide": false,
+     "verdict": "refus"
+    },
+    "parite": true
+   },
+   "PREUVE_EMPREINTE": {
+    "attendu": "PREUVE_EMPREINTE",
+    "python": {
+     "verdict": "refus",
+     "code": "PREUVE_EMPR
+… [4302 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale de tous les tests et portes après le portage complet
+
+- **bash** `{"command": "PYTHONPATH=. python3 tools/tests/test_rsn_preuve.py 2>&1 | tail -12", "description": "Final run test_rsn_preuve.py", "timeoutMs": 180000}`
+
+  ```
+test_cle_inconnue_et_liaison_rsn (__main__.TestPreuveMoteur.test_cle_inconnue_et_liaison_rsn) ... ok
+test_composition_identite_flou_preuve (__main__.TestPreuveMoteur.test_composition_identite_flou_preuve) ... ok
+test_manifeste_rsn_declare_preuve (__main__.TestPreuveMoteur.test_manifeste_rsn_declare_preuve) ... ok
+test_parite_42_avec_bloc_separe (__main__.TestPreuveMoteur.test_parite_42_avec_bloc_separe) ... ok
+test_preuves_alterees_36 (__main__.TestPreuveMoteur.test_preuves_alterees_36) ... ok
+test_rejeu_et_refus_nommes (__main__.TestPreuveMoteur.test_rejeu_et_refus_nommes) ... ok
+test_rust_execute_preuve_parite (__main__.TestPreuveMoteur.test_rust_execute_preuve_parite) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.163s
+
+OK
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. python3 -m pytest -q tools/tests/test_rsn_preuve.py tools/tests/test_rsn_noyau.py tools/tests/test_rsn.py tools/tests/test_verificateur_cic.py 2>&1 | tail -5", "description": "Final run pytest RSN/CIC", "timeoutMs": 180000}`
+
+  ```
+......................................                                   [100%]
+38 passed in 8.49s
+  ```
+
+- **bash** `{"command": "time bash tools/porte-rsn.sh 2>&1 | tail -15", "description": "Final run porte-rsn.sh", "timeoutMs": 300000}`
+
+  ```
+=== 9. la section rsn du manifeste DRVM est lue et validée (Python et Rust) ===
+  ✅ Python : rsn valide accepté, sans rsn valide, clé/kind/schema/version/doublon refusés
+  ✅ manifeste rsn : blocs déclarés exécutés, défaut sans rsn, override explicite prioritaire
+  ✅ Rust : rsn valide accepté, clé/kind/schema/version/doublon refusés (code 3)
+=== 10. le moteur Rust exécute identite/flou sur entrée structurée (N6.6f suite) ===
+  ✅ Rust == Python (octets, corps, annotation, hash, produit, trace) sur 3 entrées ; déterministe
+=== 11. refus nommés du moteur Rust (code 3) ===
+  ✅ refus Rust : RSN_BLOC (kind inconnu) et RSN_ENTREE (entrée malformée), code 3, nommés
+=== 12. le bloc preuve dans le moteur (N6.6f) ===
+  ✅ preuve Python == bloc séparé : valide accepte, altérée rejetée, malformée PREUVE_ENTREE, clé inconnue PREUVE_CLE (code 3)
+  ✅ composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié par sha256
+  ✅ Rust --rsn-preuve : valide accepte, altérée rejetée, malformée PREUVE_ENTREE, clé PREUVE_CLE (parité Python)
+  ✅ Rust composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié (parité Python)
+  ✅ Rust : manifeste rsn avec preuve accepté ; --rsn
+… [435 caractères tronqués]
+  ```
+
+- **bash** `{"command": "time bash tools/porte-trois-niveaux.sh 2>&1 | tail -8", "description": "Final run porte-trois-niveaux.sh", "timeoutMs": 300000}`
+
+  ```
+=== manifeste déclaratif (trois niveaux, ports, invariants) ===
+  manifeste : N1 surface → N2 RSN → N3 pensée, N3 sans surface, noyau sans degré
+=== validation hors gold (10 phrases, 20 questions, 3 requêtes chaînées) ===
+Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · chaînes 3/3
+=== banc rejoué dans un JSON temporaire + invariants ===
+  invariants JSON : 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18, N3 29/29 dont 4 chaînes, contrôles 3/29 et 18/29
+=== tests RSN historique et moteur de pensée ===
+PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/12, miroir 12/12+20/20, 25/25 variantes, 7/7 refus, questions 24/24 + 72/72 variantes + 6/6 refus, réel neutre 61/64), N2 RSN (5/5 adaptateurs, 18/18 noyau, flou 0,4/0,55, 36/36 falsificateurs), N3 pensée (29/29 dont 4 chaînes multi-sauts, 24 questions naturelles, hors gold 20/20 + 3/3 chaînes, sans surface, déterministe, vide→inconnu, permutation 3/29, sans prédicats 18/29)
+[stderr]
+
+real	0m2,892s
+user	0m2,663s
+sys	0m0,233s
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de parité des codes de refus du codec RSN dans le bloc `preuve`
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, subprocess, sys, tempfile, pathlib\nsys.path.insert(0,'.')\nfrom tools.rsn_codec import encoder, verifier\nfrom tools.rsn_blocs import executer_preuve\nfrom tools.bloc_preuve import charger\nRUST='drave-core/target/release/drave'\np=json.load(open('work/n6 … [2397 caractères tronqués]`
+
+  ```
+rsn codec invalid docs parity 12 / 12
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension des mesures aux 12 refus du codec RSN, puis régénération du JSON
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "from tools.rsn_codec import canonique  # noqa: E402", "new_string": "from tools.rsn_codec import canonique, encoder, verifier as verifier_rsn  # noqa: E402"}`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        # 5. composition identite,flou,preuve sur les 3 articles DUDH", "new_string": "        # 4bis. les 12 refus du codec RSN (rsn_codec.autotest) dans le bloc `preuve`\n        corps … [2435 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        \"rsn_non_objet_refuse_RSN_FORMAT_code3\": (\n            refus_nommes[\"rsn_non_objet\"][\"rust_code\"] == 3\n            and refus_nommes[\"rsn_non_objet\"][\"rust_nomme\"]),", … [277 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        \"rsn_lie\": rsn_lie,\n        \"refus_nommes\": refus_nommes,", "new_string": "        \"rsn_lie\": rsn_lie,\n        \"rsn_codec_refus\": rsn_codec_refus,\n        \"refus_nomm … [21 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """mesurer.py — N6.6f : parité Python/Rust du bloc `preuve` (noyau CIC porté en Rust).
+3: 
+4: Mesure et écrit `reports/rsn-preuve-rust.json` :
+5:   1. les 42 entrées du corpus d'or : verdict, code, preuve JSON, trace, rejeu ;
+6:   2. les 36 preuves altérées d'un octet : rejet et parité de code ;
+7:   3. les 6 refus typés du contrat (`PREUVE_ENTREE`, `PREUVE_DECODE`, `PREUVE_EMPREINTE`,
+8:      `PREUVE_TYPE_OUVERT`, `PREUVE_OUVERTE`, `PREUVE_TYPE_MAL_FORME`) ;
+9:   4. la liaison du document RSN (`rsn_sha256`) et les refus `PREUVE_CLE`, `RSN_HASH`,
+10:      `RSN_FORMAT`, `RSN_ENTREE`, `RSN_BLOC` ;
+11:   5. la composition `identite,flou,preuve` sur les 3 articles DUDH anglais (document
+12:      canonique inchangé, verdict `accepte`, `rsn_sha256` lié, trace égale) ;
+13:   6. les durées (CLI Rust vs Python, blocs Python).
+14: """
+15: from __future__ import annotations
+16: 
+17: import datetime
+18: import json
+19: import pathlib
+20: import subprocess
+21: import sys
+22: import tempfile
+23: import time
+24: 
+25: RACINE = pathlib.Path(__file__
+… [21504 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "from tools.rsn_codec import canonique  # noqa: E402", "new_string": "from tools.rsn_codec import canonique, encoder, verifier as verifier_rsn  # noqa: E402"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        # 5. composition identite,flou,preuve sur les 3 articles DUDH", "new_string": "        # 4bis. les 12 refus du codec RSN (rsn_codec.autotest) dans le bloc `preuve`\n        corps … [2435 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        \"rsn_non_objet_refuse_RSN_FORMAT_code3\": (\n            refus_nommes[\"rsn_non_objet\"][\"rust_code\"] == 3\n            and refus_nommes[\"rsn_non_objet\"][\"rust_nomme\"]),\n … [397 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py", "old_string": "        \"rsn_lie\": rsn_lie,\n        \"refus_nommes\": refus_nommes,", "new_string": "        \"rsn_lie\": rsn_lie,\n        \"rsn_codec_refus\": rsn_codec_refus,\n        \"refus_nomm … [21 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve-rust/mesurer.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Régénération finale du JSON avec les refus du codec RSN
+
+- **bash** `{"command": "PYTHONPATH=. python3 work/n6-6f-preuve-rust/mesurer.py 2>&1 | tail -15 && rm -rf work/n6-6f-preuve-rust/__pycache__ && python3 - <<'PY'\nimport json\nd=json.load(open('reports/rsn-preuve-rust.json'))\nprint('controles',d['controles_vrais'])\nprint('rsn_codec',d['rsn_codec_refus']['parit … [153 caractères tronqués]`
+
+  ```
+42 cas : 42/42 verdict+code · 42/42 preuve JSON · 42/42 trace · rejeux 42/42
+altérées : 36/36 rejetées · parité 36/36 · refus typés 6/6
+composition : 3/3 canonique octet · document inchangé 3/3
+durées : Rust CLI 5.239 ms · Python bloc 5.143 ms · Python CLI 87.329 ms
+contrôles : 22/22 · échecs []
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-preuve-rust.json
+controles 22/22
+rsn_codec 12 / 12
+durees {'rust_preuve_42_ms': 220.043, 'rust_preuve_moyen_cli_ms': 5.239, 'python_preuve_moyen_mural_ms': 5.203, 'python_preuve_moyen_bloc_ms': 5.143, 'python_cli_preuve_moyen_ms': 87.329, 'rust_composition_moyen_cli_ms': 5.293}
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/rsn-preuve-rust.json'))\nprint(d['durees'])\nfor a in d['composition_articles']:\n print(a['article'],a['jetons'],a['hash'][:16],a['ms_rust_cli'],a['ms_preuve_python'])\nprint(d['parite_corpus'])\nprint(d['preuves_alterees'])\npri … [178 caractères tronqués]`
+
+  ```
+{'rust_preuve_42_ms': 220.043, 'rust_preuve_moyen_cli_ms': 5.239, 'python_preuve_moyen_mural_ms': 5.203, 'python_preuve_moyen_bloc_ms': 5.143, 'python_cli_preuve_moyen_ms': 87.329, 'rust_composition_moyen_cli_ms': 5.293}
+1 30 4cfe5c1924e9406d 5.783 0.151
+2 77 47651c6ee79ca626 5.715 0.211
+3 12 c3b414545fb15a22 4.382 0.137
+{'entrees': 42, 'accords_verdict_code': 42, 'accords_preuve_json': 42, 'accords_trace': 42, 'verdicts': {'accepte': 36, 'rejette': 6, 'refus': 0}, 'rejeux_rust_identiques': 42, 'non_trivialite': {'accepte_tout': 36, 'rejette_tout': 6}}
+{'cas': 36, 'rejetees_rust': 36, 'parite_code_et_trace': 36}
+6 6
+12 12
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport `reports/rapport-rsn-preuve-rust.md`
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-preuve-rust.md", "content": "# N6.6f suite — le noyau CIC porté en Rust : le bloc `preuve` exécuté par `drave-core`\n\n> **Ligne de roadmap** : **N6.6f** (les trois mondes) · **Date** : 2026-12-17\n> **Verdict** : ✅ * … [11976 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-preuve-rust.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final des fichiers modifiés et de l'intégrité des livrables
+
+- **bash** `{"command": "git status --porcelain | grep -E \"cic.rs|rsn.rs|rsn_blocs.rs|main.rs|porte-rsn.sh|test_rsn_preuve.py|n6-6f-preuve-rust|rapport-rsn-preuve-rust|rsn-preuve-rust|block-preuve|en-cours|roadmap|AGENTS|journal|backlog|README|INDEX\" || true; echo '---'; ls -la work/n6-6f-preuve-rust reports/ … [290 caractères tronqués]`
+
+  ```
+M AGENTS.md
+ M docs/README.md
+ M drave-core/src/main.rs
+ M drave-core/src/rsn.rs
+ M drave-core/src/rsn_blocs.rs
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/porte-rsn.sh
+?? drave-core/src/cic.rs
+?? reports/rapport-rsn-preuve-rust.md
+?? reports/rsn-preuve-rust.json
+?? tools/tests/test_rsn_preuve.py
+---
+-rw-------. 1 stephane stephane 12254 17 déc 10:02 reports/rapport-rsn-preuve-rust.md
+-rw-r--r--. 1 stephane stephane  9028 17 déc 10:01 reports/rsn-preuve-rust.json
+
+work/n6-6f-preuve-rust:
+total 24
+drwxr-xr-x. 1 stephane stephane    20 17 déc 10:01 .
+drwxr-xr-x. 1 stephane stephane  7902 17 déc 09:56 ..
+-rwxr-xr-x. 1 stephane stephane 23024 17 déc 10:01 mesurer.py
+---
+JSON_OK
+no RSN_PREUVE_RUST
+  ```
+
+- **bash** `{"command": "git diff --stat -- drave-core/src/cic.rs drave-core/src/rsn.rs drave-core/src/rsn_blocs.rs drave-core/src/main.rs tools/porte-rsn.sh tools/tests/test_rsn_preuve.py; git diff -- drave-core/src/rsn.rs | head -60", "description": "Show diff summary for modified Rust and test files"}`
+
+  ```
+drave-core/src/main.rs      |  35 +++-
+ drave-core/src/rsn.rs       | 189 ++++++++++++++++-
+ drave-core/src/rsn_blocs.rs | 484 +++++++++++++++++++++++++++++++++++++++++---
+ tools/porte-rsn.sh          | 153 +++++++++++++-
+ 4 files changed, 833 insertions(+), 28 deletions(-)
+diff --git a/drave-core/src/rsn.rs b/drave-core/src/rsn.rs
+index 5722d0703..4b3edd510 100644
+--- a/drave-core/src/rsn.rs
++++ b/drave-core/src/rsn.rs
+@@ -404,10 +404,26 @@ impl<'a> Parseur<'a> {
+                     }
+                 }
+                 _ => {
+-                    let reste = std::str::from_utf8(&self.b[self.i..]).map_err(|_| "UTF-8 invalide")?;
+-                    let ch = reste.chars().next().ok_or("fin")?;
++                    let b0 = self.b[self.i];
++                    let len = if b0 < 0x80 {
++                        1
++                    } else if b0 & 0xE0 == 0xC0 {
++                        2
++                    } else if b0 & 0xF0 == 0xE0 {
++                        3
++                    } else {
++                        4
++                    };
++                    if self.i + len > self.b.len() {
++                        return Err("UTF-8 invalide".into());
++                    }
+
+… [1359 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation des permissions et vérification ultime des livrables
+
+- **bash** `{"command": "chmod 644 reports/rapport-rsn-preuve-rust.md reports/rsn-preuve-rust.json && ls -l reports/rapport-rsn-preuve-rust.md reports/rsn-preuve-rust.json work/n6-6f-preuve-rust/mesurer.py && git diff --check -- drave-core/src/main.rs drave-core/src/rsn.rs drave-core/src/rsn_blocs.rs tools/port … [116 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 12254 17 déc 10:02 reports/rapport-rsn-preuve-rust.md
+-rw-r--r--. 1 stephane stephane  9028 17 déc 10:01 reports/rsn-preuve-rust.json
+-rwxr-xr-x. 1 stephane stephane 23024 17 déc 10:01 work/n6-6f-preuve-rust/mesurer.py
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "N6.6f suite terminée : noyau CIC porté en Rust, bloc `preuve` exécuté par `drave-core` (plus de `RSN_PREUVE_RUST`, absent du source).\n\nLIVRABLES\n- Nouveau `drave-core/src/cic.rs` : format de Bruijn canonique (tags/varint/serialize/d … [2887 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission terminée : noyau CIC Rust livré et parité vérifiée
+
+- **Noyau CIC porté en Rust** dans `drave-core/src/cic.rs` (format de Bruijn canonique, portée, `Kernel` complet, corpus d'or embarqué avec sha256, `juger_hex`).
+- **Bloc `preuve` exécuté par `drave-core`** : `--rsn-preuve`, `--rsn-entree --rsn-blocs preuve`, composition `identite,flou,preuve` ; `RSN_PREUVE_RUST` retiré du source.
+- **Parité Python↔Rust** : 42/42 verdict+code+preuve JSON+trace, 36/36 altérées rejetées, 6/6 refus typés, 12/12 refus du codec RSN, composition 3/3 articles DUDH avec document canonique identique octet pour octet et inchangé, `rsn_sha256` lié. 22/22 contrôles dans `reports/rsn-preuve-rust.json`.
+- **Durées** : CLI Rust 5,239 ms vs CLI Python 87,329 ms ; bloc Python en processus 5,143 ms.
+- **Tests/portes** : `cargo test --release` 174 passed ; `test_rsn_preuve.py` 7/7 ; `pytest` RSN/CIC 38 passed ; `porte-rsn.sh` 12 cas vert (17,5 s) ; `porte-trois-niveaux.sh` verte (2,9 s).
+- **Livrables** : `reports/rapport-rsn-preuve-rust.md`, `reports/rsn-preuve-rust.json`, `work/n6-6f-preuve-rust/mesurer.py`.
+- **Limites** : corpus jouet 42 entrées, port fidèle du noyau Python, RSN lié par sha256 non consommé, parseur JSON f64 pour `1.0`, sortie CLI Rust déterministe sans `durees_ms`. Aucun fichier interdit touché, aucun git add/commit/push, aucun processus tué.
+

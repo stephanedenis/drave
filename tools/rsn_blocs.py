@@ -48,12 +48,17 @@ from tools.rsn_codec import (  # noqa: E402
 from tools.rsn_atomes import charger_decomposeur, melange_mots, surface  # noqa: E402
 
 TAU_HAUT = 0.01          # seuil Ł3 mesuré (flou-calibration, N6.2c)
-BLOCS_CONNUS = ("identite", "flou")
+BLOCS_CONNUS = ("identite", "flou", "preuve")
 BLOCS_REQUIS = ("identite", "flou")
 # Entrée STRUCTURÉE (N6.6f suite) : ce que le moteur Rust reçoit par `--rsn-entree`,
 # et que `executer_sur_entree` accepte telle quelle pour la parité octet pour octet.
 CLES_ENTREE = frozenset({"atomes", "ordre", "niveaux", "degres", "inconnus", "contenus",
                          "confiance", "fonction", "langue", "jetons"})
+# Bloc `preuve` (N6.6f, suite) : le contrat typé de `bloc_preuve.py` — une preuve CIC,
+# son type en de Bruijn et l'empreinte sha256(preuve || type). Le document RSN (optionnel
+# ou produit par identite/flou) est vérifié et son identité est liée au verdict.
+CLES_PREUVE = frozenset({"preuve_hex", "type_hex", "empreinte"})
+_NOYAU_PREUVE = None
 
 
 class RefusBloc(ValueError):
@@ -88,10 +93,10 @@ def instrumenter(decomp, texte: str) -> dict:
     }
 
 
-def normaliser_blocs(blocs=None) -> list[dict]:
+def normaliser_blocs(blocs=None, requis=BLOCS_REQUIS) -> list[dict]:
     """Accepte `"identite,flou"`, `["identite", "flou"]` ou `[{"id","kind"}, ...]`."""
     if blocs is None:
-        blocs = list(BLOCS_REQUIS)
+        blocs = list(BLOCS_REQUIS if requis is None else requis)
     if isinstance(blocs, str):
         blocs = [x.strip() for x in blocs.split(",") if x.strip()]
     if not isinstance(blocs, list) or not blocs:
@@ -117,7 +122,7 @@ def normaliser_blocs(blocs=None) -> list[dict]:
     kinds = [b["kind"] for b in config]
     if len(set(kinds)) != len(kinds):
         raise RefusBloc("RSN_BLOC", "kind dupliqué : " + ", ".join(sorted({x for x in kinds if kinds.count(x) > 1})))
-    manque = [k for k in BLOCS_REQUIS if k not in kinds]
+    manque = [k for k in requis if k not in kinds]
     if manque:
         raise RefusBloc("RSN_BLOC", "composition incomplète, blocs manquants : " + ", ".join(manque))
     return config
@@ -250,27 +255,77 @@ def bloc_flou(entree: dict, tau: float = TAU_HAUT) -> dict:
     }
 
 
-def executer_sur_entree(entree: dict, blocs=None, tau: float = TAU_HAUT) -> dict:
-    """Exécute les blocs sur une entrée déjà lue, assemble et vérifie le document RSN."""
-    entree = _normaliser_entree(entree)
-    config = normaliser_blocs(blocs)
-    sorties, trace, durees = {}, [], {}
-    for b in config:
-        t0 = time.perf_counter()
-        if b["kind"] == "identite":
-            out = bloc_identite(entree)
-            synthese = {"hash": out["sha256"], "produit_chiffres": len(out["identites"]["produit"])}
-        else:
-            out = bloc_flou(entree, tau)
-            synthese = {
-                "statut_l3": {k: sum(1 for v in out["statut_l3"].values() if v == k)
-                              for k in ("vrai", "inconnu", "faux")},
-                "inconnu": out["inconnu"], "couverture": out["couverture"],
-            }
-        durees[b["kind"]] = round((time.perf_counter() - t0) * 1000.0, 3)
-        sorties[b["kind"]] = out
-        trace.append({"id": b["id"], "kind": b["kind"], "sortie": synthese})
-    ident, flou = sorties["identite"], sorties["flou"]
+def charger_noyau_preuve():
+    """Charge le noyau CIC (corpus d'or) une seule fois, sans polluer la sortie."""
+    global _NOYAU_PREUVE
+    if _NOYAU_PREUVE is None:
+        from tools.bloc_preuve import charger as _charger_preuve
+        with contextlib.redirect_stdout(io.StringIO()):
+            env = _charger_preuve()
+        _NOYAU_PREUVE = env["noyau"]
+    return _NOYAU_PREUVE
+
+
+def _extraire_preuve(entree) -> tuple[dict, dict | None]:
+    """Sépare le contrat de preuve `{preuve_hex, type_hex, empreinte}` du document RSN.
+
+    Formes acceptées : plate (`{preuve_hex, type_hex, empreinte[, rsn]}`) ou
+    enveloppée (`{preuve: {...}, rsn: {...}}`). Clés fermées : une clé inconnue
+    est un refus nommé (`PREUVE_CLE`), jamais un champ ignoré.
+    """
+    if not isinstance(entree, dict):
+        raise RefusBloc("PREUVE_ENTREE", "la preuve doit être un objet")
+    if "preuve" in entree:
+        plates = sorted(set(entree) - {"preuve", "rsn"})
+        if plates:
+            raise RefusBloc("PREUVE_CLE", "clé inconnue dans la preuve : " + ", ".join(plates))
+        payload = entree["preuve"]
+        if not isinstance(payload, dict):
+            raise RefusBloc("PREUVE_ENTREE", "preuve doit être un objet")
+        inconnues = sorted(set(payload) - CLES_PREUVE)
+        if inconnues:
+            raise RefusBloc("PREUVE_CLE", "clé inconnue dans la preuve : " + ", ".join(inconnues))
+        doc_rsn = entree.get("rsn")
+        if "rsn" in entree and not isinstance(doc_rsn, dict):
+            raise RefusBloc("RSN_FORMAT", "document RSN de la preuve refusé")
+        return dict(payload), doc_rsn
+    inconnues = sorted(set(entree) - CLES_PREUVE - {"rsn"})
+    if inconnues:
+        raise RefusBloc("PREUVE_CLE", "clé inconnue dans la preuve : " + ", ".join(inconnues))
+    payload = {k: entree[k] for k in CLES_PREUVE if k in entree}
+    doc_rsn = entree.get("rsn")
+    if "rsn" in entree and not isinstance(doc_rsn, dict):
+        raise RefusBloc("RSN_FORMAT", "document RSN de la preuve refusé")
+    return payload, doc_rsn
+
+
+def bloc_preuve(preuve: dict, noyau, rsn_doc: dict | None = None) -> dict:
+    """Le bloc `preuve` dans le moteur : même juge que `tools/bloc_preuve.py` (parité).
+
+    Le document RSN, s'il est fourni, est vérifié par le codec et son identité est
+    liée au verdict. Le verdict et le code sont exactement ceux du bloc séparé.
+    """
+    if not isinstance(preuve, dict):
+        raise RefusBloc("PREUVE_ENTREE", "la preuve doit être un objet")
+    inconnues = sorted(set(preuve) - CLES_PREUVE)
+    if inconnues:
+        raise RefusBloc("PREUVE_CLE", "clé inconnue dans la preuve : " + ", ".join(inconnues))
+    rsn_sha = None
+    if rsn_doc is not None:
+        refus = verifier(rsn_doc)
+        if refus:
+            raise RefusBloc(",".join(refus), "document RSN de la preuve refusé")
+        rsn_sha = rsn_doc.get("sha256")
+    from tools.bloc_preuve import juger as _juger_preuve
+    r = _juger_preuve(preuve, noyau)
+    out = {"verdict": r["verdict"], "code": r["code"], "rsn_valide": rsn_doc is not None}
+    if rsn_sha is not None:
+        out["rsn_sha256"] = rsn_sha
+    return out
+
+
+def _composer_doc(ident: dict, flou: dict) -> dict:
+    """Assemble et vérifie le document RSN depuis les sorties des blocs identite/flou."""
     annotation = {
         "degres": flou["degres"], "confiance": flou["confiance"],
         "inconnu": flou["inconnu"], "couverture": flou["couverture"],
@@ -283,21 +338,100 @@ def executer_sur_entree(entree: dict, blocs=None, tau: float = TAU_HAUT) -> dict
     refus = verifier(doc)
     if refus:
         raise RefusBloc(",".join(refus), "le document composé est refusé")
+    return doc
+
+
+def executer_preuve(entree: dict, blocs=None) -> dict:
+    """Exécute le bloc `preuve` seul sur une entrée `{preuve, rsn}` (ou plate)."""
+    config = normaliser_blocs(blocs if blocs is not None else ["preuve"], requis=("preuve",))
+    if [b["kind"] for b in config] != ["preuve"]:
+        raise RefusBloc("RSN_BLOC", "le mode preuve exécute le bloc preuve seul")
+    return executer_sur_entree(entree, config, requis=("preuve",))
+
+
+def executer_sur_entree(entree: dict, blocs=None, tau: float = TAU_HAUT,
+                        preuve: dict | None = None, requis=BLOCS_REQUIS) -> dict:
+    """Exécute les blocs sur une entrée déjà lue, assemble et vérifie le document RSN.
+
+    Le bloc `preuve` (optionnel en composition, seul en mode `executer_preuve`)
+    reçoit le contrat de preuve et le document RSN produit (ou fourni dans `rsn`).
+    """
+    config = normaliser_blocs(blocs, requis=requis)
+    kinds = [b["kind"] for b in config]
+    besoin_surface = any(k in ("identite", "flou") for k in kinds)
+    if not besoin_surface and kinds != ["preuve"]:
+        raise RefusBloc("RSN_BLOC", "composition de blocs non exécutable")
+    payload_preuve, rsn_preuve = None, None
+    if "preuve" in kinds:
+        if preuve is not None:
+            source = preuve
+        elif besoin_surface and "preuve" in entree:
+            source = {"preuve": entree["preuve"]}
+        elif not besoin_surface:
+            source = entree
+        else:
+            raise RefusBloc("RSN_ENTREE", "clé absente : preuve")
+        payload_preuve, rsn_preuve = _extraire_preuve(source)
+    if besoin_surface:
+        if "preuve" in entree:
+            if "preuve" not in kinds:
+                raise RefusBloc("RSN_ENTREE", "clé inconnue dans l'entrée : preuve")
+            entree = {k: v for k, v in entree.items() if k != "preuve"}
+        entree = _normaliser_entree(entree)
+    doc = None
+    if "preuve" in kinds and besoin_surface and rsn_preuve is None:
+        # le bloc preuve reçoit le document RSN que identite+flou composent, quel que
+        # soit l'ordre déclaré des blocs : on l'assemble ici (déterministe, même codec).
+        ident_p, flou_p = bloc_identite(entree), bloc_flou(entree, tau)
+        rsn_preuve = _composer_doc(ident_p, flou_p)
+    sorties, trace, durees = {}, [], {}
+    noyau = None
+    for b in config:
+        t0 = time.perf_counter()
+        if b["kind"] == "identite":
+            out = bloc_identite(entree)
+            synthese = {"hash": out["sha256"], "produit_chiffres": len(out["identites"]["produit"])}
+        elif b["kind"] == "flou":
+            out = bloc_flou(entree, tau)
+            synthese = {
+                "statut_l3": {k: sum(1 for v in out["statut_l3"].values() if v == k)
+                              for k in ("vrai", "inconnu", "faux")},
+                "inconnu": out["inconnu"], "couverture": out["couverture"],
+            }
+        else:
+            if noyau is None:
+                noyau = charger_noyau_preuve()
+            out = bloc_preuve(payload_preuve, noyau, rsn_preuve)
+            synthese = {"verdict": out["verdict"], "code": out["code"],
+                        "rsn_valide": out["rsn_valide"]}
+            if "rsn_sha256" in out:
+                synthese["rsn_sha256"] = out["rsn_sha256"]
+        durees[b["kind"]] = round((time.perf_counter() - t0) * 1000.0, 3)
+        sorties[b["kind"]] = out
+        trace.append({"id": b["id"], "kind": b["kind"], "sortie": synthese})
+    if besoin_surface:
+        doc = _composer_doc(sorties["identite"], sorties["flou"])
+    trace_totale = {
+        "blocs": trace,
+        "hash": doc["sha256"] if doc is not None else None,
+        "produit": doc["identites"]["produit"] if doc is not None else None,
+    }
     return {
         "doc": doc,
-        "trace": {"blocs": trace, "hash": doc["sha256"], "produit": doc["identites"]["produit"]},
+        "trace": trace_totale,
         "sorties": sorties, "durees_ms": durees, "config": config,
-        "entree": {k: v for k, v in entree.items() if k != "texte"},
+        "entree": {k: v for k, v in entree.items() if k != "texte"} if besoin_surface else {},
     }
 
 
-def executer_blocs(texte: str, blocs=None, decomp=None, entree: dict | None = None) -> dict:
+def executer_blocs(texte: str, blocs=None, decomp=None, entree: dict | None = None,
+                   preuve: dict | None = None) -> dict:
     """Le point d'entrée du moteur : un texte (ou une entrée) → un document RSN exécuté."""
     if entree is None:
         if decomp is None:
             decomp, _ = charger_instrument()
         entree = instrumenter(decomp, texte)
-    res = executer_sur_entree(entree, blocs)
+    res = executer_sur_entree(entree, blocs, preuve=preuve)
     res["texte"] = texte
     return res
 
@@ -485,9 +619,12 @@ def main() -> None:
     ap.add_argument("--texte", default=None, help="un texte à composer par le moteur de blocs")
     ap.add_argument("--entree", default=None,
                     help="entrée structurée JSON {atomes, ordre, niveaux, degres, inconnus, contenus}")
+    ap.add_argument("--preuve", default=None,
+                    help="entrée du bloc preuve JSON {preuve_hex, type_hex, empreinte[, rsn]}")
     ap.add_argument("--canonique", action="store_true",
                     help="avec --entree : n'imprime que le document canonique (octets de parité Rust)")
-    ap.add_argument("--blocs", default="identite,flou")
+    ap.add_argument("--blocs", default=None,
+                    help="blocs à exécuter (défaut : identite,flou ; preuve seul avec --preuve)")
     ap.add_argument("--mesure", action="store_true", help="mesure N6.6f sur la DUDH")
     ap.add_argument("--articles", type=int, default=3)
     ap.add_argument("--json", default=str(RACINE / "reports/rsn-blocs.json"))
@@ -506,9 +643,17 @@ def main() -> None:
         print(f"JSON : {a.json}")
         sys.exit(0 if all(res["controles"].values()) else 1)
     try:
-        if a.entree is not None:
+        blocs = a.blocs if a.blocs is not None else "identite,flou"
+        if a.preuve is not None:
+            entree = json.loads(pathlib.Path(a.preuve).read_text(encoding="utf-8"))
+            r = executer_preuve(entree, a.blocs if a.blocs is not None else "preuve")
+            sortie = {"schema": "drave.rsn-execution", "version": 1,
+                      "blocs": r["config"], "preuve": r["sorties"]["preuve"],
+                      "trace": r["trace"], "durees_ms": r["durees_ms"]}
+            print(json.dumps(sortie, ensure_ascii=False, indent=1))
+        elif a.entree is not None:
             entree = json.loads(pathlib.Path(a.entree).read_text(encoding="utf-8"))
-            r = executer_sur_entree(entree, a.blocs)
+            r = executer_sur_entree(entree, blocs)
             if a.canonique:
                 print(canonique(r["doc"]))
             else:
@@ -518,13 +663,17 @@ def main() -> None:
                                   "produit": r["doc"]["identites"]["produit"]},
                           "trace": r["trace"], "durees_ms": r["durees_ms"],
                           "document": r["doc"]}
+                if "preuve" in r["sorties"]:
+                    sortie["preuve"] = r["sorties"]["preuve"]
                 print(json.dumps(sortie, ensure_ascii=False, indent=1))
         elif a.texte is not None:
-            r = executer_blocs(a.texte, a.blocs)
+            r = executer_blocs(a.texte, blocs)
             sortie = {"schema": "drave.rsn-execution", "version": 1,
                       "blocs": r["config"], "rsn": {"valide": True, "sha256": r["doc"]["sha256"],
                                                      "produit": r["doc"]["identites"]["produit"]},
                       "trace": r["trace"], "durees_ms": r["durees_ms"], "document": r["doc"]}
+            if "preuve" in r["sorties"]:
+                sortie["preuve"] = r["sorties"]["preuve"]
             print(json.dumps(sortie, ensure_ascii=False, indent=1))
         else:
             ap.print_help()

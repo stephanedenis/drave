@@ -194,6 +194,11 @@ def main() -> None:
     ap.add_argument("--rsn-blocs", default=None,
                     help="les blocs RSN à exécuter, séparés par des virgules "
                          "(défaut : ceux du manifeste DRVM, sinon identite,flou)")
+    ap.add_argument("--rsn-preuve", default=None,
+                    help="N6.6f : exécute le bloc preuve seul sur une entrée JSON "
+                         "{preuve_hex, type_hex, empreinte[, rsn]}")
+    ap.add_argument("--preuve-fichier", default=None,
+                    help="N6.6f : contrat de preuve JSON pour le bloc preuve en composition")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
     # LA PORTE DU SENS (N6.6c). Si le moteur doit émettre un RSN, il le VÉRIFIE d'abord :
@@ -217,6 +222,30 @@ def main() -> None:
     # par l'instrument ; M (corps exact, produit, hash) et F (degrés, inconnu, statut Ł3)
     # sont exécutés dans l'ordre demandé, le document est vérifié par le codec et l'identité
     # (hash) est tracée. Un kind inconnu ou une composition incomplète est refusé, jamais ignoré.
+    if a.rsn_preuve is not None:
+        import json as _json
+        from tools.rsn_blocs import RefusBloc, executer_preuve
+        try:
+            entree_preuve = _json.loads(pathlib.Path(a.rsn_preuve).read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"REFUS RSN : RSN_LISIBLE ({exc})", file=sys.stderr)
+            sys.exit(3)
+        try:
+            r = executer_preuve(entree_preuve,
+                                a.rsn_blocs if a.rsn_blocs is not None else "preuve")
+        except RefusBloc as exc:
+            print(f"REFUS RSN : {exc.code} ({exc.message})", file=sys.stderr)
+            sys.exit(3)
+        sortie = {"schema": "drave.rsn-execution", "version": 1, "moteur": "numpy",
+                  "blocs": r["config"], "preuve": r["sorties"]["preuve"],
+                  "trace": r["trace"], "durees_ms": r["durees_ms"]}
+        if rsn_info:
+            sortie["rsn_entree"] = rsn_info
+        if a.json:
+            print(_json.dumps(sortie, ensure_ascii=False))
+        else:
+            print(_json.dumps(sortie["preuve"], ensure_ascii=False, indent=1))
+        return
     if a.rsn_texte is not None or a.rsn_fichier is not None:
         import json as _json
         from tools.rsn_blocs import RefusBloc, executer_blocs
@@ -224,6 +253,13 @@ def main() -> None:
             print("REFUS RSN : RSN_BLOC (donner --rsn-texte ou --rsn-fichier, pas les deux)",
                   file=sys.stderr)
             sys.exit(3)
+        preuve_obj = None
+        if a.preuve_fichier is not None:
+            try:
+                preuve_obj = _json.loads(pathlib.Path(a.preuve_fichier).read_text(encoding="utf-8"))
+            except Exception as exc:
+                print(f"REFUS RSN : RSN_LISIBLE ({exc})", file=sys.stderr)
+                sys.exit(3)
         if a.rsn_fichier is not None:
             try:
                 texte_rsn = pathlib.Path(a.rsn_fichier).read_text(encoding="utf-8")
@@ -248,7 +284,7 @@ def main() -> None:
                 sys.exit(3)
             blocs_rsn = section_rsn["blocs"] if section_rsn is not None else "identite,flou"
         try:
-            r = executer_blocs(texte_rsn, blocs_rsn)
+            r = executer_blocs(texte_rsn, blocs_rsn, preuve=preuve_obj)
         except RefusBloc as exc:
             print(f"REFUS RSN : {exc.code} ({exc.message})", file=sys.stderr)
             sys.exit(3)
@@ -261,6 +297,8 @@ def main() -> None:
                           "inconnu": doc["annotation"]["inconnu"],
                           "couverture": doc["annotation"]["couverture"]},
                   "trace": r["trace"], "durees_ms": r["durees_ms"], "document": doc}
+        if "preuve" in r["sorties"]:
+            sortie["preuve"] = r["sorties"]["preuve"]
         if rsn_info:
             sortie["rsn_entree"] = rsn_info
         if a.json:

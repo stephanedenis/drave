@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-17 08:45 EST
+- **Heartbeat** : 2026-12-17 11:14 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -104,3 +104,14 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - Fiche `reports/rapport-n1-neural-naturel.md`, JSON `reports/n1-neural-naturel.json` ; outil `tools/n1_neural_rsn.py` (`corpus-naturel`, `corpus-reel`), test 6/6.
 - **16/12 — sous-ensemble `rsn n3`** : **23/23 vertes** après le N1 neural naturel ; `porte-trois-niveaux` verte (test N1 neural 6/6), docs/état/tableaux/sessions verts.
 - **16/12 — variantes finales naturelles** : init gabarits + mélange = **9/61 exact (14,75 %)**, F1 0,431, gabarits **97,5/97,5 %** ; lr 1e-4 base mix : F1 0,4375, exact 9,84 %, gabarits 94,5/94,5 % ; littérature max F1 0,295/0,252 ; **critère 50 %/0,5 toujours non atteint, N1 classique reste défaut**.
+
+## Journée du 2026-12-17 — autonomie jusqu'à 17 h (résultats)
+
+- **N1 neural naturel 10×** (45 000 paires multi-sources, 500 externes, mix 44k) : base 16k **12/61 (19,67 %)**, F1 0,474, gabarits 98/97 % ; continue 24k **13/61 (21,31 %)**, F1 0,474, littérature F1 0,323, externe F1 0,294, gabarits 96/97 % ; critère 50 %/F1 0,5 non atteint ; N1 classique reste défaut ; variante normalisée en cours.
+- **N1 surface neutre** : fuite langue/span/surface 2 438 → 0, prédications 171/171, miroir sémantique 28/64 inchangé, annotation assistée 64/64 non sémantique. **Adaptateur N1Neural** 8/8, défaut inchangé, repli. **Décodage contraint/beam** 8/61 vs 9/61 (négatif).
+- **N4.9 analogues** : inédites 10/20 préfixe, 9/20 exact (0/10 crochets + 9/10 trois_fois) ; tenues 15/20 ; 34 M 9/20/3 ; N4.10 analogie casse 0/20.
+- **N2** : porte re-pinnée 142m_rope_8k 2,6835/2,7368 (manque 0,1835 ; archive 2,7856) ; critère palier 1 v4 : aucun candidat ne passe A, B échoue → non validé.
+- **N6.6f preuve** : Python+Rust 42/42 verdict+code+preuve+trace, 36/36 altérées, 6/6 refus typés, 3/3 DUDH identiques, porte-rsn 12 cas, cargo 174 ; v14 audit non intégré.
+- **N6.7 OCR FR** : 186 docs/76 uniques, 0,4770 vs 0,1529 p 0,0001 ; bruts 0,5481 vs 0,1649 ; anglais 0,511 ; texte brut manquant.
+- **N2 plongement** : cosinus natif faible ; sonde ridge texte→RSN 0,738/0,825 (TF-IDF 0,984/0,992), question→fait 0,571/0,724 (domaine synthétique) ; contrôles au hasard ; pas d'intégration.
+- **D / décisions / docs** : 3 DE intégrées dans Panini (Panini non committé, Dracula FR bloquée) ; dossier J4/B13/Panini/R4.4/D/Windows ; inventaire Panini 26 signatures/21 langues ; paquet R4.4 30 pages/10 ; budgets docs (reports/README 2 776, T0 3 959).

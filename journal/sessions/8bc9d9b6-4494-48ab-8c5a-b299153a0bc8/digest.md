@@ -1018,3 +1018,336 @@ started background job bash-1473
 ⏵ Poursuite de l’attente des modèles restants
 
 - **job_output** `{"job_id": "bash-1473", "wait": true, "timeout_ms": 180000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la progression des modèles suivants
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/confirmation.log", "offset": 28, "limit": 80}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/confirmation.log</path>
+<type>file</type>
+<content>
+28: [142m_rope_8k] chargement work/n2-clean-nuit/142m_rope_8k.pt (rope) …
+29: [142m_rope_8k/g2026] 'La France est' → ' lane ane araiti pa e comoré ai la la a fi a e a a ×2560 7 0 0 0 0 0 0' boucle=False v14=0.057
+30: [142m_rope_8k/g2026] 'Le chat' → ' du patiatisatione e e ce r le rapor lis fa va o e fo eres r\n\n\n\nes la ' boucle=False v14=0.163
+31: [142m_rope_8k/g2026] 'Dans la ville' → ' dux lais ala fait au cacoracontaractire lacate ais cal mé cait i con ' boucle=False v14=0.115
+32: [142m_rope_8k/g2026] 'Le gouvernement a décidé' → ' (CUDEXe7EXe7E1, C8E1, C1, C2, C1, C2 C2, C2, C2, C2, C2,\nLe déporépoc' boucle=False v14=0.154
+33: [142m_rope_8k/g2026] 'Paris est' → ' renene le la fait e avanc pas la me lau\n\n\n\nLanon fonce : lan mati a c' boucle=False v14=0.154
+34: [142m_rope_8k/g2718] 'La France est' → ' e lane e e lare larevait e laux findes (es foracait 10) ; le ese n (e' boucle=True v14=0.017
+35: [142m_rope_8k/g2718] 'Le chat' → ' e e les e e comentre\n\n993 fils done ce les morçais, ne carçait la e u' boucle=False v14=0.171
+36: [142m_rope_8k/g2718] '
+… [5766 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de fin des contrôles et de la référence 34 M
+
+- **job_output** `{"job_id": "bash-1473", "wait": true, "timeout_ms": 180000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la progression des contrôles
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/confirmation.log", "offset": 77, "limit": 120}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/confirmation.log</path>
+<type>file</type>
+<content>
+77: [palier1_73m/g4242] 'Le chat' → "teur et le chanteur de chanteurs et de l'avènement, en chauffant les p" boucle=True v14=0.781
+78: [palier1_73m/g4242] 'Dans la ville' → ' de Kers dans la province de Kers dans le comté de Kers dans le Vascar' boucle=True v14=0.585
+79: [palier1_73m/g4242] 'Le gouvernement a décidé' → ' à leur succès au moins de 11 ans et le ténor est décidé par le peuple' boucle=True v14=0.694
+80: [palier1_73m/g4242] 'Paris est' → ' un homme politique de France De 1890 à 1901. Il est chercheur de la s' boucle=False v14=0.579
+81: [palier1_73m] refusé — R1=False R2=True R3=False R4=False (V14 0.6299, boucles 11/25, trigr. 9)
+82: [reference_34m] chargement work/n2ac/mix1024-60k.pt (absolute) …
+83: [reference_34m/g2026] 'La France est' → 'a de la La mala da d a a 1 pa ara ma  Ma fa a e da sa 2 9 a 1 1 ai a 1' boucle=False v14=0.073
+84: [reference_34m/g2026] 'Le chat' → 'in para Le Ha fa par e fabra dara ma 1a A pha Nor fana chtese 19 de 2 ' boucle=False v14=0.058
+85: [reference_34m/g2026] 'Dans la ville' → 's (pel e é al dina un 1 1 ponara me  lun
+… [8364 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de fin des contrôles aléatoire et unigramme
+
+- **job_output** `{"job_id": "bash-1473", "wait": true, "timeout_ms": 120000}`
+
+  ```
+exit=0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse détaillée du JSON de confirmation
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/confirmation.log", "offset": 143, "limit": 80}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/confirmation.log</path>
+<type>file</type>
+<content>
+143: [aleatoire/g2718] 'Le chat' → ' Y\x1b˪l���]���\x1d�V]�]�����\x16�����q�f��(F�\x1emS��o�J�\n�DǙ\x14��jK���re?\x03 ��gL\x17��' boucle=False v14=0.000
+144: [aleatoire/g2718] 'Dans la ville' → 'eY\x06wp�ЄfXCf���V���wA@��W��_Њ]q�\x1e��\x0c��v���x!\x07�-\n�\x1a�\x14�`j0���\\�lz�n07e0�\x04' boucle=False v14=0.000
+145: [aleatoire/g2718] 'Le gouvernement a décidé' → '�ɸK�_;x\x04X\x07��t!�%��\n���\x11��\x16�\x1esR��Cވ\x05�$,6l�f�\x7f\x0c\x11\x07^��f��jK�����(+�n0\x02k�\x17�' boucle=False v14=0.000
+146: [aleatoire/g2718] 'Paris est' → ";)��.���Ș�R\x02�5|]��u�,��;{�D>I\x19\x1d/���9���:~g\x17�m�\n���: \x0c\x12z���Z�(�'ҳ0O&W�\x0e" boucle=False v14=0.000
+147: [aleatoire/g31415] 'La France est' → '\n��)�o#TR��_<5\x00�"q;\x1b�{����ג����\x07��5\x03��(M��\x0c�\\�h\x03��\x07tȠ��\r\x00$��7v�̼I�eJ5]' boucle=False v14=0.000
+148: [aleatoire/g31415] 'Le chat' → '\ndk)��\x12��V�\x08IL��$cO��Y�d\x17�J�*�&�x:]�Rio�>�4�j.\x1dr�\x07�#�\\0�\x10op%�q*�~\x01��9�' boucle=False v14=0.000
+149: [aleatoire/g31415] 'Dans la ville' → '�R�)�o�TR��_<5\x00�"qك���M��uD��%,\x07��5\x03��(M��\x0c�\\�h\x
+… [6546 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere-v4-confirmation.json'))\nprint('duree', d['duree_s'], 'critere conforme', d['critere']['conforme'], d['critere']['sha256'])\nfor nom, r in list(d['modeles'].items())+[('ctrl:'+k,v) for k,v in d['controles'].items() … [1447 caractères tronqués]`
+
+  ```
+duree 596.4 critere conforme True 9c23e04404191de5e128d2a9ab6a7a467f9383304007ff441b2642e649c315e1
+
+=== q28_142m refusé ===
+{'textes': 25, 'utf8_strict': 24, 'octets_invalides': 0, 'v14_moyen_global': 0.6786, 'v14_min_graine': 0.6111, 'boucles': 2, 'taux_boucle': 0.08, 'trigrammes_max': 4, 'gv_min_graine': 4, 'ciment_moyen': 0.5897, 'r1_utf8': False, 'r2_mots': True, 'r3_boucle': False, 'r4_syntaxe_gv': True, 'passe_A': False, 'motifs_refus': ['r1_utf8', 'r3_boucle']}
+per-seed v14: {'2026': 0.7091, '2718': 0.62, '31415': 0.6111, '1618': 0.7382, '4242': 0.7148}
+per-seed gv: {'2026': 5, '2718': 5, '31415': 5, '1618': 4, '4242': 5}
+per-seed boucles: {'2026': 0, '2718': 0, '31415': 0, '1618': 1, '4242': 1}
+INVALIDES: [('31415', 'Dans la ville', {'strict': False, 'invalides': 0}, '65206465206c612072c3')]
+BOUCLES: [('1618', 'La France est', 29, 'tion de voitures de communica', 31, 2, 'onstruction de voitures de comm'), ('4242', 'Dans la ville', 21, 'r et de Sandra Brunge', 21, 2, 'r et de Sandra Brunge')]
+TRIG>3: [('1618', 'La France est', 4)]
+
+=== 142m_rope_8k refusé ===
+{'textes': 25, 'utf8_strict': 25, 'octets_invalides': 0, 'v14_moyen_global': 0.1139, 'v14_min_graine': 0.0717, 'boucl
+… [11174 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la seconde exécution q28 pour la reproductibilité
+
+- **bash** `{"command": "PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/banc_palier1_critere_v4.py --graines 2026,2718,31415,1618,4242 --modeles q28_142m --device cuda --sortie work/palier1-v4/repro-q28.json > work/palier1-v4/repro-q28.log 2>&1; echo \"exit=$?\"", "description": "Run q28 again f … [53 caractères tronqués]`
+
+  ```
+started background job bash-1506
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des métadonnées et détails des refus
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, hashlib\nd=json.load(open('reports/palier1-critere-v4-confirmation.json'))\nfor nom,r in d['modeles'].items():\n    print(nom, 'sha', r['sha256'], 'conforme', r.get('sha256_conforme'), 'chargeur', r['chargeur'], 'window', r['window_effective'], 'params', r … [1810 caractères tronqués]`
+
+  ```
+q28_142m sha eb9606b1e51b8446f5bd24498437ae9c0d17595182d0c34883a1b720ec5ec52e conforme None chargeur tools/banc_palier1_critere.charger_modele (NativeModel absolu) window 256 params 141935400 sidecar positions None sidecar ppl 2.7604705306162303
+142m_rope_8k sha c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f conforme True chargeur work/n2ac/rope_model.charge_rope (NativeModelRoPE) window 512 params 141935400 sidecar positions rope sidecar ppl 3.1779070517474564
+palier1_73m sha cfef5fe0d519e1f9beadf12e6643e7cf964e9797b5dfd8889177dd92c73d424b conforme None chargeur tools/banc_palier1_critere.charger_modele (NativeModel absolu) window 256 params 73366568 sidecar positions None sidecar ppl 3.0208581484129358
+reference_34m sha 582fc97ff9bc9a219ec959d506cd211fb0e6a5e17a5242b5441cf9a647d0672c conforme None chargeur tools/banc_palier1_critere.charger_modele (NativeModel absolu) window 1024 params 34301224 sidecar positions rope sidecar ppl 2.4038261088297856
+reference_34m_rope sha 582fc97ff9bc9a219ec959d506cd211fb0e6a5e17a5242b5441cf9a647d0672c conforme None chargeur work/n2ac/rope_model.charge_rope (NativeModelRoPE) window 1024 params 34301224 sidecar positions rope side
+… [1768 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la seconde exécution q28
+
+- **job_output** `{"job_id": "bash-1506", "wait": true, "timeout_ms": 180000}`
+
+  ```
+exit=0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comparaison des deux exécutions q28 et finalisation du JSON
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, hashlib, pathlib\nmain_p=pathlib.Path('reports/palier1-critere-v4-confirmation.json')\nrepro_p=pathlib.Path('work/palier1-v4/repro-q28.json')\nd=json.loads(main_p.read_text(encoding='utf-8'))\nr=json.loads(repro_p.read_text(encoding='utf-8'))\nm=d['modeles … [3180 caractères tronqués]`
+
+  ```
+{
+ "sorties_comparees": 25,
+ "sorties_identiques": 25,
+ "toutes_identiques": true,
+ "decisions_identiques": true,
+ "hash_concatenation_sha256_main": "1759033d1fba83fa8d6a766fabfa503a10ec590faab15989481534a2dbb9ab31",
+ "hash_concatenation_sha256_repro": "1759033d1fba83fa8d6a766fabfa503a10ec590faab15989481534a2dbb9ab31"
+}
+sha256 final main: 1677c402a2d8ea0f0ecba12205b8bf284623947c6b869854584dffa6dafda10c octets 340466
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la condition B (porte N2 en mode chantier)
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh --mode chantier > work/palier1-v4/porte-n2-chantier.log 2>&1; echo \"exit=$?\"", "description": "Run N2 gate in chantier mode on GPU 1", "run_in_background": true}`
+
+  ```
+started background job bash-1521
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du résultat de la porte N2
+
+- **job_output** `{"job_id": "bash-1521", "wait": true, "timeout_ms": 120000}`
+
+  ```
+exit=1
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict de la porte N2
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/porte-n2-chantier.log"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/palier1-v4/porte-n2-chantier.log</path>
+<type>file</type>
+<content>
+1: === PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+2:   point        : work/n2-clean-nuit/142m_rope_8k.pt (567 785 178 o)
+3:   sha256       : c1203b2a133ee354…825f  (référence épinglée : active)
+4:   sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+5:   corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+6:   mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+7:   val   1 024 : 2,6835   (21.8 s)
+8:   val   1 024 : 2,6835   (22.2 s, exécution 2)
+9:   test  1 024 : 2,7368   (21.9 s)
+10:   perm. 1 024 : 2113,0265   (21.7 s, graine 0, même canal)
+11:   contrôles    : déterminisme identique · permutation sensible · test au-dessus du val · référence active 2,6835 (écart 0,0000)
+12:   non-régression : 2,6835 ≤ 2,80 — tenue (marge 0,1165)
+13:   seuil chantier : 2,6835 < 2,50 — non atteint, manque 0,1835 (appliqué)
+14:   ❌ porte chantier non atteinte : PPL 2,6835 ≥ seuil 2,50 (manque 0,1835)
+15:   ❌ porte-n2 : porte 
+… [106 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de la vérification B au JSON final et calcul des empreintes
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, hashlib, pathlib, time\nmain_p=pathlib.Path('reports/palier1-critere-v4-confirmation.json')\nd=json.loads(main_p.read_text(encoding='utf-8'))\nd['condition_B_verification']={\n 'commande':'CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh --mode chantier',\n ' … [1143 caractères tronqués]`
+
+  ```
+sha256 json confirmation: 8895cab70729bc60412ffaa68ba39f15554d7addcf49723adac6661397f6a07d octets 341207
+repro duree_s: 121.2
+unittest_exit=0
+Ran 14 tests in 0.051s
+
+OK
+..............                                                           [100%]
+14 passed in 0.15s
+pytest_exit=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport de confirmation v4
+
+- **bash** `{"command": "date +%F; python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere-v4-confirmation.json'))\nprint(d['date'], d['duree_s'], d['reproductibilite']['duree_repro_s'])\nPY", "description": "Check system date and JSON timestamps"}`
+
+  ```
+2026-12-17
+2026-12-17T09:38:13 596.4 121.2
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-palier1-critere-v4-confirmation.md", "content": "# N — confirmation du critère palier 1 v4 : q28 et 142 M RoPE **refusés en A**, B échoue (2,6835 > 2,5), palier 1 **NON validé**\n\n> **Ligne de roadmap** : **N** (le palie … [14665 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-palier1-critere-v4-confirmation.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications finales des livrables et de l’état Git
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, hashlib, pathlib\np=pathlib.Path('reports/palier1-critere-v4-confirmation.json')\nd=json.loads(p.read_text(encoding='utf-8'))\nprint('json sha:', hashlib.sha256(p.read_bytes()).hexdigest(), 'size:', p.stat().st_size)\nprint('schema:', d['schema'], 'date:', … [1064 caractères tronqués]`
+
+  ```
+json sha: 8895cab70729bc60412ffaa68ba39f15554d7addcf49723adac6661397f6a07d size: 341207
+schema: drave.palier1-critere-v4-confirmation date: 2026-12-17T09:38:13 duree: 596.4
+modeles: ['q28_142m', '142m_rope_8k', 'palier1_73m', 'reference_34m', 'reference_34m_rope'] controles: ['aleatoire', 'unigramme']
+repro: 25 / 25 True
+B: 2.6835 False palier1: False
+q28_142m refusé ['r1_utf8', 'r3_boucle']
+142m_rope_8k refusé ['r2_mots', 'r3_boucle']
+palier1_73m refusé ['r1_utf8', 'r3_boucle', 'r4_syntaxe_gv']
+reference_34m refusé ['r2_mots']
+reference_34m_rope refusé ['r2_mots']
+ctrl aleatoire refusé ['r1_utf8', 'r2_mots']
+ctrl unigramme refusé ['r1_utf8', 'r2_mots']
+-rw-r--r--. 1 stephane stephane 341207 17 déc 09:52 reports/palier1-critere-v4-confirmation.json
+-rw-------. 1 stephane stephane  15101 17 déc 09:54 reports/rapport-palier1-critere-v4-confirmation.md
+-rw-------. 1 stephane stephane  27028 17 déc 09:37 tools/banc_palier1_critere_v4.py
+-rw-------. 1 stephane stephane  13260 17 déc 09:37 tools/tests/test_banc_palier1_v4.py
+
+work/palier1-v4/:
+total 92
+drwxr-xr-x. 1 stephane stephane   170 17 déc 09:51 .
+drwxr-xr-x. 1 stephane stephane  7864 17 déc 09:51 ..
+-rw-r--r--. 1 stephane stephan
+… [1126 caractères tronqués]
+  ```
+
+- **job_list** `{}`
+
+  ```
+bash-1473 [bash] completed — mkdir -p work/palier1-v4 && PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/banc_palier1_critere_v4.py --graines 2026,2718,31415,1618,4242 --modeles q28_142m,142m_rope_8k,palier1_73m,reference_34m,reference_34m_rope --controles --device cuda --sortie reports/palier1-critere-v4-confirmation.json > work/palier1-v4/confirmation.log 2>&1; echo "exit=$?"
+bash-1506 [bash] completed — PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/banc_palier1_critere_v4.py --graines 2026,2718,31415,1618,4242 --modeles q28_142m --device cuda --sortie work/palier1-v4/repro-q28.json > work/palier1-v4/repro-q28.log 2>&1; echo "exit=$?"
+bash-1521 [bash] completed — CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh --mode chantier > work/palier1-v4/porte-n2-chantier.log 2>&1; echo "exit=$?"
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat complet à l’agent parent
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "Confirmation v4 exécutée (25 sorties × 5 modèles + 2 contrôles, graines 2026/2718/31415/1618/4242, top-40/T=0,5, 200 o, GPU partagé CUDA_VISIBLE_DEVICES=1, 596,4 s). Critère v4 inchangé (sha256 9c23e044…315e1 vérifié).\n\nFICHIERS CRÉÉ … [2788 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture : livrables v4, verdicts et limites
+
+**Livrables créés**
+- `tools/banc_palier1_critere_v4.py` (nouveau banc v4 : `--graines`, `--modeles`, `--device`, `--controles`, chargeur RoPE, sorties brutes hex/sha256/texte)
+- `tools/tests/test_banc_palier1_v4.py` — 14 tests CPU, **14/14 OK** (unittest + pytest)
+- `reports/palier1-critere-v4-confirmation.json` — sha256 `8895cab7…a07d`, 341 207 o
+- `reports/rapport-palier1-critere-v4-confirmation.md`
+- `work/palier1-v4/` : logs de confirmation, `repro-q28.json`, `reproductibilite.json`, `porte-n2-chantier.log`
+
+**R1–R4 et décision A (25 sorties : 5 prompts × graines 2026/2718/31415/1618/4242)**
+
+| modèle / contrôle | R1 UTF-8 | R2 V14 (min graine) | R3 boucles ; trigr max | R4 GV min | A v4 |
+|---|---|---|---|---|---|
+| q28_142m | ❌ 24/25 | ✅ 0,6786 (0,6111) | ❌ 2/25=8 % ; **4** | ✅ 4/5 | **refusé** (R1,R3) |
+| 142m_rope_8k | ✅ 25/25 | ❌ 0,1139 (0,0717) | ❌ 13/25=52 % ; **60** | ✅ 4/5 | **refusé** (R2,R3) |
+| palier1_73m | ❌ 23/25 | ✅ 0,6299 (0,5359) | ❌ 11/25=44 % ; 9 | ❌ 3/5 | **refusé** |
+| reference_34m (absolu v3) | ✅ 25/25 | ❌ 0,0586 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** (R2) |
+| reference_34m_rope | ✅ 25/25 | ❌ 0,0920 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** (R2) |
+| contrôle aléatoire | ❌ 0/25 | ❌ 0,0000 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** |
+| contrôle unigramme | ❌ 0/25 | ❌ 0,0106 | ✅ 0/25 ; 1 | ✅ 5/5 | **refusé** |
+
+**Décisions et points clés**
+- **Aucun candidat ne passe A** ; falsification n° 3 de v4 déclenchée (q28 échoue sur les nouvelles graines, R1 troncature à 200 o + R3 trigramme 4 indépendant). Seuils non modifiés (JSON v4 `9c23e044…` vérifié).
+- **B échoue** : re-vérifiée porte N2 mode chantier (code 1 attendu) → val **2,6835** (= val_bis), test 2,7368, permutation 2113,0265, manque **0,1835** à 2,5. **Palier 1 NON validé**.
+- **Reproductibilité** : 2e exécution q28 indépendante → **25/25 sorties identiques octet pour octet**, décisions identiques.
+- **Limite de chargeur** : `mix1024-60k.pt` (34 M) est un checkpoint **RoPE** (sidecar + `entrainer_rope.py`) chargé en absolu en v3/v4 ; au chargeur correct V14 = 0,0920 au lieu de 0,0586, mais refus R2 dans les deux cas — verdict inchangé, chiffres 34 M v3/v4 à corriger dans la documentation future.
+- Aucun fichier protégé modifié, aucun git add/commit/push, aucun processus tué.
+

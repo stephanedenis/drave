@@ -27702,3 +27702,124 @@ lock_libre
 ⏵ Correction compteur docs=156 et commit de synchronisation d'état
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('| documents de `docs/` | **492** (hors archive et README) |','| documents de `docs/` | **156** (hors archive et README) |')\np.write_text(s,encoding='utf-8')\nP … [474 caractères tronqués]`
+
+  ```
+revue de documentation · 1118 fiche(s) · 1595 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1994 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1561]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit final et clôture du goal du 17/12
+
+- **job_output** `{"job_id": "bash-1561", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -4 --oneline; git status --short | head -20", "description": "Check final commit and worktree"}`
+
+  ```
+2026-12-17 09:45 EST
+f1c26c6a9 Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcours), numpy optionnel DEPENDANCE_ABSENTE, fiches/roadmap/plan/contrat adaptateurs, 560 tests, 13/13 portes I
+f26b560b3 Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests)
+bdbcf385a Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I12 mTLS/comptes/adaptateurs/file/sessions (1 test, 2,26 s)
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+ M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+M  docs/pilotage/en-cours.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn.rs
+ M drave-core/src/rsn_blocs.rs
+ M journal/READM
+… [576 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du hook final puis clôture du goal
+
+- **job_output** `{"job_id": "bash-1561", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 96353ca24] Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths verts
+ 22 files changed, 892 insertions(+), 99 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d","revision":1,"objective":"Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports/porte), clôturer I12 (comptes persistants/admin, verrou inter-processus sessions, adaptateurs fichiers/OntoWave/file d'exécution, TLS/mTLS/CRL si possible, FUSE bloqué nommé), finir les durcissements (numpy optionnel, 2 actions maths, A296, budgets documentaires), mettre à jour fiches/JSON/état/roadmap/backlog, committer et clôturer avant 17 h ; ne jamais rester bloqué, utiliser des sous-agents partout où c'est possible.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal du 17/12 (plan atteint avant 17 h)
+
+- **update_goal** `{"goal_id": "goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports/porte), clôturer I12 (comptes persistants/admin, verrou inter-processus sessions, adaptateurs fichiers/OntoWave/file d'exécution, TLS/mTLS/CRL si possible, FUSE bloqué nommé), finir les durcissements (numpy optionnel, 2 actions maths, A296, budgets documentaires), mettre à jour fiches/JSON/état/roadmap/backlog, committer et clôturer avant 17 h ; ne jamais rester bloqué, utiliser des sous-agents partout où c'est possible.
+
+
+  ```
+{"goal":{"id":"goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d","revision":2,"objective":"Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports/porte), clôturer I12 (comptes persistants/admin, verrou inter-processus sessions, adaptateurs fichiers/OntoWave/file d'exécution, TLS/mTLS/CRL si possible, FUSE bloqué nommé), finir les durcissements (numpy optionnel, 2 actions maths, A296, budgets documentaires), mettre à jour fiches/JSON/état/roadmap/backlog, committer et clôturer avant 17 h ; ne jamais rester bloqué, utiliser des sous-agents partout où c'est possible.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Plan du 17/12 terminé avant 17 h : I09 et I12 clos, 560 tests verts, 13/13 portes I
+
+## Objectif atteint à 09 h 45 HNE (largement avant 17 h)
+
+Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec fiches, JSON, états, roadmap, backlog, contrat, portes et commits. Les sous-agents ont parallélisé les territoires disjoints ; aucun fichier de la session `5bfd42e1` n’a été touché.
+
+## I09 — clos par le négatif écrit (`drave-n0`)
+
+- **`drave-n0`** : MLP numpy entraîné (tanh 16 + softmax, init seedée, Adam plein lot déterministe, L2, arrêt anticipé dev ; sans `torch`).
+- Split **disjoint et stratifié** 8 train / 2 dev / 2 test ; fuite surfaces/corps/états = **0**.
+- A/B tenu à l’écart : **N1 1,000 = 1,000**, **N2 1,000 = 1,000**, **N3 minimax 1,000 vs MLP 0,1667** → `classique_gagne_partout=true`, classique conservé.
+- φ invariant format **12/12** (6 formats × 12 docs), refus **5/5**, déterminisme 2 fits ; contrôles négatifs : N1 1,0→0,25 (étiquettes permutées, chute 0,75), 0,1667 (corpus permuté/unigramme) ; N2 1,0→0,0 (permuté), 0,5.
+- Limites nommées : `torch` absent (tête hors DRVM), B13/T15 absents, corpus jouet, petits tests (N2 2 docs, N3 6 positions), un seul seed.
+- Rapport : [`reports/rapport-i09-drave-n0.md`](../../reports/rapport-i09-drave-n0.md) · JSON [`i09-drave-n0.json`](../../reports/i09-drave-n0.json).
+
+## I12 — clos (adaptateurs lourds complets)
+
+- **Comptes persistants/admin** : PBKDF2-HMAC-SHA256 salé, JSON 0600/flock, rôles/permissions, CLI + routes admin, `--comptes-fichier`/`DRAVE_COMPTES`, non-élévation 403 — **14 tests**.
+- **Verrou inter-processus sessions** : `flock` `.lock` 0600, relecture sous verrou, 3 processus → 12 sessions/12 événements/6 fermetures, **pertes 0**.
+- **Adaptateurs fichiers/OntoWave** : export/import fidèle **10/10** objets, 42 fichiers, 9 304 o, export 8,7 ms, import 10,0 ms ; vue neutre vérifiable — **24 tests**.
+- **FUSE noyau réel** via `ctypes`/libfuse3 : 4 objets, 16 fichiers lus fidèles, montage **97,6 ms**, démontage 23,9 ms, `EROFS`/`ENOENT` — **5 tests**.
+- **File d’exécution durable** : JSON 0600/flock, idempotence, reprises, audit, 4 threads × 10 + 2 processus × 15 → **70 jobs, aucune perte** — **4 tests**.
+- **mTLS/CRL** : TLS ≥ 1.2, CA clients, `VERIFY_CRL_CHECK_LEAF` ; client valide **200**, sans certificat et client révoqué **refusés** — **5 tests**.
+- **Parcours intégral I12** (mTLS + comptes + socle + adaptateurs + file + sessions) : **1 test, 2,26 s**.
+- Contrat : [`docs/implantation/adaptateurs-i12.md`](../../docs/implantation/adaptateurs-i12.md) · rapports `rapport-i12-*.md` · limites nommées : FUSE ABI x86_64/glibc sans en-têtes, OntoWave cible externe, ACME non géré, CRL manuelle, PBKDF2 10k local, file sans bail de worker.
+
+## Durcissements A296/A306
+
+- **12 actions maths canoniques toutes exécutables** (`2^2+3*2`, `\sqrt{144}`, cible console quotée) ; parité 3 surfaces 12/12.
+- Surfaces formats non encodables UTF-8 refusées `FORMAT_ILLISIBLE` ; A296 : 120 surfaces adversariales sans exception.
+- **numpy optionnel** : `drave_n0`/`natif_multisurface` importables sans numpy → refus nommé `DEPENDANCE_ABSENTE` (test en sous-processus avec import bloqué) ; `dependencies=[]` conservé.
+
+## Vérification finale
+
+- **560 tests interaction verts** (hors porte native lente couverte séparément).
+- **13/13 portes I vertes** ; portes **produit, jeux, bloc-maths** vertes.
+- Audit sécurité **13/13**, catalogue **6/9/3/34/36**, diagnostic **16/16**, empaquetage vert.
+- Revue documentaire, backlog, schémas, tableaux, journal, en-cours verts.
+- État : **1118 fiches / 1595 JSON / 156 docs / 112 portes**, en-cours 1994 mots ; arbre propre côté Programme I (les fichiers non commités restants appartiennent à `5bfd42e1`).
+- Commits clés : `176bdd173` (A305), `b211e140e` (A302), `7137e611d` (A303), `adcd28cd2` (A304/A306), `bdbcf385a` (A308/A309), `f26b560b3` (A301b), `f1c26c6a9` (clôture I09/I12), `96353ca24` (compteurs d’état).
+- Synthèse du jour : [`reports/rapport-journee-17-12.md`](../../reports/rapport-journee-17-12.md).
+- Goal `goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d` marqué **complete**.
+

@@ -1,0 +1,1539 @@
+{
+ "titre": "R4.4 — Paquet de vérité humaine des scans réels",
+ "version": "1.0",
+ "date": "2026-12-17",
+ "ligne": "R4.4",
+ "statut": "paquet prêt pour annotation humaine ; aucune page annotée ; aucune question R0.3 n’existe pour ces scans réels",
+ "fichiers_livres": {
+  "markdown": "reports/paquet-r44-verite-humaine.md",
+  "csv": "reports/paquet-r44-verite-humaine.csv",
+  "json": "reports/paquet-r44-verite-humaine.json"
+ },
+ "dispositif": {
+  "reference_actuelle": "couche OCR du PDF Internet Archive (autre moteur) — pas une vérité humaine",
+  "ce_qui_est_mesure": "WER / rappel multiensemble / confiance vs couche OCR sur 10 pages par livre (30 pages) ; ordre des colonnes sur 3 pages de lexique de Verne 2 (contrôle inverse inclus)",
+  "ce_qui_manque_principal": "vérité humaine (transcription ou réponses humaines) pour (a) WER vs vérité humaine et (b) parité des réponses du lecteur R0.2 sur le texte natif vs le scan",
+  "sources_lues": [
+   {
+    "chemin": "reports/rapport-r44-scans.md",
+    "sha256": "4860bdbc199020d5013369bf2d4bff2168e0416fc96c63f77c7fa2baf689025c"
+   },
+   {
+    "chemin": "reports/r44-reel.json",
+    "sha256": "13a982b67d741a903c97b8688babd7ede102f09797465fcd612fa262608e49af"
+   },
+   {
+    "chemin": "reports/r44-reel-second.json",
+    "sha256": "26dcc5601e4c4801ddc6da6207f40802be48b546637183881cc074b1449549bc"
+   },
+   {
+    "chemin": "reports/r44-reel-third.json",
+    "sha256": "c05ecf2ad7f2a656f572e5f3bea1c382cdb364ce54d917b206d8458fe0e42ce4"
+   },
+   {
+    "chemin": "reports/r44-ocr-pilote.json",
+    "sha256": "3df895c980e2880aa4f4bee991ee3f044fc3c2d43b7780598d9354d82f132161"
+   }
+  ]
+ },
+ "travaux": [
+  {
+   "id": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "pdf": "work/r44/reel/livre.pdf",
+   "pdf_taille_octets": 12398348,
+   "pdf_sha256": "61f03031300dce9794ae7ccc9b63bad1e137e2e3891406657de63ec3f67a0e76",
+   "pdf_pages": 244,
+   "djvu_xml": "work/r44/reel/livre_djvu.xml",
+   "djvu_xml_taille_octets": 5687005,
+   "djvu_xml_sha256": "cc86173610d7098876d019454911d55a78d32cfce899f13663f9ca5c665f4c9c",
+   "rapport_json": "reports/r44-reel.json",
+   "rapport_json_sha256": "13a982b67d741a903c97b8688babd7ede102f09797465fcd612fa262608e49af",
+   "agregat": {
+    "pages": 10,
+    "mots_reference": 4494,
+    "wer": 0.071,
+    "wer_brut": 0.0705,
+    "rappel": 0.9372,
+    "confiance": 91.1,
+    "wer_colonnes": 0.8996,
+    "wer_colonnes_inverse": 0.9101
+   },
+   "pages_mesurees": [
+    30,
+    50,
+    70,
+    90,
+    110,
+    130,
+    150,
+    170,
+    190,
+    210
+   ]
+  },
+  {
+   "id": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "pdf": "work/r44/reel/verne2.pdf",
+   "pdf_taille_octets": 11146603,
+   "pdf_sha256": "7bae60887d8338318386b2e08368f52d777eaa73b27e4d4b2593ab2aa63aa68b",
+   "pdf_pages": 216,
+   "djvu_xml": "work/r44/reel/verne2_djvu.xml",
+   "djvu_xml_taille_octets": 4207644,
+   "djvu_xml_sha256": "ab7c87ef37cdaef08461dda152de2c0e888439332968dad72125fdbb1c90e1a2",
+   "rapport_json": "reports/r44-reel-second.json",
+   "rapport_json_sha256": "26dcc5601e4c4801ddc6da6207f40802be48b546637183881cc074b1449549bc",
+   "agregat": {
+    "pages": 10,
+    "mots_reference": 2686,
+    "wer": 0.3626,
+    "wer_brut": 0.3619,
+    "rappel": 0.8838,
+    "confiance": 89.2,
+    "wer_colonnes": 0.6821,
+    "wer_colonnes_inverse": 0.9274
+   },
+   "pages_mesurees": [
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    210
+   ]
+  },
+  {
+   "id": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "pdf": "work/r44/reel/germinal.pdf",
+   "pdf_taille_octets": 13231204,
+   "pdf_sha256": "290c419e4aee05193981ac69466f44a593b0b06d626134d4302dcc53d3377ca9",
+   "pdf_pages": 274,
+   "djvu_xml": "work/r44/reel/germinal_djvu.xml",
+   "djvu_xml_taille_octets": 6034391,
+   "djvu_xml_sha256": "881954a36acac96ca30d9d1840bd7b9ab81a01346ca23facd3d71cc919e2aa60",
+   "rapport_json": "reports/r44-reel-third.json",
+   "rapport_json_sha256": "c05ecf2ad7f2a656f572e5f3bea1c382cdb364ce54d917b206d8458fe0e42ce4",
+   "agregat": {
+    "pages": 10,
+    "mots_reference": 3071,
+    "wer": 0.0873,
+    "wer_brut": 0.0938,
+    "rappel": 0.9189,
+    "confiance": 90.9,
+    "wer_colonnes": 0.9095,
+    "wer_colonnes_inverse": 0.9163
+   },
+   "pages_mesurees": [
+    40,
+    60,
+    80,
+    100,
+    120,
+    140,
+    160,
+    180,
+    200,
+    220
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id_page": "verne1-p030",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 30,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p30.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p30-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 1053211,
+   "image_sha256": "90d941d908a88d8965e6a01e7c86d4b7a3e96819d9d3f55caca18455df136ab0",
+   "image_nettoyee_sha256": "69625897d67ca116fa2c315b1d56895b7001679542e066a7357a0aabe088041e",
+   "nb_mots_reference": 482,
+   "nb_mots_ocr": 476,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0768,
+    "wer_brut": 0.0768,
+    "rappel_multiensemble": 0.9253,
+    "precision": 0.937,
+    "confiance_ocr": 89.9,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p030.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p050",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 50,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p50.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p50-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 879116,
+   "image_sha256": "54378d02019e2be6e1d1ae90a0f5bcefd3ae16e67854c088b61179c36c448cc4",
+   "image_nettoyee_sha256": "ddc66631b8f011dbe767780772ad5597d4c10fea7bbb2ccf754a89e516d6cf2a",
+   "nb_mots_reference": 383,
+   "nb_mots_ocr": 381,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0731,
+    "wer_brut": 0.0731,
+    "rappel_multiensemble": 0.9269,
+    "precision": 0.9318,
+    "confiance_ocr": 92.4,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p050.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p070",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 70,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p70.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p70-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 1098738,
+   "image_sha256": "15b9f94393bc97227eb0b93a078d0f0db2e42d05de16dbcbe8a08045a6950056",
+   "image_nettoyee_sha256": "f872e8b15f68756c44abe191ae4f99e1b15cbc18e6576c672a501e4f22d6ef7e",
+   "nb_mots_reference": 550,
+   "nb_mots_ocr": 547,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.08,
+    "wer_brut": 0.0782,
+    "rappel_multiensemble": 0.9218,
+    "precision": 0.9269,
+    "confiance_ocr": 90.6,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p070.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p090",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 90,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p90.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p90-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 1034819,
+   "image_sha256": "6378eecf5221d48f8af8d1039f672da315f107b46b31e7c95b8f974e9c05d1ec",
+   "image_nettoyee_sha256": "22e963e6582cbc4588177696fc8b7978285fab0271d7d46ca8f773385de68348",
+   "nb_mots_reference": 463,
+   "nb_mots_ocr": 460,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0821,
+    "wer_brut": 0.0821,
+    "rappel_multiensemble": 0.9201,
+    "precision": 0.9261,
+    "confiance_ocr": 91.1,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p090.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p110",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 110,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p110.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p110-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 984054,
+   "image_sha256": "d64e803d374a91f12f60d8f9908c107f0a47d00ab968ba73cbb046f2b22b0fbc",
+   "image_nettoyee_sha256": "969d887b121a393bdd9b1aa6391ecdb541b89b98abcac3c4688982751ea948ac",
+   "nb_mots_reference": 413,
+   "nb_mots_ocr": 411,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0799,
+    "wer_brut": 0.0799,
+    "rappel_multiensemble": 0.9274,
+    "precision": 0.9319,
+    "confiance_ocr": 90.2,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p110.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p130",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 130,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p130.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p130-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 1048710,
+   "image_sha256": "00ac230c90c3c6181085b14da89f0c862e05650df7a2663a33bbd0648c6564b4",
+   "image_nettoyee_sha256": "4d81b33009b27136c8cbaac272106be6a6f0337708f703b5a8bdd3189c7b0fe5",
+   "nb_mots_reference": 465,
+   "nb_mots_ocr": 462,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0452,
+    "wer_brut": 0.0452,
+    "rappel_multiensemble": 0.9613,
+    "precision": 0.9675,
+    "confiance_ocr": 92.0,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p130.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p150",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 150,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p150.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p150-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 960906,
+   "image_sha256": "44448e3deb9423c1e30081e06828d1544698bc599f80aa788aa86fbd27ede627",
+   "image_nettoyee_sha256": "4aa48f2df5708fc88da6b1c397e51900601ca1e01d2d484efe23ea7f6f819ae4",
+   "nb_mots_reference": 414,
+   "nb_mots_ocr": 411,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0725,
+    "wer_brut": 0.07,
+    "rappel_multiensemble": 0.942,
+    "precision": 0.9489,
+    "confiance_ocr": 90.0,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p150.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p170",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 170,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p170.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p170-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 1128774,
+   "image_sha256": "127b3e899712f23ae7304a59150cc5f17e339c3a20a960b581ef89bbb3c8a9e5",
+   "image_nettoyee_sha256": "2c4ca5e794b9d430f29780dd4d144eb147a44b02630930c3d899dc4a6b6a39c4",
+   "nb_mots_reference": 471,
+   "nb_mots_ocr": 468,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0425,
+    "wer_brut": 0.0425,
+    "rappel_multiensemble": 0.9575,
+    "precision": 0.9637,
+    "confiance_ocr": 91.6,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p170.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p190",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 190,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p190.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p190-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 960078,
+   "image_sha256": "a7e5afabfa19a6e21dbb146cf4fb9d020a637f169d14cceb5693579758f3cff3",
+   "image_nettoyee_sha256": "ad266616530ba48084a83f013c95b78286248a098fc730f1f0f1742e9dc84a12",
+   "nb_mots_reference": 408,
+   "nb_mots_ocr": 404,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0931,
+    "wer_brut": 0.0931,
+    "rappel_multiensemble": 0.9461,
+    "precision": 0.9554,
+    "confiance_ocr": 91.9,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p190.txt"
+   }
+  },
+  {
+   "id_page": "verne1-p210",
+   "id_oeuvre": "verne1",
+   "oeuvre": "Voyage au centre de la terre",
+   "source_internet_archive": "voyageaucentrede00vernuoft",
+   "source_detail": "Internet Archive voyageaucentrede00vernuoft — scan LuraDocument 300 dpi, 244 p.",
+   "langue": "fra",
+   "page_pdf": 210,
+   "chemin_pdf": "work/r44/reel/livre.pdf",
+   "chemin_image": "work/r44/reel/livre-p210.png",
+   "chemin_image_nettoyee": "work/r44/reel/livre-p210-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1792,
+   "image_hauteur_px": 2988,
+   "image_taille_octets": 979463,
+   "image_sha256": "5e5a98ee9f3448d5748122bef34cdb61895e77185c1b76a2536d0e1d59ecdde3",
+   "image_nettoyee_sha256": "93915c02767233d670dd39c282d6f701c69075bd0574b50ae8424d90d0038542",
+   "nb_mots_reference": 445,
+   "nb_mots_ocr": 440,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0674,
+    "wer_brut": 0.0674,
+    "rappel_multiensemble": 0.9461,
+    "precision": 0.9568,
+    "confiance_ocr": 91.1,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne1-p210.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p040",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 40,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p40.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p40-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1190,
+   "image_hauteur_px": 1834,
+   "image_taille_octets": 1043898,
+   "image_sha256": "091514daaefce2b81b22956812618a3ab55f21add52b8e34f4da725d7f03fbcd",
+   "image_nettoyee_sha256": "9366725c815ad22f61ff731560b9cf670a489b9cd4e0fae929fa94f97edcbc77",
+   "nb_mots_reference": 303,
+   "nb_mots_ocr": 295,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.1287,
+    "wer_brut": 0.1287,
+    "rappel_multiensemble": 0.901,
+    "precision": 0.9254,
+    "confiance_ocr": 91.1,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p040.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p060",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 60,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p60.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p60-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1190,
+   "image_hauteur_px": 1834,
+   "image_taille_octets": 937541,
+   "image_sha256": "eb02d759a6121d25c08e6865929d5df81e88269e44333b4282b236abd8d12b94",
+   "image_nettoyee_sha256": "877e03153f6beabcbcd4ab7461d3a9f79e3460fe5e02d92a6885b64fa134a762",
+   "nb_mots_reference": 246,
+   "nb_mots_ocr": 243,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0935,
+    "wer_brut": 0.0976,
+    "rappel_multiensemble": 0.9065,
+    "precision": 0.9177,
+    "confiance_ocr": 90.7,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p060.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p080",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 80,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p80.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p80-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1190,
+   "image_hauteur_px": 1834,
+   "image_taille_octets": 993314,
+   "image_sha256": "33fa23676fea1336aeae43c5ccfa57a45355e10ccf58e7519e009b1a1aa39c11",
+   "image_nettoyee_sha256": "26df1492c9491e81d01903cfddc6b431e3e52f4e4dc2685b4dfa1e53e0b48d17",
+   "nb_mots_reference": 278,
+   "nb_mots_ocr": 268,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.1223,
+    "wer_brut": 0.1331,
+    "rappel_multiensemble": 0.8921,
+    "precision": 0.9254,
+    "confiance_ocr": 92.2,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p080.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p100",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 100,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p100.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p100-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1190,
+   "image_hauteur_px": 1834,
+   "image_taille_octets": 949367,
+   "image_sha256": "a5232a2d694a3de1caca7120595281f71cbc80afb1de78269fc8c77647c8aa6d",
+   "image_nettoyee_sha256": "24fb9f26b4009ea57eea56ef3205e2fa6812eea0ceb287ee29f8b5d51f1a5c32",
+   "nb_mots_reference": 255,
+   "nb_mots_ocr": 246,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.098,
+    "wer_brut": 0.098,
+    "rappel_multiensemble": 0.9098,
+    "precision": 0.9431,
+    "confiance_ocr": 91.6,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p100.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p120",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 120,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p120.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p120-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1205,
+   "image_hauteur_px": 1853,
+   "image_taille_octets": 974128,
+   "image_sha256": "ac98b00124d7ced6de8aef40df40f3430d16baedda9b8627d23f42d2ab83b5a0",
+   "image_nettoyee_sha256": "a68cc0bd88277efe21bcffd62eb538f63f52eae3ba536ec33be8c97647ad0c2e",
+   "nb_mots_reference": 279,
+   "nb_mots_ocr": 266,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.1183,
+    "wer_brut": 0.1219,
+    "rappel_multiensemble": 0.8961,
+    "precision": 0.9398,
+    "confiance_ocr": 92.3,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p120.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p140",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 140,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p140.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p140-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1205,
+   "image_hauteur_px": 1853,
+   "image_taille_octets": 972257,
+   "image_sha256": "a58741862214a4e78ed28e00d02d2b18e4ed88b5f18cd15fed526784089dce87",
+   "image_nettoyee_sha256": "5efc168569559fa4479d8739e08e04ffbe96cf4b7f3a7c7ce136320efb47a0f0",
+   "nb_mots_reference": 306,
+   "nb_mots_ocr": 297,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.1405,
+    "wer_brut": 0.1242,
+    "rappel_multiensemble": 0.8987,
+    "precision": 0.9259,
+    "confiance_ocr": 91.1,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p140.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p160",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 160,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p160.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p160-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1205,
+   "image_hauteur_px": 1853,
+   "image_taille_octets": 793425,
+   "image_sha256": "5033fcab8e9916aaf1aba3c4645d2d733ba2c1740ab4dd30d25ce6bc453cd136",
+   "image_nettoyee_sha256": "3eb53f011adc15a0c9b4d87bb088f9d1148a7bbd684d4fc10f469757cc6ec080",
+   "nb_mots_reference": 267,
+   "nb_mots_ocr": 256,
+   "type_page": "planche_illustree",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.3034,
+    "wer_brut": 0.2921,
+    "rappel_multiensemble": 0.7116,
+    "precision": 0.7422,
+    "confiance_ocr": 80.9,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p160.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p180",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 180,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p180.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p180-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1205,
+   "image_hauteur_px": 1853,
+   "image_taille_octets": 1007206,
+   "image_sha256": "697e50d918d05979637a2a1a2725cadf40c17282e94e075c142e87931a1d433a",
+   "image_nettoyee_sha256": "1c27dc57dae9b0d58f86baff12f019be1b48f7a162772de86cd5e5bcab1ab9e9",
+   "nb_mots_reference": 248,
+   "nb_mots_ocr": 248,
+   "type_page": "lexique_2_colonnes",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.9315,
+    "wer_brut": 0.9234,
+    "rappel_multiensemble": 0.8871,
+    "precision": 0.8871,
+    "confiance_ocr": 86.1,
+    "wer_vs_ordre_colonnes": 0.1532,
+    "wer_vs_ordre_inverse": 0.9798,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p180.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p200",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 200,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p200.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p200-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1205,
+   "image_hauteur_px": 1853,
+   "image_taille_octets": 976632,
+   "image_sha256": "0e93cbf07c0c737a7ff1bdb2ecbd2bf84aba0d85bc1bc297146b014fa12d8614",
+   "image_nettoyee_sha256": "d040b798786421eabf98a3ada351d91428ede17e9b3129cda9bb08b0e5ace0b4",
+   "nb_mots_reference": 254,
+   "nb_mots_ocr": 253,
+   "type_page": "lexique_2_colonnes",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.9252,
+    "wer_brut": 0.9213,
+    "rappel_multiensemble": 0.9449,
+    "precision": 0.9486,
+    "confiance_ocr": 87.5,
+    "wer_vs_ordre_colonnes": 0.0709,
+    "wer_vs_ordre_inverse": 0.9606,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p200.txt"
+   }
+  },
+  {
+   "id_page": "verne2-p210",
+   "id_oeuvre": "verne2",
+   "oeuvre": "Vingt mille lieues sous les mers (1902)",
+   "source_internet_archive": "vingtmillelieu00vern",
+   "source_detail": "Internet Archive vingtmillelieu00vern — scan 300 dpi, 216 p.",
+   "langue": "fra",
+   "page_pdf": 210,
+   "chemin_pdf": "work/r44/reel/verne2.pdf",
+   "chemin_image": "work/r44/reel/verne2-p210.png",
+   "chemin_image_nettoyee": "work/r44/reel/verne2-p210-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1205,
+   "image_hauteur_px": 1853,
+   "image_taille_octets": 975294,
+   "image_sha256": "e5f037924a78e4ed42969b6b4294b3dacd3cc4338b5f81189fb224589815b4cd",
+   "image_nettoyee_sha256": "338c8cdf5bbadd6dbe2add0281beec24857580c9da995dd004e8cfdbdd8c9f99",
+   "nb_mots_reference": 250,
+   "nb_mots_ocr": 248,
+   "type_page": "lexique_2_colonnes",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.92,
+    "wer_brut": 0.936,
+    "rappel_multiensemble": 0.892,
+    "precision": 0.8992,
+    "confiance_ocr": 87.7,
+    "wer_vs_ordre_colonnes": 0.128,
+    "wer_vs_ordre_inverse": 0.992,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/verne2-p210.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p040",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 40,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p40.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p40-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1020986,
+   "image_sha256": "75d72812741eca2c24ea25a90bd85bf25e78ccf2d83afa28efc573a4f6b76030",
+   "image_nettoyee_sha256": "f0e3fa75071fe9cd349e6d57121f5e7a2e509d4dd4036c7ca0506021ca55031d",
+   "nb_mots_reference": 317,
+   "nb_mots_ocr": 310,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0631,
+    "wer_brut": 0.0789,
+    "rappel_multiensemble": 0.9369,
+    "precision": 0.9581,
+    "confiance_ocr": 92.1,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p040.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p060",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 60,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p60.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p60-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1033667,
+   "image_sha256": "e43700589693e48186840d1b5305c4868263f5b189e9b82b283630c502e34065",
+   "image_nettoyee_sha256": "4dd3000b830145ce440dbb73c9c1a543df169708be63b0445da50b883440bece",
+   "nb_mots_reference": 324,
+   "nb_mots_ocr": 313,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0957,
+    "wer_brut": 0.108,
+    "rappel_multiensemble": 0.9074,
+    "precision": 0.9393,
+    "confiance_ocr": 90.2,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p060.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p080",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 80,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p80.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p80-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 692516,
+   "image_sha256": "9447daecaf87323996ed07c9787d693b19a2dd8d7e1a3174853777875d4307ea",
+   "image_nettoyee_sha256": "f56502173fd48d0c1ab0ccae72b5848ab86cdea872eb0dfe638d6a658c315272",
+   "nb_mots_reference": 218,
+   "nb_mots_ocr": 216,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0413,
+    "wer_brut": 0.0688,
+    "rappel_multiensemble": 0.9587,
+    "precision": 0.9676,
+    "confiance_ocr": 91.8,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p080.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p100",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 100,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p100.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p100-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1133691,
+   "image_sha256": "e36fdf3913c3f67de107754a6a62f0c707a5cdd5210b9c2290eee05c6098fdb1",
+   "image_nettoyee_sha256": "adc56a42b316df8fa9774f9f80d51f3f55e98c54502dad2d82e22182b7b5a6a7",
+   "nb_mots_reference": 325,
+   "nb_mots_ocr": 321,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0646,
+    "wer_brut": 0.0862,
+    "rappel_multiensemble": 0.9385,
+    "precision": 0.9502,
+    "confiance_ocr": 89.9,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p100.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p120",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 120,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p120.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p120-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1104847,
+   "image_sha256": "7ea02a032e875e18ee4cd1c33b4379457e73fa0f999a9127604686a79ed0d6bc",
+   "image_nettoyee_sha256": "d59af7efeba16ba30c8443e1d926cd9233e4a7cdad8e82179ec1ce07f97d6403",
+   "nb_mots_reference": 343,
+   "nb_mots_ocr": 336,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.105,
+    "wer_brut": 0.1195,
+    "rappel_multiensemble": 0.9038,
+    "precision": 0.9226,
+    "confiance_ocr": 91.8,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p120.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p140",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 140,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p140.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p140-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 736454,
+   "image_sha256": "25dd8ad501b4d3cb36360046df93e06c323a68d89ab11b671ea9606759d9eea1",
+   "image_nettoyee_sha256": "24177127d053dfa75d451b4bf21245f058baba106155d80dacfbb428bedd7a50",
+   "nb_mots_reference": 210,
+   "nb_mots_ocr": 206,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0857,
+    "wer_brut": 0.0762,
+    "rappel_multiensemble": 0.9286,
+    "precision": 0.9466,
+    "confiance_ocr": 92.0,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p140.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p160",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 160,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p160.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p160-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1169237,
+   "image_sha256": "ce6d9946703d32632c0ce4aec3a20f81f94b18aa109e0866dc60958f7506a4be",
+   "image_nettoyee_sha256": "bdde5d821ac15cfcd926038656aa284470b38e350897f8a15aecfd278f2fa0ea",
+   "nb_mots_reference": 332,
+   "nb_mots_ocr": 328,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0542,
+    "wer_brut": 0.0452,
+    "rappel_multiensemble": 0.9458,
+    "precision": 0.9573,
+    "confiance_ocr": 91.9,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p160.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p180",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 180,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p180.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p180-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1053169,
+   "image_sha256": "39cd7b418879870d03eba2681489230932f8815e25208a100f67b4cd10a8577e",
+   "image_nettoyee_sha256": "d8dd822d69ba1834704d017a405d134a230007decda409a0bc728b1eb610aa2b",
+   "nb_mots_reference": 333,
+   "nb_mots_ocr": 336,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.1411,
+    "wer_brut": 0.1141,
+    "rappel_multiensemble": 0.8889,
+    "precision": 0.881,
+    "confiance_ocr": 88.5,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": true,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p180.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p200",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 200,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p200.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p200-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1110211,
+   "image_sha256": "b3efc0e4081495fde423d3073ece712b567e4730307193eadf993f0fb1cffc04",
+   "image_nettoyee_sha256": "d8d7f4a69ffba1304889443bbd605c8ac665fc9ee94e0fe573d81bae0785ed0c",
+   "nb_mots_reference": 325,
+   "nb_mots_ocr": 319,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.0831,
+    "wer_brut": 0.0892,
+    "rappel_multiensemble": 0.9169,
+    "precision": 0.9342,
+    "confiance_ocr": 91.9,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "eclairage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p200.txt"
+   }
+  },
+  {
+   "id_page": "germinal-p220",
+   "id_oeuvre": "germinal",
+   "oeuvre": "Germinal (1900)",
+   "source_internet_archive": "germinal02zola",
+   "source_detail": "Internet Archive germinal02zola — scan 300 dpi, 274 p.",
+   "langue": "fra",
+   "page_pdf": 220,
+   "chemin_pdf": "work/r44/reel/germinal.pdf",
+   "chemin_image": "work/r44/reel/germinal-p220.png",
+   "chemin_image_nettoyee": "work/r44/reel/germinal-p220-net.png",
+   "image_existe": true,
+   "image_nettoyee_existe": true,
+   "image_largeur_px": 1152,
+   "image_hauteur_px": 1981,
+   "image_taille_octets": 1067433,
+   "image_sha256": "09c7242e15ae90ccabaa73f659f4776f9903b7915fbecf7b1f2e9d797e5f218d",
+   "image_nettoyee_sha256": "9d683e3cbab568aa4f362d4ef93111eb2c741cd5e2abacc082fd394aec554a52",
+   "nb_mots_reference": 344,
+   "nb_mots_ocr": 332,
+   "type_page": "prose",
+   "mesures_existantes": {
+    "wer_couche_ocr": 0.1192,
+    "wer_brut": 0.1337,
+    "rappel_multiensemble": 0.8837,
+    "precision": 0.9157,
+    "confiance_ocr": 90.1,
+    "wer_vs_ordre_colonnes": null,
+    "wer_vs_ordre_inverse": null,
+    "trace_pretraitement": [
+     "recadrage",
+     "echelle(1800)"
+    ]
+   },
+   "questions_r03": [],
+   "questions_r03_note": "aucune question R0.3 pour ce scan réel (vérifié : le banc R0.3 et r44-ocr-pilote portent sur A_RES_80_*.pdf)",
+   "priorite_minimale_10": false,
+   "annotation_attendue": {
+    "mode_principal": "T — transcription fidèle",
+    "statut": "à_annoter",
+    "fichier_attendu": "work/decisions-2026-12-17/annotations/germinal-p220.txt"
+   }
+  }
+ ],
+ "volumetrie": {
+  "pages_totales": 30,
+  "pages_avec_image": 30,
+  "pages_avec_image_nettoyee": 30,
+  "mots_reference_total": 10251,
+  "pages_selection_minimale_10": 10,
+  "mots_reference_selection_minimale_10": 3223,
+  "ids_selection_minimale_10": [
+   "verne1-p030",
+   "verne1-p090",
+   "verne1-p210",
+   "verne2-p040",
+   "verne2-p160",
+   "verne2-p180",
+   "verne2-p200",
+   "germinal-p080",
+   "germinal-p140",
+   "germinal-p180"
+  ]
+ },
+ "selection_minimale_10": {
+  "justification": "seuil du rapport « une vérité humaine sur dix pages » ; couvre les 3 œuvres (3/4/3), la prose, la planche illustrée (Verne 2 p160) et les 3 pages de lexique à 2 colonnes (Verne 2 p180/200/210) ; les 10 pages sont incluses dans le CSV (colonne priorite_minimale_10=oui).",
+  "ids": [
+   "verne1-p030",
+   "verne1-p090",
+   "verne1-p210",
+   "verne2-p040",
+   "verne2-p160",
+   "verne2-p180",
+   "verne2-p200",
+   "germinal-p080",
+   "germinal-p140",
+   "germinal-p180"
+  ],
+  "mots_reference": 3223
+ },
+ "mode_emploi": {
+  "mode_principal": "T — transcription fidèle page par page",
+  "image_source": "utiliser work/r44/reel/<stem>-p<page>.png (rendu 300 dpi), jamais la version -net.png pour la lecture humaine, et ne pas consulter la couche OCR (pdftotext / XML DjVu / JSON de mesure)",
+  "sortie": "work/decisions-2026-12-17/annotations/<id_page>.txt (UTF-8, NFC, une page par fichier)",
+  "regles": [
+   "transcrire tout le texte imprimé visible dans l’ordre de lecture : colonne gauche de haut en bas puis colonne droite pour les pages à 2 colonnes",
+   "conserver orthographe, accents, ponctuation et césures de l’édition ; ne pas corriger",
+   "signaler une illustration par [ILLUSTRATION] et un passage illisible par [ILLISIBLE] (sans inventer)",
+   "ne pas ajouter de titre, métadonnées ou commentaires dans le .txt"
+  ],
+  "mode_questions": {
+   "disponible_ici": false,
+   "raison": "aucune question R0.3 ne porte sur ces 30 pages (vérifié dans reports/r03-*.json et reports/r44-ocr-pilote.json : le banc porte sur A_RES_80_*.pdf)",
+   "format_si_banc_ajoute": "work/decisions-2026-12-17/annotations/<id_page>.qa.tsv avec en-tête question_id\\tquestion\\treponse (réponse verbatim ou introuvable) ; questions pré-déclarées avant lecture de l’OCR"
+  }
+ },
+ "controles": {
+  "pages_json_equals_csv": true,
+  "images_presentes_30": true,
+  "images_nettoyees_presentes_30": true,
+  "pdf_pages_verifies": {
+   "verne1": {
+    "pdf_pages": 244,
+    "pages_mesurees": 10,
+    "pages_dans_le_pdf": true
+   },
+   "verne2": {
+    "pdf_pages": 216,
+    "pages_mesurees": 10,
+    "pages_dans_le_pdf": true
+   },
+   "germinal": {
+    "pdf_pages": 274,
+    "pages_mesurees": 10,
+    "pages_dans_le_pdf": true
+   }
+  },
+  "questions_r03_sur_scans_reels": 0,
+  "proces_exclu": {
+   "chemin": "work/r44/reel/proces.pdf",
+   "existe": true,
+   "taille_octets": 1159994,
+   "sha256": "a390a5577fb6758a3d743c845b1fe1c7807d5666bda545ddbbcd02e0ca4e2afd",
+   "json_mesure": "work/r44/reel4.json",
+   "pages_mesurees_finales": 0,
+   "raison_exclusion": "reel4.json a pages=[] (agrégat pages 0, mots_reference 0) ; aucun résultat final r44-reel* ne l’utilise ; hors paquet"
+  }
+ },
+ "ce_qui_manque": [
+  "30 transcriptions humaines (ou au minimum les 10 prioritaires) : aucun fichier de vérité humaine n’existe",
+  "des questions humaines pré-déclarées pour mesurer la parité R0.2 sur les scans réels (la colonne questions_r03 est vide/aucune pour les 30 pages)",
+  "la mesure WER vs vérité humaine et la parité ne sont pas calculables sans l’un des deux ci-dessus ; les chiffres actuels restent des accords OCR-à-OCR"
+ ],
+ "limites": [
+  "work/ n’est pas versionné : les PDF/PNG doivent être conservés ou retéléchargés (SHA-256 dans ce JSON)",
+  "les pages sont des index PDF 1-based, pas des numéros imprimés",
+  "la sélection minimale de 10 pages est une proposition de stratification ; l’humain peut choisir un autre sous-ensemble"
+ ]
+}

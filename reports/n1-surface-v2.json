@@ -1,0 +1,995 @@
+{
+  "schema": "drave.n1.surface.v2",
+  "version": 1,
+  "ligne": "N1-surface",
+  "definition": "projection neutre N1 : corps = predications {type,role,forme,cible} normalisees (role du vocabulaire ferme, chaines canonisees), sans langue, span, fait de surface ni metadonnee ; source deplacee dans candidate.annotation['source'] et EtatNeutre.annotation_source ; mesure avant/apres sur les 64 phrases du banc n1_surface.",
+  "corpus": {
+    "n": 64,
+    "sources": [
+      "tools/structures/donnees/gold-analyseur.json (61 phrases fr)",
+      "tools/tests/linguistique/gold_restitution_v2.json (5 phrases en hors doublon)"
+    ],
+    "langues": {
+      "en": 5,
+      "fr": 59
+    }
+  },
+  "determinisme": {
+    "phrases": 64,
+    "projection_deux_executions_identiques": 64,
+    "taux": 1.0,
+    "idempotence": 64,
+    "taux_idempotence": 1.0,
+    "digest_run1": "3c457f1e10581f90e0fe2b39ca044e3b43d3f3d4e636e57e155c841293b93235",
+    "digest_run2": "3c457f1e10581f90e0fe2b39ca044e3b43d3f3d4e636e57e155c841293b93235"
+  },
+  "predications": {
+    "total_brut": 171,
+    "conservees": 171,
+    "taux_conservees": 1.0,
+    "phrases_conservees": 64,
+    "phrases_total": 64,
+    "note": "conservation des occurences de predications normalisees ; 1 doublon de corps dans h031 est conserve (171 occurrences, 170 corps distincts)"
+  },
+  "avant_apres": {
+    "brut": {
+      "phrases": 64,
+      "candidats": 2438,
+      "candidats_avec_langue": 2438,
+      "taux_candidats_avec_langue": 1.0,
+      "candidats_avec_span": 2438,
+      "candidats_faits": 2267,
+      "candidats_faits_surface": 2267,
+      "candidats_metadonnees_surface": 2438,
+      "phrases_texte_source_dans_un_corps": 64,
+      "taux_phrases_texte_source_dans_un_corps": 1.0,
+      "phrases_reconstruction_faits_exacte": 64,
+      "taux_reconstruction_faits_exacte": 1.0,
+      "phrases_reconstruction_formes_exacte": 0,
+      "tokens_source": 400,
+      "tokens_source_dans_corps": 400,
+      "taux_tokens_source_dans_corps": 1.0,
+      "tokens_source_dans_formes_cibles": 360,
+      "taux_tokens_source_dans_formes_cibles": 0.9
+    },
+    "neutre": {
+      "phrases": 64,
+      "candidats": 171,
+      "candidats_avec_langue": 0,
+      "taux_candidats_avec_langue": 0.0,
+      "candidats_avec_span": 0,
+      "candidats_faits": 0,
+      "candidats_faits_surface": 0,
+      "candidats_metadonnees_surface": 0,
+      "phrases_texte_source_dans_un_corps": 0,
+      "taux_phrases_texte_source_dans_un_corps": 0.0,
+      "phrases_reconstruction_faits_exacte": 0,
+      "taux_reconstruction_faits_exacte": 0.0,
+      "phrases_reconstruction_formes_exacte": 0,
+      "tokens_source": 400,
+      "tokens_source_dans_corps": 360,
+      "taux_tokens_source_dans_corps": 0.9,
+      "tokens_source_dans_formes_cibles": 360,
+      "taux_tokens_source_dans_formes_cibles": 0.9
+    },
+    "annotation_source": {
+      "phrases_avec_texte_source": 64,
+      "phrases_total": 64,
+      "candidats_avec_annotation_source": 171,
+      "note": "la surface est conservee dans l'annotation separee (annotation_source et candidate.annotation['source']) ; elle est hors des corps et hors de l'empreinte RSN"
+    },
+    "tokens": {
+      "source_total": 400,
+      "brut_dans_corps": 400,
+      "brut_taux": 1.0,
+      "neutre_dans_formes_cibles": 360,
+      "neutre_taux": 0.9,
+      "absents": 40,
+      "top_absents": [
+        [
+          "a",
+          9
+        ],
+        [
+          "est",
+          4
+        ],
+        [
+          "été",
+          2
+        ],
+        [
+          "t",
+          2
+        ],
+        [
+          "mais",
+          1
+        ],
+        [
+          "ne",
+          1
+        ],
+        [
+          "rit",
+          1
+        ],
+        [
+          "pas",
+          1
+        ],
+        [
+          "une",
+          1
+        ],
+        [
+          "belle",
+          1
+        ],
+        [
+          "maison",
+          1
+        ],
+        [
+          "la",
+          1
+        ],
+        [
+          "ferme",
+          1
+        ],
+        [
+          "please",
+          1
+        ],
+        [
+          "don",
+          1
+        ]
+      ],
+      "explication": "les tokens restants dans le corps neutre sont les formes lexicales des sujets/complements/verbes attaches (le contenu semantique des predications, pas des metadonnees de surface) ; les tokens absents sont les verbes non attaches, copules et fragments hors predication. 0,9000 est un recouvrement lexical, pas une reconstruction : il ne peut pas tomber a 0 sans lemmatisation/identifiants opaques."
+    }
+  },
+  "preuve_exemple": {
+    "id": "p002",
+    "texte": "J'ai vu l'homme avec le télescope.",
+    "corps_neutres": [
+      {
+        "type": "predication",
+        "role": "agent",
+        "forme": "j ai",
+        "cible": "vu"
+      },
+      {
+        "type": "predication",
+        "role": "objet",
+        "forme": "avec le télescope",
+        "cible": "vu"
+      },
+      {
+        "type": "predication",
+        "role": "objet",
+        "forme": "l homme",
+        "cible": "vu"
+      }
+    ],
+    "annotation_source_extrait": {
+      "langue": "fr",
+      "tokens_hors_predication": [
+        {
+          "debut": 5,
+          "fin": 7,
+          "texte": "vu"
+        }
+      ]
+    },
+    "tokens_absents_du_corps_neutre": [],
+    "tokens_absents_des_formes": [
+      "vu"
+    ],
+    "note": "p002 : « vu » reste dans le corps neutre comme cible de prédication mais n'est pas une forme ; le décodeur naturel n'émet que les formes et perd donc « vu »."
+  },
+  "miroir_decodeur": {
+    "decodeur_naturel": {
+      "phrases_rendues": 61,
+      "taux_rendues": 0.9531,
+      "surface_egale_source": 27,
+      "non_rendues": [
+        {
+          "id": "h043",
+          "texte": "Une belle maison."
+        },
+        {
+          "id": "h052",
+          "texte": "La ferme."
+        },
+        {
+          "id": "f09",
+          "texte": "Don't forget to bring your passport."
+        }
+      ]
+    },
+    "miroir_semantique_naturel": {
+      "egalite_corps_canonique": 28,
+      "taux_corps_canonique": 0.4375,
+      "egalite_empreinte_brute": 27,
+      "taux_empreinte_brute": 0.4219,
+      "note": "mesures du banc n1_surface.py conservees (avant projection)"
+    },
+    "decodeur_neutre": {
+      "phrases_rendues": 61,
+      "taux_rendues": 0.9531,
+      "miroir_canonique_neutre": 61,
+      "taux_miroir_canonique": 0.9531,
+      "note": "notation canonique des seuls corps neutres : 61/61 etats non vides font un aller-retour exact ; 3/64 sans predication rendent vide"
+    },
+    "amelioration_annotation_surface": {
+      "restitution_exacte_source": 64,
+      "taux_restitution_exacte": 1.0,
+      "miroir_etat_neutre_apres_restitution": 64,
+      "taux_miroir_etat": 1.0,
+      "fuite_corps_neutre": {
+        "langue": 0,
+        "span": 0,
+        "faits_surface": 0,
+        "texte_source_dans_corps": 0
+      },
+      "note": "la restitution 64/64 vient de l'annotation de source N1 (surface deplacee hors du corps), pas d'une reconstruction semantique : le corps neutre reste sans langue/span/grapheme. Le miroir semantique naturel du corps seul reste 28/64 ; cette amelioration est une restauration de surface, a ne pas compter comme fidelite semantique."
+    },
+    "echecs_categories": {
+      "non_rendu_sans_predication": 3,
+      "non_rendu": 0,
+      "chevauchement_spans": 11,
+      "cible_absente_formes": 21,
+      "jetons_hors_predication": 1,
+      "reanalyse_roles_cibles": 0
+    },
+    "echecs_total": 36,
+    "echecs_exemples": {
+      "non_rendu_sans_predication": [
+        {
+          "id": "h043",
+          "texte": "Une belle maison.",
+          "surface_canonique": "",
+          "cibles_absentes": []
+        },
+        {
+          "id": "h052",
+          "texte": "La ferme.",
+          "surface_canonique": "",
+          "cibles_absentes": []
+        },
+        {
+          "id": "f09",
+          "texte": "Don't forget to bring your passport.",
+          "surface_canonique": "",
+          "cibles_absentes": []
+        }
+      ],
+      "non_rendu": [],
+      "chevauchement_spans": [
+        {
+          "id": "p006",
+          "texte": "Elle a dit qu'elle viendrait hier.",
+          "surface_canonique": "Elle qu'elle viendrait hier.",
+          "cibles_absentes": [
+            "dit"
+          ]
+        },
+        {
+          "id": "g012",
+          "texte": "Bien qu'il soit tard, il travaille.",
+          "surface_canonique": "Bien qu'il soit tard il.",
+          "cibles_absentes": [
+            "travaille"
+          ]
+        },
+        {
+          "id": "g013",
+          "texte": "S'il vient, nous partirons.",
+          "surface_canonique": "S'il vient nous.",
+          "cibles_absentes": [
+            "partirons"
+          ]
+        },
+        {
+          "id": "g014",
+          "texte": "Nous partirons dès qu'il arrivera.",
+          "surface_canonique": "Nous dès qu'il arrivera.",
+          "cibles_absentes": [
+            "partirons"
+          ]
+        },
+        {
+          "id": "g020",
+          "texte": "Je crois qu'il viendra demain.",
+          "surface_canonique": "Je qu'il viendra demain.",
+          "cibles_absentes": [
+            "crois"
+          ]
+        }
+      ],
+      "cible_absente_formes": [
+        {
+          "id": "p002",
+          "texte": "J'ai vu l'homme avec le télescope.",
+          "surface_canonique": "J'ai l'homme avec le télescope.",
+          "cibles_absentes": [
+            "vu"
+          ]
+        },
+        {
+          "id": "p004",
+          "texte": "Il a couru pour attraper le bus.",
+          "surface_canonique": "Il pour attraper le bus.",
+          "cibles_absentes": [
+            "couru"
+          ]
+        },
+        {
+          "id": "p005",
+          "texte": "Il a parlé à Marie de son projet.",
+          "surface_canonique": "Il à Marie de son projet.",
+          "cibles_absentes": [
+            "parlé"
+          ]
+        },
+        {
+          "id": "g009",
+          "texte": "Je pense que le chat dort.",
+          "surface_canonique": "Je que le chat dort.",
+          "cibles_absentes": [
+            "pense"
+          ]
+        },
+        {
+          "id": "g010",
+          "texte": "Quand il pleut, je reste à la maison.",
+          "surface_canonique": "Quand il pleut je à la maison.",
+          "cibles_absentes": [
+            "reste"
+          ]
+        }
+      ],
+      "jetons_hors_predication": [
+        {
+          "id": "h032",
+          "texte": "Elle est ma sœur.",
+          "surface_canonique": "Elle ma sœur.",
+          "cibles_absentes": []
+        }
+      ],
+      "reanalyse_roles_cibles": []
+    },
+    "echecs_detail": [
+      {
+        "id": "p002",
+        "texte": "J'ai vu l'homme avec le télescope.",
+        "surface_canonique": "J'ai l'homme avec le télescope.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "vu"
+        ],
+        "tokens_manquants": [
+          "vu"
+        ]
+      },
+      {
+        "id": "p004",
+        "texte": "Il a couru pour attraper le bus.",
+        "surface_canonique": "Il pour attraper le bus.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "couru"
+        ],
+        "tokens_manquants": [
+          "a",
+          "couru"
+        ]
+      },
+      {
+        "id": "p005",
+        "texte": "Il a parlé à Marie de son projet.",
+        "surface_canonique": "Il à Marie de son projet.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "parlé"
+        ],
+        "tokens_manquants": [
+          "a",
+          "parlé"
+        ]
+      },
+      {
+        "id": "p006",
+        "texte": "Elle a dit qu'elle viendrait hier.",
+        "surface_canonique": "Elle qu'elle viendrait hier.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "dit"
+        ],
+        "tokens_manquants": [
+          "a",
+          "dit"
+        ]
+      },
+      {
+        "id": "g009",
+        "texte": "Je pense que le chat dort.",
+        "surface_canonique": "Je que le chat dort.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "pense"
+        ],
+        "tokens_manquants": [
+          "pense"
+        ]
+      },
+      {
+        "id": "g010",
+        "texte": "Quand il pleut, je reste à la maison.",
+        "surface_canonique": "Quand il pleut je à la maison.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "reste"
+        ],
+        "tokens_manquants": [
+          "reste"
+        ]
+      },
+      {
+        "id": "g011",
+        "texte": "Elle part parce qu'elle est fatiguée.",
+        "surface_canonique": "Elle parce qu'elle est fatiguée.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "part"
+        ],
+        "tokens_manquants": [
+          "part"
+        ]
+      },
+      {
+        "id": "g012",
+        "texte": "Bien qu'il soit tard, il travaille.",
+        "surface_canonique": "Bien qu'il soit tard il.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "travaille"
+        ],
+        "tokens_manquants": [
+          "travaille"
+        ]
+      },
+      {
+        "id": "g013",
+        "texte": "S'il vient, nous partirons.",
+        "surface_canonique": "S'il vient nous.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "partirons"
+        ],
+        "tokens_manquants": [
+          "partirons"
+        ]
+      },
+      {
+        "id": "g014",
+        "texte": "Nous partirons dès qu'il arrivera.",
+        "surface_canonique": "Nous dès qu'il arrivera.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "partirons"
+        ],
+        "tokens_manquants": [
+          "partirons"
+        ]
+      },
+      {
+        "id": "g017",
+        "texte": "Il a offert un livre à Marie.",
+        "surface_canonique": "Il un livre à Marie.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "offert"
+        ],
+        "tokens_manquants": [
+          "a",
+          "offert"
+        ]
+      },
+      {
+        "id": "g019",
+        "texte": "Il a parlé de son projet à Marie.",
+        "surface_canonique": "Il de son projet à Marie.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "parlé"
+        ],
+        "tokens_manquants": [
+          "a",
+          "parlé"
+        ]
+      },
+      {
+        "id": "g020",
+        "texte": "Je crois qu'il viendra demain.",
+        "surface_canonique": "Je qu'il viendra demain.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "crois"
+        ],
+        "tokens_manquants": [
+          "crois"
+        ]
+      },
+      {
+        "id": "g021",
+        "texte": "Il travaille afin qu'elle réussisse.",
+        "surface_canonique": "Il afin qu'elle réussisse.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "travaille"
+        ],
+        "tokens_manquants": [
+          "travaille"
+        ]
+      },
+      {
+        "id": "g022",
+        "texte": "Puisqu'il pleut, nous restons.",
+        "surface_canonique": "Puisqu'il pleut nous.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "restons"
+        ],
+        "tokens_manquants": [
+          "restons"
+        ]
+      },
+      {
+        "id": "g023",
+        "texte": "Comme il pleuvait, elle est restée.",
+        "surface_canonique": "Comme il pleuvait elle.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "restée"
+        ],
+        "tokens_manquants": [
+          "est",
+          "restée"
+        ]
+      },
+      {
+        "id": "h024",
+        "texte": "L'homme que tu as vu hier est mon voisin.",
+        "surface_canonique": "L'homme que tu as vu hier mon voisin.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [],
+        "tokens_manquants": [
+          "est"
+        ]
+      },
+      {
+        "id": "h025",
+        "texte": "Je sais qu'elle partira quand il fera beau.",
+        "surface_canonique": "Je qu'elle partira quand il.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "sais"
+        ],
+        "tokens_manquants": [
+          "beau",
+          "fera",
+          "sais"
+        ]
+      },
+      {
+        "id": "h026",
+        "texte": "Pendant qu'il dormait, elle lisait.",
+        "surface_canonique": "Pendant qu'il dormait elle.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "lisait"
+        ],
+        "tokens_manquants": [
+          "lisait"
+        ]
+      },
+      {
+        "id": "h027",
+        "texte": "Il a été arrêté par la police.",
+        "surface_canonique": "Il par la police.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "arrêté"
+        ],
+        "tokens_manquants": [
+          "a",
+          "arrêté",
+          "été"
+        ]
+      },
+      {
+        "id": "h028",
+        "texte": "Elle a écrit une lettre à Paul.",
+        "surface_canonique": "Elle une lettre à Paul.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "écrit"
+        ],
+        "tokens_manquants": [
+          "a",
+          "écrit"
+        ]
+      },
+      {
+        "id": "h030",
+        "texte": "Puisqu'elle est arrivée, nous mangeons.",
+        "surface_canonique": "Puisqu'elle est arrivée nous.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "mangeons"
+        ],
+        "tokens_manquants": [
+          "mangeons"
+        ]
+      },
+      {
+        "id": "h031",
+        "texte": "Il court mais il ne rit pas.",
+        "surface_canonique": "Il il.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "court"
+        ],
+        "tokens_manquants": [
+          "court",
+          "mais",
+          "ne",
+          "pas",
+          "rit"
+        ]
+      },
+      {
+        "id": "h032",
+        "texte": "Elle est ma sœur.",
+        "surface_canonique": "Elle ma sœur.",
+        "categorie": "jetons_hors_predication",
+        "cibles_absentes": [],
+        "tokens_manquants": [
+          "est"
+        ]
+      },
+      {
+        "id": "h034",
+        "texte": "Il a peur du chien.",
+        "surface_canonique": "Il du chien.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "peur"
+        ],
+        "tokens_manquants": [
+          "a",
+          "peur"
+        ]
+      },
+      {
+        "id": "h035",
+        "texte": "Quand elle chante, il danse.",
+        "surface_canonique": "Quand elle chante il.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "danse"
+        ],
+        "tokens_manquants": [
+          "danse"
+        ]
+      },
+      {
+        "id": "h036",
+        "texte": "Je crois qu'elle a raison.",
+        "surface_canonique": "Je qu'elle a raison.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "crois"
+        ],
+        "tokens_manquants": [
+          "crois"
+        ]
+      },
+      {
+        "id": "h038",
+        "texte": "Il est parti sans que je le voie.",
+        "surface_canonique": "Il sans que je le voie.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "parti"
+        ],
+        "tokens_manquants": [
+          "est",
+          "parti"
+        ]
+      },
+      {
+        "id": "h039",
+        "texte": "Elle a été choisie par le jury.",
+        "surface_canonique": "Elle par le jury.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "choisie"
+        ],
+        "tokens_manquants": [
+          "a",
+          "choisie",
+          "été"
+        ]
+      },
+      {
+        "id": "h043",
+        "texte": "Une belle maison.",
+        "surface_canonique": "",
+        "categorie": "non_rendu_sans_predication",
+        "cibles_absentes": [],
+        "tokens_manquants": [
+          "belle",
+          "maison",
+          "une"
+        ]
+      },
+      {
+        "id": "h052",
+        "texte": "La ferme.",
+        "surface_canonique": "",
+        "categorie": "non_rendu_sans_predication",
+        "cibles_absentes": [],
+        "tokens_manquants": [
+          "ferme",
+          "la"
+        ]
+      },
+      {
+        "id": "h057",
+        "texte": "S'il pleut, je reste.",
+        "surface_canonique": "S'il pleut je.",
+        "categorie": "chevauchement_spans",
+        "cibles_absentes": [
+          "reste"
+        ],
+        "tokens_manquants": [
+          "reste"
+        ]
+      },
+      {
+        "id": "f07",
+        "texte": "The cat sleeps on the roof.",
+        "surface_canonique": "The cat on the roof.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "sleeps"
+        ],
+        "tokens_manquants": [
+          "sleeps"
+        ]
+      },
+      {
+        "id": "f09",
+        "texte": "Don't forget to bring your passport.",
+        "surface_canonique": "",
+        "categorie": "non_rendu_sans_predication",
+        "cibles_absentes": [],
+        "tokens_manquants": [
+          "bring",
+          "don",
+          "forget",
+          "passport",
+          "t",
+          "to",
+          "your"
+        ]
+      },
+      {
+        "id": "f35",
+        "texte": "The quick brown fox jumps over the lazy dog.",
+        "surface_canonique": "The quick brown fox over the lazy dog.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "jumps"
+        ],
+        "tokens_manquants": [
+          "jumps"
+        ]
+      },
+      {
+        "id": "f36",
+        "texte": "I can't believe it's already 2026 — time flies!",
+        "surface_canonique": "I.",
+        "categorie": "cible_absente_formes",
+        "cibles_absentes": [
+          "already"
+        ],
+        "tokens_manquants": [
+          "2026",
+          "already",
+          "believe",
+          "can",
+          "flies",
+          "it",
+          "s",
+          "t",
+          "time"
+        ]
+      }
+    ]
+  },
+  "controles_negatifs": {
+    "texte_vide": {
+      "cas": [
+        {
+          "texte": "",
+          "candidats_bruts": 0,
+          "candidats_neutres": 0,
+          "statut": "refus",
+          "refuse": true,
+          "decodeur_neutre": "",
+          "decodeur_annote": "",
+          "anomalies_neutres": []
+        },
+        {
+          "texte": "   ",
+          "candidats_bruts": 0,
+          "candidats_neutres": 0,
+          "statut": "refus",
+          "refuse": true,
+          "decodeur_neutre": "",
+          "decodeur_annote": "",
+          "anomalies_neutres": []
+        },
+        {
+          "texte": "...",
+          "candidats_bruts": 0,
+          "candidats_neutres": 0,
+          "statut": "refus",
+          "refuse": true,
+          "decodeur_neutre": "",
+          "decodeur_annote": "",
+          "anomalies_neutres": []
+        },
+        {
+          "texte": "\n\t",
+          "candidats_bruts": 0,
+          "candidats_neutres": 0,
+          "statut": "refus",
+          "refuse": true,
+          "decodeur_neutre": "",
+          "decodeur_annote": "",
+          "anomalies_neutres": []
+        }
+      ],
+      "refuses": 4,
+      "total": 4
+    },
+    "rsn_corrompue": {
+      "cas": [
+        {
+          "cas": "forme_manquante",
+          "refuse": true,
+          "erreur": "candidat[4]: predication sans forme exploitable"
+        },
+        {
+          "cas": "role_inconnu",
+          "refuse": true,
+          "erreur": "candidat[4]: rôle hors vocabulaire 'inventé'"
+        },
+        {
+          "cas": "cible_non_dict",
+          "refuse": true,
+          "erreur": "candidat[4]: predication brute sans cible.forme chaîne"
+        },
+        {
+          "cas": "type_inconnu",
+          "refuse": true,
+          "erreur": "candidat[4]: type de corps inconnu 'mystère'"
+        },
+        {
+          "cas": "flottant_dans_corps",
+          "refuse": true,
+          "erreur": "candidat[4]: corps non canonique (aucun flottant dans un corps : mets-le dans l'annotation)"
+        },
+        {
+          "cas": "debut_fin_inverses",
+          "refuse": true,
+          "erreur": "candidat[4]: debut > fin"
+        },
+        {
+          "cas": "corps_non_dict",
+          "refuse": true,
+          "erreur": "candidat[0]: corps n'est pas un dict"
+        }
+      ],
+      "refusees": 7,
+      "total": 7
+    },
+    "roles_permutes": {
+      "eligibles": 61,
+      "projection_differente": 61,
+      "taux_projection_differente": 1.0,
+      "miroir_semantique_egalites": 0,
+      "taux_miroir_semantique": 0.0,
+      "miroir_annote_egalites": 0,
+      "taux_miroir_annote": 0.0,
+      "note": "les rôles permutés changent les corps neutres ; le miroir sémantique tombe à 0 et le miroir assisté par annotation échoue aussi sur l'égalité d'état RSN (il restitue la surface source, pas les rôles permutés)"
+    },
+    "nettoyage_corps_surface": {
+      "candidats_avant": 4,
+      "candidats_apres": 2,
+      "faits_surface_avant": 2,
+      "faits_surface_apres": 0,
+      "champs_surface_avant": 4,
+      "corps_avec_champs_interdits_apres": 0,
+      "anomalies_neutres": [],
+      "source_deplacee_annotation": "Le chat dort.",
+      "note": "les faits graphème/mot/span/langue sont retirés des corps ; la source (ici fournie) est dans annotation_source, pas dans un corps"
+    }
+  },
+  "verdict": {
+    "fuite_langue_corps": {
+      "avant": 1.0,
+      "apres": 0.0
+    },
+    "fuite_spans_corps": {
+      "avant": 2438,
+      "apres": 0
+    },
+    "fuite_faits_surface": {
+      "avant": 2267,
+      "apres": 0
+    },
+    "texte_source_reconstruit_corps": {
+      "avant": 64,
+      "apres": 0
+    },
+    "tokens_source_corps": {
+      "avant_taux": 1.0,
+      "apres_taux": 0.9
+    },
+    "miroir_semantique_naturel": {
+      "avant": 28,
+      "apres": 28,
+      "total": 64
+    },
+    "miroir_assiste_annotation": {
+      "avant": 0,
+      "apres": 64,
+      "total": 64,
+      "note": "restauration de surface par annotation N1, pas semantique"
+    }
+  },
+  "limites": [
+    "la projection neutre conserve les formes lexicales des predications (role/forme/cible) : 0,9000 des tokens source restent presents comme contenu semantique, pas comme metadonnees ; pas de lemmatisation.",
+    "l'annotation de source porte encore la surface par construction (texte, spans, tokens hors predication) ; elle est hors corps et hors empreinte mais accessible a N1/debug.",
+    "le miroir naturel du decodeur N1 n'est pas ameliore par le corps neutre : 28/64 inchange ; la hausse a 64/64 via l'annotation est une restitution de surface, pas une reconstruction semantique.",
+    "3 phrases sans predication (Une belle maison., La ferme., Don't forget to bring your passport.) donnent un etat neutre vide (statut refus) ; leur source n'existe que dans le contexte d'annotation.",
+    "la source reconstruite dans la projection vient des faits graphème de la RSN v1 ; sans ces faits ni texte fourni, annotation.source.texte reste null."
+  ],
+  "ce_qui_pourrait_le_rendre_faux": [
+    "le corpus de 64 phrases est un gold d'analyseur (59 fr + 5 en), pas un echantillon representatif ; les taux 0,9000/28/64 dependent de ce banc.",
+    "la mesure de tokens est un recouvrement lexical (Counter) sensible a la tokenisation regex [^\\W_]+ et a la canonisation (apostrophes, casse).",
+    "les 3 phrases sans predication sont classees 'refus' par projection : si on exige un etat neutre non vide pour toute phrase, la projection ne peut pas porter ces phrases sans synthetiser une predication.",
+    "la compatibilite N2RSN est verifiee sur le schema des corps {type,role,forme,cible} et l'admission par N2RSN ; les roles sont normalises dans le vocabulaire ferme de tools/roles_vocabulaire.py (ex. patient->objet), ce qui peut differer du gold historique N1Surface.",
+    "le decodeur assiste par annotation est trivialement exact quand la source est dans l'annotation : un corpus sans erreur d'encodage ne prouve pas la fidelite semantique."
+  ],
+  "fichiers": {
+    "module": "tools/n1_surface_neutre.py",
+    "test": "tools/tests/test_n1_surface_neutre.py",
+    "banc_existant": "tools/n1_surface.py",
+    "resultats": "work/n1-surface-v2/resultats.json",
+    "rapport_json": "reports/n1-surface-v2.json",
+    "rapport_md": "reports/rapport-n1-surface-v2.md"
+  },
+  "commandes": [
+    "python3 tools/n1_surface_neutre.py --bench",
+    "python3 tools/tests/test_n1_surface_neutre.py",
+    "python3 tools/tests/test_n1_surface.py"
+  ]
+}

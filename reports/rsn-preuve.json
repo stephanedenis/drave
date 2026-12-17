@@ -1,0 +1,209 @@
+{
+ "schema": "drave.rsn-preuve",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N6.6f",
+ "dispositif": {
+  "moteur_python": "tools/drvm_infere.py --rsn-preuve / --preuve-fichier / --rsn-blocs",
+  "bloc": "tools/rsn_blocs.py (bloc_preuve) au-dessus de tools/bloc_preuve.py:juger",
+  "verificateur": "tools/verificateur_cic.py + tools/tests/cic/corpus_dor_cic_v1.json",
+  "moteur_rust": "drave-core --rsn-entree (refus nomme RSN_PREUVE_RUST ; noyau CIC non porte)",
+  "corpus": "data/udhr/articles.jsonl (eng, articles 1..3) pour la composition"
+ },
+ "preuve_python": {
+  "entrees_corpus": 42,
+  "accords_avec_bloc_separe": 42,
+  "verdicts": {
+   "accepte": 36,
+   "rejette": 6,
+   "refus": 0
+  },
+  "preuves_alterees_rejetees": 36,
+  "alterees_parite_code": 36,
+  "rejeux_identiques": 42,
+  "refus_typés": {
+   "malforme": {
+    "obtenu": "PREUVE_ENTREE",
+    "attendu": "PREUVE_ENTREE",
+    "parite": true,
+    "verdict": "refus"
+   },
+   "decode": {
+    "obtenu": "PREUVE_DECODE",
+    "attendu": "PREUVE_DECODE",
+    "parite": true,
+    "verdict": "refus"
+   },
+   "empreinte": {
+    "obtenu": "PREUVE_EMPREINTE",
+    "attendu": "PREUVE_EMPREINTE",
+    "parite": true,
+    "verdict": "refus"
+   },
+   "type_ouvert": {
+    "obtenu": "PREUVE_TYPE_OUVERT",
+    "attendu": "PREUVE_TYPE_OUVERT",
+    "parite": true,
+    "verdict": "refus"
+   },
+   "ouverte": {
+    "obtenu": "PREUVE_OUVERTE",
+    "attendu": "PREUVE_OUVERTE",
+    "parite": true,
+    "verdict": "refus"
+   },
+   "type_mal_forme": {
+    "obtenu": "PREUVE_TYPE_MAL_FORME",
+    "attendu": "PREUVE_TYPE_MAL_FORME",
+    "parite": true,
+    "verdict": "refus"
+   }
+  },
+  "cle_inconnue": {
+   "refus": true,
+   "code": "PREUVE_CLE",
+   "message": "clé inconnue dans la preuve : extra"
+  },
+  "cout_moyen_bloc_ms": 4.384,
+  "cout_moyen_juger_bloc_separe_ms": 3.684,
+  "cout_bloc_eq22_ms_100": 0.082,
+  "cout_juger_eq22_ms_100": 0.063,
+  "cout_cli_preuve_ms": 81.6,
+  "cout_cli_engine_preuve_ms": 178.2
+ },
+ "composition_articles": [
+  {
+   "article": 1,
+   "jetons": 30,
+   "hash": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+   "doc_identique_sans_preuve": true,
+   "doc_egal_format_rsn": true,
+   "preuve": {
+    "verdict": "accepte",
+    "code": "OK",
+    "rsn_valide": true,
+    "rsn_sha256": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1"
+   },
+   "trace_preuve": {
+    "verdict": "accepte",
+    "code": "OK",
+    "rsn_valide": true,
+    "rsn_sha256": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1"
+   },
+   "ms_blocs": {
+    "identite": 0.027,
+    "flou": 0.02,
+    "preuve": 0.151
+   },
+   "ms_preuve": 0.151,
+   "rsn_lie": true
+  },
+  {
+   "article": 2,
+   "jetons": 77,
+   "hash": "47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466",
+   "doc_identique_sans_preuve": true,
+   "doc_egal_format_rsn": true,
+   "preuve": {
+    "verdict": "accepte",
+    "code": "OK",
+    "rsn_valide": true,
+    "rsn_sha256": "47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466"
+   },
+   "trace_preuve": {
+    "verdict": "accepte",
+    "code": "OK",
+    "rsn_valide": true,
+    "rsn_sha256": "47651c6ee79ca626e8622e13bb349201ae84eddab1dabac2ddd9d181f1d53466"
+   },
+   "ms_blocs": {
+    "identite": 0.036,
+    "flou": 0.021,
+    "preuve": 0.175
+   },
+   "ms_preuve": 0.175,
+   "rsn_lie": true
+  },
+  {
+   "article": 3,
+   "jetons": 12,
+   "hash": "c3b414545fb15a22b8577c7a77910a95a373148f2a3f02e8c60c717298045eec",
+   "doc_identique_sans_preuve": true,
+   "doc_egal_format_rsn": true,
+   "preuve": {
+    "verdict": "accepte",
+    "code": "OK",
+    "rsn_valide": true,
+    "rsn_sha256": "c3b414545fb15a22b8577c7a77910a95a373148f2a3f02e8c60c717298045eec"
+   },
+   "trace_preuve": {
+    "verdict": "accepte",
+    "code": "OK",
+    "rsn_valide": true,
+    "rsn_sha256": "c3b414545fb15a22b8577c7a77910a95a373148f2a3f02e8c60c717298045eec"
+   },
+   "ms_blocs": {
+    "identite": 0.026,
+    "flou": 0.021,
+    "preuve": 0.124
+   },
+   "ms_preuve": 0.124,
+   "rsn_lie": true
+  }
+ ],
+ "refus_cli": {
+  "cle_inconnue": {
+   "code": 3,
+   "stderr": "REFUS RSN : PREUVE_CLE (clé inconnue dans la preuve : extra)"
+  },
+  "malforme": {
+   "code": 0,
+   "preuve": {
+    "verdict": "refus",
+    "code": "PREUVE_ENTREE",
+    "rsn_valide": false
+   }
+  },
+  "rsn_fausse": {
+   "code": 3,
+   "stderr": "REFUS RSN : RSN_HASH (document RSN de la preuve refusé)"
+  },
+  "preuve_manquante": {
+   "code": 3,
+   "stderr": "REFUS RSN : RSN_ENTREE (clé absente : preuve)"
+  },
+  "kind_inconnu": {
+   "code": 3,
+   "stderr": "REFUS RSN : RSN_BLOC (kind de bloc inconnu : magique)"
+  },
+  "composition_valide_ms": 1170.1,
+  "composition_document_egal_sans_preuve": true
+ },
+ "rust": {
+  "parite_noyau": "non portee (noyau CIC non implemente en Rust)",
+  "execution_code": 3,
+  "stderr": "REFUS RSN : RSN_PREUVE_RUST (le bloc preuve n'est pas exécuté par le moteur Rust (noyau CIC non porté) : utiliser tools/rsn_blocs.py --preuve)",
+  "refus_nomme": true
+ },
+ "controles": {
+  "parite_42_avec_bloc_separe": true,
+  "verdicts_36_acceptes_6_rejetes": true,
+  "preuves_alterees_rejetees_36": true,
+  "rejeux_identiques_42": true,
+  "refus_nommes_parite": true,
+  "cle_inconnue_refusee": true,
+  "composition_document_inchange": true,
+  "composition_identite_format_rsn": true,
+  "composition_rsn_lie_sha256": true,
+  "cli_preuve_valide": true,
+  "cli_engine_preuve_valide": true,
+  "cli_cle_inconnue_refusee": true,
+  "cli_malforme_preuve_entree": true,
+  "cli_rsn_fausse_refusee": true,
+  "cli_preuve_manquante_refusee": true,
+  "cli_kind_inconnu_refuse": true,
+  "cli_composition_ok": true,
+  "rust_refus_nomme": true
+ },
+ "controles_vrais": "18/18"
+}

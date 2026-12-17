@@ -1,0 +1,1892 @@
+{
+ "schema": "drave.n4-9-regles-analogues",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N4.9 (règles analogues) + N4.10 (analogie de casse)",
+ "verdict": "N4.9 : 9/20 exact sur inédites (0/10 crochets, 9/10 trois_fois) contre 0/20 pour q28-sft-termin et q28-sft-regles23 ; N4.10 : analogie de casse 0/20 (2 runs) contre 16/20 quand la règle est vue.",
+ "generateur": {
+  "script": "tools/generer_consignes_analogie.py",
+  "test": "tools/tests/test_consignes_analogie.py",
+  "sortie_reference": "work/n4-sft-142m/consignes_train_analogie.jsonl",
+  "sortie_regeneree": "work/n4-analogie/consignes_train_analogie_regen.jsonl",
+  "exemples": 882,
+  "mots": 49,
+  "formes_par_mot": [
+   "minuscules",
+   "MAJUSCULES"
+  ],
+  "regles": [
+   "repete",
+   "maj",
+   "min",
+   "deux",
+   "parentheses",
+   "guillemets",
+   "accolades",
+   "quatre",
+   "cinq"
+  ],
+  "regles_eval_exclues": [
+   "crochets",
+   "trois_fois"
+  ]
+ },
+ "corpus_regeneration": {
+  "multiset_identique": true,
+  "ordre_identique": false,
+  "sha256_reference": "d86e6a7daeec4bf2b8b81c5ca47881b4f4559fb88a10742d86dc4ea2d2c691b8",
+  "sha256_regenere": "3b348ac55782f064e47dd4d8ee9ba45e2007972b5122bb35ea45e45801a81ccc",
+  "ecart": "Mêmes 882 triplets (q, r, regle) ; seul l'ordre des lignes diffère (mélange graine 0 du générateur vs ordre historique inconnu). sft_natif échantillonne par index avec random.Random(0) : réentraîner sur le fichier régénéré n'est pas bit-identique mais suit la même distribution."
+ },
+ "dispositif": {
+  "evaluation": "work/n4-sft-142m/eval_split.py (greedy 32 o, arrêt sur \\n, préfixe et exact) ; contrôle croisé eval_consignes.py",
+  "eval_consignes_croise_analogie800": {
+   "val40": {
+    "tenus": "35/40",
+    "exacts": "35/40",
+    "n": 40,
+    "ok": 35,
+    "exact_n": 35,
+    "details": [
+     {
+      "q": "Écris deux fois : tour",
+      "attendu": "tour tour",
+      "obtenu": "tour tour",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : désert",
+      "attendu": "DÉSERT",
+      "obtenu": "DÉSERT",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : forêt",
+      "attendu": "forêt",
+      "obtenu": "forêt",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : neige",
+      "attendu": "neige neige",
+      "obtenu": "neige neige",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : nuage",
+      "attendu": "nuage nuage",
+      "obtenu": "nuage nuage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : DÉSERT",
+      "attendu": "désert",
+      "obtenu": "vert",
+      "ok": false,
+      "exact": false
+     },
+     {
+      "q": "Écris deux fois : vent",
+      "attendu": "vent vent",
+      "obtenu": "vent vent",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "ÎLE",
+      "ok": false,
+      "exact": false
+     },
+     {
+      "q": "Écris deux fois : pont",
+      "attendu": "pont pont",
+      "obtenu": "pont pont",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : NUAGE",
+      "attendu": "nuage",
+      "obtenu": "nuage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : plage",
+      "attendu": "plage",
+      "obtenu": "plage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : FORÊT",
+      "attendu": "forêt",
+      "obtenu": "forèr",
+      "ok": false,
+      "exact": false
+     },
+     {
+      "q": "Mets en minuscules : NEIGE",
+      "attendu": "neige",
+      "obtenu": "neige",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : orage",
+      "attendu": "orage orage",
+      "obtenu": "orage orage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : nuage",
+      "attendu": "nuage",
+      "obtenu": "nuage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : tour",
+      "attendu": "tour",
+      "obtenu": "tour",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : pont",
+      "attendu": "PONT",
+      "obtenu": "PONT",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : île",
+      "attendu": "île",
+      "obtenu": "île",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : neige",
+      "attendu": "NEIGE",
+      "obtenu": "NEIGE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : vent",
+      "attendu": "VENT",
+      "obtenu": "VENT",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : pont",
+      "attendu": "pont",
+      "obtenu": "pont",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : orage",
+      "attendu": "orage",
+      "obtenu": "orage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : PLAGE",
+      "attendu": "plage",
+      "obtenu": "plage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : forêt",
+      "attendu": "forêt forêt",
+      "obtenu": "forêt forêt",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : VENT",
+      "attendu": "vent",
+      "obtenu": "vent",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : tour",
+      "attendu": "TOUR",
+      "obtenu": "TOUR",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : ORAGE",
+      "attendu": "orage",
+      "obtenu": "orage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : désert",
+      "attendu": "désert désert",
+      "obtenu": "désert désert",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : plage",
+      "attendu": "PLAGE",
+      "obtenu": "PLAGE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : désert",
+      "attendu": "désert",
+      "obtenu": "désert",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : nuage",
+      "attendu": "NUAGE",
+      "obtenu": "NUAGE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : PONT",
+      "attendu": "pont",
+      "obtenu": "pont",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : orage",
+      "attendu": "ORAGE",
+      "obtenu": "ORAGE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : neige",
+      "attendu": "neige",
+      "obtenu": "neige",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : vent",
+      "attendu": "vent",
+      "obtenu": "vent",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île île",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : forêt",
+      "attendu": "FORÊT",
+      "obtenu": "FORE",
+      "ok": false,
+      "exact": false
+     },
+     {
+      "q": "Mets en minuscules : TOUR",
+      "attendu": "tour",
+      "obtenu": "tour",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : plage",
+      "attendu": "plage plage",
+      "obtenu": "plage plage",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "ok": false,
+      "exact": false
+     }
+    ]
+   },
+   "train40": {
+    "tenus": "40/40",
+    "exacts": "40/40",
+    "n": 40,
+    "ok": 40,
+    "exact_n": 40,
+    "details": [
+     {
+      "q": "Répète : canard",
+      "attendu": "canard",
+      "obtenu": "canard",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : lapin",
+      "attendu": "lapin",
+      "obtenu": "lapin",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : TABLE",
+      "attendu": "table",
+      "obtenu": "table",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : TABLE",
+      "attendu": "table",
+      "obtenu": "table",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : pomme",
+      "attendu": "pomme",
+      "obtenu": "pomme",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : OURS",
+      "attendu": "ours",
+      "obtenu": "ours",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : nuit",
+      "attendu": "nuit",
+      "obtenu": "nuit",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : FLEUR",
+      "attendu": "fleur",
+      "obtenu": "fleur",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : FLEUR",
+      "attendu": "fleur",
+      "obtenu": "fleur",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : arbre",
+      "attendu": "ARBRE",
+      "obtenu": "ARBRE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : ours",
+      "attendu": "ours ours",
+      "obtenu": "ours ours",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : ville",
+      "attendu": "ville ville",
+      "obtenu": "ville ville",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : poule",
+      "attendu": "POULE",
+      "obtenu": "POULE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : NUIT",
+      "attendu": "nuit",
+      "obtenu": "nuit",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : chat",
+      "attendu": "chat chat",
+      "obtenu": "chat chat",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : arbre",
+      "attendu": "arbre arbre",
+      "obtenu": "arbre arbre",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : père",
+      "attendu": "père père",
+      "obtenu": "père père",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : fleur",
+      "attendu": "fleur",
+      "obtenu": "fleur",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : vache",
+      "attendu": "VACHE",
+      "obtenu": "VACHE",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : ville",
+      "attendu": "ville ville",
+      "obtenu": "ville ville",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : renard",
+      "attendu": "renard",
+      "obtenu": "renard",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : PAIN",
+      "attendu": "pain",
+      "obtenu": "pain",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en minuscules : AMI",
+      "attendu": "ami",
+      "obtenu": "ami",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : pain",
+      "attendu": "pain pain",
+      "obtenu": "pain pain",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : montagne",
+      "attendu": "montagne",
+      "obtenu": "montagne",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : vache",
+      "attendu": "vache",
+      "obtenu": "vache",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : table",
+      "attendu": "table",
+      "obtenu": "table",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : nuit",
+      "attendu": "NUIT",
+      "obtenu": "NUIT",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : matin",
+      "attendu": "matin matin",
+      "obtenu": "matin matin",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : homme",
+      "attendu": "homme homme",
+      "obtenu": "homme homme",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : ville",
+      "attendu": "ville",
+      "obtenu": "ville",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : femme",
+      "attendu": "femme",
+      "obtenu": "femme",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : route",
+      "attendu": "route route",
+      "obtenu": "route route",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : chien",
+      "attendu": "chien",
+      "obtenu": "chien",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : pays",
+      "attendu": "pays pays",
+      "obtenu": "pays pays",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : arbre",
+      "attendu": "arbre",
+      "obtenu": "arbre",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : frère",
+      "attendu": "frère frère",
+      "obtenu": "frère frère",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Écris deux fois : souris",
+      "attendu": "souris souris",
+      "obtenu": "souris souris",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Répète : livre",
+      "attendu": "livre",
+      "obtenu": "livre",
+      "ok": true,
+      "exact": true
+     },
+     {
+      "q": "Mets en majuscules : village",
+      "attendu": "VILLAGE",
+      "obtenu": "VILLAGE",
+      "ok": true,
+      "exact": true
+     }
+    ]
+   },
+   "inedites": {
+    "prefixe": "10/20",
+    "exact": "9/20"
+   }
+  },
+  "jeux": {
+   "val40": "data/consignes_val.jsonl (40 paires, 10 mots tenus × 4 règles vues)",
+   "train40": "work/n4-analogie/consignes_train_echantillon40.jsonl (data/consignes_train.jsonl[::50])",
+   "inedites": "work/n4-sft-142m/consignes_inedites.jsonl (20 : crochets/trois_fois)",
+   "vues_mots_tenus": "work/n4-sft-142m/eval_regles_vues_mots_tenus.jsonl (20)",
+   "tenues_mots_tenus": "work/n4-sft-142m/eval_regles_tenues_mots_tenus.jsonl (20)",
+   "vues_mots_vus": "work/n4-sft-142m/eval_regles_vues_mots_vus.jsonl (98)",
+   "tenues_mots_vus": "work/n4-sft-142m/eval_regles_tenues_mots_vus.jsonl (98)"
+  },
+  "n410_analogie": {
+   "variante_A": "work/n4-analogie/consignes_train_n410_analogieA.jsonl — 1176 paires : Répète, Écris deux fois, Écris en capitales, Écris en bas de casse (49 mots × 2 casses × 3)",
+   "variante_B": "work/n4-analogie/consignes_train_n410_analogieB.jsonl — 1176 paires : Répète, Écris deux fois, Mets en capitales, Mets en bas de casse",
+   "exclusion": "aucune line ne contient « majuscules » ni « minuscules » (assert du générateur)",
+   "recette": "tools/sft_natif.py --terminateur : init work/nuit-26-11/q28.pt, 800 pas, lot 4, lr 1e-4, graine 1"
+  },
+  "controle_34m": "work/n2ac/mix1024-60k.pt SFT 800 pas lr 1e-4 --terminateur sur work/n4-analogie/consignes_train_analogie_regen.jsonl"
+ },
+ "resultats": {
+  "base_q28": {
+   "modele": "work/nuit-26-11/q28.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "0/40",
+     "exact": "0/40",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "0/40",
+     "exact": "0/40",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "0/98",
+     "exact": "0/98",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "0/98",
+     "exact": "0/98",
+     "prefixe_n": 0,
+     "exact_n": 0
+    }
+   }
+  },
+  "q28_sft_termin": {
+   "modele": "work/n4-sft-142m/q28-sft-termin.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "35/40",
+     "exact": "35/40",
+     "prefixe_n": 35,
+     "exact_n": 35
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "40/40",
+     "exact": "40/40",
+     "prefixe_n": 40,
+     "exact_n": 40
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "19/20",
+     "exact": "19/20",
+     "prefixe_n": 19,
+     "exact_n": 19
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "16/20",
+     "exact": "16/20",
+     "prefixe_n": 16,
+     "exact_n": 16
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "98/98",
+     "prefixe_n": 98,
+     "exact_n": 98
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "98/98",
+     "prefixe_n": 98,
+     "exact_n": 98
+    }
+   }
+  },
+  "q28_sft_regles23": {
+   "modele": "work/n4-sft-142m/q28-sft-regles23.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "20/40",
+     "exact": "20/40",
+     "prefixe_n": 20,
+     "exact_n": 20
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "27/40",
+     "exact": "27/40",
+     "prefixe_n": 27,
+     "exact_n": 27
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "20/20",
+     "exact": "20/20",
+     "prefixe_n": 20,
+     "exact_n": 20
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "98/98",
+     "prefixe_n": 98,
+     "exact_n": 98
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "0/98",
+     "exact": "0/98",
+     "prefixe_n": 0,
+     "exact_n": 0
+    }
+   }
+  },
+  "q28_analogie400": {
+   "modele": "work/n4-sft-142m/q28-analogie400.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "35/40",
+     "exact": "35/40",
+     "prefixe_n": 35,
+     "exact_n": 35
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "40/40",
+     "exact": "39/40",
+     "prefixe_n": 40,
+     "exact_n": 39
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "10/20",
+     "exact": "7/20",
+     "prefixe_n": 10,
+     "exact_n": 7,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 10,
+       "exact_n": 7
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "20/20",
+     "exact": "20/20",
+     "prefixe_n": 20,
+     "exact_n": 20
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "15/20",
+     "exact": "15/20",
+     "prefixe_n": 15,
+     "exact_n": 15
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "97/98",
+     "exact": "95/98",
+     "prefixe_n": 97,
+     "exact_n": 95
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "95/98",
+     "exact": "94/98",
+     "prefixe_n": 95,
+     "exact_n": 94
+    }
+   }
+  },
+  "q28_analogie800": {
+   "modele": "work/n4-sft-142m/q28-analogie800.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "35/40",
+     "exact": "35/40",
+     "prefixe_n": 35,
+     "exact_n": 35
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "40/40",
+     "exact": "40/40",
+     "prefixe_n": 40,
+     "exact_n": 40
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "10/20",
+     "exact": "9/20",
+     "prefixe_n": 10,
+     "exact_n": 9,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 10,
+       "exact_n": 9
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "20/20",
+     "exact": "20/20",
+     "prefixe_n": 20,
+     "exact_n": 20
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "15/20",
+     "exact": "15/20",
+     "prefixe_n": 15,
+     "exact_n": 15
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "97/98",
+     "prefixe_n": 98,
+     "exact_n": 97
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "96/98",
+     "exact": "96/98",
+     "prefixe_n": 96,
+     "exact_n": 96
+    }
+   }
+  },
+  "q28_analogie1200": {
+   "modele": "work/n4-sft-142m/q28-analogie1200.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "35/40",
+     "exact": "35/40",
+     "prefixe_n": 35,
+     "exact_n": 35
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "39/40",
+     "exact": "37/40",
+     "prefixe_n": 39,
+     "exact_n": 37
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "3/20",
+     "exact": "3/20",
+     "prefixe_n": 3,
+     "exact_n": 3,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 3,
+       "exact_n": 3
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "18/20",
+     "exact": "18/20",
+     "prefixe_n": 18,
+     "exact_n": 18
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "17/20",
+     "exact": "17/20",
+     "prefixe_n": 17,
+     "exact_n": 17
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "92/98",
+     "exact": "89/98",
+     "prefixe_n": 92,
+     "exact_n": 89
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "97/98",
+     "exact": "97/98",
+     "prefixe_n": 97,
+     "exact_n": 97
+    }
+   }
+  },
+  "q28_analogie1600": {
+   "modele": "work/n4-sft-142m/q28-analogie1600.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "33/40",
+     "exact": "33/40",
+     "prefixe_n": 33,
+     "exact_n": 33
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "40/40",
+     "exact": "40/40",
+     "prefixe_n": 40,
+     "exact_n": 40
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "10/20",
+     "exact": "6/20",
+     "prefixe_n": 10,
+     "exact_n": 6,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 10,
+       "exact_n": 6
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "19/20",
+     "exact": "19/20",
+     "prefixe_n": 19,
+     "exact_n": 19
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "14/20",
+     "exact": "14/20",
+     "prefixe_n": 14,
+     "exact_n": 14
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "98/98",
+     "prefixe_n": 98,
+     "exact_n": 98
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "98/98",
+     "prefixe_n": 98,
+     "exact_n": 98
+    }
+   }
+  },
+  "q28_n410_analogieA": {
+   "modele": "work/n4-analogie/q28-n410-analogieA.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "18/40",
+     "exact": "18/40",
+     "prefixe_n": 18,
+     "exact_n": 18
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "27/40",
+     "exact": "27/40",
+     "prefixe_n": 27,
+     "exact_n": 27
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "18/20",
+     "exact": "18/20",
+     "prefixe_n": 18,
+     "exact_n": 18
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "98/98",
+     "exact": "98/98",
+     "prefixe_n": 98,
+     "exact_n": 98
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "0/98",
+     "exact": "0/98",
+     "prefixe_n": 0,
+     "exact_n": 0
+    }
+   }
+  },
+  "q28_n410_analogieB": {
+   "modele": "work/n4-analogie/q28-n410-analogieB.pt",
+   "parametres": 141935400,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "18/40",
+     "exact": "18/40",
+     "prefixe_n": 18,
+     "exact_n": 18
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "27/40",
+     "exact": "27/40",
+     "prefixe_n": 27,
+     "exact_n": 27
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "18/20",
+     "exact": "18/20",
+     "prefixe_n": 18,
+     "exact_n": 18
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "0/20",
+     "exact": "0/20",
+     "prefixe_n": 0,
+     "exact_n": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "prefixe": "97/98",
+     "exact": "97/98",
+     "prefixe_n": 97,
+     "exact_n": 97
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "prefixe": "0/98",
+     "exact": "0/98",
+     "prefixe_n": 0,
+     "exact_n": 0
+    }
+   }
+  },
+  "ref34m_analogie800": {
+   "modele": "work/n4-analogie/ref34m-analogie800.pt",
+   "parametres": 34301224,
+   "jeux": {
+    "val40": {
+     "n": 40,
+     "prefixe": "33/40",
+     "exact": "31/40",
+     "prefixe_n": 33,
+     "exact_n": 31
+    },
+    "train40": {
+     "n": 40,
+     "prefixe": "40/40",
+     "exact": "39/40",
+     "prefixe_n": 40,
+     "exact_n": 39
+    },
+    "inedites": {
+     "n": 20,
+     "prefixe": "9/20",
+     "exact": "3/20",
+     "prefixe_n": 9,
+     "exact_n": 3,
+     "par_regle": {
+      "crochets": {
+       "n": 10,
+       "prefixe_n": 0,
+       "exact_n": 0
+      },
+      "trois_fois": {
+       "n": 10,
+       "prefixe_n": 9,
+       "exact_n": 3
+      }
+     }
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "prefixe": "19/20",
+     "exact": "19/20",
+     "prefixe_n": 19,
+     "exact_n": 19
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "prefixe": "14/20",
+     "exact": "12/20",
+     "prefixe_n": 14,
+     "exact_n": 12
+    }
+   }
+  }
+ },
+ "controles_negatifs": {
+  "base_q28_zero": true,
+  "mot_permute_total_exact": 0,
+  "mot_permute_total_prefixe": 0,
+  "attendu_aleatoire_total_exact": 3,
+  "n_predictions_controlees": 3164,
+  "detail": {
+   "base_q28": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_analogie1200": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 35,
+     "prefixe_reel": 35,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 37,
+     "prefixe_reel": 39,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 3,
+     "prefixe_reel": 3,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 18,
+     "prefixe_reel": 18,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 17,
+     "prefixe_reel": 17,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 89,
+     "prefixe_reel": 92,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 97,
+     "prefixe_reel": 97,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_analogie1600": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 33,
+     "prefixe_reel": 33,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 40,
+     "prefixe_reel": 40,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 6,
+     "prefixe_reel": 10,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 19,
+     "prefixe_reel": 19,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 14,
+     "prefixe_reel": 14,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 98,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 98,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_analogie400": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 35,
+     "prefixe_reel": 35,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 39,
+     "prefixe_reel": 40,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 7,
+     "prefixe_reel": 10,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 20,
+     "prefixe_reel": 20,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 15,
+     "prefixe_reel": 15,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 95,
+     "prefixe_reel": 97,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 94,
+     "prefixe_reel": 95,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_analogie800": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 35,
+     "prefixe_reel": 35,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 40,
+     "prefixe_reel": 40,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 9,
+     "prefixe_reel": 10,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 20,
+     "prefixe_reel": 20,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 15,
+     "prefixe_reel": 15,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 1
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 97,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 96,
+     "prefixe_reel": 96,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_n410_analogieA": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 18,
+     "prefixe_reel": 18,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 1
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 27,
+     "prefixe_reel": 27,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 18,
+     "prefixe_reel": 18,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 1,
+     "recopie_entree": 17
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 98,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_n410_analogieB": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 18,
+     "prefixe_reel": 18,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 1
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 27,
+     "prefixe_reel": 27,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 18,
+     "prefixe_reel": 18,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 14
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 97,
+     "prefixe_reel": 97,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_sft_regles23": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 20,
+     "prefixe_reel": 20,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 27,
+     "prefixe_reel": 27,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 20,
+     "prefixe_reel": 20,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 3
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 98,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "q28_sft_termin": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 35,
+     "prefixe_reel": 35,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 40,
+     "prefixe_reel": 40,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 0,
+     "prefixe_reel": 0,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 19,
+     "prefixe_reel": 19,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 16,
+     "prefixe_reel": 16,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 0
+    },
+    "vues_mots_vus": {
+     "n": 98,
+     "exact_reel": 98,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_vus": {
+     "n": 98,
+     "exact_reel": 98,
+     "prefixe_reel": 98,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    }
+   },
+   "ref34m_analogie800": {
+    "val40": {
+     "n": 40,
+     "exact_reel": 31,
+     "prefixe_reel": 33,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "train40": {
+     "n": 40,
+     "exact_reel": 39,
+     "prefixe_reel": 40,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "inedites": {
+     "n": 20,
+     "exact_reel": 3,
+     "prefixe_reel": 9,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "vues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 19,
+     "prefixe_reel": 19,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0
+    },
+    "tenues_mots_tenus": {
+     "n": 20,
+     "exact_reel": 12,
+     "prefixe_reel": 14,
+     "exact_attendu_mot_permute": 0,
+     "prefixe_attendu_mot_permute": 0,
+     "exact_attendu_aleatoire": 0,
+     "recopie_entree": 0
+    }
+   }
+  }
+ },
+ "limites": [
+  "9/20 exact = 0/10 crochets + 9/10 trois_fois : le transfert observé est porté par la famille de règle « Écris N fois » (partage lexical avec deux/quatre/cinq), pas par les crochets (0/10 malgré parenthèses/guillemets/accolades).",
+  "20 items inédits, 20 items tenues/mots tenus, une graine, un lr (1e-4), 800 pas, évaluation greedy 32 o.",
+  "Corpus généré identique en multiset mais pas en ordre ; les modèles q28-analogie existants ont été entraînés sur le fichier historique.",
+  "N4.10 : 2 variantes analogiques seulement, 1176 paires (3 répétitions) ; les règles vues y font 18/20 au lieu de 20/20 (moins d'exemples par règle que regles23).",
+  "Contrôle 34 M : un seul run, évalué sur 5 jeux, entraîné sur le corpus régénéré."
+ ]
+}

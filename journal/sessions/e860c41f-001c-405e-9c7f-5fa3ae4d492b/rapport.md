@@ -7,10 +7,10 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 26.0 h |
+| Durée | 26.1 h |
 | Tours | 11 |
-| Messages | 1014 |
-| Appels d'outils | 1134 |
+| Messages | 1016 |
+| Appels d'outils | 1136 |
 | Fichiers touchés | 108 |
 | Commandes | 741 |
 | Sous-agents | 87 |
@@ -36,6 +36,8 @@
 - **complete** — Exécuter la vague autonome 2 (A13–A22) de la session e860c41f jusqu'à 17 h le 2026-12-16, indépendamment de la session 5bfd42e1, en parallélisant avec des sous-agents : A13 console typée étendue, A14 persistance du socle durcie, A19 banc de performance, A20 propriétés/fuzz, A16 UI étendue, A15 valid
 … [186 caractères tronqués]
 - **create** — Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports
+… [425 caractères tronqués]
+- **complete** — Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports
 … [425 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -488,7 +490,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 
 ### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
 
-*133 appels d'outils.* Actions notables :
+*135 appels d'outils.* Actions notables :
 
 - bash — Check current date, git state, and autonomous state
 - bash — Inspect remaining plan and roadmap lines
@@ -504,11 +506,36 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sous-agent — A302 I12 verrou sessions
 - sous-agent — A303 I12 comptes persistants admin
 - sous-agent — A304 I12 adaptateurs fichiers OntoWave
-- … et 105 autres
+- … et 107 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du hook final puis clôture du goal
+⏵ Plan du 17/12 terminé avant 17 h : I09 et I12 clos, 560 tests verts, 13/13 portes I
+
+\## Objectif atteint à 09 h 45 HNE (largement avant 17 h)
+
+Le **Programme I est au bout de son plan** : I01–I12 sont mesurés/clos, avec fiches, JSON, états, roadmap, backlog, contrat, portes et commits. Les sous-agents ont parallélisé les territoires disjoints ; aucun fichier de la session `5bfd42e1` n’a été touché.
+
+\## I09 — clos par le négatif écrit (`drave-n0`)
+
+- **`drave-n0`** : MLP numpy entraîné (tanh 16 + softmax, init seedée, Adam plein lot déterministe, L2, arrêt anticipé dev ; sans `torch`).
+- Split **disjoint et stratifié** 8 train / 2 dev / 2 test ; fuite surfaces/corps/états = **0**.
+- A/B tenu à l’écart : **N1 1,000 = 1,000**, **N2 1,000 = 1,000**, **N3 minimax 1,000 vs MLP 0,1667** → `classique_gagne_partout=true`, classique conservé.
+- φ invariant format **12/12** (6 formats × 12 docs), refus **5/5**, déterminisme 2 fits ; contrôles négatifs : N1 1,0→0,25 (étiquettes permutées, chute 0,75), 0,1667 (corpus permuté/unigramme) ; N2 1,0→0,0 (permuté), 0,5.
+- Limites nommées : `torch` absent (tête hors DRVM), B13/T15 absents, corpus jouet, petits tests (N2 2 docs, N3 6 positions), un seul seed.
+- Rapport : [`reports/rapport-i09-drave-n0.md`](../../reports/rapport-i09-drave-n0.md) · JSON [`i09-drave-n0.json`](../../reports/i09-drave-n0.json).
+
+\## I12 — clos (adaptateurs lourds complets)
+
+- **Comptes persistants/admin** : PBKDF2-HMAC-SHA256 salé, JSON 0600/flock, rôles/permissions, CLI + routes admin, `--comptes-fichier`/`DRAVE_COMPTES`, non-élévation 403 — **14 tests**.
+- **Verrou inter-processus sessions** : `flock` `.lock` 0600, relecture sous verrou, 3 processus → 12 sessions/12 événements/6 fermetures, **pertes 0**.
+- **Adaptateurs fichiers/OntoWave** : export/import fidèle **10/10** objets, 42 fichiers, 9 304 o, export 8,7 ms, import 10,0 ms ; vue neutre vérifiable — **24 tests**.
+- **FUSE noyau réel** via `ctypes`/libfuse3 : 4 objets, 16 fichiers lus fidèles, montage **97,6 ms**, démontage 23,9 ms, `EROFS`/`ENOENT` — **5 tests**.
+- **File d’exécution durable** : JSON 0600/flock, idempotence, reprises, audit, 4 threads × 10 + 2 processus × 15 → **70 jobs, aucune perte** — **4 tests**.
+- **mTLS/CRL** : TLS ≥ 1.2, CA clients, `VERIFY_CRL_CHECK_LEAF` ; client valide **200**, sans certificat et client révoqué **refusés** — **5 tests**.
+- **Parcours intégral I12** (mTLS + comptes + socle + adaptateurs + file + sessions) : **1 test, 2,26 s**.
+- Contrat : [`docs/
+… [1637 caractères tronqués]
 
 ## 3. Travail accompli
 

@@ -1,0 +1,1074 @@
+{
+ "schema": "drave.porte-n2-repin",
+ "version": 1,
+ "date": "2026-12-17",
+ "ligne": "N2 — la porte propre < 2,5",
+ "statut": "repin_effectue",
+ "verdict": {
+  "reference_active": "work/n2-clean-nuit/142m_rope_8k.pt (142 M q28, sha256 c1203b2a…825f)",
+  "val_1024": 2.6835,
+  "test_1024": 2.7368,
+  "seuil_non_regression": 2.8,
+  "marge_non_regression": 0.1165,
+  "seuil_chantier": 2.5,
+  "manque_chantier": 0.1835,
+  "archive_conservee": "work/n2ac/propre512-8k.pt (34 M, 2.7856, via --archive)",
+  "porte_defaut_verte": true,
+  "seuil_2_5_atteint": false,
+  "controles": {
+   "determinisme": true,
+   "permutation": {
+    "ppl": 2113.0265,
+    "sensible": true
+   },
+   "test_superieur_val": true,
+   "auto_test_permutation_identite_code": 1
+  }
+ },
+ "checkpoint_reference_active": {
+  "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+  "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+  "octets": 567785178,
+  "sidecar": {
+   "modele": "drave-n0-rope",
+   "parametres": 141935400,
+   "corpus": "data/corpus_propre/train.txt",
+   "octets": 3244858,
+   "pas": 8000,
+   "seq": 512,
+   "lot": 8,
+   "lr": 0.0001,
+   "graine": 1,
+   "window": 512,
+   "positions": "rope",
+   "init": "work/nuit-26-11/q28.pt",
+   "perte_finale": 0.9032784104347229,
+   "ppl_val": 3.1779070517474564,
+   "jetons_val": 32768,
+   "tetes": true,
+   "drvm": "work/n2-clean-nuit/142m_rope_8k.drvm",
+   "sha256_drvm": "d57a0c3c3a395fd2d07ab5728c4d3ae5771ade42ba512425e20975a9851e5832",
+   "duree_s": 5476.477614879608
+  },
+  "sidecar_conforme": true,
+  "source_publiee": "reports/n2-porte-propre-142m.json (cas 142m, val 2.6835, test 2.7368, permute 2113.0265)"
+ },
+ "checkpoint_archive": {
+  "chemin": "work/n2ac/propre512-8k.pt",
+  "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+  "octets": 137248474,
+  "sidecar": {
+   "modele": "drave-n0-rope",
+   "parametres": 34301224,
+   "corpus": "data/corpus_propre/train.txt",
+   "octets": 3244858,
+   "pas": 8000,
+   "seq": 512,
+   "lot": 8,
+   "lr": 0.0003,
+   "graine": 1,
+   "window": 512,
+   "positions": "rope",
+   "init": "work/n2j/base-wiki-45m.pt",
+   "perte_finale": 0.8525079488754272,
+   "ppl_val": 3.363862704237594,
+   "jetons_val": 32768,
+   "tetes": true,
+   "drvm": "work/n2ac/propre512-8k.drvm",
+   "sha256_drvm": "b2034de3cd0d84f4ea2481fe5f7b449eabf5534e4a8463fa0b000fbb73fb8bcf",
+   "duree_s": 1561.0706672668457
+  },
+  "source_publiee": "reports/n2-porte-propre.json (propre512_8k, val 2.7856, test 2.8566)"
+ },
+ "avant_repin": {
+  "porte_defaut_2_7856": {
+   "commande": "bash tools/porte-n2.sh --json work/n2-repin/avant-defaut.json",
+   "code": 0,
+   "mesures": {
+    "val": 2.7856,
+    "val_bis": 2.7856,
+    "test": 2.8566,
+    "permute": 1636.1104
+   },
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": true,
+    "non_regression": true,
+    "marge_non_regression": 0.0144,
+    "porte_chantier_atteinte": false,
+    "manque_chantier": 0.2856,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "sortie_json": {
+    "porte": "porte-n2",
+    "version": 1,
+    "date_utc": "2026-12-17T13:48:15+00:00",
+    "duree_s": 28.3,
+    "mode": "non-regression",
+    "commande": "tools/porte-n2.sh --json work/n2-repin/avant-defaut.json",
+    "checkpoint": {
+     "chemin": "work/n2ac/propre512-8k.pt",
+     "octets": 137248474,
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "reference": true,
+     "sha256_attendu": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "sidecar": {
+      "modele": "drave-n0-rope",
+      "parametres": 34301224,
+      "corpus": "data/corpus_propre/train.txt",
+      "octets": 3244858,
+      "pas": 8000,
+      "seq": 512,
+      "lot": 8,
+      "lr": 0.0003,
+      "graine": 1,
+      "window": 512,
+      "positions": "rope",
+      "init": "work/n2j/base-wiki-45m.pt",
+      "perte_finale": 0.8525079488754272,
+      "ppl_val": 3.363862704237594,
+      "jetons_val": 32768,
+      "tetes": true,
+      "drvm": "work/n2ac/propre512-8k.drvm",
+      "sha256_drvm": "b2034de3cd0d84f4ea2481fe5f7b449eabf5534e4a8463fa0b000fbb73fb8bcf",
+      "duree_s": 1561.0706672668457
+     },
+     "sidecar_conforme": true,
+     "metre_conforme": true
+    },
+    "corpus": {
+     "repertoire": "data/corpus_propre",
+     "val": {
+      "fichier": "data/corpus_propre/val.txt",
+      "octets": 180224,
+      "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "conforme": true
+     },
+     "test": {
+      "fichier": "data/corpus_propre/test.txt",
+      "octets": 180224,
+      "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "conforme": true
+     },
+     "manifeste": "reports/corpus-propre.json",
+     "contamination_val": 0.0
+    },
+    "metre": {
+     "script": "work/n2ac/eval_longueurs.py",
+     "positions": "rope",
+     "longueur": 1024,
+     "n_lots": 8,
+     "fenetres": 16,
+     "canal": "fourni"
+    },
+    "mesures": {
+     "val": 2.7856,
+     "val_bis": 2.7856,
+     "test": 2.8566,
+     "permute": 1636.1104
+    },
+    "durees_s": {
+     "val": 7.0,
+     "val_bis": 6.8,
+     "test": 7.1,
+     "permute": 6.9
+    },
+    "controles": {
+     "determinisme": true,
+     "permutation": {
+      "graine": 0,
+      "ppl": 1636.1104,
+      "seuil": 100.0,
+      "sensible": true
+     },
+     "test_superieur_val": true,
+     "reference": {
+      "attendu_val_1024": 2.7856,
+      "ecart": 0.0,
+      "attendu_test_1024": 2.8566,
+      "test": 2.8566,
+      "tolerance": 0.01,
+      "coherente": true
+     }
+    },
+    "seuils": {
+     "non_regression": 2.8,
+     "chantier": 2.5
+    },
+    "verdict": {
+     "code": 0,
+     "seuils_appliques": true,
+     "non_regression": true,
+     "marge_non_regression": 0.0144,
+     "porte_chantier_atteinte": false,
+     "manque_chantier": 0.2856,
+     "anomalies": [],
+     "avertissements": []
+    },
+    "limites": [
+     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+     "2,7856 est le meilleur de quatre longueurs choisi sur la validation ; le test (2,8566) est la mesure honnête, il manque 0,36.",
+     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config)."
+    ]
+   }
+  },
+  "mesure_142m": {
+   "commande": "bash tools/porte-n2.sh work/n2-clean-nuit/142m_rope_8k.pt --mode mesure --json work/n2-repin/avant-142m.json",
+   "code": 0,
+   "mesures": {
+    "val": 2.6835,
+    "val_bis": 2.6835,
+    "test": 2.7368,
+    "permute": 2113.0265
+   },
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": false,
+    "non_regression": null,
+    "marge_non_regression": null,
+    "porte_chantier_atteinte": null,
+    "manque_chantier": null,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "sortie_json": {
+    "porte": "porte-n2",
+    "version": 1,
+    "date_utc": "2026-12-17T13:49:21+00:00",
+    "duree_s": 61.8,
+    "mode": "mesure",
+    "commande": "tools/porte-n2.sh work/n2-clean-nuit/142m_rope_8k.pt --mode mesure --json work/n2-repin/avant-142m.json",
+    "checkpoint": {
+     "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "octets": 567785178,
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "reference": false,
+     "sha256_attendu": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "sidecar": {
+      "modele": "drave-n0-rope",
+      "parametres": 141935400,
+      "corpus": "data/corpus_propre/train.txt",
+      "octets": 3244858,
+      "pas": 8000,
+      "seq": 512,
+      "lot": 8,
+      "lr": 0.0001,
+      "graine": 1,
+      "window": 512,
+      "positions": "rope",
+      "init": "work/nuit-26-11/q28.pt",
+      "perte_finale": 0.9032784104347229,
+      "ppl_val": 3.1779070517474564,
+      "jetons_val": 32768,
+      "tetes": true,
+      "drvm": "work/n2-clean-nuit/142m_rope_8k.drvm",
+      "sha256_drvm": "d57a0c3c3a395fd2d07ab5728c4d3ae5771ade42ba512425e20975a9851e5832",
+      "duree_s": 5476.477614879608
+     },
+     "sidecar_conforme": null,
+     "metre_conforme": true
+    },
+    "corpus": {
+     "repertoire": "data/corpus_propre",
+     "val": {
+      "fichier": "data/corpus_propre/val.txt",
+      "octets": 180224,
+      "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "conforme": true
+     },
+     "test": {
+      "fichier": "data/corpus_propre/test.txt",
+      "octets": 180224,
+      "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "conforme": true
+     },
+     "manifeste": "reports/corpus-propre.json",
+     "contamination_val": 0.0
+    },
+    "metre": {
+     "script": "work/n2ac/eval_longueurs.py",
+     "positions": "rope",
+     "longueur": 1024,
+     "n_lots": 8,
+     "fenetres": 16,
+     "canal": "fourni"
+    },
+    "mesures": {
+     "val": 2.6835,
+     "val_bis": 2.6835,
+     "test": 2.7368,
+     "permute": 2113.0265
+    },
+    "durees_s": {
+     "val": 14.9,
+     "val_bis": 15.0,
+     "test": 15.0,
+     "permute": 15.2
+    },
+    "controles": {
+     "determinisme": true,
+     "permutation": {
+      "graine": 0,
+      "ppl": 2113.0265,
+      "seuil": 100.0,
+      "sensible": true
+     },
+     "test_superieur_val": true,
+     "reference": null
+    },
+    "seuils": {
+     "non_regression": 2.8,
+     "chantier": 2.5
+    },
+    "verdict": {
+     "code": 0,
+     "seuils_appliques": false,
+     "non_regression": null,
+     "marge_non_regression": null,
+     "porte_chantier_atteinte": null,
+     "manque_chantier": null,
+     "anomalies": [],
+     "avertissements": []
+    },
+    "limites": [
+     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+     "2,7856 est le meilleur de quatre longueurs choisi sur la validation ; le test (2,8566) est la mesure honnête, il manque 0,36.",
+     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config)."
+    ]
+   }
+  }
+ },
+ "apres_repin": {
+  "porte_defaut_2_6835": {
+   "commande": "bash tools/porte-n2.sh --json work/n2-repin/apres-defaut-propre.json",
+   "code": 0,
+   "mesures": {
+    "val": 2.6835,
+    "val_bis": 2.6835,
+    "test": 2.7368,
+    "permute": 2113.0265
+   },
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": true,
+    "non_regression": true,
+    "marge_non_regression": 0.1165,
+    "porte_chantier_atteinte": false,
+    "manque_chantier": 0.1835,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "sortie_json": {
+    "porte": "porte-n2",
+    "version": 2,
+    "date_utc": "2026-12-17T14:05:00+00:00",
+    "duree_s": 52.8,
+    "mode": "non-regression",
+    "commande": "tools/porte-n2.sh --json work/n2-repin/apres-defaut-propre.json",
+    "reference_active": {
+     "nom": "active",
+     "pt": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "octets": 567785178,
+     "parametres": 141935400,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.6835,
+     "test_1024": 2.7368,
+     "tolerance": 0.01
+    },
+    "archive": {
+     "nom": "archive",
+     "pt": "work/n2ac/propre512-8k.pt",
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "octets": 137248474,
+     "parametres": 34301224,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.7856,
+     "test_1024": 2.8566
+    },
+    "checkpoint": {
+     "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "octets": 567785178,
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "reference": true,
+     "reference_nom": "active",
+     "sha256_attendu": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "sidecar": {
+      "modele": "drave-n0-rope",
+      "parametres": 141935400,
+      "corpus": "data/corpus_propre/train.txt",
+      "octets": 3244858,
+      "pas": 8000,
+      "seq": 512,
+      "lot": 8,
+      "lr": 0.0001,
+      "graine": 1,
+      "window": 512,
+      "positions": "rope",
+      "init": "work/nuit-26-11/q28.pt",
+      "perte_finale": 0.9032784104347229,
+      "ppl_val": 3.1779070517474564,
+      "jetons_val": 32768,
+      "tetes": true,
+      "drvm": "work/n2-clean-nuit/142m_rope_8k.drvm",
+      "sha256_drvm": "d57a0c3c3a395fd2d07ab5728c4d3ae5771ade42ba512425e20975a9851e5832",
+      "duree_s": 5476.477614879608
+     },
+     "sidecar_conforme": true,
+     "metre_conforme": true
+    },
+    "corpus": {
+     "repertoire": "data/corpus_propre",
+     "val": {
+      "fichier": "data/corpus_propre/val.txt",
+      "octets": 180224,
+      "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "conforme": true
+     },
+     "test": {
+      "fichier": "data/corpus_propre/test.txt",
+      "octets": 180224,
+      "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "conforme": true
+     },
+     "manifeste": "reports/corpus-propre.json",
+     "contamination_val": 0.0
+    },
+    "metre": {
+     "script": "work/n2ac/eval_longueurs.py",
+     "positions": "rope",
+     "longueur": 1024,
+     "n_lots": 8,
+     "fenetres": 16,
+     "canal": "fourni"
+    },
+    "mesures": {
+     "val": 2.6835,
+     "val_bis": 2.6835,
+     "test": 2.7368,
+     "permute": 2113.0265
+    },
+    "durees_s": {
+     "val": 12.5,
+     "val_bis": 12.9,
+     "test": 13.1,
+     "permute": 12.6
+    },
+    "controles": {
+     "determinisme": true,
+     "permutation": {
+      "graine": 0,
+      "ppl": 2113.0265,
+      "seuil": 100.0,
+      "sensible": true
+     },
+     "test_superieur_val": true,
+     "reference": {
+      "nom": "active",
+      "attendu_val_1024": 2.6835,
+      "ecart": 0.0,
+      "attendu_test_1024": 2.7368,
+      "test": 2.7368,
+      "tolerance": 0.01,
+      "coherente": true
+     }
+    },
+    "seuils": {
+     "non_regression": 2.8,
+     "chantier": 2.5
+    },
+    "verdict": {
+     "code": 0,
+     "seuils_appliques": true,
+     "non_regression": true,
+     "marge_non_regression": 0.1165,
+     "porte_chantier_atteinte": false,
+     "manque_chantier": 0.1835,
+     "anomalies": [],
+     "avertissements": []
+    },
+    "limites": [
+     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+     "2,6835 est le meilleur point validé (142 M q28, 8 000 pas) ; le test (2,7368) est la mesure honnête, il manque 0,2368 (0,1835 en validation).",
+     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+     "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active."
+    ]
+   }
+  },
+  "archive_2_7856": {
+   "commande": "bash tools/porte-n2.sh --archive --json work/n2-repin/apres-archive.json",
+   "code": 0,
+   "mesures": {
+    "val": 2.7856,
+    "val_bis": 2.7856,
+    "test": 2.8566,
+    "permute": 1636.1104
+   },
+   "verdict": {
+    "code": 0,
+    "seuils_appliques": true,
+    "non_regression": true,
+    "marge_non_regression": 0.0144,
+    "porte_chantier_atteinte": false,
+    "manque_chantier": 0.2856,
+    "anomalies": [],
+    "avertissements": []
+   },
+   "sortie_json": {
+    "porte": "porte-n2",
+    "version": 2,
+    "date_utc": "2026-12-17T13:58:45+00:00",
+    "duree_s": 43.0,
+    "mode": "non-regression",
+    "commande": "tools/porte-n2.sh --archive --json work/n2-repin/apres-archive.json",
+    "reference_active": {
+     "nom": "archive",
+     "pt": "work/n2ac/propre512-8k.pt",
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "octets": 137248474,
+     "parametres": 34301224,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.7856,
+     "test_1024": 2.8566,
+     "tolerance": 0.01
+    },
+    "archive": {
+     "nom": "archive",
+     "pt": "work/n2ac/propre512-8k.pt",
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "octets": 137248474,
+     "parametres": 34301224,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.7856,
+     "test_1024": 2.8566
+    },
+    "checkpoint": {
+     "chemin": "work/n2ac/propre512-8k.pt",
+     "octets": 137248474,
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "reference": true,
+     "reference_nom": "archive",
+     "sha256_attendu": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "sidecar": {
+      "modele": "drave-n0-rope",
+      "parametres": 34301224,
+      "corpus": "data/corpus_propre/train.txt",
+      "octets": 3244858,
+      "pas": 8000,
+      "seq": 512,
+      "lot": 8,
+      "lr": 0.0003,
+      "graine": 1,
+      "window": 512,
+      "positions": "rope",
+      "init": "work/n2j/base-wiki-45m.pt",
+      "perte_finale": 0.8525079488754272,
+      "ppl_val": 3.363862704237594,
+      "jetons_val": 32768,
+      "tetes": true,
+      "drvm": "work/n2ac/propre512-8k.drvm",
+      "sha256_drvm": "b2034de3cd0d84f4ea2481fe5f7b449eabf5534e4a8463fa0b000fbb73fb8bcf",
+      "duree_s": 1561.0706672668457
+     },
+     "sidecar_conforme": true,
+     "metre_conforme": true
+    },
+    "corpus": {
+     "repertoire": "data/corpus_propre",
+     "val": {
+      "fichier": "data/corpus_propre/val.txt",
+      "octets": 180224,
+      "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "conforme": true
+     },
+     "test": {
+      "fichier": "data/corpus_propre/test.txt",
+      "octets": 180224,
+      "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "conforme": true
+     },
+     "manifeste": "reports/corpus-propre.json",
+     "contamination_val": 0.0
+    },
+    "metre": {
+     "script": "work/n2ac/eval_longueurs.py",
+     "positions": "rope",
+     "longueur": 1024,
+     "n_lots": 8,
+     "fenetres": 16,
+     "canal": "fourni"
+    },
+    "mesures": {
+     "val": 2.7856,
+     "val_bis": 2.7856,
+     "test": 2.8566,
+     "permute": 1636.1104
+    },
+    "durees_s": {
+     "val": 11.6,
+     "val_bis": 10.5,
+     "test": 10.1,
+     "permute": 10.2
+    },
+    "controles": {
+     "determinisme": true,
+     "permutation": {
+      "graine": 0,
+      "ppl": 1636.1104,
+      "seuil": 100.0,
+      "sensible": true
+     },
+     "test_superieur_val": true,
+     "reference": {
+      "nom": "archive",
+      "attendu_val_1024": 2.7856,
+      "ecart": 0.0,
+      "attendu_test_1024": 2.8566,
+      "test": 2.8566,
+      "tolerance": 0.01,
+      "coherente": true
+     }
+    },
+    "seuils": {
+     "non_regression": 2.8,
+     "chantier": 2.5
+    },
+    "verdict": {
+     "code": 0,
+     "seuils_appliques": true,
+     "non_regression": true,
+     "marge_non_regression": 0.0144,
+     "porte_chantier_atteinte": false,
+     "manque_chantier": 0.2856,
+     "anomalies": [],
+     "avertissements": []
+    },
+    "limites": [
+     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+     "2,6835 est le meilleur point validé (142 M q28, 8 000 pas) ; le test (2,7368) est la mesure honnête, il manque 0,2368 (0,1835 en validation).",
+     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+     "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active."
+    ]
+   }
+  },
+  "mode_chantier": {
+   "commande": "bash tools/porte-n2.sh --mode chantier --sans-controle --json work/n2-repin/apres-chantier.json",
+   "code": 1,
+   "mesures": {
+    "val": 2.6835
+   },
+   "verdict": {
+    "code": 1,
+    "seuils_appliques": true,
+    "non_regression": true,
+    "marge_non_regression": 0.1165,
+    "porte_chantier_atteinte": false,
+    "manque_chantier": 0.1835,
+    "anomalies": [
+     "porte chantier non atteinte : PPL 2,6835 ≥ seuil 2,50 (manque 0,1835)"
+    ],
+    "avertissements": []
+   },
+   "sortie_json": {
+    "porte": "porte-n2",
+    "version": 2,
+    "date_utc": "2026-12-17T13:59:16+00:00",
+    "duree_s": 31.3,
+    "mode": "chantier",
+    "commande": "tools/porte-n2.sh --mode chantier --sans-controle --json work/n2-repin/apres-chantier.json",
+    "reference_active": {
+     "nom": "active",
+     "pt": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "octets": 567785178,
+     "parametres": 141935400,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.6835,
+     "test_1024": 2.7368,
+     "tolerance": 0.01
+    },
+    "archive": {
+     "nom": "archive",
+     "pt": "work/n2ac/propre512-8k.pt",
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "octets": 137248474,
+     "parametres": 34301224,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.7856,
+     "test_1024": 2.8566
+    },
+    "checkpoint": {
+     "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "octets": 567785178,
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "reference": true,
+     "reference_nom": "active",
+     "sha256_attendu": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "sidecar": {
+      "modele": "drave-n0-rope",
+      "parametres": 141935400,
+      "corpus": "data/corpus_propre/train.txt",
+      "octets": 3244858,
+      "pas": 8000,
+      "seq": 512,
+      "lot": 8,
+      "lr": 0.0001,
+      "graine": 1,
+      "window": 512,
+      "positions": "rope",
+      "init": "work/nuit-26-11/q28.pt",
+      "perte_finale": 0.9032784104347229,
+      "ppl_val": 3.1779070517474564,
+      "jetons_val": 32768,
+      "tetes": true,
+      "drvm": "work/n2-clean-nuit/142m_rope_8k.drvm",
+      "sha256_drvm": "d57a0c3c3a395fd2d07ab5728c4d3ae5771ade42ba512425e20975a9851e5832",
+      "duree_s": 5476.477614879608
+     },
+     "sidecar_conforme": true,
+     "metre_conforme": true
+    },
+    "corpus": {
+     "repertoire": "data/corpus_propre",
+     "val": {
+      "fichier": "data/corpus_propre/val.txt",
+      "octets": 180224,
+      "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "conforme": true
+     },
+     "test": {
+      "fichier": "data/corpus_propre/test.txt",
+      "octets": 180224,
+      "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "conforme": true
+     },
+     "manifeste": "reports/corpus-propre.json",
+     "contamination_val": 0.0
+    },
+    "metre": {
+     "script": "work/n2ac/eval_longueurs.py",
+     "positions": "rope",
+     "longueur": 1024,
+     "n_lots": 8,
+     "fenetres": 16,
+     "canal": "fourni"
+    },
+    "mesures": {
+     "val": 2.6835
+    },
+    "durees_s": {
+     "val": 29.8
+    },
+    "controles": {
+     "determinisme": null,
+     "permutation": null,
+     "test_superieur_val": null,
+     "reference": {
+      "nom": "active",
+      "attendu_val_1024": 2.6835,
+      "ecart": 0.0,
+      "attendu_test_1024": 2.7368,
+      "test": null,
+      "tolerance": 0.01,
+      "coherente": true
+     }
+    },
+    "seuils": {
+     "non_regression": 2.8,
+     "chantier": 2.5
+    },
+    "verdict": {
+     "code": 1,
+     "seuils_appliques": true,
+     "non_regression": true,
+     "marge_non_regression": 0.1165,
+     "porte_chantier_atteinte": false,
+     "manque_chantier": 0.1835,
+     "anomalies": [
+      "porte chantier non atteinte : PPL 2,6835 ≥ seuil 2,50 (manque 0,1835)"
+     ],
+     "avertissements": []
+    },
+    "limites": [
+     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+     "2,6835 est le meilleur point validé (142 M q28, 8 000 pas) ; le test (2,7368) est la mesure honnête, il manque 0,2368 (0,1835 en validation).",
+     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+     "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active."
+    ]
+   }
+  },
+  "auto_test_permutation_identite": {
+   "commande": "N2_PERMUTATION=identite bash tools/porte-n2.sh --json work/n2-repin/apres-permutation-identite.json",
+   "code": 1,
+   "mesures": {
+    "val": 2.6835,
+    "val_bis": 2.6835,
+    "test": 2.7368,
+    "permute": 2.6835
+   },
+   "verdict": {
+    "code": 1,
+    "seuils_appliques": true,
+    "non_regression": true,
+    "marge_non_regression": 0.1165,
+    "porte_chantier_atteinte": false,
+    "manque_chantier": 0.1835,
+    "anomalies": [
+     "la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre"
+    ],
+    "avertissements": []
+   },
+   "message_attendu": "la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre",
+   "sortie_json": {
+    "porte": "porte-n2",
+    "version": 2,
+    "date_utc": "2026-12-17T14:02:24+00:00",
+    "duree_s": 54.1,
+    "mode": "non-regression",
+    "commande": "tools/porte-n2.sh --json work/n2-repin/apres-permutation-identite.json",
+    "reference_active": {
+     "nom": "active",
+     "pt": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "octets": 567785178,
+     "parametres": 141935400,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.6835,
+     "test_1024": 2.7368,
+     "tolerance": 0.01
+    },
+    "archive": {
+     "nom": "archive",
+     "pt": "work/n2ac/propre512-8k.pt",
+     "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+     "octets": 137248474,
+     "parametres": 34301224,
+     "window": 512,
+     "positions": "rope",
+     "corpus": "data/corpus_propre/train.txt",
+     "val_1024": 2.7856,
+     "test_1024": 2.8566
+    },
+    "checkpoint": {
+     "chemin": "work/n2-clean-nuit/142m_rope_8k.pt",
+     "octets": 567785178,
+     "sha256": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "reference": true,
+     "reference_nom": "active",
+     "sha256_attendu": "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f",
+     "sidecar": {
+      "modele": "drave-n0-rope",
+      "parametres": 141935400,
+      "corpus": "data/corpus_propre/train.txt",
+      "octets": 3244858,
+      "pas": 8000,
+      "seq": 512,
+      "lot": 8,
+      "lr": 0.0001,
+      "graine": 1,
+      "window": 512,
+      "positions": "rope",
+      "init": "work/nuit-26-11/q28.pt",
+      "perte_finale": 0.9032784104347229,
+      "ppl_val": 3.1779070517474564,
+      "jetons_val": 32768,
+      "tetes": true,
+      "drvm": "work/n2-clean-nuit/142m_rope_8k.drvm",
+      "sha256_drvm": "d57a0c3c3a395fd2d07ab5728c4d3ae5771ade42ba512425e20975a9851e5832",
+      "duree_s": 5476.477614879608
+     },
+     "sidecar_conforme": true,
+     "metre_conforme": true
+    },
+    "corpus": {
+     "repertoire": "data/corpus_propre",
+     "val": {
+      "fichier": "data/corpus_propre/val.txt",
+      "octets": 180224,
+      "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+      "conforme": true
+     },
+     "test": {
+      "fichier": "data/corpus_propre/test.txt",
+      "octets": 180224,
+      "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+      "conforme": true
+     },
+     "manifeste": "reports/corpus-propre.json",
+     "contamination_val": 0.0
+    },
+    "metre": {
+     "script": "work/n2ac/eval_longueurs.py",
+     "positions": "rope",
+     "longueur": 1024,
+     "n_lots": 8,
+     "fenetres": 16,
+     "canal": "fourni"
+    },
+    "mesures": {
+     "val": 2.6835,
+     "val_bis": 2.6835,
+     "test": 2.7368,
+     "permute": 2.6835
+    },
+    "durees_s": {
+     "val": 13.4,
+     "val_bis": 12.9,
+     "test": 13.1,
+     "permute": 13.0
+    },
+    "controles": {
+     "determinisme": true,
+     "permutation": {
+      "graine": 0,
+      "ppl": 2.6835,
+      "seuil": 100.0,
+      "sensible": false
+     },
+     "test_superieur_val": true,
+     "reference": {
+      "nom": "active",
+      "attendu_val_1024": 2.6835,
+      "ecart": 0.0,
+      "attendu_test_1024": 2.7368,
+      "test": 2.7368,
+      "tolerance": 0.01,
+      "coherente": true
+     }
+    },
+    "seuils": {
+     "non_regression": 2.8,
+     "chantier": 2.5
+    },
+    "verdict": {
+     "code": 1,
+     "seuils_appliques": true,
+     "non_regression": true,
+     "marge_non_regression": 0.1165,
+     "porte_chantier_atteinte": false,
+     "manque_chantier": 0.1835,
+     "anomalies": [
+      "la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre"
+     ],
+     "avertissements": []
+    },
+    "limites": [
+     "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+     "2,6835 est le meilleur point validé (142 M q28, 8 000 pas) ; le test (2,7368) est la mesure honnête, il manque 0,2368 (0,1835 en validation).",
+     "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+     "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+     "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+     "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+     "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active."
+    ]
+   }
+  }
+ },
+ "tests": {
+  "garde_fast": {
+   "commande": "python3 tools/tests/test_porte_n2.py",
+   "code": 0,
+   "resultat": "OK constantes ; OK identités 2/2 ; OK permutation ; OK CLI ; garde verte"
+  },
+  "garde_integration": {
+   "commande": "python3 tools/tests/test_porte_n2.py --integration",
+   "code": 0,
+   "resultat": "OK intégration : 2,6835 / test 2,7368 / permuté > 100 / manque 0,1835 ; garde verte"
+  },
+  "porte_trois_niveaux": {
+   "commande": "bash tools/porte-trois-niveaux.sh",
+   "code": 0,
+   "resultat": "PORTE TENUE : N1 surface 12/12, N2 RSN 18/18 + 5/5 adaptateurs, N3 29/29, 22/22 critères, hors gold 20/20 + 3/3 chaînes"
+  },
+  "test_rsn_noyau": {
+   "commande": "python3 tools/tests/test_rsn_noyau.py",
+   "code": 0,
+   "resultat": "RSN 3 niveaux : 5/5 tests"
+  },
+  "test_n1_neural_rsn": {
+   "commande": "python3 tools/tests/test_n1_neural_rsn.py",
+   "code": 0,
+   "resultat": "N1 neural RSN : 6/6 tests (sans torch)"
+  },
+  "passe_filtree_portes_n2": {
+   "commande": "PORTES=\"n2\" DELAI=300 bash tools/toutes-les-portes.sh",
+   "code": 0,
+   "resultat": "1 porte (porte-n2) verte, registre work/portes-*"
+  }
+ },
+ "modifications": {
+  "tools/porte_n2.py": [
+   "référence active re-pinnée sur work/n2-clean-nuit/142m_rope_8k.pt (sha256 c1203b2a…825f, 567 785 178 o, 141 935 400 params, val 2.6835, test 2.7368)",
+   "archive 2.7856 conservée (constantes ARCHIVE_*, option --archive)",
+   "JSON version 2 : reference_active, archive, checkpoint.reference_nom, controles.reference.nom",
+   "limites mises à jour (manque 0.1835 val / 0.2368 test, archive via --archive)"
+  ],
+  "tools/porte-n2.sh": [
+   "en-tête et usage mis à jour : défaut 142m_rope_8k.pt, --archive, 2.6835, manque 0.1835",
+   "dépendances : référence active + archive"
+  ],
+  "tools/tests/test_porte_n2.py": [
+   "nouvelle garde : constantes, identités sha256/sidecar, permutation (multiensemble + mode identité), CLI (--help, checkpoint absent code 2, longueur non calibrée code 2), intégration GPU optionnelle"
+  ]
+ },
+ "reproduction": [
+  "bash tools/porte-n2.sh",
+  "bash tools/porte-n2.sh --mode chantier",
+  "bash tools/porte-n2.sh --archive",
+  "N2_PERMUTATION=identite bash tools/porte-n2.sh",
+  "python3 tools/tests/test_porte_n2.py --integration"
+ ],
+ "limites": [
+  "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+  "2,6835 est le meilleur point validé (142 M q28, 8 000 pas) ; le test (2,7368) est la mesure honnête, il manque 0,2368 (0,1835 en validation).",
+  "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+  "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+  "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+  "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config).",
+  "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active.",
+  "Les mesures avant/après sur GPU 0 ont subi une contention (processus tiers) ; les valeurs sont identiques ; la mesure finale propre a été refaite sur GPU 1 (CUDA_VISIBLE_DEVICES=1).",
+  "Un OOM transitoire du GPU 0 a eu lieu pendant l'auto-test de permutation (processus tiers) ; aucun processus n'a été tué ; l'auto-test a été rejoué avec succès sur GPU 1."
+ ]
+}

@@ -103,27 +103,31 @@ struct Entree {
     confiance: Option<f64>,
     fonction: f64,
     langue: String,
+    preuve: Option<Json>,
 }
 
 const CLES_ENTREE: &[&str] = &[
     "atomes", "ordre", "niveaux", "degres", "inconnus", "contenus",
     "confiance", "fonction", "langue", "jetons",
 ];
+const CLES_PREUVE: &[&str] = &["preuve_hex", "type_hex", "empreinte"];
 
-fn parse_entree(texte: &str) -> Result<Entree, RefusRsn> {
-    let root = parse_json(texte)
-        .map_err(|e| RefusRsn::new("RSN_ENTREE", format!("JSON invalide : {e}")))?;
+fn parse_entree_racine(root: &Json) -> Result<Entree, RefusRsn> {
     let o = match root {
         Json::Obj(o) => o,
         _ => return Err(RefusRsn::new("RSN_ENTREE", "l'entrée doit être un objet")),
     };
-    for (k, _) in &o {
+    for (k, _) in o {
+        if k == "preuve" {
+            continue;
+        }
         if !CLES_ENTREE.contains(&k.as_str()) {
             return Err(RefusRsn::new("RSN_ENTREE", format!("clé inconnue dans l'entrée : {k}")));
         }
     }
+    let preuve = champ(o, "preuve").cloned();
     let mut atomes = BTreeMap::new();
-    match requis(&o, "atomes")? {
+    match requis(o, "atomes")? {
         Json::Obj(a) => {
             for (s, v) in a {
                 if !symbole_connu(s) {
@@ -139,11 +143,11 @@ fn parse_entree(texte: &str) -> Result<Entree, RefusRsn> {
         }
         _ => return Err(RefusRsn::new("RSN_ENTREE", "atomes doit être un objet")),
     }
-    let ordre = match requis(&o, "ordre")? {
+    let ordre = match requis(o, "ordre")? {
         Json::Str(s) => s.clone(),
         _ => return Err(RefusRsn::new("RSN_ENTREE", "ordre doit être une chaîne")),
     };
-    let niveaux = match requis(&o, "niveaux")? {
+    let niveaux = match requis(o, "niveaux")? {
         Json::Arr(a) => {
             let mut n = Vec::new();
             for v in a {
@@ -163,7 +167,7 @@ fn parse_entree(texte: &str) -> Result<Entree, RefusRsn> {
         return Err(RefusRsn::new("RSN_NIVEAUX", "len(niveaux) != len(ordre)"));
     }
     let mut degres = BTreeMap::new();
-    match requis(&o, "degres")? {
+    match requis(o, "degres")? {
         Json::Obj(d) => {
             for (s, v) in d {
                 if !symbole_connu(s) {
@@ -181,18 +185,18 @@ fn parse_entree(texte: &str) -> Result<Entree, RefusRsn> {
         }
         _ => return Err(RefusRsn::new("RSN_ENTREE", "degres doit être un objet")),
     }
-    let inconnus = entier_positif("inconnus", requis(&o, "inconnus")?)?;
-    let contenus = entier_positif("contenus", requis(&o, "contenus")?)?;
-    let jetons = match champ(&o, "jetons") {
+    let inconnus = entier_positif("inconnus", requis(o, "inconnus")?)?;
+    let contenus = entier_positif("contenus", requis(o, "contenus")?)?;
+    let jetons = match champ(o, "jetons") {
         None => ordre.chars().count() as u64,
         Some(v) => entier_positif("jetons", v)?,
     };
-    let confiance = match champ(&o, "confiance") {
+    let confiance = match champ(o, "confiance") {
         None | Some(Json::Null) => None,
         Some(Json::Num(x)) if x.is_finite() => Some(*x),
         Some(_) => return Err(RefusRsn::new("RSN_ENTREE", "confiance invalide")),
     };
-    let fonction = match champ(&o, "fonction") {
+    let fonction = match champ(o, "fonction") {
         None | Some(Json::Null) => {
             let num = jetons as i128 - contenus as i128;
             arrondir(num as f64 / jetons.max(1) as f64, 4)
@@ -200,13 +204,13 @@ fn parse_entree(texte: &str) -> Result<Entree, RefusRsn> {
         Some(Json::Num(x)) if x.is_finite() => *x,
         Some(_) => return Err(RefusRsn::new("RSN_ENTREE", "fonction invalide")),
     };
-    let langue = match champ(&o, "langue") {
+    let langue = match champ(o, "langue") {
         None => "eng".to_string(),
         Some(Json::Str(s)) => s.clone(),
         Some(_) => return Err(RefusRsn::new("RSN_ENTREE", "langue doit être une chaîne")),
     };
     Ok(Entree { atomes, ordre, niveaux, degres, inconnus, contenus, jetons,
-                confiance, fonction, langue })
+                confiance, fonction, langue, preuve })
 }
 
 fn parse_blocs(arg: Option<&str>) -> Result<Vec<(String, String)>, RefusRsn> {
@@ -229,6 +233,10 @@ fn parse_blocs(arg: Option<&str>) -> Result<Vec<(String, String)>, RefusRsn> {
         }
         config.push((nom.clone(), nom));
     }
+    let kinds: Vec<&str> = config.iter().map(|(_, k)| k.as_str()).collect();
+    if kinds == ["preuve"] {
+        return Ok(config);
+    }
     let manque: Vec<&str> = ["identite", "flou"].iter()
         .filter(|k| !config.iter().any(|(_, kind)| kind == *k))
         .copied().collect();
@@ -239,18 +247,292 @@ fn parse_blocs(arg: Option<&str>) -> Result<Vec<(String, String)>, RefusRsn> {
     Ok(config)
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PreuveSortie {
+    pub verdict: &'static str,
+    pub code: &'static str,
+    pub rsn_valide: bool,
+    pub rsn_sha256: Option<String>,
+}
+
 #[derive(Debug)]
 pub struct Execution {
     pub document_canonique: String,
     pub trace_json: String,
     pub hash: String,
     pub produit: String,
+    pub preuve_seule: bool,
+    pub preuve_json: Option<String>,
+    pub resultat_json: Option<String>,
 }
 
-/// Exécute les blocs `identite` et `flou` sur une entrée structurée JSON.
+fn preuve_json(o: &PreuveSortie) -> String {
+    let mut s = String::from("{\"code\":\"");
+    s.push_str(&echappe(o.code));
+    s.push('"');
+    if let Some(sha) = &o.rsn_sha256 {
+        s.push_str(",\"rsn_sha256\":\"");
+        s.push_str(&echappe(sha));
+        s.push('"');
+    }
+    s.push_str(",\"rsn_valide\":");
+    s.push_str(if o.rsn_valide { "true" } else { "false" });
+    s.push_str(",\"verdict\":\"");
+    s.push_str(&echappe(o.verdict));
+    s.push_str("\"}");
+    s
+}
+
+fn extraire_preuve(root: &Json) -> Result<(Vec<(String, Json)>, Option<Json>), RefusRsn> {
+    let o = match root {
+        Json::Obj(o) => o,
+        _ => return Err(RefusRsn::new("PREUVE_ENTREE", "la preuve doit être un objet")),
+    };
+    if let Some(p) = champ(o, "preuve") {
+        let mut plates: Vec<String> = o
+            .iter()
+            .filter(|(k, _)| k != "preuve" && k != "rsn")
+            .map(|(k, _)| k.clone())
+            .collect();
+        if !plates.is_empty() {
+            plates.sort();
+            return Err(RefusRsn::new(
+                "PREUVE_CLE",
+                format!("clé inconnue dans la preuve : {}", plates.join(", ")),
+            ));
+        }
+        let po = match p {
+            Json::Obj(po) => po,
+            _ => return Err(RefusRsn::new("PREUVE_ENTREE", "preuve doit être un objet")),
+        };
+        let mut inconnues: Vec<String> = po
+            .iter()
+            .filter(|(k, _)| !CLES_PREUVE.contains(&k.as_str()))
+            .map(|(k, _)| k.clone())
+            .collect();
+        if !inconnues.is_empty() {
+            inconnues.sort();
+            return Err(RefusRsn::new(
+                "PREUVE_CLE",
+                format!("clé inconnue dans la preuve : {}", inconnues.join(", ")),
+            ));
+        }
+        let doc_rsn = match champ(o, "rsn") {
+            None => None,
+            Some(Json::Obj(ro)) => Some(Json::Obj(ro.clone())),
+            Some(_) => {
+                return Err(RefusRsn::new(
+                    "RSN_FORMAT",
+                    "document RSN de la preuve refusé",
+                ))
+            }
+        };
+        Ok((po.clone(), doc_rsn))
+    } else {
+        let mut inconnues: Vec<String> = o
+            .iter()
+            .filter(|(k, _)| !CLES_PREUVE.contains(&k.as_str()) && k != "rsn")
+            .map(|(k, _)| k.clone())
+            .collect();
+        if !inconnues.is_empty() {
+            inconnues.sort();
+            return Err(RefusRsn::new(
+                "PREUVE_CLE",
+                format!("clé inconnue dans la preuve : {}", inconnues.join(", ")),
+            ));
+        }
+        let payload: Vec<(String, Json)> = o
+            .iter()
+            .filter(|(k, _)| CLES_PREUVE.contains(&k.as_str()))
+            .cloned()
+            .collect();
+        let doc_rsn = match champ(o, "rsn") {
+            None => None,
+            Some(Json::Obj(ro)) => Some(Json::Obj(ro.clone())),
+            Some(_) => {
+                return Err(RefusRsn::new(
+                    "RSN_FORMAT",
+                    "document RSN de la preuve refusé",
+                ))
+            }
+        };
+        Ok((payload, doc_rsn))
+    }
+}
+
+fn bloc_preuve(
+    payload: &[(String, Json)],
+    doc_rsn: Option<&Json>,
+    noyau: &crate::cic::Kernel,
+) -> Result<PreuveSortie, RefusRsn> {
+    let mut inconnues: Vec<String> = payload
+        .iter()
+        .filter(|(k, _)| !CLES_PREUVE.contains(&k.as_str()))
+        .map(|(k, _)| k.clone())
+        .collect();
+    if !inconnues.is_empty() {
+        inconnues.sort();
+        return Err(RefusRsn::new(
+            "PREUVE_CLE",
+            format!("clé inconnue dans la preuve : {}", inconnues.join(", ")),
+        ));
+    }
+    let mut rsn_sha: Option<String> = None;
+    if let Some(doc) = doc_rsn {
+        let refus = crate::rsn::verifier_json(doc);
+        if !refus.is_empty() {
+            return Err(RefusRsn::new(
+                &refus.join(","),
+                "document RSN de la preuve refusé",
+            ));
+        }
+        if let Json::Obj(o) = doc {
+            if let Some(Json::Str(s)) = champ(o, "sha256") {
+                rsn_sha = Some(s.clone());
+            }
+        }
+    }
+    let rsn_valide = doc_rsn.is_some();
+    for cle in CLES_PREUVE {
+        if !matches!(champ(payload, cle), Some(Json::Str(s)) if !s.is_empty()) {
+            return Ok(PreuveSortie {
+                verdict: "refus",
+                code: "PREUVE_ENTREE",
+                rsn_valide,
+                rsn_sha256: rsn_sha,
+            });
+        }
+    }
+    let phex = match champ(payload, "preuve_hex") {
+        Some(Json::Str(s)) => s.clone(),
+        _ => unreachable!(),
+    };
+    let thex = match champ(payload, "type_hex") {
+        Some(Json::Str(s)) => s.clone(),
+        _ => unreachable!(),
+    };
+    let emp = match champ(payload, "empreinte") {
+        Some(Json::Str(s)) => s.clone(),
+        _ => unreachable!(),
+    };
+    let j = crate::cic::juger_hex(&phex, &thex, &emp, noyau);
+    Ok(PreuveSortie {
+        verdict: j.verdict,
+        code: j.code,
+        rsn_valide,
+        rsn_sha256: rsn_sha,
+    })
+}
+
+fn charger_noyau() -> Result<crate::cic::Kernel, RefusRsn> {
+    crate::cic::noyau_embarque()
+        .map_err(|e| RefusRsn::new("RSN_PREUVE_CORPUS", e))
+}
+
+fn executer_preuve_seule(texte: &str) -> Result<Execution, RefusRsn> {
+    let root = parse_json(texte)
+        .map_err(|e| RefusRsn::new("RSN_ENTREE", format!("JSON invalide : {e}")))?;
+    let (payload, doc_rsn) = extraire_preuve(&root)?;
+    let noyau = charger_noyau()?;
+    let sortie = bloc_preuve(&payload, doc_rsn.as_ref(), &noyau)?;
+    let pj = preuve_json(&sortie);
+    let trace_json = format!(
+        "{{\"blocs\":[{{\"id\":\"preuve\",\"kind\":\"preuve\",\"sortie\":{}}}],\"hash\":null,\"produit\":null}}",
+        pj
+    );
+    let resultat_json = format!(
+        "{{\"blocs\":[{{\"id\":\"preuve\",\"kind\":\"preuve\"}}],\"preuve\":{},\"schema\":\"drave.rsn-execution\",\"trace\":{},\"version\":1}}",
+        pj, trace_json
+    );
+    Ok(Execution {
+        document_canonique: String::new(),
+        trace_json,
+        hash: String::new(),
+        produit: String::new(),
+        preuve_seule: true,
+        preuve_json: Some(pj),
+        resultat_json: Some(resultat_json),
+    })
+}
+
+/// Exécute le bloc `preuve` seul sur une entrée plate ou enveloppée.
+pub fn executer_preuve_entree(texte: &str, blocs: Option<&str>) -> Result<Execution, RefusRsn> {
+    if let Some(b) = blocs {
+        let noms: Vec<String> = b
+            .split(',')
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty())
+            .collect();
+        if noms.is_empty() {
+            return Err(RefusRsn::new("RSN_BLOC", "aucun bloc à exécuter"));
+        }
+        for nom in &noms {
+            if !crate::drvm::RSN_KINDS.contains(&nom.as_str()) {
+                return Err(RefusRsn::new(
+                    "RSN_BLOC",
+                    format!("kind de bloc inconnu : {nom}"),
+                ));
+            }
+        }
+        if noms.len() != 1 || noms[0] != "preuve" {
+            return Err(RefusRsn::new(
+                "RSN_BLOC",
+                "le mode preuve exécute le bloc preuve seul",
+            ));
+        }
+    }
+    executer_preuve_seule(texte)
+}
+
+/// Exécute les blocs sur une entrée structurée JSON (identite, flou, et preuve optionnel).
 pub fn executer_entree(texte: &str, blocs: Option<&str>) -> Result<Execution, RefusRsn> {
     let config = parse_blocs(blocs)?;
-    let e = parse_entree(texte)?;
+    let kinds: Vec<&str> = config.iter().map(|(_, k)| k.as_str()).collect();
+    if kinds == ["preuve"] {
+        return executer_preuve_seule(texte);
+    }
+    let root = parse_json(texte)
+        .map_err(|e| RefusRsn::new("RSN_ENTREE", format!("JSON invalide : {e}")))?;
+    let avec_preuve = kinds.contains(&"preuve");
+    if !avec_preuve {
+        if let Json::Obj(o) = &root {
+            if champ(o, "preuve").is_some() {
+                return Err(RefusRsn::new(
+                    "RSN_ENTREE",
+                    "clé inconnue dans l'entrée : preuve",
+                ));
+            }
+        }
+    }
+    let e = parse_entree_racine(&root)?;
+    let payload_preuve: Option<Vec<(String, Json)>> = if avec_preuve {
+        match &e.preuve {
+            Some(Json::Obj(o)) => {
+                let mut inconnues: Vec<String> = o
+                    .iter()
+                    .filter(|(k, _)| !CLES_PREUVE.contains(&k.as_str()))
+                    .map(|(k, _)| k.clone())
+                    .collect();
+                if !inconnues.is_empty() {
+                    inconnues.sort();
+                    return Err(RefusRsn::new(
+                        "PREUVE_CLE",
+                        format!("clé inconnue dans la preuve : {}", inconnues.join(", ")),
+                    ));
+                }
+                Some(o.clone())
+            }
+            Some(_) => {
+                return Err(RefusRsn::new(
+                    "PREUVE_ENTREE",
+                    "preuve doit être un objet",
+                ))
+            }
+            None => return Err(RefusRsn::new("RSN_ENTREE", "clé absente : preuve")),
+        }
+    } else {
+        None
+    };
     let atomes_pos: Vec<(String, u64)> = e.atomes.iter()
         .filter(|(_, n)| **n > 0).map(|(k, n)| (k.clone(), *n)).collect();
     let corps = canonique(&atomes_pos, &e.ordre, &e.niveaux);
@@ -321,15 +603,41 @@ pub fn executer_entree(texte: &str, blocs: Option<&str>) -> Result<Execution, Re
         "{{\"annotation\":{},\"corps\":{},\"format\":\"RSN\",\"identites\":{{\"hash\":\"{}\",\"produit\":\"{}\"}},\"sha256\":\"{}\",\"version\":0}}",
         ann, corps, hash, echappe(&prod), hash);
 
+    let mut preuve_sortie_json: Option<String> = None;
+    if let Some(payload) = payload_preuve.as_ref() {
+        if let Err(refus) = crate::rsn::valider_document(&document) {
+            return Err(RefusRsn::new(
+                &refus.join(","),
+                "le document composé est refusé",
+            ));
+        }
+        let doc_rsn = parse_json(&document).map_err(|e| {
+            RefusRsn::new("RSN_FORMAT", format!("document composé illisible : {e}"))
+        })?;
+        let noyau = charger_noyau()?;
+        let sortie = bloc_preuve(payload, Some(&doc_rsn), &noyau)?;
+        preuve_sortie_json = Some(preuve_json(&sortie));
+    }
+
     let mut trace_blocs = Vec::new();
     for (id, kind) in &config {
-        let sortie = if kind == "identite" {
-            format!("{{\"hash\":\"{}\",\"produit_chiffres\":{}}}", hash, prod.chars().count())
-        } else {
-            format!(
+        let sortie = match kind.as_str() {
+            "identite" => {
+                format!("{{\"hash\":\"{}\",\"produit_chiffres\":{}}}", hash, prod.chars().count())
+            }
+            "flou" => format!(
                 "{{\"couverture\":{},\"inconnu\":{},\"statut_l3\":{{\"faux\":{},\"inconnu\":{},\"vrai\":{}}}}}",
                 python_float_repr(couverture), python_float_repr(inconnu),
-                compte("faux"), compte("inconnu"), compte("vrai"))
+                compte("faux"), compte("inconnu"), compte("vrai")),
+            "preuve" => preuve_sortie_json
+                .clone()
+                .unwrap_or_else(|| "null".to_string()),
+            autre => {
+                return Err(RefusRsn::new(
+                    "RSN_BLOC",
+                    format!("kind de bloc inconnu : {autre}"),
+                ))
+            }
         };
         trace_blocs.push(format!(
             "{{\"id\":\"{}\",\"kind\":\"{}\",\"sortie\":{}}}",
@@ -339,7 +647,15 @@ pub fn executer_entree(texte: &str, blocs: Option<&str>) -> Result<Execution, Re
         "{{\"blocs\":[{}],\"hash\":\"{}\",\"produit\":\"{}\"}}",
         trace_blocs.join(","), hash, echappe(&prod));
 
-    Ok(Execution { document_canonique: document, trace_json, hash, produit: prod })
+    Ok(Execution {
+        document_canonique: document,
+        trace_json,
+        hash,
+        produit: prod,
+        preuve_seule: false,
+        preuve_json: preuve_sortie_json,
+        resultat_json: None,
+    })
 }
 
 #[cfg(test)]
@@ -403,6 +719,128 @@ mod tests {
         let mauvais = entree_simple().replace("\"∃\":1", "\"Ω\":1");
         let r = executer_entree(&mauvais, None).unwrap_err();
         assert!(r.code == "RSN_ATOME" || r.code == "RSN_ENTREE");
+    }
+
+    fn preuve_eq22() -> String {
+        let entrees = crate::cic::entrees_corpus_embarque().expect("corpus");
+        let (nom, _, phex, thex, emp) = &entrees[0];
+        assert_eq!(nom, "eq(2,2)");
+        format!(
+            "{{\"preuve_hex\":\"{phex}\",\"type_hex\":\"{thex}\",\"empreinte\":\"{emp}\"}}"
+        )
+    }
+
+    #[test]
+    fn preuve_executee_et_refus_nommes() {
+        let p = preuve_eq22();
+        // --rsn-preuve / --rsn-entree --rsn-blocs preuve
+        let r = executer_preuve_entree(&p, None).unwrap();
+        assert!(r.preuve_seule);
+        let pj = r.preuve_json.as_ref().unwrap();
+        assert!(pj.contains("\"code\":\"OK\""), "{pj}");
+        assert!(pj.contains("\"rsn_valide\":false"), "{pj}");
+        assert!(pj.contains("\"verdict\":\"accepte\""), "{pj}");
+        assert!(r.resultat_json.as_ref().unwrap().contains("\"schema\":\"drave.rsn-execution\""));
+        let r2 = executer_entree(&p, Some("preuve")).unwrap();
+        assert_eq!(r2.preuve_json, r.preuve_json);
+
+        // enveloppé + clé inconnue -> PREUVE_CLE (code 3, RefusRsn)
+        let wrap = format!("{{\"preuve\":{p}}}");
+        assert!(executer_preuve_entree(&wrap, None).is_ok());
+        let extra = format!("{}", p.trim_end().trim_end_matches('}'));
+        let extra = format!("{extra},\"extra\":1}}");
+        let r = executer_preuve_entree(&extra, None).unwrap_err();
+        assert_eq!(r.code, "PREUVE_CLE");
+
+        // preuve malformée -> verdict refus PREUVE_ENTREE (contrat typé, pas un refus processus)
+        let mal = r#"{"preuve_hex":"zz","type_hex":"","empreinte":""}"#;
+        let r = executer_preuve_entree(mal, None).unwrap();
+        let pj = r.preuve_json.unwrap();
+        assert!(pj.contains("\"code\":\"PREUVE_ENTREE\""), "{pj}");
+        assert!(pj.contains("\"verdict\":\"refus\""), "{pj}");
+
+        // les 6 codes de refus du contrat (miroir de test_rsn_preuve.py)
+        let entrees = crate::cic::entrees_corpus_embarque().unwrap();
+        let (_, _, p0, _, e0) = &entrees[0];
+        let cas = [
+            (r#"{"preuve_hex":"zz","type_hex":"","empreinte":""}"#.to_string(), "PREUVE_ENTREE"),
+            (r#"{"preuve_hex":"zz","type_hex":"0100","empreinte":"x"}"#.to_string(), "PREUVE_DECODE"),
+            (format!("{{\"preuve_hex\":\"{p0}\",\"type_hex\":\"{}\",\"empreinte\":\"x\"}}", entrees[0].3), "PREUVE_EMPREINTE"),
+            (format!("{{\"preuve_hex\":\"{p0}\",\"type_hex\":\"0000\",\"empreinte\":\"{e0}\"}}"), "PREUVE_TYPE_OUVERT"),
+            (r#"{"preuve_hex":"0000","type_hex":"0100","empreinte":"x"}"#.to_string(), "PREUVE_OUVERTE"),
+            (format!("{{\"preuve_hex\":\"{p0}\",\"type_hex\":\"06\",\"empreinte\":\"{e0}\"}}"), "PREUVE_TYPE_MAL_FORME"),
+        ];
+        for (entree, code) in cas {
+            let r = executer_preuve_entree(&entree, None).unwrap();
+            let pj = r.preuve_json.unwrap();
+            assert!(pj.contains(&format!("\"code\":\"{code}\"")), "{entree} -> {pj}");
+            assert!(pj.contains("\"verdict\":\"refus\""), "{entree} -> {pj}");
+        }
+
+        // un kind inconnu reste refusé RSN_BLOC
+        let r = executer_entree(&entree_simple(), Some("identite,flou,magique")).unwrap_err();
+        assert_eq!(r.code, "RSN_BLOC");
+    }
+
+    #[test]
+    fn preuve_lie_rsn_et_composition() {
+        let base = executer_entree(&entree_simple(), None).unwrap();
+        let doc_rsn = &base.document_canonique;
+        let p = preuve_eq22();
+        let entree = format!("{{\"rsn\":{doc_rsn},\"preuve\":{p}}}");
+        let r = executer_preuve_entree(&entree, None).unwrap();
+        let pj = r.preuve_json.as_ref().unwrap();
+        assert!(pj.contains("\"rsn_valide\":true"), "{pj}");
+        assert!(pj.contains(&format!("\"rsn_sha256\":\"{}\"", base.hash)), "{pj}");
+        assert!(pj.contains("\"verdict\":\"accepte\""), "{pj}");
+
+        // document RSN falsifié -> RSN_HASH (code 3)
+        let faux = doc_rsn.replace(&base.hash, &"0".repeat(64));
+        let entree = format!("{{\"rsn\":{faux},\"preuve\":{p}}}");
+        let err = executer_preuve_entree(&entree, None).unwrap_err();
+        assert!(err.code.contains("RSN_HASH"), "{}", err.code);
+
+        // rsn non objet -> RSN_FORMAT
+        let entree = format!("{{\"rsn\":3,\"preuve\":{p}}}");
+        let err = executer_preuve_entree(&entree, None).unwrap_err();
+        assert_eq!(err.code, "RSN_FORMAT");
+
+        // composition identite,flou,preuve : document inchangé, verdict tracé, RSN lié
+        let entree = entree_simple().trim_end_matches('}').to_string()
+            + &format!(",\"preuve\":{p}}}");
+        let comp = executer_entree(&entree, Some("identite,flou,preuve")).unwrap();
+        assert_eq!(comp.document_canonique, base.document_canonique);
+        assert_eq!(comp.hash, base.hash);
+        let pj = comp.preuve_json.as_ref().unwrap();
+        assert!(pj.contains("\"rsn_valide\":true"), "{pj}");
+        assert!(pj.contains(&format!("\"rsn_sha256\":\"{}\"", comp.hash)), "{pj}");
+        assert!(pj.contains("\"verdict\":\"accepte\""), "{pj}");
+        assert!(comp.trace_json.contains(
+            "{\"id\":\"preuve\",\"kind\":\"preuve\",\"sortie\":{\"code\":\"OK\""));
+        assert!(comp.trace_json.contains(&format!(
+            "\"rsn_sha256\":\"{}\",\"rsn_valide\":true,\"verdict\":\"accepte\"",
+            comp.hash
+        )));
+
+        // preuve absente en composition -> RSN_ENTREE (clé absente : preuve)
+        let err = executer_entree(&entree_simple(), Some("identite,flou,preuve")).unwrap_err();
+        assert_eq!(err.code, "RSN_ENTREE");
+        assert!(err.message.contains("clé absente : preuve"));
+
+        // preuve fournie hors composition -> RSN_ENTREE (clé inconnue dans l'entrée : preuve)
+        let err = executer_entree(&entree, Some("identite,flou")).unwrap_err();
+        assert_eq!(err.code, "RSN_ENTREE");
+        assert!(err.message.contains("clé inconnue dans l'entrée : preuve"));
+
+        // clé inconnue dans le contrat de preuve en composition -> PREUVE_CLE
+        let p_extra = format!("{},\"extra\":1}}", preuve_eq22().trim_end_matches('}'));
+        let entree_bad = format!(
+            "{},\"preuve\":{}}}",
+            entree_simple().trim_end_matches('}'),
+            p_extra
+        );
+        let err = executer_entree(&entree_bad, Some("identite,flou,preuve")).unwrap_err();
+        assert_eq!(err.code, "PREUVE_CLE");
     }
 
     #[test]
