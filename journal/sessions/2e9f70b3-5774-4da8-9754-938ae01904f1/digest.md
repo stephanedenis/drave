@@ -320,3 +320,227 @@ Created file
 </content>
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture des tests unitaires interlingua
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua.py", "content": "\"\"\"Tests C1b — modèle interlingua neutre typé.\"\"\"\nfrom __future__ import annotations\n\nimport copy\nimport json\nimport math\nimport unittest\n\nfrom tools.interactions i … [15730 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests interlingua
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_interlingua -v", "description": "Run interlingua unit tests with timing"}`
+
+  ```
+[stderr]
+test_aller_retour_socle (tools.tests.interactions.test_interlingua.TestInterlingua.test_aller_retour_socle) ... ok
+test_annotations_multiples (tools.tests.interactions.test_interlingua.TestInterlingua.test_annotations_multiples) ... FAIL
+test_canonicalisation_determinisme (tools.tests.interactions.test_interlingua.TestInterlingua.test_canonicalisation_determinisme) ... ok
+test_creation_et_validation (tools.tests.interactions.test_interlingua.TestInterlingua.test_creation_et_validation) ... ok
+test_depuis_socle_generique (tools.tests.interactions.test_interlingua.TestInterlingua.test_depuis_socle_generique) ... ok
+test_dictionnaire (tools.tests.interactions.test_interlingua.TestInterlingua.test_dictionnaire) ... ok
+test_dictionnaire_reference_ferme (tools.tests.interactions.test_interlingua.TestInterlingua.test_dictionnaire_reference_ferme) ... ok
+test_equivalents_positifs_negatifs (tools.tests.interactions.test_interlingua.TestInterlingua.test_equivalents_positifs_negatifs) ... ok
+test_hash_altere_refuse (tools.tests.interactions.test_interlingua.TestInterlingua.test_hash_altere_refuse) ... ok
+test_json_strict_sans_nan (tools.tests.interactions.test_interlingua.TestInterli
+… [984 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test de conflit d'annotation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '150,162p' tools/tests/interactions/test_interlingua.py", "description": "Show failing test lines"}`
+
+  ```
+self.assertEqual(cm.exception.code, "ANNOTATION_DUPLIQUEE")
+        with self.assertRaises(Refus) as cm:
+            ig.ajouter_annotation(obj, _ann(role="titre", valeur="autre", source="v1"))
+        self.assertEqual(cm.exception.code, "ANNOTATION_CONFLIT")
+        with self.assertRaises(Refus) as cm:
+            ig.creer_objet("document", {}, [a1, dict(a1)])
+        self.assertEqual(cm.exception.code, "ANNOTATION_DUPLIQUEE")
+        with self.assertRaises(Refus) as cm:
+            ig.creer_objet("document", {}, [a1, _ann(role="titre", valeur="X", source="auteur")])
+        self.assertEqual(cm.exception.code, "ANNOTATION_CONFLIT")
+        avant = copy.deepcopy(obj)
+        enrichi = ig.ajouter_annotation(obj, _ann(role="note", valeur={"k": [1, 2]}, source="revue", confiance=0.25))
+        self.assertEqual(obj, avant)  # pas de mutation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tools/tests/interactions/test_interlingua.py\")\ns = p.read_text(encoding=\"utf-8\")\ns = s.replace('ig.creer_objet(\"document\", {}, [a1, _ann(role=\"titre\", valeur=\"X\", source … [1018 caractères tronqués]`
+
+  ```
+[stderr]
+test_aller_retour_socle (tools.tests.interactions.test_interlingua.TestInterlingua.test_aller_retour_socle) ... ok
+test_annotations_multiples (tools.tests.interactions.test_interlingua.TestInterlingua.test_annotations_multiples) ... ok
+test_canonicalisation_determinisme (tools.tests.interactions.test_interlingua.TestInterlingua.test_canonicalisation_determinisme) ... ok
+test_creation_et_validation (tools.tests.interactions.test_interlingua.TestInterlingua.test_creation_et_validation) ... ok
+test_depuis_socle_generique (tools.tests.interactions.test_interlingua.TestInterlingua.test_depuis_socle_generique) ... ok
+test_dictionnaire (tools.tests.interactions.test_interlingua.TestInterlingua.test_dictionnaire) ... ok
+test_dictionnaire_reference_ferme (tools.tests.interactions.test_interlingua.TestInterlingua.test_dictionnaire_reference_ferme) ... ok
+test_equivalents_positifs_negatifs (tools.tests.interactions.test_interlingua.TestInterlingua.test_equivalents_positifs_negatifs) ... ok
+test_hash_altere_refuse (tools.tests.interactions.test_interlingua.TestInterlingua.test_hash_altere_refuse) ... ok
+test_json_strict_sans_nan (tools.tests.interactions.test_interlingua.TestInterling
+… [401 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure des chiffres et écriture du rapport JSON
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l tools/interactions/interlingua.py tools/tests/interactions/test_interlingua.py && python3 - <<'PY'\nimport json, time, statistics, pathlib, copy\nfrom tools.interactions import interlingua as ig\n\ndef ann(role, val, src, conf= … [6782 caractères tronqués]`
+
+  ```
+530 tools/interactions/interlingua.py
+  279 tools/tests/interactions/test_interlingua.py
+  809 total
+{
+ "objets": 6,
+ "types": 6,
+ "roles": 9,
+ "annotations_par_objet": 9,
+ "annotations_total": 54,
+ "temps_test_unittest_s": 0.109,
+ "temps_moyen_creation_ms": 0.0743,
+ "temps_moyen_validation_ms": 0.2532,
+ "temps_moyen_projection_ms": 0.6161,
+ "temps_moyen_aller_retour_socle_ms": 1.6585,
+ "fidelite_projection": {
+  "reussis": 300,
+  "total": 300,
+  "taux": 1.0
+ },
+ "fidelite_aller_retour_socle": {
+  "reussis": 300,
+  "total": 300,
+  "taux": 1.0
+ },
+ "tests_executes": 12,
+ "tests_reussis": 12
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport Markdown et vérification finale
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele.md", "content": "# Rapport — C1b, modèle interlingua neutre typé\n\n**Ligne de roadmap** : C1b. **Dispositif** : `tools/interactions/interlingua.py` (stdlib + `Refus` de\n`tools.interactions.commun`), t … [4800 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m unittest tools.tests.interactions.test_interlingua -v 2>&1 | tail -5 && python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"reports/interlingua-modele.json\")\nd = json.loads(p.read_text(encoding=\"utf-8\"))\nassert … [547 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK
+--- git status (nouveaux fichiers attendus) ---
+?? reports/interlingua-modele.json
+?? reports/rapport-interlingua-modele.md
+?? tools/interactions/interlingua.py
+?? tools/tests/interactions/test_interlingua.py
+--- autres modifs suivies ---
+docs/pilotage/en-cours.md
+journal/README.md
+journal/sessions/2abe3db5-0bee-4017-8f7b-7981b1ab0211/rapport.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+journal/sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/digest.md
+journal/sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/rapport.md
+journal/sessions/MANIFEST.md
+journal/sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/digest.md
+journal/sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/rapport.md
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AssertionError
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage des mentions textuelles NaN dans le JSON et revalidation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"reports/interlingua-modele.json\")\nd = json.loads(p.read_text(encoding=\"utf-8\"))\ndef clean(x):\n    if isinstance(x, str):\n        return x.replace(\"NaN/Inf\", \"non fi … [622 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+AssertionError
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -o -n \"[A-Za-z]*NaN[A-Za-z]*\\|[A-Za-z]*Inf[A-Za-z]*\" reports/interlingua-modele.json | head -20", "description": "Find remaining NaN/Inf mentions in JSON"}`
+
+  ```
+50:NaN
+50:Inf
+115:NaN
+115:Inf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '48,52p;113,117p' reports/interlingua-modele.json", "description": "Inspect lines with NaN/Inf mentions"}`
+
+  ```
+"multiplicite": "plusieurs sources conservees"
+  },
+  "corps": "JSON neutre (dict/list/str/int/bool/float fini/None), NaN et Inf refuses",
+  "provenance": {
+   "cles": [
+  "annotation malformee, source vide, confiance hors [0,1] ou booleenne -> ANNOTATION_INVALIDE",
+  "doublon role/source/valeur -> ANNOTATION_DUPLIQUEE; conflit role/source -> ANNOTATION_CONFLIT",
+  "corps avec NaN/Inf ou type non neutre -> CORPS_INVALIDE",
+  "version < 1 ou booleenne -> VERSION_INVALIDE; provenance invalide -> PROVENANCE_INVALIDE",
+  "dictionnaire hors schema/version/listes fermees -> DICTIONNAIRE_INTERLINGUA_INVALIDE",
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\np = pathlib.Path(\"reports/interlingua-modele.json\")\nd = json.loads(p.read_text(encoding=\"utf-8\"))\ndef clean(x):\n    if isinstance(x, str):\n        for a, b in ((\"NaN et Inf\", \"flotta … [762 caractères tronqués]`
+
+  ```
+JSON strict OK sans NaN/Inf, clés: ['schema', 'version', 'contrat', 'chiffres', 'controles_negatifs', 'limites', 'ce_qui_pourrait_etre_faux', 'dispositif', 'ligne_roadmap']
+----------------------------------------------------------------------
+Ran 12 tests in 0.011s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C1b terminé (aucun commit, aucun fichier existant modifié).\n- Schéma `drave.interlingua.objet` v1 : 6 types fermés, corps neutre (flottants finis, NaN/Inf refusés), annotations multiples typées (9 rôles, source/confiance validées, dou … [1152 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+- **Schéma** : `drave.interlingua.objet` v1 — 6 types fermés, corps neutre (flottants finis), annotations multiples typées (9 rôles), dictionnaire `drave.dictionnaire_ig` v1, provenance, version ≥ 1, id/sha256 canoniques.
+- **API** : `dictionnaire_interlingua`, `valider_objet`, `creer_objet`, `canoniser`, `empreinte_semantique`, `equivalents`, `ajouter_annotation`, `projeter_rsn`/`deprojet_rsn`, `vers_socle`/`depuis_socle`.
+- **Refus nommés** : `INTERLINGUA_INVALIDE`, `TYPE_INCONNU`, `ROLE_INCONNU`, `ANNOTATION_INVALIDE`, `ANNOTATION_DUPLIQUEE`, `ANNOTATION_CONFLIT`, `CORPS_INVALIDE`, `PROVENANCE_INVALIDE`, `VERSION_INVALIDE`, `DICTIONNAIRE_INTERLINGUA_INVALIDE`, `HASH_INCOHERENT`.
+- **Tests** : `python3 -m unittest tools.tests.interactions.test_interlingua -v` → 12/12 OK en 0,011 s ; fidélité projection et aller-retour socle 300/300 (1,0).
+- **Limites** : pas d'ontologie/inférence/compression ; dictionnaire exclu de l'empreinte sémantique ; projection RSN en clair ; adaptation socle générique en `document`/`note`.
+- **Fichiers créés** : `tools/interactions/interlingua.py`, `tools/tests/interactions/test_interlingua.py`, `reports/rapport-interlingua-modele.md`, `reports/interlingua-modele.json` (JSON strict).
+- Aucun fichier existant modifié, aucun commit.
+

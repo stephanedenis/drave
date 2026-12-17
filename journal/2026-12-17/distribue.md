@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,10 +13,11 @@
 | 14:25 | `6e5eb9c90` | 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts | `modele-natif-3-niveaux.md`, `en-cours.md`, `natif-plan.md` (+23) |
 | 15:43 | `f1cafd08e` | A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12 | `A6.2-moe-local.md`, `en-cours.md`, `roadmap.md` (+24) |
 | 15:47 | `558e806c7` | 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour | `en-cours.md`, `README.md`, `attention.md` (+14) |
+| 17:02 | `0f1901379` | Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surfaces, 30 traces rejouables ; 7 tests 0,75 s | `en-cours.md`, `README.md`, `attention.md` (+28) |
 
 ## Chiffres du jour
 
-`838,86 Mo` · `3,36 Go` · `6,2 %` · `0,425` · `0,307` · `0,474` · `× 13` · `2,6835`
+`× 6` · `× 3` · `×3` · `0,75 s` · `0,807` · `0,667` · `838,86 Mo` · `3,36 Go` · `6,2 %` · `0,425` · `0,307` · `0,474`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -35,10 +36,12 @@
 - `3a35368a-cb11-4bf1-b092-440551ac295a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 15:25, 0.2 h) → [rapport](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/rapport.md) · [digest](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/digest.md)
 - `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.2 h) → [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md)
 - `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 71.5 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
+- `5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:06, 0.0 h) → [rapport](../sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md) · [digest](../sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/digest.md)
 - `68236421-06c4-420d-902c-e1d0a2e45c41` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/rapport.md) · [digest](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/digest.md)
 - `68a9186c-1421-4e5b-abcf-3967c270dcb1` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:42, 0.4 h) → [rapport](../sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/rapport.md) · [digest](../sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/digest.md)
 - `7926e6ec-3c31-4ab9-a1d5-21b51ecefd70` — Tu es un sous-agent du (début 2026-12-17 09:27, 0.2 h) → [rapport](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/rapport.md) · [digest](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/digest.md)
 - `7a21fee0-62a2-4d87-b59c-8e37f2790ce7` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/rapport.md) · [digest](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md)
+- `888a6c33-526c-445d-ad15-5435374dc2a4` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:06, 0.0 h) → [rapport](../sessions/888a6c33-526c-445d-ad15-5435374dc2a4/rapport.md) · [digest](../sessions/888a6c33-526c-445d-ad15-5435374dc2a4/digest.md)
 - `8a3185ce-70f6-41e2-990b-15b2e08687eb` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 09:12, 0.1 h) → [rapport](../sessions/8a3185ce-70f6-41e2-990b-15b2e08687eb/rapport.md) · [digest](../sessions/8a3185ce-70f6-41e2-990b-15b2e08687eb/digest.md)
 - `8bbd2363-8c5f-431c-907d-1f7ce98a3f31` — Tu es un sous-agent du (début 2026-12-17 09:11, 0.2 h) → [rapport](../sessions/8bbd2363-8c5f-431c-907d-1f7ce98a3f31/rapport.md) · [digest](../sessions/8bbd2363-8c5f-431c-907d-1f7ce98a3f31/digest.md)
 - `8bc9d9b6-4494-48ab-8c5a-b299153a0bc8` — Tu es un sous-agent du (début 2026-12-17 09:28, 0.4 h) → [rapport](../sessions/8bc9d9b6-4494-48ab-8c5a-b299153a0bc8/rapport.md) · [digest](../sessions/8bc9d9b6-4494-48ab-8c5a-b299153a0bc8/digest.md)
@@ -72,6 +75,7 @@
 - [reports/rapport-i12-adaptateurs-fichiers.md](../../reports/rapport-i12-adaptateurs-fichiers.md)
 - [reports/rapport-i12-tls-mtls.md](../../reports/rapport-i12-tls-mtls.md)
 - [reports/rapport-integration-traductions-de.md](../../reports/rapport-integration-traductions-de.md)
+- [reports/rapport-interlingua-corpus.md](../../reports/rapport-interlingua-corpus.md)
 - [reports/rapport-journee-17-12-autonomie.md](../../reports/rapport-journee-17-12-autonomie.md)
 - [reports/rapport-journee-17-12.md](../../reports/rapport-journee-17-12.md)
 - [reports/rapport-n1-neural-adapter.md](../../reports/rapport-n1-neural-adapter.md)

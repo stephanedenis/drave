@@ -1,0 +1,143 @@
+{
+ "schema": "drave.rapport.interlingua",
+ "version": 1,
+ "contrat": {
+  "objet": {
+   "schema": "drave.interlingua.objet",
+   "version": 1,
+   "cles_fermees": [
+    "annotations",
+    "corps",
+    "dictionnaire",
+    "id",
+    "provenance",
+    "schema",
+    "sha256",
+    "type_semantique",
+    "version"
+   ]
+  },
+  "types_semantiques": [
+   "document",
+   "requete",
+   "action",
+   "etape_interaction",
+   "annotation",
+   "etiquette"
+  ],
+  "roles_annotation": [
+   "titre",
+   "classe",
+   "intention",
+   "capacite",
+   "parametre",
+   "action",
+   "etat",
+   "note",
+   "provenance"
+  ],
+  "annotation": {
+   "cles": [
+    "confiance",
+    "role",
+    "source",
+    "valeur"
+   ],
+   "confiance": "0..1, normalisee flottant fini",
+   "unicite": "role+source unique; doublon exact ou conflit de valeur refuses",
+   "multiplicite": "plusieurs sources conservees"
+  },
+  "corps": "JSON neutre (dict/list/str/int/bool/float fini/None), flottants non finis refuses",
+  "provenance": {
+   "cles": [
+    "date",
+    "source"
+   ],
+   "source": "texte non vide",
+   "date": "texte optionnel"
+  },
+  "dictionnaire": {
+   "schema": "drave.dictionnaire_ig",
+   "version": 1,
+   "listes": [
+    "types",
+    "roles"
+   ],
+   "restriction": "sous-ensemble ferme valide"
+  },
+  "empreinte": "sha256 du JSON canonique de {type_semantique, corps, annotations, provenance, version}; dictionnaire exclu de l'empreinte mais valide; id='sha256:'+sha256",
+  "projection_rsn": "corps {type:representation, codec:dictionnaire-v1, unites:[litteral patch 0], patchs:[ecart=JSON canonique du payload]}; reversible via deprojet_rsn",
+  "adaptation_socle": {
+   "champs": [
+    "annotation",
+    "corps",
+    "dictionnaire",
+    "id",
+    "provenance",
+    "schema",
+    "sha256",
+    "version"
+   ],
+   "annotations": "annotation.interlingua (structure documentee) + payload dans le corps",
+   "id_sha": "ceux du corps socle",
+   "inverse": "depuis_socle verifie annotation/corps et le hash socle"
+  }
+ },
+ "chiffres": {
+  "objets": 6,
+  "types": 6,
+  "roles": 9,
+  "annotations_par_objet": 9,
+  "annotations_total": 54,
+  "temps_test_unittest_s": 0.109,
+  "temps_moyen_creation_ms": 0.0743,
+  "temps_moyen_validation_ms": 0.2532,
+  "temps_moyen_projection_ms": 0.6161,
+  "temps_moyen_aller_retour_socle_ms": 1.6585,
+  "fidelite_projection": {
+   "reussis": 300,
+   "total": 300,
+   "taux": 1.0
+  },
+  "fidelite_aller_retour_socle": {
+   "reussis": 300,
+   "total": 300,
+   "taux": 1.0
+  },
+  "tests_executes": 12,
+  "tests_reussis": 12
+ },
+ "controles_negatifs": [
+  "type_semantique inconnu -> TYPE_INCONNU",
+  "role inconnu ou hors dictionnaire -> ROLE_INCONNU",
+  "annotation malformee, source vide, confiance hors [0,1] ou booleenne -> ANNOTATION_INVALIDE",
+  "doublon role/source/valeur -> ANNOTATION_DUPLIQUEE; conflit role/source -> ANNOTATION_CONFLIT",
+  "corps avec flottants non finis ou type non neutre -> CORPS_INVALIDE",
+  "version < 1 ou booleenne -> VERSION_INVALIDE; provenance invalide -> PROVENANCE_INVALIDE",
+  "dictionnaire hors schema/version/listes fermees -> DICTIONNAIRE_INTERLINGUA_INVALIDE",
+  "sha256, id, corps, version, provenance ou annotation alteres -> HASH_INCOHERENT",
+  "objet socle au hash altere -> HASH_INCOHERENT; annotation et corps divergents -> INTERLINGUA_INVALIDE",
+  "cles supplementaires ou manquantes -> INTERLINGUA_INVALIDE (aucune reparation silencieuse)"
+ ],
+ "limites": [
+  "pas d'ontologie ni de sous-classes: types et roles sont des listes fermees plates",
+  "pas d'inference ni de raisonnement sur annotations",
+  "pas de compression ni de normalisation de texte",
+  "equivalents ignore le dictionnaire (valide separement) et compare un multiensemble d'annotations sans doublon/conflit",
+  "depuis_socle generique mappe un objet socle non marque en document avec annotation role note source socle, sans semantique interlingua d'origine",
+  "la projection RSN stocke le payload JSON en clair dans un patch, cout lineaire en taille"
+ ],
+ "ce_qui_pourrait_etre_faux": [
+  "la regle conflit role+source (valeur differente refusee) pourrait etre trop stricte si des versions devaient partager la meme source",
+  "le choix d'exclure le dictionnaire de l'empreinte semantique peut masquer un changement de restriction si le dictionnaire reste valide",
+  "la compatibilite socle est verifiee avec _valide_objet (methode privee) et les champs fermes, pas par un round-trip complet de Socle.decoder avec son dictionnaire socle",
+  "les mesures de temps dependent de la machine et ne sont pas une garantie de performance",
+  "les tests sont unitaires et ne couvrent pas de corpus externe massif"
+ ],
+ "dispositif": {
+  "fichier": "tools/interactions/interlingua.py",
+  "tests": "tools/tests/interactions/test_interlingua.py",
+  "commande": "python3 -m unittest tools.tests.interactions.test_interlingua -v"
+ },
+ "ligne_roadmap": "C1b"
+}

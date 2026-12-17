@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 33.4 h |
 | Tours | 15 |
-| Messages | 1099 |
-| Appels d'outils | 1224 |
+| Messages | 1106 |
+| Appels d'outils | 1232 |
 | Fichiers touchés | 108 |
-| Commandes | 803 |
-| Sous-agents | 97 |
-| Commits | 85 |
+| Commandes | 806 |
+| Sous-agents | 101 |
+| Commits | 86 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -651,7 +651,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*42 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect current state and Programme I module APIs
@@ -667,11 +667,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-1 subagent files
 - job_output
 - bash — Wait and check commit/wave-1 files
-- … et 14 autres
+- … et 21 autres
 
 **Synthèse produite :**
 
-⏵ Correction du lien d'état cassé et état des sous-agents C1b/C5/C6
+⏵ Attente de la fin du commit C1 et de C5b/C6b/C2/C4
 
 ## 3. Travail accompli
 
@@ -887,6 +887,10 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - tour 15 — Chantier 6 boucle vérification
 - tour 15 — C3b corpus/gold compact
 - tour 15 — C1b interlingua compact
+- tour 15 — C5b Panini hub compact
+- tour 15 — C6b tests/rapport boucle
+- tour 15 — C2 contrats modules compact
+- tour 15 — C4 baseline native interlingua
 
 ### Commandes exécutées (échantillon)
 
@@ -930,7 +934,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 763 autres
+- … et 766 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1163,4 +1167,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua — plan des 6 chantiers (interlingua typé, contrats modules, corpus/gold, modèle natif, Panini-FS hub, boucle vérification) ; goal rounds 1000, vague
 - ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|git add" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_lib
 - Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surface
+- Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011
 

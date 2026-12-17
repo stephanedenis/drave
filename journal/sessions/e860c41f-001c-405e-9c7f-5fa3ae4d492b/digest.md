@@ -30370,3 +30370,123 @@ reports/interlingua-corpus.json ok ['schema', 'version', 'seeds', 'semantique', 
 ⏵ Commit C3b et mise à jour de l'état, pendant l'attente de C1b/C5/C6
 
 - **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; wc -w docs/pilotage/en-cours.md; python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\nmd=len(list(Path('reports').glob('*.md'))); js=len(list(Path('reports').glob('*.json')))\np=Path('docs/pilotage/en-cours.md'); s=p.read … [1706 caractères tronqués]`
+
+  ```
+1128
+1605
+1875 docs/pilotage/en-cours.md
+1865 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3990 mots (budget 4 000)
+  ❌ 1 anomalie(s) :
+     · annotation : docs/pilotage/en-cours.md → ../interlingua-6-chantiers.md (cassé)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1715]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Background subagent bba172e1-f867-48e4-913c-1bbc396ee3a3 ran out of room before it finished.
+Its closing message:
+⏵ Écriture des 4 fichiers du chantier
+
+### 🤖 Assistant
+
+⏵ Correction du lien d'état cassé et état des sous-agents C1b/C5/C6
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('[plan](../interlingua-6-chantiers.md)','[plan](interlingua-6-chantiers.md)')\np.write_text(s,encoding='utf-8')\nPY\npython3 tools/revue_documentation.py 2>&1 |  … [374 caractères tronqués]`
+
+  ```
+revue de documentation · 1128 fiche(s) · 1605 JSON · 157 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-17 17:03 EST
+-rw-------. 1 stephane stephane 52545 17 déc 17:03 tools/interactions/boucle_verification.py
+-rw-------. 1 stephane stephane 23320 17 déc 17:02 tools/interactions/interlingua.py
+-rw-------. 1 stephane stephane 3626 17 déc 16:59 reports/rapport-interlingua-corpus.md
+A  reports/interlingua-corpus.json
+A  reports/rapport-interlingua-corpus.md
+A  tools/interactions/corpus_interlingua.py
+A  tools/tests/interactions/test_corpus_interlingua.py
+?? tools/interactions/boucle_verification.py
+?? tools/interactions/interlingua.py
+?? tools/tests/interactions/test_interlingua.py
+  ```
+
+- **job_output** `{"job_id": "bash-1715", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 journal/sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/digest.md
+ create mode 100644 journal/sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/rapport.md
+ create mode 100644 reports/interlingua-corpus.json
+ create mode 100644 reports/rapport-interlingua-corpus.md
+ create mode 100644 tools/interactions/corpus_interlingua.py
+ create mode 100644 tools/tests/interactions/test_corpus_interlingua.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 68a9186c-1421-4e5b-abcf-3967c270dcb1 ran out of room before it finished.
+Its closing message:
+⏵ Writing panini_hub.py now with full API and compact implementation.
+
+### 👤 Utilisateur
+
+Agent 2e9f70b3-5774-4da8-9754-938ae01904f1 sent a message: 
+C1b terminé (aucun commit, aucun fichier existant modifié).
+- Schéma `drave.interlingua.objet` v1 : 6 types fermés, corps neutre (flottants finis, NaN/Inf refusés), annotations multiples typées (9 rôles, source/confiance validées, doublon/conflit refusés), dictionnaire `drave.dictionnaire_ig` v1, provenance, version>=1, id/sha256 canoniques.
+- API : dictionnaire_interlingua, valider_objet, creer_objet, canoniser, empreinte_semantique, equivalents, ajouter_annotation, projeter_rsn (+deprojet_rsn), vers_socle, depuis_socle. Refus nommés : INTERLINGUA_INVALIDE, TYPE_INCONNU, ROLE_INCONNU, ANNOTATION_INVALIDE, ANNOTATION_DUPLIQUEE, ANNOTATION_CONFLIT, CORPS_INVALIDE, PROVENANCE_INVALIDE, VERSION_INVALIDE, DICTIONNAIRE_INTERLINGUA_INVALIDE, HASH_INCOHERENT.
+- Tests : `python3 -m unittest tools.tests.interactions.test_interlingua -v` => 12/12 OK, 0,011 s (12 tests ; processus ~0,109 s). Fidélité projection 300/300 et aller-retour socle 300/300 (1,0).
+- Limites : pas d'ontologie/inférence/compression ; dictionnaire exclu de l'empreinte sémantique (validé séparément) ; projection RSN stocke le payload JSON en clair ; adaptation socle générique mappe en `document`/`note`.
+- Fichiers créés : tools/interactions/interlingua.py, tools/tests/interactions/test_interlingua.py, reports/rapport-interlingua-modele.md, reports/interlingua-modele.json (JSON strict sans NaN/Inf).
+
+### 👤 Utilisateur
+
+Background subagent 2e9f70b3-5774-4da8-9754-938ae01904f1 finished and will do no further work unless you send it more.
+Its closing message:
+- **Schéma** : `drave.interlingua.objet` v1 — 6 types fermés, corps neutre (flottants finis), annotations multiples typées (9 rôles), dictionnaire `drave.dictionnaire_ig` v1, provenance, version ≥ 1, id/sha256 canoniques.
+- **API** : `dictionnaire_interlingua`, `valider_objet`, `creer_objet`, `canoniser`, `empreinte_semantique`, `equivalents`, `ajouter_annotation`, `projeter_rsn`/`deprojet_rsn`, `vers_socle`/`depuis_socle`.
+- **Refus nommés** : `INTERLINGUA_INVALIDE`, `TYPE_INCONNU`, `ROLE_INCONNU`, `ANNOTATION_INVALIDE`, `ANNOTATION_DUPLIQUEE`, `ANNOTATION_CONFLIT`, `CORPS_INVALIDE`, `PROVENANCE_INVALIDE`, `VERSION_INVALIDE`, `DICTIONNAIRE_INTERLINGUA_INVALIDE`, `HASH_INCOHERENT`.
+- **Tests** : `python3 -m unittest tools.tests.interactions.test_interlingua -v` → 12/12 OK en 0,011 s ; fidélité projection et aller-retour socle 300/300 (1,0).
+- **Limites** : pas d'ontologie/inférence/compression ; dictionnaire exclu de l'empreinte sémantique ; projection RSN en clair ; adaptation socle générique en `document`/`note`.
+- **Fichiers créés** : `tools/interactions/interlingua.py`, `tools/tests/interactions/test_interlingua.py`, `reports/rapport-interlingua-modele.md`, `reports/interlingua-modele.json` (JSON strict).
+- Aucun fichier existant modifié, aucun commit.
+
+### 🤖 Assistant
+
+⏵ C1b livré ; relance compacte C5b (Panini hub) et C6b (tests/rapport boucle) pendant la vérification C1
+
+- **subagent** `{"description": "C5b Panini hub compact", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C5b — Panini-FS hub**, **écris les fichiers d'abord, vite (≤12 min), pas de longue exploration**. Tu écris UNIQUEMENT ces NOUVEAUX fichiers  … [2716 caractères tronqués]`
+- **subagent** `{"description": "C6b tests/rapport boucle", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C6b — finir la boucle de vérification** : un sous-agent précédent a écrit `tools/interactions/boucle_verification.py` (≈52 Ko, non testé)  … [2017 caractères tronqués]`
+
+  ```
+started subagent 5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3
+  ```
+
+
+  ```
+started subagent 888a6c33-526c-445d-ad15-5435374dc2a4
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_interlingua -v 2>&1 | tail -16; ls -l reports/rapport-interlingua-modele.md reports/interlingua-modele.json reports/rapport-interlingua-verification.md reports/interlingua-verification.json 2>/dev/null || true; python3 - <<'PY'\nimport j … [263 caractères tronqués]`
+
+  ```
+test_annotations_multiples (tools.tests.interactions.test_interlingua.TestInterlingua.test_annotations_multiples) ... ok
+test_canonicalisation_determinisme (tools.tests.interactions.test_interlingua.TestInterlingua.test_canonicalisation_determinisme) ... ok
+test_creation_et_validation (tools.tests.interactions.test_interlingua.TestInterlingua.test_creation_et_validation) ... ok
+test_depuis_socle_generique (tools.tests.interactions.test_interlingua.TestInterlingua.test_depuis_socle_generique) ... ok
+test_dictionnaire (tools.tests.interactions.test_interlingua.TestInterlingua.test_dictionnaire) ... ok
+test_dictionnaire_reference_ferme (tools.tests.interactions.test_interlingua.TestInterlingua.test_dictionnaire_reference_ferme) ... ok
+test_equivalents_positifs_negatifs (tools.tests.interactions.test_interlingua.TestInterlingua.test_equivalents_positifs_negatifs) ... ok
+test_hash_altere_refuse (tools.tests.interactions.test_interlingua.TestInterlingua.test_hash_altere_refuse) ... ok
+test_json_strict_sans_nan (tools.tests.interactions.test_interlingua.TestInterlingua.test_json_strict_sans_nan) ... ok
+test_projection_rsn_fidele (tools.tests.interactions.test_interlingua.TestInterlingua.t
+… [572 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification C1 et commit (interlingua typé, 12 tests) avec état recalculé
+
+- **bash** `{"command": "MD=$(ls reports/*.md | wc -l); JS=$(ls reports/*.json | wc -l); echo \"md=$MD json=$JS\"; python3 - \"$MD\" \"$JS\" <<'PY'\nimport sys, re\nfrom pathlib import Path\nmd,js=sys.argv[1:3]\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=re.sub(r'\\*\\*Mis à jour :  … [1216 caractères tronqués]`
