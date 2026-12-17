@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **29 session(s)** · **7 thème(s)**
+**14 commits** · **29 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | attention | 1 | [attention.md](attention.md) |
-| distribue | 3 | [distribue.md](distribue.md) |
+| distribue | 4 | [distribue.md](distribue.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 1 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
@@ -50,7 +50,7 @@
 | `c291af5e-c20f-4639-914a-f93b30f455f2` | Tu es un sous-agent du | 2026-12-17 09:27 | 0.4 h | [rapport](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md) · [digest](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/digest.md) |
 | `c60e5e33-08b7-4694-a05b-66ab729c03ce` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 09:07 | 0.2 h | [rapport](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md) · [digest](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md) |
 | `dee95cb2-7b24-42a0-8ae4-7d5dff72658d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 15:25 | 0.1 h | [rapport](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/rapport.md) · [digest](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 32.0 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 32.1 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `ece498cf-8e90-4e30-945c-a81260470467` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -70,6 +70,7 @@
 | 13:37 | `19fd1278c` | 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174 |
 | 14:25 | `6e5eb9c90` | 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts |
 | 15:35 | `20f7a66e3` | Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests) |
+| 15:43 | `f1cafd08e` | A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12 |
 
 ## Le récit de la journée (écrit à la main)
 

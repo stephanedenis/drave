@@ -28481,3 +28481,32 @@ index 12ec1c1dd..ee0917f01 100644
 ⏵ Attente de l’activité concurrente A6.2 / journaux pendant que nos résultats 32k sont déjà poussés
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git log --oneline -3; echo \"--- status ---\"; git status --short | head -20; echo \"--- counts disque ---\"; ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 tools/revue_documentation.py 2>&1 |  … [99 caractères tronqués]`
+
+  ```
+15:45:32
+20f7a66e3 Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests)
+6e5eb9c90 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts
+19fd1278c 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174
+--- status ---
+M  docs/pilotage/backlog/A6.2-moe-local.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-12-17/README.md
+M  journal/2026-12-17/portes.md
+ M journal/README.md
+M  journal/THEMES.md
+ M journal/sessions/3a35368a-cb11-4bf1-b092-440551ac295a/digest.md
+ M journal/sessions/3a35368a-cb11-4bf1-b092-440551ac295a/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5f
+… [477 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit concurrent A6.2 (fichiers stagés) avant toute action Git
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git log --oneline -3; echo \"--- status ---\"; git status --short | head -20; echo \"--- remote ---\"; git rev-parse HEAD origin/s/v7; python3 tools/revue_documentation.py 2>&1 | tail -2", "description": "W … [75 caractères tronqués]`

@@ -4,17 +4,18 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 09:08 | `adcd28cd2` | Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests) | `en-cours.md`, `README.md`, `mesures.md` (+35) |
 | 11:32 | `aed66be91` | 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/3 DE, décisions, docs budgets | `AGENTS.md`, `README.md`, `format-rsn.md` (+107) |
 | 14:25 | `6e5eb9c90` | 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts | `modele-natif-3-niveaux.md`, `en-cours.md`, `natif-plan.md` (+23) |
+| 15:43 | `f1cafd08e` | A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12 | `A6.2-moe-local.md`, `en-cours.md`, `roadmap.md` (+24) |
 
 ## Chiffres du jour
 
-`6,2 %` · `0,425` · `0,307` · `0,474` · `× 13` · `2,6835`
+`838,86 Mo` · `3,36 Go` · `6,2 %` · `0,425` · `0,307` · `0,474` · `× 13` · `2,6835`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -47,7 +48,7 @@
 - `c291af5e-c20f-4639-914a-f93b30f455f2` — Tu es un sous-agent du (début 2026-12-17 09:27, 0.4 h) → [rapport](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md) · [digest](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/digest.md)
 - `c60e5e33-08b7-4694-a05b-66ab729c03ce` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 09:07, 0.2 h) → [rapport](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md) · [digest](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md)
 - `dee95cb2-7b24-42a0-8ae4-7d5dff72658d` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 15:25, 0.1 h) → [rapport](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/rapport.md) · [digest](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/digest.md)
-- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 32.0 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 32.1 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
 - `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.4 h) → [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md)
 
 ## Mesures et rapports touchés
@@ -58,6 +59,9 @@
 - [reports/inventaire-panini-v14.md](../../reports/inventaire-panini-v14.md)
 - [reports/palier1-critere-v4.md](../../reports/palier1-critere-v4.md)
 - [reports/paquet-r44-verite-humaine.md](../../reports/paquet-r44-verite-humaine.md)
+- [reports/rapport-a6.2-hc.md](../../reports/rapport-a6.2-hc.md)
+- [reports/rapport-flux-a6.2.md](../../reports/rapport-flux-a6.2.md)
+- [reports/rapport-frontiere-coupe.md](../../reports/rapport-frontiere-coupe.md)
 - [reports/rapport-i12-adaptateurs-fichiers.md](../../reports/rapport-i12-adaptateurs-fichiers.md)
 - [reports/rapport-i12-tls-mtls.md](../../reports/rapport-i12-tls-mtls.md)
 - [reports/rapport-integration-traductions-de.md](../../reports/rapport-integration-traductions-de.md)

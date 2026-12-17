@@ -30,9 +30,9 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A312 ; finitions I12 (bail worker, PBKDF2 50k, FUSE env/multi-chemins) ; A6.2 HC compté (1,638 M val/jeton, 838,9 Mo/passe 128) ; [journée 17/12](../../reports/rapport-journee-17-12.md).
+- **Ce qu'elle fait** : I01–I12 clos (I09 négatif, I12 adaptateurs/FUSE) ; A301b–A312 ; finitions I12 (bail, PBKDF2 50k, FUSE env) ; A6.2 HC compté (1,638 M val/jeton, 838,9 Mo/passe 128) ; [journée 17/12](../../reports/rapport-journee-17-12.md).
 - **Ce que font les autres** : `5bfd42e1` poursuit N/natif.
-- **Prochaine action** : consolidation/push `s/v7` ; optionnel : routage appris A6.2 avec le flux, tête DRVM (`torch`/B13-T15), ACME.
+- **Prochaine action** : push `s/v7` ; optionnel : routage A6.2, tête DRVM (`torch`/B13-T15), ACME.
 - **Bloquants** : B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12.
 - **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 

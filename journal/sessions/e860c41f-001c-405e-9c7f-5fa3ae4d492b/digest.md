@@ -29625,3 +29625,114 @@ broad_final8 code=0 Ran 577 tests in 127.682s OK
 ⏵ Commit A6.2 HC + mise à jour finale de la synthèse, puis portes 13 I en arrière-plan
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-journee-17-12.md'); s=p.read_text(encoding='utf-8')\nold='- Vérification finale : suite interaction **560** tests verts (hors porte native lente\\n  couverte séparément), 13 portes I vertes, portes produit/jeux/bloc-mat … [1343 caractères tronqués]`
+
+  ```
+day pattern missing
+1881 docs/pilotage/en-cours.md
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1643]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [171 caractères tronqués]`
+
+  ```
+started background job bash-1644
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la ligne de vérification de la synthèse et attente commit/portes
+
+- **bash** `{"command": "tail -25 reports/rapport-journee-17-12.md; echo '---'; git log -3 --oneline; date '+%Y-%m-%d %H:%M %Z'", "description": "Inspect day report tail for count update"}`
+
+  ```
+- Contrat : [`adaptateurs-i12.md`](../docs/implantation/adaptateurs-i12.md) ; fiche
+  [`I12`](../docs/pilotage/backlog/I12-adaptateurs-lourds.md) ; rapports
+  [`rapport-i12-adaptateurs-fichiers.md`](rapport-i12-adaptateurs-fichiers.md),
+  [`rapport-i12-fuse.md`](rapport-i12-fuse.md),
+  [`rapport-i12-comptes.md`](rapport-i12-comptes.md),
+  [`rapport-i12-file-execution.md`](rapport-i12-file-execution.md),
+  [`rapport-i12-tls-mtls.md`](rapport-i12-tls-mtls.md),
+  [`rapport-i12-verrou-sessions.md`](rapport-i12-verrou-sessions.md),
+  [`rapport-i12-parcours.md`](rapport-i12-parcours.md).
+- **Limites nommées** : FUSE ABI x86_64/glibc via ctypes sans en-têtes (libfuse2 non pilotée),
+  OntoWave cible externe absente (vue neutre), ACME/certificats publics non gérés, CRL manuelle
+  sans contrôle d'expiration, PBKDF2 10k local, file sans bail de worker mort.
+
+## Durcissements A296/A306
+
+- 12 actions canoniques **toutes exécutables** (`2^2+3*2`, `\\sqrt{144}`, cible console quotée
+  pour préserver le backslash) ; parité 3 surfaces 12/12 ; `porte-action` verte.
+- Surfaces formats non encodables UTF-8 refusées `FORMAT_ILLISIBLE` ; A296 : 120 surfaces
+  (surrogates/NUL/JSON cassé/XML/CSV/Markdown/
+… [1057 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A6.2 HC et mise à jour du décompte final de la synthèse
+
+- **job_output** `{"job_id": "bash-1643", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 f1cafd08e] A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12
+ 27 files changed, 2467 insertions(+), 71 deletions(-)
+ create mode 100644 reports/a6.2-hc.json
+ create mode 100644 reports/rapport-a6.2-hc.md
+ create mode 100644 tools/compteur_flux_hc.py
+ create mode 100644 tools/tests/test_compteur_flux_hc.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1644 (bash: for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo "$p code=$code ($((end-start))s) $(printf '%s\n' "$out" | tail -1)"; done; date '+%Y-%m-%d %H:%M %Z') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture des portes finales, correction du décompte 577 et push de `s/v7`
+
+- **job_output** `{"job_id": "bash-1644", "wait": false}`
+
+  ```
+format code=0 (1s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (0s) ✅ porte modules verte
+interfaces code=0 (9s) ✅ porte interfaces verte
+executeur code=0 (1s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (102s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (1s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (20s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+2026-12-17 15:46 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-journee-17-12.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('****560****','**577**')\ns=s.replace('sans contrôle d\\'expiration, PBKDF2 10k local, file sans bail de worker mort.',\n'sans contrôle d\\'expiration ; f … [1223 caractères tronqués]`
+
+  ```
+revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=1   T0 max : 4006 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+     sources et images relatives.
+  ✅ la page vivante date du dernier commit (2026-12-17)
+## s/v7...origin/s/v7 [ahead 1]
+ M reports/rapport-journee-17-12.md
+2026-12-17 15:46 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Trim de l'état pour revenir sous T0 4000, commit et push `s/v7`
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A312 ; finitions I12 (bail worker, PBKDF2 50k, FUSE env/multi … [1287 caractères tronqués]`

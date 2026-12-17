@@ -53,7 +53,7 @@
   [`rapport-i12-parcours.md`](rapport-i12-parcours.md).
 - **Limites nommées** : FUSE ABI x86_64/glibc via ctypes sans en-têtes (libfuse2 non pilotée),
   OntoWave cible externe absente (vue neutre), ACME/certificats publics non gérés, CRL manuelle
-  sans contrôle d'expiration, PBKDF2 10k local, file sans bail de worker mort.
+  sans contrôle d'expiration ; finitions 17/12 : PBKDF2 50k local, bail worker 300 s, FUSE env/multi-chemins.
 
 ## Durcissements A296/A306
 
@@ -64,6 +64,7 @@
 - **numpy optionnel** : `drave_n0`/`natif_multisurface` importables sans numpy → refus nommé
   `DEPENDANCE_ABSENTE` (test en sous-processus avec import bloqué) ; `pyproject` garde
   `dependencies = []`.
-- Vérification finale : suite interaction ****560**** tests verts (hors porte native lente
-  couverte séparément), 13 portes I vertes, portes produit/jeux/bloc-maths vertes, revue
-  documentaire/schémas/backlog/tableaux/journal/en-cours verts.
+- Vérification finale : suite interaction **577** tests verts (hors porte native lente
+  couverte séparément) + **7** tests A6.2 HC ; 13 portes I vertes, portes produit/jeux/bloc-maths
+  vertes, revue documentaire/schémas/backlog/tableaux/journal/en-cours verts, budgets
+  documentaires verts (`T0 3994/4000`, `taille_documents.py` exit 0).

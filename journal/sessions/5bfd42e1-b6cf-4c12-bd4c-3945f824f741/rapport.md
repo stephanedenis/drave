@@ -9,10 +9,10 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 70.3 h |
 | Tours | 10 |
-| Messages | 1133 |
-| Appels d'outils | 1245 |
+| Messages | 1134 |
+| Appels d'outils | 1246 |
 | Fichiers touchés | 21 |
-| Commandes | 1012 |
+| Commandes | 1013 |
 | Sous-agents | 20 |
 | Commits | 47 |
 | Compactages de contexte | 3 |
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*221 appels d'outils.* Actions notables :
+*222 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 177 autres
+- … et 178 autres
 
 **Synthèse produite :**
 
-⏵ Attente de l’activité concurrente A6.2 / journaux pendant que nos résultats 32k sont déjà poussés
+⏵ Attente du commit concurrent A6.2 (fichiers stagés) avant toute action Git
 
 ## 3. Travail accompli
 
@@ -557,7 +557,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 972 autres
+- … et 973 autres
 
 ## 4. Mesures et résultats marquants
 

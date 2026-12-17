@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 32.0 h |
+| Durée | 32.1 h |
 | Tours | 13 |
-| Messages | 1060 |
-| Appels d'outils | 1184 |
+| Messages | 1064 |
+| Appels d'outils | 1188 |
 | Fichiers touchés | 108 |
-| Commandes | 778 |
+| Commandes | 780 |
 | Sous-agents | 91 |
-| Commits | 81 |
+| Commits | 82 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -576,7 +576,7 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 
 ### Tour 13 — suis ta recommandation, fais les 3 items
 
-*48 appels d'outils.* Actions notables :
+*52 appels d'outils.* Actions notables :
 
 - bash — Check time, git status, remote, and active sessions
 - bash — Inspect A6.2 HC references and document budget tool
@@ -592,11 +592,11 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - sous-agent — A310 bail expiration file exécution
 - sous-agent — A311 PBKDF2 comptes renforcé
 - sous-agent — A312 portabilité FUSE
-- … et 29 autres
+- … et 31 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit A6.2 HC et mise à jour du décompte final de la synthèse
+⏵ Collecte du commit final et push de `s/v7` sur origin
 
 ## 3. Travail accompli
 
@@ -849,7 +849,7 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 738 autres
+- … et 740 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1078,4 +1078,5 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths vert
 - Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11
 - A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests 
+- 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour" 2>&1 | tail -6
 
