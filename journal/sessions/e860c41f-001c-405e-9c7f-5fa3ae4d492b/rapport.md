@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 25.1 h |
+| Durée | 25.2 h |
 | Tours | 11 |
-| Messages | 915 |
-| Appels d'outils | 1031 |
+| Messages | 926 |
+| Appels d'outils | 1041 |
 | Fichiers touchés | 108 |
-| Commandes | 658 |
+| Commandes | 666 |
 | Sous-agents | 83 |
-| Commits | 68 |
+| Commits | 69 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -488,7 +488,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 
 ### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
 
-*30 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - bash — Check current date, git state, and autonomous state
 - bash — Inspect remaining plan and roadmap lines
@@ -504,11 +504,11 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sous-agent — A302 I12 verrou sessions
 - sous-agent — A303 I12 comptes persistants admin
 - sous-agent — A304 I12 adaptateurs fichiers OntoWave
-- … et 16 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ A305 — Implémentation de la file d'exécution durable (`file_execution.py`) et tests
+⏵ Intégration A302 : revue du verrou sessions, adaptation du test de répertoire, tests et portes
 
 ## 3. Travail accompli
 
@@ -753,7 +753,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 618 autres
+- … et 626 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -969,4 +969,5 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146)" 2>&1 | tail -8
 - Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45" 2>&1 | tail -8
 - Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \\sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLI
+- Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)" 2>&1 | tail -8
 

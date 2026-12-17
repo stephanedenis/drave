@@ -7,12 +7,12 @@
 | Identifiant | `057be24c-7c8b-4bc4-9e70-217c9cc3e46f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:45 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 11 |
-| Appels d'outils | 16 |
-| Fichiers touchés | 0 |
-| Commandes | 8 |
+| Messages | 17 |
+| Appels d'outils | 21 |
+| Fichiers touchés | 1 |
+| Commandes | 12 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A … [3672 caractères tronqués]
 
-*16 appels d'outils.* Actions notables :
+*21 appels d'outils.* Actions notables :
 
 - bash — Show branch and status
 - read
@@ -36,10 +36,15 @@
 - bash — Inspect shared refusal helper and tests
 - bash — Search comptes references and benchmark PBKDF2
 - bash — Check external references to server comptes attribute
+- bash — Find all callers of servir and creer_serveur
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/comptes.py`
+- bash — Patch serveur.py for accounts integration
+- bash — Patch console.py with comptes subcommands
+- bash — Smoke test store, console, and server
 
 **Synthèse produite :**
 
-⏵ Reading the relevant interfaces, tests, and I12 backlog.
+⏵ Adding typed accounts subcommands to console.py.
 
 ## 3. Travail accompli
 
@@ -47,6 +52,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/comptes.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -58,6 +64,10 @@
 - **T1** Inspect shared refusal helper and tests
 - **T1** Search comptes references and benchmark PBKDF2
 - **T1** Check external references to server comptes attribute
+- **T1** Find all callers of servir and creer_serveur
+- **T1** Patch serveur.py for accounts integration
+- **T1** Patch console.py with comptes subcommands
+- **T1** Smoke test store, console, and server
 
 ## 5. Erreurs rencontrées
 

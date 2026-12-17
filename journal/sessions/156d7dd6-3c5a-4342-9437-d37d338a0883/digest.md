@@ -875,3 +875,15 @@ user	0m0,269s
 sys	0m0,042s
   ```
 
+### 🤖 Assistant
+
+⏵ Test rapide des features de format et latence DRVM
+
+- **bash** `{"command": "python3 - <<'PY'\nimport time, subprocess, pathlib, sys\nsys.path.insert(0, '.')\nfrom tools.interactions import formats as F\nfrom tools.interactions.corpus_interactions import documents_formats\nfrom tools.interactions.sondes import features_texte\nfrom tools.interactions import natif … [1128 caractères tronqués]`
+
+  ```
+softmax 6 formats acc: 24 / 24
+Counter({('console-texte', 'console-texte'): 4, ('html', 'html'): 4, ('json-rsn', 'json-rsn'): 4, ('markdown', 'markdown'): 4, ('xml', 'xml'): 4, ('csv', 'csv'): 4})
+5 drvm calls: 0.99 s
+  ```
+

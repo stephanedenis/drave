@@ -25415,3 +25415,314 @@ lock_libre
 ⏵ Commit A296/A306 (actions 12/12 exécutables, surfaces formats UTF-8, plan du 17/12)
 
 - **bash** `{"command": "git add tools/interactions/actions.py tools/interactions/formats.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py reports/rapport-i01-formats.md reports/rapport-i02-actions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md journal/s … [416 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1391]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du support mTLS/CRL (module `tls_extra.py` + tests) pendant les sous-agents
+
+- **bash** `{"command": "grep -n \"ssl\\|SSLContext\\|cert\\|cle\\|minimum_version\" -n tools/interfaces/serveur.py | head -60; sed -n 370,430p tools/interfaces/serveur.py; openssl version", "description": "Inspect server TLS context creation and openssl version"}`
+
+  ```
+9:optionnel (429 + `Retry-After`). Les sessions et le socle persisté (`--socle JSONL`) sont
+17:  python3 -m tools.interfaces.serveur --port 8765 --socle work/socle.jsonl
+28:import ssl
+186:        cle = ((self.client_address[0] if self.client_address else "?")
+191:            debut, compte = self.server.comptes.get(cle, (maintenant, 0))
+199:            self.server.comptes[cle] = (debut, compte + 1)
+391:                  socle_path: str | None = None, sessions_path: str | None = None,
+392:                  jetons: dict | None = None, cert: str | None = None,
+393:                  cle: str | None = None,
+396:    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
+401:    if (cert is None) != (cle is None):
+402:        raise ValueError("cert et cle doivent être fournis ensemble")
+404:    if socle_path is not None:
+405:        C.configurer(socle_path=socle_path)
+411:    if cert is not None and cle is not None:
+412:        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+413:        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+414:        ctx.load_cert_chain(certfile=str(cert), keyfile=str(cle))
+447:           socle_path: str | None = None, sessions_path: 
+… [4091 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ A305 — Implémentation de la file d'exécution durable (`file_execution.py`) et tests
+
+- **bash** `{"command": "cat > tools/interactions/file_execution.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"file_execution.py — I12 : file d'exécution durable (jobs JSON atomiques, verrou processus).\n\nUne file de commandes du routeur `commandes.executer` : soumission idempotente, réservation\npar un worker, ex … [18863 caractères tronqués]`
+
+  ```
+✅ porte file d'exécution verte : soumission idempotente, traitement, reprise, 0600
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Tests A305 de la file d'exécution durable et rapport associé
+
+- **bash** `{"command": "cat > tools/tests/interactions/test_file_execution.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"test_file_execution.py — A305 : file d'exécution durable I12.\n\nCouvre : validation/idempotence, réservation/traitement via le routeur unique, reprise bornée,\nannulation, audit, persistance at … [10632 caractères tronqués]`
+
+  ```
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_file_execution.py", line 137, in test_concurrence_threads_et_processus
+    self.assertEqual(p.returncode, 0, err)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 :   File "<string>", line 1
+    import sys;sys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Qtrinet');from tools.interactions.file_execution import FileExecution;q=FileExecution('/tmp/tmp1fo7a2k4/file.json');print(sum(1 for i in range(15) if q.soumettre('sante', {'p':i}, idempotence=f'p'a'-{i}')['ok']))
+                                                                                                                                                                                                                                                                          ^^^^^
+SyntaxError: invalid syntax. Perhaps you forgot a comma?
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.152s
+
+FAILED (failures=1)
+  ✅ porte file d'exécution verte : soumission idempotente, traitemen
+… [37 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du script de sous-processus du test A305 et relance
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_file_execution.py'); s=p.read_text(encoding='utf-8')\nold='''            code = (\n                \"import sys;sys.path.insert(0,%r);\"\n                \"from tools.interactions.file_execution import Fil … [1048 caractères tronqués]`
+
+  ```
+test_soumission_validation_et_idempotence (tools.tests.interactions.test_file_execution.TestFileExecution.test_soumission_validation_et_idempotence) ... ok
+
+======================================================================
+FAIL: test_concurrence_threads_et_processus (tools.tests.interactions.test_file_execution.TestFileExecution.test_concurrence_threads_et_processus)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_file_execution.py", line 150, in test_concurrence_threads_et_processus
+    self.assertEqual(FileExecution(chemin).lister(etat="termine")["n"], 10)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 10
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.257s
+
+FAILED (failures=1)
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1391 (bash: git add tools/interactions/actions.py tools/interactions/formats.py tools/tests/interactions/test_fuzz_formats_lire_surfaces.py reports/rapport-i01-formats.md reports/rapport-i02-actions.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \\sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLISIBLE, test A296 120 surfaces ; plan autonome du jour" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Diagnostic du test de concurrence A305 (jobs terminés non relus)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport tempfile, pathlib\nfrom tools.interactions.file_execution import FileExecution\nwith tempfile.TemporaryDirectory() as d:\n    c=pathlib.Path(d)/'file.json'; q=FileExecution(c)\n    for i in range(3): print(q.soumettre('sante',{'i':i}))\n    for _ in range(2):\n  … [388 caractères tronqués]`
+
+  ```
+{'schema': 'drave.file_execution', 'version': 1, 'operation': 'soumettre', 'ok': True, 'refus': None, 'trace': [{'etape': 'soumettre', 'job_id': 'job-000001'}], 'cout': {}, 'job': {'id': 'job-000001', 'commande': 'sante', 'params': {'i': 0}, 'priorite': 0, 'idempotence': None, 'max_tentatives': 3, 'etat': 'en_attente', 'tentatives': 0, 'cree': 1797515545.0472977, 'maj': 1797515545.0472977, 'worker': None, 'resultat': None, 'erreur': None}, 'deja': False}
+{'schema': 'drave.file_execution', 'version': 1, 'operation': 'soumettre', 'ok': True, 'refus': None, 'trace': [{'etape': 'soumettre', 'job_id': 'job-000002'}], 'cout': {}, 'job': {'id': 'job-000002', 'commande': 'sante', 'params': {'i': 1}, 'priorite': 0, 'idempotence': None, 'max_tentatives': 3, 'etat': 'en_attente', 'tentatives': 0, 'cree': 1797515545.0477383, 'maj': 1797515545.0477383, 'worker': None, 'resultat': None, 'erreur': None}, 'deja': False}
+{'schema': 'drave.file_execution', 'version': 1, 'operation': 'soumettre', 'ok': True, 'refus': None, 'trace': [{'etape': 'soumettre', 'job_id': 'job-000003'}], 'cout': {}, 'job': {'id': 'job-000003', 'commande': 'sante', 'params': {'i': 2}, 'priorite': 0, 'idempotence': None, 'max
+… [370 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom tools.interactions.file_execution import FileExecution\nq=FileExecution(); q.soumettre('sante',{}); t=q.traiter_un('w'); print(t['reponse'])\nPY", "description": "Inspect traiter_un response refusal reason"}`
+
+  ```
+{'schema': 'drave.reponse', 'version': 1, 'commande': 'sante', 'statut': 'ok', 'resultat': {'schema': 'drave.info', 'version': 1, 'operation': 'sante', 'ok': True, 'sante': 'ok', 'formats': ['console-texte', 'html', 'json-rsn', 'markdown', 'xml', 'csv'], 'capacites': ['morpion.jouer', 'maths.calculer', 'traduction.traduire'], 'modules': ['format.console-texte', 'format.html', 'format.json-rsn', 'format.markdown', 'format.xml', 'format.csv', 'action.morpion', 'action.maths', 'action.traduction']}, 'rsn': None, 'refus': None, 'trace': [], 'cout': {}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des paramètres dans le test de concurrence A305 et relance
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_file_execution.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('q.soumettre(\"sante\", {\"n\": n * 100 + i}, idempotence=f\"t{n}-{i}\")','q.soumettre(\"sante\", {}, idempotence=f\"t{n}-{i}\")')\ns=s.rep … [559 caractères tronqués]`
+
+  ```
+127:                "print(sum(1 for i in range(15) if q.soumettre('sante', {}, "
+128-                "idempotence=%r + '-' + str(i))['ok']))"
+test_concurrence_threads_et_processus (tools.tests.interactions.test_file_execution.TestFileExecution.test_concurrence_threads_et_processus) ... ok
+test_execution_reprise_echec_annulation_et_audit (tools.tests.interactions.test_file_execution.TestFileExecution.test_execution_reprise_echec_annulation_et_audit) ... ok
+test_persistance_atomique_0600_et_corruption (tools.tests.interactions.test_file_execution.TestFileExecution.test_persistance_atomique_0600_et_corruption) ... ok
+test_soumission_validation_et_idempotence (tools.tests.interactions.test_file_execution.TestFileExecution.test_soumission_validation_et_idempotence) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.305s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A296/A306 et point sur les 4 sous-agents
+
+- **job_output** `{"job_id": "bash-1391", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ create mode 100644 journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md
+ create mode 100644 journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md
+ create mode 100644 journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md
+ create mode 100644 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+ create mode 100644 journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md
+ create mode 100644 journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md
+ create mode 100644 tools/tests/interactions/test_fuzz_formats_lire_surfaces.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | head -25; ls -l tools/interactions/adaptateur_fichiers.py tools/interactions/adaptateur_ontowave.py tools/interfaces/comptes.py tools/tests/interactions/test_i09_*.py tools/tests/interactions/test_sessions_verrou_proc … [89 caractères tronqués]`
+
+  ```
+2026-12-17 08:52 EST
+be1c3d5ef Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLISIBLE, test A296 120 surfaces ; plan autonome du jour
+d29959e32 Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45
+ M AGENTS.md
+ M tools/interactions/sessions.py
+ M tools/modele_natif_3niveaux.py
+?? reports/rapport-i12-file-execution.md
+?? tools/interactions/file_execution.py
+?? tools/n1_neural_adapter.py
+?? tools/tests/interactions/test_file_execution.py
+?? tools/tests/interactions/test_sessions_verrou_processus.py
+-rw-------. 1 stephane stephane 13389 17 déc 08:52 tools/tests/interactions/test_sessions_verrou_processus.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration A305 (file d'exécution) : état, compteurs, revue et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('**Mis à jour : 2026-12-17, 08 h 50 HNE','**Mis à jour : 2026-12-17, 08 h 55 HNE')\ns=s.replace('1 099 f. / 1 583 JSON','1 100 f. / 1 583 JSON')\ns=s.replace('|  … [1004 caractères tronqués]`
+
+  ```
+1999 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1100 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A305 (file d'exécution durable) et attente des sous-agents
+
+- **bash** `{"command": "git add tools/interactions/file_execution.py tools/tests/interactions/test_file_execution.py reports/rapport-i12-file-execution.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m \"Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (floc … [148 caractères tronqués]`

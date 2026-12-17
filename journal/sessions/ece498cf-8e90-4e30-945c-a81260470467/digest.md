@@ -891,3 +891,455 @@ work/n2-clean-nuit/142m_rope_8k.pt 567785178
   ```
 
 - **bash** `{"command": "echo '=== MESURE 142M q28 ==='; bash tools/porte-n2.sh work/n2-clean-nuit/142m_rope_8k.pt --mode mesure --json work/n2-repin/avant-142m.json 2>&1 | tee work/n2-repin/avant-142m.log; echo \"EXIT=${PIPESTATUS[0]}\"", "description": "Measure 142M q28 checkpoint with full gate", "timeoutMs" … [9 caractères tronqués]`
+
+  ```
+=== MESURE 142M q28 ===
+=== PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+  point        : work/n2-clean-nuit/142m_rope_8k.pt (567 785 178 o)
+  sha256       : c1203b2a133ee354…825f  (HORS RÉFÉRENCE)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,6835   (14.9 s)
+  val   1 024 : 2,6835   (15.0 s, exécution 2)
+  test  1 024 : 2,7368   (15.0 s)
+  perm. 1 024 : 2113,0265   (15.2 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val
+  seuils         : non appliqués (--mode mesure) — aucun verdict de seuil
+  ✅ porte-n2 : mesure établie : PPL 2,6835 ; aucun seuil appliqué
+  json         : work/n2-repin/avant-142m.json
+EXIT=0
+  ```
+
+- **bash** `{"command": "grep -rn 'porte-n2\\.json\\|porte_n2\\|n2-porte-propre\\|REF_VAL_1024\\|REF_SHA\\|2.7856' tools --include='*.py' --include='*.sh' 2>/dev/null | grep -v tools/porte_n2.py | grep -v tools/porte-n2.sh | head -100; echo '--- check docs/README/reports index mention ---'; grep -rn 'rapport-po … [241 caractères tronqués]`
+
+  ```
+--- check docs/README/reports index mention ---
+reports/README.md:124:| [`rapport-etat-n2.md`](rapport-etat-n2.md) | **B13** — l'état de N2 (porte propre, `porte-n2.sh`) |
+reports/INDEX.md:878:| [rapport-porte-n2.md](rapport-porte-n2.md) | N2 — la porte propre outillée : 2,7856 reproduit, `tools/porte-n2.sh` verte en non-régression, seuil 2,5 manqué de 0,2856 |
+--- check tests that run all tools/tests ---
+tools/porte-banc-performance.sh:16:if python3 tools/tests/test_banc_performance.py >"$tmp/tests.log" 2>&1; then
+tools/porte-bloc-linguistique.sh:7:python3 -m unittest discover -s tools/tests/linguistique -p 'test_bloc_linguistique.py' || { echo "❌ tests"; exit 1; }
+tools/porte-bloc-linguistique.sh:8:python3 tools/tests/test_profils.py || { echo "❌ profils CLI"; exit 1; }
+tools/porte-bloc-linguistique.sh:11:python3 tools/tests/linguistique/gold.py >/dev/null || { echo "❌ gold"; exit 1; }
+tools/porte-bloc-linguistique.sh:12:python3 tools/tests/linguistique/evaluer_gold.py --json /tmp/pensee-gold-porte.json >/dev/null || { echo "❌ évaluation gold"; exit 1; }
+tools/porte-cic.sh:85:src = "tools/tests/cic/corpus_dor_cic_v1.json"
+tools/porte-cic.sh:104:src = "tools/tests/cic/corpus_dor_c
+… [1758 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git ls-files tools/porte-n2.sh tools/porte_n2.py reports/porte-n2.json reports/rapport-porte-n2.md reports/n2-porte-propre-142m.json reports/rapport-n2-porte-propre-142m.md reports/palier1-critere-v3.json reports/palier1-critere-v3.md 2>&1; echo '--- HEAD version of porte_n2.py vs workt … [298 caractères tronqués]`
+
+  ```
+reports/n2-porte-propre-142m.json
+reports/palier1-critere-v3.json
+reports/porte-n2.json
+reports/rapport-n2-porte-propre-142m.md
+reports/rapport-porte-n2.md
+tools/porte-n2.sh
+tools/porte_n2.py
+--- HEAD version of porte_n2.py vs worktree ---
+--- reports/porte-n2.json current ---
+{
+ "porte": "porte-n2",
+ "version": 1,
+ "date_utc": "2026-12-01T20:21:01+00:00",
+ "duree_s": 26.7,
+ "mode": "non-regression",
+ "commande": "tools/porte-n2.sh --json reports/porte-n2.json",
+ "checkpoint": {
+  "chemin": "work/n2ac/propre512-8k.pt",
+  "octets": 137248474,
+  "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+  "reference": true,
+  "sha256_attendu": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+  "sidecar": {
+   "modele": "drave-n0-rope",
+   "parametres": 34301224,
+   "corpus": "data/corpus_propre/train.txt",
+   "octets": 3244858,
+   "pas": 8000,
+   "seq": 512,
+   "lot": 8,
+   "lr": 0.0003,
+   "graine": 1,
+   "window": 512,
+   "positions": "rope",
+   "init": "work/n2j/base-wiki-45m.pt",
+   "perte_finale": 0.8525079488754272,
+   "ppl_val": 3.363862704237594,
+   "jetons_val": 32768,
+   "tetes": true,
+   "drvm": "work/n2ac/propre512-8k.drvm",
+   "sha25
+… [1252 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la work/porte-n2 2>&1; ls -la work/palier1-banc 2>&1 | head -40; echo '--- corpus propre files ---'; ls -la data/corpus_propre; cat reports/corpus-propre.json 2>&1 | head -100; echo '--- q28 sidecar ---'; cat work/nuit-26-11/q28.pt.json 2>&1 | head -80", "description": "Inventory N2 … [36 caractères tronqués]`
+
+  ```
+total 12
+drwxr-xr-x. 1 stephane stephane  122  1 déc 15:16 .
+drwxr-xr-x. 1 stephane stephane 7608 17 déc 08:49 ..
+-rw-r--r--. 1 stephane stephane 3411  1 déc 15:11 essai-chantier.json
+-rw-r--r--. 1 stephane stephane 3292  1 déc 15:09 essai-nominal.json
+-rw-r--r--. 1 stephane stephane 3733  1 déc 15:16 palier1-mesure.json
+drwxr-xr-x. 1 stephane stephane   48  1 déc 15:14 passe
+total 684
+drwxr-xr-x. 1 stephane stephane    264  1 déc 15:24 .
+drwxr-xr-x. 1 stephane stephane   7608 17 déc 08:49 ..
+-rw-r--r--. 1 stephane stephane   3664  1 déc 15:23 banc.log
+-rw-------. 1 stephane stephane  18167  1 déc 15:24 banc.py
+-rw-r--r--. 1 stephane stephane   1117  1 déc 15:07 banc-reference.log
+-rw-------. 1 stephane stephane   2222  1 déc 15:24 fix_unigramme.py
+-rw-------. 1 stephane stephane   7230  1 déc 15:16 merge.py
+-rw-r--r--. 1 stephane stephane  37448  1 déc 15:25 mesures.json
+-rw-r--r--. 1 stephane stephane  12800  1 déc 15:07 mesures-reference.json
+-rw-------. 1 stephane stephane   1996  1 déc 15:05 parite.py
+drwxr-xr-x. 1 stephane stephane    124  1 déc 15:59 __pycache__
+-rw-r--r--. 1 stephane stephane    978  1 déc 15:05 rejeu.py
+-rw-r--r--. 1 stephane stephane 591144  1 déc 15:00 v
+… [2695 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find . -path './.git' -prune -o -iname '*n2*' -print | sort | head -200; echo '--- grep test n2 in reports/docs ---'; grep -rn 'test_porte_n2\\|tests N2\\|tests.*porte-n2' reports docs tools 2>/dev/null | head -80", "description": "Find all N2-named files and test mentions"}`
+
+  ```
+./build/lib/tools/eval_n2_budget.py
+./build/lib/tools/eval_n2_propre.py
+./build/lib/tools/eval_n2.py
+./data/diabla/raw/diabla.en2fr.eval-filter
+./data/diabla/raw/diabla.en2fr.orig
+./data/diabla/raw/diabla.en2fr.ref
+./docs/pilotage/backlog/N2-distillation.md
+./docs/theorie/glossaire/entrees/qwen2-5-0-5b-instruct.md
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0ha1ydoyk1ud3yft6j59/0qbew88n21ddnwb6z1k3c569g.o
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0ha1ydoyk1ud3yft6j59/5n2jpy2bo43jkkdsmfcj45uep.o
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0ha1ydoyk1ud3yft6j59/6jigc2sfygf7kswn2b7k2dxtf.o
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0ha1ydoyk1ud3yft6j59/9z8ss1etar1nt9gd93n2i6gxo.o
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0ha1ydoyk1ud3yft6j59/dfg65cn2vxp5jozf8n5kqz3td.o
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0ha1ydoyk1ud3yft6j59/dsoivn2d0bcfpaqsfpuslw0w6.o
+./drave-core/target/debug/incremental/drave-0ch6ew45qonjn/s-hobgqicrtr-1tjtwv2-88zfr0h
+… [15997 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,180p' tools/porte-n2.sh; echo '--- test_n1_neural_rsn head (is this N2?) ---'; sed -n '1,80p' tools/tests/test_n1_neural_rsn.py; echo '--- test_rsn_noyau head ---'; sed -n '1,60p' tools/tests/test_rsn_noyau.py", "description": "Review gate usage and candidate N2 tests"}`
+
+  ```
+#!/bin/bash
+# porte-n2.sh — LA PORTE PROPRE DE N2 : la perplexité RoPE à 1 024 octets sur le corpus propre.
+#
+# POURQUOI CETTE PORTE EXISTE. N2 publie « 2,7856 de PPL sur `data/corpus_propre` à 1 024 octets,
+# contre un seuil de 2,5 » (reports/n2-porte-propre.json, reports/rapport-etat-n2.md). Ce chiffre
+# n'était rejoué par **aucune** porte : le mètre vit dans `work/` (gitignoré), et l'outil suivi
+# `tools/eval_n2_propre.py` mesure l'**ancienne** architecture (positions absolues) : sur le
+# checkpoint de la porte il rend **8,02** là où le mètre RoPE rend **2,7856** — 5 points de PPL
+# d'écart pour un mètre qui ne mesure pas la même chose (`load_state_dict(strict=False)` charge
+# les 127 tenseurs sans rien signaler, et applique une table de positions jamais apprise).
+# Une porte qui utiliserait `eval_n2_propre.py` conclurait à une catastrophe au lieu d'un manque
+# de 0,29. Cette porte appelle donc **`work/n2ac/eval_longueurs.py --rope`**, pas l'outil suivi.
+#
+# CE QU'ELLE MESURE (une exécution = 4 appels au mètre ; 27 s mesurées pour la référence,
+# 39 s pour le 73 M du palier 1) :
+#   1. identité du checkpoint : sha256 épinglé + sidecar (paramètres, window, positions, corpus) ;
+# 
+… [11674 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,260p' tools/banc_palier1_critere.py", "description": "Read v2 bench metric definitions"}`
+
+  ```
+#!/usr/bin/env python3
+"""banc_palier1_critere.py — le critère du palier 1 réécrit (v2) et mesuré sur le 142 M q28.
+
+POURQUOI. Le critère du palier 1 disait « 50 octets cohérents sur 3 prompts ; répétition
+≤ 3 » ([docs/pilotage/natif-plan.md]). Le banc du 2026-12-01 a montré qu'il ne mesure pas
+ce qu'on croit : à 50 octets, « répétition ≤ 3 » est satisfait par du bruit, 50 octets ne
+contiennent qu'un cycle, le décodage n'est pas nommé et la cohérence n'est pas définie.
+Ce banc **pré-enregistre** un critère v2, puis le mesure sur :
+  - le **candidat 142 M** (`work/nuit-26-11/q28.pt`, 141 935 400 paramètres, 100 000 pas,
+    PPL val 2,760 sur `data/wiki_mix/propre/val.txt`) ;
+  - le **palier 1** 73 M (`work/n2ac/mix1024-100m-palier1.pt`, PPL 3,021) ;
+  - la **référence** 34 M (`work/n2ac/mix1024-60k.pt`, PPL 2,404) ;
+  - deux **contrôles négatifs** : poids au hasard (même architecture que q28) et unigramme
+    d'octets du corpus (aucune structure).
+
+LE CRITÈRE v2 (pré-enregistré avant la mesure) — décodage **top-40 / T = 0,5** (graine
+1 234), **3 prompts** fixes, **200 octets** générés par prompt :
+  1. **UTF-8** : 3/3 sorties strictes, 0 octet invalide ;
+  2. **mots** : mots pleins 
+… [9592 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat work/n2-clean-nuit/critere_seeds.py; echo '--- critere-seeds.json ---'; cat reports/palier1-critere-seeds.json; echo '--- v2 report key results ---'; grep -n 'seeds\\|graine\\|q28\\|73 M\\|34 M\\|0,50\\|ciment\\|boucle' reports/rapport-palier1-critere.md | head -120", "description": … [43 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""critere_seeds.py — robustnesse exploratoire du critère v2 : 3 graines, top-40/0,5, q28 et 73 M."""
+import json, pathlib, sys
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+import tools.banc_palier1_critere as bc
+bc.VOCAB_V14 = bc.charger_vocab_v14()
+bc.VOCAB_50K = bc.charger_vocab_50k(RACINE / "work/palier1-banc/vocab50k.json")
+analyseur = bc.bl.Heuristique()
+out = {"seeds": [1234, 7, 42], "regime": "top40_0.5", "n": 200, "modeles": {}}
+for nom in ("q28_142m", "palier1_73m"):
+    m, cfg, _ = bc.charger_modele(bc.MODELES[nom]["pt"], "cuda")
+    out["modeles"][nom] = {}
+    for g in out["seeds"]:
+        lignes = []
+        for prompt in bc.PROMPTS:
+            gen = bc.generer(m, prompt, 200, 40, 0.5, g)
+            m200 = bc.mesurer_gen(gen, analyseur)
+            m200.update({"prompt": prompt})
+            lignes.append(m200)
+        ag = bc.agreger(lignes)
+        out["modeles"][nom][str(g)] = {"agregat": {k: ag[k] for k in (
+            "mots_valides_v14_generation", "boucles", "repetition_trigrammes_generation_max",
+            "ciment", "sorties_avec_gv")}, "jugement": bc.juger(ag)}
+        print(nom, g, out["mode
+… [11394 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git ls-files | grep -i 'n2\\|porte' | head -100; echo '--- .gitignore ---'; cat .gitignore; echo '--- work/n2ac inventory names only ---'; ls work/n2ac | tr '\\n' ' ' | fold -sw 160 | head -80", "description": "Check tracked N2 files and n2ac inventory"}`
+
+  ```
+docs/methode/portes.md
+docs/pilotage/backlog/A8.0-portes-ppl.md
+docs/pilotage/backlog/N2-distillation.md
+docs/schemas/natif-portes.svg
+docs/schemas/pensee-portefeuille.svg
+docs/theorie/glossaire/entrees/porte-de-correction.md
+docs/theorie/glossaire/entrees/porte-de-format.md
+docs/theorie/glossaire/entrees/porte-drave.md
+docs/theorie/glossaire/entrees/porte.md
+docs/theorie/glossaire/entrees/qwen2-5-0-5b-instruct.md
+docs/theorie/synthese/03-les-modes-et-les-portes.md
+docs/theorie/synthese/schemas/portes.svg
+journal/2026-09-30/portes.md
+journal/2026-10-01/portes.md
+journal/2026-10-02/portes.md
+journal/2026-10-03/portes.md
+journal/2026-10-04/portes.md
+journal/2026-10-05/portes.md
+journal/2026-10-07/portes.md
+journal/2026-10-08/portes.md
+journal/2026-10-09/portes.md
+journal/2026-10-10/portes.md
+journal/2026-10-11/portes.md
+journal/2026-10-12/portes.md
+journal/2026-10-13/portes.md
+journal/2026-10-14/portes.md
+journal/2026-10-15/portes.md
+journal/2026-10-16/portes.md
+journal/2026-10-17/portes.md
+journal/2026-10-21/portes.md
+journal/2026-10-24/portes.md
+journal/2026-10-25/portes.md
+journal/2026-10-26/portes.md
+journal/2026-10-27/portes.md
+journal/2026-10-29/portes.md
+journal/2026-10-30/por
+… [8773 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+- **bash** `{"command": "~/gpu-env/bin/python - <<'PY'\nimport torch\nfor p in ['work/nuit-26-11/q28.pt','work/n2-clean-nuit/142m_rope_8k.pt','work/n2ac/mix1024-100m-palier1.pt','work/n2ac/mix1024-60k.pt']:\n    ck=torch.load(p,map_location='cpu',weights_only=False)\n    print(p, ck.get('config'))\nPY\necho '-- … [241 caractères tronqués]`
+
+  ```
+work/nuit-26-11/q28.pt {'vocab': 256, 'd_model': 896, 'n_blocks': 6, 'n_heads': 4, 'expert_hidden': 896, 'n_experts': 8, 'top_k': 2, 'kwta': 0.25, 'window': 256, 'max_pos': 2048, 'thought_steps': 2, 'early_blocks': (1, 3, 5), 'rsn_dim': 120}
+work/n2-clean-nuit/142m_rope_8k.pt {'vocab': 256, 'd_model': 896, 'n_blocks': 6, 'n_heads': 4, 'expert_hidden': 896, 'n_experts': 8, 'top_k': 2, 'kwta': 0.25, 'window': 512, 'max_pos': 2048, 'thought_steps': 2, 'early_blocks': (1, 3, 5), 'rsn_dim': 120}
+work/n2ac/mix1024-100m-palier1.pt {'vocab': 256, 'd_model': 640, 'n_blocks': 6, 'n_heads': 4, 'expert_hidden': 640, 'n_experts': 8, 'top_k': 2, 'kwta': 0.25, 'window': 256, 'max_pos': 2048, 'thought_steps': 2, 'early_blocks': (1, 3, 5), 'rsn_dim': 120}
+work/n2ac/mix1024-60k.pt {'vocab': 256, 'd_model': 384, 'n_blocks': 6, 'n_heads': 4, 'expert_hidden': 512, 'n_experts': 8, 'top_k': 2, 'kwta': 0.25, 'window': 1024, 'max_pos': 2048, 'thought_steps': 2, 'early_blocks': (1, 3, 5), 'rsn_dim': 120}
+--- rope_model head ---
+#!/usr/bin/env python3
+"""rope_model.py — la variante **positions relatives** du modèle natif (R1.1/R1.2).
+
+Le modèle de `tools/native_model.py` ajoute une **position apprise absolue
+… [6670 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn 'palier1\\|palier 1\\|critère.*v3\\|critere-v3' reports/README.md reports/INDEX.md 2>/dev/null | head -40; echo '--- rapport-etat-n2.md head ---'; sed -n '1,80p' reports/rapport-etat-n2.md; echo '--- existing v4? ---'; ls -la reports/*v4* 2>&1", "description": "Check documentat … [38 caractères tronqués]`
+
+  ```
+reports/README.md:63:| [`rapport-n2-porte-propre-142m.md`](rapport-n2-porte-propre-142m.md) | **N2** — la **porte propre** au **142 M q28** : **2,6835** val (test 2,7368), reste **0,1835** ; contrôles 15/12 : **aléatoire 2,9612**, **lr 2e-4 2,8170**, 34 M lr 1e-4 2,7551, 73 M aléatoire 2,8533, 73 M palier 1 2,9303 |
+reports/README.md:66:| [`rapport-palier1-critere-v3.md`](rapport-palier1-critere-v3.md) | **N** — critère palier 1 **v3** pré-enregistré : **q28 PASSE 2/3 graines** (1234, 7 ; 42 : 1 boucle), **73 M/34 M refusés 0/3**, contrôles refusés |
+reports/README.md:68:| [`rapport-palier1-critere.md`](rapport-palier1-critere.md) | **N** — le critère du palier 1 réécrit (**v2** pré-enregistré) : **q28 142 M refusé d'une règle** (boucle 8 o, 1/3 sorties), **73 M de deux**, **34 M de trois** ; robustesse 3 graines : **q28 2/3**, 73 M 1/3 ; contrôles refusés ; q28 V14 **0,681**, ciment **0,595** |
+reports/INDEX.md:25:| [rapport-100m-palier1.md](rapport-100m-palier1.md) | Le 100 M sur le palier 1 (3,44 Go) — le test de la donnée |
+reports/INDEX.md:27:| [rapport-150m-nuit.md](rapport-150m-nuit.md) | Le palier 1 : deux 142 M, deux corpus, 110 000 pas — v1 garde la PPL, v2 gagne l'échant
+… [8368 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-pin de la porte N2 sur le 142 M q28 (2,6835) et archive 2,7856
+
+- **bash** `{"command": "cp tools/porte_n2.py work/n2-repin/porte_n2.py.avant; cp tools/porte-n2.sh work/n2-repin/porte-n2.sh.avant; echo sauvegarde-ok", "description": "Backup gate files before editing"}`
+
+  ```
+sauvegarde-ok
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "\"\"\"porte_n2.py — le corps de `tools/porte-n2.sh` (mesure, contrôles, verdict, JSON).\n\nCe fichier ne porte **pas** la documentation d'usage : elle est dans `tools/porte-n2.sh`, qui est\nl'entrée de  … [1658 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "# — la référence épinglée (le checkpoint de la porte publiée, 03/11 02:01) —\nREF_PT = \"work/n2ac/propre512-8k.pt\"\nREF_SHA = \"37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc\"\nREF_ … [1748 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "LIMITES = [\n    \"PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).\",\n    \"2,7856 est le meilleur de quatre longueurs choisi sur la validation ; le test … [2091 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "grep -n 'REF_\\|a\\.point\\|reference\\|version\\|archive' tools/porte_n2.py", "description": "Locate remaining reference usages in gate body"}`
+
+  ```
+11:(`work/n2ac/propre512-8k.pt`, 34 M) est conservé comme **archive** et rejouable par `--archive`.
+38:REF_PT = "work/n2-clean-nuit/142m_rope_8k.pt"
+39:REF_SHA = "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f"
+40:REF_OCTETS = 567785178
+41:REF_PARAMS = 141935400
+42:REF_WINDOW = 512
+43:REF_POSITIONS = "rope"
+44:REF_CORPUS = "data/corpus_propre/train.txt"
+45:REF_VAL_1024 = 2.6835          # repin : reports/n2-porte-propre-142m.json
+46:REF_TEST_1024 = 2.7368         # repin ; informatif
+49:# — la référence archivée (porte publiée du 03/11 02:01, conservée pour l'archive et --archive) —
+84:    "L'archive 2,7856 (34 M, lr 3e-4) reste rejouable via --archive ; elle ne définit plus la référence active.",
+88:def reference(nom: str = "active") -> dict:
+89:    """La référence active (142 M q28, 2,6835) ou l'archive (34 M, 2,7856)."""
+90:    if nom == "archive":
+92:            "nom": "archive", "pt": ARCHIVE_PT, "sha256": ARCHIVE_SHA,
+99:        "nom": "active", "pt": REF_PT, "sha256": REF_SHA,
+100:        "octets": REF_OCTETS, "params": REF_PARAMS,
+101:        "window": REF_WINDOW, "positions": REF_POSITIONS,
+102:        "corpus": REF_CORPUS, "val": REF_VAL_1024,
+103:      
+… [1833 caractères tronqués]
+  ```
+

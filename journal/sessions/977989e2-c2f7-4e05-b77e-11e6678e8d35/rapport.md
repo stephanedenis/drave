@@ -9,10 +9,10 @@
 | Début | 2026-12-17 08:46 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 14 |
-| Appels d'outils | 29 |
+| Messages | 16 |
+| Appels d'outils | 34 |
 | Fichiers touchés | 0 |
-| Commandes | 27 |
+| Commandes | 32 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome, borné … [3831 caractères tronqués]
 
-*29 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - bash — List corpus and data directories
 - bash — Inspect N1 neural RSN module API
@@ -41,11 +41,11 @@
 - bash — Inspect JSON French text availability
 - bash — Inspect corpus sizes and line format
 - bash — Check jw languages and corpus_fr_val nature
-- … et 14 autres
+- … et 19 autres
 
 **Synthèse produite :**
 
-⏵ Je teste l'extraction wiki et le volume de test_externe hors-source.
+⏵ Je mesure le coût du scan wiki et les paragraphes uniques réutilisables.
 
 ## 3. Travail accompli
 
@@ -83,6 +83,11 @@
 - **T1** Read contamination note about corpus_fr_val
 - **T1** Parse wiki propre val and benchmark yield
 - **T1** Inspect corpus_fr_val candidate sentences quality
+- **T1** Compute paragraph overlap matrix for literature sources
+- **T1** Verify wiki articles.txt line pattern globally
+- **T1** Check propre val header lines
+- **T1** Benchmark full wiki scan and selection yields
+- **T1** Check literature unique paragraphs and CPU load
 
 ## 4. Mesures et résultats marquants
 

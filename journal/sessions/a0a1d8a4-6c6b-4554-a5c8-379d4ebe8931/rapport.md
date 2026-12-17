@@ -7,12 +7,12 @@
 | Identifiant | `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 14 |
-| Appels d'outils | 21 |
-| Fichiers touchés | 0 |
-| Commandes | 14 |
+| Messages | 27 |
+| Appels d'outils | 43 |
+| Fichiers touchés | 4 |
+| Commandes | 23 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4112 caractères tronqués]
 
-*21 appels d'outils.* Actions notables :
+*43 appels d'outils.* Actions notables :
 
 - todo_write
 - read
@@ -41,11 +41,11 @@
 - bash — Run baseline 3-level and holdout tests
 - bash — Check RSN corps validation and known roles usage
 - bash — Preview natural test sample
-- … et 3 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ Lecture des règles de contexte RSN et de l'interface N2
+⏵ Mesure GPU du N1Neural sur 61 phrases réelles et 30 naturelles
 
 ## 3. Travail accompli
 
@@ -53,6 +53,10 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py` | 1 | 6 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -70,6 +74,15 @@
 - **T1** Check for empty fields in reference predications
 - **T1** Inspect final eval chain script and timing
 - **T1** Check active GPU processes before measurement
+- **T1** Run new adapter tests and existing model tests
+- **T1** Smoke test adapter CLI in degraded mode
+- **T1** Rerun new adapter tests
+- **T1** Rerun adapter tests after source_id fix
+- **T1** Rerun adapter tests after empreinte fix
+- **T1** Rerun adapter tests after sid fix
+- **T1** Rerun adapter tests after chain variable fix
+- **T1** Create measurement output directory
+- **T1** Run GPU measurements with max_octets 160
 
 ## 4. Mesures et résultats marquants
 

@@ -7,12 +7,12 @@
 | Identifiant | `156d7dd6-3c5a-4342-9437-d37d338a0883` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:45 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 9 |
-| Appels d'outils | 25 |
+| Messages | 12 |
+| Appels d'outils | 27 |
 | Fichiers touchés | 0 |
-| Commandes | 6 |
+| Commandes | 8 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A … [4088 caractères tronqués]
 
-*25 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - bash — Check git status and branch
 - read
@@ -34,10 +34,12 @@
 - bash — Inspect drave CLI options
 - bash — Time one DRVM forward call
 - bash — Test 6-format features and DRVM latency
+- bash — Explore capacities and morpion position buckets
+- bash — Test morpion buckets with JSON fingerprint
 
 **Synthèse produite :**
 
-⏵ Test rapide des features de format et latence DRVM
+⏵ Inspection de la structure d'état morpion et test des buckets
 
 ## 3. Travail accompli
 
@@ -54,10 +56,13 @@
 - **T1** Inspect drave CLI options
 - **T1** Time one DRVM forward call
 - **T1** Test 6-format features and DRVM latency
+- **T1** Explore capacities and morpion position buckets
+- **T1** Test morpion buckets with JSON fingerprint
 
 ## 5. Erreurs rencontrées
 
-1 sorties en erreur ou divergentes. Les premières :
+2 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : thread 'main' (589314) panicked at src/main.rs:827:35: ouverture du GGUF: Os { code: 2, kind: NotFound, message: "No such file or directory" } note: run with `RUST_BACKTRACE=1` environment variable to
+- **T1** : {  "schema": "drave.capacites",  "version": 1,  "capacites": [   {    "id": "morpion.jouer",    "domaine": "morpion",    "verbe": "jouer",    "synonymes": ["placer", "coup", "play", "joue"],    "cible
 

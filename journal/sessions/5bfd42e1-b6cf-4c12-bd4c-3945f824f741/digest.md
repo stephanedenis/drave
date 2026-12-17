@@ -23126,3 +23126,381 @@ ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
 ⏵ Vérification du dépôt Panini pour D et du composant T0 des budgets
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git -C ../Panini status --short 2>/dev/null | head -10; git -C ../Panini log --oneline -2 2>/dev/null; echo \"--- roadmap D ---\"; grep -n \"| \\*\\*D —\\|D —\" docs/pilotage/roadmap.md | head -5; echo \"--- docs/methode plus gros ---\ … [408 caractères tronqués]`
+
+  ```
+M .env
+ M .env.example
+ m modules/core/filesystem
+ m modules/core/knowledge
+ m modules/core/semantic
+ m modules/data/attribution
+ m modules/data/ingestion
+ m modules/missions/autonomous
+ m modules/ontowave
+ m modules/orchestration/cloud
+2f9860f3 docs(archive): research publié — tag, branche et pointeur parent dans l'index
+9fb25faa chore(submodule): bump research — archive de 50 092 fichiers
+--- roadmap D ---
+58:| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81,2 Go, **8 Ko 0**) ; **PDF** (1 927 doc., 322 Mo) ; **documents** (3 384 doc., 8 Ko 2,07 %) ; **OCR** (20 livres, 8 Ko 0 ; [CEGEP](../theorie/glossaire/entrees/cegep.md) 91 scans, 60 doc.) ; **genres** ; **3/4 traductions restantes** vérifiées (Métamorphose DE, Orgueil DE, Frankenstein DE ; candidates sous `work/`) ([fiche](../../reports/rapport-livres-traductions-restantes.md)) | **l'OCR est clos** (seuil 50) ; **intégrer les 3 candidats DE dans `data/`** (propriétaire) ; **Dracula FR bloquée** (aucune source libre) ; Les Misérables et Vingt mille lieues |
+--- docs/methode plus
+… [845 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration des instructions N4 et préparation des expériences restantes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls work/n4-sft-142m | grep -E \"\\.py$|\\.sh$\"; python3 - <<'PY'\nimport json,collections,re\nfor f in ['work/n4-sft-142m/consignes_train_regles23.jsonl','work/n4-sft-142m/eval_regles_tenues_mots_tenus.jsonl','work/n4-sft-142m/eval_re … [538 caractères tronqués]`
+
+  ```
+chaine.sh
+chaine-split-regles.sh
+chaine-terminateur.sh
+eval_consignes.py
+eval_split.py
+lancer-fin-matin.sh
+== work/n4-sft-142m/consignes_train_regles23.jsonl 1000
+ motifs [('Répète :', 500), ('Écris deux fois :', 500)]
+ ex [{'q': 'Répète : canard', 'r': 'canard'}, {'q': 'Écris deux fois : mouton', 'r': 'mouton mouton'}, {'q': 'Répète : frère', 'r': 'frère'}]
+== work/n4-sft-142m/eval_regles_tenues_mots_tenus.jsonl 20
+ motifs [('Mets en majuscules :', 10), ('Mets en minuscules :', 10)]
+ ex [{'q': 'Mets en majuscules : désert', 'r': 'DÉSERT'}, {'q': 'Mets en minuscules : DÉSERT', 'r': 'désert'}, {'q': 'Mets en minuscules : ÎLE', 'r': 'île'}]
+== work/n4-sft-142m/eval_regles_vues_mots_tenus.jsonl 20
+ motifs [('Écris deux fois :', 10), ('Répète :', 10)]
+ ex [{'q': 'Écris deux fois : tour', 'r': 'tour tour'}, {'q': 'Répète : forêt', 'r': 'forêt'}, {'q': 'Écris deux fois : neige', 'r': 'neige neige'}]
+== work/n4-sft-142m/consignes_inedites.jsonl 20
+ motifs [('Mets entre crochets :', 10), ('Écris trois fois :', 10)]
+ ex [{'q': 'Mets entre crochets : canard', 'r': '[canard]', 'regle': 'crochets'}, {'q': 'Écris trois fois : canard', 'r': 'canard canard canard', 'regle': 'trois_fois'}, {'q': '
+… [4530 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des cibles `Panini/data` pour l’intégration D (sans modification)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; for d in metamorphosis pride_prejudice frankenstein dracula; do echo \"== $d\"; ls -l ../Panini/data/gutenberg_multilingual_verified/$d 2>/dev/null; done; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('../Panini/data/gutenberg_ … [298 caractères tronqués]`
+
+  ```
+== metamorphosis
+total 932
+-rw-r--r--. 1 stephane stephane 809302 27 jan  2026 metamorphosis_de.txt
+-rw-r--r--. 1 stephane stephane 142017 27 jan  2026 metamorphosis_en.txt
+== pride_prejudice
+total 1428
+-rw-r--r--. 1 stephane stephane 705378 27 jan  2026 pride_prejudice_de.txt
+-rw-r--r--. 1 stephane stephane 752583 27 jan  2026 pride_prejudice_en.txt
+== frankenstein
+total 412
+-rw-r--r--. 1 stephane stephane 421633 27 jan  2026 frankenstein_en.txt
+== dracula
+total 940
+-rw-r--r--. 1 stephane stephane 870683 27 jan  2026 dracula_en.txt
+-rw-r--r--. 1 stephane stephane  87871 27 jan  2026 dracula_fr.txt
+meta type <class 'dict'> ['collection_summary', 'works']
+{
+  "collection_summary": {
+    "total_works": 6,
+    "total_characters": 4920169,
+    "languages": [
+      "en",
+      "fr",
+      "de"
+    ]
+  },
+  "works": {
+    "alice_wonderland": {
+      "title": "Alice's Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "original_lang": "en",
+      "versions": {
+        "en": {
+          "gutenberg_id": "11",
+          "url": "https://www.gutenberg.org/files/11/11-0.txt",
+          "file_path": "data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_en.txt",
+ 
+… [963 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du brief N6.6f (preuve/v14) et N6.7 (OCR français)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '100,175p' reports/rapport-rsn-blocs.md; echo \"--- rsn_blocs API ---\"; grep -n \"def \\|bloc_preuve\\|preuve\\|v14\\|chef\" tools/rsn_blocs.py | head -50; echo \"--- bloc_preuve ---\"; head -80 tools/bloc_preuve.py; echo \"--- … [318 caractères tronqués]`
+
+  ```
+pg2Arm72RqWIC/61h9o3tel/viJnYvu3E8xJEA5EhoMbc80TWHK2TBAmlp9qnz4jPO6DHumXX3daNRBjD0YJqv1OAJ3SqHZ2jK0M1zu3hx0cKBBUthjZl8s366ZzfjSXfsw97BhCAOEGJI4c79y54rehwrbXqvqiGfl5b4mx53sHpsKSbj+6MCu8PorXNdwKGJKiZdkBcoiK8/6CsqxWpyItjcHduqhEANAUF/AIJMovlXYzJVP9AWkt5ySp0BErtLaC9OKNWUs82lK8lASKigcgO0dNODSDM6x0QSBEIY2xRTrtVtpGOf6f3wiGB5OZa/PBqyhQ6hjlKzPSmcSIYZuKOp1pW1jIpEwpBjlk+g3NxPZuxTM4S8laNm1DEO15E+XBNDnak3Rc/4EEKg44tFb6WEVq1cvSBGFs9kJgIElWbKDZt5M2CcDoXeB8EWiE1TOoGEb2OsOJUzjgLdNHb/gDVVBGlsLotzdOeqHTlM9O+8lHKXuZA5thYniuwjCLwcGwzK4oGCAKHi6XD4Rsvts5kcrgbMT9w/m7J3IHSSKEc+e++tLgENGDxUgnBKIix4ApwYYhC9xA6YCAxJ00HR3TPTUkbDezYrX6NypMj3t3Xg70rE/N+ofoyhmvroXtW6MV1ykx3kvTHFYOv0IyaHHjW4Z/bwE3zqlgbaiEfn77F8yUEfA3qOEKehZMIisln1AzmADDAAT/5jbVCg/sTC9XUsnFA3HgP+V+LUO8ugB9zvnXqXvPgBb9dez/j95+g2RFLub1xLZ/xjShj6GRBVezmjtjsuSeue9wnlCFeKi9gslo3begrEbef86FNtT/PwjRu7YZndZa2p7+oJRdNAOPMwoQ2fI0nfv4tFli6/0XGBhlgxbgJG6W2DUBGiz6CBcgzF8BA5hElj0AIHsFe+PbcuE3Mxe/ioqo/CeZeQ4WiuMMMCmS4fkIZlCHr64ghUqkEI02DigU1u3H94WO8HIZeLtB/s8GLvyf+QV/9Dh5Kf85RtreQjHGINOmAsviG7NqKPWM77OJwHaTvKTBe/a2iofPq17+q18zGiMP2KU+3bDbJ6iKUmljlFmWHoQZ0eRWIt3JscqxGObn/33NHy0ZgGGGibDRYLLSzFUspx0JVKpvqMSkUnftmfcZBlNAJdBKg1riuUxnPSiQ6MZuqd1dEz0OHz1r2gzyG6+CfikZFW7G
+… [48730 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture d’AGENTS.md pour réduire le budget de contexte sans perdre de règle
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md", "limit": 160}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md</path>
+<type>file</type>
+<content>
+1: # Directives de l'agent — Drave
+2: 
+3: > **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+4: 
+5: > **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+6: > **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+7: > (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+8: > [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+9: 
+10: ## 1. La vision (l'essentiel)
+11: 
+12: **Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+13: réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable
+… [9309 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réduction d’AGENTS.md sous 1 200 mots sans retirer de règle
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md", "old_string": "> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le\n> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/me … [643 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md", "old_string": "Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche … [412 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md has been updated successfully.
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Exploration d’une piste N4.9/N4.10 : règles inédites avec démonstration (few-shot) vs zéro-shot
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,collections,re\nfor f in ['data/consignes_train.jsonl','data/consignes_val.jsonl']:\n    rows=[json.loads(l) for l in open(f)]\n    motifs=collections.Counter(' '.join(r['q'].split()[:-1]) for r in rows)\n … [347 caractères tronqués]`
+
+  ```
+data/consignes_train.jsonl 2000 [('Répète :', 500), ('Mets en majuscules :', 500), ('Écris deux fois :', 500), ('Mets en minuscules :', 500)]
+ ex [{'q': 'Répète : canard', 'r': 'canard'}, {'q': 'Mets en majuscules : lait', 'r': 'LAIT'}, {'q': 'Écris deux fois : mouton', 'r': 'mouton mouton'}]
+data/consignes_val.jsonl 40 [('Écris deux fois :', 10), ('Mets en majuscules :', 10), ('Répète :', 10), ('Mets en minuscules :', 10)]
+ ex [{'q': 'Écris deux fois : tour', 'r': 'tour tour'}, {'q': 'Mets en majuscules : désert', 'r': 'DÉSERT'}, {'q': 'Répète : forêt', 'r': 'forêt'}]
+chaine-split-regles.sh
+consignes_train_regles23.jsonl
+eval-q28-termin-bis.json
+eval-q28-termin-bis.log
+eval-q28-termin.json
+eval-q28-termin.log
+eval_regles_tenues_mots_tenus.jsonl
+eval_regles_tenues_mots_vus.jsonl
+eval_regles_vues_mots_tenus.jsonl
+eval_regles_vues_mots_vus.jsonl
+eval-split-base.json
+eval-split-base.log
+eval-split-regles23.json
+eval-split-regles23.log
+eval-split-toutes.json
+eval-split-toutes.log
+q28-sft-regles23.pt
+sft-regles23.log
+{
+ "modele": "work/n4-sft-142m/q28-sft-regles23.pt",
+ "parametres": 141935400,
+ "jeux": {
+  "tenues_mots_tenus": {
+   "n": 20,
+   "prefixe": "0/20",
+   "exact": "0/20",
+   
+… [2308 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide N4 few-shot sur règles inédites (q28-sft-termin, règles tenues) sur GPU libre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; cat > work/n4-sft-142m/eval_fewshot.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"eval_fewshot.py — N4.9/N4.10 : règle inédite / tenue avec 0 ou 1 démonstration.\"\"\"\n … [3164 caractères tronqués]`
+
+  ```
+=== work/n4-sft-142m/q28-sft-termin.pt
+[inedites 0shot] préfixe 0/20 · exact 0/20
+[inedites 1shot] préfixe 0/20 · exact 0/20
+[tenues 0shot] préfixe 16/20 · exact 16/20
+[tenues 1shot] préfixe 2/20 · exact 2/20
+=== work/n4-sft-142m/q28-sft-regles23.pt
+[inedites 0shot] préfixe 0/20 · exact 0/20
+[inedites 1shot] préfixe 0/20 · exact 0/20
+[tenues 0shot] préfixe 0/20 · exact 0/20
+[tenues 1shot] préfixe 0/20 · exact 0/20
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 1 de subagents et préparation de la vague 2
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [inactive] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [inactive] — N1 surface encodeur décodeur miroir
+46f533fc-1d37-4deb-94a3-cbc6b94f1a03 [running] — Décodage structuré RSN1
+a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [running] — Adaptateur N1Neural + repli
+977989e2-c2f7-4e05-b77e-11e6678e8d35 [running] — Corpus naturel 10x divers
+ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
+  ```
+
+### 🤖 Assistant
+
+⏵ Test N4 d’analogie de règles : entraîner avec parenthèses/guillemets/quatre fois pour viser crochets/trois fois
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,random,pathlib\nrows=[json.loads(l) for l in open('data/consignes_train.jsonl')]\nmots=[]\nfor r in rows:\n    w=r['q'].split(':',1)[1].strip()\n    if w not in mots: mots.append(w)\nprint('mots',len(mots) … [2003 caractères tronqués]`
+
+  ```
+mots 98 ['canard', 'lait', 'mouton', 'frère', 'pain']
+train analogie 882
+sft analogie800 code=1 ModuleNotFoundError: No module named 'tools'
+sft analogie1600 code=1 ModuleNotFoundError: No module named 'tools'
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_fewshot.py", line 52, in <module>
+    if __name__=="__main__": main()
+                             ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_fewshot.py", line 35, in main
+    a=ap.parse_args(); m,cfg=charger(a.modele,a.device); res={"modele":a.modele,"jeux":{}}
+                             ~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/generer_natif.py", line 21, in charger
+    ck = torch.load(chemin, map_location="cpu", weights_only=False)
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/serialization.py", line 1530, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/serialization.py", line 795, in _open_file_like
+    return _open_file(name_or_bu
+… [1612 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de l’expérience N4 analogie avec PYTHONPATH
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; export PYTHONPATH=.; for cfg in \"analogie800 800 1e-4\" \"analogie1600 1600 1e-4\"; do set -- $cfg; NOM=$1; PAS=$2; LR=$3; CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-sft … [619 caractères tronqués]`

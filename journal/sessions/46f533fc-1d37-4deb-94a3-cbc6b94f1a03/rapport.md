@@ -9,10 +9,10 @@
 | Début | 2026-12-17 08:46 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 12 |
-| Appels d'outils | 12 |
+| Messages | 14 |
+| Appels d'outils | 15 |
 | Fichiers touchés | 0 |
-| Commandes | 10 |
+| Commandes | 13 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [3168 caractères tronqués]
 
-*12 appels d'outils.* Actions notables :
+*15 appels d'outils.* Actions notables :
 
 - bash — List tools, checkpoints, and datasets
 - bash — Check GPU availability and torch environment
@@ -38,6 +38,9 @@
 - bash — Inspect checkpoint configs on CPU
 - bash — Run baseline greedy evaluation on reel64
 - bash — Benchmark model forward at various batch sizes
+- bash — Check test environment and imports
+- bash — Look for existing N1 RSN tests
+- bash — Inspect test script conventions
 
 **Synthèse produite :**
 
@@ -62,6 +65,9 @@
 - **T1** Inspect checkpoint configs on CPU
 - **T1** Run baseline greedy evaluation on reel64
 - **T1** Benchmark model forward at various batch sizes
+- **T1** Check test environment and imports
+- **T1** Look for existing N1 RSN tests
+- **T1** Inspect test script conventions
 
 ## 4. Mesures et résultats marquants
 

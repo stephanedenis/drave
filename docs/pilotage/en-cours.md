@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-17, 08 h 50 HNE (**programme I** 10 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 099 f. / 1 583 JSON**)**
+**Mis à jour : 2026-12-17, 08 h 55 HNE (**programme I** 10 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 100 f. / 1 583 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -36,11 +36,11 @@
 
 - **Id** : `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — [`plan.md`](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md).
 - **Rôle** : **Programme I** — formats, actions, interactions, socle sémantique neutre (Panini-FS).
-- **Plan** : charte [`programme-i.md`](programme-i.md) · plan [`plan-interactions.md`](plan-interactions.md) · 12 fiches I01–I12.
+- **Plan** : charte [`programme-i.md`](programme-i.md) · plan [`plan-interactions.md`](plan-interactions.md).
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; [synthèse vague 2](../../reports/rapport-vague2-programme-i.md).
+- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A305 file exécution 0600 ; [synthèse vague 2](../../reports/rapport-vague2-programme-i.md).
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
 - **Prochaine action** : journée 17/12 — clôturer I09 (drave-n0 numpy/DRVM, A/B) et I12 (comptes, verrou sessions, adaptateurs), durcissements, clôture 17 h.
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
@@ -107,7 +107,7 @@
 |---|---|---|
 | portes | **112** (dont les portes I01–I12 + robustesse I07 + parité I10b 16/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1099** / **1583** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **1100** / **1583** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **155** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
