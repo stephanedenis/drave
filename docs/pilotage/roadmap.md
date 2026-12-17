@@ -384,7 +384,7 @@ poids ; confondre coût d'exécution et coût de stockage.
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
 
-- **non bloqué, à faire** : **A6.2** (routage appris avec le flux ; flux experts/frontières/HC mesurés) ; **N** (le palier 1, la porte propre) ;
+- **non bloqué, à faire** : **A6.2** (routage appris avec le flux ; flux experts/frontières/HC mesurés) ; **Interlingua sémantique** (6 chantiers, vagues 1–2 livrées : C1 typé, C2 contrats, C3 corpus/gold, C4 baseline native, C5 Panini hub, C6 boucle vérification ; [plan](interlingua-6-chantiers.md) · [synthèse](../../reports/rapport-interlingua-synthese.md)) ; **N** (le palier 1, la porte propre) ;
   **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
   **L** (la pragmatique, r353) ;
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;

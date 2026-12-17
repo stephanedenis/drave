@@ -7,12 +7,12 @@
 | Identifiant | `e00180d0-7a7e-4760-bc6a-d7679efb196e` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 17:23 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 9 |
-| Appels d'outils | 12 |
-| Fichiers touchés | 0 |
-| Commandes | 6 |
+| Messages | 16 |
+| Appels d'outils | 20 |
+| Fichiers touchés | 1 |
+| Commandes | 13 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **I-9 — audit/p … [2864 caractères tronqués]
 
-*12 appels d'outils.* Actions notables :
+*20 appels d'outils.* Actions notables :
 
 - bash — List interaction modules and tests
 - bash — Extract public APIs from target modules
@@ -34,10 +34,18 @@
 - bash — Inspect action interpreter and commun helpers
 - bash — Read Socle init and contrats validation
 - bash — Probe capacities and corpus actions
+- bash — Read hashing, contracts, json strict
+- bash — Read semantic corpus and trace construction
+- bash — Fuzz probe modules for crashes and leaks
+- bash — Probe corpus, panini, contracts, boucle cycle
+- bash — Inspect state helper for execution
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py`
+- bash — Run property test suite verbosely
+- … et 1 autres
 
 **Synthèse produite :**
 
-⏵ Checking Socle setup and existing test conventions
+⏵ Diagnosing test failures and checking Panini export behavior
 
 ## 3. Travail accompli
 
@@ -45,6 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -54,8 +63,25 @@
 - **T1** Inspect action interpreter and commun helpers
 - **T1** Read Socle init and contrats validation
 - **T1** Probe capacities and corpus actions
+- **T1** Read hashing, contracts, json strict
+- **T1** Read semantic corpus and trace construction
+- **T1** Fuzz probe modules for crashes and leaks
+- **T1** Probe corpus, panini, contracts, boucle cycle
+- **T1** Inspect state helper for execution
+- **T1** Run property test suite verbosely
+- **T1** Probe Panini annotation export and invalid inputs
 
 ## 4. Mesures et résultats marquants
 
 - **T1** `"""12 actions × 3 surfaces, split 8/2/2 par action, gold minimal et négatifs."""`
+- **T1** `"""Corpus sémantique : n documents × 6 formats, bruités, étiquetés, 5 folds."""`
+- **T1** `raise ValueError("n doit être un multiple de 3 classes × 5 folds (ex. 60)")`
+- **T1** `ValueError: n doit être un multiple de 3 classes × 5 folds (ex. 60)`
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : proposer errs 0 [] qualifier errs 0 [] executer errs 0 [] features_evenement label leak: {'label': 1, 'refus': 2, 'type': 1} refus Refus PORT_NON_ENTRAINE refus Refus PORT_NON_ENTRAINE refus Refus POR
+- **T1** : def _requires(spec: dict) -> list[str]:     cap = next(c for c in A.charger_capacites()                if c["domaine"] == spec["domaine"])     return list(cap.get("permissions") or [])   def _etat_pou
 

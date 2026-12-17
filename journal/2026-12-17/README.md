@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**21 commits** · **42 session(s)** · **8 thème(s)**
+**22 commits** · **42 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -18,7 +18,7 @@
 | mesures | 1 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
-| portes | 5 | [portes.md](portes.md) |
+| portes | 6 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -53,18 +53,18 @@
 | `9b7f7137-233e-4eea-9d04-1e1ee3f6151d` | Tu es un sous-agent du | 2026-12-17 10:04 | 0.1 h | [rapport](../sessions/9b7f7137-233e-4eea-9d04-1e1ee3f6151d/rapport.md) · [digest](../sessions/9b7f7137-233e-4eea-9d04-1e1ee3f6151d/digest.md) |
 | `a06be6ba-c1cb-428d-b55a-cd0a8e045b99` | Tu es un sous-agent du | 2026-12-17 09:30 | 0.6 h | [rapport](../sessions/a06be6ba-c1cb-428d-b55a-cd0a8e045b99/rapport.md) · [digest](../sessions/a06be6ba-c1cb-428d-b55a-cd0a8e045b99/digest.md) |
 | `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md) · [digest](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md) |
-| `b96f8619-b805-4cf6-9620-b967a29d37a1` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.0 h | [rapport](../sessions/b96f8619-b805-4cf6-9620-b967a29d37a1/rapport.md) · [digest](../sessions/b96f8619-b805-4cf6-9620-b967a29d37a1/digest.md) |
+| `b96f8619-b805-4cf6-9620-b967a29d37a1` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.1 h | [rapport](../sessions/b96f8619-b805-4cf6-9620-b967a29d37a1/rapport.md) · [digest](../sessions/b96f8619-b805-4cf6-9620-b967a29d37a1/digest.md) |
 | `ba0bfc75-6e4f-4370-96ed-4e93ade5db41` | Tu es un sous-agent du | 2026-12-17 09:59 | 0.4 h | [rapport](../sessions/ba0bfc75-6e4f-4370-96ed-4e93ade5db41/rapport.md) · [digest](../sessions/ba0bfc75-6e4f-4370-96ed-4e93ade5db41/digest.md) |
 | `bba172e1-f867-48e4-913c-1bbc396ee3a3` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:42 | 0.3 h | [rapport](../sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/rapport.md) · [digest](../sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/digest.md) |
 | `c04338eb-6543-4e58-ba47-bebcd6c24fec` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 15:25 | 0.1 h | [rapport](../sessions/c04338eb-6543-4e58-ba47-bebcd6c24fec/rapport.md) · [digest](../sessions/c04338eb-6543-4e58-ba47-bebcd6c24fec/digest.md) |
 | `c291af5e-c20f-4639-914a-f93b30f455f2` | Tu es un sous-agent du | 2026-12-17 09:27 | 0.4 h | [rapport](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md) · [digest](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/digest.md) |
 | `c60e5e33-08b7-4694-a05b-66ab729c03ce` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 09:07 | 0.2 h | [rapport](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md) · [digest](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md) |
-| `d4d213a4-163a-4389-ad3a-331cbb2c99c3` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.0 h | [rapport](../sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/rapport.md) · [digest](../sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/digest.md) |
+| `d4d213a4-163a-4389-ad3a-331cbb2c99c3` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.1 h | [rapport](../sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/rapport.md) · [digest](../sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/digest.md) |
 | `dee95cb2-7b24-42a0-8ae4-7d5dff72658d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 15:25 | 0.1 h | [rapport](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/rapport.md) · [digest](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/digest.md) |
-| `e00180d0-7a7e-4760-bc6a-d7679efb196e` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.0 h | [rapport](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) · [digest](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md) |
+| `e00180d0-7a7e-4760-bc6a-d7679efb196e` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.1 h | [rapport](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) · [digest](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md) |
 | `e415f9c2-41f4-47d1-a058-ef506b84ea4d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:53 | 0.1 h | [rapport](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/rapport.md) · [digest](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/digest.md) |
 | `e5c70c44-de6b-4436-95af-2f42441f632b` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:42 | 0.2 h | [rapport](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) · [digest](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 33.7 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 33.8 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `ece498cf-8e90-4e30-945c-a81260470467` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -92,6 +92,7 @@
 | 17:06 | `9add9cfb7` | Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011 s |
 | 17:12 | `2844a42db` | Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 0,25 s |
 | 17:17 | `f54e6d72a` | Interlingua C5+C2 — Panini-FS hub (index/requêtes/annotations/projections/export exact non compressé, 7 tests 0,13 s) + contrats modules 6 surfaces/12 actions/1 interaction (148 contrôles, 11 refus, 6 tests 0,17 s) |
+| 17:21 | `f607a1706` | Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0,6 ; contrôles négatifs, 8 tests 1,15 s |
 
 ## Le récit de la journée (écrit à la main)
 

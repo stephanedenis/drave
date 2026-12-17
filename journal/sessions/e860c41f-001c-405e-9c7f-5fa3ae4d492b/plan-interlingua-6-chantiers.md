@@ -19,3 +19,10 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 ## Règles
 - Sous-agents : nouveaux fichiers seulement, pas de commit, pas de docs/journal/en-cours/roadmap/AGENTS, pas de fichiers 5bfd42e1.
 - Principal : intégrer, tester, passer portes/budgets, mettre à jour état/roadmap/fiches, commiter, pousser.
+
+## Bilan vague 1–2 (17/12 17 h 25)
+
+- ✅ C1 interlingua (12 tests), C3 corpus/gold (7 tests), C5 Panini hub (7 tests), C6 boucle vérification (6 tests), C2 contrats modules (6 tests), C4 baseline native (8 tests) — 46 tests, tous verts.
+- Commits : `9add9cfb7` C1, `0f1901379` C3, `2844a42db` C6, `f54e6d72a` C5+C2, `f607a1706` C4.
+- Synthèse : `reports/rapport-interlingua-synthese.md` / `interlingua-synthese.json` ; plan docs mis à jour.
+- Vague 3 lancée : I-7 parcours intégral, I-8 porte `porte-interlingua`, I-9 audit de propriétés.

@@ -1,0 +1,71 @@
+# Interlingua sémantique Drave/Panini-FS — synthèse des 6 chantiers (vagues 1–2)
+
+> **En une ligne** : les 6 chantiers du plan [`interlingua-6-chantiers.md`](../docs/pilotage/interlingua-6-chantiers.md)
+> ont leurs premières briques mesurées et testées — interlingua typé (C1), contrats de modules
+> (C2), corpus/gold (C3), baseline native numpy (C4), Panini-FS hub (C5), boucle de vérification
+> (C6) — avec **négatifs écrits** là où le classique gagne et **limites nommées** ; vague 3
+> (parcours intégral, porte, audit de propriétés) en cours.
+>
+> **Date** : 2026-12-17 · **Goal** : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000)
+> · **Données** : [`interlingua-synthese.json`](interlingua-synthese.json) · **Aucun commit
+> de sous-agent** : intégration et commits par le principal.
+
+## Les 6 chantiers livrés (vague 1–2)
+
+| chantier | module | résultat mesuré | tests | limites nommées |
+|---|---|---|---|---|
+| **C1 interlingua** | [`interlingua.py`](../tools/interactions/interlingua.py) | schéma `drave.interlingua.objet` v1 : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle **300/300** (1,0) | 12, 0,011 s | pas d'ontologie/inférence/compression ; dictionnaire hors empreinte |
+| **C2 contrats** | [`contrats_modules.py`](../tools/interactions/contrats_modules.py) | registre **6 surfaces + 12 actions/3 capacités + 1 interaction** ; **148 contrôles** ; surfaces 90/90 fidèles, actions 12/12, 5 traces rejouables, 11/11 refus | 6, 0,18 s | pré/postconditions déclaratives, pas de preuve formelle |
+| **C3 corpus/gold** | [`corpus_interlingua.py`](../tools/interactions/corpus_interlingua.py) | 60 docs × 6 formats × 3 seeds = **1 080 surfaces**, 5 folds disjoints, fuite=0 ; chutes négatives 1,0 / 0,8074 / 0,6667 ; 12 actions×3 surfaces ; 30 traces | 7, 0,75 s | corpus synthétique/jouet, T15/B13 absents, gold mécanique |
+| **C4 modèle natif** | [`modele_interlingua.py`](../tools/interactions/modele_interlingua.py) | encodeur 1,0 = NB 1,0 (3 seeds) ; décodeur symbolique **360/360** fidèle ; interpréteur numpy 0,0 vs classique 1,0 (**négatif structurel**) ; politique 0,5 vs NB 0,6 | 8, 1,10 s | numpy linéaire (`torch` absent), corpus jouet, pas de DRVM/B13-T15 |
+| **C5 Panini hub** | [`panini_hub.py`](../tools/interactions/panini_hub.py) | index 3 303 o reconstruit/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4 046→4 233 o (**non compressé**), dédup, OntoWave valide | 7, 0,13 s | pas de compression perdue, pas d'inférence, FUSE non testé |
+| **C6 vérification** | [`boucle_verification.py`](../tools/interactions/boucle_verification.py) | **36/36** actions×surfaces qualifiées/exécutées, parité 12/12, **17/17** refus, barrière non qualifiée/altérée, rejeu 3/3 identique, altéré 3/3 | 6, 0,25 s | qualification symbolique pas preuve formelle, proposeur neural factice |
+
+## Ce que cela prouve
+
+- **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6
+  formats (C2/C4/C5) sans logique métier dans les surfaces ; les annotations multiples restent
+  conservées et aucune compression n'est revendiquée (C5 : export plus gros que la source).
+- **Le modèle natif est un candidat, pas un remplaçant** : l'encodeur égale le Naïve Bayes
+  (1,0=1,0), l'interpréteur d'action perd le classique (négatif structurel écrit), la
+  politique est confuse (0,5 vs 0,6) — les modules classiques restent la référence.
+- **La boucle de sûreté tient** : aucune proposition non qualifiée ou modifiée après
+  qualification n'est exécutée ; audit et rejeu sont déterministes (C6) ; les refus sont
+  nommés dans tous les modules.
+- **Panini-FS est bien un magasin neutre** : index/requêtes/transformations/adaptateurs
+  exacts, dédup par contenu, pas de perte ; la fidélité prime sur la taille.
+
+## Contrôles négatifs (transverses)
+
+- C1 : hash altéré/type ou rôle inconnu/annotation dupliquée/conflit → refus nommés ;
+- C2 : format/action/params/version/acte inconnus, surface non UTF-8 → 11/11 refus ;
+- C3 : étiquettes permutées 1,0 de chute, corpus permuté 0,8074, unigramme 0,6667, fuite=0 ;
+- C4 : fuite=0, étiquettes permutées 0,0 (chute 1,0), corpus permuté 0,3444 (chute 0,6556),
+  `PORT_NON_ENTRAINE`/`HORS_DOMAINE` ;
+- C5 : index corrompu, requête invalide, hash/id/format/annotation/dictionnaire invalides → refus ;
+- C6 : 17 refus (`ACTION_INCONNUE`, `PARAMS_INVALIDE`, `HORS_DOMAINE`, `PERMISSION_REFUSEE`,
+  `NON_QUALIFIEE`, `PROPOSITION_MODIFIEE`, `CONFIANCE_INSUFFISANTE`, `ABSTENTION`…), altération
+  du rejeu détectée.
+
+## Limites et ce qui pourrait être faux
+
+- **Pas de `torch` / B13-T15** : C4 est une baseline numpy linéaire sur corpus jouet ; pas de
+  tête DRVM, pas de gold humain ; les résultats 1,0 de l'encodeur sont fragiles (3 seeds, 3 classes).
+- **Corpus synthétique** : les 1 080 surfaces viennent de rendus du même document ; les
+  ambiguïtés sont contrôlées, pas naturelles ; N2/N3 restent des jouets.
+- **Décodeur symbolique** : C4 ne fait pas de décodage neuronal (baseline déterministe via
+  `formats.rendre`) ; le « modèle natif » n'a pas encore de générateur de surface.
+- **Pré/postconditions déclaratives** : C2/C6 vérifient des contrats de code, pas une preuve
+  formelle ; l'audit C6 est local en mémoire, non signé/non persistant.
+- **FUSE non exercé** dans C5 (adaptateurs fichiers/OntoWave seulement) ; persistance
+  annotations/patches hors verrou inter-processus signalée par C5b.
+- **Vague 3 en cours** : parcours intégral, porte Interlingua et audit de propriétés
+  (fichiers séparés) ; résultats à intégrer dans une synthèse ultérieure.
+
+## Prochaines actions
+
+1. Intégrer vague 3 (parcours intégral, porte, audit) et corriger les anomalies réelles.
+2. Enrichir C3 (corpus non synthétique/ambigu, gold action/dialogue) et C4 (encodeur/décodeur
+   sémantique entraîné, multi-seeds, tête DRVM quand `torch`/B13-T15 disponibles).
+3. Ré-exécuter A/B par surface/action/interaction, écrire les négatifs ou gains, mettre à jour
+   roadmap/état et pousser les commits.

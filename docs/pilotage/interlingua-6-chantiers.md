@@ -83,6 +83,20 @@ déterminisme.
 | **3** | C4 étendu (encodeur/décodeur sémantique entraîné, head DRVM si `torch`/gold), corpus enrichi, A/B par surface/action | négatif écrit ou gain mesuré ; limites nommées ; commit |
 | **suite** | C5/C6 durcis, porte/conformité interlingua, docs/roadmap, tout vert | portes vertes, budgets, état/roadmap à jour |
 
+## État au 2026-12-17 (vagues 1–2)
+
+| chantier | module | tests | résultat clé |
+|---|---|---|---|
+| C1 | `interlingua.py` | 12 | modèle typé, annotations multiples, projection 300/300 |
+| C2 | `contrats_modules.py` | 6 | 6 surfaces/12 actions/1 interaction, 148 contrôles, 11 refus |
+| C3 | `corpus_interlingua.py` | 7 | 60 docs × 6 formats × 3 seeds = 1080 surfaces, fuite 0 |
+| C4 | `modele_interlingua.py` | 8 | encodeur 1,0=NB 1,0 ; interpréteur 0,0 vs 1,0 (négatif) ; politique 0,5 vs 0,6 |
+| C5 | `panini_hub.py` | 7 | index/requêtes/projections/export exact non compressé, dédup |
+| C6 | `boucle_verification.py` | 6 | 36/36 actions×surfaces, 17/17 refus, barrière+audit+rejeu |
+
+Synthèse : [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md).
+Vague 3 : parcours intégral, porte `porte-interlingua`, audit de propriétés.
+
 ## Voir aussi
 
 - [Roadmap](roadmap.md) · [Programme I](programme-i.md) · [Plan interactions](plan-interactions.md)

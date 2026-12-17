@@ -1,0 +1,17 @@
+{
+ "schema": "drave.mesure.interlingua_synthese",
+ "version": 1,
+ "date": "2026-12-17",
+ "goal": "goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7",
+ "chantiers": {
+  "C1": {"module": "tools/interactions/interlingua.py", "tests": 12, "fidelite_projection": 1.0, "types": 6, "roles": 9},
+  "C2": {"module": "tools/interactions/contrats_modules.py", "tests": 6, "controles": 148, "surfaces": 6, "actions": 12, "capacites": 3, "interaction": 1, "negatifs": "11/11"},
+  "C3": {"module": "tools/interactions/corpus_interlingua.py", "tests": 7, "surfaces": 1080, "docs": 60, "formats": 6, "seeds": 3, "folds": 5, "fuite": 0, "actions_surfaces": 36, "traces": 30},
+  "C4": {"module": "tools/interactions/modele_interlingua.py", "tests": 8, "encodeur": "1.0 = NB 1.0", "decodeur_fidele": "360/360", "interpreteur": "0.0 vs classique 1.0 (negatif)", "politique": "0.5 vs NB 0.6 (negatif)"},
+  "C5": {"module": "tools/interactions/panini_hub.py", "tests": 7, "index_octets": 3303, "projections_fideles": "24/24", "export_octets": "4046->4233", "compression": false, "dedup": true},
+  "C6": {"module": "tools/interactions/boucle_verification.py", "tests": 6, "actions_surfaces": "36/36", "negatifs": "17/17", "rejeu": "3/3 identique, 3/3 altere detecte"}
+ },
+ "vagues": {"1": "C1/C3/C5/C6", "2": "C2/C4", "3": "parcours/porte/audit en cours"},
+ "limites": ["torch absent", "corpus synthetique/jouet", "T15/B13 absents", "decodeur symbolique", "pre/postconditions declaratives", "FUSE non exerce"],
+ "ce_qui_pourrait_etre_faux": ["exactitudes 1,0 fragiles (3 classes, 3 seeds)", "gold actions mecanique", "audit local non signe", "pas de preuve formelle"]
+}

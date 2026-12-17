@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 33.7 h |
+| Durée | 33.8 h |
 | Tours | 15 |
-| Messages | 1128 |
-| Appels d'outils | 1251 |
+| Messages | 1143 |
+| Appels d'outils | 1264 |
 | Fichiers touchés | 108 |
-| Commandes | 819 |
+| Commandes | 831 |
 | Sous-agents | 104 |
-| Commits | 89 |
+| Commits | 90 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -651,7 +651,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
 
-*61 appels d'outils.* Actions notables :
+*74 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect current state and Programme I module APIs
@@ -667,11 +667,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-1 subagent files
 - job_output
 - bash — Wait and check commit/wave-1 files
-- … et 37 autres
+- … et 49 autres
 
 **Synthèse produite :**
 
-⏵ Synthèse vague 1–2, documentation et roadmap pendant la vague 3
+⏵ Vérification I-7 et attente I-9 + fin du commit synthèse
 
 ## 3. Travail accompli
 
@@ -937,7 +937,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 779 autres
+- … et 791 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1174,4 +1174,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 
 - Interlingua C5+C2 — Panini-FS hub (index/requêtes/annotations/projections/export exact non compressé, 7 tests 0,13 s) + contrats modules 6 surfaces/12 actions/1
 - Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0
+- Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/road
 

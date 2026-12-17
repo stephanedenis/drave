@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import pathlib
+import tempfile
 import time
 import unittest
 
@@ -110,15 +111,17 @@ class TestContratsModules(unittest.TestCase):
             self.assertIn(cle, m)
         self.assertLess(m["temps_s"], 12.0)
         self.assertTrue(all(x["refuse"] for x in m["negatifs"]["details"]))
-        # rapports courts écrits depuis la mesure (JSON strict + markdown)
-        rapports = RACINE / "reports"
-        assert rapports.is_dir()
+        # rapports de test écrits dans un répertoire temporaire (ne jamais toucher reports/)
         measure = dict(m)
         measure["temps_tests_s"] = round(elapsed, 4)
-        (rapports / "interlingua-contrats.json").write_text(
-            C.json_strict(measure) + "\n", encoding="utf-8")
-        (rapports / "rapport-interlingua-contrats.md").write_text(
-            _rapport_md(measure), encoding="utf-8")
+        with tempfile.TemporaryDirectory() as tmp:
+            rapports = pathlib.Path(tmp)
+            (rapports / "interlingua-contrats.json").write_text(
+                C.json_strict(measure) + "\n", encoding="utf-8")
+            (rapports / "rapport-interlingua-contrats.md").write_text(
+                _rapport_md(measure), encoding="utf-8")
+            self.assertTrue((rapports / "interlingua-contrats.json").is_file())
+            self.assertTrue((rapports / "rapport-interlingua-contrats.md").is_file())
 
 
 def _rapport_md(m: dict) -> str:
