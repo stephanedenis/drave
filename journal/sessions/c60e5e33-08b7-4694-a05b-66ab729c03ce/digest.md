@@ -476,3 +476,338 @@ def _enveloppe(operation: str, ok: bool, **champs: Any) -> dict:
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -c \"\nfrom tools.interactions import natif_multisurface as N\nm=N.mesurer()\nimport json\nprint(json.dumps({k:m[k] for k in ('ab','phi_invariant_format','phi_total','refus','classique_gagne_partout')}, indent=1))\nprint … [150 caractères tronqués]`
+
+  ```
+{
+ "ab": [
+  {
+   "tache": "N1 format (surface\u2192format)",
+   "n": 24,
+   "classique": 1.0,
+   "neuronal": 1.0,
+   "gagnant": "classique",
+   "verdict": "n\u00e9gatif \u00e9crit : le classique reste"
+  },
+  {
+   "tache": "N2 classe (corps\u2192classe)",
+   "n": 4,
+   "classique": 1.0,
+   "neuronal": 1.0,
+   "gagnant": "classique",
+   "verdict": "n\u00e9gatif \u00e9crit : le classique reste"
+  },
+  {
+   "tache": "N3 politique (\u00e9tat\u2192coup)",
+   "n": 10,
+   "classique": 1.0,
+   "neuronal": 0.4,
+   "gagnant": "classique",
+   "verdict": "n\u00e9gatif \u00e9crit : le classique reste"
+  },
+  {
+   "tache": "N1 format \u2014 DRVM r\u00e9el (features top-5)",
+   "n": 6,
+   "classique": 1.0,
+   "neuronal": 0.3333,
+   "gagnant": "classique",
+   "verdict": "n\u00e9gatif \u00e9crit : le classique reste"
+  },
+  {
+   "tache": "N2 classe \u2014 DRVM r\u00e9el (features top-5)",
+   "n": 2,
+   "classique": 1.0,
+   "neuronal": 0.5,
+   "gagnant": "classique",
+   "verdict": "n\u00e9gatif \u00e9crit : le classique reste"
+  },
+  {
+   "tache": "N3 politique \u2014 DRVM r\u00e9el (features top-5)",
+   "n": 2,
+   "classique": 1.0,
+   "neuronal": 0.5,
+   "gagnant": "classique",
+   "verdict": "n\u0
+… [324 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nfrom tools.interactions import formats as F, corpus_interactions as C\ndocs=C.documents_formats(12)\ncorps={k:v for k,v in docs[0].items() if not k.startswith('_')}\nfor fid in F.formats_ids():\n    print('---',fid)\n  … [109 caractères tronqués]`
+
+  ```
+--- console-texte
+'TITRE: Document 0 alpha\nPARAGRAPHE: alpha beta gamma delta epsilon zeta\nPARAGRAPHE: alpha beta gamma delta epsilon\nITEM: gamma\n'
+--- html
+'<!doctype html>\n<html lang="fr">\n<head><meta charset="utf-8"><title>Document 0 alpha</title></head>\n<body>\n<h1>Document 0 alpha</h1>\n<p>alpha beta gamma delta epsilon zeta</p>\n<p>alpha beta gamma delt'
+--- json-rsn
+'{"liste":["gamma"],"paragraphes":["alpha beta gamma delta epsilon zeta","alpha beta gamma delta epsilon"],"titre":"Document 0 alpha","type":"document"}\n'
+--- markdown
+'# Document 0 alpha\n\n> alpha beta gamma delta epsilon zeta\n\n> alpha beta gamma delta epsilon\n\n- gamma\n'
+--- xml
+'<?xml version="1.0" encoding="utf-8"?>\n<document><titre>Document 0 alpha</titre><paragraphes><p>alpha beta gamma delta epsilon zeta</p><p>alpha beta gamma delta epsilon</p></paragraphes><liste><item>g'
+--- csv
+'type,valeur\nTITRE,Document 0 alpha\nPARAGRAPHE,alpha beta gamma delta epsilon zeta\nPARAGRAPHE,alpha beta gamma delta epsilon\nITEM,gamma\n'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -c \"\nfrom tools.interactions.natif_multisurface import _positions_morpion\nimport json\np=_positions_morpion(40, seed=3)\nprint(len(p), len({json.dumps(e,sort_keys=True) for e,_ in p}))\nprint([c for _,c in p[:15]])\n\ … [54 caractères tronqués]`
+
+  ```
+40 34
+[0, 0, 0, 6, 2, 2, 0, 6, 2, 2, 0, 4, 7, 0, 0]
+[stderr]
+
+real	0m8,414s
+user	0m8,360s
+sys	0m0,052s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -c \"\nfrom tools.interactions.natif_multisurface import _positions_morpion\np=_positions_morpion(8, seed=3)\nprint(len(p))\n\"", "description": "Time small morpion position generation"}`
+
+  ```
+8
+[stderr]
+
+real	0m2,181s
+user	0m2,141s
+sys	0m0,040s
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du modèle MLP numpy et des ports drave-n0
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/drave_n0.py", "content": "#!/usr/bin/env python3\n\"\"\"drave_n0.py — I09 : `drave-n0`, petit modèle numpy entraîné (MLP 1 couche cachée tanh + softmax).\n\nSans torch : initialisation seedée, Adam déterministe plein l … [26445 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/drave_n0.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/interactions/drave_n0.py')\ns=p.read_text()\ns=s.replace('''    def predire(self, surface: str) -> str:\n        if not isinstance(surface, str):\n            raise Refus(\"PORT … [3882 caractères tronqués]`
+
+  ```
+N1 format — drave-n0 (MLP numpy) : classique 1.0 vs drave-n0 1.0 → classique
+  N2 classe — drave-n0 (MLP numpy) : classique 1.0 vs drave-n0 1.0 → classique
+  N3 politique — drave-n0 (MLP numpy) : classique 1.0 vs drave-n0 0.1667 → classique
+  φ invariant 12/12 · déterminisme True · écrit : /tmp/drave_n0_test.json
+ab [{'tache': 'N1 format — drave-n0 (MLP numpy)', 'n': 12, 'classique': 1.0, 'neuronal': 1.0, 'gagnant': 'classique', 'verdict': 'négatif écrit : le classique reste'}, {'tache': 'N2 classe — drave-n0 (MLP numpy)', 'n': 2, 'classique': 1.0, 'neuronal': 1.0, 'gagnant': 'classique', 'verdict': 'négatif écrit : le classique reste'}, {'tache': 'N3 politique — drave-n0 (MLP numpy)', 'n': 6, 'classique': 1.0, 'neuronal': 0.1667, 'gagnant': 'classique', 'verdict': 'négatif écrit : le classique reste'}]
+tailles {'N1': {'n_train': 48, 'n_dev': 12, 'n_test': 12, 'dim_entree': 45, 'n_classes': 6, 'epochs': 99}, 'N2': {'n_train': 8, 'n_dev': 2, 'n_test': 2, 'dim_entree': 25, 'n_classes': 2, 'phi_dim': 16, 'epochs': 50}, 'N3': {'n_train': 22, 'n_dev': 6, 'n_test': 6, 'dim_entree': 27, 'n_classes': 9, 'epochs': 40}}
+scores {'N1': (1.0, 1.0), 'N2': (1.0, 1.0), 'N3': (0.1667, 0.1667)}
+phi 
+… [1237 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration minimale de la section drave_n0 dans mesurer()
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/interactions/natif_multisurface.py')\ns=p.read_text()\nold='from tools.interactions import formats as F  # noqa: E402\\n'\nnew='from tools.interactions import drave_n0 as D0  #  … [2356 caractères tronqués]`
+
+  ```
+N1 format — drave-n0 (MLP numpy) : classique 1.0 vs drave-n0 1.0 → classique
+  N2 classe — drave-n0 (MLP numpy) : classique 1.0 vs drave-n0 1.0 → classique
+  N3 politique — drave-n0 (MLP numpy) : classique 1.0 vs drave-n0 0.1667 → classique
+  φ invariant 12/12 · déterminisme True · écrit : reports/i09-drave-n0.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 - <<'PY'\nfrom tools.cas_usage import morpion as MO\nimport json, random\nbase = MO.lire(\".../.../...\")[\"etat\"]\nrng = random.Random(5)\npos=[]\nfor g in range(12):\n    etat=base\n    for _ in range((g % 4)+1):\n    … [538 caractères tronqués]`
+
+  ```
+12 12
+[stderr]
+
+real	0m2,312s
+user	0m2,292s
+sys	0m0,019s
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture des tests rapides drave-n0
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i09_drave_n0.py", "content": "#!/usr/bin/env python3\n\"\"\"test_i09_drave_n0.py — I09 : modèle numpy drave-n0, ports N1/N2/N3, A/B et contrôles.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimp … [5954 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_i09_drave_n0.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests i09 drave-n0 avec chronométrage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_i09_drave_n0 -v", "description": "Run drave-n0 unit tests with timing"}`
+
+  ```
+[stderr]
+test_controles_negatifs_chutent (tools.tests.interactions.test_i09_drave_n0.TestDraveN0.test_controles_negatifs_chutent) ... ok
+test_mesure_ab_tailles_et_controles (tools.tests.interactions.test_i09_drave_n0.TestDraveN0.test_mesure_ab_tailles_et_controles) ... ok
+test_modele_mlp_numpy_deterministe (tools.tests.interactions.test_i09_drave_n0.TestDraveN0.test_modele_mlp_numpy_deterministe) ... ok
+test_phi_et_refus_des_ports (tools.tests.interactions.test_i09_drave_n0.TestDraveN0.test_phi_et_refus_des_ports) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.357s
+
+OK
+
+real	0m2,594s
+user	0m2,558s
+sys	0m0,036s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nm=json.load(open('reports/i09-drave-n0.json'))\nprint(json.dumps({k:m[k] for k in ('architecture','split','tailles','scores','ab','classique_gagne_partout','phi_invariant_format','phi_total','formats_ve … [312 caractères tronqués]`
+
+  ```
+{
+ "architecture": {
+  "type": "MLP",
+  "couche_cachee": "tanh",
+  "sortie": "softmax",
+  "hidden": 16,
+  "optimiseur": "adam",
+  "lr": 0.05,
+  "l2": 0.0001,
+  "epochs_max": 250,
+  "patience": 25,
+  "init": "seedee (numpy)",
+  "early_stop": "dev, meilleur poids restaure",
+  "numpy": true,
+  "torch": false
+ },
+ "split": {
+  "train": 8,
+  "dev": 2,
+  "test": 2,
+  "stratifie": true,
+  "documents_disjoints": true,
+  "fuite": {
+   "surfaces_train_test": 0,
+   "corps_train_test": 0,
+   "etats_train_test": 0
+  }
+ },
+ "tailles": {
+  "N1": {
+   "n_train": 48,
+   "n_dev": 12,
+   "n_test": 12,
+   "dim_entree": 45,
+   "n_classes": 6,
+   "epochs": 99
+  },
+  "N2": {
+   "n_train": 8,
+   "n_dev": 2,
+   "n_test": 2,
+   "dim_entree": 25,
+   "n_classes": 2,
+   "phi_dim": 16,
+   "epochs": 50
+  },
+  "N3": {
+   "n_train": 22,
+   "n_dev": 6,
+   "n_test": 6,
+   "dim_entree": 27,
+   "n_classes": 9,
+   "epochs": 40
+  }
+ },
+ "scores": {
+  "N1": {
+   "n": 12,
+   "exactitude": 1.0,
+   "recall_macro": 1.0,
+   "recall": {
+    "console-texte": 1.0,
+    "csv": 1.0,
+    "html": 1.0,
+    "json-rsn": 1.0,
+    "markdown": 1.0,
+    "xml": 1.0
+   }
+  },
+  "N2": {
+   "n": 2,
+   "exactitude": 1.0,
+   "recall_macro": 1.0,
+
+… [2010 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche rapport i09 drave-n0
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-drave-n0.md", "content": "# I09 / A301b — `drave-n0` : petit modèle numpy entraîné (MLP 1 couche cachée)\n\n**Résultat mesuré** (JSON : [`reports/i09-drave-n0.json`](i09-drave-n0.json), section\n`drave_n0` de `natif_m … [3999 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i09-drave-n0.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des deux suites de tests demandées
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_i09_drave_n0 tools.tests.interactions.test_natif_multisurface", "description": "Run both requested unittest suites", "timeoutMs": 180000}`
+
+  ```
+[stderr]
+......
+----------------------------------------------------------------------
+Ran 6 tests in 54.933s
+
+OK
+
+real	0m55,180s
+user	0m54,158s
+sys	0m0,976s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && git diff --stat && python3 -c \"\nimport json\nm=json.load(open('reports/i09-drave-n0.json'))\nprint('json ok', m['schema'], len(m['ab']))\n\"", "description": "Check git status and JSON validity"}`
+
+  ```
+M AGENTS.md
+ M docs/README.md
+ M docs/methode/ressources.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn_blocs.rs
+ M journal/sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/rapport.md
+ M journal/sessions/21d7e728-e57e-4409-b078-eb6cff2243cf/rapport.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md
+ M reports/INDEX.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/interactions/natif_multisurface.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+ M tools/rsn_blocs.py
+?? journ
+… [3220 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte natif multisurfaces complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time bash tools/porte-natif-multisurface.sh", "description": "Run the natif multisurface gate script", "timeoutMs": 240000}`

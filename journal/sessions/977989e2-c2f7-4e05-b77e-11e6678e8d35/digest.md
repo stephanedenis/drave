@@ -1481,3 +1481,153 @@ started background job bash-1205
 ⏵ J'attends la régénération complète avec le filtre externe renforcé.
 
 - **job_output** `{"job_id": "bash-1205", "wait": true, "timeout_ms": 240000}`
+
+  ```
+{
+ "sortie": "work/n1-naturel-10x",
+ "n": {
+  "train": 45000,
+  "val": 1000,
+  "test": 1000,
+  "test_externe": 500
+ },
+ "maxlen": 288,
+ "temps_generation_s": 231.9,
+ "budget_atteint": false,
+ "faits_normalises": {
+  "faits": 164948,
+  "faits_role_normalise": 20398,
+  "faits_affectes": 24437,
+  "taux_faits_role_normalise": 0.123663
+ }
+}
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relance le test final et vérifie les stats et la qualité de test_externe.
+
+- **bash** `{"command": "time python3 tools/tests/test_n1_neural_naturel.py", "description": "Run final natural corpus test suite"}`
+
+  ```
+OK filtres/normalisation/holdout wiki
+OK mini-corpus : format, exclusions, longueur, sources, holdout, non-fuite, normalisation
+OK corpus complet : n={'train': 45000, 'val': 1000, 'test': 1000, 'test_externe': 500}, maxlen=288, sources train=['data/corpus_fr_litterature.txt', 'data/corpus_litt_propre/train.txt', 'data/wiki_fr/articles.txt'], ext=['data/corpus_fr_val.txt', 'data/onu/onu_2026.json', 'data/presse/presse_2026.json', 'data/udhr/_fra.txt', 'data/wiki_fr/articles.txt']
+N1 neural naturel : 3/3 tests (sans torch) en 3.0s
+[stderr]
+
+real	0m3,148s
+user	0m2,912s
+sys	0m0,232s
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,collections,re,pathlib\nd=pathlib.Path(\"work/n1-naturel-10x\")\nm=json.load(open(d/\"corpus.json\"))\nprint(\"n\",{s:m[\"stats\"][s][\"n\"] for s in m[\"stats\"]},\"temps\",m[\"temps_generation_s\"],\"maxlen\",m[\"maxlen\"],\"budget_atteint\",m[\"budget_at … [869 caractères tronqués]`
+
+  ```
+n {'train': 45000, 'val': 1000, 'test': 1000, 'test_externe': 500} temps 231.9 maxlen 288 budget_atteint False
+train refus 1495 trop_long 42455 interdits 4 exclus 0 longueur_max 288 moy 179.08
+    data/corpus_litt_propre/train.txt 41736 essais 139763
+    data/corpus_fr_litterature.txt 246 essais 2267
+    data/wiki_fr/articles.txt 3018 essais 18457
+val refus 38 trop_long 857 interdits 0 exclus 0 longueur_max 288 moy 178.07
+    data/corpus_litt_propre/val.txt 1000 essais 3376
+test refus 47 trop_long 778 interdits 0 exclus 0 longueur_max 288 moy 175.12
+    data/corpus_litt_propre/test.txt 1000 essais 3197
+test_externe refus 23 trop_long 1051 interdits 0 exclus 0 longueur_max 288 moy 203.56
+    data/presse/presse_2026.json 47 essais 395
+    data/onu/onu_2026.json 5 essais 115
+    data/udhr/_fra.txt 10 essais 60
+    data/corpus_fr_val.txt 60 essais 757
+    data/wiki_fr/articles.txt 378 essais 2266
+norm global {'lignes': 47500, 'faits': 164948, 'faits_role_normalise': 20398, 'faits_forme_normalise': 4633, 'faits_cible_normalise': 32, 'faits_affectes': 24437, 'lignes_affectees': 19052, 'taux_faits_role_normalise': 0.123663, 'taux_faits_affectes': 0.14815}
+mapping {'complément': {'compleme
+… [923 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -lh work/n1-naturel-10x/; echo \"---\"; git status --short -- tools/n1_neural_naturel.py tools/tests/test_n1_neural_naturel.py work/n1-naturel-10x tools/n1_neural_rsn.py tools/structures/donnees/gold-analyseur.json tools/tests/linguistique/gold_restitution_v2.json", "description": "L … [61 caractères tronqués]`
+
+  ```
+total 102M
+-rw-r--r--. 1 stephane stephane  16K 17 déc 09:09 corpus.json
+-rw-r--r--. 1 stephane stephane 1,8M 17 déc 09:09 empreintes.json
+-rw-r--r--. 1 stephane stephane 402K 17 déc 09:09 test_externe.jsonl
+-rw-r--r--. 1 stephane stephane 399K 17 déc 09:09 test_externe_norm.jsonl
+-rw-r--r--. 1 stephane stephane 727K 17 déc 09:09 test.jsonl
+-rw-r--r--. 1 stephane stephane 726K 17 déc 09:09 test_norm.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:09 train.jsonl
+-rw-r--r--. 1 stephane stephane  31M 17 déc 09:06 train_mix10.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:09 train_norm.jsonl
+-rw-r--r--. 1 stephane stephane 731K 17 déc 09:09 val.jsonl
+-rw-r--r--. 1 stephane stephane 729K 17 déc 09:09 val_norm.jsonl
+---
+?? tools/n1_neural_naturel.py
+?? tools/tests/test_n1_neural_naturel.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Je récupère les tailles finales et le diff résumé avant de rapporter au parent.
+
+- **bash** `{"command": "wc -l tools/n1_neural_naturel.py tools/tests/test_n1_neural_naturel.py; echo \"---\"; ls -lh work/n1-naturel-10x/{train,val,test,test_externe,train_norm,val_norm,test_norm,test_externe_norm}.jsonl work/n1-naturel-10x/{corpus,empreintes}.json; echo \"---\"; git status --short -- tools/n1 … [274 caractères tronqués]`
+
+  ```
+887 tools/n1_neural_naturel.py
+  260 tools/tests/test_n1_neural_naturel.py
+ 1147 total
+---
+-rw-r--r--. 1 stephane stephane  16K 17 déc 09:09 work/n1-naturel-10x/corpus.json
+-rw-r--r--. 1 stephane stephane 1,8M 17 déc 09:09 work/n1-naturel-10x/empreintes.json
+-rw-r--r--. 1 stephane stephane 402K 17 déc 09:09 work/n1-naturel-10x/test_externe.jsonl
+-rw-r--r--. 1 stephane stephane 399K 17 déc 09:09 work/n1-naturel-10x/test_externe_norm.jsonl
+-rw-r--r--. 1 stephane stephane 727K 17 déc 09:09 work/n1-naturel-10x/test.jsonl
+-rw-r--r--. 1 stephane stephane 726K 17 déc 09:09 work/n1-naturel-10x/test_norm.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:09 work/n1-naturel-10x/train.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:09 work/n1-naturel-10x/train_norm.jsonl
+-rw-r--r--. 1 stephane stephane 731K 17 déc 09:09 work/n1-naturel-10x/val.jsonl
+-rw-r--r--. 1 stephane stephane 729K 17 déc 09:09 work/n1-naturel-10x/val_norm.jsonl
+---
+ M AGENTS.md
+?? tools/n1_neural_naturel.py
+?? tools/tests/test_n1_neural_naturel.py
+  ```
+
+### 🤖 Assistant
+
+⏵ J'envoie le résultat complet au parent avant de conclure.
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "MISSION CORPUS NATUREL 10x TERMINÉE (sans commit, sans entraînement GPU, aucun processus tué).\n\nFICHIERS CRÉÉS\n- tools/n1_neural_naturel.py (887 lignes) : extraction multi-sources, exclusion _jeu_reel_exclu(), RSN neutre N1Surface+r … [3263 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Livrable terminé et rapporté au parent.
+
+**Livrable — corpus naturel français 10× pour N1 neural**
+
+**Fichiers créés**
+- `tools/n1_neural_naturel.py` (887 l.) : extraction multi-sources, exclusion `_jeu_reel_exclu()`, cible RSN neutre (`N1Surface.encoder_texte` + `rendre_compact`), splits + holdout wiki par hachage de document, normalisation rôles/forme/cible, CLI `corpus` / `normaliser`.
+- `tools/tests/test_n1_neural_naturel.py` (260 l.) : test pur Python sans torch.
+- `work/n1-naturel-10x/` (~71 Mo pour mes fichiers) :
+  - `train.jsonl` 33 Mo / **45 000** ; `val.jsonl` 731 K / **1 000** ; `test.jsonl` 727 K / **1 000** ; `test_externe.jsonl` 402 K / **500**
+  - `train_norm.jsonl`, `val_norm.jsonl`, `test_norm.jsonl`, `test_externe_norm.jsonl` (mêmes volumes)
+  - `corpus.json` (stats par split/source, compteurs, exclusions, maxlen, temps, normalisation, holdout) et `empreintes.json` (manifeste de hachés ids/textes pour le test de non-fuite).
+  - Observation : `train_mix10.jsonl` (31 Mo) est apparu dans ce dossier pendant la mission ; il n'est pas produit par ce sous-agent et n'a pas été modifié.
+
+**Stats clés**
+- Train : 41 736 `litt_propre/train` + 246 `corpus_fr_litterature` + 3 018 `wiki_fr/articles`.
+- Val / test : `litt_propre/{val,test}` ; test_externe : presse 47, ONU 5, UDHR 10, `corpus_fr_val` 60, wiki tenu à l'écart 378 (135 documents, critère `hash(titre)%200==0`, disjoint du train `hash%20!=0`/`hash%100<8`).
+- Exclusions : 64 clés normalisées de `_jeu_reel_exclu()` (61 gold + 5 EN), absentes de tous les splits ; golds intacts.
+- Longueur : **maxlen 288** (max observé 288 ; 320 non utilisé).
+- Refus/écarts (tous splits) : refus 1 603, trop_long 45 141, interdits 4, rejetés texte 75 271, doublons 769, exclus réels 0.
+- Normalisation : 164 948 faits, **20 398 rôles normalisés (12,37 %)**, 4 633 formes, 32 cibles, 24 437 faits affectés (14,82 %), 19 052 lignes ; `complément→complement` 7 608, `groupe nominal→groupe_nominal` 7 730, `qualité→qualite` 5 060.
+- `jw_2026.json` : aucune langue française (0/139) → ignoré et documenté.
+- Génération : 231,9 s (< 5 min, budget non atteint), seed 7.
+
+**Test** : `python3 tools/tests/test_n1_neural_naturel.py` → **3/3 OK en 3,0 s** (format RSN1, exclusions, longueur, sources multiples, non-fuite ids/textes normalisés, holdout wiki, normalisation).
+
+**Diff résumé** : seuls `tools/n1_neural_naturel.py` et `tools/tests/test_n1_neural_naturel.py` sont nouveaux côté dépôt (git status `??`) ; aucun fichier protégé modifié, aucun `git add/commit/push`, aucun processus tué. **Aucun blocage.**
+

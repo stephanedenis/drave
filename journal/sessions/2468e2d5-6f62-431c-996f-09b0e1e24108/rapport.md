@@ -7,12 +7,12 @@
 | Identifiant | `2468e2d5-6f62-431c-996f-09b0e1e24108` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:02 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 16 |
-| Appels d'outils | 21 |
+| Messages | 19 |
+| Appels d'outils | 23 |
 | Fichiers touchés | 2 |
-| Commandes | 17 |
+| Commandes | 19 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4721 caractères tronqués]
 
-*21 appels d'outils.* Actions notables :
+*23 appels d'outils.* Actions notables :
 
 - bash — List key directories and files
 - bash — Preview train and eval JSONL files
@@ -41,11 +41,11 @@
 - bash — Inspect ordering patterns in analogie corpus
 - job_output
 - bash — Locate references to analogie corpus
-- … et 6 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ Évaluation des 7 modèles sur les jeux N4.9/N4.10 (GPU1)
+⏵ Construction des corpus N4.10 « analogie de casse » et lancement des deux runs
 
 ## 3. Travail accompli
 
@@ -75,6 +75,8 @@
 - **T1** Check corpus word overlap and existing report schema
 - **T1** Run generator tests and compare with reference corpus
 - **T1** Evaluate all seven models on seven game sets
+- **T1** Generate two N4.10 analogy training corpora
+- **T1** Train and evaluate N4.10 analogy runs A and B
 
 ## 4. Mesures et résultats marquants
 

@@ -7,12 +7,12 @@
 | Identifiant | `164252ea-4a61-4d01-963c-1df3e7ac16eb` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:08 |
-| Durée | 0.0 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 11 |
-| Appels d'outils | 17 |
-| Fichiers touchés | 0 |
-| Commandes | 10 |
+| Messages | 20 |
+| Appels d'outils | 27 |
+| Fichiers touchés | 1 |
+| Commandes | 19 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4230 caractères tronqués]
 
-*17 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - read
 - bash — Lister fichiers pertinents et état git
@@ -39,10 +39,13 @@
 - bash — Analyser les échecs du miroir
 - bash — Lire validation contexte RSNNatif et interface
 - bash — Analyser tokens restants dans le canon
+- bash — Vérifier doublons, idempotence canonisation, phrases sans prédication
+- bash — Catégoriser les 36 échecs du miroir
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ Inspection du modèle natif et des interfaces N2RSN
+⏵ Écriture du module de projection neutre et de sa mesure
 
 ## 3. Travail accompli
 
@@ -50,6 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface_neutre.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -63,6 +67,15 @@
 - **T1** Analyser les échecs du miroir
 - **T1** Lire validation contexte RSNNatif et interface
 - **T1** Analyser tokens restants dans le canon
+- **T1** Vérifier doublons, idempotence canonisation, phrases sans prédication
+- **T1** Catégoriser les 36 échecs du miroir
+- **T1** Lire en-tête notation canonique N1Surface
+- **T1** Vérifier import du modèle natif
+- **T1** Exécuter le banc v2 et mesurer le temps
+- **T1** Corriger comparaisons et vérifier JSON du banc
+- **T1** Afficher mesures avant/après détaillées
+- **T1** Corriger la preuve exemple tokens absents
+- **T1** Tester la compatibilité avec N2RSN
 
 ## 4. Mesures et résultats marquants
 

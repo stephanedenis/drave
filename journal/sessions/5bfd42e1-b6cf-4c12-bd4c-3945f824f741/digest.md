@@ -24013,3 +24013,439 @@ Mission terminée, aucun blocage. Résultat transmis à l'agent parent (`send_me
 - Span neuronal = texte entier `[0, len(texte)]`, valide pour N2/N3.
 - Aucun fichier interdit touché, aucun git add/commit/push, aucun processus tué.
 
+### 🤖 Assistant
+
+⏵ Préparation du dossier J4 : calcul des désaccords entre les deux annotations de rôles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nb=json.load(open('reports/or-roles-base-v1.json')); s=json.load(open('reports/or-roles-second.json'))\nprint('base keys',b.keys()); print('texte0',b.get('textes',[None])[0] if isinstance(b.get('textes'),l … [456 caractères tronqués]`
+
+  ```
+base keys dict_keys(['schema', 'version', 'date', 'source', 'source_sha256', 'note', 'textes'])
+texte0 {'schema': 'drave.or.roles', 'version': 1, 'id': 'or-f01', 'source': 'gold_v2', 'source_id': 'f01', 'split': 'base', 'texte': 'Le chat dort.', 'langue': 'fr', 'cadres': [{'id': 'c1', 'principal': True, 'roles': {'agent': [{'texte': 'Le chat', 'debut': 0, 'fin': 7}], 'predicat': [{'texte': 'dort', 'debut': 8, 'fin': 12}], 'lieu': [], 'temps': [], 'destinataire': [], 'possession': [], 'complement': []}}], 'hors_cadre': [], 'meta': {'codeur': 'base', 'date': '2026-11-15', 'statut': 'base', 'protocole': 1, 'a_completer': ['temps', 'destinataire', 'possession', 'complement'], 'sha256_source': '1b5af926e55f514e806528c88c92c6852b0839784553c21ed927516b06b6b5ed', 'note': 'graine dérivée de la première variante du gold v2 ; les quatre rôles absents de la v2 sont vides et à annoter'}}
+second keys dict_keys(['textes', 'annotés', 'f1_moyen', 'detail'])
+second textes type <class 'int'> 
+second f1 0.7085 detail [{'id': 'or-f01', 'texte': 'Le chat dort.', 'f1_roles': {'agent': 1.0, 'predicat': 1.0, 'lieu': 1.0, 'temps': 1.0, 'destinataire': 1.0, 'possession': 1.0, 'complement': 1.0}, 'f1_moyen': 
+… [113 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des désaccords J4 pour le dossier d’adjudication
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,collections,pathlib\ns=json.load(open('reports/or-roles-second.json'))\ndet=s['detail']; print('n',len(det),'f1_moyen',s['f1_moyen'])\nbad=[d for d in det if d['f1_moyen']<1.0]\nprint('désaccords',len(bad) … [267 caractères tronqués]`
+
+  ```
+n 46 f1_moyen 0.7085
+désaccords 41
+or-f02 Le chat de la voisine qui dort sur le toit se réveille. f1 0.571 gold {'agent': ['le chat de la voisine'], 'predicat': ['se reveille']} pred {'agent': ['le chat de la voisine qui dort sur le toit'], 'predicat': ['se reveille'], 'lieu': ['sur le toit'], 'possession': ['de la voisine']}
+or-f03 Bonjour ! Comment allez-vous aujourd'hui ? f1 0.429 gold {'agent': ['vous'], 'predicat': ['allez']} pred {'predicat': ['allez'], 'temps': ['aujourd hui'], 'destinataire': ['vous'], 'complement': ['comment']}
+or-f04 Ferme la porte, s'il te plaît. f1 0.714 gold {'predicat': ['ferme']} pred {'predicat': ['ferme'], 'destinataire': ['te'], 'complement': ['la porte']}
+or-f05 Ne touche pas à ça ! f1 0.714 gold {'predicat': ['ne touche pas']} pred {'predicat': ['touche'], 'complement': ['a ca']}
+or-f06 Je ne pense pas qu'il viendra demain, mais nous verrons bien. f1 0.571 gold {'agent': ['je'], 'predicat': ['ne pense pas']} pred {'agent': ['il', 'je', 'nous'], 'predicat': ['ne pense pas', 'verrons', 'viendra'], 'temps': ['demain'], 'complement': ['bien']}
+or-f08 Where is the nearest train station, please? f1 0.714 gold {'agent': ['the nearest train station'], '
+… [2059 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Développement du décodage structuré RSN1 (grammaire, greedy contraint, beam) en remplacement du sous-agent interrompu
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py", "content": "#!/usr/bin/env python3\n\"\"\"n1_neural_decode.py — décodage structuré du N1 neural (grammaire RSN1).\n\nLa sortie attendue est `RSN1|role=forme>cible;...\\\\n` (voir tools/n1_neural_rsn.py).\nIci  … [10060 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Test pur du décodeur structuré puis smoke GPU (3 phrases)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > tools/tests/test_n1_neural_decode.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"test_n1_neural_decode.py — automate de grammaire RSN1 et masque d'octets (sans torch).\"\"\"\nimport pathlib, sys\nRACINE = pathlib.Path(__file__).resolve … [2059 caractères tronqués]`
+
+  ```
+test code=1
+{
+ "modele": "work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt",
+ "mode": "contraint",
+ "data": "work/n1-neural/test_reel_64.jsonl",
+ "n": 3,
+ "exact": 0,
+ "exact_taux": 0.0,
+ "parse": 3,
+ "parse_taux": 1.0,
+ "f1_faits": 0.0,
+ "duree_s": 41.3
+}
+smoke code=0
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_decode.py", line 41, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_decode.py", line 16, in main
+    assert valide(s), s
+           ~~~~~~^^^
+AssertionError: b'RSN1|agent=le chat>dort;predicat=dort>chat\n'
+  ```
+
+### 👤 Utilisateur
+
+Agent ece498cf-8e90-4e30-945c-a81260470467 sent a message: 
+Re-pin N2 et critère palier 1 v4 terminés (aucun git add/commit/push ; en-cours/roadmap/AGENTS/journal/backlog/n1_neural_* non modifiés par moi).
+
+1) CHECKPOINT 2,6835 VÉRIFIÉ
+- Chemin : work/n2-clean-nuit/142m_rope_8k.pt ; sidecar .pt.json conforme (drave-n0-rope, 141 935 400 params, window 512, positions rope, corpus data/corpus_propre/train.txt, init work/nuit-26-11/q28.pt, 8 000 pas, lr 1e-4, graine 1).
+- Taille 567 785 178 o ; sha256 c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4824d? -> exact: c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f.
+- `--mode mesure` avant re-pin : val 2,6835 = 2,6835, test 2,7368, permuté 2113,0265 (code 0). Archive work/n2ac/propre512-8k.pt (34 301 224 params, sha256 37c5673b…eefc) : 2,7856 / 2,8566 / 1636,1104.
+
+2) PORTE AVANT / APRÈS
+- Avant (défaut 2,7856, code 0) : val 2,7856=2,7856, test 2,8566, permuté 1636,1104 ; non-régression tenue marge 0,0144 ; seuil 2,5 manque 0,2856.
+- Après (défaut 142m 2,6835, code 0, GPU 1 propre) : val 2,6835=2,6835 (12,5/12,9 s), test 2,7368, permuté 2113,0265 ; non-régression 2,6835 ≤ 2,80 tenue (marge 0,1165) ; seuil 2,5 non atteint, manque 0,1835 (statut absolu imprimé). Test 2,7368 > val, déterminisme OK.
+- Archive `--archive` (code 0) : 2,7856=2,7856, test 2,8566, permuté 1636,1104, marge 0,0144, manque 0,2856.
+- `--mode chantier --sans-controle` : code 1, « PPL 2,6835 ≥ 2,50 (manque 0,1835) ».
+- Auto-test `N2_PERMUTATION=identite` (GPU 1) : code 1, « la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre ». NB un 1er essai sur GPU 0 a OOM à cause de processus tiers (3,1+8,1 Gio) ; aucun processus tué, rejoué sur GPU 1.
+
+3) FICHIERS MODIFIÉS/CRÉÉS
+- Modifiés : tools/porte_n2.py (référence active 142m 2,6835/2,7368 + constantes ARCHIVE 2,7856/2,8566, option --archive, JSON version 2 avec reference_active/archive/reference_nom, limites MAJ), tools/porte-n2.sh (en-tête/usage/dépendances re-pinnés, --archive). Diff : 2 fichiers, +129/-55.
+- Créé : tools/tests/test_porte_n2.py (149 l ; garde constantes, identités sha256/sidecar 2/2, permutation multiensemble + mode identité, CLI --help/checkpoint absent code 2/longueur non calée code 2, --integration GPU).
+- Créés : reports/porte-n2-repin.json, reports/rapport-porte-n2-repin.md, reports/palier1-critere-v4.json, reports/palier1-critere-v4.md.
+- reports/porte-n2.json (ancienne mesure 2,7856) et reports/n2-porte-propre*.{json,md} laissés intacts.
+
+4) TESTS
+- `python3 tools/tests/test_porte_n2.py` : code 0 (constantes/identités 2/2/permutation/CLI).
+- `CUDA_VISIBLE_DEVICES=1 python3 tools/tests/test_porte_n2.py --integration` : code 0 (2,6835 / 2,7368 / permuté > 100 / manque 0,1835).
+- `bash tools/porte-trois-niveaux.sh` : code 0 (PORTE TENUE, 22/22 critères, N2 RSN 18/18, N1 neural 6/6).
+- `python3 tools/tests/test_rsn_noyau.py` code 0 (5/5) ; `test_n1_neural_rsn.py` code 0 (6/6).
+- `PORTES="n2" DELAI=300 bash tools/toutes-les-portes.sh` : 1 verte / 0 rouge, registre work/portes-1217-09h07/registre.txt (`porte-n2 0 111`).
+
+5) CRITÈRE PALIER 1 v4 (proposition pré-enregistrée, sha256 JSON 9c23e04404191de5e128d2a9ab6a7a467f9383304007ff441b2642e649c315e1)
+- A génération (top-40/T=0,5, 200 o, 5 prompts v3, 5 NOUVELLES graines 2026/2718/31415/1618/4242 = 25 sorties) : R1 UTF-8 25/25 strict 0 invalide ; R2 V14 ≥0,50 moyenne ET chaque graine ≥0,50 ; R3 boucles ≤10 % (≤1/15 dev, ≤2/25 conf ; cycle ≥12 o ou segment ≥16 o ×3) ET trigrammes ≤3 ; R4 ≥4/5 GV par graine, ciment retiré des règles décisives (aléatoire 0,821 > q28 0,566, non monotone). Décision jointe (plus de vote majoritaire par graine).
+- B porte N2 sur le MÊME checkpoint épinglé : PPL val 1024 < 2,5 (mode chantier) + contrôles.
+- Palier 1 atteint ssi A ET B. Vérification rétroactive sur données v3 (sans entraînement) : q28 PASS (V14 0,681, 1 boucle/15 = 6,7 %, trigrammes 3, GV 4/5 min) ; 73 M refusé (6/15 = 40 % boucles, trigrammes 5) ; 34 M refusé (UTF-8 13/15, V14 0,064) ; aléatoire et unigramme refusés (UTF-8 0/5, V14 0/0,014). Ancrages : V14 0,50 ~5,6× max 34 M (0,0885), marge 0,1654 sous q28 min (0,6654) ; taux boucle 10 % entre q28 6,7 % et 73 M 40 % ; Fisher bilatéral q28/73 M = 0,080 sur 15 sorties (indicatif, d'où confirmation 25 sorties).
+- Statut palier 1 : NON validé — A passe rétroactivement sur le q28 de base (work/nuit-26-11/q28.pt), B échoue sur 142m_rope_8k (2,6835 > 2,5, manque 0,1835 val / 0,2368 test), et A n'est pas encore mesuré sur 142m_rope_8k (checkpoints différents : q28 base absolu window 256 vs fine-tune RoPE window 512).
+- Contrôles/falsifiabilité : aléatoire + unigramme + baselines 73 M/34 M doivent échouer A ; si un contrôle passe ou si un petit modèle passe quand q28 échoue, v4 est falsifié/caduc ; seuils figés avant confirmation.
+
+6) ARTEFACTS MANQUANTS / BLOCAGES
+- Aucun artefact bloquant : checkpoint, sidecar, mètre, corpus et JSON v3 présents.
+- Aucun test N2 préexistant dans tools/tests/ (créé test_porte_n2.py).
+- tools/banc_palier1_critere_v3.py code en dur graines/modèles : les options --graines/--modeles (ou un banc v4) et le chargeur RoPE pour mesurer A sur 142m_rope_8k restent à ajouter avant la confirmation (commande proposée dans le JSON v4).
+- Seuil scientifique <2,5 toujours non atteint (0,1835 val / 0,2368 test).
+
+### 🤖 Assistant
+
+⏵ Correction de la grammaire RSN1 (newline final autorisé) et relance du test
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_decode.py'); t=p.read_text()\nold='''    if phase == \"fin\":\n        return None\n    # octets de contrôle interdits partout dans les champs\n    if octet in CTRL:\n … [2051 caractères tronqués]`
+
+  ```
+test code=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_decode.py", line 41, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_decode.py", line 28, in main
+    assert e == ("role", 0)
+           ^^^^^^^^^^^^^^^^
+AssertionError
+  ```
+
+### 👤 Utilisateur
+
+Agent 977989e2-c2f7-4e05-b77e-11e6678e8d35 sent a message: 
+MISSION CORPUS NATUREL 10x TERMINÉE (sans commit, sans entraînement GPU, aucun processus tué).
+
+FICHIERS CRÉÉS
+- tools/n1_neural_naturel.py (887 lignes) : extraction multi-sources, exclusion _jeu_reel_exclu(), RSN neutre N1Surface+rendre_compact, splits, holdout wiki par hash de document, normalisation rôles/forme/cible, CLI `corpus` et `normaliser`.
+- tools/tests/test_n1_neural_naturel.py (260 lignes) : test pur Python (sans torch) — 3/3 OK en 3,0 s (`python3 tools/tests/test_n1_neural_naturel.py`).
+- work/n1-naturel-10x/ (~71 Mo pour mes fichiers) :
+  * train.jsonl 33 Mo / 45 000 ; val.jsonl 731 K / 1 000 ; test.jsonl 727 K / 1 000 ; test_externe.jsonl 402 K / 500
+  * train_norm.jsonl 33 Mo / 45 000 ; val_norm.jsonl 729 K / 1 000 ; test_norm.jsonl 726 K / 1 000 ; test_externe_norm.jsonl 399 K / 500
+  * corpus.json 16 K (stats par split et par source, compteurs, exclusions, maxlen, temps, normalisation, holdout) ; empreintes.json 1,8 Mo (manifeste sha256 tronqué ids + textes normalisés pour le test de non-fuite).
+  NOTE : un fichier `train_mix10.jsonl` (31 Mo, 09:06) est apparu dans work/n1-naturel-10x/ pendant la mission ; il n'est PAS produit par ce sous-agent (écriture concurrente probable) — je ne l'ai ni modifié ni supprimé.
+
+STATS CLÉS
+- Splits : train 45 000 (litt_propre/train 41 736 + corpus_fr_litterature 246 + wiki_fr/articles 3 018) ; val 1 000 (litt_propre/val) ; test 1 000 (litt_propre/test) ; test_externe 500 (presse 47 + onu 5 + udhr 10 + corpus_fr_val 60 + wiki_fr/articles tenu à l'écart 378 sur 135 documents).
+- Holdout externe : presse/onu/udhr/corpus_fr_val jamais utilisés en train ; wiki : documents tenus = hash(titre)%20==0 (5 %), externes = hash%200==0 (570 articles sélectionnés, 135 utilisés), train = hash%100<8 et hash%20!=0 (8 341 articles sélectionnés, 1 375 lus). Contrôle : 0 document wiki externe dans train, 0 recoupement ids/textes normalisés entre splits.
+- Exclusions : _jeu_reel_exclu() = 64 clés normalisées (61 gold-analyseur + 5 EN, union), 0 occurrence trouvée dans les sources, 0 dans tous les splits (vérifié par manifeste) ; golds non modifiés.
+- Longueur : maxlen=288 octets (formule Q: + \nR: + \n) ; max observé = 288 sur tous les splits ; 320 non utilisé (maxlen_secours_utilise=false).
+- Refus/écartés (tous splits) : refus 1 603 ; trop_long 45 141 ; interdits 4 ; rejetés texte 75 271 ; doublons 769 ; exclus réels 0.
+- Normalisation rôles : 164 948 faits ; 20 398 faits au rôle normalisé (12,37 %), 4 633 formes, 32 cibles, 24 437 faits affectés (14,82 %), 19 052 lignes affectées ; mappings mesurés : complément→complement 7 608, groupe nominal→groupe_nominal 7 730, qualité→qualite 5 060. Fichiers bruts conservés, *_norm.jsonl séparés.
+- Sources ignorées : data/jw/jw_2026.json = aucune langue française (12 langues, `vie`=vietnamien ; 0/139 unité). data/corpus_fr_val.txt = transcriptions de sessions Drave, utilisé uniquement en test_externe (60 phrases complètes filtrées, documenté). corpus_fr_litterature recoupe litt_propre : 67 562 paragraphes doublons/val-test sautés, 396 uniques traités.
+- Génération : 231,9 s (< 5 min, budget 290 s non atteint), seed 7.
+- Contraintes respectées : aucun git add/commit/push ; aucun fichier protégé modifié par moi (les modifications AGENTS/en-cours/journal visibles au git status préexistaient/autres agents) ; tools/n1_neural_rsn.py non modifié ; aucune écriture hors des 3 chemins autorisés (hors tempfile éphémère du test).
+
+BLOCAGES : aucun.
+
+### 👤 Utilisateur
+
+Background subagent ece498cf-8e90-4e30-945c-a81260470467 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Synthèse finale du re-pin N2 et de la proposition palier 1 v4
+
+**Re-pin N2 effectué et validé ; proposition palier 1 v4 rédigée et vérifiée rétroactivement.**
+
+## 1. Checkpoint 2,6835 confirmé
+- **Chemin** : `work/n2-clean-nuit/142m_rope_8k.pt`
+- **sha256** : `c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f`
+- **567 785 178 o**, **141 935 400 paramètres**, sidecar conforme (`drave-n0-rope`, `window` 512, `positions` rope, corpus `data/corpus_propre/train.txt`).
+- Mesure `--mode mesure` : **val 2,6835 = 2,6835**, **test 2,7368**, **permuté 2 113,0265** (code 0).
+
+## 2. Porte avant / après
+| | Avant (défaut 2,7856) | Après (défaut 142 M 2,6835) |
+|---|---:|---:|
+| val 1 024 | 2,7856 = 2,7856 | **2,6835 = 2,6835** |
+| test 1 024 | 2,8566 | **2,7368** |
+| permuté | 1 636,1104 | **2 113,0265** |
+| non-régression ≤ 2,80 | tenue, marge 0,0144 | **tenue, marge 0,1165** |
+| seuil 2,5 | manque 0,2856 | **manque 0,1835** |
+| code | 0 | **0** |
+
+- Archive `--archive` : `work/n2ac/propre512-8k.pt` rejouée à l’identique (2,7856 / 2,8566 / 1 636,1104), code 0.
+- `--mode chantier` : **code 1**, « PPL 2,6835 ≥ 2,50 (manque 0,1835) ».
+- Auto-test `N2_PERMUTATION=identite` : **code 1**, « la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre ». Un OOM transitoire GPU 0 dû à des processus tiers a été contourné sur GPU 1, sans tuer aucun processus.
+
+## 3. Fichiers modifiés / créés
+- **Modifiés** : `tools/porte_n2.py` (+129/-55 avec le shell : référence active 2,6835, constantes `ARCHIVE_*` 2,7856, option `--archive`, JSON v2), `tools/porte-n2.sh` (en-tête/usage/dépendances re-pinnés).
+- **Créés** : `tools/tests/test_porte_n2.py`, `reports/porte-n2-repin.json`, `reports/rapport-porte-n2-repin.md`, `reports/palier1-critere-v4.json`, `reports/palier1-critere-v4.md`.
+- **Non touchés** : `reports/porte-n2.json`, `reports/n2-porte-propre*.{json,md}`, `tools/n1_neural_*.py`, `docs/pilotage/*`, `AGENTS.md`, `journal/`, `backlog/`. Aucun `git add/commit/push`.
+
+## 4. Tests exécutés
+- `python3 tools/tests/test_porte_n2.py` : code 0.
+- `CUDA_VISIBLE_DEVICES=1 python3 tools/tests/test_porte_n2.py --integration` : code 0 (2,6835 / test 2,7368 / permuté > 100 / manque 0,1835).
+- `bash tools/porte-trois-niveaux.sh` : **code 0** (PORTE TENUE, 22/22 critères, N2 RSN 18/18, N1 neural 6/6).
+- `python3 tools/tests/test_rsn_noyau.py` : code 0 (5/5) ; `test_n1_neural_rsn.py` : code 0 (6/6).
+- `PORTES="n2" DELAI=300 bash tools/toutes-les-portes.sh` : **1 verte / 0 rouge**, registre `work/portes-1217-09h07/registre.txt`.
+
+## 5. Critère palier 1 v4 (pré-enregistré, sha256 `9c23e044…15e1`)
+- **A — génération** : top-40/T=0,5, 200 o, 5 prompts v3, **5 nouvelles graines** (2026, 2718, 31415, 1618, 4242) = 25 sorties ; R1 UTF-8 25/25 strict ; R2 V14 ≥ 0,50 en moyenne et par graine ; R3 boucles ≤ 10 % (≤ 1/15 en dev, ≤ 2/25 en confirmation) + trigrammes ≤ 3 ; R4 ≥ 4/5 GV par graine, **ciment retiré des règles décisives** (non monotone : aléatoire 0,821 > q28 0,566). Décision **jointe** sur l’ensemble, non majoritaire par graine.
+- **Vérification rétroactive sur données v3** : q28 **PASS** (V14 0,681 ; 1 boucle/15 = 6,7 % ; trigrammes 3 ; GV ≥ 4/5), 73 M **refusé** (40 % de boucles, trigrammes 5), 34 M **refusé** (UTF-8 13/15, V14 0,064), aléatoire et unigramme **refusés** (UTF-8 0/5, V14 0 / 0,014).
+- **Ancrages** : V14 0,50 ≈ 5,6× le max du 34 M (0,0885) et 0,1654 sous le min q28 (0,6654) ; 10 % de boucles entre q28 6,7 % et 73 M 40 % ; Fisher bilatéral q28/73 M = 0,080 sur 15 sorties (indicatif, d’où les 25 sorties de confirmation).
+- **B — porte N2 sur le même checkpoint** : PPL val 1 024 < 2,5. **Aujourd’hui B échoue** (2,6835, manque 0,1835 ; test 0,2368), et A n’est pas encore mesuré sur `142m_rope_8k.pt` (le banc v3 mesure le q28 de base, autre checkpoint) → **palier 1 non validé**.
+- **Contrôles/falsifiabilité** : aléatoire, unigramme, baselines 73 M/34 M doivent échouer A ; tout contrôle qui passe ou seuil modifié après confirmation rend v4 caduc.
+
+## 6. Artefacts manquants / blocages
+- Aucun artefact bloquant (checkpoint, sidecar, mètre, corpus, JSON v3 présents).
+- Aucun test N2 préexistant trouvé : `tools/tests/test_porte_n2.py` créé.
+- Pour la confirmation v4, il reste à ajouter les options `--graines` / `--modeles` au banc (ou un banc v4) et le support du chargeur RoPE pour mesurer A sur `142m_rope_8k.pt` ; commandes proposées dans le JSON v4.
+- Seuil scientifique **< 2,5 toujours non atteint** : **0,1835** en validation, **0,2368** en test.
+
+### 👤 Utilisateur
+
+Background subagent 977989e2-c2f7-4e05-b77e-11e6678e8d35 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livrable terminé et rapporté au parent.
+
+**Livrable — corpus naturel français 10× pour N1 neural**
+
+**Fichiers créés**
+- `tools/n1_neural_naturel.py` (887 l.) : extraction multi-sources, exclusion `_jeu_reel_exclu()`, cible RSN neutre (`N1Surface.encoder_texte` + `rendre_compact`), splits + holdout wiki par hachage de document, normalisation rôles/forme/cible, CLI `corpus` / `normaliser`.
+- `tools/tests/test_n1_neural_naturel.py` (260 l.) : test pur Python sans torch.
+- `work/n1-naturel-10x/` (~71 Mo pour mes fichiers) :
+  - `train.jsonl` 33 Mo / **45 000** ; `val.jsonl` 731 K / **1 000** ; `test.jsonl` 727 K / **1 000** ; `test_externe.jsonl` 402 K / **500**
+  - `train_norm.jsonl`, `val_norm.jsonl`, `test_norm.jsonl`, `test_externe_norm.jsonl` (mêmes volumes)
+  - `corpus.json` (stats par split/source, compteurs, exclusions, maxlen, temps, normalisation, holdout) et `empreintes.json` (manifeste de hachés ids/textes pour le test de non-fuite).
+  - Observation : `train_mix10.jsonl` (31 Mo) est apparu dans ce dossier pendant la mission ; il n'est pas produit par ce sous-agent et n'a pas été modifié.
+
+**Stats clés**
+- Train : 41 736 `litt_propre/train` + 246 `corpus_fr_litterature` + 3 018 `wiki_fr/articles`.
+- Val / test : `litt_propre/{val,test}` ; test_externe : presse 47, ONU 5, UDHR 10, `corpus_fr_val` 60, wiki tenu à l'écart 378 (135 documents, critère `hash(titre)%200==0`, disjoint du train `hash%20!=0`/`hash%100<8`).
+- Exclusions : 64 clés normalisées de `_jeu_reel_exclu()` (61 gold + 5 EN), absentes de tous les splits ; golds intacts.
+- Longueur : **maxlen 288** (max observé 288 ; 320 non utilisé).
+- Refus/écarts (tous splits) : refus 1 603, trop_long 45 141, interdits 4, rejetés texte 75 271, doublons 769, exclus réels 0.
+- Normalisation : 164 948 faits, **20 398 rôles normalisés (12,37 %)**, 4 633 formes, 32 cibles, 24 437 faits affectés (14,82 %), 19 052 lignes ; `complément→complement` 7 608, `groupe nominal→groupe_nominal` 7 730, `qualité→qualite` 5 060.
+- `jw_2026.json` : aucune langue française (0/139) → ignoré et documenté.
+- Génération : 231,9 s (< 5 min, budget non atteint), seed 7.
+
+**Test** : `python3 tools/tests/test_n1_neural_naturel.py` → **3/3 OK en 3,0 s** (format RSN1, exclusions, longueur, sources multiples, non-fuite ids/textes normalisés, holdout wiki, normalisation).
+
+**Diff résumé** : seuls `tools/n1_neural_naturel.py` et `tools/tests/test_n1_neural_naturel.py` sont nouveaux côté dépôt (git status `??`) ; aucun fichier protégé modifié, aucun `git add/commit/push`, aucun processus tué. **Aucun blocage.**
+
+### 🤖 Assistant
+
+⏵ Correction grammaire RSN1 + vague 2 : sous-agents N6.6f (preuve/v14) et budgets documentaires
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_decode.py'); t=p.read_text()\nold='''    if phase == \"prefixe\":\n        i = n\n        if i < len(PREFIXE):\n            return (\"prefixe\", i + 1) if octet == PRE … [515 caractères tronqués]`
+
+  ```
+test decode code=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_decode.py", line 41, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_decode.py", line 36, in main
+    assert e == ("cible", 7)
+           ^^^^^^^^^^^^^^^^^
+AssertionError
+  ```
+
+- **subagent** `{"description": "N6.6f preuve moteur et v14", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~60 min : attaquer les deux restes N6.6f (« brancher le bloc preuve dans le moteur ; exécuter le chef v14 au lieu de l'i … [3676 caractères tronqués]`
+- **subagent** `{"description": "Budgets documentaires", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~35 min : faire passer les budgets de contexte suivants sous leur plafond SANS perte d'information utile ni casse des liens.\ … [2492 caractères tronqués]`
+
+  ```
+started subagent 8bbd2363-8c5f-431c-907d-1f7ce98a3f31
+  ```
+
+
+  ```
+started subagent 166a1428-4482-475e-9e2f-c648415348d1
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du test décodeur (longueur cible = 4) et point sur l’entraînement naturel 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -i 's/assert e == (\"cible\", 7)/assert e == (\"cible\", 4)/' tools/tests/test_n1_neural_decode.py; python3 tools/tests/test_n1_neural_decode.py; echo \"code=$?\"; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mi … [184 caractères tronqués]`
+
+  ```
+décodeur structuré : grammaire RSN1 valide (3 acceptés, 9 refusés)
+code=0
+09:11:57
+pas 1500 · perte 0.2441 · 302s
+pas 1200 · perte 0.1880 · 296s
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+  ```
+
+### 🤖 Assistant
+
+⏵ Audit N6.7 OCR français : ce qui existe déjà et ce qui manque
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,110p' tools/mesurer_ocr.py; echo \"--- verifier_ocr ---\"; sed -n '1,90p' tools/verifier_ocr.py; echo \"--- pont ocr json ---\"; python3 - <<'PY'\nimport json,pathlib\nfor f in ['reports/pont-dhatu-v14-ocr.json','reports/pont … [320 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""mesurer_ocr.py — R4.4 : dix pages lues en OCR, leur WER, leur parité, leurs contrôles.
+
+POURQUOI CET OUTIL. La ligne R4.4 était bloquée, pas mesurée : « aucun OCR installé ».
+Une fois l'OCR là (`tools/installer_ocr.sh`), la question n'est plus « peut-on lire une
+image ? » mais « la page lue en OCR donne-t-elle la MÊME réponse que la page lue en texte
+natif ? ». C'est la porte de R4.4, et elle se mesure en trois temps :
+
+  1. le WER mot à mot, contre le texte natif de la même page — un chiffre, avec son
+     rappel et sa précision de vocabulaire ;
+  2. la PARITÉ : les questions du banc R0.3 (`bench-complet.json`) dont le gold tombe sur
+     la page, lues par LE MÊME lecteur extractif sur les deux manifestes (natif, OCR) ;
+  3. les CONTRÔLES : sans OCR aucune réponse ne doit sortir ; une page dégradée (flou,
+     JPEG, rotation) doit faire MONTER le WER et BAISSER la parité — sinon le chiffre ne
+     mesure rien.
+
+CE QUE L'OUTIL N'EST PAS. Ce n'est pas un banc de layout : les pages sont des rendus
+propres du PDF, pas des photocopies. Le contrôle « page bruitée » simule une dégradation,
+il ne remplace pas un corpus de scans réels — c'est écrit dans la fiche.
+
+… [7850 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Smoke test du décodage beam/contraint et point sur les SFT naturels 10×
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/n1_neural_decode.py --modele work/n1-ne … [572 caractères tronqués]`
+
+  ```
+09:12:37
+pas 1700 · perte 0.2360 · 340s
+pas 1400 · perte 0.1641 · 348s
+beam code=1
+{
+ "modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt",
+ "mode": "contraint",
+ "data": "work/n1-neural/test_reel_64.jsonl",
+ "n": 2,
+ "exact": 0,
+ "exact_taux": 0.0,
+ "parse": 2,
+ "parse_taux": 1.0,
+ "f1_faits": 0.0,
+ "duree_s": 6.2
+}
+contraint code=0
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py", line 261, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py", line 250, in main
+    r = evaluer(m, a.data, a.mode, a.limite, a.max_octets, a.largeur)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py", line 213, in evaluer
+    octets = beam(m, p, largeur=largeur, max_octets=max_octets)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py", line 157, in beam
+    x[i, :len(p)] = torch.tensor(p[-m.cfg.max_pos:], dtype=torch.long, device=dev)
+                    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: new(): invalid data type 'bytes'
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de `beam` (bytes → liste d'octets) et relance du smoke
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/n1_neural_decode.py'); t=p.read_text()\nold='''            prompts = [prompt + f[1] for f in faisceaux]\n            L = max(len(p) for p in prompts)\n            x = torch.zero … [1667 caractères tronqués]`
+
+  ```
+{
+ "modele": "work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt",
+ "mode": "beam",
+ "data": "work/n1-neural/test_reel_64.jsonl",
+ "n": 2,
+ "exact": 0,
+ "exact_taux": 0.0,
+ "parse": 2,
+ "parse_taux": 1.0,
+ "f1_faits": 0.0,
+ "duree_s": 13.1
+}
+beam code=0
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1183 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo "=== J4 roles ==="; python3 - <<'PY'
+import json
+for f in ['reports/or-roles-base-v1.json','reports/or-roles-second.json']:
+    try: d=json.load(open(f))
+    except Exception as e: print(f,e); continue
+    print(f,type(d), list(d.keys())[:8] if isinstance(d,dict) else len(d))
+    if isinstance(d,dict):
+        for k,v in list(d.items())[:2]: print(' ',k,str(v)[:200])
+PY
+echo "=== B13 ==="; ls reports | grep -i b13; head -60 reports/rapport-b13-porte-140.md 2>/dev/null; echo "=== R4.4 ==="; ls reports | grep -iE "r44|ocr" | head; head -50 reports/rapport-r44*.md 2>/dev/null; echo "=== Panini signatures ==="; grep -rIl "26 signatures\|signature.*V14\|V14.*signature" ../Panini docs reports 2>/dev/null | head -10; echo "=== Panini data status ==="; git -C ../Panini status --short data/gutenberg_multilingual_verified 2>/dev/null | head) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Préparation du dossier de décisions humaines : B13, Panini, R4.4, J4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== B13 gold pensée ===\"; grep -RIn --include='*.md' -E \"gold de pensée|gold.*pensée|B13.*gold|l'absence.*annotable|20/46\" docs reports 2>/dev/null | head -15; echo \"=== R4.4 scans limite ===\"; grep -n \"humaine\\|vérité\\| … [437 caractères tronqués]`
+
+  ```
+=== B13 gold pensée ===
+docs/archive/roadmap-chronique-2026-11-16.md:11:**État au 15/11 (nuit).** Semaine 2 close ; tag `semaine-2-2026-11-20` sur `73edb3dd` ; [rapport](../../reports/rapport-semaine-2.md). **État au 14/11 07 h 10.** B13 : **POS 86,25 %**, **F1 0,7902**, attachement **238/239** (0,9958), **1 span (`g017`)** ; **183/183** ; contrat **v2** (v1 lue) ; restitution **v3** (gold S **144/144**) ; **84 portes, 81/3** (`indice`, `melange`, `sessions`) ; [fiche `s065`](../../reports/rapport-s065.md).
+docs/pilotage/backlog/I07-corpus-sondes.md:24:| **gold** | gold d'interaction (à définir, lié au gold de pensée T15) ; tenu à l'écart |
+docs/pilotage/backlog/I09-natifs-multisurfaces.md:73:3. entraîner N2/N3 seulement si le corpus et le gold de pensée (T15) existent ;
+docs/pilotage/chantiers.md:93:| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta + **DRVF `thought`** + **banc anytime** + **opérateurs hétérogènes** + **nécessaire** + **labyrinthe** + **porte** + **apprise** + **courbe** + **seule** + **stochastique** + **sto seule** + **ferme** + **minute** + **minute apprise** + **minute seule** + *
+… [10259 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du dossier de décisions humaines (J4, B13, Panini, R4.4, D, Windows) et table J4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,csv,pathlib\ns=json.load(open('reports/or-roles-second.json'))\ndet=s['detail']; bad=[d for d in det if d['f1_moyen']<1.0]\nout=pathlib.Path('reports/j4-roles-desaccords.csv')\nwith out.open('w',newline='' … [8153 caractères tronqués]`
+
+  ```
+CSV J4: 41 lignes sur 46 f1 moyen 0.7085
+dossier JSON ok
+09:14:27
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte (5 min) des subagents et de l’avancement des SFT naturels 10×
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -3 work/n1-neural/nuit.log", "description": "Wait and check natural 10x t … [39 caractères tronqués]`

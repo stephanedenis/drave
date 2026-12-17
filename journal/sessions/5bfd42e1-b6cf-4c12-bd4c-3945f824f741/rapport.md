@@ -7,13 +7,13 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 63.7 h |
+| Durée | 63.9 h |
 | Tours | 10 |
-| Messages | 934 |
-| Appels d'outils | 1075 |
+| Messages | 954 |
+| Appels d'outils | 1092 |
 | Fichiers touchés | 20 |
-| Commandes | 877 |
-| Sous-agents | 11 |
+| Commandes | 890 |
+| Sous-agents | 13 |
 | Commits | 43 |
 | Compactages de contexte | 2 |
 
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*51 appels d'outils.* Actions notables :
+*68 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 33 autres
+- … et 49 autres
 
 **Synthèse produite :**
 
-⏵ Test pur du décodeur structuré puis smoke GPU (3 phrases)
+⏵ Attente (5 min) — point sur les SFT naturels et le décodage structuré
 
 ## 3. Travail accompli
 
@@ -504,6 +504,8 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - tour 10 — N2 porte re-pin et critère
 - tour 10 — N4 règles analogues et N4.10
 - tour 10 — N1 surface fuite et miroir
+- tour 10 — N6.6f preuve moteur et v14
+- tour 10 — Budgets documentaires
 
 ### Commandes exécutées (échantillon)
 
@@ -547,7 +549,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 837 autres
+- … et 850 autres
 
 ## 4. Mesures et résultats marquants
 

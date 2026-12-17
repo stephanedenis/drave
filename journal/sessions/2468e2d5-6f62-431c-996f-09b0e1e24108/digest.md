@@ -666,3 +666,93 @@ OK
 ⏵ Évaluation des 7 modèles sur les jeux N4.9/N4.10 (GPU1)
 
 - **bash** `{"command": "cat > work/n4-analogie/evaluer_modeles.sh <<'EOF'\n#!/bin/bash\n# Évalue les modèles N4.9/N4.10 sur 7 jeux (préfixe + exact), GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/n4-sft-142m\nOUT=work/n4-analogie … [1234 caractères tronqués]`
+
+  ```
+=== base_q28 2026-12-17 09:08:12 ===
+code 0 2026-12-17 09:11:42
+[val40] préfixe 0/40 · exact 0/40
+[train40] préfixe 0/40 · exact 0/40
+[inedites] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 0/20 · exact 0/20
+[tenues_mots_tenus] préfixe 0/20 · exact 0/20
+[vues_mots_vus] préfixe 0/98 · exact 0/98
+[tenues_mots_vus] préfixe 0/98 · exact 0/98
+=== q28_sft_termin 2026-12-17 09:11:42 ===
+code 0 2026-12-17 09:12:29
+[val40] préfixe 35/40 · exact 35/40
+[train40] préfixe 40/40 · exact 40/40
+[inedites] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 19/20 · exact 19/20
+[tenues_mots_tenus] préfixe 16/20 · exact 16/20
+[vues_mots_vus] préfixe 98/98 · exact 98/98
+[tenues_mots_vus] préfixe 98/98 · exact 98/98
+=== q28_sft_regles23 2026-12-17 09:12:29 ===
+code 0 2026-12-17 09:13:32
+[val40] préfixe 20/40 · exact 20/40
+[train40] préfixe 27/40 · exact 27/40
+[inedites] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 20/20 · exact 20/20
+[tenues_mots_tenus] préfixe 0/20 · exact 0/20
+[vues_mots_vus] préfixe 98/98 · exact 98/98
+[tenues_mots_vus] préfixe 0/98 · exact 0/98
+=== q28_analogie400 2026-12-17 09:13:32 ===
+code 0 2026-12-17 09:14:22
+[val40] préfixe 35/40 · exact 35/40
+[train40] préfixe 
+… [1397 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1192 (bash: grep -rn "accolades" --include="*.py" --include="*.sh" --include="*.md" --include="*.json" tools/ work/ reports/ 2>/dev/null | grep -v "consignes_train_analogie\|eval-fewshot\|n4-10\|n2ac" | head -30; echo ---; ls -la /tmp | grep -i -E 'analog|consigne' | head; echo ---; cat work/n4-sft-142m/sft-analogie800lr2.log | tail -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Construction des corpus N4.10 « analogie de casse » et lancement des deux runs
+
+- **bash** `{"command": "cat > work/n4-analogie/generer_corpus_n410.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Corpus N4.10 : 2 règles vues (Répète, Écris deux fois) + 2 règles analogues aux\nrègles tenues (majuscules/minuscules), SANS les tournures exactes tenues.\n\nDeux variantes :\n  A : « Écris en capitales … [2685 caractères tronqués]`
+
+  ```
+{
+ "variante": "A",
+ "sortie": "work/n4-analogie/consignes_train_n410_analogieA.jsonl",
+ "n": 1176,
+ "par_regle": {
+  "capitales": 294,
+  "repete": 294,
+  "bas_de_casse": 294,
+  "deux": 294
+ },
+ "libelles": [
+  "Répète",
+  "Écris deux fois",
+  "Écris en bas de casse",
+  "Écris en capitales"
+ ]
+}
+{
+ "variante": "B",
+ "sortie": "work/n4-analogie/consignes_train_n410_analogieB.jsonl",
+ "n": 1176,
+ "par_regle": {
+  "capitales": 294,
+  "repete": 294,
+  "bas_de_casse": 294,
+  "deux": 294
+ },
+ "libelles": [
+  "Mets en bas de casse",
+  "Mets en capitales",
+  "Répète",
+  "Écris deux fois"
+ ]
+}
+{"q": "Écris en capitales : loup", "r": "LOUP", "regle": "capitales"}
+{"q": "Répète : FEMME", "r": "FEMME", "regle": "repete"}
+{"q": "Écris en bas de casse : SOIR", "r": "soir", "regle": "bas_de_casse"}
+{"q": "Mets en capitales : loup", "r": "LOUP", "regle": "capitales"}
+{"q": "Répète : FEMME", "r": "FEMME", "regle": "repete"}
+{"q": "Mets en bas de casse : SOIR", "r": "soir", "regle": "bas_de_casse"}
+  ```
+
+- **bash** `{"command": "cat > work/n4-analogie/chaine_n410.sh <<'EOF'\n#!/bin/bash\n# N4.10 analogie de casse : 2 runs (variante A « Écris en … », B « Mets en … »), GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/n4-sft-142m\nOUT=w … [1319 caractères tronqués]`

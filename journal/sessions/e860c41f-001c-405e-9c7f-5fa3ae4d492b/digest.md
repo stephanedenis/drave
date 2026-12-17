@@ -26431,3 +26431,354 @@ lock_libre
 ⏵ Commit A304 (adaptateurs fichiers/OntoWave) et A306 (mTLS/CRL serveur+console)
 
 - **bash** `{"command": "git add tools/interactions/adaptateur_fichiers.py tools/interactions/adaptateur_ontowave.py tools/tests/interactions/test_adaptateur_fichiers.py tools/tests/interactions/test_adaptateur_ontowave.py reports/rapport-i12-adaptateurs-fichiers.md tools/interfaces/tls_extra.py tools/interface … [495 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1472]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la faisabilité FUSE noyau (/dev/fuse, en-têtes, symboles) pendant A301b
+
+- **bash** `{"command": "ls -l /dev/fuse 2>/dev/null || echo \"pas de /dev/fuse\"; find /usr/include /usr/local/include -iname '*fuse*.h' 2>/dev/null | head; nm -D /usr/lib64/libfuse3.so.3 2>/dev/null | grep -E \"fuse_main|fuse_new|fuse_loop\" | head; python3 - <<'PY'\nimport ctypes.util\nprint('ctypes find_lib … [220 caractères tronqués]`
+
+  ```
+crw-rw-rw-. 1 root root 10, 229  9 déc 23:10 /dev/fuse
+/usr/include/linux/fuse.h
+/usr/include/llvm/Transforms/Instrumentation/MemProfUse.h
+/usr/include/llvm/Transforms/Scalar/LoopFuse.h
+ctypes find_library fuse3: libfuse3.so.4
+ctypes find_library fuse: libfuse.so.2
+2026-12-17 09:09 EST
+  ```
+
+- **bash** `{"command": "git status --short | head -15; git log -2 --oneline 2>/dev/null; ls -l tools/interactions/drave_n0.py 2>/dev/null || true", "description": "Check commit/A301b progress"}`
+
+  ```
+M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/digest.md
+ M journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/rapport.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+7137e611d Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests
+b211e140e Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus
+… [66 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Tentative FUSE noyau via ctypes (A308) en sous-agent pendant la finalisation de drave-n0
+
+- **subagent** `{"description": "A308 FUSE noyau ctypes", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission A308 (budget serré, écris directement, ≤20 min) : I12 — tenter un adaptateur **FUSE noyau** minimal en lecture seule pour exposer le socle sémantique c … [2428 caractères tronqués]`
+
+  ```
+started subagent 21d7e728-e57e-4409-b078-eb6cff2243cf
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/drave_n0.py tools/tests/interactions/test_i09_drave_n0.py 2>/dev/null || true; git status --short | grep -E \"drave_n0|natif_multisurface|test_i09|rapport-i09\" || true", "description": "Check A301b progress"}`
+
+  ```
+2026-12-17 09:10 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A304/A306 et point sur A301b/A308
+
+- **job_output** `{"job_id": "bash-1472", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 reports/rapport-i12-adaptateurs-fichiers.md
+ create mode 100644 reports/rapport-i12-tls-mtls.md
+ create mode 100644 tools/interactions/adaptateur_fichiers.py
+ create mode 100644 tools/interactions/adaptateur_ontowave.py
+ create mode 100644 tools/interfaces/tls_extra.py
+ create mode 100644 tools/tests/interactions/test_adaptateur_fichiers.py
+ create mode 100644 tools/tests/interactions/test_adaptateur_ontowave.py
+ create mode 100644 tools/tests/interactions/test_tls_extra.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -2 --oneline; date '+%Y-%m-%d %H:%M %Z'; git status --short | head -20", "description": "Check commit A304/A306"}`
+
+  ```
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+7137e611d Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests
+2026-12-17 09:12 EST
+ M AGENTS.md
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? reports/integration-traductions-de.json
+?? reports/palier1-critere-v4.json
+?? reports/palier1-critere-v4.md
+?? reports/porte-n2-repin.json
+?? reports/rapport-integration-traductions-de.md
+?? reports/rapport-porte-n2-repin.md
+?? tools/generer_consignes_analogie.py
+?? tools/integrer_traductions_de.py
+?? tools/n1_neural_adapter.py
+?? tools/n1_neural_decode.py
+?? tools/n1_neural_naturel.py
+?? tools/tests/test_consignes_analogie.py
+?? tools/tests/test_integrer_traductions_de.py
+?? tools/tests/test_n1_neural_adapter.py
+?? tools/tests/test_n1_neural_decode.py
+?? tools/tests/test_n1_neural_naturel.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Sous-agent A309 : test d'intégration I12 (mTLS+comptes+file+sessions+adaptateurs)
+
+- **subagent** `{"description": "A309 integration I12", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte A309 (≤15 min, écris directement) : test d'intégration I12 de bout en bout. Tu écris UNIQUEMENT : nouveau `tools/tests/interactions/test_i12_par … [2244 caractères tronqués]`
+
+  ```
+started subagent 8a3185ce-70f6-41e2-990b-15b2e08687eb
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/drave_n0.py tools/tests/interactions/test_i09_drave_n0.py 2>/dev/null || true", "description": "Check A301b files and time"}`
+
+  ```
+2026-12-17 09:12 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Portes interfaces/I12/I10b après mTLS et comptes pendant A301b/A308/A309
+
+- **bash** `{"command": "bash tools/porte-interfaces.sh 2>&1 | tail -2; bash tools/porte-i12.sh 2>&1 | tail -2; bash tools/porte-i10b-parite.sh 2>&1 | tail -2; date '+%Y-%m-%d %H:%M %Z'", "description": "Run interfaces, I12, and parity gates after A303/A306", "timeoutMs": 120000}`
+
+  ```
+✅ porte commandes verte : 34 commandes, enveloppe et codes
+✅ porte interfaces verte
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+  ✅ porte I10b verte : parité 27/27, refus/dépendances 9/9, sécurité 15/15
+✅ porte I10b verte
+2026-12-17 09:13 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du plan du jour (A302–A306 faits, A301b/A308/A309 en cours)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('| **A302** | **I12 — verrou inter-processus sessions** | sous-agent 2 |','| **A302 ✅** | **I12 — verrou inter-pro … [1496 caractères tronqués]`
+
+  ```
+2026-12-17 09:14 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des sous-agents A301b/A308/A309
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/drave_n0.py tools/interactions/adaptateur_fuse.py tools/tests/interactions/test_i12_parcours.py 2>/dev/null || true; git status --short | grep -E \"drave_n0|natif_multisurface|adaptateur_fuse|i12_parcours|test_i09\" || true", … [83 caractères tronqués]`
+
+  ```
+2026-12-17 09:15 EST
+-rw-------. 1 stephane stephane 26061 17 déc 09:14 tools/interactions/drave_n0.py
+?? tools/interactions/drave_n0.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents (I09 drave-n0, FUSE, intégration I12)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/drave_n0.py tools/interactions/adaptateur_fuse.py tools/tests/interactions/test_i12_parcours.py 2>/dev/null || true; git status --short | grep -E \"drave_n0|natif_multisurface|adaptateur_fuse|i12_parcours|test_i09|i09\" || tr … [79 caractères tronqués]`
+
+  ```
+2026-12-17 09:16 EST
+-rw-------. 1 stephane stephane 33660 17 déc 09:15 tools/interactions/adaptateur_fuse.py
+-rw-------. 1 stephane stephane 26061 17 déc 09:14 tools/interactions/drave_n0.py
+ M tools/interactions/natif_multisurface.py
+?? reports/i09-drave-n0.json
+?? tools/interactions/adaptateur_fuse.py
+?? tools/interactions/drave_n0.py
+?? tools/tests/interactions/test_i09_drave_n0.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de tests A301b/A308/A309
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/adaptateur_fuse.py tools/tests/interactions/test_i12_parcours.py reports/rapport-i12-fuse.md reports/rapport-i09-drave-n0.md 2>/dev/null || true", "description": "Wait and check subagent reports/tests", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 09:17 EST
+-rw-------. 1 stephane stephane  4241 17 déc 09:17 reports/rapport-i09-drave-n0.md
+-rw-------. 1 stephane stephane 33660 17 déc 09:15 tools/interactions/adaptateur_fuse.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A301b/A308/A309 et lecture du rapport drave-n0
+
+- **bash** `{"command": "sed -n 1,160p reports/rapport-i09-drave-n0.md 2>/dev/null | head -160; echo '--- json ---'; python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/i09-drave-n0.json')\nif p.exists():\n    d=json.loads(p.read_text())\n    print(json.dumps(d,ensure_ascii=False,indent=1)[:2500])\n … [108 caractères tronqués]`
+
+  ```
+# I09 / A301b — `drave-n0` : petit modèle numpy entraîné (MLP 1 couche cachée)
+
+**Résultat mesuré** (JSON : [`reports/i09-drave-n0.json`](i09-drave-n0.json), section
+`drave_n0` de `natif_multisurface.mesurer()`). `drave-n0` est un MLP numpy (1 couche cachée
+tanh de taille 16 + softmax, init seedée, Adam plein lot déterministe, L2 = 1e-4, 250 epochs
+max, arrêt anticipé sur dev avec restauration du meilleur poids). **Sans torch** ; le bloc
+DRVM existant n'est pas modifié.
+
+## Dispositif
+
+- Corpus `documents_formats(12)`, split **disjoint et stratifié** : 8 documents train
+  (indices 0–3, 6–9), 2 dev (4, 10), 2 test (5, 11). Fuite train/test = 0 surface, 0 corps,
+  0 état ; documents disjoints vérifiés.
+- **N1** surface → format (6 formats) : 48 train / 12 dev / 12 test (8 docs × 6).
+  Classique = `formats.detecte`.
+- **N2** corps → classe (2 classes) : 8 train / 2 dev / 2 test ; φ(RSN) = activation cachée
+  (dim 16) calculée sur le **corps seul**. Classique = Naïve Bayes (`sondes.sonde`).
+- **N3** état morpion → coup : 22 train / 6 dev / 6 test (34 états uniques dédupliqués sur 40
+  positions). Classique = minimax exact (`morpion.decision`).
+
+## Chiffres A/B (exactitude test ; détail
+… [5452 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la confirmation A301b (tests/porte) et des résultats FUSE/intégration I12
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/adaptateur_fuse.py tools/tests/interactions/test_adaptateur_fuse.py reports/rapport-i12-fuse.md tools/tests/interactions/test_i12_parcours.py reports/rapport-i12-parcours.md 2>/dev/null || true; git status --short | grep -E \ … [150 caractères tronqués]`
+
+  ```
+2026-12-17 09:18 EST
+-rw-------. 1 stephane stephane  5359 17 déc 09:17 reports/rapport-i12-fuse.md
+-rw-------. 1 stephane stephane  1877 17 déc 09:18 reports/rapport-i12-parcours.md
+-rw-------. 1 stephane stephane 33660 17 déc 09:15 tools/interactions/adaptateur_fuse.py
+-rw-------. 1 stephane stephane  9133 17 déc 09:16 tools/tests/interactions/test_adaptateur_fuse.py
+-rw-------. 1 stephane stephane 16109 17 déc 09:18 tools/tests/interactions/test_i12_parcours.py
+ M tools/interactions/natif_multisurface.py
+?? tools/interactions/adaptateur_fuse.py
+?? tools/interactions/drave_n0.py
+?? tools/tests/interactions/test_adaptateur_fuse.py
+?? tools/tests/interactions/test_i09_drave_n0.py
+?? tools/tests/interactions/test_i12_parcours.py
+  ```
+
+### 👤 Utilisateur
+
+Agent 21d7e728-e57e-4409-b078-eb6cff2243cf sent a message: 
+Mission A308 / I12 FUSE terminée (aucun commit, 3 fichiers créés uniquement).
+- Montage noyau RÉEL : OUI via ctypes sur /usr/lib64/libfuse3.so.4 (SONAME libfuse3.so.4, 3.18.3), sans en-têtes fuse3 ; /dev/fuse O_RDWR + fusermount3 confirmés par probe().
+- Preuve : `probe()` disponible=true, preuve "libfuse3 chargée : /usr/lib64/libfuse3.so.4 ; /dev/fuse ouvrable en O_RDWR ; fusermount : /usr/bin/fusermount3 ; architecture : x86_64".
+- Mesure : 4 objets, 16 fichiers lus (2623 octets), fidélité texte.txt==décodage 4/4, index.json valide, montage 97,6 ms, lecture 4,36 ms, démontage 23,9 ms par `fusermount3 -u` rc=0, 0 résidu (mountinfo/processus/temp).
+- Négatifs : inconnu→ENOENT(2), écriture/création/unlink/mkdir/rename→EROFS(30), lib absente→FUSE_INDISPONIBLE, point invalide/déjà monté/timeout≤0→FUSE_NON_SUPPORTE borné.
+- Tests : `python3 -m unittest tools.tests.interactions.test_adaptateur_fuse -v` = 5 tests OK, 0,283 s. Porte : `bash tools/porte-i12.sh` verte (code 0).
+- Fichiers créés : tools/interactions/adaptateur_fuse.py, tools/tests/interactions/test_adaptateur_fuse.py, reports/rapport-i12-fuse.md.
+- Limites : ABI redéclarée x86_64 glibc/fuse3 uniquement ; libfuse.so.2 non piloté ; contenu servi depuis l'export déterministe adaptateur_fichiers en mémoire (lecture seule).
+
+### 👤 Utilisateur
+
+Background subagent 21d7e728-e57e-4409-b078-eb6cff2243cf finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A308 terminée, résultat transmis au parent
+
+**Compte rendu A308 / I12 — FUSE**
+- **Montage noyau : OUI** via `ctypes` contre `/usr/lib64/libfuse3.so.4` (SONAME 3.18.3), sans en-têtes fuse3 ; `/dev/fuse` O_RDWR et `fusermount3` confirmés.
+- **Preuve** : `probe()` disponible=true — « libfuse3 chargée : /usr/lib64/libfuse3.so.4 ; /dev/fuse ouvrable en O_RDWR ; fusermount : /usr/bin/fusermount3 ; architecture : x86_64 ».
+- **Mesure** : 4 objets, 16 fichiers lus (2 623 octets), `texte.txt` == décodage 4/4, `index.json` valide ; montage 97,6 ms, lecture 4,36 ms, démontage 23,9 ms, 0 résidu (montage/processus/temp).
+- **Négatifs** : inconnu → ENOENT(2) ; écriture/création/unlink/mkdir/rename → EROFS(30) ; lib absente → FUSE_INDISPONIBLE ; point invalide/déjà monté/timeout → FUSE_NON_SUPPORTE borné.
+- **Tests** : `python3 -m unittest tools.tests.interactions.test_adaptateur_fuse -v` = 5 tests OK, 0,283 s. `bash tools/porte-i12.sh` = porte I12 verte.
+- **Fichiers créés** : `tools/interactions/adaptateur_fuse.py`, `tools/tests/interactions/test_adaptateur_fuse.py`, `reports/rapport-i12-fuse.md`. Aucun autre fichier touché, aucun commit.
+
+### 👤 Utilisateur
+
+Agent 8a3185ce-70f6-41e2-990b-15b2e08687eb sent a message: 
+A309 I12 terminé (aucun commit, seuls 2 nouveaux fichiers créés : `tools/tests/interactions/test_i12_parcours.py`, `reports/rapport-i12-parcours.md`).
+
+Scénario : serveur éphémère 127.0.0.1:0 mTLS+CRL+comptes persistants admin/opérateur (`partie.jouer`), socle JSONL et sessions temporaires ; HTTPS client valide/révoqué/absent ; `/sante` 200 et `/diagnostic` 16/16 ; admin `/comptes` 200 sans secret + création compte ; opérateur 403 ; sans jeton 401 ; 2 textes dragon via `socle.enregistrer` → export/import fichiers fidèles (ids/empreintes/texte) en 0600 → `vue_ontowave` vérifiée ; `FileExecution` idempotente + `traiter_un` terminé + relecture après redémarrage ; session interaction HTTP relue par second `SessionStore` ; arrêt serveur <2 s mesuré ; fichiers sess/socle/comptes/file en 0600, aucun `.tmp.*` ; négatifs : mauvais jeton 403, non-élévation 403, session inconnue 422, compte inconnu 404 nommé, aucune 500/Traceback, jetons absents réponses (hors création) et fichiers.
+
+Sortie exacte unittest :
+```
+test_parcours_integral_i12 (tools.tests.interactions.test_i12_parcours.TestI12Parcours.test_parcours_integral_i12) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.261s
+
+OK
+```
+Temps : ~2,26 s (déjà <12 s). `bash tools/porte-i12.sh` : verte (sessions, Ran 2 tests, jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3).
+
+Écarts/bugs : aucun bug détecté. Note : le test importe `_fabriquer` de `test_tls_extra.py` (pas de duplication) et suppose `openssl` présent. Aucun fichier interdit touché.
+
+### 🤖 Assistant
+
+⏵ Vérification A308/FUSE et A309/intégration I12, puis commit des deux livrables
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_adaptateur_fuse tools.tests.interactions.test_i12_parcours -v 2>&1 | tail -15; python3 -m unittest tools.tests.interactions.test_adaptateur_fichiers tools.tests.interactions.test_adaptateur_ontowave tools.tests.interactions.test_tls_extr … [263 caractères tronqués]`
+
+  ```
+test_montage_reel_ou_nomme (tools.tests.interactions.test_adaptateur_fuse.TestAdaptateurFuse.test_montage_reel_ou_nomme) ... ok
+test_point_montage_invalide_refus_nomme (tools.tests.interactions.test_adaptateur_fuse.TestAdaptateurFuse.test_point_montage_invalide_refus_nomme) ... ok
+test_probe_lib_absente_nomme_indisponible (tools.tests.interactions.test_adaptateur_fuse.TestAdaptateurFuse.test_probe_lib_absente_nomme_indisponible) ... ok
+test_probe_nomme_et_preuve (tools.tests.interactions.test_adaptateur_fuse.TestAdaptateurFuse.test_probe_nomme_et_preuve) ... ok
+test_timeout_borne_et_demonter_sur_montage_reel (tools.tests.interactions.test_adaptateur_fuse.TestAdaptateurFuse.test_timeout_borne_et_demonter_sur_montage_reel) ... ok
+test_parcours_integral_i12 (tools.tests.interactions.test_i12_parcours.TestI12Parcours.test_parcours_integral_i12) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.535s
+
+OK
+all I12 code=0 OK
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+1111
+1589
+2026-12-17 09:19 EST
+  ```
+
+- **bash** `{"command": "git status --short | grep -E \"adaptateur_fuse|i12_parcours|i12-fuse|i12-parcours|natif_multisurface|drave_n0|i09_drave|i09-drave\" || true; ls -l reports/rapport-i09-drave-n0.md reports/i09-drave-n0.json tools/tests/interactions/test_i09_drave_n0.py 2>/dev/null || true", "description": … [35 caractères tronqués]`
+
+  ```
+M tools/interactions/natif_multisurface.py
+?? reports/i09-drave-n0.json
+?? reports/rapport-i09-drave-n0.md
+?? reports/rapport-i12-fuse.md
+?? reports/rapport-i12-parcours.md
+?? tools/interactions/adaptateur_fuse.py
+?? tools/interactions/drave_n0.py
+?? tools/tests/interactions/test_adaptateur_fuse.py
+?? tools/tests/interactions/test_i09_drave_n0.py
+?? tools/tests/interactions/test_i12_parcours.py
+-rw-r--r--. 1 stephane stephane 3538 17 déc 09:15 reports/i09-drave-n0.json
+-rw-------. 1 stephane stephane 4241 17 déc 09:17 reports/rapport-i09-drave-n0.md
+-rw-------. 1 stephane stephane 5781 17 déc 09:16 tools/tests/interactions/test_i09_drave_n0.py
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 8a3185ce-70f6-41e2-990b-15b2e08687eb finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission A309 terminée et rapport envoyé au parent
+
+Compte rendu :
+- Scénario : parcours complet I12 (mTLS/CRL, comptes persistants, socle HTTP + adaptateur fichiers + OntoWave, file durable, sessions, arrêt <2 s, contrôles négatifs).
+- Sortie exacte unittest : `Ran 1 test in 2.261s` — `OK` (`test_parcours_integral_i12 ... ok`).
+- Temps : ~2,26 s (<12 s) ; `bash tools/porte-i12.sh` verte (TLS 3/3, etc.).
+- Écarts/bugs : aucun ; dépendance assumée à `openssl` et au helper `_fabriquer` de `test_tls_extra.py`.
+- Fichiers créés : `tools/tests/interactions/test_i12_parcours.py`, `reports/rapport-i12-parcours.md`. Aucun commit, aucun autre fichier touché.
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état (1111 fiches/1589 JSON, FUSE, intégration) et commit A308/A309
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('**Mis à jour : 2026-12-17, 09 h 10 HNE','**Mis à jour : 2026-12-17, 09 h 20 HNE')\ns=s.replace('1 106 f. / 1 587 JSON','1 111 f. / 1 589 JSON')\ns=s.replace('|  … [1094 caractères tronqués]`

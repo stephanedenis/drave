@@ -1824,3 +1824,154 @@ Created file
   ```
 
 - **job_output** `{"job_id": "bash-1218", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des journaux, liens et diff des fichiers modifiés
+
+- **bash** `{"command": "cat work/n2-repin/toutes-portes-n2.code; cat work/n2-repin/toutes-portes-n2.log; echo '--- registre ---'; find work -maxdepth 2 -path 'work/portes-*' -name 'registre.txt' -printf '%T@ %p\\n' | sort -n | tail -2 | cut -d' ' -f2- | while read f; do echo \"$f:\"; cat \"$f\"; done", "descri … [47 caractères tronqués]`
+
+  ```
+0
+=== PASSE COMPLÈTE DES PORTES (1 portes, borne 300 s) ===
+    journaux : work/portes-1217-09h07
+  porte-n2               ✅                         111 s    ✅ porte-n2 : non-régression tenue : 2,6835 ≤ 2,80 ; le seuil scientifique reste à 0,1835
+--- 1 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1217-09h07
+--- registre ---
+work/portes-1201-15h36/registre.txt:
+porte-bloc-tableaux 0 1
+porte-document 0 7
+porte-etat 0 0
+porte-n2 0 26
+porte-rsn 0 2
+porte-tableaux 0 1
+--- 6 vertes, 0 rouges ---
+work/portes-1217-09h07/registre.txt:
+porte-n2 0 111
+--- 1 vertes, 0 rouges ---
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, re\n# record filtered pass\np=pathlib.Path('reports/porte-n2-repin.json'); d=json.loads(p.read_text())\nd['tests']['passe_filtree_portes_n2']={'commande':'PORTES=\"n2\" DELAI=300 bash tools/toutes-les-portes.sh','code':0,'resultat':'1 porte (porte … [1206 caractères tronqués]`
+
+  ```
+JSON OK reports/porte-n2-repin.json
+JSON OK reports/palier1-critere-v4.json
+reports/rapport-porte-n2-repin.md liens 16 invalides []
+reports/palier1-critere-v4.md liens 21 invalides []
+--- sha v4 ---
+9c23e04404191de5e128d2a9ab6a7a467f9383304007ff441b2642e649c315e1  reports/palier1-critere-v4.json
+--- git status relevant ---
+ M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/digest.md
+ M journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/rapport.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? journal/session
+… [421 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du diff final et envoi du rapport à l'agent parent
+
+- **bash** `{"command": "git diff --stat -- tools/porte_n2.py tools/porte-n2.sh; wc -l tools/tests/test_porte_n2.py reports/rapport-porte-n2-repin.md reports/porte-n2-repin.json reports/palier1-critere-v4.md reports/palier1-critere-v4.json; echo '--- key gate outputs ---'; grep -E 'val   1 024|test  1 024|perm\ … [475 caractères tronqués]`
+
+  ```
+tools/porte-n2.sh |  55 +++++++++++++----------
+ tools/porte_n2.py | 129 ++++++++++++++++++++++++++++++++++++++++--------------
+ 2 files changed, 129 insertions(+), 55 deletions(-)
+  149 tools/tests/test_porte_n2.py
+  212 reports/rapport-porte-n2-repin.md
+ 1074 reports/porte-n2-repin.json
+  251 reports/palier1-critere-v4.md
+  307 reports/palier1-critere-v4.json
+ 1993 total
+--- key gate outputs ---
+work/n2-repin/avant-defaut.log:  val   1 024 : 2,7856   (7.0 s)
+work/n2-repin/avant-defaut.log:  val   1 024 : 2,7856   (6.8 s, exécution 2)
+work/n2-repin/avant-defaut.log:  test  1 024 : 2,8566   (7.1 s)
+work/n2-repin/avant-defaut.log:  perm. 1 024 : 1636,1104   (6.9 s, graine 0, même canal)
+work/n2-repin/avant-defaut.log:  non-régression : 2,7856 ≤ 2,80 — tenue (marge 0,0144)
+work/n2-repin/avant-defaut.log:  seuil chantier : 2,7856 < 2,50 — non atteint, manque 0,2856 (statut absolu, non appliqué ici)
+work/n2-repin/avant-defaut.log:  ✅ porte-n2 : non-régression tenue : 2,7856 ≤ 2,80 ; le seuil scientifique reste à 0,2856
+work/n2-repin/apres-defaut-propre.log:  val   1 024 : 2,6835   (12.5 s)
+work/n2-repin/apres-defaut-propre.log:  val   1 024 : 2,6835   (12.9 s, exécution 2)
+work/n2-repi
+… [3157 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "Re-pin N2 et critère palier 1 v4 terminés (aucun git add/commit/push ; en-cours/roadmap/AGENTS/journal/backlog/n1_neural_* non modifiés par moi).\n\n1) CHECKPOINT 2,6835 VÉRIFIÉ\n- Chemin : work/n2-clean-nuit/142m_rope_8k.pt ; sidecar  … [5086 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse finale du re-pin N2 et de la proposition palier 1 v4
+
+**Re-pin N2 effectué et validé ; proposition palier 1 v4 rédigée et vérifiée rétroactivement.**
+
+## 1. Checkpoint 2,6835 confirmé
+- **Chemin** : `work/n2-clean-nuit/142m_rope_8k.pt`
+- **sha256** : `c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f`
+- **567 785 178 o**, **141 935 400 paramètres**, sidecar conforme (`drave-n0-rope`, `window` 512, `positions` rope, corpus `data/corpus_propre/train.txt`).
+- Mesure `--mode mesure` : **val 2,6835 = 2,6835**, **test 2,7368**, **permuté 2 113,0265** (code 0).
+
+## 2. Porte avant / après
+| | Avant (défaut 2,7856) | Après (défaut 142 M 2,6835) |
+|---|---:|---:|
+| val 1 024 | 2,7856 = 2,7856 | **2,6835 = 2,6835** |
+| test 1 024 | 2,8566 | **2,7368** |
+| permuté | 1 636,1104 | **2 113,0265** |
+| non-régression ≤ 2,80 | tenue, marge 0,0144 | **tenue, marge 0,1165** |
+| seuil 2,5 | manque 0,2856 | **manque 0,1835** |
+| code | 0 | **0** |
+
+- Archive `--archive` : `work/n2ac/propre512-8k.pt` rejouée à l’identique (2,7856 / 2,8566 / 1 636,1104), code 0.
+- `--mode chantier` : **code 1**, « PPL 2,6835 ≥ 2,50 (manque 0,1835) ».
+- Auto-test `N2_PERMUTATION=identite` : **code 1**, « la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre ». Un OOM transitoire GPU 0 dû à des processus tiers a été contourné sur GPU 1, sans tuer aucun processus.
+
+## 3. Fichiers modifiés / créés
+- **Modifiés** : `tools/porte_n2.py` (+129/-55 avec le shell : référence active 2,6835, constantes `ARCHIVE_*` 2,7856, option `--archive`, JSON v2), `tools/porte-n2.sh` (en-tête/usage/dépendances re-pinnés).
+- **Créés** : `tools/tests/test_porte_n2.py`, `reports/porte-n2-repin.json`, `reports/rapport-porte-n2-repin.md`, `reports/palier1-critere-v4.json`, `reports/palier1-critere-v4.md`.
+- **Non touchés** : `reports/porte-n2.json`, `reports/n2-porte-propre*.{json,md}`, `tools/n1_neural_*.py`, `docs/pilotage/*`, `AGENTS.md`, `journal/`, `backlog/`. Aucun `git add/commit/push`.
+
+## 4. Tests exécutés
+- `python3 tools/tests/test_porte_n2.py` : code 0.
+- `CUDA_VISIBLE_DEVICES=1 python3 tools/tests/test_porte_n2.py --integration` : code 0 (2,6835 / test 2,7368 / permuté > 100 / manque 0,1835).
+- `bash tools/porte-trois-niveaux.sh` : **code 0** (PORTE TENUE, 22/22 critères, N2 RSN 18/18, N1 neural 6/6).
+- `python3 tools/tests/test_rsn_noyau.py` : code 0 (5/5) ; `test_n1_neural_rsn.py` : code 0 (6/6).
+- `PORTES="n2" DELAI=300 bash tools/toutes-les-portes.sh` : **1 verte / 0 rouge**, registre `work/portes-1217-09h07/registre.txt`.
+
+## 5. Critère palier 1 v4 (pré-enregistré, sha256 `9c23e044…15e1`)
+- **A — génération** : top-40/T=0,5, 200 o, 5 prompts v3, **5 nouvelles graines** (2026, 2718, 31415, 1618, 4242) = 25 sorties ; R1 UTF-8 25/25 strict ; R2 V14 ≥ 0,50 en moyenne et par graine ; R3 boucles ≤ 10 % (≤ 1/15 en dev, ≤ 2/25 en confirmation) + trigrammes ≤ 3 ; R4 ≥ 4/5 GV par graine, **ciment retiré des règles décisives** (non monotone : aléatoire 0,821 > q28 0,566). Décision **jointe** sur l’ensemble, non majoritaire par graine.
+- **Vérification rétroactive sur données v3** : q28 **PASS** (V14 0,681 ; 1 boucle/15 = 6,7 % ; trigrammes 3 ; GV ≥ 4/5), 73 M **refusé** (40 % de boucles, trigrammes 5), 34 M **refusé** (UTF-8 13/15, V14 0,064), aléatoire et unigramme **refusés** (UTF-8 0/5, V14 0 / 0,014).
+- **Ancrages** : V14 0,50 ≈ 5,6× le max du 34 M (0,0885) et 0,1654 sous le min q28 (0,6654) ; 10 % de boucles entre q28 6,7 % et 73 M 40 % ; Fisher bilatéral q28/73 M = 0,080 sur 15 sorties (indicatif, d’où les 25 sorties de confirmation).
+- **B — porte N2 sur le même checkpoint** : PPL val 1 024 < 2,5. **Aujourd’hui B échoue** (2,6835, manque 0,1835 ; test 0,2368), et A n’est pas encore mesuré sur `142m_rope_8k.pt` (le banc v3 mesure le q28 de base, autre checkpoint) → **palier 1 non validé**.
+- **Contrôles/falsifiabilité** : aléatoire, unigramme, baselines 73 M/34 M doivent échouer A ; tout contrôle qui passe ou seuil modifié après confirmation rend v4 caduc.
+
+## 6. Artefacts manquants / blocages
+- Aucun artefact bloquant (checkpoint, sidecar, mètre, corpus, JSON v3 présents).
+- Aucun test N2 préexistant trouvé : `tools/tests/test_porte_n2.py` créé.
+- Pour la confirmation v4, il reste à ajouter les options `--graines` / `--modeles` au banc (ou un banc v4) et le support du chargeur RoPE pour mesurer A sur `142m_rope_8k.pt` ; commandes proposées dans le JSON v4.
+- Seuil scientifique **< 2,5 toujours non atteint** : **0,1835** en validation, **0,2368** en test.
+
