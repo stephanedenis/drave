@@ -732,3 +732,158 @@ Merci de finaliser vite (budget temps) : écris directement `tools/compteur_flux
 … [1838 caractères tronqués]
   ```
 
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/compteur_flux_hc.py", "old_string": "    if dataclass_ok := True:\n        del dataclass_ok\n    if not isinstance(jetons, int) or isinstance(jetons, bool) or jetons <= 0:", "new_string": "    if not isinstance(jetons, int) or isin … [38 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/compteur_flux_hc.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_compteur_flux_hc.py", "content": "\"\"\"Test rapide (<5 s) du compteur de flux HC — sans le modèle 341 Go.\n\nTout se joue sur :\n  * des GGUF **factices** (en-tête + table des tenseurs, quelques centaines d'octets)\n    … [14251 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_compteur_flux_hc.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.test_compteur_flux_hc -v 2>&1 | tail -40", "description": "Lancer le test rapide du compteur HC"}`
+
+  ```
+test_formule_parametree_dtype_et_config_injectee (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_formule_parametree_dtype_et_config_injectee) ... ok
+test_hc_mult_1_flux_reduit (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_hc_mult_1_flux_reduit) ... ok
+test_incoherences_refusees (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_incoherences_refusees) ... ok
+test_modele_absent_refus_nomme_sans_invention (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_modele_absent_refus_nomme_sans_invention) ... ok
+test_probe_et_flux_gguf_factice_parametre (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_probe_et_flux_gguf_factice_parametre) ... FAIL
+test_sans_hc_flux_nul (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_sans_hc_flux_nul) ... ok
+test_temoin_synthetique_formes_et_formule (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_temoin_synthetique_formes_et_formule) ... ok
+
+======================================================================
+FAIL: test_probe_et_flux_gguf_factice_parametre (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_probe_et_flux_gguf_factice_parametre)
+-------------------------------------
+… [1206 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_compteur_flux_hc.py", "old_string": "        self.assertIn(\"128 val/128\", r_flux.stdout.replace(\"   \", \" \"))", "new_string": "        self.assertIn(\"16384 val/128\", r_flux.stdout.replace(\"   \", \" \"))"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_compteur_flux_hc.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time PYTHONDONTWRITEBYTECODE=1 python3 -m unittest tools.tests.test_compteur_flux_hc -v 2>&1 | tail -15", "description": "Relancer le test rapide après correction"}`
+
+  ```
+test_formule_parametree_dtype_et_config_injectee (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_formule_parametree_dtype_et_config_injectee) ... ok
+test_hc_mult_1_flux_reduit (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_hc_mult_1_flux_reduit) ... ok
+test_incoherences_refusees (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_incoherences_refusees) ... ok
+test_modele_absent_refus_nomme_sans_invention (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_modele_absent_refus_nomme_sans_invention) ... ok
+test_probe_et_flux_gguf_factice_parametre (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_probe_et_flux_gguf_factice_parametre) ... ok
+test_sans_hc_flux_nul (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_sans_hc_flux_nul) ... ok
+test_temoin_synthetique_formes_et_formule (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_temoin_synthetique_formes_et_formule) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.555s
+
+OK
+[stderr]
+
+real	0m0,673s
+user	0m0,579s
+sys	0m0,099s
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du JSON de résultats et du rapport A6.2 HC
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONDONTWRITEBYTECODE=1 python3 - <<'EOF'\nimport json, os, subprocess, sys, datetime\nsys.path.insert(0,'tools')\nimport compteur_flux_hc as cf\n\nchemin = cf.CHEMIN_MODELE_LOCAL\ncfg = cf.analyser_gguf(chemin)\ncfg[\"preuve_prese … [8889 caractères tronqués]`
+
+  ```
+{
+  "base": {
+    "convention": "1 état HC (hc×hidden) par raccord, compté une fois (formule demandée)",
+    "valeurs_par_raccord": 20480,
+    "valeurs_par_jeton": 1638400,
+    "octets_par_jeton": 6553600,
+    "valeurs_par_passe": 209715200,
+    "octets_par_passe": 838860800,
+    "mio_par_passe": 800.0,
+    "mo_par_passe": 838.8608
+  },
+  "inter": {
+    "convention": "état HC + coefficients du raccord (2·hc+hc² mélanges + hc pre porté)",
+    "valeurs_par_raccord": 20508,
+    "valeurs_par_jeton": 1640640,
+    "octets_par_jeton": 6562560,
+    "valeurs_par_passe": 210001920,
+    "octets_par_passe": 840007680,
+    "mio_par_passe": 801.09375,
+    "mo_par_passe": 840.00768
+  },
+  "haut": {
+    "convention": "accès buffer du forward : sortie lit C + mélanger lit C + retro lit C et écrit C (4C), + mélanges et pre porté (majorant)",
+    "valeurs_par_raccord": 81948,
+    "valeurs_par_jeton": 6555840,
+    "octets_par_jeton": 26223360,
+    "valeurs_par_passe": 839147520,
+    "octets_par_passe": 3356590080,
+    "mio_par_passe": 3201.09375,
+    "mo_par_passe": 3356.59008
+  },
+  "poids_hc": 78651840,
+  "ratio": {
+    "taille_fichier_octets": 365713686528,
+    "borne_basse_pct": 0.2293763758102541
+… [275 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a6.2-hc.md", "content": "# A6.2 — le flux HC de DeepSeek-V4.1 : **1 638 400 valeurs par jeton**, 800 Mio par passe de 128 (dérivé, sans trace moteur)\n\n> **En une ligne** : le modèle V4.1 est local (`DeepSeek-V4.1-Flash- … [7165 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a6.2-hc.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale CLI, tests et état git
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONDONTWRITEBYTECODE=1 python3 tools/compteur_flux_hc.py config && echo '---' && PYTHONDONTWRITEBYTECODE=1 python3 tools/compteur_flux_hc.py flux --texte && echo '---' && PYTHONDONTWRITEBYTECODE=1 python3 tools/compteur_flux_hc.py … [259 caractères tronqués]`
+
+  ```
+modèle        : /home/stephane/FastNVMe/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf
+présence      : oui · taille 365713686528 o (365.7 Go)
+architecture  : deepseek41
+couches       : 40 · cachés 5120
+hyper-conn.   : 4 copies · 24 mélanges/raccord · Sinkhorn 20 · eps 9.999999974752427e-07
+raccords      : 2 par couche (attn, ffn) · 80 au total
+tenseurs hc_* : 240 sur 40 couches
+statut HC     : HC_MESURE · dtype résidu f32 (model.rs : forward `x: Vec<f32>`, `Hc` en Vec<f32>, Hc::melanger/retro en &[f32])
+---
+# deepseek41 · hidden 5120 · 40 couches · hc_mult 4 · 80 raccords · 128 jetons · dtype f32 (4 o) · statut HC_MESURE
+borne_basse              :      20480 val/raccord ·    1638400 val/jeton ·    6553600 o/jeton ·    209715200 val/128 ·    838860800 o/128 (800.00 Mio)
+etat_plus_coefficients   :      20508 val/raccord ·    1640640 val/jeton ·    6562560 o/jeton ·    210001920 val/128 ·    840007680 o/128 (801.09 Mio)
+borne_haute              :      81948 val/raccord ·    6555840 val/jeton ·   26223360 o/jeton ·    839147520 val/128 ·   3356590080 o/128 (3201.09 Mio)
+# exclusions : sorties d'experts et de FFN, poids et tenseurs (hc_fn, hc_base, hc_scale, experts, attention…), cache KV, 
+… [2732 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A6.2 HC livré (dérivé, sans modifier le moteur) :\n1) Config réelle lue (probe GGUF + recoupée par `drave --config`) : `DeepSeek-V4.1-Flash-Q2.gguf` présent, 365 713 686 528 o, `deepseek41`, hidden 5120, 40 couches, hc_mult 4, Sinkhorn … [1359 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+1) Config réelle lue (`probe` GGUF + `drave --config`) : `DeepSeek-V4.1-Flash-Q2.gguf` présent, 365 713 686 528 o, `deepseek41`, hidden 5120, 40 couches, hc_mult 4, Sinkhorn 20, eps 1e-6, 240 tenseurs `hc_*` = 2 raccords (attn, ffn) × 40 couches.
+2) Flux HC : borne basse **1 638 400 val/jeton (6 553 600 o f32)**, **209 715 200 val = 838 860 800 o (800 Mio) par passe de 128** ; état+28 coeffs = 840 007 680 o ; borne haute (4C+coeffs) = **3 356 590 080 o (3 201 Mio)**. Compté : état HC lu/écrit par raccord ; exclus : experts/FFN, poids (78 651 840 o HC), KV/engram/normes ; hors raccords : 2C/jeton = 163 840 o.
+3) Contrôles : témoin synthétique OK (formes 8/4/16/24, 16 val basse, 120 haute, tête retardée≠directe 0,669) ; négatifs : modèle absent → `MODELE_ABSENT` code 2 sans invention, sans `hc_*` → flux nul `SANS_HC`, `hc_mult=1` → réduit `HC_REDUIT`, incohérences → `CONFIG_INCOHERENTE`/`CONFIG_INCOMPLETE`, formule paramétrée (aucune constante V4.1 en dur).
+4) Tests : `python3 -m unittest tools.tests.test_compteur_flux_hc -v` → **7 tests OK en 0,56 s** (GGUF factices/config injectée, sans le 341 Go) ; CLI `probe/config/flux/temoin` vérifiées.
+5) Limites : compteur **dérivé sans trace moteur** des copies HC, dtype résidu `f32` lu dans `model.rs` mais non mesuré, borne haute = majorant uniforme, aucune passe lourde ni temps.
+6) Fichiers (seuls écrits, non commités) : `tools/compteur_flux_hc.py`, `tools/tests/test_compteur_flux_hc.py`, `reports/rapport-a6.2-hc.md`, `reports/a6.2-hc.json`.
+

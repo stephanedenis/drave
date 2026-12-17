@@ -121,8 +121,8 @@ $D "$M" --infer --prompt "Bonjour" --n 1 --ctx 16 --threads 8 --couches 0:12 \
 
 ## 6. Prochaine action
 
-1. **A6.2 #3 — le flux HC** : pas de V4.1 local (365,7 Go absents) ; le négatif est nommé, et
-   la frontière `hc` copies × `hidden` × 4 est **dérivable** quand un modèle sera là.
+1. **A6.2 #3 — le flux HC** : **fait le 17/12** sur le V4.1 local (`rapport-a6.2-hc.md`) —
+   1 638 400 val/jeton, 838,86 Mo/passe de 128 en borne basse (borne haute 3,36 Go).
 2. **Le placement** : confronter la frontière (**3 584 o/jeton**) au flux d'experts
    (**1,097 Go/jeton au lot 1**, **0,773 au lot 4**) — la frontière est 5 ordres de grandeur
    en dessous, le vrai coût est le **passage** et le **calcul**, pas l'état.

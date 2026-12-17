@@ -29084,3 +29084,544 @@ lock_libre
 The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
   ```
 
+### 🤖 Assistant
+
+⏵ Point A6.2 HC après lancement du commit finitions
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/compteur_flux_hc.py tools/tests/test_compteur_flux_hc.py reports/rapport-a6.2-hc.md reports/a6.2-hc.json 2>/dev/null || true; git status --short | grep -E \"compteur_flux|a6.2\" || true", "description": "Check A6.2 HC files"}`
+
+  ```
+2026-12-17 15:36 EST
+-rw-------. 1 stephane stephane 37196 17 déc 15:36 tools/compteur_flux_hc.py
+-rw-------. 1 stephane stephane 13808 17 déc 15:36 tools/tests/test_compteur_flux_hc.py
+?? tools/compteur_flux_hc.py
+?? tools/tests/test_compteur_flux_hc.py
+  ```
+
+- **list_agents** `{}`
+
+  ```
+30df7382-e062-45fd-a238-673c84591357 [inactive] — A19 banc performance interfaces
+78ffe312-3346-40e6-a267-8252fb5c128f [inactive] — A13 console typée étendue
+bdfe22e5-b3b4-4226-9712-22260491cce6 [inactive] — A14 socle persistance durcie
+d49fc0c4-5ecf-4d2a-a829-64381674bbde [inactive] — A20 propriétés/fuzz interactions
+327fd9ef-2a20-4714-83cb-3e3d83bd9d9d [inactive] — A20a propriétés formats
+6321d734-b4fc-47eb-8bf0-b985b4c10b44 [inactive] — A24 schémas de toutes les commandes
+566ca693-5b2a-4f0b-b492-ca643fb18fb8 [inactive] — A20b propriétés noyau
+b1967b55-aaa0-4f59-9130-e1bbd3064dbf [inactive] — A30 fuzz adversarial entrées
+d32a2556-e116-413f-9113-81a5217c62fe [inactive] — A29 banc concurrence HTTP
+7ff42ada-3e95-4bf3-a686-d97ec80115fc [inactive] — A31 invariants registres contrats
+62ec670d-0849-4e73-bfe0-4245dec0dc27 [inactive] — A35 vérification exemples guide
+329e2c2b-74e7-4ed0-b094-d42c74b992dd [inactive] — A17 format XML pilote
+6f9c07cc-9a7f-407f-a1d3-7eaea9ce0a98 [inactive] — A40 propriétés promotion
+78333d87-c544-44ea-be8f-710ec60a6705 [inactive] — A44 shell console persistant
+d25141e8-c9f9-43ed-bc13-023a0e451d60 [inactive] — A42 contrats API HTTP
+bc0161d3-ba02-4419-bd8a-0dcb7
+… [5899 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit finitions et attente du rapport A6.2 HC
+
+- **job_output** `{"job_id": "bash-1631", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 journal/sessions/0dcf0c84-6c95-4ffa-95ce-3ef74326fe69/rapport.md
+ create mode 100644 journal/sessions/3a35368a-cb11-4bf1-b092-440551ac295a/digest.md
+ create mode 100644 journal/sessions/3a35368a-cb11-4bf1-b092-440551ac295a/rapport.md
+ create mode 100644 journal/sessions/c04338eb-6543-4e58-ba47-bebcd6c24fec/digest.md
+ create mode 100644 journal/sessions/c04338eb-6543-4e58-ba47-bebcd6c24fec/rapport.md
+ create mode 100644 journal/sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/digest.md
+ create mode 100644 journal/sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/rapport.md
+ create mode 100644 tools/tests/interactions/test_comptes_pbkdf2.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent 3a35368a-cb11-4bf1-b092-440551ac295a sent a message: 
+A6.2 HC livré (dérivé, sans modifier le moteur) :
+1) Config réelle lue (probe GGUF + recoupée par `drave --config`) : `DeepSeek-V4.1-Flash-Q2.gguf` présent, 365 713 686 528 o, `deepseek41`, hidden 5120, 40 couches, hc_mult 4, Sinkhorn 20, eps 1e-6, 240 tenseurs `hc_*` = 2 raccords (attn, ffn) × 40 couches.
+2) Flux HC : borne basse **1 638 400 val/jeton (6 553 600 o f32)**, **209 715 200 val = 838 860 800 o (800 Mio) par passe de 128** ; état+28 coeffs = 840 007 680 o ; borne haute (accès buffer 4C+coeffs) = **3 356 590 080 o (3 201 Mio)**. Convention : état HC lu/écrit par raccord ; exclus : experts/FFN, poids (78 651 840 o HC), KV/engram/normes ; hors raccords : 2C/jeton = 163 840 o.
+3) Contrôles : témoin synthétique OK (formes 8/4/16/24, 16 val basse, 120 haute, tête retardée≠directe 0,669) ; négatifs : modèle absent → `MODELE_ABSENT` code 2 sans invention, sans `hc_*` → flux nul `SANS_HC`, `hc_mult=1` → réduit `HC_REDUIT`, incohérences → `CONFIG_INCOHERENTE`/`CONFIG_INCOMPLETE`, formule paramétrée (aucune constante V4.1 en dur).
+4) Tests : `python3 -m unittest tools.tests.test_compteur_flux_hc -v` → **7 tests OK en 0,56 s** (GGUF factices/config injectée, sans le 341 Go) ; CLI `probe/config/flux/temoin` vérifiées.
+5) Limites : compteur **dérivé sans trace moteur** des copies HC, dtype résidu `f32` lu dans `model.rs` mais non mesuré, borne haute = majorant uniforme, aucune passe lourde ni temps.
+6) Fichiers (seuls écrits, non commités) : `tools/compteur_flux_hc.py`, `tools/tests/test_compteur_flux_hc.py`, `reports/rapport-a6.2-hc.md`, `reports/a6.2-hc.json`.
+
+### 👤 Utilisateur
+
+Background subagent 3a35368a-cb11-4bf1-b092-440551ac295a finished and will do no further work unless you send it more.
+Its closing message:
+1) Config réelle lue (`probe` GGUF + `drave --config`) : `DeepSeek-V4.1-Flash-Q2.gguf` présent, 365 713 686 528 o, `deepseek41`, hidden 5120, 40 couches, hc_mult 4, Sinkhorn 20, eps 1e-6, 240 tenseurs `hc_*` = 2 raccords (attn, ffn) × 40 couches.
+2) Flux HC : borne basse **1 638 400 val/jeton (6 553 600 o f32)**, **209 715 200 val = 838 860 800 o (800 Mio) par passe de 128** ; état+28 coeffs = 840 007 680 o ; borne haute (4C+coeffs) = **3 356 590 080 o (3 201 Mio)**. Compté : état HC lu/écrit par raccord ; exclus : experts/FFN, poids (78 651 840 o HC), KV/engram/normes ; hors raccords : 2C/jeton = 163 840 o.
+3) Contrôles : témoin synthétique OK (formes 8/4/16/24, 16 val basse, 120 haute, tête retardée≠directe 0,669) ; négatifs : modèle absent → `MODELE_ABSENT` code 2 sans invention, sans `hc_*` → flux nul `SANS_HC`, `hc_mult=1` → réduit `HC_REDUIT`, incohérences → `CONFIG_INCOHERENTE`/`CONFIG_INCOMPLETE`, formule paramétrée (aucune constante V4.1 en dur).
+4) Tests : `python3 -m unittest tools.tests.test_compteur_flux_hc -v` → **7 tests OK en 0,56 s** (GGUF factices/config injectée, sans le 341 Go) ; CLI `probe/config/flux/temoin` vérifiées.
+5) Limites : compteur **dérivé sans trace moteur** des copies HC, dtype résidu `f32` lu dans `model.rs` mais non mesuré, borne haute = majorant uniforme, aucune passe lourde ni temps.
+6) Fichiers (seuls écrits, non commités) : `tools/compteur_flux_hc.py`, `tools/tests/test_compteur_flux_hc.py`, `reports/rapport-a6.2-hc.md`, `reports/a6.2-hc.json`.
+
+### 🤖 Assistant
+
+⏵ Intégration A6.2 HC (compteur flux V4.1) : tests, docs, roadmap et état
+
+- **bash** `{"command": "python3 -m unittest tools.tests.test_compteur_flux_hc -v 2>&1 | tail -12; python3 tools/compteur_flux_hc.py --help 2>&1 | head -20; head -80 reports/rapport-a6.2-hc.md 2>/dev/null; echo '--- json ---'; python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/a6.2-hc.json')\nif p. … [257 caractères tronqués]`
+
+  ```
+test_formule_parametree_dtype_et_config_injectee (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_formule_parametree_dtype_et_config_injectee) ... ok
+test_hc_mult_1_flux_reduit (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_hc_mult_1_flux_reduit) ... ok
+test_incoherences_refusees (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_incoherences_refusees) ... ok
+test_modele_absent_refus_nomme_sans_invention (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_modele_absent_refus_nomme_sans_invention) ... ok
+test_probe_et_flux_gguf_factice_parametre (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_probe_et_flux_gguf_factice_parametre) ... ok
+test_sans_hc_flux_nul (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_sans_hc_flux_nul) ... ok
+test_temoin_synthetique_formes_et_formule (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_temoin_synthetique_formes_et_formule) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.549s
+
+OK
+usage: compteur_flux_hc.py [-h] {probe,config,flux,temoin} ...
+
+Compteur de flux HC dérivé (V4.1 / GGUF)
+
+positional arguments:
+  {probe,config,flux,temoin}
+ 
+… [8121 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -l tools/compteur_flux_hc.py tools/tests/test_compteur_flux_hc.py reports/rapport-a6.2-hc.md reports/a6.2-hc.json 2>/dev/null; git status --short | head -25; ls reports/*.md | wc -l; ls reports/*.json | wc -l; git status -sb | head -3", "description": "Check A6.2 files, status, count … [16 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 11404 17 déc 15:37 reports/a6.2-hc.json
+-rw-------. 1 stephane stephane  7449 17 déc 15:38 reports/rapport-a6.2-hc.md
+-rw-------. 1 stephane stephane 37196 17 déc 15:36 tools/compteur_flux_hc.py
+-rw-------. 1 stephane stephane 13810 17 déc 15:36 tools/tests/test_compteur_flux_hc.py
+M  journal/2026-12-17/README.md
+M  journal/2026-12-17/portes.md
+M  journal/THEMES.md
+?? reports/a6.2-hc.json
+?? reports/rapport-a6.2-hc.md
+?? tools/compteur_flux_hc.py
+?? tools/tests/test_compteur_flux_hc.py
+1127
+1604
+## s/v7...origin/s/v7
+M  journal/2026-12-17/README.md
+M  journal/2026-12-17/portes.md
+  ```
+
+
+  ```
+33:| **A6.2, B13, R0.7, I0.1** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 ; I0.1 = l'item 1 de la phase I0 |
+51:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossible** (canaux QSFP0/QSFP1 dans le même triplet, refclk QSFP0 non HSSI) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; le **chronomètre par couche** (23/24 à ±2 %, MLP **84,6 %** ; MoE : **le cache d'abord**, puis le routage à 32 jetons, r 0,84), le **compteur d'octets** (1,097 Go/jeton, 0,773 au lot 4) la **coupe** (1
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+reports/rapport-flux-a6.2.md:97:| **flux d'activations** | 16,59 Mo / 128 jetons ; 691 337 o par couche ; 99,95 % dense | `TraceFlux::nouveau` `model.rs:2542`, `ecrire` `:2584`, compteur `:2664`, résumé `main.rs:8756` ; deux joints par couche `model.rs:8442-8449` et `:7949-7956` ; lecteurs `tools/analyse_flux.py`, `tools/granularite_flux.py` | le flux **par couche et par temps** (la trace ne porte pas d'horodatage) ; les **sorties d'experts** et les **copies HC** ne sont pas tracées |
+reports/rapport-flux-a6.2.md:99:| **hyper-connexions** | la chaîne mHC (4 copies, Sinkhorn 20) est **implémentée et vérifiée** sur le fichier V4.1 de 365,7 Go | `Hc` `model.rs:2233`, champ `hc` `:3069`, config `gguf.rs:1283` ; `rapport-v41-mhc.md` | **aucun compteur de flux HC** (copies × hidden × raccords) ; **aucun modèle HC local** aujourd'hui (le 365,7 Go n'est plus dans `FastNVMe/models`) |
+reports/rapport-flux-a6.2.md:144:- **Les hyper-connexions ne sont pas mesurées** : la chaîne est vérifiée sur un fichier qui
+reports/rapport-flux-a6.2.md:145:  n'est plus local ; aucun chiffre de flux HC n'est produit ici.
+reports/rapport-flux-a6.2.md:154:3. **Le flux HC** : quand un V4.1 est local, compter `h
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/pilotage/backlog/A2.6-ordonnanceur.md
+docs/pilotage/backlog/A3.2-granularite.md
+docs/pilotage/backlog/A3.3-seuil.md
+docs/pilotage/backlog/A3.4-colab.md
+docs/pilotage/backlog/A5.4-fpga.md
+docs/pilotage/backlog/A6.2-moe-local.md
+docs/pilotage/backlog/A8.0-portes-ppl.md
+docs/pilotage/backlog/A8.3-defaut.md
+## 4. L'inventaire : ce qui est mesuré, ce qui manque
+
+| objet | mesuré aujourd'hui | où (code exact) | manque |
+|---|---|---|---|
+| **chargement** | 17,3 Go lus = le fichier, 7,5 s sur 48 couches | `[modele] N couches chargées en …` `model.rs:4765` ; `/proc/self/io` `tools/mesure_lot_disque.sh` ; fiche `rapport-a6.2-residence.md` | le coût par couche (le loader lit au-delà de la plage : 1,70 Gio pour 1 couche) |
+| **résidence** | cache RAM 4/32 Go : **plus lent** (145,1 → 151,2 → 175,5 s) | `CacheExpertsRam` `model.rs:1583` ; `DRAVE_EXPERTS_RAM` ; fiche A2.6 | un cache **VRAM** Q4_K (le cache existant n'est câblé que pour MXFP4) |
+| **temps par bloc** | **4 postes agrégés** (projets-attn, rope, attention, proj+mlp) | `mdl.prof` `model.rs` / `main.rs:8832` ; `--ppl-profil` = PPL par tranche de 256 positions, pas un temps | **aucun chronomètre par couche** : la couche 0 ne se di
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+- fichier corrompu → `FILE_ILLISIBLE`, jamais de chargement partiel silencieux.
+
+## Ce qui pourrait le rendre faux
+
+- le worker importe le routeur en paresseux : un test qui exécute hors dépôt sans `tools` ne peut
+  pas traiter les jobs (la file reste utilisable, le traitement échoue proprement) ;
+- le verrou `flock` est POSIX (Linux/macOS) ; pas de support Windows natif ;
+- les résultats stockés peuvent être volumineux (tout le JSON de réponse est conservé) : borner
+  la taille côté appelant si nécessaire ;
+- la file n'est pas un ordonnanceur distribué : un seul worker par job garanti par le verrou,
+  pas de lease/expiration de worker mort (un `en_cours` bloqué doit être libéré manuellement
+  ou par une future politique de bail).
+
+## Section 17/12 — Bail/expiration de worker (finition I12)
+
+> **Ajout** : bail par réservation et reprise automatique des `en_cours` orphelins ; la limite
+> « pas de lease/expiration de worker » de la section précédente est levée par ce dispositif.
+
+| mesure | résultat | conditions |
+|---|---|---|
+| bail par réservation | `bail_echeance = maintenant + bail_s` | `reserver(worker, bail_s=None)` et `traiter_un(worker, bail_s=None)` ; défaut `self.bail_s` (
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+test_formule_parametree_dtype_et_config_injectee (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_formule_parametree_dtype_et_config_injectee) ... ok
+test_hc_mult_1_flux_reduit (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_hc_mult_1_flux_reduit) ... ok
+test_incoherences_refusees (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_incoherences_refusees) ... ok
+test_modele_absent_refus_nomme_sans_invention (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_modele_absent_refus_nomme_sans_invention) ... ok
+test_probe_et_flux_gguf_factice_parametre (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_probe_et_flux_gguf_factice_parametre) ... ok
+test_sans_hc_flux_nul (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_sans_hc_flux_nul) ... ok
+test_temoin_synthetique_formes_et_formule (tools.tests.test_compteur_flux_hc.TestCompteurFluxHC.test_temoin_synthetique_formes_et_formule) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.549s
+
+OK
+usage: compteur_flux_hc.py [-h] {probe,config,flux,temoin} ...
+
+Compteur de flux HC dérivé (V4.1 / GGUF)
+
+positional arguments:
+  {probe,config,flux,temoin}
+ 
+… [3958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration A6.2 HC : fiche, rapports, roadmap, état et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\ndef rep(p, old, new):\n    p=Path(p); s=p.read_text(encoding='utf-8')\n    if old not in s: print(\"MISSING\", p, old[:90]); return\n    p.write_text(s.replace(old,new,1),encoding='utf-8')\n# A6.2 fiche\nrep('docs/pilotage/backlog/A6.2-moe-loc … [8371 caractères tronqués]`
+
+  ```
+MISSING reports/rapport-flux-a6.2.md 3. **Le flux HC** : quand un V4.1 est local, compter `hc` copies × `hidden` × raccords par
+1881 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1127
+1604
+2026-12-17 15:40 EST
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial French request: how Drave interfaces symbolic logic and neural networks; whether RSN is the adapter; what blocks the native Drave model from operating formats/actions/interactions natively; link to Panini-FS as neutral modular representation, not compression.
+- Then: “fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.”
+- Then autonomy until 17h on 2026-12-16, then on 2026-12-17: “tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essaie de te rendre au bout du plan avant 17h”.
+- Current goal: `goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d`, revision 1, active/armed: finish remaining Programme I plan before 17h 2026-12-17 — close I09/I12, finish hardenings, docs/state/roadmap/backlog/commits, use subagents, never block. Previous goal `goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28` is complete.
+- User expects French responses, each starting with exactly one standalone `⏵ ...` status line (≤20 words).
+
+## Key Technical Concepts
+- Programme I: 6 formats (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`), 9 modules (6 format + 3 action), 3 capacities (`morpion.jouer`, `maths.calculer`, `traduction.traduire`), 12 actions × 3 surfaces, 34 commands behind single router `commandes.executer`, 19 schema files / 36 keys, diagnostic 16/16, audit 13/13, catalogue 6/9/3/34/36, 13/13 I portes, 494 interaction tests green.
+- Socle: dictionary `socle-v1` version `9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf`; durable JSONL 0600; promotion sidecar `socle.jsonl.dico.json` 0600, JSONL rewritten atomically under D1, `DEJA_PRESENT`/`VERSION_DICTIONNAIRE`/`DICTIONNAIRE_ACTIF_INVALIDE`; inter-process flock `.lock` for router mutations; in-memory socle shared per process.
+- Sessions: JSON snapshot atomic 0600, strict validation `SESSIONS_ILLISIBLE`, TTL/quota/roles; A302 adds RLock + `fcntl.flock` on `<sessions>.lock` 0600 and read-modify-write reload under lock.
+- I09: native multi-surface ports N1/N2/N3, NumPy softmax/MLP, DRVM real features via `drave-core/target/release/drave --drvm-forward work/n2h/base-propre.drvm` (46 MB, read-only), φ invariant, classical vs neural A/B; `torch` absent; numpy present; B13/T15 gold absent.
+- I12: network/multi-user/TLS basic already measured; remaining FUSE/OntoWave/accounts/admin/session inter-process lock/file execution/mTLS/CRL. Local: libfuse3 runtime `/usr/lib64/libfuse3.so.3.18.3`, no `/usr/include/fuse3`, no pkg-config fuse3, no Python FUSE binding; gcc + OpenSSL 3.5.3 available.
+- New A305 durable queue: atomic JSON 0600 + `.lock` 0600, idempotent submission, reserve/execute via router, bounded retries, cancel, audit, restart survival.
+- New A306 fixes: canonical maths actions now `formule:2^2+3*2` and `formule:\sqrt{144}`; `_surfaces` quotes cible with `shlex.quote`; all 12 canonical actions executable; formats reject non-UTF8 surfaces with `FORMAT_ILLISIBLE`.
+- Repo conventions: one writer shared state/roadmap/en-cours; subagents never commit/touch en-cours/roadmap/AGENTS/journal; principal verifies/commits; reports in `reports/`; en-cours ≤2000 words; explicit `git add`; hook requires en-cours staged when FAITS/reports staged; hook can take ~60–120s and `.git/index.lock` can race with session `5bfd42e1`.
+
+## Files and Code
+- `journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md` (committed `be1c3d5ef`): 17/12 plan A301–A307 (I09 drave-n0/DRVM, sessions lock, comptes/admin, adapters, file execution, hardenings, integration/closure), explicit file territories and rule not to touch `5bfd42e1` files.
+- `docs/pilotage/en-cours.md`: currently **1999 words**; timestamp `2026-12-17, 08 h 55 HNE`; counters **1100 fiches / 1583 JSON**; Programme I session line updated with `A305 file exécution 0600`; plan line trimmed; `verifie_en_cours` passes.
+- `reports/rapport-vague2-programme-
+… [9277 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial French request: how Drave interfaces symbolic logic and neural networks; whether RSN is the adapter; what blocks the native Drave model from operating formats/actions/interactions natively; link to Panini-FS as neutral modular representation, not compression.
+- Then: “fais-en notre nouveau plan de travail à grande échelle et commence la planification détaillée pendant que l'autre session dsh continue.”
+- Then autonomy until 17h on 2026-12-16, then on 2026-12-17: “tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essaie de te rendre au bout du plan avant 17h”.
+- Current goal: `goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d`, revision 1, active/armed: finish remaining Programme I plan before 17h 2026-12-17 — close I09/I12, finish hardenings, docs/state/roadmap/backlog/commits, use subagents, never block. Previous goal `goal-0d3df5d7-36ed-4f8b-8ce1-7bac7bee7a28` is complete.
+- User expects French responses, each starting with exactly one standalone `⏵ ...` status line (≤20 words).
+
+## Key Technical Concepts
+- Programme I: 6 formats (`console-texte`, `html`, `json-rsn`, `markdown`, `xml`, `csv`), 9 modules (6 format + 3 action), 3 capacities (`morpion.jouer`, `maths.calculer`, `traduction.traduire`), 12 actions × 3 surfaces, 34 commands behind single router `commandes.executer`, 19 schema files / 36 keys, diagnostic 16/16, audit 13/13, catalogue 6/9/3/34/36, 13/13 I portes, 494 interaction tests green.
+- Socle: dictionary `socle-v1` version `9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf`; durable JSONL 0600; promotion sidecar `socle.jsonl.dico.json` 0600, JSONL rewritten atomically under D1, `DEJA_PRESENT`/`VERSION_DICTIONNAIRE`/`DICTIONNAIRE_ACTIF_INVALIDE`; inter-process flock `.lock` for router mutations; in-memory socle shared per process.
+- Sessions: JSON snapshot atomic 0600, strict validation `SESSIONS_ILLISIBLE`, TTL/quota/roles; A302 adds RLock + `fcntl.flock` on `<sessions>.lock` 0600 and read-modify-write reload under lock.
+- I09: native multi-surface ports N1/N2/N3, NumPy softmax/MLP, DRVM real features via `drave-core/target/release/drave --drvm-forward work/n2h/base-propre.drvm` (46 MB, read-only), φ invariant, classical vs neural A/B; `torch` absent; numpy present; B13/T15 gold absent.
+- I12: network/multi-user/TLS basic already measured; remaining FUSE/OntoWave/accounts/admin/session inter-process lock/file execution/mTLS/CRL. Local: libfuse3 runtime `/usr/lib64/libfuse3.so.3.18.3`, no `/usr/include/fuse3`, no pkg-config fuse3, no Python FUSE binding; gcc + OpenSSL 3.5.3 available.
+- New A305 durable queue: atomic JSON 0600 + `.lock` 0600, idempotent submission, reserve/execute via router, bounded retries, cancel, audit, restart survival.
+- New A306 fixes: canonical maths actions now `formule:2^2+3*2` and `formule:\sqrt{144}`; `_surfaces` quotes cible with `shlex.quote`; all 12 canonical actions executable; formats reject non-UTF8 surfaces with `FORMAT_ILLISIBLE`.
+- Repo conventions: one writer shared state/roadmap/en-cours; subagents never commit/touch en-cours/roadmap/AGENTS/journal; principal verifies/commits; reports in `reports/`; en-cours ≤2000 words; explicit `git add`; hook requires en-cours staged when FAITS/reports staged; hook can take ~60–120s and `.git/index.lock` can race with session `5bfd42e1`.
+
+## Files and Code
+- `journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md` (committed `be1c3d5ef`): 17/12 plan A301–A307 (I09 drave-n0/DRVM, sessions lock, comptes/admin, adapters, file execution, hardenings, integration/closure), explicit file territories and rule not to touch `5bfd42e1` files.
+- `docs/pilotage/en-cours.md`: currently **1999 words**; timestamp `2026-12-17, 08 h 55 HNE`; counters **1100 fiches / 1583 JSON**; Programme I session line updated with `A305 file exécution 0600`; plan line trimmed; `verifie_en_cours` passes.
+- `reports/rapport-vague2-programme-i.md` (committed `d29959e32`): synthesis A13–A298, 494 tests, 21 bugs, 6/9/3/34/36, limits and traceability; corrected via audits A299/A300.
+- `reports/rapport-i01-formats.md`, `reports/rapport-i02-actions.md`: appended A296/A306 notes.
+- `tools/interactions/actions.py` (committed `be1c3d5ef`): `_actions_mesure` maths formulas fixed; `_surfaces` console cible quoted with `shlex.quote`.
+- `tools/interactions/formats.py` (committed): `detecte`/`lire` reject non-UTF-8 surfaces via `surface.encode("utf-8")` → `FORMAT_ILLISIBLE`; previous `Xml.score_detection` accepts `<!doctype document`, `Html` only `<!doctype html`.
+- `tools/tests/interactions/test_fuzz_formats_lire_surfaces.py` (committed): A296 120 malformed surfaces + 15 negative + 6 positive; 3 tests, 0.043 s, pass.
+- `tools/interactions/file_execution.py` + `tools/tests/interactions/test_file_execution.py` + `reports/rapport-i12-file-execution.md`: A305 implementation; 4 tests pass 0.305 s; `python3 -m tools.interactions.file_execution --porte` green; commit job `bash-1411` launched, last status running/needs collection.
+- `tools/interactions/sessions.py` (uncommitted A302 edits): process lock `<sessions>.lock` 0600, `_recharger()` under lock, `_verrou_fichier()`, clean tmp on OSError; new `tools/tests/interactions/test_sessions_verrou_processus.py` (3 tests ~0.69 s, pass), `reports/rapport-i12-verrou-sessions.md` (untracked/new).
+- Existing test needing adaptation: `tools/tests/interactions/test_sessions_concurrence_redemarrage.py` lines 254 & 308 assert directory names exactly `["sessions.json"]`, now fails due persistent `sessions.json.lock`; update to allow lock file (0600).
+- A303 subagent in progress: has modified `tools/interfaces/serveur.py` (+~206 lines) and `tools/interfaces/console.py` (+~138 lines) in worktree; `tools/interfaces/comptes.py` not present in last check (`??` list did not show it); `reports/rapport-i12-comptes.md`/`test_comptes_*` pending.
+- A304 subagent ran out of room before finishing; files `tools/interactions/adaptateur_fichiers.py` / `adaptateur_ontowave.py` / tests/report not written (last check absent); must relaunch/implement.
+- A301 subagent in progress: owns `tools/interactions/natif_multisurface.py`, new `drave_n0.py`, `test_i09_*.py`, `reports/rapport-i09-drave-n0.md`, `reports/i09-drave-n0.json`; no files confirmed yet at last check.
+- Other session `5bfd42e1` files modified in worktree/uncommitted: `AGENTS.md`, `tools/modele_natif_3niveaux.py`, `tools/porte-n2.sh`, `tools/porte_n2.py`, new `tools/n1_neural_adapter.py`; do NOT stage/commit these.
+- Existing other-session read-only/reserved: `tools/n1_neural_rsn.py`, `tools/tests/test_n1_neural_rsn.py`, `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rsn-blocs*`, `reports/README.md`, `docs/pilotage/natif-plan.md`, `work/`.
+- Remaining hardening files not yet done: numpy implicit dependency in `natif_multisurface.py`; mTLS/CRL support not yet implemented (server TLS currently `SSLContext` min TLS1.2 + cert/key only); FUSE no kernel mount (no headers/bindings); docs budget overruns (`AGENTS.md` 1212/1200, `docs/README.md` 1087/1000, `docs/theorie/carte.md` 1117/1100, `reports/README.md` 4758/2800, T0 4397/4000); branch `s/v7` ahead of origin (push = human decision); roadmap I section still needs final I09/I12 status.
+
+## Errors and Fixes
+- A302 created persistent `.lock`, breaking old test expecting only `sessions.json`: pending fix in `test_sessions_concurrence_redemarrage.py`; A302 agent tests/porte-i12 green otherwise.
+- A305 test subprocess script `%r` inside f-string caused `SyntaxError: invalid syntax`; fixed by string concatenation in script; then jobs used invalid `sante` params (`{"p":i}`) → router refused `PARAMS_INVALIDE` so 0 terminated; fixed test to submit `{}`; 4/4 tests now green.
+- A296 probing found `UnicodeEncodeError` on isolated surrogates in `formats.lire/detecte/miroir`; fixed by early UTF-8 encoding check returning `FORMAT_ILLISIBLE`.
+- A306: `test_actions` failed `parite_actions 11 != 12` because console `shlex.split` ate backslash in `\sqrt{144}`; fixed by `shlex.quote(action['cible'])` in `_surfaces`; `porte-action` green (5 tests).
+- `revue_documentation` flagged freshness when en-cours dated 17/12 before any 17/12 commit; resolved by committing state with changes; en-cours also fixed from 2006 to 1999 words.
+- Prior day fixes retained: JSON huge-int ValueErrors, HTML prefix detection, CSV/console detection, interaction budget clamp, sidecar/JSONL rewrite, shell malformed JSON survival, sessions strict validation, `flock` promotions, XML DOCTYPE, validator bool/int and huge-int messages, in-memory socle shared, executor malformed inputs, sessions huge events/max_noeuds, socle surrogate validation, `formats.rendre` surrogates/XML controls, HTTP raw/BrokenPipe. All previous tests/gates green at `d29959e32`.
+
+## Pending Jobs
+- Active subagents:
+  - A301/I09: `156d7dd6-3c5a-4342-9437-d37d338a0883` running.
+  - A303/I12 comptes/admin: `057be24c-7c8b-4bc4-9e70-217c9cc3e46f` running; edits already in `serveur.py`/`console.py`.
+  - A304/I12 adapters: `68236421-06c4-420d-902c-e1d0a2e45c41` ran out of room/no files; needs compact relaunch or main implementation.
+- Pending background job `bash-1411` = commit A305 (`file_execution.py`, test, report); collect output/check `git log`; may still be running due hook/git lock.
+- A302 integration pending: review/commit `sessions.py`, test, report; update old concurrency test; update docs/reports count to 1101 fiches (if adding report) and en-cours word count (currently 1999).
+- Remaining A306/plan: numpy optional, mTLS/CRL if feasible, docs/roadmap/backlog updates, I09/I12 fiches to final status, reports/JSON integration, full test suite (494+ new tests) and 13+ portes final green, `revue_documentation`, `verifie_en_cours`, `verifie_journal`, `verifie_backlog`, `verifier_schemas`, `porte-tableaux`, `taille_documents` notes, final commit(s), goal complete before 17h.
+- Goal `goal-55e8c6d8-a2e8-4be2-931f-fb00d668389d` not complete yet.
+
+## Current Work
+- At 2026-12-17 ~08:52–08:55 EST integrating wave 1 of the day:
+  - Committed `be1c3d5ef` A296/A306 + day plan/en-cours/plan.
+  - A305 implemented/tested/report ready; commit `bash-1411` pending/running; working tree still has uncommitted A302 `sessions.py`, A303 `serveur.py`/`console.py` edits, other-session files.
+  - A302 result just received and inspected; risk identified in `test_sessions_concurrence_redemarrage.py`; not yet adapted/committed.
+  - A304 failed due context; A301/A303 still running.
+
+## Next Step
+- Collect `bash-1411` (check commit/log); fix `test_sessions_concurrence_redemarrage.py` for `.lock`, run A302 tests + `porte-i12`, update counts/state and commit A302; relaunch compact A304 adapters (or main implement); wait/integrate A301 I09 and A303 comptes/admin; then continue A306 hardenings, docs/roadmap/I09/I12 closure, full verification and final commit before 17h.
+
+## Critical Context
+- Current date/time at checkpoint: **2026-12-17 ~08:55 EST**; hard deadline 17:00 EST today (~8h).
+- Branch `s/v7`; do not push without human decision; do not amend other session commits; don't stage other-session files (`AGENTS.md`, `tools/modele_natif_3niveaux.py`, `tools/porte_n2.py`, `tools/porte-n2.sh`, `tools/n1_neural_adapter.py`).
+- Git hook may hold `.git/index.lock`; wait for lock, never delete active lock; hook auto-archives journal and can take 60–120s; explicit `git add` always; if report/FAITS staged, `docs/pilotage/en-cours.md` must be staged too.
+- `docs/pilotage/en-cours.md` is at 1999/2000 words; any added fact requires trimming elsewhere; reports counter now 1100 fiches/1583 JSON after adding A305 report (A302 report would make 1101 unless counted later).
+- Previous final verification (2026-12-16 16:55): 494 interaction tests OK, 13/13 gates I green, product/jeux/bloc-maths green, audit 13/13, catalogue 6/9/3/34/36, diagnostic 16/16, packaging OK; branch clean before 17/12 work; latest old commits `d29959e32`, `5ed7c62c9`, `6ef4841d9`.
+- Session `5bfd42e1` is marked active/stale and has working-tree edits; keep territories disjoint and do not touch its files. Its new files observed: `tools/n1_neural_adapter.py`, modified `tools/modele_natif_3niveaux.py`, `tools/porte_n2.py`, `tools/porte-n2.sh`, `AGENTS.md`.
+- Existing test `test_sessions_concurrence_redemarrage.py` also contains its own process/thread concurrency logic; preserve its coverage while allowing `.lock`.
+- A305 queue limitations documented: POSIX flock only, no lease expiry for dead worker, stores full response JSON, lazy router import; `FileExecution` tests include 4 threads × 10 + 2 processes × 15 submissions (70 jobs) and 10 executions.
+- A304 FUSE blocker: `/usr/lib64/libfuse3.so.3.18.3` runtime exists but no `/usr/include/fuse3` headers, no `pkg-config fuse3`, no Python binding; use neutral file-tree adapter export/import + neutral OntoWave JSON view, document kernel FUSE blocked.
+- A301 I09 hard blocker: `torch` absent, DRVM native-head training unavailable; must produce honest numpy-trained model/A-B, negative written if no gain, extended DRVM feature evaluation, and name blockers.
+
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Passe large finale (577 tests) en arrière-plan + correction du rapport A6.2, puis commit et push
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final8.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat /t … [323 caractères tronqués]`
+
+  ```
+started background job bash-1640
+  ```
+
+- **bash** `{"command": "grep -n \"flux HC\\|Le flux HC\\|Prochaine action\" reports/rapport-flux-a6.2.md | tail -15; sed -n 150,170p reports/rapport-flux-a6.2.md; date '+%Y-%m-%d %H:%M %Z'", "description": "Fix remaining A6.2 report next-action line"}`
+
+  ```
+144:- **Les hyper-connexions sont mesurées depuis le 17/12** ([`rapport-a6.2-hc.md`](rapport-a6.2-hc.md)) : le V4.1 local est revenu et le flux HC est compté (1 638 400 val/jeton, 838,86 Mo/passe de 128) ; le compteur reste **dérivé**, sans trace moteur des copies HC.
+146:## 7. Prochaine action
+153:3. **Le flux HC** : quand un V4.1 est local, compter `hc` copies × `hidden` × raccords par
+2. **Un compteur d'octets dans `Vue4`** (lecture d'un expert) et dans `CacheExpertsRam` :
+   remplacer le 1,097 Go/jeton **dérivé** par un compteur de run ; c'est la mesure qui
+   manque au placement.
+3. **Le flux HC** : quand un V4.1 est local, compter `hc` copies × `hidden` × raccords par
+   jeton (le code `Hc` `model.rs:2233` sait déjà ce qu'il mélange) ; sinon, le négatif est
+   nommé : pas de modèle, pas de chiffre.
+4. **La frontière** : peser `pas_aval(frontiere)` (octets et temps) sur le petit modèle, et
+   vérifier que la coupe `--couches 12:24` coûte le même flux que la coupe `0:12`.
+5. **La trace v3** (`DRAVE_TRACE_BLOCS=1`) : rejouer les 128 jetons et comparer 2 o/activation
+   (i8 + échelles) à 3 o — la seule façon de savoir si le flux peut descendre sous 3,12 %.
+
+## 8. Fichiers et comm
+… [387 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Correction de la dernière ligne A6.2 et attente de la passe large
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-flux-a6.2.md'); s=p.read_text(encoding='utf-8')\nold=\"\"\"3. **Le flux HC** : quand un V4.1 est local, compter `hc` copies × `hidden` × raccords par\n   jeton (le code `Hc` `model.rs:2233` sait déjà ce qu'il mélange) ; … [637 caractères tronqués]`
+
+  ```
+patched
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-17 15:41 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte de la passe large finale (avec finitions I12)
+
+- **job_output** `{"job_id": "bash-1640", "wait": true, "timeout_ms": 240000}`
+
+  ```
+broad_final8 code=0 Ran 577 tests in 127.682s OK 
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A6.2 HC + mise à jour finale de la synthèse, puis portes 13 I en arrière-plan
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-journee-17-12.md'); s=p.read_text(encoding='utf-8')\nold='- Vérification finale : suite interaction **560** tests verts (hors porte native lente\\n  couverte séparément), 13 portes I vertes, portes produit/jeux/bloc-mat … [1343 caractères tronqués]`

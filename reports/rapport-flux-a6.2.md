@@ -96,7 +96,7 @@ volume. Le temps est ailleurs : **2,28 s de chargement** et **~5,3 s de calcul �
 | **temps par bloc** | **4 postes agrégés** (projets-attn, rope, attention, proj+mlp) | `mdl.prof` `model.rs` / `main.rs:8832` ; `--ppl-profil` = PPL par tranche de 256 positions, pas un temps | **aucun chronomètre par couche** : la couche 0 ne se distingue pas de la 23 |
 | **flux d'activations** | 16,59 Mo / 128 jetons ; 691 337 o par couche ; 99,95 % dense | `TraceFlux::nouveau` `model.rs:2542`, `ecrire` `:2584`, compteur `:2664`, résumé `main.rs:8756` ; deux joints par couche `model.rs:8442-8449` et `:7949-7956` ; lecteurs `tools/analyse_flux.py`, `tools/granularite_flux.py` | le flux **par couche et par temps** (la trace ne porte pas d'horodatage) ; les **sorties d'experts** et les **copies HC** ne sont pas tracées |
 | **joint experts** | routage (8 experts/jeton), compteurs par expert, cache GPU (demandes/manques/évictions/octets) | `profil_experts` `model.rs:2894`, incrément `:8465` ; `DRAVE_TRACE_EXPERTS` `model.rs:2896`, écriture `:8470` ; compteurs GPU `model.rs:1998`, impression `main.rs:1842` | les **octets d'experts réellement lus** : le 1,097 Go/jeton vient de la reconnaissance A2.6, **pas d'un compteur du run** |
-| **hyper-connexions** | la chaîne mHC (4 copies, Sinkhorn 20) est **implémentée et vérifiée** sur le fichier V4.1 de 365,7 Go | `Hc` `model.rs:2233`, champ `hc` `:3069`, config `gguf.rs:1283` ; `rapport-v41-mhc.md` | **aucun compteur de flux HC** (copies × hidden × raccords) ; **aucun modèle HC local** aujourd'hui (le 365,7 Go n'est plus dans `FastNVMe/models`) |
+| **hyper-connexions** | la chaîne mHC (4 copies, Sinkhorn 20) est **implémentée et vérifiée** sur le fichier V4.1 de 365,7 Go | `Hc` `model.rs:2233`, champ `hc` `:3069`, config `gguf.rs:1283` ; `rapport-v41-mhc.md` | **HC compté le 17/12** dans [`rapport-a6.2-hc.md`](rapport-a6.2-hc.md) : 1 638 400 val/jeton (6 553 600 o f32), 838,86 Mo/passe de 128 (borne haute 3,36 Go) ; toujours **aucun compteur moteur** (dérivé, pas tracé) ; modèle local `FastNVMe/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf` présent |
 | **frontières** | une région amont/aval et une périphérie C8 existent ; C12 trace les **croisements** de liens | `--couches a:b` `main.rs:1640` ; `pas_aval(frontiere)` `native.rs:468-479` ; périphérie `main.rs:8156-8197` ; `trace_globale` `main.rs:4855-4890` | **ni octets ni temps par frontière** : la traversée est un `Vec<f32>` recopié, jamais pesé |
 
 ## 5. Le 30B : ce que le disque ne peut pas voir (dérivé, pas mesuré)
@@ -141,8 +141,7 @@ sont pas un run.
 - **Le 30B est dérivé** : la taille moyenne d'un expert (2,857 Mo) vient de la table des
   tenseurs, pas d'un compteur de lectures ; le temps de 157 ms/jeton d'A2.6 est une mesure
   à 8 fils, pas la nôtre.
-- **Les hyper-connexions ne sont pas mesurées** : la chaîne est vérifiée sur un fichier qui
-  n'est plus local ; aucun chiffre de flux HC n'est produit ici.
+- **Les hyper-connexions sont mesurées depuis le 17/12** ([`rapport-a6.2-hc.md`](rapport-a6.2-hc.md)) : le V4.1 local est revenu et le flux HC est compté (1 638 400 val/jeton, 838,86 Mo/passe de 128) ; le compteur reste **dérivé**, sans trace moteur des copies HC.
 
 ## 7. Prochaine action
 
@@ -151,9 +150,9 @@ sont pas un run.
 2. **Un compteur d'octets dans `Vue4`** (lecture d'un expert) et dans `CacheExpertsRam` :
    remplacer le 1,097 Go/jeton **dérivé** par un compteur de run ; c'est la mesure qui
    manque au placement.
-3. **Le flux HC** : quand un V4.1 est local, compter `hc` copies × `hidden` × raccords par
-   jeton (le code `Hc` `model.rs:2233` sait déjà ce qu'il mélange) ; sinon, le négatif est
-   nommé : pas de modèle, pas de chiffre.
+3. **Le flux HC** : **fait le 17/12** ([`rapport-a6.2-hc.md`](rapport-a6.2-hc.md)) —
+   `hc` copies × `hidden` × raccords = **1 638 400 val/jeton**, **838,86 Mo/passe de 128**
+   (borne haute 3,36 Go) sur le V4.1 local ; reste optionnel une trace moteur des copies.
 4. **La frontière** : peser `pas_aval(frontiere)` (octets et temps) sur le petit modèle, et
    vérifier que la coupe `--couches 12:24` coûte le même flux que la coupe `0:12`.
 5. **La trace v3** (`DRAVE_TRACE_BLOCS=1`) : rejouer les 128 jetons et comparer 2 o/activation

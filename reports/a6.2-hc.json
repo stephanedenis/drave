@@ -1,0 +1,282 @@
+{
+  "schema": "drave.a6.2-hc",
+  "version": 1,
+  "date": "2026-12-17",
+  "ligne": "A6.2",
+  "titre": "compteur de flux HC dérivé exact (V4.1 mHC retardée) et vérification, sans modifier le moteur",
+  "modele": {
+    "statut": "HC_MESURE",
+    "source": "gguf",
+    "chemin": "/home/stephane/FastNVMe/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf",
+    "fichiers": [
+      "/home/stephane/FastNVMe/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf"
+    ],
+    "present": true,
+    "taille_octets": 365713686528,
+    "taille_go": 365.713686528,
+    "nom": "DeepSeek V4.1 Flash",
+    "architecture": "deepseek41",
+    "hidden": 5120,
+    "couches": 40,
+    "hc_present": true,
+    "hc_mult": 4,
+    "hc_mult_declare": 4,
+    "hc_mult_source": "gguf:deepseek41.hc_mult",
+    "hc_sinkhorn_iters": 20,
+    "hc_sinkhorn_iters_source": "gguf:deepseek41.hc_sinkhorn_iters",
+    "hc_eps": 9.999999974752427e-07,
+    "hc_eps_source": "gguf:deepseek41.hc_eps",
+    "raccords_noms": [
+      "attn",
+      "ffn"
+    ],
+    "raccords_par_couche": 2,
+    "raccords_total": 80,
+    "couches_avec_hc": 40,
+    "mixes_par_raccord": 24,
+    "tenseurs_hc": 240,
+    "dtype_residu": "f32",
+    "dtype_residu_source": "model.rs : forward `x: Vec<f32>`, `Hc` en Vec<f32>, Hc::melanger/retro en &[f32]",
+    "hidden_source": "gguf:deepseek41.hidden_size",
+    "couches_source": "gguf:deepseek41.num_hidden_layers",
+    "dtype_declare_gguf": "bfloat16",
+    "preuve_presence_locale": {
+      "os.path.exists": true,
+      "os.path.isfile": true,
+      "os.access_lecture": true,
+      "taille_octets": 365713686528
+    }
+  },
+  "dispositif": {
+    "outil": "tools/compteur_flux_hc.py",
+    "lecture_gguf": "en-tête seul (métadonnées + table des tenseurs), sans lire les 341 Go de poids",
+    "contre_verification_moteur": "drave --config sur le vrai GGUF : architecture deepseek41, 40 couches, cachés 5120, 4 copies, 24 mélanges/raccord, Sinkhorn 20, eps 1e-6",
+    "temoin": "tools/mhc_v41_synthetique.py (HC=4, H=2, 2 raccords)",
+    "tests": "tools/tests/test_compteur_flux_hc.py (7 tests, 0,67 s, sans le modèle 341 Go)",
+    "passe_lourde": "non exécutée (mission ciblée)"
+  },
+  "convention": {
+    "compte": "état HC lu/écrit par raccord : hc copies × hidden valeurs par raccord (attention + FFN par couche, chaîne mHC retardée)",
+    "formule_borne_basse": "jetons × couches × raccords_par_couche × (hc_mult × hidden)",
+    "non_compte": [
+      "sorties d'experts et de FFN",
+      "poids et tenseurs (hc_fn, hc_base, hc_scale, experts, attention…)",
+      "cache KV, compresseur, indexeur, engram, normes"
+    ],
+    "hors_raccords": {
+      "amorcage_embarquement_valeurs_par_jeton": 20480,
+      "tete_repliement_valeurs_par_jeton": 20480,
+      "total_valeurs_par_jeton": 40960,
+      "total_octets_par_jeton": 163840,
+      "total_octets_par_passe": 20971520,
+      "note": "hors formule : copie de l'embarquement en hc copies (C écrit) + repliement de tête (C lu)"
+    },
+    "deux_bornes": {
+      "borne_basse": "1 état HC (hc×hidden) par raccord, compté une fois (formule demandée)",
+      "etat_plus_coefficients": "état HC + coefficients du raccord (2·hc+hc² mélanges + hc pre porté)",
+      "borne_haute": "accès buffer du forward : sortie lit C + mélanger lit C + retro lit C et écrit C (4C), + mélanges et pre porté (majorant)"
+    }
+  },
+  "chiffres": {
+    "parametres": {
+      "jetons": 128,
+      "dtype_residu": "f32",
+      "octets_par_valeur": 4,
+      "hidden": 5120,
+      "couches": 40,
+      "hc_mult": 4,
+      "raccords_par_couche": 2,
+      "raccords_total": 80,
+      "unite_etat_valeurs": 20480,
+      "mixes_par_raccord": 24,
+      "porte_pre_valeurs_par_raccord": 4,
+      "statut": "HC_MESURE",
+      "architecture": "deepseek41",
+      "source_config": "config_injectee"
+    },
+    "unite_etat_valeurs": 20480,
+    "mixes_par_raccord": 24,
+    "pre_portee_valeurs_par_raccord": 4,
+    "raccords_par_couche": 2,
+    "raccords_total": 80,
+    "bornes": {
+      "borne_basse": {
+        "convention": "1 état HC (hc×hidden) par raccord, compté une fois (formule demandée)",
+        "valeurs_par_raccord": 20480,
+        "valeurs_par_jeton": 1638400,
+        "octets_par_jeton": 6553600,
+        "valeurs_par_passe": 209715200,
+        "octets_par_passe": 838860800,
+        "mio_par_passe": 800.0,
+        "mo_par_passe": 838.8608
+      },
+      "etat_plus_coefficients": {
+        "convention": "état HC + coefficients du raccord (2·hc+hc² mélanges + hc pre porté)",
+        "valeurs_par_raccord": 20508,
+        "valeurs_par_jeton": 1640640,
+        "octets_par_jeton": 6562560,
+        "valeurs_par_passe": 210001920,
+        "octets_par_passe": 840007680,
+        "mio_par_passe": 801.09375,
+        "mo_par_passe": 840.00768
+      },
+      "borne_haute": {
+        "convention": "accès buffer du forward : sortie lit C + mélanger lit C + retro lit C et écrit C (4C), + mélanges et pre porté (majorant)",
+        "valeurs_par_raccord": 81948,
+        "valeurs_par_jeton": 6555840,
+        "octets_par_jeton": 26223360,
+        "valeurs_par_passe": 839147520,
+        "octets_par_passe": 3356590080,
+        "mio_par_passe": 3201.09375,
+        "mo_par_passe": 3356.59008
+      }
+    },
+    "par_passe_128": {
+      "borne_basse": {
+        "valeurs": 209715200,
+        "octets_f32": 838860800,
+        "mio": 800.0,
+        "mo": 838.8608
+      },
+      "etat_plus_coefficients": {
+        "valeurs": 210001920,
+        "octets_f32": 840007680,
+        "mio": 801.09375,
+        "mo": 840.00768
+      },
+      "borne_haute": {
+        "valeurs": 839147520,
+        "octets_f32": 3356590080,
+        "mio": 3201.09375,
+        "mo": 3356.59008
+      }
+    },
+    "ratios_fichier": {
+      "taille_fichier_octets": 365713686528,
+      "borne_basse_pct": 0.2293763758102541,
+      "borne_haute_pct": 0.9178191037548196,
+      "poids_hc_octets": 78651840,
+      "poids_hc_vs_flux_basse_passe_128": 0.09376029968261719
+    },
+    "hors_raccords": {
+      "amorcage_embarquement_valeurs_par_jeton": 20480,
+      "tete_repliement_valeurs_par_jeton": 20480,
+      "total_valeurs_par_jeton": 40960,
+      "total_octets_par_jeton": 163840,
+      "total_octets_par_passe": 20971520,
+      "note": "hors formule : copie de l'embarquement en hc copies (C écrit) + repliement de tête (C lu)"
+    }
+  },
+  "validation_temoin": {
+    "statut": "OK",
+    "temoin": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/mhc_v41_synthetique.py",
+    "hc": 4,
+    "hidden": 2,
+    "raccords": 2,
+    "jetons": 1,
+    "controles": {
+      "etat_x0_valeurs": 8,
+      "etat_x1_valeurs": 8,
+      "etat_x2_valeurs": 8,
+      "unite_etat_attendue": 8,
+      "pre_valeurs": 4,
+      "post_valeurs": 4,
+      "comb_valeurs": 16,
+      "mixes_attendus": 24,
+      "entree_valeurs": 2,
+      "replie_valeurs": 2,
+      "formule_basse_par_jeton": 16,
+      "formule_haute_par_jeton": 120
+    },
+    "ecarts": {},
+    "ecart_tete_retardee_vs_directe": 0.6693898086643528,
+    "verdict": "la formule se lit dans les formes du témoin ; la chaîne retardée diffère de la directe",
+    "config": {
+      "statut": "HC_MESURE",
+      "source": "config_injectee",
+      "architecture": "temoin_v41",
+      "hidden": 2,
+      "couches": 1,
+      "hc_present": true,
+      "hc_mult": 4,
+      "raccords_par_couche": 2,
+      "raccords_total": 2,
+      "mixes_par_raccord": 24,
+      "dtype_residu": "f32"
+    }
+  },
+  "controles_negatifs": {
+    "modele_absent": {
+      "commande": "python3 tools/compteur_flux_hc.py probe /tmp/modele-absent-a62-hc.gguf",
+      "code": 2,
+      "stderr": "MODELE_ABSENT: modèle local introuvable : /tmp/modele-absent-a62-hc.gguf",
+      "stdout_vide": true,
+      "verdict": "refus nommé MODELE_ABSENT, aucune dimension inventée"
+    },
+    "sans_hc": {
+      "config": {
+        "architecture": "sans_hc",
+        "hidden": 896,
+        "couches": 24,
+        "hc_mult": 1,
+        "raccords_par_couche": 0,
+        "hc_present": false
+      },
+      "statut": "SANS_HC",
+      "valeurs_par_jeton": 0,
+      "octets_par_passe": 0,
+      "verdict": "flux HC nul attendu avec raccords_par_couche=0"
+    },
+    "hc_mult_1": {
+      "config": {
+        "architecture": "hc1",
+        "hidden": 16,
+        "couches": 2,
+        "hc_mult": 1,
+        "raccords_par_couche": 2,
+        "hc_present": true
+      },
+      "statut": "HC_REDUIT",
+      "valeurs_par_jeton": 64,
+      "verdict": "flux réduit (1 copie) et non nul"
+    },
+    "incoherences": [
+      "hc_mult>1 sans tenseur hc_* -> CONFIG_INCOHERENTE",
+      "tenseurs hc_* sans hc_mult -> CONFIG_INCOHERENTE",
+      "dimensions hc_fn incompatibles avec hc_mult×hidden -> CONFIG_INCOHERENTE",
+      "config injectée sans hidden -> CONFIG_INCOMPLETE",
+      "hc_mult=3 avec raccords_par_couche=0 -> CONFIG_INCOHERENTE",
+      "en-tête non GGUF -> FORMAT_NON_GGUF"
+    ],
+    "formule_parametree": "config injectée hidden=7, couches=3, hc_mult=2, raccords=2, 5 jetons : 84 val/jeton, 420 val/passe (f32 1680 o ; f16 840 o), jamais la constante V4.1 1 638 400",
+    "tests": "python3 -m unittest tools.tests.test_compteur_flux_hc -v : 7 tests OK, 0,67 s"
+  },
+  "ce_qui_pourrait_etre_faux": [
+    "compteur DÉRIVÉ : aucune trace moteur des copies HC ; le moteur ne journalise pas les octets HC effectivement lus/écrits (la trace DRVF ne couvre que les deux joints par couche)",
+    "dtype supposé f32 : lu dans model.rs (`x: Vec<f32>`, `Hc` en Vec<f32>, `Hc::melanger/retro` en &[f32]) mais non mesuré par un compteur ; si un backend changeait de dtype le chiffre doublerait en f16/bf16 (paramètre `--dtype`)",
+    "poids exclus : les tenseurs hc_* (78 651 840 o, F16/F32) et les sorties d'experts/FFN ne sont pas dans le flux ; le nombre d'octets de poids n'est pas un flux d'activation",
+    "borne haute = majorant uniforme : le premier raccord (pre_mix=None) lit h au lieu de C pour le mélange et n'a pas de pre portée lue ; l'amorçage (copie de l'embarquement en hc copies) et le repliement de tête sont hors formule (2C/jeton, soit 40 960 val = 163 840 o/jeton)",
+    "les 24 produits scalaires des mélanges lisent le flux aplati 24 fois en calcul ; comptés comme 1 état lu par raccord, pas comme trafic mémoire arithmétique",
+    "un seul modèle (DeepSeek-V4.1-Flash-Q2, 40 couches, 4 copies, hidden 5120) ; aucun run de passe sur ce modèle n'a été fait ici",
+    "fichier unique non découpé ; la lecture GGUF couvre les fragments mais le cas n'est pas testé sur un vrai modèle découpé"
+  ],
+  "limites": [
+    "pas de mesure de temps ni de bande passante mémoire",
+    "pas de trace moteur des copies HC ni de compteur Rust ajouté (mission : ne pas modifier le moteur)",
+    "pas de passe complète lourde (mission ciblée, budget ≤20 min)",
+    "la chaîne mHC retardée est vérifiée par le témoin synthétique et par la lecture de model.rs, pas par une trace d'exécution sur le 341 Go"
+  ],
+  "fichiers": [
+    "tools/compteur_flux_hc.py",
+    "tools/tests/test_compteur_flux_hc.py",
+    "reports/rapport-a6.2-hc.md",
+    "reports/a6.2-hc.json"
+  ],
+  "commandes": [
+    "python3 tools/compteur_flux_hc.py probe",
+    "python3 tools/compteur_flux_hc.py config",
+    "python3 tools/compteur_flux_hc.py flux --texte",
+    "python3 tools/compteur_flux_hc.py temoin",
+    "python3 -m unittest tools.tests.test_compteur_flux_hc -v"
+  ]
+}

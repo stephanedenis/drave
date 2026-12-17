@@ -28310,3 +28310,174 @@ en-cours · 1874 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
 ⏵ Finalisation des documents 32k, plan et commit/push
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\nimport json\np=Path('reports/rapport-journee-17-12-autonomie.md'); t=p.read_text().replace(\"**T0 3 994 ≤ 4 000**\",\"**T0 3 999 ≤ 4 000**\"); p.write_text(t)\np=Path('reports/journee-17 … [1680 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3999 mots (budget 4 000)
+commit=128
+  ✅ index : aucun fait stagé sans état
+fatal: cannot lock ref 'HEAD': is at 20f7a66e3348165628e1dc343b0e1a508292dafb but expected 6e5eb9c903c38c4bc47624f67856590a0516d1a9
+To github.com:stephanedenis/drave.git
+   6e5eb9c90..20f7a66e3  s/v7 -> s/v7
+push=0
+20f7a66e3 Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests)
+15:39:21
+  ```
+
+### 🤖 Assistant
+
+⏵ Conflit de commit concurrent avec Programme I — inspection de l’index et reprise du commit propre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git log --oneline -4; echo \"--- staged ---\"; git diff --cached --name-only | head -30; echo \"--- status short ---\"; git status --short | head -40; echo \"--- log commit32k tail ---\"; tail -20 /tmp/commit32k.log", … [69 caractères tronqués]`
+
+  ```
+15:39:29
+20f7a66e3 Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests)
+6e5eb9c90 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts
+19fd1278c 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174
+aed66be91 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/3 DE, décisions, docs budgets
+--- staged ---
+journal/2026-12-17/README.md
+journal/2026-12-17/portes.md
+journal/THEMES.md
+--- status short ---
+M  journal/2026-12-17/README.md
+M  journal/2026-12-17/portes.md
+M  journal/THEMES.md
+?? reports/a6.2-hc.json
+?? reports/rapport-a6.2-hc.md
+?? tools/compteur_flux_hc.py
+?? tools/tests/test_compteur_flux_hc.py
+--- log commit32k tail ---
+  ✅ index : aucun fait stagé sans état
+fatal: cannot lock ref 'HEAD': is at 20f7a66e33481
+… [81 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification si le commit concurrent a emporté nos fichiers stagés (32k/docs)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"--- fichiers de notre commit dans 20f7a66e3 ---\"; git show --name-only --pretty=format: 20f7a66e3 | grep -E \"n1-neural-naturel|autonomie|en-cours|roadmap|natif-plan|modele-natif-3|adapter|README\" | head -20; echo \"--- conten … [496 caractères tronqués]`
+
+  ```
+--- fichiers de notre commit dans 20f7a66e3 ---
+docs/implantation/modele-natif-3-niveaux.md
+docs/pilotage/en-cours.md
+docs/pilotage/natif-plan.md
+docs/pilotage/roadmap.md
+journal/2026-12-17/README.md
+journal/README.md
+reports/journee-17-12-autonomie.json
+reports/n1-neural-naturel-10x.json
+reports/rapport-journee-17-12-autonomie.md
+reports/rapport-n1-neural-naturel-10x.md
+--- contenu actuel ---
+4
+T0 3 999
+32k
+32k
+53:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | **N6.1** corps deux identités (sac 8/8, ordre 8/8, inconnu WER ρ 1,0) ; **N2** fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,6835** re-pinnée 142 M RoPE (test 2,7368, manque **0,1835**), N2.ac 3,49/6,03/8,34 ; **palier 1 v4** : **aucun candidat ne passe A** (q28 R1/R3, 142m R2/R3), B échoue → non validé ; **N4** : 35/40, **N4.9 inédites 9/20 exact** (10/20 préf ; 0/10 crochets + 9/10 trois_fois ; tenues 15/20), **N4.10** tenues 0/20, analogie casse 0/20 ; **N6.6f preuve** Python+Rust **42/42**, 36/36 altérées, 6/6 refus, 3/3 DUDH, `porte-rsn` **12 cas**, cargo **174** ; **3 niveaux** 22/22 porte 99 ; N1 réel 28/64, surface neutre fuite 0/171 ; **N1 neur
+… [1257 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur l’état concurrent et vérification finale après le commit partagé 20f7a66e3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git log -1 --oneline; git status --short | head -20; echo \"--- revue ---\"; python3 tools/revue_documentation.py 2>&1 | tail -4; echo \"--- taille ---\"; python3 tools/taille_documents.py 2>&1 | grep -E \"T0|violatio … [337 caractères tronqués]`
+
+  ```
+15:39:56
+20f7a66e3 Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests)
+M  journal/2026-12-17/README.md
+M  journal/2026-12-17/portes.md
+M  journal/THEMES.md
+?? reports/a6.2-hc.json
+?? reports/rapport-a6.2-hc.md
+?? tools/compteur_flux_hc.py
+?? tools/tests/test_compteur_flux_hc.py
+--- revue ---
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1126 fichiers, le disque en a 1127
+     · compteurs : en-cours.md dit 1603 JSON, le disque en a 1604
+--- taille ---
+  T0 max : 3999 mots (budget 4 000)
+--- remote ---
+20f7a66e3348165628e1dc343b0e1a508292dafb
+20f7a66e3348165628e1dc343b0e1a508292dafb
+--- notre contenu 32k ---
+reports/rapport-n1-neural-naturel-10x.md:4
+reports/n1-neural-naturel-10x.json:11
+docs/pilotage/en-cours.md:1
+reports/rapport-journee-17-12-autonomie.md:1
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification des fichiers A6.2 non suivis et des journaux stagés par le hook
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls -l --time-style=long-iso reports/a6.2-hc.json reports/rapport-a6.2-hc.md tools/compteur_flux_hc.py tools/tests/test_compteur_flux_hc.py journal/2026-12-17/README.md 2>/dev/null; echo \"--- processus actifs ---\"; ps -eo pid,etime,pc … [375 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 11130 2026-12-17 15:39 journal/2026-12-17/README.md
+-rw-r--r--. 1 stephane stephane 11404 2026-12-17 15:37 reports/a6.2-hc.json
+-rw-------. 1 stephane stephane  7449 2026-12-17 15:38 reports/rapport-a6.2-hc.md
+-rw-------. 1 stephane stephane 37196 2026-12-17 15:36 tools/compteur_flux_hc.py
+-rw-------. 1 stephane stephane 13810 2026-12-17 15:36 tools/tests/test_compteur_flux_hc.py
+--- processus actifs ---
+ 176675  7-05:44:44  0.0 bash /home/stephane/.local/bin/monitor-hotplug.sh
+ 176819  7-05:44:43  0.0 /bin/bash
+ 176824  7-05:44:43  0.0 /bin/bash
+1144901  3-06:31:09  0.0 /bin/bash
+--- sessions ---
+    5bfd42e1-b6cf-4c12 · actif    ·   5 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+--- journal diff court ---
+ journal/2026-12-17/README.md |  5 +++--
+ journal/2026-12-17/portes.md | 13 ++++++++++++-
+ journal/THEMES.md            |  2 +-
+ 3 files changed, 16 insertions(+), 4 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du journal stagé (hook) et attente de l’activité concurrente A6.2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff --cached journal/2026-12-17/README.md journal/2026-12-17/portes.md journal/THEMES.md | head -80", "description": "View staged journal diff"}`
+
+  ```
+diff --git a/journal/2026-12-17/README.md b/journal/2026-12-17/README.md
+index 12ec1c1dd..ee0917f01 100644
+--- a/journal/2026-12-17/README.md
++++ b/journal/2026-12-17/README.md
+@@ -5,7 +5,7 @@
+ > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+ > [l'index des sessions](../README.md#sessions).
+ 
+-**12 commits** · **29 session(s)** · **7 thème(s)**
++**13 commits** · **29 session(s)** · **7 thème(s)**
+ 
+ ## Thèmes du jour
+ 
+@@ -17,7 +17,7 @@
+ | mesures | 1 | [mesures.md](mesures.md) |
+ | modele | 1 | [modele.md](modele.md) |
+ | moteur | 2 | [moteur.md](moteur.md) |
+-| portes | 3 | [portes.md](portes.md) |
++| portes | 4 | [portes.md](portes.md) |
+ 
+ ## Sessions DSH
+ 
+@@ -69,6 +69,7 @@
+ | 11:32 | `aed66be91` | 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/3 DE, décisions, docs budgets |
+ | 13:37 | `19fd1278c` | 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174 |
+ | 14:25 | `6e5eb9c90` | 17/12 — norm
+… [3414 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l’activité concurrente A6.2 / journaux pendant que nos résultats 32k sont déjà poussés
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git log --oneline -3; echo \"--- status ---\"; git status --short | head -20; echo \"--- counts disque ---\"; ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 tools/revue_documentation.py 2>&1 |  … [99 caractères tronqués]`

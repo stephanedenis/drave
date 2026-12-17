@@ -4,13 +4,20 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 08:57 | `b211e140e` | Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests + porte I12 vertes) | `en-cours.md`, `README.md`, `mesures.md` (+25) |
 | 09:01 | `7137e611d` | Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests | `en-cours.md`, `README.md`, `mesures.md` (+29) |
 | 09:42 | `96353ca24` | Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths verts | `en-cours.md`, `README.md`, `attention.md` (+19) |
+| 15:35 | `20f7a66e3` | Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests) | `adaptateurs-i12.md`, `modele-natif-3-niveaux.md`, `I12-adaptateurs-lourds.md` (+41) |
+
+## Chiffres du jour
+
+`300 s`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
@@ -24,7 +31,7 @@
 - `2468e2d5-6f62-431c-996f-09b0e1e24108` — Tu es un sous-agent du (début 2026-12-17 09:02, 0.4 h) → [rapport](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md) · [digest](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md)
 - `3a35368a-cb11-4bf1-b092-440551ac295a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 15:25, 0.2 h) → [rapport](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/rapport.md) · [digest](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/digest.md)
 - `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.2 h) → [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md)
-- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 70.1 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
+- `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 70.3 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
 - `68236421-06c4-420d-902c-e1d0a2e45c41` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/rapport.md) · [digest](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/digest.md)
 - `7926e6ec-3c31-4ab9-a1d5-21b51ecefd70` — Tu es un sous-agent du (début 2026-12-17 09:27, 0.2 h) → [rapport](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/rapport.md) · [digest](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/digest.md)
 - `7a21fee0-62a2-4d87-b59c-8e37f2790ce7` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 08:45, 0.2 h) → [rapport](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/rapport.md) · [digest](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md)
@@ -41,13 +48,17 @@
 - `c291af5e-c20f-4639-914a-f93b30f455f2` — Tu es un sous-agent du (début 2026-12-17 09:27, 0.4 h) → [rapport](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md) · [digest](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/digest.md)
 - `c60e5e33-08b7-4694-a05b-66ab729c03ce` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 09:07, 0.2 h) → [rapport](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md) · [digest](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md)
 - `dee95cb2-7b24-42a0-8ae4-7d5dff72658d` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 15:25, 0.1 h) → [rapport](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/rapport.md) · [digest](../sessions/dee95cb2-7b24-42a0-8ae4-7d5dff72658d/digest.md)
-- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 31.9 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 32.0 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
 - `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.4 h) → [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/rapport-i12-comptes.md](../../reports/rapport-i12-comptes.md)
+- [reports/rapport-i12-file-execution.md](../../reports/rapport-i12-file-execution.md)
+- [reports/rapport-i12-fuse.md](../../reports/rapport-i12-fuse.md)
 - [reports/rapport-i12-verrou-sessions.md](../../reports/rapport-i12-verrou-sessions.md)
+- [reports/rapport-journee-17-12-autonomie.md](../../reports/rapport-journee-17-12-autonomie.md)
+- [reports/rapport-n1-neural-naturel-10x.md](../../reports/rapport-n1-neural-naturel-10x.md)
 
 <!-- notes -->
 
