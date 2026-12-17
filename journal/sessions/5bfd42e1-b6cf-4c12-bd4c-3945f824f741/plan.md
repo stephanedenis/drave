@@ -8,7 +8,7 @@
 - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
 - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
-- **Heartbeat** : 2026-12-17 11:14 EST
+- **Heartbeat** : 2026-12-17 13:37 EST
 - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
 - **État** : actif
 
@@ -115,3 +115,8 @@ R4.4 (vérité humaine des scans), ré-épinglage éventuel de `porte-n2.sh` sur
 - **N6.7 OCR FR** : 186 docs/76 uniques, 0,4770 vs 0,1529 p 0,0001 ; bruts 0,5481 vs 0,1649 ; anglais 0,511 ; texte brut manquant.
 - **N2 plongement** : cosinus natif faible ; sonde ridge texte→RSN 0,738/0,825 (TF-IDF 0,984/0,992), question→fait 0,571/0,724 (domaine synthétique) ; contrôles au hasard ; pas d'intégration.
 - **D / décisions / docs** : 3 DE intégrées dans Panini (Panini non committé, Dracula FR bloquée) ; dossier J4/B13/Panini/R4.4/D/Windows ; inventaire Panini 26 signatures/21 langues ; paquet R4.4 30 pages/10 ; budgets docs (reports/README 2 776, T0 3 959).
+
+## Passe complète du 17/12
+
+- **Passe 11 h 36 → 13 h 36** : **112 portes, 109 vertes, 3 rouges** — `indice` (859 s) et `melange` (105 s) tolérées ; `porte-sessions` rouge de circonstance (plan `e860c41f` clôturée dont la ligne État était du texte libre), corrigée (`État : terminé`, bilan renommé) et rejouée verte ; `porte-trois-niveaux` verte (nouveaux tests N1), `porte-rsn` 12 cas, `porte-n2` 2,6835, `cargo test --release` 174 verts. Journal `work/portes/jour-1217/registre.txt`.
+- **Suite normalisée 16k** lancée à 13 h 37 (continuation 8k→16k) après la passe.

@@ -4,6 +4,14 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
+> **Passe du 17/12 (jour, 11 h 36 → 13 h 36) :** **112 portes, 109 vertes, 3 rouges** —
+> `indice` (859 s) et `melange` (105 s) **tolérées** ; `porte-sessions` **rouge de circonstance**
+> (plan d'une session clôturée `e860c41f` dont la ligne d'état était du texte libre, parseur strict),
+> **corrigée** (`État : terminé`, ligne renommée en bilan) et **rejouée verte** ; `porte-trois-niveaux`
+> (99ᵉ porte) **verte dans la passe** avec les tests N1 ajoutés (adaptateur 8/8, naturel 3/3, neutre
+> 7/7, décodeur) ; `porte-rsn` **12 cas** verte ; `porte-n2` **2,6835** verte ; `cargo test --release`
+> **174 verts**. Journal `work/portes/jour-1217/registre.txt`.
+>
 > **Passe du 16/12 (nuit, 00 h 32 → 02 h 27) :** **99 portes, 96 vertes, 3 rouges** —
 > `indice` (851 s) et `melange` (104 s) **tolérées** ; `porte-tableaux` **rouge de circonstance**
 > (page `en-cours.md` datée du 15/12, dernier commit daté du 16/12), **corrigée** (page au 16/12) et

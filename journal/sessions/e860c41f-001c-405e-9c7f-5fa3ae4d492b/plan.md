@@ -12,7 +12,7 @@
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
 - **Heartbeat** : 2026-12-17 09:35 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
-- **État** : actif
+- **État** : terminé
 
 ## Mandat et bornes
 
@@ -330,7 +330,7 @@
 - **Vérification finale** : **494 tests interaction verts** (`broad_final5`), **13/13 portes I vertes** (format, action, interaction, modules, interfaces, executeur, socle, corpus-interactions, promotion, natif-multisurface, i07-robustesse, i10b-parite, i12), portes produit/jeux/bloc-maths vertes, audit 13/13, catalogue 6/9/3/34/36, diagnostic 16/16, empaquetage vert, revue documentaire / schémas / backlog / tableaux / journal / en-cours verts (budgets `taille_documents` sur `AGENTS.md`, `docs/README.md`, `docs/theorie/carte.md`, `reports/README.md`, T0 : dépassements pré-existants nommés).
 - **Synthèse** : [`reports/rapport-vague2-programme-i.md`](../../../reports/rapport-vague2-programme-i.md) ; plan détaillé [`plan-autonome-2.md`](plan-autonome-2.md).
 - **Note** : A296 (fuzz `formats.lire`/`miroir` surfaces) interrompu par budget de contexte sans fichier ; couvert par A121r, A282, A294 et A295.
-- **État** : 1099 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours 1989 mots. Branche `s/v7`, arbre propre hors session `5bfd42e1`.
+- **Bilan** : 1099 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours 1989 mots. Branche `s/v7`, arbre propre hors session `5bfd42e1`.
 
 
 ## Journée du 2026-12-17 — objectif bout du plan avant 17 h

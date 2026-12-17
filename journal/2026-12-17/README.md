@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **25 session(s)** · **6 thème(s)**
+**10 commits** · **25 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | attention | 1 | [attention.md](attention.md) |
-| distribue | 1 | [distribue.md](distribue.md) |
+| distribue | 2 | [distribue.md](distribue.md) |
 | mesures | 1 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
@@ -30,7 +30,7 @@
 | `21d7e728-e57e-4409-b078-eb6cff2243cf` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 09:10 | 0.1 h | [rapport](../sessions/21d7e728-e57e-4409-b078-eb6cff2243cf/rapport.md) · [digest](../sessions/21d7e728-e57e-4409-b078-eb6cff2243cf/digest.md) |
 | `2468e2d5-6f62-431c-996f-09b0e1e24108` | Tu es un sous-agent du | 2026-12-17 09:02 | 0.4 h | [rapport](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md) · [digest](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md) |
 | `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.2 h | [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 66.1 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 68.2 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `68236421-06c4-420d-902c-e1d0a2e45c41` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/rapport.md) · [digest](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/digest.md) |
 | `7926e6ec-3c31-4ab9-a1d5-21b51ecefd70` | Tu es un sous-agent du | 2026-12-17 09:27 | 0.2 h | [rapport](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/rapport.md) · [digest](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/digest.md) |
 | `7a21fee0-62a2-4d87-b59c-8e37f2790ce7` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/rapport.md) · [digest](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md) |
@@ -61,6 +61,7 @@
 | 09:24 | `f26b560b3` | Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests) |
 | 09:35 | `f1c26c6a9` | Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcours), numpy optionnel DEPENDANCE_ABSENTE, fiches/roadmap/plan/contrat adaptateurs, 560 tests, 13/13 portes I |
 | 09:42 | `96353ca24` | Programme I — 17/12 clôture : synchronisation des compteurs d'état (1118 fiches / 1595 JSON / 156 docs), 560 tests, 13/13 portes I, produit/jeux/bloc-maths verts |
+| 11:32 | `aed66be91` | 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/3 DE, décisions, docs budgets |
 
 ## Le récit de la journée (écrit à la main)
 

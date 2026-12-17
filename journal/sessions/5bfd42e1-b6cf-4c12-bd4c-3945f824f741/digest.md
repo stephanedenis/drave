@@ -27109,3 +27109,691 @@ NameError: name 'pathlib' is not defined. Did you forget to import 'pathlib'?
 ⏵ Commit des résultats du 17/12 (100 fichiers) et push sur `s/v7`
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add AGENTS.md docs drave-core reports tools journal; echo \"staged=$(git diff --cached --name-only | wc -l)\"; git commit -m \"17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2  … [279 caractères tronqués]`
+
+  ```
+staged=103
+commit code=0
+ create mode 100644 tools/tests/test_n2_plongement.py
+ create mode 100644 tools/tests/test_n2_plongement_probe.py
+ create mode 100644 tools/tests/test_pont_ocr_fr.py
+ create mode 100644 tools/tests/test_porte_n2.py
+ create mode 100644 tools/tests/test_rsn_preuve.py
+aed66be91 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR FR, N2 plongement, D 3/3 DE, décisions, docs budgets
+  ```
+
+### 🤖 Assistant
+
+⏵ Push du commit et lancement de la passe complète des 112 portes avec heartbeat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git log --oneline origin/s/v7..HEAD | wc -l; git push origin s/v7 2>&1 | tail -3; echo \"push code=${PIPESTATUS[0]}\"; python3 /tmp/refresh_hb.py; rm -f work/portes/jour-1217.done work/portes/jour-1217.log; nohup bash work/portes/lance … [313 caractères tronqués]`
+
+  ```
+13
+To github.com:stephanedenis/drave.git
+   50d359178..aed66be91  s/v7 -> s/v7
+push code=0
+passe pid 728629
+    journaux : work/portes/jour-1217
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-action           ✅                           0 s  ✅ porte action verte
+2026-12-17 11:36:15
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète lancée (112 portes) — lecture de `references-non-regression` en préparation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '1,80p' docs/pilotage/references-non-regression.md; echo \"--- pass progress ---\"; date '+%H:%M:%S'; tail -6 work/portes/jour-1217.log; wc -l work/portes/jour-1217/registre.txt 2>/dev/null", "description": "Read tolerated-reds  … [23 caractères tronqués]`
+
+  ```
+# Références de non-régression
+
+> **Ce que ce fichier porte.** Les **rouges tolérées** d'une passe complète, les **repères stables** qui ne
+> changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
+> (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
+
+> **Passe du 16/12 (nuit, 00 h 32 → 02 h 27) :** **99 portes, 96 vertes, 3 rouges** —
+> `indice` (851 s) et `melange` (104 s) **tolérées** ; `porte-tableaux` **rouge de circonstance**
+> (page `en-cours.md` datée du 15/12, dernier commit daté du 16/12), **corrigée** (page au 16/12) et
+> **rejouée verte** ; `porte-trois-niveaux` (**99ᵉ porte**) **verte dans la passe** (test N1 neural
+> 4/4 inclus). `cargo test --release` **167 verts**. Journal `work/portes/nuit-1612/registre.txt`.
+>
+> **Passe du 15/12 (soir, 15 h 20 → 17 h 16) :** **99 portes, 96 vertes, 3 rouges** —
+> `indice` (856 s) et `melange` (106 s) **tolérées** ; `porte-lecteur` **rouge de circonstance**
+> (la ligne N de `docs/pilotage/roadmap.md` devenue trop longue pour le contrôleur R0.2),
+> **corrigée** (ligne N condensée) et **rejouée verte** ; `porte-trois-niveaux` (**99ᵉ porte**)
+> **verte
+… [5045 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours — point d’avancement à 10 minutes
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"lignes registre: $(wc -l < work/portes/jour-1217/registre.txt 2>/dev/null)\"; tail -8 work/portes/jour-1217.log; echo \"--- échecs registre ---\"; awk '$1 ~ /^porte-/ && $2==1 {print}' work/portes/jo … [126 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-1713]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la suite normalisée à budget égal (8k → 16k pas) pour après la passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10-norm16.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; CK=$R/ckpt; E … [1750 caractères tronqués]`
+
+  ```
+ok
+11:47:22
+registre=22
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1713 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo "lignes registre: $(wc -l < work/portes/jour-1217/registre.txt 2>/dev/null)"; tail -8 work/portes/jour-1217.log; echo "--- échecs registre ---"; awk '$1 ~ /^porte-/ && $2==1 {print}' work/portes/jour-1217/registre.txt 2>/dev/null | head -10) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture du point d’avancement de la passe complète
+
+- **job_output** `{"job_id": "bash-1713"}`
+
+  ```
+11:47:06
+lignes registre: 20
+  porte-bus              ✅                          81 s    ✅ le canal diffusé par fichier change la région du milieu
+  porte-bus-socket       ✅                         101 s    ✅ le bus du pilote agit (113.0068 -> 148.9144)
+  porte-c4-retard        ✅                          29 s  PORTE TENUE : un état n'est valide qu'à sa position (×633 pour un pas), et l'asynchronisme ne
+  porte-cerveau          ✅                           9 s    ✅ porte tenue (quatre facultés composent, chacune reste active, le tout est déterministe)
+  porte-chrono-couches   ✅                          11 s  ✅ porte-chrono-couches : 24 couches, PPL intacte, somme sous la passe, postes additifs au lot
+  porte-cic              ✅                          10 s  ✅ porte CIC verte : 42/42 verdicts, empreintes, de Bruijn, sha256 2e implémentation,
+  porte-coalescence      ✅                           1 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  porte-codec-listes     ✅                           1 s    ✅ porte-codec-listes : verte
+--- échecs registre ---
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Audit des fiches/JSON du commit et nouvelles entrées du journal pendant la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport subprocess,pathlib\nfiles=subprocess.check_output(['git','show','--name-only','--pretty=format:','aed66be91']).decode().splitlines()\nrep=[f for f in files if f.startswith('reports/') and (f.endswith('.md') or  … [1073 caractères tronqués]`
+
+  ```
+reports du commit: 38 md 19
+md sans json/csv apparié direct: ['reports/INDEX.md', 'reports/README.md', 'reports/rapport-n4-9-regles-analogues.md']
+--- journal 17/12 ---
+attention.md
+distribue.md
+mesures.md
+modele.md
+moteur.md
+portes.md
+README.md
+pass=22 fail=0
+11:47:36
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours — point à 11 h 55
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt 2>/dev/null) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt 2>/dev/null | wc -l)\"; tail -4 work/portes/jour-1217.log; a … [163 caractères tronqués]`
+
+  ```
+11:54:44
+registre=30 fail=0
+  porte-diff-couche      ✅                          18 s    ✅ le contrat est tenu : la divergence commence à la couche 1, premier jeton tracé
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-drvm-listes      ✅                           5 s    ✅ porte-drvm-listes : verte
+  porte-echange-experts  ✅                          56 s    PORTE TENUE
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l’état Panini (intégration D) et préparation du bilan pendant la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git -C ../Panini status --short data/gutenberg_multilingual_verified; git -C ../Panini diff --stat data/gutenberg_multilingual_verified | tail -5; ls -l work/livres_paralleles/backups/2026-12-17/; echo \"pass=$(wc -l < work/portes/jour … [190 caractères tronqués]`
+
+  ```
+M data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt
+ M data/gutenberg_multilingual_verified/multilingual_verified_metadata.json
+ M data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt
+?? data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt
+ .../metamorphosis/metamorphosis_de.txt             | 15339 +----------------
+ .../multilingual_verified_metadata.json            |    47 +-
+ .../pride_prejudice/pride_prejudice_de.txt         | 16974 ++++---------------
+ 3 files changed, 3926 insertions(+), 28434 deletions(-)
+total 1484
+-rw-r--r--. 1 stephane stephane 809302 17 déc 09:07 metamorphosis_de.txt.faux
+-rw-r--r--. 1 stephane stephane 705378 17 déc 09:07 pride_prejudice_de.txt.faux
+pass=30 fail=0
+11:54:53
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours — point à 12 h 03
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt 2>/dev/null) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt 2>/dev/null | wc -l)\"; tail -4 work/portes/jour-1217.log; a … [163 caractères tronqués]`
+
+  ```
+12:02:56
+registre=37 fail=0
+  porte-flux             ✅                          26 s    mode 4 — lot en listes           3.65e-2  ✅  (réf 61.9920 / deux nœuds 64.2535)
+  porte-format           ✅                           0 s  ✅ porte format verte
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         212 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours — point à 12 h 11
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt 2>/dev/null) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt 2>/dev/null | wc -l)\"; tail -4 work/portes/jour-1217.log; a … [163 caractères tronqués]`
+
+  ```
+12:11:01
+registre=38 fail=0
+  porte-format           ✅                           0 s  ✅ porte format verte
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         212 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  porte-greffe           ✅                         639 s    ✅ la porte est franchie. Ce qu'elle établit : l'injection d'état est BRANCHÉE
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète en cours — point à 12 h 19
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt 2>/dev/null) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt 2>/dev/null | wc -l)\"; tail -4 work/portes/jour-1217.log; a … [163 caractères tronqués]`
+
+  ```
+12:19:13
+registre=39 fail=0
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         212 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  porte-greffe           ✅                         639 s    ✅ la porte est franchie. Ce qu'elle établit : l'injection d'état est BRANCHÉE
+  porte-harnais-invariants ✅                         111 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Pendant la passe : contrôle des entrées de journal et de l’index des fiches
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== journal 17/12 fichiers ===\"; ls -l journal/2026-12-17 | tail -8; echo \"=== extrait mesures.md ===\"; tail -12 journal/2026-12-17/mesures.md; echo \"=== index nouvelles fiches ===\"; grep -cE \"rapport-n1-neural-naturel-10x … [463 caractères tronqués]`
+
+  ```
+=== journal 17/12 fichiers ===
+total 60
+-rw-r--r--. 1 stephane stephane 7474 17 déc 11:36 attention.md
+-rw-r--r--. 1 stephane stephane 7418 17 déc 11:36 distribue.md
+-rw-r--r--. 1 stephane stephane 7390 17 déc 11:36 mesures.md
+-rw-r--r--. 1 stephane stephane 7594 17 déc 11:36 modele.md
+-rw-r--r--. 1 stephane stephane 7930 17 déc 11:36 moteur.md
+-rw-r--r--. 1 stephane stephane 7887 17 déc 11:36 portes.md
+-rw-r--r--. 1 stephane stephane 9213 17 déc 11:36 README.md
+=== extrait mesures.md ===
+- `c60e5e33-08b7-4694-a05b-66ab729c03ce` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 09:07, 0.2 h) → [rapport](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md) · [digest](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 26.1 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.4 h) → [rapport](../sessions/ece498cf-8e90-4e30
+… [571 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise en attente non bloquante de la fin de la passe (notification automatique)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; while [ ! -f work/portes/jour-1217.done ]; do sleep 20; done; echo \"fin passe: $(cat work/portes/jour-1217.done)\"; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-12 … [182 caractères tronqués]`
+
+  ```
+started background job bash-1722
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de l’analyse automatique du registre de passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; head -3 work/portes/jour-1217/registre.txt; tail -3 work/portes/jour-1217/registre.txt; echo \"n=$(wc -l < work/portes/jour-1217/registre.txt) rouges=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; date ' … [59 caractères tronqués]`
+
+  ```
+porte-a2.6-experts 0 0
+porte-action 0 0
+porte-adaptateur-sortie 0 72
+porte-gain 0 212
+porte-greffe 0 639
+porte-harnais-invariants 0 111
+n=39 rouges=0
+12:19:37
+  ```
+
+### 🤖 Assistant
+
+⏵ Estimation de la durée restante à partir des durées de la passe précédente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls work/portes/*/registre.txt 2>/dev/null | tail -5; awk '$1 ~ /^porte-/ {s+=$3; print $3, $1}' work/portes/nuit-1612/registre.txt 2>/dev/null | sort -nr | head -15; echo \"---- total nuit-1612\"; awk '$1 ~ /^porte-/ {s+=$3} END{print  … [205 caractères tronqués]`
+
+  ```
+work/portes/sous-passe-1102-16h35/registre.txt
+work/portes/verif-cloture-1116/registre.txt
+work/portes/w6-ciblage2/registre.txt
+work/portes/w6-ciblage/registre.txt
+work/portes/w6-final/registre.txt
+851 porte-indice
+632 porte-greffe
+558 porte-vision
+529 porte-profondeur-routee
+504 porte-homeostasie
+440 porte-ocr-scans
+323 porte-poids-creux
+205 porte-gain
+173 porte-audit-drapeaux
+168 porte-episodique
+165 porte-prechargement
+163 porte-produit
+149 porte-reflexe
+130 porte-coupe
+119 porte-cycle-c2
+---- total nuit-1612
+6931
+pass courant n=39
+12:19:43
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation des liens et budgets après les dernières éditions, pendant la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/verifier_liens.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep -E \"T0|violation\" | tail -2; date '+%H:%M:%S'; echo \"pass n=$(wc -l < work/portes/jour-1217/registre.txt)\"", "description": "Check links  … [29 caractères tronqués]`
+
+  ```
+✅ 6610 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 60 ressource(s) externe(s) ignorée(s))
+  T0 max : 3976 mots (budget 4 000)
+12:19:54
+pass n=39
+  ```
+
+### 🤖 Assistant
+
+⏵ Démarrage automatique de la suite normalisée 16k dès la fin de la passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ( while [ ! -f work/portes/jour-1217.done ]; do sleep 10; done; nohup bash work/n1-neural/chaine-nat10-norm16.sh > work/n1-neural/logs/chaine-nat10-norm16.out 2>&1 & echo $! > work/n1-neural/nat10_norm16.pid; echo \"norm16 lancé $(date … [310 caractères tronqués]`
+
+  ```
+watcher pid=968121
+12:20:03
+pass n=39
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de la passe complète (notification)
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d’avancement de la passe après 10 minutes d’attente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -4 work/portes/jour-1217.log; ps -eo pid,etime,cmd | grep -E \"por … [97 caractères tronqués]`
+
+  ```
+12:30:12
+registre=44 fail=0
+  porte-horloge          ✅                          26 s    ✅ borne atteinte : arrêt EXPLICITE (code 5) et AUCUNE perplexité rendue
+  porte-i07-robustesse   ✅                           0 s  ✅ porte robustesse I07 verte
+  porte-i10b-parite      ✅                          21 s  ✅ porte I10b verte
+  porte-i12              ✅                           9 s  ✅ porte I12 verte
+ 728634       53:59 bash tools/toutes-les-portes.sh
+ 962363       10:41 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; while [ ! -f work/portes/jour-1217.done ]; do sleep 20; done; echo "fin passe: $(cat work/portes/jour-1217.done)"; echo "registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)"; awk '$1 ~ /^porte-/ && $2==1 {print}' work/portes/jour-1217/registre.txt
+ 986096       07:54 timeout 1800 bash tools/porte-indice.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de sept minutes — sortie de `porte-indice` et progression de la passe
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -4 work/portes/jour-1217.log; ps -eo pid,etime,cmd | gr … [137 caractères tronqués]`
+
+  ```
+12:37:30
+registre=47 fail=1
+  porte-i12              ✅                           9 s  ✅ porte I12 verte
+  porte-indice           ❌ code 1                  859 s    ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, questio
+  porte-interaction      ✅                           0 s  ✅ porte interaction verte
+  porte-interfaces       ✅                           9 s  ✅ porte interfaces verte
+ 728634    01:01:17 bash tools/toutes-les-portes.sh
+1044523       00:43 timeout 1800 bash tools/porte-jeux.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la passe complète — `porte-indice` rouge tolérée, suite en cours
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de passe à 12 h 47
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -3 work/portes/jour-1217.log; awk '$1 ~ /^porte-/ && $2==1 {print} … [195 caractères tronqués]`
+
+  ```
+12:47:38
+registre=83 fail=2
+  porte-n3-variante      ✅                           5 s  PORTE TENUE : substitution indifférente dans le contrat · contrôle négatif vivant · provenance l
+  porte-natif-multisurface ✅                         101 s  ✅ porte natif multi-surfaces verte (partielle)
+  porte-occupation-elagage ✅                          60 s  ✅ porte occupation × élagage : la cible annoncée est VÉRIFIÉE dans le fichier exporté
+porte-indice 1 859
+porte-melange 1 105
+ 728634    01:11:25 bash tools/toutes-les-portes.sh
+1057103       00:38 timeout 1800 bash tools/porte-occupation-moteur.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de passe (83/112, seules les 2 rouges tolérées)
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de passe à 12 h 58
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -3 work/portes/jour-1217.log; ps -eo pid,etime,cmd | grep -E \"tim … [164 caractères tronqués]`
+
+  ```
+12:57:46
+registre=88 fail=2
+  porte-ocr              ✅                          51 s  ✅ porte OCR verte : 10 pages lues, WER sous le seuil, parité tenue et contrôles en échec
+  porte-pannes           ✅                          46 s    ✅ pair absent : échec annoncé en 2 s (code 7), aucune perplexité
+  porte-peripherie       ✅                          15 s  PORTE TENUE : l'entrée est injectée, la sortie est écrite, le délai est exact, les refus sont
+ 728634    01:21:33 bash tools/toutes-les-portes.sh
+1083213       00:58 timeout 1800 bash tools/porte-poids-creux.sh
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de passe — 88/112, deux rouges tolérées
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 580000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de passe à 13 h 07
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -3 work/portes/jour-1217.log; ps -eo pid,etime,cmd | grep -E \"tim … [164 caractères tronqués]`
+
+  ```
+13:07:34
+registre=91 fail=2
+  porte-poids-creux      ✅                         326 s  ✅ porte poids creux : le noyau creux est EXACT et il paie la sparsité — paires divisées sur
+  porte-pont             ✅                          82 s    ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux
+  porte-prechargement    ✅                         169 s    PORTE TENUE
+ 728634    01:31:22 bash tools/toutes-les-portes.sh
+1120088       01:10 timeout 1800 bash tools/porte-produit.sh
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de passe (91/112)
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de passe à 13 h 18
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -3 work/portes/jour-1217.log; ps -eo pid,etime,cmd | grep -E \"tim … [112 caractères tronqués]`
+
+  ```
+13:17:41
+registre=92 fail=2
+  porte-pont             ✅                          82 s    ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux
+  porte-prechargement    ✅                         169 s    PORTE TENUE
+  porte-produit          ✅                         165 s  ✅ porte produit verte
+ 728634    01:41:28 bash tools/toutes-les-portes.sh
+1121262       08:31 timeout 1800 bash tools/porte-profondeur-routee.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de passe (92/112)
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 600000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de passe à 13 h 28
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"registre=$(wc -l < work/portes/jour-1217/registre.txt) fail=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jour-1217/registre.txt | wc -l)\"; tail -3 work/portes/jour-1217.log; ps -eo pid,etime,cmd | grep -E \"tim … [112 caractères tronqués]`
+
+  ```
+13:27:48
+registre=111 fail=3
+  porte-topologie        ✅                          99 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+  porte-trois-niveaux    ✅                           9 s  PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/1
+ 728634    01:51:36 bash tools/toutes-les-portes.sh
+1282844       00:44 timeout 1800 bash tools/porte-vision.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification de la troisième rouge pendant `porte-vision`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; awk '$1 ~ /^porte-/ && $2==1 {print}' work/portes/jour-1217/registre.txt; grep -n \"❌\" work/portes/jour-1217.log | tail -8; date '+%H:%M:%S'", "description": "List failed gates in full pass"}`
+
+  ```
+porte-indice 1 859
+porte-melange 1 105
+porte-sessions 1 0
+47:  porte-indice           ❌ code 1                  859 s    ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, questio
+56:  porte-melange          ❌ code 1                  105 s    ❌ l'état de A ne rend pas le code de A dans une
+106:  porte-sessions         ❌ code 1                    0 s    ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa
+13:27:53
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de `porte-sessions` (session Programme I)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '100,112p' work/portes/jour-1217.log; echo \"--- sessions check ---\"; python3 tools/sessions.py --check 2>&1 | tail -15; echo \"--- status ---\"; python3 tools/sessions.py --status 2>&1 | grep -vE \"^$\" | tail -15", "descripti … [38 caractères tronqués]`
+
+  ```
+porte-reflexe          ✅                         152 s    ✅ 3. l'accord est mesuré AVANT (0.4 %) et APRÈS — la mesure est branchée
+  porte-registre         ✅                          15 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-reparti-moteur   ✅                           3 s  PORTE TENUE : le découpage ne change pas la perplexité (écart relatif 0.0000 %)
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-rsn              ✅                          16 s  PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flo
+  porte-sauvegarde-modele ✅                          52 s  ✅ porte sauvegarde du modèle : la perte de validation est la MÊME aux quatre étapes
+  porte-sessions         ❌ code 1                    0 s    ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa
+  porte-socle            ✅                           1 s  ✅ porte socle verte
+  porte-speculatif       ✅                          71 s    ✅ porte tenue (invariant exact · taux rendu · témoin à zéro · brouill
+… [3235 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l’état de la session Programme I dans son plan pour `porte-sessions`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"État\\|Heartbeat\\|Prochaine action\" journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md | head -10", "description": "Inspect Programme I plan status lines"}`
+
+  ```
+13:- **Heartbeat** : 2026-12-17 09:35 EST
+14:- **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
+15:- **État** : actif
+36:- **Prochaine action** : I01 `BlocFormat` + I02 `RSN-action` (contrats, schémas, portes).
+333:- **État** : 1099 fiches / 1583 JSON / 155 docs / 112 portes ; en-cours 1989 mots. Branche `s/v7`, arbre propre hors session `5bfd42e1`.
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du bloc final du plan Programme I avant correction
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; sed -n '325,340p' journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md", "description": "View Programme I plan tail"}`
+
+  ```
+## Clôture de la session — 2026-12-16 16 h 35
+
+- **Périmètre livré** : Programme I vague 2 autonome A13–A298 : 6 formats, 9 modules, 3 capacités, 34 commandes, 19 fichiers de schémas (36 clés), socle/promotion avec sidecar 0600 + verrou inter-processus, sessions persistantes 0600, console/API/UI/TLS/rôles, corpus/sonde/performance/concurrence/sécurité, 21 bugs réels corrigés par propriétés/fuzz.
+- **Vérification finale** : **494 tests interaction verts** (`broad_final5`), **13/13 portes I vertes** (format, action, interaction, modules, interfaces, executeur, socle, corpus-interactions, promotion, natif-multisurface, i07-robustesse, i10b-parite, i12), portes produit/jeux/bloc-maths vertes, audit 13/13, catalogue 6/9/3/34/36, diagnostic 16/16, empaquetage vert, revue documentaire / schémas / backlog / tableaux / journal / en-cours verts (budgets `taille_documents` sur `AGENTS.md`, `docs/README.md`, `docs/theorie/carte.md`, `reports/README.md`, T0 : dépassements pré-existants nommés).
+- **Synthèse** : [`reports/rapport-vague2-programme-i.md`](../../../reports/rapport-vague2-programme-i.md) ; plan détaillé [`plan-autonome-2.md`](plan-autonome-2.md).
+- **Note** : A296 (fuzz `formats.lir
+… [677 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du plan Programme I (`État : terminé`, bilan renommé) et vérification sessions
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md'); t=p.read_text()\nt=t.replace('- **État** : actif\\n','- **État** : terminé\\n',1)\nt=t.replace('- **État** : 1099 … [598 caractères tronqués]`
+
+  ```
+✅ plans cohérents
+autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+13:28:21
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+  porte-trois-niveaux    ✅                           9 s  PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/1
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la dernière porte (`porte-vision`) et clôture de la passe
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 300000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur `porte-vision` et lancement de la suite normalisée automatique
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; ls work/portes/jour-1217.done 2>/dev/null && cat work/portes/jour-1217.done; tail -2 work/portes/jour-1217.log; ps -eo pid,etime,cmd | grep -E \"porte-vision|toutes-les-portes|nat10_norm16\" | grep -v grep | head -4;  … [108 caractères tronqués]`
+
+  ```
+13:33:34
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+  porte-trois-niveaux    ✅                           9 s  PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/1
+ 728634    01:57:21 bash tools/toutes-les-portes.sh
+ 968121    01:13:30 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ( while [ ! -f work/portes/jour-1217.done ]; do sleep 10; done; nohup bash work/n1-neural/chaine-nat10-norm16.sh > work/n1-neural/logs/chaine-nat10-norm16.out 2>&1 & echo $! > work/n1-neural/nat10_norm16.pid; echo "norm16 lancé $(date '+%F %T') pid=$(cat work/n1-neural/nat10_norm16.pid)" >> work/n1-neural/logs/autostart.log ) > work/n1-neural/logs/autostart.out 2>&1 & echo "watcher pid=$!"; date '+%H:%M:%S'; echo "pass n=$(wc -l < work/portes/jour-1217/registre.txt)"
+1282844       06:29 timeout 1800 bash tools/porte-vision.sh
+1282845       06:29 bash tools/porte-vision.sh
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte (3 min) de la fin de `porte-vision`
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; cat work/portes/jour-1217.done 2>/dev/null || echo \"pas encore fini\"; tail -3 work/portes/jour-1217.log; cat work/n1-neural/logs/autostart.log 2>/dev/null; tail -1 work/n1-neural/logs/sft_q28_nat10_norm_m … [104 caractères tronqués]`
+
+  ```
+13:36:36
+pas encore fini
+  porte-topologie        ✅                          99 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+  porte-trois-niveaux    ✅                           9 s  PORTE TENUE : le modèle natif à trois niveaux fonctionne (manifeste N1/N2/N3) — N1 surface (12/1
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière attente de `porte-vision`
+
+- **job_output** `{"job_id": "bash-1722", "wait": true, "timeout_ms": 180000}`
+
+  ```
+fin passe: rc=1 fin=2026-12-17 13:36:55
+registre=113 fail=3
+porte-indice 1 859
+porte-melange 1 105
+porte-sessions 1 0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète terminée — contrôle des verdicts, démarrage norm16 et préparation du commit de clôture de passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"gates=$(awk '$1 ~ /^porte-/' work/portes/jour-1217/registre.txt | wc -l) vertes=$(awk '$1 ~ /^porte-/ && $2==0' work/portes/jour-1217/registre.txt | wc -l) rouges=$(awk '$1 ~ /^porte-/ && $2==1' work/portes/jou … [452 caractères tronqués]`
+
+  ```
+13:37:21
+gates=112 vertes=109 rouges=3
+  --- porte-sessions ---
+    autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+      ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md : état inconnu '1099 fiches / 1583 json / 155 docs / 112 portes ; en-cours 1989 mots. branche `s/v7`, arbre propre hors session `5bfd42e1`.'
+Journaux complets : work/portes/jour-1217
+porte-indice 1 859
+porte-melange 1 105
+porte-sessions 1 0
+--- norm16 ---
+norm16 lancé 2026-12-17 13:37:04 pid=1287252
+1287258       00:17  119 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat10_norm_mix_8000.pt --train work/n1-naturel-10x/train_norm_mix.jsonl --sortie work/n1-neural/ckpt/q28_nat10_norm_mix_16000.pt --pas 8000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture de la passe : mise à jour `references`, `en-cours`, plan, commit et push
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nmarker=\"> **Passe du 16/12 (nuit, 00 h 32 → 02 h 27) :**\"\nentry=\"\"\"> **Passe du 17/12 (jour, 11 h 36 → 13 h 3 … [2635 caractères tronqués]`
+
+  ```
+en-cours · 1860 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1125 fiche(s) · 1602 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+sessions=0
+tableaux=0
+  T0 max : 3985 mots (budget 4 000)
+1860 docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit/push de la clôture de passe et des corrections d’état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add docs/pilotage/references-non-regression.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md; git commit -m \"17/12 — passe com … [498 caractères tronqués]`
