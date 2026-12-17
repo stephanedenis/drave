@@ -471,3 +471,99 @@ def canon(valeur:
 … [2695 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du module modèle natif interlingua (encodeur, décodeur, interpréteur, politique)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "content": "\"\"\"modele_interlingua.py — C4 : baseline modèle natif sur l'interlingua (numpy).\n\nQuatre blocs mesurés, tous sur des features **neutres** (jamais de méta-format, jamais de label … [36122 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Test rapide du module et mesure initiale vers le JSON
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m tools.interactions.modele_interlingua --mesure reports/interlingua-modele-natif.json; echo \"exit=$?\"", "description": "Exécuter mesure complète du module"}`
+
+  ```
+encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  politique : numpy 0.5 vs NB 0.6 · majoritaire 0.2
+  contrôles : {'encodeur': True, 'decodeur': True, 'interpreteur': True, 'politique': False} · temps 2.4163s
+exit=1
+[stderr]
+
+real	0m2,609s
+user	0m2,566s
+sys	0m0,042s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nm=json.load(open('reports/interlingua-modele-natif.json'))\nprint(m['politique']['controles'])\nfor p in m['politique']['par_seed']:\n    print(p)\nprint(m['encodeur']['par_seed'][0]['controles'])\nprin … [91 caractères tronqués]`
+
+  ```
+{'temporel_disjoint': True, 'rejeu_identique': True, 'rejeu_altere_different': True, 'refus': False}
+{'seed': 0, 'numpy_test': 0.5, 'refus_test': 4, 'confiance_moyenne': 0.8926, 'etiquettes_permutees': 0.1, 'refus': {'hors_domaine': False, 'non_entraine': True}, 'controles': {'refus': False}}
+{'seed': 1, 'numpy_test': 0.5, 'refus_test': 4, 'confiance_moyenne': 0.8925, 'etiquettes_permutees': 0.1, 'refus': {'hors_domaine': False, 'non_entraine': True}, 'controles': {'refus': False}}
+{'fuite_zero': True, 'invariance_6_formats': True, 'determinisme': True, 'etiquettes_permutees_chutent': True, 'corpus_permute_chute': True, 'seuil_abstention': True, 'refus': True}
+{'fuite_zero': True, 'invariance_6_formats': True, 'determinisme': True, 'etiquettes_permutees_chutent': True, 'corpus_permute_chute': True, 'seuil_abstention': True, 'refus': True}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\nti=C.traces_interaction(30); tr=ti['traces'][:20]\nfs=[M.features_evenement(t['evenements'][0]) fo … [267 caractères tronqués]`
+
+  ```
+vocab ['0', '1', '100', '110', '12', '2', '24', '3', '4', '404c5102ea2b708f25d7e7f7263d34bf15b56ff9b8cb8dc52108f8740bd924b2', '4c079414a8959cdbfe84a2480018b088082fde5d15f332832fd1bc7d0a465541', '6', '77', '8', '8256beaf393d8e83d0b0224f047b76ce81b1b1b92e3120d9288b6cca8b2d4802', '87', 'ab516e0fdd3597684d6a374156414abb39792a241f726677878035f2ca9d42d6', 'ac6240503af4dfe7faa60e6e114b5aaea42af63f40c7d15d136ce578ccab809e', 'action', 'annotation', 'annulable', 'auto', 'bonjour', 'c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d', 'calculer', 'candidats', 'capacite', 'case', 'case_vide', 'cat', 'cd8e5f815841ec20c2425e5ad4fe5d9b248ed9a86f608df1ca3405de2d1dfa73', 'chat', 'cible', 'code', 'codec', 'commande', 'confiance', 'confirmation', 'console', 'corps', 'cout', 'd9f16545c67de138936ba48555d207b1433bb3bea31ac94eeef608e8e7438425', 'dans', 'de', 'description', 'domaine', 'dort', 'drave', 'effets', 'empreinte', 'en', 'ensemble', 'est', 'etape', 'evenement', 'false', 'format', 'formule', 'formule_valide', 'fr', 'http', 'hypothese', 'id', 'idempotente', 'interpreter', 'jouer', 'la', 'langue', 'latex', 'le', 'lu', 'maths', 'mode', 'morpion', 'n', 'natif', 'nature', 'none', 'octets'
+… [469 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\nti=C.traces_interaction(30); tr=ti['traces'][:20]; te=ti['traces'][20:]\nf_tr=[M.features_evenemen … [543 caractères tronqués]`
+
+  ```
+vocab 116
+trace-20 execution cov 1.0 ('clarification', 0.5583)
+trace-21 confirmation cov 1.0 ('confirmation', 0.9696)
+trace-22 clarification cov 1.0 ('clarification', 0.9617)
+trace-23 refus cov 0.0 ('HORS_DOMAINE', None)
+trace-24 annulation cov 1.0 ('HORS_DOMAINE', None)
+trace-25 execution cov 1.0 ('HORS_DOMAINE', None)
+trace-26 confirmation cov 1.0 ('confirmation', 0.953)
+trace-27 clarification cov 1.0 ('clarification', 0.9545)
+trace-28 refus cov 1.0 ('refus', 0.9584)
+trace-29 annulation cov 1.0 ('HORS_DOMAINE', None)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\nti=C.traces_interaction(30)\nfor t in ti['traces']:\n    if t['id'] in ('trace-23','trace-28'): pr … [189 caractères tronqués]`
+
+  ```
+trace-23 [{'type': 'demande', 'surface': '{', 'format': 'requete-http'}] {}
+trace-28 [{'type': 'demande', 'surface': 'voler case:0', 'format': 'evenement-ui'}] {'voler': 1, 'case': 1, '0': 1}
+trace-00 jouer case:0
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "            pol.predire_acte({\"type\": \"demande\", \"surface\": \"bonjour le monde inconnu\"})", "new_string": "            pol.predire_acte({\"type\": \"demande\", \"surface\": … [25 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des tests rapides et relance de la mesure complète
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py", "content": "\"\"\"Tests C4 — baseline modèle natif sur l'interlingua (rapides, sans réseau).\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport unittest\n\nfrom tools.in … [8184 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m tools.interactions.modele_interlingua --mesure reports/interlingua-modele-natif.json; echo \"mesure_exit=$?\"", "description": "Relancer la mesure après correction politique"}`

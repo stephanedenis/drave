@@ -1,0 +1,113 @@
+{
+  "schema": "drave.mesure.panini_hub",
+  "version": 1,
+  "dispositif": "tools/tests/interactions/test_panini_hub.py + report inline",
+  "objets": 4,
+  "index": {
+    "schema": "drave.panini.index",
+    "version": 1,
+    "objets": 4,
+    "par_type": {
+      "representation": 4
+    },
+    "par_role": {
+      "theme": 2
+    },
+    "octets": 3303,
+    "verifie": true,
+    "deterministe": true
+  },
+  "requetes": {
+    "nb": 6,
+    "n": [
+      4,
+      2,
+      1,
+      1,
+      2,
+      0
+    ],
+    "compter": "H.compter / champ compter"
+  },
+  "projection": {
+    "formats": [
+      "console-texte",
+      "html",
+      "json-rsn",
+      "markdown",
+      "xml",
+      "csv"
+    ],
+    "n": 24,
+    "par_format": {
+      "console-texte": {
+        "n": 4,
+        "octets": 109,
+        "fidele": 4
+      },
+      "csv": {
+        "n": 4,
+        "octets": 153,
+        "fidele": 4
+      },
+      "html": {
+        "n": 4,
+        "octets": 622,
+        "fidele": 4
+      },
+      "json-rsn": {
+        "n": 4,
+        "octets": 313,
+        "fidele": 4
+      },
+      "markdown": {
+        "n": 4,
+        "octets": 89,
+        "fidele": 4
+      },
+      "xml": {
+        "n": 4,
+        "octets": 549,
+        "fidele": 4
+      }
+    },
+    "fidelite": 1.0
+  },
+  "export_import": {
+    "nb_objets": 4,
+    "fichiers": 18,
+    "octets_avant": 4046,
+    "octets_apres": 4233,
+    "ratio_apres_sur_avant": 1.0462,
+    "compression": false,
+    "fidele": true,
+    "dedup_meme_contenu": true,
+    "objets_apres_dedup": 4
+  },
+  "ontowave": {
+    "valide": true,
+    "nb_noeuds": 47,
+    "nb_aretes": 77,
+    "empreinte": "c30db2b372fa04c7b1207e28fd32747203448597e79cad89f5a3977da36349ff"
+  },
+  "controles_negatifs": {
+    "index_corrompu": "INDEX_INVALIDE",
+    "requete_invalide": "REQUETE_INVALIDE",
+    "hash_altere": "HASH_INVALIDE",
+    "sha_inconnu_n": 0
+  },
+  "duree_tests_s": 0.128,
+  "duree_mesure_s": 0.0332,
+  "limites": [
+    "aucune compression revendiquee (export souvent plus gros)",
+    "pas d'inference semantique: roles/valeurs fournis par l'appelant",
+    "adaptateurs existants seulement (fichiers, OntoWave, formats)",
+    "promotion via promotion.promouvoir (pas de methode Socle.promouvoir)",
+    "FUSE non requis ni teste"
+  ],
+  "ce_qui_pourrait_etre_faux": [
+    "socle en memoire: annotations/patches persistent via reecriture JSONL sans verrou inter-processus",
+    "filtre texte via decoder Socle: depend du dictionnaire courant",
+    "la fidelite de projection est verifiee sur document titre seul, pas une semantique metier"
+  ]
+}

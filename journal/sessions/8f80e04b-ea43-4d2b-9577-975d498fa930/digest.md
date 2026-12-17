@@ -642,3 +642,192 @@ valeur = int(valeur) if isinstance(valeur, (int, str)) else None
 … [769 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du module contrats_modules.py
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py", "content": "#!/usr/bin/env python3\n\"\"\"contrats_modules.py — C2 : contrats fermés de modules surface / action / interaction.\n\nDécrit les modules existants (`formats.py`, `actions.py`, `intera … [26833 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'import et nettoyage de la boucle surfaces
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py", "old_string": "from tools.interactions.commun import CLES_DOCUMENT if False else Refus  # noqa: E402\nfrom tools.interactions.commun import canon_json  # noqa: E402", "new_string": "from tools.int … [57 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py", "old_string": "        fuseaux: dict[str, tuple[int, int]] = {}\n        for d in docs:\n            surf = d[\"surfaces\"][fid]\n            dec = sm.decoder(surf)\n            enc = sm.encoder(d … [1191 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution du module pour vérifier la conformité
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json\nfrom tools.interactions import contrats_modules as C\nm=C.mesurer()\nprint(\"ok\",m[\"ok\"],\"temps\",m[\"temps_s\"],\"modules\",m[\"modules\"],\"controles\",m[\"controles\"])\nprint(\"surfaces\", {k:v … [383 caractères tronqués]`
+
+  ```
+ok False temps 0.0387 modules {'surfaces': 6, 'actions': 12, 'capacites': 3, 'interaction': 1} controles 148
+surfaces {'n': 6, 'documents': 15, 'controles': 90, 'fideles': 90, 'fidelite': 1.0, 'ok': True}
+actions {'n': 12, 'capacites': 3, 'controles': 36, 'conformes': 12, 'ok': True}
+interaction {'n': 1, 'actes': 5, 'etats': 6, 'transitions': 18, 'traces': 5, 'rejouables': 5, 'actes_fermes': True, 'ok': True}
+interlingua {'formats': 6, 'controles': 6, 'conformes': 6, 'ok': True}
+negatifs [('format_inconnu', 'FORMAT_INCONNU', True), ('action_inconnue', 'ACTION_INCONNUE', True), ('params_invalides', 'PARAMETRE_INVALIDE', True), ('double_module', 'MODULE_DUPLIQUE', True), ('version_invalide', 'VERSION_INVALIDE', True), ('surface_non_utf8', 'FORMAT_ILLISIBLE', True), ('surface_alteree', None, False), ('acte_dialogue_inconnu', 'EVENEMENT_INCONNU', True), ('domaine_vide', 'DOMAINE_INVALIDE', True), ('champ_manquant', 'MODULE_INVALIDE', True), ('contrat_invalide', 'CONTRAT_INVALIDE', True)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'une surface altérée refusée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nfrom tools.interactions import formats as F\nfor s,f in [(\"<h1>titre</h1><script>x</script>\",\"html\"),(\"<racine><inconnu/></racine>\",\"xml\"),(\"a,b\",\"csv\"),('{\"pas\":\"document\"}',\"json-rsn\"),(\"PARAGR … [188 caractères tronqués]`
+
+  ```
+html False FORMAT_ILLISIBLE
+xml False FORMAT_ILLISIBLE
+csv False FORMAT_ILLISIBLE
+json-rsn False CORPS_INVALIDE
+console-texte False FORMAT_ILLISIBLE
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la surface altérée et écriture des tests
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py", "old_string": "        _negatif(\"surface_alteree\", \"FORMAT_ILLISIBLE\",\n                 lambda: F.lire(\"<h1>titre</h1>\", \"html\")),", "new_string": "        _negatif(\"surface_alteree\", \ … [105 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_contrats_modules.py", "content": "\"\"\"Tests C2 — contrats fermés de modules surface / action / interaction.\"\"\"\nfrom __future__ import annotations\n\nimport json\nimport pathlib\nimport time\nimport uni … [8390 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_contrats_modules.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la suite de tests contrats_modules
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_contrats_modules -v", "description": "Run contracts module unit tests"}`
+
+  ```
+[stderr]
+test_conformite_complete (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_complete) ... ok
+test_determinisme_json_strict_et_mesure (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_determinisme_json_strict_et_mesure) ... ok
+test_interlingua_surfaces (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_interlingua_surfaces) ... ok
+test_refus_negatifs (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_refus_negatifs) ... ok
+test_registre_6_12_3_1 (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_registre_6_12_3_1) ... ok
+test_validation_fermee (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_validation_fermee) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.164s
+
+OK
+
+real	0m0,328s
+user	0m0,299s
+sys	0m0,027s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des fichiers et de l'état git
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l tools/interactions/contrats_modules.py tools/tests/interactions/test_contrats_modules.py reports/rapport-interlingua-contrats.md && head -c 400 reports/interlingua-contrats.json && echo && git status --short", "description": "C … [42 caractères tronqués]`
+
+  ```
+530 tools/interactions/contrats_modules.py
+  180 tools/tests/interactions/test_contrats_modules.py
+   59 reports/rapport-interlingua-contrats.md
+  769 total
+{"actions":{"capacites":3,"conformes":12,"controles":36,"n":12,"ok":true},"controles":148,"incertitudes":["un format plus permissif pourrait rendre un corps identique sans être fidèle au sens","les préconditions/effets ne sont pas exécutés : seule leur déclaration est vérifiée","une trace hors corpus pourrait emprunter une transition non déclarée"],"interaction":{"actes":5,"actes_fermes"
+?? reports/interlingua-contrats.json
+?? reports/interlingua-panini-hub.json
+?? reports/rapport-interlingua-contrats.md
+?? reports/rapport-interlingua-panini-hub.md
+?? tools/interactions/contrats_modules.py
+?? tools/interactions/panini_hub.py
+?? tools/tests/interactions/test_contrats_modules.py
+?? tools/tests/interactions/test_panini_hub.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Compactage des transitions et ajout du champ contrat au JSON
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py", "old_string": "def _transitions() -> tuple[dict, ...]:\n    \"\"\"Transitions déclaratives du protocole d'interaction (traces du corpus couvertes).\"\"\"\n    return (\n        {\"de\": \"ouvert\" … [2631 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py", "old_string": "    return {**c, \"temps_s\": round(time.perf_counter() - t0, 4),\n            \"limites\": list(LIMITES), \"incertitudes\": list(INCERTITUDES)}", "new_string": "    return {**c, \" … [675 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_contrats_modules.py", "old_string": "import json\nimport pathlib\nimport time\nimport unittest\nfrom unittest import mock\n\nfrom tools.interactions import actions as A\nfrom tools.interactions import contra … [148 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_contrats_modules.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance des tests et vérification des rapports
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m unittest tools.tests.interactions.test_contrats_modules -v && wc -l tools/interactions/contrats_modules.py && python3 -c \"import json; d=json.load(open('reports/interlingua-contrats.json')); print(sorted(d)); print(d['mod … [252 caractères tronqués]`
+
+  ```
+534 tools/interactions/contrats_modules.py
+['actions', 'contrat', 'controles', 'incertitudes', 'interaction', 'interlingua', 'limites', 'modules', 'negatifs', 'ok', 'registre', 'schema', 'surfaces', 'temps_s', 'temps_tests_s', 'version']
+{'actions': 12, 'capacites': 3, 'interaction': 1, 'surfaces': 6} 148 1.0 11 0.0377
+?? reports/interlingua-contrats.json
+?? reports/rapport-interlingua-contrats.md
+?? tools/interactions/contrats_modules.py
+?? tools/tests/interactions/test_contrats_modules.py
+[stderr]
+test_conformite_complete (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_complete) ... ok
+test_determinisme_json_strict_et_mesure (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_determinisme_json_strict_et_mesure) ... ok
+test_interlingua_surfaces (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_interlingua_surfaces) ... ok
+test_refus_negatifs (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_refus_negatifs) ... ok
+test_registre_6_12_3_1 (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_registre_6_12_3_1) ... ok
+test_validation_fermee (tools.tests.interaction
+… [172 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C2 terminé (branche s/v7, aucun fichier existant modifié, pas de commit).\n- API : `tools/interactions/contrats_modules.py` — `ModuleSurface`/`ModuleAction`/`ModuleInteraction`, `registre_modules`, `valider_module`, `valider_registre`, … [1385 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison du compte rendu C2
+
+- **API** : `tools/interactions/contrats_modules.py` expose `ModuleSurface`, `ModuleAction`, `ModuleInteraction`, `registre_modules`, `valider_module`, `valider_registre`, `verifier_contrat`, `conformite`, `mesurer`, `json_strict`, `vers_objet_neutre`, `depuis_objet_neutre`.
+- **Registre** : 6 surfaces, 12 actions / 3 capacités, 1 interaction ; refus fermés `MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVALIDE`, `CONTRAT_INVALIDE`, `VERSION_INVALIDE`.
+- **Conformité** : 148 contrôles, `ok=true` — surfaces 90/90 fidèles (1,0), actions 12/12 (36 interprétations), interaction 5/5 traces rejouables, interlingua 6/6, négatifs 11/11 refus nommés attendus.
+- **Tests** : 6 tests OK en 0,17 s, déterminisme et JSON strict vérifiés.
+- **Limites** : pré/postconditions déclaratives non prouvées, modules existants encapsulés, pas de nouveau format/action, seed fixe.
+- **Fichiers** : `tools/interactions/contrats_modules.py`, `tools/tests/interactions/test_contrats_modules.py`, `reports/rapport-interlingua-contrats.md`, `reports/interlingua-contrats.json` — aucune modification existante, aucun commit.
+

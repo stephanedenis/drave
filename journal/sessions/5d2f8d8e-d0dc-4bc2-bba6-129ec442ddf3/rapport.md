@@ -7,12 +7,12 @@
 | Identifiant | `5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 17:06 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 21 |
-| Appels d'outils | 29 |
-| Fichiers touchés | 2 |
-| Commandes | 25 |
+| Messages | 27 |
+| Appels d'outils | 34 |
+| Fichiers touchés | 3 |
+| Commandes | 28 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C5b — Panini- … [3262 caractères tronqués]
 
-*29 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - bash — Find Socle class and methods
 - bash — Find adaptor and formats signatures
@@ -41,11 +41,17 @@
 - bash — Read targeted APIs
 - bash — Find annotation and patch APIs
 - bash — Check ontowave constants and existing hub API
-- … et 15 autres
+- … et 20 autres
 
 **Synthèse produite :**
 
-⏵ Correction des formats, annotations flottantes et tests
+⏵ Terminé, résultat transmis au parent
+
+- API : `construire_index`, `verifier_index`, `requeter`/`compter`, `annoter`/`patcher`/`versionner`/`promouvoir`, `projeter`, `exporter_importer`, `vue_neutre`.
+- Chiffres : 4 objets, index 3303 octets déterministe, 6 requêtes `[4,2,1,1,2,0]`, 24 projections 100 % fidèles, export 4046→4233 octets (non compressé), dédup et OntoWave OK.
+- Tests : 7 tests OK en 0,125 s, contrôles négatifs couverts.
+- Limites : pas de compression, pas d'inférence, adaptateurs existants, FUSE non testé, persistance sans verrou inter-processus.
+- Fichiers : `tools/interactions/panini_hub.py`, `tools/tests/interactions/test_panini_hub.py`, `reports/rapport-interlingua-panini-hub.md`, `reports/interlingua-panini-hub.json`. Aucun commit.
 
 ## 3. Travail accompli
 
@@ -55,6 +61,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/panini_hub.py` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_panini_hub.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-panini-hub.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -83,6 +90,9 @@
 - **T1** List actual format identifiers
 - **T1** Apply fixes and rerun tests
 - **T1** Relax file-count assertion and rerun tests
+- **T1** Measure hub metrics and write report JSON
+- **T1** Read key report JSON values
+- **T1** Final test run and deliverables check
 
 ## 4. Mesures et résultats marquants
 

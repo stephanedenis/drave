@@ -212,7 +212,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `4d291608` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | 1 | 88 | 5 | 0 | [rapport](sessions/4d291608-c11a-4f55-93f6-50448f421e4c/rapport.md) |
 | `4d7a793b` | Tu es relecteur ADVERSARIAL, en | 2026-09-30 22:59 | 0.3 h | 1 | 63 | 0 | 0 | [rapport](sessions/4d7a793b-74d1-4c46-bb53-21953fe91d87/rapport.md) |
 | `4e786d3f` | Tu es un relecteur ADVERSARIAL. | 2026-10-02 10:08 | 0.2 h | 1 | 129 | 0 | 0 | [rapport](sessions/4e786d3f-0b66-4b23-8dc4-b452bc383bea/rapport.md) |
-| `4e819b1d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:08 | 0.1 h | 1 | 9 | 0 | 0 | [rapport](sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/rapport.md) |
+| `4e819b1d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:08 | 0.2 h | 1 | 23 | 3 | 0 | [rapport](sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/rapport.md) |
 | `4e86f5e2` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 14:55 | 0.2 h | 1 | 37 | 0 | 0 | [rapport](sessions/4e86f5e2-cc8e-43d7-8be0-ba9622de2dc7/rapport.md) |
 | `4f3e8570` | Configuration RAID0 NVMe pour modèles IA | 2026-10-12 15:30 | 25.5 h | 13 | 822 | 41 | 57 | [rapport](sessions/4f3e8570-3d81-41e0-a055-1002702a6959/rapport.md) |
 | `5185ccb1` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 17:03 | 0.4 h | 1 | 123 | 9 | 0 | [rapport](sessions/5185ccb1-be24-4716-89df-62621e790444/rapport.md) |
@@ -233,7 +233,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `5c1bbea7` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 52 | 0 | 0 | [rapport](sessions/5c1bbea7-1d14-47b6-a48c-fea15f2b857e/rapport.md) |
 | `5c5afa17` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:05 | 0.1 h | 1 | 23 | 1 | 0 | [rapport](sessions/5c5afa17-316b-4d7f-bed5-bc70e07b9f07/rapport.md) |
 | `5ce3f080` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 15:32 | 0.3 h | 1 | 77 | 9 | 0 | [rapport](sessions/5ce3f080-2d3d-467a-8ee1-df697f3f3e68/rapport.md) |
-| `5d2f8d8e` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:06 | 0.1 h | 1 | 29 | 2 | 0 | [rapport](sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md) |
+| `5d2f8d8e` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:06 | 0.2 h | 1 | 34 | 3 | 0 | [rapport](sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md) |
 | `5fc55d93` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 13:58 | 0.0 h | 1 | 10 | 2 | 0 | [rapport](sessions/5fc55d93-42d3-4b27-85b1-e61458a0fd31/rapport.md) |
 | `6024af30` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:04 | 0.0 h | 1 | 14 | 2 | 0 | [rapport](sessions/6024af30-8450-46b8-861f-924674e43124/rapport.md) |
 | `61d05b45` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:31 | 0.1 h | 1 | 23 | 1 | 0 | [rapport](sessions/61d05b45-280e-407e-b7b1-a3a0335295c9/rapport.md) |
@@ -312,7 +312,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `8eda56f8` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 15:11 | 0.1 h | 1 | 27 | 0 | 0 | [rapport](sessions/8eda56f8-9964-432f-8fa4-d5ad537369b7/rapport.md) |
 | `8f4c45a0` | Tu travailles dans /home/stephane/Data13 | 2026-12-03 22:36 | 0.4 h | 1 | 83 | 2 | 0 | [rapport](sessions/8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9/rapport.md) |
 | `8f719e63` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:48 | 0.1 h | 1 | 18 | 1 | 0 | [rapport](sessions/8f719e63-9336-4508-a8ba-5d00b43098cb/rapport.md) |
-| `8f80e04b` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:08 | 0.1 h | 1 | 18 | 1 | 0 | [rapport](sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/rapport.md) |
+| `8f80e04b` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:08 | 0.1 h | 1 | 27 | 2 | 0 | [rapport](sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/rapport.md) |
 | `94c115ce` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:21 | 0.1 h | 1 | 6 | 1 | 0 | [rapport](sessions/94c115ce-2ecd-467a-ba4d-eacecb10eb5e/rapport.md) |
 | `9543a442` | Tu es un sous-agent du | 2026-12-17 09:47 | 0.5 h | 1 | 76 | 3 | 0 | [rapport](sessions/9543a442-c9fc-471f-9eab-6f3eb3e8a1aa/rapport.md) |
 | `95cc9a70` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:25 | 0.1 h | 1 | 14 | 1 | 0 | [rapport](sessions/95cc9a70-4d64-412e-a281-b10a0db44f88/rapport.md) |
@@ -421,7 +421,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `e4d50800` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:01 | 0.1 h | 1 | 10 | 1 | 0 | [rapport](sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/rapport.md) |
 | `e5c70c44` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:42 | 0.2 h | 1 | 10 | 0 | 0 | [rapport](sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) |
 | `e7dfe34f` | Tu travailles dans un dépôt | 2026-09-28 14:56 | 0.1 h | 1 | 21 | 2 | 0 | [rapport](sessions/e7dfe34f-d596-4f98-93c2-cad5a92d3b1e/rapport.md) |
-| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 33.5 h | 15 | 1238 | 108 | 87 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
+| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 33.6 h | 15 | 1244 | 108 | 88 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
 | `e93eca51` | Tu es un sous-agent du | 2026-12-01 14:50 | 0.7 h | 1 | 107 | 5 | 0 | [rapport](sessions/e93eca51-064c-46a4-a1bd-f819b574a421/rapport.md) |
 | `ea169cb1` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.3 h | 1 | 136 | 1 | 0 | [rapport](sessions/ea169cb1-75d7-43fa-b69d-5e2a210f6c38/rapport.md) |
 | `ebd3d5a2` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 14 | 0 | 0 | [rapport](sessions/ebd3d5a2-7099-469e-b46d-dafe807d1a06/rapport.md) |

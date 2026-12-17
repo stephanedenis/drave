@@ -7,12 +7,12 @@
 | Identifiant | `4e819b1d-ba38-464c-88f1-eaf09242cee4` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 17:08 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 9 |
-| Appels d'outils | 9 |
-| Fichiers touchés | 0 |
-| Commandes | 9 |
+| Messages | 22 |
+| Appels d'outils | 23 |
+| Fichiers touchés | 3 |
+| Commandes | 18 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C4 — baseline … [3947 caractères tronqués]
 
-*9 appels d'outils.* Actions notables :
+*23 appels d'outils.* Actions notables :
 
 - bash — Lister modules interactions et tailles
 - bash — Extraire signatures principales des modules
@@ -36,10 +36,23 @@
 - bash — Sonder données C3 et API interlingua
 - bash — Sonder corpus n=60, actions, traces
 - bash — Lire Refus et vérifier features invariantes
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py`
+- bash — Exécuter mesure complète du module
+- bash — Inspecter contrôle politique en échec
+- bash — Diagnostiquer vocabulaire politique
+- bash — Diagnostiquer refus et errreurs politique
+- … et 9 autres
 
 **Synthèse produite :**
 
-⏵ Lecture rapide des signatures des modules C1/C3 et outils
+⏵ C4 terminé, livrables créés et tests verts
+
+C4 livré : 4 nouveaux fichiers uniquement, aucun existant modifié, pas de commit.
+- API : `ModeleLineaire`, `EncodeurSemantique`, `projeter`/`decoder`, `InterpreteurAction`, `PolitiqueInteraction`, `mesurer`, CLI `--mesure`.
+- A/B : encodeur 1,0 vs NB 1,0 (égalité) ; décodeur symbolique 360/360 fidèle ; interpréteur 0,0 vs classique 1,0 (négatif structurel) ; politique 0,5 vs NB 0,6 (majoritaire 0,2).
+- Contrôles : fuite 0, étiquettes permutées 0,0, corpus permuté 0,3444, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`, JSON strict, tous verts.
+- Tests : 8 OK en 1,146 s ; mesure complète 2,32 s.
+- Limites : numpy linéaire seul (`torch` absent), corpus jouet, décodeur symbolique baseline, pas de DRVM/B13-T15.
 
 ## 3. Travail accompli
 
@@ -47,6 +60,9 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -59,6 +75,15 @@
 - **T1** Sonder données C3 et API interlingua
 - **T1** Sonder corpus n=60, actions, traces
 - **T1** Lire Refus et vérifier features invariantes
+- **T1** Exécuter mesure complète du module
+- **T1** Inspecter contrôle politique en échec
+- **T1** Diagnostiquer vocabulaire politique
+- **T1** Diagnostiquer refus et errreurs politique
+- **T1** Voir événement trace-23
+- **T1** Relancer la mesure après correction politique
+- **T1** Exécuter les tests unitaires C4
+- **T1** Afficher les chiffres clés pour le rapport
+- **T1** Vérifier fichiers nouveaux et JSON valide
 
 ## 4. Mesures et résultats marquants
 

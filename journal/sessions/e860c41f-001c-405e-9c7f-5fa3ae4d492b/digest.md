@@ -30620,3 +30620,179 @@ reports/interlingua-verification.json ok ['schema', 'versi
 ⏵ Commit C6 (boucle de vérification, 6 tests, 36/36 actions×surfaces) et suivi C5/C2/C4
 
 - **bash** `{"command": "MD=$(ls reports/*.md | wc -l); JS=$(ls reports/*.json | wc -l); echo \"md=$MD json=$JS\"; python3 - \"$MD\" \"$JS\" <<'PY'\nimport sys, re\nfrom pathlib import Path\nmd,js=sys.argv[1:3]\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=re.sub(r'\\*\\*Mis à jour :  … [1231 caractères tronqués]`
+
+  ```
+md=1130 json=1607
+1867 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3992 mots (budget 4 000)
+  revue de documentation · 1130 fiche(s) · 1607 JSON · 157 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1797]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C5b/C2/C4 pendant le commit C6
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/panini_hub.py tools/tests/interactions/test_panini_hub.py reports/rapport-interlingua-panini-hub.md tools/interactions/contrats_modules.py tools/interactions/modele_interlingua.py 2>/dev/null || true; git log -2 --oneline", " … [70 caractères tronqués]`
+
+  ```
+2026-12-17 17:14 EST
+-rw-------. 1 stephane stephane 25312 17 déc 17:14 tools/interactions/contrats_modules.py
+-rw-------. 1 stephane stephane 26394 17 déc 17:12 tools/interactions/panini_hub.py
+-rw-------. 1 stephane stephane 13792 17 déc 17:13 tools/tests/interactions/test_panini_hub.py
+9add9cfb7 Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011 s
+0f1901379 Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surfaces, 30 traces rejouables ; 7 tests 0,75 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des tests/rapports C5b/C2 et du module C4
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/panini_hub.py tools/tests/interactions/test_panini_hub.py reports/rapport-interlingua-panini-hub.md tools/interactions/contrats_modules.py reports/rapport-interlingua-contrats.md tools/interactions/modele_interlingua.py 2>/de … [127 caractères tronqués]`
+
+  ```
+2026-12-17 17:15 EST
+-rw-------. 1 stephane stephane 24983 17 déc 17:14 tools/interactions/contrats_modules.py
+-rw-------. 1 stephane stephane 26639 17 déc 17:14 tools/interactions/panini_hub.py
+-rw-------. 1 stephane stephane 14025 17 déc 17:14 tools/tests/interactions/test_panini_hub.py
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/digest.md
+ M journal/sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md
+ M journal/sessions/888a6c33-526c-445d-ad15-5435374dc2a4/digest.md
+ M journal/sessions/888a6c33-526c-445d-ad15-5435374dc2a4/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+A  reports/interlingua-verification.json
+A  reports/rapport-interlingua-verification.md
+A  tools/interactions/boucle_verification.py
+A  tools/tests/interactions/test_boucle_verification.py
+?? journal/sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/
+?? journal/sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/
+?? reports/.rapport-interlingua-panini-hub.md.4006007.67199591-8fb5-4b2d-9b3e-026fca836591.tmpdir/
+?? reports/interlin
+… [285 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des comptes rendus C5b/C2 et du module C4
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; ls -l reports/rapport-interlingua-contrats.md reports/interlingua-contrats.json tools/interactions/modele_interlingua.py tools/tests/interactions/test_contrats_modules.py tools/tests/interactions/test_modele_interlingua.py 2>/de … [88 caractères tronqués]`
+
+  ```
+2026-12-17 17:16 EST
+2844a42db Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 0,25 s
+-rw-r--r--. 1 stephane stephane  3337 17 déc 17:16 reports/interlingua-contrats.json
+-rw-r--r--. 1 stephane stephane  2887 17 déc 17:16 reports/rapport-interlingua-contrats.md
+-rw-------. 1 stephane stephane 34764 17 déc 17:16 tools/interactions/modele_interlingua.py
+-rw-------. 1 stephane stephane  8091 17 déc 17:16 tools/tests/interactions/test_contrats_modules.py
+  ```
+
+- **job_output** `{"job_id": "bash-1797", "wait": false}`
+
+  ```
+create mode 100644 journal/sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/digest.md
+ create mode 100644 journal/sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/rapport.md
+ create mode 100644 reports/interlingua-verification.json
+ create mode 100644 reports/rapport-interlingua-verification.md
+ create mode 100644 tools/interactions/boucle_verification.py
+ create mode 100644 tools/tests/interactions/test_boucle_verification.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1797 (bash: MD=$(ls reports/*.md | wc -l); JS=$(ls reports/*.json | wc -l); echo "md=$MD json=$JS"; python3 - "$MD" "$JS" <<'PY'
+import sys, re
+from pathlib import Path
+md,js=sys.argv[1:3]
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=re.sub(r'\*\*Mis à jour : 2026-12-17, [0-9]{2} h [0-9]{2} HNE', '**Mis à jour : 2026-12-17, 17 h 15 HNE', s)
+s=re.sub(r'[0-9 ]+ f\. / [0-9 ]+ JSON', f'{int(md):,} f. / {int(js):,} JSON'.replace(',',' '), s, count=1)
+s=re.sub(r'\| fichiers / JSON de résultats \| \*\*\d+\*\* / \*\*\d+\*\* \|', f'| fichiers / JSON de résultats | **{md}** / **{js}** |', s)
+s=s.replace('Interlingua 6 chantiers (vague 1 C1/C3/C5/C6)','Interlingua 6 chantiers (C1/C3/C6 faits, C5b/C2/C4 en cours)')
+p.write_text(s,encoding='utf-8')
+PY
+wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py >/tmp/taille_c6.log 2>&1; echo "taille exit=$? $(grep 'T0 max' /tmp/taille_c6.log | tail -1)"; python3 tools/revue_documentation.py 2>&1 | tail -2; git add tools/interactions/boucle_verification.py tools/tests/interactions/test_boucle_verification.py reports/rapport-interlingua-verification.md reports/interlingua-verification.json docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 0,25 s" 2>&1 | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+Agent 5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3 sent a message: 
+C5b Panini-FS hub terminé (aucun commit, 4 nouveaux fichiers seulement) :
+- API : construire_index(socle) (drave.panini.index v1 : objets/par_type/par_role/par_hash, reconstructible), verifier_index(socle,index) (INDEX_INVALIDE/OBJET_INCONNU), requeter/compter (filtres fermés type/codec/role/valeur/annotation/sha/id/texte/dictionnaire, REQUETE_INVALIDE), annoter/patcher/versionner/promouvoir (Socle + promotion.promouvoir, annotations/provenance conservées), projeter 6 formats fidèles, exporter_importer (adaptateur_fichiers), vue_neutre (adaptateur_ontowave vérifiée).
+- Chiffres : 4 objets, index 3303 octets déterministe/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4046→4233 octets (ratio 1,0462, compression=false) fidèle id/sha/annotations/provenance, dédup OK, OntoWave valide.
+- Tests : `python3 -m unittest tools.tests.interactions.test_panini_hub -v` → 7 tests OK en 0,125 s ; contrôles négatifs index corrompu, requête invalide, hash altéré, id/format/patch/annotation/dictionnaire invalides.
+- Limites : aucune compression revendiquée (export plus gros), pas d'inférence, adaptateurs existants uniquement, FUSE non testé, persistance annotations/patches réécrit le JSONL sans verrou inter-processus.
+- Fichiers : tools/interactions/panini_hub.py ; tools/tests/interactions/test_panini_hub.py ; reports/rapport-interlingua-panini-hub.md ; reports/interlingua-panini-hub.json.
+
+### 👤 Utilisateur
+
+Background subagent 5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Terminé, résultat transmis au parent
+
+- API : `construire_index`, `verifier_index`, `requeter`/`compter`, `annoter`/`patcher`/`versionner`/`promouvoir`, `projeter`, `exporter_importer`, `vue_neutre`.
+- Chiffres : 4 objets, index 3303 octets déterministe, 6 requêtes `[4,2,1,1,2,0]`, 24 projections 100 % fidèles, export 4046→4233 octets (non compressé), dédup et OntoWave OK.
+- Tests : 7 tests OK en 0,125 s, contrôles négatifs couverts.
+- Limites : pas de compression, pas d'inférence, adaptateurs existants, FUSE non testé, persistance sans verrou inter-processus.
+- Fichiers : `tools/interactions/panini_hub.py`, `tools/tests/interactions/test_panini_hub.py`, `reports/rapport-interlingua-panini-hub.md`, `reports/interlingua-panini-hub.json`. Aucun commit.
+
+### 🤖 Assistant
+
+⏵ Vérification C5b et attente C2/C4
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_panini_hub -v 2>&1 | tail -12; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-panini-hub.json',):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=False); print(p,'ok',list(d)[:10])\nPY\nslee … [413 caractères tronqués]`
+
+  ```
+test_annoter_patcher_versionner_promouvoir (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_annoter_patcher_versionner_promouvoir) ... ok
+test_duree_totale (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_duree_totale) ... ok
+test_export_import_ontowave_et_dedup (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_export_import_ontowave_et_dedup) ... ok
+test_index_deterministe_et_reconstruit (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_index_deterministe_et_reconstruit) ... ok
+test_index_refus_et_dedup (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_index_refus_et_dedup) ... ok
+test_projection_6_formats_fidele (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_projection_6_formats_fidele) ... ok
+test_requetes_filtres_et_refus (tools.tests.interactions.test_panini_hub.TestPaniniHub.test_requetes_filtres_et_refus) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.133s
+
+OK
+reports/interlingua-panini-hub.json ok ['schema', 'version', 'dispositif', 'objets', 'index', 'requetes', 'projection', 'export_import', 'ontowave', 'controles_negatifs']
+2026-12-17 17:17 EST
+-rw-r--r
+… [567 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 8f80e04b-ea43-4d2b-9577-975d498fa930 sent a message: 
+C2 terminé (branche s/v7, aucun fichier existant modifié, pas de commit).
+- API : `tools/interactions/contrats_modules.py` — `ModuleSurface`/`ModuleAction`/`ModuleInteraction`, `registre_modules`, `valider_module`, `valider_registre`, `verifier_contrat`, `conformite`, `mesurer`, `json_strict`, `vers_objet_neutre`/`depuis_objet_neutre` (via `creer_objet`/`projeter_rsn`/`deprojet_rsn`).
+- Registre : 6 surfaces + 12 actions / 3 capacités + 1 interaction ; validation fermée avec refus `MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVALIDE`, `CONTRAT_INVALIDE`, `VERSION_INVALIDE`.
+- Conformité : 148 contrôles, ok=true ; surfaces 90/90 fidèles (1.0, 15 docs × 6 formats), actions 12/12 (36 interprétations, 3 surfaces identiques), interaction 5/5 traces rejouables (5 actes fermés, 6 états, 18 transitions), interlingua 6/6, négatifs 11/11 refus nommés attendus (dont format inconnu, action inconnue, params invalides, doublon, version, surface non UTF-8/altérée, acte inconnu).
+- Tests : `python3 -m unittest tools.tests.interactions.test_contrats_modules -v` → 6 tests OK en 0,17 s (<12 s), déterminisme 2 appels et JSON strict vérifiés ; temps conformité ≈0,04 s.
+- Limites : pré/postconditions déclaratives non prouvées formellement ; modules existants encapsulés, aucun nouveau format/action ; conformité à seed fixe ; transitions déclaratives.
+- Fichiers créés : `tools/interactions/contrats_modules.py`, `tools/tests/interactions/test_contrats_modules.py`, `reports/rapport-interlingua-contrats.md`, `reports/interlingua-contrats.json` (534 lignes pour le module, un peu au-dessus de la cible 250–350).
+
+### 👤 Utilisateur
+
+Background subagent 8f80e04b-ea43-4d2b-9577-975d498fa930 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livraison du compte rendu C2
+
+- **API** : `tools/interactions/contrats_modules.py` expose `ModuleSurface`, `ModuleAction`, `ModuleInteraction`, `registre_modules`, `valider_module`, `valider_registre`, `verifier_contrat`, `conformite`, `mesurer`, `json_strict`, `vers_objet_neutre`, `depuis_objet_neutre`.
+- **Registre** : 6 surfaces, 12 actions / 3 capacités, 1 interaction ; refus fermés `MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVALIDE`, `CONTRAT_INVALIDE`, `VERSION_INVALIDE`.
+- **Conformité** : 148 contrôles, `ok=true` — surfaces 90/90 fidèles (1,0), actions 12/12 (36 interprétations), interaction 5/5 traces rejouables, interlingua 6/6, négatifs 11/11 refus nommés attendus.
+- **Tests** : 6 tests OK en 0,17 s, déterminisme et JSON strict vérifiés.
+- **Limites** : pré/postconditions déclaratives non prouvées, modules existants encapsulés, pas de nouveau format/action, seed fixe.
+- **Fichiers** : `tools/interactions/contrats_modules.py`, `tools/tests/interactions/test_contrats_modules.py`, `reports/rapport-interlingua-contrats.md`, `reports/interlingua-contrats.json` — aucune modification existante, aucun commit.
+
+### 🤖 Assistant
+
+⏵ Vérification C2 et commit C5+C2 (Panini hub + contrats de modules)
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_contrats_modules -v 2>&1 | tail -12; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-contrats.json',):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=False); print(p,'ok',list(d)[:12])\nPY\n … [1722 caractères tronqués]`

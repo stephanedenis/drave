@@ -9,10 +9,10 @@
 | Début | 2026-12-17 17:08 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 16 |
-| Appels d'outils | 18 |
-| Fichiers touchés | 1 |
-| Commandes | 15 |
+| Messages | 23 |
+| Appels d'outils | 27 |
+| Fichiers touchés | 2 |
+| Commandes | 18 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C2 — contrats … [3501 caractères tronqués]
 
-*18 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - bash — List signatures of existing interaction modules
 - bash — List directories and current branch
@@ -41,11 +41,18 @@
 - bash — Read formats document schema and registry file
 - bash — Check negative refusal codes for parameters
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py`
-- … et 4 autres
+- … et 13 autres
 
 **Synthèse produite :**
 
-⏵ Recherche d'une surface altérée refusée
+⏵ Livraison du compte rendu C2
+
+- **API** : `tools/interactions/contrats_modules.py` expose `ModuleSurface`, `ModuleAction`, `ModuleInteraction`, `registre_modules`, `valider_module`, `valider_registre`, `verifier_contrat`, `conformite`, `mesurer`, `json_strict`, `vers_objet_neutre`, `depuis_objet_neutre`.
+- **Registre** : 6 surfaces, 12 actions / 3 capacités, 1 interaction ; refus fermés `MODULE_INVALIDE`, `MODULE_DUPLIQUE`, `DOMAINE_INVALIDE`, `CONTRAT_INVALIDE`, `VERSION_INVALIDE`.
+- **Conformité** : 148 contrôles, `ok=true` — surfaces 90/90 fidèles (1,0), actions 12/12 (36 interprétations), interaction 5/5 traces rejouables, interlingua 6/6, négatifs 11/11 refus nommés attendus.
+- **Tests** : 6 tests OK en 0,17 s, déterminisme et JSON strict vérifiés.
+- **Limites** : pré/postconditions déclaratives non prouvées, modules existants encapsulés, pas de nouveau format/action, seed fixe.
+- **Fichiers** : `tools/interactions/contrats_modules.py`, `tools/tests/interactions/test_contrats_modules.py`, `reports/rapport-interlingua-contrats.md`, `reports/interlingua-contrats.json` — aucune modification existante, aucun commit.
 
 ## 3. Travail accompli
 
@@ -53,7 +60,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py` | 1 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/contrats_modules.py` | 1 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_contrats_modules.py` | 1 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -72,6 +80,9 @@
 - **T1** Check negative refusal codes for parameters
 - **T1** Run conformite and print results
 - **T1** Find an altered surface refusal example
+- **T1** Run contracts module unit tests
+- **T1** Check line counts, reports and git status
+- **T1** Rerun tests and validate report JSON
 
 ## 4. Mesures et résultats marquants
 
