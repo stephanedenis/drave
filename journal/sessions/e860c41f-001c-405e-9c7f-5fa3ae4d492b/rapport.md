@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 34.8 h |
-| Tours | 16 |
-| Messages | 1225 |
-| Appels d'outils | 1344 |
+| Durée | 35.0 h |
+| Tours | 17 |
+| Messages | 1241 |
+| Appels d'outils | 1366 |
 | Fichiers touchés | 108 |
-| Commandes | 895 |
-| Sous-agents | 109 |
-| Commits | 98 |
+| Commandes | 911 |
+| Sous-agents | 112 |
+| Commits | 99 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -79,6 +79,8 @@
 **Tour 15** — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des rounds généreux
 
 **Tour 16** — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, r … [1473 caractères tronqués]
+
+**Tour 17** — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, r … [1473 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -700,7 +702,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 16 — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis  … [1753 caractères tronqués]
 
-*58 appels d'outils.* Actions notables :
+*60 appels d'outils.* Actions notables :
 
 - bash — Inspect workspace state and target module APIs for wave 5
 - bash — Inspect C3/C4 APIs and counters
@@ -716,11 +718,57 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-5 modifications
 - bash — Wait and check wave-5 tests/reports
 - bash — Wait and check wave-5 test/report progress
-- … et 33 autres
+- … et 35 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit final, push et point d'étape avant le round suivant
+⏵ Round 1 : vagues 5–6 livrées, 656 tests verts, porte Interlingua 79 tests, poussé sur `s/v7`
+
+\## Vague 5 livrée (`3e504406e`)
+
+- **C3c — corpus/gold enrichi** : `exemples_actions_stratifies()` **84 exemples** (28/28/28, 12 actions dans chaque split, fuite=0, 11/11 négatifs, sonde capacité 1,0 vs permutées 0,0) ; `corpus_semantique_bruite()` **1 080 variantes**, gold conservé 1,0 (permutées 0,0) ; `corpus_actions_bruitees()` **72/72** gold conservé ; `traces_interaction(n=60)` 12/famille, 96 événements, 6 actes, rejeu 60/60 ; **11 tests** (1,58 s).
+- **C5c — Panini hub + adaptateurs** : **FUSE réel** (montage **102,1 ms**, 4/4 objets, 18 fichiers/4 142 o, fidélité 100 %, démontage rc=0, aucun résidu ; refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée** (`flock` exclusif borné 5 s sur `<socle>.panini.lock` 0600, relecture + écriture atomique, 2 processus × 3 annotations → **6/6 sans perte**) ; **9 tests** (0,58 s).
+- **C6c — audit persistant chaîné** : `BoucleVerification(..., journal_path=...)` JSONL 0600 append+fsync+flock, chaînage SHA-256 avec `genesis`, sans jetons ; `verifier_journal` détecte **8/8 altérations** (modification, suppression, insertion, réordonnancement, corruption, vide, absent, remplacement avec ancre) ; redémarrage/rejeu identique ; 13 événements / 21 854 o / 0,122 s ; **10 tests** (0,35 s).
+
+\## Vague 6 livrée (`09e81632c`, `8d144bae9`)
+
+- **C4c — modèle natif enrichi** :
+  - encodeur **propre 1,0 → bruité 1,0** (chute 0,0, robustesse 1,0, égalité NB 1,0) ;
+  - interpréteur **stratifié** (84 ex., 12 actions vues) : capacité **1,0 = 1,0**, action sémantique **0,7857 vs 1,0**, action canonique 12 classes **0,6071** (négatif) ; ancien split par action reste négatif structurel ;
+  - politique **60 traces** : famille **0,65 vs NB 0,70** (négatif honnête), acte final **0,70 vs NB 0,55** et majoritaire 0,60 (positif) ;
+  - décodeur symbolique **360/360** fidèle ; contrôles fuite=0, permutées 0,0, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`, aucun label dans les features ; **12 tests** (5,2 s).
+- Limites nommées : `torch`/B13-T15 absents, numpy linéaire, corpus synthétique, décodeur symbolique, pas de tête DRVM.
+
+\## Validation finale
+
+- **656 tests interaction verts** (suite complète, 139,6 s).
+- **Porte `porte-interlingua`** : **79 tests verts**, 9,72 s ; 8 modules de tests ; 4 contrôles négatifs de refus.
+- Revue documentaire, backlog, schémas, tableaux, en-cours verts ; budgets **T0 3999/4000** ; compteurs **1 137 fiches / 1 614 J
+… [583 caractères tronqués]
+
+### Tour 17 — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis  … [1753 caractères tronqués]
+
+*20 appels d'outils.* Actions notables :
+
+- bash — Inspect state, data corpus and sessions
+- bash — Inspect audit and contract code points for wave 7
+- bash — Inspect backlog format and roadmap state for I13
+- sous-agent — C6d audit HMAC et ancre
+- sous-agent — C3d corpus réel interlingua
+- sous-agent — C2d contrats exécutables
+- bash — Inspect backlog template and phase mapping for I13
+- bash — Check backlog line validation rules
+- bash — Create backlog I13 fiche and update docs/index checks
+- bash — Fix I13 links/priority and check wave-7 progress
+- bash — Wait and check wave-7 edits
+- send_message
+- bash — Wait and check wave-7 edits after nudge
+- bash — Commit I13 backlog documentation
+- … et 3 autres
+
+**Synthèse produite :**
+
+⏵ Attente C6d/C3d et finalisation C2d
 
 ## 3. Travail accompli
 
@@ -948,6 +996,9 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - tour 16 — C5c Panini hub FUSE/persistance
 - tour 16 — C6c audit persistant chaîné
 - tour 16 — C4c modèle natif enrichi
+- tour 17 — C6d audit HMAC et ancre
+- tour 17 — C3d corpus réel interlingua
+- tour 17 — C2d contrats exécutables
 
 ### Commandes exécutées (échantillon)
 
@@ -991,7 +1042,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 855 autres
+- … et 871 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1237,4 +1288,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte 
 - Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts" 2>&1 | tail -5
 - Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts ; état 18 h 30" 2>&1 | tail -5
+- Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état" 2>&1 | tail -5
 

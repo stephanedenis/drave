@@ -96,7 +96,7 @@ prochaine action. Les mesures sont dans `reports/` et dans l'archive de la roadm
 
 ## Le programme I (interactions, formats, actions)
 
-**12 fiches.** La charte est [`../programme-i.md`](../programme-i.md), le plan détaillé
+**13 fiches.** La charte est [`../programme-i.md`](../programme-i.md), le plan détaillé
 [`../plan-interactions.md`](../plan-interactions.md), la théorie
 [`../../theorie/interactions-modules.md`](../../theorie/interactions-modules.md). Le programme I étend
 la neutralité de la langue aux formats de présentation, aux actions et à l'interaction ; il ne
@@ -116,6 +116,7 @@ remplace ni A, ni B, ni N, ni R.
 | I10 | [Routeur de commandes et interfaces console, API, UI](I10-interfaces.md) | mesurée | P0 | I01, I02, I03 | I0.5 |
 | I11 | [Cas d'usage pilotes : morpion, maths, traduction](I11-cas-usage-pilotes.md) | mesurée | P1 | I01, I02, I03, I10 | I1.1 |
 | I12 | [Adaptateurs lourds : FUSE, OntoWave, réseau](I12-adaptateurs-lourds.md) | mesurée | P3 | I06, I10 | I4.1 |
+| I13 | [Interlingua sémantique Drave/Panini-FS et modules natifs](I13-interlingua-semantique.md) | en cours | P3 | I06, I10, I12 | I5.1 |
 
 ## Le modèle de fiche
 

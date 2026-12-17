@@ -32874,3 +32874,386 @@ json strict ok
 ⏵ Mise à jour de l'état (horodatage) et commit du JSON C4c aligné
 
 - **bash** `{"command": "python3 - <<'PY'\nimport re\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=re.sub(r'\\*\\*Mis à jour : 2026-12-17, [0-9]{2} h [0-9]{2} HNE', '**Mis à jour : 2026-12-17, 18 h 30 HNE', s)\np.write_text(s,encoding='utf-8')\nPY\nwc -w docs … [515 caractères tronqués]`
+
+  ```
+1874 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2077]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit final, push et point d'étape avant le round suivant
+
+- **job_output** `{"job_id": "bash-2077", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 8d144bae9] Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts ; état 18 h 30
+ 17 files changed, 239 insertions(+), 33 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git status -sb | head -6; git log -3 --oneline", "description": "Check final commit status"}`
+
+  ```
+## s/v7...origin/s/v7 [ahead 1]
+8d144bae9 Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts ; état 18 h 30
+09e81632c Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 ; 12 tests, porte 79 (9,51 s)
+3e504406e Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Push final Interlingua (vagues 1–6) et vérification de synchronisation
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git push origin s/v7 2>&1 | tail -5; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; git status -sb | head -5; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_fin6.log 2>&1; echo \"taille exit=$? $(gre … [173 caractères tronqués]`
+
+  ```
+2026-12-17 18:30 EST
+To github.com:stephanedenis/drave.git
+   09e81632c..8d144bae9  s/v7 -> s/v7
+push_exit=0
+8d144bae955dd65f1df9552cc9965c275515335b
+8d144bae955dd65f1df9552cc9965c275515335b
+## s/v7...origin/s/v7
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 79 tests, 9.72 s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 1 : vagues 5–6 livrées, 656 tests verts, porte Interlingua 79 tests, poussé sur `s/v7`
+
+## Vague 5 livrée (`3e504406e`)
+
+- **C3c — corpus/gold enrichi** : `exemples_actions_stratifies()` **84 exemples** (28/28/28, 12 actions dans chaque split, fuite=0, 11/11 négatifs, sonde capacité 1,0 vs permutées 0,0) ; `corpus_semantique_bruite()` **1 080 variantes**, gold conservé 1,0 (permutées 0,0) ; `corpus_actions_bruitees()` **72/72** gold conservé ; `traces_interaction(n=60)` 12/famille, 96 événements, 6 actes, rejeu 60/60 ; **11 tests** (1,58 s).
+- **C5c — Panini hub + adaptateurs** : **FUSE réel** (montage **102,1 ms**, 4/4 objets, 18 fichiers/4 142 o, fidélité 100 %, démontage rc=0, aucun résidu ; refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée** (`flock` exclusif borné 5 s sur `<socle>.panini.lock` 0600, relecture + écriture atomique, 2 processus × 3 annotations → **6/6 sans perte**) ; **9 tests** (0,58 s).
+- **C6c — audit persistant chaîné** : `BoucleVerification(..., journal_path=...)` JSONL 0600 append+fsync+flock, chaînage SHA-256 avec `genesis`, sans jetons ; `verifier_journal` détecte **8/8 altérations** (modification, suppression, insertion, réordonnancement, corruption, vide, absent, remplacement avec ancre) ; redémarrage/rejeu identique ; 13 événements / 21 854 o / 0,122 s ; **10 tests** (0,35 s).
+
+## Vague 6 livrée (`09e81632c`, `8d144bae9`)
+
+- **C4c — modèle natif enrichi** :
+  - encodeur **propre 1,0 → bruité 1,0** (chute 0,0, robustesse 1,0, égalité NB 1,0) ;
+  - interpréteur **stratifié** (84 ex., 12 actions vues) : capacité **1,0 = 1,0**, action sémantique **0,7857 vs 1,0**, action canonique 12 classes **0,6071** (négatif) ; ancien split par action reste négatif structurel ;
+  - politique **60 traces** : famille **0,65 vs NB 0,70** (négatif honnête), acte final **0,70 vs NB 0,55** et majoritaire 0,60 (positif) ;
+  - décodeur symbolique **360/360** fidèle ; contrôles fuite=0, permutées 0,0, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`, aucun label dans les features ; **12 tests** (5,2 s).
+- Limites nommées : `torch`/B13-T15 absents, numpy linéaire, corpus synthétique, décodeur symbolique, pas de tête DRVM.
+
+## Validation finale
+
+- **656 tests interaction verts** (suite complète, 139,6 s).
+- **Porte `porte-interlingua`** : **79 tests verts**, 9,72 s ; 8 modules de tests ; 4 contrôles négatifs de refus.
+- Revue documentaire, backlog, schémas, tableaux, en-cours verts ; budgets **T0 3999/4000** ; compteurs **1 137 fiches / 1 614 JSON / 157 docs / 113 portes**.
+- **Push** : `origin/s/v7` synchronisé, HEAD **`8d144bae9`** ; arbre propre ; aucun fichier de `5bfd42e1` touché.
+
+## Suite (goal actif, round suivant)
+
+Le goal `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` reste **actif**. Prochaine vague prévue : fiche backlog `I13` + docs/roadmap, **corpus non synthétique/gold humain** si disponible, **décodeur sémantique appris** (baseline honnête vs symbolique), **HMAC/ancre externe** pour l'audit, et éventuelle **tête DRVM** seulement si `torch`/B13-T15 arrivent. Je continue automatiquement au prochain round.
+
+
+## Tour 17
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des sous-agents (2–4 par vague, rounds généreux), mettre à jour roadmap/état/fiches, passer les portes et budgets ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué."
+Round: 2/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 2 : cadrage vague 7 (audit HMAC/ancre, corpus réel, contrats exécutables, backlog I13)
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -6; git log -2 --oneline; ls data 2>/dev/null | head -20; find data -maxdepth 2 -type f 2>/dev/null | head -15; du -sh data 2>/dev/null; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé\" | head -4", "description": "Inspec … [35 caractères tronqués]`
+
+  ```
+2026-12-17 18:31 EST
+## s/v7...origin/s/v7
+8d144bae9 Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts ; état 18 h 30
+09e81632c Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 ; 12 tests, porte 79 (9,51 s)
+adaptateurs
+alignement
+composition-etats.npz
+composition-verne-14b-etats.npz
+composition-verne-7b-etats.npz
+composition-verne-etats.npz
+composition-verne-large-etats.npz
+composition-verne-plan-etats.npz
+consignes_train.jsonl
+consignes_val.jsonl
+corpus_en.txt
+corpus_en_val.txt
+corpus_fr_litterature.txt
+corpus_fr_train.txt
+corpus_fr.txt
+corpus_fr_val.txt
+corpus_litt_propre
+corpus_mixte_dev.txt
+corpus_mixte_litt2.txt
+corpus_mixte_litt.txt
+data/wikitext2_test.txt
+data/wt2.json
+data/wikitext2_test.txt.ids
+data/corpus_en_val.txt
+data/corpus_en.txt
+data/corpus_fr.txt
+data/corpus_mixte.txt
+data/corpus_fr_litterature.txt
+data/corpus_mixte_litt.txt
+data/corpus_mixte_litt2.txt
+data/udhr/langues.jsonl
+data/udhr/articles.jsonl
+data/udhr/udhr_train.txt
+data/udhr/meta.json
+data/udhr/articles_propres.jso
+… [395 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"HMAC\\|hmac\\|ancre\\|anchor\\|journal_path\\|verifier_journal\" tools/interactions/boucle_verification.py | head -50; echo '--- contrats pre/post ---'; grep -n \"precondition\\|postcondition\\|pre_\\|post_\\|verifier_contrat\\|conformite\" tools/interactions/contrats_modules. … [83 caractères tronqués]`
+
+  ```
+232:def verifier_journal(chemin: Any, empreinte_attendue: str | None = None,
+237:           "operation": "verifier_journal", "chemin": lu.get("chemin"),
+403:                 journal_path: str | pathlib.Path | None = None) -> None:
+413:        self._journal_path = (str(pathlib.Path(journal_path))
+414:                              if journal_path is not None else None)
+417:        if self._journal_path is not None:
+421:        chemin = self._journal_path
+454:        chemin = pathlib.Path(self._journal_path)
+483:    def verifier_journal(self, chemin: Any = None,
+487:        cible = self._journal_path if chemin is None else str(chemin)
+490:                    "operation": "verifier_journal", "chemin": None,
+494:                        "aucun journal_path configuré", "SANS_CHEMIN"),
+499:               "operation": "verifier_journal", "chemin": str(cible),
+506:        if (attendus is None and self._journal_path is not None
+509:                == str(pathlib.Path(self._journal_path).resolve())):
+523:        if self._journal_path is not None and self._journal_invalide is not None:
+533:        if self._journal_path is not None:
+1288:                        "premiere ligne ancree prev_hash='
+… [2035 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 1,140p docs/pilotage/backlog/I12-adaptateurs-lourds.md | head -40; grep -n \"I12\\|I11\\|I09\" docs/pilotage/backlog/index.md | head -10; sed -n 105,125p docs/pilotage/backlog/index.md; wc -w docs/pilotage/roadmap.md docs/pilotage/en-cours.md", "description": "Inspect backlog for … [31 caractères tronqués]`
+
+  ```
+# I12 — Adaptateurs lourds : FUSE, OntoWave, réseau et multi-utilisateur
+
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
+> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8, TLS 3/3** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; **17/12** : comptes persistants/admin, verrou sessions inter-processus, adaptateurs fichiers/OntoWave, FUSE noyau réel, file d'exécution, mTLS/CRL, parcours intégral (voir rapports ci-dessous)
+> **Résumé** : Brancher le socle sémantique sur des surfaces lourdes — système de fichiers FUSE, affichage OntoWave, exposition réseau et multi-utilisateur — seulement après un usage réel mesuré.
+> **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
+
+## Le besoin
+
+Le socle (I06) et les interfaces (I10) sont d'abord locaux et stateless. FUSE, OntoWave, le réseau
+et le multi-utilisateur sont des *
+… [4294 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 7 : C6d HMAC+ancre audit, C3d corpus réel, C2d contrats exécutables ; backlog I13 en parallèle
+
+- **subagent** `{"description": "C6d audit HMAC et ancre", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C6d — audit HMAC + ancre externe** (≤15 min, écris directement). Tu peux modifier UNIQUEMENT : `tools/interactions/boucle_verification.py`, … [2718 caractères tronqués]`
+- **subagent** `{"description": "C3d corpus réel interlingua", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C3d — corpus réel Interlingua** (≤15 min, écris directement). Tu écris UNIQUEMENT ces NOUVEAUX fichiers : `tools/interactions/corpus_re … [2635 caractères tronqués]`
+- **subagent** `{"description": "C2d contrats exécutables", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C2d — contrats exécutables** (≤15 min, écris directement). Tu peux modifier UNIQUEMENT : `tools/interactions/contrats_modules.py`, `tools/ … [2424 caractères tronqués]`
+
+  ```
+started subagent 9313ffdf-0c48-4c5a-b83f-ca1474e5d4d5
+  ```
+
+
+  ```
+started subagent b4fd64d7-55f9-443c-b1e7-0288f328cc7b
+  ```
+
+
+  ```
+started subagent b08ca10b-3c94-44d7-8620-9e18883b8f15
+  ```
+
+### 🤖 Assistant
+
+⏵ Création de la fiche backlog I13 et mise à jour index/roadmap pendant la vague 7
+
+- **bash** `{"command": "sed -n 1,120p docs/pilotage/backlog/_modele.md; echo '---'; sed -n 75,100p docs/pilotage/backlog/index.md; grep -n \"I5\\|I4\\.\" docs/pilotage/backlog/index.md docs/pilotage/roadmap.md | head -20", "description": "Inspect backlog template and phase mapping for I13"}`
+
+  ```
+# <ID> — <TITRE>
+
+> **Statut** : idée · **Priorité** : P? · **Programme** : R · **Dépend de** : —
+> **Ligne de roadmap** : R?.? · **Fiche de résultat attendue** : `<rapport-attendu>.md` (à créer dans `reports/`)
+> **Résumé** : une phrase qui dit ce que la fonctionnalité rend possible.
+> **Glossaire** : [graphe de document](../../theorie/glossaire/entrees/graphe-de-document.md) · [contrat](../../theorie/glossaire/entrees/contrat.md) — remplacer par les termes de la fiche.
+
+## Le besoin
+
+Pourquoi elle existe, pour qui, et ce qui est impossible aujourd'hui sans elle. Deux à quatre phrases.
+
+## Le contrat
+
+| élément | contenu |
+|---|---|
+| **entrée** | ce qu'elle reçoit, avec le type et la provenance |
+| **sortie** | ce qu'elle rend, avec le type et la provenance |
+| **coût** | ce qu'elle coûte, dans l'unité du projet (événements, paires, octets, secondes) |
+| **trace** | ce qui est tracé, et ce qui permet de rejouer |
+
+## Ce qui est mesuré
+
+- la mesure principale, avec son unité ;
+- la mesure de qualité (exactitude, fidélité, citation) ;
+- la mesure de coût (événements, octets, temps).
+
+## Portes
+
+1. un critère **numérique** et **reproductible** ;
+2. un second critère qui empêche la t
+… [3240 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des règles backlog pour la fiche I13 (ligne/phase) et création
+
+- **bash** `{"command": "grep -n \"ligne\\|phase\\|I0\\|I1\\|I2\\|I3\\|I4\\|I5\" tools/verifie_backlog.py | head -60", "description": "Check backlog line validation rules"}`
+
+  ```
+13:  1. chaque identifiant cité dans « Dépend de » existe (fiche, ligne acquise, ou ligne
+51:# Les lignes mesurées ou closes de la roadmap. Une fiche peut en dépendre : elles ne
+60:# Les lignes ouvertes de la roadmap qui n'ont PAS de fiche. Elles sont des nœuds du graphe
+62:# trou nommé, pas une ligne du backlog.
+64:    "N5": ("Échelle 50–100 M", ["N2", "N4"], "roadmap § N, ligne N5"),
+83:    for ligne in p.read_text(encoding="utf-8").splitlines()[:10]:
+84:        if not ligne.startswith(">"):
+86:        for segment in ligne.lstrip(">").split("·"):
+122:            "ligne": c.get("Ligne de roadmap", ""),
+138:            "programme": nid[0], "ligne": nid,
+170:    for ligne in index.splitlines():
+171:        m = re.match(r"\|\s*([A-Z]\d+(?:\.\d+)?[a-z0-9]*)\s*\|\s*[^|]+\|\s*([^|]+)\|", ligne)
+195:                erreurs.append(f"{n} dépend de {cible}, qui n'existe pas (ni fiche, ni ligne acquise)")
+262:    aucun blocage externe nommé. Une ligne « en cours » ou « partielle » en fait partie :
+305:def decouper(texte: str, largeur: int = 23, lignes_max: int = 2) -> list[str]:
+306:    mots, lignes, courante = texte.split(), [], ""
+313:                lignes.append(courante)
+315:           
+… [1128 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche backlog I13, index/Programme I et contrôles backlog/docs
+
+- **bash** `{"command": "cat > docs/pilotage/backlog/I13-interlingua-semantique.md <<'EOF'\n# I13 — Interlingua sémantique Drave/Panini-FS et modules natifs\n\n> **Statut** : en cours · **Priorité** : P2 · **Programme** : I · **Dépend de** : I06, I10, I12\n> **Ligne de roadmap** : I5.1 · **Fiches de résultat**  … [8840 caractères tronqués]`
+
+  ```
+1874 docs/pilotage/en-cours.md
+  frontière (4) : A6.2, I13, N2, N4
+  ⚠️  priorité : I13 (P2) dépend de I12 (P3) — l'urgent attend le moins urgent
+
+✅ aucune erreur ; 1 avertissement(s) à arbitrer.
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · annotation : docs/pilotage/backlog/I13-interlingua-semantique.md → ../../theorie/glossaire/entrees/rsn.md (cassé)
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+  T0 max : 3999 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+2026-12-17 18:33 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du lien glossaire I13 et de la priorité (P3) pour backlog cohérent
+
+- **bash** `{"command": "ls docs/theorie/glossaire/entrees/ | grep -E \"^(rsn|contrat|rejeu|socle|format|interaction|modele)\" | head -20; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/backlog/I13-interlingua-semantique.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('> **Statut** : en co … [1082 caractères tronqués]`
+
+  ```
+contrat-d-activation.md
+contrat.md
+rejeu.md
+rsn-jeu.md
+  frontière (4) : A6.2, I13, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2026-12-17 18:34 EST
+?? docs/pilotage/backlog/I13-interlingua-semantique.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des subagents vague 7 (C6d/C3d/C2d)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25", "description": "Wait and check wave-7 edits", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:35 EST
+?? docs/pilotage/backlog/I13-interlingua-semantique.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vague 7 (lecture/écriture en cours)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -10", "description": "Wait and check wave-7 edits", "time … [14 caractères tronqués]`
+
+  ```
+2026-12-17 18:36 EST
+?? docs/pilotage/backlog/I13-interlingua-semantique.md
+ docs/pilotage/backlog/index.md | 3 ++-
+ docs/pilotage/en-cours.md      | 2 +-
+ docs/pilotage/programme-i.md   | 3 ++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance des 3 sous-agents vague 7 pour finaliser vite
+
+- **send_message** `{"agent_id": "9313ffdf-0c48-4c5a-b83f-ca1474e5d4d5", "message": "Merci de finaliser vite C6d : implémente HMAC + ancre externe dans boucle_verification.py, adapte test/rapport/JSON, lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 9313ffdf-0c48-4c5a-b83f-ca1474e5d4d5
+  ```
+
+- **send_message** `{"agent_id": "b4fd64d7-55f9-443c-b1e7-0288f328cc7b", "message": "Merci de finaliser vite C3d : écris corpus_reel_interlingua.py + test + rapport/JSON (échantillons bornés de corpus_fr/docs), lance test, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent b4fd64d7-55f9-443c-b1e7-0288f328cc7b
+  ```
+
+- **send_message** `{"agent_id": "b08ca10b-3c94-44d7-8620-9e18883b8f15", "message": "Merci de finaliser vite C2d : ajoute conformité exécutable dans contrats_modules.py + test/rapport/JSON, lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent b08ca10b-3c94-44d7-8620-9e18883b8f15
+  ```
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"corpus_reel|boucle_verification|contrats_modules|test_boucle|test_contrats|test_corpus_reel|rapport-interlingua|interlingua-\" | head -25; git diff --stat | head -10", "description": "Wait and check wave-7 edits after n … [26 caractères tronqués]`
+
+  ```
+2026-12-17 18:37 EST
+?? docs/pilotage/backlog/I13-interlingua-semantique.md
+ docs/pilotage/backlog/index.md | 3 ++-
+ docs/pilotage/en-cours.md      | 2 +-
+ docs/pilotage/programme-i.md   | 3 ++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit fiche backlog I13 (index, Programme I, état) pendant la vague 7
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py >/tmp/taille_i13b.log 2>&1; echo \"taille exit=$? $(grep 'T0 max' /tmp/taille_i13b.log | tail -1)\"; git add docs/pilo … [391 caractères tronqués]`

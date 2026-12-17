@@ -85,7 +85,7 @@
 | portes | **113** | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **1137** / **1614** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **157** (hors archive et README) | `docs/**/*.md` |
+| documents de `docs/` | **158** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | dernière passe | **17/12 13 h 36** : **112 portes, 109 vertes, 3 rouges** — `indice` (859 s) et `melange` (105 s) tolérées ; `sessions` rouge de circonstance corrigée et rejouée verte ; `porte-trois-niveaux`/`porte-rsn` 12 cas/`cargo` 174 verts | `work/portes/jour-1217/registre.txt` (local) |
 
