@@ -294,13 +294,26 @@ def features_action(surface: str) -> dict[str, int]:
     return features_texte(surface)
 
 
+def features_action_neutres(surface: str) -> dict[str, int]:
+    """Variante C4c : sac de mots de surface filtré par les clés de métadonnées A1.
+
+    Conserve exactement les mots de la surface mais retire les clés interdites par
+    `_CLES_METADONNEES_INTERDITES` (label, classe, type, gold, cible, capacité, acte…).
+    Utilisée pour l'évaluation stratifiée sans toucher `features_action` (contrat C4).
+    """
+    return {k: n for k, n in features_texte(surface).items()
+            if _normaliser_cle(k) not in _CLES_METADONNEES_INTERDITES}
+
+
 class InterpreteurAction:
     def __init__(self, classes: list[str] | None = None, seed: int = 0,
                  seuil_abstention: float = SEUIL_ABSTENTION,
-                 couverture_min: float = COUVERTURE_ACTION_MIN) -> None:
+                 couverture_min: float = COUVERTURE_ACTION_MIN,
+                 cible: str = "capacite") -> None:
         self.classes = list(classes or [])
         self.seuil_abstention = float(seuil_abstention)
         self.couverture_min = float(couverture_min)
+        self.cible = str(cible)
         self.modele = ModeleLineaire(len(self.classes), seed=seed)
 
     def fit(self, features: list[dict[str, int]], labels: list[str],
@@ -313,10 +326,12 @@ class InterpreteurAction:
 
     def interpreter(self, surface: str) -> dict:
         self.modele._exige()
-        features = features_action(surface)
+        features = features_action_neutres(surface) if self.cible != "capacite" \
+            else features_action(surface)
         res = _predire_abstention(self.modele, self.classes, features,
                                   self.seuil_abstention, self.couverture_min)
-        return {"capacite": res["classe"], "confiance": res["confiance"],
+        cle = "action" if self.cible != "capacite" else "capacite"
+        return {cle: res["classe"], "confiance": res["confiance"],
                 "couverture": res["couverture"]}
 
 
@@ -325,10 +340,11 @@ class InterpreteurAction:
 def features_evenement(evenement: dict) -> dict[str, int]:
     """Features neutres du premier événement (surface ou candidats), sans type/label."""
     if "surface" in evenement:
-        return features_texte(evenement["surface"])
-    if "candidats" in evenement:
-        return _features_sans_metadonnees(evenement["candidats"])
-    return _features_sans_metadonnees(evenement)
+        return features_action_neutres(evenement["surface"])
+    base = (_features_sans_metadonnees(evenement["candidats"])
+            if "candidats" in evenement else _features_sans_metadonnees(evenement))
+    return {k: n for k, n in base.items()
+            if _normaliser_cle(k) not in _CLES_METADONNEES_INTERDITES}
 
 
 class PolitiqueInteraction:
@@ -352,6 +368,12 @@ class PolitiqueInteraction:
                                   self.seuil_abstention, self.couverture_min)
         return {"acte": res["classe"], "confiance": res["confiance"],
                 "couverture": res["couverture"]}
+
+    def predire_famille(self, evenement: dict) -> dict:
+        """Alias C4c explicite : la classe prédite est la famille (clé historique `acte`)."""
+        r = self.predire_acte(evenement)
+        return {"famille": r["acte"], "confiance": r["confiance"],
+                "couverture": r["couverture"]}
 
 
 # --------------------------------------------------------------------------- mesures
@@ -517,6 +539,129 @@ def evaluer_encodeur(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60) -> dict:
     }
 
 
+def _evaluer_encodeur_bruite_seed(seed: int, n: int = 60) -> dict:
+    """Encodeur C4 : entraîné sur le corpus propre, évalué propre vs bruité (gold conservé)."""
+    cs = C.corpus_semantique(n, seed)
+    cb = C.corpus_semantique_bruite(n, seed)
+    docs = cs["documents"]
+    variantes = cb["variantes"]
+    formats = list(F.formats_ids())
+    classe_par_id = {d["id"]: d["classe"] for d in docs}
+    par_doc = {d["id"]: [features_surface(d["surfaces"][fid], fid) for fid in formats]
+               for d in docs}
+    par_var = {v["doc_id"]: [features_surface(v["surfaces"][fid], fid) for fid in formats]
+               for v in variantes}
+
+    def ex(sel: list[dict], cle: str, index: dict) -> tuple[list[dict[str, int]], list[str]]:
+        feats, labs = [], []
+        for x in sel:
+            for f in index[x[cle]]:
+                feats.append(f)
+                labs.append(x["classe"])
+        return feats, labs
+
+    acc_c, acc_b, nb_c, nb_b, perm_acc = [], [], [], [], []
+    fuite = 0
+    determinisme = True
+    labels_absents = True
+    for fold in range(C.NB_FOLDS):
+        train = [d for d in docs if d["fold"] != fold]
+        test = [d for d in docs if d["fold"] == fold]
+        test_b = [v for v in variantes if v["fold"] == fold]
+        fuite += len({d["id"] for d in train} & {v["doc_id"] for v in test_b})
+        f_tr, y_tr = ex(train, "id", par_doc)
+        f_te_c, y_te_c = ex(test, "id", par_doc)
+        f_te_b, y_te_b = ex(test_b, "doc_id", par_var)
+        labels_absents = labels_absents and all(
+            not (set(f) & (set(CLASSES) | _CLES_FEATURES_INTERDITES))
+            for f in f_tr + f_te_c + f_te_b)
+        enc = EncodeurSemantique(seed=seed * 100003 + fold)
+        enc.fit(f_tr, y_tr)
+        pred_c = [enc.classes[i] for i in enc.modele.predict(f_te_c)]
+        pred_b = [enc.classes[i] for i in enc.modele.predict(f_te_b)]
+        acc_c.append(_exactitude(y_te_c, pred_c))
+        acc_b.append(_exactitude(y_te_b, pred_b))
+        nb_c.append(sonde(list(zip(f_tr, y_tr)), list(zip(f_te_c, y_te_c)),
+                          lambda x: x)["exactitude"])
+        nb_b.append(sonde(list(zip(f_tr, y_tr)), list(zip(f_te_b, y_te_b)),
+                          lambda x: x)["exactitude"])
+        classes = sorted(CLASSES)
+        tourne = {classes[i]: classes[(i + 1) % len(classes)]
+                  for i in range(len(classes))}
+        enc_perm = EncodeurSemantique(seed=seed * 100003 + fold)
+        enc_perm.fit(f_tr, [tourne[y] for y in y_tr])
+        perm_acc.append(_exactitude(
+            y_te_b, [enc_perm.classes[i] for i in enc_perm.modele.predict(f_te_b)]))
+        if fold == 0:
+            enc_bis = EncodeurSemantique(seed=seed * 100003 + fold)
+            enc_bis.fit(f_tr, y_tr)
+            determinisme = bool(enc.modele.etat() == enc_bis.modele.etat()
+                                and enc.modele.predict(f_te_b)
+                                == enc_bis.modele.predict(f_te_b))
+    moy = lambda xs: round(sum(xs) / len(xs), 4)  # noqa: E731
+    propre, bruite = moy(acc_c), moy(acc_b)
+    nb_propre, nb_bruite = moy(nb_c), moy(nb_b)
+    perm = moy(perm_acc)
+    gold_conserve = all(v["classe"] == classe_par_id[v["doc_id"]] for v in variantes)
+    non_entraine = False
+    try:
+        EncodeurSemantique().encode(docs[0]["surfaces"]["markdown"], "markdown")
+    except Refus as exc:
+        non_entraine = exc.code == "PORT_NON_ENTRAINE"
+    hors_domaine = False
+    try:
+        EncodeurSemantique(seed=seed).fit(f_tr, y_tr).encode(
+            "bonjour le monde ceci est un texte inconnu", "console-texte")
+    except Refus as exc:
+        hors_domaine = exc.code == "HORS_DOMAINE"
+    return {
+        "seed": seed, "n_folds": C.NB_FOLDS,
+        "propre_test": propre, "bruite_test": bruite,
+        "chute_bruite": round(propre - bruite, 4),
+        "robustesse": round(bruite / propre, 4) if propre > 0 else 0.0,
+        "nb_propre_test": nb_propre, "nb_bruite_test": nb_bruite,
+        "delta_numpy_moins_nb_bruite": round(bruite - nb_bruite, 4),
+        "etiquettes_permutees": perm,
+        "chute_etiquettes_permutees": round(bruite - perm, 4),
+        "fuite": fuite, "gold_conserve": bool(gold_conserve),
+        "determinisme": determinisme,
+        "labels_absents_features": bool(labels_absents),
+        "refus": {"non_entraine": non_entraine, "hors_domaine": hors_domaine},
+        "controles": {
+            "fuite_zero": fuite == 0,
+            "gold_conserve": bool(gold_conserve),
+            "propre_reussit": propre >= 0.85,
+            "bruite_reussit": bruite >= 0.85,
+            "robustesse_elevee": round(propre - bruite, 4) <= 0.15,
+            "etiquettes_permutees_chutent": perm <= 0.6 and bruite - perm >= 0.3,
+            "determinisme": determinisme,
+            "labels_absents_features": bool(labels_absents),
+            "refus": non_entraine and hors_domaine,
+        },
+    }
+
+
+def evaluer_encodeur_bruite(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60) -> dict:
+    par_seed = [_evaluer_encodeur_bruite_seed(s, n) for s in seeds]
+    moy = lambda cle: round(sum(p[cle] for p in par_seed) / len(par_seed), 4)  # noqa: E731
+    return {
+        "seeds": list(seeds), "n_docs": n, "n_formats": len(F.formats_ids()),
+        "n_exemples_par_seed": n * len(F.formats_ids()),
+        "source": "C3c corpus_semantique_bruite (variantes bruitées, gold conservé)",
+        "propre_test": moy("propre_test"), "bruite_test": moy("bruite_test"),
+        "chute_bruite": moy("chute_bruite"), "robustesse": moy("robustesse"),
+        "nb_propre_test": moy("nb_propre_test"), "nb_bruite_test": moy("nb_bruite_test"),
+        "delta_numpy_moins_nb_bruite": moy("delta_numpy_moins_nb_bruite"),
+        "etiquettes_permutees": moy("etiquettes_permutees"),
+        "chute_etiquettes_permutees": moy("chute_etiquettes_permutees"),
+        "fuite": sum(p["fuite"] for p in par_seed),
+        "gold_conserve": all(p["gold_conserve"] for p in par_seed),
+        "par_seed": par_seed,
+        "controles": {k: all(p["controles"][k] for p in par_seed)
+                      for k in par_seed[0]["controles"]},
+    }
+
+
 def evaluer_decodeur(n: int = 60, seed: int = 0) -> dict:
     cs = C.corpus_semantique(n, seed)
     formats = list(F.formats_ids())
@@ -628,10 +773,223 @@ def evaluer_interpreteur(seeds: tuple[int, ...] = (0, 1)) -> dict:
     }
 
 
-def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> dict:
+def _label_action_semantique(action: dict) -> str:
+    return f"{action.get('domaine')}:{action.get('verbe')}:{action.get('cible')}"
+
+
+def evaluer_interpreteur_stratifie(seeds: tuple[int, ...] = (0, 1, 2),
+                                   precedent: dict | None = None) -> dict:
+    """Interpréteur C4c sur `exemples_actions_stratifies` (12 actions vues partout).
+
+    Cibles : capacité (3 classes), action sémantique (9 labels `domaine:verbe:cible`),
+    action canonique (12 index_action du corpus). A/B honnête contre
+    `actions.interpreter` (règle classique, 1,0 attendu sur capacité/action sémantique).
+    """
+    eas = C.exemples_actions_stratifies()
+    ex = eas["exemples"]
+    tr = [e for e in ex if e["split"] == "train"]
+    dev = [e for e in ex if e["split"] == "dev"]
+    te = [e for e in ex if e["split"] == "test"]
+    ids = {s: {e["id"] for e in ex if e["split"] == s}
+           for s in C.SPLITS_ACTIONS}
+    cles = {s: {(e["surface"], e["format"]) for e in ex if e["split"] == s}
+            for s in C.SPLITS_ACTIONS}
+    fuite = (sum(len(ids[a] & ids[b])
+                 for i, a in enumerate(C.SPLITS_ACTIONS)
+                 for b in C.SPLITS_ACTIONS[i + 1:])
+             + sum(len(cles[a] & cles[b])
+                   for i, a in enumerate(C.SPLITS_ACTIONS)
+                   for b in C.SPLITS_ACTIONS[i + 1:]))
+    f_tr = [features_action_neutres(e["surface"]) for e in tr]
+    f_dev = [features_action_neutres(e["surface"]) for e in dev]
+    f_te = [features_action_neutres(e["surface"]) for e in te]
+    labels_absents = all(
+        not (set(f) & (_CLES_METADONNEES_INTERDITES | _CLES_FEATURES_INTERDITES))
+        for f in f_tr + f_dev + f_te)
+
+    cibles_fn = {
+        "capacite": lambda e: e["capacite"],
+        "action_semantique": lambda e: _label_action_semantique(e["action"]),
+        "action_12": lambda e: str(e["index_action"]),
+    }
+    # classique actions.interpreter
+    classique_cap, classique_act = [], []
+    for e in te:
+        r = A.interpreter(e["surface"], e["format"])
+        if not r["ok"]:
+            classique_cap.append("__refus__")
+            classique_act.append("__refus__")
+        else:
+            classique_cap.append(r["capacite"])
+            classique_act.append(_label_action_semantique(r["corps"]))
+    y_te_cap = [cibles_fn["capacite"](e) for e in te]
+    y_te_act = [cibles_fn["action_semantique"](e) for e in te]
+    classiques = {
+        "capacite": _exactitude(y_te_cap, classique_cap),
+        "action_semantique": _exactitude(y_te_act, classique_act),
+        "action_12": None,
+    }
+    resultats: dict[str, dict] = {}
+    for cible, fn in cibles_fn.items():
+        y_tr = [fn(e) for e in tr]
+        y_dev = [fn(e) for e in dev]
+        y_te = [fn(e) for e in te]
+        cible_modele = "capacite" if cible == "capacite" else "action"
+        par_seed = []
+        classes_ref = sorted(set(y_tr))
+        tourne = {classes_ref[i]: classes_ref[(i + 1) % len(classes_ref)]
+                  for i in range(len(classes_ref))}
+        for seed in seeds:
+            it = InterpreteurAction(seed=seed, cible=cible_modele)
+            it.fit(f_tr, y_tr, f_dev, y_dev)
+            preds = [it.classes[i] for i in it.modele.predict(f_te)]
+            acc = _exactitude(y_te, preds)
+            refuses, confs = 0, []
+            for e in te:
+                try:
+                    confs.append(it.interpreter(e["surface"])["confiance"])
+                except Refus as exc:
+                    if exc.code != "HORS_DOMAINE":
+                        raise
+                    refuses += 1
+            it_perm = InterpreteurAction(seed=seed, cible=cible_modele)
+            it_perm.fit(f_tr, [tourne[y] for y in y_tr])
+            perm = _exactitude(
+                y_te, [it_perm.classes[i] for i in it_perm.modele.predict(f_te)])
+            refus = {}
+            try:
+                it.interpreter("voler case:0")
+                refus["action_inconnue"] = False
+            except Refus as exc:
+                refus["action_inconnue"] = exc.code == "HORS_DOMAINE"
+            try:
+                InterpreteurAction(cible=cible_modele).interpreter(te[0]["surface"])
+                refus["non_entraine"] = False
+            except Refus as exc:
+                refus["non_entraine"] = exc.code == "PORT_NON_ENTRAINE"
+            strict = InterpreteurAction(seed=seed, cible=cible_modele,
+                                        seuil_abstention=1.01)
+            strict.fit(f_tr, y_tr)
+            try:
+                strict.interpreter(te[0]["surface"])
+                refus["seuil_abstention"] = False
+            except Refus as exc:
+                refus["seuil_abstention"] = exc.code == "HORS_DOMAINE"
+            par_seed.append({
+                "seed": seed, "numpy_test": acc, "refus_test": refuses,
+                "confiance_moyenne": round(sum(confs) / max(1, len(confs)), 4),
+                "etiquettes_permutees": perm,
+                "chute_etiquettes_permutees": round(acc - perm, 4),
+                "refus": refus,
+                "controles": {"refus": all(refus.values())},
+            })
+        numpy_acc = round(sum(p["numpy_test"] for p in par_seed) / len(par_seed), 4)
+        perm_moy = round(sum(p["etiquettes_permutees"] for p in par_seed)
+                         / len(par_seed), 4)
+        clas = classiques[cible]
+        ctrl = {
+            "refus": all(p["controles"]["refus"] for p in par_seed),
+            "labels_absents_features": bool(labels_absents),
+            "etiquettes_permutees_chutent": (
+                perm_moy <= 0.6 and round(numpy_acc - perm_moy, 4) >= 0.3),
+        }
+        if clas is not None:
+            ctrl["classique_reussit"] = clas >= 0.9
+        resultats[cible] = {
+            "n_classes": len(set(y_tr)),
+            "numpy_test": numpy_acc,
+            "classique_test": clas,
+            "delta_numpy_moins_classique": (
+                round(numpy_acc - clas, 4) if clas is not None else None),
+            "refus_test_moyen": round(
+                sum(p["refus_test"] for p in par_seed) / len(par_seed), 2),
+            "etiquettes_permutees": perm_moy,
+            "chute_etiquettes_permutees": round(numpy_acc - perm_moy, 4),
+            "seeds": list(seeds), "par_seed": par_seed,
+            "controles": ctrl,
+        }
+    resultats["action_12"]["note"] = (
+        "12 actions canoniques du corpus mais 9 labels `domaine:verbe:cible` distincts "
+        "(4 actions traduction partagent le même label sémantique) : la règle classique "
+        "ne peut pas produire l'index canonique, seul numpy est mesuré sur 12 classes")
+    if precedent is None:
+        precedent = evaluer_interpreteur(tuple(seeds[:2]))
+    comparaison = {
+        "split_precedent": {
+            "n_actions": precedent["n_actions"],
+            "n_exemples": precedent["n_exemples"],
+            "n_train": precedent["n_train"], "n_test": precedent["n_test"],
+            "classes_train": precedent["classes_train"],
+            "classes_test": precedent["classes_test"],
+            "numpy_test": precedent["numpy_test"],
+            "classique_test": precedent["classique_test"],
+            "split_disjoint_par_action": True,
+        },
+        "split_stratifie": {
+            "n_exemples": eas["n_exemples"],
+            "n_train": len(tr), "n_dev": len(dev), "n_test": len(te),
+            "n_actions_train": len(eas["splits"]["train"]),
+            "n_actions_test": len(eas["splits"]["test"]),
+            "capacite_numpy_test": resultats["capacite"]["numpy_test"],
+            "capacite_classique_test": resultats["capacite"]["classique_test"],
+            "action_semantique_numpy_test": resultats["action_semantique"]["numpy_test"],
+            "action_semantique_classique_test": resultats["action_semantique"]["classique_test"],
+            "action_12_numpy_test": resultats["action_12"]["numpy_test"],
+        },
+        "ecart_structurel": (
+            "split par action : capacités test jamais vues à l'entraînement → numpy 0.0 "
+            "structurel ; split stratifié : les 12 actions sont dans train/dev/test → "
+            "capacité numpy "
+            f"{resultats['capacite']['numpy_test']} (classique "
+            f"{resultats['capacite']['classique_test']}), action sémantique numpy "
+            f"{resultats['action_semantique']['numpy_test']} (classique "
+            f"{resultats['action_semantique']['classique_test']}) : négatif net face à "
+            "la règle classique sur les actions fines, égalité sur la capacité"),
+    }
+    controles_globaux = {
+        "fuite_zero": fuite == 0,
+        "disjoints": eas["disjoints"] and fuite == 0,
+        "toutes_actions_vues": (
+            set(eas["splits"]["train"]) == set(range(eas["n_actions"]))
+            and set(eas["splits"]["dev"]) == set(range(eas["n_actions"]))
+            and set(eas["splits"]["test"]) == set(range(eas["n_actions"]))),
+        "labels_absents_features": bool(labels_absents),
+        "refus": all(resultats[c]["controles"]["refus"]
+                     for c in ("capacite", "action_semantique", "action_12")),
+        "etiquettes_permutees_chutent": all(
+            resultats[c]["controles"]["etiquettes_permutees_chutent"]
+            for c in ("capacite", "action_semantique", "action_12")),
+        "classique_reussit": all(
+            resultats[c]["controles"].get("classique_reussit", True)
+            for c in ("capacite", "action_semantique")),
+    }
+    return {
+        "source": "C3c exemples_actions_stratifies (84 exemples, 28/28/28, 12 actions vues)",
+        "n_actions_canoniques": eas["n_actions"],
+        "n_exemples": eas["n_exemples"],
+        "n_train": len(tr), "n_dev": len(dev), "n_test": len(te),
+        "splits": eas["splits"], "split_disjoint_par_action": False,
+        "fuite": fuite,
+        "capacite": resultats["capacite"],
+        "action_semantique": resultats["action_semantique"],
+        "action_12": resultats["action_12"],
+        "cibles": resultats,
+        "comparaison_split_precedent": comparaison,
+        "controles": controles_globaux,
+    }
+
+
+def _majoritaire(y_train: list[str]) -> str:
+    compte: dict[str, int] = {}
+    for y in y_train:
+        compte[y] = compte.get(y, 0) + 1
+    return sorted(compte.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+
+
+def evaluer_politique(seeds: tuple[int, ...] = (0, 1, 2), n_traces: int = 60) -> dict:
     ti = C.traces_interaction(n_traces)
     traces = ti["traces"]
-    coupure = int(len(traces) * 2 / 3)  # split temporel 20/10 pour n=30
+    coupure = int(len(traces) * 2 / 3)  # temporel 2/3 train, 1/3 test (60 -> 40/20)
     train = traces[:coupure]
     test = traces[coupure:]
     f_tr = [features_evenement(t["evenements"][0]) for t in train]
@@ -640,13 +998,21 @@ def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> di
     y_te = [t["famille"] for t in test]
     ids_tr = {t["id"] for t in train}
     ids_te = {t["id"] for t in test}
-    # majorité
-    compte: dict[str, int] = {}
-    for y in y_tr:
-        compte[y] = compte.get(y, 0) + 1
-    majorite = sorted(compte.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    compte_fam: dict[str, int] = {}
+    for t in traces:
+        compte_fam[t["famille"]] = compte_fam.get(t["famille"], 0) + 1
+    compte_fam_test: dict[str, int] = {}
+    for t in test:
+        compte_fam_test[t["famille"]] = compte_fam_test.get(t["famille"], 0) + 1
+    famille_equilibree = (max(compte_fam.values()) - min(compte_fam.values()) <= 1
+                          and max(compte_fam_test.values())
+                          - min(compte_fam_test.values()) <= 1)
+    majorite = _majoritaire(y_tr)
     maj_acc = _exactitude(y_te, [majorite] * len(y_te))
     nb = sonde(list(zip(f_tr, y_tr)), list(zip(f_te, y_te)), lambda x: x)
+    classes_ref = sorted(set(y_tr))
+    tourne = {classes_ref[i]: classes_ref[(i + 1) % len(classes_ref)]
+              for i in range(len(classes_ref))}
     par_seed = []
     for seed in seeds:
         pol = PolitiqueInteraction(seed=seed)
@@ -654,8 +1020,8 @@ def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> di
         preds, refuses, confs = [], 0, []
         for t in test:
             try:
-                r = pol.predire_acte(t["evenements"][0])
-                preds.append(r["acte"])
+                r = pol.predire_famille(t["evenements"][0])
+                preds.append(r["famille"])
                 confs.append(r["confiance"])
             except Refus as exc:
                 if exc.code != "HORS_DOMAINE":
@@ -673,9 +1039,14 @@ def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> di
             refus["non_entraine"] = False
         except Refus as exc:
             refus["non_entraine"] = exc.code == "PORT_NON_ENTRAINE"
+        strict = PolitiqueInteraction(seed=seed, seuil_abstention=1.01)
+        strict.fit(f_tr, y_tr)
+        try:
+            strict.predire_acte(test[0]["evenements"][0])
+            refus["seuil_abstention"] = False
+        except Refus as exc:
+            refus["seuil_abstention"] = exc.code == "HORS_DOMAINE"
         # contrôle : étiquettes permutées cycliquement
-        classes = sorted(set(y_tr))
-        tourne = {classes[i]: classes[(i + 1) % len(classes)] for i in range(len(classes))}
         pol_perm = PolitiqueInteraction(seed=seed)
         pol_perm.fit(f_tr, [tourne[y] for y in y_tr])
         perm_acc = _exactitude(y_te, [pol_perm.classes[i]
@@ -688,13 +1059,64 @@ def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> di
             "controles": {"refus": all(refus.values())},
         })
     numpy_acc = round(sum(p["numpy_test"] for p in par_seed) / len(par_seed), 4)
+    perm_moy = round(sum(p["etiquettes_permutees"] for p in par_seed)
+                     / len(par_seed), 4)
+    # Cible secondaire C4c : acte final (dernier acte de la trace, 3 classes)
+    y_act_tr = [t["actes"][-1] for t in train]
+    y_act_te = [t["actes"][-1] for t in test]
+    maj_act = _majoritaire(y_act_tr)
+    maj_act_acc = _exactitude(y_act_te, [maj_act] * len(y_act_te))
+    nb_act = sonde(list(zip(f_tr, y_act_tr)), list(zip(f_te, y_act_te)), lambda x: x)
+    classes_act = sorted(set(y_act_tr))
+    tourne_act = {classes_act[i]: classes_act[(i + 1) % len(classes_act)]
+                  for i in range(len(classes_act))}
+    par_seed_act = []
+    for seed in seeds:
+        pol_act = PolitiqueInteraction(seed=seed)
+        pol_act.fit(f_tr, y_act_tr)
+        acc_act = _exactitude(
+            y_act_te, [pol_act.classes[i] for i in pol_act.modele.predict(f_te)])
+        pol_perm = PolitiqueInteraction(seed=seed)
+        pol_perm.fit(f_tr, [tourne_act[y] for y in y_act_tr])
+        perm_act = _exactitude(
+            y_act_te, [pol_perm.classes[i] for i in pol_perm.modele.predict(f_te)])
+        par_seed_act.append({
+            "seed": seed, "numpy_test": acc_act,
+            "etiquettes_permutees": perm_act,
+            "chute_etiquettes_permutees": round(acc_act - perm_act, 4),
+        })
+    numpy_act = round(sum(p["numpy_test"] for p in par_seed_act)
+                      / len(par_seed_act), 4)
+    perm_act_moy = round(sum(p["etiquettes_permutees"] for p in par_seed_act)
+                         / len(par_seed_act), 4)
     return {
         "n_traces": n_traces, "n_train": len(train), "n_test": len(test),
         "coupure_temporelle": coupure,
+        "cible": "famille (5 classes équilibrées) ; acte_final (3 classes) en secondaire",
+        "n_familles": len(compte_fam),
+        "n_actes": len(ti["actes"]),
+        "actes_couverts": ti["actes_couverts"],
+        "tailles_par_famille": compte_fam,
+        "tailles_par_famille_test": compte_fam_test,
+        "tailles_par_acte": ti["tailles"]["par_acte"],
         "majorite": majorite, "majoritaire_test": maj_acc,
         "classique_test": nb["exactitude"], "numpy_test": numpy_acc,
         "delta_numpy_moins_classique": round(numpy_acc - nb["exactitude"], 4),
         "delta_numpy_moins_majoritaire": round(numpy_acc - maj_acc, 4),
+        "etiquettes_permutees": perm_moy,
+        "chute_etiquettes_permutees": round(numpy_acc - perm_moy, 4),
+        "acte_final": {
+            "n_classes": len(set(y_act_tr)),
+            "majoritaire_test": maj_act_acc,
+            "classique_test": nb_act["exactitude"],
+            "numpy_test": numpy_act,
+            "delta_numpy_moins_classique": round(
+                numpy_act - nb_act["exactitude"], 4),
+            "delta_numpy_moins_majoritaire": round(
+                numpy_act - maj_act_acc, 4),
+            "etiquettes_permutees": perm_act_moy,
+            "seeds": list(seeds), "par_seed": par_seed_act,
+        },
         "rejeu_identique": ti["rejeu_identique"],
         "rejeu_altere_different": ti["rejeu_altere_different"],
         "rejeu": {"identique": ti["rejeu_identique"],
@@ -702,24 +1124,34 @@ def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> di
         "seeds": list(seeds), "par_seed": par_seed,
         "controles": {
             "temporel_disjoint": len(ids_tr & ids_te) == 0,
+            "familles_equilibrees": bool(famille_equilibree),
+            "actes_6_couverts": set(ti["actes_couverts"]) == set(C.ACTES_TRACE),
             "rejeu_identique": ti["rejeu_identique"],
             "rejeu_altere_different": ti["rejeu_altere_different"],
+            "etiquettes_permutees_chutent": (
+                perm_moy <= 0.6 and round(numpy_acc - perm_moy, 4) >= 0.2),
             "refus": all(p["controles"]["refus"] for p in par_seed),
+            "labels_absents_features": all(
+                not (set(f) & _CLES_FEATURES_INTERDITES) for f in f_tr + f_te),
         },
     }
 
 
 def mesurer(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60,
-            n_traces: int = 30) -> dict:
+            n_traces: int = 60) -> dict:
     t0 = time.perf_counter()
     enc = evaluer_encodeur(seeds, n)
+    enc_b = evaluer_encodeur_bruite(seeds, n)
     dec = evaluer_decodeur(n, seed=seeds[0] if seeds else 0)
     act = evaluer_interpreteur(tuple(seeds[:2]))
-    pol = evaluer_politique(tuple(seeds[:2]), n_traces)
+    act_s = evaluer_interpreteur_stratifie(tuple(seeds), precedent=act)
+    pol = evaluer_politique(tuple(seeds), n_traces)
     controles = {
         "encodeur": enc["controles"],
+        "encodeur_bruite": enc_b["controles"],
         "decodeur": dec["controles"],
         "interpreteur": act["controles"],
+        "interpreteur_stratifie": act_s["controles"],
         "politique": pol["controles"],
     }
     return {
@@ -727,15 +1159,20 @@ def mesurer(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60,
         "version": 1,
         "seeds": list(seeds),
         "dispositif": {
-            "corpus": "C3 corpus_interlingua (corpus_semantique n=60 × 6 formats, "
-                      "corpus_actions 12×3, traces_interaction n=30)",
-            "features": "sac de mots neutre (sondes.features_texte/aplatir) ; jamais de méta-format",
+            "corpus": "C3c corpus_interlingua (corpus_semantique n=60 × 6 formats, "
+                      "corpus_semantique_bruite n=60 × 6, exemples_actions_stratifies "
+                      "84 (28/28/28, 12 actions), corpus_actions 12×3, "
+                      "traces_interaction n=60, 5 familles/6 actes)",
+            "features": "sac de mots neutre (sondes.features_texte/aplatir, filtres A1) ; "
+                        "jamais de méta-format ni de label",
             "modele": "régression softmax numpy (Adam pleine batch, L2, arrêt anticipé dev)",
             "decodeur": "baseline symbolique formats.rendre (aucune prétention neuronale)",
         },
         "encodeur": enc,
+        "encodeur_bruite": enc_b,
         "decodeur": dec,
         "interpreteur": act,
+        "interpreteur_stratifie": act_s,
         "politique": pol,
         "controles_negatifs": {
             "fuite_train_test": enc["fuite"],
@@ -747,25 +1184,41 @@ def mesurer(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60,
             "modele_non_entraine_refuse": all(
                 p["refus"]["non_entraine"] for p in enc["par_seed"]
             ) and all(p["refus"]["non_entraine"] for p in act["par_seed"])
-            and all(p["refus"]["non_entraine"] for p in pol["par_seed"]),
+            and all(p["refus"]["non_entraine"] for p in pol["par_seed"])
+            and enc_b["controles"]["refus"]
+            and act_s["controles"]["refus"],
             "surface_corrompue_hors_domaine_refuse": all(
                 p["refus"]["corrompue"] and p["refus"]["hors_domaine"] for p in enc["par_seed"]
             ) and all(p["refus"]["action_inconnue"] for p in act["par_seed"])
-            and all(p["refus"]["hors_domaine"] for p in pol["par_seed"]),
+            and all(p["refus"]["hors_domaine"] for p in pol["par_seed"])
+            and enc_b["controles"]["refus"]
+            and act_s["controles"]["refus"],
             "aucun_acces_labels_features": all(
                 p["refus"]["labels_absents_features"] for p in enc["par_seed"]
-            ) and act["controles"]["aucun_acces_label"],
+            ) and act["controles"]["aucun_acces_label"]
+            and enc_b["controles"]["labels_absents_features"]
+            and act_s["controles"]["labels_absents_features"]
+            and pol["controles"]["labels_absents_features"],
             "determinisme_encodeur": enc["par_seed"][0]["determinisme"],
             "determinisme_decodeur": dec["determinisme"],
+            "bruite_gold_conserve": enc_b["gold_conserve"],
+            "bruite_fuite_zero": enc_b["fuite"] == 0,
+            "bruite_etiquettes_permutees_chutent":
+                enc_b["controles"]["etiquettes_permutees_chutent"],
+            "stratifie_fuite_zero": act_s["fuite"] == 0,
+            "stratifie_etiquettes_permutees_chutent":
+                act_s["controles"]["etiquettes_permutees_chutent"],
+            "politique_temporel_disjoint": pol["controles"]["temporel_disjoint"],
         },
         "controles": {k: all(v.values()) for k, v in controles.items()},
         "limites": [
             "torch absent : modèle numpy seulement (softmax linéaire), pas de MLP profond ni de transformer",
-            "corpus jouet synthétique (vocabulaire fermé, 3 classes, 12 actions, 30 traces)",
+            "corpus jouet synthétique (vocabulaire fermé, 3 classes, 12 actions canoniques dont 9 labels sémantiques, 5 familles/6 actes, 60 traces)",
+            "encodeur bruité : chute nulle = plafond du corpus (formats.lire normalise casse/ponctuation/espaces, synonymes conservent le lexique de classe)",
             "décodeur symbolique baseline formats.rendre, pas de décodeur appris",
             "pas de tête DRVM/B13-T15 ni de gold humain",
-            "interpréteur d'action : split disjoint par action rend les capacités test inconnues du train (négatif structurel)",
-            "politique : exécution et annulation partagent le même premier événement (confusion irréductible)",
+            "interpréteur d'action : l'ancien split disjoint par action rend les capacités test inconnues du train (négatif structurel) ; le split stratifié voit toutes les actions mais change le format entre train et test",
+            "politique : exécution et annulation partagent le même premier événement (confusion irréductible) ; 5 familles équilibrées mais 6 actes non équilibrés (demande 60, exécution 48, autres 12)",
         ],
         "temps_s": round(time.perf_counter() - t0, 4),
     }
@@ -784,15 +1237,26 @@ def main(argv: list[str] | None = None) -> int:
         p = pathlib.Path(a.mesure)
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(_json_strict(m), encoding="utf-8")
-        e, d, i, po = m["encodeur"], m["decodeur"], m["interpreteur"], m["politique"]
+        e, eb = m["encodeur"], m["encodeur_bruite"]
+        d, i, is_, po = (m["decodeur"], m["interpreteur"],
+                         m["interpreteur_stratifie"], m["politique"])
         print(f"  encodeur : test {e['test']} vs NB {e['classique_test']}"
               f" (delta {e['delta_numpy_moins_classique']}) · invariance {e['invariance']}"
               f" · fuite {e['fuite']}")
+        print(f"  encodeur bruité : propre {eb['propre_test']} → bruité {eb['bruite_test']}"
+              f" (chute {eb['chute_bruite']}) · NB bruité {eb['nb_bruite_test']}")
         print(f"  décodeur : {d['fideles']}/{d['n_projections']} fidèles ({d['fidelite']})")
         print(f"  interpréteur : numpy {i['numpy_test']} vs classique {i['classique_test']}"
               f" (delta {i['delta_numpy_moins_classique']})")
+        print(f"  interpréteur stratifié : capacité {is_['capacite']['numpy_test']}"
+              f" vs classique {is_['capacite']['classique_test']} · action_sem "
+              f"{is_['action_semantique']['numpy_test']} vs "
+              f"{is_['action_semantique']['classique_test']} · action_12 "
+              f"{is_['action_12']['numpy_test']}")
         print(f"  politique : numpy {po['numpy_test']} vs NB {po['classique_test']}"
-              f" · majoritaire {po['majoritaire_test']}")
+              f" · majoritaire {po['majoritaire_test']} · acte_final "
+              f"{po['acte_final']['numpy_test']} (NB {po['acte_final']['classique_test']},"
+              f" maj {po['acte_final']['majoritaire_test']})")
         print(f"  contrôles : {m['controles']} · temps {m['temps_s']}s")
         return 0 if all(m["controles"].values()) else 1
     print("usage : --mesure JSON")

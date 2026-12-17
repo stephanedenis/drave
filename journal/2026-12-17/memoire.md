@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,10 +13,11 @@
 | 17:06 | `9add9cfb7` | Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011 s | `en-cours.md`, `README.md`, `attention.md` (+24) |
 | 17:12 | `2844a42db` | Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 0,25 s | `en-cours.md`, `README.md`, `attention.md` (+24) |
 | 17:33 | `5b121d150` | Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état | `en-cours.md`, `interlingua-6-chantiers.md`, `README.md` (+30) |
+| 18:04 | `3e504406e` | Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s) | `en-cours.md`, `interlingua-6-chantiers.md`, `README.md` (+37) |
 
 ## Chiffres du jour
 
-`4,31 s` · `0,25 s` · `0,011 s` · `0,011` · `2,6835`
+`6,08 s` · `4,31 s` · `0,25 s` · `0,011 s` · `0,011` · `2,6835`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -37,7 +38,7 @@
 - `3a35368a-cb11-4bf1-b092-440551ac295a` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 15:25, 0.2 h) → [rapport](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/rapport.md) · [digest](../sessions/3a35368a-cb11-4bf1-b092-440551ac295a/digest.md)
 - `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.2 h) → [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md)
 - `4928f2bf-6f51-41ee-b8c1-ba56b9ca5453` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:49, 0.2 h) → [rapport](../sessions/4928f2bf-6f51-41ee-b8c1-ba56b9ca5453/rapport.md) · [digest](../sessions/4928f2bf-6f51-41ee-b8c1-ba56b9ca5453/digest.md)
-- `4b4881ed-d8b8-49cb-8ef2-2c793b054f41` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 18:04, 0.0 h) → [rapport](../sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md) · [digest](../sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md)
+- `4b4881ed-d8b8-49cb-8ef2-2c793b054f41` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 18:04, 0.3 h) → [rapport](../sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md) · [digest](../sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md)
 - `4e819b1d-ba38-464c-88f1-eaf09242cee4` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:08, 0.2 h) → [rapport](../sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/rapport.md) · [digest](../sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/digest.md)
 - `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Avancement des travaux sans FPGA (début 2026-12-14 17:27, 71.5 h) → [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md)
 - `5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:06, 0.2 h) → [rapport](../sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md) · [digest](../sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/digest.md)
@@ -67,13 +68,15 @@
 - `e00180d0-7a7e-4760-bc6a-d7679efb196e` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:23, 0.2 h) → [rapport](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) · [digest](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md)
 - `e415f9c2-41f4-47d1-a058-ef506b84ea4d` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:53, 0.1 h) → [rapport](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/rapport.md) · [digest](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/digest.md)
 - `e5c70c44-de6b-4436-95af-2f42441f632b` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:42, 0.2 h) → [rapport](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) · [digest](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/digest.md)
-- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 34.4 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 34.7 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
 - `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.4 h) → [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/rapport-interlingua-audit.md](../../reports/rapport-interlingua-audit.md)
+- [reports/rapport-interlingua-corpus.md](../../reports/rapport-interlingua-corpus.md)
 - [reports/rapport-interlingua-modele.md](../../reports/rapport-interlingua-modele.md)
+- [reports/rapport-interlingua-panini-hub.md](../../reports/rapport-interlingua-panini-hub.md)
 - [reports/rapport-interlingua-parcours.md](../../reports/rapport-interlingua-parcours.md)
 - [reports/rapport-interlingua-porte.md](../../reports/rapport-interlingua-porte.md)
 - [reports/rapport-interlingua-synthese.md](../../reports/rapport-interlingua-synthese.md)

@@ -357,3 +357,722 @@ tools/tests/interactions/test_corpus_interlingua.py:31:        t1 = CI.t
 … [1125 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Extraction des docstrings C3c pertinentes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '260,360p' tools/interactions/corpus_interlingua.py && echo ==== && sed -n '480,640p' tools/interactions/corpus_interlingua.py", "description": "Lire bruit sémantique et actions stratifiées"}`
+
+  ```
+"""Bruit réaliste contrôlé : synonymes + casse/espaces/ponctuation."""
+    t = _synonymes_texte(texte, classe, rng)
+    t = _bruiter_texte(t, rng)
+    if rng.random() < 0.5:
+        t = t + rng.choice([" ;", " .", " !"])
+    return t
+
+
+def corpus_semantique_bruite(n: int = 60, seed: int = 0) -> dict:
+    """Variantes bruitées supplémentaires du corpus sémantique, gold conservé, 5 folds."""
+    cs = corpus_semantique(n, seed)
+    formats = cs["formats"]
+    docs_base = cs["documents"]
+    rng = random.Random(seed * 104729 + 37)
+    variantes = []
+    for i, dbase in enumerate(docs_base):
+        classe = dbase["classe"]
+        corps = dbase["corps"]
+        bruite = {
+            "type": "document",
+            "titre": _bruiter_texte_ambigu(corps["titre"], classe, rng),
+            "paragraphes": [_bruiter_texte_ambigu(p, classe, rng)
+                            for p in corps["paragraphes"]],
+            "liste": [_bruiter_texte_ambigu(x, classe, rng) for x in corps["liste"]],
+        }
+        surfaces = {}
+        for fid in formats:
+            r = F.rendre(bruite, fid, langue="fr")
+            if not r["ok"]:
+                raise RuntimeError(f"rendu ambigu impossible {fid} 
+… [12260 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '640,850p' tools/interactions/corpus_interlingua.py", "description": "Lire actions bruitées et traces"}`
+
+  ```
+"base_id": e["id"], "type": genre, "surface": surface,
+                "format": e["format"], "gold_conserve": conserve,
+                "action": gold_v[0] if ok else None,
+                "capacite": gold_v[1] if ok else None,
+                "params": gold_v[2] if ok else None,
+            })
+    negatifs = dict(ca["negatifs"])
+    r_inconnue = A.interpreter("voler case:0", "commande-console")
+    negatifs["synonyme_inconnu"] = bool(
+        not r_inconnue["ok"]
+        and r_inconnue.get("refus", {}).get("code") == "ACTION_INCONNUE")
+    r_casse = A.interpreter("j0uer case:0", "commande-console")
+    negatifs["surface_cassee"] = bool(
+        not r_casse["ok"]
+        and r_casse.get("refus", {}).get("code") == "ACTION_INCONNUE")
+    gold_conserve = all(v["gold_conserve"] for v in variantes)
+    par_type = {t: sum(1 for v in variantes if v["type"] == t)
+                for t in ("synonyme", "surface")}
+    return {
+        "schema": "drave.corpus.interlingua.ambiguite.actions", "version": 1,
+        "n_base": len(ca["exemples"]), "n_variantes": len(variantes),
+        "tailles": {"variantes": len(variantes), "par_type": par_type,
+                    "par_format": {f: sum(1 for 
+… [8529 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '100,210p' tools/tests/interactions/test_corpus_interlingua.py", "description": "Lire tests C3c pour formats attendus"}`
+
+  ```
+self.assertTrue(all(m["controles"].values()), m["controles"])
+        self.assertEqual(m["semantique"]["n_surfaces_total"], 1080)
+        self.assertEqual(m["actions"]["n_surfaces"], 36)
+        self.assertEqual(m["traces"]["n"], 60)
+        self.assertGreater(m["temps_s"], 0.0)
+
+    def test_actions_stratifiees_disjointes_toutes_actions(self):
+        e1 = CI.exemples_actions_stratifies()
+        e2 = CI.exemples_actions_stratifies()
+        self.assertEqual(e1, e2)
+        self.assertEqual(e1["n_actions"], 12)
+        self.assertEqual(e1["n_exemples"], 84)
+        for split in ("train", "dev", "test"):
+            self.assertEqual(e1["splits"][split], list(range(12)))
+            self.assertEqual(e1["tailles"]["par_split"][split], 28)
+        self.assertEqual(e1["fuite"], 0)
+        self.assertEqual(e1["fuite_ids"], 0)
+        self.assertEqual(e1["doublons"], 0)
+        self.assertTrue(e1["disjoints"])
+        cles = {s: {(e["surface"], e["format"]) for e in e1["exemples"]
+                    if e["split"] == s} for s in ("train", "dev", "test")}
+        self.assertFalse(cles["train"] & cles["dev"])
+        self.assertFalse(cles["train"] & cles["test"])
+        self.assertFalse(c
+… [4499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des constantes, API actions et sondes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,115p' tools/interactions/corpus_interlingua.py && grep -n \"ACTES_TRACE\\|def _label_action\\|def _variante_surface\\|SPLITS_ACTIONS\" tools/interactions/corpus_interlingua.py | head -20", "description": "Lire constantes et … [17 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""corpus_interlingua.py — C3b : corpus/gold interlingua (sémantique, actions, traces).
+
+Trois corpus synthétiques déterministes construits par le code, sans réseau ni dépendance :
+
+1. `corpus_semantique(n=60, seed=0)` : documents neutres à 3 classes lexicales, rendus
+   dans les 6 formats (`formats.rendre`), variantes bruitées contrôlées (casse, espaces,
+   ponctuation, seed), labels `{type, classe}`, 5 folds disjoints par document.
+2. `corpus_actions()` : 12 actions canoniques × 3 surfaces (`actions._surfaces`), exemples
+   `{capacite, action, surface, format, params, neutre}`, split déterministe par action
+   (8/2/2), contrôles négatifs (action inconnue, paramètres invalides, surface corrompue).
+   Gold minimal : `{capacite, params}` ; **T15/B13 absents** (limite déclarée).
+3. `traces_interaction(n=60)` : traces déterministes via `interaction.Session`
+   (demande → clarification/confirmation → exécution/refus/annulation) ; événements
+   rejouables par `interaction.rejouer`, rejeu identique et rejeu altéré différent ;
+   couverture des 6 actes (demande, clarification, confirmation, exécution, refus,
+   annulation), familles équilibrées.
+4. `exemples_actions
+… [4657 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def interpreter\\|def sonde\\|def _surfaces\\|FORMATS_ACTION\\|def _actions_mesure\\|def charger_capacites\" tools/interactions/actions.py tools/interactions/sondes.py && sed -n '1,90p' tools/interactions/sondes.py", "descr … [38 caractères tronqués]`
+
+  ```
+tools/interactions/actions.py:36:FORMATS_ACTION = ("commande-console", "requete-http", "evenement-ui")
+tools/interactions/actions.py:53:def charger_capacites() -> list[dict]:
+tools/interactions/actions.py:261:def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
+tools/interactions/actions.py:335:def _actions_mesure() -> list[dict]:
+tools/interactions/actions.py:357:def _surfaces(action: dict) -> dict[str, str]:
+tools/interactions/actions.py:414:        "formats": list(FORMATS_ACTION),
+tools/interactions/actions.py:463:          f"{len(FORMATS_ACTION)} surfaces, parité et refus nommés")
+tools/interactions/sondes.py:84:def sonde(exemples_train: Iterable[tuple[object, str]],
+"""sondes.py — les sondes déterministes du programme I (neutralité et informativité).
+
+Une sonde est un **petit classifieur** sans dépendance : un Naïve Bayes multinomial à lissage
+de Laplace sur des comptages de mots. Elle répond à deux questions distinctes :
+
+- **sonde de format** : le corps permet-il de prédire le format de surface ? Elle doit
+  **échouer** (taux de hasard) — sinon le format fuit dans le corps ;
+- **sonde de classe** : le corps permet-il de prédire la classe du sens
+… [3191 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_interlingua as C\nfrom tools.interactions import actions as A\neas=C.exemples_actions_stratifies()\nprint(eas['tailles'], eas['splits'])\nprint(eas['exemples'][0].keys())\nprint … [741 caractères tronqués]`
+
+  ```
+{'exemples': 84, 'par_split': {'train': 28, 'dev': 28, 'test': 28}, 'par_action': {'0': 6, '1': 6, '2': 6, '3': 6, '4': 6, '5': 6, '6': 6, '7': 6, '8': 9, '9': 9, '10': 9, '11': 9}, 'par_format': {'commande-console': 28, 'requete-http': 28, 'evenement-ui': 28}, 'par_variante': {'base': 36, 'surface': 36, 'params': 12}} {'train': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'dev': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], 'test': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+dict_keys(['id', 'index_action', 'split', 'variante', 'surface', 'format', 'capacite', 'action', 'params', 'neutre', 'confirmation'])
+{'domaine': 'morpion', 'verbe': 'jouer', 'cible': 'case:0'} morpion.jouer
+train base commande-console 'jouer case:0' {'domaine': 'morpion', 'verbe': 'jouer', 'cible': 'case:0'} morpion.jouer
+train surface commande-console 'JOUER  case:0' {'domaine': 'morpion', 'verbe': 'jouer', 'cible': 'case:0'} morpion.jouer
+dev base requete-http '{"cible": "case:0", "domaine": "morpion", "parametres": {}, "verbe":  {'domaine': 'morpion', 'verbe': 'jouer', 'cible': 'case:0'} morpion.jouer
+dev surface requete-http '{"verbe":"jouer","parametres":{},"domaine":"morpion","cible":"case:0" {'domaine': 'morpion', 'v
+… [1737 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype chiffres A/B bruit, stratifié et politique 60
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport time\nfrom tools.interactions import corpus_interlingua as C\nfrom tools.interactions import actions as A\nfrom tools.interactions import modele_interlingua as M\nfrom tools.interactions import formats as F\n … [3419 caractères tronqués]`
+
+  ```
+fold 0 clean 1.0 bruite 1.0 NB clean 1.0 NB bruite 1.0
+fold 1 clean 1.0 bruite 1.0 NB clean 1.0 NB bruite 1.0
+fold 2 clean 1.0 bruite 1.0 NB clean 1.0 NB bruite 1.0
+fold 3 clean 1.0 bruite 1.0 NB clean 1.0 NB bruite 1.0
+fold 4 clean 1.0 bruite 1.0 NB clean 1.0 NB bruite 1.0
+time noise seed0 0.713
+actions uniques 9
+capacite acc [1.0, 1.0, 1.0] n_classes 3
+action acc [0.7857, 0.7857, 0.7857] n_classes 9
+time strat 0.12
+policy NB 0.7
+Counter({'execution': 8, 'confirmation': 8, 'clarification': 8, 'refus': 8, 'annulation': 8}) Counter({'execution': 4, 'confirmation': 4, 'clarification': 4, 'refus': 4, 'annulation': 4})
+numpy 0.7
+numpy 0.7
+numpy 0.7
+time pol 0.124
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des 12 actions et de l'écart 9/12 labels
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '440,480p' tools/interactions/corpus_interlingua.py && python3 - <<'PY'\nfrom tools.interactions import actions as A, corpus_interlingua as C\nacts=A._actions_mesure()\nfor i,a in enumerate(acts):\n    print(i,a)\neas=C.exempl … [293 caractères tronqués]`
+
+  ```
+f: sum(1 for e in exemples if e["format"] == f) for f in A.FORMATS_ACTION},
+            "par_split": {s: sum(1 for e in exemples if e["split"] == s)
+                          for s in ("train", "dev", "test")}},
+    }
+
+
+def _variante_surface(surface: str, fid: str) -> str:
+    """Variante de surface sémantiquement équivalente (casse/espaces/ordre JSON)."""
+    if fid == "commande-console":
+        jetons = shlex.split(surface)
+        if jetons:
+            jetons[0] = jetons[0].upper()
+        variante = "  ".join(shlex.quote(j) for j in jetons)
+        if variante == surface:
+            variante = " " + surface + " "
+        return variante
+    obj = json.loads(surface)
+    inverse = {k: obj[k] for k in reversed(list(obj))}
+    variante = json.dumps(inverse, ensure_ascii=False, separators=(",", ":"))
+    if variante == surface:
+        variante = json.dumps(inverse, ensure_ascii=False, indent=1)
+    return variante
+
+
+def _label_action(r: dict) -> dict:
+    return {"domaine": r["corps"]["domaine"], "verbe": r["corps"]["verbe"],
+            "cible": r["corps"]["cible"]}
+
+
+def _params_variante(act: dict, params: dict, k: int) -> dict | None:
+    """Variante valide de paramètres (te
+… [3498 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\neas=C.exemples_actions_stratifies(); ex=eas['exemples']\ntr=[e for e in ex if e['split']=='train']; dev=[e for e in ex if e['split']== … [1091 caractères tronqués]`
+
+  ```
+action_dict9 classes 9 acc 0.7857
+ confusion [('morpion:jouer:case:0', 'morpion:jouer:case:8'), ('morpion:jouer:case:0', 'morpion:jouer:case:8'), ('morpion:jouer:case:2', 'morpion:jouer:case:8'), ('morpion:jouer:case:2', 'morpion:jouer:case:8'), ('maths:calculer:formule:2^2+3*2', 'maths:calculer:formule:2^3'), ('maths:calculer:formule:2^2+3*2', 'maths:calculer:formule:2^3')]
+index_action12 classes 12 acc 0.6071
+ confusion [('0', '2'), ('0', '2'), ('1', '0'), ('1', '0'), ('3', '2'), ('3', '2'), ('6', '5'), ('6', '5'), ('9', '11'), ('9', '11')]
+--- features size 3 [('jouer', 1), ('case', 1), ('0', 1)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des surfaces d'actions et features
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\neas=C.exemples_actions_stratifies()\nseen=set()\nfor e in eas['exemples']:\n    if e['index_action'] in (0,8) and e['variante']=='base … [394 caractères tronqués]`
+
+  ```
+train commande-console jouer case:0
+ tokens {'jouer': 1, 'case': 1, '0': 1}
+dev requete-http {"cible": "case:0", "domaine": "morpion", "parametres": {}, "verbe": "jouer"}
+ tokens {'cible': 1, 'case': 1, '0': 1, 'domaine': 1, 'morpion': 1, 'parametres': 1, 'verbe': 1, 'jouer': 1}
+test evenement-ui {"cible": "case:0", "domaine": "morpion", "evenement": "action", "parametres": {}, "verbe": "jouer"}
+ tokens {'cible': 1, 'case': 1, '0': 1, 'domaine': 1, 'morpion': 1, 'evenement': 1, 'action': 1, 'parametres': 1, 'verbe': 1, 'jouer': 1}
+dev commande-console traduire texte texte='Le chat dort.' de=fr vers=en
+ tokens {'traduire': 1, 'texte': 2, 'le': 1, 'chat': 1, 'dort': 1, 'de': 1, 'fr': 1, 'vers': 1, 'en': 1}
+test requete-http {"cible": "texte", "domaine": "traduction", "parametres": {"de": "fr", "texte": "Le chat dort.", "vers": "en"}, "verbe": "traduire"}
+ tokens {'cible': 1, 'texte': 2, 'domaine': 1, 'traduction': 1, 'parametres': 1, 'de': 1, 'fr': 1, 'le': 1, 'chat': 1, 'dort': 1, 'vers': 1, 'en': 1, 'verbe': 1, 'traduire': 1}
+train evenement-ui {"cible": "texte", "domaine": "traduction", "evenement": "action", "parametres": {"de": "fr", "texte": "Le chat dort.", "vers": "en"}, "ver
+… [324 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Tester features neutres filtrées pour actions
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\neas=C.exemples_actions_stratifies(); ex=eas['exemples']\ntr=[e for e in ex if e['split']=='train']; dev=[e for e in ex if … [1448 caractères tronqués]`
+
+  ```
+filt action9 [0.7857, 0.7857, 0.7857] nfeat 3
+filt index12 [0.6071, 0.6071, 0.6071] nfeat 3
+filt capacite [1.0, 1.0, 1.0] nfeat 3
+sample {'case': 1, '0': 1, 'domaine': 1, 'morpion': 1, 'evenement': 1, 'action': 1, 'parametres': 1, 'verbe': 1, 'jouer': 1}
+vals action9 [0.5714, 0.5, 0.5714] nfeat 3
+vals index12 [0.5714, 0.5, 0.5714] nfeat 3
+vals capacite [1.0, 1.0, 1.0] nfeat 3
+sample {'morpion': 1, 'action': 1, 'jouer': 1}
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype acte final et contrôles politique 60
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\nfrom tools.interactions.sondes import sonde\nti=C.traces_interaction(60); traces=ti['traces']; coup=int(len(traces)*2/3)\ntr=traces[:c … [886 caractères tronqués]`
+
+  ```
+famille Counter({'execution': 8, 'confirmation': 8, 'clarification': 8, 'refus': 8, 'annulation': 8}) Counter({'execution': 4, 'confirmation': 4, 'clarification': 4, 'refus': 4, 'annulation': 4})
+ NB 0.7
+ numpy 0.7
+ numpy 0.7
+ numpy 0.7
+ maj execution 0.2
+acte_final Counter({'execution': 24, 'refus': 8, 'annulation': 8}) Counter({'execution': 12, 'refus': 4, 'annulation': 4})
+ NB 0.55
+ numpy 0.7
+ numpy 0.7
+ numpy 0.7
+ maj execution 0.6
+  ```
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Merci de finaliser vite : applique C4c directement dans modele_interlingua.py + test + rapport/JSON (interpréteur sur exemples_actions_stratifies, encodeur sur corpus_semantique_bruite, politique sur traces n=60, contrôles/A/B), lance le test + porte, puis rends compte ≤7 lignes. Ne continue pas d'explorer.
+
+### 🤖 Assistant
+
+⏵ Application des enrichissements C4c au module principal
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "def features_action(surface: str) -> dict[str, int]:\n    \"\"\"Sac de mots de la surface d'action : jamais le format, jamais la capacité gold.\"\"\"\n    return features_texte(su … [3607 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "    def predire_acte(self, evenement: dict) -> dict:\n        self.modele._exige()\n        features = features_evenement(evenement)\n        res = _predire_abstention(self.modele … [1003 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout encodeur bruité, interpréteur stratifié et politique 60
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "def evaluer_decodeur(n: int = 60, seed: int = 0) -> dict:", "new_string": "def _evaluer_encodeur_bruite_seed(seed: int, n: int = 60) -> dict:\n    \"\"\"Encodeur C4 : entraîné sur … [6368 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "def evaluer_politique(seeds: tuple[int, ...] = (0, 1), n_traces: int = 30) -> dict:", "new_string": "def _label_action_semantique(action: dict) -> str:\n    return f\"{action.get( … [10677 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la politique pour enrichissement ciblé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def evaluer_politique\\|def mesurer\" tools/interactions/modele_interlingua.py && sed -n '1010,1185p' tools/interactions/modele_interlingua.py", "description": "Afficher politique courante"}`
+
+  ```
+981:def evaluer_politique(seeds: tuple[int, ...] = (0, 1, 2), n_traces: int = 60) -> dict:
+1062:def mesurer(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60,
+            except Refus as exc:
+                if exc.code != "HORS_DOMAINE":
+                    raise
+                refuses += 1
+                preds.append("__refus__")
+        refus = {}
+        try:
+            pol.predire_acte({"type": "demande", "surface": "xyzzy plugh quux"})
+            refus["hors_domaine"] = False
+        except Refus as exc:
+            refus["hors_domaine"] = exc.code == "HORS_DOMAINE"
+        try:
+            PolitiqueInteraction().predire_acte(test[0]["evenements"][0])
+            refus["non_entraine"] = False
+        except Refus as exc:
+            refus["non_entraine"] = exc.code == "PORT_NON_ENTRAINE"
+        # contrôle : étiquettes permutées cycliquement
+        classes = sorted(set(y_tr))
+        tourne = {classes[i]: classes[(i + 1) % len(classes)] for i in range(len(classes))}
+        pol_perm = PolitiqueInteraction(seed=seed)
+        pol_perm.fit(f_tr, [tourne[y] for y in y_tr])
+        perm_acc = _exactitude(y_te, [pol_perm.classes[i]
+                                      for i in 
+… [6111 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '981,1015p' tools/interactions/modele_interlingua.py", "description": "Voir début evaluer_politique"}`
+
+  ```
+def evaluer_politique(seeds: tuple[int, ...] = (0, 1, 2), n_traces: int = 60) -> dict:
+    ti = C.traces_interaction(n_traces)
+    traces = ti["traces"]
+    coupure = int(len(traces) * 2 / 3)  # split temporel 20/10 pour n=30
+    train = traces[:coupure]
+    test = traces[coupure:]
+    f_tr = [features_evenement(t["evenements"][0]) for t in train]
+    y_tr = [t["famille"] for t in train]
+    f_te = [features_evenement(t["evenements"][0]) for t in test]
+    y_te = [t["famille"] for t in test]
+    ids_tr = {t["id"] for t in train}
+    ids_te = {t["id"] for t in test}
+    # majorité
+    compte: dict[str, int] = {}
+    for y in y_tr:
+        compte[y] = compte.get(y, 0) + 1
+    majorite = sorted(compte.items(), key=lambda kv: (-kv[1], kv[0]))[0][0]
+    maj_acc = _exactitude(y_te, [majorite] * len(y_te))
+    nb = sonde(list(zip(f_tr, y_tr)), list(zip(f_te, y_te)), lambda x: x)
+    par_seed = []
+    for seed in seeds:
+        pol = PolitiqueInteraction(seed=seed)
+        pol.fit(f_tr, y_tr)
+        preds, refuses, confs = [], 0, []
+        for t in test:
+            try:
+                r = pol.predire_acte(t["evenements"][0])
+                preds.append(r["acte"])
+                confs
+… [219 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "def evaluer_politique(seeds: tuple[int, ...] = (0, 1, 2), n_traces: int = 60) -> dict:\n    ti = C.traces_interaction(n_traces)\n    traces = ti[\"traces\"]\n    coupure = int(len … [20503 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "        e, d, i, po = m[\"encodeur\"], m[\"decodeur\"], m[\"interpreteur\"], m[\"politique\"]\n        print(f\"  encodeur : test {e['test']} vs NB {e['classique_test']}\"\n       … [2249 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Test initial du module enrichi et vérification des chiffres
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/maischange/mais change/' tools/interactions/modele_interlingua.py && python3 - <<'PY'\nimport time, json\nfrom tools.interactions import modele_interlingua as M\nt0=time.perf_counter(); m=M.mesurer(seeds=(0,1)); print('temp … [1070 caractères tronqués]`
+
+  ```
+temps 3.803
+controles {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': False}
+neg {"fuite_train_test": 0, "etiquettes_permutees": 0.0, "chute_etiquettes_permutees": 1.0, "corpus_permute": 0.325, "chute_corpus_permute": 0.675, "invariance_format": 1.0, "modele_non_entraine_refuse": true, "surface_corrompue_hors_domaine_refuse": true, "aucun_acces_labels_features": false, "determinisme_encodeur": true, "determinisme_decodeur": true, "bruite_gold_conserve": true, "bruite_fuite_zero": true, "bruite_etiquettes_permutees_chutent": true, "stratifie_fuite_zero": true, "stratifie_etiquettes_permutees_chutent": true, "politique_temporel_disjoint": true}
+bruite {'seeds': [0, 1], 'n_docs': 60, 'n_formats': 6, 'n_exemples_par_seed': 360, 'source': 'C3c corpus_semantique_bruite (variantes bruitées, gold conservé)', 'propre_test': 1.0, 'bruite_test': 1.0, 'chute_bruite': 0.0, 'robustesse': 1.0, 'nb_propre_test': 1.0, 'nb_bruite_test': 1.0, 'delta_numpy_moins_nb_bruite': 0.0, 'etiquettes_permutees': 0.0, 'chute_etiquettes_permutees': 1.0, 'fuite': 0, 'gold_conserve': True, 'controles': {'fuite_zero': True, 'gold_conser
+… [2278 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostiquer le contrôle labels absents
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import modele_interlingua as M, corpus_interlingua as C\nenc=M.evaluer_encodeur((0,),60)\nprint('enc', all(p['refus']['labels_absents_features'] for p in enc['par_seed']))\neb=M.evaluer_encod … [770 caractères tronqués]`
+
+  ```
+enc True
+eb True
+act True [True]
+as True
+pol False
+intersection trace-01 confirmation {'type': 'demande', 'surface': '{"cible": "texte", "domaine": "traduction", "parametres": {"de": "fr", "texte": "Le chat dort.", "vers": "en"}, "verbe": "traduire"}', 'format': 'requete-http'} {'cible'}
+  ```
+
+### 🤖 Assistant
+
+⏵ Filtrage A1 des features d'événement de politique
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "def features_evenement(evenement: dict) -> dict[str, int]:\n    \"\"\"Features neutres du premier événement (surface ou candidats), sans type/label.\"\"\"\n    if \"surface\" in e … [646 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def features_evenement\" -A 8 tools/interactions/modele_interlingua.py", "description": "Relire features_evenement"}`
+
+  ```
+340:def features_evenement(evenement: dict) -> dict[str, int]:
+341-    """Features neutres du premier événement (surface ou candidats), sans type/label."""
+342-    if "surface" in evenement:
+343-        return features_texte(evenement["surface"])
+344-    if "candidats" in evenement:
+345-        return _features_sans_metadonnees(evenement["candidats"])
+346-    return _features_sans_metadonnees(evenement)
+347-
+348-
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "offset": 338, "limit": 12}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py</path>
+<type>file</type>
+<content>
+338: # --------------------------------------------------------------------------- 4. politique
+339: 
+340: def features_evenement(evenement: dict) -> dict[str, int]:
+341:     """Features neutres du premier événement (surface ou candidats), sans type/label."""
+342:     if "surface" in evenement:
+343:         return features_texte(evenement["surface"])
+344:     if "candidats" in evenement:
+345:         return _features_sans_metadonnees(evenement["candidats"])
+346:     return _features_sans_metadonnees(evenement)
+347: 
+348: 
+349: class PolitiqueInteraction:
+
+(Showing lines 338-349 of 1266. Use offset=350 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py", "old_string": "def features_evenement(evenement: dict) -> dict[str, int]:\n    \"\"\"Features neutres du premier événement (surface ou candidats), sans type/label.\"\"\"\n    if \"surface\" in e … [646 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification rapide après filtre A1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport time\nfrom tools.interactions import modele_interlingua as M\nt0=time.perf_counter(); m=M.mesurer(seeds=(0,1,2)); print('temps', m['temps_s'], round(time.perf_counter()-t0,3))\nprint('controles', m['controles … [1061 caractères tronqués]`
+
+  ```
+temps 5.2622 5.262
+controles {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True}
+neg all bool True
+pol {'n_traces': 60, 'n_train': 40, 'n_test': 20, 'majoritaire_test': 0.2, 'classique_test': 0.7, 'numpy_test': 0.65, 'etiquettes_permutees': 0.0, 'chute_etiquettes_permutees': 0.65, 'tailles_par_famille': {'execution': 12, 'confirmation': 12, 'clarification': 12, 'refus': 12, 'annulation': 12}, 'tailles_par_famille_test': {'execution': 4, 'confirmation': 4, 'clarification': 4, 'refus': 4, 'annulation': 4}, 'controles': {'temporel_disjoint': True, 'familles_equilibrees': True, 'actes_6_couverts': True, 'rejeu_identique': True, 'rejeu_altere_different': True, 'etiquettes_permutees_chutent': True, 'refus': True, 'labels_absents_features': True}}
+acte_final {'n_classes': 3, 'majoritaire_test': 0.6, 'classique_test': 0.55, 'numpy_test': 0.7, 'delta_numpy_moins_classique': 0.15, 'delta_numpy_moins_majoritaire': 0.1, 'etiquettes_permutees': 0.15, 'seeds': [0, 1, 2]}
+enc_b {'propre_test': 1.0, 'bruite_test': 1.0, 'chute_bruite': 0.0, 'robustesse': 1.0, 'nb_propre_test': 1.0, 'nb_bruite_test': 1.0, 'delta_numpy
+… [607 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout des nouveaux tests C4c
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py", "old_string": "    def test_mesure_structure_controles_json_strict(self) -> None:\n        m = M.mesurer(seeds=(0,))\n        self.assertEqual(m[\"schema\"], \"drave.mesure.interlingu … [9299 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Optimiser le test CLI avec mock de mesure
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py", "old_string": "    def test_controles_transverses_cli_mesure_json_strict(self) -> None:\n        import pathlib\n        import tempfile\n        m = M.mesurer(seeds=(0,))\n        fo … [3019 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_modele_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des tests unitaires du module
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_modele_interlingua -v", "description": "Exécuter les tests du modèle Interlingua"}`
+
+  ```
+encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  encodeur bruité : propre 1.0 → bruité 1.0 (chute 0.0) · NB bruité 1.0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  interpréteur stratifié : capacité 1.0 vs classique 1.0 · action_sem 0.7857 vs 1.0 · action_12 0.6071
+  politique : numpy 0.65 vs NB 0.7 · majoritaire 0.2 · acte_final 0.7 (NB 0.55, maj 0.6)
+  contrôles : {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True} · temps 2.0052s
+[stderr]
+test_aucun_acces_labels_par_feature (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_aucun_acces_labels_par_feature) ... ok
+test_controles_transverses_cli_mesure_json_strict (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_controles_transverses_cli_mesure_json_strict) ... ok
+test_decodeur_fidelite_determinisme (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_decodeur_fidelite_determinisme) ... ok
+test_encodeur_bruite_robustesse_et_controles (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.
+… [1457 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du JSON de mesure et rédaction du rapport
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interactions.modele_interlingua --mesure reports/interlingua-modele-natif.json && python3 - <<'PY'\nimport json\nm=json.load(open('reports/interlingua-modele-natif.json'))\nprint('temps', m['temps_s'])\nprint('contro … [1285 caractères tronqués]`
+
+  ```
+encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  encodeur bruité : propre 1.0 → bruité 1.0 (chute 0.0) · NB bruité 1.0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  interpréteur stratifié : capacité 1.0 vs classique 1.0 · action_sem 0.7857 vs 1.0 · action_12 0.6071
+  politique : numpy 0.65 vs NB 0.7 · majoritaire 0.2 · acte_final 0.7 (NB 0.55, maj 0.6)
+  contrôles : {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True} · temps 5.194s
+temps 5.194
+controls {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True}
+eb {'propre_test': 1.0, 'bruite_test': 1.0, 'chute_bruite': 0.0, 'robustesse': 1.0, 'nb_propre_test': 1.0, 'nb_bruite_test': 1.0, 'delta_numpy_moins_nb_bruite': 0.0, 'etiquettes_permutees': 0.0, 'chute_etiquettes_permutees': 1.0, 'fuite': 0, 'gold_conserve': True}
+st capacite {'n_classes': 3, 'numpy_test': 1.0, 'classique_test': 1.0, 'delta_numpy_moins_classique': 0.0, 'etiquettes_permutees': 0.0, 'chute_etiquettes_permutees': 1.0, 'refus_test_moyen':
+… [3375 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport C4c
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md", "content": "# C4c — baseline modèle natif Interlingua enrichie\n\n**Verdict court** : encodeur robuste au bruit (propre 1,0 → bruité 1,0, chute 0,0, égalité NB) ;\ninterpréteur stratifié : ca … [7401 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md": file has not been read — read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md", "limit": 5}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md</path>
+<type>file</type>
+<content>
+1: # C4 — baseline modèle natif sur l'interlingua
+2: 
+3: **Verdict court** : encodeur 1,0 (égalité avec Naïve Bayes, plafond du corpus jouet) ; décodeur
+4: symbolique 360/360 fidèle ; interpréteur d'action **négatif structurel** (0,0 vs 1,0 classique) ;
+5: politique **négatif face à Naïve Bayes** (0,5 vs 0,6, majoritaire 0,2). Tous les contrôles
+
+(Showing lines 1-5 of 68. Use offset=6 to continue.)
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md", "content": "# C4c — baseline modèle natif Interlingua enrichie\n\n**Verdict court** : encodeur robuste au bruit (propre 1,0 → bruité 1,0, chute 0,0, égalité NB) ;\ninterpréteur stratifié : ca … [7413 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time bash tools/porte-interlingua.sh", "description": "Lancer la porte Interlingua"}`
+
+  ```
+=== PORTE INTERLINGUA — CONFORMITÉ I-8 ===
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 79 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 10 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 79 tests, 9.47 s)
+[stderr]
+
+real	0m9,482s
+user	0m9,338s
+sys	0m0,217s
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des features, JSON et fichiers modifiés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && echo '--- diff stat cibles' && git diff --stat -- tools/interactions/modele_interlingua.py tools/tests/interactions/test_modele_interlingua.py reports/rapport-interlingua-modele-natif.md reports/interlingua-mode … [1007 caractères tronqués]`
+
+  ```
+M journal/README.md
+ M journal/sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md
+ M journal/sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M reports/interlingua-modele-natif.json
+ M reports/rapport-interlingua-modele-natif.md
+ M tools/interactions/modele_interlingua.py
+ M tools/tests/interactions/test_modele_interlingua.py
+--- diff stat cibles
+ reports/interlingua-modele-natif.json              | 802 ++++++++++++++++++++-
+ reports/rapport-interlingua-modele-natif.md        | 140 ++--
+ tools/interactions/modele_interlingua.py           | 519 ++++++++++++-
+ .../tests/interactions/test_modele_interlingua.py  | 117 +++
+ 4 files changed, 1469 insertions(+), 109 deletions(-)
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_interlingua.py", line 115, in corpus_semantique
+    docs = CI.documents_formats_robustes(n)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/corpus_
+… [219 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-vérifier les tokens interdits avec un corpus valide
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\ncs=C.corpus_semantique(60,0)\nf=M.features_surface(cs['documents'][0]['surfaces']['markdown'],'markdown')\nprint('doc tok … [821 caractères tronqués]`
+
+  ```
+doc tokens interdits {'type'}
+keys sample ['0', 'alpha', 'beta', 'delta', 'document', 'epsilon', 'gamma', 'liste', 'paragraphes', 'titre', 'type', 'zeta']
+action tokens interdits set()
+event tokens interdits {'capacite'}
+json strict relu ok, temps 5.194 controles True
+  ```
+
+### 🤖 Assistant
+
+⏵ Localiser le token capacité dans les features d'événement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_interlingua as C, modele_interlingua as M\nti=C.traces_interaction(60)\nfor t in ti['traces']:\n    ev=t['evenements'][0]\n    f=M.features_evenement(ev)\n    if 'capacite' in f … [153 caractères tronqués]`
+
+  ```
+trace-02 clarification dict_keys(['type', 'candidats'])
+{'type': 'demande', 'candidats': [{'schema': 'drave.action', 'version': 1, 'operation': 'interpreter', 'ok': True, 'format': 'commande-console', 'surface': 'jouer case:0', 'corps': {'domaine': 'morpion', 'nature': 'action', 'verbe': 'jouer', 'cible': 'case:0', 'parametres': {}}, 'annotation': {'format': 'commande-console', 'source': 'codec-action', 'confiance': 1.0, 'langue': 'und', 'surface_sha256': '8256beaf393d8e83d0b0224f047b76ce81b1b1b92e3120d9288b6cca8b2d4802'}, 'empreinte': 'c68c8a442af002ef4fb5d7d379418567dde2e4260c79cfe26224b11a79106e6d', 'candidats': [], 'refus': None, 'trace': [{'et
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import corpus_interlingua as C\nti=C.traces_interaction(60)\nev=ti['traces'][2]['evenements'][0]\ndef find(x, path=''):\n    if isinstance(x,dict):\n        for k,v in x.items():\n            … [349 caractères tronqués]`
+
+  ```
+VAL .candidats[0].trace[1].etape 'capacite'
+KEY .candidats[0].capacite 'morpion.jouer'
+VAL .candidats[1].trace[1].etape 'capacite'
+KEY .candidats[1].capacite 'maths.calculer'
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage métadonnées sur features d'événement candidats
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/modele_interlingua.py')\ns=p.read_text()\nold='''def features_evenement(evenement: dict) -> dict[str, int]:\n    \"\"\"Features neutres du premier événement (surf … [1607 caractères tronqués]`
+
+  ```
+event tokens interdits set()
+pol 0.65 0.2 0.7 0.0 0.7 0.55 0.6 True {'temporel_disjoint': True, 'familles_equilibrees': True, 'actes_6_couverts': True, 'rejeu_identique': True, 'rejeu_altere_different': True, 'etiquettes_permutees_chutent': True, 'refus': True, 'labels_absents_features': True}
+  ```
+
+### 🤖 Assistant
+
+⏵ Corriger la nuance A1 du rapport et régénérer JSON/tests/porte
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md", "old_string": "- Features **neutres** : sac de mots `sondes.features_texte/aplatir` ; filtres A1 conservés\n  (`_CLES_METADONNEES_INTERDITES`, `_CLES_FEATURES_INTERDITES`, exception `type=doc … [505 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interactions.modele_interlingua --mesure reports/interlingua-modele-natif.json >/tmp/c4c_cli.txt && cat /tmp/c4c_cli.txt && time python3 -m unittest tools.tests.interactions.test_modele_interlingua -v >/tmp/c4c_tests … [158 caractères tronqués]`

@@ -7,8 +7,8 @@
   2
  ],
  "dispositif": {
-  "corpus": "C3 corpus_interlingua (corpus_semantique n=60 × 6 formats, corpus_actions 12×3, traces_interaction n=30)",
-  "features": "sac de mots neutre (sondes.features_texte/aplatir) ; jamais de méta-format",
+  "corpus": "C3c corpus_interlingua (corpus_semantique n=60 × 6 formats, corpus_semantique_bruite n=60 × 6, exemples_actions_stratifies 84 (28/28/28, 12 actions), corpus_actions 12×3, traces_interaction n=60, 5 familles/6 actes)",
+  "features": "sac de mots neutre (sondes.features_texte/aplatir, filtres A1) ; jamais de méta-format ni de label",
   "modele": "régression softmax numpy (Adam pleine batch, L2, arrêt anticipé dev)",
   "decodeur": "baseline symbolique formats.rendre (aucune prétention neuronale)"
  },
@@ -149,6 +149,137 @@
    "refus": true
   }
  },
+ "encodeur_bruite": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "n_docs": 60,
+  "n_formats": 6,
+  "n_exemples_par_seed": 360,
+  "source": "C3c corpus_semantique_bruite (variantes bruitées, gold conservé)",
+  "propre_test": 1.0,
+  "bruite_test": 1.0,
+  "chute_bruite": 0.0,
+  "robustesse": 1.0,
+  "nb_propre_test": 1.0,
+  "nb_bruite_test": 1.0,
+  "delta_numpy_moins_nb_bruite": 0.0,
+  "etiquettes_permutees": 0.0,
+  "chute_etiquettes_permutees": 1.0,
+  "fuite": 0,
+  "gold_conserve": true,
+  "par_seed": [
+   {
+    "seed": 0,
+    "n_folds": 5,
+    "propre_test": 1.0,
+    "bruite_test": 1.0,
+    "chute_bruite": 0.0,
+    "robustesse": 1.0,
+    "nb_propre_test": 1.0,
+    "nb_bruite_test": 1.0,
+    "delta_numpy_moins_nb_bruite": 0.0,
+    "etiquettes_permutees": 0.0,
+    "chute_etiquettes_permutees": 1.0,
+    "fuite": 0,
+    "gold_conserve": true,
+    "determinisme": true,
+    "labels_absents_features": true,
+    "refus": {
+     "non_entraine": true,
+     "hors_domaine": true
+    },
+    "controles": {
+     "fuite_zero": true,
+     "gold_conserve": true,
+     "propre_reussit": true,
+     "bruite_reussit": true,
+     "robustesse_elevee": true,
+     "etiquettes_permutees_chutent": true,
+     "determinisme": true,
+     "labels_absents_features": true,
+     "refus": true
+    }
+   },
+   {
+    "seed": 1,
+    "n_folds": 5,
+    "propre_test": 1.0,
+    "bruite_test": 1.0,
+    "chute_bruite": 0.0,
+    "robustesse": 1.0,
+    "nb_propre_test": 1.0,
+    "nb_bruite_test": 1.0,
+    "delta_numpy_moins_nb_bruite": 0.0,
+    "etiquettes_permutees": 0.0,
+    "chute_etiquettes_permutees": 1.0,
+    "fuite": 0,
+    "gold_conserve": true,
+    "determinisme": true,
+    "labels_absents_features": true,
+    "refus": {
+     "non_entraine": true,
+     "hors_domaine": true
+    },
+    "controles": {
+     "fuite_zero": true,
+     "gold_conserve": true,
+     "propre_reussit": true,
+     "bruite_reussit": true,
+     "robustesse_elevee": true,
+     "etiquettes_permutees_chutent": true,
+     "determinisme": true,
+     "labels_absents_features": true,
+     "refus": true
+    }
+   },
+   {
+    "seed": 2,
+    "n_folds": 5,
+    "propre_test": 1.0,
+    "bruite_test": 1.0,
+    "chute_bruite": 0.0,
+    "robustesse": 1.0,
+    "nb_propre_test": 1.0,
+    "nb_bruite_test": 1.0,
+    "delta_numpy_moins_nb_bruite": 0.0,
+    "etiquettes_permutees": 0.0,
+    "chute_etiquettes_permutees": 1.0,
+    "fuite": 0,
+    "gold_conserve": true,
+    "determinisme": true,
+    "labels_absents_features": true,
+    "refus": {
+     "non_entraine": true,
+     "hors_domaine": true
+    },
+    "controles": {
+     "fuite_zero": true,
+     "gold_conserve": true,
+     "propre_reussit": true,
+     "bruite_reussit": true,
+     "robustesse_elevee": true,
+     "etiquettes_permutees_chutent": true,
+     "determinisme": true,
+     "labels_absents_features": true,
+     "refus": true
+    }
+   }
+  ],
+  "controles": {
+   "fuite_zero": true,
+   "gold_conserve": true,
+   "propre_reussit": true,
+   "bruite_reussit": true,
+   "robustesse_elevee": true,
+   "etiquettes_permutees_chutent": true,
+   "determinisme": true,
+   "labels_absents_features": true,
+   "refus": true
+  }
+ },
  "decodeur": {
   "n_objets": 60,
   "n_formats": 6,
@@ -249,17 +380,603 @@
    "aucun_acces_label": true
   }
  },
+ "interpreteur_stratifie": {
+  "source": "C3c exemples_actions_stratifies (84 exemples, 28/28/28, 12 actions vues)",
+  "n_actions_canoniques": 12,
+  "n_exemples": 84,
+  "n_train": 28,
+  "n_dev": 28,
+  "n_test": 28,
+  "splits": {
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "dev": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "test": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "split_disjoint_par_action": false,
+  "fuite": 0,
+  "capacite": {
+   "n_classes": 3,
+   "numpy_test": 1.0,
+   "classique_test": 1.0,
+   "delta_numpy_moins_classique": 0.0,
+   "refus_test_moyen": 0.0,
+   "etiquettes_permutees": 0.0,
+   "chute_etiquettes_permutees": 1.0,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "par_seed": [
+    {
+     "seed": 0,
+     "numpy_test": 1.0,
+     "refus_test": 0,
+     "confiance_moyenne": 0.9814,
+     "etiquettes_permutees": 0.0,
+     "chute_etiquettes_permutees": 1.0,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    },
+    {
+     "seed": 1,
+     "numpy_test": 1.0,
+     "refus_test": 0,
+     "confiance_moyenne": 0.9819,
+     "etiquettes_permutees": 0.0,
+     "chute_etiquettes_permutees": 1.0,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    },
+    {
+     "seed": 2,
+     "numpy_test": 1.0,
+     "refus_test": 0,
+     "confiance_moyenne": 0.9817,
+     "etiquettes_permutees": 0.0,
+     "chute_etiquettes_permutees": 1.0,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    }
+   ],
+   "controles": {
+    "refus": true,
+    "labels_absents_features": true,
+    "etiquettes_permutees_chutent": true,
+    "classique_reussit": true
+   }
+  },
+  "action_semantique": {
+   "n_classes": 9,
+   "numpy_test": 0.7857,
+   "classique_test": 1.0,
+   "delta_numpy_moins_classique": -0.2143,
+   "refus_test_moyen": 8.0,
+   "etiquettes_permutees": 0.0,
+   "chute_etiquettes_permutees": 0.7857,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "par_seed": [
+    {
+     "seed": 0,
+     "numpy_test": 0.7857,
+     "refus_test": 8,
+     "confiance_moyenne": 0.9099,
+     "etiquettes_permutees": 0.0,
+     "chute_etiquettes_permutees": 0.7857,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    },
+    {
+     "seed": 1,
+     "numpy_test": 0.7857,
+     "refus_test": 8,
+     "confiance_moyenne": 0.9101,
+     "etiquettes_permutees": 0.0,
+     "chute_etiquettes_permutees": 0.7857,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    },
+    {
+     "seed": 2,
+     "numpy_test": 0.7857,
+     "refus_test": 8,
+     "confiance_moyenne": 0.91,
+     "etiquettes_permutees": 0.0,
+     "chute_etiquettes_permutees": 0.7857,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    }
+   ],
+   "controles": {
+    "refus": true,
+    "labels_absents_features": true,
+    "etiquettes_permutees_chutent": true,
+    "classique_reussit": true
+   }
+  },
+  "action_12": {
+   "n_classes": 12,
+   "numpy_test": 0.6071,
+   "classique_test": null,
+   "delta_numpy_moins_classique": null,
+   "refus_test_moyen": 12.0,
+   "etiquettes_permutees": 0.1429,
+   "chute_etiquettes_permutees": 0.4642,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "par_seed": [
+    {
+     "seed": 0,
+     "numpy_test": 0.6071,
+     "refus_test": 12,
+     "confiance_moyenne": 0.7513,
+     "etiquettes_permutees": 0.1429,
+     "chute_etiquettes_permutees": 0.4642,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    },
+    {
+     "seed": 1,
+     "numpy_test": 0.6071,
+     "refus_test": 12,
+     "confiance_moyenne": 0.7495,
+     "etiquettes_permutees": 0.1429,
+     "chute_etiquettes_permutees": 0.4642,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    },
+    {
+     "seed": 2,
+     "numpy_test": 0.6071,
+     "refus_test": 12,
+     "confiance_moyenne": 0.7551,
+     "etiquettes_permutees": 0.1429,
+     "chute_etiquettes_permutees": 0.4642,
+     "refus": {
+      "action_inconnue": true,
+      "non_entraine": true,
+      "seuil_abstention": true
+     },
+     "controles": {
+      "refus": true
+     }
+    }
+   ],
+   "controles": {
+    "refus": true,
+    "labels_absents_features": true,
+    "etiquettes_permutees_chutent": true
+   },
+   "note": "12 actions canoniques du corpus mais 9 labels `domaine:verbe:cible` distincts (4 actions traduction partagent le même label sémantique) : la règle classique ne peut pas produire l'index canonique, seul numpy est mesuré sur 12 classes"
+  },
+  "cibles": {
+   "capacite": {
+    "n_classes": 3,
+    "numpy_test": 1.0,
+    "classique_test": 1.0,
+    "delta_numpy_moins_classique": 0.0,
+    "refus_test_moyen": 0.0,
+    "etiquettes_permutees": 0.0,
+    "chute_etiquettes_permutees": 1.0,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "par_seed": [
+     {
+      "seed": 0,
+      "numpy_test": 1.0,
+      "refus_test": 0,
+      "confiance_moyenne": 0.9814,
+      "etiquettes_permutees": 0.0,
+      "chute_etiquettes_permutees": 1.0,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     },
+     {
+      "seed": 1,
+      "numpy_test": 1.0,
+      "refus_test": 0,
+      "confiance_moyenne": 0.9819,
+      "etiquettes_permutees": 0.0,
+      "chute_etiquettes_permutees": 1.0,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     },
+     {
+      "seed": 2,
+      "numpy_test": 1.0,
+      "refus_test": 0,
+      "confiance_moyenne": 0.9817,
+      "etiquettes_permutees": 0.0,
+      "chute_etiquettes_permutees": 1.0,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     }
+    ],
+    "controles": {
+     "refus": true,
+     "labels_absents_features": true,
+     "etiquettes_permutees_chutent": true,
+     "classique_reussit": true
+    }
+   },
+   "action_semantique": {
+    "n_classes": 9,
+    "numpy_test": 0.7857,
+    "classique_test": 1.0,
+    "delta_numpy_moins_classique": -0.2143,
+    "refus_test_moyen": 8.0,
+    "etiquettes_permutees": 0.0,
+    "chute_etiquettes_permutees": 0.7857,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "par_seed": [
+     {
+      "seed": 0,
+      "numpy_test": 0.7857,
+      "refus_test": 8,
+      "confiance_moyenne": 0.9099,
+      "etiquettes_permutees": 0.0,
+      "chute_etiquettes_permutees": 0.7857,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     },
+     {
+      "seed": 1,
+      "numpy_test": 0.7857,
+      "refus_test": 8,
+      "confiance_moyenne": 0.9101,
+      "etiquettes_permutees": 0.0,
+      "chute_etiquettes_permutees": 0.7857,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     },
+     {
+      "seed": 2,
+      "numpy_test": 0.7857,
+      "refus_test": 8,
+      "confiance_moyenne": 0.91,
+      "etiquettes_permutees": 0.0,
+      "chute_etiquettes_permutees": 0.7857,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     }
+    ],
+    "controles": {
+     "refus": true,
+     "labels_absents_features": true,
+     "etiquettes_permutees_chutent": true,
+     "classique_reussit": true
+    }
+   },
+   "action_12": {
+    "n_classes": 12,
+    "numpy_test": 0.6071,
+    "classique_test": null,
+    "delta_numpy_moins_classique": null,
+    "refus_test_moyen": 12.0,
+    "etiquettes_permutees": 0.1429,
+    "chute_etiquettes_permutees": 0.4642,
+    "seeds": [
+     0,
+     1,
+     2
+    ],
+    "par_seed": [
+     {
+      "seed": 0,
+      "numpy_test": 0.6071,
+      "refus_test": 12,
+      "confiance_moyenne": 0.7513,
+      "etiquettes_permutees": 0.1429,
+      "chute_etiquettes_permutees": 0.4642,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     },
+     {
+      "seed": 1,
+      "numpy_test": 0.6071,
+      "refus_test": 12,
+      "confiance_moyenne": 0.7495,
+      "etiquettes_permutees": 0.1429,
+      "chute_etiquettes_permutees": 0.4642,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     },
+     {
+      "seed": 2,
+      "numpy_test": 0.6071,
+      "refus_test": 12,
+      "confiance_moyenne": 0.7551,
+      "etiquettes_permutees": 0.1429,
+      "chute_etiquettes_permutees": 0.4642,
+      "refus": {
+       "action_inconnue": true,
+       "non_entraine": true,
+       "seuil_abstention": true
+      },
+      "controles": {
+       "refus": true
+      }
+     }
+    ],
+    "controles": {
+     "refus": true,
+     "labels_absents_features": true,
+     "etiquettes_permutees_chutent": true
+    },
+    "note": "12 actions canoniques du corpus mais 9 labels `domaine:verbe:cible` distincts (4 actions traduction partagent le même label sémantique) : la règle classique ne peut pas produire l'index canonique, seul numpy est mesuré sur 12 classes"
+   }
+  },
+  "comparaison_split_precedent": {
+   "split_precedent": {
+    "n_actions": 12,
+    "n_exemples": 36,
+    "n_train": 24,
+    "n_test": 6,
+    "classes_train": [
+     "maths.calculer",
+     "morpion.jouer"
+    ],
+    "classes_test": [
+     "traduction.traduire"
+    ],
+    "numpy_test": 0.0,
+    "classique_test": 1.0,
+    "split_disjoint_par_action": true
+   },
+   "split_stratifie": {
+    "n_exemples": 84,
+    "n_train": 28,
+    "n_dev": 28,
+    "n_test": 28,
+    "n_actions_train": 12,
+    "n_actions_test": 12,
+    "capacite_numpy_test": 1.0,
+    "capacite_classique_test": 1.0,
+    "action_semantique_numpy_test": 0.7857,
+    "action_semantique_classique_test": 1.0,
+    "action_12_numpy_test": 0.6071
+   },
+   "ecart_structurel": "split par action : capacités test jamais vues à l'entraînement → numpy 0.0 structurel ; split stratifié : les 12 actions sont dans train/dev/test → capacité numpy 1.0 (classique 1.0), action sémantique numpy 0.7857 (classique 1.0) : négatif net face à la règle classique sur les actions fines, égalité sur la capacité"
+  },
+  "controles": {
+   "fuite_zero": true,
+   "disjoints": true,
+   "toutes_actions_vues": true,
+   "labels_absents_features": true,
+   "refus": true,
+   "etiquettes_permutees_chutent": true,
+   "classique_reussit": true
+  }
+ },
  "politique": {
-  "n_traces": 30,
-  "n_train": 20,
-  "n_test": 10,
-  "coupure_temporelle": 20,
+  "n_traces": 60,
+  "n_train": 40,
+  "n_test": 20,
+  "coupure_temporelle": 40,
+  "cible": "famille (5 classes équilibrées) ; acte_final (3 classes) en secondaire",
+  "n_familles": 5,
+  "n_actes": 6,
+  "actes_couverts": [
+   "demande",
+   "clarification",
+   "confirmation",
+   "execution",
+   "refus",
+   "annulation"
+  ],
+  "tailles_par_famille": {
+   "execution": 12,
+   "confirmation": 12,
+   "clarification": 12,
+   "refus": 12,
+   "annulation": 12
+  },
+  "tailles_par_famille_test": {
+   "execution": 4,
+   "confirmation": 4,
+   "clarification": 4,
+   "refus": 4,
+   "annulation": 4
+  },
+  "tailles_par_acte": {
+   "demande": 60,
+   "clarification": 12,
+   "confirmation": 12,
+   "execution": 48,
+   "refus": 12,
+   "annulation": 12
+  },
   "majorite": "annulation",
   "majoritaire_test": 0.2,
-  "classique_test": 0.6,
-  "numpy_test": 0.5,
-  "delta_numpy_moins_classique": -0.1,
-  "delta_numpy_moins_majoritaire": 0.3,
+  "classique_test": 0.7,
+  "numpy_test": 0.65,
+  "delta_numpy_moins_classique": -0.05,
+  "delta_numpy_moins_majoritaire": 0.45,
+  "etiquettes_permutees": 0.0,
+  "chute_etiquettes_permutees": 0.65,
+  "acte_final": {
+   "n_classes": 3,
+   "majoritaire_test": 0.6,
+   "classique_test": 0.55,
+   "numpy_test": 0.7,
+   "delta_numpy_moins_classique": 0.15,
+   "delta_numpy_moins_majoritaire": 0.1,
+   "etiquettes_permutees": 0.15,
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "par_seed": [
+    {
+     "seed": 0,
+     "numpy_test": 0.7,
+     "etiquettes_permutees": 0.15,
+     "chute_etiquettes_permutees": 0.55
+    },
+    {
+     "seed": 1,
+     "numpy_test": 0.7,
+     "etiquettes_permutees": 0.15,
+     "chute_etiquettes_permutees": 0.55
+    },
+    {
+     "seed": 2,
+     "numpy_test": 0.7,
+     "etiquettes_permutees": 0.15,
+     "chute_etiquettes_permutees": 0.55
+    }
+   ]
+  },
   "rejeu_identique": true,
   "rejeu_altere_different": true,
   "rejeu": {
@@ -268,18 +985,20 @@
   },
   "seeds": [
    0,
-   1
+   1,
+   2
   ],
   "par_seed": [
    {
     "seed": 0,
-    "numpy_test": 0.5,
-    "refus_test": 4,
-    "confiance_moyenne": 0.8926,
-    "etiquettes_permutees": 0.1,
+    "numpy_test": 0.65,
+    "refus_test": 3,
+    "confiance_moyenne": 0.8382,
+    "etiquettes_permutees": 0.0,
     "refus": {
      "hors_domaine": true,
-     "non_entraine": true
+     "non_entraine": true,
+     "seuil_abstention": true
     },
     "controles": {
      "refus": true
@@ -287,13 +1006,29 @@
    },
    {
     "seed": 1,
-    "numpy_test": 0.5,
-    "refus_test": 4,
-    "confiance_moyenne": 0.8925,
-    "etiquettes_permutees": 0.1,
+    "numpy_test": 0.65,
+    "refus_test": 3,
+    "confiance_moyenne": 0.8384,
+    "etiquettes_permutees": 0.0,
     "refus": {
      "hors_domaine": true,
-     "non_entraine": true
+     "non_entraine": true,
+     "seuil_abstention": true
+    },
+    "controles": {
+     "refus": true
+    }
+   },
+   {
+    "seed": 2,
+    "numpy_test": 0.65,
+    "refus_test": 2,
+    "confiance_moyenne": 0.8225,
+    "etiquettes_permutees": 0.0,
+    "refus": {
+     "hors_domaine": true,
+     "non_entraine": true,
+     "seuil_abstention": true
     },
     "controles": {
      "refus": true
@@ -302,9 +1037,13 @@
   ],
   "controles": {
    "temporel_disjoint": true,
+   "familles_equilibrees": true,
+   "actes_6_couverts": true,
    "rejeu_identique": true,
    "rejeu_altere_different": true,
-   "refus": true
+   "etiquettes_permutees_chutent": true,
+   "refus": true,
+   "labels_absents_features": true
   }
  },
  "controles_negatifs": {
@@ -318,21 +1057,30 @@
   "surface_corrompue_hors_domaine_refuse": true,
   "aucun_acces_labels_features": true,
   "determinisme_encodeur": true,
-  "determinisme_decodeur": true
+  "determinisme_decodeur": true,
+  "bruite_gold_conserve": true,
+  "bruite_fuite_zero": true,
+  "bruite_etiquettes_permutees_chutent": true,
+  "stratifie_fuite_zero": true,
+  "stratifie_etiquettes_permutees_chutent": true,
+  "politique_temporel_disjoint": true
  },
  "controles": {
   "encodeur": true,
+  "encodeur_bruite": true,
   "decodeur": true,
   "interpreteur": true,
+  "interpreteur_stratifie": true,
   "politique": true
  },
  "limites": [
   "torch absent : modèle numpy seulement (softmax linéaire), pas de MLP profond ni de transformer",
-  "corpus jouet synthétique (vocabulaire fermé, 3 classes, 12 actions, 30 traces)",
+  "corpus jouet synthétique (vocabulaire fermé, 3 classes, 12 actions canoniques dont 9 labels sémantiques, 5 familles/6 actes, 60 traces)",
+  "encodeur bruité : chute nulle = plafond du corpus (formats.lire normalise casse/ponctuation/espaces, synonymes conservent le lexique de classe)",
   "décodeur symbolique baseline formats.rendre, pas de décodeur appris",
   "pas de tête DRVM/B13-T15 ni de gold humain",
-  "interpréteur d'action : split disjoint par action rend les capacités test inconnues du train (négatif structurel)",
-  "politique : exécution et annulation partagent le même premier événement (confusion irréductible)"
+  "interpréteur d'action : l'ancien split disjoint par action rend les capacités test inconnues du train (négatif structurel) ; le split stratifié voit toutes les actions mais change le format entre train et test",
+  "politique : exécution et annulation partagent le même premier événement (confusion irréductible) ; 5 familles équilibrées mais 6 actes non équilibrés (demande 60, exécution 48, autres 12)"
  ],
- "temps_s": 2.3246
+ "temps_s": 5.194
 }

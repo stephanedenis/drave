@@ -212,7 +212,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `4a342d0f` | Tu travailles dans le dépôt | 2026-10-29 11:32 | 0.2 h | 1 | 38 | 0 | 0 | [rapport](sessions/4a342d0f-bf6c-433f-bac9-c5a960b89a7f/rapport.md) |
 | `4a79f18f` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 15:08 | 0.1 h | 1 | 20 | 1 | 0 | [rapport](sessions/4a79f18f-7bf2-4d9c-95f1-a8e577c1d6ca/rapport.md) |
 | `4b146dfd` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 23 | 0 | 0 | [rapport](sessions/4b146dfd-ce0b-4af8-910f-610ab438d4e6/rapport.md) |
-| `4b4881ed` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 18:04 | 0.0 h | 1 | 12 | 0 | 0 | [rapport](sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md) |
+| `4b4881ed` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 18:04 | 0.3 h | 1 | 49 | 3 | 0 | [rapport](sessions/4b4881ed-d8b8-49cb-8ef2-2c793b054f41/rapport.md) |
 | `4d291608` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-15 11:04 | 0.2 h | 1 | 88 | 5 | 0 | [rapport](sessions/4d291608-c11a-4f55-93f6-50448f421e4c/rapport.md) |
 | `4d7a793b` | Tu es relecteur ADVERSARIAL, en | 2026-09-30 22:59 | 0.3 h | 1 | 63 | 0 | 0 | [rapport](sessions/4d7a793b-74d1-4c46-bb53-21953fe91d87/rapport.md) |
 | `4e786d3f` | Tu es un relecteur ADVERSARIAL. | 2026-10-02 10:08 | 0.2 h | 1 | 129 | 0 | 0 | [rapport](sessions/4e786d3f-0b66-4b23-8dc4-b452bc383bea/rapport.md) |
@@ -429,7 +429,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `e4d50800` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 16:01 | 0.1 h | 1 | 10 | 1 | 0 | [rapport](sessions/e4d50800-6f02-4cc0-af72-d31dda54065a/rapport.md) |
 | `e5c70c44` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:42 | 0.2 h | 1 | 10 | 0 | 0 | [rapport](sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) |
 | `e7dfe34f` | Tu travailles dans un dépôt | 2026-09-28 14:56 | 0.1 h | 1 | 21 | 2 | 0 | [rapport](sessions/e7dfe34f-d596-4f98-93c2-cad5a92d3b1e/rapport.md) |
-| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 34.4 h | 16 | 1314 | 108 | 94 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
+| `e860c41f` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 34.7 h | 16 | 1338 | 108 | 96 | [rapport](sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) |
 | `e93eca51` | Tu es un sous-agent du | 2026-12-01 14:50 | 0.7 h | 1 | 107 | 5 | 0 | [rapport](sessions/e93eca51-064c-46a4-a1bd-f819b574a421/rapport.md) |
 | `ea169cb1` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.3 h | 1 | 136 | 1 | 0 | [rapport](sessions/ea169cb1-75d7-43fa-b69d-5e2a210f6c38/rapport.md) |
 | `ebd3d5a2` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 14 | 0 | 0 | [rapport](sessions/ebd3d5a2-7099-469e-b46d-dafe807d1a06/rapport.md) |

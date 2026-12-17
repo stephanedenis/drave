@@ -71,7 +71,11 @@
    "C3c": "84 exemples stratifies 28/28/28, bruit 1080/72, 60 traces",
    "C5c": "FUSE reel 102,1 ms 4/4 objets, flock 2x3 annotations sans perte, 9 tests",
    "C6c": "journal JSONL 0600 chaine, 8/8 tampering, 13 evts/21854 o, 10 tests"
-  }
+  },
+  "6": {
+   "C4c": "encodeur bruite 1,0=1,0 ; interpreteur stratifie capacite 1,0=1,0, action sem 0,7857 vs 1,0, action 12 0,6071 ; politique famille 0,65 vs 0,7, acte final 0,7 vs 0,55 ; 12 tests 5,2 s"
+  },
+  "7": "a planifier : corpus reel/backlog I13/decodeur appris ou HMAC audit"
  },
  "limites": [
   "torch absent",
@@ -99,8 +103,8 @@
   "anomalies_corrigees": 3
  },
  "porte_interlingua": {
-  "tests": 75,
-  "temps_s": 6.08,
+  "tests": 79,
+  "temps_s": 9.51,
   "modules_tests": 8
  }
 }

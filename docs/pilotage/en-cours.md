@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-17, 18 h 05 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 137 f. / 1 614 JSON**)**
+**Mis à jour : 2026-12-17, 18 h 25 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 137 f. / 1 614 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
@@ -30,7 +30,7 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I12 clos ; A301b–A312 ; A6.2 HC ; Interlingua 6 chantiers (vagues 1–5, 75 tests, porte 113, A1–A3 corrigées, FUSE/audit chaîné ; [synthèse](../../reports/rapport-interlingua-synthese.md)) ; [plan](interlingua-6-chantiers.md) · [journée 17/12](../../reports/rapport-journee-17-12.md).
+- **Ce qu'elle fait** : I01–I12 clos ; A301b–A312 ; A6.2 HC ; Interlingua 6 chantiers (vagues 1–6, 79 tests, porte 113, A1–A3 corrigées, FUSE/audit chaîné ; [synthèse](../../reports/rapport-interlingua-synthese.md)) ; [plan](interlingua-6-chantiers.md) · [journée 17/12](../../reports/rapport-journee-17-12.md).
 - **Ce que font les autres** : `5bfd42e1` poursuit N/natif.
 - **Prochaine action** : push `s/v7` ; optionnel : routage A6.2, tête DRVM (`torch`/B13-T15), ACME.
 - **Bloquants** : B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12.

@@ -59,6 +59,20 @@
   identique ; 13 événements / 21 854 o / 0,122 s ; tests 10 (0,35 s).
 - Porte Interlingua : **75 tests verts**, 6,08 s. Total modules de tests : 8.
 
+## Vague 6 livrée (17/12 18 h 25)
+
+- **C4c modèle natif enrichi** : encodeur **propre 1,0 → bruité 1,0** (chute 0,0, robustesse 1,0,
+  égalité NB 1,0 ; plafond du corpus jouet) ; décodeur symbolique **360/360** fidèle ;
+  **interpréteur stratifié** (84 exemples 28/28/28, 12 actions vues) : capacité **1,0 = 1,0**,
+  action sémantique **0,7857** vs classique 1,0, action canonique 12 classes **0,6071**
+  (négatif) ; ancien split par action reste négatif structurel 0,0 vs 1,0 ;
+  **politique 60 traces** (5 familles équilibrées, 6 actes) : famille **0,65 vs NB 0,70**
+  (négatif), acte final **0,70 vs NB 0,55** et majoritaire 0,60 (positif) ; rejeu identique ;
+  contrôles fuite=0, permutées 0,0, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`, aucun label dans
+  les features. Tests **12** (5,2 s). Limites : numpy linéaire, `torch`/B13-T15 absents, corpus
+  synthétique, décodeur symbolique, pas de tête DRVM.
+- Porte Interlingua : **79 tests verts**, 9,51 s ; total 8 modules de tests.
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6

@@ -43,3 +43,8 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 - C5c : FUSE réel 102,1 ms 4/4 objets, flock `<socle>.panini.lock` 0600 2×3 annotations sans perte (9 tests).
 - C6c : journal JSONL 0600 chaîné genesis, 8/8 tampering détectés, redémarrage/rejeu (10 tests).
 - Porte 75 tests, 6,08 s. Vague 6 : C4c enrichissement modèle natif.
+
+## Vague 6 livrée (17/12 18 h 25)
+
+- C4c : encodeur bruité 1,0=1,0 ; interpréteur stratifié capacité 1,0=1,0, action sem 0,7857, action 12 0,6071 (négatif) ; politique famille 0,65 vs NB 0,70, acte final 0,70 vs 0,55 ; 12 tests 5,2 s.
+- Porte 79 tests, 9,51 s. Prochaine vague : backlog I13 + corpus réel/générateur sémantique/Audit HMAC externe.

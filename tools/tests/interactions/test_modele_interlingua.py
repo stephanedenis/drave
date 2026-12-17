@@ -153,6 +153,123 @@ class TestModeleInterlingua(unittest.TestCase):
         self.assertNotIn("NaN", texte)
         self.assertEqual(json.loads(texte)["version"], 1)
 
+    def test_encodeur_bruite_robustesse_et_controles(self) -> None:
+        eb = M.evaluer_encodeur_bruite(seeds=(0,), n=30)
+        self.assertEqual(eb["seeds"], [0])
+        self.assertEqual(eb["n_docs"], 30)
+        self.assertEqual(eb["n_exemples_par_seed"], 30 * 6)
+        self.assertTrue(all(eb["controles"].values()), eb["controles"])
+        self.assertEqual(eb["fuite"], 0)
+        self.assertTrue(eb["gold_conserve"])
+        self.assertGreaterEqual(eb["propre_test"], 0.85)
+        self.assertGreaterEqual(eb["bruite_test"], 0.85)
+        self.assertLessEqual(eb["chute_bruite"], 0.15)
+        self.assertGreaterEqual(eb["chute_etiquettes_permutees"], 0.3)
+        self.assertLessEqual(eb["etiquettes_permutees"], 0.6)
+        self.assertEqual(eb["delta_numpy_moins_nb_bruite"],
+                         round(eb["bruite_test"] - eb["nb_bruite_test"], 4))
+        self.assertTrue(eb["par_seed"][0]["determinisme"])
+
+    def test_interpreteur_stratifie_ab_et_ecart(self) -> None:
+        st = M.evaluer_interpreteur_stratifie(seeds=(0,))
+        self.assertEqual(st["n_exemples"], 84)
+        self.assertEqual((st["n_train"], st["n_dev"], st["n_test"]), (28, 28, 28))
+        self.assertEqual(st["fuite"], 0)
+        self.assertTrue(all(st["controles"].values()), st["controles"])
+        cap = st["capacite"]
+        act = st["action_semantique"]
+        a12 = st["action_12"]
+        self.assertEqual(cap["n_classes"], 3)
+        self.assertEqual(act["n_classes"], 9)
+        self.assertEqual(a12["n_classes"], 12)
+        self.assertEqual(cap["classique_test"], 1.0)
+        self.assertEqual(act["classique_test"], 1.0)
+        self.assertEqual(cap["numpy_test"], 1.0)
+        self.assertLess(act["numpy_test"], act["classique_test"])
+        self.assertLess(a12["numpy_test"], 1.0)
+        self.assertTrue(all(cap["controles"].values()))
+        self.assertTrue(all(act["controles"].values()))
+        self.assertTrue(all(a12["controles"].values()))
+        comp = st["comparaison_split_precedent"]
+        self.assertLess(comp["split_precedent"]["numpy_test"],
+                        comp["split_precedent"]["classique_test"])
+        self.assertEqual(comp["split_precedent"]["numpy_test"], 0.0)
+        self.assertIn("structurel", comp["ecart_structurel"])
+        self.assertTrue(comp["split_stratifie"]["capacite_numpy_test"] > 0.0)
+        # features neutres filtrées et cible action disponible dans l'API
+        for e in C.exemples_actions_stratifies()["exemples"][:10]:
+            feats = M.features_action_neutres(e["surface"])
+            self.assertFalse(set(feats) & (M._CLES_METADONNEES_INTERDITES
+                                           | M._CLES_FEATURES_INTERDITES))
+        tr = [e for e in C.exemples_actions_stratifies()["exemples"]
+              if e["split"] == "train"]
+        it = M.InterpreteurAction(seed=0, cible="action").fit(
+            [M.features_action_neutres(e["surface"]) for e in tr],
+            [M._label_action_semantique(e["action"]) for e in tr])
+        te = C.exemples_actions_stratifies()["exemples"][0]
+        r = it.interpreter(te["surface"])
+        self.assertIn("action", r)
+        with self.assertRaises(Refus) as ctx:
+            it.interpreter("voler case:0")
+        self.assertEqual(ctx.exception.code, "HORS_DOMAINE")
+
+    def test_politique_60_familles_actes_et_acte_final(self) -> None:
+        po = M.evaluer_politique(seeds=(0, 1), n_traces=60)
+        self.assertEqual(po["n_traces"], 60)
+        self.assertEqual((po["n_train"], po["n_test"]), (40, 20))
+        self.assertEqual(po["tailles_par_famille"],
+                         {f: 12 for f in C.FAMILLES})
+        self.assertEqual(po["tailles_par_famille_test"],
+                         {f: 4 for f in C.FAMILLES})
+        self.assertEqual(po["n_familles"], 5)
+        self.assertEqual(po["n_actes"], 6)
+        self.assertEqual(set(po["actes_couverts"]), set(C.ACTES_TRACE))
+        self.assertTrue(all(po["controles"].values()), po["controles"])
+        self.assertTrue(po["rejeu_identique"] and po["rejeu_altere_different"])
+        self.assertEqual(po["majoritaire_test"], 0.2)
+        self.assertLess(po["numpy_test"], po["classique_test"])
+        self.assertEqual(po["etiquettes_permutees"], 0.0)
+        af = po["acte_final"]
+        self.assertEqual(af["n_classes"], 3)
+        self.assertGreater(af["numpy_test"], af["classique_test"])
+        self.assertGreater(af["numpy_test"], af["majoritaire_test"])
+        self.assertTrue(all(p["refus"]["seuil_abstention"] for p in po["par_seed"]))
+        ti = C.traces_interaction(60)
+        tr = ti["traces"][:40]
+        pol = M.PolitiqueInteraction(seed=0).fit(
+            [M.features_evenement(t["evenements"][0]) for t in tr],
+            [t["famille"] for t in tr])
+        rf = pol.predire_famille(ti["traces"][40]["evenements"][0])
+        self.assertIn(rf["famille"], C.FAMILLES)
+
+    def test_controles_transverses_cli_mesure_json_strict(self) -> None:
+        import pathlib
+        import tempfile
+        from unittest import mock
+        m = M.mesurer(seeds=(0,))
+        for section in ("encodeur_bruite", "interpreteur_stratifie", "politique"):
+            self.assertIn(section, m)
+        self.assertTrue(all(m["controles"].values()), m["controles"])
+        for cle in ("encodeur", "decodeur", "interpreteur", "politique"):
+            self.assertIn(cle, m)
+        self.assertTrue(m["controles_negatifs"]["aucun_acces_labels_features"])
+        self.assertTrue(m["controles_negatifs"]["bruite_gold_conserve"])
+        self.assertEqual(m["controles_negatifs"]["bruite_fuite_zero"], True)
+        self.assertEqual(m["controles_negatifs"]["stratifie_fuite_zero"], True)
+        self.assertEqual(m["politique"]["n_traces"], 60)
+        self.assertEqual(m["interpreteur_stratifie"]["fuite"], 0)
+        self.assertEqual(m["encodeur_bruite"]["fuite"], 0)
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d) / "mesure.json"
+            with mock.patch.object(M, "mesurer", return_value=m):
+                self.assertEqual(M.main(["--mesure", str(p)]), 0)
+            texte = p.read_text(encoding="utf-8")
+        data = json.loads(texte)
+        self.assertEqual(data["schema"], "drave.mesure.interlingua_modele_natif")
+        self.assertEqual(data["version"], 1)
+        self.assertNotIn("NaN", texte)
+        self.assertTrue(all(data["controles"].values()))
+
 
 if __name__ == "__main__":
     unittest.main()

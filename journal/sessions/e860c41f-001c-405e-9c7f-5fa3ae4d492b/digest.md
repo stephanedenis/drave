@@ -32240,3 +32240,479 @@ started subagent 4b4881ed-d8b8-49cb-8ef2-2c793b054f41
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 75 tests\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['verrouille']['modules_testes'] += ['tools.tests.interactions.test_corpus_interlingua'] if False else []\nd['me … [5516 caractères tronqués]`
+
+  ```
+1874 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2019]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C4c (modèle natif enrichi) et commit vague 5
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10", "description": "Wait for wave-5 commit and C4c progress", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:06 EST
+0a5553889 Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte
+5b121d150 Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente commit vague 5 et C4c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git status --short | head -10", "description": "Wait for commit and C4c files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:07 EST
+0a5553889 Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte
+5b121d150 Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/interlingua-6-chantiers.md
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+M  reports/interlingua-corpus.json
+M  reports/interlingua-panini-hub.json
+M  reports/interlingua-porte.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée du hook vague 5 et des fichiers C4c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ps -eo pid,etime,cmd | grep -E \"session_report|git commit|pre-commit\" | grep -v grep | head -5; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10", "description": "Wait and check hook/C4c" … [21 caractères tronqués]`
+
+  ```
+2026-12-17 18:08 EST
+3e504406e Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s)
+0a5553889 Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte
+  ```
+
+### 👤 Utilisateur
+
+background job bash-2019 (bash: python3 - <<'PY'
+import json, re
+from pathlib import Path
+# porte json/md 75 tests
+p=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))
+d['verrouille']['modules_testes'] += ['tools.tests.interactions.test_corpus_interlingua'] if False else []
+d['mesure']['tests']=75
+d['mesure']['temps_total_s']=6.08
+d['mesure']['ligne_finale']='✅ porte interlingua verte (6 chantiers, 75 tests, 6.08 s)'
+p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+p=Path('reports/rapport-interlingua-porte.md'); s=p.read_text(encoding='utf-8')
+s=s.replace('65 tests','75 tests').replace('4,31 s','6,08 s').replace('4.31 s','6.08 s')
+p.write_text(s,encoding='utf-8')
+# synthesis add vague5
+p=Path('reports/rapport-interlingua-synthese.md'); s=p.read_text(encoding='utf-8')
+if '## Vague 5 livrée' not in s:
+    s=s.replace('## Ce que cela prouve', '''## Vague 5 livrée (17/12 18 h 05)
+
+- **C3c corpus enrichi** : `exemples_actions_stratifies()` 84 exemples (28/28/28, 12 actions dans
+  chaque split, fuite=0, 11/11 négatifs, sonde capacité 1,0 vs permutées 0,0) ; corpus sémantique
+  bruité 1 080 variantes gold conservé 1,0 (permutées 0,0) ; actions bruitées 72/72 gold conservé ;
+  `traces_interaction(n=60)` 12/famille, 96 événements, 6 actes, rejeu 60/60 ; mesure ≈1,16 s ;
+  tests 11 (1,58 s).
+- **C5c Panini hub** : **FUSE réel** (montage 102,1 ms, 4/4 objets, 18 fichiers/4 142 o, fidélité
+  100 %, démontage rc=0 sans résidu, refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée**
+  (`flock` exclusif borné 5 s sur `<socle>.panini.lock` 0600, relecture + écriture atomique, 2
+  processus × 3 annotations → 6/6 sans perte) ; tests 9 (0,58 s).
+- **C6c audit persistant chaîné** : `BoucleVerification(..., journal_path=...)` JSONL 0600
+  append+fsync+flock, chaînage `hash=sha256(prev_hash+canon(event))` genesis, sans jetons ;
+  `verifier_journal` détecte **8/8** altérations (modification, suppression, insertion,
+  réordonnancement, corruption, vide, absent, remplacement avec ancre) ; redémarrage/rejeu
+  identique ; 13 événements / 21 854 o / 0,122 s ; tests 10 (0,35 s).
+- Porte Interlingua : **75 tests verts**, 6,08 s. Total modules de tests : 8.
+
+## Ce que cela prouve''')
+    p.write_text(s,encoding='utf-8')
+p=Path('reports/interlingua-synthese.json'); d=json.loads(p.read_text(encoding='utf-8'))
+d['vagues']['5']={'C3c':'84 exemples stratifies 28/28/28, bruit 1080/72, 60 traces','C5c':'FUSE reel 102,1 ms 4/4 objets, flock 2x3 annotations sans perte, 9 tests','C6c':'journal JSONL 0600 chaine, 8/8 tampering, 13 evts/21854 o, 10 tests'}
+d['porte_interlingua']={'tests':75,'temps_s':6.08,'modules_tests':8}
+p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+# plan doc / session plan
+p=Path('docs/pilotage/interlingua-6-chantiers.md'); s=p.read_text(encoding='utf-8')
+if 'Vague 5 livrée' not in s:
+    s=s.replace('anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression).','anomalies A1–A3 **corrigées en vague 4** (16 tests, 856 cas, 541 refus ; non-régression). **Vague 5 livrée** : C3c corpus stratifié/bruité/60 traces, C5c FUSE+verrou Panini, C6c audit chaîné 8/8 tampering ; porte 75 tests, 6,08 s.')
+    p.write_text(s,encoding='utf-8')
+p=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md'); s=p.read_text(encoding='utf-8')
+if 'Vague 5 livrée' not in s:
+    s += "\n## Vague 5 livrée (17/12 18 h 05)\n\n- C3c : exemples_actions_stratifies 84 (28/28/28), corpus bruité 1080/72, traces n=60 (11 tests).\n- C5c : FUSE réel 102,1 ms 4/4 objets, flock `<socle>.panini.lock` 0600 2×3 annotations sans perte (9 tests).\n- C6c : journal JSONL 0600 chaîné genesis, 8/8 tampering détectés, redémarrage/rejeu (10 tests).\n- Porte 75 tests, 6,08 s. Vague 6 : C4c enrichissement modèle natif.\n"
+    p.write_text(s,encoding='utf-8')
+# en-cours
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=re.sub(r'\*\*Mis à jour : 2026-12-17, [0-9]{2} h [0-9]{2} HNE', '**Mis à jour : 2026-12-17, 18 h 05 HNE', s)
+s=s.replace('Interlingua 6 chantiers (vagues 1–4, 65 tests, porte 113, A1–A3 corrigées ; [synthèse](../../reports/rapport-interlingua-synthese.md))','Interlingua 6 chantiers (vagues 1–5, 75 tests, porte 113, A1–A3 corrigées, FUSE/audit chaîné ; [synthèse](../../reports/rapport-interlingua-synthese.md))')
+p.write_text(s,encoding='utf-8')
+PY
+wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py >/tmp/taille_v5.log 2>&1; echo "taille exit=$? $(grep 'T0 max' /tmp/taille_v5.log | tail -1)"; python3 tools/revue_documentation.py 2>&1 | tail -2; git add tools/interactions/corpus_interlingua.py tools/tests/interactions/test_corpus_interlingua.py reports/rapport-interlingua-corpus.md reports/interlingua-corpus.json tools/interactions/panini_hub.py tools/tests/interactions/test_panini_hub.py reports/rapport-interlingua-panini-hub.md reports/interlingua-panini-hub.json tools/interactions/boucle_verification.py tools/tests/interactions/test_boucle_verification.py reports/rapport-interlingua-verification.md reports/interlingua-verification.json reports/rapport-interlingua-porte.md reports/interlingua-porte.json reports/rapport-interlingua-synthese.md reports/interlingua-synthese.json docs/pilotage/interlingua-6-chantiers.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s)" 2>&1 | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente C4c (modèle natif enrichi) et préparation validation finale
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c progress", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:09 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C4c (lecture/écriture)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c edits", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:10 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance C4c pour finaliser les ajouts et tests
+
+- **send_message** `{"agent_id": "4b4881ed-d8b8-49cb-8ef2-2c793b054f41", "message": "Merci de finaliser vite : applique C4c directement dans modele_interlingua.py + test + rapport/JSON (interpréteur sur exemples_actions_stratifies, encodeur sur corpus_semantique_bruite, politique sur traces n=60, contrôles/A/B), lance  … [75 caractères tronqués]`
+
+  ```
+message delivered to agent 4b4881ed-d8b8-49cb-8ef2-2c793b054f41
+  ```
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c after nudge", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:11 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C4c après relance
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c edits", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:13 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée C4c (préparation des modifications)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -la tools/interactions/.modele* reports/.rapport-interlingua-modele* 2>/dev/null || true; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git status --short | head -8", "description": "Wait and check C4c ar … [29 caractères tronqués]`
+
+  ```
+2026-12-17 18:14 EST
+ M tools/interactions/modele_interlingua.py
+ M tools/interactions/modele_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ C4c en écriture ; attente des tests/rapport
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c tests/report", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:15 EST
+ M tools/interactions/modele_interlingua.py
+ tools/interactions/modele_interlingua.py | 358 ++++++++++++++++++++++++++++++-
+ 1 file changed, 354 insertions(+), 4 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente tests/rapport C4c
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c tests/report", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:16 EST
+ M tools/interactions/modele_interlingua.py
+ tools/interactions/modele_interlingua.py | 358 ++++++++++++++++++++++++++++++-
+ 1 file changed, 354 insertions(+), 4 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C4c (tests en cours)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Wait and check C4c tests/report", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:17 EST
+ M tools/interactions/modele_interlingua.py
+ .../4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md | 445 ++++++++++++++++++
+ tools/interactions/modele_interlingua.py           | 517 +++++++++++++++++++--
+ 2 files changed, 935 insertions(+), 27 deletions(-)
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Inspection des ajouts C4c et préparation de la synthèse vague 6
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; grep -n \"^def \\|^class \" tools/interactions/modele_interlingua.py | tail -25; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif|tmpdir\" | head -15", "description": "Inspect C4c new APIs and file status"}`
+
+  ```
+2026-12-17 18:17 EST
+229:def features_neutres(corps: dict) -> dict[str, int]:
+234:def features_surface(surface: str, format_id: str | None = None) -> dict[str, int]:
+243:class EncodeurSemantique:
+270:def projeter(objet: dict, format_id: str) -> dict:
+286:def decoder(objet: dict, format_id: str) -> dict:
+292:def features_action(surface: str) -> dict[str, int]:
+297:def features_action_neutres(surface: str) -> dict[str, int]:
+308:class InterpreteurAction:
+340:def features_evenement(evenement: dict) -> dict[str, int]:
+349:class PolitiqueInteraction:
+380:def _exactitude(attendus: list[str], predits: list[str]) -> float:
+386:def _evaluer_encodeur_seed(seed: int, n: int = 60) -> dict:
+519:def evaluer_encodeur(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60) -> dict:
+541:def _evaluer_encodeur_bruite_seed(seed: int, n: int = 60) -> dict:
+643:def evaluer_encodeur_bruite(seeds: tuple[int, ...] = (0, 1, 2), n: int = 60) -> dict:
+664:def evaluer_decodeur(n: int = 60, seed: int = 0) -> dict:
+701:def _actes_classiques(exemples: list[dict]) -> list[str]:
+709:def evaluer_interpreteur(seeds: tuple[int, ...] = (0, 1)) -> dict:
+775:def _label_action_semantique(action: dict) -> str:
+779:def evaluer_int
+… [499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de compilation et des anciens tests C4 pendant la finition C4c
+
+- **bash** `{"command": "python3 -m py_compile tools/interactions/modele_interlingua.py && echo compile_ok; python3 -m unittest tools.tests.interactions.test_modele_interlingua -v 2>&1 | tail -12; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10" … [93 caractères tronqués]`
+
+  ```
+compile_ok
+test_decodeur_fidelite_determinisme (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_decodeur_fidelite_determinisme) ... ok
+test_encodeur_entrainement_prediction_determinisme (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_encodeur_entrainement_prediction_determinisme) ... ok
+test_encodeur_invariance_6_formats (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_encodeur_invariance_6_formats) ... ok
+test_encodeur_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_encodeur_refus) ... ok
+test_interpreteur_action_ab_negatif_et_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_interpreteur_action_ab_negatif_et_refus) ... ok
+test_mesure_structure_controles_json_strict (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_mesure_structure_controles_json_strict) ... ok
+test_politique_rejeu_et_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_politique_rejeu_et_refus) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.124s
+
+OK
+2026-12-1
+… [55 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte des tests/rapport C4c (module déjà compatible)
+
+- **bash** `{"command": "sleep 20; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Check C4c test/report updates", "timeoutMs": 40000}`
+
+  ```
+2026-12-17 18:18 EST
+ M tools/interactions/modele_interlingua.py
+ .../4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md | 445 ++++++++++++++++++
+ .../rapport.md                                     |  33 +-
+ journal/sessions/MANIFEST.md                       |   6 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 218 +++++++++
+ tools/interactions/modele_interlingua.py           | 519 +++++++++++++++++++--
+ 5 files changed, 1183 insertions(+), 38 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Point C4c (test/rapport en préparation)
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_modele_interlingua.py reports/rapport-interlingua-modele-natif.md reports/interlingua-modele-natif.json; git status --short | grep -E \"test_modele|modele-natif\" | head -10", "description": "Check C4c test/report  … [27 caractères tronqués]`
+
+  ```
+2026-12-17 18:18 EST
+-rw-r--r--. 1 stephane stephane 7628 17 déc 17:17 reports/interlingua-modele-natif.json
+-rw-------. 1 stephane stephane 4659 17 déc 17:18 reports/rapport-interlingua-modele-natif.md
+-rw-------. 1 stephane stephane 7952 17 déc 17:17 tools/tests/interactions/test_modele_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure des nouveaux résultats C4c (encodeur bruité, interpréteur stratifié, politique 60 traces)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom tools.interactions import modele_interlingua as M\nm = M.mesurer(seeds=(0,1,2), n=60)\nimport json\nprint('keys:', list(m))\nfor k in ('encodeur','encodeur_bruite','interpreteur','interpreteur_stratifie','politique','controles_negatifs'):\n    if k in m:\n         … [225 caractères tronqués]`
+
+  ```
+keys: ['schema', 'version', 'seeds', 'dispositif', 'encodeur', 'encodeur_bruite', 'decodeur', 'interpreteur', 'interpreteur_stratifie', 'politique', 'controles_negatifs', 'controles', 'limites', 'temps_s']
+--- encodeur ---
+{
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "n_docs": 60,
+ "n_formats": 6,
+ "n_exemples_par_seed": 360,
+ "seuil_abstention": 0.55,
+ "couverture_min": 0.5,
+ "train": 1.0,
+ "dev": 1.0,
+ "test": 1.0,
+ "classique_test": 1.0,
+ "delta_numpy_moins_classique": 0.0,
+ "invariance": 1.0,
+ "etiquettes_permutees": 0.0,
+ "corpus_permute": 0.3444,
+ "chute_etiquettes_permutees": 1.0,
+ "chute_corpus_permute": 0.6556,
+ "fuite": 0,
+ "confiance_moyenne": 0.9859,
+ "par_seed": [
+  {
+   "seed": 0,
+   "n_folds": 5,
+   "train": 1.0,
+   "dev": 1.0,
+   "test": 1.0,
+   "classique_test": 1.0,
+   "delta_numpy_moins_classique": 0.0,
+   "invariance": 1.0,
+   "determinisme": true,
+   "etiquettes_permutees": 0.0,
+   "corpus_permute": 0.2333,
+   "chute_etiquettes_permutees": 1.0,
+   "chute_corpus_permute": 0.7667,
+   "fuite": 0,
+   "confiance_moyenne": 0.9859,
+   "abstentions": 0,
+   "seuil_abstention_ok": true,
+   "refus": {
+    "non_entraine": true,
+    "corrompue": true,
+    "hors_domaine": true,
+    "lab
+… [7378 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultats C4c mesurés (capacité 1,0=1,0 ; politique 0,65 vs 0,7 ; acte final 0,7 vs 0,55) ; attente tests/rapport
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"test_modele|modele-natif|modele_interlingua\" | head -10; ls -l reports/rapport-interlingua-modele-natif.md reports/interlingua-modele-natif.json", "description": "Check C4c test/report files"}`
+
+  ```
+2026-12-17 18:19 EST
+ M tools/interactions/modele_interlingua.py
+ M tools/tests/interactions/test_modele_interlingua.py
+-rw-r--r--. 1 stephane stephane 7628 17 déc 17:17 reports/interlingua-modele-natif.json
+-rw-------. 1 stephane stephane 4659 17 déc 17:18 reports/rapport-interlingua-modele-natif.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente rapport/JSON C4c et tests
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"test_modele|modele-natif\" | head -10; ls -l reports/rapport-interlingua-modele-natif.md reports/interlingua-modele-natif.json", "description": "Wait for C4c report/JSON", "timeoutMs": 70000}`
+
+  ```
+2026-12-17 18:20 EST
+ M reports/interlingua-modele-natif.json
+ M tools/tests/interactions/test_modele_interlingua.py
+-rw-r--r--. 1 stephane stephane 25043 17 déc 18:19 reports/interlingua-modele-natif.json
+-rw-------. 1 stephane stephane  4659 17 déc 17:18 reports/rapport-interlingua-modele-natif.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale C4c (rapport md et compte rendu)
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"test_modele|modele-natif\" | head -10; python3 -m unittest tools.tests.interactions.test_modele_interlingua -v 2>&1 | tail -14", "description": "Verify C4c updated tests and report status", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 18:20 EST
+ M reports/interlingua-modele-natif.json
+ M tools/tests/interactions/test_modele_interlingua.py
+test_politique_60_familles_actes_et_acte_final (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_politique_60_familles_actes_et_acte_final) ... ok
+test_politique_rejeu_et_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_politique_rejeu_et_refus) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.335s
+
+OK
+  encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  encodeur bruité : propre 1.0 → bruité 1.0 (chute 0.0) · NB bruité 1.0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  interpréteur stratifié : capacité 1.0 vs classique 1.0 · action_sem 0.7857 vs 1.0 · action_12 0.6071
+  politique : numpy 0.65 vs NB 0.7 · majoritaire 0.2 · acte_final 0.7 (NB 0.55, maj 0.6)
+  contrôles : {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True} · temps 2.0766s
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport md C4c
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"test_modele|modele-natif\" | head -10; git diff --stat | head -8", "description": "Check C4c report md completion", "timeoutMs": 50000}`
+
+  ```
+2026-12-17 18:21 EST
+ M reports/interlingua-modele-natif.json
+ M reports/rapport-interlingua-modele-natif.md
+ M tools/tests/interactions/test_modele_interlingua.py
+ journal/README.md                                  |   4 +-
+ .../4b4881ed-d8b8-49cb-8ef2-2c793b054f41/digest.md | 445 ++++++++++++
+ .../rapport.md                                     |  33 +-
+ journal/sessions/MANIFEST.md                       |   6 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 218 ++++++
+ .../rapport.md                                     |  19 +-
+ reports/interlingua-modele-natif.json              | 802 ++++++++++++++++++++-
+ reports/rapport-interlingua-modele-natif.md        | 140 ++--
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification porte Interlingua après C4c et lecture du rapport
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/interlingua-modele-natif.json'); d=json.loads(p.read_text()); json.dumps(d,allow_nan=False); print('json strict ok', list(d)[:12])\nPY\nbash tools/porte-interlingua.sh 2>&1 | tail -7; head -80 reports/rapport-interlingua-mo … [118 caractères tronqués]`
+
+  ```
+json strict ok ['schema', 'version', 'seeds', 'dispositif', 'encodeur', 'encodeur_bruite', 'decodeur', 'interpreteur', 'interpreteur_stratifie', 'politique', 'controles_negatifs', 'controles']
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 79 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 10 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 79 tests, 9.51 s)
+# C4c — baseline modèle natif Interlingua enrichie
+
+**Verdict court** : encodeur robuste au bruit (propre 1,0 → bruité 1,0, chute 0,0, égalité NB) ;
+interpréteur stratifié : capacité 1,0 (égalité classique), action sémantique 0,7857 et action
+canonique 12 classes 0,6071 (négatif face à la règle classique 1,0) ; politique sur 60 traces :
+numpy famille 0,65 vs NB 0,7 (négatif honnête), majoritaire 0,2, acte final numpy 0,7 vs NB
+0,55 et majoritaire 0,6 ; décodeur symbolique 360/360 fidèle. Tous les contrôles passent.
+JSON : `reports/interlingua-modele-natif.json` (JSON strict, sans NaN).
+
+##
+… [5577 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration C4c (modèle natif enrichi, 12 tests, porte 79) et passe large complète
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final10.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat / … [311 caractères tronqués]`
+
+  ```
+started background job bash-2071
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 79 tests\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['mesure']['tests']=79; d['mesure']['temps_total_s']=9.51\nd['mesure']['ligne_finale']='✅ porte interlingua vert … [4965 caractères tronqués]`

@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 34.4 h |
+| Durée | 34.7 h |
 | Tours | 16 |
-| Messages | 1195 |
-| Appels d'outils | 1314 |
+| Messages | 1220 |
+| Appels d'outils | 1338 |
 | Fichiers touchés | 108 |
-| Commandes | 870 |
+| Commandes | 891 |
 | Sous-agents | 109 |
-| Commits | 94 |
+| Commits | 96 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -700,7 +700,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 16 — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis  … [1753 caractères tronqués]
 
-*28 appels d'outils.* Actions notables :
+*52 appels d'outils.* Actions notables :
 
 - bash — Inspect workspace state and target module APIs for wave 5
 - bash — Inspect C3/C4 APIs and counters
@@ -716,11 +716,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-5 modifications
 - bash — Wait and check wave-5 tests/reports
 - bash — Wait and check wave-5 test/report progress
-- … et 10 autres
+- … et 28 autres
 
 **Synthèse produite :**
 
-⏵ Attente commit vague 5 et C4c
+⏵ Collecte passe large (656 tests) et commit C4c, puis push et validation finale
 
 ## 3. Travail accompli
 
@@ -991,7 +991,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 830 autres
+- … et 851 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1233,4 +1233,6 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ps -eo pid,etime,cmd | grep -E "session_report|git commit|pre-commit" | grep -v grep | head -5; git s
 - Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 
 - Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s)"
+- sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ps -eo pid,etime,cmd | grep -E "session_report|git commit|pre-commit" | grep -v grep | head -5; git s
+- Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte 
 
