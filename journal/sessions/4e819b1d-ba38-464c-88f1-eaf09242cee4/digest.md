@@ -567,3 +567,127 @@ Created file
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m tools.interactions.modele_interlingua --mesure reports/interlingua-modele-natif.json; echo \"mesure_exit=$?\"", "description": "Relancer la mesure après correction politique"}`
+
+  ```
+encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  politique : numpy 0.5 vs NB 0.6 · majoritaire 0.2
+  contrôles : {'encodeur': True, 'decodeur': True, 'interpreteur': True, 'politique': True} · temps 2.3246s
+mesure_exit=0
+[stderr]
+
+real	0m2,506s
+user	0m2,467s
+sys	0m0,030s
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement de la suite de tests C4 demandée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_modele_interlingua -v 2>&1 | tail -40", "description": "Exécuter les tests unitaires C4"}`
+
+  ```
+test_aucun_acces_labels_par_feature (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_aucun_acces_labels_par_feature) ... ok
+test_decodeur_fidelite_determinisme (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_decodeur_fidelite_determinisme) ... ok
+test_encodeur_entrainement_prediction_determinisme (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_encodeur_entrainement_prediction_determinisme) ... ok
+test_encodeur_invariance_6_formats (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_encodeur_invariance_6_formats) ... ok
+test_encodeur_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_encodeur_refus) ... ok
+test_interpreteur_action_ab_negatif_et_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_interpreteur_action_ab_negatif_et_refus) ... ok
+test_mesure_structure_controles_json_strict (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test_mesure_structure_controles_json_strict) ... ok
+test_politique_rejeu_et_refus (tools.tests.interactions.test_modele_interlingua.TestModeleInterlingua.test
+… [182 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction des chiffres du JSON pour rédiger le rapport
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nm=json.load(open('reports/interlingua-modele-natif.json'))\ne=m['encodeur']; d=m['decodeur']; i=m['interpreteur']; p=m['politique']\nfor k in ('train','dev','test','classique_test','delta_numpy_moins_cl … [1242 caractères tronqués]`
+
+  ```
+enc train 1.0
+enc dev 1.0
+enc test 1.0
+enc classique_test 1.0
+enc delta_numpy_moins_classique 0.0
+enc invariance 1.0
+enc etiquettes_permutees 0.0
+enc corpus_permute 0.3444
+enc chute_etiquettes_permutees 1.0
+enc chute_corpus_permute 0.6556
+enc fuite 0
+enc confiance_moyenne 0.9859
+enc par_seed test [(0, 1.0, 1.0, 0.0, 0, True), (1, 1.0, 1.0, 0.0, 0, True), (2, 1.0, 1.0, 0.0, 0, True)]
+dec {'n_projections': 360, 'fideles': 360, 'fidelite': 1.0, 'par_format': {'console-texte': 1.0, 'html': 1.0, 'json-rsn': 1.0, 'markdown': 1.0, 'xml': 1.0, 'csv': 1.0}, 'determinisme': True}
+act {'n_actions': 12, 'n_exemples': 36, 'n_train': 24, 'n_test': 6, 'classique_test': 1.0, 'numpy_test': 0.0, 'delta_numpy_moins_classique': -1.0, 'refus_test_moyen': 6.0, 'classes_train': ['maths.calculer', 'morpion.jouer'], 'classes_test': ['traduction.traduire'], 'controles': {'disjoints': True, 'refus': True, 'aucun_acces_label': True}}
+act par_seed [(0, 0.0, 6, 0.0), (1, 0.0, 6, 0.0)]
+pol {'n_traces': 30, 'n_train': 20, 'n_test': 10, 'majoritaire_test': 0.2, 'classique_test': 0.6, 'numpy_test': 0.5, 'delta_numpy_moins_classique': -0.1, 'delta_numpy_moins_majoritaire': 0.3, 'rejeu': {'identique': True, 'altere_d
+… [1090 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport Markdown court C4
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md", "content": "# C4 — baseline modèle natif sur l'interlingua\n\n**Verdict court** : encodeur 1,0 (égalité avec Naïve Bayes, plafond du corpus jouet) ; décodeur\nsymbolique 360/360 fidèle ; inte … [4422 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-modele-natif.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && ls -l tools/interactions/modele_interlingua.py tools/tests/interactions/test_modele_interlingua.py reports/rapport-interlingua-modele-natif.md reports/interlingua-modele-natif.json && python3 -m json.tool report … [120 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+ M journal/sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/digest.md
+ M journal/sessions/4e819b1d-ba38-464c-88f1-eaf09242cee4/rapport.md
+ M journal/sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/digest.md
+ M journal/sessions/5d2f8d8e-d0dc-4bc2-bba6-129ec442ddf3/rapport.md
+ M journal/sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/digest.md
+ M journal/sessions/8f80e04b-ea43-4d2b-9577-975d498fa930/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+A  reports/interlingua-contrats.json
+A  reports/interlingua-panini-hub.json
+A  reports/rapport-interlingua-contrats.md
+A  reports/rapport-interlingua-panini-hub.md
+A  tools/interactions/contrats_modules.py
+A  tools/interactions/panini_hub.py
+A  tools/tests/interactions/test_contrats_modules.py
+A  tools/tests/interactions/test_panini_hub.py
+?? reports/interlingua-modele-natif.json
+?? reports/rapport-interlingua-modele-natif.md
+?? tools/interactions/modele_interlingua.py
+?? tools/tests/interactions/test_modele_interlingua.py
+-rw-r--r--. 1 stephane stephane  7628 17 déc 17:17 reports/interlingua-modele-natif.json
+-rw-------. 1 stephane stephane  4659 17 déc 17:1
+… [248 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu C4 à l'agent parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C4 terminé (branche s/v7, aucun fichier existant modifié, pas de commit).\nAPI : tools/interactions/modele_interlingua.py — ModeleLineaire (softmax numpy), EncodeurSemantique.fit/encode, projeter/decoder, InterpreteurAction.fit/interpr … [1343 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ C4 terminé, livrables créés et tests verts
+
+C4 livré : 4 nouveaux fichiers uniquement, aucun existant modifié, pas de commit.
+- API : `ModeleLineaire`, `EncodeurSemantique`, `projeter`/`decoder`, `InterpreteurAction`, `PolitiqueInteraction`, `mesurer`, CLI `--mesure`.
+- A/B : encodeur 1,0 vs NB 1,0 (égalité) ; décodeur symbolique 360/360 fidèle ; interpréteur 0,0 vs classique 1,0 (négatif structurel) ; politique 0,5 vs NB 0,6 (majoritaire 0,2).
+- Contrôles : fuite 0, étiquettes permutées 0,0, corpus permuté 0,3444, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`, JSON strict, tous verts.
+- Tests : 8 OK en 1,146 s ; mesure complète 2,32 s.
+- Limites : numpy linéaire seul (`torch` absent), corpus jouet, décodeur symbolique baseline, pas de DRVM/B13-T15.
+

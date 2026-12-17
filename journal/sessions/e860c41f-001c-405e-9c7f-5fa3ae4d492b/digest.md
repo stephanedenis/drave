@@ -30796,3 +30796,82 @@ Its closing message:
 ⏵ Vérification C2 et commit C5+C2 (Panini hub + contrats de modules)
 
 - **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_contrats_modules -v 2>&1 | tail -12; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-contrats.json',):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=False); print(p,'ok',list(d)[:12])\nPY\n … [1722 caractères tronqués]`
+
+  ```
+test_conformite_complete (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_conformite_complete) ... ok
+test_determinisme_json_strict_et_mesure (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_determinisme_json_strict_et_mesure) ... ok
+test_interlingua_surfaces (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_interlingua_surfaces) ... ok
+test_refus_negatifs (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_refus_negatifs) ... ok
+test_registre_6_12_3_1 (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_registre_6_12_3_1) ... ok
+test_validation_fermee (tools.tests.interactions.test_contrats_modules.TestContratsModules.test_validation_fermee) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.182s
+
+OK
+reports/interlingua-contrats.json ok ['actions', 'contrat', 'controles', 'incertitudes', 'interaction', 'interlingua', 'limites', 'modules', 'negatifs', 'ok', 'registre', 'schema']
+md=1132 json=1610
+1867 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3992 mots (budget 4 000)
+  revue de documentation · 1132 fiche(s) · 1610 JSON
+… [399 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi C4 (baseline native numpy) et fin du commit C5+C2
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/tests/interactions/test_modele_interlingua.py reports/rapport-interlingua-modele-natif.md reports/interlingua-modele-natif.json 2>/dev/null || true; git status --short | grep -E \"modele_interlingua|modele-natif\" || true", "description": "Check C4 … [15 caractères tronqués]`
+
+  ```
+2026-12-17 17:18 EST
+-rw-r--r--. 1 stephane stephane 7628 17 déc 17:17 reports/interlingua-modele-natif.json
+-rw-------. 1 stephane stephane 4659 17 déc 17:18 reports/rapport-interlingua-modele-natif.md
+-rw-------. 1 stephane stephane 7952 17 déc 17:17 tools/tests/interactions/test_modele_interlingua.py
+?? reports/interlingua-modele-natif.json
+?? reports/rapport-interlingua-modele-natif.md
+?? tools/interactions/modele_interlingua.py
+?? tools/tests/interactions/test_modele_interlingua.py
+  ```
+
+- **job_output** `{"job_id": "bash-1819", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 reports/rapport-interlingua-contrats.md
+ create mode 100644 reports/rapport-interlingua-panini-hub.md
+ create mode 100644 tools/interactions/contrats_modules.py
+ create mode 100644 tools/interactions/panini_hub.py
+ create mode 100644 tools/tests/interactions/test_contrats_modules.py
+ create mode 100644 tools/tests/interactions/test_panini_hub.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Agent 4e819b1d-ba38-464c-88f1-eaf09242cee4 sent a message: 
+C4 terminé (branche s/v7, aucun fichier existant modifié, pas de commit).
+API : tools/interactions/modele_interlingua.py — ModeleLineaire (softmax numpy), EncodeurSemantique.fit/encode, projeter/decoder, InterpreteurAction.fit/interpreter, PolitiqueInteraction.fit/predire_acte, mesurer(seeds=(0,1,2)), CLI --mesure JSON strict.
+A/B : encodeur test 1,0 vs NB 1,0 (delta 0,0 ; train/dev 1,0 ; 3 seeds, 5 folds) ; invariance 6 formats 1,0 ; décodeur symbolique 360/360 fidèle (6/6 formats, déterministe, sans prétention neuronale) ; interpréteur numpy 0,0 vs actions.interpreter 1,0 (delta −1,0, négatif structurel : capacité test jamais vue) ; politique numpy 0,5 vs NB 0,6 vs majoritaire 0,2 (delta −0,1, 4 refus/10, rejeu identique).
+Contrôles : fuite 0 ; étiquettes permutées 0,0 (chute 1,0), corpus permuté 0,3444 (chute 0,6556) ; PORT_NON_ENTRAINE et HORS_DOMAINE (corrompue, hors domaine, action inconnue, seuil) ; aucun accès labels par feature ; JSON sans NaN ; tous contrôles True.
+Tests : python3 -m unittest tools.tests.interactions.test_modele_interlingua -v → 8 tests OK en 1,146 s (mesure complète 2,32 s).
+Fichiers créés : tools/interactions/modele_interlingua.py, tools/tests/interactions/test_modele_interlingua.py, reports/rapport-interlingua-modele-natif.md, reports/interlingua-modele-natif.json.
+Limites : torch absent (numpy linéaire seul), corpus jouet 3 classes/12 actions/30 traces, décodeur symbolique baseline, pas de tête DRVM/B13-T15 ni gold humain, négatif interpréteur structurel au split par action, politique confuse exécution/annulation.
+
+### 👤 Utilisateur
+
+Background subagent 4e819b1d-ba38-464c-88f1-eaf09242cee4 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ C4 terminé, livrables créés et tests verts
+
+C4 livré : 4 nouveaux fichiers uniquement, aucun existant modifié, pas de commit.
+- API : `ModeleLineaire`, `EncodeurSemantique`, `projeter`/`decoder`, `InterpreteurAction`, `PolitiqueInteraction`, `mesurer`, CLI `--mesure`.
+- A/B : encodeur 1,0 vs NB 1,0 (égalité) ; décodeur symbolique 360/360 fidèle ; interpréteur 0,0 vs classique 1,0 (négatif structurel) ; politique 0,5 vs NB 0,6 (majoritaire 0,2).
+- Contrôles : fuite 0, étiquettes permutées 0,0, corpus permuté 0,3444, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`, JSON strict, tous verts.
+- Tests : 8 OK en 1,146 s ; mesure complète 2,32 s.
+- Limites : numpy linéaire seul (`torch` absent), corpus jouet, décodeur symbolique baseline, pas de DRVM/B13-T15.
+
+### 🤖 Assistant
+
+⏵ Vérification C4 et commit (baseline native numpy, A/B honnête, 8 tests)
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_modele_interlingua -v 2>&1 | tail -14; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-modele-natif.json',):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=False); print(p,'ok',list(d)[:12]) … [1567 caractères tronqués]`

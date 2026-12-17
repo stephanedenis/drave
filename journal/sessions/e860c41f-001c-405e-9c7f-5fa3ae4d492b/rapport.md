@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 33.6 h |
+| Durée | 33.7 h |
 | Tours | 15 |
-| Messages | 1122 |
-| Appels d'outils | 1244 |
+| Messages | 1128 |
+| Appels d'outils | 1251 |
 | Fichiers touchés | 108 |
-| Commandes | 816 |
-| Sous-agents | 101 |
-| Commits | 88 |
+| Commandes | 819 |
+| Sous-agents | 104 |
+| Commits | 89 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -651,7 +651,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
 
-*54 appels d'outils.* Actions notables :
+*61 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect current state and Programme I module APIs
@@ -667,11 +667,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-1 subagent files
 - job_output
 - bash — Wait and check commit/wave-1 files
-- … et 31 autres
+- … et 37 autres
 
 **Synthèse produite :**
 
-⏵ Suivi C4 (baseline native numpy) et fin du commit C5+C2
+⏵ Synthèse vague 1–2, documentation et roadmap pendant la vague 3
 
 ## 3. Travail accompli
 
@@ -891,6 +891,9 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - tour 15 — C6b tests/rapport boucle
 - tour 15 — C2 contrats modules compact
 - tour 15 — C4 baseline native interlingua
+- tour 15 — I-7 parcours intégral interlingua
+- tour 15 — I-8 porte Interlingua
+- tour 15 — I-9 audit propriétés interlingua
 
 ### Commandes exécutées (échantillon)
 
@@ -934,7 +937,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 776 autres
+- … et 779 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1062,7 +1065,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ## 5. Erreurs rencontrées
 
-15 sorties en erreur ou divergentes. Les premières :
+16 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -1170,4 +1173,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua C1 — modèle neutre typé : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle fidèle 300/300, 12 tests 0,011
 - Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 
 - Interlingua C5+C2 — Panini-FS hub (index/requêtes/annotations/projections/export exact non compressé, 7 tests 0,13 s) + contrats modules 6 surfaces/12 actions/1
+- Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0
 

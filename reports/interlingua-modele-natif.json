@@ -1,0 +1,338 @@
+{
+ "schema": "drave.mesure.interlingua_modele_natif",
+ "version": 1,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "dispositif": {
+  "corpus": "C3 corpus_interlingua (corpus_semantique n=60 × 6 formats, corpus_actions 12×3, traces_interaction n=30)",
+  "features": "sac de mots neutre (sondes.features_texte/aplatir) ; jamais de méta-format",
+  "modele": "régression softmax numpy (Adam pleine batch, L2, arrêt anticipé dev)",
+  "decodeur": "baseline symbolique formats.rendre (aucune prétention neuronale)"
+ },
+ "encodeur": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "n_docs": 60,
+  "n_formats": 6,
+  "n_exemples_par_seed": 360,
+  "seuil_abstention": 0.55,
+  "couverture_min": 0.5,
+  "train": 1.0,
+  "dev": 1.0,
+  "test": 1.0,
+  "classique_test": 1.0,
+  "delta_numpy_moins_classique": 0.0,
+  "invariance": 1.0,
+  "etiquettes_permutees": 0.0,
+  "corpus_permute": 0.3444,
+  "chute_etiquettes_permutees": 1.0,
+  "chute_corpus_permute": 0.6556,
+  "fuite": 0,
+  "confiance_moyenne": 0.9859,
+  "par_seed": [
+   {
+    "seed": 0,
+    "n_folds": 5,
+    "train": 1.0,
+    "dev": 1.0,
+    "test": 1.0,
+    "classique_test": 1.0,
+    "delta_numpy_moins_classique": 0.0,
+    "invariance": 1.0,
+    "determinisme": true,
+    "etiquettes_permutees": 0.0,
+    "corpus_permute": 0.2333,
+    "chute_etiquettes_permutees": 1.0,
+    "chute_corpus_permute": 0.7667,
+    "fuite": 0,
+    "confiance_moyenne": 0.9859,
+    "abstentions": 0,
+    "seuil_abstention_ok": true,
+    "refus": {
+     "non_entraine": true,
+     "corrompue": true,
+     "hors_domaine": true,
+     "labels_absents_features": true
+    },
+    "controles": {
+     "fuite_zero": true,
+     "invariance_6_formats": true,
+     "determinisme": true,
+     "etiquettes_permutees_chutent": true,
+     "corpus_permute_chute": true,
+     "seuil_abstention": true,
+     "refus": true
+    }
+   },
+   {
+    "seed": 1,
+    "n_folds": 5,
+    "train": 1.0,
+    "dev": 1.0,
+    "test": 1.0,
+    "classique_test": 1.0,
+    "delta_numpy_moins_classique": 0.0,
+    "invariance": 1.0,
+    "determinisme": true,
+    "etiquettes_permutees": 0.0,
+    "corpus_permute": 0.4167,
+    "chute_etiquettes_permutees": 1.0,
+    "chute_corpus_permute": 0.5833,
+    "fuite": 0,
+    "confiance_moyenne": 0.9858,
+    "abstentions": 0,
+    "seuil_abstention_ok": true,
+    "refus": {
+     "non_entraine": true,
+     "corrompue": true,
+     "hors_domaine": true,
+     "labels_absents_features": true
+    },
+    "controles": {
+     "fuite_zero": true,
+     "invariance_6_formats": true,
+     "determinisme": true,
+     "etiquettes_permutees_chutent": true,
+     "corpus_permute_chute": true,
+     "seuil_abstention": true,
+     "refus": true
+    }
+   },
+   {
+    "seed": 2,
+    "n_folds": 5,
+    "train": 1.0,
+    "dev": 1.0,
+    "test": 1.0,
+    "classique_test": 1.0,
+    "delta_numpy_moins_classique": 0.0,
+    "invariance": 1.0,
+    "determinisme": true,
+    "etiquettes_permutees": 0.0,
+    "corpus_permute": 0.3833,
+    "chute_etiquettes_permutees": 1.0,
+    "chute_corpus_permute": 0.6167,
+    "fuite": 0,
+    "confiance_moyenne": 0.9861,
+    "abstentions": 0,
+    "seuil_abstention_ok": true,
+    "refus": {
+     "non_entraine": true,
+     "corrompue": true,
+     "hors_domaine": true,
+     "labels_absents_features": true
+    },
+    "controles": {
+     "fuite_zero": true,
+     "invariance_6_formats": true,
+     "determinisme": true,
+     "etiquettes_permutees_chutent": true,
+     "corpus_permute_chute": true,
+     "seuil_abstention": true,
+     "refus": true
+    }
+   }
+  ],
+  "controles": {
+   "fuite_zero": true,
+   "invariance_6_formats": true,
+   "determinisme": true,
+   "etiquettes_permutees_chutent": true,
+   "corpus_permute_chute": true,
+   "seuil_abstention": true,
+   "refus": true
+  }
+ },
+ "decodeur": {
+  "n_objets": 60,
+  "n_formats": 6,
+  "n_projections": 360,
+  "fidelite": 1.0,
+  "fideles": 360,
+  "par_format": {
+   "console-texte": 1.0,
+   "html": 1.0,
+   "json-rsn": 1.0,
+   "markdown": 1.0,
+   "xml": 1.0,
+   "csv": 1.0
+  },
+  "determinisme": true,
+  "pretention_neuronale": false,
+  "controles": {
+   "fidelite_6_formats": true,
+   "determinisme": true,
+   "objet_invalide_refuse": true
+  }
+ },
+ "interpreteur": {
+  "n_actions": 12,
+  "n_exemples": 36,
+  "n_train": 24,
+  "n_test": 6,
+  "splits": {
+   "train": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "dev": [
+    8,
+    9
+   ],
+   "test": [
+    10,
+    11
+   ]
+  },
+  "split_disjoint_par_action": true,
+  "classique_test": 1.0,
+  "numpy_test": 0.0,
+  "delta_numpy_moins_classique": -1.0,
+  "refus_test_moyen": 6.0,
+  "seeds": [
+   0,
+   1
+  ],
+  "par_seed": [
+   {
+    "seed": 0,
+    "numpy_test": 0.0,
+    "refus_test": 6,
+    "confiance_moyenne": 0.0,
+    "refus": {
+     "action_inconnue": true,
+     "non_entraine": true,
+     "labels_absents_features": true
+    },
+    "controles": {
+     "refus": true
+    }
+   },
+   {
+    "seed": 1,
+    "numpy_test": 0.0,
+    "refus_test": 6,
+    "confiance_moyenne": 0.0,
+    "refus": {
+     "action_inconnue": true,
+     "non_entraine": true,
+     "labels_absents_features": true
+    },
+    "controles": {
+     "refus": true
+    }
+   }
+  ],
+  "classes_train": [
+   "maths.calculer",
+   "morpion.jouer"
+  ],
+  "classes_test": [
+   "traduction.traduire"
+  ],
+  "negatif": "split disjoint par action : capacités test absentes du train ; le classifieur ne peut pas inventer une capacité jamais vue",
+  "controles": {
+   "disjoints": true,
+   "refus": true,
+   "aucun_acces_label": true
+  }
+ },
+ "politique": {
+  "n_traces": 30,
+  "n_train": 20,
+  "n_test": 10,
+  "coupure_temporelle": 20,
+  "majorite": "annulation",
+  "majoritaire_test": 0.2,
+  "classique_test": 0.6,
+  "numpy_test": 0.5,
+  "delta_numpy_moins_classique": -0.1,
+  "delta_numpy_moins_majoritaire": 0.3,
+  "rejeu_identique": true,
+  "rejeu_altere_different": true,
+  "rejeu": {
+   "identique": true,
+   "altere_different": true
+  },
+  "seeds": [
+   0,
+   1
+  ],
+  "par_seed": [
+   {
+    "seed": 0,
+    "numpy_test": 0.5,
+    "refus_test": 4,
+    "confiance_moyenne": 0.8926,
+    "etiquettes_permutees": 0.1,
+    "refus": {
+     "hors_domaine": true,
+     "non_entraine": true
+    },
+    "controles": {
+     "refus": true
+    }
+   },
+   {
+    "seed": 1,
+    "numpy_test": 0.5,
+    "refus_test": 4,
+    "confiance_moyenne": 0.8925,
+    "etiquettes_permutees": 0.1,
+    "refus": {
+     "hors_domaine": true,
+     "non_entraine": true
+    },
+    "controles": {
+     "refus": true
+    }
+   }
+  ],
+  "controles": {
+   "temporel_disjoint": true,
+   "rejeu_identique": true,
+   "rejeu_altere_different": true,
+   "refus": true
+  }
+ },
+ "controles_negatifs": {
+  "fuite_train_test": 0,
+  "etiquettes_permutees": 0.0,
+  "chute_etiquettes_permutees": 1.0,
+  "corpus_permute": 0.3444,
+  "chute_corpus_permute": 0.6556,
+  "invariance_format": 1.0,
+  "modele_non_entraine_refuse": true,
+  "surface_corrompue_hors_domaine_refuse": true,
+  "aucun_acces_labels_features": true,
+  "determinisme_encodeur": true,
+  "determinisme_decodeur": true
+ },
+ "controles": {
+  "encodeur": true,
+  "decodeur": true,
+  "interpreteur": true,
+  "politique": true
+ },
+ "limites": [
+  "torch absent : modèle numpy seulement (softmax linéaire), pas de MLP profond ni de transformer",
+  "corpus jouet synthétique (vocabulaire fermé, 3 classes, 12 actions, 30 traces)",
+  "décodeur symbolique baseline formats.rendre, pas de décodeur appris",
+  "pas de tête DRVM/B13-T15 ni de gold humain",
+  "interpréteur d'action : split disjoint par action rend les capacités test inconnues du train (négatif structurel)",
+  "politique : exécution et annulation partagent le même premier événement (confusion irréductible)"
+ ],
+ "temps_s": 2.3246
+}
