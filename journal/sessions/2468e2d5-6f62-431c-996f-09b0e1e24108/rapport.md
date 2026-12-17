@@ -7,12 +7,12 @@
 | Identifiant | `2468e2d5-6f62-431c-996f-09b0e1e24108` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:02 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 8 |
-| Appels d'outils | 10 |
-| Fichiers touchés | 0 |
-| Commandes | 10 |
+| Messages | 16 |
+| Appels d'outils | 21 |
+| Fichiers touchés | 2 |
+| Commandes | 17 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4721 caractères tronqués]
 
-*10 appels d'outils.* Actions notables :
+*21 appels d'outils.* Actions notables :
 
 - bash — List key directories and files
 - bash — Preview train and eval JSONL files
@@ -37,10 +37,15 @@
 - bash — Read existing N4.10 report and eval logs
 - bash — Analyze source train corpus words and forms
 - bash — Search RNG seed reproducing analogie corpus order
+- bash — Search for existing analogie generator traces
+- bash — Inspect ordering patterns in analogie corpus
+- job_output
+- bash — Locate references to analogie corpus
+- … et 6 autres
 
 **Synthèse produite :**
 
-⏵ Rétro-ingénierie du corpus analogie existant pour reproduction exacte
+⏵ Évaluation des 7 modèles sur les jeux N4.9/N4.10 (GPU1)
 
 ## 3. Travail accompli
 
@@ -48,6 +53,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/generer_consignes_analogie.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_consignes_analogie.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -61,6 +68,13 @@
 - **T1** Read existing N4.10 report and eval logs
 - **T1** Analyze source train corpus words and forms
 - **T1** Search RNG seed reproducing analogie corpus order
+- **T1** Search for existing analogie generator traces
+- **T1** Inspect ordering patterns in analogie corpus
+- **T1** Locate references to analogie corpus
+- **T1** Test more base order variants and seeds
+- **T1** Check corpus word overlap and existing report schema
+- **T1** Run generator tests and compare with reference corpus
+- **T1** Evaluate all seven models on seven game sets
 
 ## 4. Mesures et résultats marquants
 
@@ -74,4 +88,11 @@
 - **T1** `| jeux d'évaluation | `tenues_mots_tenus` 20 (10 mots × 2 règles) · `vues_mots_tenus` 20 · `tenues_mots_vus` 98 (49 mots × 2) · `vues_mots_vus` 98 |`
 - **T1** `Il a appris les **deux règles vues** (recopier, doubler) à 100 % sur mots vus et tenus, mais`
 - **T1** `l'explication est maintenant contrôlée : les règles vues sont exactes à 100 %.`
+- **T1** `[still running after 60000ms; moved to background job bash-1184]`
+- **T1** `[still running after 60000ms; moved to background job bash-1192]`
+- **T1** `"train": "work/n4-sft-142m/consignes_train_regles23.jsonl — 1000 paires, 2 règles vues (Répète, Écris deux fois) × 50 mots × 10",`
+- **T1** `"tenues_mots_tenus": "20 paires = 10 mots tenus × 2 règles tenues",`
+- **T1** `"vues_mots_tenus": "20 paires = 10 mots tenus × 2 règles vues",`
+- **T1** `"tenues_mots_vus": "98 paires = 49 mots vus × 2 règles tenues",`
+- **T1** `"vues_mots_vus": "98 paires = 49 mots vus × 2 règles vues"`
 

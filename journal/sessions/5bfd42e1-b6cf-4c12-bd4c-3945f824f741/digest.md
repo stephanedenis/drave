@@ -23619,3 +23619,397 @@ a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [running] — Adaptateur N1Neural + repli
 ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
   ```
 
+### 🤖 Assistant
+
+⏵ Remplacement du sous-agent décodage par un sous-agent N4 (règles analogues), les 3 autres continuent
+
+- **subagent** `{"description": "N4 règles analogues et N4.10", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~50 min : formaliser et étendre le résultat N4.9 « règles analogues » (déjà observé : q28 SFT sur règles analogues = 9 … [4157 caractères tronqués]`
+
+  ```
+started subagent 2468e2d5-6f62-431c-996f-09b0e1e24108
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification AGENTS et recherche des ressources françaises pour N6.7/N6.6f
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; wc -w AGENTS.md; echo \"--- N6.7 français / décomposeur ---\"; find . -maxdepth 3 -type f \\( -iname \"*graphe*\" -o -iname \"*signer*\" -o -iname \"*decomp*\" -o -iname \"*v14*\" \\) | grep -vE \"site-packages|\\.git/\" | head -30; ls … [365 caractères tronqués]`
+
+  ```
+1178 AGENTS.md
+--- N6.7 français / décomposeur ---
+./reports/r01-graphe-document.json
+./reports/rapport-r01-graphe-document.md
+./reports/rapport-s-paragraphes.md
+./reports/banc-generation-v14.json
+./reports/banc-grammaticalite-v14.json
+./reports/v14-lexique-fr.json
+./reports/rapport-v14-francais.md
+./reports/v14-francais-30k.json
+./reports/rapport-v14-francais-30k.md
+./reports/chef-v14-2k.json
+./reports/rapport-chef-v14.md
+./reports/chef-v14-lectures.json
+./reports/rapport-chef-v14-lectures.md
+./reports/chef-v14-folds.json
+./reports/v14-francais.json
+./reports/v14-filtre.json
+./reports/rapport-v14-filtre.md
+./reports/chef-v14-mlp.json
+./reports/rapport-chef-v14-mlp.md
+./reports/chef-v14-mlp-torch.json
+./reports/chef-v14-mots.json
+./reports/rapport-chef-v14-mots.md
+./reports/lexique-v14-30k.npz
+./reports/lexique-v14-30k.meta.json
+./reports/pont-dhatu-v14.json
+./reports/rapport-pont-dhatu-v14.md
+./reports/pont-dhatu-v14-table.json
+./reports/table-pont-dhatu-v14.json
+./reports/table-pont-dhatu-v14.meta.json
+./reports/pont-dhatu-v14-predeclare.json
+acceleration_config.json
+analyse_20250922_085336_en.json
+analyse_20250922_085336_fr.json
+ANALYSE_DETAILLEE_CONCEPTS_20250922.json
+ANALYSE_F
+… [7513 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche ciblée du décomposeur français pour N6.7 (sans sortie volumineuse)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -RIn --include='*.py' --include='*.md' --include='*.json' -E \"signer_fr|decomposeur_fr|décomposeur_fr|graphe.*fr|fr.*graphe|dictionnaire.*fr\" tools reports docs 2>/dev/null | head -25; echo \"--- OCR fr mentions ---\"; grep -RIn … [277 caractères tronqués]`
+
+  ```
+tools/corpus_presse.py:17:on n'apparie que les paragraphes présents partout, et on rapporte les longueurs relatives (fra/eng, deu/eng) ✓.
+tools/tests/documents/corpus/tableau/dependances.md:38:Trois chiffres se lisent sur le graphe.
+tools/tests/documents/corpus/tableau/index.md:127:- [Le graphe des dépendances](dependances.md) — les arêtes dures, les plafonds, la frontière et les priorités.
+tools/tests/interactions/test_format_xml.py:167:            "<document lang=\"fr\"><titre>x</titre><paragraphes></paragraphes><liste></liste></document>",
+tools/tests/interactions/test_fuzz_formats_nouveaux.py:187:        '<document><titre lang="fr">x</titre><paragraphes/><liste/></document>',
+tools/graphe_document_pdf.py:22:  python3 tools/graphe_document_pdf.py --json data/onu/pdf/A_RES_80_10-fr.pdf
+tools/graphe_document_ocr.py:23:  python3 tools/graphe_document_ocr.py image.png --langue fra
+tools/mesurer_tables.py:131:        mots = graphe_document_ocr.mots(chemin, "fra")
+tools/structures/donnees/gold-analyseur.json:3: "note": "Gold de l'analyseur. split=dev : les 7 phrases du banc. split=test : 16 phrases écrites AVANT les règles. split=holdout : 32 phrases en quatre vagues — h024-h031 (prem
+… [11847 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation concrete des dossiers de décisions humaines (J4, B13, Panini, R4.4, D)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; echo \"=== J4 roles ===\"; python3 - <<'PY'\nimport json\nfor f in ['reports/or-roles-base-v1.json','reports/or-roles-second.json']:\n    try: d=json.load(open(f))\n    except Exception as e: print(f,e); continue\n    print(f,type(d),  … [690 caractères tronqués]`
+
+  ```
+=== J4 roles ===
+reports/or-roles-base-v1.json <class 'dict'> ['schema', 'version', 'date', 'source', 'source_sha256', 'note', 'textes']
+  schema drave.or.roles.base
+  version 1
+reports/or-roles-second.json <class 'dict'> ['textes', 'annotés', 'f1_moyen', 'detail']
+  textes 46
+  annotés 46
+=== B13 ===
+b13-porte-134.json
+b13-porte-138.json
+b13-porte-140.json
+rapport-b13-porte-134.md
+rapport-b13-porte-138.md
+rapport-b13-porte-140.md
+# B13 — la porte est à 140/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 alignés sur 2/5 (distracteurs r428–r432)
+
+> **Ligne de roadmap** : **B13** (le moteur de pensée) · **Date** : 2026-11-02 ·
+> **Verdict** : ✅ **les six attendus du sous-module S sont fixés** — T110, T111, T112, T113, T114 et T115
+> comparent des valeurs **exactes** à celles de l'ancien sous-module `3b68143` ; le sous-module
+> S `00d2a01` (l'analyseur rôles/subordonnées) a changé la segmentation, et les six valeurs
+> sont passées à **0,4183 / 0,2833-0,5027 / 0,3135-0,4809 / 0,4548**. La porte passe de
+> **132/140** à **140/140** ; les **deux** derniers rouges **T132/T133** (l'anaphore) sont
+> **alignés sur le 2/5 mesuré** : les distracteurs r428–r432 partagent 
+… [9909 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification ciblée de Panini pour préparer l’intégration D
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git -C ../Panini ls-files data/gutenberg_multilingual_verified | head -5; echo \"tracked_count=$(git -C ../Panini ls-files data/gutenberg_multilingual_verified | wc -l)\"; python3 - <<'PY'\nimport json,pathlib,hashlib\nmeta=json.load(o … [572 caractères tronqués]`
+
+  ```
+data/gutenberg_multilingual_verified/VALIDATION_FINALE_RAPPORT.md
+data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_en.txt
+data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_fr.txt
+data/gutenberg_multilingual_verified/around_world_80_days/around_world_80_days_en.txt
+data/gutenberg_multilingual_verified/around_world_80_days/around_world_80_days_fr.txt
+tracked_count=16
+metamorphosis ['en', 'de']
+  en {'gutenberg_id': '5200', 'url': 'https://www.gutenberg.org/files/5200/5200-0.txt', 'file_path': 'data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_en.txt', 'content_length': 140674, 'download_success': True}
+  de {'gutenberg_id': '915', 'url': 'https://www.gutenberg.org/cache/epub/915/pg915.txt', 'file_path': 'data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt', 'content_length': 809116, 'download_success': True}
+pride_prejudice ['en', 'de']
+  en {'gutenberg_id': '1342', 'url': 'https://www.gutenberg.org/files/1342/1342-0.txt', 'file_path': 'data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_en.txt', 'content_length': 743383, 'download_success': True}
+  de {'gutenberg_id': '42671', 'url': 'http
+… [1647 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point rapide sur les subagents et l’état des fichiers pendant la vague 1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T'; ls -lh work/n1-naturel-10x 2>/dev/null | head -10; ls -l tools/n1_neural_adapter.py tools/n1_neural_decode.py 2>/dev/null; git diff --stat tools/porte-n2.sh tools/porte_n2.py 2>/dev/null; ps -eo pid,etime,pcpu,rss,cmd |  … [139 caractères tronqués]`
+
+  ```
+2026-12-17 09:05:27
+total 71M
+-rw-r--r--. 1 stephane stephane  16K 17 déc 09:04 corpus.json
+-rw-r--r--. 1 stephane stephane 1,8M 17 déc 09:04 empreintes.json
+-rw-r--r--. 1 stephane stephane 402K 17 déc 09:04 test_externe.jsonl
+-rw-r--r--. 1 stephane stephane 399K 17 déc 09:04 test_externe_norm.jsonl
+-rw-r--r--. 1 stephane stephane 727K 17 déc 09:04 test.jsonl
+-rw-r--r--. 1 stephane stephane 726K 17 déc 09:04 test_norm.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:04 train.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:04 train_norm.jsonl
+-rw-r--r--. 1 stephane stephane 731K 17 déc 09:04 val.jsonl
+-rw-------. 1 stephane stephane 25400 17 déc 08:54 tools/n1_neural_adapter.py
+ tools/porte-n2.sh |  55 +++++++++++++----------
+ tools/porte_n2.py | 129 ++++++++++++++++++++++++++++++++++++++++--------------
+ 2 files changed, 129 insertions(+), 55 deletions(-)
+ 617153       00:51  108 925536 /home/stephane/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 280 --limite-naturel 30 --sortie work/n1-adapter/mesures_280.json
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [inactive] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [inactive] — N1 surface encodeur décodeur miroir
+46f533fc-1d37-4deb-94a3-cbc6b94f1a03 [inactive] — Décodage structuré RSN1
+a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [running] — Adaptateur N1Neural + repli
+977989e2-c2f7-4e05-b77e-11e6678e8d35 [running] — Corpus naturel 10x divers
+ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
+2468e2d5-6f62-431c-996f-09b0e1e24108 [running] — N4 règles analogues et N4.10
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du corpus naturel 10× généré et préparation du plan d’entraînement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/n1-naturel-10x/corpus.json'); d=json.loads(p.read_text())\nprint('keys',list(d.keys()))\nfor k,v in d.items():\n    if k in ('stats','splits','normalisation','sources'): print … [581 caractères tronqués]`
+
+  ```
+keys ['schema', 'version', 'date', 'seed', 'maxlen', 'maxlen_secours', 'maxlen_secours_utilise', 'formule_longueur', 'quotas', 'fichiers', 'stats', 'par_source', 'sources_par_split', 'sources_ignorees', 'exclusion_jeu_reel', 'holdout_externe', 'controles', 'bilan', 'normalisation', 'temps_generation_s', 'budget_secondes', 'budget_atteint']
+stats {"train": {"n": 45000, "essais": 160487, "rejetes_texte": 70780, "exclus_reel": 0, "doublons": 753, "refus": 1495, "trop_long": 42455, "interdits": 4, "sources": {"data/corpus_litt_propre/train.txt": {"n": 41736, "essais": 139763, "rejetes_texte": 61035, "exclus_reel": 0, "doublons": 328, "refus": 1384, "trop_long": 35280, "interdits": 0}, "data/corpus_fr_litterature.txt": {"n": 246, "essais": 2267, "rejetes_texte": 967, "exclus_reel": 0, "doublons": 332, "refus": 20, "trop_long": 702, "interdits": 0}, "data/wiki_fr/articles.txt": {"n": 3018, "essais": 18457, "rejetes_texte": 8778, "exclus_reel": 0, "doublons": 93, "refus": 91, "trop_long": 6473, "interdits": 4}}, "longueur_min": 50, "longueur_max": 288, "longueur_moyenne": 179.08, "roles_distincts": 24}, "val": {"n": 1000, "essais": 3376, "rejetes_texte": 1480, "exclus_reel": 0, "doublons"
+… [3773 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du mélange naturel 10× + synthétique et contrôle des GPU avant lancement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu --format=csv,noheader; python3 - <<'PY'\nimport json,random,pathlib\nR=pathlib.Path('work/n1-naturel-10x'); nat=[json.loads(l) for l in (R/'train.jsonl').read_text() … [935 caractères tronqués]`
+
+  ```
+0, 2662 MiB, 16384 MiB, 98 %
+1, 2 MiB, 16384 MiB, 0 %
+mix10 44000 nat 40000 grand 2500 riche 1500 maxlen_field 288
+2026-12-17 09:06:07
+ 617153       01:31 /home/stephane/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 280 --limite-naturel 30 --sortie work/n1-adapter/mesures_280.json
+ 618897       00:02 python3 tools/n1_neural_naturel.py corpus --sortie work/n1-naturel-10x --budget 290
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des deux SFT N1 neural sur le corpus naturel 10× (init gabarits+mix 24k · base+mix 16k)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-neural/chaine-nat10.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; G=$R/corpus_grand; C … [3039 caractères tronqués]`
+
+  ```
+619157       00:06  0.0  4324 bash work/n1-neural/chaine-nat10.sh
+ 619161       00:06  0.0  2328 bash work/n1-neural/chaine-nat10.sh
+ 619162       00:06  0.0  2328 bash work/n1-neural/chaine-nat10.sh
+ 619169       00:06  141 1573268 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/nuit-26-11/q28.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_base_mix_16000.pt --pas 16000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+ 619170       00:05  142 1468856 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_grand_lr5e5_16000.pt --train work/n1-naturel-10x/train_mix10.jsonl --sortie work/n1-neural/ckpt/q28_nat10_continue_mix_24000.pt --pas 24000 --lr 5e-5 --seed 1 --device cuda --maxlen 300
+0, 1850 MiB
+1, 703 MiB
+2026-12-17 09:06:40 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les subagents et préparation de la vague 2 (N1 surface, N6.6f, docs, D/décisions)
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [inactive] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [inactive] — N1 surface encodeur décodeur miroir
+46f533fc-1d37-4deb-94a3-cbc6b94f1a03 [inactive] — Décodage structuré RSN1
+a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [running] — Adaptateur N1Neural + repli
+977989e2-c2f7-4e05-b77e-11e6678e8d35 [running] — Corpus naturel 10x divers
+ece498cf-8e90-4e30-945c-a81260470467 [running] — N2 porte re-pin et critère
+2468e2d5-6f62-431c-996f-09b0e1e24108 [running] — N4 règles analogues et N4.10
+  ```
+
+### 🤖 Assistant
+
+⏵ Audit de la structure des métadonnées Panini pour intégrer les 3 traductions DE
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nm=json.load(open('../Panini/data/gutenberg_multilingual_verified/multilingual_verified_metadata.json'))\nprint('summary',m.get('collection_summary'))\nfor k,w in m['works'].items():\n    print('WORK',k,{k … [180 caractères tronqués]`
+
+  ```
+summary {'total_works': 6, 'total_characters': 4920169, 'languages': ['en', 'fr', 'de']}
+WORK alice_wonderland {'title': "Alice's Adventures in Wonderland", 'author': 'Lewis Carroll', 'original_lang': 'en'}
+  en {'gutenberg_id': '11', 'url': 'https://www.gutenberg.org/files/11/11-0.txt', 'file_path': 'data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_en.txt', 'content_length': 144696, 'download_success': True}
+  fr {'gutenberg_id': '55456', 'url': 'https://www.gutenberg.org/cache/epub/55456/pg55456.txt', 'file_path': 'data/gutenberg_multilingual_verified/alice_wonderland/alice_wonderland_fr.txt', 'content_length': 180648, 'download_success': True}
+WORK frankenstein {'title': 'Frankenstein', 'author': 'Mary Shelley', 'original_lang': 'en'}
+  en {'gutenberg_id': '84', 'url': 'https://www.gutenberg.org/files/84/84-0.txt', 'file_path': 'data/gutenberg_multilingual_verified/frankenstein/frankenstein_en.txt', 'content_length': 419434, 'download_success': True}
+  de {'gutenberg_id': '21264', 'url': 'https://www.gutenberg.org/files/21264/21264-0.txt', 'download_success': False, 'error': '404 Client Error: Not Found for url: https://www.gutenberg.org/files/21264/21264-0
+… [2247 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration D : script vérifié de remplacement des 3 traductions DE dans le corpus Panini (sauvegardes + métadonnées)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/integrer_traductions_de.py", "content": "#!/usr/bin/env python3\n\"\"\"integrer_traductions_de.py — intégrer les 3 traductions DE vérifiées (D, 15/12).\n\nSource : work/livres_paralleles/candidats/{metamorphosis,pride_prejudice,fra … [8640 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/integrer_traductions_de.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution dry-run puis intégration effective des 3 traductions DE dans Panini (sauvegardes Qtrinet)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/integrer_traductions_de.py --dry-run --json work/livres_paralleles/integration-de-dryrun.json; echo \"dry-run code=$?\"; python3 tools/integrer_traductions_de.py --appliquer --json reports/integration-traductions-de.json; … [684 caractères tronqués]`
+
+  ```
+metamorphosis: candidat 739c057cef35… 123737 o ; cible non écrite (dry-run) ; ancien 809302 o
+pride_prejudice: candidat 91694e206cbe… 662639 o ; cible non écrite (dry-run) ; ancien 705378 o
+frankenstein: candidat b3810026bea7… 425659 o ; cible non écrite (dry-run) ; ancien None o
+Dracula FR : bloqué (aucune source libre)
+vérifié : dry-run
+dry-run code=0
+metamorphosis: candidat 739c057cef35… 123737 o ; cible écrite ; ancien 809302 o
+pride_prejudice: candidat 91694e206cbe… 662639 o ; cible écrite ; ancien 705378 o
+frankenstein: candidat b3810026bea7… 425659 o ; cible écrite ; ancien None o
+Dracula FR : bloqué (aucune source libre)
+vérifié : True
+apply code=0
+--- panini git status data ---
+ M data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt
+ M data/gutenberg_multilingual_verified/multilingual_verified_metadata.json
+ M data/gutenberg_multilingual_verified/pride_prejudice/pride_prejudice_de.txt
+?? data/gutenberg_multilingual_verified/frankenstein/frankenstein_de.txt
+--- vérif hashes cibles ---
+739c057cef351170a0fb8fdefc06c7e15f3c847545608af856c6dacadf389f7b  ../Panini/data/gutenberg_multilingual_verified/metamorphosis/metamorphosis_de.txt
+91694e206cbe9a654b3ce5c04
+… [293 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche et test de l’intégration D (sans commit externe Panini)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > reports/rapport-integration-traductions-de.md <<'MD'\n# D — intégration des 3 traductions allemandes vérifiées dans le corpus Panini\n\n> **Statut** : ✅ **3/3 intégrées** dans `../Panini/data/gutenberg_multilingual_verified/` ;\n … [3722 caractères tronqués]`
+
+  ```
+intégration traductions DE : 3/3 candidats et rapport valides
+total 1484
+-rw-r--r--. 1 stephane stephane 809302 17 déc 09:07 metamorphosis_de.txt.faux
+-rw-r--r--. 1 stephane stephane 705378 17 déc 09:07 pride_prejudice_de.txt.faux
+  ```
+
+### 👤 Utilisateur
+
+Agent a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 sent a message: 
+N1Neural (q28) + repli N1Surface intégré sans changer le défaut — terminé, aucun blocage.
+
+FICHIERS
+- créé tools/n1_neural_adapter.py : classe N1Neural(chemin_modele=None, device="cpu", langue="fr", max_octets=160, lot=16, degre=0.5, classique=None), chargement paresseux (aucun import torch avant usage réel ; chemin absent contrôlé sans torch), mode_degrade/raison_degrade/erreur_chargement explicites si checkpoint absent/illisible ; API compatible N1Surface : encoder_texte(texte, source_id="") ("" normalisé en "s0"), requete_texte(texte), decoder, lire_canonique, empreinte (délégation classique) + encoder_texte_neurale (voie seule, RefusSurface motivé) + encoder_textes_lot (mesures, repli par phrase) + statistiques()/compteurs/journal/derniere_voie. Parse RSN1 via lire_compact (import paresseux de tools.n1_neural_rsn), validation role/forme/cible non vides, corps neutres {type,role,forme,cible} triés/dédoublonnés, contexte {texte, span:[0,len(texte)], langue, version:"n1-neural", source_id} valide N2. Repli classique sur sortie vide/erreur génération/parse échoué/aucune prédication valide, compteurs echecs_vides/echecs_parse/echecs_predications_vides/echecs_generation + replis/neurale/classique, journal. Greedy via generer_greedy_lot. Fonction construire_modele(chemin_modele=None, device="cpu", n1=None, **kwargs) : None -> ModeleNatif3Niveaux() classique inchangé ; chemin fourni -> N1Neural ; CLI démo --modele/--device/--phrase/--json.
+- modifié tools/modele_natif_3niveaux.py (additif 3 lignes) : ModeleNatif3Niveaux.__init__(self, n1=None) -> self.n1 = n1 if n1 is not None else N1Surface(). Défaut identique.
+- créé tools/tests/test_n1_neural_adapter.py : 8 tests sans GPU (import sans torch en sous-processus, repli checkpoint inexistant, repli checkpoint factice, parse RSN1 valide + contexte/N2, 7 cas de sorties invalides + modèle non chargé, déterminisme/API déléguée, intégration ModeleNatif3Niveaux(n1=faux N1) holdout 20/20+3/3 et adapter dégradé 20/20, lot). 8/8 OK avec python3 et ~/gpu-env/bin/python.
+- créé work/n1-adapter/{mesurer.py, mesures_160.json, mesures_280.json, synthese.md}. Aucun fichier interdit modifié, aucun git add/commit/push, aucun processus tué, seul GPU 0 utilisé en inférence courte.
+
+TESTS EXISTANTS (après modif)
+- test_modele_natif_3_niveaux.py : 22/22 critères, FONCTIONNEL (N1 12/12, refus 6/6, réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes).
+- test_modele_natif_3_niveaux_holdout.py : 20/20 questions, chaînes 3/3.
+- test_n1_neural_rsn.py : 6/6 (non modifié).
+
+MESURES (checkpoint work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt, cuda GPU0, 141 935 400 paramètres, chargement 3,5 s)
+max_octets=160 (défaut adaptateur) :
+- 61 phrases réelles (test_reel_64.jsonl) : voies neurale 61 / classique 0 ; parse 61/61 (1,0) ; exact effectif 9/61 (0,1475), exact neurale seule 9/61, exact brut 9/61 ; F1 effectif/neurale/brut 0,4308 (tp70/fp83/fn102) ; contexte valide 153/153 ; corps neutres 153/153 (déduplication).
+- 30 naturelles (corpus_naturel/test.jsonl, 30 premières) : voies neurale 28 / classique 2 ; parse 28/30 (0,9333) ; exact effectif 4/30 (0,1333), neurale seule 2/28 (0,0714), brut 2/30 ; F1 effectif 0,3301, neurale seule 0,2887, brut 0,2800 ; contexte valide 101/101. Les 2 replis = sorties tronquées en milieu d'UTF-8 à 160 octets (lire_compact échoue -> classique), echecs_parse=2.
+max_octets=280 (comparaison éval existante) :
+- réel 61 : neurale 61/0, parse 61/61, exact 9/61, F1 0,4308 = eval existante q28_nat_grand_continue_mix_reel64.json.
+- naturel 30 : neurale 30/0, parse 30/30, exact 2/30, F1 0,2718.
+Test réel court : 3 phrases réelles GPU, voie neurale, ~0,9–1,1 s/phrase, contextes valides.
+
+LIMITES / POINTS D'ATTENTION
+- Cibles des corpus = sortie N1Surface classique : le repli classique rend la référence par construction, donc exact/F1 « effectif » sont gonflés sur les phrases repliées ; privilégier neurale seule / brut.
+- Qualité intrinsèque du neural sur naturel faible (exact 2/30, F1 ~0,27–0,29) ; l'adaptateur sécurise le repli, ne corrige pas q28.
+- Span neuronial = [0,len(texte)] (RSN1 compact non aligné tokens), valide pour N2/N3.
+- encoder_texte_neurale lève RefusSurface si neural indisponible ; encoder_texte est l'API avec repli; RefusSurface classique (texte vide/aucune prédication) reste propagée comme N1Surface.
+- Note : AGENTS.md et d'autres fichiers hors périmètre apparaissent modifiés dans git status par d'autres agents ; je ne les ai pas touchés.
+
+### 🤖 Assistant
+
+⏵ Adaptateur N1Neural terminé (8/8) — lancement du sous-agent N1 surface (fuite/miroir) sur le créneau libéré
+
+- **subagent** `{"description": "N1 surface fuite et miroir", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~50 min : réduire la fuite de surface du format RSN v1 pour N1 et tenter d'améliorer le miroir réel (actuellement 28/64) … [3661 caractères tronqués]`
+
+  ```
+started subagent 164252ea-4a61-4d01-963c-1df3e7ac16eb
+  ```
+
+### 👤 Utilisateur
+
+Background subagent a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Synthèse finale de l'intégration N1Neural et des mesures
+
+Mission terminée, aucun blocage. Résultat transmis à l'agent parent (`send_message`).
+
+## Fichiers
+
+- **Créé** `tools/n1_neural_adapter.py`
+  - `N1Neural(chemin_modele=None, device="cpu", langue="fr", max_octets=160, lot=16, degre=0.5, classique=None)` : chargement paresseux, aucun import `torch` avant usage réel, mode dégradé explicite (`mode_degrade`, `raison_degrade`, `erreur_chargement`) si checkpoint absent/illisible.
+  - API compatible `N1Surface` : `encoder_texte(texte, source_id="")` (`""` → `"s0"`), `requete_texte`, `decoder`, `lire_canonique`, `empreinte` ; plus `encoder_texte_neurale`, `encoder_textes_lot`, `statistiques`.
+  - Repli classique sur sortie vide, erreur de génération, `lire_compact` en échec ou aucune prédication valide ; `derniere_voie`, `compteurs`, `journal`.
+  - Occurrences neutres `{type, role, forme, cible}` triées/dédoublonnées, contexte valide `{texte, span:[0,len], langue, version:"n1-neural", source_id}`, degré borné.
+  - Greedy via `generer_greedy_lot`.
+  - `construire_modele(chemin_modele=None, device="cpu", n1=None, **kwargs)` : `None` → modèle par défaut inchangé, chemin fourni → adaptateur ; CLI de démo.
+- **Modifié additivement** `tools/modele_natif_3niveaux.py` : `ModeleNatif3Niveaux(n1=None)`, défaut `N1Surface()` inchangé (+3 lignes).
+- **Créé** `tools/tests/test_n1_neural_adapter.py` : 8 tests sans GPU.
+- **Créé** `work/n1-adapter/{mesurer.py, mesures_160.json, mesures_280.json, synthese.md}`.
+
+## Tests
+
+- `test_modele_natif_3_niveaux.py` : **22/22 critères**, FONCTIONNEL.
+- `test_modele_natif_3_niveaux_holdout.py` : **20/20** questions, **3/3** chaînes.
+- `test_n1_neural_adapter.py` : **8/8** (python3 et `~/gpu-env/bin/python`).
+- `test_n1_neural_rsn.py` : **6/6** (non modifié).
+
+## Mesures (checkpoint `q28_nat_grand_continue_mix_16000.pt`, GPU 0)
+
+À `max_octets=160` (défaut adaptateur) :
+- **Réel 61** : voies **61 neurale / 0 classique**, parse **61/61**, exact **9/61**, F1 **0,4308**, contexte valide 153/153.
+- **Naturel 30** : voies **28 neurale / 2 classique**, parse **28/30**, exact neurale seule **2/28**, exact effectif 4/30, F1 neurale seule **0,2887**, F1 brut **0,2800**, contexte valide 101/101. Les 2 replis viennent de sorties tronquées en milieu d'UTF-8 → `lire_compact` échoue → classique.
+- **Test réel court** : 3 phrases GPU, voie neurale, ~0,9–1,1 s/phrase.
+
+À `max_octets=280` : réel 61 = exact 9/61, parse 61/61, F1 0,4308 (identique à l'évaluation existante) ; naturel 30 = 30/30 neurale, parse 30/30, exact 2/30, F1 0,2718.
+
+## Limites
+
+- Les cibles des corpus étant produites par `N1Surface`, le repli classique rend la référence par construction : privilégier les colonnes « neurale seule » et « brut ».
+- Qualité intrinsèque du neural sur texte naturel faible ; l'adaptateur sécurise le repli sans corriger q28.
+- Span neuronal = texte entier `[0, len(texte)]`, valide pour N2/N3.
+- Aucun fichier interdit touché, aucun git add/commit/push, aucun processus tué.
+

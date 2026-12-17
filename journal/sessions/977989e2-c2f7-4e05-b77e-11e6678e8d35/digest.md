@@ -1248,3 +1248,236 @@ Created file
 ⏵ J'attends la fin de la génération du corpus complet.
 
 - **job_output** `{"job_id": "bash-1164", "wait": true, "timeout_ms": 240000}`
+
+  ```
+{
+ "sortie": "work/n1-naturel-10x",
+ "n": {
+  "train": 45000,
+  "val": 1000,
+  "test": 1000,
+  "test_externe": 500
+ },
+ "maxlen": 288,
+ "temps_generation_s": 228.96,
+ "budget_atteint": false,
+ "faits_normalises": {
+  "faits": 164948,
+  "faits_role_normalise": 20387,
+  "faits_affectes": 24426,
+  "taux_faits_role_normalise": 0.123597
+ }
+}
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance le test complet et j'inspecte les statistiques produites.
+
+- **bash** `{"command": "time python3 tools/tests/test_n1_neural_naturel.py", "description": "Run natural corpus test suite"}`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py", line 260, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py", line 253, in main
+    test_filtres_et_normalisation()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py", line 64, in test_filtres_et_normalisation
+    assert lire_compact(compact) == nc
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m0,140s
+user	0m0,121s
+sys	0m0,019s
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "ls -lh work/n1-naturel-10x/; echo \"---\"; python3 - <<'PY'\nimport json\nm=json.load(open(\"work/n1-naturel-10x/corpus.json\"))\nprint(\"schema\",m[\"schema\"],\"date\",m[\"date\"],\"seed\",m[\"seed\"],\"maxlen\",m[\"maxlen\"],\"temps\",m[\"temps_generation_s\"],\"budget_atteint\",m[\" … [1672 caractères tronqués]`
+
+  ```
+total 71M
+-rw-r--r--. 1 stephane stephane  16K 17 déc 09:04 corpus.json
+-rw-r--r--. 1 stephane stephane 1,8M 17 déc 09:04 empreintes.json
+-rw-r--r--. 1 stephane stephane 402K 17 déc 09:04 test_externe.jsonl
+-rw-r--r--. 1 stephane stephane 399K 17 déc 09:04 test_externe_norm.jsonl
+-rw-r--r--. 1 stephane stephane 727K 17 déc 09:04 test.jsonl
+-rw-r--r--. 1 stephane stephane 726K 17 déc 09:04 test_norm.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:04 train.jsonl
+-rw-r--r--. 1 stephane stephane  33M 17 déc 09:04 train_norm.jsonl
+-rw-r--r--. 1 stephane stephane 731K 17 déc 09:04 val.jsonl
+-rw-r--r--. 1 stephane stephane 729K 17 déc 09:04 val_norm.jsonl
+---
+schema drave.n1-neural.corpus-naturel-10x date 2026-12-17 seed 7 maxlen 288 temps 228.96 budget_atteint False
+quotas {'train': 45000, 'val': 1000, 'test': 1000, 'test_externe': 500}
+== train n 45000 essais 160487 refus 1495 trop_long 42455 interdits 4 exclus_reel 0 doublons 753 rejetes_texte 70780 longueur 50 288 moy 179.08 roles 24
+    data/corpus_litt_propre/train.txt n 41736 essais 139763 refus 1384 trop_long 35280 exclus 0 doublons 328 rejet 61035
+    data/corpus_fr_litterature.txt n 246 essais 2267 refus 20 trop_long 702 ex
+… [4865 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je corrige le cas de casse du test unitaire puis je relance la suite.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py", "old_string": "    corps = [\n        {\"type\": \"predication\", \"role\": \"qualité\", \"forme\": \"L’été\", \"cible\": \"chaud\"},\n        {\"type\": \"predication\", \"role\": \"groupe nominal … [1010 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "time python3 tools/tests/test_n1_neural_naturel.py", "description": "Rerun natural corpus test suite"}`
+
+  ```
+OK filtres/normalisation/holdout wiki
+OK mini-corpus : format, exclusions, longueur, sources, holdout, non-fuite, normalisation
+OK corpus complet : n={'train': 45000, 'val': 1000, 'test': 1000, 'test_externe': 500}, maxlen=288, sources train=['data/corpus_fr_litterature.txt', 'data/corpus_litt_propre/train.txt', 'data/wiki_fr/articles.txt'], ext=['data/corpus_fr_val.txt', 'data/onu/onu_2026.json', 'data/presse/presse_2026.json', 'data/udhr/_fra.txt', 'data/wiki_fr/articles.txt']
+N1 neural naturel : 3/3 tests (sans torch) en 2.8s
+[stderr]
+
+real	0m2,981s
+user	0m2,821s
+sys	0m0,159s
+  ```
+
+### 🤖 Assistant
+
+⏵ Je contrôle la non-fuite documentaire, la qualité de test_externe et l'état git.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,collections,pathlib\nfrom tools.modele_natif_3niveaux import normaliser\nd=pathlib.Path(\"work/n1-naturel-10x\")\n# doc-level checks\next_docs=collections.defaultdict(set)\next_sources=collections.Counter()\next_samples=collections.defaultdict(list)\nfor l  … [981 caractères tronqués]`
+
+  ```
+external counts {'data/wiki_fr/articles.txt': 378, 'data/presse/presse_2026.json': 47, 'data/corpus_fr_val.txt': 60, 'data/udhr/_fra.txt': 10, 'data/onu/onu_2026.json': 5}
+src data/wiki_fr/articles.txt docs ext 135 inter train docs 0
+src data/presse/presse_2026.json docs ext 14 inter train docs 0
+src data/corpus_fr_val.txt docs ext 57 inter train docs 0
+src data/udhr/_fra.txt docs ext 7 inter train docs 0
+src data/onu/onu_2026.json docs ext 1 inter train docs 0
+== data/wiki_fr/articles.txt
+  - Université de Florence | Le pape établit aussi que la première faculté de théologie soit instaurée à Florence. | RSN1|qualite=que la première faculté de théologie soit instaurée à flo
+  - Claude Tillier | Il finit par être renvoyé. | RSN1|agent=il>finit;predicat=être renvoyé>finit
+== data/presse/presse_2026.json
+  - IP/26/2039 | 30e anniversaire des AMSC: publication interactive | RSN1|predicat=publication interactive>amsc;theme=des amsc>anniversaire
+  - IP/26/1990 | Fiche d'information: Défense européenne - Protéger ce qui compte | RSN1|patient=ce>protéger;predicat=défense européenne - protéger>fiche;
+== data/corpus_fr_val.txt
+  - corpus_fr_val#l0413 | Après correction (le nombre de jetons e
+… [1004 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short; echo \"---\"; git diff --stat -- tools/n1_neural_rsn.py tools/modele_natif_3niveaux.py docs/pilotage/en-cours.md docs/pilotage/roadmap.md AGENTS.md; echo \"---sizes---\"; du -sh work/n1-naturel-10x; wc -l work/n1-naturel-10x/*.jsonl", "description": "Check git status … [23 caractères tronqués]`
+
+  ```
+M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/rapport.md
+ M journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md
+ M journal/sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md
+ M journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md
+A  reports/rapport-i12-comptes.md
+A  tools/interfaces/comptes.py
+M  tools/interfaces/console.p
+… [1389 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 -m py_compile tools/n1_neural_naturel.py tools/tests/test_n1_neural_naturel.py && echo \"py_compile OK\"; echo \"---\"; python3 - <<'PY'\nimport json\nm=json.load(open(\"work/n1-naturel-10x/corpus.json\"))\nprint(\"refus total\", sum(m[\"stats\"][s][\"refus\"] for s in m[\"stats … [747 caractères tronqués]`
+
+  ```
+py_compile OK
+---
+refus total 1598
+trop_long total 45107
+interdits total 4
+exclus_reel total 0
+rejetes_texte total 75271
+doublons total 769
+essais total 170249
+maxlen observed overall 288
+norm {'lignes': 47500, 'faits': 164948, 'faits_role_normalise': 20387, 'faits_forme_normalise': 4633, 'faits_cible_normalise': 32, 'faits_affectes': 24426, 'lignes_affectees': 19046, 'taux_faits_role_normalise': 0.123597, 'taux_faits_affectes': 0.148083}
+  ```
+
+### 🤖 Assistant
+
+⏵ J'inspecte les 60 phrases retenues de corpus_fr_val pour juger leur qualité.
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json,re\nrows=[json.loads(l) for l in open(\"work/n1-naturel-10x/test_externe.jsonl\",encoding='utf-8')]\nfr=[r for r in rows if r[\"source\"]==\"data/corpus_fr_val.txt\"]\nprint(len(fr))\nfor r in fr:\n    t=r[\"texte\"]\n    print((\"PUNCT\" if re.search(r'[.! … [108 caractères tronqués]`
+
+  ```
+60
+SANS  | Après correction (le nombre de jetons est compté, plus supposé) :
+SANS  | Ce n'est pas un compromis : les deux vont dans le même
+SANS  | Je continue sur cette liste — il
+SANS  | Ce qui reste à faire, écrit précisément :
+PUNCT | Six sur dix agissent, trois inertes pour une raison identifiée, un seul candidat ouvert.
+PUNCT | C'est la distribution sur plusieurs instances concertées demandée, avec sa porte tenue.
+SANS  | 13: partagent pas leur remplissage ;
+SANS  | connaît pas hc : il lit le compte et refuse poliment un pré-mix non
+SANS  | Deux paires d'entraînement sur les deux GPU, à lecture égale — pour voir si l'avantage du routage tient à l'échelle :
+SANS  | Fichiers du dépôt cités ou définis
+PUNCT | Deux énigmes du sprint 12 sont fermées, et l'une était un vrai défaut du moteur.
+SANS  | Un affichage mal étiqueté est un affichage qui ment — et il a
+SANS  | (modes 3 et 4) non — le décodeur du pair lisait donc le premier octet du premier
+PUNCT | Signale tout entraînement de type « professeur » (teacher), distillation, ou calibration de modes.
+SANS  | Attention : le moteur affiche AUSSI une perplexité cumulée par fenêtre, avant
+PUNCT | Et la seconde raison est plus profond
+… [3058 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste un filtre plus strict pour corpus_fr_val (phrases ponctuées seulement).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re,sys\nsys.path.insert(0,'.')\nfrom tools.n1_neural_naturel import decouper_phrases, texte_acceptable\ndef strict(s):\n    if not texte_acceptable(s): return False\n    if any(ch in s for ch in \"\\\\#`⏵*\"): return False\n    if re.match(r\"^(Tour|Cycle|T\\d+) … [769 caractères tronqués]`
+
+  ```
+strict cands 461
+ - C'est à dire que tu dois continuer pour occupper le temps imparti au lieu de t'arrêter là où ta planification de sprint arrive au terme.
+ - C'est du gaspillage de temps précieux que d'arrêter trop vite.
+ - Je préfère interrompre un sprint car j'ai de nouvelles idées que de consatater que tout a été arreté car on est arrivé au bout du plan.
+ - Il faut revenir à l'essence …
+ - Et le constat qui commande la suite : à 1,9 M paramètres, le modèle dense tient dans le cache et le chemin par listes n'a structurellement rien à gagn
+ - L'avantage de Drave — ne lire que ce qui parle — n'existe que sur un modèle plus gros que la mémoire, avec une activité par jeton minuscule.
+ - C'est exactement la leçon du disque de Kimi-K3, et ça recentre tout : un modèle « à son meilleur dans Drave » se mesure en octets lus par jeton, pas e
+ - Une partie est bénéfique, une autre est probablement contre-productive, et la raison invoquée — le QPI — n'est pas le goulot sur cette machine.
+ - Le dépôt a déjà mesuré les trois régimes qui comptent, et ils ne répondent pas de la même façon.
+ - Les deux dernières lignes sont la clé : la passe lourde du projet est liée au disque, pas à l'interconn
+… [2755 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'améliore le filtre corpus_fr_val (phrases ponctuées équilibrées) et relance la génération.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", "old_string": "    if any(ch in s for ch in \"\\\\#`⏵*\"):\n        return False\n    if s.rstrip().endswith(\"…\"):\n        return False\n    if re.match(r\"^(Tour|Cycle|T\\d+)\\b\", s):\n        return Fal … [496 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/n1_neural_naturel.py corpus --sortie work/n1-naturel-10x --budget 290", "description": "Regenerate full corpus with cleaner external filter", "run_in_background": true}`
+
+  ```
+started background job bash-1205
+  ```
+
+### 🤖 Assistant
+
+⏵ J'attends la régénération complète avec le filtre externe renforcé.
+
+- **job_output** `{"job_id": "bash-1205", "wait": true, "timeout_ms": 240000}`

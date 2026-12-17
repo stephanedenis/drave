@@ -7,12 +7,12 @@
 | Identifiant | `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.3 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 32 |
-| Appels d'outils | 53 |
-| Fichiers touchés | 4 |
-| Commandes | 29 |
+| Messages | 38 |
+| Appels d'outils | 62 |
+| Fichiers touchés | 5 |
+| Commandes | 32 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4112 caractères tronqués]
 
-*53 appels d'outils.* Actions notables :
+*62 appels d'outils.* Actions notables :
 
 - todo_write
 - read
@@ -41,11 +41,43 @@
 - bash — Run baseline 3-level and holdout tests
 - bash — Check RSN corps validation and known roles usage
 - bash — Preview natural test sample
-- … et 34 autres
+- … et 41 autres
 
 **Synthèse produite :**
 
-⏵ Correction des métriques d'occurrences puis relance des mesures
+⏵ Synthèse finale de l'intégration N1Neural et des mesures
+
+Mission terminée, aucun blocage. Résultat transmis à l'agent parent (`send_message`).
+
+\## Fichiers
+
+- **Créé** `tools/n1_neural_adapter.py`
+  - `N1Neural(chemin_modele=None, device="cpu", langue="fr", max_octets=160, lot=16, degre=0.5, classique=None)` : chargement paresseux, aucun import `torch` avant usage réel, mode dégradé explicite (`mode_degrade`, `raison_degrade`, `erreur_chargement`) si checkpoint absent/illisible.
+  - API compatible `N1Surface` : `encoder_texte(texte, source_id="")` (`""` → `"s0"`), `requete_texte`, `decoder`, `lire_canonique`, `empreinte` ; plus `encoder_texte_neurale`, `encoder_textes_lot`, `statistiques`.
+  - Repli classique sur sortie vide, erreur de génération, `lire_compact` en échec ou aucune prédication valide ; `derniere_voie`, `compteurs`, `journal`.
+  - Occurrences neutres `{type, role, forme, cible}` triées/dédoublonnées, contexte valide `{texte, span:[0,len], langue, version:"n1-neural", source_id}`, degré borné.
+  - Greedy via `generer_greedy_lot`.
+  - `construire_modele(chemin_modele=None, device="cpu", n1=None, **kwargs)` : `None` → modèle par défaut inchangé, chemin fourni → adaptateur ; CLI de démo.
+- **Modifié additivement** `tools/modele_natif_3niveaux.py` : `ModeleNatif3Niveaux(n1=None)`, défaut `N1Surface()` inchangé (+3 lignes).
+- **Créé** `tools/tests/test_n1_neural_adapter.py` : 8 tests sans GPU.
+- **Créé** `work/n1-adapter/{mesurer.py, mesures_160.json, mesures_280.json, synthese.md}`.
+
+\## Tests
+
+- `test_modele_natif_3_niveaux.py` : **22/22 critères**, FONCTIONNEL.
+- `test_modele_natif_3_niveaux_holdout.py` : **20/20** questions, **3/3** chaînes.
+- `test_n1_neural_adapter.py` : **8/8** (python3 et `~/gpu-env/bin/python`).
+- `test_n1_neural_rsn.py` : **6/6** (non modifié).
+
+\## Mesures (checkpoint `q28_nat_grand_continue_mix_16000.pt`, GPU 0)
+
+À `max_octets=160` (défaut adaptateur) :
+- **Réel 61** : voies **61 neurale / 0 classique**, parse **61/61**, exact **9/61**, F1 **0,4308**, contexte valide 153/153.
+- **Naturel 30** : voies **28 neurale / 2 classique**, parse **28/30**, exact neurale seule **2/28**, exact effectif 4/30, F1 neurale seule **0,2887**, F1 brut **0,2800**, contexte valide 101/101. Les 2 replis viennent de sorties tronquées en milieu d'UTF-8 → `lire_compact` échoue → classique.
+- **Test réel court** : 3 phrases GPU, voie neurale, ~0,9–1,1 s/phrase.
+
+À `max_octets=280` : réel 61 = exact 9/61, parse 61/61, F1 0,4308 (identique à l'é
+… [527 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -57,6 +89,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py` | 1 | 6 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py` | 1 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md` | 1 | 2 |
 
 ### Commandes exécutées (échantillon)
 
@@ -89,6 +122,9 @@
 - **T1** Rerun GPU measurements with corrected metrics
 - **T1** Inspect measurement JSON details
 - **T1** Run GPU measurements at max_octets 280 for comparison
+- **T1** Run all relevant tests with both interpreters
+- **T1** Inspect git status and diff of modified files
+- **T1** Fix test filename typo in synthesis
 
 ## 4. Mesures et résultats marquants
 

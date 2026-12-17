@@ -1228,3 +1228,241 @@ tests: {'modele_3_niveaux': (0, 'Modèle natif 3 niveaux : manifeste N1/N2/N3 va
 JSON: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesures_160.json
   ```
 
+### 🤖 Assistant
+
+⏵ Correction des métriques d'occurrences puis relance des mesures
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", "old_string": "    for i, (r, res_i) in enumerate(zip(lignes, res)):\n        ref = triplets(refs[i])\n        pred = triplets(res_i[\"preds\"])", "new_string": "    for i, (r, res_i) in enumerate(zip(lignes, … [255 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", "old_string": "        # validation des occurrences finales\n        for occ in res_i[\"preds\"]:\n            ctx = occ[\"contexte\"]\n            ctx_total += 1", "new_string": "        # validation des occ … [268 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 160 --limite-naturel 30 --sortie work/n1-adapter/mesures_160.json", "description": "Rerun GPU measurements with corrected me … [28 caractères tronqués]`
+
+  ```
+{"charge": true, "temps_chargement_s": 3.46, "mode_degrade": false, "parametres": 141935400}
+reel_61: n=61 voies={'neurale': 61, 'classique': 0} parse={'n': 61, 'total': 61, 'taux': 1.0} exact_effectif=9/61 exact_neurale=9/61 exact_brut=9/61 f1_effectif=0.4308 f1_brut=0.4308 f1_neurale=0.4308 dur=48.68s
+  replis: {}
+naturel_30: n=30 voies={'neurale': 28, 'classique': 2} parse={'n': 28, 'total': 30, 'taux': 0.9333} exact_effectif=4/30 exact_neurale=2/28 exact_brut=2/30 f1_effectif=0.3301 f1_brut=0.28 f1_neurale=0.2887 dur=49.29s
+  replis: {"sortie neurale malformée : item mal formé : 'theme=de r�'": 1, "sortie neurale malformée : item mal formé : 'qualité=où il s'": 1}
+test_reel_court: [('reel-00', 'neurale', 2, 1.07), ('reel-01', 'neurale', 4, 1.06), ('reel-02', 'neurale', 4, 0.88)]
+tests: {'modele_3_niveaux': (0, 'Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions '), 'holdout_n3': (0, 'Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · cha'), 'adapter': (0, 'N1 neural adapter : 8/8 tests OK (sans GPU)')}
+JSON: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesures_160.json
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('work/n1-adapter/mesures_160.json'))\nfor k in ('reel_61','naturel_30'):\n    m=d[k]\n    print(k, {kk:m[kk] for kk in ('n','voies','parse','exact_effectif','exact_neurale_seule','exact_brut_sans_repli','f1_effectif','f1_brut_sans_repli',' … [353 caractères tronqués]`
+
+  ```
+reel_61 {'n': 61, 'voies': {'neurale': 61, 'classique': 0}, 'parse': {'n': 61, 'total': 61, 'taux': 1.0}, 'exact_effectif': {'n': 9, 'total': 61, 'taux': 0.1475}, 'exact_neurale_seule': {'n': 9, 'total': 61, 'taux': 0.1475}, 'exact_brut_sans_repli': {'n': 9, 'total': 61, 'taux': 0.1475}, 'f1_effectif': {'tp': 70, 'fp': 83, 'fn': 102, 'f1': 0.4308}, 'f1_brut_sans_repli': {'tp': 70, 'fp': 83, 'fn': 102, 'f1': 0.4308}, 'f1_neurale_seule': {'tp': 70, 'fp': 83, 'fn': 102, 'f1': 0.4308}, 'contexte_valide': {'n': 153, 'total': 153}, 'corps_neutres': {'n': 153, 'total': 153}}
+  exemples: [{"id": "reel-00", "texte": "Le chat de la voisine qui dort sur le toit se réveille.", "voie": "neurale", "raison": null, "attendu": "RSN1|agent=le chat>réveille;possession=de la voisine>réveille;predicat=se réveille>voisine;qualite=qui dort sur le toit>voisine;qualité=qui dort sur le toit se ", "obtenu": " RSN1|possession=de la voisine>chat;qualite=qui dort sur le toit se réveille>la\n"}, {"id": "reel-01", "texte": "J'ai vu l'homme avec le télescope.", "voie": "neurale", "raison": null, "attendu": "RSN1|agent=j'ai>vu;attribut=avec le télescope>vu;patient=l'homme>vu", "obtenu": " RSN1|agent=j'ai>vu;moyen=a
+… [2523 caractères tronqués]
+  ```
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 280 --limite-naturel 30 --sortie work/n1-adapter/mesures_280.json", "description": "Run GPU measurements at max_octets 280 f … [36 caractères tronqués]`
+
+  ```
+{"charge": true, "temps_chargement_s": 3.58, "mode_degrade": false, "parametres": 141935400}
+reel_61: n=61 voies={'neurale': 61, 'classique': 0} parse={'n': 61, 'total': 61, 'taux': 1.0} exact_effectif=9/61 exact_neurale=9/61 exact_brut=9/61 f1_effectif=0.4308 f1_brut=0.4308 f1_neurale=0.4308 dur=48.53s
+  replis: {}
+naturel_30: n=30 voies={'neurale': 30, 'classique': 0} parse={'n': 30, 'total': 30, 'taux': 1.0} exact_effectif=2/30 exact_neurale=2/30 exact_brut=2/30 f1_effectif=0.2718 f1_brut=0.2718 f1_neurale=0.2718 dur=57.04s
+  replis: {}
+test_reel_court: [('reel-00', 'neurale', 2, 1.08), ('reel-01', 'neurale', 4, 1.03), ('reel-02', 'neurale', 4, 0.88)]
+tests: {'modele_3_niveaux': (0, 'Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions '), 'holdout_n3': (0, 'Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · cha'), 'adapter': (0, 'N1 neural adapter : 8/8 tests OK (sans GPU)')}
+JSON: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesures_280.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des tests, du diff et des mesures avec gpu-env
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_rsn.py; echo \"RC=$?\"; echo ---; ~/gpu-env/bin/python tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"; echo ---; python3 tools/tests/test_modele_natif_3_niveaux.py; echo \"RC=$?\"; python3 tools/tests/test_modele_natif_3_niveaux_holdout.py; echo … [97 caractères tronqués]`
+
+  ```
+OK compact : 3 allers-retours, 5 refus
+OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides
+OK questions/QA : 3 questions, construction QA
+OK riche : 8 gabarits génèrent une phrase
+OK naturel : exclusion 61 phrases, 4 jeux, format et longueur
+OK réel : golds réels hors 61, format et longueur
+N1 neural RSN : 6/6 tests (sans torch)
+RC=0
+---
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+OK repli checkpoint inexistant : classique, compteurs et contexte valides
+OK repli checkpoint factice : erreur capturée, mode dégradé, jamais de crash
+OK parse RSN1 valide : 3 prédications neutres, doublon retiré, contexte N2 valide
+OK repli sorties invalides : 7 cas + modèle indisponible, classique rendu
+OK déterminisme et API : 2 encodages identiques, requête/décodeur/canonique délégués
+OK intégration ModeleNatif3Niveaux(n1=...) : faux N1 20/20 + chaînes 3/3 ; adapter dégradé 20/20 ; défaut intact
+OK lot : voies et replis par phrase, compteurs cohérents
+N1 neural adapter : 8/8 tests OK (sans GPU)
+RC=0
+---
+Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2
+… [158 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --porcelain; echo ---; git diff --stat -- tools/modele_natif_3niveaux.py; echo ---; git diff -- tools/modele_natif_3niveaux.py; echo ---; ls -la work/n1-adapter/; echo ---; git diff --name-only -- docs/pilotage/en-cours.md docs/pilotage/roadmap.md AGENTS.md journal/ backlog/  … [84 caractères tronqués]`
+
+  ```
+M AGENTS.md
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? reports/palier1-critere-v4.json
+?? reports/palier1-critere-v4.md
+?? reports/rapport-i12-adaptateurs-fichiers.md
+?? tools/interactions/adaptateur_fichiers.py
+?? tools/interactions/adaptateur_ontowave.py
+?? tools/interfaces/tls_extra.py
+?? tools/n1_neural_adapter.py
+?? tools/n1_neural_naturel.py
+?? tools/tests/interactions/test_adaptateur_fichiers.py
+?? tools/tests/interactions/test_adaptateur_ontowave.py
+?? tools/tests/interactions/test_tls_extra.py
+?? tools/tests/test_n1_neural_adapter.py
+?? tools/tests/test_n1_neural_naturel.py
+?? tools/tests/test_porte_n2.py
+---
+ tools/modele_natif_3niveaux.py | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+---
+diff --git a/tools/modele_natif_3niveaux.py b/tools/modele_natif_3niveaux.py
+index 4c0818374..c16cdc5a8 100644
+--- a/tools/modele_natif_3niveaux.py
++++ b/tools/modele_natif_3niveaux.py
+@@ -503,8 +503,9 @@ class N3Pensee:
+ class ModeleNatif3Niveaux:
+     """Le modèle : N1 surface + N2 RSN à trois niveaux + N3 pensée sur RSN seule."""
+ 
+-    def __init__(self) -> None:
+-        se
+… [604 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la synthèse des mesures et notification à l'agent parent
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md", "content": "# N1Neural — adaptateur q28 avec repli N1Surface (synthèse de mesures)\n\n## Fichiers\n\n- `tools/n1_neural_adapter.py` (créé) : `N1Neural`, `occurrences_depuis_compact`,\n  `construire_modele(ch … [3660 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "sed -i 's/test_n1_neural_adapteur.py.*nom exact : `test_n1_neural_adapter.py`/test_n1_neural_adapter.py/' work/n1-adapter/synthese.md; grep -n \"test_n1_neural\" work/n1-adapter/synthese.md", "description": "Fix test filename typo in synthesis"}`
+
+  ```
+7:- `tools/tests/test_n1_neural_adapter.py` (créé) : 8 tests sans GPU/torch.
+52:- `python3 tools/tests/test_n1_neural_adapter.py) :
+54:- `python3 tools/tests/test_n1_neural_rsn.py` : 6/6 (non modifié).
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md", "old_string": "- `python3 tools/tests/test_n1_neural_adapter.py) :\n  8/8 tests sans GPU, et 8/8 sous `~/gpu-env/bin/python`.", "new_string": "- `python3 tools/tests/test_n1_neural_adapter.py` : 8/8 tests sa … [48 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "N1Neural (q28) + repli N1Surface intégré sans changer le défaut — terminé, aucun blocage.\n\nFICHIERS\n- créé tools/n1_neural_adapter.py : classe N1Neural(chemin_modele=None, device=\"cpu\", langue=\"fr\", max_octets=160, lot=16, degre … [4296 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md</path>
+<type>file</type>
+<content>
+1: # N1Neural — adaptateur q28 avec repli N1Surface (synthèse de mesures)
+2: 
+3: ## Fichiers
+4: 
+5: - `tools/n1_neural_adapter.py` (créé) : `N1Neural`, `occurrences_depuis_compact`,
+6:   `construire_modele(chemin_modele=None)`, CLI de démonstration.
+7: - `tools/tests/test_n1_neural_adapter.py` (créé) : 8 tests sans GPU/torch.
+8: - `tools/modele_natif_3niveaux.py` (modifié additivement) : `ModeleNatif3Niveaux(n1=None)`,
+9:   défaut `N1Surface()` inchangé.
+10: - `work/n1-adapter/mesurer.py`, `mesures_160.json`, `mesures_280.json`.
+11: 
+12: ## Dispositif
+13: 
+14: Checkpoint `work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt` (141 935 400 paramètres),
+15: GPU 0 (`CUDA_VISIBLE_DEVICES=0`), génération greedy `generer_greedy_lot` lot 16, chargement
+16: paresseux (3,5 s), mode dégradé jamais atteint en mode réel. Les cibles des deux corpus sont
+17: produites par `N1Surface` : le repli classique rend donc la référence par construction ; les
+18: mesures « brut » et « neurale seule » isolent la qualité du neural.
+19: 
+20: ## Mesures (`max_octets=160`, défaut de l'adaptate
+… [2961 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md", "old_string": "- `python3 tools/tests/test_n1_neural_adapter.py) :\n  8/8 tests sans GPU, et 8/8 sous `~/gpu-env/bin/python`.", "new_string": "- `python3 tools/tests/test_n1_neural_adapter.py` : 8/8 tests sa … [48 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/synthese.md has been updated successfully.
+  ```
+
+- **todo_write** `{"todos": [{"content": "Lire modele_natif_3niveaux.py et n1_neural_rsn.py (+ format occurrences/contexte)", "status": "completed"}, {"content": "Créer tools/n1_neural_adapter.py avec N1Neural et fallback robuste", "status": "completed"}, {"content": "Intégration additive n1=None dans ModeleNatif3Niv … [297 caractères tronqués]`
+
+  ```
+Updated todo list: 0 pending, 0 in progress, 6 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse finale de l'intégration N1Neural et des mesures
+
+Mission terminée, aucun blocage. Résultat transmis à l'agent parent (`send_message`).
+
+## Fichiers
+
+- **Créé** `tools/n1_neural_adapter.py`
+  - `N1Neural(chemin_modele=None, device="cpu", langue="fr", max_octets=160, lot=16, degre=0.5, classique=None)` : chargement paresseux, aucun import `torch` avant usage réel, mode dégradé explicite (`mode_degrade`, `raison_degrade`, `erreur_chargement`) si checkpoint absent/illisible.
+  - API compatible `N1Surface` : `encoder_texte(texte, source_id="")` (`""` → `"s0"`), `requete_texte`, `decoder`, `lire_canonique`, `empreinte` ; plus `encoder_texte_neurale`, `encoder_textes_lot`, `statistiques`.
+  - Repli classique sur sortie vide, erreur de génération, `lire_compact` en échec ou aucune prédication valide ; `derniere_voie`, `compteurs`, `journal`.
+  - Occurrences neutres `{type, role, forme, cible}` triées/dédoublonnées, contexte valide `{texte, span:[0,len], langue, version:"n1-neural", source_id}`, degré borné.
+  - Greedy via `generer_greedy_lot`.
+  - `construire_modele(chemin_modele=None, device="cpu", n1=None, **kwargs)` : `None` → modèle par défaut inchangé, chemin fourni → adaptateur ; CLI de démo.
+- **Modifié additivement** `tools/modele_natif_3niveaux.py` : `ModeleNatif3Niveaux(n1=None)`, défaut `N1Surface()` inchangé (+3 lignes).
+- **Créé** `tools/tests/test_n1_neural_adapter.py` : 8 tests sans GPU.
+- **Créé** `work/n1-adapter/{mesurer.py, mesures_160.json, mesures_280.json, synthese.md}`.
+
+## Tests
+
+- `test_modele_natif_3_niveaux.py` : **22/22 critères**, FONCTIONNEL.
+- `test_modele_natif_3_niveaux_holdout.py` : **20/20** questions, **3/3** chaînes.
+- `test_n1_neural_adapter.py` : **8/8** (python3 et `~/gpu-env/bin/python`).
+- `test_n1_neural_rsn.py` : **6/6** (non modifié).
+
+## Mesures (checkpoint `q28_nat_grand_continue_mix_16000.pt`, GPU 0)
+
+À `max_octets=160` (défaut adaptateur) :
+- **Réel 61** : voies **61 neurale / 0 classique**, parse **61/61**, exact **9/61**, F1 **0,4308**, contexte valide 153/153.
+- **Naturel 30** : voies **28 neurale / 2 classique**, parse **28/30**, exact neurale seule **2/28**, exact effectif 4/30, F1 neurale seule **0,2887**, F1 brut **0,2800**, contexte valide 101/101. Les 2 replis viennent de sorties tronquées en milieu d'UTF-8 → `lire_compact` échoue → classique.
+- **Test réel court** : 3 phrases GPU, voie neurale, ~0,9–1,1 s/phrase.
+
+À `max_octets=280` : réel 61 = exact 9/61, parse 61/61, F1 0,4308 (identique à l'évaluation existante) ; naturel 30 = 30/30 neurale, parse 30/30, exact 2/30, F1 0,2718.
+
+## Limites
+
+- Les cibles des corpus étant produites par `N1Surface`, le repli classique rend la référence par construction : privilégier les colonnes « neurale seule » et « brut ».
+- Qualité intrinsèque du neural sur texte naturel faible ; l'adaptateur sécurise le repli sans corriger q28.
+- Span neuronal = texte entier `[0, len(texte)]`, valide pour N2/N3.
+- Aucun fichier interdit touché, aucun git add/commit/push, aucun processus tué.
+

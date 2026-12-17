@@ -26071,3 +26071,363 @@ lock_libre
 ⏵ Commit A303 (comptes persistants/admin) et vérification du périmètre stagé
 
 - **bash** `{"command": "git add tools/interfaces/comptes.py tools/interfaces/serveur.py tools/interfaces/console.py tools/tests/interactions/test_comptes_magasin.py tools/tests/interactions/test_comptes_serveur.py tools/tests/interactions/test_comptes_console.py reports/rapport-i12-comptes.md docs/pilotage/en- … [331 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1448]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des points d'intégration mTLS/CRL dans serveur et console (A303 déjà commité)
+
+- **bash** `{"command": "grep -n \"def creer_serveur\\|def servir\\|cert\\|cle\\|jetons_fichier\\|comptes_fichier\\|DRAVE_TLS\\|DRAVE_COMPTES\\|add_argument\" tools/interfaces/serveur.py | tail -80; grep -n \"serve\\|cert\\|cle\\|comptes\\|jetons\\|hotes\\|add_argument\" tools/interfaces/console.py | sed -n 1,1 … [92 caractères tronqués]`
+
+  ```
+9:optionnel (429 + `Retry-After`). Les sessions et le socle persisté (`--socle JSONL`) sont
+17:  python3 -m tools.interfaces.serveur --port 8765 --socle work/socle.jsonl
+217:        cle = ((self.client_address[0] if self.client_address else "?")
+222:            debut, compte = self.server.comptes.get(cle, (maintenant, 0))
+230:            self.server.comptes[cle] = (debut, compte + 1)
+543:def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
+545:                  socle_path: str | None = None, sessions_path: str | None = None,
+546:                  jetons: dict | None = None, cert: str | None = None,
+547:                  cle: str | None = None,
+550:                  comptes_fichier: str | pathlib.Path | None = None,
+552:    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
+555:    `None` laisse exactement `HOSTS_AUTORISES`. `comptes_fichier` (ou un `ComptesStore`
+559:    if (cert is None) != (cle is None):
+560:        raise ValueError("cert et cle doivent être fournis ensemble")
+561:    if comptes_fichier is not None and comptes is not None:
+562:        raise ValueError("comptes_fichier et comptes sont exclusifs")
+5
+… [10681 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A303 puis intégration mTLS/CRL dans serveur et console
+
+- **job_output** `{"job_id": "bash-1448", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | head -20", "description": "Check commit A303 and status"}`
+
+  ```
+2026-12-17 09:05 EST
+b211e140e Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests + porte I12 vertes)
+176bdd173 Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)
+ M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md
+ M journal/sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/rapport.md
+ M journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md
+ M journal/sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md
+ M journal/sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md
+ M journal/sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md
+ M jo
+… [298 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du commit A303 en cours (hook/verrou) avant d'éditer serveur/console
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"git commit|pre-commit|session_report|archive_sessions|journal_auto\" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_libre; date '+%Y-%m-%d %H:%M %Z'", "description": "Check commit hook process and git lock"}`
+
+  ```
+lock_libre
+2026-12-17 09:05 EST
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1448 (bash: git add tools/interfaces/comptes.py tools/interfaces/serveur.py tools/interfaces/console.py tools/tests/interactions/test_comptes_magasin.py tools/tests/interactions/test_comptes_serveur.py tools/tests/interactions/test_comptes_console.py reports/rapport-i12-comptes.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Intégration mTLS/CRL dans `serveur.py` et `console.py` (options CLI, env, contexte TLS)
+
+- **bash** `{"command": "sed -n 540,715p tools/interfaces/serveur.py; sed -n 270,300p tools/interfaces/console.py; grep -n \"S.servir\\|serveur as S\" -A12 tools/interfaces/console.py | head -30", "description": "Read server/console TLS creation and CLI block"}`
+
+  ```
+self._send(404, _refus_json("CHEMIN_INCONNU", f"chemin inconnu : {chemin}"))
+
+
+def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = None,
+                  limite_requetes: int = 0, fenetre_s: float = 60.0,
+                  socle_path: str | None = None, sessions_path: str | None = None,
+                  jetons: dict | None = None, cert: str | None = None,
+                  cle: str | None = None,
+                  horloge: Any = None,
+                  hotes_supplementaires: list[str] | None = None,
+                  comptes_fichier: str | pathlib.Path | None = None,
+                  comptes: Any = None) -> ServeurDrave:
+    """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
+
+    `hotes_supplementaires` enrichit l'allowlist `Host`/`Origin` (noms, IP ou `[::1]`) ;
+    `None` laisse exactement `HOSTS_AUTORISES`. `comptes_fichier` (ou un `ComptesStore`
+    via `comptes`) active l'authentification Bearer par comptes persistants ; il est
+    exclusif avec `jeton`/`jetons`.
+    """
+    if (cert is None) != (cle is None):
+        raise ValueError("cert et cle doivent être fournis ensemble")
+    if comptes_fichier is not None
+… [10109 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 156d7dd6-3c5a-4342-9437-d37d338a0883 ran out of room before it finished.
+Its closing message:
+⏵ Écriture du module drave_n0 (MLP numpy, ports, contrôles)
+
+### 🤖 Assistant
+
+⏵ Intégration mTLS/CRL dans serveur/console et test d'intégration HTTPS
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/serveur.py'); s=p.read_text(encoding='utf-8')\nif 'from tools.interfaces import tls_extra' not in s:\n    s=s.replace('from tools.interfaces import comptes as CPT  # noqa: E402',\n                'from tools.interfaces … [5952 caractères tronqués]`
+
+  ```
+552:                  ca_clients: str | pathlib.Path | None = None,
+553:                  crl: str | pathlib.Path | None = None) -> ServeurDrave:
+563:    if (ca_clients is not None or crl is not None) and (cert is None or cle is None):
+564:        raise ValueError("ca_clients/crl exigent cert et cle")
+590:    srv.crl = False
+592:        ctx = TLSX.creer_contexte_tls(cert, cle, ca_clients=ca_clients, crl=crl)
+595:        srv.mtls = ca_clients is not None
+596:        srv.crl = crl is not None
+635:           ca_clients: str | None = None, crl: str | None = None) -> None:
+663:    if ca_clients is None:
+664:        ca_clients = os.environ.get("DRAVE_CA_CLIENTS") or None
+665:    if crl is None:
+666:        crl = os.environ.get("DRAVE_CRL") or None
+672:                      ca_clients=ca_clients or None, crl=crl or None)
+680:          + (" · CRL" if getattr(s, "crl", False) else "")
+715:    ap.add_argument("--crl", default=None,
+723:           ca_clients=a.ca_clients, crl=a.crl)
+295:    srv.add_argument("--ca-clients", default=None,
+297:    srv.add_argument("--crl", default=None,
+298:                     help="CRL PEM de révocation, exige --ca-clients (ou DRAVE_CRL)")
+629:                
+… [99 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'import `tls_extra` dans serveur.py
+
+- **bash** `{"command": "grep -n \"import comptes\\|import tls_extra\\|TLSX\" tools/interfaces/serveur.py | head; sed -n 25,55p tools/interfaces/serveur.py", "description": "Check serveur imports for tls_extra"}`
+
+  ```
+36:from tools.interfaces import comptes as CPT
+592:        ctx = TLSX.creer_contexte_tls(cert, cle, ca_clients=ca_clients, crl=crl)
+import os
+import pathlib
+import re
+import ssl
+import threading
+import time
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
+
+from tools.interfaces import commandes as C
+from tools.interfaces import comptes as CPT
+from tools.interactions import diagnostic as DIAG
+
+HOSTS_AUTORISES = frozenset({"127.0.0.1", "localhost", "::1", "[::1]"})
+MAX_CORPS = 1_048_576
+VUES = pathlib.Path(__file__).resolve().parent / "vues"
+TYPES_STATIQUES = {
+    "/": ("index.html", "text/html; charset=utf-8"),
+    "/app.js": ("app.js", "application/javascript; charset=utf-8"),
+    "/style.css": ("style.css", "text/css; charset=utf-8"),
+}
+RE_SESSION = re.compile(r"^/api/v1/sessions/([^/]+)(?:/(evenement|executer|annuler|audit))?$")
+RE_COMPTE = re.compile(
+    r"^/api/v1/comptes(?:/([^/]+)(?:/(jeton|reactiver|permissions))?)?$")
+
+
+def _nom_hote(valeur: str) -> str:
+    v = (valeur or "").strip().lower()
+    if not v:
+        return ""
+  ```
+
+### 🤖 Assistant
+
+⏵ Import TLS et test d'intégration mTLS/CRL du serveur (et parseur console)
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interfaces/serveur.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('from tools.interfaces import comptes as CPT\\n', 'from tools.interfaces import comptes as CPT\\nfrom tools.interfaces import tls_extra as TLSX\\n',1)\np.write … [2784 caractères tronqués]`
+
+  ```
+code=0 OK
+2026-12-17 09:06 EST
+  ```
+
+### 👤 Utilisateur
+
+Agent 117e3ac4-aada-4e6f-b352-977bfcd1b463 sent a message: 
+A304r I12 terminé (sans commit, seuls 5 fichiers créés).
+API: `adaptateur_fichiers.exporter(socle, dossier)` / `importer(dossier)` (alias `relire`) / `mesurer()` — arborescence index.json + dictionnaire.json + objets/<sha>/{corps.json,texte.txt,annotation.json,provenance.json}, 0700/0600, déterministe, import sans réparation ni écriture, refus ADAPTATEUR_ILLISIBLE/OBJET_INVALIDE/HASH_INVALIDE/DICTIONNAIRE_INVALIDE/FICHIER_INTERDIT/ANNOTATION_INVALIDE + codes socle propagés. `adaptateur_ontowave.vue_ontowave(socle)` / `verifier_vue(vue)` — JSON drave.vue_ontowave v1 (nœuds objet/dictionnaire/annotation/token, arêtes typées triées, meta.empreinte SHA-256 vérifiable, aucune logique/format dans le corps).
+Chiffres (10 textes, socle-v1 9379c6c6ef23…): 10/10 objets, 10/10 décodages fidèles, 42 fichiers, 9 304 octets, export 8,672 ms, import 10,016 ms ; deux exports identiques.
+Tests: `python3 -m unittest tools.tests.interactions.test_adaptateur_fichiers tools.tests.interactions.test_adaptateur_ontowave` → 24 tests, 0,469–0,482 s, OK. `bash tools/porte-i12.sh` → verte (code 0, inchangée).
+Refus testés: dossier absent, dictionnaire absent/invalide, index/dico incohérent, fichier/dossier supplémentaire, dossier d'objet inconnu, objet absent, hash/id/sha-dossier incohérents, texte non fidèle, JSON cassé (index/corps/annotation/provenance), annotation non objet, modes 0644/0755, symlink, destination non vide, import non réparateur ; OntoWave: vue altérée/empreinte fausse/schéma/ordre/arête orpheline, socle/dico/objet/hash/annotation/patch invalides.
+Limites: FUSE noyau non tenté (pas d'en-têtes/bindings Python, runtime seulement) ; OntoWave cible absente (vue seulement, pas remplacement) ; import en mémoire (pas de Socle persistant), contrôle modes sans anti-TOCTOU, pas de fsync/rename.
+Fichiers: `tools/interactions/adaptateur_fichiers.py`, `tools/interactions/adaptateur_ontowave.py`, `tools/tests/interactions/test_adaptateur_fichiers.py`, `tools/tests/interactions/test_adaptateur_ontowave.py`, `reports/rapport-i12-adaptateurs-fichiers.md`. Aucun autre fichier touché (les modifications préexistantes AGENTS.md/tools/porte-n2 etc. ne sont pas de moi).
+
+### 🤖 Assistant
+
+⏵ Collecte A303/A304r et inspection des restes A301 + fichiers TLS/adaptateurs
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -3 --oneline; git status --short | head -40; ls -l tools/interactions/drave_n0.py tools/tests/interactions/test_i09_*.py reports/rapport-i09-drave-n0.md reports/i09-drave-n0.json 2>/dev/null || true; ls -l tools/interactions/adaptateur_*.py tools/tests … [269 caractères tronqués]`
+
+  ```
+2026-12-17 09:06 EST
+7137e611d Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests
+b211e140e Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests + porte I12 vertes)
+176bdd173 Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)
+ M AGENTS.md
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? reports/palier1-critere-v4.json
+?? reports/palier1-critere-v4.md
+?? reports/rapport-i12-adaptateurs-fichiers.md
+?? tools/interactions/adaptateur_fichiers.py
+?? tools/interactions/adaptateur_ontowave.py
+?? tools/interfaces/tls_extra.py
+?? tools/n1_neural_adapter.py
+?? tools/n1_neural_naturel.py
+?? tools/tests/interactions/test_adaptateur_fichiers.py
+?? tools/tests/interactions/test_adaptateur_ontowave.py
+?? tools/tests/interactions/test_tls_extra.py
+?? tools/tests/test_n1_neural_adapter.py
+… [735 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-1448", "wait": false}`
+
+  ```
+create mode 100644 journal/2026-12-17/portes.md
+ create mode 100644 journal/sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/digest.md
+ create mode 100644 journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md
+ create mode 100644 reports/rapport-i12-comptes.md
+ create mode 100644 tools/interfaces/comptes.py
+ create mode 100644 tools/tests/interactions/test_comptes_console.py
+ create mode 100644 tools/tests/interactions/test_comptes_magasin.py
+ create mode 100644 tools/tests/interactions/test_comptes_serveur.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 117e3ac4-aada-4e6f-b352-977bfcd1b463 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Terminé : adaptateurs, tests et rapport écrits.
+API : `exporter/importer/relire/mesurer` ; `vue_ontowave/verifier_vue` (JSON neutre, empreinte vérifiable).
+Chiffres : 10/10 objets fidèles, 42 fichiers, 9 304 octets, export 8,672 ms, import 10,016 ms.
+Refus : dossier/dictionnaire/objet/hash/JSON/annotation/fichier supplémentaire/mode/symlink/patch testés.
+Tests : 24 OK en ~0,47 s ; `bash tools/porte-i12.sh` verte (code 0).
+Limites : FUSE noyau non tenté (pas d'en-têtes/bindings), OntoWave absent (vue seulement), import en mémoire.
+Fichiers : 2 adaptateurs, 2 tests, `reports/rapport-i12-adaptateurs-fichiers.md` (aucun commit, aucun autre fichier touché).
+
+### 🤖 Assistant
+
+⏵ Relance ciblée A301b (drave-n0 numpy/MLP compact) et intégration A304/A306 TLS
+
+- **subagent** `{"description": "A301b I09 drave-n0 compact", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission ciblée A301b, **budget serré : écris directement, sans longues explorations, ≤ ~15 min**. Tu écris UNIQUEMENT : nouveau `tools/interactions/drave_n … [2556 caractères tronqués]`
+
+  ```
+started subagent c60e5e33-08b7-4694-a05b-66ab729c03ce
+  ```
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_adaptateur_fichiers tools.tests.interactions.test_adaptateur_ontowave tools.tests.interactions.test_tls_extra >/tmp/t_a304_tls.log 2>&1; echo \"tests code=$? $(tail -1 /tmp/t_a304_tls.log)\"; grep -n \"FAIL:\\|ERROR:\" /tmp/t_a304_tls.lo … [190 caractères tronqués]`
+
+  ```
+tests code=0 OK
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+  ✅ tests Ran 8 tests
+  ✅ porte commandes verte : 34 commandes, enveloppe et codes
+✅ porte interfaces verte
+2026-12-17 09:07 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport mTLS/CRL, mise à jour de l'état (1104 fiches, 1584 JSON) et commit A304/A306
+
+- **bash** `{"command": "cat > reports/rapport-i12-tls-mtls.md <<'EOF'\n# I12 — TLS : mTLS (CA clients) et révocation CRL (A306)\n\n> **Ligne de roadmap** : I4.1 · **Date** : 2026-12-17 · **Verdict** : ✅ contexte TLS ≥1.2 avec\n> vérification mutuelle optionnelle (`--ca-clients`/`DRAVE_CA_CLIENTS`) et CRL\n> (` … [4131 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1104 fichiers, le disque en a 1106
+     · compteurs : en-cours.md dit 1584 JSON, le disque en a 1587
+lock_libre
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement des compteurs d'état (1106 fiches, 1587 JSON du disque) et commit A304/A306 TLS
+
+- **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('1 104 f. / 1 584 JSON','1 106 f. / 1 587 JSON')\ns=s.replace('| fichiers / JSON de résultats | **1104** / ** … [291 caractères tronqués]`
+
+  ```
+1106
+1587
+  revue de documentation · 1106 fiche(s) · 1587 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1994 docs/pilotage/en-cours.md
+ M AGENTS.md
+ M docs/pilotage/en-cours.md
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? reports/i12-tls-mtls.json
+?? reports/integration-traductions-de.json
+?? reports/palier1-critere-v4.json
+?? reports/palier1-critere-v4.md
+?? reports/porte-n2-repin.json
+?? reports/rapport-i12-adaptateurs-fichiers.md
+?? reports/rapport-i12-tls-mtls.md
+?? reports/rapport-integration-traductions-de.md
+?? tools/generer_consignes_analogie.py
+?? tools/integrer_traductions_de.py
+?? tools/interactions/adaptateur_fichiers.py
+?? tools/interactions/adaptateur_ontowave.py
+?? tools/interfaces/tls_extra.py
+?? tools/n1_neural_adapter.py
+?? tools/n1_neural_naturel.py
+?? tools/tests/interactions/test_adaptateur_fichiers.py
+?? tools/tests/interactions/test_adaptateur_ontowave.py
+?? tools/tests/interactions/test_tls_extra.py
+?? tools/tests/test_consignes_analogie.py
+?? tools/test
+… [147 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A304 (adaptateurs fichiers/OntoWave) et A306 (mTLS/CRL serveur+console)
+
+- **bash** `{"command": "git add tools/interactions/adaptateur_fichiers.py tools/interactions/adaptateur_ontowave.py tools/tests/interactions/test_adaptateur_fichiers.py tools/tests/interactions/test_adaptateur_ontowave.py reports/rapport-i12-adaptateurs-fichiers.md tools/interfaces/tls_extra.py tools/interface … [495 caractères tronqués]`

@@ -7,9 +7,9 @@
 | Identifiant | `156d7dd6-3c5a-4342-9437-d37d338a0883` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:45 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 19 |
+| Messages | 20 |
 | Appels d'outils | 36 |
 | Fichiers touchés | 0 |
 | Commandes | 15 |
@@ -45,7 +45,7 @@
 
 **Synthèse produite :**
 
-⏵ Calcul rapide du minimax mémoïsé et distribution des coups optimaux
+⏵ Écriture du module drave_n0 (MLP numpy, ports, contrôles)
 
 ## 3. Travail accompli
 

@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 25.3 h |
+| Durée | 25.5 h |
 | Tours | 11 |
-| Messages | 944 |
-| Appels d'outils | 1058 |
+| Messages | 961 |
+| Appels d'outils | 1076 |
 | Fichiers touchés | 108 |
-| Commandes | 679 |
-| Sous-agents | 84 |
-| Commits | 72 |
+| Commandes | 693 |
+| Sous-agents | 86 |
+| Commits | 74 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -488,7 +488,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 
 ### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
 
-*57 appels d'outils.* Actions notables :
+*75 appels d'outils.* Actions notables :
 
 - bash — Check current date, git state, and autonomous state
 - bash — Inspect remaining plan and roadmap lines
@@ -504,11 +504,11 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sous-agent — A302 I12 verrou sessions
 - sous-agent — A303 I12 comptes persistants admin
 - sous-agent — A304 I12 adaptateurs fichiers OntoWave
-- … et 40 autres
+- … et 56 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit A303 puis intégration mTLS/CRL dans serveur et console
+⏵ Collecte du commit A304/A306 et point sur A301b/A308
 
 ## 3. Travail accompli
 
@@ -711,6 +711,8 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - tour 11 — A303 I12 comptes persistants admin
 - tour 11 — A304 I12 adaptateurs fichiers OntoWave
 - tour 11 — A304r adaptateurs fichiers OntoWave
+- tour 11 — A301b I09 drave-n0 compact
+- tour 11 — A308 FUSE noyau ctypes
 
 ### Commandes exécutées (échantillon)
 
@@ -754,7 +756,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 639 autres
+- … et 653 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -974,4 +976,6 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sed -n 235,320p tools/tests/interactions/test_sessions_concurrence_redemarrage.py; echo '--- A304 files ---'; ls -l tools/interactions/adaptateur_*.py reports/r
 - Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests +
 - Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, c
+- ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|archive_sessions|journal_auto" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev
+- Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_C
 

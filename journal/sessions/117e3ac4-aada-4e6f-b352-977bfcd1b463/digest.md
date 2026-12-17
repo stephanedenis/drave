@@ -330,3 +330,233 @@ test_api_socle_corr
 … [2437 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture des deux adaptateurs et de leurs tests.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", "content": "#!/usr/bin/env python3\n\"\"\"adaptateur_fichiers.py — I12 : adaptateur fichiers déterministe du socle.\n\nExpose un :class:`Socle` comme une **arborescence close et relisible** :\n … [21813 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_ontowave.py", "content": "#!/usr/bin/env python3\n\"\"\"adaptateur_ontowave.py — I12 : vue neutre OntoWave du socle (cible absente).\n\n**C'est une vue, pas un remplacement ni un format de stockage.** OntoWa … [15032 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_ontowave.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement de la validation d'annotation et écriture des tests.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", "old_string": "        annotation = valide_annotation(obj.get(\"annotation\"))\n        if not isinstance(annotation, dict):\n            raise Refus(\"ANNOTATION_INVALIDE\", \"annotation non o … [245 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", "old_string": "        annotation = _lire_json(dossier_objet / \"annotation.json\", \"ADAPTATEUR_ILLISIBLE\")\n        annotation = valide_annotation(annotation)\n        if not isinstance(anno … [408 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_adaptateur_fichiers.py", "content": "\"\"\"Tests I12 — adaptateur fichiers (export/import déterministe du socle).\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nimport os\nimport s … [11895 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_adaptateur_fichiers.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_adaptateur_ontowave.py", "content": "\"\"\"Tests I12 — vue OntoWave neutre (documentaire : cible OntoWave absente).\"\"\"\nfrom __future__ import annotations\n\nimport copy\nimport json\nimport unittest\n\nf … [8485 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_adaptateur_ontowave.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests des deux adaptateurs.
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.interactions.test_adaptateur_fichiers tools.tests.interactions.test_adaptateur_ontowave", "description": "Lancer les tests des deux adaptateurs"}`
+
+  ```
+[stderr]
+EEEEEEEEEEEEEEEEEE......
+======================================================================
+ERROR: test_aller_retour_fidele (tools.tests.interactions.test_adaptateur_fichiers.TestAdaptateurFichiers.test_aller_retour_fidele)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_adaptateur_fichiers.py", line 63, in setUp
+    self.res = exporter(self.socle, self.export)
+               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", line 242, in exporter
+    ("annotation.json", _json_octets(obj["annotation"], "ANNOTATION_INVALIDE")),
+                        ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", line 114, in _json_octets
+    return (canon_json(valeur) + "\n").encode("utf-8")
+            ~~~~~~~~~~^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/commun.py", line 44, in canon_json
+    return json.dumps(cano
+… [31066 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la sérialisation de l'annotation (flottants autorisés hors corps).
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", "old_string": "def _lire_json(chemin: pathlib.Path, code: str) -> Any:", "new_string": "def _json_octets_annotation(valeur: Any) -> bytes:\n    \"\"\"JSON canonique d'annotation : les flottants … [515 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py", "old_string": "            (\"annotation.json\", _json_octets(obj[\"annotation\"], \"ANNOTATION_INVALIDE\")),", "new_string": "            (\"annotation.json\", _json_octets_annotation(obj[\"an … [16 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/adaptateur_fichiers.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance des tests des deux adaptateurs.
+
+- **bash** `{"command": "time python3 -m unittest tools.tests.interactions.test_adaptateur_fichiers tools.tests.interactions.test_adaptateur_ontowave", "description": "Relancer les tests des adaptateurs"}`
+
+  ```
+[stderr]
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.469s
+
+OK
+
+real	0m0,572s
+user	0m0,461s
+sys	0m0,107s
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte des chiffres mesurés et exécution de la porte I12.
+
+- **bash** `{"command": "python3 -c \"import json; from tools.interactions.adaptateur_fichiers import mesurer; print(json.dumps(mesurer(), Ensure_ascii=False, indent=1))\" 2>/dev/null || python3 -c \"import json; from tools.interactions.adaptateur_fichiers import mesurer; print(json.dumps(mesurer(), ensure_asci … [90 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.mesure.adaptateur_fichiers",
+ "version": 1,
+ "n_textes": 10,
+ "objets": 10,
+ "fichiers": 42,
+ "octets": 9304,
+ "octets_ecrits": 9304,
+ "temps_export_ms": 8.672,
+ "temps_import_ms": 10.016,
+ "fideles": 10,
+ "dictionnaire": {
+  "nom": "socle-v1",
+  "version": "9379c6c6ef23d3b4670b3ef0186fcd71ddfb0c58cba87412b3b13e1932e940bf"
+ }
+}
+  ```
+
+- **bash** `{"command": "bash tools/porte-i12.sh; echo \"EXIT=$?\"", "description": "Exécuter la porte I12"}`
+
+  ```
+=== PORTE I12 — RÉSEAU, SESSIONS, PERSISTANCE ===
+  ✅ porte sessions verte : création, TTL, borne, genres
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+EXIT=0
+  ```
+
+- **bash** `{"command": "git status --porcelain; echo ---; git branch --show-current; echo ---; python3 tools/interactions/adaptateur_ontowave.py --demo", "description": "Vérifier état git et démo OntoWave"}`
+
+  ```
+M AGENTS.md
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? reports/palier1-critere-v4.json
+?? tools/interactions/adaptateur_fichiers.py
+?? tools/interactions/adaptateur_ontowave.py
+?? tools/interfaces/tls_extra.py
+?? tools/n1_neural_adapter.py
+?? tools/n1_neural_naturel.py
+?? tools/tests/interactions/test_adaptateur_fichiers.py
+?? tools/tests/interactions/test_adaptateur_ontowave.py
+?? tools/tests/interactions/test_tls_extra.py
+?? tools/tests/test_n1_neural_adapter.py
+?? tools/tests/test_n1_neural_naturel.py
+?? tools/tests/test_porte_n2.py
+---
+s/v7
+---
+{"noeuds": 40, "aretes": 45, "empreinte": "a980c87bf3c7ed116d9a0eeab0e42190a2bdc0a4e32fb4f16d10c41e5aa1c0b1"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport I12 adaptateurs fichiers et OntoWave.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-adaptateurs-fichiers.md", "content": "# I12 (partiel) — Adaptateurs fichiers et OntoWave : 24 tests, 10/10 objets fidèles, 42 fichiers / 9 304 octets\n\n> **Ligne de roadmap** : I4.1 · **Date** : 2026-12-16 · **Verdic … [10042 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-adaptateurs-fichiers.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des fichiers et de l'état des tests.
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_adaptateur_fichiers tools.tests.interactions.test_adaptateur_ontowave 2>&1 | tail -3; git status --porcelain | grep -E 'adaptateur|rapport-i12-adaptateurs-fichiers'", "description": "Confirmer tests verts et fichiers écrits"}`
+
+  ```
+Ran 24 tests in 0.482s
+
+OK
+?? reports/rapport-i12-adaptateurs-fichiers.md
+?? tools/interactions/adaptateur_fichiers.py
+?? tools/interactions/adaptateur_ontowave.py
+?? tools/tests/interactions/test_adaptateur_fichiers.py
+?? tools/tests/interactions/test_adaptateur_ontowave.py
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A304r I12 terminé (sans commit, seuls 5 fichiers créés).\nAPI: `adaptateur_fichiers.exporter(socle, dossier)` / `importer(dossier)` (alias `relire`) / `mesurer()` — arborescence index.json + dictionnaire.json + objets/<sha>/{corps.json … [1949 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Terminé : adaptateurs, tests et rapport écrits.
+API : `exporter/importer/relire/mesurer` ; `vue_ontowave/verifier_vue` (JSON neutre, empreinte vérifiable).
+Chiffres : 10/10 objets fidèles, 42 fichiers, 9 304 octets, export 8,672 ms, import 10,016 ms.
+Refus : dossier/dictionnaire/objet/hash/JSON/annotation/fichier supplémentaire/mode/symlink/patch testés.
+Tests : 24 OK en ~0,47 s ; `bash tools/porte-i12.sh` verte (code 0).
+Limites : FUSE noyau non tenté (pas d'en-têtes/bindings), OntoWave absent (vue seulement), import en mémoire.
+Fichiers : 2 adaptateurs, 2 tests, `reports/rapport-i12-adaptateurs-fichiers.md` (aucun commit, aucun autre fichier touché).
+

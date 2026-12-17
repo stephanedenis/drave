@@ -34,6 +34,7 @@ from typing import Any
 
 from tools.interfaces import commandes as C
 from tools.interfaces import comptes as CPT
+from tools.interfaces import tls_extra as TLSX
 from tools.interactions import diagnostic as DIAG
 
 HOSTS_AUTORISES = frozenset({"127.0.0.1", "localhost", "::1", "[::1]"})
@@ -548,7 +549,9 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
                   horloge: Any = None,
                   hotes_supplementaires: list[str] | None = None,
                   comptes_fichier: str | pathlib.Path | None = None,
-                  comptes: Any = None) -> ServeurDrave:
+                  comptes: Any = None,
+                  ca_clients: str | pathlib.Path | None = None,
+                  crl: str | pathlib.Path | None = None) -> ServeurDrave:
     """Crée un serveur (port 0 = éphémère) avec jeton/quota/socle/sessions/TLS optionnels.
 
     `hotes_supplementaires` enrichit l'allowlist `Host`/`Origin` (noms, IP ou `[::1]`) ;
@@ -558,6 +561,8 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
     """
     if (cert is None) != (cle is None):
         raise ValueError("cert et cle doivent être fournis ensemble")
+    if (ca_clients is not None or crl is not None) and (cert is None or cle is None):
+        raise ValueError("ca_clients/crl exigent cert et cle")
     if comptes_fichier is not None and comptes is not None:
         raise ValueError("comptes_fichier et comptes sont exclusifs")
     if (comptes_fichier is not None or comptes is not None) and (
@@ -582,12 +587,14 @@ def creer_serveur(hote: str = "127.0.0.1", port: int = 0, jeton: str | None = No
     srv = ServeurDrave((hote, port), Handler)
     srv.hotes_autorises = hotes_autorises
     srv.tls = False
+    srv.mtls = False
+    srv.crl = False
     if cert is not None and cle is not None:
-        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
-        ctx.load_cert_chain(certfile=str(cert), keyfile=str(cle))
+        ctx = TLSX.creer_contexte_tls(cert, cle, ca_clients=ca_clients, crl=crl)
         srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
         srv.tls = True
+        srv.mtls = ca_clients is not None
+        srv.crl = crl is not None
     identites = None
     if comptes_store is not None:
         identites = None
@@ -625,7 +632,8 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
            jetons_fichier: str | None = None, cert: str | None = None,
            cle: str | None = None,
            hotes_supplementaires: list[str] | None = None,
-           comptes_fichier: str | None = None) -> None:
+           comptes_fichier: str | None = None,
+           ca_clients: str | None = None, crl: str | None = None) -> None:
     if jeton is None:
         jeton = os.environ.get("DRAVE_API_TOKEN") or None
     if socle_path is None:
@@ -653,17 +661,24 @@ def servir(hote: str = "127.0.0.1", port: int = 8765, jeton: str | None = None,
         cert = os.environ.get("DRAVE_TLS_CERT") or None
     if cle is None:
         cle = os.environ.get("DRAVE_TLS_KEY") or None
+    if ca_clients is None:
+        ca_clients = os.environ.get("DRAVE_CA_CLIENTS") or None
+    if crl is None:
+        crl = os.environ.get("DRAVE_CRL") or None
     s = creer_serveur(hote, port, jeton=jeton, limite_requetes=limite_requetes,
                       fenetre_s=fenetre_s, socle_path=socle_path,
                       sessions_path=sessions_path, jetons=jetons, cert=cert, cle=cle,
                       hotes_supplementaires=hotes_supplementaires,
-                      comptes_fichier=comptes_fichier or None)
+                      comptes_fichier=comptes_fichier or None,
+                      ca_clients=ca_clients or None, crl=crl or None)
     schema = "https" if s.tls else "http"
     hotes_actifs = getattr(s, "hotes_autorises", HOSTS_AUTORISES)
     print(f"drave-interfaces sur {schema}://{hote}:{s.server_address[1]} · API /api/v1 · UI /"
           + (" · jeton requis" if (jeton or jetons or comptes_fichier) else "")
           + (" · comptes" if comptes_fichier else "")
           + (" · TLS" if s.tls else "")
+          + (" · mTLS" if getattr(s, "mtls", False) else "")
+          + (" · CRL" if getattr(s, "crl", False) else "")
           + (" · hôtes+" + ",".join(sorted(hotes_actifs - HOSTS_AUTORISES))
              if hotes_actifs - HOSTS_AUTORISES else ""), flush=True)
     try:
@@ -696,12 +711,17 @@ def main(argv: list[str] | None = None) -> int:
                          "avec --jeton/--jetons-fichier")
     ap.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
     ap.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
+    ap.add_argument("--ca-clients", default=None,
+                    help="CA clients PEM pour mTLS (ou DRAVE_CA_CLIENTS)")
+    ap.add_argument("--crl", default=None,
+                    help="CRL PEM de révocation, exige --ca-clients (ou DRAVE_CRL)")
     a = ap.parse_args(argv)
     hotes = _decouper_hotes(a.hotes)
     servir(a.hote, a.port, jeton=a.jeton, limite_requetes=a.limite_requetes,
            fenetre_s=a.fenetre, socle_path=a.socle, sessions_path=a.sessions,
            jetons_fichier=a.jetons_fichier, cert=a.cert, cle=a.cle,
-           hotes_supplementaires=hotes, comptes_fichier=a.comptes_fichier)
+           hotes_supplementaires=hotes, comptes_fichier=a.comptes_fichier,
+           ca_clients=a.ca_clients, crl=a.crl)
     return 0
 
 

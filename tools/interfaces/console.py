@@ -292,6 +292,10 @@ def construire_parseur() -> argparse.ArgumentParser:
                           "avec --jeton/--jetons-fichier")
     srv.add_argument("--cert", default=None, help="certificat TLS PEM (ou DRAVE_TLS_CERT)")
     srv.add_argument("--cle", default=None, help="clé TLS PEM (ou DRAVE_TLS_KEY)")
+    srv.add_argument("--ca-clients", default=None,
+                     help="CA clients PEM pour mTLS (ou DRAVE_CA_CLIENTS)")
+    srv.add_argument("--crl", default=None,
+                     help="CRL PEM de révocation, exige --ca-clients (ou DRAVE_CRL)")
     return ap
 
 
@@ -621,7 +625,9 @@ def _executer(args: argparse.Namespace) -> int:
                  socle_path=args.socle, sessions_path=args.sessions,
                  jetons_fichier=args.jetons_fichier, cert=args.cert, cle=args.cle,
                  hotes_supplementaires=hotes,
-                 comptes_fichier=getattr(args, "comptes_fichier", None))
+                 comptes_fichier=getattr(args, "comptes_fichier", None),
+                 ca_clients=getattr(args, "ca_clients", None),
+                 crl=getattr(args, "crl", None))
         return 0
     if args.commande == "diagnostic":
         return _sortir(args, _reponse_diagnostic())

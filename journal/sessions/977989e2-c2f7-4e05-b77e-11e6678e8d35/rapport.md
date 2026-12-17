@@ -7,12 +7,12 @@
 | Identifiant | `977989e2-c2f7-4e05-b77e-11e6678e8d35` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.3 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 26 |
-| Appels d'outils | 48 |
+| Messages | 36 |
+| Appels d'outils | 63 |
 | Fichiers touchés | 2 |
-| Commandes | 38 |
+| Commandes | 49 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome, borné … [3831 caractères tronqués]
 
-*48 appels d'outils.* Actions notables :
+*63 appels d'outils.* Actions notables :
 
 - bash — List corpus and data directories
 - bash — Inspect N1 neural RSN module API
@@ -41,11 +41,37 @@
 - bash — Inspect JSON French text availability
 - bash — Inspect corpus sizes and line format
 - bash — Check jw languages and corpus_fr_val nature
-- … et 32 autres
+- … et 46 autres
 
 **Synthèse produite :**
 
-⏵ Je lance le test complet et j'inspecte les statistiques produites.
+⏵ Livrable terminé et rapporté au parent.
+
+**Livrable — corpus naturel français 10× pour N1 neural**
+
+**Fichiers créés**
+- `tools/n1_neural_naturel.py` (887 l.) : extraction multi-sources, exclusion `_jeu_reel_exclu()`, cible RSN neutre (`N1Surface.encoder_texte` + `rendre_compact`), splits + holdout wiki par hachage de document, normalisation rôles/forme/cible, CLI `corpus` / `normaliser`.
+- `tools/tests/test_n1_neural_naturel.py` (260 l.) : test pur Python sans torch.
+- `work/n1-naturel-10x/` (~71 Mo pour mes fichiers) :
+  - `train.jsonl` 33 Mo / **45 000** ; `val.jsonl` 731 K / **1 000** ; `test.jsonl` 727 K / **1 000** ; `test_externe.jsonl` 402 K / **500**
+  - `train_norm.jsonl`, `val_norm.jsonl`, `test_norm.jsonl`, `test_externe_norm.jsonl` (mêmes volumes)
+  - `corpus.json` (stats par split/source, compteurs, exclusions, maxlen, temps, normalisation, holdout) et `empreintes.json` (manifeste de hachés ids/textes pour le test de non-fuite).
+  - Observation : `train_mix10.jsonl` (31 Mo) est apparu dans ce dossier pendant la mission ; il n'est pas produit par ce sous-agent et n'a pas été modifié.
+
+**Stats clés**
+- Train : 41 736 `litt_propre/train` + 246 `corpus_fr_litterature` + 3 018 `wiki_fr/articles`.
+- Val / test : `litt_propre/{val,test}` ; test_externe : presse 47, ONU 5, UDHR 10, `corpus_fr_val` 60, wiki tenu à l'écart 378 (135 documents, critère `hash(titre)%200==0`, disjoint du train `hash%20!=0`/`hash%100<8`).
+- Exclusions : 64 clés normalisées de `_jeu_reel_exclu()` (61 gold + 5 EN), absentes de tous les splits ; golds intacts.
+- Longueur : **maxlen 288** (max observé 288 ; 320 non utilisé).
+- Refus/écarts (tous splits) : refus 1 603, trop_long 45 141, interdits 4, rejetés texte 75 271, doublons 769, exclus réels 0.
+- Normalisation : 164 948 faits, **20 398 rôles normalisés (12,37 %)**, 4 633 formes, 32 cibles, 24 437 faits affectés (14,82 %), 19 052 lignes ; `complément→complement` 7 608, `groupe nominal→groupe_nominal` 7 730, `qualité→qualite` 5 060.
+- `jw_2026.json` : aucune langue française (0/139) → ignoré et documenté.
+- Génération : 231,9 s (< 5 min, budget non atteint), seed 7.
+
+**Test** : `python3 tools/tests/test_n1_neural_naturel.py` → **3/3 OK en 3,0 s** (format RSN1, exclusions, longueur, sources multiples, non-fuite ids/textes normalisés, holdout wiki, normalisation).
+
+**Diff résumé** : seuls `tools/n1_neural_naturel.py` et `tools/tests/test_n1_neural_naturel.py` sont nouveaux côté dépôt (git status `??`) ; aucun fichier protégé
+… [78 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -53,8 +79,8 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py` | 1 | 4 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py` | 1 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_naturel.py` | 1 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -96,6 +122,9 @@
 - **T1** Generate full natural 10x corpus
 - **T1** Run natural corpus test suite
 - **T1** Inspect full corpus stats and files
+- **T1** Rerun natural corpus test suite
+- **T1** Check external docs holdout and sample quality
+- … et 9 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -112,6 +141,9 @@
 - **T1** `- Et surtout, l'expérience qui devait montrer le coût du QPI montre l'inverse : restreindre un calcul au seul socket 1 le ralentit de 19 %.`
 - **T1** `- Le facteur limitant n'est pas la liaison QPI (3 à 4 % d'écart entre nœuds en calcul pur et en lecture NVMe) mais la bande passante mémoire d'un socket.`
 - **T1** `holdout wiki {'hachage': "sha256(titre.encode('utf-8'))[:8] big-endian", 'document_tenu': 'hash % 20 == 0 (5 %)', 'document_externe': 'hash % 200 == 0 (0,5 %, inclus dans tenu)', 'echantillon_train': `
+- **T1** `SANS  | sda est occupé 85% du temps et le CPU ne`
+- **T1** `- Le facteur limitant n'est pas la liaison QPI (3 à 4 % d'écart entre nœuds en calcul pur et en lecture NVMe) mais la bande passante mémoire d'un socket`
+- **T1** `- Le décodage spéculatif naïf vaut ×1,2 — mesuré avant d'écrire une ligne de moteur.`
 
 ## 5. Erreurs rencontrées
 

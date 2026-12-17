@@ -1621,3 +1621,206 @@ pid, process_name, used_gpu_memory [MiB]
 ⏵ Contrôles N2 sur GPU 1 : auto-test permutation et garde intégrée
 
 - **bash** `{"command": "set -u\necho '=== AUTO-TEST PERMUTATION IDENTITE (GPU 1) ==='\nCUDA_VISIBLE_DEVICES=1 N2_PERMUTATION=identite bash tools/porte-n2.sh --json work/n2-repin/apres-permutation-identite.json 2>&1 | tee work/n2-repin/apres-permutation-identite.log\ncode_perm=${PIPESTATUS[0]}; echo \"EXIT=$cod … [417 caractères tronqués]`
+
+  ```
+=== AUTO-TEST PERMUTATION IDENTITE (GPU 1) ===
+=== PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+  point        : work/n2-clean-nuit/142m_rope_8k.pt (567 785 178 o)
+  sha256       : c1203b2a133ee354…825f  (référence épinglée : active)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,6835   (13.4 s)
+  val   1 024 : 2,6835   (12.9 s, exécution 2)
+  test  1 024 : 2,7368   (13.1 s)
+  perm. 1 024 : 2,6835   (13.0 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation INSENSIBLE · test au-dessus du val · référence active 2,6835 (écart 0,0000)
+  non-régression : 2,6835 ≤ 2,80 — tenue (marge 0,1165)
+  seuil chantier : 2,6835 < 2,50 — non atteint, manque 0,1835 (statut absolu, non appliqué ici)
+  ❌ la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre
+  ❌ porte-n2 : la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre
+  json         : work/n2-repi
+… [509 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date -u +'%Y-%m-%dT%H:%M:%SZ'; date +'%Y-%m-%d %H:%M:%S %Z'; git rev-parse --short HEAD; git status --short -- tools/porte_n2.py tools/porte-n2.sh tools/tests/test_porte_n2.py reports/ | head -30", "description": "Check current date and modified files status"}`
+
+  ```
+2026-12-17T14:03:29Z
+2026-12-17 09:03:29 EST
+b211e140e
+A  reports/rapport-i12-comptes.md
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+?? tools/tests/test_porte_n2.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure finale propre de la porte re-pinnée (GPU 1) en arrière-plan
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh --json work/n2-repin/apres-defaut-propre.json > work/n2-repin/apres-defaut-propre.log 2>&1; echo $? > work/n2-repin/apres-defaut-propre.code", "description": "Run final clean default gate on GPU 1", "run_in_background": true}`
+
+  ```
+started background job bash-1186
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de reports/palier1-critere-v4.json
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/palier1-critere-v4.json", "content": "{\n \"schema\": \"drave.palier1-critere-v4\",\n \"version\": 1,\n \"date\": \"2026-12-17\",\n \"statut\": \"proposition pré-enregistrée — vérifiée rétroactivement sur les données v3, pas enco … [15943 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/palier1-critere-v4.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1186 (bash: CUDA_VISIBLE_DEVICES=1 bash tools/porte-n2.sh --json work/n2-repin/apres-defaut-propre.json > work/n2-repin/apres-defaut-propre.log 2>&1; echo $? > work/n2-repin/apres-defaut-propre.code) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "python3 -c \"import json; d=json.load(open('reports/palier1-critere-v4.json')); print('json v4 ok', len(json.dumps(d)))\"; echo '--- snippet ---'; python3 - <<'PY'\nimport json\nd=json.load(open('reports/palier1-critere-v3.json'))\ndef juge(ag):\n    textes=sum(x['textes'] for x in ag); … [859 caractères tronqués]`
+
+  ```
+json v4 ok 15119
+--- snippet ---
+q28_142m (True, True, True, True, True)
+palier1_73m (True, True, False, True, False)
+reference_34m (False, False, True, True, False)
+aleatoire (False, False, True, True, False)
+unigramme (False, False, True, True, False)
+--- final clean run ---
+0
+=== PORTE N2 — perplexité RoPE à 1 024 octets sur le corpus propre ===
+  point        : work/n2-clean-nuit/142m_rope_8k.pt (567 785 178 o)
+  sha256       : c1203b2a133ee354…825f  (référence épinglée : active)
+  sidecar      : drave-n0-rope · 141 935 400 paramètres · window 512 · positions rope · corpus data/corpus_propre/train.txt
+  corpus       : data/corpus_propre/val.txt (180 224 o, sha256 d9ffb0bb…)
+  mètre        : work/n2ac/eval_longueurs.py --rope (8 lots × 16 fenêtres, canal fourni)
+  val   1 024 : 2,6835   (12.5 s)
+  val   1 024 : 2,6835   (12.9 s, exécution 2)
+  test  1 024 : 2,7368   (13.1 s)
+  perm. 1 024 : 2113,0265   (12.6 s, graine 0, même canal)
+  contrôles    : déterminisme identique · permutation sensible · test au-dessus du val · référence active 2,6835 (écart 0,0000)
+  non-régression : 2,6835 ≤ 2,80 — tenue (marge 0,1165)
+  seuil chantier : 2,6835 < 2,50 — non atteint, manque 0,1835 (sta
+… [176 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sha256sum reports/palier1-critere-v4.json reports/palier1-critere-v3.json; python3 -c \"import json; d=json.load(open('work/n2-repin/apres-defaut-propre.json')); print(d['version'], d['mesures'], d['verdict'], d['reference_active']['nom'], d['checkpoint']['reference_nom'])\"", "descript … [49 caractères tronqués]`
+
+  ```
+9c23e04404191de5e128d2a9ab6a7a467f9383304007ff441b2642e649c315e1  reports/palier1-critere-v4.json
+93d0113a6912f31aa17ca5b2e6e8bc07d807707eeddc1ec120712dafa706cb42  reports/palier1-critere-v3.json
+2 {'val': 2.6835, 'val_bis': 2.6835, 'test': 2.7368, 'permute': 2113.0265} {'code': 0, 'seuils_appliques': True, 'non_regression': True, 'marge_non_regression': 0.1165, 'porte_chantier_atteinte': False, 'manque_chantier': 0.1835, 'anomalies': [], 'avertissements': []} active active
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de reports/palier1-critere-v4.md
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/palier1-critere-v4.md", "content": "# N — critère du palier 1 **v4** (proposition pré-enregistrée) : génération q28 conforme sur les données v3, porte N2 non atteinte (2,6835 vs 2,5, manque 0,1835)\n\n> **Ligne de roadmap** : **N … [16815 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/palier1-critere-v4.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Assemblage de reports/porte-n2-repin.json à partir des mesures avant/après
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib, datetime\nW=pathlib.Path('work/n2-repin')\ndef L(n): return json.loads((W/n).read_text(encoding='utf-8'))\ndef line(n, pat): return [l.strip() for l in (W/n).read_text(encoding='utf-8').splitlines() if pat in l]\navant_def=L('avant-defaut.json');  … [5983 caractères tronqués]`
+
+  ```
+écrit reports/porte-n2-repin.json 30174
+drave.porte-n2-repin {'reference_active': 'work/n2-clean-nuit/142m_rope_8k.pt (142 M q28, sha256 c1203b2a…825f)', 'val_1024': 2.6835, 'test_1024': 2.7368, 'seuil_non_regression': 2.8, 'marge_non_regression': 0.1165, 'seuil_chantier': 2.5, 'manque_chantier': 0.1835, 'archive_conservee': 'work/n2ac/propre512-8k.pt (34 M, 2.7856, via --archive)', 'porte_defaut_verte': True, 'seuil_2_5_atteint': False, 'controles': {'determinisme': True, 'permutation': {'ppl': 2113.0265, 'sensible': True}, 'test_superieur_val': True, 'auto_test_permutation_identite_code': 1}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la non-régression trois-niveaux et des tests N2
+
+- **bash** `{"command": "bash tools/porte-trois-niveaux.sh > work/n2-repin/porte-trois-niveaux.log 2>&1; code=$?; tail -30 work/n2-repin/porte-trois-niveaux.log; echo \"EXIT=$code\"", "description": "Run three-level regression gate", "timeoutMs": 300000}`
+
+  ```
+OK noyau refus : 4 preuves invalides + flottant
+OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre
+OK déterminisme et rejeu (2 exécutions identiques)
+RSN 3 niveaux : 5/5 tests
+=== N1 : tests surface (miroir, invariance, contrôles) ===
+OK déterminisme (2 runs = même empreinte RSN et canonique)
+OK encodeur : 36 candidats, 3 prédications canoniques
+OK refus du vide (0 candidat, statut refus, décodeur vide)
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir échoue
+N1 surface : 7/7 tests
+OK compact : 3 allers-retours, 5 refus
+OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides
+OK questions/QA : 3 questions, construction QA
+OK riche : 8 gabarits génèrent une phrase
+OK naturel : exclusion 61 phrases, 4 jeux, format et longueur
+OK réel : golds réels hors 61, format et longueur
+N1 neural RSN : 6/6 tests (sans torch)
+=== N3 : tests du modèle à trois niveaux (banc 22 critères) ===
+Modèle natif 3 niveaux : manifeste N1/N2/N3 va
+… [1232 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_rsn_noyau.py > work/n2-repin/test_rsn_noyau.log 2>&1; c1=$?; python3 tools/tests/test_n1_neural_rsn.py > work/n2-repin/test_n1_neural_rsn.log 2>&1; c2=$?; echo \"test_rsn_noyau EXIT=$c1\"; tail -5 work/n2-repin/test_rsn_noyau.log; echo \"test_n1_neural_rsn EXIT= … [127 caractères tronqués]`
+
+  ```
+test_rsn_noyau EXIT=0
+OK noyau formel : tri-état, égalité, ordre, modus ponens, degré None
+OK noyau refus : 4 preuves invalides + flottant
+OK faits flous : min/max 0,4/0,55, jamais promus, falsificateur, contexte, id neutre
+OK déterminisme et rejeu (2 exécutions identiques)
+RSN 3 niveaux : 5/5 tests
+test_n1_neural_rsn EXIT=0
+OK questions/QA : 3 questions, construction QA
+OK riche : 8 gabarits génèrent une phrase
+OK naturel : exclusion 61 phrases, 4 jeux, format et longueur
+OK réel : golds réels hors 61, format et longueur
+N1 neural RSN : 6/6 tests (sans torch)
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe filtrée des portes N2 en arrière-plan et mise à jour du JSON
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=1 PORTES=\"n2\" DELAI=300 bash tools/toutes-les-portes.sh > work/n2-repin/toutes-portes-n2.log 2>&1; echo $? > work/n2-repin/toutes-portes-n2.code", "description": "Run filtered N2 gates via official registry", "run_in_background": true}`
+
+  ```
+started background job bash-1218
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/porte-n2-repin.json')\nd=json.loads(p.read_text(encoding='utf-8'))\nd['tests']['porte_trois_niveaux']={'commande':'bash tools/porte-trois-niveaux.sh','code':0,'resultat':'PORTE TENUE : N1 surface 12/12, N2 RSN 18/18 + 5/5 a … [518 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de reports/rapport-porte-n2-repin.md
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-porte-n2-repin.md", "content": "# N2 — re-pin de la porte propre sur **2,6835** (142 M q28) : val 2,6835 / test 2,7368 reproduits, seuil 2,5 manqué de **0,1835**, archive 2,7856 conservée\n\n> **Ligne de roadmap** : **N2* … [13929 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-porte-n2-repin.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **job_output** `{"job_id": "bash-1218", "wait": true, "timeout_ms": 120000}`

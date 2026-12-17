@@ -1,0 +1,23 @@
+{
+ "schema": "drave.mesure.i12_tls_mtls",
+ "version": 1,
+ "date": "2026-12-17",
+ "tls_min_version": "TLSv1.2",
+ "mesures": {
+  "tls_simple_accepte": true,
+  "mtls_client_valide_200": true,
+  "mtls_sans_certificat_refuse": true,
+  "crl_client_revoque_refuse": true,
+  "crl_autre_client_valide_200": true,
+  "combinaisons_invalides_refusees": true
+ },
+ "refus": {
+  "sans_certificat": "CERT_REQUIRED",
+  "client_revoque": "CRL_CHECK_LEAF",
+  "crl_sans_ca": "ValueError",
+  "ca_absente": "ValueError"
+ },
+ "tests": {"fichier": "tools/tests/interactions/test_tls_extra.py", "n": 5, "ok": 5},
+ "limites": ["ACME/certificats publics non gérés", "CRL manuelle sans contrôle d'expiration",
+             "VERIFY_CRL_CHECK_LEAF (feuille) sans CHAIN", "pas de rotation à chaud"]
+}

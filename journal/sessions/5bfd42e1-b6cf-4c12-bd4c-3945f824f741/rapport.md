@@ -7,13 +7,13 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 63.6 h |
+| Durée | 63.7 h |
 | Tours | 10 |
-| Messages | 916 |
-| Appels d'outils | 1059 |
-| Fichiers touchés | 18 |
-| Commandes | 866 |
-| Sous-agents | 10 |
+| Messages | 934 |
+| Appels d'outils | 1075 |
+| Fichiers touchés | 20 |
+| Commandes | 877 |
+| Sous-agents | 11 |
 | Commits | 43 |
 | Compactages de contexte | 2 |
 
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*35 appels d'outils.* Actions notables :
+*51 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 19 autres
+- … et 33 autres
 
 **Synthèse produite :**
 
-⏵ Préparation concrete des dossiers de décisions humaines (J4, B13, Panini, R4.4, D)
+⏵ Test pur du décodeur structuré puis smoke GPU (3 phrases)
 
 ## 3. Travail accompli
 
@@ -488,6 +488,8 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 | `reports/rapport-palier1-critere-v3.md` | 1 | 0 |
 | `reports/rapport-n4-10-split-regles.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/integrer_traductions_de.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_decode.py` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -501,6 +503,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - tour 10 — Adaptateur N1Neural + repli
 - tour 10 — N2 porte re-pin et critère
 - tour 10 — N4 règles analogues et N4.10
+- tour 10 — N1 surface fuite et miroir
 
 ### Commandes exécutées (échantillon)
 
@@ -544,7 +547,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 826 autres
+- … et 837 autres
 
 ## 4. Mesures et résultats marquants
 

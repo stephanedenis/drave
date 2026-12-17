@@ -1243,3 +1243,7 @@ decision True None {'coup': {'case': 0, 'symbole': 'X'}, 'methode': 'minimax exa
 coup ok True None
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du module drave_n0 (MLP numpy, ports, contrôles)
+

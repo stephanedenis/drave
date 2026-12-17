@@ -7,12 +7,12 @@
 | Identifiant | `ece498cf-8e90-4e30-945c-a81260470467` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.3 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 34 |
-| Appels d'outils | 61 |
-| Fichiers touchés | 3 |
-| Commandes | 37 |
+| Messages | 47 |
+| Appels d'outils | 76 |
+| Fichiers touchés | 6 |
+| Commandes | 47 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [3712 caractères tronqués]
 
-*61 appels d'outils.* Actions notables :
+*76 appels d'outils.* Actions notables :
 
 - bash — List workspace and key N2 files
 - bash — Inventory work/n2ac and work/n2*
@@ -41,11 +41,46 @@
 - bash — Search for N2-related tests and scripts
 - bash — Read original porte-n2 report and list related reports
 - bash — Verify checkpoints and run baseline default gate
-- … et 38 autres
+- … et 53 autres
 
 **Synthèse produite :**
 
-⏵ Mesure finale propre de la porte re-pinnée (GPU 1) en arrière-plan
+⏵ Synthèse finale du re-pin N2 et de la proposition palier 1 v4
+
+**Re-pin N2 effectué et validé ; proposition palier 1 v4 rédigée et vérifiée rétroactivement.**
+
+\## 1. Checkpoint 2,6835 confirmé
+- **Chemin** : `work/n2-clean-nuit/142m_rope_8k.pt`
+- **sha256** : `c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f`
+- **567 785 178 o**, **141 935 400 paramètres**, sidecar conforme (`drave-n0-rope`, `window` 512, `positions` rope, corpus `data/corpus_propre/train.txt`).
+- Mesure `--mode mesure` : **val 2,6835 = 2,6835**, **test 2,7368**, **permuté 2 113,0265** (code 0).
+
+\## 2. Porte avant / après
+| | Avant (défaut 2,7856) | Après (défaut 142 M 2,6835) |
+|---|---:|---:|
+| val 1 024 | 2,7856 = 2,7856 | **2,6835 = 2,6835** |
+| test 1 024 | 2,8566 | **2,7368** |
+| permuté | 1 636,1104 | **2 113,0265** |
+| non-régression ≤ 2,80 | tenue, marge 0,0144 | **tenue, marge 0,1165** |
+| seuil 2,5 | manque 0,2856 | **manque 0,1835** |
+| code | 0 | **0** |
+
+- Archive `--archive` : `work/n2ac/propre512-8k.pt` rejouée à l’identique (2,7856 / 2,8566 / 1 636,1104), code 0.
+- `--mode chantier` : **code 1**, « PPL 2,6835 ≥ 2,50 (manque 0,1835) ».
+- Auto-test `N2_PERMUTATION=identite` : **code 1**, « la validation permutée donne 2,6835 (≤ 100) : le mètre ne mesure plus l'ordre ». Un OOM transitoire GPU 0 dû à des processus tiers a été contourné sur GPU 1, sans tuer aucun processus.
+
+\## 3. Fichiers modifiés / créés
+- **Modifiés** : `tools/porte_n2.py` (+129/-55 avec le shell : référence active 2,6835, constantes `ARCHIVE_*` 2,7856, option `--archive`, JSON v2), `tools/porte-n2.sh` (en-tête/usage/dépendances re-pinnés).
+- **Créés** : `tools/tests/test_porte_n2.py`, `reports/porte-n2-repin.json`, `reports/rapport-porte-n2-repin.md`, `reports/palier1-critere-v4.json`, `reports/palier1-critere-v4.md`.
+- **Non touchés** : `reports/porte-n2.json`, `reports/n2-porte-propre*.{json,md}`, `tools/n1_neural_*.py`, `docs/pilotage/*`, `AGENTS.md`, `journal/`, `backlog/`. Aucun `git add/commit/push`.
+
+\## 4. Tests exécutés
+- `python3 tools/tests/test_porte_n2.py` : code 0.
+- `CUDA_VISIBLE_DEVICES=1 python3 tools/tests/test_porte_n2.py --integration` : code 0 (2,6835 / test 2,7368 / permuté > 100 / manque 0,1835).
+- `bash tools/porte-trois-niveaux.sh` : **code 0** (PORTE TENUE, 22/22 critères, N2 RSN 18/18, N1 neural 6/6).
+- `python3 tools/tests/test_rsn_noyau.py` : code 0 (5/5) ; `test_n1_neural_rsn.py` : code 0 (6/6).
+- `PORTES="n2" DELAI=300 bash tools/toutes-les-portes.sh` : **1 ve
+… [2031 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -56,6 +91,9 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py` | 0 | 11 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n2.sh` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_n2.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/palier1-critere-v4.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/palier1-critere-v4.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-porte-n2-repin.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -96,6 +134,10 @@
 - **T1** Run permutation autotest and integrated N2 guard on GPU 1
 - **T1** Check current date and modified files status
 - **T1** Run final clean default gate on GPU 1
+- **T1** Validate v4 JSON and retroactive check snippet
+- **T1** Hash v4 JSON and inspect clean gate JSON
+- **T1** Build repin report JSON from measured runs
+- … et 7 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -137,6 +179,7 @@
 - **T1** `(831 Mo, pas vs texte, mélange, 200 k), `r11`, `fenetre`, `fenetre-r1`, `r12-2048`,`
 - **T1** `0, 12385 MiB, 16384 MiB, 100 %`
 - **T1** `1, 2 MiB, 16384 MiB, 0 %`
+- **T1** `OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée`
 
 ## 5. Erreurs rencontrées
 
