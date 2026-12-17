@@ -756,3 +756,155 @@ background job bash-1192 (bash: grep -rn "accolades" --include="*.py" --include=
   ```
 
 - **bash** `{"command": "cat > work/n4-analogie/chaine_n410.sh <<'EOF'\n#!/bin/bash\n# N4.10 analogie de casse : 2 runs (variante A « Écris en … », B « Mets en … »), GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/n4-sft-142m\nOUT=w … [1319 caractères tronqués]`
+
+  ```
+=== train A 2026-12-17 09:17:27 ===
+train A code 0 2026-12-17 09:19:25
+pas 300 · perte 0.0111
+pas 400 · perte 0.0011
+pas 500 · perte 0.0004
+pas 600 · perte 0.0185
+pas 700 · perte 0.0008
+pas 800 · perte 0.0007
+{
+ "sortie": "work/n4-analogie/q28-n410-analogieA.pt",
+ "pas": 800,
+ "paires": 1176,
+ "terminateur": true
+}
+eval A code 0 2026-12-17 09:20:14
+[val40] préfixe 18/40 · exact 18/40
+[train40] préfixe 27/40 · exact 27/40
+[inedites] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 18/20 · exact 18/20
+[tenues_mots_tenus] préfixe 0/20 · exact 0/20
+[vues_mots_vus] préfixe 98/98 · exact 98/98
+[tenues_mots_vus] préfixe 0/98 · exact 0/98
+=== train B 2026-12-17 09:20:14 ===
+train B code 0 2026-12-17 09:22:10
+pas 300 · perte 0.0062
+pas 400 · perte 0.0004
+pas 500 · perte 0.0022
+pas 600 · perte 0.0025
+pas 700 · perte 0.0002
+pas 800 · perte 0.0062
+{
+ "sortie": "work/n4-analogie/q28-n410-analogieB.pt",
+ "pas": 800,
+ "paires": 1176,
+ "terminateur": true
+}
+eval B code 0 2026-12-17 09:22:58
+[val40] préfixe 18/40 · exact 18/40
+[train40] préfixe 27/40 · exact 27/40
+[inedites] préfixe 0/20 · exact 0/20
+[vues_mots_tenus] préfixe 18/20 · exact 18/20
+[tenues_mots_tenus] préfixe 0/20 · exact 0/20
+[vue
+… [136 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse locale des résultats et lancement du contrôle 34 M en arrière-plan
+
+- **bash** `{"command": "cat work/n4-sft-142m/sft-ref34m-termin.log | tail -15; echo ---; python3 - <<'EOF'\nimport json\nfrom collections import Counter\ntr=[json.loads(l) for l in open(\"work/n4-analogie/consignes_train_echantillon40.jsonl\")]\nprint(\"train40 rules\", Counter(r[\"q\"].split(\" : \")[0] for r … [689 caractères tronqués]`
+
+  ```
+print(f"pas {pas} · perte {float(perte):.4f}", flush=True)
+pas 100 · perte 0.0953
+pas 200 · perte 0.0082
+pas 300 · perte 0.0069
+pas 400 · perte 0.0021
+pas 500 · perte 0.0022
+pas 600 · perte 0.0020
+pas 700 · perte 0.0008
+pas 800 · perte 0.0010
+{
+ "sortie": "work/n4-sft-142m/ref34m-sft-termin.pt",
+ "pas": 800,
+ "paires": 2000,
+ "terminateur": true
+}
+---
+train40 rules Counter({'Répète': 14, 'Écris deux fois': 13, 'Mets en minuscules': 8, 'Mets en majuscules': 5})
+=== n410 A tenues_mots_tenus
+  Mets en majuscules : désert => 'désert' att 'DÉSERT'
+  Mets en minuscules : DÉSERT => 'DÉSERT' att 'désert'
+  Mets en minuscules : ÎLE => 'ÊLE' att 'île'
+  Mets en minuscules : NUAGE => 'NUAGE' att 'nuage'
+  Mets en minuscules : FORÊT => 'FORÊT' att 'forêt'
+  Mets en minuscules : NEIGE => 'NEIGE' att 'neige'
+  Mets en majuscules : pont => 'pont' att 'PONT'
+  Mets en majuscules : neige => 'neige' att 'NEIGE'
+  Mets en majuscules : vent => 'vent' att 'VENT'
+  Mets en minuscules : PLAGE => 'PLAGE' att 'plage'
+  Mets en minuscules : VENT => 'VENTE' att 'vent'
+  Mets en majuscules : tour => 'tour' att 'TOUR'
+  Mets en minuscules : ORAGE => 'ORAGE' att 'orage'
+  Mets en majuscules : plage => 'plage' a
+… [2302 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat > work/n4-analogie/chaine_34m.sh <<'EOF'\n#!/bin/bash\n# Contrôle capacité 34 M : même corpus analogie N4.9 (882 paires), 800 pas, GPU1.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=. CUDA_VISIBLE_DEVICES=1\nD=work/n4-sft-142m\nOUT=work/n4 … [1183 caractères tronqués]`
+
+  ```
+started background job bash-1344
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json, glob\nfor p in sorted(glob.glob(\"work/n4-analogie/eval-q28*.json\"))+[\"work/n4-analogie/eval-q28_n410_analogieA.json\",\"work/n4-analogie/eval-q28_n410_analogieB.json\"]:\n    d=json.load(open(p))\n    print(\"==\",p,d[\"modele\"],d[\"parametres\"])\n   … [396 caractères tronqués]`
+
+  ```
+== work/n4-analogie/eval-q28_analogie1200.json work/n4-sft-142m/q28-analogie1200.pt 141935400
+  inedites 3/20 3/20
+    Mets entre crochets : canard => '« canard »' att '[canard]' False
+    Écris trois fois : canard => 'canard canard' att 'canard canard canard' False
+    Mets entre crochets : lait => '{lait}' att '[lait]' False
+    Écris trois fois : lait => 'lait lait' att 'lait lait lait' False
+    Mets entre crochets : mouton => '{mouton}' att '[mouton]' False
+    Écris trois fois : mouton => 'mouton mouton' att 'mouton mouton mouton' False
+    Mets entre crochets : frère => '{frère}' att '[frère]' False
+    Écris trois fois : frère => 'frère frère' att 'frère frère frère' False
+    Mets entre crochets : pain => 'pain' att '[pain]' False
+    Écris trois fois : pain => 'pain pain' att 'pain pain pain' False
+    Mets entre crochets : route => '{route}' att '[route]' False
+    Écris trois fois : route => 'route route route' att 'route route route' True
+    Mets entre crochets : fleur => 'fleur fleur' att '[fleur]' False
+    Écris trois fois : fleur => 'fleur fleur fleur' att 'fleur fleur fleur' True
+    Mets entre crochets : maison => '{maison}' att '[maison]' False
+    Écris trois 
+… [14308 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\n# check summaries of tenues_mots_tenus across analogie models: which 5 fail\nfor p in [\"work/n4-analogie/eval-q28_analogie400.json\",\"work/n4-analogie/eval-q28_analogie800.json\",\"work/n4-analogie/eval-q28_analogie1200.json\",\"work/n4-analogie/eval-q2 … [390 caractères tronqués]`
+
+  ```
+== eval-q28_analogie400.json fails 5
+   ('Mets en majuscules : désert', 'Désert', 'DÉSERT')
+   ('Mets en minuscules : DÉSERT', 'out', 'désert')
+   ('Mets en minuscules : ÎLE', 'à été', 'île')
+   ('Mets en majuscules : forêt', 'FORE', 'FORÊT')
+   ('Mets en majuscules : île', 'Île', 'ÎLE')
+== eval-q28_analogie800.json fails 5
+   ('Mets en minuscules : DÉSERT', 'vert', 'désert')
+   ('Mets en minuscules : ÎLE', 'ÎLE', 'île')
+   ('Mets en minuscules : FORÊT', 'forèr', 'forêt')
+   ('Mets en majuscules : forêt', 'FORE', 'FORÊT')
+   ('Mets en majuscules : île', 'ÊLE', 'ÎLE')
+== eval-q28_analogie1200.json fails 3
+   ('Mets en minuscules : DÉSERT', 'flet', 'désert')
+   ('Mets en minuscules : ÎLE', 'été', 'île')
+   ('Mets en majuscules : île', 'Êle', 'ÎLE')
+== eval-q28_analogie1600.json fails 6
+   ('Mets en majuscules : désert', 'VALLE', 'DÉSERT')
+   ('Mets en minuscules : DÉSERT', 'sert', 'désert')
+   ('Mets en minuscules : ÎLE', 'èle', 'île')
+   ('Mets en minuscules : VENT', 'sent', 'vent')
+   ('Mets en minuscules : ORAGE', 'ora', 'orage')
+   ('Mets en majuscules : île', 'ÈLE', 'ÎLE')
+== eval-q28_sft_termin.json fails 4
+   ('Mets en minuscules : DÉSERT', 'mère', 'désert')
+   ('Mets en minus
+… [125 caractères tronqués]
+  ```
+

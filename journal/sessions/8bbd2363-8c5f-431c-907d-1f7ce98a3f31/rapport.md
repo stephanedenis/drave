@@ -9,10 +9,10 @@
 | Début | 2026-12-17 09:11 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 32 |
-| Appels d'outils | 67 |
-| Fichiers touchés | 7 |
-| Commandes | 31 |
+| Messages | 42 |
+| Appels d'outils | 81 |
+| Fichiers touchés | 9 |
+| Commandes | 38 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4244 caractères tronqués]
 
-*67 appels d'outils.* Actions notables :
+*81 appels d'outils.* Actions notables :
 
 - bash — List relevant files and reports
 - read
@@ -41,11 +41,28 @@
 - bash — Read chef v14 3b, mots and mlp reports
 - bash — Read CIC tests, check binaries and git status
 - bash — Inspect CIC serialization and kernel code
-- … et 44 autres
+- … et 58 autres
 
 **Synthèse produite :**
 
-⏵ Audit des artefacts et du chaînon manquant pour le chef v14
+⏵ Livrable N6.6f terminé : preuve Python branché, Rust refusé nommément, v14 audité, rapport envoyé
+
+\## Résumé du diff
+- **Modifiés** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/drvm.py`, `tools/porte-rsn.sh`, `drave-core/src/drvm.rs`, `drave-core/src/rsn_blocs.rs`.
+- **Nouveaux** : `tools/tests/test_rsn_preuve.py`, `reports/rapport-rsn-preuve.md`, `reports/rsn-preuve.json`, `work/n6-6f-preuve/`.
+- Aucun fichier interdit touché, aucun `git add/commit/push`.
+
+\## Chiffres clés
+- **Bloc `preuve` Python** : 42/42 parité verdict+code avec `bloc_preuve.py` (36 `accepte`, 6 `rejette`), 36/36 altérées rejetées, 42/42 rejeux identiques, 6/6 refus typés à parité, `PREUVE_CLE` code 3, coût moyen **4,384 ms**.
+- **Composition `identite,flou,preuve`** (DUDH art. 1–3) : document RSN **inchangé** (`4cfe5c19…`, `47651c6e…`, `c3b41454…`), lié par `sha256` au verdict, 0,13–0,18 ms pour `preuve` ; **18/18 contrôles**.
+- **Rust** : kind `preuve` déclarable ; exécution refusée nommément **`RSN_PREUVE_RUST`** (code 3) ; noyau CIC non porté → pas de parité octet sur `preuve`, plan précis en 5 étapes dans le rapport §4. `identite`/`flou` Rust inchangés.
+- **Tests/portes** : `test_rsn_preuve.py` 7/7, `pytest` 38 passed, `porte-rsn.sh` **12 cas verte** (17,8 s), `porte-trois-niveaux.sh` verte (2,9 s), `cargo test --release` **168 passed**, mesure N6.6f existante **11/11** inchangée.
+
+\## v14
+Aucune intégration : le chef reste sous le lexique (MLP torch corr +0,088 / 0,0209 vs lexique +0,162 / 0,0262) et il manque checkpoint sérialisé, adaptateur fins-de-mots natif→degrés, calibration τ/inconnu et rôles/tokenisation du corps. Détail et artefacts dans `reports/rapport-rsn-preuve.md` §5.
+
+\## Blocages
+Aucun technique. Reste hors périmètre : mise à jour de `docs/implantation/format-rsn.md` §6–7 et de `reports/README.md` / `reports/INDEX.md`, puis commit.
 
 ## 3. Travail accompli
 
@@ -58,8 +75,10 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm.py` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/drvm.rs` | 0 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/rsn_blocs.rs` | 0 | 2 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py` | 1 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-preuve.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -94,6 +113,13 @@
 - **T1** Inspect v14 scripts for saved model artifacts
 - **T1** Inspect v14 reader and available lexique artifacts
 - **T1** Inspect instrument decomposition interface
+- **T1** Run preuve measurements and write JSON
+- **T1** Inspect measured JSON values
+- **T1** Rerun measurements with accurate block costs
+- **T1** Verify remaining preuve refusal codes and date
+- **T1** Rerun tests, measurements, and summarize diff
+- **T1** Final check of JSON, diff scope, and forbidden files
+- **T1** Fix new file permissions and rerun pytest suite
 
 ## 4. Mesures et résultats marquants
 
@@ -121,6 +147,9 @@
 - **T1** `OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée`
 - **T1** `tools/etats_mots.py:10:SORTIE. `work/nuit-27-11/etats-mots.npz` : `X` (mots × 384), `offsets` (paires + 1), `Y` (paires × 14),`
 - **T1** `SORTIE. `work/nuit-27-11/etats-mots.npz` : `X` (mots × 384), `offsets` (paires + 1), `Y` (paires × 14),`
+- **T1** `parite 42/42 · alterees 36/36 · rejeux 42/42 · cout bloc 6.128 ms · controles 18/18`
+- **T1** `parite 42/42 · alterees 36/36 · rejeux 42/42 · cout bloc 4.756 ms · controles 18/18`
+- **T1** `parite 42/42 · alterees 36/36 · rejeux 42/42 · cout bloc 4.384 ms · controles 18/18`
 
 ## 5. Erreurs rencontrées
 

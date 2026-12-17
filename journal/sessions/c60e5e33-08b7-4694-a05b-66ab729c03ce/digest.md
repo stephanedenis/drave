@@ -811,3 +811,83 @@ M AGENTS.md
 ⏵ Exécution de la porte natif multisurfaces complète
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time bash tools/porte-natif-multisurface.sh", "description": "Run the natif multisurface gate script", "timeoutMs": 240000}`
+
+  ```
+=== PORTE I09 — NATIF MULTI-SURFACES (A/B) ===
+  ✅ tests Ran 2 tests
+  ✅ porte natif multi-surfaces (partielle) : ports N1/N2/N3, domaine D, A/B négatif écrit, φ invariant 12/12
+✅ porte natif multi-surfaces verte (partielle)
+[stderr]
+
+real	1m44,469s
+user	1m42,142s
+sys	0m2,310s
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle du diff et envoi du compte rendu au parent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff -- tools/interactions/natif_multisurface.py && wc -l tools/interactions/drave_n0.py tools/tests/interactions/test_i09_drave_n0.py reports/rapport-i09-drave-n0.md reports/i09-drave-n0.json && python3 -c \"import json; t=open( … [172 caractères tronqués]`
+
+  ```
+diff --git a/tools/interactions/natif_multisurface.py b/tools/interactions/natif_multisurface.py
+index 3ce43d8de..c04264f07 100644
+--- a/tools/interactions/natif_multisurface.py
++++ b/tools/interactions/natif_multisurface.py
+@@ -36,6 +36,7 @@ if str(RACINE) not in sys.path:
+ 
+ import numpy as np  # noqa: E402
+ 
++from tools.interactions import drave_n0 as D0  # noqa: E402
+ from tools.interactions import formats as F  # noqa: E402
+ from tools.interactions.commun import Refus  # noqa: E402
+ from tools.interactions.corpus_interactions import documents_formats  # noqa: E402
+@@ -487,6 +488,7 @@ def mesurer() -> dict:
+         except Refus as exc:
+             drvm_info["blocage"] = exc.code
+             drvm_info["message"] = exc.message
++    drave_n0_section = D0.mesurer(positions=positions)
+     return {
+         "schema": "drave.mesure.natifs_multisurfaces",
+         "version": 1,
+@@ -501,6 +503,7 @@ def mesurer() -> dict:
+         "phi_invariant_format": phi_ok, "phi_total": len(docs),
+         "refus": refus_cas,
+         "classique_gagne_partout": all(x["gagnant"] == "classique" for x in [ab1, ab2, ab3] + drvm_ab),
++        "drave_n0": drave_n0_section,
+     }
+ 
+ 
+@@ -529,6 +532,18
+… [1716 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, inspect, sys\nsys.path.insert(0,'.')\nfrom tools.interactions import drave_n0 as D0\np=pathlib.Path('tools/interactions/drave_n0.py')\ns=p.read_text()\nstart=s.index('class MLP:')\nend=s.index('\\n\\ … [569 caractères tronqués]`
+
+  ```
+MLP lines 103
+----------------------------------------------------------------------
+Ran 4 tests in 2.368s
+
+OK
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "Mission A301b terminée (aucun commit ; seuls 5 fichiers touchés : tools/interactions/drave_n0.py, tools/interactions/natif_multisurface.py (+17 lignes intégration, DRVM intact), tools/tests/interactions/test_i09_drave_n0.py, reports/ra … [1471 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Compte rendu final de la mission A301b
+
+- Fichiers : `tools/interactions/drave_n0.py` (MLP numpy tanh 16 + softmax, Adam déterministe, L2, early stop dev, 103 lignes, sans torch), `tools/interactions/natif_multisurface.py` (intégration +17 lignes, bloc DRVM intact), `tools/tests/interactions/test_i09_drave_n0.py`, `reports/rapport-i09-drave-n0.md`, `reports/i09-drave-n0.json` (JSON strict, sans NaN). Aucun commit, aucun autre fichier touché.
+- A/B classique vs MLP : N1 1,0000 vs 1,0000 (égalité, négatif écrit), N2 1,0000 vs 1,0000 (égalité), N3 minimax 1,0000 vs MLP 0,1667 (négatif net) ; `classique_gagne_partout=true`.
+- Dispositif : split docs disjoint stratifié 8/2/2, N1 48/12/12, N2 8/2/2, N3 22/6/6 ; fuite train/test = 0 ; φ invariant 12/12 docs × 6 formats ; déterminisme 2 fits OK ; refus 5/5.
+- Contrôles négatifs : N1 1,0→0,25 (permuté, chute 0,75), 0,1667 (corpus permuté), 0,1667 (unigramme) ; N2 1,0→0,0 (permuté), 0,5 (corpus permuté/unigramme) ; N3 modèle déjà au hasard 0,1667, contrôles 0,1667–0,3333 (n=6, bruit, négatif assumé).
+- Vérifs : `test_i09_drave_n0` 4 tests ~2,4 s ; les deux suites 6 tests OK en 55,2 s ; `porte-natif-multisurface.sh` verte en 1m44.
+- Limites : torch absent, tête hors DRVM, B13/T15 absents, corpus jouet et tests très petits (N2 2 docs, N3 6 positions), φ invariant par construction.
+- Écarts : un seul seed, exactitudes N1/N2 fragiles, N3 MLP sous-déterminé ; aucun autre fichier modifié.
+

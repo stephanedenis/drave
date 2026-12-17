@@ -36,6 +36,7 @@ if str(RACINE) not in sys.path:
 
 import numpy as np  # noqa: E402
 
+from tools.interactions import drave_n0 as D0  # noqa: E402
 from tools.interactions import formats as F  # noqa: E402
 from tools.interactions.commun import Refus  # noqa: E402
 from tools.interactions.corpus_interactions import documents_formats  # noqa: E402
@@ -487,6 +488,7 @@ def mesurer() -> dict:
         except Refus as exc:
             drvm_info["blocage"] = exc.code
             drvm_info["message"] = exc.message
+    drave_n0_section = D0.mesurer(positions=positions)
     return {
         "schema": "drave.mesure.natifs_multisurfaces",
         "version": 1,
@@ -501,6 +503,7 @@ def mesurer() -> dict:
         "phi_invariant_format": phi_ok, "phi_total": len(docs),
         "refus": refus_cas,
         "classique_gagne_partout": all(x["gagnant"] == "classique" for x in [ab1, ab2, ab3] + drvm_ab),
+        "drave_n0": drave_n0_section,
     }
 
 
@@ -529,6 +532,18 @@ def porte() -> int:
                 erreurs.append(f"DRVM A/B sans verdict : {x}")
     elif drvm.get("blocage") != "MOTEUR_DRVM_ABSENT":
         erreurs.append("DRVM indisponible sans blocage nommé")
+    d0 = m.get("drave_n0", {})
+    if not d0:
+        erreurs.append("section drave_n0 absente")
+    else:
+        if d0.get("phi_invariant_format") != d0.get("phi_total"):
+            erreurs.append("φ drave-n0 varierait selon le format")
+        if not all((d0.get("refus") or {}).values()):
+            erreurs.append(f"refus drave-n0 : {d0.get('refus')}")
+        if not (d0.get("determinisme") or {}).get("toutes"):
+            erreurs.append("drave-n0 non déterministe")
+        if len(d0.get("ab", [])) != 3:
+            erreurs.append("A/B drave-n0 incomplet")
     if erreurs:
         for e in erreurs:
             print("  ❌", e)
@@ -555,6 +570,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  φ invariant au format {m['phi_invariant_format']}/{m['phi_total']}"
               f" · refus {sum(1 for v in m['refus'].values() if v)}/{len(m['refus'])}"
               f" · drave-n0 entraîné : {m['port_natif_reel']['entraine']}")
+        for x in m.get("drave_n0", {}).get("ab", []):
+            print(f"  [drave-n0] {x['tache']} : classique {x['classique']} vs MLP {x['neuronal']} → {x['gagnant']}")
         print(f"  écrit : {p}")
         ok = (m["phi_invariant_format"] == m["phi_total"] and all(m["refus"].values())
               and not m["port_natif_reel"]["entraine"]

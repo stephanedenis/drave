@@ -708,3 +708,380 @@ USAGE.
 import ok RSN-PREDICATIONS v1
   ```
 
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface_neutre.py", "content": "#!/usr/bin/env python3\n\"\"\"n1_surface_neutre.py — projection neutre de la RSN v1 pour N1 et mesure de la fuite.\n\nLa RSN v1 (`tools/rsn.py`) est un **quotient avec spans et formes** : ses corp … [64912 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_surface_neutre.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "time python3 tools/n1_surface_neutre.py --bench --sortie /tmp/n1_v2_test.json --sans-rapport 2>&1 | tail -60", "description": "Exécuter le banc v2 et mesurer le temps"}`
+
+  ```
+N1 surface v2 — projection neutre, fuite avant/après, miroir (64 phrases)
+corpus : 64 phrases · {'en': 5, 'fr': 59}
+
+(a) déterminisme / idempotence
+    projection 2 exécutions identiques : 64/64 (1.0000) · digest 3c457f1e10581f90 = 3c457f1e10581f90
+    idempotence : 64/64 (1.0000)
+
+(b) fuite avant / après projection neutre
+    langue dans les corps : 2438/2438 (1.0000) → 0/171 (0.0000)
+    spans/offsets dans les corps : 2438 → 0
+    faits de surface dans les corps : 2267 → 0
+    texte source dans un corps : 64/64 → 0/64
+    reconstruction exacte par faits : 64/64 → 0/64
+    tokens source dans les corps : 400/400 (1.0000) → 360/400 formes/cibles (0.9000)
+    annotation source séparée : 64/64 phrases
+
+(c) prédications conservées
+    171/171 occurrences (1.0000) · 64/64 phrases
+
+(d) décodeur / miroir
+    décodeur naturel : 61/64 rendues (0.9531)
+    miroir sémantique naturel : 28/64 (0.4375) · empreinte brute 27/64
+    décodeur neutre (corps seuls) : 61/64 · miroir canonique 0/64
+    miroir assisté annotation source : 64/64 (restitution exacte source 64/64, annotation N1 seule — pas sémantique)
+    échecs naturels : 36 {'non_rendu_sans_predication': 3, 'non_rendu': 0, 'chevauchement_s
+… [652 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/n1_surface_neutre.py')\ns=p.read_text()\ns=s.replace('''def _liste_preds(etat: rsn.State) -> list[dict]:\n    out = []\n    for c in etat.candidats:\n        b = c.corps if isinstance(c.corps, dict) else {}\n        if b.get(\"type … [4382 caractères tronqués]`
+
+  ```
+échecs naturels : 36 {'non_rendu_sans_predication': 3, 'non_rendu': 0, 'chevauchement_spans': 11, 'cible_absente_formes': 21, 'jetons_hors_predication': 1, 'reanalyse_roles_cibles': 0}
+
+(e) contrôles négatifs
+    texte vide refusé : 4/4
+    RSN corrompue refusée : 7/7
+    rôles permutés : projection différente 61/61 · miroir sémantique 0/61 · miroir annoté 0/61
+    nettoyage corps surface : 2 faits → 0, champs interdits après = 0
+
+limites : le corps neutre conserve les formes lexicales des prédications (0,9000 des tokens = contenu, pas métadonnées) ; le miroir 64/64 assisté vient de l'annotation de source N1, le miroir sémantique reste 28/64.
+résultats JSON : /tmp/n1_v2_test.json
+== verdict
+{
+ "fuite_langue_corps": {
+  "avant": 1.0,
+  "apres": 0.0
+ },
+ "fuite_spans_corps": {
+  "avant": 2438,
+  "apres": 0
+ },
+ "fuite_faits_surface": {
+  "avant": 2267,
+  "apres": 0
+ },
+ "texte_source_reconstruit_corps": {
+  "avant": 64,
+  "apres": 0
+ },
+ "tokens_source_corps": {
+  "avant_taux": 1.0,
+  "apres_taux": 0.9
+ },
+ "miroir_semantique_naturel": {
+  "avant": 28,
+  "apres": 28,
+  "total": 64
+ },
+ "miroir_assiste_annotation": {
+  "avant": 0,
+  "apres": 64,
+  "total": 64,
+  "note": "restauration 
+… [6118 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nr=json.load(open('/tmp/n1_v2_test.json'))\nprint(json.dumps(r['avant_apres'],ensure_ascii=False,indent=1))\nprint(json.dumps(r['determinisme'],ensure_ascii=False,indent=1))\nPY", "description": "Afficher mesures avant/après détaillées"}`
+
+  ```
+{
+ "brut": {
+  "phrases": 64,
+  "candidats": 2438,
+  "candidats_avec_langue": 2438,
+  "taux_candidats_avec_langue": 1.0,
+  "candidats_avec_span": 2438,
+  "candidats_faits": 2267,
+  "candidats_faits_surface": 2267,
+  "candidats_metadonnees_surface": 2438,
+  "phrases_texte_source_dans_un_corps": 64,
+  "taux_phrases_texte_source_dans_un_corps": 1.0,
+  "phrases_reconstruction_faits_exacte": 64,
+  "taux_reconstruction_faits_exacte": 1.0,
+  "phrases_reconstruction_formes_exacte": 0,
+  "tokens_source": 400,
+  "tokens_source_dans_corps": 400,
+  "taux_tokens_source_dans_corps": 1.0,
+  "tokens_source_dans_formes_cibles": 360,
+  "taux_tokens_source_dans_formes_cibles": 0.9
+ },
+ "neutre": {
+  "phrases": 64,
+  "candidats": 171,
+  "candidats_avec_langue": 0,
+  "taux_candidats_avec_langue": 0.0,
+  "candidats_avec_span": 0,
+  "candidats_faits": 0,
+  "candidats_faits_surface": 0,
+  "candidats_metadonnees_surface": 0,
+  "phrases_texte_source_dans_un_corps": 0,
+  "taux_phrases_texte_source_dans_un_corps": 0.0,
+  "phrases_reconstruction_faits_exacte": 0,
+  "taux_reconstruction_faits_exacte": 0.0,
+  "phrases_reconstruction_formes_exacte": 0,
+  "tokens_source": 400,
+  "tokens_source_dans_corps": 360,
+  
+… [1749 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/n1_surface_neutre.py')\ns=p.read_text()\nold='''        absents = collections.Counter(tokens_source) - collections.Counter(\n            n1._tokens_mots(\" \".join(_tokens_formes_cibles(p1))))\n        tokens_absents.update(absents … [1402 caractères tronqués]`
+
+  ```
+{
+ "id": "p002",
+ "texte": "J'ai vu l'homme avec le télescope.",
+ "corps_neutres": [
+  {
+   "type": "predication",
+   "role": "agent",
+   "forme": "j ai",
+   "cible": "vu"
+  },
+  {
+   "type": "predication",
+   "role": "objet",
+   "forme": "avec le télescope",
+   "cible": "vu"
+  },
+  {
+   "type": "predication",
+   "role": "objet",
+   "forme": "l homme",
+   "cible": "vu"
+  }
+ ],
+ "annotation_source_extrait": {
+  "langue": "fr",
+  "tokens_hors_predication": [
+   {
+    "debut": 5,
+    "fin": 7,
+    "texte": "vu"
+   }
+  ]
+ },
+ "tokens_absents_du_corps_neutre": [],
+ "tokens_absents_des_formes": [
+  "vu"
+ ],
+ "note": "p002 : « vu » reste dans le corps neutre comme cible de prédication mais n'est pas une forme ; le décodeur naturel n'émet que les formes et perd donc « vu »."
+}
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport sys\nsys.path.insert(0,'.')\nimport tools.n1_surface as n1\nimport tools.n1_surface_neutre as v2\nfrom tools.modele_natif_3niveaux import N2RSN\nraw=n1.encoder(\"Le chat dort sur le toit.\")\np=v2.projeter_neutre(raw, source_id=\"t\")\nprint(p.annotation_source) … [577 caractères tronqués]`
+
+  ```
+{'texte': 'Le chat dort sur le toit.', 'langue': 'fr', 'source_id': 't', 'version': 'n1-surface-v2', 'tokens_hors_predication': [], 'spans_predications': [[0, 7], [8, 12], [13, 24]]}
+ids 3 occ 3
+ctx {'span': [0, 7], 'version': 'n1-surface-v2', 'source_id': 't'}
+ctx {'span': [13, 24], 'version': 'n1-surface-v2', 'source_id': 't'}
+ctx {'span': [8, 12], 'version': 'n1-surface-v2', 'source_id': 't'}
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_surface_neutre.py", "content": "#!/usr/bin/env python3\n\"\"\"test_n1_surface_neutre.py — projection neutre N1, non-fuite, contrôles.\n\nVerrouille :\n  1. la projection neutre est déterministe et idempotente (corps,  … [12405 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_surface_neutre.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests nouveaux et existants
+
+- **bash** `{"command": "time python3 tools/tests/test_n1_surface_neutre.py; echo \"---\"; time python3 tools/tests/test_n1_surface.py", "description": "Exécuter les tests neutre et existants"}`
+
+  ```
+OK projection neutre : déterministe, idempotente, contrat respecté
+OK non-fuite : 0 langue/span/graphème/faits dans les 171 corps neutres
+OK prédications : 171/171 conservées, source dans l'annotation seule
+OK nettoyage : faits/langue/span retirés des corps, source en annotation
+OK contrôles négatifs : vide 4/4+None, RSN corrompue 7/7, rôles permutés 61/61
+OK compatibilité N2RSN (corps neutres admis, VueSansSurface) et décodeur neutre
+OK banc : deux exécutions identiques (digest stable), chiffres clés
+N1 surface neutre : 7/7 tests
+---
+OK déterminisme (2 runs = même empreinte RSN et canonique)
+OK encodeur : 36 candidats, 3 prédications canoniques
+OK refus du vide (0 candidat, statut refus, décodeur vide)
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir échoue
+N1 surface : 7/7 tests
+[stderr]
+
+real	0m2,914s
+user	0m2,890s
+sys	0m0,023s
+
+real	0m0,199s
+user	0m0,180s
+sys	0m0,018s
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération des résultats JSON et rédaction de la fiche
+
+- **bash** `{"command": "python3 tools/n1_surface_neutre.py --bench > /tmp/n1_v2_bench.out && cat /tmp/n1_v2_bench.out && ls -l work/n1-surface-v2/resultats.json reports/n1-surface-v2.json && python3 - <<'PY'\nimport json\nr=json.load(open('reports/n1-surface-v2.json'))\nprint('\\n-- categories/exemples --')\np … [378 caractères tronqués]`
+
+  ```
+N1 surface v2 — projection neutre, fuite avant/après, miroir (64 phrases)
+corpus : 64 phrases · {'en': 5, 'fr': 59}
+
+(a) déterminisme / idempotence
+    projection 2 exécutions identiques : 64/64 (1.0000) · digest 3c457f1e10581f90 = 3c457f1e10581f90
+    idempotence : 64/64 (1.0000)
+
+(b) fuite avant / après projection neutre
+    langue dans les corps : 2438/2438 (1.0000) → 0/171 (0.0000)
+    spans/offsets dans les corps : 2438 → 0
+    faits de surface dans les corps : 2267 → 0
+    texte source dans un corps : 64/64 → 0/64
+    reconstruction exacte par faits : 64/64 → 0/64
+    tokens source dans les corps : 400/400 (1.0000) → 360/400 formes/cibles (0.9000)
+    annotation source séparée : 64/64 phrases
+
+(c) prédications conservées
+    171/171 occurrences (1.0000) · 64/64 phrases
+
+(d) décodeur / miroir
+    décodeur naturel : 61/64 rendues (0.9531)
+    miroir sémantique naturel : 28/64 (0.4375) · empreinte brute 27/64
+    décodeur neutre (corps seuls) : 61/64 · miroir canonique 61/64
+    miroir assisté annotation source : 64/64 (restitution exacte source 64/64, annotation N1 seule — pas sémantique)
+    échecs naturels : 36 {'non_rendu_sans_predication': 3, 'non_rendu': 0, 'chevauchement_
+… [3758 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date +%F; git status --short -- tools/n1_surface.py tools/n1_surface_neutre.py tools/tests/test_n1_surface_neutre.py tools/tests/test_n1_surface.py reports/n1-surface-v2.json reports/rapport-n1-surface-v2.md work/n1-surface-v2 docs/pilotage/en-cours.md docs/pilotage/roadmap.md AGENTS.md … [134 caractères tronqués]`
+
+  ```
+2026-12-17
+ M AGENTS.md
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/rapport.md
+ M journal/sessions/21d7e728-e57e-4409-b078-eb6cff2243cf/rapport.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md
+ M journal/sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+ M journal/sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md
+?? journal/sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/digest.md
+?? journal/sessions/166a1428-4482-475e-9e2f-c648415348d1/
+?? journal/session
+… [265 caractères tronqués]
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-surface-v2.md", "content": "# N1 — projection neutre de la RSN v1 : la fuite de surface tombe à 0 dans les corps, le miroir sémantique reste **28/64**\n\n> **Ligne de roadmap** : **N** (modèle natif à trois niveaux, N1 … [9910 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n1-surface-v2.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des tests et des fichiers livrés
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/tests/test_n1_surface_neutre.py')\ns=p.read_text()\ns=s.replace('import pathlib\\nimport sys\\n','import json\\nimport pathlib\\nimport sys\\n')\ns=s.replace('''        assert item[\"texte\"] not in __import__(\"json\").dumps(\n    … [970 caractères tronqués]`
+
+  ```
+OK projection neutre : déterministe, idempotente, contrat respecté
+OK non-fuite : 0 langue/span/graphème/faits dans les 171 corps neutres
+OK prédications : 171/171 conservées, source dans l'annotation seule
+OK nettoyage : faits/langue/span retirés des corps, source en annotation
+OK contrôles négatifs : vide 4/4+None, RSN corrompue 7/7, rôles permutés 61/61
+OK compatibilité N2RSN (corps neutres admis, VueSansSurface) et décodeur neutre
+OK banc : deux exécutions identiques (digest stable), chiffres clés
+N1 surface neutre : 7/7 tests
+OK déterminisme (2 runs = même empreinte RSN et canonique)
+OK encodeur : 36 candidats, 3 prédications canoniques
+OK refus du vide (0 candidat, statut refus, décodeur vide)
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir échoue
+N1 surface : 7/7 tests
+neutre n1.neutre:363c855fa7e10e6e · statut ouvert · 3 prédications · empreinte 6076dbd91e6c37ff
+corps neutres : [{"type": "predication", "role": "agent", "forme": "le chat", "cible": "
+… [941 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/n1_surface_neutre.py --bench >/tmp/n1_v2_final.out && sha256sum reports/n1-surface-v2.json work/n1-surface-v2/resultats.json && head -5 /tmp/n1_v2_final.out", "description": "Regénérer les JSON finaux et vérifier identité"}`
+
+  ```
+d8935b049c09f39f41d9e5580aca9228945a8b728fe66618abd302c2dea4b954  reports/n1-surface-v2.json
+d8935b049c09f39f41d9e5580aca9228945a8b728fe66618abd302c2dea4b954  work/n1-surface-v2/resultats.json
+N1 surface v2 — projection neutre, fuite avant/après, miroir (64 phrases)
+corpus : 64 phrases · {'en': 5, 'fr': 59}
+
+(a) déterminisme / idempotence
+    projection 2 exécutions identiques : 64/64 (1.0000) · digest 3c457f1e10581f90 = 3c457f1e10581f90
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "Mission N1-surface-v2 terminée (~7 min, CPU, aucun fichier interdit touché, aucun git add/commit).\n\nFichiers créés (non suivis, rien d'autre modifié par moi) :\n- tools/n1_surface_neutre.py (projeter_neutre, inspecter_neutre, decoder … [2535 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Mission terminée et résultat transmis au parent
+
+**Livrables créés (aucun fichier interdit modifié, aucun git add/commit)**
+- `tools/n1_surface_neutre.py` — projection neutre `projeter_neutre`, contrat strict, décodeur neutre, décodeur assisté par annotation source, banc v2.
+- `tools/tests/test_n1_surface_neutre.py` — **7/7** tests (~3 s CPU) ; `tools/tests/test_n1_surface.py` reste **7/7**.
+- `reports/n1-surface-v2.json` et `work/n1-surface-v2/resultats.json` (identiques).
+- `reports/rapport-n1-surface-v2.md`.
+
+**Chiffres clés (64 phrases)**
+| mesure | avant RSN v1 | après projection neutre |
+|---|---:|---:|
+| langue dans les corps | 2 438/2 438 | **0/171** |
+| spans/offsets | 2 438 | **0** |
+| faits de surface | 2 267 | **0** |
+| texte source dans un corps | 64/64 | **0/64** |
+| reconstruction exacte par faits | 64/64 | **0/64** |
+| tokens source dans les corps | 400/400 (1,0) | 360/400 (0,9000 formes/cibles) |
+| prédications conservées | 171 | **171/171**, 64/64 phrases |
+| annotation source séparée | — | **64/64** phrases |
+| décodeur naturel / miroir sémantique | 61/64 / 28/64 | **inchangés** |
+| miroir assisté annotation N1 | — | **64/64** (restitution de surface, pas sémantique) |
+
+Les 36 échecs naturels sont catégorisés : 21 `cible_absente_formes`, 11 `chevauchement_spans`, 3 `non_rendu_sans_predication`, 1 `jetons_hors_predication`. Contrôles : vide 4/4 (+`None`), RSN corrompue 7/7, rôles permutés 61/61 corps modifiés et miroir 0/61, nettoyage RSN sale 0 champ interdit, idempotence 64/64, deux exécutions identiques. Limites et « ce qui pourrait le rendre faux » détaillés dans la fiche.
+

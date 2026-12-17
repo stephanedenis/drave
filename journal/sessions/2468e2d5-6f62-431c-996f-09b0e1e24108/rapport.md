@@ -7,12 +7,12 @@
 | Identifiant | `2468e2d5-6f62-431c-996f-09b0e1e24108` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:02 |
-| Durée | 0.2 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 19 |
-| Appels d'outils | 23 |
+| Messages | 27 |
+| Appels d'outils | 35 |
 | Fichiers touchés | 2 |
-| Commandes | 19 |
+| Commandes | 29 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4721 caractères tronqués]
 
-*23 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - bash — List key directories and files
 - bash — Preview train and eval JSONL files
@@ -41,11 +41,11 @@
 - bash — Inspect ordering patterns in analogie corpus
 - job_output
 - bash — Locate references to analogie corpus
-- … et 8 autres
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ Construction des corpus N4.10 « analogie de casse » et lancement des deux runs
+⏵ Vérification croisée eval_consignes et analyse du contrôle 34 M
 
 ## 3. Travail accompli
 
@@ -77,6 +77,16 @@
 - **T1** Evaluate all seven models on seven game sets
 - **T1** Generate two N4.10 analogy training corpora
 - **T1** Train and evaluate N4.10 analogy runs A and B
+- **T1** Inspect 34M setup and N4.10 failure details
+- **T1** Train and evaluate 34M control on analogie corpus
+- **T1** Inspect N4.9 inedites details per model
+- **T1** Inspect N4.10 tenues failures across models
+- **T1** Compute permuted-expected controls and check 34M job
+- **T1** Refine negative control to guaranteed-distinct wrong answers
+- **T1** Debug high wrong-expected control counts
+- **T1** Recompute controls with permuted-word expected answers
+- **T1** Cross-check eval_consignes on analogie800 model
+- **T1** Inspect 34M failures and N4.10 copy rates
 
 ## 4. Mesures et résultats marquants
 

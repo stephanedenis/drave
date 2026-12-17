@@ -24449,3 +24449,116 @@ dossier JSON ok
 ⏵ Attente courte (5 min) des subagents et de l’avancement des SFT naturels 10×
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -3 work/n1-neural/nuit.log", "description": "Wait and check natural 10x t … [39 caractères tronqués]`
+
+  ```
+09:19:59
+pas 4000 · perte 0.0856 · 780s
+pas 3200 · perte 0.2076 · 798s
+[2026-12-17 09:06:34] === chaîne nat10 : début ===
+[2026-12-17 09:06:34] nat10_0 : début
+[2026-12-17 09:06:34] nat10_1 : début
+  ```
+
+### 👤 Utilisateur
+
+Agent 166a1428-4482-475e-9e2f-c648415348d1 sent a message: 
+Point bloquant T0 hors périmètre : taille_documents.py calcule T0 = AGENTS (1178) + en-cours (1994) + MAX des docs/methode/*.md hors les 3 T1 spécifiques. Réduire ressources.md à ~900 fera basculer le max sur docs/methode/continuite.md (1158), puis contexte.md (1010), donc T0 restera ≈ 4330 > 4000. Pour passer T0 ≤ 4000 il faudra réduire continuite.md vers ≤ 820 (non autorisé pour moi). Je réduis bien ressources.md ≤ 1000 comme demandé et je continue les 3 autres fichiers ; je signalerai le T0 résiduel exact. Autre point : revue_documentation.py est DÉJÀ rouge avant mes edits (en-cours dit 1106 fichiers, disque 1107 suite aux fiches untracked ajoutées par d'autres) — je ne touche pas en-cours.
+
+### 🤖 Assistant
+
+⏵ Évaluation du décodage structuré (standard/contraint/beam) sur les 61 phrases réelles en tâche de fond
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > work/n1-decode/lancer_eval.sh <<'SH'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONPATH=.\nPY=~/gpu-env/bin/python\nCK=work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt\nD= … [977 caractères tronqués]`
+
+  ```
+decode eval lancé pid 637596
+2026-12-17 09:20:26
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du brief N6.7 OCR français (état de l’artillerie existante)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; ls reports | grep -i \"pont.*ocr\\|ocr.*pont\"; head -80 reports/rapport-pont-dhatu-v14-ocr.md 2>/dev/null; echo \"--- ocr index ---\"; ls -l work/dossier-vivant/ocr-index.jsonl 2>/dev/null; wc -l work/dossier-vivant/ocr-index.jsonl 2> … [283 caractères tronqués]`
+
+  ```
+pont-dhatu-v14-ocr.json
+pont-dhatu-v14-ocr-pool.json
+--- ocr index ---
+-rw-r--r--. 1 stephane stephane 212738 29 nov 16:37 work/dossier-vivant/ocr-index.jsonl
+1232 work/dossier-vivant/ocr-index.jsonl
+{"id": "5ed8bf62c18e6cd8", "source": "Bibliotheque", "relpath": "Dewey/000_Informatique_et_Généralités/f314172880_Application_Security_in_NET_Succinctly.pdf", "erreur": "OCR vide", "ms": 4122}
+{"id": "9412db21dff2ae7d", "source": "Bibliotheque", "relpath": "Dewey/000_Informatique_et_Généralités/Ian_Sommerville_-_Software_Engineering.pdf", "erreur": "OCR vide", "ms": 15365}
+{"id": "c7fbabc5cd
+--- lexique fr ---
+-rw-r--r--. 1 stephane stephane    559 28 nov 13:07 reports/lexique-v14-30k.meta.json
+-rw-r--r--. 1 stephane stephane 856713 28 nov 13:07 reports/lexique-v14-30k.npz
+-rw-r--r--. 1 stephane stephane   6251 28 nov 13:03 tools/lexique_v14.py
+-rw-------. 1 stephane stephane  11522 27 nov 19:20 tools/v14_francais.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -RIn \"pont-dhatu-v14-ocr\\|ocr-index\\|OCR français\\|signer_fr\" tools/*.py | head -30; python3 - <<'PY'\nimport json\nd=json.load(open('reports/pont-dhatu-v14-ocr.json'))\nres=d.get('resultats',{}); print('n_docs',len(res));\nf … [223 caractères tronqués]`
+
+  ```
+tools/banc_semantique.py:12:LE DISPOSITIF. `data/udhr/articles.jsonl` (30 articles fra + eng) ; `signer_fr` (le lexique V14
+tools/banc_semantique.py:159:    from tools.drave_quotidien import signer_fr, signer_en
+tools/banc_semantique.py:169:    F = np.array([vecteur(signer_fr(t, lex, ybar, langue="fra")["annotation"].get("degres"))
+tools/drave_lot.py:21:from tools.drave_quotidien import signer_en, signer_fr
+tools/drave_lot.py:59:        c = signer_en(d["texte"], decomp) if d["langue"] == "en" else signer_fr(d["texte"], lex, ybar)
+tools/drave_quotidien.py:54:def signer_fr(texte: str, lex=None, ybar=None, langue: str = "fra") -> dict:
+tools/drave_quotidien.py:113:    c = signer_fr(texte) if a.langue == "fr" else signer_en(texte)
+tools/drave_quotidien.py:179:    c = signer_fr(a.requete) if a.langue == "fr" else signer_en(a.requete)
+tools/etat_ocr.py:5:`work/dossier-vivant/ocr-index.jsonl` mais ne dit pas, à la demande, où elle en est : combien de
+tools/etat_ocr.py:10:LE DISPOSITIF. `work/dossier-vivant/ocr-index.jsonl` (les lignes) ; `work/dossier-vivant/index.jsonl`
+tools/etat_ocr.py:32:INDEX = VIVANT / "ocr-index.jsonl"
+tools/lexique_de_cooc.py:41:from tools.drave_quotidien import s
+… [2031 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réduction de `docs/methode/continuite.md` et `contexte.md` pour préparer T0 ≤ 4 000
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md</path>
+<type>file</type>
+<content>
+1: # Continuité — cycles longs, sous-agents, état unique
+2: 
+3: > **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md). Ni planning ni
+4: > résultats : **qui écrit l'état, quand, et avec quoi on reprend**.
+5: >
+6: > **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+7: > porte sa **prochaine action**, et que la roadmap est à jour — jamais « le temps est écoulé ».
+8: 
+9: ## 1. Les cycles DSH
+10: 
+11: | réglage | valeur | pourquoi |
+12: |---|---|---|
+13: | `max_goal_rounds` | **1 000** (ou le maximum du harnais) | la limite est un **filet**, pas un objectif |
+14: | goal | **un par programme** (N, B, docs) | recréer un goal à chaque tâche casse la continuité et l'historique |
+15: | reprise | `update_goal resume` | on reprend le **même** goal, on n'en ouvre pas un nouveau |
+16: 
+17: - **Un cycle = un sous-chantier**, pas un round.
+18: - **Le cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ;
+19:   l'agent lance, vérifie, note. [`plans-tarif`](.
+… [6847 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Autorisation au sous-agent budgets de réduire aussi `continuite.md` et `contexte.md`
+
+- **send_message** `{"agent_id": "166a1428-4482-475e-9e2f-c648415348d1", "message": "Tu es aussi autorisé à réduire docs/methode/continuite.md (actuellement ~1158 mots) à ≤ 950 mots et docs/methode/contexte.md (~1010) à ≤ 950 mots, en plus des 4 fichiers déjà autorisés (reports/README.md, docs/README.md, docs/theorie/c … [353 caractères tronqués]`
+
+  ```
+message delivered to agent 166a1428-4482-475e-9e2f-c648415348d1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (5 min) — point sur les SFT naturels et le décodage structuré
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; cat work/n1-decode/progress.log 2>/dev/null; python3 - <<'PY'\nimport json,pat … [396 caractères tronqués]`

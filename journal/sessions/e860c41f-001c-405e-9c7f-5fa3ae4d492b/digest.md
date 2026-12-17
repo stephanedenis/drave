@@ -26782,3 +26782,187 @@ Compte rendu :
 ⏵ Mise à jour de l'état (1111 fiches/1589 JSON, FUSE, intégration) et commit A308/A309
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('**Mis à jour : 2026-12-17, 09 h 10 HNE','**Mis à jour : 2026-12-17, 09 h 20 HNE')\ns=s.replace('1 106 f. / 1 587 JSON','1 111 f. / 1 589 JSON')\ns=s.replace('|  … [1094 caractères tronqués]`
+
+  ```
+1996 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1111 fiche(s) · 1589 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1524]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur A301b (drave-n0) et lecture des tests avant intégration I09
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ps -eo pid,etime,cmd | grep -E \"porte-natif|test_i09|natif_multisurface|glab\" | grep -v grep | head -10; git log -2 --oneline; git status --short | grep -E \"drave_n0|natif_multisurface|i09_drave|i09-drave\" || true", "description": "Check A301b running proc … [21 caractères tronqués]`
+
+  ```
+2026-12-17 09:20 EST
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+7137e611d Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests
+ M tools/interactions/natif_multisurface.py
+?? reports/i09-drave-n0.json
+?? reports/rapport-i09-drave-n0.md
+?? tools/interactions/drave_n0.py
+?? tools/tests/interactions/test_i09_drave_n0.py
+  ```
+
+- **bash** `{"command": "sed -n 1,120p tools/tests/interactions/test_i09_drave_n0.py", "description": "Inspect A301b tests"}`
+
+  ```
+#!/usr/bin/env python3
+"""test_i09_drave_n0.py — I09 : modèle numpy drave-n0, ports N1/N2/N3, A/B et contrôles."""
+from __future__ import annotations
+
+import json
+import pathlib
+import random
+import sys
+import unittest
+
+RACINE = pathlib.Path(__file__).resolve().parents[3]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+import numpy as np  # noqa: E402
+
+from tools.cas_usage import morpion as MO  # noqa: E402
+from tools.interactions import drave_n0 as D0  # noqa: E402
+from tools.interactions import formats as F  # noqa: E402
+from tools.interactions.commun import Refus  # noqa: E402
+
+
+def _fixture_positions() -> list[tuple[dict, int]]:
+    """12 positions morpion valides (rapides, déterministes) pour N3 en test."""
+    base = MO.lire(".../.../...")["etat"]
+    rng = random.Random(5)
+    out = []
+    for g in range(12):
+        etat = base
+        for _ in range((g % 4) + 1):
+            d = MO.decision(etat, "exact")
+            if not d["ok"] or d["terminal"]:
+                break
+            r = MO.coup(etat, {"case": rng.choice(d["coups_legaux"])})
+            if not r["ok"]:
+                break
+            etat = r["etat"]
+        d = MO.decision(etat, "exa
+… [4010 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale de A301b et du commit A308/A309
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ls -l tools/interactions/drave_n0.py tools/tests/interactions/test_i09_drave_n0.py reports/rapport-i09-drave-n0.md 2>/dev/null; ps -eo pid,etime,cmd | grep -E \"porte-natif|test_i09|natif_multisurface\" | grep -v grep | head -5" … [86 caractères tronqués]`
+
+  ```
+2026-12-17 09:21 EST
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+7137e611d Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests
+-rw-------. 1 stephane stephane  4241 17 déc 09:17 reports/rapport-i09-drave-n0.md
+-rw-------. 1 stephane stephane 26052 17 déc 09:20 tools/interactions/drave_n0.py
+-rw-------. 1 stephane stephane  5781 17 déc 09:16 tools/tests/interactions/test_i09_drave_n0.py
+  ```
+
+### 👤 Utilisateur
+
+Agent c60e5e33-08b7-4694-a05b-66ab729c03ce sent a message: 
+Mission A301b terminée (aucun commit ; seuls 5 fichiers touchés : tools/interactions/drave_n0.py, tools/interactions/natif_multisurface.py (+17 lignes intégration, DRVM intact), tools/tests/interactions/test_i09_drave_n0.py, reports/rapport-i09-drave-n0.md, reports/i09-drave-n0.json strict sans NaN).
+Modèle : MLP numpy 1 couche cachée tanh(16)+softmax, init seedée, Adam plein lot déterministe, L2=1e-4, 250 epochs max, early stop dev (103 lignes, sans torch) ; split docs disjoint stratifié 8/2/2 (N1 48/12/12, N2 8/2/2, N3 22/6/6), fuite train/test=0, φ invariant 12/12 docs × 6 formats, déterminisme 2 fits OK, refus 5/5 PORT_NON_ENTRAINE/HORS_DOMAINE.
+A/B test classique vs MLP : N1 1.0000 vs 1.0000 (égalité, négatif écrit), N2 1.0000 vs 1.0000 (égalité), N3 minimax 1.0000 vs MLP 0.1667 (négatif net, ≈hasard 1/9) ; classique_gagne_partout=true, aucun maquillage.
+Contrôles négatifs : N1 modèle 1.0 → étiquettes permutées 0.25 (hasard 0.1667, chute 0.75), corpus permuté 0.1667 (chute 0.8333), unigramme 0.1667 ; N2 1.0 → permuté 0.0 (chute 1.0), corpus permuté 0.5 (chute 0.5), unigramme 0.5 ; N3 modèle déjà au hasard 0.1667, contrôles 0.1667–0.3333 (n=6, bruit, négatif assumé).
+Vérifs : unittest test_i09_drave_n0 ~2,4 s (4 tests) ; unittest i09+natif_multisurface 6 tests OK en 55,2 s ; bash tools/porte-natif-multisurface.sh verte en 1m44.
+Limites nommées : torch absent, tête hors DRVM (bloc DRVM inchangé), B13/T15 absents, corpus jouet et tests très petits (N2 2 docs, N3 6 positions), φ invariant par construction.
+Écarts : échantillons test N2/N3 minuscules et un seul seed → exactitudes 1.0 N1/N2 fragiles ; N3 MLP non concluant car sous-déterminé ; aucun autre fichier modifié.
+
+### 👤 Utilisateur
+
+Background subagent c60e5e33-08b7-4694-a05b-66ab729c03ce finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final de la mission A301b
+
+- Fichiers : `tools/interactions/drave_n0.py` (MLP numpy tanh 16 + softmax, Adam déterministe, L2, early stop dev, 103 lignes, sans torch), `tools/interactions/natif_multisurface.py` (intégration +17 lignes, bloc DRVM intact), `tools/tests/interactions/test_i09_drave_n0.py`, `reports/rapport-i09-drave-n0.md`, `reports/i09-drave-n0.json` (JSON strict, sans NaN). Aucun commit, aucun autre fichier touché.
+- A/B classique vs MLP : N1 1,0000 vs 1,0000 (égalité, négatif écrit), N2 1,0000 vs 1,0000 (égalité), N3 minimax 1,0000 vs MLP 0,1667 (négatif net) ; `classique_gagne_partout=true`.
+- Dispositif : split docs disjoint stratifié 8/2/2, N1 48/12/12, N2 8/2/2, N3 22/6/6 ; fuite train/test = 0 ; φ invariant 12/12 docs × 6 formats ; déterminisme 2 fits OK ; refus 5/5.
+- Contrôles négatifs : N1 1,0→0,25 (permuté, chute 0,75), 0,1667 (corpus permuté), 0,1667 (unigramme) ; N2 1,0→0,0 (permuté), 0,5 (corpus permuté/unigramme) ; N3 modèle déjà au hasard 0,1667, contrôles 0,1667–0,3333 (n=6, bruit, négatif assumé).
+- Vérifs : `test_i09_drave_n0` 4 tests ~2,4 s ; les deux suites 6 tests OK en 55,2 s ; `porte-natif-multisurface.sh` verte en 1m44.
+- Limites : torch absent, tête hors DRVM, B13/T15 absents, corpus jouet et tests très petits (N2 2 docs, N3 6 positions), φ invariant par construction.
+- Écarts : un seul seed, exactitudes N1/N2 fragiles, N3 MLP sous-déterminé ; aucun autre fichier modifié.
+
+### 🤖 Assistant
+
+⏵ Point commit A308/A309 et préparation de l'intégration I09/I12 (clôture, fiches, roadmap)
+
+- **job_output** `{"job_id": "bash-1524", "wait": true, "timeout_ms": 120000}`
+
+  ```
+create mode 100644 journal/sessions/8a3185ce-70f6-41e2-990b-15b2e08687eb/rapport.md
+ create mode 100644 journal/sessions/8bbd2363-8c5f-431c-907d-1f7ce98a3f31/digest.md
+ create mode 100644 journal/sessions/8bbd2363-8c5f-431c-907d-1f7ce98a3f31/rapport.md
+ create mode 100644 reports/rapport-i12-fuse.md
+ create mode 100644 reports/rapport-i12-parcours.md
+ create mode 100644 tools/interactions/adaptateur_fuse.py
+ create mode 100644 tools/tests/interactions/test_adaptateur_fuse.py
+ create mode 100644 tools/tests/interactions/test_i12_parcours.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -3 --oneline; git status --short | head -30; ls reports/*.md | wc -l; ls reports/*.json | wc -l", "description": "Check commit and current counts/status"}`
+
+  ```
+2026-12-17 09:22 EST
+bdbcf385a Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I12 mTLS/comptes/adaptateurs/file/sessions (1 test, 2,26 s)
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+7137e611d Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests
+ M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/ressources.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn_blocs.rs
+ M reports/INDEX.md
+ M reports/README.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/interactions/natif_multisurface.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte-rsn.sh
+ M tools/porte_n2.py
+ M tools/rsn_blocs.py
+?? reports/dossier-decisions-2026-12-17.json
+?? reports/dossier-decisions-2026-12-17.md
+?? reports/i09-drave-n0.json
+?? reports/integration
+… [342 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A301b (drave-n0 MLP numpy, A/B négatif) avec tests rapides
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_i09_drave_n0 tools.tests.interactions.test_natif_multisurface >/tmp/t_a301b.log 2>&1; echo \"tests code=$? $(tail -1 /tmp/t_a301b.log)\"; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(enco … [1193 caractères tronqués]`
+
+  ```
+tests code=0 OK
+1997 docs/pilotage/en-cours.md
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1111 fichiers, le disque en a 1112
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1531]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A301b puis durcissement numpy optionnel et clôture I09/I12
+
+- **job_output** `{"job_id": "bash-1531", "wait": true, "timeout_ms": 120000}`

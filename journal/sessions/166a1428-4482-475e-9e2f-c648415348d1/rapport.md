@@ -9,10 +9,10 @@
 | Début | 2026-12-17 09:11 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 30 |
-| Appels d'outils | 39 |
+| Messages | 44 |
+| Appels d'outils | 56 |
 | Fichiers touchés | 2 |
-| Commandes | 32 |
+| Commandes | 46 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [3063 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*56 appels d'outils.* Actions notables :
 
 - bash — Measure document word counts
 - read
@@ -41,11 +41,11 @@
 - bash — Find agent-local documentation coverage
 - bash — Locate existing coverage of measured resource details
 - bash — Read mission and relations docs for philosophy coverage
-- … et 22 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
-⏵ Réécrit reports/README.md en catalogue condensé et familles
+⏵ Relance la validation finale des portes et compteurs
 
 ## 3. Travail accompli
 
@@ -90,6 +90,15 @@
 - **T1** Run links and tables validation
 - **T1** Run revue and porte document
 - **T1** Trim reports README under ideal 2700
+- **T1** Measure sections of continuite and contexte
+- **T1** Condense contexte.md under 950 words
+- **T1** Condense continuite.md under 950 words
+- **T1** Re-check continuite section sizes
+- **T1** Further condense continuite.md
+- **T1** Recount continuite sections
+- **T1** View current continuite.md
+- **T1** Trim continuite.md to target under 950
+- … et 6 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -164,6 +173,9 @@
 - **T1** `| [`rapport-pensee-rare.md`](rapport-pensee-rare.md) | **B13** — l'information rare : utile 10 % |`
 - **T1** `| [`rapport-pensee-rupture.md`](rapport-pensee-rupture.md) | **B13** — la rupture : 90 % d'erreur |`
 - **T1** `| [`rapport-pensee-stochastique.md`](rapport-pensee-stochastique.md) | **B13** — la porte stochastique : 80 % |`
+- **T1** `(`**the` : **90 %** puis **98 %** des mots), **délai inter-token** qui monte (11 ms → 81 s).`
+- **T1** `80	**Un pas de plus de 30 min sans résultat est suspect** (hors job de fond) : fragment répété (`**the` : **90 %**`
+- **T1** `81	puis **98 %**), **délai inter-token** qui monte (11 ms → 81 s).`
 
 ## 5. Erreurs rencontrées
 

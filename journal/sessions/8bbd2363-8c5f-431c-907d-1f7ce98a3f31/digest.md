@@ -1177,3 +1177,493 @@ if [ -x "$RUST_BIN" ]; then
 … [725 caractères tronqués]
   ```
 
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh", "old_string": "echo \"PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute les blocs en Rust (parité octet  … [6689 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh": file has not been read — read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh", "offset": 280, "limit": 40}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh</path>
+<type>file</type>
+<content>
+280:     (T / f"py{art}.doc.json").write_text(
+281:         json.dumps(r["doc"], ensure_ascii=False), encoding="utf-8")
+282: PY
+283:   for art in 1 2 3; do
+284:     "$RUST_BIN" --rsn-entree "$T/entree$art.json" > "$T/rs$art.canon" 2> "$T/rs$art.err" \
+285:       || { echo "  ❌ Rust a échoué sur l'entrée $art"; cat "$T/rs$art.err"; exit 1; }
+286:     "$RUST_BIN" --rsn-entree "$T/entree$art.json" > "$T/rs$art.canon2" 2> /dev/null \
+287:       || { echo "  ❌ Rust a échoué (2e exécution) sur l'entrée $art"; exit 1; }
+288:     cmp -s "$T/rs$art.canon" "$T/py$art.canon" \
+289:       || { echo "  ❌ sortie Rust != document canonique Python (entrée $art)"; \
+290:            diff -u "$T/py$art.canon" "$T/rs$art.canon" | head -5; exit 1; }
+291:     cmp -s "$T/rs$art.canon" "$T/rs$art.canon2" \
+292:       || { echo "  ❌ Rust non déterministe (entrée $art)"; exit 1; }
+293:   done
+294:   python3 - "$T" <<'PY' || exit 1
+295: import json, pathlib, sys
+296: T = pathlib.Path(sys.argv[1])
+297: ref = json.load(open('reports/format-rsn.json'))['documents']
+298: for art in (1, 2, 3):
+299:     doc 
+… [1382 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh", "old_string": "echo \"PORTE TENUE : 11 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flou sur un texte, lit/valide la section rsn du manifeste et exécute les blocs en Rust (parité octet  … [6689 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-rsn.sh has been updated successfully.
+  ```
+
+- **job_output** `{"job_id": "bash-1304", "wait": true, "timeout_ms": 120000}`
+
+  ```
+|
+ 95 | struct Entree {
+    |        ------ field in this struct
+...
+102 |     jetons: u64,
+    |     ^^^^^^
+
+warning: fields `hash` and `produit` are never read
+   --> src/rsn_blocs.rs:246:9
+    |
+243 | pub struct Execution {
+    |            --------- fields in this struct
+...
+246 |     pub hash: String,
+    |         ^^^^
+247 |     pub produit: String,
+    |         ^^^^^^^
+    |
+    = note: `Execution` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis
+
+warning: the `ids:` in this pattern is redundant
+    --> src/main.rs:1899:9
+     |
+1899 |         ids: mut ids, ids_file, prompt, n: n_new, temp, top_p, topk, rep_pen, hist,
+     |         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 73 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 58.27s
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1304 (bash: cargo build --release 2>&1 | tail -30) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Validation des tests Python et Rust après compilation
+
+- **bash** `{"command": "cargo test --release 2>&1 | tail -40", "description": "Run drave-core Rust release test suite", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core", "run_in_background": true}`
+
+  ```
+started background job bash-1308
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. python3 tools/tests/test_rsn_preuve.py 2>&1 | tail -20; echo '--- pytest rsn ---'; PYTHONPATH=. python3 -m pytest -q tools/tests/test_rsn_preuve.py tools/tests/test_rsn_noyau.py tools/tests/test_rsn.py tools/tests/test_verificateur_cic.py 2>&1 | tail -15", "description": "R … [35 caractères tronqués]`
+
+  ```
+test_cle_inconnue_et_liaison_rsn (__main__.TestPreuveMoteur.test_cle_inconnue_et_liaison_rsn) ... ok
+test_composition_identite_flou_preuve (__main__.TestPreuveMoteur.test_composition_identite_flou_preuve) ... ok
+test_manifeste_rsn_declare_preuve (__main__.TestPreuveMoteur.test_manifeste_rsn_declare_preuve) ... ok
+test_parite_42_avec_bloc_separe (__main__.TestPreuveMoteur.test_parite_42_avec_bloc_separe) ... ok
+test_preuves_alterees_36 (__main__.TestPreuveMoteur.test_preuves_alterees_36) ... ok
+test_rejeu_et_refus_nommes (__main__.TestPreuveMoteur.test_rejeu_et_refus_nommes) ... ok
+test_rust_refuse_preuve_nommement (__main__.TestPreuveMoteur.test_rust_refuse_preuve_nommement) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.450s
+
+OK
+--- pytest rsn ---
+......................................                                   [100%]
+38 passed in 6.85s
+  ```
+
+- **bash** `{"command": "time bash tools/porte-rsn.sh 2>&1 | tail -40", "description": "Run porte-rsn gate with new preuve cases", "timeoutMs": 180000}`
+
+  ```
+=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ===
+=== 1. document valide ===
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+=== 6. le moteur Rust : --rsn refuse AVANT le chargement ===
+tools/porte-rsn.sh: line 66: 637986 Aborted                    (core dumped) "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err"
+  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide
+=== 7. le moteur EXÉCUTE les blocs identite et flou (N6.6f) ===
+  ✅ identite et flou exécutés : document valide, déterministe, identique au codec (N6.1a)
+  ✅ mélange : même produit, hash différent, mêmes degrés
+=== 8. les refus des blocs (N6.6f) ===
+  ✅ kind inconnu (RSN_BLOC) et bloc manquant (RSN_BLOC) refusés (code 3) ; document corrompu refusé (RSN_HASH)
+=== 9. la section rsn du manifeste DRVM est lue et validée (Python et Rust) ===
+  ✅ Python : rsn valide accept
+… [1245 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-1308", "wait": true, "timeout_ms": 180000}`
+
+  ```
+test topologie::tests::chaine_du_moteur_egale_la_chaine_historique ... ok
+test tests_plafond::une_trame_liste_hors_dimension_ne_tue_pas_le_noeud ... ok
+test topologie::tests::graphe_en_y_est_un_graphe_pas_une_chaine ... ok
+test topologie::tests::lit_et_valide_une_chaine ... ok
+test tests_plafond::mode4_prefixe_incoherent_est_refuse ... ok
+test topologie::tests::refuse_un_cycle ... ok
+test topologie::tests::refuse_un_mode_de_lien_inconnu ... ok
+test topologie::tests::refuse_un_recouvrement ... ok
+test tests_plafond::mode4_deux_etats_dans_un_flux ... ok
+test topologie::tests::refuse_un_trou_de_couverture ... ok
+test topologie::tests::refuse_une_cle_inconnue ... ok
+test trace_globale::tests::aller_retour_v2_conserve_source_mode_et_horodatage ... ok
+test tests_plafond::mode4_un_etat_se_decode_comme_le_mode2 ... ok
+test trace_globale::tests::allez_retour_ecriture_lecture ... ok
+test trace_globale::tests::fusion_est_deterministe_a_horodatage_egal ... ok
+test trace_globale::tests::fusion_ordonne_par_le_temps_mural ... ok
+test trace_globale::tests::fusion_refuse_une_seule_source_et_une_trace_vide ... ok
+test trace_globale::tests::fusion_refuse_une_trace_sans_horodatage ... ok
+test trace_gl
+… [1434 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Non-régression : porte trois niveaux et mesure N6.6f existante
+
+- **bash** `{"command": "time bash tools/porte-trois-niveaux.sh 2>&1 | tail -25", "description": "Run three-level gate for regression check", "timeoutMs": 240000}`
+
+  ```
+OK déterminisme (2 runs = même empreinte RSN et canonique)
+OK encodeur : 36 candidats, 3 prédications canoniques
+OK refus du vide (0 candidat, statut refus, décodeur vide)
+OK décodeur : surface canonique depuis les seuls corps de candidats
+OK miroir minimum : RSN → surface canonique → RSN relue
+OK non-fuite : langue brute (100 %), normalisation langue=0, surface encore fuitée
+OK contrôle négatif : RSN corrompue détectée, rôles permutés → miroir échoue
+N1 surface : 7/7 tests
+OK compact : 3 allers-retours, 5 refus
+OK corpus : mini-corpus, 6 jeux, lexical tenu, formats valides
+OK questions/QA : 3 questions, construction QA
+OK riche : 8 gabarits génèrent une phrase
+OK naturel : exclusion 61 phrases, 4 jeux, format et longueur
+OK réel : golds réels hors 61, format et longueur
+N1 neural RSN : 6/6 tests (sans torch)
+=== N3 : tests du modèle à trois niveaux (banc 22 critères) ===
+Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes, contrôles OK
+=== manifeste déclaratif (trois niveaux, ports, invariants) ===
+  manifeste : N1 surface → N2 RSN → N3 pensée, N3 sa
+… [1007 caractères tronqués]
+  ```
+
+- **bash** `{"command": "time python3 tools/rsn_blocs.py --mesure --articles 3 --json work/n6-6f-preuve/rsn-blocs-regression.json 2>&1 | tail -20", "description": "Run existing N6.6f measure regression", "timeoutMs": 240000}`
+
+  ```
+| article | jetons | atomes | produit (ch.) | hash | statuts (v/i/f) | valide | déterm. | = format-rsn | mélange : sac = / hash ≠ |
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|:---:|
+| 1 | 30 | 7 | 11 | `4cfe5c1924e9406d` | 12/1/1 | oui | oui | oui | oui / oui |
+| 2 | 77 | 8 | 32 | `47651c6ee79ca626` | 11/3/0 | oui | oui | oui | oui / oui |
+| 3 | 12 | 3 | 4 | `c3b414545fb15a22` | 9/5/0 | oui | oui | oui | oui / oui |
+
+contrôles : 11/11 · refus : {"kind_inconnu": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_BLOC (kind de bloc inconnu : inconnu)"}, "bloc_manquant": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_BLOC (composition incomplète, blocs manquants : flou)"}, "doc_corrompu": {"code": 3, "nomme": true, "stderr": "REFUS RSN : RSN_HASH"}}
+JSON : work/n6-6f-preuve/rsn-blocs-regression.json
+[stderr]
+
+real	0m14,559s
+user	0m12,226s
+sys	0m2,333s
+  ```
+
+### 🤖 Assistant
+
+⏵ Audit des artefacts et du chaînon manquant pour le chef v14
+
+- **bash** `{"command": "ls -la tools/chef_v14* tools/v14_francais.py tools/etats_mots.py tools/chef_v14_folds.py 2>&1; echo '--- work artifacts ---'; ls -la work/sonde-3b work/nuit-27-11 2>&1 | head -60; echo '--- chef jsons ---'; for f in reports/chef-v14-2k.json reports/chef-v14-lectures.json reports/chef-v1 … [246 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane  7900  4 déc 11:55 tools/chef_v14_3b.py
+-rw-r--r--. 1 stephane stephane  6828 27 nov 22:18 tools/chef_v14_folds.py
+-rw-r--r--. 1 stephane stephane  6828 27 nov 22:18 tools/chef_v14_folds.py
+-rw-r--r--. 1 stephane stephane  6487 27 nov 17:58 tools/chef_v14_lectures.py
+-rw-r--r--. 1 stephane stephane  8147 28 nov 11:03 tools/chef_v14_mlp.py
+-rw-r--r--. 1 stephane stephane  7317 28 nov 11:25 tools/chef_v14_mlp_torch.py
+-rw-r--r--. 1 stephane stephane  9073 28 nov 11:24 tools/chef_v14_mots.py
+-rw-------. 1 stephane stephane  8385 27 nov 16:42 tools/chef_v14.py
+-rw-r--r--. 1 stephane stephane  2883 28 nov 11:23 tools/etats_mots.py
+-rw-------. 1 stephane stephane 11522 27 nov 19:20 tools/v14_francais.py
+--- work artifacts ---
+work/nuit-27-11:
+total 55196
+drwxr-xr-x. 1 stephane stephane      874 29 nov 11:59 .
+drwxr-xr-x. 1 stephane stephane     7736 17 déc 09:17 ..
+-rw-r--r--. 1 stephane stephane        5 27 nov 17:53 campagne.done
+-rw-r--r--. 1 stephane stephane      702 27 nov 17:53 chef-2k.log
+-rw-r--r--. 1 stephane stephane     1232 28 nov 12:08 chef-mots.log
+-rw-r--r--. 1 stephane stephane      742 27 nov 17:53 chef-v14-2k.json
+-rw-r--r--. 1 stephane 
+… [9943 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n -E 'argparse|add_argument|save|npz|json|checkpoint|poids|weight|modele|drvm|surface|def ' tools/chef_v14_3b.py tools/chef_v14_lectures.py tools/chef_v14_mlp.py tools/etats_mots.py tools/v14_francais.py 2>/dev/null | head -120", "description": "Inspect v14 scripts for saved model … [12 caractères tronqués]`
+
+  ```
+tools/chef_v14_3b.py:24:  python3 tools/chef_v14_3b.py --etats work/sonde-3b --couche 30 --json reports/chef-v14-3b.json
+tools/chef_v14_3b.py:28:import argparse
+tools/chef_v14_3b.py:29:import json
+tools/chef_v14_3b.py:42:def agreger(Y: np.ndarray) -> np.ndarray:
+tools/chef_v14_3b.py:47:def r2_sur(pred: np.ndarray, cible: np.ndarray) -> float:
+tools/chef_v14_3b.py:56:def ridge_fit_apply(Xtr, Ytr, Xte, lam=10.0, k=6):
+tools/chef_v14_3b.py:77:def loo_r2(X, Y, lam=10.0, k=6):
+tools/chef_v14_3b.py:85:def melange_r2(Z, Y, lam, k, tirages, graine):
+tools/chef_v14_3b.py:95:def main() -> int:
+tools/chef_v14_3b.py:96:    ap = argparse.ArgumentParser()
+tools/chef_v14_3b.py:97:    ap.add_argument("--etats", default=str(RACINE / "work/sonde-3b"))
+tools/chef_v14_3b.py:98:    ap.add_argument("--couche", type=int, default=30)
+tools/chef_v14_3b.py:99:    ap.add_argument("--lam", type=float, default=10.0)
+tools/chef_v14_3b.py:100:    ap.add_argument("--composantes", type=int, nargs="+", default=[6, 16])
+tools/chef_v14_3b.py:101:    ap.add_argument("--tirages", type=int, default=200)
+tools/chef_v14_3b.py:102:    ap.add_argument("--graine", type=int, default=20261204)
+tools/chef_v14_3b.py:103:    ap.a
+… [7034 caractères tronqués]
+  ```
+
+- **grep** `{"pattern": "N6\\.3b3|chef v14|chef `v14`|instrument", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage"}`
+
+  ```
+Found 6 matches
+
+docs/pilotage/plan-interactions.md
+Line 24:    des patchs ; le taux est un instrument, jamais un critère (I1–I5 de l'écosystème).
+
+docs/pilotage/programme-i.md
+Line 81:    sont ; le taux est un instrument, jamais un objectif.
+
+docs/pilotage/roadmap.md
+Line 207: | **N6** | **les trois mondes** : le corps RSN à deux identités, les ports `v14`/`niveaux`/`langue`, le bloc `preuve`, le banc à trois colonnes ([théorie](../theorie/trois-mondes.md)) | 🔬 **N6.1 mesuré** : le sac est exact et invariant (**8/8**), le hash de l'ordre change (**8/8**), l'annotation est un sac (**8/8**), l'`inconnu` prédit le WER (ρ **1,0** sur 5 articles) ([fiche](../../reports/rapport-rsn-atomes.md)) ; **N6.2 (3B, 03/12)** : les **7 dhātu** sont décodables dans `z` (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 400 regroupements au hasard dès la couche 12 (p 0,0025–0,055), pas à la couche 0 — la structure est **construite par la profondeur** ; les **14 atomes** restent partiels (+0,110 au mieux) ([fiche](../../reports/rapport-sonde-atomes-3b.md)) ; **N6.7 (FR, 03/12)** : le pont tient **sans décomposeur anglais**, avec l'artefact de lexique (0,4671 contre 0,1557, p 0,001
+… [2195 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,75p' tools/chef_v14_lectures.py; echo '--- etats_mots ---'; sed -n '1,75p' tools/etats_mots.py; echo '--- natif class ---'; grep -rn 'class Natif' tools/*.py | head; echo '--- lexique artefact ---'; ls -la work/*lexique* reports/*lexique* 2>/dev/null | head -30; ls -la work/ | … [121 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""chef_v14_lectures.py — N6.3b2 : quelle LECTURE de l'état porte les atomes ?
+
+POURQUOI. Le chef `v14` (N6.3b) est négatif : la moyenne des états (`z`) fait MRR 0,0169,
+sous le lexique (0,0219) et à peine au-dessus du hasard (0,0164). La question est alors :
+est-ce le **chef** qui est mauvais, ou la **lecture** ? Ce banc compare quatre lectures du
+MÊME état, dans le MÊME passage avant, sur les MÊMES paires :
+
+  - `moyenne`  : la moyenne sur toutes les positions (le `z` du protocole sémantique) ;
+  - `derniere` : l'état de la dernière position (la lecture « séquence ») ;
+  - `mots`     : la moyenne des états aux **fins de mots** (une lecture par token approchée) ;
+  - `max`      : le max par dimension (un pooling qui garde les activations fortes).
+
+Le chef est un ridge ACP 20 + λ 10, le découpage 1 600/400 est celui de N6.3b, la cible est la
+signature V14 anglaise de la paire. La référence est le lexique sur les mêmes 400 paires.
+
+CONTRÔLES. Permutation de l'appariement d'entraînement (100) pour chaque lecture ; hasard du
+retrieval ; et l'écart au lexique. Coût : une passe avant du natif par phrase (~35 min pour 2 000).
+
+SORTIE. `reports/chef-v14-lectures.jso
+… [6681 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' tools/rsn_atomes.py; echo '--- surface fn ---'; grep -n -A45 'def surface' tools/rsn_atomes.py", "description": "Inspect instrument decomposition interface"}`
+
+  ```
+#!/usr/bin/env python3
+"""rsn_atomes.py — le corps RSN à deux identités : le sac exact et l'ordre exact.
+
+POURQUOI. La confrontation du natif et de Nipada a montré que les deux « sens » déclarés
+manquent chacun la moitié de l'objet : la signature V14 est un **sac** (0,000 sur l'ordre),
+et `z` ne sépare pas l'ordre du contenu. Ce banc construit le corps qui les réunit, et il
+le teste :
+
+  - **le sac** : les comptes d'atomes (entiers) → le **produit de premiers**
+    `∏ p_a^{compte_a}` — exact, unique (théorème fondamental de l'arithmétique) ;
+  - **l'ordre** : un atome (ou `·` pour un mot fonction) par token → le **hash** du corps —
+    exact, et sensible à l'ordre ;
+  - **l'annotation** : les degrés (14 flottants), la confiance, l'inconnu, la langue, la
+    généalogie — **hors du hash** : c'est le chemin, pas l'invariant.
+
+LES TESTS (contrôles négatifs compris).
+  1. même texte **mélangé** : le produit est **identique** (le sac), le hash est
+     **différent** (l'ordre), l'annotation est **identique** (les degrés sont un sac) ;
+  2. **texte différent** : produit et hash différents ;
+  3. **non-sens** (caractères mélangés) : taux d'`inconnu` élevé, produit vide ;
+  4. **annotation h
+… [6438 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesures N6.6f et génération de `reports/rsn-preuve.json`
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py", "content": "#!/usr/bin/env python3\n\"\"\"mesurer.py — N6.6f : mesures du bloc `preuve` exécuté par le moteur (Python/Rust).\"\"\"\nfrom __future__ import annotations\n\nimport datetime\nimport json\nimport … [12855 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "time PYTHONPATH=. python3 work/n6-6f-preuve/mesurer.py", "description": "Run preuve measurements and write JSON", "timeoutMs": 240000}`
+
+  ```
+parite 42/42 · alterees 36/36 · rejeux 42/42 · cout bloc 6.128 ms · controles 18/18
+echecs: []
+[stderr]
+
+real	0m7,261s
+user	0m6,332s
+sys	0m0,932s
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nd=json.load(open('reports/rsn-preuve.json'))\nprint(json.dumps(d['preuve_python'], ensure_ascii=False, indent=1))\nfor a in d['composition_articles']:\n    print(a['article'], a['jetons'], a['hash'][:16], a['ms_blocs'], a['ms_preuve'], a['doc_identique_san … [271 caractères tronqués]`
+
+  ```
+{
+ "entrees_corpus": 42,
+ "accords_avec_bloc_separe": 42,
+ "verdicts": {
+  "accepte": 36,
+  "rejette": 6,
+  "refus": 0
+ },
+ "preuves_alterees_rejetees": 36,
+ "alterees_parite_code": 36,
+ "rejeux_identiques": 42,
+ "refus_typés": {
+  "malforme": {
+   "obtenu": "PREUVE_ENTREE",
+   "attendu": "PREUVE_ENTREE",
+   "parite": true,
+   "verdict": "refus"
+  },
+  "decode": {
+   "obtenu": "PREUVE_DECODE",
+   "attendu": "PREUVE_DECODE",
+   "parite": true,
+   "verdict": "refus"
+  },
+  "empreinte": {
+   "obtenu": "PREUVE_EMPREINTE",
+   "attendu": "PREUVE_EMPREINTE",
+   "parite": true,
+   "verdict": "refus"
+  },
+  "type_ouvert": {
+   "obtenu": "PREUVE_TYPE_OUVERT",
+   "attendu": "PREUVE_TYPE_OUVERT",
+   "parite": true,
+   "verdict": "refus"
+  }
+ },
+ "cle_inconnue": {
+  "refus": true,
+  "code": "PREUVE_CLE",
+  "message": "clé inconnue dans la preuve : extra"
+ },
+ "cout_moyen_bloc_ms": 6.128,
+ "cout_bloc_ms_100": 0.083,
+ "cout_juger_bloc_separe_ms_100": 0.064,
+ "cout_cli_preuve_ms": 84.9,
+ "cout_cli_engine_preuve_ms": 167.2
+}
+1 30 4cfe5c1924e9406d {'identite': 0.028, 'flou': 0.022, 'preuve': 0.15} 0.15 True True True
+2 77 47651c6ee79ca626 {'identite': 0.036, 'flou': 0.021, 'preuve': 0.181} 0.181 Tru
+… [1020 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py", "old_string": "    accords = 0\n    verdicts = {\"accepte\": 0, \"rejette\": 0, \"refus\": 0}\n    rejeux = 0\n    t0 = time.perf_counter()\n    for e in entrees:\n        p = proj(e)\n        ref = juger(p … [1213 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py", "old_string": "            \"cle_inconnue\": cle_inconnue,\n            \"cout_moyen_bloc_ms\": ms_par_le,\n            \"cout_bloc_ms_100\": cout_bloc_ms,\n            \"cout_juger_bloc_separe_ms_100\": co … [299 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. python3 work/n6-6f-preuve/mesurer.py && python3 - <<'PY'\nimport json\nd=json.load(open('reports/rsn-preuve.json'))['preuve_python']\nfor k in ('cout_moyen_bloc_ms','cout_moyen_juger_bloc_separe_ms','cout_bloc_eq22_ms_100','cout_juger_eq22_ms_100','cout_cli_preuve_ms','cout … [134 caractères tronqués]`
+
+  ```
+parite 42/42 · alterees 36/36 · rejeux 42/42 · cout bloc 4.756 ms · controles 18/18
+echecs: []
+cout_moyen_bloc_ms 4.756
+cout_moyen_juger_bloc_separe_ms 3.902
+cout_bloc_eq22_ms_100 0.091
+cout_juger_eq22_ms_100 0.068
+cout_cli_preuve_ms 83.0
+cout_cli_engine_preuve_ms 159.4
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. python3 - <<'PY'\nimport sys; sys.path.insert(0,'.')\nfrom tools.bloc_preuve import charger, juger\nenv=charger(); n=env['noyau']; e=env['entrees'][0]\nfor nom, ent in [('ouverte', {'preuve_hex':'0000','type_hex':'0100','empreinte':'x'}),\n                 ('type_mal_forme' … [189 caractères tronqués]`
+
+  ```
+ouverte {'verdict': 'refus', 'code': 'PREUVE_OUVERTE', 'ms': 0.0}
+type_mal_forme {'verdict': 'refus', 'code': 'PREUVE_TYPE_MAL_FORME', 'ms': 0.0}
+2026-12-17
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py", "old_string": "            ({\"preuve_hex\": p[\"preuve_hex\"], \"type_hex\": \"0000\",\n              \"empreinte\": p[\"empreinte\"]}, \"PREUVE_TYPE_OUVERT\"),\n        ]", "new_string": "            ({ … [417 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_rsn_preuve.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py", "old_string": "        (\"type_ouvert\", {\"preuve_hex\": p0[\"preuve_hex\"], \"type_hex\": \"0000\",\n                         \"empreinte\": p0[\"empreinte\"]}),\n    ):", "new_string": "        (\"type_o … [393 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n6-6f-preuve/mesurer.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "PYTHONPATH=. python3 tools/tests/test_rsn_preuve.py 2>&1 | tail -6 && PYTHONPATH=. python3 work/n6-6f-preuve/mesurer.py && git diff --stat && git status --short | head -40", "description": "Rerun tests, measurements, and summarize diff", "timeoutMs": 120000}`
+
+  ```
+test_rust_refuse_preuve_nommement (__main__.TestPreuveMoteur.test_rust_refuse_preuve_nommement) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.393s
+
+OK
+parite 42/42 · alterees 36/36 · rejeux 42/42 · cout bloc 4.384 ms · controles 18/18
+echecs: []
+ AGENTS.md                                |   5 +-
+ docs/README.md                           | 116 +++++-----
+ docs/methode/contexte.md                 |  57 +++--
+ docs/methode/continuite.md               |  88 ++++----
+ docs/methode/ressources.md               | 158 ++++++-------
+ docs/theorie/carte.md                    |  52 ++---
+ drave-core/src/drvm.rs                   |   9 +-
+ drave-core/src/rsn_blocs.rs              |  21 ++
+ reports/INDEX.md                         |  12 +-
+ reports/README.md                        | 373 ++++++++++---------------------
+ tools/drvm.py                            |   2 +-
+ tools/drvm_infere.py                     |  40 +++-
+ tools/interactions/natif_multisurface.py |  17 ++
+ tools/modele_natif_3niveaux.py           |   5 +-
+ tools/porte-n2.sh                        |  55 +++--
+ tools/porte-rsn.sh                       |  89 +++++++-
+ tools/porte_n2.p
+… [1395 caractères tronqués]
+  ```
+

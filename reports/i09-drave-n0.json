@@ -1,0 +1,188 @@
+{
+ "schema": "drave.mesure.i09_drave_n0",
+ "version": 1,
+ "modele": "drave-n0",
+ "architecture": {
+  "type": "MLP",
+  "couche_cachee": "tanh",
+  "sortie": "softmax",
+  "hidden": 16,
+  "optimiseur": "adam",
+  "lr": 0.05,
+  "l2": 0.0001,
+  "epochs_max": 250,
+  "patience": 25,
+  "init": "seedee (numpy)",
+  "early_stop": "dev, meilleur poids restaure",
+  "numpy": true,
+  "torch": false
+ },
+ "split": {
+  "train": 8,
+  "dev": 2,
+  "test": 2,
+  "stratifie": true,
+  "documents_disjoints": true,
+  "fuite": {
+   "surfaces_train_test": 0,
+   "corps_train_test": 0,
+   "etats_train_test": 0
+  }
+ },
+ "tailles": {
+  "N1": {
+   "n_train": 48,
+   "n_dev": 12,
+   "n_test": 12,
+   "dim_entree": 45,
+   "n_classes": 6,
+   "epochs": 99
+  },
+  "N2": {
+   "n_train": 8,
+   "n_dev": 2,
+   "n_test": 2,
+   "dim_entree": 25,
+   "n_classes": 2,
+   "phi_dim": 16,
+   "epochs": 50
+  },
+  "N3": {
+   "n_train": 22,
+   "n_dev": 6,
+   "n_test": 6,
+   "dim_entree": 27,
+   "n_classes": 9,
+   "epochs": 40
+  }
+ },
+ "scores": {
+  "N1": {
+   "n": 12,
+   "exactitude": 1.0,
+   "recall_macro": 1.0,
+   "recall": {
+    "console-texte": 1.0,
+    "csv": 1.0,
+    "html": 1.0,
+    "json-rsn": 1.0,
+    "markdown": 1.0,
+    "xml": 1.0
+   }
+  },
+  "N2": {
+   "n": 2,
+   "exactitude": 1.0,
+   "recall_macro": 1.0,
+   "recall": {
+    "classe-a": 1.0,
+    "classe-b": 1.0
+   }
+  },
+  "N3": {
+   "n": 6,
+   "exactitude": 0.1667,
+   "recall_macro": 0.1667,
+   "recall": {
+    "0": 0.5,
+    "3": 0.0,
+    "4": 0.0
+   }
+  }
+ },
+ "ab": [
+  {
+   "tache": "N1 format — drave-n0 (MLP numpy)",
+   "n": 12,
+   "classique": 1.0,
+   "neuronal": 1.0,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N2 classe — drave-n0 (MLP numpy)",
+   "n": 2,
+   "classique": 1.0,
+   "neuronal": 1.0,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  },
+  {
+   "tache": "N3 politique — drave-n0 (MLP numpy)",
+   "n": 6,
+   "classique": 1.0,
+   "neuronal": 0.1667,
+   "gagnant": "classique",
+   "verdict": "négatif écrit : le classique reste"
+  }
+ ],
+ "classique_gagne_partout": true,
+ "phi_invariant_format": 12,
+ "phi_total": 12,
+ "formats_verifies": 6,
+ "determinisme": {
+  "N1": true,
+  "N2": true,
+  "N3": true,
+  "toutes": true
+ },
+ "controles_negatifs": {
+  "N1": {
+   "hasard": 0.1667,
+   "etiquettes_permutees": {
+    "exactitude": 0.25,
+    "chute_vs_modele": 0.75
+   },
+   "corpus_permute": {
+    "exactitude": 0.1667,
+    "chute_vs_modele": 0.8333
+   },
+   "unigramme": {
+    "exactitude": 0.1667,
+    "classe_majoritaire": 0
+   }
+  },
+  "N2": {
+   "hasard": 0.5,
+   "etiquettes_permutees": {
+    "exactitude": 0.0,
+    "chute_vs_modele": 1.0
+   },
+   "corpus_permute": {
+    "exactitude": 0.5,
+    "chute_vs_modele": 0.5
+   },
+   "unigramme": {
+    "exactitude": 0.5,
+    "classe_majoritaire": 0
+   }
+  },
+  "N3": {
+   "hasard": 0.1111,
+   "etiquettes_permutees": {
+    "exactitude": 0.3333,
+    "chute_vs_modele": -0.1666
+   },
+   "corpus_permute": {
+    "exactitude": 0.1667,
+    "chute_vs_modele": 0.0
+   },
+   "unigramme": {
+    "exactitude": 0.3333,
+    "classe_majoritaire": 0
+   }
+  }
+ },
+ "refus": {
+  "non_entraine_n1": true,
+  "non_entraine_n2": true,
+  "non_entraine_n3": true,
+  "hors_domaine_n2": true,
+  "hors_domaine_n3": true
+ },
+ "limites": [
+  "torch absent : entraînement numpy seulement, pas de modèle natif Rust/DRVM ici",
+  "tête drave-n0 hors du bloc DRVM (DRVM inchangée) ; N2/N3 sur corpus jouet",
+  "B13/T15 absents : pas de comparaison de lignes budget/latence"
+ ]
+}

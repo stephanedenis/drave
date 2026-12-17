@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 25.7 h |
 | Tours | 11 |
-| Messages | 980 |
-| Appels d'outils | 1093 |
+| Messages | 984 |
+| Appels d'outils | 1099 |
 | Fichiers touchés | 108 |
-| Commandes | 708 |
+| Commandes | 713 |
 | Sous-agents | 87 |
-| Commits | 75 |
+| Commits | 77 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -488,7 +488,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 
 ### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
 
-*92 appels d'outils.* Actions notables :
+*98 appels d'outils.* Actions notables :
 
 - bash — Check current date, git state, and autonomous state
 - bash — Inspect remaining plan and roadmap lines
@@ -504,11 +504,11 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sous-agent — A302 I12 verrou sessions
 - sous-agent — A303 I12 comptes persistants admin
 - sous-agent — A304 I12 adaptateurs fichiers OntoWave
-- … et 72 autres
+- … et 77 autres
 
 **Synthèse produite :**
 
-⏵ Point commit A308/A309 et préparation de l'intégration I09/I12 (clôture, fiches, roadmap)
+⏵ Diagnostic du hook A301b (processus/verrou) avant éditions de clôture
 
 ## 3. Travail accompli
 
@@ -757,7 +757,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 668 autres
+- … et 673 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -980,4 +980,6 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|archive_sessions|journal_auto" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev
 - Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_C
 - Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I
+- Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme
+- ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|archive_sessions|journal_auto" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev
 

@@ -875,3 +875,320 @@ tools/taille_documents.py:44:    ("T1", "reports/README.md", 2800),
 ===
   ```
 
+### 🤖 Assistant
+
+⏵ Réécrit reports/README.md en catalogue condensé et familles
+
+- **bash** `{"command": "cat > reports/README.md <<'EOF'\n# Les rapports — données intermédiaires et références\n\n> **Ce dossier porte les résultats et les données**, jamais la documentation de référence\n> (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord\n> [`docs/pilotage … [21358 caractères tronqués]`
+
+  ```
+mots reports/README: 2725
+lignes: 158
+  ```
+
+- **bash** `{"command": "python3 tools/verifier_liens.py; echo VL=$?; echo ===; bash tools/porte-tableaux.sh >/tmp/pt2.log 2>&1; echo PT=$?; cat /tmp/pt2.log; echo ===; grep -n \"INDEX.md\" reports/README.md | head -20; echo ===; grep -n \"[^`]\\[INDEX\" reports/README.md | head", "description": "Check links an … [22 caractères tronqués]`
+
+  ```
+[stderr]
+bash: -c: line 1: unexpected EOF while looking for matching ``'
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py; echo EXIT=$?", "description": "Measure document budgets after edits"}`
+
+  ```
+budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+    7852    431   T1   9000  docs/pilotage/roadmap.md
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4372    250 DATÉ      0  docs/pilotage/chantiers.md
+    4085    431 DATÉ      0  docs/implantation/numa-segregation.md
+    3635    293 DATÉ      0  docs/pilotage/semaine-autonome.md
+    3498    334   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2725    158   T1   2800  reports/README.md
+    2500    219   T1   2500  docs/pilotage/utilisation.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2145    227   T1   2500  docs/implantation/format-rsn.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+    1996    159   T0   2000  docs/pil
+… [443 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/verifier_liens.py; echo VL=$?; echo ===; bash tools/porte-tableaux.sh > /tmp/pt2.log 2>&1; echo PT=$?; cat /tmp/pt2.log; echo ===; grep -n \"INDEX.md\" reports/README.md | head -20; echo ===; grep -n '\\[`INDEX' reports/README.md | head", "description": "Run links and tabl … [15 caractères tronqués]`
+
+  ```
+✅ 6475 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+VL=0
+===
+PT=0
+  ✅ 2391 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6475 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-17)
+===
+12:> jamais en entier. L'index **exhaustif** et généré des fiches est [`INDEX.md`](INDEX.md).
+105:| [`INDEX.md`](INDEX.md) | index exhaustif généré : une ligne par fiche |
+109:L'index **exhaustif** et généré est [`INDEX.md`](INDEX.md) : une ligne par fiche, triée par nom. Les fiches qui ne
+114:  `rapport-tableau-mesures`, `rapport-bilan-chantier`, `rapport-passe-honnetete` → [`INDEX.md`](INDEX.md).
+120:  [`INDEX.md`](INDEX.md).
+123:  **212/212**) → [`INDEX.md`](INDEX.md).
+129:  [`INDEX.md`](INDEX.md).
+132:  `rapport-n2-capacite`, `rapport-n2-combine`, `rapport-n2-budget` → [`INDEX.md`](INDEX.md).
+134:  synthèse [`rapport-native-plafond.md`](rapport-native-plafond.md) → [`INDEX.md`](INDEX.md).
+136:  `rapport-genealogie-deux-faces`, `rapport-cic-verifica
+… [1187 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/revue_documentation.py; echo REVUE=$?; echo ===; bash tools/porte-document.sh > /tmp/pd2.log 2>&1; echo PD=$?; tail -5 /tmp/pd2.log; echo ===; git diff --stat", "description": "Run revue and porte document"}`
+
+  ```
+revue de documentation · 1111 fiche(s) · 1589 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+REVUE=0
+===
+PD=0
+    … et 24 autres
+
+✅ les 50 pages sont découpées, les partitions exactes, le rejeu identique,
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+===
+ AGENTS.md                                          |   5 +-
+ docs/README.md                                     | 116 +++---
+ docs/methode/ressources.md                         | 158 +++-----
+ docs/theorie/carte.md                              |  52 +--
+ drave-core/src/drvm.rs                             |   9 +-
+ drave-core/src/rsn_blocs.rs                        |  21 +
+ journal/README.md                                  |  15 +-
+ .../rapport.md                                     |  23 +-
+ .../rapport.md                                     |  43 +-
+ .../2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md |  90 +++++
+ .../rapport.md                                     |  16 +-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 436 +++++++++++++++++++++
+ .../rapport
+… [1333 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\nfor f in ['reports/README.md','docs/README.md','docs/theorie/carte.md','docs/methode/ressources.md']:\n    t=Path(f).read_text()\n    print(f, len(re.findall(r'\\S+',t)))\np=Path('reports/README.md')\nt=p.read_text()\nsubs=[\n(\"L'i … [4771 caractères tronqués]`
+
+  ```
+reports/README.md 2725
+docs/README.md 956
+docs/theorie/carte.md 1060
+docs/methode/ressources.md 946
+reports: 2701
+  ```
+
+### 👤 Utilisateur
+
+Agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 sent a message: 
+Tu es aussi autorisé à réduire docs/methode/continuite.md (actuellement ~1158 mots) à ≤ 950 mots et docs/methode/contexte.md (~1010) à ≤ 950 mots, en plus des 4 fichiers déjà autorisés (reports/README.md, docs/README.md, docs/theorie/carte.md, docs/methode/ressources.md). Objectif : que le max des docs/methode/*.md (hors 3 T1 spécifiques) passe ≤ 950–1000 pour que T0 puisse passer sous 4000 après réduction d'en-cours par le main. Ne touche toujours pas AGENTS.md/en-cours/roadmap/journal/backlog. Signale les 6 mots après réduction et la valeur T0 résiduelle avec en-cours inchangé.
+
+### 🤖 Assistant
+
+⏵ Réduis continuite.md et contexte.md sous 950 mots à leur tour
+
+- **bash** `{"command": "wc -l docs/methode/continuite.md docs/methode/contexte.md; python3 - <<'PY'\nimport re,pathlib\nfor f in ['docs/methode/continuite.md','docs/methode/contexte.md']:\n    t=pathlib.Path(f).read_text()\n    print('==',f,len(re.findall(r'\\S+',t)))\n    parts=re.split(r'(?=^## )',t,flags=re … [172 caractères tronqués]`
+
+  ```
+147 docs/methode/continuite.md
+  101 docs/methode/contexte.md
+  248 total
+== docs/methode/continuite.md 1158
+    68 # Continuité — cycles longs, sous-agents, état unique
+   134 ## 1. Les cycles DSH
+   365 ## 2. L'agent principal coordonne, les sous-agents exécutent
+   107 ## 3. Surveiller le débit d'un pas
+   383 ## 4. La discipline de `en-cours`
+    48 ## 5. Arrimer l'écran à la session
+    18 ## 6. Reprendre un goal en pause
+    35 ## 7. Vérifier
+== docs/methode/contexte.md 1010
+    94 # Le [contexte](../theorie/glossaire/entrees/contexte.md) de
+   162 ## Les trois niveaux
+   144 ## Le protocole de chargement
+    95 ## Le cycle : lire, déléguer, écrire
+   193 ## Les budgets
+    88 ## Ce qui n'entre jamais
+   133 ## La cohésion d'un document
+   101 ## Vérifier
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/contexte.md", "offset": 60}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/contexte.md</path>
+<type>file</type>
+<content>
+60: automatique. On lit le **verdict** (les 10 premières lignes) et **une** section ; le reste est du
+61: détail de protocole.
+62: 
+63: ## Ce qui n'entre jamais
+64: 
+65: - `journal/` — le récit daté, y compris `journal/sessions/` : c'est de l'histoire, pas de l'état.
+66: - `docs/archive/` — les plans et notes conservés pour l'histoire.
+67: - `reports/` en entier — une fiche par question ; on cite la fiche, on ne l'avale pas.
+68: - `docs/theorie/glossaire/` en entier — on charge la **fiche** du terme, ou on `grep` la famille.
+69: - `reports/historique-passes-portes.md` — l'historique des passes, pas les repères courants.
+70: - les documents datés — sauf si la tâche est **précisément** leur sujet.
+71: 
+72: ## La cohésion d'un document
+73: 
+74: Un document chargeable doit :
+75: 
+76: 1. avoir **un seul sujet** — un document = une question ;
+77: 2. porter un **titre** et un **résumé de 3 à 6 lignes** dans les 15 premières lignes ;
+78: 3. dire **quand le charger** (et quand ne pas le charger) ;
+79: 4. avoir des **sections** si plus de 200 lignes, et un **résumé** si plus de 5
+… [1219 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/contexte.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/contexte.md</path>
+<type>file</type>
+<content>
+1: # Le [contexte](../theorie/glossaire/entrees/contexte.md) de l'IA — ce qu'on [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md), et ce qu'on ne charge pas
+2: 
+3: > **Principe.** Le contexte est un **budget**, pas un espace gratuit. On charge le **minimum** qui
+4: > permet de faire la tâche, et **jamais** « pour être complet ». Un document qui n'est pas nécessaire
+5: > à la décision du moment est du bruit — et le bruit coûte plus cher que le manque.
+6: >
+7: > **Règle d'or.** `AGENTS.md` + `docs/pilotage/en-cours.md` + **un** document de tâche. Tout le reste est
+8: > **à la demande**, par section, jamais en entier.
+9: 
+10: ## Les trois niveaux
+11: 
+12: | niveau | ce qu'on charge | budget | exemples |
+13: |---|---|---:|---|
+14: | **T0 — toujours** | les règles, l'[état](../theorie/glossaire/entrees/etat.md), **un** document de tâche | **≤ 4 000 mots** | `AGENTS.md` · `docs/pilotage/en-cours.md` · `docs/methode/<tâche>.md` |
+15: | **T1 — à la demande** | **un** concept, **une** section de roadmap, **un** verdict de fiche, **une** fiche de glossaire | **budg
+… [5807 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md</path>
+<type>file</type>
+<content>
+1: # Continuité — cycles longs, sous-agents, état unique
+2: 
+3: > **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md). Ni planning ni
+4: > résultats : **qui écrit l'état, quand, et avec quoi on reprend**.
+5: >
+6: > **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+7: > porte sa **prochaine action**, et que la roadmap est à jour — jamais « le temps est écoulé ».
+8: 
+9: ## 1. Les cycles DSH
+10: 
+11: | réglage | valeur | pourquoi |
+12: |---|---|---|
+13: | `max_goal_rounds` | **1 000** (ou le maximum du harnais) | la limite est un **filet**, pas un objectif |
+14: | goal | **un par programme** (N, B, docs) | recréer un goal à chaque tâche casse la continuité et l'historique |
+15: | reprise | `update_goal resume` | on reprend le **même** goal, on n'en ouvre pas un nouveau |
+16: 
+17: - **Un cycle = un sous-chantier**, pas un round.
+18: - **Le cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ;
+19:   l'agent lance, vérifie, note. [`plans-tarif`](.
+… [6847 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/methode/contexte.md')\nt=p.read_text()\nsubs=[\n(\"> **Principe.** Le contexte est un **budget**, pas un espace gratuit. On charge le **minimum** qui\\n> permet de faire la tâche, et **jamais** « pour être complet ». Un … [5463 caractères tronqués]`
+
+  ```
+contexte: 934
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/methode/continuite.md')\nt=p.read_text()\nsubs=[\n(\"> **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md). Ni planning ni\\n> résultats : **qui écrit l'état, quand, et avec quoi on r … [9573 caractères tronqués]`
+
+  ```
+continuite: 1090
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re,pathlib\nt=pathlib.Path('docs/methode/continuite.md').read_text()\nprint('total',len(re.findall(r'\\S+',t)))\nfor p in re.split(r'(?=^## )',t,flags=re.M):\n    print(len(re.findall(r'\\S+',p)), p.splitlines()[0][:50])\nPY\nsed -n '1,160p' docs/methode/continu … [60 caractères tronqués]`
+
+  ```
+total 1090
+64 # Continuité — cycles longs, sous-agents, état uni
+122 ## 1. Les cycles DSH
+348 ## 2. L'agent principal coordonne, les sous-agents
+99 ## 3. Surveiller le débit d'un pas
+359 ## 4. La discipline de `en-cours`
+45 ## 5. Arrimer l'écran à la session
+18 ## 6. Reprendre un goal en pause
+35 ## 7. Vérifier
+# Continuité — cycles longs, sous-agents, état unique
+
+> **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md) : **qui écrit l'état,
+> quand, et avec quoi on reprend**.
+>
+> **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+> porte sa **prochaine action** et que la roadmap est à jour — jamais « le temps est écoulé ».
+
+## 1. Les cycles DSH
+
+| réglage | valeur | pourquoi |
+|---|---|---|
+| `max_goal_rounds` | **1 000** (ou max harnais) | la limite est un **filet**, pas un objectif |
+| goal | **un par programme** (N, B, docs) | recréer un goal casse continuité et historique |
+| reprise | `update_goal resume` | on reprend le **même** goal |
+
+- **Un cycle = un sous-chantier**, pas un round.
+- **Le cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ; l'agen
+… [6031 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/methode/continuite.md')\nt=p.read_text()\nsubs=[\n(\"| `max_goal_rounds` | **1 000** (ou max harnais) | la limite est un **filet**, pas un objectif |\\n| goal | **un par programme** (N, B, docs) | recréer un goal casse  … [8182 caractères tronqués]`
+
+  ```
+continuite: 1004
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re,pathlib\nt=pathlib.Path('docs/methode/continuite.md').read_text()\nprint('total',len(re.findall(r'\\S+',t)))\nfor p in re.split(r'(?=^## )',t,flags=re.M):\n    print(len(re.findall(r'\\S+',p)), p.splitlines()[0][:50])\nPY", "description": "Recount continuite  … [10 caractères tronqués]`
+
+  ```
+total 1004
+64 # Continuité — cycles longs, sous-agents, état uni
+112 ## 1. Les cycles DSH
+311 ## 2. L'agent principal coordonne, les sous-agents
+96 ## 3. Surveiller le débit d'un pas
+324 ## 4. La discipline de `en-cours`
+44 ## 5. Arrimer l'écran à la session
+18 ## 6. Reprendre un goal en pause
+35 ## 7. Vérifier
+  ```
+
+- **bash** `{"command": "cat -n docs/methode/continuite.md", "description": "View current continuite.md"}`
+
+  ```
+1	# Continuité — cycles longs, sous-agents, état unique
+     2	
+     3	> **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md) : **qui écrit l'état,
+     4	> quand, et avec quoi on reprend**.
+     5	>
+     6	> **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+     7	> porte sa **prochaine action** et que la roadmap est à jour — jamais « le temps est écoulé ».
+     8	
+     9	## 1. Les cycles DSH
+    10	
+    11	| réglage | valeur | pourquoi |
+    12	|---|---|---|
+    13	| `max_goal_rounds` | **1 000** (ou max harnais) | **filet**, pas objectif |
+    14	| goal | **un par programme** (N, B, docs) | recréer casse continuité/historique |
+    15	| reprise | `update_goal resume` | on reprend le **même** goal |
+    16	
+    17	- **Un cycle = un sous-chantier**, pas un round.
+    18	- **Cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ; l'agent lance, vérifie,
+    19	  note ([`plans-tarif`](../pilotage/plans-tarif.md) § 3).
+    20	- **On ne s'arrête pas sur un compteur** : écrire `en-cours` + [`REPRISE`](../../REPRISE.md), committer,
+    21	  puis `update_goal resu
+… [6282 caractères tronqués]
+  ```
+
