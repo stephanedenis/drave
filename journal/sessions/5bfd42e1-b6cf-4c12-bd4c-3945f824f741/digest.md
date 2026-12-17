@@ -28510,3 +28510,82 @@ M  journal/sessions/e860c41f-001c-405e-9c7f-5f
 ⏵ Attente du commit concurrent A6.2 (fichiers stagés) avant toute action Git
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; git log --oneline -3; echo \"--- status ---\"; git status --short | head -20; echo \"--- remote ---\"; git rev-parse HEAD origin/s/v7; python3 tools/revue_documentation.py 2>&1 | tail -2", "description": "W … [75 caractères tronqués]`
+
+  ```
+15:50:44
+558e806c7 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+f1cafd08e A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12
+20f7a66e3 Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests)
+--- status ---
+--- remote ---
+558e806c7d1759a5bc692f7d2efa9e92285ac720
+558e806c7d1759a5bc692f7d2efa9e92285ac720
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale après le commit concurrent : contenus 32k, budgets et portes documentaires
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"--- 32k présent ---\"; grep -l \"32k\\|32 000\" reports/rapport-n1-neural-naturel-10x.md reports/n1-neural-naturel-10x.json reports/rapport-journee-17-12-autonomie.md docs/pilotage/en-cours.md docs/pilotage/roa … [753 caractères tronqués]`
+
+  ```
+15:51:00
+--- 32k présent ---
+reports/rapport-n1-neural-naturel-10x.md
+reports/n1-neural-naturel-10x.json
+reports/rapport-journee-17-12-autonomie.md
+docs/pilotage/en-cours.md
+docs/pilotage/roadmap.md
+docs/pilotage/natif-plan.md
+docs/implantation/modele-natif-3-niveaux.md
+--- docs checks ---
+  en-cours · 1875 mots · 7 sections · 3 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 4000 mots (budget 4 000)
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+sessions=0
+tableaux=0
+document=0
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+     sources et images relatives.
+558e806c7 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+f1cafd08e A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12
+  ```
+
+### 🤖 Assistant
+
+⏵ Sous-ensemble final `rsn n2 n3` après les commits concurrents
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%H:%M:%S'; JOURNAUX=work/portes/final-1217 PORTES=\"rsn n2 n3\" bash tools/toutes-les-portes.sh > work/portes/final-1217.log 2>&1; echo \"rc=$?\"; tail -4 work/portes/final-1217.log; echo \"gates=$(aw … [399 caractères tronqués]`
+
+  ```
+15:51:19
+rc=0
+  porte-rsn              ✅                          17 s  PORTE TENUE : 12 cas — le moteur refuse un RSN invalide (code 3), exécute les blocs identite/flo
+--- 24 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes/final-1217
+gates=24 vertes=24 rouges=0
+15:54:28
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du sous-ensemble final 24/24 aux références de non-régression si budget disponible
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/taille_documents.py 2>&1 | grep -E \"references-non-regression|T0\" | head -3; git status --short | head -5; date '+%H:%M:%S'", "description": "Check references doc budget and git clean state"}`
+
+  ```
+T0 max : 4000 mots (budget 4 000)
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+15:54:34
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du sous-ensemble final 24/24 aux références, commit/push et rafraîchissement heartbeat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff -- journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md | head -15; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nmarker=\"> **Passe du 17/12 ( … [1221 caractères tronqués]`

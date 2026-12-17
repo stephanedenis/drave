@@ -7,14 +7,14 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 70.3 h |
+| Durée | 70.5 h |
 | Tours | 10 |
-| Messages | 1134 |
-| Appels d'outils | 1246 |
+| Messages | 1138 |
+| Appels d'outils | 1250 |
 | Fichiers touchés | 21 |
-| Commandes | 1013 |
+| Commandes | 1017 |
 | Sous-agents | 20 |
-| Commits | 47 |
+| Commits | 48 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*222 appels d'outils.* Actions notables :
+*226 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 178 autres
+- … et 182 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit concurrent A6.2 (fichiers stagés) avant toute action Git
+⏵ Ajout du sous-ensemble final 24/24 aux références, commit/push et rafraîchissement heartbeat
 
 ## 3. Travail accompli
 
@@ -557,7 +557,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 973 autres
+- … et 977 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -752,4 +752,5 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 
 - 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets vert
 - 17/12 — N1 naturel 10× : variante 32k réel 11/61 F1 0,505, littérature 32/300 10,67 % F1 0,380, externe 33/500 6,6 % F1 0,354 ; F1 seul franchi, critère 50 % no
+- 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan" > /tmp/commit_final.log 2>&1; echo "commit=$?"; tail 
 

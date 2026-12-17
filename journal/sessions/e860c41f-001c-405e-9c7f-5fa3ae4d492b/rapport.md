@@ -9,10 +9,10 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 32.1 h |
 | Tours | 13 |
-| Messages | 1064 |
-| Appels d'outils | 1188 |
+| Messages | 1067 |
+| Appels d'outils | 1190 |
 | Fichiers touchés | 108 |
-| Commandes | 780 |
+| Commandes | 781 |
 | Sous-agents | 91 |
 | Commits | 82 |
 | Compactages de contexte | 3 |
@@ -40,6 +40,8 @@
 - **complete** — Journée autonome du 2026-12-17 (session e860c41f, indépendante de 5bfd42e1) : mener le Programme I au bout de son plan avant 17 h en parallélisant avec des sous-agents — clôturer I09 (entraîner un vrai drave-n0 numpy, A/B honnête avec contrôles négatifs, évaluation DRVM étendue, ports/rejeu/rapports
 … [425 caractères tronqués]
 - **create** — Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires ve
+… [441 caractères tronqués]
+- **complete** — Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires ve
 … [441 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -576,7 +578,7 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 
 ### Tour 13 — suis ta recommandation, fais les 3 items
 
-*52 appels d'outils.* Actions notables :
+*54 appels d'outils.* Actions notables :
 
 - bash — Check time, git status, remote, and active sessions
 - bash — Inspect A6.2 HC references and document budget tool
@@ -592,11 +594,25 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - sous-agent — A310 bail expiration file exécution
 - sous-agent — A311 PBKDF2 comptes renforcé
 - sous-agent — A312 portabilité FUSE
-- … et 31 autres
+- … et 33 autres
 
 **Synthèse produite :**
 
-⏵ Collecte du commit final et push de `s/v7` sur origin
+⏵ Les 3 items faits, testés, commités et poussés avant 17 h
+
+\## 1. A6.2 HC — flux des hyper-connexions V4.1 (`f1cafd08e`)
+
+- Le modèle V4.1 local est bien présent (`/home/stephane/FastNVMe/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf`, 365 713 686 528 o) ; config lue par sonde GGUF (en-tête seul) et recoupée par `drave --config` : `deepseek41`, hidden **5 120**, **40 couches**, `hc_mult=4`, Sinkhorn 20, `hc_eps=1e-6`, **240 tenseurs `hc_*`** (2 raccords attn/ffn × 40 × 3).
+- Flux HC dérivé : **1 638 400 valeurs f32/jeton** (6 553 600 o), **209 715 200 val = 838 860 800 o (800 Mio) par passe de 128** en borne basse ; état + 28 coeffs = 840 007 680 o ; borne haute (accès buffer 4C+coeffs) = **3 356 590 080 o (3 201 Mio)**. Exclus : experts/FFN, poids (78 651 840 o HC), KV/engram/normes ; hors raccords : 2C/jeton = 163 840 o.
+- Contrôles : témoin synthétique `mhc_v41_synthetique.py` (formes 8/4/16/24, 16 val basse, 120 haute, tête retardée ≠ directe 0,669) ; négatifs : modèle absent `MODELE_ABSENT`, sans `hc_*` `SANS_HC`, `hc_mult=1` `HC_REDUIT`, incohérences refusées ; formule paramétrée, aucune constante V4.1 en dur — **7 tests, 0,55 s**, sans lire les 341 Go.
+- Livrables : `tools/compteur_flux_hc.py`, `tools/tests/test_compteur_flux_hc.py`, [`reports/rapport-a6.2-hc.md`](reports/rapport-a6.2-hc.md), [`reports/a6.2-hc.json`](reports/a6.2-hc.json) ; mis à jour dans [`rapport-flux-a6.2.md`](reports/rapport-flux-a6.2.md), [`rapport-frontiere-coupe.md`](reports/rapport-frontiere-coupe.md), fiche A6.2, roadmap et synthèse du jour.
+- Limites nommées : compteur **dérivé sans trace moteur** des copies HC ; dtype résidu `f32` lu dans `model.rs` mais non mesuré ; borne haute = majorant uniforme ; aucune passe lourde/temps.
+
+\## 2. Finitions I12 (`20f7a66e3`)
+
+- **A310 — bail d’expiration worker** : `FileExecution(..., bail_s=300)` ; `reserver`/`traiter_un` posent `bail_echeance = maintenant + bail_s` (validé fini > 0, refus nommés) ; `liberer_expires()` reprend les `en_cours` expirés (`< maintenant` strict) en `en_attente` si `tentatives < max`, sinon `echec`, audit `bail_expire`, appelée automatiquement ; anciens snapshots sans bail jamais expirés ; **8 tests, 0,26 s** ; rapports/limites mis à jour (horloge locale, pas de heartbeat, reprise à l’appel, double exécution possible si l’ancien worker continue).
+- **A311 — PBKDF2 renforcé** : défaut **50 000 itérations** (×5 ; 10k 5,41 ms, 50k 27,19 ms, 100k 52,56 ms ; 100k écarté car 14,34 s pour les 3 suites) configurable 
+… [1703 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -849,7 +865,7 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 740 autres
+- … et 741 autres
 
 ## 4. Mesures et résultats marquants
 

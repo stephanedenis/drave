@@ -4,6 +4,11 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
+> **Sous-ensemble final du 17/12 (15 h 51 → 15 h 54, après les commits concurrents A6.2/I12) :**
+> `PORTES="rsn n2 n3"` — **24/24 vertes, 0 rouge** (`porte-rsn` 12 cas, `porte-n2` 2,6835,
+> `porte-trois-niveaux` ; journal `work/portes/final-1217/registre.txt`) ; docs, état, sessions,
+> tableaux, journal et schémas verts au même moment (`T0 4 000`, `en-cours` 1 875 mots).
+>
 > **Passe du 17/12 (jour, 11 h 36 → 13 h 36) :** **112 portes, 109 vertes, 3 rouges** —
 > `indice` (859 s) et `melange` (105 s) **tolérées** ; `porte-sessions` **rouge de circonstance**
 > (plan d'une session clôturée `e860c41f` dont la ligne d'état était du texte libre, parseur strict),

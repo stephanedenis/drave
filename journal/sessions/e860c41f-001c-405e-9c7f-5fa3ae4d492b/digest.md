@@ -29736,3 +29736,91 @@ taille exit=1   T0 max : 4006 mots (budget 4 000)
 ⏵ Trim de l'état pour revenir sous T0 4000, commit et push `s/v7`
 
 - **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace(\"- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A312 ; finitions I12 (bail worker, PBKDF2 50k, FUSE env/multi … [1287 caractères tronqués]`
+
+  ```
+1875 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 4000 mots (budget 4 000)
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1647]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit final et push de `s/v7` sur origin
+
+- **job_output** `{"job_id": "bash-1647", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 558e806c7] 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+ 17 files changed, 186 insertions(+), 39 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de `s/v7` et vérification finale remote/état
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git push origin s/v7 2>&1 | tail -8; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; git status -sb | head -6; python3 tools/taille_documents.py >/tmp/taille_fin3.log 2>&1; echo \"taille exit=$? $(grep 'T0 max' /tmp/taille_fin3.log | tail -1)\"; python3 … [197 caractères tronqués]`
+
+  ```
+2026-12-17 15:50 EST
+To github.com:stephanedenis/drave.git
+   20f7a66e3..558e806c7  s/v7 -> s/v7
+push_exit=0
+558e806c7d1759a5bc692f7d2efa9e92285ac720
+558e806c7d1759a5bc692f7d2efa9e92285ac720
+## s/v7...origin/s/v7
+taille exit=0   T0 max : 4000 mots (budget 4 000)
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 75 jour(s) · 413 session(s) · 4479 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal « 3 items » du 17/12 après-midi
+
+- **update_goal** `{"goal_id": "goal-2e11bef6-8736-418c-8b96-0ed505da2ece", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires verts (déjà T0 3994/4000), passer les contrôles/portes, pousser s/v7 sur origin, synchroniser état ; (3) finitions I12 : bail d'expiration de worker dans la file d'exécution, itérations PBKDF2 plus fortes/configurables + rotation, portabilité FUSE (recherche libfuse3 multi-chemins/env, refus nommés), le tout testé, documenté, commité avant 17 h ; sous-agents en parallèle, ne pas toucher aux fichiers de 5bfd42e1 en cours, ne jamais bloquer.
+
+
+  ```
+{"goal":{"id":"goal-2e11bef6-8736-418c-8b96-0ed505da2ece","revision":2,"objective":"Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires verts (déjà T0 3994/4000), passer les contrôles/portes, pousser s/v7 sur origin, synchroniser état ; (3) finitions I12 : bail d'expiration de worker dans la file d'exécution, itérations PBKDF2 plus fortes/configurables + rotation, portabilité FUSE (recherche libfuse3 multi-chemins/env, refus nommés), le tout testé, documenté, commité avant 17 h ; sous-agents en parallèle, ne pas toucher aux fichiers de 5bfd42e1 en cours, ne jamais bloquer.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 3 items faits, testés, commités et poussés avant 17 h
+
+## 1. A6.2 HC — flux des hyper-connexions V4.1 (`f1cafd08e`)
+
+- Le modèle V4.1 local est bien présent (`/home/stephane/FastNVMe/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf`, 365 713 686 528 o) ; config lue par sonde GGUF (en-tête seul) et recoupée par `drave --config` : `deepseek41`, hidden **5 120**, **40 couches**, `hc_mult=4`, Sinkhorn 20, `hc_eps=1e-6`, **240 tenseurs `hc_*`** (2 raccords attn/ffn × 40 × 3).
+- Flux HC dérivé : **1 638 400 valeurs f32/jeton** (6 553 600 o), **209 715 200 val = 838 860 800 o (800 Mio) par passe de 128** en borne basse ; état + 28 coeffs = 840 007 680 o ; borne haute (accès buffer 4C+coeffs) = **3 356 590 080 o (3 201 Mio)**. Exclus : experts/FFN, poids (78 651 840 o HC), KV/engram/normes ; hors raccords : 2C/jeton = 163 840 o.
+- Contrôles : témoin synthétique `mhc_v41_synthetique.py` (formes 8/4/16/24, 16 val basse, 120 haute, tête retardée ≠ directe 0,669) ; négatifs : modèle absent `MODELE_ABSENT`, sans `hc_*` `SANS_HC`, `hc_mult=1` `HC_REDUIT`, incohérences refusées ; formule paramétrée, aucune constante V4.1 en dur — **7 tests, 0,55 s**, sans lire les 341 Go.
+- Livrables : `tools/compteur_flux_hc.py`, `tools/tests/test_compteur_flux_hc.py`, [`reports/rapport-a6.2-hc.md`](reports/rapport-a6.2-hc.md), [`reports/a6.2-hc.json`](reports/a6.2-hc.json) ; mis à jour dans [`rapport-flux-a6.2.md`](reports/rapport-flux-a6.2.md), [`rapport-frontiere-coupe.md`](reports/rapport-frontiere-coupe.md), fiche A6.2, roadmap et synthèse du jour.
+- Limites nommées : compteur **dérivé sans trace moteur** des copies HC ; dtype résidu `f32` lu dans `model.rs` mais non mesuré ; borne haute = majorant uniforme ; aucune passe lourde/temps.
+
+## 2. Finitions I12 (`20f7a66e3`)
+
+- **A310 — bail d’expiration worker** : `FileExecution(..., bail_s=300)` ; `reserver`/`traiter_un` posent `bail_echeance = maintenant + bail_s` (validé fini > 0, refus nommés) ; `liberer_expires()` reprend les `en_cours` expirés (`< maintenant` strict) en `en_attente` si `tentatives < max`, sinon `echec`, audit `bail_expire`, appelée automatiquement ; anciens snapshots sans bail jamais expirés ; **8 tests, 0,26 s** ; rapports/limites mis à jour (horloge locale, pas de heartbeat, reprise à l’appel, double exécution possible si l’ancien worker continue).
+- **A311 — PBKDF2 renforcé** : défaut **50 000 itérations** (×5 ; 10k 5,41 ms, 50k 27,19 ms, 100k 52,56 ms ; 100k écarté car 14,34 s pour les 3 suites) configurable `ComptesStore(iterations=…)`/`DRAVE_PBKDF2_ITERATIONS` ; compatibilité 10k/champ absent ; **mise à niveau à la rotation et à la première auth réussie** (nouveau sel/empreinte/iterations, atomique 0600, identité inchangée, clair jamais écrit) ; **21 tests, 11,3 s** ; limite : pas de memory-hard.
+- **A312 — portabilité FUSE** : `DRAVE_LIBFUSE3` prioritaire → `find_library("fuse3")` → multi-chemins `.so.4/.3/.so`, `DRAVE_FUSERMOUNT`/`DRAVE_FUSE_DEV`, `probe()` enrichi (version `3.18`, `chemins_testes`), refus nommés `FUSE_INDISPONIBLE`/`FUSE_NON_SUPPORTE` (arch ≠ x86_64) ; **11 tests, 0,43 s**, montage noyau réel toujours vert ; limites : ABI Linux x86_64/glibc sans en-têtes, libfuse2 non pilotée.
+- Contrat I12, fiche I12 et synthèse du jour mis à jour.
+
+## 3. Consolidation et push (`558e806c7`)
+
+- **Budgets documentaires verts** : `taille_documents.py` exit 0, **T0 4000/4000** (état trimé de 1881 à 1875 mots), autres documents dans leur budget.
+- **Vérifications finales** : **577 tests interaction verts** + **7 tests A6.2 HC** ; **13/13 portes I vertes** après finitions (dont `porte-i12`), portes produit/jeux/bloc-maths vertes ; revue documentaire (1127 fiches / 1604 JSON / 156 docs), backlog, schémas, tableaux, journal et état verts.
+- **Push effectué** : `git push origin s/v7` → `20f7a66e3..558e806c7`, `HEAD == origin/s/v7 == 558e806c7d17…`, arbre propre.
+- Synthèse : [`reports/rapport-journee-17-12.md`](reports/rapport-journee-17-12.md) ; état : [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md).
+
+Goal `goal-2e11bef6-8736-418c-8b96-0ed505da2ece` marqué **complete** à 15 h 50 HNE. Il reste optionnel : routage appris A6.2 avec le flux, tête DRVM (`torch`/B13-T15), ACME.
+
