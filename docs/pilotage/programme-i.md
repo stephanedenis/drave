@@ -119,3 +119,8 @@ pour TLS. Le guide d'usage de la console, de l'API et de l'UI est
 - **Les contrats** : [`backlog/index.md`](backlog/index.md) § programme I.
 - **L'ordre** : [`roadmap.md`](roadmap.md) § Programme I.
 - **L'écosystème** : [`ECOSYSTEME.md`](../../../Panini/ECOSYSTEME.md).
+
+
+## Suite — Interlingua sémantique et modules natifs (17/12)
+
+Les 6 chantiers qui prolongent le Programme I (interlingua typé, contrats de modules, corpus/gold, modèle natif, Panini-FS hub, boucle de vérification) sont planifiés dans [`interlingua-6-chantiers.md`](interlingua-6-chantiers.md).

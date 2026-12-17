@@ -28589,3 +28589,134 @@ T0 max : 4000 mots (budget 4 000)
 ⏵ Ajout du sous-ensemble final 24/24 aux références, commit/push et rafraîchissement heartbeat
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git diff -- journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md | head -15; python3 - <<'PYOUTER'\nfrom pathlib import Path\np=Path('docs/pilotage/references-non-regression.md'); t=p.read_text()\nmarker=\"> **Passe du 17/12 ( … [1221 caractères tronqués]`
+
+  ```
+diff --git a/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md b/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+index 510f094d7..71ce98fa9 100644
+--- a/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
++++ b/journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+@@ -8,7 +8,7 @@
+ - **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
+ - **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
+ - **Fichiers réservés** : les mêmes ; aucun autre écrivain.
+-- **Heartbeat** : 2026-12-17 15:35 EST
++- **Heartbeat** : 2026-12-17 15:51 EST
+ - **Prochaine action** : journée du 2026-12-15 (plan ci-dessous) — N2 contrôles 142 M, N4 arrêt, critère palier 1 v3, N6.6f suite (manifeste/Rust), A8.3 lot, D traductions, passe des portes.
+ - **État** : actif
+ 
+  T0 max : 4000 mots (budget 4 000)
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 156 doc(s) · 112 porte(s) · 8 ch
+… [551 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Tableau de bord final avant le point de 17 h
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; echo \"commits_jour:\"; git log --oneline --since='2026-12-17 00:00' | head -12; echo \"--- portes ---\"; echo \"gates=$(ls tool … [1092 caractères tronqués]`
+
+  ```
+2026-12-17 15:58:26 EST
+HEAD=5c76a7fe0 remote=5c76a7fe0
+commits_jour:
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+558e806c7 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+f1cafd08e A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12
+20f7a66e3 Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11 tests)
+6e5eb9c90 17/12 — norm16 9/61 F1 0,425 + littérature 1000 6,2 %/F1 0,307 ; adaptateur meilleur checkpoint 13/61 F1 0,474 ; synthèse journée 17/12 ; T0 3 994, budgets verts
+19fd1278c 17/12 — passe complète 112 portes : 109 vertes, 2 rouges tolérées (indice, melange), porte-sessions rouge de circonstance corrigée et rejouée verte ; porte-rsn 12 cas, porte-n2 2,6835, cargo 174
+aed66be91 17/12 — N1 neural naturel 10× 13/61 (F1 0,474), N4.9 analogues 9/20, N6.6f preuve Python+Rust 42/42, N2 2,6835 / v4 non validé, N6.7 OCR
+… [1735 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente jusqu’au point de 17 h (heartbeat et surveillance) — 16 h 08
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) status=$(git status --short | wc -l)\"; python3 tools/revue_documentation.py 2>&1 | tail -1", "description": "Wait 9 minutes and refr … [36 caractères tronqués]`
+
+  ```
+16:07:35 EST
+HEAD=5c76a7fe0 status=1
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente — point intermédiaire à 16 h 17
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7) status=$(git status --short | wc -l)\"; git log --oneline -2; python3 tools/verifie_en_cours.py 2>&1 | tail -1", "des … [76 caractères tronqués]`
+
+  ```
+16:16:40 EST
+HEAD=5c76a7fe0 remote=5c76a7fe0 status=1
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+558e806c7 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente — rafraîchissement heartbeat et point à 16 h 26
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) status=$(git status --short | wc -l)\"; python3 tools/taille_documents.py 2>&1 | grep T0 | tail -1", "description": "Wait 9 minutes a … [43 caractères tronqués]`
+
+  ```
+16:25:48 EST
+HEAD=5c76a7fe0 status=5
+  T0 max : 4000 mots (budget 4 000)
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des changements non suivis à 16 h 26
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git status --short; git log --oneline -1; date '+%H:%M:%S'", "description": "Check git status for concurrent activity"}`
+
+  ```
+M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+16:25:51
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente — point à 16 h 36 et rafraîchissement heartbeat
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7) status=$(git status --short | wc -l)\"; python3 tools/revue_documentation.py 2>&1 | tail  … [80 caractères tronqués]`
+
+  ```
+16:34:55 EST
+HEAD=5c76a7fe0 remote=5c76a7fe0 status=5
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente — point à 16 h 45
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 /tmp/refresh_hb.py; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7) status=$(git status --short | wc -l)\"; git status --short | head -8; python3 tools/verif … [126 caractères tronqués]`
+
+  ```
+16:44:00 EST
+HEAD=5c76a7fe0 remote=5c76a7fe0 status=8
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+?? docs/pilotage/interlingua-6-chantiers.md
+?? journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale — surveillance de la session concurrente jusqu’à 16 h 55
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; git log --oneline -2; echo \"status=$(git status --short | wc -l)\"; git status --short | head -10; python3 tools/ … [172 caractères tronqués]`

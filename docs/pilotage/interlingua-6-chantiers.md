@@ -1,0 +1,90 @@
+# Interlingua sémantique Drave/Panini-FS — plan des 6 chantiers
+
+> **But** : rendre le modèle natif capable d'opérer **tous les formats, actions et interactions**
+> comme un locuteur opère plusieurs langues — un **sens neutre**, N projections, N modules
+> vérifiés. **Panini-FS n'est pas un compresseur** : c'est une représentation neutre,
+> modulable, adressée par contenu (objets, annotations multiples, dictionnaire, provenance,
+> patches, versions). La compression est au mieux un effet secondaire, jamais le critère.
+> **Date** : 2026-12-17 · **Goal** : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000)
+> · **Vague 1** : C1 interlingua, C3 corpus/gold, C5 Panini hub, C6 boucle vérification.
+
+## Ce qui existe et ce qui manque
+
+Le Programme I est clos : 6 formats, 12 actions, 3 surfaces, 34 commandes, socle I06/I08,
+adaptateurs I12 (fichiers/FUSE/OntoWave/file/sessions/comptes/TLS), 577 tests. Le système
+**symbolique** opère les formats/actions/interactions ; le **modèle natif** (`drave-n0`) est
+un MLP numpy jouet (N1/N2 égalité 1,0 ; N3 0,1667 contre minimax 1,0 ; négatif écrit), sans
+décodeur ni politique d'action/dialogue, sans tête dans DRVM (`torch`/B13-T15 absents).
+
+## Les 6 chantiers
+
+### C1 — Interlingua neutre typé (Panini-FS/RSN)
+Objet neutre canonique : identité/hash, **type sémantique**, corps neutre, **annotations
+multiples typées** (`role`, `valeur`, `source`, `confiance`), dictionnaire de types/rôles
+versionné, provenance, patches/versions. Canonicalisation déterministe, équivalence
+sémantique, projection RSN ↔ socle sans perte sémantique. Aucune réparation silencieuse ;
+refus nommés. **Ne pas écraser l'ambiguïté** : plusieurs annotations coexistent.
+
+### C2 — Modules contractuels surface / action / interaction
+Chaque module expose un contrat fermé sur l'interlingua :
+- **surface** : `décoder(surface) → objet neutre + annotations` ; `encoder(objet, format) →
+  surface` ; fidélité, équivalence inter-formats, domaine, version, refus nommés ;
+- **action** : capacité typée, paramètres, pré/postconditions, permissions, effet, domaine,
+  codec surface → action neutre, exécution via le routeur unique ;
+- **interaction** : actes de dialogue (demander, clarifier, confirmer, annuler, refuser,
+  exécuter, expliquer), état, audit, rejeu.
+Registre unique des modules (nom, type, version, domaine `D`, schéma, refus, tests/A/B).
+
+### C3 — Corpus et gold multi-surfaces / actions / interactions
+Corpus parallèle : même objet neutre → 6 surfaces, bruit/ambiguïté contrôlés, splits
+disjoints, multi-seeds, contrôles négatifs (permutation, fuite=0, unigramme). Gold minimal
+d'actions/intentions (12 actions/3 surfaces) et traces de dialogue machines. **B13/T15 ne
+sont pas remplacés** : gold minimal documenté, limites nommées.
+
+### C4 — Briques de modèle natif
+Encodeur sémantique (surface → objet neutre), décodeur/projecteur (objet → surface),
+interpréteur d'action (intention → action candidate + params + confiance), politique
+d'interaction ; multi-tâches sur le même interlingua, invariance de format, abstention,
+A/B honnête contre le classique. CPU/numpy d'abord (harnais/contrats) ; tête dans DRVM
+seulement quand `torch`/gold disponibles ; le natif ne remplace un module que s'il le bat.
+
+### C5 — Panini-FS comme plaque tournante
+Registre/index sémantique (type, hash, rôle, annotation, provenance, version, capacité),
+requêtes neutres, transformations (annoter, patcher, promouvoir/versionner, projeter),
+articulation avec les adaptateurs I12 (fichiers, FUSE, OntoWave, file, sessions, TLS).
+Preuve de **non-compression** : identité sha/id et information exactes conservées ; dédup
+par contenu ; l'export peut être plus gros, la fidélité prime.
+
+### C6 — Boucle de vérification
+`proposer → qualifier → exécuter → auditer → rejouer` : le modèle propose, les modules
+qualifient (capacité, domaine, paramètres, permissions, confiance), l'exécuteur exécute,
+l'audit trace, le rejeu vérifie. **Aucune proposition non qualifiée ou modifiée après
+qualification ne s'exécute.** Refus nommés, empreinte de qualification, tampering détecté,
+déterminisme.
+
+## Contrats transverses
+
+- **Un sens, N projections** : les formats sont des surfaces ; les actions des transitions
+  typées ; les interactions des actes de dialogue sur les objets neutres.
+- **Pas de logique métier dans les surfaces**, pas de format dans les actions, pas de
+  compression comme finalité.
+- **Toute affirmation = mesure + contrôle négatif + ce qui pourrait être faux**, fiche
+  `reports/`, JSON strict, commit. Tests rapides (<12 s) ; pas de réseau/GPU.
+- **Frontières** : les sous-agents n'écrivent que leurs nouveaux fichiers ; le principal
+  intègre, met à jour état/roadmap/fiches, passe portes/budgets et commite. Ne pas toucher
+  aux fichiers de `5bfd42e1`.
+
+## Vagues et critères de sortie
+
+| vague | livrables | critère de sortie |
+|---|---|---|
+| **1** (17/12) | C1 interlingua, C3 corpus/gold, C5 hub, C6 boucle | modules + tests + rapports/JSON ; intégration et commit |
+| **2** | C2 contrats de modules + C4 encodeur/décodeur/interpréteur/politique (baseline numpy) | contrats 6 formats/12 actions/interaction ; A/B et contrôles négatifs ; commit |
+| **3** | C4 étendu (encodeur/décodeur sémantique entraîné, head DRVM si `torch`/gold), corpus enrichi, A/B par surface/action | négatif écrit ou gain mesuré ; limites nommées ; commit |
+| **suite** | C5/C6 durcis, porte/conformité interlingua, docs/roadmap, tout vert | portes vertes, budgets, état/roadmap à jour |
+
+## Voir aussi
+
+- [Roadmap](roadmap.md) · [Programme I](programme-i.md) · [Plan interactions](plan-interactions.md)
+- [Contrat des adaptateurs I12](../implantation/adaptateurs-i12.md) · [Socle I06](backlog/I06-socle-semantique.md)
+- [Synthèse du 17/12](../../reports/rapport-journee-17-12.md) · [Rapport A6.2 HC](../../reports/rapport-a6.2-hc.md)

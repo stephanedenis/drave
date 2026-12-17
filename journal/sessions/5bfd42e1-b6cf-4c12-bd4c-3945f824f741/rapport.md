@@ -7,12 +7,12 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 70.5 h |
+| Durée | 71.3 h |
 | Tours | 10 |
-| Messages | 1138 |
-| Appels d'outils | 1250 |
+| Messages | 1146 |
+| Appels d'outils | 1258 |
 | Fichiers touchés | 21 |
-| Commandes | 1017 |
+| Commandes | 1025 |
 | Sous-agents | 20 |
 | Commits | 48 |
 | Compactages de contexte | 3 |
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*226 appels d'outils.* Actions notables :
+*234 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 182 autres
+- … et 188 autres
 
 **Synthèse produite :**
 
-⏵ Ajout du sous-ensemble final 24/24 aux références, commit/push et rafraîchissement heartbeat
+⏵ Attente finale — surveillance de la session concurrente jusqu’à 16 h 55
 
 ## 3. Travail accompli
 
@@ -557,7 +557,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 977 autres
+- … et 985 autres
 
 ## 4. Mesures et résultats marquants
 

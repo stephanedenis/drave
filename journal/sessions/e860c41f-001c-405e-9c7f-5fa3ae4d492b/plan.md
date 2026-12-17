@@ -10,7 +10,7 @@
 - **Périmètre** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Fichiers réservés** : `docs/theorie/interactions-modules.md`, `docs/pilotage/programme-i.md`, `docs/pilotage/plan-interactions.md`, `docs/pilotage/backlog/I*.md`, `docs/pilotage/backlog/index.md`, `docs/pilotage/backlog/dependances.md`, `tools/verifie_backlog.py`, `tools/carte_decisions.py`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `docs/pilotage/README.md`, `docs/theorie/carte.md`, `docs/schemas/README.md`, `tools/session_report.py`.
 - **Intégration ponctuelle** : `docs/pilotage/roadmap.md` et `docs/pilotage/en-cours.md` (passe courte, sans toucher les lignes de `5bfd42e1` ; le reste de ces fichiers reste à `5bfd42e1`).
-- **Heartbeat** : 2026-12-17 15:50 EST
+- **Heartbeat** : 2026-12-17 16:45 EST
 - **Prochaine action** : file A1–A12 livrée et vérifiée ; reste bloqué/différé : FUSE/OntoWave (non installés), tête native DRVM (`torch` absent), comptes persistants/révocation (I12 complet).
 - **État** : terminé
 
@@ -350,3 +350,8 @@ Plan [`plan-autonome-3.md`](plan-autonome-3.md) terminé : **I09 et I12 clos** (
 3. Finitions I12 : A310 bail worker (8 tests), A311 PBKDF2 50k (21 tests), A312 portabilité FUSE (11 tests).
 
 - A6.2 HC livré 17/12 15h40 : compteur flux V4.1 dérivé (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go), 7 tests, rapport/JSON, roadmap/fiche A6.2 mises à jour.
+
+
+## 17/12 16 h 40 — mandat Interlingua 6 chantiers
+
+Plan : [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md) · doc : [`docs/pilotage/interlingua-6-chantiers.md`](../../../docs/pilotage/interlingua-6-chantiers.md). Goal `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7`, rounds 1 000 ; vague 1 en cours (C1, C3, C5, C6).

@@ -29824,3 +29824,284 @@ taille exit=0   T0 max : 4000 mots (budget 4 000)
 
 Goal `goal-2e11bef6-8736-418c-8b96-0ed505da2ece` marqué **complete** à 15 h 50 HNE. Il reste optionnel : routage appris A6.2 avec le flux, tête DRVM (`torch`/B13-T15), ACME.
 
+
+## Tour 14
+
+### 👤 Utilisateur
+
+Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations d'interactions, de format de présentation et d'interprétation des actions ? L'idée étant de faire un système complet de modules permettant d'intéragir en plusieurs formats au même titre qu'on supporte plusieurs langues. Il y a un lien à faire avec Panini-FS dans le sens qu'on ne cherche pas à compresser les données, mais avoir une représentation neutre modulable des informations et ainsi interagir avec en sémantique pure.
+
+### 🤖 Assistant
+
+⏵ Ce qui bloque le modèle natif Drave et comment l’articuler à Panini-FS
+
+## Réponse courte
+
+**Rien ne l’empêche conceptuellement** : le verrou n’est pas « il manque un parseur de format de plus » ni « il faut un modèle monolithique qui mémorise tout ». Ce qui manque aujourd’hui, c’est **un interlingua sémantique opérationnel** entre le modèle natif, les formats, les actions et l’interaction — et les **données/gold + entraînement + contrats** pour que le modèle travaille sur cet interlingua plutôt que sur des chaînes de surface.
+
+À date, le **système symbolique** sait opérer les formats, actions et interactions (Programme I clos : 6 formats, 12 actions, 3 surfaces, 34 commandes, 577 tests, adaptateurs I12). Le **modèle natif**, lui, n’est pas encore l’opérateur sémantique de cet ensemble : `drave-n0` est un petit MLP numpy jouet, l’A/B a rendu un **négatif écrit** (N1/N2 égalité 1,0 ; N3 0,1667 contre minimax 1,0), et il n’y a ni décodeur/générateur multi-format, ni tête entraînée dans DRVM, ni gold d’action/dialogue.
+
+## Ce qui n’est pas le blocage
+
+- **Les formats** : les 6 formats ont déjà des codecs bidirectionnels, des tests d’invariance, des refus nommés ; le socle neutre existe (I06/I08) et les adaptateurs lourds I12 (fichiers, FUSE, OntoWave, file durable, sessions, comptes, mTLS) exposent déjà ce socle sans changer le noyau.
+- **Les actions** : les 12 actions canoniques sont exécutables sur les 3 surfaces via le routeur unique et l’exécuteur typé ; la qualification/vérification symbolique fonctionne.
+- **L’interaction** : la machine à états (tours, clarification, confirmation, annulation, audit) fonctionne symboliquement.
+- **Panini-FS** : ce n’est **pas un compresseur**. C’est un **magasin neutre, adressé par contenu, modulaire** : objets, dictionnaire, annotations, provenance, patchs, versions, refus nommés. La compression est au mieux un effet secondaire ; le but est de conserver **les informations et leur sémantique** sous une forme indépendante de la surface de présentation.
+
+## Les 5 verrous réels
+
+### 1. La représentation neutre n’est pas encore un vrai interlingua complet
+
+Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionnaire, une provenance et des versions. Mais pour « opérer en sémantique pure », il faut davantage qu’un texte + des annotations :
+
+- **typage sémantique** des objets, rôles, entités, relations, actions, états, intentions ;
+- **canonicalisation** et règles d’équivalence entre deux représentations du même sens ;
+- **dictionnaire/ontologie** plus riche que `socle-v1` (synonymes, rôles, domaines, ambiguïtés, versions) ;
+- **articulation claire RSN ↔ socle** : aujourd’hui RSN sert au contenu/corpus et le socle à la conservation/version ; il faut un seul langage sémantique de référence dont RSN et les surfaces sont des projections ;
+- **préservation de la pluralité** : plusieurs interprétations/annotations du même objet, sans écraser l’ambiguïté par une compression ou une normalisation hâtive.
+
+Le φ actuel est invariant au format **par construction** (on ne lui passe que le corps), pas parce qu’un modèle a appris l’invariance sémantique. C’est un bon contrat, pas encore une sémantique apprise.
+
+### 2. Le modèle natif ne voit pas encore la sémantique
+
+Ce que fait `drave-n0` aujourd’hui :
+
+- **N1** : classifie la **surface** en format (6 classes) — ce n’est pas parser le sens ;
+- **N2** : classifie le corps avec un **sac-de-mots** (25 dimensions) — pas une représentation sémantique structurée ;
+- **N3** : choisit un coup de morpion sur 9 classes avec 22 états d’entraînement — il perd contre minimax ;
+- **DRVM** : utilisé comme extracteur de features top-5, A/B négatif ; la tête reste **hors DRVM** ; `torch` est absent ;
+- **Aucun décodeur/générateur** : le modèle ne sait pas produire une surface (markdown, XML, CSV, HTML…) à partir d’un objet neutre, ni traduire un format vers un autre en passant par le sens ;
+- **Aucune tête native dans DRVM**, aucun encodeur sémantique entraîné, aucun planificateur d’action, aucune politique de dialogue.
+
+Autrement dit, le modèle actuel fait de la **classification de surface/jouet**, pas de l’**encodage/décodage/interprétation sémantique**.
+
+### 3. Actions et interactions n’ont pas de gold natif
+
+- Les actions sont des **codecs + exécuteur symboliques** ; le modèle ne sait pas encore interpréter une demande en langage naturel ou en surface pour en extraire une **action typée + paramètres + confiance**.
+- Il n’existe pas de **gold de pensée / d’action** (B13/T15) ni de traces de dialogue étiquetées pour apprendre :
+  - clarification vs confirmation vs refus ;
+  - réparation d’ambiguïté ;
+  - choix d’action et paramètres ;
+  - explication/audit.
+- La sécurité impose que **le modèle propose, l’exécuteur qualifie et exécute**. Un « natif » ne doit jamais exécuter une action sur simple sortie neuronale : il faut garde-fous, refus nommés, abstention `HORS_DOMAINE`, traçabilité et rejeu.
+
+### 4. Les données et l’évaluation sont encore trop petites
+
+- Corpus de 12 documents, N2 à 2 documents de test, N3 à 6 positions, un seul seed ;
+- corpus multi-formats surtout **synthétique** (rendus du même document) et sans ambiguïté réaliste ;
+- pas de corpus parallèle massif « même sens → plusieurs surfaces → plusieurs actions → plusieurs tours de dialogue » ;
+- pas de benchmark natif par surface/action/interaction, ni de comparaison humaine ;
+- l’A/B a conclu **négatif** : le classique reste, ce qui est le bon comportement, mais cela signifie que le modèle natif n’a pas encore de domaine où il gagne.
+
+### 5. L’infrastructure d’entraînement et d’exécution native n’est pas branchée
+
+- `torch` absent, pas de pipeline d’entraînement natif dans le dépôt ; `drave-n0` est un MLP numpy volontairement minimal ;
+- DRVM/GGUF réels présents, mais la tête native **dans** DRVM n’existe pas ; l’exécution complète V4.1 n’est pas le chemin opérationnel actuel (mHC est vérifiée, mais les attentions CSA/HCA et le reste de la chaîne ne sont pas tous branchés) ;
+- pas de registre de modèles/codecs natifs avec version, domaine `D`, budget, refus et fallback symbolique ;
+- pas de boucle native « surface → objet neutre → action/interaction → surface » testée de bout en bout avec le modèle dans la boucle.
+
+## Le lien avec Panini-FS : l’architecture cible
+
+L’analogie des langues est exacte :
+
+- **plusieurs langues** = un même sens + des modules linguistiques (lexique, grammaire, traduction) + un interlingua ;
+- **plusieurs formats** = un même objet sémantique neutre + des **modules de surface** (decode/encode) + un dictionnaire/annotations partagés ;
+- **plusieurs actions** = des **opérations typées** sur l’objet neutre, indépendantes de la surface d’entrée ;
+- **plusieurs interactions** = un **protocole d’actes de dialogue** (demander, clarifier, confirmer, annuler, refuser, exécuter, expliquer) au-dessus des objets neutres.
+
+L’architecture complète serait :
+
+1. **Noyau sémantique Panini-FS/RSN** : objets adressés par hash, corps neutre, annotations typées, dictionnaire versionné, provenance, patchs, versions ; **pas de perte sémantique**, pas de compression comme finalité.
+2. **Modules de surface** (formats) : contrat `décoder(surface) → objet neutre + annotations` et `encoder(objet, format) → surface` ; fidélité, équivalence inter-formats, refus nommés. Le neural peut aider la détection/ambiguïté, mais le contrat reste vérifié.
+3. **Modules d’action** (capacités) : schéma d’action, préconditions, effets, permissions, codec surface → action neutre, exécuteur/qualificateur. Le modèle propose l’intention et les paramètres ; le module valide.
+4. **Module d’interaction** : machine à états + politique (symbolique ou neuronale) sur les actes de dialogue et l’état sémantique.
+5. **Modèle natif** : encodeur sémantique (surface → objet neutre), décodeur/projecteur (objet neutre → surface), interpréteur d’action (intention → action candidate + paramètres + confiance), politique de dialogue ; entraîné en multi-tâches sur le **même interlingua**, avec contrainte d’invariance de format, abstention, A/B contre le classique.
+6. **Adaptateurs lourds I12** : FUSE, fichiers, OntoWave, file durable, sessions, comptes, TLS/mTLS exposent ou consomment les objets neutres et les événements d’interaction — sans logique de format ni de métier.
+
+## Ce qu’il faut faire, dans l’ordre
+
+1. **Formaliser l’interlingua neutre** : types, rôles, dictionnaire, canonicalisation, équivalence, provenance, versions, annotations multiples ; unifier RSN et socle comme projections d’un même modèle sémantique. C’est le socle Panini-FS « sémantique pure ».
+2. **Transformer chaque format/action/interaction en module contractuel** sur cet interlingua : encode/décode, pré/postconditions, domaine `D`, version, tests de conformité, contrôles négatifs, A/B.
+3. **Construire les corpus et gold** : corpus parallèle multi-surfaces à partir du même objet neutre (pas seulement 12 rendus), corpus bruité/ambigu, gold d’action/intention (T15/B13), traces de dialogue ; splits disjoints, multi-seeds, métriques par surface/action/interaction.
+4. **Entraîner les briques natives** : encodeur sémantique, décodeur multi-format, interpréteur d’action, politique d’interaction ; d’abord CPU/numpy pour les contrats et le harnais, puis tête dans DRVM quand `torch`/B13-T15 seront là ; le natif ne remplace un module classique que s’il le bat sur son domaine.
+5. **Brancher Panini-FS comme plaque tournante** : registre/index/dictionnaire/annotations/versions ; les adaptateurs I12 écrivent/lisent des objets neutres ; les actions produisent des événements/annotations ; les formats sont des vues ; la sémantique pure devient **requête/transformation sur les objets neutres**, pas manipulation de chaînes.
+6. **Verrouiller la boucle** : le modèle propose, les modules qualifient/vérifient, l’exécuteur exécute, l’audit trace, le rejeu déterministe vérifie. C’est ce qui permet « plusieurs formats comme plusieurs langues » sans sacrifier la sûreté.
+
+**En une phrase** : ce qui manque n’est pas un modèle géant, mais **un interlingua opérationnel (Panini-FS/RSN typé) + des contrats de modules par surface/action/interaction + les corpus/gold + un modèle natif qui encode, décode et interprète sur cet interlingua**. Le jour où ces quatre pièces existent, le même modèle peut opérer 6 formats, 12 actions et l’interaction comme un locuteur opère plusieurs langues : **un sens, N projections, N modules vérifiés**.
+
+
+## Tour 15
+
+### 👤 Utilisateur
+
+documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des rounds généreux
+
+### 🤖 Assistant
+
+⏵ Cadrage des 6 chantiers Interlingua/Panini-FS et lancement des sous-agents
+
+- **create_goal** `{"objective": "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/acti … [1045 caractères tronqués]`
+
+> **Objectif** (create) : Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des sous-agents (2–4 par vague, rounds généreux), mettre à jour roadmap/état/fiches, passer les portes et budgets ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué.
+
+
+  ```
+{"goal":{"id":"goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7","revision":1,"objective":"Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des 
+… [267 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -10; git log -3 --oneline; echo '--- module APIs ---'; grep -n \"^class \\|^def \" tools/interactions/socle.py | head -60; echo '--- form/action/interaction ---'; grep -n \"^class \\|^def \" tools/interactions/formats.py tools/interaction … [317 caractères tronqués]`
+
+  ```
+2026-12-17 16:41 EST
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+ M journal/sessions/MANIFEST.md
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+558e806c7 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+f1cafd08e A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12
+--- module APIs ---
+51:def _lire_lignes_jsonl(texte: str, origine: str) -> dict[str, dict]:
+69:def _lire_fd(fd: int) -> bytes:
+82:def _texte_utf8(valeur: Any, code: str, message: str) -> str:
+93:def valide_dictionnaire(dico: Any) -> dict:
+130:def version_dictionnaire(dico: dict) -> str:
+136:def charger_dictionnaire(chemin: pathlib.Path | None = None) -> dict:
+145:def tokeniser(texte: str) -> list[str]:
+155:def _diff(a: Any, b: Any, chemin: str = "corps") -> list[dict]:
+1
+… [6910 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"BUDGET\\|budget\\|T1\\|T0\\|plan-interactions\\|docs/pilotage\" tools/taille_documents.py | head -80; sed -n 1,80p tools/taille_documents.py; echo '--- en-cours lines ---'; sed -n 1,12p docs/pilotage/en-cours.md; wc -w docs/pilotage/en-cours.md; echo '--- counts ---'; ls repor … [176 caractères tronqués]`
+
+  ```
+2:"""taille_documents.py — le budget de contexte et la cohésion des documents.
+5:  1. la taille des documents **chargeables** (T0/T1) en mots, avec un budget par catégorie ;
+11:Les fiches de `reports/` (sauf `reports/README.md`) et le `journal/` sont **hors budget** :
+12:ils ne sont pas chargés automatiquement. Le budget est en **mots** ; l'estimation de tokens
+16:elles ne comptent pas dans le budget ; le document les porte, la page montre le SVG.
+25:# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+26:BUDGETS: list[tuple[str, str, int]] = [
+27:    ("T0", "AGENTS.md", 1200),
+28:    ("T0", "docs/pilotage/en-cours.md", 2000),
+29:    ("T1", "docs/methode/organisation-du-depot.md", 1800),
+30:    ("T1", "docs/methode/modularisation.md", 1600),
+31:    ("T1", "docs/methode/relations-humaines.md", 1400),
+32:    ("T0", "docs/methode/*.md", 1200),
+33:    ("T1", "docs/README.md", 1000),
+34:    ("T1", "docs/theorie/carte.md", 1100),
+35:    ("T1", "docs/theorie/synthese/index.md", 2000),
+36:    ("T1", "docs/theorie/synthese/0*.md", 2000),
+37:    ("T1", "docs/pilotage/roadmap.md", 9000),
+38:    ("T1", "docs/theorie/glossaire.md", 1500),
+39:    ("T1", "d
+… [6880 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du plan Interlingua 6 chantiers puis lancement de la vague 1 (C1, C3, C5, C6)
+
+- **bash** `{"command": "sed -n 50,75p tools/taille_documents.py; sed -n 1,120p tools/interactions/socle.py | head -120; echo '--- corpus doc shape ---'; sed -n 35,115p tools/interactions/corpus_interactions.py; echo '--- sessions ---'; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|terminé|périmé|e8 … [123 caractères tronqués]`
+
+  ```
+("T1", "docs/theorie/jeux-symboliques.md", 2500),
+    ("T1", "docs/theorie/protocole-semantique.md", 2500),
+    ("T1", "docs/pilotage/manques.md", 2500),
+    ("T1", "docs/theorie/semantique-universaux.md", 2000),
+    ("T1", "docs/theorie/vision.md", 1500),
+    ("T1", "docs/methode/modularisation.md", 1500),
+    ("DATÉ", "docs/implantation/contexte-long.md", 0),
+    ("DATÉ", "docs/implantation/numa-segregation.md", 0),
+    ("DATÉ", "docs/implantation/convertisseur.md", 0),
+    ("DATÉ", "docs/implantation/configuration-nvme-raid-amd.md", 0),
+    ("DATÉ", "docs/pilotage/chantiers.md", 0),
+    ("DATÉ", "docs/pilotage/plan-travail.md", 0),
+    ("DATÉ", "docs/pilotage/semaine-autonome.md", 0),
+]
+
+DATE_DOCS = {
+    "docs/implantation/contexte-long.md",
+    "docs/implantation/numa-segregation.md",
+    "docs/implantation/convertisseur.md",
+    "docs/implantation/configuration-nvme-raid-amd.md",
+    "docs/methode/modularisation.md",
+    "docs/pilotage/manques.md",
+    "docs/pilotage/chantiers.md",
+    "docs/pilotage/plan-travail.md",
+    "docs/pilotage/semaine-autonome.md",
+}
+#!/usr/bin/env python3
+"""socle.py — I06 : le socle sémantique neutre (registre, dictionnaire versionné, patchs).
+
+Li
+… [10400 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 1 : 4 sous-agents (interlingua, corpus/gold, Panini hub, boucle de vérification)
+
+- **subagent** `{"description": "Chantier 1 interlingua typé", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission **Chantier 1 — Interlingua neutre typé (Panini-FS/RSN)**, budget généreux (~25 min), écris directement. Tu écris UNIQUEMENT ces NOUVEAUX fichiers  … [2982 caractères tronqués]`
+- **subagent** `{"description": "Chantier 3 corpus et gold", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission **Chantier 3 — Corpus et gold multi-surfaces/actions/interactions**, budget généreux (~25 min), écris directement. Tu écris UNIQUEMENT ces NOUVEAUX  … [2691 caractères tronqués]`
+- **subagent** `{"description": "Chantier 5 Panini-FS hub", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission **Chantier 5 — Panini-FS comme plaque tournante neutre**, budget généreux (~25 min), écris directement. Tu écris UNIQUEMENT ces NOUVEAUX fichiers : ` … [2942 caractères tronqués]`
+- **subagent** `{"description": "Chantier 6 boucle vérification", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission **Chantier 6 — Boucle de vérification proposer→qualifier→exécuter→auditer→rejouer**, budget généreux (~25 min), écris directement. Tu écris UNI … [2931 caractères tronqués]`
+
+  ```
+started subagent 2abe3db5-0bee-4017-8f7b-7981b1ab0211
+  ```
+
+
+  ```
+started subagent e5c70c44-de6b-4436-95af-2f42441f632b
+  ```
+
+
+  ```
+started subagent 68a9186c-1421-4e5b-abcf-3967c270dcb1
+  ```
+
+
+  ```
+started subagent bba172e1-f867-48e4-913c-1bbc396ee3a3
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation du plan Interlingua 6 chantiers (docs/pilotage + plan de session)
+
+- **bash** `{"command": "cat > docs/pilotage/interlingua-6-chantiers.md <<'EOF'\n# Interlingua sémantique Drave/Panini-FS — plan des 6 chantiers\n\n> **But** : rendre le modèle natif capable d'opérer **tous les formats, actions et interactions**\n> comme un locuteur opère plusieurs langues — un **sens neutre**, … [8691 caractères tronqués]`
+
+  ```
+taille exit=0   T0 max : 4000 mots (budget 4 000)
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 157 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 156 documents, le disque en a 157
+     · navigation : docs/pilotage/interlingua-6-chantiers.md n'a aucun lien entrant
+2026-12-17 16:43 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction navigation/compteur du plan Interlingua et lancement des sous-agents vérifié
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/programme-i.md'); s=p.read_text(encoding='utf-8')\nif 'interlingua-6-chantiers.md' not in s:\n    s += \"\\n\\n## Suite — Interlingua sémantique et modules natifs (17/12)\\n\\nLes 6 chantiers qui prolongent le Programme I … [819 caractères tronqués]`
+
+  ```
+1875 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 4000 mots (budget 4 000)
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 157 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-17 16:44 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du plan Interlingua 6 chantiers pendant la vague 1
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add docs/pilotage/interlingua-6-chantiers.md docs/pilotage/programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md journal/sessions/e860c41f-001c-40 … [348 caractères tronqués]`

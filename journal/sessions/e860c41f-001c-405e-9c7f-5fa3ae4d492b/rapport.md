@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 32.1 h |
-| Tours | 13 |
-| Messages | 1067 |
-| Appels d'outils | 1190 |
+| Durée | 33.1 h |
+| Tours | 15 |
+| Messages | 1078 |
+| Appels d'outils | 1204 |
 | Fichiers touchés | 108 |
-| Commandes | 781 |
-| Sous-agents | 91 |
-| Commits | 82 |
+| Commandes | 789 |
+| Sous-agents | 95 |
+| Commits | 83 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -43,6 +43,8 @@
 … [441 caractères tronqués]
 - **complete** — Journée du 2026-12-17 après-midi (session e860c41f, 15 h 25 → 17 h) : exécuter les 3 items recommandés — (1) A6.2 HC : établir le négatif nommé / la mesure restante sur les hyper-connexions V4.1 sans V4.1 local, avec rapport/JSON et preuve ; (2) consolidation/push : vérifier budgets documentaires ve
 … [441 caractères tronqués]
+- **create** — Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction 
+… [1003 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -71,6 +73,10 @@
 **Tour 12** — ensuite?
 
 **Tour 13** — suis ta recommandation, fais les 3 items
+
+**Tour 14** — Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations d'interactions, de format de présentation et d'interprétation des actions ? L'idée étant de faire un système complet de modules permettant d'intéragir en plusieurs formats au même titre qu'on supporte plusieurs langues. Il y a un lien à faire avec Panini-FS dans le sens qu'on ne  … [145 caractères tronqués]
+
+**Tour 15** — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des rounds généreux
 
 ## 2. Déroulé, étape par étape
 
@@ -614,6 +620,58 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - **A311 — PBKDF2 renforcé** : défaut **50 000 itérations** (×5 ; 10k 5,41 ms, 50k 27,19 ms, 100k 52,56 ms ; 100k écarté car 14,34 s pour les 3 suites) configurable 
 … [1703 caractères tronqués]
 
+### Tour 14 — Qu'est-ce qui empêche le modèle Drave natif d'avoir tout ce qu'il faut pour opérer nativement l'ensemble des opérations  … [425 caractères tronqués]
+
+**Synthèse produite :**
+
+⏵ Ce qui bloque le modèle natif Drave et comment l’articuler à Panini-FS
+
+\## Réponse courte
+
+**Rien ne l’empêche conceptuellement** : le verrou n’est pas « il manque un parseur de format de plus » ni « il faut un modèle monolithique qui mémorise tout ». Ce qui manque aujourd’hui, c’est **un interlingua sémantique opérationnel** entre le modèle natif, les formats, les actions et l’interaction — et les **données/gold + entraînement + contrats** pour que le modèle travaille sur cet interlingua plutôt que sur des chaînes de surface.
+
+À date, le **système symbolique** sait opérer les formats, actions et interactions (Programme I clos : 6 formats, 12 actions, 3 surfaces, 34 commandes, 577 tests, adaptateurs I12). Le **modèle natif**, lui, n’est pas encore l’opérateur sémantique de cet ensemble : `drave-n0` est un petit MLP numpy jouet, l’A/B a rendu un **négatif écrit** (N1/N2 égalité 1,0 ; N3 0,1667 contre minimax 1,0), et il n’y a ni décodeur/générateur multi-format, ni tête entraînée dans DRVM, ni gold d’action/dialogue.
+
+\## Ce qui n’est pas le blocage
+
+- **Les formats** : les 6 formats ont déjà des codecs bidirectionnels, des tests d’invariance, des refus nommés ; le socle neutre existe (I06/I08) et les adaptateurs lourds I12 (fichiers, FUSE, OntoWave, file durable, sessions, comptes, mTLS) exposent déjà ce socle sans changer le noyau.
+- **Les actions** : les 12 actions canoniques sont exécutables sur les 3 surfaces via le routeur unique et l’exécuteur typé ; la qualification/vérification symbolique fonctionne.
+- **L’interaction** : la machine à états (tours, clarification, confirmation, annulation, audit) fonctionne symboliquement.
+- **Panini-FS** : ce n’est **pas un compresseur**. C’est un **magasin neutre, adressé par contenu, modulaire** : objets, dictionnaire, annotations, provenance, patchs, versions, refus nommés. La compression est au mieux un effet secondaire ; le but est de conserver **les informations et leur sémantique** sous une forme indépendante de la surface de présentation.
+
+\## Les 5 verrous réels
+
+\### 1. La représentation neutre n’est pas encore un vrai interlingua complet
+
+Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionnaire, une provenance et des versions. Mais pour « opérer en sémantique pure », il faut davantage qu’un texte + des annotations :
+
+- **typage sémantique** des objets, rôles, entités, relations, actions, états, intentions ;
+- **canonicalisation** et règles d’équivalence entre deux représentatio
+… [7968 caractères tronqués]
+
+### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
+
+*14 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Inspect current state and Programme I module APIs
+- bash — Inspect documentation budget rules and counters
+- bash — Inspect budgets, socle/corpus shapes and session status
+- sous-agent — Chantier 1 interlingua typé
+- sous-agent — Chantier 3 corpus et gold
+- sous-agent — Chantier 5 Panini-FS hub
+- sous-agent — Chantier 6 boucle vérification
+- bash — Write Interlingua 6-chantiers plan doc and session plan
+- bash — Fix plan navigation and docs count
+- bash — Commit Interlingua 6-chantiers plan documentation
+- bash — Wait and check wave-1 subagent files
+- job_output
+- bash — Wait and check commit/wave-1 files
+
+**Synthèse produite :**
+
+⏵ Attente de la fin du commit de plan et des premiers fichiers vague 1
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -822,6 +880,10 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - tour 13 — A310 bail expiration file exécution
 - tour 13 — A311 PBKDF2 comptes renforcé
 - tour 13 — A312 portabilité FUSE
+- tour 15 — Chantier 1 interlingua typé
+- tour 15 — Chantier 3 corpus et gold
+- tour 15 — Chantier 5 Panini-FS hub
+- tour 15 — Chantier 6 boucle vérification
 
 ### Commandes exécutées (échantillon)
 
@@ -865,7 +927,7 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 741 autres
+- … et 749 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1095,4 +1157,5 @@ Dis-moi « go A6.2 », « go finitions I12 » ou « go push/consolidation », et
 - Programme I — 17/12 A310–A312 finitions I12 : bail worker 300 s (8 tests), PBKDF2 50k + upgrade auth/rotation (21 tests), FUSE portabilité env/multi-chemins (11
 - A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests 
 - 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour" 2>&1 | tail -6
+- Interlingua — plan des 6 chantiers (interlingua typé, contrats modules, corpus/gold, modèle natif, Panini-FS hub, boucle vérification) ; goal rounds 1000, vague
 
