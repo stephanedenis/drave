@@ -24562,3 +24562,478 @@ message delivered to agent 166a1428-4482-475e-9e2f-c648415348d1
 ⏵ Attente (5 min) — point sur les SFT naturels et le décodage structuré
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; cat work/n1-decode/progress.log 2>/dev/null; python3 - <<'PY'\nimport json,pat … [396 caractères tronqués]`
+
+  ```
+09:26:29
+pas 5400 · perte 0.1730 · 1176s
+pas 5000 · perte 0.2036 · 1184s
+standard rc=0 09:22:13
+contraint rc=0 09:24:03
+standard-reel64 {'n': 61, 'exact': 9, 'exact_taux': 0.1475, 'parse_taux': 1.0, 'f1_faits': 0.4308, 'duree_s': 102.0}
+contraint-reel64 {'n': 61, 'exact': 8, 'exact_taux': 0.1311, 'parse_taux': 1.0, 'f1_faits': 0.373, 'duree_s': 105.3}
+  ```
+
+### 👤 Utilisateur
+
+Agent 164252ea-4a61-4d01-963c-1df3e7ac16eb sent a message: 
+Mission N1-surface-v2 terminée (~7 min, CPU, aucun fichier interdit touché, aucun git add/commit).
+
+Fichiers créés (non suivis, rien d'autre modifié par moi) :
+- tools/n1_surface_neutre.py (projeter_neutre, inspecter_neutre, decoder_neutre, decoder_surface_annote, mesurer_bench)
+- tools/tests/test_n1_surface_neutre.py (7/7, ~3 s)
+- reports/n1-surface-v2.json + work/n1-surface-v2/resultats.json (identiques, sha256 d8935b04…)
+- reports/rapport-n1-surface-v2.md
+- tools/n1_surface.py inchangé ; test_n1_surface.py existant 7/7 toujours vert.
+
+Tableau avant/après sur 64 phrases (59 fr + 5 en) :
+- langue dans les corps : 2438/2438 (1,0000) → 0/171
+- spans/offsets : 2438 → 0
+- faits de surface (graphème/mot/pos) : 2267 → 0
+- texte source dans un corps : 64/64 → 0/64
+- reconstruction exacte par faits : 64/64 → 0/64
+- tokens source dans les corps : 400/400 (1,0) → 360/400 (0,9000) dans formes/cibles
+- prédications conservées : 171/171 occurrences, 64/64 phrases
+- annotation de source séparée : 64/64 phrases (annotation.source / EtatNeutre.annotation_source, hors corps et hors empreinte)
+- miroir : décodeur 61/64, miroir sémantique naturel 28/64 (empreinte brute 27/64), inchangés
+- amélioration ciblée annotation N1 : restitution exacte 64/64 + miroir d'état neutre 64/64, sans fuite dans les corps neutres — mais c'est une restauration de surface lue dans l'annotation, PAS une reconstruction sémantique ; le miroir sémantique du corps seul reste 28/64.
+- échecs naturels (36) : 21 cible_absente_formes, 11 chevauchement_spans, 3 non_rendu_sans_predication, 1 jetons_hors_predication.
+
+Honnêteté 0,9000 : les formes/cibles sont le contenu sémantique lexical des prédications (ex. p002 « vu » est une cible, pas une forme, donc le décodeur qui n'émet que les formes le perd) ; 40 tokens absents = verbes non attachés/copules/fragments. Ce taux ne tombera pas à 0 sans lemmatisation/IDs opaques.
+
+Contrôles : vide 4/4 (+None) refusés ; RSN corrompue 7/7 refusée (RSNInvalide) ; rôles permutés → 61/61 corps neutres modifiés, miroir sémantique 0/61, miroir annoté d'état 0/61 ; RSN sale (2 faits graphème/mot + langue/span/offset) nettoyée → 2 prédications, 0 champ interdit ; 2 exécutions identiques digest 3c457f1e10581f90…, idempotence 64/64 ; compatibilité N2RSN testée (corps {type,role,forme,cible} admis, VueSansSurface masque texte/langue).
+
+Limites : banc 64 phrases non représentatif ; métrique tokens lexicale regex/canonisation ; 3 phrases sans prédication → état neutre vide statut refus (source seulement en annotation) ; rôles normalisés via roles_vocabulaire (patient→objet) pouvant différer du gold historique N1Surface ; le 64/64 assisté est trivialement exact car la source est dans l'annotation.
+
+Blocages : aucun.
+
+### 👤 Utilisateur
+
+Background subagent 164252ea-4a61-4d01-963c-1df3e7ac16eb finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Mission terminée et résultat transmis au parent
+
+**Livrables créés (aucun fichier interdit modifié, aucun git add/commit)**
+- `tools/n1_surface_neutre.py` — projection neutre `projeter_neutre`, contrat strict, décodeur neutre, décodeur assisté par annotation source, banc v2.
+- `tools/tests/test_n1_surface_neutre.py` — **7/7** tests (~3 s CPU) ; `tools/tests/test_n1_surface.py` reste **7/7**.
+- `reports/n1-surface-v2.json` et `work/n1-surface-v2/resultats.json` (identiques).
+- `reports/rapport-n1-surface-v2.md`.
+
+**Chiffres clés (64 phrases)**
+| mesure | avant RSN v1 | après projection neutre |
+|---|---:|---:|
+| langue dans les corps | 2 438/2 438 | **0/171** |
+| spans/offsets | 2 438 | **0** |
+| faits de surface | 2 267 | **0** |
+| texte source dans un corps | 64/64 | **0/64** |
+| reconstruction exacte par faits | 64/64 | **0/64** |
+| tokens source dans les corps | 400/400 (1,0) | 360/400 (0,9000 formes/cibles) |
+| prédications conservées | 171 | **171/171**, 64/64 phrases |
+| annotation source séparée | — | **64/64** phrases |
+| décodeur naturel / miroir sémantique | 61/64 / 28/64 | **inchangés** |
+| miroir assisté annotation N1 | — | **64/64** (restitution de surface, pas sémantique) |
+
+Les 36 échecs naturels sont catégorisés : 21 `cible_absente_formes`, 11 `chevauchement_spans`, 3 `non_rendu_sans_predication`, 1 `jetons_hors_predication`. Contrôles : vide 4/4 (+`None`), RSN corrompue 7/7, rôles permutés 61/61 corps modifiés et miroir 0/61, nettoyage RSN sale 0 champ interdit, idempotence 64/64, deux exécutions identiques. Limites et « ce qui pourrait le rendre faux » détaillés dans la fiche.
+
+### 👤 Utilisateur
+
+Agent 8bbd2363-8c5f-431c-907d-1f7ce98a3f31 sent a message: 
+RÉSULTAT N6.6f (bloc preuve + audit v14) — livré, tests/portes verts, aucun commit.
+
+## Diff (fichiers autorisés seulement)
+- Modifiés : tools/rsn_blocs.py (+207/-…), tools/drvm_infere.py (+40), tools/drvm.py (1 ligne), tools/porte-rsn.sh (+89), drave-core/src/drvm.rs (+9), drave-core/src/rsn_blocs.rs (+21).
+- Nouveaux : tools/tests/test_rsn_preuve.py, reports/rapport-rsn-preuve.md, reports/rsn-preuve.json, work/n6-6f-preuve/ (mesurer.py + artefacts).
+- Non touchés : bloc_preuve.py, rsn_codec.py, rsn_interface.py, format-rsn.md, en-cours/roadmap/AGENTS/journal/backlog, reports/README/INDEX, n1*, porte-n2*, modele_natif_3niveaux.py. (git status montre d'autres fichiers modifiés par d'autres agents, pas moi.)
+
+## Bloc `preuve` Python (bout en bout)
+- `kind: "preuve"` accepté par rsn_blocs.py (`--preuve`, `executer_preuve`), drvm_infere.py (`--rsn-preuve`, `--preuve-fichier`, composition `--rsn-blocs identite,flou,preuve`), et section `rsn` du manifeste DRVM (Python+Rust).
+- Entrée : `{preuve_hex,type_hex,empreinte}` (ou `{rsn,preuve}`) ; sortie : `{verdict,code,rsn_valide,rsn_sha256}` ; document RSN lié par sha256 ; refus nommés : 6 codes PREUVE_* (verdict refus, contrat du bloc), `PREUVE_CLE` (code 3), `RSN_BLOC`, `RSN_ENTREE` (preuve absente), codes RSN_* si doc RSN falsifié.
+- Mesures : **42/42** parité verdict+code avec bloc_preuve.py (36 accepte / 6 rejette), **36/36** altérées rejetées (parité code 36/36), **42/42** rejeux identiques, **6/6** refus typés à parité, coût moyen bloc **4,384 ms** (juge seul 3,902 ms ; eq(2,2) 0,09 ms), CLI preuve 83 ms / drvm_infere 159 ms.
+- Composition identite,flou,preuve sur art 1–3 DUDH : document **inchangé** (`4cfe5c19…`, `47651c6e…`, `c3b41454…`), doc = format-rsn, verdict accepte, rsn_sha256 == doc.sha256 ; coût bloc 0,13–0,18 ms (CLI 1 160 ms = chargement décomposeur). **18/18 contrôles** dans reports/rsn-preuve.json.
+
+## Rust (honnêtement partiel)
+- Kind `preuve` déclarable (manifeste accepté Python+Rust) ; `--rsn-entree --rsn-blocs identite,flou,preuve` → refus **nommé `RSN_PREUVE_RUST`**, code 3 (jamais ignoré). Le noyau CIC **n'est pas porté en Rust** : pas de parité octet sur preuve. Plan précis en 5 étapes (cic.rs, Kernel, ordre des contrôles, parité 42+36+6 dans porte-rsn) dans le rapport §4.
+- `identite`/`flou` Rust inchangés (parité 3 entrées octet pour octet, porte-rsn cas 10).
+
+## Tests / portes
+- `tools/tests/test_rsn_preuve.py` : **7/7** ; `pytest` (4 fichiers rsn/cic) : **38 passed**.
+- `bash tools/porte-rsn.sh` : **12 cas, verte, 17,8 s** (cas 12 ajouté : preuve Python, composition, manifeste Rust, refus Rust).
+- `bash tools/porte-trois-niveaux.sh` : **verte**, 2,9 s.
+- `cargo test --release` : **168 passed**, 0 failed (2 tests Rust ajoutés).
+- `rsn_blocs.py --mesure --articles 3 --json work/n6-6f-preuve/rsn-blocs-regression.json` : **11/11 contrôles**, hashes identiques (reports/rsn-blocs.json non touché).
+
+## Ce qui reste pour v14 (audit N6.3b3/b3bis/b4, pas d'intégration)
+- Le chef reste **sous le lexique** : MLP torch MRR 0,0209/corr +0,088 vs lexique 0,0262/+0,162 (N6.3b3 numpy corr −0,006 ; N6.3b4 par-token négatif ; N6.3 +0,390 seulement sur 3B, pas le natif). Remplacer l'instrument aujourd'hui changerait tous les hashes sans golden et dégraderait F.
+- Manquent : (1) checkpoint sérialisé du chef (aucun poids sur disque, scripts réentraînent) ; (2) adaptateur fins-de-mots natif octets → degrés (rsn_atomes.surface lit le décomposeur ; Natif.etats est octet, SEPARATEURS heuristique) ; (3) calibration τ_haut/statut_l3/inconnu/confiance ; (4) rôles+tokenisation du corps `identite` (le chef ne prédit que F, pas les niveaux) ; (5) kind `v14` + golden/parité. Détail et artefacts existants (etats-mots.npz, lexique-v14-30k.npz, sonde-3b) au rapport §5.
+
+## Blocages / suite parent
+- Aucun blocage technique. À faire hors périmètre : mettre docs/implantation/format-rsn.md §6–7 à jour (preuve dans le moteur, `PREUVE_CLE`, `RSN_PREUVE_RUST`, kinds), reports/README.md et reports/INDEX.md ; puis commit par vous.
+- Rapport : reports/rapport-rsn-preuve.md ; JSON : reports/rsn-preuve.json ; reproducteur : `PYTHONPATH=. python3 work/n6-6f-preuve/mesurer.py`.
+
+### 👤 Utilisateur
+
+Background subagent 8bbd2363-8c5f-431c-907d-1f7ce98a3f31 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livrable N6.6f terminé : preuve Python branché, Rust refusé nommément, v14 audité, rapport envoyé
+
+## Résumé du diff
+- **Modifiés** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/drvm.py`, `tools/porte-rsn.sh`, `drave-core/src/drvm.rs`, `drave-core/src/rsn_blocs.rs`.
+- **Nouveaux** : `tools/tests/test_rsn_preuve.py`, `reports/rapport-rsn-preuve.md`, `reports/rsn-preuve.json`, `work/n6-6f-preuve/`.
+- Aucun fichier interdit touché, aucun `git add/commit/push`.
+
+## Chiffres clés
+- **Bloc `preuve` Python** : 42/42 parité verdict+code avec `bloc_preuve.py` (36 `accepte`, 6 `rejette`), 36/36 altérées rejetées, 42/42 rejeux identiques, 6/6 refus typés à parité, `PREUVE_CLE` code 3, coût moyen **4,384 ms**.
+- **Composition `identite,flou,preuve`** (DUDH art. 1–3) : document RSN **inchangé** (`4cfe5c19…`, `47651c6e…`, `c3b41454…`), lié par `sha256` au verdict, 0,13–0,18 ms pour `preuve` ; **18/18 contrôles**.
+- **Rust** : kind `preuve` déclarable ; exécution refusée nommément **`RSN_PREUVE_RUST`** (code 3) ; noyau CIC non porté → pas de parité octet sur `preuve`, plan précis en 5 étapes dans le rapport §4. `identite`/`flou` Rust inchangés.
+- **Tests/portes** : `test_rsn_preuve.py` 7/7, `pytest` 38 passed, `porte-rsn.sh` **12 cas verte** (17,8 s), `porte-trois-niveaux.sh` verte (2,9 s), `cargo test --release` **168 passed**, mesure N6.6f existante **11/11** inchangée.
+
+## v14
+Aucune intégration : le chef reste sous le lexique (MLP torch corr +0,088 / 0,0209 vs lexique +0,162 / 0,0262) et il manque checkpoint sérialisé, adaptateur fins-de-mots natif→degrés, calibration τ/inconnu et rôles/tokenisation du corps. Détail et artefacts dans `reports/rapport-rsn-preuve.md` §5.
+
+## Blocages
+Aucun technique. Reste hors périmètre : mise à jour de `docs/implantation/format-rsn.md` §6–7 et de `reports/README.md` / `reports/INDEX.md`, puis commit.
+
+### 🤖 Assistant
+
+⏵ Vague 3 : sous-agents N6.7 OCR français et N2 plongement (les 2 créneaux libérés)
+
+- **subagent** `{"description": "N6.7 OCR français", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~50 min : attaquer le reste N6.7 « OCR français » (le pont dhātu × V14 sur textes OCR français), en mesurant ce qui est déjà poss … [3843 caractères tronqués]`
+- **subagent** `{"description": "N2 plongement neuronal", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~50 min : première mesure bornée d'un « plongement neuronal N2 » — représenter des faits/requêtes RSN dans l'espace du natif … [3588 caractères tronqués]`
+
+  ```
+started subagent c291af5e-c20f-4639-914a-f93b30f455f2
+  ```
+
+
+  ```
+started subagent 7926e6ec-3c31-4ab9-a1d5-21b51ecefd70
+  ```
+
+### 👤 Utilisateur
+
+Agent 166a1428-4482-475e-9e2f-c648415348d1 sent a message: 
+Bilan final — 6 fichiers réduits, aucun fichier interdit touché, aucun git add/commit/push.
+
+MOTS AVANT → APRÈS (budget) :
+- reports/README.md : 4758 → 2693 (budget 2800, idéal 2500–2700) ✅
+- docs/README.md : 1087 → 956 (budget 1000, idéal ≤960) ✅
+- docs/theorie/carte.md : 1117 → 1060 (budget 1100, idéal ≤1060) ✅
+- docs/methode/ressources.md : 1196 → 946 (budget 1000, idéal 900–950) ✅
+- docs/methode/continuite.md : 1158 → 947 (cible ≤950) ✅
+- docs/methode/contexte.md : 1010 → 934 (cible ≤950) ✅
+
+T0 résiduel avec en-cours inchangé (mesuré final) :
+- AGENTS=1178, en-cours=1997, max docs/methode/*.md hors 3 T1 = 947 (continuite.md).
+- T0 = 1178 + 1997 + 947 = 4122 mots (budget 4000) → seule violation restante de taille_documents.py.
+- Somme AGENTS + en-cours + ressources.md = 1178 + 1997 + 946 = 4121.
+- Seuil pour T0 ≤ 4000 après réduction d'en-cours par le main : en-cours ≤ 1875 mots (avec max 947). Le plancher du max methode est 886 (chantier-autonome.md, non autorisé) si tu veux descendre plus bas plus tard.
+
+CONDENSATIONS / REGROUPEMENTS :
+- reports/README.md : en-tête, navigation, hub 07 (168 mesures/10 parties) et INDEX conservés ; tableau « fiches courantes » réduit de 245 à 88 lignes condensées (toutes les fiches récentes N6/N5/N2/R2.1/Bilan/gold/tagger/Panini/OCR/RAG conservées, dont les 4 entrées N/N1 neural `rapport-modele-natif-3-niveaux.md`, `rapport-n1-surface.md`, `rapport-n1-neural.md`, `rapport-n1-neural-naturel.md` avec leurs chiffres clés) ; 8 groupes par famille (bilans, produit B13, pensée/L, audits/cache/outillage, coordination/états, N2 PPL, Panini/atomes/CIC, OCR/corpus/DRVM) renvoyant vers `INDEX.md` ; section « données brutes » et tous ses liens JSON conservés ; `07-mesures-couche-commune.md`, `fiche-nuit-17-10.md`, `alignement-verne.md`, `INDEX.md` conservés explicitement.
+- docs/README.md : intro et libellés de tableaux resserrés, aucun document ni lien supprimé.
+- docs/theorie/carte.md : verdicts de chantiers resserrés, tous les liens et chiffres clés conservés.
+- docs/methode/ressources.md : sections machine/règle/composition/répartition/philosophie/agent-local condensées ; commandes et règles critiques conservées (registre --claim/--release/--status/--actual, serve.sh stop, haiku-gpu-guard/gpu-guard.allow, 127.0.0.1:8000, alias, DEEPSEEK_API_KEY/DEEPSEEK_KEY_FILE/0600, jamais en attente) ; détails déjà couverts par docs liés (plan-travail §10, llm-externe.md, plans-tarif.md, rapport-deepseek.md, mission.md, roadmap.md) et ajout d'un lien vers `rapport-semantique.md` pour les mesures 31,97/64,39 M.
+- docs/methode/continuite.md et docs/methode/contexte.md : condensations internes sans suppression de règle, commande ni lien (contrat de prompt 7 points, rapport 10 lignes, discipline en-cours 11 règles, protocole de chargement 7 étapes conservés).
+
+VALIDATIONS (dernières sorties) :
+- `python3 tools/verifier_liens.py` : ✅ 6497 liens relatifs résolvent (exit 0).
+- `bash tools/porte-tableaux.sh` : ✅ 2394 fichiers, tableaux valides, 6497 liens, page vivante datée du dernier commit (exit 0).
+- `bash tools/porte-document.sh` : ✅ porte document verte (exit 0).
+- `python3 tools/revue_documentation.py` : ❌ 1 anomalie externe — « compteurs : en-cours.md dit 1111 fichiers, le disque en a 1113 » (2 fiches ajoutées par d'autres agents pendant la tâche ; revue était verte à 1111 avant ces ajouts ; je n'ai pas touché en-cours conformément à la consigne).
+- `python3 tools/taille_documents.py` : les 6 fichiers sont sous budget individuellement ; seule violation restante T0=4122 > 4000 (voir seuil ci-dessus).
+
+Fichiers modifiés par moi uniquement : reports/README.md, docs/README.md, docs/theorie/carte.md, docs/methode/ressources.md, docs/methode/continuite.md, docs/methode/contexte.md. Aucun lien mort introduit.
+
+### 👤 Utilisateur
+
+Background subagent 166a1428-4482-475e-9e2f-c648415348d1 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Bilan final des réductions et validations
+
+## Mots avant → après
+
+| fichier | avant | après | budget / cible |
+|---|---:|---:|---|
+| `reports/README.md` | 4758 | **2693** | ≤ 2800 (idéal 2500–2700) ✅ |
+| `docs/README.md` | 1087 | **956** | ≤ 1000 (idéal ≤960) ✅ |
+| `docs/theorie/carte.md` | 1117 | **1060** | ≤ 1100 (idéal ≤1060) ✅ |
+| `docs/methode/ressources.md` | 1196 | **946** | ≤ 1000 (idéal 900–950) ✅ |
+| `docs/methode/continuite.md` | 1158 | **947** | cible ≤ 950 ✅ |
+| `docs/methode/contexte.md` | 1010 | **934** | cible ≤ 950 ✅ |
+
+**T0 résiduel (en-cours inchangé)** : AGENTS 1178 + en-cours 1997 + max `docs/methode/*.md` 947 (`continuite.md`) = **4122 mots** > 4000.
+Somme AGENTS + en-cours + `ressources.md` = **4121 mots**.
+Seuil pour que le main fasse passer T0 ≤ 4000 : **en-cours ≤ 1875 mots** (le plancher du max `methode` est 886, `chantier-autonome.md`, non autorisé).
+
+## Condensations et regroupements
+
+- **`reports/README.md`** : en-tête, navigation, hub `07-mesures-couche-commune.md` (168 mesures/10 parties) et `INDEX.md` conservés. Le tableau des fiches passe de **245 à 88 lignes** condensées, incluant toutes les fiches récentes et les quatre entrées N/N1 neural (`rapport-modele-natif-3-niveaux.md`, `rapport-n1-surface.md`, `rapport-n1-neural.md`, `rapport-n1-neural-naturel.md`). Les autres fiches sont regroupées en **8 familles** (bilans, produit B13, pensée/L, audits/cache/outillage, coordination/états, N2 PPL, Panini/atomes/CIC, OCR/corpus/DRVM) renvoyant vers `INDEX.md`. La section « données brutes » et ses liens JSON sont conservés.
+- **`docs/README.md` / `docs/theorie/carte.md`** : libellés et verdicts resserrés, tous les liens et chiffres clés conservés.
+- **`docs/methode/ressources.md`** : règles et commandes critiques conservées ; détails déjà couverts par `plan-travail.md` § 10, `llm-externe.md`, `plans-tarif.md`, `rapport-deepseek.md`, `mission.md`, `roadmap.md`, avec lien ajouté vers `rapport-semantique.md` pour les mesures du protocole.
+- **`continuite.md` / `contexte.md`** : condensations internes ; contrat de prompt (7 points), rapport 10 lignes, discipline `en-cours` (11 règles) et protocole de chargement (7 étapes) intégralement conservés.
+
+## Validations
+
+- `python3 tools/verifier_liens.py` : ✅ 6497 liens relatifs résolvent.
+- `bash tools/porte-tableaux.sh` : ✅ 2394 fichiers, tableaux et liens valides, page vivante datée du dernier commit.
+- `bash tools/porte-document.sh` : ✅ porte document verte.
+- `python3 tools/revue_documentation.py` : ❌ **1 anomalie externe** — `en-cours.md` dit 1111 fichiers, le disque en a 1113 (deux fiches ajoutées par d'autres agents pendant la tâche ; la revue était verte à 1111 avant ces ajouts). Je n'ai pas touché `en-cours`.
+- `python3 tools/taille_documents.py` : les 6 fichiers sont sous budget individuellement ; seule violation restante : T0 = 4122 > 4000 (AGENTS + en-cours inchangé + max `methode`).
+
+Seuls les 6 fichiers autorisés ont été modifiés ; aucun `git add/commit/push`, aucun processus tué.
+
+### 🤖 Assistant
+
+⏵ Point global : entraînements naturels 10×, décodage beam, fichiers des sous-agents
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; cat work/n1-decode/progress.log; python3 - <<'PY'\nimport json,pathlib\nfor f in ['standa … [571 caractères tronqués]`
+
+  ```
+09:27:33
+pas 5600 · perte 0.1806 · 1236s
+pas 5400 · perte 0.1785 · 1244s
+standard rc=0 09:22:13
+contraint rc=0 09:24:03
+beam rc=0 09:27:20
+standard-reel64 {'n': 61, 'exact': 9, 'exact_taux': 0.1475, 'parse_taux': 1.0, 'f1_faits': 0.4308, 'duree_s': 102.0}
+contraint-reel64 {'n': 61, 'exact': 8, 'exact_taux': 0.1311, 'parse_taux': 1.0, 'f1_faits': 0.373, 'duree_s': 105.3}
+beam-reel64 {'n': 61, 'exact': 8, 'exact_taux': 0.1311, 'parse_taux': 1.0, 'f1_faits': 0.3779, 'duree_s': 192.5}
+--- modified/new ---
+ M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+M  docs/pilotage/en-cours.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn_blocs.rs
+ M reports/INDEX.md
+ M reports/README.md
+A  reports/i09-drave-n0.json
+A  reports/rapport-i09-drave-n0.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+A  tools/interactions/drave_n0.py
+M  tools/interactions/natif_multisurface.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte-rsn.sh
+ M tools/porte_n2.py
+ M tools/rsn_blocs.py
+A  tools/tests/interactions/test_i09_drave_n0.py
+?? reports/dossier-decisions-2026-12-17.json
+?? reports/dossier-decisi
+… [1162 caractères tronqués]
+  ```
+
+- **list_agents** `{}`
+
+  ```
+f766fbc5-dd13-464f-b3ef-9f06723d8344 [inactive] — N6.6f suite manifeste + Rust
+37f448dc-8a74-4934-a28b-81e60c6982c5 [inactive] — D 4 traductions manquantes
+4d291608-c11a-4f55-93f6-50448f421e4c [inactive] — A8.3 non-équivalence du lot
+641a6ad0-bcc0-4224-9b35-7e5a50cbca3c [inactive] — RSN trois niveaux fonctionnels
+53ba4aab-1cdc-42ac-8187-3473d4807293 [inactive] — N1 surface encodeur décodeur miroir
+46f533fc-1d37-4deb-94a3-cbc6b94f1a03 [inactive] — Décodage structuré RSN1
+a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931 [inactive] — Adaptateur N1Neural + repli
+977989e2-c2f7-4e05-b77e-11e6678e8d35 [inactive] — Corpus naturel 10x divers
+ece498cf-8e90-4e30-945c-a81260470467 [inactive] — N2 porte re-pin et critère
+2468e2d5-6f62-431c-996f-09b0e1e24108 [running] — N4 règles analogues et N4.10
+164252ea-4a61-4d01-963c-1df3e7ac16eb [inactive] — N1 surface fuite et miroir
+166a1428-4482-475e-9e2f-c648415348d1 [inactive] — Budgets documentaires
+8bbd2363-8c5f-431c-907d-1f7ce98a3f31 [inactive] — N6.6f preuve moteur et v14
+c291af5e-c20f-4639-914a-f93b30f455f2 [running] — N6.7 OCR français
+7926e6ec-3c31-4ab9-a1d5-21b51ecefd70 [running] — N2 plongement neuronal
+  ```
+
+### 🤖 Assistant
+
+⏵ Sous-agent supplémentaire : confirmation du critère palier 1 v4 (25 sorties, q28/142m_rope/contrôles)
+
+- **subagent** `{"description": "Confirmation critère palier 1 v4", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~50 min : implémenter et exécuter la confirmation pré-enregistrée du critère palier 1 v4 (25 sorties, 5 nouvelles  … [4274 caractères tronqués]`
+
+  ```
+started subagent 8bc9d9b6-4494-48ab-8c5a-b299153a0bc8
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche/JSON du décodage structuré (contrainte/beam : négatif nommé)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json,pathlib\nres={}\nfor mode in ('standard','contraint','beam'):\n    d=json.load(open(f'work/n1-decode/{mode}-reel64.json'))\n    res[mode]={k:d.get(k) for k in ('mode','data','n','exact','exact_taux','parse … [4271 caractères tronqués]`
+
+  ```
+09:28:52
+pas 6000 · perte 0.1410 · 1313s
+  ```
+
+### 👤 Utilisateur
+
+Agent 2468e2d5-6f62-431c-996f-09b0e1e24108 sent a message: 
+Terminé (mission N4.9 analogie + N4.10 analogie de casse). Aucun git add/commit/push, aucun fichier interdit modifié, aucun processus tué.
+
+Fichiers créés :
+- tools/generer_consignes_analogie.py (pur/déterministe, --sortie ; 9 règles × 49 mots × 2 casses = 882 ; exclut crochets/trois_fois)
+- tools/tests/test_consignes_analogie.py (5 tests OK via python3 tools/tests/test_consignes_analogie.py)
+- reports/rapport-n4-9-regles-analogues.md + reports/resultats-n4-regles-analogues.json
+- work/n4-analogie/ : corpus régénéré, échantillon train40, corpus N4.10 A/B, modèles A/B + ref34m, JSON/logs d'éval, scripts (evaluer_modeles.sh, chaine_n410.sh, chaine_34m.sh, controle_negatif.py, assembler_resultats.py)
+
+Régénération : multiset (q,r,regle) identique au fichier historique work/n4-sft-142m/consignes_train_analogie.jsonl (882), mais ORDRE différent (mélange graine 0 vs ordre historique non retrouvé) — documenté dans le rapport.
+
+Table 0-shot (préfixe · exact ; 7 jeux) :
+- base q28 : 0 partout (val40/train40/inédites/vues-tenus/tenues-tenus/vues-vus/tenues-vus).
+- q28-sft-termin : 35/40, 40/40, 0/20 (inédites), 19/20, 16/20, 98/98, 98/98.
+- q28-sft-regles23 : 20/40, 27/40, 0/20, 20/20, 0/20, 98/98, 0/98.
+- q28-analogie400 : 35/40, 40/40·39, 10/20·7, 20/20, 15/20, 97/98·95, 95/98·94.
+- q28-analogie800 : 35/40, 40/40, 10/20·9, 20/20, 15/20, 98/98·97, 96/98·96.
+- q28-analogie1200 : 35/40, 39/40·37, 3/20·3, 18/20, 17/20, 92/98·89, 97/98.
+- q28-analogie1600 : 33/40, 40/40, 10/20·6, 19/20, 14/20, 98/98, 98/98.
+Détail inédites analogie800 : 0/10 crochets + 9/10 trois_fois (10/10 préfixe) — tout le gain vient de « Écris N fois ».
+Contrôle croisé eval_consignes.py sur analogie800 = exactement 35/40, 40/40, préf 10/20·exact 9/20. Faux attendu mot permuté : 0/3164 (exact et préfixe). Faux attendu aléatoire : 3/3164 (collisions de recopie).
+
+N4.10 test (2 runs max, 800 pas lr1e-4 terminateur, 1176 paires, 49 mots × 2 casses × 3, sans « majuscules/minuscules ») :
+- A (« Écris en capitales » / « Écris en bas de casse ») : tenues_mots_tenus 0/20 (0/20 préf), tenues_mots_vus 0/98 ; vues_mots_tenus 18/20 ; val40 18/40 ; recopie entrée 17/20.
+- B (« Mets en capitales » / « Mets en bas de casse ») : 0/20, 0/98 ; vues_mots_tenus 18/20 ; val40 18/40 ; recopie 14/20.
+Négatif net : l'analogie de casse ne transfère pas aux tournures exactes tenues (vs sft-regles23 0/20, sft-termin 16/20 règle vue).
+
+Contrôle 34 M (work/n2ac/mix1024-60k.pt, corpus analogie régénéré, 800 pas) : val40 33/40·31, train40 40/40·39, inédites 9/20·3/20 (0/10 crochets, 3/10 trois_fois), vues_mots_tenus 19/20, tenues_mots_tenus 14/20·12/20. Signal d'analogie plus faible/bruité qu'à 142 M ; run unique, corpus régénéré.
+
+Limites : 9/20 = 0/10 crochets + 9/10 trois_fois ; petits jeux (20), une graine/lr, instabilité (analogie1200 chute à 3/20) ; ordre du corpus régénéré différent ; N4.10 seulement 2 variantes analogiques et 18/20 sur règles vues ; 34 M un seul run.
+
+### 🤖 Assistant
+
+⏵ Fiche de l’adaptateur N1Neural (8/8, repli classique, défaut inchangé)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; cat > reports/rapport-n1-neural-adapter.md <<'MD'\n# N1 neural — adaptateur `N1Neural` avec repli classique, défaut inchangé\n\n**Ligne N** · **Verdict** : ✅ l'adaptateur [`../tools/n1_neural_adapter.py`](../tools/n1_neural_adapter.py) … [4153 caractères tronqués]`
+
+  ```
+3n 0
+09:29:37
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 2468e2d5-6f62-431c-996f-09b0e1e24108 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Livraison finale
+
+Terminé. Aucun fichier interdit modifié, aucun git add/commit/push, aucun processus tué.
+
+**Fichiers créés**
+- `tools/generer_consignes_analogie.py` (pur, déterministe, `--sortie`, 9 règles × 49 mots × 2 casses = 882, exclut `crochets`/`trois_fois`)
+- `tools/tests/test_consignes_analogie.py` (5 tests OK)
+- `reports/rapport-n4-9-regles-analogues.md` et `reports/resultats-n4-regles-analogues.json`
+- `work/n4-analogie/` : corpus régénéré, train40, corpus N4.10 A/B, modèles, JSON/logs d'éval, scripts et contrôles
+
+**Régénération** : multiset `(q, r, regle)` identique aux 882 paires historiques ; ordre des lignes différent (mélange graine 0 vs ordre historique non retrouvé), écart documenté.
+
+**Table 0-shot (préfixe · exact)**
+| modèle | val40 | train40 | inédites | vues/tenus | tenues/tenus | vues/vus | tenues/vus |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base q28 | 0/40 | 0/40 | 0/20 | 0/20 | 0/20 | 0/98 | 0/98 |
+| sft-termin | 35/40 | 40/40 | 0/20 | 19/20 | 16/20 | 98/98 | 98/98 |
+| sft-regles23 | 20/40 | 27/40 | 0/20 | 20/20 | 0/20 | 98/98 | 0/98 |
+| analogie400 | 35/40 | 40/40·39 | 10/20·7 | 20/20 | 15/20 | 97/98·95 | 95/98·94 |
+| analogie800 | 35/40 | 40/40 | 10/20·9 | 20/20 | 15/20 | 98/98·97 | 96/98·96 |
+| analogie1200 | 35/40 | 39/40·37 | 3/20·3 | 18/20 | 17/20 | 92/98·89 | 97/98 |
+| analogie1600 | 33/40 | 40/40 | 10/20·6 | 19/20 | 14/20 | 98/98 | 98/98 |
+| 34 M analogie800 | 33/40·31 | 40/40·39 | 9/20·3 | 19/20 | 14/20·12 | — | — |
+
+`analogie800` 9/20 exact = **0/10 crochets + 9/10 trois_fois** (10/10 préfixe) : gain porté par la famille « Écris N fois ». Croisement `eval_consignes.py` identique (35/40, 40/40, 10/20 préf · 9/20 exact). Contrôles : base 0 partout, faux attendu mot permuté 0/3164, faux attendu aléatoire 3/3164 (collisions de recopie).
+
+**Test N4.10 (2 runs, 800 pas lr1e-4 terminateur, 1176 paires, sans « majuscules/minuscules »)**
+- Variante A (« Écris en capitales » / « Écris en bas de casse ») : **0/20** tenues/mots tenus, **0/98** tenues/mots vus, vues/mots tenus 18/20, recopie entrée 17/20.
+- Variante B (« Mets en capitales » / « Mets en bas de casse ») : **0/20**, **0/98**, 18/20, recopie 14/20.
+- **Négatif net** : l'analogie de casse ne débloque pas les tournures exactes tenues (vs sft-regles23 0/20, sft-termin 16/20 règle vue).
+
+**Limites** : 9/20 agrège deux règles très inégales ; petits jeux (20), une graine/lr, instabilité (analogie1200 à 3/20) ; ordre du corpus régénéré différent ; N4.10 seulement 2 variantes analogiques ; contrôle 34 M unique (3/20 exact, 9/20 préfixe). Blocages : aucun.
+
+### 🤖 Assistant
+
+⏵ Quatrième créneau : portage Rust du bloc `preuve` (parité CIC avec Python) après le refus nommé
+
+- **subagent** `{"description": "N6.6f preuve Rust CIC", "prompt": "Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée à ~75 min : porter le bloc `preuve` (noyau CIC) dans le moteur Rust `drave-core` pour obtenir la parité avec le Python, en suiv … [3200 caractères tronqués]`
+
+  ```
+started subagent a06be6ba-c1cb-428d-b55a-cd0a8e045b99
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation des tests des sous-agents (adaptateur, surface neutre, preuve, N2, N4, naturel, décodeur, intégration D)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; for t in tools/tests/test_n1_neural_adapter.py tools/tests/test_n1_surface_neutre.py tools/tests/test_rsn_preuve.py tools/tests/test_porte_n2.py tools/tests/test_consignes_analogie.py tools/tests/test_n1_neural_nature … [395 caractères tronqués]`
+
+  ```
+09:30:24
+test_n1_neural_adapter.py code=0 :: N1 neural adapter : 8/8 tests OK (sans GPU)
+test_n1_surface_neutre.py code=0 :: N1 surface neutre : 7/7 tests
+test_rsn_preuve.py code=0 :: OK
+test_porte_n2.py code=0 :: PORTE N2 : garde verte
+test_consignes_analogie.py code=0 :: OK
+test_n1_neural_naturel.py code=0 :: N1 neural naturel : 3/3 tests (sans torch) en 2.9s
+test_n1_neural_decode.py code=0 :: décodeur structuré : grammaire RSN1 valide (3 acceptés, 9 refusés)
+test_integrer_traductions_de.py code=0 :: intégration traductions DE : 3/3 candidats et rapport valides
+test_n1_neural_rsn.py code=0 :: N1 neural RSN : 6/6 tests (sans torch)
+test_modele_natif_3_niveaux.py code=0 :: Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions 24/24 + va
+test_modele_natif_3_niveaux_holdout.py code=0 :: Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · chaînes 3/3
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des cibles normalisées du corpus naturel 10× pour préparer la variante « cibles nettoyées »
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 - <<'PY'\nimport json\nfor f in ['work/n1-naturel-10x/train.jsonl','work/n1-naturel-10x/train_norm.jsonl','work/n1-naturel-10x/test_norm.jsonl','work/n1-naturel-10x/test_externe_norm.jsonl']:\n    r=json.loads(open(f).readline( … [312 caractères tronqués]`
+
+  ```
+train.jsonl ['id', 'texte', 'compact', 'corps', 'roles', 'template', 'split', 'longueur', 'source', 'document']
+ compact RSN1|destinataire=au pantalon>élancé;patient=le jeune ouvrier>quelqu'un;possession=de velours>au;qualite=qui s'était éla
+ corps roles [('destinataire', 'au pantalon', 'élancé'), ('patient', 'le jeune ouvrier', "quelqu'un")]
+train_norm.jsonl ['id', 'texte', 'compact', 'corps', 'roles', 'template', 'split', 'longueur', 'source', 'document']
+ compact RSN1|destinataire=au pantalon>élancé;patient=le jeune ouvrier>quelqu'un;possession=de velours>au;qualite=qui s'>élancé;q
+ corps roles [('destinataire', 'au pantalon', 'élancé'), ('patient', 'le jeune ouvrier', "quelqu'un")]
+test_norm.jsonl ['id', 'texte', 'compact', 'corps', 'roles', 'template', 'split', 'longueur', 'source', 'document']
+ compact RSN1|cause=comme moi>vision;destinataire=à avranches>vision;lieu=vers la fin>avranches;possession=du jour>fin;qualite=qu
+ corps roles [('cause', 'comme moi', 'vision'), ('destinataire', 'à avranches', 'vision')]
+test_externe_norm.jsonl ['id', 'texte', 'compact', 'corps', 'roles', 'template', 'split', 'longueur', 'source', 'document']
+ compact RSN1|qualite=que la première facult
+… [189 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de l’évaluation normalisée (API du générateur naturel)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; grep -n \"^def \\|^class \" tools/n1_neural_naturel.py | head -30; grep -n \"normalisation\\|normaliser\" tools/n1_neural_naturel.py | head -20; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log", "desc … [46 caractères tronqués]`
+
+  ```
+115:def longueur_qr(texte: str, compact: str) -> int:
+120:def decouper_phrases(texte: str) -> list[str]:
+133:def texte_acceptable(s: str) -> bool:
+152:def filtre_externe_corpus_fr_val(s: str) -> bool:
+174:def _h_paragraphe(p: str) -> str:
+178:def _lire_paragraphes(chemin: pathlib.Path) -> list[tuple[int, str]]:
+191:def _hash_wiki(titre: str) -> int:
+195:def doc_wiki_tenu(titre: str) -> bool:
+200:def doc_wiki_externe(titre: str) -> bool:
+205:def doc_wiki_train(titre: str) -> bool:
+211:def collecter_articles_wiki(chemin: pathlib.Path, lignes_max: int | None = None,
+251:def normaliser_role(role: str) -> str:
+266:def normaliser_champ(valeur: str) -> str:
+276:def normaliser_corps(corps: list[dict]) -> tuple[list[dict], dict]:
+296:def normaliser_corpus(dossier: str | pathlib.Path) -> dict:
+407:def _stats_vides() -> dict:
+416:def _stat(ctx: dict, split: str, source: str) -> tuple[dict, dict]:
+426:def _examiner(s: str, split: str, source: str, document: str, ctx: dict,
+486:def _quota_atteint(ctx: dict, split: str) -> bool:
+490:def _deadline_depassee(ctx: dict) -> bool:
+497:def _traiter_flux(flux, split: str, source: str, ctx: dict, cap: int | None = None,
+521:def _traiter_paragraphes_litt(
+… [1885 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (8 min) des SFT naturels 10× et des sous-agents
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; tail -1 work/n1-neural/logs/sft_q28_nat10_base_mix_16000.log; tail -1 work/n1-neural/logs/sft_q28_nat10_continue_mix_24000.log; tail -4 work/n1-neural/nuit.log", "description": "Wait and check natural 10x t … [30 caractères tronqués]`

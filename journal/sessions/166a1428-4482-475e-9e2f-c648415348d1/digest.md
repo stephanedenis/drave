@@ -1192,3 +1192,203 @@ total 1004
 … [6282 caractères tronqués]
   ```
 
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/methode/continuite.md')\nt=p.read_text()\nsubs=[\n(\"- **Un cycle bloqué** se **nomme** et l'on prend la **ligne suivante**.\",\n \"- **Cycle bloqué** : le **nommer** et prendre la **ligne suivante**.\"),\n(\"Ils ne tou … [5295 caractères tronqués]`
+
+  ```
+continuite: 959
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/methode/continuite.md')\nt=p.read_text()\nsubs=[\n(\"- **On ne s'arrête pas sur un compteur** : écrire `en-cours` + [`REPRISE`](../../REPRISE.md), committer,\\n  puis `update_goal resume`.\",\n \"- **Pas d'arrêt sur un  … [1482 caractères tronqués]`
+
+  ```
+MISSING: journal dans `journal/AAAA-MM-JJ/etat-transfere.md` ; chaque rapport r
+continuite: 951
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('docs/methode/continuite.md')\nt=p.read_text()\nsubs=[\n(\"| **questions ouvertes** | **5 au plus**, chacune avec ce qui la débloque |\",\n \"| **questions ouvertes** | **5 au plus**, chacune avec son déblocage |\"),\n(\"###  … [498 caractères tronqués]`
+
+  ```
+continuite: 947
+  budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+    7852    431   T1   9000  docs/pilotage/roadmap.md
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4372    250 DATÉ      0  docs/pilotage/chantiers.md
+    4085    431 DATÉ      0  docs/implantation/numa-segregation.md
+    3635    293 DATÉ      0  docs/pilotage/semaine-autonome.md
+    3498    334   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2701    155   T1   2800  reports/README.md
+    2500    219   T1   2500  docs/pilotage/utilisation.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2145    227   T1   2500  docs/implantation/format-rsn.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+    1997    159   T
+… [461 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Valide les 6 fichiers avec toutes les portes et la revue
+
+- **bash** `{"command": "python3 tools/verifier_liens.py; echo VL=$?; echo ===; bash tools/porte-tableaux.sh > /tmp/pt3.log 2>&1; echo PT=$?; cat /tmp/pt3.log; echo ===; bash tools/porte-document.sh > /tmp/pd3.log 2>&1; echo PD=$?; tail -8 /tmp/pd3.log; echo ===; python3 tools/revue_documentation.py; echo REVUE … [48 caractères tronqués]`
+
+  ```
+✅ 6497 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+VL=0
+===
+PT=0
+  ✅ 2394 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6497 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-17)
+===
+PD=0
+    data/onu/pdf/A_RES_80_1-ru.pdf                         95 régions  fidélité 1.000
+    data/onu/pdf/A_RES_80_1-zh.pdf                         83 régions  fidélité 1.000
+    data/onu/pdf/A_RES_80_10-en.pdf                       155 régions  fidélité 1.000
+    … et 24 autres
+
+✅ les 50 pages sont découpées, les partitions exactes, le rejeu identique,
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+===
+  revue de documentation · 1113 fiche(s) · 1591 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1111 fichiers, le disque en a 1113
+REVUE=1
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re,pathlib\nfiles=['reports/README.md','docs/README.md','docs/theorie/carte.md','docs/methode/ressources.md','docs/methode/continuite.md','docs/methode/contexte.md']\ntot=0\nfor f in files:\n    n=len(re.findall(r'\\S+',pathlib.Path(f).read_text()))\n    print(f … [723 caractères tronqués]`
+
+  ```
+2701 reports/README.md
+  956 docs/README.md
+ 1060 docs/theorie/carte.md
+  946 docs/methode/ressources.md
+  947 docs/methode/continuite.md
+  934 docs/methode/contexte.md
+AGENTS 1178 en-cours 1997 max methode 947 continuite.md T0 4122
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+ M docs/theorie/carte.md
+ M reports/README.md
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nimport re\np=Path('reports/README.md')\nt=p.read_text()\na=\"L'index **exhaustif** des JSON est [`INDEX.md`](INDEX.md) ; les fichiers sont dans ce dossier. Les principaux\\nagrégats sont :\"\nb=\"Index exhaustif des JSON : [`INDEX.md`](INDEX.m … [191 caractères tronqués]`
+
+  ```
+reports: 2693
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance la validation finale des portes et compteurs
+
+- **bash** `{"command": "python3 tools/taille_documents.py > /tmp/taille_final.log 2>&1; echo TAILLE_EXIT=$?; grep -E \"reports/README|docs/README|carte.md|ressources.md|continuite.md|contexte.md|T0 max|violation|T0 :\" /tmp/taille_final.log; echo ===; python3 tools/verifier_liens.py; echo VL_EXIT=$?; echo ===; … [328 caractères tronqués]`
+
+  ```
+TAILLE_EXIT=1
+    2693    154   T1   2800  reports/README.md
+  T0 max : 4122 mots (budget 4 000)
+  ❌ 1 violation(s) :
+     · T0 : 4122 mots (AGENTS + en-cours + une tâche) > budget 4 000
+===
+  ✅ 6497 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+VL_EXIT=0
+===
+PT_EXIT=0
+  ✅ 2394 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6497 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 56 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-17)
+===
+PD_EXIT=0
+✅ les 50 pages sont découpées, les partitions exactes, le rejeu identique,
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+===
+  revue de documentation · 1113 fiche(s) · 1591 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1111 fichiers, le disque en a 1113
+REVUE_EXIT=1
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re,pathlib\nfiles={'reports/README.md':(4758,2800),'docs/README.md':(1087,1000),'docs/theorie/carte.md':(1117,1100),'docs/methode/ressources.md':(1196,1000),'docs/methode/continuite.md':(1158,950),'docs/methode/contexte.md':(1010,950)}\nfor f,(av,bud) in files.i … [1100 caractères tronqués]`
+
+  ```
+reports/README.md: 4758 -> 2693 (budget 2800)
+docs/README.md: 1087 -> 956 (budget 1000)
+docs/theorie/carte.md: 1117 -> 1060 (budget 1100)
+docs/methode/ressources.md: 1196 -> 946 (budget 1000)
+docs/methode/continuite.md: 1158 -> 947 (budget 950)
+docs/methode/contexte.md: 1010 -> 934 (budget 950)
+top methode: [(947, 'continuite.md'), (946, 'ressources.md'), (934, 'contexte.md'), (886, 'chantier-autonome.md'), (760, 'rangement.md')]
+AGENTS=1178 en-cours=1997 max=947 (continuite.md) T0=4122
+AGENTS+en-cours+ressources=4121
+en-cours max pour T0<=4000 (avec max 947): 1875
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+ M docs/theorie/carte.md
+ M reports/README.md
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nt=Path('reports/README.md').read_text()\nrows=[l for l in t.splitlines() if l.startswith('| [')]\nfam=[l for l in t.splitlines() if l.startswith('- **')]\nprint('rows',len(rows),'family bullets',len(fam))\nPY", "description": "Count final kept … [25 caractères tronqués]`
+
+  ```
+rows 88 family bullets 8
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoie au parent le bilan final et les validations
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "Bilan final — 6 fichiers réduits, aucun fichier interdit touché, aucun git add/commit/push.\n\nMOTS AVANT → APRÈS (budget) :\n- reports/README.md : 4758 → 2693 (budget 2800, idéal 2500–2700) ✅\n- docs/README.md : 1087 → 956 (budget 100 … [3583 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan final des réductions et validations
+
+## Mots avant → après
+
+| fichier | avant | après | budget / cible |
+|---|---:|---:|---|
+| `reports/README.md` | 4758 | **2693** | ≤ 2800 (idéal 2500–2700) ✅ |
+| `docs/README.md` | 1087 | **956** | ≤ 1000 (idéal ≤960) ✅ |
+| `docs/theorie/carte.md` | 1117 | **1060** | ≤ 1100 (idéal ≤1060) ✅ |
+| `docs/methode/ressources.md` | 1196 | **946** | ≤ 1000 (idéal 900–950) ✅ |
+| `docs/methode/continuite.md` | 1158 | **947** | cible ≤ 950 ✅ |
+| `docs/methode/contexte.md` | 1010 | **934** | cible ≤ 950 ✅ |
+
+**T0 résiduel (en-cours inchangé)** : AGENTS 1178 + en-cours 1997 + max `docs/methode/*.md` 947 (`continuite.md`) = **4122 mots** > 4000.
+Somme AGENTS + en-cours + `ressources.md` = **4121 mots**.
+Seuil pour que le main fasse passer T0 ≤ 4000 : **en-cours ≤ 1875 mots** (le plancher du max `methode` est 886, `chantier-autonome.md`, non autorisé).
+
+## Condensations et regroupements
+
+- **`reports/README.md`** : en-tête, navigation, hub `07-mesures-couche-commune.md` (168 mesures/10 parties) et `INDEX.md` conservés. Le tableau des fiches passe de **245 à 88 lignes** condensées, incluant toutes les fiches récentes et les quatre entrées N/N1 neural (`rapport-modele-natif-3-niveaux.md`, `rapport-n1-surface.md`, `rapport-n1-neural.md`, `rapport-n1-neural-naturel.md`). Les autres fiches sont regroupées en **8 familles** (bilans, produit B13, pensée/L, audits/cache/outillage, coordination/états, N2 PPL, Panini/atomes/CIC, OCR/corpus/DRVM) renvoyant vers `INDEX.md`. La section « données brutes » et ses liens JSON sont conservés.
+- **`docs/README.md` / `docs/theorie/carte.md`** : libellés et verdicts resserrés, tous les liens et chiffres clés conservés.
+- **`docs/methode/ressources.md`** : règles et commandes critiques conservées ; détails déjà couverts par `plan-travail.md` § 10, `llm-externe.md`, `plans-tarif.md`, `rapport-deepseek.md`, `mission.md`, `roadmap.md`, avec lien ajouté vers `rapport-semantique.md` pour les mesures du protocole.
+- **`continuite.md` / `contexte.md`** : condensations internes ; contrat de prompt (7 points), rapport 10 lignes, discipline `en-cours` (11 règles) et protocole de chargement (7 étapes) intégralement conservés.
+
+## Validations
+
+- `python3 tools/verifier_liens.py` : ✅ 6497 liens relatifs résolvent.
+- `bash tools/porte-tableaux.sh` : ✅ 2394 fichiers, tableaux et liens valides, page vivante datée du dernier commit.
+- `bash tools/porte-document.sh` : ✅ porte document verte.
+- `python3 tools/revue_documentation.py` : ❌ **1 anomalie externe** — `en-cours.md` dit 1111 fichiers, le disque en a 1113 (deux fiches ajoutées par d'autres agents pendant la tâche ; la revue était verte à 1111 avant ces ajouts). Je n'ai pas touché `en-cours`.
+- `python3 tools/taille_documents.py` : les 6 fichiers sont sous budget individuellement ; seule violation restante : T0 = 4122 > 4000 (AGENTS + en-cours inchangé + max `methode`).
+
+Seuls les 6 fichiers autorisés ont été modifiés ; aucun `git add/commit/push`, aucun processus tué.
+

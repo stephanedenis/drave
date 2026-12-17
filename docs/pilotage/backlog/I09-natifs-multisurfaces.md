@@ -1,7 +1,7 @@
 # I09 — Ports natifs multi-surfaces et A/B classique contre neuronal
 
-> **Statut** : partiel · **Priorité** : P2 · **Programme** : I · **Dépend de** : I07, I08, N1
-> **Ligne de roadmap** : I3.1 · **Résultats** : [`rapport-i09-natifs-multisurfaces.md`](../../../reports/rapport-i09-natifs-multisurfaces.md) — ports N1/N2/N3 et A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** [`rapport-i09b-drvm.md`](../../../reports/rapport-i09b-drvm.md) — DRVM réel (19 blocs, 126 tenseurs) en extraction top-5 logits : classique 1,0 vs DRVM 0,3333/0,5/0,5, négatif écrit, φ 2/2 ; tête hors DRVM, `torch` absent ; **A18** trois modèles DRVM comparés (n2h/n2k/n2j) : aucun ne bat le classique (N1 0,3333/0,1667/0,3333 ; N2 0,5/1,0/0,5 ; N3 0,5/0,5/1,0)
+> **Statut** : mesurée · **Priorité** : P2 · **Programme** : I · **Dépend de** : I07, I08, N1
+> **Ligne de roadmap** : I3.1 · **Résultats** : [`rapport-i09-natifs-multisurfaces.md`](../../../reports/rapport-i09-natifs-multisurfaces.md) — ports N1/N2/N3 et A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** [`rapport-i09b-drvm.md`](../../../reports/rapport-i09b-drvm.md) — DRVM réel (19 blocs, 126 tenseurs) en extraction top-5 logits : classique 1,0 vs DRVM 0,3333/0,5/0,5, négatif écrit, φ 2/2 ; tête hors DRVM, `torch` absent ; **A18** trois modèles DRVM comparés (n2h/n2k/n2j) : aucun ne bat le classique (N1 0,3333/0,1667/0,3333 ; N2 0,5/1,0/0,5 ; N3 0,5/0,5/1,0) ; **A301b** [`rapport-i09-drave-n0.md`](../../../reports/rapport-i09-drave-n0.md) : `drave-n0` MLP numpy entraîné (split disjoint 8/2/2), A/B N1 1,0=1,0, N2 1,0=1,0, N3 1,0 vs 0,1667 → négatif écrit, classique conservé ; déterminisme, φ 12/12, contrôles négatifs
 > **Résumé** : Étendre le modèle natif à plusieurs surfaces et actions par des ports typés (N1 par format, N2 plongement RSN, N3 politique d'action) et ne le garder que s'il bat le classique sur son domaine.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/representation-semantique-neutre.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -24,19 +24,26 @@ et un A/B honnête : le natif ne remplace un bloc classique que s'il **bat** sur
 | **A/B** | même RSN, même corpus tenu à l'écart, même budget ; classique et neuronal comparés sur la même porte |
 | **refus** | un port non entraîné ou hors de son domaine `D` refuse (`PORT_NON_ENTRAINE`, `HORS_DOMAINE`) ; aucune sortie neuronale n'est une certitude |
 
-## L'état
-
-**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
-classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**,
-classique conservé ; φ(RSN) invariant au format **12/12** (6 formats) ; refus de port **4/4**. **`drave-n0`
-n'est pas entraîné** (`torch` absent) : le port neuronal est une référence numpy. Porte
-[`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON
-[`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json).
 
 ## L'état
 
-**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
-classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**, classique conservé ; φ(RSN) invariant au format **12/12** (6 formats) ; refus de port **4/4**. **A2** : le modèle natif **DRVM** réel (`work/n2h/base-propre.drvm`, 19 blocs, 126 tenseurs, 47,3 Mo) est utilisé via le binaire Rust `--drvm-forward` (top-5 logits) comme extraction de caractéristiques ; A/B **négatif** (classique 1,0 vs DRVM 0,3333/0,5/0,5), φ 2/2, 20 appels ; la tête est un softmax numpy **hors** DRVM, `torch` absent. Porte [`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON [`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json) et [`i09-drvm.json`](../../../reports/i09-drvm.json).
+**Clos le 2026-12-17 — négatif écrit, le classique reste.** `drave-n0` est un **MLP numpy
+entraîné** (une couche cachée tanh 16 + softmax, init seedée, Adam plein lot déterministe, L2,
+arrêt anticipé sur dev ; sans `torch`, 103 lignes) : split documents **disjoint et stratifié**
+8 train / 2 dev / 2 test, fuite train/test = 0 sur surfaces, corps et états ; N1 48/12/12,
+N2 8/2/2, N3 22/6/6. A/B tenu à l'écart : **N1 classique 1,000 vs MLP 1,000** (égalité),
+**N2 1,000 vs 1,000** (égalité), **N3 minimax 1,000 vs MLP 0,1667** (≈ hasard 1/9) →
+`classique_gagne_partout=true` ; le natif ne remplace pas le classique. Déterminisme 2 fits,
+**φ invariant format 12/12** (6 formats × 12 docs = 72 comparaisons), refus
+`PORT_NON_ENTRAINE`/`HORS_DOMAINE` **5/5** ; contrôles négatifs N1 1,0→0,25 (étiquettes
+permutées, chute 0,75), 0,1667 (corpus permuté), unigramme 0,1667 ; N2 1,0→0,0 (permuté),
+0,5 (corpus permuté/unigramme) ; N3 déjà au hasard, bruit assumé. **A2** DRVM réel reste négatif
+(0,3333/0,5/0,5 vs classique 1,0). Porte `porte-natif-multisurface.sh` verte ; JSON
+[`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json),
+[`i09-drvm.json`](../../../reports/i09-drvm.json),
+[`i09-drave-n0.json`](../../../reports/i09-drave-n0.json). **Limites nommées** : `torch` absent
+(tête hors DRVM, pas de modèle Rust entraîné), B13/T15 absents, corpus jouet et tests très
+petits (N2 2 docs, N3 6 positions), un seul seed, φ invariant par construction.
 
 ## Ce qui est mesuré
 

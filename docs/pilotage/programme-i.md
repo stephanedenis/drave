@@ -1,8 +1,9 @@
 # Le programme I — les interactions, les formats et les actions
 
 > **Charte de programme.** Ce document dit ce qu'est **I**, pourquoi il existe, ses phases I0–I4,
-> ses lois, ses dépendances et sa prochaine action. **État au 2026-12-16 : I01–I08, I10, I11
-> mesurés ; I09 partiel (`drave-n0` non entraîné, `torch` absent) ; I12 différé.**
+> ses lois, ses dépendances et sa prochaine action. **État au 2026-12-17 : I01–I12 clos ou
+> mesurés — I09 clos par le négatif (`drave-n0` MLP numpy entraîné ; `torch` absent pour une
+> tête DRVM) ; I12 clos (FUSE noyau, OntoWave-vue, comptes, mTLS/CRL, file, verrou).**
 > La théorie est [`interactions-modules.md`](../theorie/interactions-modules.md), le plan détaillé
 > [`plan-interactions.md`](plan-interactions.md), les contrats
 > [`backlog/index.md`](backlog/index.md) § programme I, l'ordre dans
@@ -61,8 +62,8 @@ Les bloquants détaillés et ce qui les lève sont dans
 | **I0 — les contrats** | un format, une action, une interaction et un module ont-ils un contrat typé, refusable et rejouable — sans modèle ? | I01 format · I02 action · I03 interaction · I05 manifeste/routage · I10 interfaces/parité | ✅ **clos (16/12)** : I01, I02, I03, I05, I10 mesurés |
 | **I1 — les premiers modules** | trois cas d'usage réels (morpion, maths, traduction honnête) tiennent-ils de bout en bout en console, API et UI ? | I11 cas d'usage pilotes · I04 exécuteur · I07 corpus/sondes | ✅ **clos (16/12)** : I11, I04, I07 mesurés |
 | **I2 — le socle Panini-FS** | un registre d'objets neutres, un dictionnaire versionné et la boucle patch → candidat → module fonctionnent-ils, avec fidélité, déterminisme et traçabilité ? | I06 socle neutre · I08 promotion/versions | ✅ **clos (16/12)** : I06 et I08 mesurés |
-| **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ⚠️ **partiel** : ports + A/B de référence et A/B DRVM réel négatifs ; tête hors DRVM, `torch` absent |
-| **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ⚠️ **partiel** : réseau/sessions/persistance mesurés (sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3) ; FUSE/OntoWave différés |
+| **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ✅ **clos (17/12, négatif écrit)** : `drave-n0` MLP numpy entraîné ; N1/N2 égalité 1,0, N3 0,1667 vs minimax 1,0 ; A/B DRVM réel négatif ; tête hors DRVM, `torch` absent |
+| **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ✅ **clos (17/12)** : FUSE noyau réel, OntoWave-vue, adaptateurs fichiers, comptes/admin, verrou sessions, file durable, mTLS/CRL, parcours intégral |
 
 **Ordre arrêté** : I01 et I02 d'abord (parallèles, sans dépendance), puis I03 et I10 ; I05, I06,
 I07 ensuite ; I08 ; I09 ; I12 en dernier.
@@ -104,10 +105,11 @@ I07 ensuite ; I08 ; I09 ; I12 en dernier.
 
 ## 7. Prochaine action
 
-**Brancher le vrai `drave-n0` dans I09** quand `torch` et un corpus/gold seront disponibles
-(rejouer le même banc A/B, mêmes ports, même règle : le neuronal ne remplace le classique que
-s'il le bat). **I12** (FUSE, OntoWave, réseau) reste différé : seulement sur un usage réel
-mesuré. Le guide d'usage de la console, de l'API et de l'UI est
+**I09 et I12 sont clos au 17/12** : `drave-n0` (MLP numpy entraîné) a été mesuré et le négatif
+est écrit (le classique reste) ; les adaptateurs lourds (fichiers, FUSE noyau, OntoWave-vue,
+file durable, comptes, mTLS/CRL, verrou sessions) sont livrés. Restent optionnels et nommés :
+une tête native **dans** DRVM quand `torch` + B13/T15 existeront, et ACME/certificats publics
+pour TLS. Le guide d'usage de la console, de l'API et de l'UI est
 [`docs/produit/interactions.md`](../produit/interactions.md).
 
 ## Où lire la suite

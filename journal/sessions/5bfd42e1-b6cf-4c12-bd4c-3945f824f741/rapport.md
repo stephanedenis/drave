@@ -7,13 +7,13 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 64.0 h |
+| Durée | 64.1 h |
 | Tours | 10 |
-| Messages | 954 |
-| Appels d'outils | 1092 |
+| Messages | 972 |
+| Appels d'outils | 1104 |
 | Fichiers touchés | 20 |
-| Commandes | 890 |
-| Sous-agents | 13 |
+| Commandes | 897 |
+| Sous-agents | 17 |
 | Commits | 43 |
 | Compactages de contexte | 2 |
 
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*68 appels d'outils.* Actions notables :
+*80 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 49 autres
+- … et 60 autres
 
 **Synthèse produite :**
 
-⏵ Attente (5 min) — point sur les SFT naturels et le décodage structuré
+⏵ Attente (8 min) des SFT naturels 10× et des sous-agents
 
 ## 3. Travail accompli
 
@@ -506,6 +506,10 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - tour 10 — N1 surface fuite et miroir
 - tour 10 — N6.6f preuve moteur et v14
 - tour 10 — Budgets documentaires
+- tour 10 — N6.7 OCR français
+- tour 10 — N2 plongement neuronal
+- tour 10 — Confirmation critère palier 1 v4
+- tour 10 — N6.6f preuve Rust CIC
 
 ### Commandes exécutées (échantillon)
 
@@ -549,7 +553,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 850 autres
+- … et 857 autres
 
 ## 4. Mesures et résultats marquants
 

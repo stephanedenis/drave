@@ -22,7 +22,18 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
-import numpy as np  # noqa: E402
+try:
+    import numpy as np  # noqa: E402
+    NUMPY_DISPONIBLE = True
+except ImportError:  # pragma: no cover — environnement sans numpy
+    np = None  # type: ignore[assignment]
+    NUMPY_DISPONIBLE = False
+
+
+def _exige_numpy() -> None:
+    if np is None:
+        raise Refus("DEPENDANCE_ABSENTE",
+                    "numpy requis pour drave-n0 (modèle numpy entraîné)")
 
 from tools.cas_usage import morpion as MO  # noqa: E402
 from tools.interactions import formats as F  # noqa: E402
@@ -56,6 +67,7 @@ class MLP:
         self.b2: np.ndarray | None = None
         self.epochs_effectifs = 0
     def _mat(self, features: list[dict], vocab: list[str] | None = None) -> np.ndarray:
+        _exige_numpy()
         vocab = self.vocab if vocab is None else vocab
         idx = {w: i for i, w in enumerate(vocab)}
         X = np.zeros((len(features), len(vocab)), dtype=np.float64)
@@ -67,16 +79,19 @@ class MLP:
         return X / np.where(normes > 0, normes, 1.0)
     @staticmethod
     def _softmax(z: np.ndarray) -> np.ndarray:
+        _exige_numpy()
         z = z - z.max(axis=1, keepdims=True)
         e = np.exp(z)
         return e / e.sum(axis=1, keepdims=True)
     def _logits_X(self, X: np.ndarray) -> np.ndarray:
+        _exige_numpy()
         if self.W1 is None or self.b1 is None or self.W2 is None or self.b2 is None:
             raise Refus("PORT_NON_ENTRAINE", "modèle drave-n0 non entraîné")
         return np.tanh(X @ self.W1 + self.b1) @ self.W2 + self.b2
     def fit(self, features: list[dict], labels: list[int],
             dev_features: list[dict] | None = None,
             dev_labels: list[int] | None = None) -> "MLP":
+        _exige_numpy()
         vocab = _vocabulaire(features)
         self.vocab = vocab
         X = self._mat(features, vocab)
@@ -130,11 +145,14 @@ class MLP:
             self.W1, self.b1, self.W2, self.b2 = meilleur
         return self
     def logits(self, features: list[dict]) -> np.ndarray:
+        _exige_numpy()
         return self._logits_X(self._mat(features))
     def predict(self, features: list[dict]) -> list[int]:
+        _exige_numpy()
         return [int(i) for i in np.argmax(self.logits(features), axis=1)]
     def phi(self, corps: dict) -> list[float]:
         """φ(RSN) : activation cachée du MLP sur le **corps seul** (jamais surface/annotation)."""
+        _exige_numpy()
         if self.W1 is None or self.b1 is None:
             raise Refus("PORT_NON_ENTRAINE", "modèle drave-n0 non entraîné")
         X = self._mat([features_texte(aplatir(corps))])
@@ -324,6 +342,7 @@ def _controles_negatifs(feats_train: list[dict], y_train: list[int],
                         feats_test: list[dict], y_test: list[int], n_classes: int,
                         hidden: int, seed: int) -> dict:
     """Étiquettes permutées, corpus permuté (appariement rompu) et unigramme majoritaire."""
+    _exige_numpy()
     rng = np.random.default_rng(seed - 1)
     perm_lab = [int(i) for i in rng.permutation(np.asarray(y_train, dtype=np.int64))]
     m_lab = MLP(n_classes, hidden=hidden, seed=seed).fit(
@@ -353,6 +372,7 @@ def _controles_negatifs(feats_train: list[dict], y_train: list[int],
 
 
 def mesurer(positions: list | None = None) -> dict:
+    _exige_numpy()
     docs = documents_formats(12)
     # Split stratifié disjoint : 8 train / 2 dev / 2 test (les deux classes partout).
     idx_train, idx_dev, idx_test = [0, 1, 2, 3, 6, 7, 8, 9], [4, 10], [5, 11]

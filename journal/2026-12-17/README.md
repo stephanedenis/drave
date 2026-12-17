@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **18 session(s)** · **5 thème(s)**
+**7 commits** · **22 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| attention | 1 | [attention.md](attention.md) |
 | distribue | 1 | [distribue.md](distribue.md) |
 | mesures | 1 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
@@ -25,19 +26,23 @@
 | `117e3ac4-aada-4e6f-b352-977bfcd1b463` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:58 | 0.1 h | [rapport](../sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md) · [digest](../sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/digest.md) |
 | `156d7dd6-3c5a-4342-9437-d37d338a0883` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.3 h | [rapport](../sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/rapport.md) · [digest](../sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md) |
 | `164252ea-4a61-4d01-963c-1df3e7ac16eb` | Tu es un sous-agent du | 2026-12-17 09:08 | 0.3 h | [rapport](../sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/rapport.md) · [digest](../sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/digest.md) |
-| `166a1428-4482-475e-9e2f-c648415348d1` | Tu es un sous-agent du | 2026-12-17 09:11 | 0.2 h | [rapport](../sessions/166a1428-4482-475e-9e2f-c648415348d1/rapport.md) · [digest](../sessions/166a1428-4482-475e-9e2f-c648415348d1/digest.md) |
+| `166a1428-4482-475e-9e2f-c648415348d1` | Tu es un sous-agent du | 2026-12-17 09:11 | 0.3 h | [rapport](../sessions/166a1428-4482-475e-9e2f-c648415348d1/rapport.md) · [digest](../sessions/166a1428-4482-475e-9e2f-c648415348d1/digest.md) |
 | `21d7e728-e57e-4409-b078-eb6cff2243cf` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 09:10 | 0.1 h | [rapport](../sessions/21d7e728-e57e-4409-b078-eb6cff2243cf/rapport.md) · [digest](../sessions/21d7e728-e57e-4409-b078-eb6cff2243cf/digest.md) |
 | `2468e2d5-6f62-431c-996f-09b0e1e24108` | Tu es un sous-agent du | 2026-12-17 09:02 | 0.4 h | [rapport](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md) · [digest](../sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md) |
 | `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.2 h | [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md) |
-| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 64.0 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
+| `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 64.1 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `68236421-06c4-420d-902c-e1d0a2e45c41` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/rapport.md) · [digest](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/digest.md) |
+| `7926e6ec-3c31-4ab9-a1d5-21b51ecefd70` | Tu es un sous-agent du | 2026-12-17 09:27 | 0.2 h | [rapport](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/rapport.md) · [digest](../sessions/7926e6ec-3c31-4ab9-a1d5-21b51ecefd70/digest.md) |
 | `7a21fee0-62a2-4d87-b59c-8e37f2790ce7` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/rapport.md) · [digest](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md) |
 | `8a3185ce-70f6-41e2-990b-15b2e08687eb` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 09:12 | 0.1 h | [rapport](../sessions/8a3185ce-70f6-41e2-990b-15b2e08687eb/rapport.md) · [digest](../sessions/8a3185ce-70f6-41e2-990b-15b2e08687eb/digest.md) |
 | `8bbd2363-8c5f-431c-907d-1f7ce98a3f31` | Tu es un sous-agent du | 2026-12-17 09:11 | 0.2 h | [rapport](../sessions/8bbd2363-8c5f-431c-907d-1f7ce98a3f31/rapport.md) · [digest](../sessions/8bbd2363-8c5f-431c-907d-1f7ce98a3f31/digest.md) |
+| `8bc9d9b6-4494-48ab-8c5a-b299153a0bc8` | Tu es un sous-agent du | 2026-12-17 09:28 | 0.2 h | [rapport](../sessions/8bc9d9b6-4494-48ab-8c5a-b299153a0bc8/rapport.md) · [digest](../sessions/8bc9d9b6-4494-48ab-8c5a-b299153a0bc8/digest.md) |
 | `977989e2-c2f7-4e05-b77e-11e6678e8d35` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md) · [digest](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md) |
+| `a06be6ba-c1cb-428d-b55a-cd0a8e045b99` | Tu es un sous-agent du | 2026-12-17 09:30 | 0.0 h | [rapport](../sessions/a06be6ba-c1cb-428d-b55a-cd0a8e045b99/rapport.md) · [digest](../sessions/a06be6ba-c1cb-428d-b55a-cd0a8e045b99/digest.md) |
 | `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md) · [digest](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md) |
+| `c291af5e-c20f-4639-914a-f93b30f455f2` | Tu es un sous-agent du | 2026-12-17 09:27 | 0.2 h | [rapport](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/rapport.md) · [digest](../sessions/c291af5e-c20f-4639-914a-f93b30f455f2/digest.md) |
 | `c60e5e33-08b7-4694-a05b-66ab729c03ce` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 09:07 | 0.2 h | [rapport](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/rapport.md) · [digest](../sessions/c60e5e33-08b7-4694-a05b-66ab729c03ce/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 25.7 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 25.9 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `ece498cf-8e90-4e30-945c-a81260470467` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -50,6 +55,7 @@
 | 09:01 | `7137e611d` | Programme I — 17/12 A303 : comptes persistants atomiques 0600 (PBKDF2 salé, rôles/permissions, admin CLI+HTTP, --comptes-fichier/DRAVE_COMPTES, non-élévation, compat jetons) — 14 tests |
 | 09:08 | `adcd28cd2` | Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests) |
 | 09:19 | `bdbcf385a` | Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I12 mTLS/comptes/adaptateurs/file/sessions (1 test, 2,26 s) |
+| 09:24 | `f26b560b3` | Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests) |
 
 ## Le récit de la journée (écrit à la main)
 

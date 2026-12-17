@@ -7,12 +7,12 @@
 | Identifiant | `166a1428-4482-475e-9e2f-c648415348d1` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 09:11 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 44 |
-| Appels d'outils | 56 |
+| Messages | 47 |
+| Appels d'outils | 59 |
 | Fichiers touchés | 2 |
-| Commandes | 46 |
+| Commandes | 48 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [3063 caractères tronqués]
 
-*56 appels d'outils.* Actions notables :
+*59 appels d'outils.* Actions notables :
 
 - bash — Measure document word counts
 - read
@@ -41,11 +41,41 @@
 - bash — Find agent-local documentation coverage
 - bash — Locate existing coverage of measured resource details
 - bash — Read mission and relations docs for philosophy coverage
-- … et 36 autres
+- … et 38 autres
 
 **Synthèse produite :**
 
-⏵ Relance la validation finale des portes et compteurs
+⏵ Bilan final des réductions et validations
+
+\## Mots avant → après
+
+| fichier | avant | après | budget / cible |
+|---|---:|---:|---|
+| `reports/README.md` | 4758 | **2693** | ≤ 2800 (idéal 2500–2700) ✅ |
+| `docs/README.md` | 1087 | **956** | ≤ 1000 (idéal ≤960) ✅ |
+| `docs/theorie/carte.md` | 1117 | **1060** | ≤ 1100 (idéal ≤1060) ✅ |
+| `docs/methode/ressources.md` | 1196 | **946** | ≤ 1000 (idéal 900–950) ✅ |
+| `docs/methode/continuite.md` | 1158 | **947** | cible ≤ 950 ✅ |
+| `docs/methode/contexte.md` | 1010 | **934** | cible ≤ 950 ✅ |
+
+**T0 résiduel (en-cours inchangé)** : AGENTS 1178 + en-cours 1997 + max `docs/methode/*.md` 947 (`continuite.md`) = **4122 mots** > 4000.
+Somme AGENTS + en-cours + `ressources.md` = **4121 mots**.
+Seuil pour que le main fasse passer T0 ≤ 4000 : **en-cours ≤ 1875 mots** (le plancher du max `methode` est 886, `chantier-autonome.md`, non autorisé).
+
+\## Condensations et regroupements
+
+- **`reports/README.md`** : en-tête, navigation, hub `07-mesures-couche-commune.md` (168 mesures/10 parties) et `INDEX.md` conservés. Le tableau des fiches passe de **245 à 88 lignes** condensées, incluant toutes les fiches récentes et les quatre entrées N/N1 neural (`rapport-modele-natif-3-niveaux.md`, `rapport-n1-surface.md`, `rapport-n1-neural.md`, `rapport-n1-neural-naturel.md`). Les autres fiches sont regroupées en **8 familles** (bilans, produit B13, pensée/L, audits/cache/outillage, coordination/états, N2 PPL, Panini/atomes/CIC, OCR/corpus/DRVM) renvoyant vers `INDEX.md`. La section « données brutes » et ses liens JSON sont conservés.
+- **`docs/README.md` / `docs/theorie/carte.md`** : libellés et verdicts resserrés, tous les liens et chiffres clés conservés.
+- **`docs/methode/ressources.md`** : règles et commandes critiques conservées ; détails déjà couverts par `plan-travail.md` § 10, `llm-externe.md`, `plans-tarif.md`, `rapport-deepseek.md`, `mission.md`, `roadmap.md`, avec lien ajouté vers `rapport-semantique.md` pour les mesures du protocole.
+- **`continuite.md` / `contexte.md`** : condensations internes ; contrat de prompt (7 points), rapport 10 lignes, discipline `en-cours` (11 règles) et protocole de chargement (7 étapes) intégralement conservés.
+
+\## Validations
+
+- `python3 tools/verifier_liens.py` : ✅ 6497 liens relatifs résolvent.
+- `bash tools/porte-tableaux.sh` : ✅ 2394 fichiers, tableaux et liens valides, page vivante datée du dernier commit.
+- `bash tools/porte-document.sh` : ✅ porte document verte.
+- `python3 tools/revue_doc
+… [517 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -98,7 +128,7 @@
 - **T1** Recount continuite sections
 - **T1** View current continuite.md
 - **T1** Trim continuite.md to target under 950
-- … et 6 autres
+- … et 8 autres
 
 ## 4. Mesures et résultats marquants
 

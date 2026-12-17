@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-17, 09 h 25 HNE (**programme I** 10 mesurées + I09/I12 partiels + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 111 f. / 1 591 JSON**)**
+**Mis à jour : 2026-12-17, 09 h 35 HNE (**programme I** 12 mesurées (I09/I12 clos 17/12) + A3/A4 ; **N1 neural q28** 100 % aléatoire / 99,28 % lexical ; **naturel** F1 0,295/0,395, critère non atteint ; N1 réel 28/64 ; N6.6f 11 cas ; critère v3 2/3 ; N4.9 35/40 ; N2 2,6835 ; **1 117 f. / 1 594 JSON**)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -40,9 +40,9 @@
 - **Ambition** : formats et actions = surfaces comme les langues.
 - **Stratégie** : classique, zéro dépendance ; Panini-FS = socle neutre ; natif après corpus/A-B.
 - **Objectif final** : I0–I3 livrés et mesurés.
-- **Ce qu'elle fait** : I01–I08, I10, I11 mesurés ; I09/I12 partiels ; A301b–A309 (drave-n0, verrou, comptes, adaptateurs, file, mTLS, FUSE noyau) ; [synthèse vague 2](../../reports/rapport-vague2-programme-i.md).
+- **Ce qu'elle fait** : I01–I12 clos/mesurés (I09 négatif drave-n0, I12 adaptateurs/FUSE) ; A301b–A309 ; [journée 17/12](../../reports/rapport-journee-17-12.md) · [synthèse vague 2](../../reports/rapport-vague2-programme-i.md).
 - **Ce que font les autres** : `5bfd42e1` poursuit N2/N4/N6.6f et FPGA.
-- **Prochaine action** : clôturer I09 (drave-n0), FUSE bloqué nommé, finitions et clôture 17 h.
+- **Prochaine action** : clôture 17/12 faite ; optionnel : tête DRVM (`torch`/B13-T15), ACME ; suite A/N/B/R.
 - **Bloquants** : aucun (B13 gold de pensée T15 pour I09, Panini-FS Q9 pour I12).
 - **Journal** : [la session](../../journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/).
 
@@ -62,7 +62,7 @@
 
 ## Ce qui est en cours
 
-**Programme I — les interactions (17/12).** 10 mesurées + I09/I12 partiels : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
+**Programme I — les interactions (17/12).** 12 mesurées (I09/I12 clos 17/12) : I01 [144/144](../../reports/rapport-i01-formats.md) · I02 [12/12, 8/8](../../reports/rapport-i02-actions.md) · I03 [36](../../reports/rapport-i03-interaction.md) · I05 [9/9](../../reports/rapport-i05-modules.md) · I10 [12/12, 15/15](../../reports/rapport-i10-interfaces.md) · I11 [12/12](../../reports/rapport-i11-cas-usage.md) · I04 [10/10](../../reports/rapport-i04-executeur.md) · I06 [10/10](../../reports/rapport-i06-socle.md) · I07 [12/12](../../reports/rapport-i07-corpus-interactions.md) · I08 [4→1, 8/8](../../reports/rapport-i08-promotion.md) · I09 [partiel](../../reports/rapport-i09-natifs-multisurfaces.md) · I12 [partiel](../../reports/rapport-i12-adaptateurs.md) · A3 [60/5](../../reports/rapport-i07-robustesse.md) · A4 [27/27](../../reports/rapport-i10b-parite-etendue.md).
 
 **Modèle natif à 3 niveaux (15/12).** N1/N2/N3 fonctionnels : 22/22, porte 99, miroir réel 28/64 ([fiche](../../reports/rapport-modele-natif-3-niveaux.md)).
 
@@ -107,8 +107,8 @@
 |---|---|---|
 | portes | **112** (dont les portes I01–I12 + robustesse I07 + parité I10b 16/12) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **1111** / **1591** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **155** (hors archive et README) | `docs/**/*.md` |
+| fichiers / JSON de résultats | **1117** / **1594** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **156** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
 | dernière passe | **16/12 02 h 27** : passe complète **99/99**, 2 rouges **tolérées** (`indice` 851 s, `melange` 104 s), `porte-tableaux` (page datée du 15/12) **corrigée au 16/12** et rejouée verte ; `porte-trois-niveaux` verte dans la passe | `work/portes/nuit-1612/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |

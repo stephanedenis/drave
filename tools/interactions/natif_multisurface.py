@@ -34,7 +34,18 @@ RACINE = pathlib.Path(__file__).resolve().parents[2]
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
 
-import numpy as np  # noqa: E402
+try:
+    import numpy as np  # noqa: E402
+    NUMPY_DISPONIBLE = True
+except ImportError:  # pragma: no cover — environnement sans numpy
+    np = None  # type: ignore[assignment]
+    NUMPY_DISPONIBLE = False
+
+
+def _exige_numpy() -> None:
+    if np is None:
+        raise Refus("DEPENDANCE_ABSENTE",
+                    "numpy requis pour les ports natifs (drave-n0/DRVM)")
 
 from tools.interactions import drave_n0 as D0  # noqa: E402
 from tools.interactions import formats as F  # noqa: E402
@@ -75,6 +86,7 @@ def _vocabulaire(exemples: list[dict]) -> list[str]:
 
 
 def _vecteurs(exemples: list[dict], vocab: list[str]) -> np.ndarray:
+    _exige_numpy()
     index = {w: i for i, w in enumerate(vocab)}
     X = np.zeros((len(exemples), len(vocab)), dtype=np.float64)
     for i, f in enumerate(exemples):
@@ -88,6 +100,7 @@ class SoftmaxNumpy:
     """Une couche softmax (port neuronal de référence), entraînée par gradient, déterministe."""
 
     def __init__(self, n_classes: int, seed: int = 0) -> None:
+        _exige_numpy()
         self.n_classes = n_classes
         self.rng = np.random.default_rng(int(seed))
         self.W: np.ndarray | None = None
@@ -96,6 +109,7 @@ class SoftmaxNumpy:
 
     def fit(self, features: list[dict], labels: list[int], epochs: int = 200,
             lr: float = 0.5) -> "SoftmaxNumpy":
+        _exige_numpy()
         self.vocab = _vocabulaire(features)
         X = _vecteurs(features, self.vocab)
         y = np.asarray(labels, dtype=np.int64)
@@ -114,16 +128,19 @@ class SoftmaxNumpy:
         return self
 
     def logits(self, features: list[dict]) -> np.ndarray:
+        _exige_numpy()
         if self.W is None or self.b is None:
             raise Refus("PORT_NON_ENTRAINE", "modèle non entraîné")
         X = _vecteurs(features, self.vocab)
         return X @ self.W + self.b
 
     def predict(self, features: list[dict]) -> list[int]:
+        _exige_numpy()
         return [int(i) for i in np.argmax(self.logits(features), axis=1)]
 
     def phi(self, corps: dict) -> list[float]:
         """φ(RSN) : vecteur sac-de-mots du **corps seul** (jamais la surface ni l'annotation)."""
+        _exige_numpy()
         f = features_texte(aplatir(corps))
         v = _vecteurs([f], self.vocab)[0]
         norme = float(np.linalg.norm(v))
@@ -339,6 +356,7 @@ def _ab(nom: str, classique: float, neuronal: float, n: int, epsilon: float = 1e
 
 
 def mesurer() -> dict:
+    _exige_numpy()
     docs = documents_formats(12)
     train_docs, test_docs = docs[:8], docs[8:]
     # N1 : surface → format (3 classes), 24 train / 12 test

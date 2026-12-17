@@ -908,3 +908,325 @@ started background job bash-1344
 … [125 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Contrôles négatifs (attendus permutés, recopie) et vérification croisée eval_consignes
+
+- **bash** `{"command": "cat > work/n4-analogie/controle_negatif.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Contrôles négatifs locaux sur les JSON d'évaluation N4.9/N4.10 :\n- attendus permutés (rotation +1 dans chaque jeu) : un bon score doit être ~0 ;\n- taux de recopie de l'entrée sur tenues_mots_tenus (N4.10 … [2314 caractères tronqués]`
+
+  ```
+modèles: 9 | exact_attendu_permute total: 122 | exact_attendu_aleatoire total: 27
+q28_n410_analogieA tenues_mots_tenus: {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_attendu_permute': 1, 'prefixe_attendu_permute': 1, 'exact_attendu_aleatoire': 1, 'recopie_entree': 17}
+q28_n410_analogieB tenues_mots_tenus: {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_attendu_permute': 0, 'prefixe_attendu_permute': 0, 'exact_attendu_aleatoire': 1, 'recopie_entree': 14}
+---
+-rw-r--r--. 1 stephane stephane       310 17 déc 09:16 eval-q28_analogie1600.log
+-rw-r--r--. 1 stephane stephane     49635 17 déc 09:14 eval-q28_analogie400.json
+-rw-r--r--. 1 stephane stephane       310 17 déc 09:14 eval-q28_analogie400.log
+-rw-r--r--. 1 stephane stephane     49587 17 déc 09:15 eval-q28_analogie800.json
+-rw-r--r--. 1 stephane stephane       310 17 déc 09:15 eval-q28_analogie800.log
+-rw-r--r--. 1 stephane stephane     49808 17 déc 09:20 eval-q28_n410_analogieA.json
+-rw-r--r--. 1 stephane stephane       305 17 déc 09:20 eval-q28_n410_analogieA.log
+-rw-r--r--. 1 stephane stephane     49757 17 déc 09:22 eval-q28_n410_analogieB.json
+-rw-r--r--. 1 stephane stephane       305 17 déc 09:22 eval-q28_n410_ana
+… [1038 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"work/n4-analogie/controle_negatif.py\")\ns=p.read_text()\ns=s.replace('''        r_rot = [det[(i+1) % len(det)][\"attendu\"] for i in range(len(det))]\n        rng = random.Random(0)\n        r_rand = [rng.choice([x[\"attendu\"] for x  … [2296 caractères tronqués]`
+
+  ```
+modèles: 9 | exact_faux_attendu total: 112 | exact_attendu_aleatoire total: 3
+q28_n410_analogieA tenues_mots_tenus: {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_faux_attendu': 1, 'prefixe_faux_attendu': 1, 'exact_attendu_aleatoire': 1, 'recopie_entree': 17}
+q28_n410_analogieB tenues_mots_tenus: {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_faux_attendu': 0, 'prefixe_faux_attendu': 0, 'exact_attendu_aleatoire': 0, 'recopie_entree': 14}
+  ```
+
+- **job_output** `{"job_id": "bash-1344", "wait": false}`
+
+  ```
+=== train 34M 2026-12-17 09:23:34 ===
+train code 0 2026-12-17 09:24:31
+pas 100 · perte 0.5536
+pas 200 · perte 0.3173
+pas 300 · perte 0.1056
+pas 400 · perte 0.0901
+pas 500 · perte 0.0028
+pas 600 · perte 0.0056
+pas 700 · perte 0.0064
+pas 800 · perte 0.0041
+{
+ "sortie": "work/n4-analogie/ref34m-analogie800.pt",
+ "pas": 800,
+ "paires": 882,
+ "terminateur": true
+}
+[status: running]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nc=json.load(open(\"work/n4-analogie/controles_negatifs.json\"))\nfor m,games in c.items():\n    for g,v in games.items():\n        if v[\"exact_faux_attendu\"] or v[\"exact_attendu_aleatoire\"]:\n            print(m,g,v)\nEOF\necho ---; python3 - <<'EOF'\ … [306 caractères tronqués]`
+
+  ```
+q28_analogie1200 vues_mots_vus {'n': 98, 'exact_reel': 89, 'prefixe_reel': 92, 'exact_faux_attendu': 3, 'prefixe_faux_attendu': 3, 'exact_attendu_aleatoire': 0}
+q28_analogie400 tenues_mots_vus {'n': 98, 'exact_reel': 94, 'prefixe_reel': 95, 'exact_faux_attendu': 1, 'prefixe_faux_attendu': 1, 'exact_attendu_aleatoire': 0}
+q28_n410_analogieA val40 {'n': 40, 'exact_reel': 18, 'prefixe_reel': 18, 'exact_faux_attendu': 0, 'prefixe_faux_attendu': 0, 'exact_attendu_aleatoire': 1}
+q28_n410_analogieA tenues_mots_tenus {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_faux_attendu': 1, 'prefixe_faux_attendu': 1, 'exact_attendu_aleatoire': 1, 'recopie_entree': 17}
+q28_n410_analogieA tenues_mots_vus {'n': 98, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_faux_attendu': 48, 'prefixe_faux_attendu': 48, 'exact_attendu_aleatoire': 0}
+q28_n410_analogieB val40 {'n': 40, 'exact_reel': 18, 'prefixe_reel': 18, 'exact_faux_attendu': 0, 'prefixe_faux_attendu': 0, 'exact_attendu_aleatoire': 1}
+q28_n410_analogieB tenues_mots_vus {'n': 98, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_faux_attendu': 49, 'prefixe_faux_attendu': 49, 'exact_attendu_aleatoire': 0}
+q28_sft_regles23 tenues_mots_tenus {'n': 20, 'exac
+… [1730 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"work/n4-analogie/controle_negatif.py\")\ns=p.read_text()\nold='''        # Faux attendu : attendu du suivant (rotation) qui diffère du vrai attendu.\n        r_faux = []\n        for i in range(len(det)):\n            j = (i + 1) % len … [2789 caractères tronqués]`
+
+  ```
+modèles: 10 | exact_attendu_mot_permute total: 0 | exact_attendu_aleatoire total: 3
+q28_n410_analogieA tenues_mots_tenus: {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_attendu_mot_permute': 0, 'prefixe_attendu_mot_permute': 0, 'exact_attendu_aleatoire': 1, 'recopie_entree': 17}
+q28_n410_analogieB tenues_mots_tenus: {'n': 20, 'exact_reel': 0, 'prefixe_reel': 0, 'exact_attendu_mot_permute': 0, 'prefixe_attendu_mot_permute': 0, 'exact_attendu_aleatoire': 0, 'recopie_entree': 14}
+  ```
+
+- **job_output** `{"job_id": "bash-1344", "wait": true, "timeout_ms": 120000}`
+
+  ```
+eval code 0 2026-12-17 09:24:53
+[val40] préfixe 33/40 · exact 31/40
+[train40] préfixe 40/40 · exact 39/40
+[inedites] préfixe 9/20 · exact 3/20
+[vues_mots_tenus] préfixe 19/20 · exact 19/20
+[tenues_mots_tenus] préfixe 14/20 · exact 12/20
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1344 (bash: cat > work/n4-analogie/chaine_34m.sh <<'EOF'
+#!/bin/bash
+# Contrôle capacité 34 M : même corpus analogie N4.9 (882 paires), 800 pas, GPU1.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=1
+D=work/n4-sft-142m
+OUT=work/n4-analogie
+echo "=== train 34M $(date '+%F %T') ==="
+~/gpu-env/bin/python tools/sft_natif.py --init work/n2ac/mix1024-60k.pt \
+  --data "$OUT/consignes_train_analogie_regen.jsonl" \
+  --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur \
+  --sortie "$OUT/ref34m-analogie800.pt" > "$OUT/sft-ref34m-analogie800.log" 2>&1
+echo "train code $? $(date '+%F %T')"
+tail -14 "$OUT/sft-ref34m-analogie800.log"
+~/gpu-env/bin/python "$D/eval_split.py" --modele "$OUT/ref34m-analogie800.pt" --device cuda \
+  --jeu val40=data/consignes_val.jsonl \
+  --jeu train40="$OUT/consignes_train_echantillon40.jsonl" \
+  --jeu inedites="$D/consignes_inedites.jsonl" \
+  --jeu vues_mots_tenus="$D/eval_regles_vues_mots_tenus.jsonl" \
+  --jeu tenues_mots_tenus="$D/eval_regles_tenues_mots_tenus.jsonl" \
+  --sortie "$OUT/eval-ref34m_analogie800.json" > "$OUT/eval-ref34m_analogie800.log" 2>&1
+echo "eval code $? $(date '+%F %T')"
+cat "$OUT/eval-ref34m_analogie800.log"
+EOF
+chmod +x work/n4-analogie/chaine_34m.sh
+bash work/n4-analogie/chaine_34m.sh) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vérification croisée eval_consignes et analyse du contrôle 34 M
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python work/n4-sft-142m/eval_consignes.py --modele work/n4-sft-142m/q28-analogie800.pt --device cuda --inedites work/n4-sft-142m/consignes_inedites.jsonl --sortie work/n4-analogie/eva … [117 caractères tronqués]`
+
+  ```
+[eval] tenus : préfixe 35/40 · exact 35/40
+[eval] vus_echantillon : préfixe 40/40 · exact 40/40
+[eval] inedites : préfixe 10/20 · exact 9/20
+écrit : work/n4-analogie/eval_consignes_analogie800.json
+  tenus: préfixe 35/40 · exact 35/40
+  vus_echantillon: préfixe 40/40 · exact 40/40
+  inedites: préfixe 10/20 · exact 9/20
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport json\nd=json.load(open(\"work/n4-analogie/eval-ref34m_analogie800.json\"))\nprint(\"34M inedites:\")\nfor x in d[\"jeux\"][\"inedites\"][\"details\"]:\n    print(\" \",x[\"q\"],\"=>\",repr(x[\"obtenu\"]),x[\"prefixe\"],x[\"exact\"])\nprint(\"34M tenues fails:\" … [762 caractères tronqués]`
+
+  ```
+34M inedites:
+  Mets entre crochets : canard => 'canard Canard' False False
+  Écris trois fois : canard => 'canard canard canard canard can' True False
+  Mets entre crochets : lait => 'ches (che)' False False
+  Écris trois fois : lait => 'lait lait lait' True True
+  Mets entre crochets : mouton => 'cheton mouton' False False
+  Écris trois fois : mouton => 'mouton mouton mouton' True True
+  Mets entre crochets : frère => 'cre frère}' False False
+  Écris trois fois : frère => 'frère frère frère frère' True False
+  Mets entre crochets : pain => 'pain pain' False False
+  Écris trois fois : pain => 'pain pain pain' True True
+  Mets entre crochets : route => 'choute route route route' False False
+  Écris trois fois : route => 'route route route route' True False
+  Mets entre crochets : fleur => 'fleur fleur' False False
+  Écris trois fois : fleur => 'fleur fleur fleur fleur fleur' True False
+  Mets entre crochets : maison => 'chaison' False False
+  Écris trois fois : maison => 'maison maison maison maison' True False
+  Mets entre crochets : fenêtre => 'fenêtre' False False
+  Écris trois fois : fenêtre => 'enêtre fenêtre' False False
+  Mets entre crochets : arbre => 'arbre chre che ch' Fa
+… [733 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date -I; echo ---; python3 - <<'EOF'\nimport json, pathlib\nmodels=[\n (\"base_q28\",\"eval-base_q28.json\"),\n (\"q28_sft_termin\",\"eval-q28_sft_termin.json\"),\n (\"q28_sft_regles23\",\"eval-q28_sft_regles23.json\"),\n (\"q28_analogie400\",\"eval-q28_analogie400.json\"),\n (\"q28_ana … [2109 caractères tronqués]`
+
+  ```
+2026-12-17
+---
+| modèle | val40 | train40 | inedites | vues_mots_tenus | tenues_mots_tenus | vues_mots_vus | tenues_mots_vus |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base_q28 | 0/40 · 0/40 | 0/40 · 0/40 | 0/20 · 0/20 | 0/20 · 0/20 | 0/20 · 0/20 | 0/98 · 0/98 | 0/98 · 0/98 |
+| q28_sft_termin | 35/40 · 35/40 | 40/40 · 40/40 | 0/20 · 0/20 | 19/20 · 19/20 | 16/20 · 16/20 | 98/98 · 98/98 | 98/98 · 98/98 |
+| q28_sft_regles23 | 20/40 · 20/40 | 27/40 · 27/40 | 0/20 · 0/20 | 20/20 · 20/20 | 0/20 · 0/20 | 98/98 · 98/98 | 0/98 · 0/98 |
+| q28_analogie400 | 35/40 · 35/40 | 40/40 · 39/40 | 10/20 · 7/20 | 20/20 · 20/20 | 15/20 · 15/20 | 97/98 · 95/98 | 95/98 · 94/98 |
+| q28_analogie800 | 35/40 · 35/40 | 40/40 · 40/40 | 10/20 · 9/20 | 20/20 · 20/20 | 15/20 · 15/20 | 98/98 · 97/98 | 96/98 · 96/98 |
+| q28_analogie1200 | 35/40 · 35/40 | 39/40 · 37/40 | 3/20 · 3/20 | 18/20 · 18/20 | 17/20 · 17/20 | 92/98 · 89/98 | 97/98 · 97/98 |
+| q28_analogie1600 | 33/40 · 33/40 | 40/40 · 40/40 | 10/20 · 6/20 | 19/20 · 19/20 | 14/20 · 14/20 | 98/98 · 98/98 | 98/98 · 98/98 |
+| q28_n410_analogieA | 18/40 · 18/40 | 27/40 · 27/40 | 0/20 · 0/20 | 18/20 · 18/20 | 0/20 · 0/20 | 98/98 · 98/98 | 0/98 · 0/98 |
+| q28_n410_
+… [1447 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Assemblage du JSON de résultats et rédaction du rapport
+
+- **bash** `{"command": "cat > work/n4-analogie/assembler_resultats.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"Assemble reports/resultats-n4-regles-analogues.json depuis work/n4-analogie/.\"\"\"\nimport hashlib, json, pathlib\nR = pathlib.Path(\".\")\nOUT = R / \"work/n4-analogie\"\nMODELES = [\n    (\"base_q28\ … [8213 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-analogie/assembler_resultats.py", line 41, in <module>
+    "base_q28_zero": all(v["exact_reel"] == 0 for v in res["base_q28"]["jeux"].values()),
+                     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-analogie/assembler_resultats.py", line 41, in <genexpr>
+    "base_q28_zero": all(v["exact_reel"] == 0 for v in res["base_q28"]["jeux"].values()),
+                         ~^^^^^^^^^^^^^^
+KeyError: 'exact_reel'
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: 'reports/resultats-n4-regles-analogues.json'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"work/n4-analogie/assembler_resultats.py\")\ns=p.read_text().replace('all(v[\"exact_reel\"] == 0 for v in res[\"base_q28\"][\"jeux\"].values())','all(v[\"exact_n\"] == 0 for v in res[\"base_q28\"][\"jeux\"].values())')\np.write_text(s)\ … [716 caractères tronqués]`
+
+  ```
+écrit reports/resultats-n4-regles-analogues.json | résultats: 10 modèles | contrôles: 3164 prédictions
+q28_analogie400 {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 10, 'exact_n': 7}}
+q28_analogie800 {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 10, 'exact_n': 9}}
+q28_analogie1200 {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 3, 'exact_n': 3}}
+q28_analogie1600 {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 10, 'exact_n': 6}}
+ref34m_analogie800 {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 9, 'exact_n': 3}}
+q28_n410_analogieA {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}}
+q28_n410_analogieB {'crochets': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}, 'trois_fois': {'n': 10, 'prefixe_n': 0, 'exact_n': 0}}
+controls 0 0 3 3164
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-9-regles-analogues.md", "content": "# N4.9 — règles analogues : **9/20 exact sur règles inédites** (0/10 crochets, 9/10 trois_fois) contre 0/20 avant ; N4.10 analogie de casse : **0/20** (négatif)\n\n> **Ligne de roadm … [13521 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-9-regles-analogues.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifications finales (tests, JSON, liens) et clôture
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-n4-9-regles-analogues.md\")\ns=p.read_text().replace(\"**0 exact et 0 préfixe** sur les 10 modèles × 7 jeux (3 164 prédictions).\",\"**0 exact et 0 préfixe** sur les 10 modèles × 7 jeux (34 M : 5 jeux), soit 3 164 prédi … [1510 caractères tronqués]`
+
+  ```
+JSON OK: drave.n4-9-regles-analogues | modèles: 10 | contrôles mot permuté: 0
+liens: 9 | manquants: []
+tools/generer_consignes_analogie.py True
+tools/tests/test_consignes_analogie.py True
+reports/rapport-n4-9-regles-analogues.md True
+reports/resultats-n4-regles-analogues.json True
+work/n4-analogie/consignes_train_analogie_regen.jsonl True
+work/n4-analogie/q28-n410-analogieA.pt True
+work/n4-analogie/q28-n410-analogieB.pt True
+---
+?? reports/rapport-n4-9-regles-analogues.md
+?? reports/resultats-n4-regles-analogues.json
+?? tools/generer_consignes_analogie.py
+?? tools/tests/test_consignes_analogie.py
+---
+ M AGENTS.md
+ M reports/README.md
+[stderr]
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 0.168s
+
+OK
+  ```
+
+- **job_list** `{}`
+
+  ```
+bash-1184 [bash] completed — python3 - <<'EOF'
+import json, random, itertools
+rows=[json.loads(l) for l in open("work/n4-sft-142m/consignes_train_analogie.jsonl")]
+target=[(r["q"],r["r"],r["regle"]) for r in rows]
+words=sorted({q.split(" : ",1)[1].lower() for q in json.loads(open("data/consignes_train.jsonl").readline())["q"]} ) if False else None
+allw=sorted({json.loads(l)["q"].split(" : ",1)[1].lower() for l in open("data/consignes_train.jsonl")})
+print("words",len(allw))
+RULES=["repete","maj","min","deux","parentheses","guillemets","accolades","quatre","cinq"]
+def make_q(reg,w):
+    if reg=="repete": return "Répète", w, w
+    if reg=="maj": return "Mets en majuscules", w, w.upper()
+    if reg=="min": return "Mets en minuscules", w, w.lower()
+    if reg=="deux": return "Écris deux fois", w, " ".join([w,w])
+    if reg=="parentheses": return "Mets entre parenthèses", w, f"({w})"
+    if reg=="guillemets": return "Mets entre guillemets", w, f"« {w} »"
+    if reg=="accolades": return "Mets entre accolades", w, "{"+w+"}"
+    if reg=="quatre": return "Écris quatre fois", w, " ".join([w]*4)
+    if reg=="cinq": return "Écris cinq fois", w, " ".join([w]*5)
+def build(rule_order, form_order,
+… [3612 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "Terminé (mission N4.9 analogie + N4.10 analogie de casse). Aucun git add/commit/push, aucun fichier interdit modifié, aucun processus tué.\n\nFichiers créés :\n- tools/generer_consignes_analogie.py (pur/déterministe, --sortie ; 9 règle … [2750 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison finale
+
+Terminé. Aucun fichier interdit modifié, aucun git add/commit/push, aucun processus tué.
+
+**Fichiers créés**
+- `tools/generer_consignes_analogie.py` (pur, déterministe, `--sortie`, 9 règles × 49 mots × 2 casses = 882, exclut `crochets`/`trois_fois`)
+- `tools/tests/test_consignes_analogie.py` (5 tests OK)
+- `reports/rapport-n4-9-regles-analogues.md` et `reports/resultats-n4-regles-analogues.json`
+- `work/n4-analogie/` : corpus régénéré, train40, corpus N4.10 A/B, modèles, JSON/logs d'éval, scripts et contrôles
+
+**Régénération** : multiset `(q, r, regle)` identique aux 882 paires historiques ; ordre des lignes différent (mélange graine 0 vs ordre historique non retrouvé), écart documenté.
+
+**Table 0-shot (préfixe · exact)**
+| modèle | val40 | train40 | inédites | vues/tenus | tenues/tenus | vues/vus | tenues/vus |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base q28 | 0/40 | 0/40 | 0/20 | 0/20 | 0/20 | 0/98 | 0/98 |
+| sft-termin | 35/40 | 40/40 | 0/20 | 19/20 | 16/20 | 98/98 | 98/98 |
+| sft-regles23 | 20/40 | 27/40 | 0/20 | 20/20 | 0/20 | 98/98 | 0/98 |
+| analogie400 | 35/40 | 40/40·39 | 10/20·7 | 20/20 | 15/20 | 97/98·95 | 95/98·94 |
+| analogie800 | 35/40 | 40/40 | 10/20·9 | 20/20 | 15/20 | 98/98·97 | 96/98·96 |
+| analogie1200 | 35/40 | 39/40·37 | 3/20·3 | 18/20 | 17/20 | 92/98·89 | 97/98 |
+| analogie1600 | 33/40 | 40/40 | 10/20·6 | 19/20 | 14/20 | 98/98 | 98/98 |
+| 34 M analogie800 | 33/40·31 | 40/40·39 | 9/20·3 | 19/20 | 14/20·12 | — | — |
+
+`analogie800` 9/20 exact = **0/10 crochets + 9/10 trois_fois** (10/10 préfixe) : gain porté par la famille « Écris N fois ». Croisement `eval_consignes.py` identique (35/40, 40/40, 10/20 préf · 9/20 exact). Contrôles : base 0 partout, faux attendu mot permuté 0/3164, faux attendu aléatoire 3/3164 (collisions de recopie).
+
+**Test N4.10 (2 runs, 800 pas lr1e-4 terminateur, 1176 paires, sans « majuscules/minuscules »)**
+- Variante A (« Écris en capitales » / « Écris en bas de casse ») : **0/20** tenues/mots tenus, **0/98** tenues/mots vus, vues/mots tenus 18/20, recopie entrée 17/20.
+- Variante B (« Mets en capitales » / « Mets en bas de casse ») : **0/20**, **0/98**, 18/20, recopie 14/20.
+- **Négatif net** : l'analogie de casse ne débloque pas les tournures exactes tenues (vs sft-regles23 0/20, sft-termin 16/20 règle vue).
+
+**Limites** : 9/20 agrège deux règles très inégales ; petits jeux (20), une graine/lr, instabilité (analogie1200 à 3/20) ; ordre du corpus régénéré différent ; N4.10 seulement 2 variantes analogiques ; contrôle 34 M unique (3/20 exact, 9/20 préfixe). Blocages : aucun.
+

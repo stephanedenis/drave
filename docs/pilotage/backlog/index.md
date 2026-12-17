@@ -112,10 +112,10 @@ remplace ni A, ni B, ni N, ni R.
 | I06 | [Socle sémantique neutre (Panini-FS)](I06-socle-semantique.md) | mesurée | P1 | I05 | I2.1 |
 | I07 | [Corpus et sondes multi-formats / actions](I07-corpus-sondes.md) | mesurée | P1 | I01, I02 | I1.3 |
 | I08 | [Promotion par le fait, domaines `D` et versions](I08-promotion.md) | mesurée | P2 | I05, I06, I07 | I2.2 |
-| I09 | [Ports natifs multi-surfaces et A/B](I09-natifs-multisurfaces.md) | partiel | P2 | I07, I08, N1 | I3.1 |
+| I09 | [Ports natifs multi-surfaces et A/B](I09-natifs-multisurfaces.md) | mesurée | P2 | I07, I08, N1 | I3.1 |
 | I10 | [Routeur de commandes et interfaces console, API, UI](I10-interfaces.md) | mesurée | P0 | I01, I02, I03 | I0.5 |
 | I11 | [Cas d'usage pilotes : morpion, maths, traduction](I11-cas-usage-pilotes.md) | mesurée | P1 | I01, I02, I03, I10 | I1.1 |
-| I12 | [Adaptateurs lourds : FUSE, OntoWave, réseau](I12-adaptateurs-lourds.md) | partiel | P3 | I06, I10 | I4.1 |
+| I12 | [Adaptateurs lourds : FUSE, OntoWave, réseau](I12-adaptateurs-lourds.md) | mesurée | P3 | I06, I10 | I4.1 |
 
 ## Le modèle de fiche
 

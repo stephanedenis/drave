@@ -1667,3 +1667,86 @@ echecs: []
 … [1395 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche `reports/rapport-rsn-preuve.md`
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-preuve.md", "content": "# N6.6f — le bloc `preuve` dans le moteur Python, la parité 42/42 avec le bloc séparé, et le chef v14 audité\n\n> **Ligne de roadmap** : **N6.6f** (les trois mondes) · **Date** : 2026-12-17\n>  … [18504 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-preuve.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale du diff, des JSON et des fichiers autorisés
+
+- **bash** `{"command": "python3 -m json.tool reports/rsn-preuve.json > /dev/null && echo json-ok; echo '--- notre diff ---'; git diff --stat -- tools/rsn_blocs.py tools/drvm_infere.py tools/drvm.py tools/porte-rsn.sh drave-core/src/rsn_blocs.rs drave-core/src/drvm.rs; echo '--- nouveaux fichiers ---'; ls -la t … [460 caractères tronqués]`
+
+  ```
+json-ok
+--- notre diff ---
+ drave-core/src/drvm.rs      |   9 +-
+ drave-core/src/rsn_blocs.rs |  21 +++++
+ tools/drvm.py               |   2 +-
+ tools/drvm_infere.py        |  40 ++++++++-
+ tools/porte-rsn.sh          |  89 ++++++++++++++++++-
+ tools/rsn_blocs.py          | 207 +++++++++++++++++++++++++++++++++++++-------
+ 6 files changed, 335 insertions(+), 33 deletions(-)
+--- nouveaux fichiers ---
+-rw-------. 1 stephane stephane 18852 17 déc 09:25 reports/rapport-rsn-preuve.md
+-rw-r--r--. 1 stephane stephane  5665 17 déc 09:23 reports/rsn-preuve.json
+-rw-------. 1 stephane stephane  8779 17 déc 09:23 tools/tests/test_rsn_preuve.py
+
+work/n6-6f-preuve/:
+total 72
+drwxr-xr-x. 1 stephane stephane   400 17 déc 09:23 .
+drwxr-xr-x. 1 stephane stephane  7762 17 déc 09:22 ..
+-rw-r--r--. 1 stephane stephane   170 17 déc 09:23 art1.txt
+-rw-r--r--. 1 stephane stephane  2376 17 déc 09:18 base.json
+-rw-r--r--. 1 stephane stephane  2766 17 déc 09:18 compose.json
+-rw-r--r--. 1 stephane stephane   110 17 déc 09:23 entree-rust.json
+-rw-r--r--. 1 stephane stephane    47 17 déc 09:18 err2.txt
+-rw-r--r--. 1 stephane stephane    62 17 déc 09:18 err.txt
+-rw-------. 1 stephane stephane 12557 17 déc 09:23
+… [1318 caractères tronqués]
+  ```
+
+- **bash** `{"command": "chmod 644 reports/rapport-rsn-preuve.md tools/tests/test_rsn_preuve.py work/n6-6f-preuve/mesurer.py; PYTHONPATH=. python3 -m pytest -q tools/tests/test_rsn_preuve.py tools/tests/test_rsn_noyau.py tools/tests/test_rsn.py tools/tests/test_verificateur_cic.py 2>&1 | tail -3", "description" … [73 caractères tronqués]`
+
+  ```
+......................................                                   [100%]
+38 passed in 6.79s
+  ```
+
+- **send_message** `{"agent_id": "5bfd42e1-b6cf-4c12-bd4c-3945f824f741", "message": "RÉSULTAT N6.6f (bloc preuve + audit v14) — livré, tests/portes verts, aucun commit.\n\n## Diff (fichiers autorisés seulement)\n- Modifiés : tools/rsn_blocs.py (+207/-…), tools/drvm_infere.py (+40), tools/drvm.py (1 ligne), tools/porte- … [3978 caractères tronqués]`
+
+  ```
+message delivered to agent 5bfd42e1-b6cf-4c12-bd4c-3945f824f741
+  ```
+
+### 🤖 Assistant
+
+⏵ Livrable N6.6f terminé : preuve Python branché, Rust refusé nommément, v14 audité, rapport envoyé
+
+## Résumé du diff
+- **Modifiés** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/drvm.py`, `tools/porte-rsn.sh`, `drave-core/src/drvm.rs`, `drave-core/src/rsn_blocs.rs`.
+- **Nouveaux** : `tools/tests/test_rsn_preuve.py`, `reports/rapport-rsn-preuve.md`, `reports/rsn-preuve.json`, `work/n6-6f-preuve/`.
+- Aucun fichier interdit touché, aucun `git add/commit/push`.
+
+## Chiffres clés
+- **Bloc `preuve` Python** : 42/42 parité verdict+code avec `bloc_preuve.py` (36 `accepte`, 6 `rejette`), 36/36 altérées rejetées, 42/42 rejeux identiques, 6/6 refus typés à parité, `PREUVE_CLE` code 3, coût moyen **4,384 ms**.
+- **Composition `identite,flou,preuve`** (DUDH art. 1–3) : document RSN **inchangé** (`4cfe5c19…`, `47651c6e…`, `c3b41454…`), lié par `sha256` au verdict, 0,13–0,18 ms pour `preuve` ; **18/18 contrôles**.
+- **Rust** : kind `preuve` déclarable ; exécution refusée nommément **`RSN_PREUVE_RUST`** (code 3) ; noyau CIC non porté → pas de parité octet sur `preuve`, plan précis en 5 étapes dans le rapport §4. `identite`/`flou` Rust inchangés.
+- **Tests/portes** : `test_rsn_preuve.py` 7/7, `pytest` 38 passed, `porte-rsn.sh` **12 cas verte** (17,8 s), `porte-trois-niveaux.sh` verte (2,9 s), `cargo test --release` **168 passed**, mesure N6.6f existante **11/11** inchangée.
+
+## v14
+Aucune intégration : le chef reste sous le lexique (MLP torch corr +0,088 / 0,0209 vs lexique +0,162 / 0,0262) et il manque checkpoint sérialisé, adaptateur fins-de-mots natif→degrés, calibration τ/inconnu et rôles/tokenisation du corps. Détail et artefacts dans `reports/rapport-rsn-preuve.md` §5.
+
+## Blocages
+Aucun technique. Reste hors périmètre : mise à jour de `docs/implantation/format-rsn.md` §6–7 et de `reports/README.md` / `reports/INDEX.md`, puis commit.
+

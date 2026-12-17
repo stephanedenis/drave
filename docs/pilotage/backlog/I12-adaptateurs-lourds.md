@@ -1,7 +1,7 @@
 # I12 — Adaptateurs lourds : FUSE, OntoWave, réseau et multi-utilisateur
 
-> **Statut** : partiel · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
-> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8, TLS 3/3** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; FUSE/OntoWave différés
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : I · **Dépend de** : I06, I10
+> **Ligne de roadmap** : I4.1 · **Résultat** : [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md) — réseau/sessions/persistance : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, **sessions persistées 8/8** (reprise HTTP), **multi-utilisateurs 8/8, TLS 3/3** (rôles par jeton, quota par identité, non-élévation 403), concurrence 5/5 ; **17/12** : comptes persistants/admin, verrou sessions inter-processus, adaptateurs fichiers/OntoWave, FUSE noyau réel, file d'exécution, mTLS/CRL, parcours intégral (voir rapports ci-dessous)
 > **Résumé** : Brancher le socle sémantique sur des surfaces lourdes — système de fichiers FUSE, affichage OntoWave, exposition réseau et multi-utilisateur — seulement après un usage réel mesuré.
 > **Glossaire** : [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
 
@@ -22,15 +22,35 @@ d'affichage (D9). Les supposer acquises serait une promesse non mesurée.
 | **réseau / multi-utilisateur** | TLS par proxy, jeton, quotas, file, sessions signées ou serveur | le routeur de commandes et les schémas |
 | **rôles/permissions** | rôles, lecture/écriture, public/privé | le manifeste de module et l'exécuteur |
 
+
 ## L'état
 
-**Partiel le 2026-12-16** — réseau/multi-utilisateur livré : jeton Bearer optionnel
-(401/403/200, non divulgué), quota 429 + `Retry-After`, sessions isolées interaction/exécuteur
-(permissions non élargies, rejeu, annulation, audit, fermeture, TTL, borne), persistance JSONL du
-socle (rechargement fidèle, candidats), **sessions persistées** (snapshot JSON atomique 0600, reprise après redémarrage, reprise HTTP), **multi-utilisateurs** (jetons/rôles, quota par identité, non-élévation 403), **TLS** (certificat/clé PEM, HTTPS, HTTP en clair refusé), concurrence 5/5. **FUSE et OntoWave restent différés**
-(non installés) ; TLS/comptes/rôles/sessions persistées restent hors partiel. Porte
-[`porte-i12.sh`](../../../tools/porte-i12.sh) verte ; JSON
-[`i12-adaptateurs.json`](../../../reports/i12-adaptateurs.json).
+**Clos le 2026-12-17** — les adaptateurs lourds sont livrés et mesurés sans modifier le noyau :
+réseau/jeton/quota/sessions/persistance (jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5,
+TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3, concurrence 5/5) ;
+**comptes persistants/admin** (`comptes.py`, PBKDF2 salé, 0600, rôles/permissions, CLI+HTTP,
+`--comptes-fichier`/`DRAVE_COMPTES`, 14 tests) ; **verrou inter-processus sessions**
+(`flock` `.lock` 0600, relecture sous verrou, 3 processus 12 sessions/événements, pertes 0) ;
+**adaptateurs fichiers/OntoWave** (export/import fidèle 10/10, 42 fichiers, 9 304 o, vue neutre
+vérifiée, 24 tests) ; **FUSE noyau réel** via `ctypes`/libfuse3 (4 objets, 16 fichiers lus
+fidèles, montage 97,6 ms, démontage 23,9 ms, EROFS/ENOENT, 5 tests) ; **file d'exécution
+durable** JSON 0600/flock (idempotence, reprises, audit, 40 threads + 30 processus sans perte,
+4 tests) ; **mTLS/CRL** (CA clients, `VERIFY_CRL_CHECK_LEAF`, client valide 200, sans
+certificat/refusé, révoqué refusé, 5 tests) ; **parcours intégral I12** (mTLS+comptes+
+adaptateurs+file+sessions, 1 test 2,26 s). Contrat :
+[`adaptateurs-i12.md`](../../implantation/adaptateurs-i12.md). Porte `porte-i12.sh` verte ;
+rapports [`rapport-i12-adaptateurs.md`](../../../reports/rapport-i12-adaptateurs.md),
+[`rapport-i12-adaptateurs-fichiers.md`](../../../reports/rapport-i12-adaptateurs-fichiers.md),
+[`rapport-i12-fuse.md`](../../../reports/rapport-i12-fuse.md),
+[`rapport-i12-file-execution.md`](../../../reports/rapport-i12-file-execution.md),
+[`rapport-i12-comptes.md`](../../../reports/rapport-i12-comptes.md),
+[`rapport-i12-tls-mtls.md`](../../../reports/rapport-i12-tls-mtls.md),
+[`rapport-i12-verrou-sessions.md`](../../../reports/rapport-i12-verrou-sessions.md),
+[`rapport-i12-parcours.md`](../../../reports/rapport-i12-parcours.md).
+**Limites nommées** : FUSE ABI x86_64/glibc via ctypes sans en-têtes, libfuse2 non pilotée ;
+OntoWave cible externe absente (vue neutre seulement) ; ACME/certificats publics non gérés,
+CRL manuelle sans contrôle automatique d'expiration, pas de rotation TLS à chaud ; PBKDF2 10k
+local ; file sans bail d'expiration de worker.
 
 ## Ce qui est mesuré
 

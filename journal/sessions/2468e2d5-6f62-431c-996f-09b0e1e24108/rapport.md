@@ -9,10 +9,10 @@
 | Début | 2026-12-17 09:02 |
 | Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 27 |
-| Appels d'outils | 35 |
-| Fichiers touchés | 2 |
-| Commandes | 29 |
+| Messages | 34 |
+| Appels d'outils | 42 |
+| Fichiers touchés | 3 |
+| Commandes | 33 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4721 caractères tronqués]
 
-*35 appels d'outils.* Actions notables :
+*42 appels d'outils.* Actions notables :
 
 - bash — List key directories and files
 - bash — Preview train and eval JSONL files
@@ -41,11 +41,43 @@
 - bash — Inspect ordering patterns in analogie corpus
 - job_output
 - bash — Locate references to analogie corpus
-- … et 18 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ Vérification croisée eval_consignes et analyse du contrôle 34 M
+⏵ Livraison finale
+
+Terminé. Aucun fichier interdit modifié, aucun git add/commit/push, aucun processus tué.
+
+**Fichiers créés**
+- `tools/generer_consignes_analogie.py` (pur, déterministe, `--sortie`, 9 règles × 49 mots × 2 casses = 882, exclut `crochets`/`trois_fois`)
+- `tools/tests/test_consignes_analogie.py` (5 tests OK)
+- `reports/rapport-n4-9-regles-analogues.md` et `reports/resultats-n4-regles-analogues.json`
+- `work/n4-analogie/` : corpus régénéré, train40, corpus N4.10 A/B, modèles, JSON/logs d'éval, scripts et contrôles
+
+**Régénération** : multiset `(q, r, regle)` identique aux 882 paires historiques ; ordre des lignes différent (mélange graine 0 vs ordre historique non retrouvé), écart documenté.
+
+**Table 0-shot (préfixe · exact)**
+| modèle | val40 | train40 | inédites | vues/tenus | tenues/tenus | vues/vus | tenues/vus |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| base q28 | 0/40 | 0/40 | 0/20 | 0/20 | 0/20 | 0/98 | 0/98 |
+| sft-termin | 35/40 | 40/40 | 0/20 | 19/20 | 16/20 | 98/98 | 98/98 |
+| sft-regles23 | 20/40 | 27/40 | 0/20 | 20/20 | 0/20 | 98/98 | 0/98 |
+| analogie400 | 35/40 | 40/40·39 | 10/20·7 | 20/20 | 15/20 | 97/98·95 | 95/98·94 |
+| analogie800 | 35/40 | 40/40 | 10/20·9 | 20/20 | 15/20 | 98/98·97 | 96/98·96 |
+| analogie1200 | 35/40 | 39/40·37 | 3/20·3 | 18/20 | 17/20 | 92/98·89 | 97/98 |
+| analogie1600 | 33/40 | 40/40 | 10/20·6 | 19/20 | 14/20 | 98/98 | 98/98 |
+| 34 M analogie800 | 33/40·31 | 40/40·39 | 9/20·3 | 19/20 | 14/20·12 | — | — |
+
+`analogie800` 9/20 exact = **0/10 crochets + 9/10 trois_fois** (10/10 préfixe) : gain porté par la famille « Écris N fois ». Croisement `eval_consignes.py` identique (35/40, 40/40, 10/20 préf · 9/20 exact). Contrôles : base 0 partout, faux attendu mot permuté 0/3164, faux attendu aléatoire 3/3164 (collisions de recopie).
+
+**Test N4.10 (2 runs, 800 pas lr1e-4 terminateur, 1176 paires, sans « majuscules/minuscules »)**
+- Variante A (« Écris en capitales » / « Écris en bas de casse ») : **0/20** tenues/mots tenus, **0/98** tenues/mots vus, vues/mots tenus 18/20, recopie entrée 17/20.
+- Variante B (« Mets en capitales » / « Mets en bas de casse ») : **0/20**, **0/98**, 18/20, recopie 14/20.
+- **Négatif net** : l'analogie de casse ne débloque pas les tournures exactes tenues (vs sft-regles23 0/20, sft-termin 16/20 règle vue).
+
+**Limites** : 9/20 agrège deux règles très inégales ; petits jeux (20), une graine/lr, instabilité (analogie1200 à 3/20) ; ordre du corpus régénéré différent ; N4.10 seulement 2 var
+… [87 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -55,6 +87,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/generer_consignes_analogie.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_consignes_analogie.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-n4-9-regles-analogues.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -87,6 +120,10 @@
 - **T1** Recompute controls with permuted-word expected answers
 - **T1** Cross-check eval_consignes on analogie800 model
 - **T1** Inspect 34M failures and N4.10 copy rates
+- **T1** Extract final results table and controls summary
+- **T1** Assemble structured results JSON
+- **T1** Fix assembly bug and generate results JSON
+- **T1** Run final tests and validate deliverables
 
 ## 4. Mesures et résultats marquants
 
@@ -107,4 +144,10 @@
 - **T1** `"vues_mots_tenus": "20 paires = 10 mots tenus × 2 règles vues",`
 - **T1** `"tenues_mots_vus": "98 paires = 49 mots vus × 2 règles tenues",`
 - **T1** `"vues_mots_vus": "98 paires = 49 mots vus × 2 règles vues"`
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-analogie/assembler_resultats.py", line 41, in <module>     "base_q28_zero": all(v["exact_ree
 

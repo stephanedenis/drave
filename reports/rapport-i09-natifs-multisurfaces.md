@@ -15,6 +15,8 @@
 > [`i09-natifs-multisurfaces.json`](i09-natifs-multisurfaces.json). Fiche :
 > [`I09-natifs-multisurfaces.md`](../docs/pilotage/backlog/I09-natifs-multisurfaces.md).
 
+**17/12** : voir [`rapport-i09-drave-n0.md`](rapport-i09-drave-n0.md) — `drave-n0` MLP numpy entraîné, A/B négatif écrit (N1/N2 égalité 1,0 ; N3 0,1667 vs minimax 1,0), split disjoint 8/2/2, contrôles négatifs, φ 12/12 ; I09 clos par le négatif (limites : `torch`/B13-T15 absents, tête hors DRVM).
+
 ## Ce qui est mesuré
 
 | tâche | classique | port neuronal (référence numpy) | verdict |

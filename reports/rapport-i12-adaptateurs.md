@@ -154,3 +154,18 @@ python3 -m tools.interfaces.mesure_i12 --mesure reports/i12-adaptateurs.json
 - [`tools/interfaces/mesure_i12.py`](../tools/interfaces/mesure_i12.py) — mesure.
 - [`tools/tests/interactions/test_i12.py`](../tools/tests/interactions/test_i12.py) — 2 tests.
 - [`tools/porte-i12.sh`](../tools/porte-i12.sh) — porte I12 (partielle).
+
+
+## Mise à jour du 2026-12-17 — clôture I12
+
+Adaptateurs lourds livrés : comptes persistants/admin (`rapport-i12-comptes.md`, 14 tests),
+verrou inter-processus sessions (`rapport-i12-verrou-sessions.md`, 3 processus, pertes 0),
+adaptateurs fichiers/OntoWave (`rapport-i12-adaptateurs-fichiers.md`, 10/10 objets fidèles,
+42 fichiers, 9 304 o, 24 tests), FUSE noyau réel via ctypes/libfuse3
+(`rapport-i12-fuse.md`, 4 objets/16 fichiers, montage 97,6 ms, EROFS/ENOENT, 5 tests),
+file d'exécution durable (`rapport-i12-file-execution.md`, 40 threads + 30 processus,
+4 tests), mTLS/CRL (`rapport-i12-tls-mtls.md`, client valide 200, sans certificat/révoqué
+refusés, 5 tests), parcours intégral (`rapport-i12-parcours.md`, 1 test 2,26 s). Contrat :
+[`adaptateurs-i12.md`](../docs/implantation/adaptateurs-i12.md). Limites nommées : FUSE ABI
+x86_64/glibc via ctypes sans en-têtes, OntoWave cible externe absente (vue neutre), ACME non
+géré, CRL manuelle, PBKDF2 10k local, file sans bail de worker.

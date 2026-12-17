@@ -26966,3 +26966,635 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ Collecte du commit A301b puis durcissement numpy optionnel et clôture I09/I12
 
 - **job_output** `{"job_id": "bash-1531", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline", "description": "Check counts/commit A301b"}`
+
+  ```
+1113
+1591
+2026-12-17 09:26 EST
+bdbcf385a Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I12 mTLS/comptes/adaptateurs/file/sessions (1 test, 2,26 s)
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente courte de la fin du hook A301b
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | head -20", "description": "Wait for A301b commit hook", "timeoutMs": 60000}`
+
+  ```
+2026-12-17 09:26 EST
+bdbcf385a Programme I — 17/12 A308/A309 : FUSE noyau réel via ctypes libfuse3 (4 objets/16 fichiers fidèles, montage 97,6 ms, EROFS/ENOENT, 5 tests) + parcours intégral I12 mTLS/comptes/adaptateurs/file/sessions (1 test, 2,26 s)
+adcd28cd2 Programme I — 17/12 A304/A306 : adaptateurs fichiers et OntoWave (10 objets fidèles, 42 fichiers, 9304 o, 24 tests) ; mTLS/CRL TLS≥1.2 (CA clients, VERIFY_CRL_CHECK_LEAF, CLI+env, 5 tests)
+ M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+M  docs/pilotage/en-cours.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn_blocs.rs
+ M journal/README.md
+ M journal/sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/digest.md
+ M journal/sessions/164252ea-4a61-4d01-963c-1df3e7ac16eb/rapport.md
+ M journal/sessions/166a1428-4482-475e-9e2f-c648415348d1/digest.md
+ M journal/sessions/166a1428-4482-475e-9e2f-c648415348d1/rapport.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/digest.md
+ M journal/sessions/2468e2d5-6f62-431c-996f-09b0e1e24108/rapport.md
+ M journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+ M journal/sessions/5bfd42e1
+… [174 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du hook A301b (processus/verrou) avant éditions de clôture
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"git commit|pre-commit|session_report|archive_sessions|journal_auto\" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_libre; date '+%Y-%m-%d %H:%M %Z'", "description": "Check A301b commit hook process"}`
+
+  ```
+641937 4006007       03:52 bash -c python3 -m unittest tools.tests.interactions.test_i09_drave_n0 tools.tests.interactions.test_natif_multisurface >/tmp/t_a301b.log 2>&1; echo "tests code=$? $(tail -1 /tmp/t_a301b.log)"; python3 - <<'PY' from pathlib import Path p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8') s=s.replace('**Mis à jour : 2026-12-17, 09 h 20 HNE','**Mis à jour : 2026-12-17, 09 h 25 HNE') s=s.replace('1 111 f. / 1 589 JSON','1 111 f. / 1 591 JSON') s=s.replace('| fichiers / JSON de résultats | **1111** / **1589** |','| fichiers / JSON de résultats | **1111** / **1591** |') s=s.replace('A302–A306/A308/A309 (verrou, comptes, adaptateurs, file, mTLS, FUSE noyau)','A301b–A309 (drave-n0, verrou, comptes, adaptateurs, file, mTLS, FUSE noyau)') p.write_text(s,encoding='utf-8') PY wc -w docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -2; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/interactions/drave_n0.py tools/interactions/natif_multisurface.py tools/tests/interactions/test_i09_drave_n0.py reports/rapport-i09-drave-n0.md reports/i09-drave-n0.json docs/pilotage/en-cours.md; python3 tools/verifi
+… [642 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des textes de clôture I09/I12 (fiches, roadmap, plan, guide) pendant le hook
+
+- **bash** `{"command": "grep -n \"I09\\|I12\\|I3\\|I4\" docs/pilotage/programme-i.md | head -50; grep -n \"I09\\|I12\\|I3\\|I4\" docs/pilotage/plan-interactions.md | tail -20; grep -n \"I09\\|I12\\|I3\\|I4\\|non bloqué\" docs/pilotage/roadmap.md | head -40; grep -n \"I09\\|I12\" docs/produit/interactions.md |  … [65 caractères tronqués]`
+
+  ```
+3:> **Charte de programme.** Ce document dit ce qu'est **I**, pourquoi il existe, ses phases I0–I4,
+5:> mesurés ; I09 partiel (`drave-n0` non entraîné, `torch` absent) ; I12 différé.**
+64:| **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ⚠️ **partiel** : ports + A/B de référence et A/B DRVM réel négatifs ; tête hors DRVM, `torch` absent |
+65:| **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ⚠️ **partiel** : réseau/sessions/persistance mesurés (sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3) ; FUSE/OntoWave différés |
+68:I07 ensuite ; I08 ; I09 ; I12 en dernier.
+90:  nouvelle ; **aucun GPU** avant I09 ; **N5 reste gelé** ; **A5.4/FPGA n'est pas touché**.
+107:**Brancher le vrai `drave-n0` dans I09** quand `torch` et un corpus/gold seront disponibles
+109:s'il le bat). **I12** (FUSE, OntoWave, réseau) reste différé : seulement sur un usage réel
+14:   natif (I09) ne vient qu'avec un corpus et un A/B sur la même RSN.
+38:| `tools/interactions/na
+… [8185 caractères tronqués]
+  ```
+
+- **bash** `{"command": "tail -60 docs/pilotage/backlog/I09-natifs-multisurfaces.md; echo '---'; sed -n 30,90p docs/pilotage/backlog/I12-adaptateurs-lourds.md; echo '---'; sed -n 1,35p docs/pilotage/backlog/I09-natifs-multisurfaces.md; echo '---'; sed -n 1,25p docs/pilotage/backlog/I12-adaptateurs-lourds.md", " … [62 caractères tronqués]`
+
+  ```
+## L'état
+
+**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
+classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**,
+classique conservé ; φ(RSN) invariant au format **12/12** (6 formats) ; refus de port **4/4**. **`drave-n0`
+n'est pas entraîné** (`torch` absent) : le port neuronal est une référence numpy. Porte
+[`porte-natif-multisurface.sh`](../../../tools/porte-natif-multisurface.sh) verte (partielle) ; JSON
+[`i09-natifs-multisurfaces.json`](../../../reports/i09-natifs-multisurfaces.json).
+
+## L'état
+
+**Partiel le 2026-12-16** — contrat des ports N1/N2/N3 et banc A/B livrés :
+classique 1,0 vs neuronal de référence 1,0 (N1), 1,0 (N2), **0,4** (N3) → **négatif écrit**, classique conservé ; φ(RSN) invariant au format **12/12** (6 formats) ; refus de port **4/4**. **A2** : le modèle natif **DRVM** réel (`work/n2h/base-propre.drvm`, 19 blocs, 126 tenseurs, 47,3 Mo) est utilisé via le binaire Rust `--drvm-forward` (top-5 logits) comme extraction de caractéristiques ; A/B **négatif** (classique 1,0 vs DRVM 0,3333/0,5/0,5), φ 2/2, 20 appels ; la tête est un softmax numpy **hors** DRVM, `torch` absent. Porte [`porte-natif-mult
+… [9706 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte du commit A301b puis mise à jour des fiches/roadmap/plan/guide pour clore I09 et I12
+
+- **job_output** `{"job_id": "bash-1531", "wait": true, "timeout_ms": 120000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 f26b560b3] Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests)
+ 28 files changed, 2875 insertions(+), 72 deletions(-)
+ create mode 100644 journal/2026-12-17/modele.md
+ create mode 100644 reports/i09-drave-n0.json
+ create mode 100644 reports/rapport-i09-drave-n0.md
+ create mode 100644 tools/interactions/drave_n0.py
+ create mode 100644 tools/tests/interactions/test_i09_drave_n0.py
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1531 (bash: python3 -m unittest tools.tests.interactions.test_i09_drave_n0 tools.tests.interactions.test_natif_multisurface >/tmp/t_a301b.log 2>&1; echo "tests code=$? $(tail -1 /tmp/t_a301b.log)"; python3 - <<'PY'
+from pathlib import Path
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=s.replace('**Mis à jour : 2026-12-17, 09 h 20 HNE','**Mis à jour : 2026-12-17, 09 h 25 HNE')
+s=s.replace('1 111 f. / 1 589 JSON','1 111 f. / 1 591 JSON')
+s=s.replace('| fichiers / JSON de résultats | **1111** / **1589** |','| fichiers / JSON de résultats | **1111** / **1591** |')
+s=s.replace('A302–A306/A308/A309 (verrou, comptes, adaptateurs, file, mTLS, FUSE noyau)','A301b–A309 (drave-n0, verrou, comptes, adaptateurs, file, mTLS, FUSE noyau)')
+p.write_text(s,encoding='utf-8')
+PY
+wc -w docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -2; ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add tools/interactions/drave_n0.py tools/interactions/natif_multisurface.py tools/tests/interactions/test_i09_drave_n0.py reports/rapport-i09-drave-n0.md reports/i09-drave-n0.json docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — 17/12 A301b : drave-n0 MLP numpy entraîné (tanh 16 + softmax, split disjoint 8/2/2, négatif écrit : N1/N2 1,0=1,0, N3 0,1667 vs 1,0 ; déterminisme/φ/contrôles négatifs ; 4 tests)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ A306 — Rendre numpy optionnel (refus nommé `DEPENDANCE_ABSENTE` si absent) dans drave_n0 et natif_multisurface
+
+- **bash** `{"command": "sed -n 1,140p tools/interactions/drave_n0.py; grep -n \"np\\.\\|import numpy\" tools/interactions/drave_n0.py | head -80; sed -n 1,70p tools/interactions/natif_multisurface.py; grep -n \"np\\.\\|import numpy\" tools/interactions/natif_multisurface.py | head -80", "description": "Inspect … [49 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""drave_n0.py — I09 : `drave-n0`, petit modèle numpy entraîné (MLP 1 couche cachée tanh + softmax).
+
+Sans torch : initialisation seedée, Adam déterministe plein lot, régularisation L2 simple,
+arrêt anticipé sur le dev (poids du meilleur dev restaurés). Trois ports typés N1 (surface→format,
+6 formats), N2 (corps→classe, φ(RSN) du corps seul), N3 (état→coup morpion), avec domaine `D`
+déclaré, splits train/dev/test disjoints et contrôles négatifs. Le tout est intégré à
+`natif_multisurface.mesurer()` sous la clé `drave_n0`.
+
+Usage :
+  python3 -m tools.interactions.drave_n0 --mesure reports/i09-drave-n0.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+from typing import Any
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+import numpy as np  # noqa: E402
+
+from tools.cas_usage import morpion as MO  # noqa: E402
+from tools.interactions import formats as F  # noqa: E402
+from tools.interactions.commun import Refus  # noqa: E402
+from tools.interactions.corpus_interactions import documents_formats  # noqa: E402
+from tools.interactions.sondes impor
+… [11245 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation du refus nommé si numpy absent (drave_n0/natif_multisurface) et test dédié
+
+- **bash** `{"command": "grep -n \"^def \\|np\\.\" tools/interactions/drave_n0.py | tail -80; grep -n \"^def \\|np\\.\" tools/interactions/natif_multisurface.py | tail -80", "description": "Locate all numpy-using functions to guard"}`
+
+  ```
+36:def _vocabulaire(exemples: list[dict]) -> list[str]:
+53:        self.W1: np.ndarray | None = None
+54:        self.b1: np.ndarray | None = None
+55:        self.W2: np.ndarray | None = None
+56:        self.b2: np.ndarray | None = None
+58:    def _mat(self, features: list[dict], vocab: list[str] | None = None) -> np.ndarray:
+61:        X = np.zeros((len(features), len(vocab)), dtype=np.float64)
+66:        normes = np.linalg.norm(X, axis=1, keepdims=True)
+67:        return X / np.where(normes > 0, normes, 1.0)
+69:    def _softmax(z: np.ndarray) -> np.ndarray:
+71:        e = np.exp(z)
+73:    def _logits_X(self, X: np.ndarray) -> np.ndarray:
+76:        return np.tanh(X @ self.W1 + self.b1) @ self.W2 + self.b2
+83:        y = np.asarray(labels, dtype=np.int64)
+85:        yd = np.asarray(dev_labels, dtype=np.int64) if dev_labels is not None else None
+87:        rng = np.random.default_rng(self.seed)
+88:        self.W1 = rng.normal(0.0, np.sqrt(2.0 / (d + self.hidden)), size=(d, self.hidden))
+89:        self.b1 = np.zeros(self.hidden, dtype=np.float64)
+90:        self.W2 = rng.normal(0.0, np.sqrt(2.0 / (self.hidden + self.n_classes)),
+92:        self.b2 = np.zeros(self.n_classes, dtype=np
+… [2762 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rendre numpy optionnel avec refus nommé et test de simulation d'absence
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/drave_n0.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('import numpy as np  # noqa: E402\\n', '''try:\n    import numpy as np  # noqa: E402\n    NUMPY_DISPONIBLE = True\nexcept ImportError:  # pragma: no cover — … [3381 caractères tronqués]`
+
+  ```
+MISSING drave_n0 def _controles_negatifs(feats_train: list[dict], y_train: list[int],
+ 
+MISSING drave_n0 def mesurer(positions: list | None = None) -> dict:
+    """Entraîne
+    acc_lab = round(sum(a == b for a, b in zip(p_lab, y_test)) / max(1, len(y_test)), 4)
+
+    ordre = rng.permutation(len(feats_train))
+    feats_perm = [feats_train[int(i)] for i in ordre]
+    m_cor = MLP(n_classes, hidden=hidden, seed=seed).fit(
+        feats_perm, y_train, feats_dev, y_dev)
+    p_cor = m_cor.predict(feats_test)
+    acc_cor = round(sum(a == b for a, b in zip(p_cor, y_test)) / max(1, len(y_test)), 4)
+
+    compte: dict[int, int] = {}
+    for y in y_train:
+        compte[int(y)] = compte.get(int(y), 0) + 1
+    majoritaire = max(sorted(compte), key=lambda k: compte[k])
+    p_uni = [majoritaire] * len(y_test)
+    acc_uni = round(sum(a == b for a, b in zip(p_uni, y_test)) / max(1, len(y_test)), 4)
+    return {
+        "hasard": round(1.0 / max(1, n_classes), 4),
+        "etiquettes_permutees": {"exactitude": acc_lab, "chute_vs_modele": None},
+        "corpus_permute": {"exactitude": acc_cor, "chute_vs_modele": None},
+        "unigramme": {"exactitude": acc_uni, "classe_majoritaire": int(majoritaire)
+… [880 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l'insertion des gardes numpy dans drave_n0 (syntaxe)
+
+- **bash** `{"command": "python3 -m py_compile tools/interactions/drave_n0.py 2>&1 | head -10; sed -n 55,165p tools/interactions/drave_n0.py; sed -n 315,345p tools/interactions/drave_n0.py", "description": "Inspect drave_n0 after optional numpy patch"}`
+
+  ```
+Sorry: IndentationError: unexpected indent (drave_n0.py, line 81)                 patience: int = 25) -> None:
+        self.n_classes = int(n_classes)
+        self.hidden = int(hidden)
+        self.seed = int(seed)
+        self.epochs = int(epochs)
+        self.lr = float(lr)
+        self.l2 = float(l2)
+        self.patience = int(patience)
+        self.vocab: list[str] = []
+        self.W1: np.ndarray | None = None
+        self.b1: np.ndarray | None = None
+        self.W2: np.ndarray | None = None
+        self.b2: np.ndarray | None = None
+        self.epochs_effectifs = 0
+    def _mat(self, features: list[dict], vocab: list[str] | None = None) -> np.ndarray:
+        _exige_numpy()
+        vocab = self.vocab if vocab is None else vocab
+        idx = {w: i for i, w in enumerate(vocab)}
+        X = np.zeros((len(features), len(vocab)), dtype=np.float64)
+        for i, f in enumerate(features):
+            for w, n in f.items():
+                if w in idx:
+                    X[i, idx[w]] = float(n)
+        normes = np.linalg.norm(X, axis=1, keepdims=True)
+        return X / np.where(normes > 0, normes, 1.0)
+    @staticmethod
+        _exige_numpy()
+    def _softmax(z: np.ndarray) -> 
+… [5243 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction propre des gardes numpy dans drave_n0 (syntaxe) puis natif_multisurface
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/interactions/drave_n0.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''    @staticmethod\n        _exige_numpy()\n    def _softmax(z: np.ndarray) -> np.ndarray:\n        z = z - z.max(axis=1, keepdims=True)''',\n'''    @stat … [4233 caractères tronqués]`
+
+  ```
+drave_n0_ok
+natif_ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Test de simulation d'absence de numpy (monkeypatch + import bloqué) dans un nouveau test
+
+- **bash** `{"command": "cat > tools/tests/interactions/test_numpy_optionnel.py <<'EOF'\n#!/usr/bin/env python3\n\"\"\"test_numpy_optionnel.py — A306 : numpy absent → Refus nommé DEPENDANCE_ABSENTE.\n\nVérifie sans désinstaller numpy : (1) en processus, en mettant `np=None` après import,\nles gardes de `drave_n … [3476 caractères tronqués]`
+
+  ```
+test_gardes_en_processus (tools.tests.interactions.test_numpy_optionnel.TestNumpyOptionnel.test_gardes_en_processus) ... ok
+test_import_sans_numpy_dans_sous_processus (tools.tests.interactions.test_numpy_optionnel.TestNumpyOptionnel.test_import_sans_numpy_dans_sous_processus) ... ok
+test_pyproject_dependances_vides (tools.tests.interactions.test_numpy_optionnel.TestNumpyOptionnel.test_pyproject_dependances_vides) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.151s
+
+OK
+2026-12-17 09:28 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation des mises à jour de clôture I09/I12 (fiches, roadmap, plan, guide, contrat adaptateurs)
+
+- **bash** `{"command": "sed -n 1,20p docs/pilotage/roadmap.md; sed -n 68,82p docs/pilotage/roadmap.md; sed -n 350,360p docs/pilotage/roadmap.md; sed -n 384,392p docs/pilotage/roadmap.md; echo '--- programme-i ---'; sed -n 1,12p docs/pilotage/programme-i.md; sed -n 58,70p docs/pilotage/programme-i.md; sed -n 10 … [275 caractères tronqués]`
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, cinq programmes et trois lignes
+
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R), les
+> **interactions** (I) — et les lignes **S** (structures), **L** (bloc langue), **D** (données).
+> L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+>
+> **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+> [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+> dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+> [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+
+## Comment lire cette roadmap
+
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué 
+… [9466 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Édition des fiches I09/I12, roadmap, plan, programme, guide, index et contrat adaptateurs
+
+- **bash** `{"command": "cat > docs/implantation/adaptateurs-i12.md <<'EOF'\n# Contrat des adaptateurs I12 — fichiers, FUSE, OntoWave, file, comptes, TLS\n\n> **Date** : 2026-12-17 · **Programme** : I (I12) · **Théorie** : [interactions-modules.md](../theorie/interactions-modules.md)\n> **Fiches** : [I12](../pi … [27313 caractères tronqués]`
+
+  ```
+docs edits done
+2026-12-17 09:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Finitions docs : contrat, rapport I12, références tests du guide, compat backlog et état
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/implantation/adaptateurs-i12.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('> **Fiches** : [I12](../pilotage/backlog/I12-adaptateurs-lourds.md) · **Rapports** : voir\\n> [I12 combustibles](#rapports) plus bas.',\n'> **Fiches* … [2286 caractères tronqués]`
+
+  ```
+❌ 5 anomalie(s) :
+     · compteurs : en-cours.md dit 155 documents, le disque en a 156
+     · compteurs : en-cours.md dit 1111 fichiers, le disque en a 1116
+     · compteurs : en-cours.md dit 1591 JSON, le disque en a 1594
+     · annotation : docs/pilotage/plan-interactions.md → ../../reports/rapport-journee-17-12.md (cassé)
+     · annotation : docs/produit/interactions.md → ../../implantation/adaptateurs-i12.md (cassé)
+
+❌ 3 erreur(s) — le graphe ment.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ 6518 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 59 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-17)
+1116
+1594
+2026-12-17 09:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe large finale en arrière-plan + corrections liens/compteurs et diagnostic backlog
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final7.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat /t … [306 caractères tronqués]`
+
+  ```
+started background job bash-1546
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | tail -15; python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/produit/interactions.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('../../implantation/adaptateurs-i12.md','../implantation/adaptateurs-i12.md')\np.write_text(s,encoding='utf- … [5873 caractères tronqués]`
+
+  ```
+=== GRAPHE DU BACKLOG ===
+  fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (5) : A6.2, I09, I12, N2, N4
+  ❌ I09 : statut « clos (17/12, négatif écrit) » hors vocabulaire
+  ❌ I12 : statut « clos (17/12) » hors vocabulaire
+  ❌ I09 : l'index dit « clos (17/12, négatif) », la fiche dit « clos (17/12, négatif écrit) »
+
+❌ 3 erreur(s) — le graphe ment.
+2026-12-17 09:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du vocabulaire de statut backlog (clos) et vérification des contrôles docs
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nfor p,old,new in [\n ('docs/pilotage/backlog/I09-natifs-multisurfaces.md','> **Statut** : clos (17/12, négatif écrit)','> **Statut** : clos'),\n ('docs/pilotage/backlog/I12-adaptateurs-lourds.md','> **Statut** : clos (17/12)','> **Statut** : c … [502 caractères tronqués]`
+
+  ```
+❌ I09 : statut « clos » hors vocabulaire
+  ❌ I12 : statut « clos » hors vocabulaire
+
+❌ 2 erreur(s) — le graphe ment.
+  revue de documentation · 1117 fiche(s) · 1594 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1116 fichiers, le disque en a 1117
+1117
+1594
+2026-12-17 09:30 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche du vocabulaire autorisé des statuts backlog
+
+- **bash** `{"command": "grep -n \"statut\\|STATUT\\|vocab\\|clos\\|mesur\" tools/verifie_backlog.py | head -40; grep -n \"Statut\" docs/pilotage/backlog/I01-formats.md docs/pilotage/backlog/I09-natifs-multisurfaces.md docs/pilotage/backlog/I12-adaptateurs-lourds.md | head", "description": "Find allowed backlog … [20 caractères tronqués]`
+
+  ```
+18:  5. le vocabulaire (statut, priorité, programme) est celui de l'index ;
+25:  - **fait**  (`Contraint par`) : un résultat déjà mesuré contraint le contrat et n'attend
+27:    attendait un `N5` (mémoire) déjà mesuré, négatif, et qui ne demande aucun travail.
+44:STATUTS = {
+45:    "idée", "spécifiée", "prête", "à faire", "en cours", "partiel", "mesurée",
+51:# Les lignes mesurées ou closes de la roadmap. Une fiche peut en dépendre : elles ne
+67:# Les contraintes mesurées n'ont pas d'arête : elles sont portées par la clé
+119:            "statut": c.get("Statut", ""),
+137:            "titre": titre, "fiche": "", "statut": "sans fiche", "prio": "—",
+164:    """L'index et les fiches disent-ils le MÊME statut ? Le backlog est écrit deux fois (la
+166:    outil. Sans ce contrôle, l'index peut annoncer « spécifiée » une fiche mesurée depuis
+174:        nid, statut_index = m.group(1).strip(), m.group(2).strip()
+178:        if noeuds[nid]["statut"] != statut_index:
+179:            erreurs.append(f"{nid} : l'index dit « {statut_index} », la fiche dit "
+180:                           f"« {noeuds[nid]['statut']} »")
+197:    # 2. le vocabulaire
+201:        if d["statut"] not in STATUTS:
+202:     
+… [1275 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 44,58p tools/verifie_backlog.py; grep -n \"| I[0-9]\" docs/pilotage/backlog/index.md | head -20; grep -n \"frontière\\|closes\\|mesurée\" tools/verifie_backlog.py | head -20", "description": "Read allowed statuses and index statuses"}`
+
+  ```
+STATUTS = {
+    "idée", "spécifiée", "prête", "à faire", "en cours", "partiel", "mesurée",
+    "bloquée", "abandonnée",
+}
+PRIORITES = {"P0", "P1", "P2", "P3"}
+PROGRAMMES = {"A", "B", "N", "R", "I"}
+
+# Les lignes mesurées ou closes de la roadmap. Une fiche peut en dépendre : elles ne
+# demandent aucun travail, elles sont le socle. (Relevé le 2026-10-29, roadmap § A/B/N.)
+ACQUIS = {
+    "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8",
+    "B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B9", "B10.1",
+    "B11", "B12",
+    "N0", "N1",
+}
+107:| I01 | [Contrat `BlocFormat` et registre des formats](I01-formats.md) | mesurée | P0 | — | I0.1 |
+108:| I02 | [`RSN-action`, capacités et codecs d'action](I02-actions.md) | mesurée | P0 | — | I0.2 |
+109:| I03 | [Protocole d'interaction : état, tours, clarification](I03-interaction.md) | mesurée | P0 | I02 | I0.3 |
+110:| I04 | [Exécuteur d'actions : permissions, effets, audit](I04-executeur.md) | mesurée | P1 | I02, I03 | I1.2 |
+111:| I05 | [Manifeste de module, domaine `D` et routage](I05-modules.md) | mesurée | P1 | I01, I02 | I0.4 |
+112:| I06 | [Socle sémantique neutre (Panini-FS)](I06-socle-semantique.md) | mesurée | P1 | I05 | I2.1 |
+113:| I07 
+… [1397 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passage des fiches I09/I12 au statut `mesurée` (vocabulaire backlog) et compteurs exacts
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\nfor p,old,new in [\n ('docs/pilotage/backlog/I09-natifs-multisurfaces.md','> **Statut** : clos','> **Statut** : mesurée'),\n ('docs/pilotage/backlog/I12-adaptateurs-lourds.md','> **Statut** : clos','> **Statut** : mesurée'),\n ('docs/pilotage/ … [770 caractères tronqués]`
+
+  ```
+fiches 49 · lignes sans fiche 1 · arêtes dures 65 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (3) : A6.2, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  revue de documentation · 1117 fiche(s) · 1594 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+2026-12-17 09:31 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte de la passe large finale (tous tests interaction)
+
+- **job_output** `{"job_id": "bash-1546", "wait": true, "timeout_ms": 180000}`
+
+  ```
+broad_final7 code=0 Ran 560 tests in 126.332s OK 
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation de l'état, du plan et de la synthèse du jour (560 tests), puis portes finales
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('reports/rapport-journee-17-12.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('{{NB_TESTS}}','**560**')\np.write_text(s,encoding='utf-8')\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('**Mis à jo … [4030 caractères tronqués]`
+
+  ```
+1994 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1117 fiche(s) · 1594 JSON · 156 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+1117
+1594
+2026-12-17 09:33 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale des 13 portes I et contrôles paquet/sécurité/catalogue/diagnostic
+
+- **bash** `{"command": "for p in format action interaction modules interfaces executeur socle corpus-interactions promotion natif-multisurface i07-robustesse i10b-parite i12; do start=$(date +%s); out=$(timeout 300 bash tools/porte-$p.sh 2>&1); code=$?; end=$(date +%s); echo \"$p code=$code ($((end-start))s) $ … [166 caractères tronqués]`
+
+  ```
+started background job bash-1553
+  ```
+
+- **bash** `{"command": "python3 -m tools.interfaces.audit_securite --porte; python3 -m tools.interfaces.catalogue --porte; python3 -m tools.interactions.diagnostic --porte; python3 tools/tests/test_empaquetage.py >/tmp/emp7.log 2>&1; echo \"empaquetage code=$? $(tail -1 /tmp/emp7.log)\"; python3 -m unittest to … [433 caractères tronqués]`
+
+  ```
+audit sécurité : 13/13
+  ✅ porte catalogue verte : 6 formats, 9 modules, 3 capacités, 34 commandes, 36 schémas, dictionnaire 9379c6c6ef23d3b4…
+  ✅ porte diagnostic verte : 16/16 contrôles
+empaquetage code=0 OK
+doc+numpy code=0 OK
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ 6530 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 59 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-17)
+2026-12-17 09:33 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du périmètre de commit de clôture du 17/12 pendant les portes finales
+
+- **bash** `{"command": "git status --short | sed -n 1,80p; date '+%Y-%m-%d %H:%M %Z'", "description": "List worktree status before final commit staging"}`
+
+  ```
+M AGENTS.md
+ M docs/README.md
+ M docs/methode/contexte.md
+ M docs/methode/continuite.md
+ M docs/methode/ressources.md
+ M docs/pilotage/backlog/I09-natifs-multisurfaces.md
+ M docs/pilotage/backlog/I12-adaptateurs-lourds.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-interactions.md
+ M docs/pilotage/programme-i.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/interactions.md
+ M docs/theorie/carte.md
+ M drave-core/src/drvm.rs
+ M drave-core/src/rsn_blocs.rs
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+ M reports/INDEX.md
+ M reports/README.md
+ M reports/rapport-i09-natifs-multisurfaces.md
+ M reports/rapport-i12-adaptateurs.md
+ M tools/drvm.py
+ M tools/drvm_infere.py
+ M tools/interactions/drave_n0.py
+ M tools/interactions/natif_multisurface.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte-rsn.sh
+ M tools/porte_n2.py
+ M tools/rsn_blocs.py
+?? docs/implantation/adaptateurs-i12.md
+?? reports/dossier-decisions-2026-12-17.json
+?? reports/dossier-decisions-2026-12-17.md
+?? reports/integration-traductions-de.json
+?? reports/j4-roles-desacc
+… [1176 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Staging du périmètre de clôture et attente de la passe des 13 portes I
+
+- **bash** `{"command": "git add docs/implantation/adaptateurs-i12.md docs/pilotage/backlog/I09-natifs-multisurfaces.md docs/pilotage/backlog/I12-adaptateurs-lourds.md docs/pilotage/backlog/index.md docs/pilotage/en-cours.md docs/pilotage/plan-interactions.md docs/pilotage/programme-i.md docs/pilotage/roadmap.m … [587 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+A  docs/implantation/adaptateurs-i12.md
+M  docs/pilotage/backlog/I09-natifs-multisurfaces.md
+M  docs/pilotage/backlog/I12-adaptateurs-lourds.md
+M  docs/pilotage/backlog/index.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-interactions.md
+M  docs/pilotage/programme-i.md
+M  docs/pilotage/roadmap.md
+M  docs/produit/interactions.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-autonome-3.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md
+M  reports/rapport-i09-natifs-multisurfaces.md
+M  reports/rapport-i12-adaptateurs.md
+A  reports/rapport-journee-17-12.md
+M  tools/interactions/drave_n0.py
+M  tools/interactions/natif_multisurface.py
+A  tools/tests/interactions/test_numpy_optionnel.py
+2026-12-17 09:33 EST
+  ```
+
+- **job_output** `{"job_id": "bash-1553", "wait": true, "timeout_ms": 300000}`
+
+  ```
+format code=0 (0s) ✅ porte format verte
+action code=0 (0s) ✅ porte action verte
+interaction code=0 (0s) ✅ porte interaction verte
+modules code=0 (1s) ✅ porte modules verte
+interfaces code=0 (8s) ✅ porte interfaces verte
+executeur code=0 (1s) ✅ porte exécuteur verte
+socle code=0 (0s) ✅ porte socle verte
+corpus-interactions code=0 (0s) ✅ porte corpus interactions verte
+promotion code=0 (0s) ✅ porte promotion verte
+natif-multisurface code=0 (105s) ✅ porte natif multi-surfaces verte (partielle)
+i07-robustesse code=0 (0s) ✅ porte robustesse I07 verte
+i10b-parite code=0 (21s) ✅ porte I10b verte
+i12 code=0 (9s) ✅ porte I12 verte
+2026-12-17 09:35 EST
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de clôture du 17/12 (I09/I12 clos, docs, numpy optionnel, 560 tests, 13/13 portes)
+
+- **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git commit -m \"Programme I — 17/12 clôture : I09 clos (drave-n0 MLP numpy, négatif écrit), I12 clos (comptes, verrou sessions, adaptateurs, FUSE noyau, file, mTLS/CRL, parcours), numpy optionnel DEPENDANCE_ABSENTE, fiches/ … [134 caractères tronqués]`
