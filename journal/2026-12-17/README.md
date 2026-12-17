@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**29 commits** · **50 session(s)** · **8 thème(s)**
+**30 commits** · **50 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | attention | 1 | [attention.md](attention.md) |
 | distribue | 7 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| memoire | 6 | [memoire.md](memoire.md) |
+| memoire | 7 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
@@ -108,6 +108,7 @@
 | 18:22 | `09e81632c` | Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 ; 12 tests, porte 79 (9,51 s) |
 | 18:27 | `8d144bae9` | Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts ; état 18 h 30 |
 | 18:37 | `7d3d9bff3` | Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état |
+| 18:50 | `d991d8ce3` | Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche backlog I13, porte 93 tests (14,33 s) |
 
 ## Le récit de la journée (écrit à la main)
 

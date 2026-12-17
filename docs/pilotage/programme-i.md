@@ -64,7 +64,7 @@ Les bloquants détaillés et ce qui les lève sont dans
 | **I2 — le socle Panini-FS** | un registre d'objets neutres, un dictionnaire versionné et la boucle patch → candidat → module fonctionnent-ils, avec fidélité, déterminisme et traçabilité ? | I06 socle neutre · I08 promotion/versions | ✅ **clos (16/12)** : I06 et I08 mesurés |
 | **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ✅ **clos (17/12, négatif écrit)** : `drave-n0` MLP numpy entraîné ; N1/N2 égalité 1,0, N3 0,1667 vs minimax 1,0 ; A/B DRVM réel négatif ; tête hors DRVM, `torch` absent |
 | **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ✅ **clos (17/12)** : FUSE noyau réel, OntoWave-vue, adaptateurs fichiers, comptes/admin, verrou sessions, file durable, mTLS/CRL, parcours intégral |
-| **I5 — l'interlingua sémantique** | un sens neutre Panini-FS/RSN typé, N surfaces, N modules contractuels, vérification et corpus — sans compression comme finalité | I13 interlingua sémantique | 🔬 **en cours (17/12)** : 6 chantiers, vagues 1–6 livrées, 656 tests, porte `porte-interlingua` 79 tests ; vague 7 en cours |
+| **I5 — l'interlingua sémantique** | un sens neutre Panini-FS/RSN typé, N surfaces, N modules contractuels, vérification et corpus — sans compression comme finalité | I13 interlingua sémantique | 🔬 **en cours (17/12)** : 6 chantiers, vagues 1–6 livrées, 670 tests, porte `porte-interlingua` 79 tests ; vague 7 en cours |
 
 **Ordre arrêté** : I01 et I02 d'abord (parallèles, sans dépendance), puis I03 et I10 ; I05, I06,
 I07 ensuite ; I08 ; I09 ; I12 en dernier.

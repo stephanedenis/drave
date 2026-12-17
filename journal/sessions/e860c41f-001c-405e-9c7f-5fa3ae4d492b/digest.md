@@ -33619,3 +33619,45 @@ started background job bash-2166
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 93\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nmt=d['verrouille']['modules_testes']\nif 'tools.tests.interactions.test_corpus_reel_interlingua' not in mt:\n    mt.app … [8333 caractères tronqués]`
+
+  ```
+counts 1138 1615
+1873 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3998 mots (budget 4 000)
+  revue de documentation · 1138 fiche(s) · 1615 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2167]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Collecte passe large finale et commit vague 7, puis push et clôture du goal
+
+- **job_output** `{"job_id": "bash-2166", "wait": true, "timeout_ms": 240000}`
+
+  ```
+broad_final11 code=0 Ran 670 tests in 145.824s OK 
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-2167", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 d991d8ce3] Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche backlog I13, porte 93 tests (14,33 s)
+ 40 files changed, 5116 insertions(+), 174 deletions(-)
+ create mode 100644 reports/interlingua-corpus-reel.json
+ create mode 100644 reports/rapport-interlingua-corpus-reel.md
+ create mode 100644 tools/interactions/corpus_reel_interlingua.py
+ create mode 100644 tools/tests/interactions/test_corpus_reel_interlingua.py
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Alignement des compteurs 670 tests, commit final et push `s/v7`
+
+- **bash** `{"command": "grep -rIn \"656 tests\\|656_test\\|670 tests\" docs/pilotage reports/rapport-interlingua-synthese.md reports/interlingua-synthese.json 2>/dev/null | head -20; python3 - <<'PY'\nfrom pathlib import Path\nfor p in ('docs/pilotage/programme-i.md','docs/pilotage/backlog/I13-interlingua-sema … [947 caractères tronqués]`

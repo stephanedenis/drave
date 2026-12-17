@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (6)
+## Commits du jour (7)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -14,10 +14,11 @@
 | 17:12 | `2844a42db` | Interlingua C6 — boucle proposer→qualifier→exécuter→auditer→rejouer : 36/36 actions×surfaces, 17/17 refus, barrière non qualifiée/altérée, audit+rejeu, 6 tests 0,25 s | `en-cours.md`, `README.md`, `attention.md` (+24) |
 | 17:33 | `5b121d150` | Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état | `en-cours.md`, `interlingua-6-chantiers.md`, `README.md` (+30) |
 | 18:04 | `3e504406e` | Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s) | `en-cours.md`, `interlingua-6-chantiers.md`, `README.md` (+37) |
+| 18:50 | `d991d8ce3` | Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche backlog I13, porte 93 tests (14,33 s) | `I13-interlingua-semantique.md`, `en-cours.md`, `interlingua-6-chantiers.md` (+37) |
 
 ## Chiffres du jour
 
-`6,08 s` · `4,31 s` · `0,25 s` · `0,011 s` · `0,011` · `2,6835`
+`14,33 s` · `6,08 s` · `4,31 s` · `0,25 s` · `0,011 s` · `0,011` · `2,6835`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -77,6 +78,8 @@
 ## Mesures et rapports touchés
 
 - [reports/rapport-interlingua-audit.md](../../reports/rapport-interlingua-audit.md)
+- [reports/rapport-interlingua-contrats.md](../../reports/rapport-interlingua-contrats.md)
+- [reports/rapport-interlingua-corpus-reel.md](../../reports/rapport-interlingua-corpus-reel.md)
 - [reports/rapport-interlingua-corpus.md](../../reports/rapport-interlingua-corpus.md)
 - [reports/rapport-interlingua-modele.md](../../reports/rapport-interlingua-modele.md)
 - [reports/rapport-interlingua-panini-hub.md](../../reports/rapport-interlingua-panini-hub.md)

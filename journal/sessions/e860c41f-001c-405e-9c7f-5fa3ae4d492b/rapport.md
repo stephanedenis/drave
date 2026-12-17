@@ -9,12 +9,12 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 35.2 h |
 | Tours | 17 |
-| Messages | 1261 |
-| Appels d'outils | 1382 |
+| Messages | 1263 |
+| Appels d'outils | 1384 |
 | Fichiers touchés | 108 |
-| Commandes | 924 |
+| Commandes | 925 |
 | Sous-agents | 112 |
-| Commits | 100 |
+| Commits | 101 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -748,7 +748,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 17 — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis  … [1753 caractères tronqués]
 
-*36 appels d'outils.* Actions notables :
+*38 appels d'outils.* Actions notables :
 
 - bash — Inspect state, data corpus and sessions
 - bash — Inspect audit and contract code points for wave 7
@@ -764,11 +764,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - send_message
 - bash — Wait and check wave-7 edits after nudge
 - bash — Commit I13 backlog documentation
-- … et 15 autres
+- … et 16 autres
 
 **Synthèse produite :**
 
-⏵ Collecte passe large finale et commit vague 7, puis push et clôture du goal
+⏵ Attente commit final, push et clôture du goal
 
 ## 3. Travail accompli
 
@@ -1042,7 +1042,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 884 autres
+- … et 885 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1290,4 +1290,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua C4c — rapport JSON aligné sur la mesure finale (confiance/refus seed 2, temps 5,71 s), tests 12 verts ; état 18 h 30" 2>&1 | tail -5
 - Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état" 2>&1 | tail -5
 - Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche
+- Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00" 2>&1 | tail -5
 
