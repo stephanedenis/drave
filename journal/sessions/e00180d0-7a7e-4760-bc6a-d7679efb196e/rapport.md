@@ -7,12 +7,12 @@
 | Identifiant | `e00180d0-7a7e-4760-bc6a-d7679efb196e` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 17:23 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 16 |
-| Appels d'outils | 20 |
+| Messages | 25 |
+| Appels d'outils | 28 |
 | Fichiers touchés | 1 |
-| Commandes | 13 |
+| Commandes | 18 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **I-9 — audit/p … [2864 caractères tronqués]
 
-*20 appels d'outils.* Actions notables :
+*28 appels d'outils.* Actions notables :
 
 - bash — List interaction modules and tests
 - bash — Extract public APIs from target modules
@@ -41,11 +41,11 @@
 - bash — Inspect state helper for execution
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py`
 - bash — Run property test suite verbosely
-- … et 1 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ Diagnosing test failures and checking Panini export behavior
+I-9 terminé : 16 tests OK (693 cas, 397 refus, ≈0,41 s), 3 faiblesses documentées sans correction, 3 fichiers créés, aucun fichier existant modifié.
 
 ## 3. Travail accompli
 
@@ -53,7 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py` | 1 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -70,6 +70,11 @@
 - **T1** Inspect state helper for execution
 - **T1** Run property test suite verbosely
 - **T1** Probe Panini annotation export and invalid inputs
+- **T1** Apply test fixes via scripted edits
+- **T1** Rerun property tests after fixes
+- **T1** Probe qualification tamper and measure test counters
+- **T1** Write audit report files and check git status
+- **T1** Run final test command and validate JSON
 
 ## 4. Mesures et résultats marquants
 

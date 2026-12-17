@@ -945,3 +945,206 @@ pol {'acte': 'execution', 'confiance': 0.952, 'couverture': 1.0} execution
 t 0.044
   ```
 
+### 🤖 Assistant
+
+⏵ Écriture du module compact parcours_interlingua.py.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/parcours_interlingua.py", "content": "\"\"\"parcours_interlingua.py — I-7 : parcours intégral des 6 chantiers Interlingua.\n\nEnchaîne C1 (objets neutres typés + annotations multiples), C2 (contrat des 6 surfaces),\nC3 … [18416 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/parcours_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d'exécution du module et du CLI --mesure.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/interactions/parcours_interlingua.py --mesure | python3 -m json.tool | head -80", "description": "Run module CLI and inspect JSON"}`
+
+  ```
+{
+    "chiffres": {
+        "nb_actions_corpus": 12,
+        "nb_actions_executees": 3,
+        "nb_annotations": 5,
+        "nb_docs_corpus": 15,
+        "nb_evenements_audit": 9,
+        "nb_exemples_encodeur": 90,
+        "nb_formats": 6,
+        "nb_noeuds_ontowave": 74,
+        "nb_objets": 2,
+        "nb_objets_socle": 2,
+        "nb_projections_c2": 12,
+        "nb_refus_attendus": 13,
+        "nb_refus_obtenus": 13,
+        "nb_surfaces_action": 3,
+        "nb_surfaces_action_corpus": 36,
+        "nb_traces": 5
+    },
+    "controles_negatifs": [
+        {
+            "attendu": "HORS_DOMAINE",
+            "nom": "encodeur_hors_domaine",
+            "obtenu": "HORS_DOMAINE",
+            "refuse": true
+        },
+        {
+            "attendu": "FORMAT_INCONNU",
+            "nom": "format_inconnu",
+            "obtenu": "FORMAT_INCONNU",
+            "refuse": true
+        },
+        {
+            "attendu": "ANNOTATION_INVALIDE",
+            "nom": "annotation_invalide",
+            "obtenu": "ANNOTATION_INVALIDE",
+            "refuse": true
+        },
+        {
+            "attendu": "ANNOTATION_CONFLIT",
+            "nom": "annotation_conflit",
+            "obtenu": "ANNOT
+… [1088 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du verdict global et du temps.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/interactions/parcours_interlingua.py --mesure | python3 -c \"\nimport sys,json; d=json.load(sys.stdin)\nprint('ok',d['ok'],'det',d['determinisme'],'temps',d['temps_s'],'run',d['temps_run_s'])\nprint('etapes',[(e['nom'], … [210 caractères tronqués]`
+
+  ```
+ok True det {'identiques': True, 'runs': 2} temps 0.3466 run 0.1799
+etapes [('C3_corpus', True), ('C1_objets_annotations_rsn', True), ('C2_contrats_6_formats', True), ('C4_encodeur_interpreteur_politique', True), ('C5_socle_index_projection_export_ontowave', True), ('C6_boucle_3_surfaces_audit_rejeu', True)]
+fidelites {'action_parite_surfaces': 1.0, 'c2_formats': 1.0, 'c2_invariance': 1.0, 'encodeur_prediction': 1.0, 'export_import': 1.0, 'interlingua_rsn': 1.0, 'socle_projection': 1.0}
+refus 13 13
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du suivi d'invariance multi-objets.
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/parcours_interlingua.py", "old_string": "    objs_c2: list[dict] = []\n    for o in objets:", "new_string": "    objs_c2: list[dict] = []\n    invariance = True\n    for o in objets:"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/parcours_interlingua.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/parcours_interlingua.py", "old_string": "        fidelite_c2[o[\"id\"]] = round(ok_par_fmt / max(1, len(reg[\"surfaces\"])), 4)\n        invariance = len(shas) == 1", "new_string": "        fidelite_c2[o[\"id\"]] = rou … [104 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interactions/parcours_interlingua.py has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture des tests du parcours intégral.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_parcours_interlingua.py", "content": "\"\"\"Tests rapides de tools.interactions.parcours_interlingua (I-7).\"\"\"\nimport json\nimport unittest\n\nfrom tools.interactions import parcours_interlingua as P\n\n … [3226 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_parcours_interlingua.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des tests unittest et génération du JSON de mesure.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_parcours_interlingua -v && python3 tools/interactions/parcours_interlingua.py --mesure > reports/interlingua-parcours.json && python3 -c \"\nimport json; d=json.load(open('report … [175 caractères tronqués]`
+
+  ```
+json ok True 0.3481
+{'nb_actions_corpus': 12, 'nb_actions_executees': 3, 'nb_annotations': 5, 'nb_docs_corpus': 15, 'nb_evenements_audit': 9, 'nb_exemples_encodeur': 90, 'nb_formats': 6, 'nb_noeuds_ontowave': 74, 'nb_objets': 2, 'nb_objets_socle': 2, 'nb_projections_c2': 12, 'nb_refus_attendus': 13, 'nb_refus_obtenus': 13, 'nb_surfaces_action': 3, 'nb_surfaces_action_corpus': 36, 'nb_traces': 5}
+{'identiques': True, 'runs': 2}
+[stderr]
+test_controles_negatifs_nommes (tools.tests.interactions.test_parcours_interlingua.TestParcoursInterlingua.test_controles_negatifs_nommes) ... ok
+test_determinisme_et_temps (tools.tests.interactions.test_parcours_interlingua.TestParcoursInterlingua.test_determinisme_et_temps) ... ok
+test_parcours_complet_6_chantiers (tools.tests.interactions.test_parcours_interlingua.TestParcoursInterlingua.test_parcours_complet_6_chantiers) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.026s
+
+OK
+
+real	0m1,279s
+user	0m1,237s
+sys	0m0,042s
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport court et vérification finale des fichiers.
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-parcours.md", "content": "# I-7 — Parcours intégral des 6 chantiers Interlingua\n\n**Date** : session e860c41f (branche `s/v7`) — mesure reproductible, non committée.\n**Dispositif** : `tools/interactions/parc … [3474 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interlingua-parcours.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale (statut git, lignes, tests).
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short && wc -l tools/interactions/parcours_interlingua.py tools/tests/interactions/test_parcours_interlingua.py && python3 -m unittest tools.tests.interactions.test_parcours_interlingua -v 2>&1 | tail -6", "description": … [46 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/interlingua-6-chantiers.md
+M  docs/pilotage/roadmap.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/b96f8619-b805-4cf6-9620-b967a29d37a1/rapport.md
+ M journal/sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/rapport.md
+ M journal/sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+A  reports/interlingua-porte.json
+A  reports/interlingua-synthese.json
+A  reports/rapport-interlingua-porte.md
+A  reports/rapport-interlingua-synthese.md
+A  tools/porte-interlingua.sh
+M  tools/tests/interactions/test_contrats_modules.py
+?? journal/sessions/b96f8619-b805-4cf6-9620-b967a29d37a1/digest.md
+?? journal/sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/digest.md
+?? journal/sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md
+?? reports/interlingua-parcours.json
+?? reports/rapport-interlingua-parcours.md
+?? tools/interactions/parcours_interlingua.py
+?? tools/tests/interactions/test_interlingua_proprietes.py
+?? tools/tests/i
+… [411 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu au parent.
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "I-7 terminé, non commité (4 nouveaux fichiers uniquement, aucun fichier existant modifié).\nAPI : `parcours_integral()` / `mesurer()` / CLI `--mesure` dans `tools/interactions/parcours_interlingua.py` ; JSON strict sans NaN.\nParcours  … [964 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+I-7 terminé, non commité.
+
+- **API** : `parcours_integral()`, `mesurer()`, CLI `--mesure` dans `tools/interactions/parcours_interlingua.py`.
+- **Étapes/chiffres** : 6 étapes OK ; 2 objets, 5 annotations, 6 formats, 12 projections fidélité 1.0 ; encodeur 1 seed + refus ; socle/index/requête/projection/export-import/OntoWave ; boucle 3 surfaces, audit 9 événements, rejeu identique.
+- **Contrôles négatifs** : 13/13 refus nommés ; déterminisme 2 runs identiques ; ≈0,35 s.
+- **Tests** : 3 tests OK en 1,06 s via `python3 -m unittest tools.tests.interactions.test_parcours_interlingua -v`.
+- **Limites** : corpus jouet, pas de torch/B13-T15, décodeur symbolique.
+- **Fichiers** : `tools/interactions/parcours_interlingua.py`, `tools/tests/interactions/test_parcours_interlingua.py`, `reports/rapport-interlingua-parcours.md`, `reports/interlingua-parcours.json`.
+

@@ -1,84 +1,96 @@
 {
-  "schema": "drave.rapport.interlingua.porte",
-  "version": 1,
-  "date": "session-e860c41f",
-  "branche": "s/v7",
-  "ok": true,
-  "dispositif": {
-    "script": "tools/porte-interlingua.sh",
-    "executable": true,
-    "commande": "bash tools/porte-interlingua.sh",
-    "controle_json": "python3 -m json.tool reports/interlingua-porte.json >/dev/null"
-  },
-  "verrouille": {
-    "chantiers_tests": 6,
-    "modules_testes": [
-      "tools.tests.interactions.test_interlingua",
-      "tools.tests.interactions.test_corpus_interlingua",
-      "tools.tests.interactions.test_contrats_modules",
-      "tools.tests.interactions.test_panini_hub",
-      "tools.tests.interactions.test_boucle_verification",
-      "tools.tests.interactions.test_modele_interlingua"
-    ],
-    "modules_importables": 6,
-    "formats_registre": 6,
-    "formats": ["console-texte", "html", "json-rsn", "markdown", "xml", "csv"],
-    "actions": 12,
-    "capacites": 3,
-    "interactions": 1,
-    "contrats_modules_ok": true,
-    "interlingua_equivalents_ok": true,
-    "interlingua_projection_rsn_ok": true,
-    "rapports_json_stricts": 6,
-    "json_sans_nan": true
-  },
-  "mesure": {
-    "tests": 46,
-    "tests_ok": true,
-    "temps_total_s": 3.15,
-    "temps_limite_s": 30,
-    "code_sortie": 0,
-    "ligne_finale": "✅ porte interlingua verte (6 chantiers, 46 tests, 3.15 s)"
-  },
-  "controles_negatifs": [
-    {
-      "cas": "objet hash altéré",
-      "refus_attendu": "HASH_INCOHERENT",
-      "refus_observe": "HASH_INCOHERENT",
-      "ok": true
-    },
-    {
-      "cas": "type sémantique inconnu",
-      "refus_attendu": ["TYPE_INCONNU", "HASH_INCOHERENT"],
-      "refus_observe": "TYPE_INCONNU",
-      "ok": true
-    },
-    {
-      "cas": "requête action verbe inconnu",
-      "refus_attendu": "ACTION_INCONNUE",
-      "refus_observe": "ACTION_INCONNUE",
-      "ok": true
-    },
-    {
-      "cas": "requête action illisible",
-      "refus_attendu": "FORMAT_ILLISIBLE",
-      "refus_observe": "FORMAT_ILLISIBLE",
-      "ok": true
-    }
+ "schema": "drave.rapport.interlingua.porte",
+ "version": 1,
+ "date": "session-e860c41f",
+ "branche": "s/v7",
+ "ok": true,
+ "dispositif": {
+  "script": "tools/porte-interlingua.sh",
+  "executable": true,
+  "commande": "bash tools/porte-interlingua.sh",
+  "controle_json": "python3 -m json.tool reports/interlingua-porte.json >/dev/null"
+ },
+ "verrouille": {
+  "chantiers_tests": 6,
+  "modules_testes": [
+   "tools.tests.interactions.test_interlingua",
+   "tools.tests.interactions.test_corpus_interlingua",
+   "tools.tests.interactions.test_contrats_modules",
+   "tools.tests.interactions.test_panini_hub",
+   "tools.tests.interactions.test_boucle_verification",
+   "tools.tests.interactions.test_modele_interlingua",
+   "tools.tests.interactions.test_parcours_interlingua",
+   "tools.tests.interactions.test_interlingua_proprietes"
   ],
-  "limites": [
-    "n'inclut pas la passe complète 112+ portes (tools/toutes-les-portes.sh) ni le registre des verdicts",
-    "ne couvre pas le montage FUSE ni l'adaptateur FUSE",
-    "aucune preuve formelle : contrats et refus vérifiés par tests et contrôles d'exécution",
-    "ne détecte pas une régression d'un module hors des cas testés",
-    "ne met pas à jour le compteur de portes ni en-cours/roadmap (agent principal)",
-    "un rapport interlingua-*.json supprimé passerait inaperçu s'il en reste au moins un"
+  "modules_importables": 6,
+  "formats_registre": 6,
+  "formats": [
+   "console-texte",
+   "html",
+   "json-rsn",
+   "markdown",
+   "xml",
+   "csv"
   ],
-  "ce_qui_pourrait_etre_faux": [
-    "test passant par vacuité ou assertion trop faible sur les comptes",
-    "glob des rapports interlingua-*.json sans liste exhaustive attendue",
-    "importabilité vérifiée mais comportement hors tests non prouvé",
-    "temps dépendant de la machine (3,15 s mesuré, borne 30 s)",
-    "contrôle négatif limité à quatre cas choisis : un refus non couvert pourrait régresser"
-  ]
+  "actions": 12,
+  "capacites": 3,
+  "interactions": 1,
+  "contrats_modules_ok": true,
+  "interlingua_equivalents_ok": true,
+  "interlingua_projection_rsn_ok": true,
+  "rapports_json_stricts": 10,
+  "json_sans_nan": true
+ },
+ "mesure": {
+  "tests": 65,
+  "tests_ok": true,
+  "temps_total_s": 4.31,
+  "temps_limite_s": 30,
+  "code_sortie": 0,
+  "ligne_finale": "✅ porte interlingua verte (6 chantiers, 65 tests, 4.31 s)"
+ },
+ "controles_negatifs": [
+  {
+   "cas": "objet hash altéré",
+   "refus_attendu": "HASH_INCOHERENT",
+   "refus_observe": "HASH_INCOHERENT",
+   "ok": true
+  },
+  {
+   "cas": "type sémantique inconnu",
+   "refus_attendu": [
+    "TYPE_INCONNU",
+    "HASH_INCOHERENT"
+   ],
+   "refus_observe": "TYPE_INCONNU",
+   "ok": true
+  },
+  {
+   "cas": "requête action verbe inconnu",
+   "refus_attendu": "ACTION_INCONNUE",
+   "refus_observe": "ACTION_INCONNUE",
+   "ok": true
+  },
+  {
+   "cas": "requête action illisible",
+   "refus_attendu": "FORMAT_ILLISIBLE",
+   "refus_observe": "FORMAT_ILLISIBLE",
+   "ok": true
+  }
+ ],
+ "limites": [
+  "n'inclut pas la passe complète 112+ portes (tools/toutes-les-portes.sh) ni le registre des verdicts",
+  "ne couvre pas le montage FUSE ni l'adaptateur FUSE",
+  "aucune preuve formelle : contrats et refus vérifiés par tests et contrôles d'exécution",
+  "ne détecte pas une régression d'un module hors des cas testés",
+  "ne met pas à jour le compteur de portes ni en-cours/roadmap (agent principal)",
+  "un rapport interlingua-*.json supprimé passerait inaperçu s'il en reste au moins un"
+ ],
+ "ce_qui_pourrait_etre_faux": [
+  "test passant par vacuité ou assertion trop faible sur les comptes",
+  "glob des rapports interlingua-*.json sans liste exhaustive attendue",
+  "importabilité vérifiée mais comportement hors tests non prouvé",
+  "temps dépendant de la machine (3,15 s mesuré, borne 30 s)",
+  "contrôle négatif limité à quatre cas choisis : un refus non couvert pourrait régresser"
+ ]
 }

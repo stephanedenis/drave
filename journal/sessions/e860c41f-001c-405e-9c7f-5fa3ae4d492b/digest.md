@@ -31203,3 +31203,220 @@ f54e6d72a Interlingua C5+C2 — Panini-FS hub (index/requêtes/annotations/proje
 ⏵ Commit synthèse Interlingua + porte (113ᵉ) + fix test C2, pendant I-7/I-9
 
 - **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_syn2.log 2>&1; echo \"taille exit=$? $(grep 'T0 max' /tmp/taille_syn2.log | tail -1)\"; git add reports/rapport-interlingua-synthese.md … [675 caractères tronqués]`
+
+  ```
+1135
+1612
+  revue de documentation · 1135 fiche(s) · 1612 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=0   T0 max : 3994 mots (budget 4 000)
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1891]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi I-7 (parcours intégral) et I-9 (audit propriétés) pendant le commit
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/parcours_interlingua.py tools/tests/interactions/test_parcours_interlingua.py reports/rapport-interlingua-parcours.md reports/interlingua-parcours.json tools/tests/interactions/test_interlingua_proprietes.py reports/rapport-i … [222 caractères tronqués]`
+
+  ```
+2026-12-17 17:30 EST
+-rw-r--r--. 1 stephane stephane  2595 17 déc 17:29 reports/interlingua-parcours.json
+-rw-------. 1 stephane stephane  3686 17 déc 17:30 reports/rapport-interlingua-parcours.md
+-rw-------. 1 stephane stephane 17570 17 déc 17:29 tools/interactions/parcours_interlingua.py
+-rw-------. 1 stephane stephane 32818 17 déc 17:30 tools/tests/interactions/test_interlingua_proprietes.py
+-rw-------. 1 stephane stephane  3167 17 déc 17:29 tools/tests/interactions/test_parcours_interlingua.py
+M  docs/pilotage/interlingua-6-chantiers.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+A  reports/interlingua-porte.json
+A  reports/interlingua-synthese.json
+A  reports/rapport-interlingua-porte.md
+A  reports/rapport-interlingua-synthese.md
+A  tools/porte-interlingua.sh
+?? reports/interlingua-parcours.json
+?? reports/rapport-interlingua-parcours.md
+?? tools/interactions/parcours_interlingua.py
+?? tools/tests/interactions/test_interlingua_proprietes.py
+?? tools/tests/interactions/test_parcours_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports I-7/I-9 et fin du commit synthèse
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; git log -1 --oneline; ls -l reports/rapport-interlingua-audit.md reports/interlingua-audit.json 2>/dev/null || true", "description": "Wait for I-7/I-9 completion and commit", "timeoutMs": 60000}`
+
+  ```
+2026-12-17 17:30 EST
+f607a1706 Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0,6 ; contrôles négatifs, 8 tests 1,15 s
+  ```
+
+- **job_output** `{"job_id": "bash-1891", "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+Agent d4d213a4-163a-4389-ad3a-331cbb2c99c3 sent a message: 
+I-7 terminé, non commité (4 nouveaux fichiers uniquement, aucun fichier existant modifié).
+API : `parcours_integral()` / `mesurer()` / CLI `--mesure` dans `tools/interactions/parcours_interlingua.py` ; JSON strict sans NaN.
+Parcours C1→C6 : 6 étapes OK (2 objets/5 annotations/6 formats/12 projections fidélité 1.0, encodeur 1 seed prédiction+refus, socle 2 objets+annotations/index/requête/projection/export-import/OntoWave 74 nœuds, boucle 3 surfaces action `jouer case:0` résultat identique/audit 9 evts/rejeu identique).
+Refus : 13/13 contrôles négatifs nommés (format, annotation, hors domaine/params, objet/index altérés, proposition non qualifiée/modifiée, export-import altéré, rejeu altéré, abstention, encodeur) ; déterminisme 2 runs identiques, temps ≈0,35 s.
+Tests : `python3 -m unittest tools.tests.interactions.test_parcours_interlingua -v` = 3 tests OK en 1,06 s.
+Limites : corpus jouet, pas de torch/B13-T15, décodeur symbolique, pas de pont direct vers_socle dans Socle(socle-v1).
+Fichiers : `tools/interactions/parcours_interlingua.py`, `tools/tests/interactions/test_parcours_interlingua.py`, `reports/rapport-interlingua-parcours.md`, `reports/interlingua-parcours.json`.
+
+### 👤 Utilisateur
+
+Background subagent d4d213a4-163a-4389-ad3a-331cbb2c99c3 finished and will do no further work unless you send it more.
+Its closing message:
+I-7 terminé, non commité.
+
+- **API** : `parcours_integral()`, `mesurer()`, CLI `--mesure` dans `tools/interactions/parcours_interlingua.py`.
+- **Étapes/chiffres** : 6 étapes OK ; 2 objets, 5 annotations, 6 formats, 12 projections fidélité 1.0 ; encodeur 1 seed + refus ; socle/index/requête/projection/export-import/OntoWave ; boucle 3 surfaces, audit 9 événements, rejeu identique.
+- **Contrôles négatifs** : 13/13 refus nommés ; déterminisme 2 runs identiques ; ≈0,35 s.
+- **Tests** : 3 tests OK en 1,06 s via `python3 -m unittest tools.tests.interactions.test_parcours_interlingua -v`.
+- **Limites** : corpus jouet, pas de torch/B13-T15, décodeur symbolique.
+- **Fichiers** : `tools/interactions/parcours_interlingua.py`, `tools/tests/interactions/test_parcours_interlingua.py`, `reports/rapport-interlingua-parcours.md`, `reports/interlingua-parcours.json`.
+
+### 🤖 Assistant
+
+⏵ Vérification I-7 et attente I-9 + fin du commit synthèse
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_parcours_interlingua -v 2>&1 | tail -10; python3 - <<'PY'\nimport json, pathlib\np=pathlib.Path('reports/interlingua-parcours.json'); d=json.loads(p.read_text()); json.dumps(d,allow_nan=False); print('json ok', list(d)[:10])\nPY\nsleep 3 … [221 caractères tronqués]`
+
+  ```
+test_controles_negatifs_nommes (tools.tests.interactions.test_parcours_interlingua.TestParcoursInterlingua.test_controles_negatifs_nommes) ... ok
+test_determinisme_et_temps (tools.tests.interactions.test_parcours_interlingua.TestParcoursInterlingua.test_determinisme_et_temps) ... ok
+test_parcours_complet_6_chantiers (tools.tests.interactions.test_parcours_interlingua.TestParcoursInterlingua.test_parcours_complet_6_chantiers) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.013s
+
+OK
+json ok ['chiffres', 'controles_negatifs', 'determinisme', 'etapes', 'fidelites', 'limites', 'ok', 'schema', 'temps_run_s', 'temps_s']
+2026-12-17 17:31 EST
+70826b0f4 Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état
+f607a1706 Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0,6 ; contrôles négatifs, 8 tests 1,15 s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1891 (bash: ls reports/*.md | wc -l; ls reports/*.json | wc -l; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_syn2.log 2>&1; echo "taille exit=$? $(grep 'T0 max' /tmp/taille_syn2.log | tail -1)"; git add reports/rapport-interlingua-synthese.md reports/interlingua-synthese.json reports/rapport-interlingua-porte.md reports/interlingua-porte.json tools/porte-interlingua.sh docs/pilotage/en-cours.md docs/pilotage/interlingua-6-chantiers.md docs/pilotage/roadmap.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md tools/tests/interactions/test_contrats_modules.py; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état" 2>&1 | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente I-9 (audit propriétés) et suivi des fichiers
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua-audit.md reports/interlingua-audit.json tools/tests/interactions/test_interlingua_proprietes.py 2>/dev/null || true; git status --short | grep -E \"audit|proprietes|parcours|tmpdir\" | head -20", "description": "Wait … [49 caractères tronqués]`
+
+  ```
+2026-12-17 17:32 EST
+-rw-------. 1 stephane stephane 33644 17 déc 17:31 tools/tests/interactions/test_interlingua_proprietes.py
+?? reports/interlingua-parcours.json
+?? reports/rapport-interlingua-parcours.md
+?? tools/interactions/parcours_interlingua.py
+?? tools/tests/interactions/test_interlingua_proprietes.py
+?? tools/tests/interactions/test_parcours_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale I-9 et préparation du commit vague 3
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua-audit.md reports/interlingua-audit.json 2>/dev/null || true; git status --short | head -15", "description": "Wait and check I-9 report files", "timeoutMs": 60000}`
+
+  ```
+2026-12-17 17:33 EST
+-rw-r--r--. 1 stephane stephane 4180 17 déc 17:32 reports/interlingua-audit.json
+-rw-r--r--. 1 stephane stephane 3783 17 déc 17:32 reports/rapport-interlingua-audit.md
+?? reports/interlingua-audit.json
+?? reports/interlingua-parcours.json
+?? reports/rapport-interlingua-audit.md
+?? reports/rapport-interlingua-parcours.md
+?? tools/interactions/parcours_interlingua.py
+?? tools/tests/interactions/test_interlingua_proprietes.py
+?? tools/tests/interactions/test_parcours_interlingua.py
+  ```
+
+### 👤 Utilisateur
+
+Agent e00180d0-7a7e-4760-bc6a-d7679efb196e sent a message: 
+I-9 terminé — audit/propriétés Interlingua, 3 nouveaux fichiers, aucun fichier existant modifié, pas de commit.
+Tests : `python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v` → 16 tests OK, 693 cas / 397 refus, ≈0,41 s (commande ≈0,67 s).
+Anomalies (3 faiblesses documentées, non corrigées) : (A1 moyenne) `features_evenement` aplatit `label`/`type` en repli sans surface et dans les candidats, `features_neutres` aplatit tout corps ; (A2 faible) `BoucleVerification.executer` accepte une qualification modifiée sur `confiance`/`capacite`/`permissions_fournies` (valeurs internes stockées restent autoritaires, pas de contournement observé) ; (A3 faible) `panini_hub` accepte un rôle `"   "`.
+Limites : fuzz borné/seedé (36 entrées boucle, 24/36 actions), Socle mémoire + export temporaire, domaine jouet 3 capacités/15 docs, compteurs par helpers non instrumentés, pas de preuve formelle A2.
+Fichiers : `tools/tests/interactions/test_interlingua_proprietes.py`, `reports/rapport-interlingua-audit.md`, `reports/interlingua-audit.json`.
+
+### 👤 Utilisateur
+
+Background subagent e00180d0-7a7e-4760-bc6a-d7679efb196e finished and will do no further work unless you send it more.
+Its closing message:
+I-9 terminé : 16 tests OK (693 cas, 397 refus, ≈0,41 s), 3 faiblesses documentées sans correction, 3 fichiers créés, aucun fichier existant modifié.
+
+### 🤖 Assistant
+
+⏵ Vérification I-9, lecture des anomalies et intégration de la vague 3
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v 2>&1 | tail -20; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-audit.json','reports/interlingua-parcours.json'):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=Fa … [283 caractères tronqués]`
+
+  ```
+test_boucle_qualification_obligatoire_et_cycle (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_boucle_qualification_obligatoire_et_cycle) ... ok
+test_contrats_descripteurs_invalides (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_contrats_descripteurs_invalides) ... ok
+test_entrees_aleatoires_et_tronquees_refus_nommes (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_entrees_aleatoires_et_tronquees_refus_nommes) ... ok
+test_alteations_refus_ou_non_equivalence (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_alteations_refus_ou_non_equivalence) ... ok
+test_annotations_multiples_conservees (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_annotations_multiples_conservees) ... ok
+test_canonicalisation_idempotente (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_canonicalisation_idempotente) ... ok
+test_entrees_invalides_refusees_sans_crash (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_entrees_invalides_refusees_sans_crash) ..
+… [5755 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration vague 3 : porte étendue à 8 modules/65 tests, synthèse et docs, puis commit
+
+- **bash** `{"command": "grep -n \"unittest\\|test_\" tools/porte-interlingua.sh | head -10; python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-interlingua.sh'); s=p.read_text(encoding='utf-8')\nold='tools.tests.interactions.test_modele_interlingua'\nif 'test_parcours_interlingua' not in s:\n    s= … [442 caractères tronqués]`
+
+  ```
+20:if ! python3 -m unittest \
+21:  tools.tests.interactions.test_interlingua \
+22:  tools.tests.interactions.test_corpus_interlingua \
+23:  tools.tests.interactions.test_contrats_modules \
+24:  tools.tests.interactions.test_panini_hub \
+25:  tools.tests.interactions.test_boucle_verification \
+26:  tools.tests.interactions.test_modele_interlingua >"$LOG" 2>&1; then
+patched porte
+=== PORTE INTERLINGUA — CONFORMITÉ I-8 ===
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 65 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 10 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 65 tests, 4.31 s)
+gate_exit=0
+{
+  "schema": "drave.rapport.interlingua.porte",
+  "version": 1,
+  "date": "session-e860c41f",
+  "branche": "s/v7",
+  "ok": true,
+  "dispositif": {
+    "script": "tools/porte-interlingua.sh",
+    "executable": true,
+    "commande": "bash tools/porte-interlingua.sh",
+    "controle_json": "python3 -m json.tool reports/interlingua-porte.json >/dev/null"
+
+… [1202 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour porte/synthèse vague 3 et commit (parcours, audit 693 cas, 65 tests, 3 anomalies documentées)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['verrouille']['modules_testes'] += ['tools.tests.interactions.test_parcours_interlingua','tools.tests.interactions.test_int … [6876 caractères tronqués]`

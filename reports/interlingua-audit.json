@@ -1,0 +1,65 @@
+{
+  "schema": "drave.audit.interlingua",
+  "version": 1,
+  "mission": "I-9",
+  "date": "2026-01-09",
+  "perimetre": [
+    "tools/interactions/interlingua.py",
+    "tools/interactions/corpus_interlingua.py",
+    "tools/interactions/contrats_modules.py",
+    "tools/interactions/panini_hub.py",
+    "tools/interactions/boucle_verification.py",
+    "tools/interactions/modele_interlingua.py"
+  ],
+  "test": "tools/tests/interactions/test_interlingua_proprietes.py",
+  "resultats": {
+    "tests": 16,
+    "cas_mesures": 693,
+    "refus_mesures": 397,
+    "echecs": 0,
+    "erreurs": 0,
+    "temps_s": 0.406,
+    "ok": true
+  },
+  "anomalies": [
+    {
+      "id": "A1",
+      "severite": "moyenne",
+      "module": "modele_interlingua.py",
+      "titre": "features_evenement / features_neutres aplatissent des métadonnées",
+      "reproduction": "M.features_evenement({'type':'refus','label':'classe-a'}) et M.features_evenement({'candidats':[{'texte':'alpha','label':'classe-a','type':'refus'}]}) contiennent les clés label, classe et refus ; M.features_neutres({'label':'classe-a'}) contient label/classe/classe-a.",
+      "impact": "Contraire au docstring 'sans type/label' ; un éventuel corpus/événement portant un label ou un type de gold dans le dict ferait fuiter ce signal dans les features de PolitiqueInteraction/EncodeurSemantique.",
+      "non_couvert": "Les traces actuelles de corpus_interlingua n'exposent pas de label dans le premier événement (seulement type=demande constant et surface/candidats sans gold), donc aucune fuite mesurée sur le corpus jouet actuel ; seule la voie générique est vulnérable."
+    },
+    {
+      "id": "A2",
+      "severite": "faible",
+      "module": "boucle_verification.py",
+      "titre": "Champs de qualification non scellés modifiables après coup",
+      "reproduction": "q = b.qualifier(...) ; q['confiance']=0.0 ; q['capacite']='autre' ; q['permissions_fournies']=['faux'] ; b.executer(q, ...) rend ok=True (aucun refus).",
+      "impact": "Altération silencieusement acceptée de l'enveloppe de qualification ; toutefois executer réutilise la qualification stockée par jeton (permissions, seuil, capacité, proposition), donc pas de contournement de permission ni d'exécution d'une autre action observé.",
+      "non_couvert": "Pas de test de contournement par collision de jeton ni d'altération concurrente du stockage interne."
+    },
+    {
+      "id": "A3",
+      "severite": "faible",
+      "module": "panini_hub.py",
+      "titre": "Rôle d'annotation en blanc accepté",
+      "reproduction": "panini_hub.annoter(socle, id, '   ') rend ok=True et ajoute role='   '.",
+      "impact": "Incohérence de validation avec interlingua (qui refuse les textes vides/blancs) ; des rôles non canoniques polluent l'index par_role.",
+      "non_couvert": "Pas de normalisation Unicode/strip systématique des rôles testée au-delà de ce cas."
+    }
+  ],
+  "limites": [
+    "Fuzz déterministe borné (36 entrées boucle, ~20 mutations contrats, échantillon 24 actions sur 36) ; pas de couverture exhaustive ni de fuzz par mutation aléatoire longue.",
+    "Socle en mémoire et export dans un dossier temporaire ; pas de test multi-processus ni de persistance disque durable.",
+    "Boucle testée sur les 3 capacités jouet (morpion, maths, traduction) ; les états et effet ne couvrent pas d'autres domaines.",
+    "Modèle testé sur features synthétiques + corpus jouet 15 docs ; pas de mesure de performance statistique ni d'équité.",
+    "Les tests caractérisent les faiblesses A1-A3 (assertions sur le comportement observé) : ils devront être inversés en non-régression si les modules sont corrigés."
+  ],
+  "ce_qui_pourrait_etre_faux": [
+    "Les compteurs cas/refus sont incrémentés par les helpers de test, pas par un instrument indépendant : ils reflètent le nombre d'assertions/appels de refus, pas une couverture de code.",
+    "La non-fuite de label est vérifiée sur le corpus jouet et les surfaces/candidats, pas sur un corpus externe.",
+    "L'absence de contournement de la qualification A2 repose sur une inspection ciblée du chemin executer, pas sur une preuve formelle."
+  ]
+}

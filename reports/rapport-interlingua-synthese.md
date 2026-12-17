@@ -21,6 +21,26 @@
 | **C5 Panini hub** | [`panini_hub.py`](../tools/interactions/panini_hub.py) | index 3 303 o reconstruit/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4 046→4 233 o (**non compressé**), dédup, OntoWave valide | 7, 0,13 s | pas de compression perdue, pas d'inférence, FUSE non testé |
 | **C6 vérification** | [`boucle_verification.py`](../tools/interactions/boucle_verification.py) | **36/36** actions×surfaces qualifiées/exécutées, parité 12/12, **17/17** refus, barrière non qualifiée/altérée, rejeu 3/3 identique, altéré 3/3 | 6, 0,25 s | qualification symbolique pas preuve formelle, proposeur neural factice |
 
+## Vague 3 livrée (17/12 17 h 35)
+
+- **I-7 parcours intégral** (`parcours_interlingua.py`, 3 tests 1,0 s) : 6 étapes C1→C6 OK —
+  2 objets/5 annotations/6 formats/12 projections fidélité 1,0 ; encodeur 1 seed + refus ;
+  socle/index/requête/projection/export-import/OntoWave (74 nœuds) ; boucle 3 surfaces
+  (action `jouer case:0`) résultat identique, audit 9 événements, rejeu identique ; **13/13**
+  contrôles négatifs nommés ; 2 runs identiques ; ≈0,35 s.
+- **I-8 porte `porte-interlingua`** (113ᵉ porte) : **8 modules de tests = 65 tests verts**,
+  imports/6 formats/12 actions/3 capacités/1 interaction/équivalents+projection/10 rapports
+  JSON stricts, 4 contrôles négatifs de refus ; **4,31 s** ; le test C2 a été corrigé pour ne
+  plus réécrire les rapports suivis (il écrivait dans `reports/` à chaque run).
+- **I-9 audit/propriétés** (`test_interlingua_proprietes.py`, 16 tests, **693 cas / 397 refus**,
+  ≈0,41 s) : canonicalisation idempotente, équivalence, altérations, annotations multiples,
+  index/requêtes/export sans mutation, boucle qualification/audit/rejeu, modèle sans fuite de
+  label. **3 faiblesses documentées** : A1 (moyenne) `features_evenement`/`features_neutres`
+  aplatissent `label`/`type` en repli hors surface ; A2 (faible) `BoucleVerification.executer`
+  accepte une qualification modifiée sur `confiance`/`capacite`/`permissions_fournies` (les
+  valeurs du jeton restent autoritaires) ; A3 (faible) `panini_hub` accepte un rôle `"   "`.
+  **Corrections en vague 4** (les tests d'audit seront inversés en non-régression).
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6
@@ -59,8 +79,8 @@
   formelle ; l'audit C6 est local en mémoire, non signé/non persistant.
 - **FUSE non exercé** dans C5 (adaptateurs fichiers/OntoWave seulement) ; persistance
   annotations/patches hors verrou inter-processus signalée par C5b.
-- **Vague 3 en cours** : parcours intégral, porte Interlingua et audit de propriétés
-  (fichiers séparés) ; résultats à intégrer dans une synthèse ultérieure.
+- **Vague 3 livrée** : parcours intégral, porte Interlingua (65 tests) et audit de propriétés
+  (693 cas, A1–A3) ; corrections A1–A3 en vague 4.
 
 ## Prochaines actions
 

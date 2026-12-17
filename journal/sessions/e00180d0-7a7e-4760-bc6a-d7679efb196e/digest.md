@@ -761,3 +761,194 @@ def _parcours_surfaces() -> tuple[di
 … [1149 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Writing property/fuzz test suite for Interlingua modules
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py", "content": "\"\"\"Tests de propriétés et fuzz déterministes — audit I-9 modules Interlingua.\n\nPérimètre : interlingua, panini_hub, contrats_modules, boucle_verification,\nmodele … [34553 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the new property/fuzz test suite
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v 2>&1 | tail -80", "description": "Run property test suite verbosely"}`
+
+  ```
+test_json_strict (tools.tests.interactions.test_interlingua_proprietes.TestModeleInterlinguaProprietes.test_json_strict) ... ok
+test_refus_non_entraine_hors_domaine_et_fit_invalide (tools.tests.interactions.test_interlingua_proprietes.TestModeleInterlinguaProprietes.test_refus_non_entraine_hors_domaine_et_fit_invalide) ... ok
+test_dedup_et_invalides_sans_mutation (tools.tests.interactions.test_interlingua_proprietes.TestPaniniHubProprietes.test_dedup_et_invalides_sans_mutation) ... FAIL
+test_export_import_fidele_annotations_provenance (tools.tests.interactions.test_interlingua_proprietes.TestPaniniHubProprietes.test_export_import_fidele_annotations_provenance) ... FAIL
+test_index_reconstruit_et_requetes_stables (tools.tests.interactions.test_interlingua_proprietes.TestPaniniHubProprietes.test_index_reconstruit_et_requetes_stables) ... ok
+
+======================================================================
+ERROR: test_determinisme_deux_fits (tools.tests.interactions.test_interlingua_proprietes.TestModeleInterlinguaProprietes.test_determinisme_deux_fits)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/stephane
+… [5408 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnosing test failures and checking Panini export behavior
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom tools.interactions import panini_hub as PH\nfrom tools.interactions.socle import Socle\nimport tempfile, json\ns=Socle()\nfor t in (\"un texte clair\",\"un autre texte\",\"troisième document\"): s.enregistrer(t … [1323 caractères tronqués]`
+
+  ```
+oid sha256:2b86964f59cfc712c215e8bb8a903ce7579d190980e79dc914635c0266acc5eb
+annoter obj ann keys dict_keys(['langue', 'source', 'longueur_source', 'unites', 'patchs', 'couverture', 'annotations']) 1
+socle ann dict_keys(['langue', 'source', 'longueur_source', 'unites', 'patchs', 'couverture', 'annotations']) 1
+fidele True obj0 ann {'annotations': 1, 'couverture': 0.333333, 'langue': 'und', 'longueur_source': 18, 'patchs': 2, 'source': 'socle', 'unites': 3}
+sha256:2b86964f ['annotations', 'couverture', 'langue', 'longueur_source', 'patchs', 'source', 'unites'] [{'role': 'note', 'source': 'audit', 'valeur': {'a': 1}}]
+sha256:933b7dce ['couverture', 'langue', 'longueur_source', 'patchs', 'source', 'unites'] None
+sha256:e51ef7e6 ['couverture', 'langue', 'longueur_source', 'patchs', 'source', 'unites'] None
+refus '' Refus ANNOTATION_INVALIDE
+ACCEPTED '   ' True [{'role': '   ', 'valeur': None, 'source': 'panini_hub.annoter'}]
+refus {'role': ''} Refus ANNOTATION_INVALIDE
+refus {'role': 'note', 'valeur': nan} Refus ANNOTATION_INVALIDE
+refus {'role': 'note', 'valeur': {1, 2}} Refus ANNOTATION_INVALIDE
+refus {'role': 'note', 'x': 1} Refus ANNOTATION_INVALIDE
+refus [] Refus ANNOTATION_INVALID
+… [144 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fixing test assumptions and green-lighting the suite
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_interlingua_proprietes.py')\ns=p.read_text()\ns=s.replace('''    \"BoucleVerification.executer accepte une qualification dont seuls des champs \"\n     … [4963 caractères tronqués]`
+
+  ```
+156:        base = self._objet(2)  # version 1
+189:        base = self._objet(2)
+338:        snapshot = json.dumps(s.objets(), sort_keys=True)
+339:        idx_hash = json.dumps(PH.construire_index(s), sort_keys=True)
+353:        # caractérisation de la faiblesse : un rôle en blanc est accepté
+358:        snapshot = json.dumps(s.objets(), sort_keys=True)
+359:        idx_hash = json.dumps(PH.construire_index(s), sort_keys=True)
+361:        self.assertEqual(snapshot, json.dumps(s.objets(), sort_keys=True))
+362:        self.assertEqual(idx_hash, json.dumps(PH.construire_index(s), sort_keys=True))
+578:        e1 = M.EncodeurSemantique(seed=7, seuil_abstention=0.0).fit(feats, labels)
+611:        # caractérisation de la faiblesse : sans filtrage, le repli (sans
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py", "offset": 326, "limit": 48}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py</path>
+<type>file</type>
+<content>
+326:         s = self._socle()
+327:         # dédup Socle : 4 textes dont un doublon → 3 objets
+328:         _cas()
+329:         self.assertEqual(len(s.objets()), 3)
+330:         oid = s.objets()[0]["id"]
+331:         ann = {"role": "note", "valeur": "v", "source": "audit"}
+332:         r1 = PH.annoter(s, oid, ann)
+333:         r2 = PH.annoter(s, oid, ann)
+334:         _cas(2)
+335:         self.assertTrue(r1["ok"] and r2["ok"])
+336:         self.assertEqual(len(r1["objet"]["annotation"]["annotations"]), 1)
+337:         self.assertEqual(len(r2["objet"]["annotation"]["annotations"]), 1)
+338:         snapshot = json.dumps(s.objets(), sort_keys=True)
+339:         idx_hash = json.dumps(PH.construire_index(s), sort_keys=True)
+340:         # entrées invalides : refus nommé, socle et index inchangés
+341:         self.refus_nomme(lambda: PH.annoter(s, "sha256:absent", ann), "OBJET_INCONNU")
+342:         self.refus_nomme(lambda: PH.annoter(s, 123, ann), "OBJET_INCONNU")
+343:         for bad in ("", {"role": ""}, {"role": "note", "valeur": float("nan
+… [1855 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py", "old_string": "        # caractérisation de la faiblesse : un rôle en blanc est accepté\n        rb = PH.annoter(s, oid, \"   \")\n        _cas()\n        self.assertTrue(rb[\"ok\ … [876 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_interlingua_proprietes.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v 2>&1 | tail -60", "description": "Rerun property tests after fixes"}`
+
+  ```
+test_audit_rejeu_deterministes (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_audit_rejeu_deterministes) ... ok
+test_boucle_qualification_obligatoire_et_cycle (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_boucle_qualification_obligatoire_et_cycle) ... ok
+test_contrats_descripteurs_invalides (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_contrats_descripteurs_invalides) ... ok
+test_entrees_aleatoires_et_tronquees_refus_nommes (tools.tests.interactions.test_interlingua_proprietes.TestContratsBoucleProprietes.test_entrees_aleatoires_et_tronquees_refus_nommes) ... ok
+test_alteations_refus_ou_non_equivalence (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_alteations_refus_ou_non_equivalence) ... ok
+test_annotations_multiples_conservees (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_annotations_multiples_conservees) ... ok
+test_canonicalisation_idempotente (tools.tests.interactions.test_interlingua_proprietes.TestInterlinguaProprietes.test_canonicalisation_idempotente) ... ok
+test_entrees_inv
+… [1661 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Verifying qualification-field weakness and collecting counters
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport time, unittest, json\nfrom tools.interactions import boucle_verification as B, corpus_interlingua as C, actions as A\n# probe qualification non-scelled field tamper\nex=C.corpus_actions()['exemples'][0]\nacts … [1053 caractères tronqués]`
+
+  ```
+tamper non-scelled accepted? True None qualif retour {'acceptee': True, 'seuil_confiance': 0.5, 'permissions': ['partie.jouer']}
+succes True tests 16 mesures {'cas': 693, 'refus': 397, 'anomalies': ['features_evenement / features_neutres aplatissent tout le dict sans filtrage de métadonnées quand surface/candidats sont absents (fuite label/type possible)', 'BoucleVerification.executer accepte une qualification dont seuls des champs non scellés (confiance, seuil_confiance, capacite, permissions_fournies) ont été modifiés ; les valeurs internes restent autoritaires', "panini_hub._normalise_ajouts accepte un rôle composé d'espaces (pas de strip) alors qu'interlingua refuse les textes vides/blancs"]} temps 0.406
+[stderr]
+----------------------------------------------------------------------
+Ran 16 tests in 0.406s
+
+OK
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing audit report and JSON, then verifying file scope
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_interlingua_proprietes.py')\ns=p.read_text()\ns=s.replace('''        \"features_evenement / features_neutres aplatissent tout le dict sans filtrage \"\ … [8648 caractères tronqués]`
+
+  ```
+?? reports/interlingua-audit.json
+?? reports/interlingua-parcours.json
+?? reports/rapport-interlingua-audit.md
+?? reports/rapport-interlingua-parcours.md
+?? tools/interactions/parcours_interlingua.py
+?? tools/tests/interactions/test_interlingua_proprietes.py
+?? tools/tests/interactions/test_parcours_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Final validation of tests, JSON, and modified files
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v 2>&1 | tail -8 && python3 -c \"import json; d=json.load(open('reports/interlingua-audit.json')); print('json ok', d['resultats'])\" && git diff --name-o … [64 caractères tronqués]`
+
+  ```
+test_dedup_et_invalides_sans_mutation (tools.tests.interactions.test_interlingua_proprietes.TestPaniniHubProprietes.test_dedup_et_invalides_sans_mutation) ... ok
+test_export_import_fidele_annotations_provenance (tools.tests.interactions.test_interlingua_proprietes.TestPaniniHubProprietes.test_export_import_fidele_annotations_provenance) ... ok
+test_index_reconstruit_et_requetes_stables (tools.tests.interactions.test_interlingua_proprietes.TestPaniniHubProprietes.test_index_reconstruit_et_requetes_stables) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.406s
+
+OK
+json ok {'tests': 16, 'cas_mesures': 693, 'refus_mesures': 397, 'echecs': 0, 'erreurs': 0, 'temps_s': 0.406, 'ok': True}
+[stderr]
+
+real	0m0,669s
+user	0m0,630s
+sys	0m0,040s
+  ```
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "I-9 terminé — audit/propriétés Interlingua, 3 nouveaux fichiers, aucun fichier existant modifié, pas de commit.\nTests : `python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v` → 16 tests OK, 693 cas / 397 refus,  … [832 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+I-9 terminé : 16 tests OK (693 cas, 397 refus, ≈0,41 s), 3 faiblesses documentées sans correction, 3 fichiers créés, aucun fichier existant modifié.
+

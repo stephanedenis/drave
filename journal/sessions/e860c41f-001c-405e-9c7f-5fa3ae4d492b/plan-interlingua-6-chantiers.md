@@ -26,3 +26,8 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 - Commits : `9add9cfb7` C1, `0f1901379` C3, `2844a42db` C6, `f54e6d72a` C5+C2, `f607a1706` C4.
 - Synthèse : `reports/rapport-interlingua-synthese.md` / `interlingua-synthese.json` ; plan docs mis à jour.
 - Vague 3 lancée : I-7 parcours intégral, I-8 porte `porte-interlingua`, I-9 audit de propriétés.
+
+## Vague 3 livrée (17/12 17 h 35)
+
+- I-7 parcours intégral (3 tests, 6 étapes, 13/13 refus), I-8 porte 113 (65 tests, 4,31 s), I-9 audit propriétés (16 tests, 693 cas/397 refus).
+- Anomalies A1–A3 documentées ; vague 4 : corrections + non-régression, puis enrichissement C3/C4.
