@@ -7,12 +7,12 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 71.3 h |
+| Durée | 71.5 h |
 | Tours | 10 |
-| Messages | 1146 |
-| Appels d'outils | 1258 |
+| Messages | 1150 |
+| Appels d'outils | 1261 |
 | Fichiers touchés | 21 |
-| Commandes | 1025 |
+| Commandes | 1026 |
 | Sous-agents | 20 |
 | Commits | 48 |
 | Compactages de contexte | 3 |
@@ -30,6 +30,8 @@
 - **create** — Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
 - **complete** — Continuer en autonomie jusqu'au 16/12/2026 17 h : construire un corpus français naturel étiqueté RSN par le N1 classique, entraîner et mesurer le N1 neural q28 sur texte naturel (test disjoint des 61 phrases réelles), intégrer si pertinent, écrire, committer et pousser avant 17 h.
 - **create** — Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des bu
+… [238 caractères tronqués]
+- **complete** — Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des bu
 … [238 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -442,7 +444,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*234 appels d'outils.* Actions notables :
+*237 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +460,30 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 188 autres
+- … et 191 autres
 
 **Synthèse produite :**
 
-⏵ Attente finale — surveillance de la session concurrente jusqu’à 16 h 55
+⏵ Point de 17 h : toutes les cibles mesurées, écrites, committées et poussées
+
+\## Point du 17/12 à 17 h — bilan autonome
+
+Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vagues parallèles (2–4 par vague), avec mesures, contrôles négatifs, fiches, JSON, état/roadmap/journal et commits. Synthèse : [`reports/rapport-journee-17-12-autonomie.md`](reports/rapport-journee-17-12-autonomie.md).
+
+\### Résultats par cible
+
+- **N1 neural naturel 10×** — corpus 45 000 paires multi-sources, 1 000 val/test, **500 externes**, mélange 44k (40k nat + 4k synthétique) :
+  - base 16k : réel **12/61 (19,67 %)**, F1 **0,474**, gabarits 98/97 % ;
+  - continue 24k : réel **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/F1 0,294, gabarits 96/97 % ;
+  - **32k (lr 2e-5)** : réel 11/61 (18,03 %), **F1 0,5046** (seuil F1 franchi), littérature **32/300 (10,67 %), F1 0,380**, externe **33/500 (6,6 %), F1 0,354**, gabarits **99/96,5 %** ;
+  - littérature élargie 1 000 (24k) : **62/1000 (6,2 %)**, parse 99,7 %, F1 0,307.
+  - ⚠️ **Critère 50 % exact / F1 0,5 NON atteint** (le F1 seul passe à 32k, l'exact reste 18–21 %). **N1 classique reste le défaut.** Fiche : [`rapport-n1-neural-naturel-10x.md`](reports/rapport-n1-neural-naturel-10x.md).
+- **Cibles nettoyées** — normalisation documentée (12,37 % rôles, 14,82 % faits) ; variante 8k → 16k : réel 4 → **9/61**, F1 0,375 → **0,425** ; test F1 0,187 → 0,266 ; externe 0,138 → 0,244. Apprenable mais **reste sous le brut à budget comparable**, non retenue.
+- **Décodage structuré RSN1** — grammaire + greedy masqué/beam : parse 100 %, **8/61 exact** (F1 0,373/0,378) contre 9/61 standard (F1 0,431) → **négatif nommé**, ne bat pas le greedy standard ; 9/9 chaînes malformées refusées. Fiche : [`rapport-n1-neural-decode.md`](reports/rapport-n1-neural-decode.md).
+- **Intégration avec repli** — `N1Neural` + repli classique : **8/8 tests**, défaut strictement inchangé (22/22, holdout 20/20 + 3/3) ; meilleur checkpoint : 61/61 neural, 0 repli, **13/61 exact, F1 0,4742** ; naturel 30/30 neural, F1 0,347. Fiche : [`rapport-n1-neural-adapter.md`](reports/rapport-n1-neural-adapter.md).
+- **N1 surface fuite/miroir** — corps neutres : langue/spans/faits de surface **2 438 → 0**, 171/171 prédications conservées, texte source 0/64 ; **miroir sémantique 28/64 inchangé** ; annotation assistée 64/64 mais non sémantique. Fiche : [`rapport-n1-surface-v2.md`](reports/rapport-n1-surface-v2.md).
+- **N4.9 / N4.10** — analogue
+… [4879 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -557,7 +578,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 985 autres
+- … et 986 autres
 
 ## 4. Mesures et résultats marquants
 

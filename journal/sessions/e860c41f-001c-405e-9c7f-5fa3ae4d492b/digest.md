@@ -30105,3 +30105,268 @@ taille exit=0   T0 max : 4000 mots (budget 4 000)
 ⏵ Commit du plan Interlingua 6 chantiers pendant la vague 1
 
 - **bash** `{"command": "ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add docs/pilotage/interlingua-6-chantiers.md docs/pilotage/programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md journal/sessions/e860c41f-001c-40 … [348 caractères tronqués]`
+
+  ```
+lock_libre
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1673]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la vague 1 (C1/C3/C5/C6) et du commit du plan
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git status --short | grep -E \"interlingua|panini|boucle_verification\" | … [86 caractères tronqués]`
+
+  ```
+2026-12-17 16:46 EST
+A  docs/pilotage/interlingua-6-chantiers.md
+A  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+  ```
+
+- **job_output** `{"job_id": "bash-1673", "wait": false}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit de plan et des premiers fichiers vague 1
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git log -1 --oneline", "description": "Wait and check commit/wave-1 files … [22 caractères tronqués]`
+
+  ```
+2026-12-17 16:47 EST
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic du hook de commit et état des sous-agents
+
+- **bash** `{"command": "ps -eo pid,ppid,etime,cmd | grep -E \"git commit|pre-commit|session_report|git add\" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_libre; date '+%Y-%m-%d %H:%M %Z'", "description": "Check commit hook process"}`
+
+  ```
+lock_libre
+2026-12-17 16:47 EST
+  ```
+
+- **job_output** `{"job_id": "bash-1673", "wait": false}`
+
+  ```
+create mode 100644 journal/sessions/2abe3db5-0bee-4017-8f7b-7981b1ab0211/rapport.md
+ create mode 100644 journal/sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/digest.md
+ create mode 100644 journal/sessions/68a9186c-1421-4e5b-abcf-3967c270dcb1/rapport.md
+ create mode 100644 journal/sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/digest.md
+ create mode 100644 journal/sessions/bba172e1-f867-48e4-913c-1bbc396ee3a3/rapport.md
+ create mode 100644 journal/sessions/e5c70c44-de6b-4436-95af-2f42441f632b/digest.md
+ create mode 100644 journal/sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md
+ create mode 100644 journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1673 (bash: ls .git/index.lock 2>/dev/null && echo LOCK || echo lock_libre; git add docs/pilotage/interlingua-6-chantiers.md docs/pilotage/programme-i.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Interlingua — plan des 6 chantiers (interlingua typé, contrats modules, corpus/gold, modèle natif, Panini-FS hub, boucle vérification) ; goal rounds 1000, vague 1 lancée" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente des premiers livrables de la vague 1 (C1/C3/C5/C6)
+
+- **bash** `{"command": "sleep 90; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git status --short | grep -E \"interlingua|panini|boucle_verification\" | … [78 caractères tronqués]`
+
+  ```
+2026-12-17 16:49 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents vague 1 (lecture/écriture en cours)
+
+- **bash** `{"command": "sleep 90; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py tools/tests/interactions/test_interlingua.py tools/tests/interactions/test_corpus_interlingua. … [195 caractères tronqués]`
+
+  ```
+2026-12-17 16:51 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée vague 1 (sous-agents en cours)
+
+- **bash** `{"command": "sleep 90; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git status --short | head -15", "description": "Wait and check wave-1 pro … [28 caractères tronqués]`
+
+  ```
+2026-12-17 16:52 EST
+  ```
+
+### 👤 Utilisateur
+
+Background subagent e5c70c44-de6b-4436-95af-2f42441f632b ran out of room before it finished.
+Its closing message:
+⏵ Écriture du module `corpus_interlingua.py` avec corpus, actions, traces et mesures
+
+### 🤖 Assistant
+
+⏵ Relance compacte de C3 (corpus/gold) après épuisement de contexte du sous-agent
+
+- **subagent** `{"description": "C3b corpus/gold compact", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C3b — corpus/gold interlingua** : écris DIRECTEMENT et vite (≤15 min, pas de longue exploration), tu écris UNIQUEMENT ces NOUVEAUX fichiers … [2366 caractères tronqués]`
+
+  ```
+started subagent e415f9c2-41f4-47d1-a058-ef506b84ea4d
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git status --short | head -20", "description": "Check other wave-1 subagents and time"}`
+
+  ```
+2026-12-17 16:53 EST
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 2abe3db5-0bee-4017-8f7b-7981b1ab0211 ran out of room before it finished.
+It left no closing message.
+
+### 🤖 Assistant
+
+⏵ Relance compacte de C1 (interlingua typé) après épuisement de contexte
+
+- **subagent** `{"description": "C1b interlingua compact", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **C1b — interlingua neutre typé** : **écris les fichiers d'abord, vite (≤12 min), pas de longue exploration**. Tu écris UNIQUEMENT ces NOUVEA … [3291 caractères tronqués]`
+
+  ```
+started subagent 2e9f70b3-5774-4da8-9754-938ae01904f1
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des sous-agents C1b/C3b/C5/C6
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git status --short | head -15", "description": "Wait and check wave-1 out … [31 caractères tronqués]`
+
+  ```
+2026-12-17 16:55 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée des modules vague 1 en cours d'écriture
+
+- **bash** `{"command": "sleep 90; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py tools/tests/interactions/test_*.py 2>/dev/null | grep -E \"interlingua|panini|boucle\" || true … [144 caractères tronqués]`
+
+  ```
+2026-12-17 16:56 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de finalisation des sous-agents C5/C6 et attente des écritures
+
+- **send_message** `{"agent_id": "68a9186c-1421-4e5b-abcf-3967c270dcb1", "message": "Merci de finaliser vite : écris maintenant tes 4 fichiers (module, test, rapport, JSON) même en version compacte, lance le test, puis rends le compte rendu ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 68a9186c-1421-4e5b-abcf-3967c270dcb1
+  ```
+
+- **send_message** `{"agent_id": "bba172e1-f867-48e4-913c-1bbc396ee3a3", "message": "Merci de finaliser vite : écris maintenant tes 4 fichiers (module, test, rapport, JSON) même en version compacte, lance le test, puis rends le compte rendu ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent bba172e1-f867-48e4-913c-1bbc396ee3a3
+  ```
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true", "description": "Wait and check wave-1 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 16:58 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des premiers fichiers vague 1 (C1b/C3b/C5/C6)
+
+- **bash** `{"command": "sleep 90; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/corpus_interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py 2>/dev/null || true; git status --short | grep -E \"interlingua|panini|boucle|test_inter\" | h … [79 caractères tronqués]`
+
+  ```
+2026-12-17 16:59 EST
+-rw-------. 1 stephane stephane 22460 17 déc 16:58 tools/interactions/corpus_interlingua.py
+?? reports/interlingua-corpus.json
+?? tools/interactions/corpus_interlingua.py
+?? tools/tests/interactions/test_corpus_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ C3b a écrit son module ; attente des autres et tests
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py reports/rapport-interlingua-*.md 2>/dev/null || true; git status --short | grep -E \"interlingua|panini|boucle\" | head -25", "descript … [64 caractères tronqués]`
+
+  ```
+2026-12-17 17:00 EST
+-rw-------. 1 stephane stephane 3626 17 déc 16:59 reports/rapport-interlingua-corpus.md
+?? reports/interlingua-corpus.json
+?? reports/rapport-interlingua-corpus.md
+?? tools/interactions/corpus_interlingua.py
+?? tools/tests/interactions/test_corpus_interlingua.py
+  ```
+
+### 👤 Utilisateur
+
+Agent e415f9c2-41f4-47d1-a058-ef506b84ea4d sent a message: 
+C3b terminé (aucun commit, aucun fichier existant modifié ; 4 nouveaux fichiers).
+API : corpus_semantique(n=60, seed=0), corpus_actions(), traces_interaction(n=30), mesurer(seeds=(0,1,2)), CLI --mesure.
+Tailles/chutes : 60 docs × 6 formats × 3 seeds = 1080 surfaces, 5 folds disjoints, fuite=0, classe=1.0 ; permutées 0.0 (chute 1.0), corpus permuté 0.1926 (chute 0.8074), unigramme 0.3333 (chute 0.6667) ; actions 12×3=36, split 8/2/2, négatifs 9/9 ; traces 30 (48 événements), rejeu identique 30/30, altéré différent 30/30 ; temps 0.71 s.
+Tests : python3 -m unittest tools.tests.interactions.test_corpus_interlingua -v → 7 tests OK en 0.75 s.
+Limites : corpus synthétique/jouet, pas de T15/B13 ni gold humain, gold actions dérivé mécaniquement, tolérance NEG_MAX=0.60 (max fold observé 0.5278).
+Fichiers : tools/interactions/corpus_interlingua.py, tools/tests/interactions/test_corpus_interlingua.py, reports/rapport-interlingua-corpus.md, reports/interlingua-corpus.json.
+
+### 👤 Utilisateur
+
+Background subagent e415f9c2-41f4-47d1-a058-ef506b84ea4d finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu C3b au parent
+
+C3b livré sans commit ni modification existante. API : `corpus_semantique(n=60, seed=0)`, `corpus_actions()`, `traces_interaction(n=30)`, `mesurer(seeds=(0,1,2))`, CLI `--mesure`. Chiffres : 1080 surfaces (60 docs × 6 formats × 3 seeds), 5 folds disjoints, fuite=0, classe=1.0 ; chutes permutées 1.0, corpus 0.8074, unigramme 0.6667 ; actions 12×3=36 (split 8/2/2, négatifs 9/9) ; 30 traces rejouables (48 événements) ; 0.71 s. Tests : 7 OK en 0.75 s. Limites : corpus synthétique/jouet, T15/B13 absents, gold actions dérivé mécaniquement, seuil NEG_MAX=0.60. Fichiers : `tools/interactions/corpus_interlingua.py`, `tools/tests/interactions/test_corpus_interlingua.py`, `reports/rapport-interlingua-corpus.md`, `reports/interlingua-corpus.json`.
+
+### 🤖 Assistant
+
+⏵ Vérification C3b et attente de C1b/C5/C6
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_corpus_interlingua -v 2>&1 | tail -12; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-corpus.json',):\n    d=json.loads(pathlib.Path(p).read_text()); json.dumps(d,allow_nan=False); print(p, 'ok', list(d)[:12])\nPY … [231 caractères tronqués]`
+
+  ```
+test_actions_12x3_et_negatifs (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_actions_12x3_et_negatifs) ... ok
+test_controles_negatifs_chutent (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_controles_negatifs_chutent) ... ok
+test_determinisme_deux_appels (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_determinisme_deux_appels) ... ok
+test_folds_disjoints_fuite_zero (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_folds_disjoints_fuite_zero) ... ok
+test_mesure_json_strict_et_tailles (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_mesure_json_strict_et_tailles) ... ok
+test_surfaces_6_formats_et_labels (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_surfaces_6_formats_et_labels) ... ok
+test_traces_rejouables_et_alterees (tools.tests.interactions.test_corpus_interlingua.TestCorpusInterlingua.test_traces_rejouables_et_alterees) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.754s
+
+OK
+reports/interlingua-corpus.json ok ['schema', 'version', 'seeds', 'semantique', 'actio
+… [70 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente C1b/C5/C6 après intégration C3b
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; ls -l tools/interactions/interlingua.py tools/interactions/panini_hub.py tools/interactions/boucle_verification.py reports/rapport-interlingua-modele.md reports/rapport-interlingua-panini-hub.md reports/rapport-interlingua-verification.md 2>/dev/null … [157 caractères tronqués]`
+
+  ```
+2026-12-17 17:02 EST
+?? reports/interlingua-corpus.json
+?? reports/rapport-interlingua-corpus.md
+?? tools/interactions/corpus_interlingua.py
+?? tools/tests/interactions/test_corpus_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit C3b et mise à jour de l'état, pendant l'attente de C1b/C5/C6
+
+- **bash** `{"command": "ls reports/*.md | wc -l; ls reports/*.json | wc -l; wc -w docs/pilotage/en-cours.md; python3 - <<'PY'\nfrom pathlib import Path\nimport re, subprocess\nmd=len(list(Path('reports').glob('*.md'))); js=len(list(Path('reports').glob('*.json')))\np=Path('docs/pilotage/en-cours.md'); s=p.read … [1706 caractères tronqués]`

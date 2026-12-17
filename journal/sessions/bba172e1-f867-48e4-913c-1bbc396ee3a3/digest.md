@@ -653,3 +653,106 @@ OK
 … [5459 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification du client de traduction factice
+
+- **bash** `{"command": "sed -n 1,140p tools/cas_usage/traduction.py", "description": "Inspect traduction client contract"}`
+
+  ```
+#!/usr/bin/env python3
+"""traduction.py — I11 : le contrat `BlocTraduction` honnête (mode déclaré, refus nommé).
+
+Trois modes, **jamais implicites** :
+
+- `natif-rsn` : la cible ; le décodeur RSN est aujourd'hui sous le plancher chrF 39,6 →
+  **refus nommé** `TRADUCTION_NON_FIDELE` (jamais une sortie fausse) ;
+- `professeur-api` : **opt-in**, clé côté serveur, client injecté (`client(texte, de, vers)`)
+  ou refus `PROFESSEUR_INDISPONIBLE` / `CLE_ABSENTE` ; la RSN source est publiée en
+  observation (`rsn_utilisee: false`) ;
+- `auto` : natif s'il est fidèle (non), sinon professeur s'il y a un client/clé, sinon refus ;
+- `cascade` : pas implémenté → `MODE_NON_IMPLEMENTE`.
+
+Fiche : [`I11-cas-usage-pilotes.md`](../../docs/pilotage/backlog/I11-cas-usage-pilotes.md).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import sys
+from typing import Any, Callable
+
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+from tools.interactions.commun import Refus  # noqa: E402
+
+MODES = ("auto", "natif", "professeur", "cascade")
+LANGUES = ("fr", "en", "de", "es")
+PLANCHER_CHRF = 39.6
+VER
+… [5798 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/interactions/; echo ---; ls reports/ | grep -E 'i0[1-8]|interlingua'", "description": "List interactions modules and reports"}`
+
+  ```
+actions.py
+adaptateur_fichiers.py
+adaptateur_fuse.py
+adaptateur_ontowave.py
+capacites.json
+commun.py
+corpus_interactions.py
+diagnostic.py
+dictionnaire.json
+drave_n0.py
+drvm_modeles.py
+executeur.py
+file_execution.py
+formats.json
+formats.py
+__init__.py
+interaction.py
+modules.json
+modules.py
+natif_multisurface.py
+promotion.py
+__pycache__
+sessions.py
+socle.py
+sondes.py
+validation.py
+---
+i01-formats.json
+i02-actions.json
+i03-interaction.json
+i04-executeur.json
+i05-modules.json
+i06-socle.json
+i07-corpus-interactions.json
+i07-robustesse.json
+i08-promotion.json
+rapport-i01-formats.md
+rapport-i02-actions.md
+rapport-i03-interaction.md
+rapport-i04-executeur.md
+rapport-i05-modules.md
+rapport-i06-socle.md
+rapport-i07-corpus-interactions.md
+rapport-i07-robustesse.md
+rapport-i08-promotion.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du module BoucleVerification
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Merci de finaliser vite : écris maintenant tes 4 fichiers (module, test, rapport, JSON) même en version compacte, lance le test, puis rends le compte rendu ≤6 lignes. Ne continue pas d'explorer.
+

@@ -712,3 +712,157 @@ from tools.interactions.commun import (  # noqa: E402
 … [11904 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '^def \\|^class ' tools/interactions/actions.py && sed -n '260,520p' tools/interactions/actions.py", "description": "List actions API functions and read codecs"}`
+
+  ```
+44:def _norm(s: str) -> str:
+53:def charger_capacites() -> list[dict]:
+85:def capacites_ids() -> list[str]:
+89:def resoudre_capacite(verbe: str, cible: str, domaine: str | None = None) -> dict:
+116:def valide_parametres(cap: dict, params: Any) -> dict:
+168:def identifiant(corps: dict) -> str:
+175:def _codec_console(surface: str) -> tuple[str, str, dict, str | None]:
+199:def _json_objet(surface: str) -> dict:
+209:def _codec_http(surface: str) -> tuple[str, str, dict, str | None]:
+225:def _codec_ui(surface: str) -> tuple[str, str, dict, str | None]:
+254:def _octets(texte: str) -> int:
+261:def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
+300:def assserer(corps: dict) -> str:
+306:def detecte(surface: str) -> dict:
+335:def _actions_mesure() -> list[dict]:
+357:def _surfaces(action: dict) -> dict[str, str]:
+374:def mesurer() -> dict:
+425:def porte() -> int:
+467:def main(argv: list[str] | None = None) -> int:
+
+def interpreter(surface: str, format_id: str, domaine: str | None = None) -> dict:
+    """Interprète une surface d'action → action RSN + enveloppe de capacité, ou refus nommé."""
+    format_aff = format_id if isinstance(format_id, str) else None
+    
+… [12426 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '^def \\|^class ' tools/interactions/socle.py tools/interactions/formats.py tools/interactions/adaptateur_fichiers.py tools/interactions/adaptateur_ontowave.py tools/interactions/promotion.py | head -120 && echo '--- report i … [161 caractères tronqués]`
+
+  ```
+tools/interactions/socle.py:51:def _lire_lignes_jsonl(texte: str, origine: str) -> dict[str, dict]:
+tools/interactions/socle.py:69:def _lire_fd(fd: int) -> bytes:
+tools/interactions/socle.py:82:def _texte_utf8(valeur: Any, code: str, message: str) -> str:
+tools/interactions/socle.py:93:def valide_dictionnaire(dico: Any) -> dict:
+tools/interactions/socle.py:130:def version_dictionnaire(dico: dict) -> str:
+tools/interactions/socle.py:136:def charger_dictionnaire(chemin: pathlib.Path | None = None) -> dict:
+tools/interactions/socle.py:145:def tokeniser(texte: str) -> list[str]:
+tools/interactions/socle.py:155:def _diff(a: Any, b: Any, chemin: str = "corps") -> list[dict]:
+tools/interactions/socle.py:175:class Socle:
+tools/interactions/socle.py:511:def _textes_mesure() -> list[str]:
+tools/interactions/socle.py:526:def mesurer() -> dict:
+tools/interactions/socle.py:633:def porte() -> int:
+tools/interactions/socle.py:666:def main(argv: list[str] | None = None) -> int:
+tools/interactions/formats.py:45:def valide_document(corps: Any) -> dict:
+tools/interactions/formats.py:72:class FormatBase:
+tools/interactions/formats.py:89:def _echappe_console(s: str) -> str:
+tools/interactions/formats.p
+… [12930 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking FUSE availability and Python environment before implementing.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 --version && python3 -m tools.interactions.adaptateur_fuse --probe | head -40 && ls tools/tests/interactions/__init__.py tools/tests/__init__.py 2>&1", "description": "Probe FUSE and check test package init files"}`
+
+  ```
+Python 3.13.18
+{
+ "schema": "drave.adaptateur.fuse",
+ "version": 1,
+ "os": "Linux 7.3.0-1-default",
+ "machine": "x86_64",
+ "libfuse": "libfuse3.so.4",
+ "libfuse_version": "3.18",
+ "dev_fuse": true,
+ "dev_fuse_chemin": "/dev/fuse",
+ "acces_dev_fuse": true,
+ "fusermount": "/usr/bin/fusermount3",
+ "chemins_testes": [
+  {
+   "candidat": "libfuse3.so.4",
+   "ok": true,
+   "erreur": null
+  }
+ ],
+ "disponible": true,
+ "code": null,
+ "preuve": "libfuse3 chargée : libfuse3.so.4 (source : ctypes.util.find_library('fuse3')=libfuse3.so.4 + multi-chemins) ; /dev/fuse ouvrable en O_RDWR ; fusermount : /usr/bin/fusermount3 (which(fusermount3)=/usr/bin/fusermount3) ; os : Linux 7.3.0-1-default ; architecture : x86_64"
+}
+ls: cannot access 'tools/tests/__init__.py': No such file or directory
+tools/tests/interactions/__init__.py
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,260p' tools/tests/interactions/test_adaptateur_fuse.py", "description": "Read FUSE adapter test patterns"}`
+
+  ```
+"""Tests I12 — adaptateur FUSE noyau (lecture seule) du socle."""
+from __future__ import annotations
+
+import errno
+import json
+import os
+import platform
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from tools.interactions.adaptateur_fichiers import exporter
+from tools.interactions.adaptateur_fuse import (
+    FUSE_INDISPONIBLE,
+    FUSE_NON_SUPPORTE,
+    _candidats_libfuse,
+    _est_monte,
+    monter,
+    probe,
+)
+from tools.interactions.commun import Refus
+from tools.interactions.socle import Socle
+
+TEXTES = [
+    "Le chat dort.",
+    "Le chien mange la souris.",
+    "La souris dort sur le toit.",
+    "Le chat mange.",
+    "Il dort.",
+    "Le chien et le chat.",
+    "Le chat de la maison.",
+    "La maison est sur le toit.",
+    "Le dragon dort.",
+    "Le chat dort à Paris.",
+]
+ATTENDUS_RACINE = {"index.json", "dictionnaire.json", "objets"}
+ATTENDUS_OBJET = {"corps.json", "texte.txt", "annotation.json", "provenance.json"}
+
+
+def _socle() -> Socle:
+    s = Socle()
+    for t in TEXTES:
+        r = s.enregistrer(t, langue="fr", source="test-fuse")
+        assert r["ok"], r
+    return s
+
+
+def _env_sans_drave(**valeurs: str):
+    """Cont
+… [9171 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Implementing panini_hub.py with index, queries, transformations, projections, and adapters.
+
+### 👤 Utilisateur
+
+Agent e860c41f-001c-405e-9c7f-5fa3ae4d492b sent a message: 
+Merci de finaliser vite : écris maintenant tes 4 fichiers (module, test, rapport, JSON) même en version compacte, lance le test, puis rends le compte rendu ≤6 lignes. Ne continue pas d'explorer.
+

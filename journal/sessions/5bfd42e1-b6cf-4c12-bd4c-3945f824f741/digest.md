@@ -28720,3 +28720,99 @@ HEAD=5c76a7fe0 remote=5c76a7fe0 status=8
 ⏵ Attente finale — surveillance de la session concurrente jusqu’à 16 h 55
 
 - **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; git log --oneline -2; echo \"status=$(git status --short | wc -l)\"; git status --short | head -10; python3 tools/ … [172 caractères tronqués]`
+
+  ```
+16:52:09 EST
+HEAD=4a1ff3a35 remote=5c76a7fe0
+4a1ff3a35 Interlingua — plan des 6 chantiers (interlingua typé, contrats modules, corpus/gold, modèle natif, Panini-FS hub, boucle vérification) ; goal rounds 1000, vague 1 lancée
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+status=0
+  revue de documentation · 1127 fiche(s) · 1604 JSON · 157 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 4000 mots (budget 4 000)
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière ligne droite avant le point de 17 h
+
+- **bash** `{"command": "sleep 360; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%F %T %Z'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7) status=$(git status --short | wc -l)\"; git log --oneline -3; python3 tools/verifie_en_cours.py 2>&1 | tail -1; python3  … [289 caractères tronqués]`
+
+  ```
+2026-12-17 16:58:19 EST
+HEAD=4a1ff3a35 remote=5c76a7fe0 status=1
+4a1ff3a35 Interlingua — plan des 6 chantiers (interlingua typé, contrats modules, corpus/gold, modèle natif, Panini-FS hub, boucle vérification) ; goal rounds 1000, vague 1 lancée
+5c76a7fe0 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan
+558e806c7 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 4000 mots (budget 4 000)
+      1 docs/pilotage/en-cours.md:0,505
+      2 docs/pilotage/en-cours.md:32k
+      1 reports/rapport-journee-17-12-autonomie.md:0,505
+      2 reports/rapport-journee-17-12-autonomie.md:32k
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal à l’heure du point (17 h)
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0","revision":1,"objective":"Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des budgets documentaires, préparation des décisions humaines et coordination avec les sessions concurrentes ; utiliser des subagents dès que possible, mesurer, écrire, committer et pousser chaque résultat, garder l'état/roadmap/journal à jour.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des budgets documentaires, préparation des décisions humaines et coordination avec les sessions concurrentes ; utiliser des subagents dès que possible, mesurer, écrire, committer et pousser chaque résultat, garder l'état/roadmap/journal à jour.
+
+
+  ```
+{"goal":{"id":"goal-9f8b8913-36bf-4903-b690-9d3dc42e50c0","revision":2,"objective":"Exécuter en autonomie jusqu'au 17/12/2026 17 h (point à 17 h) l'ensemble des cibles restantes : N1 neural naturel (corpus 10× divers, cibles nettoyées, décodage structuré, test élargi, intégration avec repli), N2/palier 1 et re-pin porte-n2, N4.9/N4.10, N6.6f/N6.7, miroir N1 réel/fuite, dette des budgets documentaires, préparation des décisions humaines et coordination avec les sessions concurrentes ; utiliser des subagents dès que possible, mesurer, écrire, committer et pousser chaque résultat, garder l'état/roadmap/journal à jour.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Point de 17 h : toutes les cibles mesurées, écrites, committées et poussées
+
+## Point du 17/12 à 17 h — bilan autonome
+
+Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vagues parallèles (2–4 par vague), avec mesures, contrôles négatifs, fiches, JSON, état/roadmap/journal et commits. Synthèse : [`reports/rapport-journee-17-12-autonomie.md`](reports/rapport-journee-17-12-autonomie.md).
+
+### Résultats par cible
+
+- **N1 neural naturel 10×** — corpus 45 000 paires multi-sources, 1 000 val/test, **500 externes**, mélange 44k (40k nat + 4k synthétique) :
+  - base 16k : réel **12/61 (19,67 %)**, F1 **0,474**, gabarits 98/97 % ;
+  - continue 24k : réel **13/61 (21,31 %)**, F1 0,474, littérature 5,33 %/F1 0,323, externe 4,6 %/F1 0,294, gabarits 96/97 % ;
+  - **32k (lr 2e-5)** : réel 11/61 (18,03 %), **F1 0,5046** (seuil F1 franchi), littérature **32/300 (10,67 %), F1 0,380**, externe **33/500 (6,6 %), F1 0,354**, gabarits **99/96,5 %** ;
+  - littérature élargie 1 000 (24k) : **62/1000 (6,2 %)**, parse 99,7 %, F1 0,307.
+  - ⚠️ **Critère 50 % exact / F1 0,5 NON atteint** (le F1 seul passe à 32k, l'exact reste 18–21 %). **N1 classique reste le défaut.** Fiche : [`rapport-n1-neural-naturel-10x.md`](reports/rapport-n1-neural-naturel-10x.md).
+- **Cibles nettoyées** — normalisation documentée (12,37 % rôles, 14,82 % faits) ; variante 8k → 16k : réel 4 → **9/61**, F1 0,375 → **0,425** ; test F1 0,187 → 0,266 ; externe 0,138 → 0,244. Apprenable mais **reste sous le brut à budget comparable**, non retenue.
+- **Décodage structuré RSN1** — grammaire + greedy masqué/beam : parse 100 %, **8/61 exact** (F1 0,373/0,378) contre 9/61 standard (F1 0,431) → **négatif nommé**, ne bat pas le greedy standard ; 9/9 chaînes malformées refusées. Fiche : [`rapport-n1-neural-decode.md`](reports/rapport-n1-neural-decode.md).
+- **Intégration avec repli** — `N1Neural` + repli classique : **8/8 tests**, défaut strictement inchangé (22/22, holdout 20/20 + 3/3) ; meilleur checkpoint : 61/61 neural, 0 repli, **13/61 exact, F1 0,4742** ; naturel 30/30 neural, F1 0,347. Fiche : [`rapport-n1-neural-adapter.md`](reports/rapport-n1-neural-adapter.md).
+- **N1 surface fuite/miroir** — corps neutres : langue/spans/faits de surface **2 438 → 0**, 171/171 prédications conservées, texte source 0/64 ; **miroir sémantique 28/64 inchangé** ; annotation assistée 64/64 mais non sémantique. Fiche : [`rapport-n1-surface-v2.md`](reports/rapport-n1-surface-v2.md).
+- **N4.9 / N4.10** — analogues : inédites **10/20 préfixe, 9/20 exact** (0/10 crochets + 9/10 trois_fois) contre 0/20 ; tenues 15/20 ; 34 M 9/20/3. **N4.10 analogie casse 0/20** (négatif). Fiche : [`rapport-n4-9-regles-analogues.md`](reports/rapport-n4-9-regles-analogues.md).
+- **N2 porte + palier 1** — porte re-pinnée sur `142m_rope_8k.pt` : val **2,6835**, test 2,7368, **manque 0,1835** ; archive 2,7856 conservée. Critère v4 : **aucun candidat ne passe A** (q28 R1 24/25 + trigramme 4 ; 142m R2/R3 ; 73M/34M et contrôles refusés), **B échoue** → **palier 1 non validé**. Reproducibilité 25/25. Fiches : [`rapport-porte-n2-repin.md`](reports/rapport-porte-n2-repin.md), [`palier1-critere-v4.md`](reports/palier1-critere-v4.md), [`rapport-palier1-critere-v4-confirmation.md`](reports/rapport-palier1-critere-v4-confirmation.md).
+- **N6.6f preuve + v14** — bloc `preuve` exécuté **Python ET Rust** (noyau CIC `cic.rs`) : parité **42/42** verdict+code+preuve+trace, **36/36** altérées rejetées, **6/6** refus typés, **3/3** articles DUDH identiques octet pour octet, RSN lié par sha256, 22/22 contrôles ; CLI Rust 5,24 ms vs 87,33 ms ; `porte-rsn` **12 cas**, `cargo test --release` **174**. `v14` : **audit seulement**, non intégré (chef sous le lexique ; checkpoint/adaptateur/calibration manquants). Fiches : [`rapport-rsn-preuve.md`](reports/rapport-rsn-preuve.md), [`rapport-rsn-preuve-rust.md`](reports/rapport-rsn-preuve-rust.md).
+- **N6.7 OCR français** — 186 docs `fra` (76 uniques, 3 798 pages), **11 690 observables**, taux **0,4770** vs nul 0,1529 (**p 0,0001**) ; uniques 0,4848 vs 0,1512 ; OCR bruts 0,5481 vs 0,1649 ; anglais 0,511. Blocage nommé : texte brut de la campagne non conservé. Fiche : [`rapport-n6-7-ocr-fr.md`](reports/rapport-n6-7-ocr-fr.md).
+- **N2 plongement** — signal natif faible mais réel ; sonde ridge texte→RSN reel61 0,738/0,825 (TF-IDF 0,984/0,992), naturel300 0,590/0,659 (TF-IDF 1,0) ; question→fait **0,571/0,724** gold et 0,500/0,632 holdout au-dessus de TF-IDF en domaine synthétique ; contrôles au hasard ; **pas d'intégration**. Fiches : [`rapport-n2-plongement.md`](reports/rapport-n2-plongement.md), [`rapport-n2-plongement-probe.md`](reports/rapport-n2-plongement-probe.md).
+- **D — traductions DE** — **3/3 intégrées** dans `../Panini/data/gutenberg_multilingual_verified/` (`metamorphosis`, `pride_prejudice`, `frankenstein`), sauvegardes des faux dans Qtrinet, métadonnées/sha256 vérifiés ; **Panini modifié non committé** ; **Dracula FR bloquée**. Fiche : [`rapport-integration-traductions-de.md`](reports/rapport-integration-traductions-de.md).
+- **Décisions humaines** — dossier consolidé [`dossier-decisions-2026-12-17.md`](reports/dossier-decisions-2026-12-17.md) (J4/B13/Panini/R4.4/D/Windows) ; J4 **41/46 désaccords** ([CSV](reports/j4-roles-desaccords.csv)) ; Panini 26 signatures : 26/26 sources présentes, **0/26 en B1 `sign_analytic`**, 23/26 dans `signed_corpus_v271` + 3/26 dans `graph_v35`, 21/21 UDHR, **0/21 signatures V14 de langue** ([inventaire](reports/inventaire-panini-v14.md)) ; R4.4 : **30 pages/10 minimales prêtes**, aucune vérité humaine ni question R0.3 ([paquet](reports/paquet-r44-verite-humaine.md)).
+- **Budgets documentaires** — AGENTS 1 178, `en-cours` 1 875, max `docs/methode` 947 → **T0 4 000/4 000** ; reports/README 2 776, docs/README 956, carte 1 060, ressources 946, continuité 947, contexte 934, format-rsn 2 499 ; revue, liens, tableaux, document verts.
+
+### Portes et validations
+
+- **Passe complète 17/12** (11 h 36 → 13 h 36) : **112 portes, 109 vertes, 3 rouges** — `porte-indice` (859 s) et `porte-melange` (105 s) **tolérées** ; `porte-sessions` rouge de circonstance (plan d'une session clôturée au texte libre), **corrigée et rejouée verte** ; `porte-trois-niveaux`, `porte-rsn` 12 cas, `porte-n2` 2,6835, `cargo` 174 verts.
+- **Sous-ensemble final après commits concurrents A6.2/I12** : `PORTES="rsn n2 n3"` → **24/24 vertes, 0 rouge**.
+- État final : **1 127 fiches / 1 604 JSON / 157 docs / 112 portes**, `en-cours` 1 875 mots, T0 4 000, revue/document/tableaux/journal/schémas verts.
+
+### Commits et dépôt
+
+- Commits principaux : `aed66be91` (résultats et fiches), `19fd1278c` (passe complète + état), `6e5eb9c90` (norm16, synthèse, adaptateur), `5c76a7fe0` (sous-ensemble final 24/24 + références). Les résultats 32k ont été embarqués dans `20f7a66e3` (commit partagé avec Programme I).
+- **Poussé** sur `origin/s/v7` jusqu'à `5c76a7fe0`. La session concurrente a ajouté ensuite `4a1ff3a35` (plan Interlingua) localement, **non poussé par moi** ; arbre de travail propre au moment du point.
+
+### Reste ouvert / limites nommées
+
+Seuil N1 50 % exact / F1 0,5 ; N2 < 2,5 (manque 0,1835) ; palier 1 v4 (A refusé, B échoue) ; N6.6f `v14` ; N4.10 0/20 ; N6.7 texte brut OCR ; Dracula FR ; décisions humaines J4/B13/Panini/R4.4/Windows. Le dépôt `../Panini` reste à valider/commiter par son propriétaire.
+

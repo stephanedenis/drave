@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 33.1 h |
+| Durée | 33.4 h |
 | Tours | 15 |
-| Messages | 1078 |
-| Appels d'outils | 1204 |
+| Messages | 1099 |
+| Appels d'outils | 1224 |
 | Fichiers touchés | 108 |
-| Commandes | 789 |
-| Sous-agents | 95 |
-| Commits | 83 |
+| Commandes | 803 |
+| Sous-agents | 97 |
+| Commits | 85 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -651,7 +651,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 15 — documente et avance en autonomie sur les 6 chantiers tant que je ne t'interromp pas. travaille en subagent avec des roun … [11 caractères tronqués]
 
-*14 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect current state and Programme I module APIs
@@ -667,10 +667,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - bash — Wait and check wave-1 subagent files
 - job_output
 - bash — Wait and check commit/wave-1 files
+- … et 14 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit de plan et des premiers fichiers vague 1
+⏵ Correction du lien d'état cassé et état des sous-agents C1b/C5/C6
 
 ## 3. Travail accompli
 
@@ -884,6 +885,8 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - tour 15 — Chantier 3 corpus et gold
 - tour 15 — Chantier 5 Panini-FS hub
 - tour 15 — Chantier 6 boucle vérification
+- tour 15 — C3b corpus/gold compact
+- tour 15 — C1b interlingua compact
 
 ### Commandes exécutées (échantillon)
 
@@ -927,7 +930,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 749 autres
+- … et 763 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1158,4 +1161,6 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests 
 - 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour" 2>&1 | tail -6
 - Interlingua — plan des 6 chantiers (interlingua typé, contrats modules, corpus/gold, modèle natif, Panini-FS hub, boucle vérification) ; goal rounds 1000, vague
+- ps -eo pid,ppid,etime,cmd | grep -E "git commit|pre-commit|session_report|git add" | grep -v grep | head -10; ls -l .git/index.lock 2>/dev/null || echo lock_lib
+- Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surface
 
