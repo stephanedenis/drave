@@ -993,7 +993,7 @@
     "seed": 0,
     "numpy_test": 0.65,
     "refus_test": 3,
-    "confiance_moyenne": 0.8382,
+    "confiance_moyenne": 0.8381,
     "etiquettes_permutees": 0.0,
     "refus": {
      "hors_domaine": true,
@@ -1008,7 +1008,7 @@
     "seed": 1,
     "numpy_test": 0.65,
     "refus_test": 3,
-    "confiance_moyenne": 0.8384,
+    "confiance_moyenne": 0.8383,
     "etiquettes_permutees": 0.0,
     "refus": {
      "hors_domaine": true,
@@ -1022,8 +1022,8 @@
    {
     "seed": 2,
     "numpy_test": 0.65,
-    "refus_test": 2,
-    "confiance_moyenne": 0.8225,
+    "refus_test": 3,
+    "confiance_moyenne": 0.8384,
     "etiquettes_permutees": 0.0,
     "refus": {
      "hors_domaine": true,
@@ -1082,5 +1082,5 @@
   "interpréteur d'action : l'ancien split disjoint par action rend les capacités test inconnues du train (négatif structurel) ; le split stratifié voit toutes les actions mais change le format entre train et test",
   "politique : exécution et annulation partagent le même premier événement (confusion irréductible) ; 5 familles équilibrées mais 6 actes non équilibrés (demande 60, exécution 48, autres 12)"
  ],
- "temps_s": 5.194
+ "temps_s": 5.7142
 }

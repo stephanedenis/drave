@@ -32716,3 +32716,161 @@ started background job bash-2071
   ```
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 79 tests\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['mesure']['tests']=79; d['mesure']['temps_total_s']=9.51\nd['mesure']['ligne_finale']='✅ porte interlingua vert … [4965 caractères tronqués]`
+
+  ```
+1874 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2072]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 4b4881ed-d8b8-49cb-8ef2-2c793b054f41 sent a message: 
+C4c terminé, sans commit, 4 fichiers seuls touchés : tools/interactions/modele_interlingua.py, tools/tests/interactions/test_modele_interlingua.py, reports/rapport-interlingua-modele-natif.md, reports/interlingua-modele-natif.json.
+API : fonctions/clés existantes conservées + features_action_neutres, InterpreteurAction(cible="action"), PolitiqueInteraction.predire_famille, evaluer_encodeur_bruite, evaluer_interpreteur_stratifie, sous-section acte_final, mesurer enrichi, CLI --mesure (schéma/version=1).
+A/B : encodeur propre 1,0 → bruité C3c 1,0 (chute 0,0, robustesse 1,0, NB 1,0) ; interpréteur stratifié capacité 1,0 vs classique 1,0 (égalité), action sémantique 9 labels 0,7857 vs 1,0, action canonique 12 classes 0,6071 (ancien split par action numpy 0,0 vs 1,0, écart structurel documenté) ; politique 60 traces (40/20, 5 familles équilibrées 12/12/12/12/12, 6 actes couverts) famille numpy 0,65 vs NB 0,7 vs majoritaire 0,2 (négatif honnête), acte final 3 classes numpy 0,7 vs NB 0,55 vs majoritaire 0,6 ; décodeur symbolique 360/360.
+Contrôles : fuite=0 partout, gold bruité conservé, permutées chutent (encodeur/stratifié/politique), labels absents des features (filtres A1, exception neutre type=document côté documents), PORT_NON_ENTRAINE/HORS_DOMAINE/abstention/action inconnue, JSON strict sans NaN.
+Tests/porte/temps : 12 tests (8 existants verts + 4 nouveaux) en 5,25 s ; porte-interlingua verte (79 tests, 9,78 s) ; mesure 3 seeds 5,7 s.
+Limites : torch absent (softmax linéaire), corpus synthétique jouet (plafond bruit), décodeur symbolique, 12 actions canoniques = 9 labels sémantiques, 5 familles ≠ 6 actes, features surface/format qui changent entre train et test, pas de B13/T15/DRVM ni gold humain.
+
+### 👤 Utilisateur
+
+Background subagent 4b4881ed-d8b8-49cb-8ef2-2c793b054f41 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu C4c final
+- Sans commit ; 4 fichiers modifiés : `tools/interactions/modele_interlingua.py`, `tools/tests/interactions/test_modele_interlingua.py`, `reports/rapport-interlingua-modele-natif.md`, `reports/interlingua-modele-natif.json`.
+- API : existant conservé + `features_action_neutres`, `InterpreteurAction(cible="action")`, `predire_famille`, `evaluer_encodeur_bruite`, `evaluer_interpreteur_stratifie`, `acte_final`, `mesurer`/CLI `--mesure` enrichis (version 1).
+- A/B : encodeur propre 1,0 → bruité 1,0 (chute 0,0, NB 1,0) ; stratifié capacité 1,0 vs classique 1,0, action sémantique 0,7857 vs 1,0, action 12 classes 0,6071 (ancien split 0,0) ; politique 60 traces famille 0,65 vs NB 0,7 vs majoritaire 0,2, acte final 0,7 vs 0,55/0,6 ; décodeur 360/360.
+- Contrôles : fuite=0, gold bruité conservé, permutées chutent, labels absents des features (A1), `PORT_NON_ENTRAINE`/`HORS_DOMAINE`/abstention/action inconnue, JSON strict sans NaN.
+- Tests/porte/temps : 12 tests (8 existants + 4 nouveaux) en 5,25 s ; porte verte 79 tests en 9,78 s ; mesure 3 seeds 5,7 s.
+- Limites : `torch` absent (softmax linéaire), corpus synthétique, décodeur symbolique, 12 actions=9 labels sémantiques, 5 familles≠6 actes, pas de B13/T15/DRVM ni gold humain.
+
+### 🤖 Assistant
+
+⏵ Collecte passe large (656 tests) et commit C4c, puis push et validation finale
+
+- **job_output** `{"job_id": "bash-2071", "wait": true, "timeout_ms": 240000}`
+
+  ```
+broad_final10 code=0 Ran 656 tests in 139.631s OK 
+[status: completed, exit code: 0]
+  ```
+
+- **job_output** `{"job_id": "bash-2072", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 09e81632c] Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 ; 12 tests, porte 79 (9,51 s)
+ 27 files changed, 2798 insertions(+), 167 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push final Interlingua et contrôles complets (656 tests, porte 79, docs/budgets)
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -8; git push origin s/v7 2>&1 | tail -5; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_fin5.log 2>&1; echo \"taille exit=$? $(gre … [377 caractères tronqués]`
+
+  ```
+2026-12-17 18:26 EST
+## s/v7...origin/s/v7 [ahead 2]
+ M reports/interlingua-modele-natif.json
+To github.com:stephanedenis/drave.git
+   0a5553889..09e81632c  s/v7 -> s/v7
+push_exit=0
+09e81632ccbb9d8e317c762783e308693aa43cd3
+09e81632ccbb9d8e317c762783e308693aa43cd3
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=0   T0 max : 3999 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ la page vivante date du dernier commit (2026-12-17)
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 79 tests, 9.96 s)
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7","revision":1,"objective":"Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des 
+… [267 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la modification post-commit du JSON C4 et nettoyage éventuel
+
+- **bash** `{"command": "git diff --stat; git diff -- reports/interlingua-modele-natif.json | head -40; grep -n \"write_text\\|rapport-interlingua-modele-natif\\|interlingua-modele-natif\" tools/tests/interactions/test_modele_interlingua.py tools/interactions/modele_interlingua.py | tail -20", "description": "I … [54 caractères tronqués]`
+
+  ```
+reports/interlingua-modele-natif.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+diff --git a/reports/interlingua-modele-natif.json b/reports/interlingua-modele-natif.json
+index 08642c869..26840697b 100644
+--- a/reports/interlingua-modele-natif.json
++++ b/reports/interlingua-modele-natif.json
+@@ -993,7 +993,7 @@
+     "seed": 0,
+     "numpy_test": 0.65,
+     "refus_test": 3,
+-    "confiance_moyenne": 0.8382,
++    "confiance_moyenne": 0.8381,
+     "etiquettes_permutees": 0.0,
+     "refus": {
+      "hors_domaine": true,
+@@ -1008,7 +1008,7 @@
+     "seed": 1,
+     "numpy_test": 0.65,
+     "refus_test": 3,
+-    "confiance_moyenne": 0.8384,
++    "confiance_moyenne": 0.8383,
+     "etiquettes_permutees": 0.0,
+     "refus": {
+      "hors_domaine": true,
+@@ -1022,8 +1022,8 @@
+    {
+     "seed": 2,
+     "numpy_test": 0.65,
+-    "refus_test": 2,
+-    "confiance_moyenne": 0.8225,
++    "refus_test": 3,
++    "confiance_moyenne": 0.8384,
+     "etiquettes_permutees": 0.0,
+     "refus": {
+      "hors_domaine": true,
+@@ -1082,5 +1082,5 @@
+   "interpréteur d'action : l'ancien split disjoint par action rend les capacités test inconnues du train (négatif structurel) ; le split strat
+… [414 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Alignement final du rapport JSON C4c (mesure après commit), test, commit et push
+
+- **bash** `{"command": "grep -n \"refus_test_moyen\\|2,33\\|2.33\\|refus.*moyen\\|seed.*2\" reports/rapport-interlingua-modele-natif.md | head -20; python3 -m unittest tools.tests.interactions.test_modele_interlingua >/tmp/t_c4f.log 2>&1; echo \"test code=$? $(tail -1 /tmp/t_c4f.log)\"; python3 - <<'PY'\nimpor … [412 caractères tronqués]`
+
+  ```
+15:  (`mesurer(seeds=(0,1,2), n=60, n_traces=60)` ; mesure 5,19 s).
+51:  sémantique 0,7857 (refus d'abstention moyen 8/28, confiance < 0,55) ; action canonique 12
+test code=0   contrôles : {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True} · temps 1.9687s
+json strict ok
+     · reports/interlingua-modele-natif.json
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état (horodatage) et commit du JSON C4c aligné
+
+- **bash** `{"command": "python3 - <<'PY'\nimport re\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=re.sub(r'\\*\\*Mis à jour : 2026-12-17, [0-9]{2} h [0-9]{2} HNE', '**Mis à jour : 2026-12-17, 18 h 30 HNE', s)\np.write_text(s,encoding='utf-8')\nPY\nwc -w docs … [515 caractères tronqués]`

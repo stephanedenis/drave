@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**26 commits** · **47 session(s)** · **8 thème(s)**
+**27 commits** · **47 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | attention | 1 | [attention.md](attention.md) |
-| distribue | 6 | [distribue.md](distribue.md) |
+| distribue | 7 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 6 | [memoire.md](memoire.md) |
 | mesures | 1 | [mesures.md](mesures.md) |
@@ -69,7 +69,7 @@
 | `e00180d0-7a7e-4760-bc6a-d7679efb196e` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 17:23 | 0.2 h | [rapport](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) · [digest](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md) |
 | `e415f9c2-41f4-47d1-a058-ef506b84ea4d` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:53 | 0.1 h | [rapport](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/rapport.md) · [digest](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/digest.md) |
 | `e5c70c44-de6b-4436-95af-2f42441f632b` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 16:42 | 0.2 h | [rapport](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) · [digest](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 34.7 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 34.8 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `ece498cf-8e90-4e30-945c-a81260470467` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.4 h | [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -102,6 +102,7 @@
 | 17:33 | `5b121d150` | Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état |
 | 17:44 | `0a5553889` | Interlingua vague 4 — A1–A3 corrigées : features sans label/type/gold, qualification scellée par empreinte, rôle/valeur blanc refusé ; tests non-régression 856 cas/541 refus, porte 65 tests verte |
 | 18:04 | `3e504406e` | Interlingua vague 5 — C3c corpus stratifié/bruité/60 traces, C5c FUSE réel + verrou Panini 0600, C6c audit JSONL chaîné 8/8 tampering ; porte 75 tests (6,08 s) |
+| 18:22 | `09e81632c` | Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 ; 12 tests, porte 79 (9,51 s) |
 
 ## Le récit de la journée (écrit à la main)
 

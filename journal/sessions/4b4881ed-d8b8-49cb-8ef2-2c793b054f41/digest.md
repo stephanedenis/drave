@@ -1076,3 +1076,44 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-interli
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m tools.interactions.modele_interlingua --mesure reports/interlingua-modele-natif.json >/tmp/c4c_cli.txt && cat /tmp/c4c_cli.txt && time python3 -m unittest tools.tests.interactions.test_modele_interlingua -v >/tmp/c4c_tests … [158 caractères tronqués]`
+
+  ```
+encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  encodeur bruité : propre 1.0 → bruité 1.0 (chute 0.0) · NB bruité 1.0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  interpréteur stratifié : capacité 1.0 vs classique 1.0 · action_sem 0.7857 vs 1.0 · action_12 0.6071
+  politique : numpy 0.65 vs NB 0.7 · majoritaire 0.2 · acte_final 0.7 (NB 0.55, maj 0.6)
+  contrôles : {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True} · temps 5.7142s
+OK
+  encodeur : test 1.0 vs NB 1.0 (delta 0.0) · invariance 1.0 · fuite 0
+  encodeur bruité : propre 1.0 → bruité 1.0 (chute 0.0) · NB bruité 1.0
+  décodeur : 360/360 fidèles (1.0)
+  interpréteur : numpy 0.0 vs classique 1.0 (delta -1.0)
+  interpréteur stratifié : capacité 1.0 vs classique 1.0 · action_sem 0.7857 vs 1.0 · action_12 0.6071
+  politique : numpy 0.65 vs NB 0.7 · majoritaire 0.2 · acte_final 0.7 (NB 0.55, maj 0.6)
+  contrôles : {'encodeur': True, 'encodeur_bruite': True, 'decodeur': True, 'interpreteur': True, 'interpreteur_stratifie': True, 'politique': True} · temps 1.9693s
+=== PORTE INTER
+… [1357 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du compte rendu au parent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "C4c terminé, sans commit, 4 fichiers seuls touchés : tools/interactions/modele_interlingua.py, tools/tests/interactions/test_modele_interlingua.py, reports/rapport-interlingua-modele-natif.md, reports/interlingua-modele-natif.json.\nAP … [1500 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Compte rendu C4c final
+- Sans commit ; 4 fichiers modifiés : `tools/interactions/modele_interlingua.py`, `tools/tests/interactions/test_modele_interlingua.py`, `reports/rapport-interlingua-modele-natif.md`, `reports/interlingua-modele-natif.json`.
+- API : existant conservé + `features_action_neutres`, `InterpreteurAction(cible="action")`, `predire_famille`, `evaluer_encodeur_bruite`, `evaluer_interpreteur_stratifie`, `acte_final`, `mesurer`/CLI `--mesure` enrichis (version 1).
+- A/B : encodeur propre 1,0 → bruité 1,0 (chute 0,0, NB 1,0) ; stratifié capacité 1,0 vs classique 1,0, action sémantique 0,7857 vs 1,0, action 12 classes 0,6071 (ancien split 0,0) ; politique 60 traces famille 0,65 vs NB 0,7 vs majoritaire 0,2, acte final 0,7 vs 0,55/0,6 ; décodeur 360/360.
+- Contrôles : fuite=0, gold bruité conservé, permutées chutent, labels absents des features (A1), `PORT_NON_ENTRAINE`/`HORS_DOMAINE`/abstention/action inconnue, JSON strict sans NaN.
+- Tests/porte/temps : 12 tests (8 existants + 4 nouveaux) en 5,25 s ; porte verte 79 tests en 9,78 s ; mesure 3 seeds 5,7 s.
+- Limites : `torch` absent (softmax linéaire), corpus synthétique, décodeur symbolique, 12 actions=9 labels sémantiques, 5 familles≠6 actes, pas de B13/T15/DRVM ni gold humain.
+

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (6)
+## Commits du jour (7)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -14,10 +14,11 @@
 | 15:43 | `f1cafd08e` | A6.2 — flux HC V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe 128, borne haute 3,36 Go ; 7 tests, dérivé sans trace moteur) ; docs/roadmap/fiche ; 577 tests + finitions I12 | `A6.2-moe-local.md`, `en-cours.md`, `roadmap.md` (+24) |
 | 15:47 | `558e806c7` | 17/12 — synthèse finale : 577 tests interaction + 7 A6.2 HC, budgets T0 4000 verts, finitions I12/A6.2 ; état à jour | `en-cours.md`, `README.md`, `attention.md` (+14) |
 | 17:02 | `0f1901379` | Interlingua C3 — corpus/gold : 60 docs × 6 formats × 3 seeds (1080 surfaces), 5 folds disjoints fuite=0, chutes négatives 1,0/0,807/0,667 ; 12 actions×3 surfaces, 30 traces rejouables ; 7 tests 0,75 s | `en-cours.md`, `README.md`, `attention.md` (+28) |
+| 18:22 | `09e81632c` | Interlingua vague 6 — C4c encodeur bruité 1,0=1,0, interpréteur stratifié capacité 1,0=1,0/action 0,7857-0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 ; 12 tests, porte 79 (9,51 s) | `en-cours.md`, `interlingua-6-chantiers.md`, `README.md` (+24) |
 
 ## Chiffres du jour
 
-`× 6` · `× 3` · `×3` · `0,75 s` · `0,807` · `0,667` · `838,86 Mo` · `3,36 Go` · `6,2 %` · `0,425` · `0,307` · `0,474`
+`9,51 s` · `0,7857` · `0,6071` · `× 6` · `× 3` · `×3` · `0,75 s` · `0,807` · `0,667` · `838,86 Mo` · `3,36 Go` · `6,2 %`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -68,7 +69,7 @@
 - `e00180d0-7a7e-4760-bc6a-d7679efb196e` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 17:23, 0.2 h) → [rapport](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md) · [digest](../sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md)
 - `e415f9c2-41f4-47d1-a058-ef506b84ea4d` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:53, 0.1 h) → [rapport](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/rapport.md) · [digest](../sessions/e415f9c2-41f4-47d1-a058-ef506b84ea4d/digest.md)
 - `e5c70c44-de6b-4436-95af-2f42441f632b` — Dépôt /home/stephane/Data13TB/stephane (début 2026-12-17 16:42, 0.2 h) → [rapport](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/rapport.md) · [digest](../sessions/e5c70c44-de6b-4436-95af-2f42441f632b/digest.md)
-- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 34.7 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
+- `e860c41f-001c-405e-9c7f-5fa3ae4d492b` — Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] (début 2026-12-16 07:42, 34.8 h) → [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md)
 - `ece498cf-8e90-4e30-945c-a81260470467` — Tu es un sous-agent du (début 2026-12-17 08:46, 0.4 h) → [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md)
 
 ## Mesures et rapports touchés
@@ -86,6 +87,9 @@
 - [reports/rapport-i12-tls-mtls.md](../../reports/rapport-i12-tls-mtls.md)
 - [reports/rapport-integration-traductions-de.md](../../reports/rapport-integration-traductions-de.md)
 - [reports/rapport-interlingua-corpus.md](../../reports/rapport-interlingua-corpus.md)
+- [reports/rapport-interlingua-modele-natif.md](../../reports/rapport-interlingua-modele-natif.md)
+- [reports/rapport-interlingua-porte.md](../../reports/rapport-interlingua-porte.md)
+- [reports/rapport-interlingua-synthese.md](../../reports/rapport-interlingua-synthese.md)
 - [reports/rapport-journee-17-12-autonomie.md](../../reports/rapport-journee-17-12-autonomie.md)
 - [reports/rapport-journee-17-12.md](../../reports/rapport-journee-17-12.md)
 - [reports/rapport-n1-neural-adapter.md](../../reports/rapport-n1-neural-adapter.md)
