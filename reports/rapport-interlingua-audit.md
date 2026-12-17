@@ -8,7 +8,7 @@ fuzz déterministes, seed fixe, stdlib, sans réseau, aucun fichier existant mod
 ## Résultats
 
 - `python3 -m unittest tools.tests.interactions.test_interlingua_proprietes -v` : **16 tests, OK**.
-- **693 cas** mesurés, **397 refus** nommés, **0 échec/erreur**, **≈0,41 s**.
+- **856 cas** mesurés, **541 refus** nommés, **0 échec/erreur**, **≈0,48 s**.
 - Interlingua : canonicalisation idempotente, équivalence réflexive/symétrique/transitive,
   altérations (corps/annotation/type/version/hash) refusées ou non équivalentes, annotations
   multiples conservées (y compris projection RSN et aller-retour socle), entrées non-dict,
@@ -25,30 +25,39 @@ fuzz déterministes, seed fixe, stdlib, sans réseau, aucun fichier existant mod
   sans label, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`/`ENTRAINEMENT_INVALIDE`, JSON strict
   rejette NaN/Inf.
 
-## Anomalies (3 faiblesses, aucune correction appliquée)
+## Anomalies (A1–A3 corrigées, tests de non-régression)
 
-1. **A1 — `modele_interlingua.features_evenement` / `features_neutres` (moyenne)** :
-   `features_evenement({"type":"refus","label":"classe-a"})` et un candidat
-   `{"texte":"alpha","label":"classe-a","type":"refus"}` produisent des clés `label`,
-   `classe`, `refus` ; `features_neutres({"label":"classe-a"})` fait de même. Le docstring
-   « sans type/label » n'est pas garanti hors surface. **Reproduction** : voir
-   `test_aucune_feature_ne_contient_le_label`. **Impact** : fuite potentielle de gold si un
-   événement/corps porte un label ; le corpus jouet actuel n'en porte pas dans le premier
-   événement. **Non couvert** : corpus externes et clés arbitraires non énumérées.
-2. **A2 — `boucle_verification.BoucleVerification.executer` (faible)** : modifier après
-   qualification `confiance`, `capacite` ou `permissions_fournies` est accepté sans refus ;
-   l'exécution utilise les valeurs stockées par jeton, donc pas de contournement de
-   permission observé. **Reproduction** : `qm=copy(q); qm['confiance']=0.0;
-   b.executer(qm, ...)` → `ok=True`. **Non couvert** : collision de jeton, concurrence.
-3. **A3 — `panini_hub._normalise_ajouts` (faible)** : un rôle `"   "` (espaces) est accepté
-   et indexé, alors qu'interlingua refuse les textes blancs. **Non couvert** :
-   normalisation Unicode des rôles.
+1. **A1 — `modele_interlingua.features_evenement` / `features_neutres` (moyenne) — CORRIGÉE** :
+   `_neutraliser_metadonnees` retire récursivement les clés `label`/`classe`/`type`
+   (sauf type neutre `document`, requis par le corpus)/`gold`/cibles et leurs valeurs avant
+   aplatissement ; `features_evenement` et `features_neutres` filtrent aussi les clés de
+   features interdites. **Preuve** : `test_aucune_feature_ne_contient_le_label` vérifie que
+   `{"type":"refus","label":"classe-a"}` → `{}`, que les candidats ne produisent ni
+   `label`/`classe`/`refus`/`type` en gardant `alpha`, et que le corpus garde ses features
+   utiles ; `test_modele_interlingua.py` passe (aucun accès label, mesures inchangées).
+   **Reste limite** : clés arbitraires non listées ou gold écrit dans un champ texte libre.
+2. **A2 — `boucle_verification.BoucleVerification.executer` (faible) — CORRIGÉE** :
+   la qualification porte une `qualification_empreinte` scellée sur `confiance`, `capacite`,
+   `permissions_fournies`, `permissions_requises`, `seuil_confiance`, `domaine`, `trace`,
+   etc. ; `executer` recalcule l'empreinte et refuse `QUALIFICATION_INVALIDE` (ou
+   `PROPOSITION_MODIFIEE` selon l'altération) toute modification après qualification.
+   **Preuve** : `test_boucle_qualification_obligatoire_et_cycle` mute chacun de ces champs
+   et obtient un refus nommé, sans contournement de permission.
+   **Reste limite** : pas de test de concurrence ni d'accès direct au stockage interne.
+3. **A3 — `panini_hub._normalise_ajouts` (faible) — CORRIGÉE** :
+   rôle et valeur sont validés (non blancs après `strip()`, encodables UTF-8, y compris
+   récursivement dans les valeurs) et refusés par `ANNOTATION_INVALIDE`.
+   **Preuve** : `test_dedup_et_invalides_sans_mutation` (même classe Panini) vérifie les
+   refus pour `"   "`, `"\t\n"`, `"\ud800"` et valeurs blanches, avec socle/index inchangés.
+   **Reste limite** : pas de normalisation Unicode/normalisation de casse des rôles au-delà
+   du strip (conserve le reste du comportement).
 
 ## Limites et ce qui pourrait être faux
 
 Fuzz borné et seedé (36 entrées boucle, ~20 mutations contrats, 24/36 actions), Socle en
 mémoire + export temporaire (pas de multi-processus), domaine jouet 3 capacités/15 documents,
 pas de mesure statistique du modèle. Les cas/refus sont comptés par les helpers de test, pas
-par une instrumentation de couverture ; l'absence de contournement A2 repose sur l'inspection
-ciblée du chemin `executer`, pas sur une preuve formelle. Les tests caractérisent A1–A3 et
-devront être inversés en non-régression si les modules sont corrigés.
+par une instrumentation de couverture ; l'absence de contournement A2 repose sur l'empreinte
+de qualification et l'inspection ciblée du chemin `executer`, pas sur une preuve formelle.
+Les tests A1–A3 sont désormais des tests de non-régression (les comportements fautifs sont
+refusés/absents).

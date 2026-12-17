@@ -39,7 +39,7 @@
   aplatissent `label`/`type` en repli hors surface ; A2 (faible) `BoucleVerification.executer`
   accepte une qualification modifiée sur `confiance`/`capacite`/`permissions_fournies` (les
   valeurs du jeton restent autoritaires) ; A3 (faible) `panini_hub` accepte un rôle `"   "`.
-  **Corrections en vague 4** (les tests d'audit seront inversés en non-régression).
+  **Corrigées en vague 4** (A-10) : A1 features filtrées récursivement (`label`/`classe`/`type`/`gold`), A2 qualification scellée par empreinte (`QUALIFICATION_INVALIDE`/`PROPOSITION_MODIFIEE`), A3 rôle/valeur blanc ou non UTF-8 refusé (`ANNOTATION_INVALIDE`) ; tests inversés en non-régression (16 tests, 856 cas, 541 refus, ≈0,48 s).
 
 ## Ce que cela prouve
 
@@ -80,7 +80,7 @@
 - **FUSE non exercé** dans C5 (adaptateurs fichiers/OntoWave seulement) ; persistance
   annotations/patches hors verrou inter-processus signalée par C5b.
 - **Vague 3 livrée** : parcours intégral, porte Interlingua (65 tests) et audit de propriétés
-  (693 cas, A1–A3) ; corrections A1–A3 en vague 4.
+  (693 cas, A1–A3) ; **vague 4** : A1–A3 corrigées et tests de non-régression (856 cas, 541 refus).
 
 ## Prochaines actions
 

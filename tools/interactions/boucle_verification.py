@@ -67,6 +67,15 @@ def _empreinte_proposition(prop: dict) -> str:
     return _sha({k: v for k, v in prop.items() if k != "empreinte"})
 
 
+def _empreinte_qualification(v: dict) -> str:
+    champs = {k: v.get(k) for k in (
+        "schema", "version", "operation", "ok", "acceptee", "refus", "jeton",
+        "proposition_empreinte", "proposition_source_empreinte", "confiance",
+        "capacite", "domaine", "permissions_requises", "permissions_fournies",
+        "seuil_confiance", "trace")}
+    return _sha(_json_safe(champs))
+
+
 def _format_canonique(format_id: Any) -> Any:
     if isinstance(format_id, str) and format_id in SURFACES:
         return SURFACES[format_id]
@@ -352,6 +361,8 @@ class BoucleVerification:
                 "domaine": dom, "permissions_requises": list(perms_req or []),
                 "permissions_fournies": list(perms_fourn or []), "seuil_confiance": seuil_eff,
                 "trace": trace}
+            if acceptee:
+                verdict["qualification_empreinte"] = _empreinte_qualification(verdict)
             self._enregistrer("qualification", payload_rejeu,
                               _resume_qualification(verdict))
             return verdict
@@ -512,9 +523,12 @@ class BoucleVerification:
             "proposition_empreinte": prop_emp,
             "permissions": list(perms_fourn), "seuil_confiance": seuil_eff,
             "capacite": cap["id"]}
-        return fin(acceptee=True, prop_norm=prop_norm, jeton=jeton, prop_emp=prop_emp,
-                   capacite=cap["id"], dom=cap["domaine"], conf=float(confiance),
-                   perms_req=perms_req, perms_fourn=perms_fourn)
+        verdict = fin(acceptee=True, prop_norm=prop_norm, jeton=jeton, prop_emp=prop_emp,
+                      capacite=cap["id"], dom=cap["domaine"], conf=float(confiance),
+                      perms_req=perms_req, perms_fourn=perms_fourn)
+        self._qualifications[jeton]["qualification_empreinte"] = \
+            verdict["qualification_empreinte"]
+        return verdict
 
     # ------------------------------------------------------------------ executer
     def executer(self, proposition_qualifiee: Any, etat: dict | None = None,
@@ -586,6 +600,13 @@ class BoucleVerification:
                 enregistree["proposition_empreinte"]:
             return refuser("PROPOSITION_MODIFIEE",
                            "proposition du verdict modifiée après qualification",
+                           enregistree.get("capacite"))
+        sceau = enregistree.get("qualification_empreinte")
+        if (sceau is None
+                or verdict.get("qualification_empreinte") != sceau
+                or _empreinte_qualification(verdict) != sceau):
+            return refuser("QUALIFICATION_INVALIDE",
+                           "qualification modifiée après qualification : refus",
                            enregistree.get("capacite"))
         if isinstance(contexte, dict) and "permissions" not in contexte:
             contexte = dict(contexte)

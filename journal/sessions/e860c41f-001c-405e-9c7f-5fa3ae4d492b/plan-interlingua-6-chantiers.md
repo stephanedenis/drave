@@ -31,3 +31,8 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 
 - I-7 parcours intégral (3 tests, 6 étapes, 13/13 refus), I-8 porte 113 (65 tests, 4,31 s), I-9 audit propriétés (16 tests, 693 cas/397 refus).
 - Anomalies A1–A3 documentées ; vague 4 : corrections + non-régression, puis enrichissement C3/C4.
+
+## Vague 4 livrée (17/12 17 h 45)
+
+- A-10 : A1 features filtrées, A2 qualification scellée, A3 rôle/valeur blanc refusé ; tests inversés en non-régression (16 tests, 856 cas, 541 refus) ; porte 65 tests verte.
+- Suite : vague 5 enrichissement C3/C4 (split action stratifié, politique, multi-seeds), validation complète, push.

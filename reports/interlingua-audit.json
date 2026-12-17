@@ -14,11 +14,11 @@
   "test": "tools/tests/interactions/test_interlingua_proprietes.py",
   "resultats": {
     "tests": 16,
-    "cas_mesures": 693,
-    "refus_mesures": 397,
+    "cas_mesures": 856,
+    "refus_mesures": 541,
     "echecs": 0,
     "erreurs": 0,
-    "temps_s": 0.406,
+    "temps_s": 0.481,
     "ok": true
   },
   "anomalies": [
@@ -26,28 +26,37 @@
       "id": "A1",
       "severite": "moyenne",
       "module": "modele_interlingua.py",
+      "statut": "corrigee",
       "titre": "features_evenement / features_neutres aplatissent des métadonnées",
-      "reproduction": "M.features_evenement({'type':'refus','label':'classe-a'}) et M.features_evenement({'candidats':[{'texte':'alpha','label':'classe-a','type':'refus'}]}) contiennent les clés label, classe et refus ; M.features_neutres({'label':'classe-a'}) contient label/classe/classe-a.",
-      "impact": "Contraire au docstring 'sans type/label' ; un éventuel corpus/événement portant un label ou un type de gold dans le dict ferait fuiter ce signal dans les features de PolitiqueInteraction/EncodeurSemantique.",
-      "non_couvert": "Les traces actuelles de corpus_interlingua n'exposent pas de label dans le premier événement (seulement type=demande constant et surface/candidats sans gold), donc aucune fuite mesurée sur le corpus jouet actuel ; seule la voie générique est vulnérable."
+      "correction": "_neutraliser_metadonnees retire récursivement label/classe/type (sauf type neutre document)/gold/cibles et leurs valeurs ; _features_sans_metadonnees filtre en plus les clés de features interdites. Le corpus et les features utiles sont conservés.",
+      "preuve": "test_aucune_feature_ne_contient_le_label : {'type':'refus','label':'classe-a'} -> {} ; candidats sans label/classe/refus/type mais avec alpha ; features_neutres({'label':'classe-a','gold':...,'texte':'alpha'}) sans label/classe/gold et avec alpha ; test_modele_interlingua.py OK.",
+      "reproduction": "Avant correction : M.features_evenement({'type':'refus','label':'classe-a'}) contenait label, classe, refus ; après correction la sortie est vide et aucune clé de métadonnée gold n'apparaît.",
+      "impact": "Fuite potentielle de gold par les métadonnées de l'événement/corps supprimée.",
+      "non_couvert": "Clés arbitraires non listées et gold écrit dans un champ texte libre non métadonné ; corpus externes."
     },
     {
       "id": "A2",
       "severite": "faible",
       "module": "boucle_verification.py",
+      "statut": "corrigee",
       "titre": "Champs de qualification non scellés modifiables après coup",
-      "reproduction": "q = b.qualifier(...) ; q['confiance']=0.0 ; q['capacite']='autre' ; q['permissions_fournies']=['faux'] ; b.executer(q, ...) rend ok=True (aucun refus).",
-      "impact": "Altération silencieusement acceptée de l'enveloppe de qualification ; toutefois executer réutilise la qualification stockée par jeton (permissions, seuil, capacité, proposition), donc pas de contournement de permission ni d'exécution d'une autre action observé.",
-      "non_couvert": "Pas de test de contournement par collision de jeton ni d'altération concurrente du stockage interne."
+      "correction": "La qualification acceptée porte une qualification_empreinte scellée sur schema/version/operation/ok/acceptee/refus/jeton/proposition_empreinte/proposition_source_empreinte/confiance/capacite/domaine/permissions_requises/permissions_fournies/seuil_confiance/trace ; executer recalcule l'empreinte et refuse QUALIFICATION_INVALIDE (ou PROPOSITION_MODIFIEE) en cas de modification.",
+      "preuve": "test_boucle_qualification_obligatoire_et_cycle mute confiance, capacite, permissions_fournies, permissions_requises, seuil_confiance et domaine puis exige un refus nommé ; les valeurs internes par jeton restent autoritaires et l'exécution intacte passe.",
+      "reproduction": "Avant correction : q['confiance']=0.0 puis b.executer(q, ...) rendait ok=True ; après correction refus QUALIFICATION_INVALIDE.",
+      "impact": "Altération silencieuse de l'enveloppe de qualification empêchée sans contournement de permission.",
+      "non_couvert": "Pas de test de collision de jeton ni d'altération concurrente du stockage interne."
     },
     {
       "id": "A3",
       "severite": "faible",
       "module": "panini_hub.py",
+      "statut": "corrigee",
       "titre": "Rôle d'annotation en blanc accepté",
-      "reproduction": "panini_hub.annoter(socle, id, '   ') rend ok=True et ajoute role='   '.",
-      "impact": "Incohérence de validation avec interlingua (qui refuse les textes vides/blancs) ; des rôles non canoniques polluent l'index par_role.",
-      "non_couvert": "Pas de normalisation Unicode/strip systématique des rôles testée au-delà de ce cas."
+      "correction": "_normalise_ajouts valide rôle et valeur (non blancs après strip(), UTF-8 encodable, récursivement pour les valeurs) et refuse par ANNOTATION_INVALIDE ; le reste du comportement est conservé.",
+      "preuve": "test_dedup_et_invalides_sans_mutation : annoter(rôle '   ', '\\t\\n', '\\ud800', valeur blanche ou non UTF-8) lève ANNOTATION_INVALIDE et laisse socle/index inchangés.",
+      "reproduction": "Avant correction : panini_hub.annoter(socle, id, '   ') rendait ok=True ; après correction Refus ANNOTATION_INVALIDE.",
+      "impact": "Incohérence de validation avec interlingua supprimée ; l'index par_role n'est plus pollué par des rôles blancs.",
+      "non_couvert": "Pas de normalisation Unicode/casse des rôles au-delà du strip (comportement antérieur conservé)."
     }
   ],
   "limites": [
@@ -55,11 +64,11 @@
     "Socle en mémoire et export dans un dossier temporaire ; pas de test multi-processus ni de persistance disque durable.",
     "Boucle testée sur les 3 capacités jouet (morpion, maths, traduction) ; les états et effet ne couvrent pas d'autres domaines.",
     "Modèle testé sur features synthétiques + corpus jouet 15 docs ; pas de mesure de performance statistique ni d'équité.",
-    "Les tests caractérisent les faiblesses A1-A3 (assertions sur le comportement observé) : ils devront être inversés en non-régression si les modules sont corrigés."
+    "Les tests A1-A3 sont des tests de non-régression : les comportements fautifs sont refusés (A2, A3) ou absents (A1) ; les autres propriétés sont conservées."
   ],
   "ce_qui_pourrait_etre_faux": [
     "Les compteurs cas/refus sont incrémentés par les helpers de test, pas par un instrument indépendant : ils reflètent le nombre d'assertions/appels de refus, pas une couverture de code.",
-    "La non-fuite de label est vérifiée sur le corpus jouet et les surfaces/candidats, pas sur un corpus externe.",
-    "L'absence de contournement de la qualification A2 repose sur une inspection ciblée du chemin executer, pas sur une preuve formelle."
+    "La non-fuite de label est vérifiée sur le corpus jouet, les surfaces/candidats et des clés de métadonnées explicites, pas sur un corpus externe ni sur un gold écrit dans un champ texte libre.",
+    "L'absence de contournement de la qualification A2 repose sur l'empreinte scellée et l'inspection ciblée du chemin executer, pas sur une preuve formelle ni un test de concurrence."
   ]
 }

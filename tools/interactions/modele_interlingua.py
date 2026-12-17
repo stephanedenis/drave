@@ -23,8 +23,10 @@ import argparse
 import json
 import pathlib
 import random
+import re
 import sys
 import time
+import unicodedata
 from typing import Any
 
 import numpy as np
@@ -182,9 +184,51 @@ def _predire_abstention(modele: ModeleLineaire, classes: list[str],
 
 # --------------------------------------------------------------------------- 1. encodeur
 
+_CLES_METADONNEES_INTERDITES = frozenset({
+    "label", "labels", "classe", "classes", "class", "gold", "gold_label",
+    "gold_labels", "target", "targets", "cible", "cibles", "famille", "familles",
+    "capacite", "capacites", "acte", "actes", "type", "types", "refus",
+    "abstention", "confiance",
+})
+_CLES_TYPE_NEUTRE = frozenset({"document"})
+_CLES_FEATURES_INTERDITES = frozenset({
+    "label", "labels", "classe", "classes", "class", "gold", "target",
+    "targets", "cible", "cibles",
+})
+
+
+def _normaliser_cle(cle: Any) -> str:
+    texte = unicodedata.normalize("NFKD", str(cle))
+    texte = "".join(c for c in texte if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "_", texte.strip().lower()).strip("_")
+
+
+def _neutraliser_metadonnees(valeur: Any) -> Any:
+    """Retire récursivement les clés de gold/métadonnées (hors type neutre document)."""
+    if isinstance(valeur, dict):
+        out: dict[Any, Any] = {}
+        for k, v in valeur.items():
+            cle = _normaliser_cle(k)
+            if cle in _CLES_METADONNEES_INTERDITES:
+                if (cle == "type" and isinstance(v, str)
+                        and _normaliser_cle(v) in _CLES_TYPE_NEUTRE):
+                    out[k] = v
+                continue
+            out[k] = _neutraliser_metadonnees(v)
+        return out
+    if isinstance(valeur, (list, tuple)):
+        return [_neutraliser_metadonnees(x) for x in valeur]
+    return valeur
+
+
+def _features_sans_metadonnees(valeur: Any) -> dict[str, int]:
+    feats = features_texte(aplatir(_neutraliser_metadonnees(valeur)))
+    return {k: n for k, n in feats.items() if k not in _CLES_FEATURES_INTERDITES}
+
+
 def features_neutres(corps: dict) -> dict[str, int]:
-    """Sac de mots du corps neutre seul : aucune méta-format, aucun label."""
-    return features_texte(aplatir(corps))
+    """Sac de mots du corps neutre seul : aucune méta-format, aucun label/gold."""
+    return _features_sans_metadonnees(corps)
 
 
 def features_surface(surface: str, format_id: str | None = None) -> dict[str, int]:
@@ -283,8 +327,8 @@ def features_evenement(evenement: dict) -> dict[str, int]:
     if "surface" in evenement:
         return features_texte(evenement["surface"])
     if "candidats" in evenement:
-        return features_texte(aplatir(evenement["candidats"]))
-    return features_texte(aplatir(evenement))
+        return _features_sans_metadonnees(evenement["candidats"])
+    return _features_sans_metadonnees(evenement)
 
 
 class PolitiqueInteraction:

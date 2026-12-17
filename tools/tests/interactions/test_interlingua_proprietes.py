@@ -28,14 +28,14 @@ MESURES = {
     "cas": 0,
     "refus": 0,
     "anomalies": [
-        "features_evenement aplatit tout le dict en repli (sans surface) et dans les "
-        "candidats (clés label/type incluses) ; features_neutres aplatit le corps sans "
-        "filtrage des clés métadonnées",
-        "BoucleVerification.executer accepte une qualification dont seuls des champs "
-        "non scellés (confiance, seuil_confiance, capacite, permissions_fournies) ont "
-        "été modifiés ; les valeurs internes restent autoritaires",
-        "panini_hub._normalise_ajouts accepte un rôle composé d'espaces (pas de strip) "
-        "alors qu'interlingua refuse les textes vides/blancs",
+        "A1 corrigée : features_evenement et features_neutres filtrent récursivement "
+        "les métadonnées label/classe/gold (et les types non neutres) sans aplatir "
+        "le gold ; le type neutre document reste admis pour le corpus",
+        "A2 corrigée : la qualification porte une empreinte scellée (confiance, "
+        "capacite, permissions_fournies, seuil_confiance, domaine, etc.) ; toute "
+        "modification après qualification est refusée QUALIFICATION_INVALIDE",
+        "A3 corrigée : panini_hub._normalise_ajouts refuse un rôle/valeur blanc ou "
+        "non UTF-8 par ANNOTATION_INVALIDE, sans mutation du socle",
     ],
 }
 
@@ -354,11 +354,20 @@ class TestPaniniHubProprietes(_Base):
         _cas(2)
         self.assertEqual(snapshot, json.dumps(s.objets(), sort_keys=True))
         self.assertEqual(idx_hash, json.dumps(PH.construire_index(s), sort_keys=True))
-        # caractérisation de la faiblesse : un rôle en blanc est accepté
-        rb = PH.annoter(s, oid, "   ")
-        _cas()
-        self.assertTrue(rb["ok"])
-        self.assertEqual(rb["objet"]["annotation"]["annotations"][-1]["role"], "   ")
+        # non-régression A3 : rôle/valeur blanc ou non UTF-8 refusé sans mutation
+        for bad in ("   ", "\t\n", "\ud800"):
+            self.refus_nomme(lambda bad=bad: PH.annoter(s, oid, bad),
+                             "ANNOTATION_INVALIDE")
+        for bad in ({"role": "   ", "valeur": "x"},
+                    {"role": "note", "valeur": "   "},
+                    {"role": "note", "valeur": "\ud800"},
+                    {"role": "\ud800", "valeur": "x"},
+                    {"role": "note", "valeur": {"k": "   "}}):
+            self.refus_nomme(lambda bad=bad: PH.annoter(s, oid, bad),
+                             "ANNOTATION_INVALIDE")
+        _cas(2)
+        self.assertEqual(snapshot, json.dumps(s.objets(), sort_keys=True))
+        self.assertEqual(idx_hash, json.dumps(PH.construire_index(s), sort_keys=True))
         # patch valide : id/sha inchangés, journal tracé
         rp = PH.patcher(s, oid, {"provenance": {"origine": "x"}, "raison": "test"})
         _cas(2)
@@ -425,6 +434,18 @@ class TestContratsBoucleProprietes(_Base):
                     b.executer(q_mod, etat=etat,
                                contexte=B._contexte_pour(spec, perms)),
                     ("PROPOSITION_MODIFIEE", "NON_QUALIFIEE"))
+            # non-régression A2 : champs de qualification scellés
+            for champ, valeur in (("confiance", 0.0), ("capacite", "autre.capacite"),
+                                  ("permissions_fournies", ["faux"]),
+                                  ("permissions_requises", []),
+                                  ("seuil_confiance", 0.99), ("domaine", "maths")):
+                q_mod = copy.deepcopy(q)
+                q_mod[champ] = valeur
+                self.refus_dict(
+                    lambda q_mod=q_mod, etat=etat, spec=spec, perms=perms:
+                    b.executer(q_mod, etat=etat,
+                               contexte=B._contexte_pour(spec, perms)),
+                    ("PROPOSITION_MODIFIEE", "QUALIFICATION_INVALIDE"))
             # modification de champs de la qualification
             q_ok_false = copy.deepcopy(q); q_ok_false["acceptee"] = False
             self.refus_dict(lambda q_ok_false=q_ok_false, etat=etat, spec=spec, perms=perms:
@@ -607,19 +628,24 @@ class TestModeleInterlinguaProprietes(_Base):
         self.assertNotIn("label", f)
         self.assertNotIn("refus", f)
         self.assertNotIn("classe-a", f)
-        # caractérisation de la faiblesse : sans filtrage, le repli (sans
-        # surface) et les candidats aplatissent tout dict → label/type inclus.
+        # non-régression A1 : repli et candidats ne produisent aucune clé de
+        # métadonnée gold (label/classe/type/refus) et n'aplatissent pas le gold.
         fallback = M.features_evenement({"type": "refus", "label": "classe-a"})
-        _cas(2)
-        self.assertIn("label", fallback)
-        self.assertIn("classe", fallback)
-        self.assertIn("refus", fallback)
+        _cas(4)
+        self.assertEqual(fallback, {})
         ev2 = {"candidats": [{"texte": "alpha", "label": "classe-a", "type": "refus"}],
                "label": "classe-a"}
         f2 = M.features_evenement(ev2)
-        self.assertIn("label", f2)
-        self.assertIn("classe", f2)
-        self.assertIn("refus", f2)
+        _cas(4)
+        self.assertIn("alpha", f2)
+        for interdit in ("label", "classe", "refus", "type"):
+            self.assertNotIn(interdit, f2)
+        fn = M.features_neutres({"label": "classe-a", "gold": {"classe": "classe-b"},
+                                 "texte": "alpha"})
+        _cas(4)
+        self.assertIn("alpha", fn)
+        for interdit in ("label", "classe", "gold"):
+            self.assertNotIn(interdit, fn)
 
     def test_refus_non_entraine_hors_domaine_et_fit_invalide(self):
         # non entraîné : refus nommé pour les quatre têtes

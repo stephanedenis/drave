@@ -31420,3 +31420,300 @@ gate_exit=0
 ⏵ Mise à jour porte/synthèse vague 3 et commit (parcours, audit 693 cas, 65 tests, 3 anomalies documentées)
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nd['verrouille']['modules_testes'] += ['tools.tests.interactions.test_parcours_interlingua','tools.tests.interactions.test_int … [6876 caractères tronqués]`
+
+  ```
+counts 1137 1614
+1870 docs/pilotage/en-cours.md
+taille exit=0   T0 max : 3995 mots (budget 4 000)
+  revue de documentation · 1137 fiche(s) · 1614 JSON · 157 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1910]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 4 : correction des 3 anomalies d'audit (A1 fuite features, A2 qualification, A3 rôle blanc)
+
+- **subagent** `{"description": "A-10 corrections audit A1-A3", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Mission compacte **A-10 — corriger les 3 anomalies de l'audit Interlingua** (≤15 min, écris directement, pas de longue exploration). Tu peux modifier UNI … [2609 caractères tronqués]`
+
+  ```
+started subagent b7ecb8ae-d0d8-4b39-b34c-7659df03d154
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ls -l reports/rapport-interlingua-audit.md reports/interlingua-audit.json 2>/dev/null; git status --short | head -12", "description": "Check wave-3 commit status and audit files"}`
+
+  ```
+2026-12-17 17:35 EST
+70826b0f4 Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état
+f607a1706 Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0,6 ; contrôles négatifs, 8 tests 1,15 s
+-rw-r--r--. 1 stephane stephane 4180 17 déc 17:32 reports/interlingua-audit.json
+-rw-r--r--. 1 stephane stephane 3783 17 déc 17:32 reports/rapport-interlingua-audit.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/interlingua-6-chantiers.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/digest.md
+ M journal/sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+A  reports/interlingua-audit.json
+A  reports/interlingua-parcours.json
+M  reports/interlingua-porte.json
+M  reports/interlingua-synthese.json
+A  reports/rapport-interlingua-audit.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit vague 3 et de A-10 (corrections audit)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; git status --short | head -12; git diff --stat 2>/dev/null | head -10", "description": "Wait for wave-3 commit and A-10 progress", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:36 EST
+70826b0f4 Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état
+f607a1706 Interlingua C4 — baseline native numpy : encodeur 1,0=NB 1,0, décodeur symbolique 360/360 fidèle, interpréteur 0,0 vs 1,0 négatif structurel, politique 0,5 vs 0,6 ; contrôles négatifs, 8 tests 1,15 s
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/interlingua-6-chantiers.md
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/d4d213a4-163a-4389-ad3a-331cbb2c99c3/digest.md
+ M journal/sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/digest.md
+ M journal/sessions/e00180d0-7a7e-4760-bc6a-d7679efb196e/rapport.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+A  reports/interlingua-audit.json
+A  reports/interlingua-parcours.json
+ journal/README.md                                  |   4 +-
+ journal/sessions/MANIFEST.md                       |   8 +-
+ .../d4d213a4-163a-4389-ad3a-331cbb2c99c3/dig
+… [365 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée du hook vague 3 et de A-10
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git log -2 --oneline; ps -eo pid,etime,cmd | grep -E \"session_report|git commit|pre-commit\" | grep -v grep | head -5; git status --short | head -15", "description": "Check wave-3 hook and A-10 edits", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:37 EST
+5b121d150 Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état
+70826b0f4 Interlingua — synthèse vagues 1–2 (6 chantiers, 46 tests), porte interlingua verte (113ᵉ porte, 3,18 s), test C2 sans réécriture des rapports suivis ; plan/roadmap/état
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1910 (bash: python3 - <<'PY'
+import json, re
+from pathlib import Path
+# porte json
+p=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))
+d['verrouille']['modules_testes'] += ['tools.tests.interactions.test_parcours_interlingua','tools.tests.interactions.test_interlingua_proprietes']
+d['verrouille']['rapports_json_stricts']=10
+d['mesure']['tests']=65
+d['mesure']['temps_total_s']=4.31
+d['mesure']['ligne_finale']='✅ porte interlingua verte (6 chantiers, 65 tests, 4.31 s)'
+p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+# porte md
+p=Path('reports/rapport-interlingua-porte.md'); s=p.read_text(encoding='utf-8')
+s=s.replace('46 tests','65 tests').replace('3,03 s','4,31 s').replace('3.03 s','4.31 s')
+s=s.replace('`tools.tests.interactions.test_modele_interlingua`','`tools.tests.interactions.test_modele_interlingua`, `tools.tests.interactions.test_parcours_interlingua`, `tools.tests.interactions.test_interlingua_proprietes`')
+s=s.replace('6 rapports JSON','10 rapports JSON')
+p.write_text(s,encoding='utf-8')
+# synthesis md add vague 3
+p=Path('reports/rapport-interlingua-synthese.md'); s=p.read_text(encoding='utf-8')
+if '## Vague 3 livrée' not in s:
+    s=s.replace('## Ce que cela prouve', '''## Vague 3 livrée (17/12 17 h 35)
+
+- **I-7 parcours intégral** (`parcours_interlingua.py`, 3 tests 1,0 s) : 6 étapes C1→C6 OK —
+  2 objets/5 annotations/6 formats/12 projections fidélité 1,0 ; encodeur 1 seed + refus ;
+  socle/index/requête/projection/export-import/OntoWave (74 nœuds) ; boucle 3 surfaces
+  (action `jouer case:0`) résultat identique, audit 9 événements, rejeu identique ; **13/13**
+  contrôles négatifs nommés ; 2 runs identiques ; ≈0,35 s.
+- **I-8 porte `porte-interlingua`** (113ᵉ porte) : **8 modules de tests = 65 tests verts**,
+  imports/6 formats/12 actions/3 capacités/1 interaction/équivalents+projection/10 rapports
+  JSON stricts, 4 contrôles négatifs de refus ; **4,31 s** ; le test C2 a été corrigé pour ne
+  plus réécrire les rapports suivis (il écrivait dans `reports/` à chaque run).
+- **I-9 audit/propriétés** (`test_interlingua_proprietes.py`, 16 tests, **693 cas / 397 refus**,
+  ≈0,41 s) : canonicalisation idempotente, équivalence, altérations, annotations multiples,
+  index/requêtes/export sans mutation, boucle qualification/audit/rejeu, modèle sans fuite de
+  label. **3 faiblesses documentées** : A1 (moyenne) `features_evenement`/`features_neutres`
+  aplatissent `label`/`type` en repli hors surface ; A2 (faible) `BoucleVerification.executer`
+  accepte une qualification modifiée sur `confiance`/`capacite`/`permissions_fournies` (les
+  valeurs du jeton restent autoritaires) ; A3 (faible) `panini_hub` accepte un rôle `"   "`.
+  **Corrections en vague 4** (les tests d'audit seront inversés en non-régression).
+
+## Ce que cela prouve''')
+    s=s.replace('- **Vague 3 en cours** : parcours intégral, porte Interlingua et audit de propriétés\n  (fichiers séparés) ; résultats à intégrer dans une synthèse ultérieure.',
+'- **Vague 3 livrée** : parcours intégral, porte Interlingua (65 tests) et audit de propriétés\n  (693 cas, A1–A3) ; corrections A1–A3 en vague 4.')
+    p.write_text(s,encoding='utf-8')
+# synthesis json add vague3
+p=Path('reports/interlingua-synthese.json'); d=json.loads(p.read_text(encoding='utf-8'))
+d['vagues']['3']={'parcours':'6 etapes, 13/13 refus, 3 tests','porte':'113e porte, 65 tests, 4,31 s','audit':'16 tests, 693 cas, 397 refus, anomalies A1/A2/A3'}
+d['anomalies_audit']={'A1':'features_evenement/features_neutres aplatissent label/type','A2':'executer accepte qualification modifiee sur champs non lies au jeton','A3':'panini_hub accepte role blanc'}
+d['vagues']['4']='corrections A1/A2/A3 en cours'
+p.write_text(json.dumps(d,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+# plan doc status
+p=Path('docs/pilotage/interlingua-6-chantiers.md'); s=p.read_text(encoding='utf-8')
+if 'Vague 3 livrée' not in s:
+    s=s.replace('Synthèse : [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md).\nVague 3 : parcours intégral, porte `porte-interlingua`, audit de propriétés.',
+'Synthèse : [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md).\n**Vague 3 livrée** : parcours intégral (`parcours_interlingua.py`, 3 tests, 13/13 refus), porte `porte-interlingua` (113ᵉ porte, 65 tests, 4,31 s), audit/propriétés (16 tests, 693 cas/397 refus) ; anomalies A1–A3 documentées, corrections en vague 4.')
+    p.write_text(s,encoding='utf-8')
+# session plan
+p=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md'); s=p.read_text(encoding='utf-8')
+if 'Vague 3 livrée' not in s:
+    s += "\n## Vague 3 livrée (17/12 17 h 35)\n\n- I-7 parcours intégral (3 tests, 6 étapes, 13/13 refus), I-8 porte 113 (65 tests, 4,31 s), I-9 audit propriétés (16 tests, 693 cas/397 refus).\n- Anomalies A1–A3 documentées ; vague 4 : corrections + non-régression, puis enrichissement C3/C4.\n"
+    p.write_text(s,encoding='utf-8')
+# en-cours counts/session
+md=len(list(Path('reports').glob('*.md'))); js=len(list(Path('reports').glob('*.json')))
+p=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')
+s=re.sub(r'\*\*Mis à jour : 2026-12-17, [0-9]{2} h [0-9]{2} HNE', '**Mis à jour : 2026-12-17, 17 h 40 HNE', s)
+s=re.sub(r'[0-9 ]+ f\. / [0-9 ]+ JSON', f'{md:,} f. / {js:,} JSON'.replace(',',' '), s, count=1)
+s=re.sub(r'\| fichiers / JSON de résultats \| \*\*\d+\*\* / \*\*\d+\*\* \|', f'| fichiers / JSON de résultats | **{md}** / **{js}** |', s)
+s=s.replace('Interlingua 6 chantiers (vagues 1–2 livrées, 46 tests ; [synthèse](../../reports/rapport-interlingua-synthese.md))','Interlingua 6 chantiers (vagues 1–3, 65 tests, porte 113 ; [synthèse](../../reports/rapport-interlingua-synthese.md))')
+p.write_text(s,encoding='utf-8')
+print('counts',md,js)
+PY
+wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py >/tmp/taille_v3.log 2>&1; echo "taille exit=$? $(grep 'T0 max' /tmp/taille_v3.log | tail -1)"; python3 tools/revue_documentation.py 2>&1 | tail -3; git add tools/interactions/parcours_interlingua.py tools/tests/interactions/test_parcours_interlingua.py reports/rapport-interlingua-parcours.md reports/interlingua-parcours.json tools/tests/interactions/test_interlingua_proprietes.py reports/rapport-interlingua-audit.md reports/interlingua-audit.json tools/porte-interlingua.sh reports/rapport-interlingua-porte.md reports/interlingua-porte.json reports/rapport-interlingua-synthese.md reports/interlingua-synthese.json docs/pilotage/interlingua-6-chantiers.md docs/pilotage/en-cours.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Interlingua vague 3 — parcours intégral C1→C6 (3 tests, 13/13 refus), porte 113 étendue à 8 modules/65 tests (4,31 s), audit propriétés (16 tests, 693 cas/397 refus, anomalies A1–A3) ; synthèse/plan/état" 2>&1 | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Attente de A-10 (corrections A1–A3) puis validation complète
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|boucle_verification|panini_hub|proprietes|audit\" | head -15; git diff --stat | head -12", "description": "Wait and check A-10 edits", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 17:38 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente A-10 et préparation de la validation finale Interlingua
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|boucle_verification|panini_hub|proprietes|audit\" | head -15; ls -l reports/rapport-interlingua-audit.md 2>/dev/null", "description": "Wait and check A-10 changes", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 17:39 EST
+-rw-r--r--. 1 stephane stephane 3783 17 déc 17:32 reports/rapport-interlingua-audit.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée A-10 (lecture des tests d'audit)
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|boucle_verification|panini_hub|proprietes|audit\" | head -15", "description": "Wait and check A-10 edits", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 17:40 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de A-10 pour finaliser les corrections rapidement
+
+- **send_message** `{"agent_id": "b7ecb8ae-d0d8-4b39-b34c-7659df03d154", "message": "Merci de finaliser vite : applique les 3 corrections ciblées (A1 features excluent label/type ; A2 jeton/qualification couvre confiance/capacite/permissions_fournies ; A3 rôle blanc refusé), adapte les tests d'audit et le rapport/JSON, … [121 caractères tronqués]`
+
+  ```
+message delivered to agent b7ecb8ae-d0d8-4b39-b34c-7659df03d154
+  ```
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|boucle_verification|panini_hub|proprietes|audit\" | head -15; git diff --stat | head -10", "description": "Wait and check A-10 after nudge", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 17:41 EST
+ M tools/interactions/modele_interlingua.py
+ M tools/interactions/panini_hub.py
+ tools/interactions/modele_interlingua.py | 52 +++++++++++++++++++++++++++++---
+ tools/interactions/panini_hub.py         | 35 +++++++++++++++++++--
+ 2 files changed, 80 insertions(+), 7 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Finalisation A-10 (modifications en cours) et vérification
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|boucle_verification|panini_hub|proprietes|audit\" | head -15; git diff --stat | head -10", "description": "Wait for A-10 completion", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 17:42 EST
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/modele_interlingua.py
+ M tools/interactions/panini_hub.py
+ M tools/tests/interactions/test_interlingua_proprietes.py
+ tools/interactions/boucle_verification.py          | 27 ++++++++-
+ tools/interactions/modele_interlingua.py           | 52 ++++++++++++++--
+ tools/interactions/panini_hub.py                   | 35 ++++++++++-
+ .../interactions/test_interlingua_proprietes.py    | 70 +++++++++++++++-------
+ 4 files changed, 152 insertions(+), 32 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du compte rendu A-10 et des tests d'audit corrigés
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_interlingua|boucle_verification|panini_hub|proprietes|audit\" | head -15", "description": "Wait for A-10 report/tests", "timeoutMs": 75000}`
+
+  ```
+2026-12-17 17:43 EST
+ M reports/interlingua-audit.json
+ M reports/rapport-interlingua-audit.md
+ M tools/interactions/boucle_verification.py
+ M tools/interactions/modele_interlingua.py
+ M tools/interactions/panini_hub.py
+ M tools/tests/interactions/test_interlingua_proprietes.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale A-10 puis tests/porte Interlingua
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; python3 -m unittest tools.tests.interactions.test_interlingua_proprietes tools.tests.interactions.test_modele_interlingua tools.tests.interactions.test_panini_hub tools.tests.interactions.test_boucle_verification tools.tests.interactions.test_parcour … [404 caractères tronqués]`
+
+  ```
+2026-12-17 17:43 EST
+a10 tests code=0 OK
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 10 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 65 tests, 4.44 s)
+28:## Anomalies (A1–A3 corrigées, tests de non-régression)
+30:1. **A1 — `modele_interlingua.features_evenement` / `features_neutres` (moyenne) — CORRIGÉE** :
+39:2. **A2 — `boucle_verification.BoucleVerification.executer` (faible) — CORRIGÉE** :
+47:3. **A3 — `panini_hub._normalise_ajouts` (faible) — CORRIGÉE** :
+60:par une instrumentation de couverture ; l'absence de contournement A2 repose sur l'empreinte
+62:Les tests A1–A3 sont désormais des tests de non-régression (les comportements fautifs sont
+  ```
+
+### 👤 Utilisateur
+
+Agent b7ecb8ae-d0d8-4b39-b34c-7659df03d154 sent a message: 
+A-10 terminé (sans commit). A1: modele_interlingua filtre récursivement label/classe/type/gold avant aplatissement (features_evenement/features_neutres) ; seule exception type="document" du corpus conservée pour ne pas casser test_modele_interlingua (features utiles/modèles/stats inchangés). A2: boucle_verification scelle la qualification (qualification_empreinte couvrant confiance/capacite/permissions_fournies/permissions_requises/seuil_confiance/domaine/trace/etc.) et executer refuse QUALIFICATION_INVALIDE ou PROPOSITION_MODIFIEE. A3: panini_hub._normalise_ajouts refuse rôle/valeur blanc ou non UTF-8 par ANNOTATION_INVALIDE sans mutation. Tests: commande demandée 46 tests OK (test_interlingua_proprietes 16 tests, 856 cas, 541 refus, ~0,48 s) ; porte-interlingua verte 65 tests, 4,26 s. Rapports mis à jour (statut corrigée + preuve + limites) ; git status limité aux 6 fichiers autorisés, aucun autre rapport modifié. Limites restantes: clés arbitraires/gold en texte libre non couverts, pas de concurrence A2, pas de normalisation Unicode/casse des rôles.
+
+### 👤 Utilisateur
+
+Background subagent b7ecb8ae-d0d8-4b39-b34c-7659df03d154 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final A-10
+
+- **A1** : `features_evenement`/`features_neutres` filtrent récursivement `label`/`classe`/`type`/`gold` (exception `type="document"` du corpus conservée pour `test_modele_interlingua`).
+- **A2** : qualification scellée par `qualification_empreinte` (confiance, capacité, permissions, seuil, domaine, trace…) ; toute altération est refusée `QUALIFICATION_INVALIDE`/`PROPOSITION_MODIFIEE`.
+- **A3** : `_normalise_ajouts` refuse rôle/valeur blanc ou non UTF-8 par `ANNOTATION_INVALIDE`, sans mutation du socle.
+- **Tests/porte/temps** : 46 tests OK (16 propriétés, 856 cas, 541 refus, ≈0,48 s) ; `porte-interlingua.sh` verte (65 tests, 4,26 s).
+- **Limites** : clés arbitraires/gold en texte libre non couverts, pas de test de concurrence A2, pas de normalisation Unicode/casse des rôles.
+- **Fichiers** : les 3 modules, test des propriétés, rapport `.md` et `interlingua-audit.json` uniquement ; aucun commit, aucun autre rapport modifié.
+
+### 🤖 Assistant
+
+⏵ Intégration A-10 (anomalies A1–A3 corrigées), documentation et passe large complète
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final9.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat /t … [318 caractères tronqués]`
+
+  ```
+started background job bash-1948
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# synthesis md/json\np=Path('reports/rapport-interlingua-synthese.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('  **Corrections en vague 4** (les tests d\\'audit seront inversés en non-régression).','  **Corrigées en vag … [4003 caractères tronqués]`

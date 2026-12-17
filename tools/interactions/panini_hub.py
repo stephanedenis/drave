@@ -278,6 +278,34 @@ def compter(socle: Any, requete: Any, index: Any = None) -> int:
 
 # --------------------------------------------------------------------------- transformations
 
+def _texte_annotation_valide(valeur: Any, champ: str) -> str:
+    if not isinstance(valeur, str) or not valeur.strip():
+        raise _refus("ANNOTATION_INVALIDE", f"{champ} : texte non blanc attendu")
+    try:
+        valeur.encode("utf-8")
+    except UnicodeEncodeError as exc:
+        raise _refus("ANNOTATION_INVALIDE",
+                     f"{champ} : texte UTF-8 invalide") from exc
+    return valeur
+
+
+def _valeur_annotation_valide(valeur: Any) -> None:
+    if isinstance(valeur, str):
+        _texte_annotation_valide(valeur, "valeur")
+    elif isinstance(valeur, dict):
+        for k, v in valeur.items():
+            if isinstance(k, str):
+                try:
+                    k.encode("utf-8")
+                except UnicodeEncodeError as exc:
+                    raise _refus("ANNOTATION_INVALIDE",
+                                 "valeur : clé UTF-8 invalide") from exc
+            _valeur_annotation_valide(v)
+    elif isinstance(valeur, (list, tuple)):
+        for v in valeur:
+            _valeur_annotation_valide(v)
+
+
 def _normalise_ajouts(annotation: Any, source: str | None = None) -> list[dict]:
     if isinstance(annotation, str):
         bruts = [annotation]
@@ -290,17 +318,18 @@ def _normalise_ajouts(annotation: Any, source: str | None = None) -> list[dict]:
     out = []
     for b in bruts:
         if isinstance(b, str):
-            if not b:
-                raise _refus("ANNOTATION_INVALIDE", "rôle vide")
+            b = _texte_annotation_valide(b, "rôle")
             rec = {"role": b, "valeur": None, "source": source or "panini_hub"}
         elif isinstance(b, dict):
             if set(b) - {"role", "valeur", "source"}:
                 raise _refus("ANNOTATION_INVALIDE", "annotation : clés fermées attendues")
             role = b.get("role")
-            if not isinstance(role, str) or not role:
+            if not isinstance(role, str) or not role.strip():
                 raise _refus("ANNOTATION_INVALIDE", "role non vide attendu")
+            _texte_annotation_valide(role, "role")
             if not _json_ok(b):
                 raise _refus("ANNOTATION_INVALIDE", "annotation non JSON")
+            _valeur_annotation_valide(b.get("valeur"))
             rec = {"role": role, "valeur": copy.deepcopy(b.get("valeur")),
                    "source": b.get("source") if isinstance(b.get("source"), str)
                    else (source or "panini_hub")}

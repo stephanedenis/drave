@@ -66,7 +66,7 @@
    "porte": "113e porte, 65 tests, 4,31 s",
    "audit": "16 tests, 693 cas, 397 refus, anomalies A1/A2/A3"
   },
-  "4": "corrections A1/A2/A3 en cours"
+  "4": "corrections A1/A2/A3 livrees, 856 cas/541 refus, 16 tests"
  },
  "limites": [
   "torch absent",
@@ -83,8 +83,14 @@
   "pas de preuve formelle"
  ],
  "anomalies_audit": {
-  "A1": "features_evenement/features_neutres aplatissent label/type",
-  "A2": "executer accepte qualification modifiee sur champs non lies au jeton",
-  "A3": "panini_hub accepte role blanc"
+  "A1": "corrigee : features filtrent label/classe/type/gold",
+  "A2": "corrigee : qualification scellee par empreinte",
+  "A3": "corrigee : role/valeur blanc ou non UTF-8 refuse"
+ },
+ "audit_proprietes": {
+  "tests": 16,
+  "cas": 856,
+  "refus": 541,
+  "anomalies_corrigees": 3
  }
 }

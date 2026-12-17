@@ -256,6 +256,7 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
 | `b6a672ec` | 2026-11-01 13:28 | 0.3 Mo | 67 Ko | 2 | 59 | 59 | 1 | 0 |
 | `b77ab61b` | 2026-12-16 14:32 | 0.1 Mo | 33 Ko | 1 | 15 | 14 | 0 | 0 |
 | `b7d4678e` | 2026-11-02 16:16 | 4.5 Mo | 903 Ko | 83 | 948 | 826 | 7 | 2 |
+| `b7ecb8ae` | 2026-12-17 17:35 | 0.3 Mo | 75 Ko | 1 | 31 | 56 | 0 | 0 |
 | `b80df26d` | 2026-10-27 09:52 | 0.4 Mo | 57 Ko | 1 | 39 | 43 | 0 | 0 |
 | `b8d8c79d` | 2026-12-16 15:31 | 0.1 Mo | 31 Ko | 1 | 17 | 16 | 0 | 0 |
 | `b8f0bcb1` | 2026-11-07 00:49 | 0.5 Mo | 100 Ko | 1 | 72 | 73 | 0 | 0 |
@@ -330,7 +331,7 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
 | `e4d50800` | 2026-12-16 16:01 | 0.2 Mo | 24 Ko | 1 | 13 | 10 | 0 | 0 |
 | `e5c70c44` | 2026-12-17 16:42 | 0.2 Mo | 29 Ko | 1 | 8 | 10 | 0 | 0 |
 | `e7dfe34f` | 2026-09-28 14:56 | 0.2 Mo | 28 Ko | 1 | 20 | 21 | 0 | 0 |
-| `e860c41f` | 2026-12-16 07:42 | 8.4 Mo | 1891 Ko | 15 | 1151 | 1269 | 1 | 6 |
+| `e860c41f` | 2026-12-16 07:42 | 8.5 Mo | 1911 Ko | 15 | 1165 | 1283 | 1 | 6 |
 | `e93eca51` | 2026-12-01 14:50 | 0.6 Mo | 120 Ko | 1 | 83 | 107 | 0 | 0 |
 | `ea169cb1` | 2026-11-05 23:24 | 0.9 Mo | 159 Ko | 1 | 120 | 136 | 2 | 0 |
 | `ebd3d5a2` | 2026-10-22 08:14 | 0.1 Mo | 26 Ko | 1 | 19 | 14 | 0 | 0 |
@@ -430,4 +431,4 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
 | `session-` | 2026-11-15 12:05 | 0.7 Mo | 153 Ko | 1 | 115 | 136 | 1 | 0 |
 | `session-` | 2026-11-15 23:16 | 0.5 Mo | 129 Ko | 1 | 103 | 121 | 0 | 0 |
 
-Total : 521.4 Mo de traces brutes.
+Total : 521.8 Mo de traces brutes.
