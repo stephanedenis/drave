@@ -1087,3 +1087,38 @@ train paras in val/test: 226
  08:53:09  up 7 days  9:42,  2 users,  load average: 6,19, 5,65, 3,88
   ```
 
+### 🤖 Assistant
+
+⏵ Je regarde la convention des tests existants avant d'écrire le module.
+
+- **bash** `{"command": "tail -40 tools/tests/test_n1_neural_rsn.py; echo \"---date---\"; date -Iseconds; date +%F", "description": "Inspect test entry point convention and date"}`
+
+  ```
+root = pathlib.Path(d)
+        for nom in ("train", "val", "test", "test_udhr"):
+            lignes = [json.loads(l) for l in (root / f"{nom}.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+            assert lignes, nom
+            for r in lignes:
+                assert lire_compact(r["compact"]) == r["corps"], r["id"]
+                assert r["longueur"] <= 256, r["longueur"]
+                assert r["texte"].strip().lower() not in exclus
+        assert meta["stats"]["train"]["n"] == 3
+    print("OK naturel : exclusion 61 phrases, 4 jeux, format et longueur")
+
+
+def test_reel():
+    import tempfile
+    from tools.n1_neural_rsn import construire_corpus_reel, _jeu_reel_exclu
+    exclus = _jeu_reel_exclu()
+    with tempfile.TemporaryDirectory() as d:
+        meta = construire_corpus_reel(d)
+        assert meta["n"] >= 100, meta["n"]
+        lignes = [json.loads(l) for l in (pathlib.Path(d) / "train.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        assert len(lignes) == meta["n"]
+        for r in lignes:
+            assert lire_compact(r["compact"]) == r["corps"], r["id"]
+            assert r["longueur"] <= 256
+            assert r["texte"].strip()
+… [360 caractères tronqués]
+  ```
+

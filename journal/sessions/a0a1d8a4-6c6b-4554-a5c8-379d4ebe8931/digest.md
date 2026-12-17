@@ -815,3 +815,302 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
 
 </system-reminder>
 
+### 🤖 Assistant
+
+⏵ Correction du compteur de génération en lot et écriture des tests
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py", "old_string": "                except Exception as exc:\n                    compacts = [None] * len(valides)\n                    erreur_generation = f\"génération en échec : {type(exc).__name__}: {exc}\"\n  … [1323 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "content": "#!/usr/bin/env python3\n\"\"\"test_n1_neural_adapter.py — tests de N1Neural : repli, parse RSN1, contexte, intégration.\n\nSans GPU ni torch : le checkpoint réel est simulé par un faux  … [16731 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des nouveaux tests et des tests existants
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"; echo ---; python3 tools/tests/test_modele_natif_3_niveaux.py; echo \"RC=$?\"; python3 tools/tests/test_modele_natif_3_niveaux_holdout.py; echo \"RC=$?\"", "description": "Run new adapter tests and existing model tests", "tim … [16 caractères tronqués]`
+
+  ```
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+RC=1
+---
+Modèle natif 3 niveaux : manifeste N1/N2/N3 valide ; 22/22 critères, N1 12/12 + questions 24/24 + variantes 72/72 + refus 6/6 + réel neutre 61/64, N2 18/18+5/5, N3 29/29 dont 4 chaînes, contrôles OK
+RC=0
+Modèle natif 3 niveaux — hors gold : 20/20 (10 phrases, 20 questions, 0 recoupement) · chaînes 3/3
+RC=0
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 366, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 355, in main
+    test_fallback_checkpoint_inexistant()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 105, in test_fallback_checkpoint_inexistant
+    _verifier_contexte(o["contexte"], texte, "s1")
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 60, in _verifier_contexte
+    assert ctx["span"] == [0, len(texte)]
+
+… [56 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/n1_neural_adapter.py --phrase \"Le chat dort sur le toit.\" 2>&1 | head -60; echo \"RC=${PIPESTATUS[0]}\"", "description": "Smoke test adapter CLI in degraded mode"}`
+
+  ```
+{
+ "statistiques": {
+  "chemin_modele": null,
+  "device": "cpu",
+  "langue": "fr",
+  "max_octets": 160,
+  "mode_degrade": true,
+  "raison_degrade": "aucun checkpoint fourni",
+  "est_charge": false,
+  "derniere_voie": "classique",
+  "derniere_raison": "modèle neural indisponible (aucun checkpoint fourni)",
+  "compteurs": {
+   "appels": 1,
+   "neurale": 0,
+   "classique": 1,
+   "replis": 1,
+   "echecs_chargement": 0,
+   "echecs_generation": 0,
+   "echecs_vides": 0,
+   "echecs_parse": 0,
+   "echecs_predications_vides": 0,
+   "refus_classique": 0
+  },
+  "journal_taille": 1
+ },
+ "phrases": [
+  {
+   "source_id": "demo0",
+   "texte": "Le chat dort sur le toit.",
+   "voie": "classique",
+   "raison": "modèle neural indisponible (aucun checkpoint fourni)",
+   "predications": [
+    {
+     "type": "predication",
+     "role": "agent",
+     "forme": "le chat",
+     "cible": "dort"
+    },
+    {
+     "type": "predication",
+     "role": "lieu",
+     "forme": "sur le toit",
+     "cible": "dort"
+    },
+    {
+     "type": "predication",
+     "role": "predicat",
+     "forme": "dort",
+     "cible": "chat"
+    }
+   ],
+   "contexte": {
+    "texte": "Le chat dort sur le toit.",
+    "span": [
+     0,
+     7
+… [87 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajustement du test de contexte pour les spans classiques
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "old_string": "def _verifier_contexte(ctx: dict, texte: str, source_id: str) -> None:\n    assert ctx[\"texte\"] == texte\n    assert isinstance(ctx[\"span\"], list) and len(ctx[\"span\"]) == 2\n   … [668 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "old_string": "        _verifier_contexte(o[\"contexte\"], texte, \"s3\")\n        assert o[\"contexte\"][\"version\"] == \"n1-neural\"", "new_string": "        _verifier_contexte(o[\"contexte\"],  … [95 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "old_string": "    occ2 = faux2.encoder_texte(t2, \"d2\")\n    _verifier_contexte(occ2[0][\"contexte\"], t2, \"d2\")", "new_string": "    occ2 = faux2.encoder_texte(t2, \"d2\")\n    _verifier_conte … [57 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"", "description": "Rerun new adapter tests", "timeoutMs": 120000}`
+
+  ```
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+RC=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 368, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 357, in main
+    test_fallback_checkpoint_inexistant()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 115, in test_fallback_checkpoint_inexistant
+    assert all(o["contexte"]["source_id"] == "s0" for o in occ2)
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+  ```
+
+### 🤖 Assistant
+
+⏵ Normalisation du source_id avant tout repli classique
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py", "old_string": "    def _replier_classique(self, texte: str, source_id: str, raison: str,\n                           code: str | None = None) -> list[dict]:\n        self.compteurs[\"replis\"] += 1\n        i … [2933 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py", "old_string": "        n = len(textes)\n        if source_ids is None:\n            source_ids = [\"s0\"] * n\n        if len(source_ids) != n:\n            raise ValueError(\"source_ids et textes n'ont pas l … [314 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"", "description": "Rerun adapter tests after source_id fix", "timeoutMs": 120000}`
+
+  ```
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+OK repli checkpoint inexistant : classique, compteurs et contexte valides
+OK repli checkpoint factice : erreur capturée, mode dégradé, jamais de crash
+OK parse RSN1 valide : 3 prédications neutres, doublon retiré, contexte N2 valide
+OK repli sorties invalides : 7 cas + modèle indisponible, classique rendu
+RC=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 368, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 361, in main
+    test_determinisme_et_api()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 257, in test_determinisme_et_api
+    assert empreinte(relu) == empreinte(o1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "old_string": "    relu = faux.lire_canonique(surf)\n    assert empreinte(relu) == empreinte(o1)", "new_string": "    relu = faux.lire_canonique(surf)\n    assert empreinte(relu) == empreinte(corps … [58 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"", "description": "Rerun adapter tests after empreinte fix", "timeoutMs": 120000}`
+
+  ```
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+OK repli checkpoint inexistant : classique, compteurs et contexte valides
+OK repli checkpoint factice : erreur capturée, mode dégradé, jamais de crash
+OK parse RSN1 valide : 3 prédications neutres, doublon retiré, contexte N2 valide
+OK repli sorties invalides : 7 cas + modèle indisponible, classique rendu
+RC=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 369, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 362, in main
+    test_determinisme_et_api()
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 263, in test_determinisme_et_api
+    assert occ == o1
+           ^^^^^^^^^
+AssertionError
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "old_string": "    occ = faux.encoder_texte_neurale(texte, \"d1\")\n    assert occ == o1", "new_string": "    occ = faux.encoder_texte_neurale(texte, \"d0\")\n    assert occ == o1"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"", "description": "Rerun adapter tests after sid fix", "timeoutMs": 120000}`
+
+  ```
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+OK repli checkpoint inexistant : classique, compteurs et contexte valides
+OK repli checkpoint factice : erreur capturée, mode dégradé, jamais de crash
+OK parse RSN1 valide : 3 prédications neutres, doublon retiré, contexte N2 valide
+OK repli sorties invalides : 7 cas + modèle indisponible, classique rendu
+OK déterminisme et API : 2 encodages identiques, requête/décodeur/canonique délégués
+RC=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 369, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 363, in main
+    test_integration_modele_natif_faux_n1()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", line 329, in test_integration_modele_natif_faux_n1
+    f" + chaînes {okc}/{nc} ; adapter dégradé {okd}/{len(hold['questions'])} ; défaut intact")
+                        ^^
+UnboundLocalError: cannot access local variable 'nc' where it i
+… [29 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py", "old_string": "        assert okc == len(chaine[\"requetes\"]), f\"{okc}/{len(chaine['requetes'])}\"\n    else:\n        okc, nc = 0, 0", "new_string": "        assert okc == len(chaine[\"requetes\ … [118 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_n1_neural_adapter.py; echo \"RC=$?\"", "description": "Rerun adapter tests after chain variable fix", "timeoutMs": 120000}`
+
+  ```
+OK import sans torch : constructeur et repli sur chemin absent n'importent pas torch
+OK repli checkpoint inexistant : classique, compteurs et contexte valides
+OK repli checkpoint factice : erreur capturée, mode dégradé, jamais de crash
+OK parse RSN1 valide : 3 prédications neutres, doublon retiré, contexte N2 valide
+OK repli sorties invalides : 7 cas + modèle indisponible, classique rendu
+OK déterminisme et API : 2 encodages identiques, requête/décodeur/canonique délégués
+OK intégration ModeleNatif3Niveaux(n1=...) : faux N1 20/20 + chaînes 3/3 ; adapter dégradé 20/20 ; défaut intact
+OK lot : voies et replis par phrase, compteurs cohérents
+N1 neural adapter : 8/8 tests OK (sans GPU)
+RC=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation du script de mesure sur les corpus réels et naturels
+
+- **bash** `{"command": "mkdir -p work/n1-adapter", "description": "Create measurement output directory"}`
+
+  ```
+(no output)
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", "content": "#!/usr/bin/env python3\n\"\"\"mesurer.py — mesures de N1Neural : 61 phrases réelles, 30 naturelles, test réel court.\n\nSortie JSON dans work/n1-adapter/. Le repli classique rend par construction  … [10602 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure GPU du N1Neural sur 61 phrases réelles et 30 naturelles
+
+- **bash** `{"command": "CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python work/n1-adapter/mesurer.py --modele work/n1-neural/ckpt/q28_nat_grand_continue_mix_16000.pt --device cuda --max-octets 160 --limite-naturel 30 --sortie work/n1-adapter/mesures_160.json", "description": "Run GPU measurements with max_octets 160 … [23 caractères tronqués]`

@@ -1196,3 +1196,39 @@ Ran 5 tests in 0.651s
 FAILED (failures=1)
   ```
 
+### 🤖 Assistant
+
+⏵ Writing I12 inter-process lock report
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-verrou-sessions.md", "content": "# I12/A302 — Verrou inter-processus du magasin de sessions\n\n> **Ligne de roadmap** : I4.1 · **Mission** : A302 (I12) · **Date** : 2026-12-17 ·\n> **Verdict** : ✅ **verrou `flock` + r … [4189 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-i12-verrou-sessions.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Sending final result to parent agent
+
+- **send_message** `{"agent_id": "e860c41f-001c-405e-9c7f-5fa3ae4d492b", "message": "A302/I12 terminé (non commité, 3 fichiers uniquement) : verrou inter-processus du magasin de sessions.\nDesign : RLock intra-processus + fcntl.flock(LOCK_EX) sur <sessions>.lock (O_CREAT|O_RDWR, fchmod 0600, persistant) pour tout magas … [1435 caractères tronqués]`
+
+  ```
+message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat A302/I12 transmis au parent
+
+A302/I12 terminé (non commité, 3 fichiers uniquement) : verrou inter-processus du magasin de sessions.
+- **Design** : `RLock` intra-processus + `fcntl.flock(LOCK_EX)` sur `<sessions>.lock` (0600 persistant) ; sous verrou, relecture/validation du snapshot disque puis opération puis sauvegarde `tmp+fsync+chmod 0600+replace` avec nettoyage du `.tmp.*` ; magasin mémoire sans verrou fichier ; API/TTL/horloges inchangés ; erreurs → `SESSIONS_ILLISIBLE` nommé.
+- **Preuves 3 sous-processus** : 12 créations (12 ids uniques), 12 événements, 6 fermetures, 6 sessions relues (3 interaction × 2 événements + 3 exécuteur), `seq=12`, **pertes 0**, JSON valide, fichier+verrou 0600, aucun `.tmp.*`, rc=0.
+- **Attente/négatifs** : détenteur `flock` + second bloqué puis ok après libération ; snapshot corrompu avant/après ouverture et `.lock` répertoire → refus nommé sans crash.
+- **Tests/porte** : 6 suites, 26 tests, 6,44 s OK (nouveau : 3 tests, ~0,69 s) ; `bash tools/porte-i12.sh` verte en 9,25 s.
+- **Risque** : `test_sessions_concurrence_redemarrage.py` (hors périmètre, non modifié) attend `["sessions.json"]` seul et échoue sur la présence persistante de `sessions.json.lock` ; verrou local POSIX sans timeout.
+- **Fichiers** : `tools/interactions/sessions.py`, `tools/tests/interactions/test_sessions_verrou_processus.py`, `reports/rapport-i12-verrou-sessions.md`.
+

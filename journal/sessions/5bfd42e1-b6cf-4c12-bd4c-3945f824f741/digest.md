@@ -23504,3 +23504,22 @@ Traceback (most recent call last):
 ⏵ Relance de l’expérience N4 analogie avec PYTHONPATH
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; export PYTHONPATH=.; for cfg in \"analogie800 800 1e-4\" \"analogie1600 1600 1e-4\"; do set -- $cfg; NOM=$1; PAS=$2; LR=$3; CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-sft … [619 caractères tronqués]`
+
+  ```
+sft analogie800 code=0 }
+[inedites 0shot] préfixe 10/20 · exact 9/20
+[inedites 1shot] préfixe 2/20 · exact 2/20
+[tenues 0shot] préfixe 15/20 · exact 15/20
+[tenues 1shot] préfixe 1/20 · exact 1/20
+sft analogie1600 code=0 }
+[inedites 0shot] préfixe 10/20 · exact 6/20
+[inedites 1shot] préfixe 9/20 · exact 2/20
+[tenues 0shot] préfixe 14/20 · exact 14/20
+[tenues 1shot] préfixe 4/20 · exact 4/20
+  ```
+
+### 🤖 Assistant
+
+⏵ N4.9 : les règles analogues donnent 9/20 exact sur les règles inédites — réglage rapide 400/1200 pas
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; export PYTHONPATH=.; for cfg in \"analogie400 400 1e-4\" \"analogie1200 1200 1e-4\" \"analogie800lr2 800 2e-4\"; do set -- $cfg; NOM=$1; PAS=$2; LR=$3; CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26- … [609 caractères tronqués]`

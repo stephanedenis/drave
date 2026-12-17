@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import fcntl
 import json
 import math
 import os
@@ -24,6 +25,7 @@ import pathlib
 import sys
 import threading
 import time
+from contextlib import contextmanager
 from typing import Any, Callable
 
 RACINE = pathlib.Path(__file__).resolve().parents[2]
@@ -54,9 +56,22 @@ def _json_sur(valeur: Any, code: str, message: str) -> None:
 
 
 def _verrouille(fn):
+    """Sérialise thread puis processus ; relit le disque avant toute opération.
+
+    Sans chemin (magasin mémoire), seul le `RLock` intra-processus s'applique. Avec un
+    chemin, le verrou fichier `<sessions>.lock` est pris avant de recharger le snapshot,
+    ce qui garantit un read-modify-write inter-processus sans mise à jour perdue.
+    """
     def enveloppe(self, *args, **kwargs):
         with self._verrou:
-            return fn(self, *args, **kwargs)
+            if self.chemin is None:
+                return fn(self, *args, **kwargs)
+            try:
+                with self._verrou_fichier():
+                    self._recharger()
+                    return fn(self, *args, **kwargs)
+            except Refus as exc:
+                return self._refus(fn.__name__, exc.code, exc.message)
     enveloppe.__name__ = fn.__name__
     enveloppe.__doc__ = fn.__doc__
     return enveloppe
@@ -110,9 +125,44 @@ class SessionStore:
         return {"schema": "drave.sessions", "version": 1, "seq": self._seq,
                 "sessions": sessions}
 
+    @contextmanager
+    def _verrou_fichier(self):
+        """Verrou exclusif inter-processus `<sessions>.lock` (mode 0600)."""
+        assert self.chemin is not None
+        verrou = self.chemin.with_name(self.chemin.name + ".lock")
+        try:
+            self.chemin.parent.mkdir(parents=True, exist_ok=True)
+            fd = os.open(verrou, os.O_CREAT | os.O_RDWR, 0o600)
+        except OSError as exc:
+            raise Refus("SESSIONS_ILLISIBLE",
+                        f"verrou des sessions impossible : {exc}") from exc
+        try:
+            try:
+                os.fchmod(fd, 0o600)
+            except OSError:
+                pass
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX)
+            except OSError as exc:
+                raise Refus("SESSIONS_ILLISIBLE",
+                            f"verrou des sessions impossible : {exc}") from exc
+            try:
+                yield
+            finally:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_UN)
+                except OSError:
+                    pass
+        finally:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+
     def _sauver(self) -> None:
         if self.chemin is None:
             return
+        tmp = self.chemin.with_name(self.chemin.name + f".tmp.{os.getpid()}")
         try:
             try:
                 texte = json.dumps(self._serialiser(), ensure_ascii=False, sort_keys=True,
@@ -121,7 +171,6 @@ class SessionStore:
                 raise Refus("SESSIONS_ILLISIBLE",
                             "sérialisation des sessions impossible") from exc
             self.chemin.parent.mkdir(parents=True, exist_ok=True)
-            tmp = self.chemin.with_name(self.chemin.name + f".tmp.{os.getpid()}")
             with open(tmp, "w", encoding="utf-8") as f:
                 f.write(texte)
                 f.flush()
@@ -129,11 +178,17 @@ class SessionStore:
             os.chmod(tmp, 0o600)
             os.replace(tmp, self.chemin)
         except OSError as exc:
+            try:
+                if tmp.exists():
+                    tmp.unlink()
+            except OSError:
+                pass
             raise Refus("SESSIONS_ILLISIBLE", f"écriture des sessions impossible : {exc}") from exc
 
-    def _charger(self) -> None:
+    def _lire_snapshot(self) -> tuple[int, dict[str, dict]] | None:
+        """Lit et valide le snapshot disque sans modifier l'état du magasin."""
         if self.chemin is None or not self.chemin.exists():
-            return
+            return None
         try:
             data = json.loads(self.chemin.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError, ValueError) as exc:
@@ -141,11 +196,11 @@ class SessionStore:
         if (not isinstance(data, dict) or data.get("schema") != "drave.sessions"
                 or data.get("version") != 1 or not isinstance(data.get("sessions"), list)):
             raise Refus("SESSIONS_ILLISIBLE", "snapshot de sessions invalide")
+        sessions: dict[str, dict] = {}
         try:
             seq = data.get("seq", 0)
             if not isinstance(seq, int) or isinstance(seq, bool) or seq < 0:
                 raise ValueError("seq invalide")
-            self._seq = seq
             max_suffix = 0
             for item in data["sessions"]:
                 if not isinstance(item, dict):
@@ -222,7 +277,7 @@ class SessionStore:
                     if not isinstance(courant, dict):
                         raise ValueError("etat courant executeur non objet")
                     etat = {"executeur": ex, "etat": copy.deepcopy(courant)}
-                self._sessions[sid] = {
+                sessions[sid] = {
                     "id": sid, "genre": genre, "cree": float(cree),
                     "dernier": float(dernier), "ttl_s": float(ttl_s),
                     "permissions": sorted(set(permissions)),
@@ -235,10 +290,24 @@ class SessionStore:
                         max_suffix = max(max_suffix, int(sid[5:]))
                     except ValueError:
                         pass
-            self._seq = max(self._seq, max_suffix)
+            seq = max(seq, max_suffix)
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
-            self._sessions.clear()
             raise Refus("SESSIONS_ILLISIBLE", f"session invalide : {exc}") from exc
+        return seq, sessions
+
+    def _recharger(self) -> None:
+        etat = self._lire_snapshot()
+        if etat is None:
+            self._seq = 0
+            self._sessions = {}
+            return
+        self._seq, self._sessions = etat
+
+    def _charger(self) -> None:
+        etat = self._lire_snapshot()
+        if etat is None:
+            return
+        self._seq, self._sessions = etat
 
     # -- enveloppe ---------------------------------------------------------
     def _env(self, operation: str, ok: bool, **champs: Any) -> dict:

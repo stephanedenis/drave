@@ -9,10 +9,10 @@
 | Début | 2026-12-17 08:46 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 27 |
-| Appels d'outils | 43 |
+| Messages | 30 |
+| Appels d'outils | 48 |
 | Fichiers touchés | 4 |
-| Commandes | 23 |
+| Commandes | 26 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome bornée … [4112 caractères tronqués]
 
-*43 appels d'outils.* Actions notables :
+*48 appels d'outils.* Actions notables :
 
 - todo_write
 - read
@@ -41,11 +41,11 @@
 - bash — Run baseline 3-level and holdout tests
 - bash — Check RSN corps validation and known roles usage
 - bash — Preview natural test sample
-- … et 25 autres
+- … et 29 autres
 
 **Synthèse produite :**
 
-⏵ Mesure GPU du N1Neural sur 61 phrases réelles et 30 naturelles
+⏵ Correction du calcul booléen de validation de contexte et relance
 
 ## 3. Travail accompli
 
@@ -56,7 +56,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_adapter.py` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/modele_natif_3niveaux.py` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_n1_neural_adapter.py` | 1 | 6 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py` | 1 | 2 |
 
 ### Commandes exécutées (échantillon)
 
@@ -83,8 +83,17 @@
 - **T1** Rerun adapter tests after chain variable fix
 - **T1** Create measurement output directory
 - **T1** Run GPU measurements with max_octets 160
+- **T1** Inspect measurement loop for variable shadowing
+- **T1** Number lines around measurement error
+- **T1** Run GPU measurements with max_octets 160
 
 ## 4. Mesures et résultats marquants
 
 - **T1** `> $LG/sft_q28_nat_grand_mix_lr1e4.log 2>&1 && log "sft q28_nat_grand_mix_lr1e4 ok" || log "sft q28_nat_grand_mix_lr1e4 KO"`
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n1-adapter/mesurer.py", line 233, in <module>     main()     ~~~~^^   File "/home/stephane/Data
 

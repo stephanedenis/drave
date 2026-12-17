@@ -5,27 +5,29 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**1 commits** · **10 session(s)** · **1 thème(s)**
+**2 commits** · **11 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | mesures | 1 | [mesures.md](mesures.md) |
+| moteur | 1 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `057be24c-7c8b-4bc4-9e70-217c9cc3e46f` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/rapport.md) · [digest](../sessions/057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md) |
+| `117e3ac4-aada-4e6f-b352-977bfcd1b463` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:58 | 0.0 h | [rapport](../sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/rapport.md) · [digest](../sessions/117e3ac4-aada-4e6f-b352-977bfcd1b463/digest.md) |
 | `156d7dd6-3c5a-4342-9437-d37d338a0883` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/rapport.md) · [digest](../sessions/156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md) |
-| `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.1 h | [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md) |
+| `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.2 h | [rapport](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/rapport.md) · [digest](../sessions/46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md) |
 | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` | Avancement des travaux sans FPGA | 2026-12-14 17:27 | 63.5 h | [rapport](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md) · [digest](../sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md) |
 | `68236421-06c4-420d-902c-e1d0a2e45c41` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/rapport.md) · [digest](../sessions/68236421-06c4-420d-902c-e1d0a2e45c41/digest.md) |
 | `7a21fee0-62a2-4d87-b59c-8e37f2790ce7` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-17 08:45 | 0.2 h | [rapport](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/rapport.md) · [digest](../sessions/7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md) |
-| `977989e2-c2f7-4e05-b77e-11e6678e8d35` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.1 h | [rapport](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md) · [digest](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md) |
+| `977989e2-c2f7-4e05-b77e-11e6678e8d35` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.2 h | [rapport](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/rapport.md) · [digest](../sessions/977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md) |
 | `a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.2 h | [rapport](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/rapport.md) · [digest](../sessions/a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md) |
-| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 25.2 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
+| `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 25.3 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `ece498cf-8e90-4e30-945c-a81260470467` | Tu es un sous-agent du | 2026-12-17 08:46 | 0.2 h | [rapport](../sessions/ece498cf-8e90-4e30-945c-a81260470467/rapport.md) · [digest](../sessions/ece498cf-8e90-4e30-945c-a81260470467/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -33,6 +35,7 @@
 | heure | commit | fait |
 |---|---|---|
 | 08:48 | `be1c3d5ef` | Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLISIBLE, test A296 120 surfaces ; plan autonome du jour |
+| 08:53 | `176bdd173` | Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte) |
 
 ## Le récit de la journée (écrit à la main)
 

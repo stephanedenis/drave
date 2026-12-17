@@ -251,7 +251,8 @@ class TestSessionsConcurrenceRedemarrage(unittest.TestCase):
             self.assertTrue(chemin.exists())
             self.assertEqual(stat.S_IMODE(chemin.stat().st_mode), 0o600)
             noms = sorted(p.name for p in pathlib.Path(tmp).iterdir())
-            self.assertEqual(noms, ["sessions.json"], noms)
+            self.assertEqual(noms, ["sessions.json", "sessions.json.lock"], noms)
+            self.assertEqual(stat.S_IMODE((pathlib.Path(tmp) / "sessions.json.lock").stat().st_mode), 0o600)
             data = json.loads(chemin.read_text(encoding="utf-8"))
             self.assertEqual(data.get("schema"), "drave.sessions")
             self.assertEqual(data.get("version"), 1)
@@ -305,7 +306,8 @@ class TestSessionsConcurrenceRedemarrage(unittest.TestCase):
             # fichier toujours 0600 et sans .tmp.*
             self.assertEqual(stat.S_IMODE(chemin.stat().st_mode), 0o600)
             noms = sorted(p.name for p in pathlib.Path(tmp).iterdir())
-            self.assertEqual(noms, ["sessions.json"], noms)
+            self.assertEqual(noms, ["sessions.json", "sessions.json.lock"], noms)
+            self.assertEqual(stat.S_IMODE((pathlib.Path(tmp) / "sessions.json.lock").stat().st_mode), 0o600)
 
             # ---- contrôle négatif : session inconnue -> SESSION_INCONNUE
             for commande, params in (

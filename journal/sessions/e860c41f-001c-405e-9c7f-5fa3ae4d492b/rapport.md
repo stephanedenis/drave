@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 25.2 h |
+| Durée | 25.3 h |
 | Tours | 11 |
-| Messages | 926 |
-| Appels d'outils | 1041 |
+| Messages | 938 |
+| Appels d'outils | 1052 |
 | Fichiers touchés | 108 |
-| Commandes | 666 |
-| Sous-agents | 83 |
-| Commits | 69 |
+| Commandes | 675 |
+| Sous-agents | 84 |
+| Commits | 71 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -488,7 +488,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 
 ### Tour 11 — tu as toute la journée en autonomie pour avancer en autonomie. Utilise toujours des subagents quand c'est possible. Essa … [41 caractères tronqués]
 
-*40 appels d'outils.* Actions notables :
+*51 appels d'outils.* Actions notables :
 
 - bash — Check current date, git state, and autonomous state
 - bash — Inspect remaining plan and roadmap lines
@@ -504,11 +504,11 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - sous-agent — A302 I12 verrou sessions
 - sous-agent — A303 I12 comptes persistants admin
 - sous-agent — A304 I12 adaptateurs fichiers OntoWave
-- … et 25 autres
+- … et 35 autres
 
 **Synthèse produite :**
 
-⏵ Intégration A302 : revue du verrou sessions, adaptation du test de répertoire, tests et portes
+⏵ Collecte du commit A302 (hook) et suivi des sous-agents A301/A303/A304r
 
 ## 3. Travail accompli
 
@@ -710,6 +710,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - tour 11 — A302 I12 verrou sessions
 - tour 11 — A303 I12 comptes persistants admin
 - tour 11 — A304 I12 adaptateurs fichiers OntoWave
+- tour 11 — A304r adaptateurs fichiers OntoWave
 
 ### Commandes exécutées (échantillon)
 
@@ -753,7 +754,7 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 626 autres
+- … et 635 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -970,4 +971,6 @@ Rien de bloquant pour la vague 2 : elle est mesurée, committée et verte (494 t
 - Programme I — clôture : synthèse vague 2 corrigée (A13–A298, latences A259 dernier run, attributions A23/A62/A91/A123/A146), état 16 h 45" 2>&1 | tail -8
 - Programme I — 17/12 A306/A296 : actions maths canoniques 12/12 exécutables (2^2+3*2, \\sqrt{144}, cible quotée), surfaces formats non UTF-8 refusées FORMAT_ILLI
 - Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)" 2>&1 | tail -8
+- sed -n 235,320p tools/tests/interactions/test_sessions_concurrence_redemarrage.py; echo '--- A304 files ---'; ls -l tools/interactions/adaptateur_*.py reports/r
+- Programme I — 17/12 A302 : verrou inter-processus sessions (flock .lock 0600, relecture sous verrou, 3 processus 12 sessions/12 événements, pertes 0, 27 tests +
 

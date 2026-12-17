@@ -9,10 +9,10 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 63.5 h |
 | Tours | 10 |
-| Messages | 908 |
-| Appels d'outils | 1051 |
+| Messages | 909 |
+| Appels d'outils | 1052 |
 | Fichiers touchés | 18 |
-| Commandes | 860 |
+| Commandes | 861 |
 | Sous-agents | 9 |
 | Commits | 43 |
 | Compactages de contexte | 2 |
@@ -442,7 +442,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 
 ### Tour 10 — fais tout ça en autonomie. utilise toujours des subagents quand c'est possible. On fait le point à 17h, donc continue sa … [80 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*28 appels d'outils.* Actions notables :
 
 - bash — Check current time, repo state, active sessions
 - create_goal
@@ -458,11 +458,11 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - bash — Inspect D destination and document budgets
 - bash — Check D layout, decisions docs, context budget tool
 - list_agents
-- … et 12 autres
+- … et 13 autres
 
 **Synthèse produite :**
 
-⏵ Relance de l’expérience N4 analogie avec PYTHONPATH
+⏵ N4.9 : les règles analogues donnent 9/20 exact sur les règles inédites — réglage rapide 400/1200 pas
 
 ## 3. Travail accompli
 
@@ -543,7 +543,7 @@ SFT de `drave-n0` q28 142 M sur un corpus synthétique de phrases simples (4 pui
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 820 autres
+- … et 821 autres
 
 ## 4. Mesures et résultats marquants
 

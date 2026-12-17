@@ -9,10 +9,10 @@
 | Début | 2026-12-17 08:45 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 17 |
-| Appels d'outils | 21 |
-| Fichiers touchés | 1 |
-| Commandes | 12 |
+| Messages | 24 |
+| Appels d'outils | 34 |
+| Fichiers touchés | 4 |
+| Commandes | 22 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A … [3672 caractères tronqués]
 
-*21 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - bash — Show branch and status
 - read
@@ -41,10 +41,11 @@
 - bash — Patch serveur.py for accounts integration
 - bash — Patch console.py with comptes subcommands
 - bash — Smoke test store, console, and server
+- … et 13 autres
 
 **Synthèse produite :**
 
-⏵ Adding typed accounts subcommands to console.py.
+⏵ Checking shell and HTTP envelope tests after the console/server edits.
 
 ## 3. Travail accompli
 
@@ -53,6 +54,9 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/interfaces/comptes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_comptes_magasin.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_comptes_serveur.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/interactions/test_comptes_console.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -68,6 +72,16 @@
 - **T1** Patch serveur.py for accounts integration
 - **T1** Patch console.py with comptes subcommands
 - **T1** Smoke test store, console, and server
+- **T1** Run new comptes test suite
+- **T1** Time each new test file
+- **T1** Re-run new tests with 20k iterations
+- **T1** Re-run new tests with 10k iterations
+- **T1** Run existing affected test modules
+- **T1** Run interfaces gate
+- **T1** Run I12 gate
+- **T1** Run I10b parity gate
+- **T1** Run additional shell and HTTP tests
+- **T1** Verify only allowed files changed
 
 ## 5. Erreurs rencontrées
 

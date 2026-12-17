@@ -25726,3 +25726,166 @@ lock_libre
 ⏵ Commit A305 (file d'exécution durable) et attente des sous-agents
 
 - **bash** `{"command": "git add tools/interactions/file_execution.py tools/tests/interactions/test_file_execution.py reports/rapport-i12-file-execution.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m \"Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (floc … [148 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-1411]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+Agent 7a21fee0-62a2-4d87-b59c-8e37f2790ce7 sent a message: 
+A302/I12 terminé (non commité, 3 fichiers uniquement) : verrou inter-processus du magasin de sessions.
+Design : RLock intra-processus + fcntl.flock(LOCK_EX) sur <sessions>.lock (O_CREAT|O_RDWR, fchmod 0600, persistant) pour tout magasin avec chemin ; sous verrou, _recharger() relit/valide le snapshot disque puis opération puis _sauver() tmp+fsync+chmod 0600+replace (nettoyage du .tmp.* sur OSError). Magasin mémoire (chemin None) : RLock seul, aucun verrou fichier ; API/TTL/horloges inchangés ; erreurs disque/verrou/snapshot → Refus/enveloppe nommée SESSIONS_ILLISIBLE.
+Preuves 3 sous-processus : 12 sessions créées (12 ids uniques), 12 événements, 6 fermetures, 6 sessions relues (3 interaction × 2 événements + 3 exécuteur), seq=12, pertes 0, JSON valide, fichier+verrou 0600, aucun .tmp.*, rc=0.
+Attente verrou : processus tenant flock + second bloqué (vérifié encore vivant après 0,3 s) puis ok après libération ; contrôles négatifs : snapshot corrompu avant/après ouverture et .lock répertoire → SESSIONS_ILLISIBLE nommé sans crash.
+Tests demandés : 6 suites, 26 tests, 6,44 s, OK (dont test_sessions_verrou_processus : 3 tests, 0,69–0,70 s, stable sur 3 runs). Porte : bash tools/porte-i12.sh verte en 9,25 s.
+Risque/limite : test antérieur test_sessions_concurrence_redemarrage.py (hors périmètre, non modifié) attend un répertoire ne contenant que ["sessions.json"] et échoue désormais sur la présence de sessions.json.lock ; verrou local POSIX sans timeout, sérialise toutes les sessions d'un fichier.
+Fichiers : tools/interactions/sessions.py ; tools/tests/interactions/test_sessions_verrou_processus.py ; reports/rapport-i12-verrou-sessions.md.
+
+### 🤖 Assistant
+
+⏵ Intégration A302 : revue du verrou sessions, adaptation du test de répertoire, tests et portes
+
+- **job_output** `{"job_id": "bash-1411", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "git diff --stat; sed -n 1,120p tools/tests/interactions/test_sessions_verrou_processus.py | head -40; grep -n \"sessions.json\\|lock\\|listdir\\|glob\\|files\\|repère\\|contenu\" tools/tests/interactions/test_sessions_concurrence_redemarrage.py | head -40; grep -n \"lock\\|verrou\\|_rec … [126 caractères tronqués]`
+
+  ```
+AGENTS.md                                          |   5 +-
+ journal/README.md                                  |  17 +-
+ .../057be24c-7c8b-4bc4-9e70-217c9cc3e46f/digest.md | 174 ++++++++
+ .../rapport.md                                     |  24 +-
+ .../156d7dd6-3c5a-4342-9437-d37d338a0883/digest.md |  12 +
+ .../rapport.md                                     |  19 +-
+ .../46f533fc-1d37-4deb-94a3-cbc6b94f1a03/digest.md | 258 ++++++++++++
+ .../rapport.md                                     |  14 +-
+ .../5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md | 378 +++++++++++++++++
+ .../rapport.md                                     |  18 +-
+ .../rapport.md                                     |   6 +-
+ .../7a21fee0-62a2-4d87-b59c-8e37f2790ce7/digest.md | 327 +++++++++++++++
+ .../rapport.md                                     |  41 +-
+ .../977989e2-c2f7-4e05-b77e-11e6678e8d35/digest.md | 304 ++++++++++++++
+ .../rapport.md                                     |  17 +-
+ journal/sessions/MANIFEST.md                       |  20 +-
+ .../a0a1d8a4-6c6b-4554-a5c8-379d4ebe8931/digest.md | 171 ++++++++
+ .../rapport.md                                     |  29 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/
+… [3486 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 7a21fee0-62a2-4d87-b59c-8e37f2790ce7 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résultat A302/I12 transmis au parent
+
+A302/I12 terminé (non commité, 3 fichiers uniquement) : verrou inter-processus du magasin de sessions.
+- **Design** : `RLock` intra-processus + `fcntl.flock(LOCK_EX)` sur `<sessions>.lock` (0600 persistant) ; sous verrou, relecture/validation du snapshot disque puis opération puis sauvegarde `tmp+fsync+chmod 0600+replace` avec nettoyage du `.tmp.*` ; magasin mémoire sans verrou fichier ; API/TTL/horloges inchangés ; erreurs → `SESSIONS_ILLISIBLE` nommé.
+- **Preuves 3 sous-processus** : 12 créations (12 ids uniques), 12 événements, 6 fermetures, 6 sessions relues (3 interaction × 2 événements + 3 exécuteur), `seq=12`, **pertes 0**, JSON valide, fichier+verrou 0600, aucun `.tmp.*`, rc=0.
+- **Attente/négatifs** : détenteur `flock` + second bloqué puis ok après libération ; snapshot corrompu avant/après ouverture et `.lock` répertoire → refus nommé sans crash.
+- **Tests/porte** : 6 suites, 26 tests, 6,44 s OK (nouveau : 3 tests, ~0,69 s) ; `bash tools/porte-i12.sh` verte en 9,25 s.
+- **Risque** : `test_sessions_concurrence_redemarrage.py` (hors périmètre, non modifié) attend `["sessions.json"]` seul et échoue sur la présence persistante de `sessions.json.lock` ; verrou local POSIX sans timeout.
+- **Fichiers** : `tools/interactions/sessions.py`, `tools/tests/interactions/test_sessions_verrou_processus.py`, `reports/rapport-i12-verrou-sessions.md`.
+
+### 👤 Utilisateur
+
+Background subagent 68236421-06c4-420d-902c-e1d0a2e45c41 ran out of room before it finished.
+Its closing message:
+⏵ Writing adaptateur_fichiers.py with export/import, validations, and measurement.
+
+### 🤖 Assistant
+
+⏵ Correction du test A273 pour le verrou sessions et vérification A302
+
+- **bash** `{"command": "sed -n 235,320p tools/tests/interactions/test_sessions_concurrence_redemarrage.py; echo '--- A304 files ---'; ls -l tools/interactions/adaptateur_*.py reports/rapport-i12-adaptateurs-fichiers.md tools/tests/interactions/test_adaptateur_*.py 2>/dev/null || true; echo '--- jobs ---'; ps - … [168 caractères tronqués]`
+
+  ```
+_commander("session.audit", {"session_id": sid}))
+                self.assertEqual(rep["statut"], "ok", rep)
+                audits_avant[sid] = rep["resultat"]["resultat"]
+            for sid in sessions_interaction:
+                evenements = audits_avant[sid]["evenements"]
+                self.assertEqual(evenements, attendus_evenements[sid])
+            for sid in sessions_executeur:
+                journal = audits_avant[sid]["journal"]
+                self.assertEqual(len(journal), 4)
+                self.assertEqual(
+                    sum(1 for e in journal if e.get("annulation") is True), 2)
+                self.assertEqual(
+                    sum(1 for e in journal
+                        if e.get("annulation") is not True and e.get("ok") is True), 2)
+
+            # ---- fichier : 0600, 16 sessions, aucun .tmp.*
+            self.assertTrue(chemin.exists())
+            self.assertEqual(stat.S_IMODE(chemin.stat().st_mode), 0o600)
+            noms = sorted(p.name for p in pathlib.Path(tmp).iterdir())
+            self.assertEqual(noms, ["sessions.json"], noms)
+            data = json.loads(chemin.read_text(encoding="utf-8"))
+            self.assertEqual(data.get("schema")
+… [3718 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-1411 (bash: git add tools/interactions/file_execution.py tools/tests/interactions/test_file_execution.py reports/rapport-i12-file-execution.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit -m "Programme I — 17/12 A305 : file d'exécution durable JSON 0600 (flock, idempotence, reprises, audit, 40 threads + 30 processus sans perte)" 2>&1 | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Adaptation du test A273 au verrou `.lock`, tests sessions et commit A302
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/tests/interactions/test_sessions_concurrence_redemarrage.py'); s=p.read_text(encoding='utf-8')\ns=s.replace('''            noms = sorted(p.name for p in pathlib.Path(tmp).iterdir())\n            self.assertEqual(noms, [\"sessions … [981 caractères tronqués]`
+
+  ```
+code=0
+Ran 27 tests in 7.255s
+OK
+  ✅ tests Ran 2 tests
+  ✅ porte I12 verte : jeton 5/5, quota 4/4, sessions 11/11, persistance 5/5, TTL 2/2, sessions persistées 8/8, multi-utilisateurs 8/8, TLS 3/3
+✅ porte I12 verte
+2026-12-17 08:57 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation A302, compteurs 1101 et commit du verrou inter-processus sessions
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); s=p.read_text(encoding='utf-8')\ns=s.replace('**Mis à jour : 2026-12-17, 08 h 55 HNE','**Mis à jour : 2026-12-17, 09 h 00 HNE')\ns=s.replace('1 100 f. / 1 583 JSON','1 101 f. / 1 583 JSON')\ns=s.replace('|  … [529 caractères tronqués]`
+
+  ```
+1999 docs/pilotage/en-cours.md
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1101 fiche(s) · 1583 JSON · 155 doc(s) · 112 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+lock_libre
+ M AGENTS.md
+ M docs/pilotage/en-cours.md
+ M tools/interactions/sessions.py
+ M tools/interfaces/console.py
+ M tools/interfaces/serveur.py
+ M tools/modele_natif_3niveaux.py
+ M tools/porte-n2.sh
+ M tools/porte_n2.py
+ M tools/tests/interactions/test_sessions_concurrence_redemarrage.py
+?? reports/rapport-i12-verrou-sessions.md
+?? tools/interfaces/comptes.py
+?? tools/n1_neural_adapter.py
+?? tools/tests/interactions/test_comptes_console.py
+?? tools/tests/interactions/test_comptes_magasin.py
+?? tools/tests/interactions/test_comptes_serveur.py
+?? tools/tests/interactions/test_sessions_verrou_processus.py
+?? tools/tests/test_n1_neural_adapter.py
+?? tools/tests/test_porte_n2.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit A302 et relance compacte de l'adaptateur fichiers/OntoWave (A304)
+
+- **bash** `{"command": "git add tools/interactions/sessions.py tools/tests/interactions/test_sessions_verrou_processus.py tools/tests/interactions/test_sessions_concurrence_redemarrage.py reports/rapport-i12-verrou-sessions.md docs/pilotage/en-cours.md; python3 tools/verifie_etat_a_jour.py --index; git commit  … [260 caractères tronqués]`

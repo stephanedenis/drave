@@ -7,12 +7,12 @@
 | Identifiant | `977989e2-c2f7-4e05-b77e-11e6678e8d35` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 16 |
-| Appels d'outils | 34 |
-| Fichiers touchés | 0 |
-| Commandes | 32 |
+| Messages | 22 |
+| Appels d'outils | 43 |
+| Fichiers touchés | 1 |
+| Commandes | 36 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du dépôt Drave, working dir /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Mission autonome, borné … [3831 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*43 appels d'outils.* Actions notables :
 
 - bash — List corpus and data directories
 - bash — Inspect N1 neural RSN module API
@@ -41,11 +41,11 @@
 - bash — Inspect JSON French text availability
 - bash — Inspect corpus sizes and line format
 - bash — Check jw languages and corpus_fr_val nature
-- … et 19 autres
+- … et 28 autres
 
 **Synthèse produite :**
 
-⏵ Je mesure le coût du scan wiki et les paragraphes uniques réutilisables.
+⏵ Je lance la génération complète 10× en arrière-plan et j'écris le test pendant ce temps.
 
 ## 3. Travail accompli
 
@@ -53,6 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py` | 1 | 4 |
 
 ### Commandes exécutées (échantillon)
 
@@ -88,6 +89,10 @@
 - **T1** Check propre val header lines
 - **T1** Benchmark full wiki scan and selection yields
 - **T1** Check literature unique paragraphs and CPU load
+- **T1** Inspect test entry point convention and date
+- **T1** Run mini corpus build and validation
+- **T1** Rerun mini corpus build and validation
+- **T1** Generate full natural 10x corpus
 
 ## 4. Mesures et résultats marquants
 
@@ -103,4 +108,10 @@
 - **T1** `- Les deux seules mesures « inter-nœuds » du dépôt donnent 3 % et 4 % — de l'ordre du bruit de cette machine.`
 - **T1** `- Et surtout, l'expérience qui devait montrer le coût du QPI montre l'inverse : restreindre un calcul au seul socket 1 le ralentit de 19 %.`
 - **T1** `- Le facteur limitant n'est pas la liaison QPI (3 à 4 % d'écart entre nœuds en calcul pur et en lecture NVMe) mais la bande passante mémoire d'un socket.`
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : [stderr] Traceback (most recent call last):   File "<stdin>", line 17, in <module>   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/n1_neural_naturel.py", line 665, in construire_corpus  
 

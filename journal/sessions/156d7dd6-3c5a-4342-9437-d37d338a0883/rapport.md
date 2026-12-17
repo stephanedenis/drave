@@ -9,10 +9,10 @@
 | Début | 2026-12-17 08:45 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 12 |
-| Appels d'outils | 27 |
+| Messages | 19 |
+| Appels d'outils | 36 |
 | Fichiers touchés | 0 |
-| Commandes | 8 |
+| Commandes | 15 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). Journée du 2026-12-17, mission A … [4088 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*36 appels d'outils.* Actions notables :
 
 - bash — Check git status and branch
 - read
@@ -36,10 +36,16 @@
 - bash — Test 6-format features and DRVM latency
 - bash — Explore capacities and morpion position buckets
 - bash — Test morpion buckets with JSON fingerprint
+- job_kill
+- bash — Fast morpion bucket generation
+- bash — Benchmark deeper morpion states
+- bash — Inspect minimax implementation and time existing positions
+- bash — Inspect morpion rules and minimax memoization
+- … et 3 autres
 
 **Synthèse produite :**
 
-⏵ Inspection de la structure d'état morpion et test des buckets
+⏵ Calcul rapide du minimax mémoïsé et distribution des coups optimaux
 
 ## 3. Travail accompli
 
@@ -58,6 +64,19 @@
 - **T1** Test 6-format features and DRVM latency
 - **T1** Explore capacities and morpion position buckets
 - **T1** Test morpion buckets with JSON fingerprint
+- **T1** Fast morpion bucket generation
+- **T1** Benchmark deeper morpion states
+- **T1** Inspect minimax implementation and time existing positions
+- **T1** Inspect morpion rules and minimax memoization
+- **T1** Read resous memoization
+- **T1** Enumerate morpion states and optimal move distribution
+- **T1** Validate constructed morpion state with facade
+
+## 4. Mesures et résultats marquants
+
+- **T1** `[still running after 60000ms; moved to background job bash-1416]`
+- **T1** `[still running after 60000ms; moved to background job bash-1423]`
+- **T1** `"""regles.morpion — le morpion 3×3 : règles, terminalité, utilité.`
 
 ## 5. Erreurs rencontrées
 

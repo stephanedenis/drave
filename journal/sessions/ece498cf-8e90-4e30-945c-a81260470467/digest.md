@@ -1343,3 +1343,167 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has b
 … [1833 caractères tronqués]
   ```
 
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "    ap = argparse.ArgumentParser(add_help=False)\n    ap.add_argument(\"point\", nargs=\"?\", default=REF_PT)\n    ap.add_argument(\"--mode\", choices=(\"non-regression\", \"chantier\", \"mesure\"),\n   … [2548 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "    if sidecar is None:\n        conformes.append(\"sidecar .pt.json absent\")\n    else:\n        for cle, attendu in ((\"parametres\", REF_PARAMS), (\"window\", REF_WINDOW),\n                          … [1042 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "        print(\"=== PORTE N2 — perplexité RoPE à %s octets sur le corpus propre ===\" % mille(l))\n        print(f\"  point        : {a.point} ({mille(octets_pt)} o)\")\n        print(f\"  sha256        … [478 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "    ecart_ref = (abs(mesures[\"val\"] - REF_VAL_1024)\n                 if reference and a.longueur == 1024 else None)\n    if ecart_ref is not None and ecart_ref > TOL_REF:\n        anomalies.append((\ … [1726 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "    if ecart_ref is not None:\n        morceaux.append(f\"référence {fr(REF_VAL_1024)} (écart {fr(ecart_ref)})\")", "new_string": "    if ecart_ref is not None:\n        morceaux.append(f\"référence {re … [55 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "    elif sidecar.get(\"positions\") != REF_POSITIONS:", "new_string": "    elif sidecar.get(\"positions\") != METER_POSITIONS:"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "        json_ck = {\n            \"chemin\": a.point,\n            \"octets\": octets_pt,\n            \"sha256\": sha_pt,\n            \"reference\": reference,\n            \"sha256_attendu\": REF_SHA … [2689 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", "old_string": "                \"reference\": ({\"attendu_val_1024\": REF_VAL_1024, \"ecart\": ecart_ref,\n                               \"attendu_test_1024\": REF_TEST_1024,\n                               \"test\": … [709 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "grep -n 'REF_\\|a\\.point\\|ref\\[' tools/porte_n2.py | head -120; echo '--- syntax check ---'; ~/gpu-env/bin/python -m py_compile tools/porte_n2.py && echo py_ok", "description": "Verify edited gate body references and syntax"}`
+
+  ```
+38:REF_PT = "work/n2-clean-nuit/142m_rope_8k.pt"
+39:REF_SHA = "c1203b2a133ee354e1901ce12d6012d170299f020b95ff20ea38e4a6fdc4825f"
+40:REF_OCTETS = 567785178
+41:REF_PARAMS = 141935400
+42:REF_WINDOW = 512
+43:REF_POSITIONS = "rope"
+44:REF_CORPUS = "data/corpus_propre/train.txt"
+45:REF_VAL_1024 = 2.6835          # repin : reports/n2-porte-propre-142m.json
+46:REF_TEST_1024 = 2.7368         # repin ; informatif
+99:        "nom": "active", "pt": REF_PT, "sha256": REF_SHA,
+100:        "octets": REF_OCTETS, "params": REF_PARAMS,
+101:        "window": REF_WINDOW, "positions": REF_POSITIONS,
+102:        "corpus": REF_CORPUS, "val": REF_VAL_1024,
+103:        "test": REF_TEST_1024,
+196:    point_arg = a.point if a.point is not None else ref["pt"]
+208:    reference = sha_pt == ref["sha256"]
+231:        for cle, attendu in (("parametres", ref["params"]), ("window", ref["window"]),
+232:                             ("positions", ref["positions"]), ("corpus", ref["corpus"])):
+235:    if reference and octets_pt != ref["octets"]:
+236:        conformes.append(f"taille {mille(octets_pt)} o (attendu {mille(ref['octets'])} o)")
+247:              + (f"  (référence épinglée : {ref['nom']})" if reference else 
+… [1390 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'en-tête et des options de tools/porte-n2.sh
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n2.sh", "old_string": "# POURQUOI CETTE PORTE EXISTE. N2 publie « 2,7856 de PPL sur `data/corpus_propre` à 1 024 octets,\n# contre un seuil de 2,5 » (reports/n2-porte-propre.json, reports/rapport-etat-n2.md). Ce chiffre\n# n' … [9589 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n2.sh has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Création du test/garde N2 des constantes et contrôles
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_n2.py", "content": "#!/usr/bin/env python3\n\"\"\"test_porte_n2.py — garde de la porte N2 (re-pin 2,6835, archive 2,7856).\n\nSans GPU par défaut : vérifie les constantes épinglées, les identités des checkpoints\n( … [6746 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_n2.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_porte_n2.py; echo \"EXIT=$?\"; echo '--- bash -n ---'; bash -n tools/porte-n2.sh && echo bash_ok; echo '--- help ---'; bash tools/porte-n2.sh --help | head -40", "description": "Run fast N2 guard tests and check help"}`
+
+  ```
+OK constantes : active 2,6835 (manque 0,1835), archive 2,7856, seuils 2,80/2,5
+OK identités : 2/2 checkpoint(s) local(aux) vérifié(s)
+OK permutation : même multiensemble, canal inchangé, mode identité = identité
+EXIT=1
+--- bash -n ---
+bash_ok
+--- help ---
+USAGE.
+  tools/porte-n2.sh [POINT] [--archive] [--mode non-regression|chantier|mesure] [--json FICHIER]
+                    [--longueur 1024] [--seuil 2.5] [--non-regression 2.80] [--sans-controle]
+  POINT par défaut : work/n2-clean-nuit/142m_rope_8k.pt (référence active re-pinnée, 2,6835).
+  --archive : rejoue la référence archivée work/n2ac/propre512-8k.pt (34 M, 2,7856) ; sans
+              POINT, sélectionne ce checkpoint et ses constantes (2,7856 / 2,8566).
+  --mode mesure : aucun seuil appliqué ni imprimé ; pour un checkpoint **hors référence**
+                  (palier 1, autre corpus) dont on veut le chiffre sans verdict. Les contrôles
+                  (déterminisme, permutation) restent bloquants.
+  --json FICHIER : écrit le JSON complet (verdict, mesures, contrôles, limites).
+  --sans-controle : saute test, permutation et seconde mesure (diagnostic rapide, ~15 s pour la
+                  référence active, ~7 s pour l'ar
+… [794 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n2.sh", "old_string": "#   POINT par défaut : work/n2-clean-nuit/142m_rope_8k.pt (référence active re-pinnée, 2,6835).", "new_string": "#   POINT par défaut : work/n2-clean-nuit/142m_rope_8k.pt (référence active re-pinnée, 2, … [93 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-n2.sh has been updated successfully.
+  ```
+
+- **bash** `{"command": "python3 tools/tests/test_porte_n2.py; echo \"EXIT=$?\"", "description": "Rerun fast N2 guard tests"}`
+
+  ```
+OK constantes : active 2,6835 (manque 0,1835), archive 2,7856, seuils 2,80/2,5
+OK identités : 2/2 checkpoint(s) local(aux) vérifié(s)
+OK permutation : même multiensemble, canal inchangé, mode identité = identité
+EXIT=1
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_n2.py", line 146, in <module>
+    test_cli_rapide()
+    ~~~~~~~~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/tests/test_porte_n2.py", line 109, in test_cli_rapide
+    assert r.returncode == 2, (r.returncode, r.stdout + r.stderr)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: (1, 'Traceback (most recent call last):\n  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", line 480, in <module>\n    main()\n    ~~~~^^\n  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte_n2.py", line 195, in main\n    ref = reference("archive" if a.archive else "active")\n          ^^^^^^^^^\nUnboundLocalError: cannot access local variable \'reference\' where it is not associated with a value\n')
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte_n2.py')\ns=p.read_text()\ns=s.replace('def reference(nom: str = \"active\") -> dict:', 'def reference_epinglee(nom: str = \"active\") -> dict:')\ns=s.replace('ref = reference(\"archive\" if a.archive else \"active\")', 'ref … [417 caractères tronqués]`
+
+  ```
+OK constantes : active 2,6835 (manque 0,1835), archive 2,7856, seuils 2,80/2,5
+OK identités : 2/2 checkpoint(s) local(aux) vérifié(s)
+OK permutation : même multiensemble, canal inchangé, mode identité = identité
+OK CLI : --help, checkpoint absent code 2, longueur non calibrée code 2
+PORTE N2 : garde verte
+EXIT=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution de la porte re-pinnée (défaut, archive, chantier, auto-test permutation)
+
+- **bash** `{"command": "set -u\necho '=== APRES — PORTE DEFAUT (reference active 2,6835) ==='\nbash tools/porte-n2.sh --json work/n2-repin/apres-defaut.json 2>&1 | tee work/n2-repin/apres-defaut.log\ncode_defaut=${PIPESTATUS[0]}; echo \"EXIT=$code_defaut\"\necho; echo '=== APRES — ARCHIVE 2,7856 (--archive) == … [932 caractères tronqués]`

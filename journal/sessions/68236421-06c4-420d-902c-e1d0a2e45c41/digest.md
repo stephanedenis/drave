@@ -694,3 +694,7 @@ reports/a80-porte-cycle-c2.json
 ls: write error: Broken pipe
   ```
 
+### 🤖 Assistant
+
+⏵ Writing adaptateur_fichiers.py with export/import, validations, and measurement.
+

@@ -7,9 +7,9 @@
 | Identifiant | `46f533fc-1d37-4deb-94a3-cbc6b94f1a03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-17 08:46 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 14 |
+| Messages | 15 |
 | Appels d'outils | 15 |
 | Fichiers touchés | 0 |
 | Commandes | 13 |
@@ -44,7 +44,7 @@
 
 **Synthèse produite :**
 
-⏵ Analyse du comportement greedy standard (parse, canonicité, durée)
+⏵ Écriture du module de décodage contraint (grammaire, greedy, beam, évaluation)
 
 ## 3. Travail accompli
 
