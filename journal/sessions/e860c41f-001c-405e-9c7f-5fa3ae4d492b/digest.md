@@ -36138,3 +36138,72 @@ The command keeps running in the background. You will be notified when it finish
 ⏵ Collecte du commit final et push de clôture
 
 - **job_output** `{"job_id": "bash-2463", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 7e0dfafc9] Clôture session e860c41f — rapport de session final (archive)
+ 10 files changed, 196 insertions(+), 26 deletions(-)
+ create mode 100644 journal/2026-12-18/modele.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 2; git status -sb | head -8; git log -2 --oneline", "description": "Check final report commit status"}`
+
+  ```
+## s/v7...origin/s/v7 [ahead 1]
+7e0dfafc9 Clôture session e860c41f — rapport de session final (archive)
+519d48f6e Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e
+  ```
+
+### 🤖 Assistant
+
+⏵ Push final et vérification d’arbre propre pour clôture
+
+- **bash** `{"command": "git push origin s/v7 2>&1 | tail -4; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; git status -sb | head -6; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_clot3.log 2>&1; echo \"taille exit=$? $(grep 'T0 max' /tmp/taille_clo … [256 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   519d48f6e..7e0dfafc9  s/v7 -> s/v7
+push_exit=0
+7e0dfafc917f7b6ed2de9c7f19ab63f46e1a94d7
+7e0dfafc917f7b6ed2de9c7f19ab63f46e1a94d7
+## s/v7...origin/s/v7
+  revue de documentation · 1143 fiche(s) · 1620 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=0   T0 max : 3976 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+    5bfd42e1-b6cf-4c12 · terminé  · 991 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+    e860c41f-001c-405e · terminé  ·   5 min · docs/theorie/interactions-modules.md, docs/pilotage/programme-i.md, docs/pilotage/plan-interactions.md, docs/pilotage/backlog/I*.md, docs/pilotage/backlog/index.md, docs/pilotage/backlog/dependances.md, tools/verifie_backlog.py, tools/carte_decisions.py, docs/schemas/backlog-dependances.svg, docs/schemas/chantiers-decision.svg, docs/README.md, docs/pilotage/
+… [104 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Oui, session clôturée : bilan écrit, arbre propre, `s/v7` poussé à `7e0dfafc9`
+
+## Clôture effectuée
+
+- **Clôture écrite** : [`journal/sessions/e860c41f-.../cloture.md`](journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md) — programmes livrés, preuves, limites restantes.
+- **Plan de session** : `plan.md` mis à jour (heartbeat 18/12 09:10, état `terminé`, prochaine action = clôturée).
+- **État** : [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) marque la session **clôturée 18/12** ; compteurs et liens à jour.
+- **Sessions** : `tools/sessions.py --status` affiche `e860c41f` **terminé** (et `5bfd42e1` terminé aussi, sans que cette session touche ses fichiers).
+- **Arbre propre** : `git status` ne montre aucune modification ; HEAD = `origin/s/v7` = **`7e0dfafc9`**.
+- **Commits de clôture** : `519d48f6e` (bilan + cloture.md + état/plan) et `7e0dfafc9` (rapport/archive de session généré par le hook).
+
+## Bilan de la session
+
+- **Programme I complet** : I01–I12, adaptateurs lourds (FUSE noyau, comptes, verrou sessions, file durable, mTLS/CRL), I09 clos par le négatif.
+- **Interlingua (I13 mesurée)** : 6 chantiers, vagues 1–10 — interlingua typé, contrats exécutables, corpus/gold réel + stratifié/bruité, baseline PyTorch CUDA, Panini-FS hub + FUSE/flock, boucle de vérification + audit chaîné/HMAC/ancre/Ed25519+rotation, gold de référence non humain 1 014 items + protocole T15/B13.
+- **Post-torch** : A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint, 30B non relancé), décodeur hybride gabarit+COPY **180/180 exact** (vs GRU libre 0/180, ablation sans copie 0), DRVM natif renforcé 0,6296 vs NB 0,80 (négatif écrit).
+- **Vérification finale** : **713 tests verts** (705 interaction + 8 A6.2), porte `porte-interlingua` **128 tests**, revue documentaire/backlog/schémas/tableaux/journal/état verts, **T0 3976/4000**, compteurs **1 143 fiches / 1 620 JSON / 158 docs / 113 portes**.
+
+## Limites laissées pour une reprise (nommées, non bloquantes)
+
+- Gold **humain** T15/B13 : protocole + échantillon 30 items prêts, annotation humaine à faire.
+- **A6.2** : porte coût ÷10 non atteinte (÷2), run 30B non relancé.
+- **Décodeur** : hybride non full neural, structures inédites non inventables.
+- **DRVM** : tête en aval du binaire Rust, A/B négatif vs Naïve Bayes.
+- **Infrastructure** : ACME/certificats publics, HSM/révocation CRL des clés d’audit.
+
+La session peut être considérée **close** ; la suite éventuelle passera par une nouvelle session ou les décisions humaines ci-dessus.
+

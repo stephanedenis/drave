@@ -4,11 +4,12 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 09:07 | `519d48f6e` | Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e | `en-cours.md`, `README.md`, `portes.md` (+11) |
+| 09:11 | `7e0dfafc9` | Clôture session e860c41f — rapport de session final (archive) | `README.md`, `modele.md`, `portes.md` (+7) |
 
 ## Sessions actives ce jour
 

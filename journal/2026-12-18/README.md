@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**2 commits** · **5 session(s)** · **2 thème(s)**
+**3 commits** · **5 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| modele | 1 | [modele.md](modele.md) |
+| modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -30,6 +30,7 @@
 |---|---|---|
 | 08:51 | `8aa382a3e` | Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests |
 | 09:07 | `519d48f6e` | Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e |
+| 09:11 | `7e0dfafc9` | Clôture session e860c41f — rapport de session final (archive) |
 
 ## Le récit de la journée (écrit à la main)
 

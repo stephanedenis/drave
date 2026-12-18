@@ -9,12 +9,12 @@
 | Début | 2026-12-14 17:27 |
 | Durée | 87.8 h |
 | Tours | 11 |
-| Messages | 1161 |
-| Appels d'outils | 1271 |
+| Messages | 1163 |
+| Appels d'outils | 1273 |
 | Fichiers touchés | 21 |
-| Commandes | 1036 |
+| Commandes | 1038 |
 | Sous-agents | 20 |
-| Commits | 50 |
+| Commits | 51 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -489,7 +489,7 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 
 ### Tour 11 — est-on prêt à clore cette session?
 
-*10 appels d'outils.* Actions notables :
+*12 appels d'outils.* Actions notables :
 
 - bash — Check session closure readiness
 - bash — Inspect session closure conventions and tools
@@ -501,10 +501,12 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - bash — Inspect concurrent closure commit and remaining changes
 - bash — Final closure validation checks
 - bash — Commit closure journal and verify clean state
+- bash — Final git state check after concurrent closure
+- bash — Commit and push final journal cleanup
 
 **Synthèse produite :**
 
-⏵ Commit/push du journal de clôture auto et contrôle final d’arbre propre
+⏵ Nettoyage final : commit des journaux auto de clôture concurrente
 
 ## 3. Travail accompli
 
@@ -599,7 +601,7 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - **T1** Read RSN atoms block
 - **T1** Read RSN codec and fuzzy calibration
 - **T1** Inspect N4 SFT artefacts and script
-- … et 996 autres
+- … et 998 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -797,4 +799,5 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 - 17/12 — sous-ensemble final rsn n2 n3 24/24 vertes après commits concurrents A6.2/I12 ; références + plan" > /tmp/commit_final.log 2>&1; echo "commit=$?"; tail 
 - Clôture session 5bfd42e1 (non-FPGA/N6.6f) — bilan 17/12, cloture.md, état clôturé 18/12 ; T0 3976, revue/sessions/état verts" > /tmp/commit_cloture.log 2>&1; ec
 - 18/12 — journal de clôture session 5bfd42e1 (digests, rapports, thèmes) ; état et sessions verts" > /tmp/commit_journal.log 2>&1; echo "commit=$?"; tail -4 /tmp
+- 18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre" > /tmp/commit_journal2.log 2>&1; echo "commit=$?"; tail -4 /tmp/commit_journal2.log; if git 
 

@@ -9,10 +9,10 @@
 | Début | 2026-12-16 07:42 |
 | Durée | 49.5 h |
 | Tours | 22 |
-| Messages | 1392 |
-| Appels d'outils | 1518 |
+| Messages | 1394 |
+| Appels d'outils | 1520 |
 | Fichiers touchés | 108 |
-| Commandes | 1024 |
+| Commandes | 1026 |
 | Sous-agents | 120 |
 | Commits | 106 |
 | Compactages de contexte | 3 |
@@ -978,7 +978,7 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 
 ### Tour 22 — peut-on clore cette session
 
-*11 appels d'outils.* Actions notables :
+*13 appels d'outils.* Actions notables :
 
 - bash — Inspect git, session status and closure procedures
 - bash — Read session closure conventions and session plans
@@ -990,10 +990,39 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - bash — Check closure commit status
 - bash — Push closure and verify final session state
 - bash — Commit final session report update
+- bash — Check final report commit status
+- bash — Push final closure and verify clean state
 
 **Synthèse produite :**
 
-⏵ Collecte du commit final et push de clôture
+⏵ Oui, session clôturée : bilan écrit, arbre propre, `s/v7` poussé à `7e0dfafc9`
+
+\## Clôture effectuée
+
+- **Clôture écrite** : [`journal/sessions/e860c41f-.../cloture.md`](journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/cloture.md) — programmes livrés, preuves, limites restantes.
+- **Plan de session** : `plan.md` mis à jour (heartbeat 18/12 09:10, état `terminé`, prochaine action = clôturée).
+- **État** : [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) marque la session **clôturée 18/12** ; compteurs et liens à jour.
+- **Sessions** : `tools/sessions.py --status` affiche `e860c41f` **terminé** (et `5bfd42e1` terminé aussi, sans que cette session touche ses fichiers).
+- **Arbre propre** : `git status` ne montre aucune modification ; HEAD = `origin/s/v7` = **`7e0dfafc9`**.
+- **Commits de clôture** : `519d48f6e` (bilan + cloture.md + état/plan) et `7e0dfafc9` (rapport/archive de session généré par le hook).
+
+\## Bilan de la session
+
+- **Programme I complet** : I01–I12, adaptateurs lourds (FUSE noyau, comptes, verrou sessions, file durable, mTLS/CRL), I09 clos par le négatif.
+- **Interlingua (I13 mesurée)** : 6 chantiers, vagues 1–10 — interlingua typé, contrats exécutables, corpus/gold réel + stratifié/bruité, baseline PyTorch CUDA, Panini-FS hub + FUSE/flock, boucle de vérification + audit chaîné/HMAC/ancre/Ed25519+rotation, gold de référence non humain 1 014 items + protocole T15/B13.
+- **Post-torch** : A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint, 30B non relancé), décodeur hybride gabarit+COPY **180/180 exact** (vs GRU libre 0/180, ablation sans copie 0), DRVM natif renforcé 0,6296 vs NB 0,80 (négatif écrit).
+- **Vérification finale** : **713 tests verts** (705 interaction + 8 A6.2), porte `porte-interlingua` **128 tests**, revue documentaire/backlog/schémas/tableaux/journal/état verts, **T0 3976/4000**, compteurs **1 143 fiches / 1 620 JSON / 158 docs / 113 portes**.
+
+\## Limites laissées pour une reprise (nommées, non bloquantes)
+
+- Gold **humain** T15/B13 : protocole + échantillon 30 items prêts, annotation humaine à faire.
+- **A6.2** : porte coût ÷10 non atteinte (÷2), run 30B non relancé.
+- **Décodeur** : hybride non full neural, structures inédites non inventables.
+- **DRVM** : tête en aval du binaire Rust, A/B négatif vs Naïve Bayes.
+- **Infrastructure** : ACME/certificats publics, HSM/révocation CRL des clés d’audit.
+
+La session peut être considérée **close** ; la suite éventuelle passera par une nouvelle session ou les
+… [30 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -1275,7 +1304,7 @@ Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain +
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 984 autres
+- … et 986 autres
 
 ## 4. Mesures et résultats marquants
 

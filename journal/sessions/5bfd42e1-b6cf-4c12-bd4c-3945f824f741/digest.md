@@ -29066,3 +29066,52 @@ M  journal/sessions/e860c41f
 ⏵ Commit/push du journal de clôture auto et contrôle final d’arbre propre
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git commit -m \"18/12 — journal de clôture session 5bfd42e1 (digests, rapports, thèmes) ; état et sessions verts\" > /tmp/commit_journal.log 2>&1; echo \"commit=$?\"; tail -4 /tmp/commit_journal.log; git push origin s/v7 2>&1 | tail -2 … [366 caractères tronqués]`
+
+  ```
+commit=128
+  ✅ index : aucun fait stagé sans état
+fatal: cannot lock ref 'HEAD': is at 7e0dfafc917f7b6ed2de9c7f19ab63f46e1a94d7 but expected 519d48f6ee0852640350f9e49e95191d51c67a17
+Everything up-to-date
+push=0
+HEAD=7e0dfafc9 remote=7e0dfafc9 status=4
+M  journal/2026-12-18/README.md
+M  journal/2026-12-18/modele.md
+M  journal/README.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+7e0dfafc9 Clôture session e860c41f — rapport de session final (archive)
+  ✅ plans cohérents
+2026-12-18 09:16:52 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier contrôle de l’état Git après la clôture concurrente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; date '+%H:%M:%S'; echo \"HEAD=$(git rev-parse --short HEAD) remote=$(git rev-parse --short origin/s/v7)\"; git status --short; echo \"--- nos fichiers dans HEAD/ancêtres ---\"; git log --oneline -3; git show --name-only --pretty=format … [322 caractères tronqués]`
+
+  ```
+09:17:08
+HEAD=7e0dfafc9 remote=7e0dfafc9
+M  journal/2026-12-18/README.md
+M  journal/2026-12-18/modele.md
+M  journal/README.md
+M  journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+--- nos fichiers dans HEAD/ancêtres ---
+7e0dfafc9 Clôture session e860c41f — rapport de session final (archive)
+519d48f6e Clôture session e860c41f — bilan (Programme I, Interlingua vagues 1–10, A6.2/décodeur/DRVM), 713 tests, porte 128, last commit 8aa382a3e
+8aa382a3e Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 0,80 ; porte 128 tests
+docs/pilotage/en-cours.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/digest.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md
+journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
+13:- **État** : terminé
+121:- **Passe 11 h 36 → 13 h 36** : **112 portes, 109 vertes, 3 rouges** — `indice` (859 s) et `melange` (105 s) tolérées ; `porte-sessions` rouge de circonstance (plan `e860c41f` clôturée dont la ligne État était du texte libre), corrigée (`État :
+… [324 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nettoyage final : commit des journaux auto de clôture concurrente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add journal/2026-12-18/README.md journal/2026-12-18/modele.md journal/README.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md; git commit -m \"18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre\"  … [463 caractères tronqués]`
