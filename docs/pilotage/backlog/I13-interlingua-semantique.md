@@ -69,14 +69,16 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 - corpus jouet : 3 classes, 3 sources, variantes dérivées du registre fermé ; 12 actions = 9
   labels sémantiques ; 5 familles ≠ 6 actes ; résultats 1,0 fragiles ;
 - pré/postconditions C2/C6 déclaratives (C2d exécutable en cours, pas de preuve formelle) ;
-- audit local 0600/flock sans signature asymétrique (C6d HMAC/ancre en cours) ; FUSE ABI
-  x86_64/glibc ctypes ; pas de compression revendiquée.
+- audit local 0600/flock avec HMAC/ancre + **signature Ed25519 + rotation** ; limites : clé privée
+  hors ligne/HSM, révocation/CRL non gérée ; FUSE ABI x86_64/glibc ctypes ; pas de compression
+  revendiquée.
 
 ## Étapes
 
 1. ✅ vagues 1–6 : C1, C2, C3, C4, C5, C6 + parcours + porte + audit propriétés + corrections A1–A3 ;
 2. ✅ vague 7 : C6d HMAC/ancre externe (13 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), C2d contrats exécutables 211 contrôles (10 tests) ; porte 93 tests ; backlog I13 créé ;
-3. ⏳ suite optionnelle : gold humain/T15/B13, décodeur sémantique appris, tête DRVM si `torch` disponibles ; clôture I13 quand le gold/l’accès natif seront tranchés.
+3. ✅ vague 8 post-torch : PyTorch C4 CUDA (8 tests), tête DRVM torch (6 tests, parité 1,7e-5), décodeur appris (6 tests, négatif), signature Ed25519+rotation (15 tests) ; porte 115 tests ;
+4. ⏳ suite : gold de référence T15/B13 non humain + clôture I13 (limites : gold humain, ACME, HSM/CRL).
 
 ## Documents à écrire
 

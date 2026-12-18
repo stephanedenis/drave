@@ -80,7 +80,13 @@
    "C2d": "211 controles executes, 12/12 actions, 52/52 refus, 3/3 falsifications, 10 tests",
    "C3d": "90 docs reels, 540 surfaces, vocab 1519 vs 133, sonde 0,8512, 7 tests"
   },
-  "8": "optionnel : decodeur appris/gold humain/tete DRVM si torch-B13-T15"
+  "8": {
+   "T1_torch_C4": "encodeur C3d 0,80 vs NB 0,863 ; interpreteur action 0,7619 vs 1,0 ; politique famille 0,65 vs 0,70 ; 8 tests, 33,7 s",
+   "T2_DRVM_torch": "parite 1,7e-5 ; A/B C3d NB 0,80 > deep 0,5852 > lineaire 0,5741 > top5 0,3296 ; 6 tests, 10,7 s",
+   "T3_decodeur_appris": "exact 0/180 vs symbolique 180/180 ; char 11,15% ; 1,05 M params ; 6 tests, 56 s",
+   "T4_signature": "Ed25519 + rotation, 15 tests, 0,62 s"
+  },
+  "9": "gold de reference T15/B13 (non humain) et cloture I13/limites restantes"
  },
  "limites": [
   "torch absent",
@@ -108,9 +114,15 @@
   "anomalies_corrigees": 3
  },
  "porte_interlingua": {
-  "tests": 93,
-  "temps_s": 14.33,
-  "modules_tests": 9
+  "tests": 115,
+  "temps_s": 41.97,
+  "modules_tests": 11
  },
- "backlog_I13": "fiche en cours, phase I5, index 13 fiches"
+ "backlog_I13": "fiche en cours, phase I5, index 13 fiches",
+ "torch": {
+  "version": "2.16.0+cu132",
+  "cuda": "13.2",
+  "gpu": "2x Quadro RTX 5000 16 Go",
+  "device": "cuda"
+ }
 }

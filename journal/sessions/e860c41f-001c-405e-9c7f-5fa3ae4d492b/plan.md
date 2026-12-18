@@ -355,3 +355,8 @@ Plan [`plan-autonome-3.md`](plan-autonome-3.md) terminé : **I09 et I12 clos** (
 ## 17/12 16 h 40 — mandat Interlingua 6 chantiers
 
 Plan : [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md) · doc : [`docs/pilotage/interlingua-6-chantiers.md`](../../../docs/pilotage/interlingua-6-chantiers.md). Goal `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7`, rounds 1 000 ; vague 1 en cours (C1, C3, C5, C6).
+
+
+## 17/12 21 h 05 — mandat post-torch
+
+Torch installé (`2.16.0+cu132`, CUDA 2 GPU) ; goal `goal-5119513d-adbd-46e0-80c2-4d5704ec8817` ; vague 8 : T-1 C4 PyTorch, T-2 tête DRVM torch, T-3 décodeur appris, T-4 signature audit. Voir [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md).

@@ -21,7 +21,10 @@
    "tools.tests.interactions.test_modele_interlingua",
    "tools.tests.interactions.test_parcours_interlingua",
    "tools.tests.interactions.test_interlingua_proprietes",
-   "tools.tests.interactions.test_corpus_reel_interlingua"
+   "tools.tests.interactions.test_corpus_reel_interlingua",
+   "tools.tests.interactions.test_modele_torch_interlingua",
+   "tools.tests.interactions.test_tete_drvm_torch",
+   "tools.tests.interactions.test_decodeur_appris_torch"
   ],
   "modules_importables": 6,
   "formats_registre": 6,
@@ -39,16 +42,16 @@
   "contrats_modules_ok": true,
   "interlingua_equivalents_ok": true,
   "interlingua_projection_rsn_ok": true,
-  "rapports_json_stricts": 11,
+  "rapports_json_stricts": 14,
   "json_sans_nan": true
  },
  "mesure": {
-  "tests": 93,
+  "tests": 115,
   "tests_ok": true,
-  "temps_total_s": 14.33,
-  "temps_limite_s": 30,
+  "temps_total_s": 41.97,
+  "temps_limite_s": 60,
   "code_sortie": 0,
-  "ligne_finale": "✅ porte interlingua verte (6 chantiers, 93 tests, 14.33 s)"
+  "ligne_finale": "✅ porte interlingua verte (6 chantiers, 115 tests, 41.97 s)"
  },
  "controles_negatifs": [
   {

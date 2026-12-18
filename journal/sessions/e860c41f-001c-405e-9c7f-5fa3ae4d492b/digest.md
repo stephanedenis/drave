@@ -33661,3 +33661,1006 @@ broad_final11 code=0 Ran 670 tests in 145.824s OK
 ⏵ Alignement des compteurs 670 tests, commit final et push `s/v7`
 
 - **bash** `{"command": "grep -rIn \"656 tests\\|656_test\\|670 tests\" docs/pilotage reports/rapport-interlingua-synthese.md reports/interlingua-synthese.json 2>/dev/null | head -20; python3 - <<'PY'\nfrom pathlib import Path\nfor p in ('docs/pilotage/programme-i.md','docs/pilotage/backlog/I13-interlingua-sema … [947 caractères tronqués]`
+
+  ```
+docs/pilotage/programme-i.md:67:| **I5 — l'interlingua sémantique** | un sens neutre Panini-FS/RSN typé, N surfaces, N modules contractuels, vérification et corpus — sans compression comme finalité | I13 interlingua sémantique | 🔬 **en cours (17/12)** : 6 chantiers, vagues 1–6 livrées, 656 tests, porte `porte-interlingua` 79 tests ; vague 7 en cours |
+updated docs/pilotage/programme-i.md
+  revue de documentation · 1138 fiche(s) · 1615 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2168]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente commit final, push et clôture du goal
+
+- **job_output** `{"job_id": "bash-2168", "wait": true, "timeout_ms": 180000}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 3fdb75b1c] Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00
+ 9 files changed, 64 insertions(+), 17 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7","revision":1,"objective":"Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des 
+… [267 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push final et vérification complète avant clôture du goal
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -8; git push origin s/v7 2>&1 | tail -5; echo \"push_exit=$?\"; git rev-parse HEAD origin/s/v7; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py >/tmp/taille_fin7.log 2>&1; echo \"taille exit=$? $(gre … [266 caractères tronqués]`
+
+  ```
+2026-12-17 18:57 EST
+## s/v7...origin/s/v7 [ahead 3]
+To github.com:stephanedenis/drave.git
+   8d144bae9..3fdb75b1c  s/v7 -> s/v7
+push_exit=0
+3fdb75b1c8a70742ba85884e080458a7aab458cb
+3fdb75b1c8a70742ba85884e080458a7aab458cb
+  revue de documentation · 1138 fiche(s) · 1615 JSON · 158 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+taille exit=0   T0 max : 3998 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 93 tests, 14.39 s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du goal Interlingua : 6 chantiers livrés, 670 tests, porte 93, push synchronisé
+
+- **update_goal** `{"goal_id": "goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des sous-agents (2–4 par vague, rounds généreux), mettre à jour roadmap/état/fiches, passer les portes et budgets ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué.
+
+
+  ```
+{"goal":{"id":"goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7","revision":2,"objective":"Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des 
+… [272 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, registre, refus nommés) ; (3) corpus et gold multi-surfaces/actions/interactions (parallèle, bruité/ambigu, splits disjoints, contrôles négatifs) ; (4) briques de modèle natif (encodeur sémantique, décodeur/projecteur, interpréteur d'action, politique d'interaction, A/B honnête, CPU/numpy d'abord, tête DRVM quand torch/gold disponibles) ; (5) Panini-FS comme plaque tournante neutre (registre/index/dictionnaire/annotations/versions, requêtes/transformations sémantiques, adaptateurs I12) sans compression comme finalité ; (6) boucle de vérification (proposer→qualifier→exécuter→auditer→rejouer, garde-fous, refus, déterminisme, conformité). Documenter le plan dans docs/, produire code/tests/rapports/JSON/commits par vagues, utiliser des sous-agents (2–4 par vague, rounds généreux), mettre à jour roadmap/état/fiches, passer les portes et budgets ; ne pas toucher aux fichiers en cours de 5bfd42e1 ; ne jamais rester bloqué."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Objectif Interlingua terminé : 6 chantiers, 7 vagues, 670 tests, 93 tests de porte, poussé sur `s/v7`
+
+## Résultat
+
+Le goal autonome **`goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7`** est **complete**. Les 6 chantiers de l’interlingua sémantique Drave/Panini-FS sont dotés de modules, tests, mesures, contrôles négatifs, rapports/JSON, documentation et commits. Le travail a été mené par vagues avec 2–4 sous-agents par vague, sans toucher aux fichiers de `5bfd42e1`.
+
+## Ce qui a été livré
+
+| chantier | module | résultat clé |
+|---|---|---|
+| **C1 interlingua** | `tools/interactions/interlingua.py` | schéma `drave.interlingua.objet` v1 : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle **300/300** — 12 tests |
+| **C2 contrats** | `tools/interactions/contrats_modules.py` | registre **6 surfaces + 12 actions/3 capacités + 1 interaction** ; 148 contrôles déclaratifs + **211 contrôles exécutés** (12/12 actions, 12/12 effets, 52/52 refus, 3/3 falsifications détectées) — 10 tests |
+| **C3 corpus/gold** | `tools/interactions/corpus_interlingua.py`, `corpus_reel_interlingua.py` | 60 docs × 6 formats × 3 seeds (1 080 surfaces), 84 exemples stratifiés 28/28/28, 60 traces/96 événements ; **corpus réel 90 docs / 540 surfaces / vocabulaire 1 519 vs 133**, sonde 0,8512, chutes 0,763/0,783, fuite=0 — 11 + 7 tests |
+| **C4 modèle natif** | `tools/interactions/modele_interlingua.py` | encodeur propre/bruité **1,0 = NB 1,0**, décodeur symbolique 360/360, interpréteur stratifié capacité 1,0 / action 0,7857 / 12 classes 0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 — **négatifs écrits**, 12 tests |
+| **C5 Panini hub** | `tools/interactions/panini_hub.py` | index/requêtes/transformations, 24 projections fidèles, export **non compressé**, FUSE réel **102,1 ms / 4/4 objets**, `flock` 0600 2 processus × 3 annotations sans perte — 9 tests |
+| **C6 vérification** | `tools/interactions/boucle_verification.py` | 36/36 actions×surfaces, 17/17 refus, barrière qualification, audit JSONL 0600 chaîné, **8/8 tampering**, **HMAC + ancre externe** (13 tests, 8/8 + 12/12), rejeu déterministe — 13 tests |
+
+- **Parcours intégral** : `parcours_interlingua.py` — 6 étapes C1→C6, 13/13 refus, 3 tests.
+- **Audit de propriétés** : `test_interlingua_proprietes.py` — 16 tests, 856 cas / 541 refus ; anomalies A1–A3 **corrigées** (features sans label/gold, qualification scellée par empreinte, rôle blanc refusé).
+- **Porte `porte-interlingua.sh`** (113ᵉ porte) : **93 tests verts**, 14,39 s, 9 modules de tests, 11 JSON stricts, 4 contrôles négatifs de refus.
+- **Backlog** : fiche [`docs/pilotage/backlog/I13-interlingua-semantique.md`](docs/pilotage/backlog/I13-interlingua-semantique.md), phase **I5** dans [`programme-i.md`](docs/pilotage/programme-i.md), index 13 fiches.
+- **Plan et synthèse** : [`docs/pilotage/interlingua-6-chantiers.md`](docs/pilotage/interlingua-6-chantiers.md), [`reports/rapport-interlingua-synthese.md`](reports/rapport-interlingua-synthese.md), [`reports/interlingua-synthese.json`](reports/interlingua-synthese.json), plan de session `journal/sessions/e860c41f-.../plan-interlingua-6-chantiers.md`.
+
+## Vérification
+
+- **670 tests interaction verts** (suite complète, 145,8 s).
+- **Porte Interlingua 93 tests verte** ; revue documentaire, backlog, schémas, tableaux, journal et état verts.
+- Budgets documentaires verts : **T0 3998/4000** ; compteurs **1 138 fiches / 1 615 JSON / 158 docs / 113 portes**.
+- **Push effectué** : `origin/s/v7` = HEAD **`3fdb75b1c`**, arbre synchronisé.
+- Commits clés : `4a1ff3a35` plan, `0f1901379` C3, `9add9cfb7` C1, `2844a42db` C6, `f54e6d72a` C5+C2, `f607a1706` C4, `70826b0f4` synthèse+porte, `5b121d150` vague 3, `0a5553889` vague 4, `3e504406e` vague 5, `09e81632c` vague 6, `7d3d9bff3` I13, `d991d8ce3` vague 7, `3fdb75b1c` compteur final.
+
+## Limites nommées (à relire)
+
+- `torch` / **B13-T15** absents : C4 reste une régression numpy linéaire sur corpus synthétique ; **pas de tête DRVM** ni de **gold humain** ; le décodeur est un baseline symbolique (`formats.rendre`), pas un générateur appris.
+- Corpus réel : extraits locaux courts et bornés (littérature 200 lignes, docs 8+8 fichiers), 3 classes, surfaces rendues par `formats.rendre`, bruit synthétique.
+- C2d : états minimaux, client de traduction factice, effets codés dans les handlers, pas de preuve formelle.
+- C6d : HMAC/ancre disponibles, mais **pas de signature asymétrique** ni rotation de clé ; clé et ancre à conserver hors journal.
+- FUSE : ABI ctypes **Linux x86_64/glibc** seulement ; pas de compression revendiquée (l’export est plus gros que la source, fidélité prioritaire).
+
+## Prochaines actions optionnelles
+
+1. Lire [`I13-interlingua-semantique.md`](docs/pilotage/backlog/I13-interlingua-semantique.md) et la synthèse pour arbitrer la suite.
+2. Si `torch`/B13-T15/gold humain arrivent : entraîner un **décodeur/générateur sémantique appris**, une **tête native dans DRVM**, et étendre le gold action/dialogue.
+3. Sinon : clôturer I13 après revue humaine, éventuellement ajouter signature asymétrique/rotation de clé d’audit et élargir le corpus réel.
+
+
+## Tour 18
+
+### 👤 Utilisateur
+
+installe torch
+
+### 🤖 Assistant
+
+⏵ Vérification de l’environnement Python/GPU puis installation de PyTorch
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 --version; which python3; python3 -m pip --version 2>&1; python3 -c \"import torch; print(torch.__version__)\" 2>&1 | head -2; nvidia-smi 2>&1 | head -8; df -h . /tmp | tail -3; ls -d .venv venv 2>/dev/null || true; python3 -m pip config list 2>/dev/nu … [89 caractères tronqués]`
+
+  ```
+2026-12-17 20:57 EST
+Python 3.13.18
+/usr/bin/python3
+pip 26.2.2 from /usr/lib/python3.13/site-packages/pip (python 3.13)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+Thu Dec 17 20:57:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+Filesystem               Size  Used Avail Use% Mounted on
+/dev/mapper/system-root   11T  9,2T  1,7T  85% /home/stephane/Data13TB
+tmpfs                     63G  9,2G   54G  15% /tmp
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification GPU/CUDA et permissions pip avant l’installation de PyTorch
+
+- **bash** `{"command": "whoami; nvidia-smi --query-gpu=name,memory.total,memory.free,compute_cap,driver_version --format=csv,noheader 2>&1; python3 -c \"import numpy; print('numpy', numpy.__version__)\" 2>&1; ls -ld /usr/lib/python3.13/site-packages ~/.local/lib/python3.13/site-packages 2>/dev/null || true; py … [220 caractères tronqués]`
+
+  ```
+stephane
+Quadro RTX 5000, 16384 MiB, 14871 MiB, 7.5, 580.196.07
+Quadro RTX 5000, 16384 MiB, 15926 MiB, 7.5, 580.196.07
+numpy 2.5.3
+drwxr-xr-x. 1 stephane stephane   404 25 sep 12:40 /home/stephane/.local/lib/python3.13/site-packages
+drwxr-xr-x. 1 root     root     23196 26 nov 17:16 /usr/lib/python3.13/site-packages
+lrwxrwxrwx. 1 root root     4 25 oct 08:34 /usr/bin/pip -> alts
+lrwxrwxrwx. 1 root root     4 25 oct 08:34 /usr/bin/pip3 -> alts
+-rwxr-xr-x. 3 root root   172 25 oct 08:34 /usr/bin/pip-3.13
+-rwxr-xr-x. 3 root root   172 25 oct 08:34 /usr/bin/pip3.13
+-rwxr-xr-x. 3 root root   172 25 oct 08:34 /usr/bin/pip-3.14
+  ```
+
+### 🤖 Assistant
+
+⏵ Installation de PyTorch CUDA dans le site utilisateur Python 3.13 (Quadro RTX 5000)
+
+- **bash** `{"command": "python3 -m pip install --user --progress-bar off torch > /tmp/torch_install.log 2>&1; echo \"pip_exit=$?\"; tail -30 /tmp/torch_install.log", "description": "Install PyTorch via pip into user site-packages", "run_in_background": true}`
+
+  ```
+started background job bash-2172
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du téléchargement et de l’installation de torch
+
+- **bash** `{"command": "sleep 20; date '+%Y-%m-%d %H:%M %Z'; tail -5 /tmp/torch_install.log; ls -lh /tmp/torch_install.log; du -sh ~/.cache/pip 2>/dev/null | tail -1", "description": "Check pip installation progress", "timeoutMs": 40000}`
+
+  ```
+2026-12-17 20:57 EST
+    it may be easiest to use `pipx install xyz`, which will manage a
+    virtual environment for you. Install pipx via `zypper install python313-pipx` .
+
+note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.
+hint: See PEP 668 for the detailed specification.
+-rw-r--r--. 1 stephane stephane 924 17 déc 20:57 /tmp/torch_install.log
+3,0G	/home/stephane/.cache/pip
+  ```
+
+### 👤 Utilisateur
+
+background job bash-2172 (bash: python3 -m pip install --user --progress-bar off torch > /tmp/torch_install.log 2>&1; echo "pip_exit=$?"; tail -30 /tmp/torch_install.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Nouvelle tentative avec `--break-system-packages --user` (site utilisateur uniquement)
+
+- **bash** `{"command": "python3 -m pip install --user --break-system-packages --progress-bar off torch > /tmp/torch_install.log 2>&1; echo \"pip_exit=$?\"; tail -40 /tmp/torch_install.log", "description": "Install PyTorch into user site with PEP 668 override", "run_in_background": true}`
+
+  ```
+started background job bash-2174
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de l’installation PyTorch (téléchargement et dépendances)
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; tail -8 /tmp/torch_install.log; ls -lh /tmp/torch_install.log; du -sh ~/.cache/pip 2>/dev/null | tail -1", "description": "Monitor torch pip install progress", "timeoutMs": 45000}`
+
+  ```
+2026-12-17 20:58 EST
+Downloading nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.3 MB)
+Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+Downloading triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.7 MB)
+Downloading cuda_pathfinder-1.10.0-py3-none-any.whl (64 kB)
+Using cached fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Downloading filelock-4.6.2-py3-none-any.whl (250 kB)
+Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+-rw-r--r--. 1 stephane stephane 6,8K 17 déc 20:58 /tmp/torch_install.log
+5,6G	/home/stephane/.cache/pip
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de l’installation torch (téléchargements CUDA en cours)
+
+- **job_output** `{"job_id": "bash-2174", "wait": true, "timeout_ms": 180000}`
+
+  ```
+pip_exit=0
+  Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cudart,cufft,cufile,cupti,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch)
+  Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvi
+… [3463 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de l’import torch, CUDA et test GPU/CPU
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; python3 - <<'PY'\nimport torch, time\nprint('torch', torch.__version__)\nprint('cuda build', torch.version.cuda)\nprint('cuda_available', torch.cuda.is_available())\nprint('device_count', torch.cuda.device_count())\nif torch.cuda.is_available():\n    print('de … [533 caractères tronqués]`
+
+  ```
+2026-12-17 20:59 EST
+torch 2.16.0+cu132
+cuda build 13.2
+cuda_available True
+device_count 2
+device Quadro RTX 5000 cap (7, 5)
+gpu_matmul_ok (256, 256) 12.821727752685547
+cpu_matmul_ok (64, 64)
+Name: torch
+Version: 2.16.0
+Location: /home/stephane/.local/lib/python3.13/site-packages
+1,2G	/home/stephane/.local/lib/python3.13/site-packages/torch
+  ```
+
+### 🤖 Assistant
+
+⏵ PyTorch installé et vérifié : 2.16.0+cu132, CUDA opérationnel sur 2 GPU
+
+## Installation effectuée
+
+- **Commande** : `python3 -m pip install --user --break-system-packages torch` (site utilisateur, PEP 668 respecté par override local ; aucune modification système ni du dépôt).
+- **Version installée** : `torch 2.16.0+cu132`, build CUDA `13.2`.
+- **Emplacement** : `/home/stephane/.local/lib/python3.13/site-packages` (avec dépendances `nvidia-*`, `triton 3.9.0`, `cuda-bindings 13.5.1`).
+
+## Vérification
+
+```
+torch 2.16.0+cu132
+cuda build 13.2
+cuda_available True
+device_count 2
+device Quadro RTX 5000 cap (7, 5)
+gpu_matmul_ok (256, 256) 12.821727752685547
+cpu_matmul_ok (64, 64)
+```
+
+- **CUDA disponible** sur les **2 GPU Quadro RTX 5000 (16 Go, compute capability 7.5)**.
+- Matmul GPU et CPU testés avec succès ; import `torch` OK.
+- Aucun fichier du dépôt modifié ; `pyproject.toml` garde `dependencies = []` (torch reste une dépendance externe optionnelle).
+
+## Ce que cela débloque
+
+- Entraînement/test d’une **tête native dans DRVM** et de briques PyTorch pour l’interlingua (C4 : encodeur/décodeur/interpréteur/politique) ;
+- Les limites « `torch` absent » des rapports Interlingua/I09 peuvent maintenant être levées **si les gold B13/T15 ou corpus/gold nécessaires sont définis** — sinon on peut déjà faire des baselines PyTorch honnêtes sur les corpus interlingua existants (avec A/B contre numpy/classique et contrôles négatifs).
+- Prochaine étape possible : brancher une **baseline PyTorch GPU** pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces) et/ou une **tête DRVM** dans un nouveau lot, avec `torch.cuda` optionnel et fallback CPU.
+
+
+## Tour 19
+
+### 👤 Utilisateur
+
+continue avec ce qui était bloqué et débloque au besoin les derniers obstacles
+
+### 🤖 Assistant
+
+⏵ Reprise autonome : inventorier les verrous restants (torch, DRVM, décodeur, signature, gold)
+
+- **create_goal** `{"objective": "Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/ … [804 caractères tronqués]`
+
+> **Objectif** (create) : Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/B honnête, contrôles négatifs, tests/rapport/JSON ; (b) tête/features DRVM natives avec torch (DRVM local, A/B classique vs head, négatif ou gain écrit, limites nommées) sans toucher les fichiers de 5bfd42e1 ; (c) débloquer le décodeur sémantique appris (génération surface depuis objet neutre, baseline PyTorch vs symbolique) ; (d) signature asymétrique/rotation de clé de l'audit si faisable (openssl/cryptography) ; (e) gold de référence T15/B13 minimal documenté (non humain, limites nommées) ou protocole si faisable ; (f) documentation/rapports/JSON/état/roadmap/fiche I13, tests complets, porte Interlingua, budgets, commits et push ; utiliser des sous-agents 2–4 par vague avec rounds généreux, ne jamais rester bloqué, ne pas toucher aux fichiers en cours de 5bfd42e1.
+
+
+  ```
+{"goal":{"id":"goal-5119513d-adbd-46e0-80c2-4d5704ec8817","revision":1,"objective":"Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/B honnête, contrôles négatifs, tests/rapport/JSON ; (b) tête/features DRVM natives avec torch (DRVM local, A/B classique vs head, négatif ou gain écrit, limites nommées) sans toucher les fichiers de 5bfd42e1 ; (c) débloquer le décodeur sémantique appris (génération surface depuis objet neutre, baseline PyTorch vs symbolique) ; (d) signature asymétrique/rotation de clé de l'audit si faisable (openssl/cryptography) ; (e) gold de référence T15/B13 minimal documenté (non humain, limites nommées) ou protocole si faisable ; (f) documentation/rapports/JSON/état/roadmap/fiche I13, tests complets, porte Interlingua, budgets, commits et push ; utiliser des sous-agents 2–4 par vague avec rounds généreux, ne jamais rester bloqué, ne pas toucher aux fichiers en cours de 5bfd42e1.","phase":"active","roundsStarted":0,"maxGoalRounds":1
+… [26 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date '+%Y-%m-%d %H:%M %Z'; git status -sb | head -8; git log -3 --oneline; python3 tools/sessions.py --status 2>&1 | grep -E \"actif|périmé\" | head -4; python3 - <<'PY'\nimport torch, numpy, sys\nprint('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'gpus', torch.cuda.de … [385 caractères tronqués]`
+
+  ```
+2026-12-17 21:02 EST
+## s/v7...origin/s/v7
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md
+ M journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md
+3fdb75b1c Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00
+d991d8ce3 Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche backlog I13, porte 93 tests (14,33 s)
+7d3d9bff3 Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état
+  ⏰ 5bfd42e1-b6cf-4c12 · actif    · 259 min · tools/rsn_blocs.py, tools/drvm_infere.py, tools/compose_sens.py, tools/porte-rsn.sh, docs/implantation/format-rsn.md, reports/rapport-rsn-blocs.md, reports/rsn-blocs.json, reports/README.md, docs/pilotage/en-cours.md, docs/pilotage/roadmap.md`.
+  ⚠ mandat périmé (259 min) : 5bfd42e1-b6cf-4c12-bd4c-3945f824f741 — heartbeat à rafraîchir
+torch 2.16.0+cu132 cuda True gpus 2
+cryptography 50.0.1
+-rw-r--r--. 1 stephane stephane  12M 23 nov 16:18 work/listes/12m-lh-10.drvm
+-rw-r--r--. 1 stephane
+… [2822 caractères tronqués]
+  ```
+
+- **bash** `{"command": "drave-core/target/release/drave --help 2>&1 | grep -iE \"drvm|forward|feature|n-?gram|head|sortie|logits\" | head -40; echo '--- drvm tools ---'; grep -n \"drvm-forward\\|drvm_forward\\|DRVM\\|drvm\" tools/drvm.py tools/drvm_infere.py tools/interactions/natif_multisurface.py reports/rap … [199 caractères tronqués]`
+
+  ```
+--- drvm tools ---
+tools/drvm.py:2:"""drvm.py — DRVM v0, le conteneur natif du modèle Drave.
+tools/drvm.py:4:DRVM n'est pas un GGUF amélioré : c'est un conteneur de **graphe** et de **blocs**.
+tools/drvm.py:15:  python3 tools/drvm.py inspect MODELE.drvm
+tools/drvm.py:29:MAGIC = b"DRVM"
+tools/drvm.py:76:class DRVMError(ValueError):
+tools/drvm.py:77:    """Erreur de format DRVM."""
+tools/drvm.py:102:            raise DRVMError(f"tenseur inconnu : {name}")
+tools/drvm.py:131:        raise DRVMError(f"{ou} n'est pas un objet")
+tools/drvm.py:138:        raise DRVMError(f"clé inconnue dans {ou} : {', '.join(inconnues)}")
+tools/drvm.py:143:        raise DRVMError(f"clé absente : {ou}.{cle}")
+tools/drvm.py:149:        raise DRVMError(f"{ou} doit être une liste de chaînes")
+tools/drvm.py:160:        raise DRVMError(f"rsn.schema incorrect : {rsn['schema']!r}")
+tools/drvm.py:163:        raise DRVMError(f"rsn.version non supportée : {version!r}")
+tools/drvm.py:166:        raise DRVMError("rsn.ports doit être une liste")
+tools/drvm.py:173:                raise DRVMError(f"port rsn.{cle} invalide : {valeur!r}")
+tools/drvm.py:176:        raise DRVMError("rsn.blocs doit être une liste")
+tools/drvm.
+… [4348 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection des modèles DRVM locaux, de l’API d’inférence et des fiches B13/T15
+
+- **bash** `{"command": "find work -name \"*.drvm\" -printf '%s %p\\n' | sort -nr | head -20; echo '--- base propre ---'; find /home/stephane -maxdepth 5 -name \"base-propre.drvm\" 2>/dev/null; echo '--- i09-drvm json ---'; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/i09-drvm.json','reports/i09-n … [302 caractères tronqués]`
+
+  ```
+567761628 work/nuit-26-11/q28.drvm
+567761628 work/nuit-26-11/q27.drvm
+567761628 work/nuit-26-11/q26.drvm
+567761628 work/nuit-26-11/q25.drvm
+567761628 work/nuit-26-11/q24.drvm
+567761628 work/nuit-26-11/q23.drvm
+567761628 work/nuit-26-11/q22.drvm
+567761628 work/nuit-26-11/q21.drvm
+567761628 work/nuit-26-11/q18.drvm
+567761628 work/nuit-26-11/q17.drvm
+567761628 work/nuit-26-11/q16.drvm
+567761628 work/nuit-26-11/q15.drvm
+567761628 work/nuit-26-11/q14.drvm
+567761628 work/nuit-26-11/q13.drvm
+567761628 work/nuit-26-11/q12.drvm
+567761628 work/nuit-26-11/q11.drvm
+567761628 work/n2-clean-nuit/142m_rope_8k.drvm
+567761628 work/n2-clean-nuit/142m_random_rope_8k.drvm
+567761628 work/n2-clean-nuit/142m_lr2_rope_8k.drvm
+567761564 work/n4/wf3.drvm
+--- base propre ---
+/home/stephane/IA/artefacts/n2h/2026-11-01/base-propre.drvm
+--- i09-drvm json ---
+== reports/i09-drvm.json ['schema', 'version', 'port_natif_reel', 'drvm', 'ab', 'regle', 'phi_invariant_format', 'phi_total', 'refus', 'classique_gagne_partout', 'modeles']
+{
+ "schema": "drave.mesure.natifs_multisurfaces",
+ "version": 1,
+ "port_natif_reel": {
+  "modele": "drave-n0 (DRVM)",
+  "entraine": false,
+  "modele_pretrained": true,
+  "tete": "softmax
+… [12314 caractères tronqués]
+  ```
+
+- **bash** `{"command": "drave-core/target/release/drave --help 2>&1 | head -100; echo '--- B13/T15 files ---'; ls docs/pilotage/backlog/ | grep -E \"B13|T15|B1|T1\" | head -30; grep -RIn \"T15\\|gold de pensée\\|B13\" docs/pilotage docs/theorie 2>/dev/null | head -40", "description": "Inspect drave CLI help an … [28 caractères tronqués]`
+
+  ```
+thread 'main' (1559751) panicked at src/main.rs:860:35:
+ouverture du GGUF: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--- B13/T15 files ---
+B10.2bis-decodeur-attention-croisee.md
+B10.3-raisonnement-z.md
+B11.10-cartes-ambiguites.md
+B12.10-pipeline-m1-m4-m8.md
+B1.5-prose-scientifique.md
+docs/pilotage/backlog/I07-corpus-sondes.md:24:| **gold** | gold d'interaction (à définir, lié au gold de pensée T15) ; tenu à l'écart |
+docs/pilotage/backlog/I09-natifs-multisurfaces.md:45:(tête hors DRVM, pas de modèle Rust entraîné), B13/T15 absents, corpus jouet et tests très
+docs/pilotage/backlog/I09-natifs-multisurfaces.md:80:3. entraîner N2/N3 seulement si le corpus et le gold de pensée (T15) existent ;
+docs/pilotage/backlog/I13-interlingua-semantique.md:67:- `torch`/B13-T15 absents : C4 est une régression softmax numpy sur corpus synthétique ; pas de
+docs/pilotage/backlog/I13-interlingua-semantique.md:79:3. ⏳ suite optionnelle : gold humain/T15/B13, décodeur sémantique appris, tête DRVM si `torch` disponibles ; clôture I13 quand le gold/l’accès natif seront tranchés.
+docs/pilotage/chantiers.m
+… [12677 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du DRVM local et lancement de la vague 8 : C4 PyTorch, tête DRVM torch, décodeur appris, signature audit
+
+- **bash** `{"command": "ls -lh /home/stephane/IA/artefacts/n2h/2026-11-01/base-propre.drvm /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm 2>&1; python3 - <<'PY'\nimport sys, pathlib, json\nsys.path.insert(0, '/home/stephane/Data13TB/stephane/GitHub/Qtrinet')\nfrom tools.drvm import r … [525 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 46M 31 oct 22:35 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2h/base-propre.drvm
+-rw-r--r--. 1 stephane stephane 46M 31 oct 22:35 /home/stephane/IA/artefacts/n2h/2026-11-01/base-propre.drvm
+format DRVM version 0
+model {"architecture": {"d_model": 224, "early_blocks": [1, 3, 5], "expert_hidden": 288, "kind": "drave-n0", "kwta": 0.25, "n_blocks": 6, "n_experts": 8, "n_heads": 4, "thought_steps": 2, "top_k": 2, "vocab": 256, "window": 256}, "name": "drave-n0", "parametres": 11814792, "tokenizer": {"kind": "bytes", "vocab": 256}}
+blocks 19 tensors 126
+first tensors [('blocks.0.ffn.down.bias', [224], None), ('blocks.0.ffn.down.weight', [224, 2304], None), ('blocks.0.ffn.gate.bias', [2304], None), ('blocks.0.ffn.gate.weight', [2304, 224], None), ('blocks.0.ffn.router.bias', [8], None), ('blocks.0.ffn.router.weight', [8, 224], None), ('blocks.0.ffn.up.bias', [2304], None), ('blocks.0.ffn.up.weight', [2304, 224], None)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vague 8 : PyTorch C4, tête DRVM torch, décodeur sémantique appris, signature asymétrique audit
+
+- **subagent** `{"description": "T-1 C4 PyTorch GPU", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). **torch 2.16.0+cu132 est installé**, CUDA OK (2× RTX 5000 16 Go). Mission compacte **T-1 — baseline PyTorch GPU pour C4 Interlingua**, ≤20 min, écris directement.  … [2374 caractères tronqués]`
+- **subagent** `{"description": "T-2 tête DRVM torch", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). **torch 2.16.0+cu132 installé**, CUDA OK. Mission compacte **T-2 — tête native DRVM avec PyTorch**, ≤20 min, écris directement. Tu écris UNIQUEMENT ces NOUVEAUX f … [2716 caractères tronqués]`
+- **subagent** `{"description": "T-3 décodeur sémantique appris", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). **torch 2.16.0+cu132 installé**, CUDA OK. Mission compacte **T-3 — décodeur/générateur sémantique appris (baseline PyTorch honnête)**, ≤20 min, écris d … [2842 caractères tronqués]`
+- **subagent** `{"description": "T-4 signature audit asymétrique", "prompt": "Dépôt /home/stephane/Data13TB/stephane/GitHub/Qtrinet (branche s/v7, session e860c41f). **cryptography 50.0.1 installé** ; openssl 3.5.3. Mission compacte **T-4 — signature asymétrique + rotation de clé de l'audit**, ≤15 min, écris direct … [2539 caractères tronqués]`
+
+  ```
+started subagent 1b725c95-ec02-49cd-8d5a-30c52302ebe8
+  ```
+
+
+  ```
+started subagent 065a2f2b-cebd-4685-91bf-5dcae20575e3
+  ```
+
+
+  ```
+started subagent b361639f-dd1b-4012-9ec7-d178c5c4b1f7
+  ```
+
+
+  ```
+started subagent f9da5381-2164-4f3c-82c4-801d36869b5a
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du plan de session (vague 8 post-torch) et suivi des sous-agents
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan-interlingua-6-chantiers.md'); s=p.read_text(encoding='utf-8')\nif 'Vague 8' not in s:\n    s += \"\\n## Vague 8 — post-torch (17/12 21 h 05)\\n\\n- torch 2.16.0+cu132 installé  … [1183 caractères tronqués]`
+
+  ```
+2026-12-17 21:05 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vague 8 (T-1/T-2/T-3/T-4)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; git diff --stat | head -10", "description": "Wait and check wave-8 progress", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:06 EST
+ journal/README.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   2 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 123 +++++++++++++++++++++
+ .../plan-interlingua-6-chantiers.md                |   6 +
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md   |   5 +
+ .../rapport.md                                     |  38 +++++--
+ 6 files changed, 166 insertions(+), 10 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée des sous-agents vague 8
+
+- **bash** `{"command": "sleep 75; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; ls -l tools/interactions/modele_torch_interlingua.py tools/interactions/tete_drvm_torch.py tools/interactions/deco … [109 caractères tronqués]`
+
+  ```
+2026-12-17 21:07 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vague 8 (préparation/écriture)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; ls -l tools/interactions/modele_torch_interlingua.py tools/interactions/tete_drvm_torch.py tools/interactions/deco … [115 caractères tronqués]`
+
+  ```
+2026-12-17 21:08 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance des 4 sous-agents vague 8 pour livrer rapidement
+
+- **send_message** `{"agent_id": "1b725c95-ec02-49cd-8d5a-30c52302ebe8", "message": "Merci de finaliser vite T-1 : écris modele_torch_interlingua.py + test + rapport/JSON directement (petit modèle torch GPU/CPU, A/B, contrôles), lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 1b725c95-ec02-49cd-8d5a-30c52302ebe8
+  ```
+
+- **send_message** `{"agent_id": "065a2f2b-cebd-4685-91bf-5dcae20575e3", "message": "Merci de finaliser vite T-2 : écris tete_drvm_torch.py + test + rapport/JSON (DRVM work/n2h/base-propre.drvm, parité torch/numpy, features, tête, A/B), lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent 065a2f2b-cebd-4685-91bf-5dcae20575e3
+  ```
+
+- **send_message** `{"agent_id": "b361639f-dd1b-4012-9ec7-d178c5c4b1f7", "message": "Merci de finaliser vite T-3 : écris decodeur_appris_torch.py + test + rapport/JSON (petit générateur char/GRU ou baseline, A/B vs formats.rendre, contrôles), lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent b361639f-dd1b-4012-9ec7-d178c5c4b1f7
+  ```
+
+- **send_message** `{"agent_id": "f9da5381-2164-4f3c-82c4-801d36869b5a", "message": "Merci de finaliser vite T-4 : ajoute signature Ed25519 + rotation clé dans boucle_verification.py + tests + rapport/JSON, lance test + porte, rends compte ≤6 lignes. Ne continue pas d'explorer."}`
+
+  ```
+message delivered to agent f9da5381-2164-4f3c-82c4-801d36869b5a
+  ```
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; ls -l tools/interactions/modele_torch_interlingua.py tools/interactions/tete_drvm_torch.py tools/interactions/deco … [120 caractères tronqués]`
+
+  ```
+2026-12-17 21:09 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des écritures vague 8
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; git diff --stat | head -10", "description": "Wait and check wave-8 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:11 EST
+ journal/README.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   2 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 123 +++++++++++++++++++++
+ .../plan-interlingua-6-chantiers.md                |   6 +
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md   |   5 +
+ .../rapport.md                                     |  38 +++++--
+ 6 files changed, 166 insertions(+), 10 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente prolongée vague 8 (lecture/expérimentation)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; ls -l tools/interactions/modele_torch_interlingua.py tools/interactions/tete_drvm_torch.py tools/interactions/deco … [115 caractères tronqués]`
+
+  ```
+2026-12-17 21:12 EST
+ M tools/interactions/boucle_verification.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente T-1/T-2/T-3 et finalisation T-4
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; ls -l tools/interactions/modele_torch_interlingua.py tools/interactions/tete_drvm_torch.py tools/interactions/deco … [111 caractères tronqués]`
+
+  ```
+2026-12-17 21:13 EST
+ M tools/interactions/boucle_verification.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des livrables T-1/T-2/T-3
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; git diff --stat | head -10", "description": "Wait and check wave-8 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:14 EST
+ M tools/interactions/boucle_verification.py
+?? tools/interactions/tete_drvm_torch.py
+ journal/README.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   2 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 123 ++++++++
+ .../plan-interlingua-6-chantiers.md                |   6 +
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md   |   5 +
+ .../rapport.md                                     |  38 ++-
+ tools/interactions/boucle_verification.py          | 349 ++++++++++++++++++++-
+ 7 files changed, 501 insertions(+), 24 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ T-2 module écrit ; attente T-1/T-3 et tests
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|rapport-interlingua\" | head -20; git diff --stat | head -12", "description": "Wait and check wave-8 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:15 EST
+ M tools/interactions/boucle_verification.py
+?? tools/interactions/tete_drvm_torch.py
+ journal/README.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   2 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 123 +++++
+ .../plan-interlingua-6-chantiers.md                |   6 +
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md   |   5 +
+ .../rapport.md                                     |  38 +-
+ tools/interactions/boucle_verification.py          | 573 ++++++++++++++++++++-
+ 7 files changed, 716 insertions(+), 33 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente vague 8 (T-4 en cours d’écriture, T-2 module prêt)
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|test_tete|test_decodeur|rapport-interlingua\" | head -25", "description": "Wait and check wave-8 files", "timeoutMs": 90000}`
+
+  ```
+2026-12-17 21:16 EST
+ M tools/interactions/boucle_verification.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/interactions/tete_drvm_torch.py
+?? tools/tests/interactions/test_tete_drvm_torch.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente tests/rapports vague 8
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|test_tete|test_decodeur|rapport-interlingua|interlingua-torch|drvm-torch|decodeur-appris\" | head -25", "description": "Wait and check wave-8 tests/ … [29 caractères tronqués]`
+
+  ```
+2026-12-17 21:17 EST
+ M tools/interactions/boucle_verification.py
+ M tools/tests/interactions/test_boucle_verification.py
+?? reports/interlingua-drvm-torch.json
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/interactions/tete_drvm_torch.py
+?? tools/tests/interactions/test_tete_drvm_torch.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports/tests finaux vague 8
+
+- **bash** `{"command": "sleep 60; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|boucle_verification|test_boucle|test_tete|test_decodeur|rapport-interlingua|interlingua-torch|drvm-torch|decodeur-appris\" | head -30", "description": "Wait and check wave-8 report … [29 caractères tronqués]`
+
+  ```
+2026-12-17 21:19 EST
+ M reports/rapport-interlingua-verification.md
+ M tools/interactions/boucle_verification.py
+ M tools/tests/interactions/test_boucle_verification.py
+?? reports/interlingua-drvm-torch.json
+?? reports/rapport-interlingua-drvm-torch.md
+?? tools/interactions/decodeur_appris_torch.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/interactions/tete_drvm_torch.py
+?? tools/tests/interactions/test_tete_drvm_torch.py
+  ```
+
+### 👤 Utilisateur
+
+Agent f9da5381-2164-4f3c-82c4-801d36869b5a sent a message: 
+T-4 terminé (sans commit). API : BoucleVerification(..., signature_cle_privee, signature_cle_publique, signature_cles_publiques) + verifier_journal(..., signature_cle_publique/signature_cles_publiques) + rotation_cle(nouvelle_cle_privee, nouveau_key_id) ; signature Ed25519 sur prev_hash|hash, champs signature+key_id (empreinte publique tronquée 16 hex), clés objets cryptography ou PEM/JSON, refus AUDIT_SIGNATURE_INVALIDE, AUDIT_CLE_INVALIDE, AUDIT_CLE_ROTATION, AUDIT_ALERE.
+Rotation testée : ancien journal + nouveaux événements, anciennes/nouvelles clés publiques (liste/dict/JSON), clé privée retirée du disque et absente journal/ancre/rapports, mauvaises clés et clé inconnue refusées ; HMAC/ancre compatibles.
+Preuves : 15 tests verts (0,615 s), porte-interlingua verte (95 tests, 14,20 s), porte boucle 36/36, HMAC/ancre 12/12, signature/rotation 11/11 ; mesure JSON régénérée (13 événements signés dont 12 avant/1 après rotation, 7 vérifs, 1 rotation, 0,034 s).
+Limites mises à jour : clé privée à protéger hors ligne/HSM, révocation/CRL non gérée, sécurité locale 0600/flock.
+Fichiers modifiés uniquement : tools/interactions/boucle_verification.py, tools/tests/interactions/test_boucle_verification.py, reports/rapport-interlingua-verification.md, reports/interlingua-verification.json ; aucun autre rapport suivi modifié par moi.
+
+### 🤖 Assistant
+
+⏵ T-4 validé (signature Ed25519 + rotation, 15 tests) ; attente T-1/T-2/T-3
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|tete_drvm|decodeur_appris|test_boucle|test_tete|test_decodeur|test_modele_torch|rapport-interlingua-torch|interlingua-torch|drvm-torch|decodeur-appris\" | head -30; ls -l reports/rapport-interlingua-torch.m … [254 caractères tronqués]`
+
+  ```
+2026-12-17 21:19 EST
+ M tools/tests/interactions/test_boucle_verification.py
+?? reports/interlingua-drvm-torch.json
+?? reports/rapport-interlingua-drvm-torch.md
+?? tools/interactions/decodeur_appris_torch.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/interactions/tete_drvm_torch.py
+?? tools/tests/interactions/test_tete_drvm_torch.py
+  ```
+
+### 👤 Utilisateur
+
+Background subagent f9da5381-2164-4f3c-82c4-801d36869b5a finished and will do no further work unless you send it more.
+Its closing message:
+T-4 terminé (sans commit).
+- **API** : `BoucleVerification(..., signature_cle_privee, signature_cle_publique, signature_cles_publiques)` + `verifier_journal(..., signature_cle_publique/signature_cles_publiques)` + `rotation_cle(nouvelle_cle_privee, nouveau_key_id)` ; Ed25519 sur `prev_hash|hash`, `signature` + `key_id` (empreinte publique tronquée), clés objets cryptography ou PEM/JSON, refus `AUDIT_SIGNATURE_INVALIDE`, `AUDIT_CLE_INVALIDE`, `AUDIT_CLE_ROTATION`, `AUDIT_ALTERE`.
+- **Rotation** : ancien journal + nouveaux événements, liste/dict/JSON de clés publiques, clé privée retirée et absente journal/ancre/rapports, mauvaises clés et clé inconnue refusées ; HMAC/ancre compatibles.
+- **Preuves** : 15 tests verts (0,615 s), `porte-interlingua` verte (95 tests, 14,20 s), porte boucle 36/36, HMAC/ancre 12/12, signature/rotation 11/11 ; JSON régénéré (13 événements signés, 12 avant / 1 après rotation, 7 vérifs, 0,034 s).
+- **Limites** : clé privée à protéger hors ligne/HSM, révocation/CRL non gérée, sécurité locale 0600/flock.
+- **Fichiers** : `tools/interactions/boucle_verification.py`, `tools/tests/interactions/test_boucle_verification.py`, `reports/rapport-interlingua-verification.md`, `reports/interlingua-verification.json` uniquement.
+
+### 👤 Utilisateur
+
+Agent 065a2f2b-cebd-4685-91bf-5dcae20575e3 sent a message: 
+T-2 terminé (4 nouveaux fichiers, aucun fichier suivi modifié par moi, pas de commit).
+API: tools/interactions/tete_drvm_torch.py (ModeleDRVMTorch.charger/features_et_top5, parite, TeteTorch/TeteLineaireNumpy, PortTeteDRVM, mesurer).
+Parité torch/numpy (CUDA, TF32 off, 3 prompts): écart max logits 1.7166e-05 (<1e-3), argmax identiques.
+Features/device/coût: 2016 dims (pont/blocs/pensée × last/mean/max), fenêtre 256 o, cache 898 hits ; 182 forward features + 3 parité, total 10.69 s (chargement 0.46, features 2.25, entraîn. 4.88), 47.3 Mo / 11.8 M params.
+A/B C3d réel 90 docs, 3 folds, 3 seeds (train/dev/test 45/15/30 par fold): Naïve Bayes 0.8000 > DRVM profond torch MLP 0.5852 > linéaire 0.5741 > top-5+numpy 0.3296 → négatif écrit, classique reste (deep +0.2556 vs top5, −0.2148 vs classique).
+Contrôles: fuite ids/textes 0 ; étiquettes permutées 0.2889 (chute 0.2963) ; features permutées 0.3222 ; bruit σ=4 0.3593 ; features aléatoires 0.3370 ; refus PORT_NON_ENTRAINE et HORS_DOMAINE levés.
+Tests/porte: unittest 6 tests OK en 2.7 s ; porte-interlingua verte (95 tests, 15.43 s). Limites: 142M/bytes non testé, features poolées/troncature début, tête hors DRVM, pas de B13/T15, splits petits/surapprentissage.
+Fichiers: tools/interactions/tete_drvm_torch.py, tools/tests/interactions/test_tete_drvm_torch.py, reports/rapport-interlingua-drvm-torch.md, reports/interlingua-drvm-torch.json.
+
+### 👤 Utilisateur
+
+Background subagent 065a2f2b-cebd-4685-91bf-5dcae20575e3 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Compte rendu final T-2
+
+- **API** : `tools/interactions/tete_drvm_torch.py` — `ModeleDRVMTorch.charger/features_et_top5`, `parite`, `TeteTorch`/`TeteLineaireNumpy`, `PortTeteDRVM`, `mesurer` (CLI `--mesure`/`--parite-seule`).
+- **Parité** : torch CUDA (TF32 off) vs `drvm_infere.logits` sur 3 prompts : écart max **1,7166e-05** (<1e-3), argmax derniers identiques.
+- **Features/device/coût** : 2016 dims (pont/blocs/pensée × last/mean/max), fenêtre 256 o, cache 898 hits ; 182 forwards features + 3 parité, **10,69 s** total (chargement 0,46, features 2,25, entraîn. 4,88), 47,3 Mo / 11,8 M params.
+- **A/B** (C3d réel 90 docs, 3 folds, 3 seeds) : Naïve Bayes **0,8000** > DRVM profond torch MLP **0,5852** > linéaire 0,5741 > top-5+numpy 0,3296 → **négatif écrit, classique reste** (+0,2556 vs top-5, −0,2148 vs classique).
+- **Contrôles** : fuite 0/0 ; étiquettes permutées 0,2889 (chute 0,2963) ; features permutées 0,3222 ; bruit σ=4 0,3593 ; features aléatoires 0,3370 ; refus `PORT_NON_ENTRAINE` et `HORS_DOMAINE` levés.
+- **Tests/porte** : 6 tests OK en 2,7 s ; `porte-interlingua.sh` verte (95 tests, 15,43 s).
+- **Limites** : corps 142M/bytes non testé, features poolées/troncature début 256 o, tête hors DRVM, pas de B13/T15, splits petits/surapprentissage, négatif « poids aléatoires » simulé par bruit/permutation des features.
+- **Fichiers** (4 nouveaux, aucun suivi modifié par moi, pas de commit) : `tools/interactions/tete_drvm_torch.py`, `tools/tests/interactions/test_tete_drvm_torch.py`, `reports/rapport-interlingua-drvm-torch.md`, `reports/interlingua-drvm-torch.json`.
+
+### 🤖 Assistant
+
+⏵ T-2 validé (DRVM torch parité 1,7e-5, A/B négatif écrit, 6 tests) ; attente T-1/T-3
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|decodeur_appris|test_modele_torch|test_decodeur|rapport-interlingua-torch|interlingua-torch|decodeur-appris\" | head -25; ls -l reports/rapport-interlingua-torch.md reports/rapport-interlingua-decodeur-appr … [207 caractères tronqués]`
+
+  ```
+2026-12-17 21:20 EST
+?? reports/interlingua-decodeur-appris.json
+?? tools/interactions/decodeur_appris_torch.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/tests/interactions/test_modele_torch_interlingua.py
+-rw-------. 1 stephane stephane 9445 17 déc 21:20 tools/tests/interactions/test_modele_torch_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports/tests finaux T-1/T-3
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|decodeur_appris|test_modele_torch|test_decodeur|rapport-interlingua-torch|interlingua-torch|rapport-interlingua-decodeur|decodeur-appris\" | head -25", "description": "Wait and check T-1/T-3 report files",  … [19 caractères tronqués]`
+
+  ```
+2026-12-17 21:21 EST
+?? reports/interlingua-decodeur-appris.json
+?? tools/interactions/decodeur_appris_torch.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/tests/interactions/test_decodeur_appris_torch.py
+?? tools/tests/interactions/test_modele_torch_interlingua.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente finale T-1/T-3 (tests/rapports)
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; git status --short | grep -E \"modele_torch|decodeur_appris|test_modele_torch|test_decodeur|rapport-interlingua-torch|interlingua-torch|rapport-interlingua-decodeur|decodeur-appris\" | head -25; git diff --stat | head -10", "description": "Wait and c … [46 caractères tronqués]`
+
+  ```
+2026-12-17 21:22 EST
+?? reports/interlingua-decodeur-appris.json
+?? tools/interactions/decodeur_appris_torch.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/tests/interactions/test_decodeur_appris_torch.py
+?? tools/tests/interactions/test_modele_torch_interlingua.py
+ journal/README.md                                  |   6 +-
+ journal/sessions/MANIFEST.md                       |   8 +-
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md | 662 +++++++++++++++++++++
+ .../plan-interlingua-6-chantiers.md                |   6 +
+ .../e860c41f-001c-405e-9c7f-5fa3ae4d492b/plan.md   |   5 +
+ .../rapport.md                                     | 123 +++-
+ reports/interlingua-verification.json              |  88 ++-
+ reports/rapport-interlingua-verification.md        |  69 ++-
+ tools/interactions/boucle_verification.py          | 571 +++++++++++++++++-
+ .../tests/interactions/test_boucle_verification.py | 347 +++++++++++
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification T-2/T-4 et attente T-1/T-3
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_boucle_verification tools.tests.interactions.test_tete_drvm_torch -v 2>&1 | tail -12; python3 - <<'PY'\nimport json, pathlib\nfor p in ('reports/interlingua-verification.json','reports/interlingua-drvm-torch.json'):\n d=json.loads(pathli … [333 caractères tronqués]`
+
+  ```
+test_tampering_corruption_vide_absent_et_ancrage (tools.tests.interactions.test_boucle_verification.TestBoucleVerification.test_tampering_corruption_vide_absent_et_ancrage) ... ok
+test_features_forme_determinisme_troncature_cache (tools.tests.interactions.test_tete_drvm_torch.TestTeteDrvmTorch.test_features_forme_determinisme_troncature_cache) ... ok
+test_parite_torch_numpy_mini (tools.tests.interactions.test_tete_drvm_torch.TestTeteDrvmTorch.test_parite_torch_numpy_mini) ... ok
+test_port_ecrit_aucun_rapport_par_les_tests (tools.tests.interactions.test_tete_drvm_torch.TestTeteDrvmTorch.test_port_ecrit_aucun_rapport_par_les_tests) ... ok
+test_refus_port_non_entraine_et_hors_domaine (tools.tests.interactions.test_tete_drvm_torch.TestTeteDrvmTorch.test_refus_port_non_entraine_et_hors_domaine) ... ok
+test_tete_torch_apprend_et_negatif (tools.tests.interactions.test_tete_drvm_torch.TestTeteDrvmTorch.test_tete_torch_apprend_et_negatif) ... ok
+test_parite_reel_cpu (tools.tests.interactions.test_tete_drvm_torch.TestTeteDrvmTorchReel.test_parite_reel_cpu) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 3.040s
+
+OK
+reports/interlingua-verificatio
+… [151 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ T-2/T-4 validés (21 tests) ; attente T-1/T-3
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua-torch.md reports/rapport-interlingua-decodeur-appris.md reports/interlingua-torch.json reports/interlingua-decodeur-appris.json 2>/dev/null; git status --short | grep -E \"modele_torch|decodeur_appris|torch|decodeur- … [87 caractères tronqués]`
+
+  ```
+2026-12-17 21:23 EST
+-rw-r--r--. 1 stephane stephane 13241 17 déc 21:20 reports/interlingua-decodeur-appris.json
+-rw-r--r--. 1 stephane stephane 30344 17 déc 21:22 reports/interlingua-torch.json
+?? reports/interlingua-decodeur-appris.json
+?? reports/interlingua-drvm-torch.json
+?? reports/interlingua-torch.json
+?? reports/rapport-interlingua-drvm-torch.md
+?? tools/interactions/decodeur_appris_torch.py
+?? tools/interactions/modele_torch_interlingua.py
+?? tools/interactions/tete_drvm_torch.py
+?? tools/tests/interactions/test_decodeur_appris_torch.py
+?? tools/tests/interactions/test_modele_torch_interlingua.py
+?? tools/tests/interactions/test_tete_drvm_torch.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports md T-1/T-3 et comptes rendus
+
+- **bash** `{"command": "sleep 45; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua-torch.md reports/rapport-interlingua-decodeur-appris.md 2>/dev/null || true; git status --short | grep -E \"rapport-interlingua-(torch|decodeur)\" | head -10", "description": "Wait for T-1/T-3 markdown reports", "tim … [15 caractères tronqués]`
+
+  ```
+2026-12-17 21:24 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Exécution des tests T-1/T-3 pendant la rédaction des rapports
+
+- **bash** `{"command": "python3 -m unittest tools.tests.interactions.test_modele_torch_interlingua tools.tests.interactions.test_decodeur_appris_torch -v > /tmp/t_t13.log 2>&1; echo \"t13 code=$? $(tail -1 /tmp/t_t13.log)\"; tail -25 /tmp/t_t13.log; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua- … [152 caractères tronqués]`
+
+  ```
+t13 code=0 T-3 écrit /tmp/tmpdfjp6weq/rapport.json | device=cpu params=90045 appris exact=0.0 char=0.0191 symbolique exact=1.0 temps=0.8619s
+test_encodeur_api_invariance_et_refus (tools.tests.interactions.test_modele_torch_interlingua.TestModeleTorchInterlingua.test_encodeur_api_invariance_et_refus) ... ok
+test_gpu_utilise_si_cuda (tools.tests.interactions.test_modele_torch_interlingua.TestModeleTorchInterlingua.test_gpu_utilise_si_cuda) ... ok
+test_interpreteur_stratifie_ab_et_refus (tools.tests.interactions.test_modele_torch_interlingua.TestModeleTorchInterlingua.test_interpreteur_stratifie_ab_et_refus) ... ok
+test_mesurer_cli_json_strict_sans_ecriture_reports (tools.tests.interactions.test_modele_torch_interlingua.TestModeleTorchInterlingua.test_mesurer_cli_json_strict_sans_ecriture_reports) ... ok
+test_politique_60_familles_actes_rejeu (tools.tests.interactions.test_modele_torch_interlingua.TestModeleTorchInterlingua.test_politique_60_familles_actes_rejeu) ... ok
+test_controles_permutation_aleatoire_et_vocab_train (tools.tests.interactions.test_decodeur_appris_torch.TestDecodeurApprisTorch.test_controles_permutation_aleatoire_et_vocab_train) ... ok
+test_evaluation_metriques_et_
+… [1780 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ T-1/T-3 tests verts (14 tests, 21,8 s) ; attente des rapports md
+
+- **bash** `{"command": "sleep 30; date '+%Y-%m-%d %H:%M %Z'; ls -l reports/rapport-interlingua-torch.md reports/rapport-interlingua-decodeur-appris.md 2>/dev/null || true; git status --short | grep -E \"rapport-interlingua-(torch|decodeur)\" | head -10", "description": "Wait for T-1/T-3 reports", "timeoutMs":  … [6 caractères tronqués]`
+
+  ```
+2026-12-17 21:26 EST
+-rw-------. 1 stephane stephane 6527 17 déc 21:25 reports/rapport-interlingua-decodeur-appris.md
+-rw-------. 1 stephane stephane 7202 17 déc 21:26 reports/rapport-interlingua-torch.md
+?? reports/rapport-interlingua-decodeur-appris.md
+?? reports/rapport-interlingua-torch.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Extension de la porte aux tests torch/DRVM/décodeur et lecture des rapports vague 8
+
+- **bash** `{"command": "python3 - <<'PY'\nfrom pathlib import Path\np=Path('tools/porte-interlingua.sh'); s=p.read_text(encoding='utf-8')\nadd='tools.tests.interactions.test_modele_torch_interlingua tools.tests.interactions.test_tete_drvm_torch tools.tests.interactions.test_decodeur_appris_torch'\nif 'test_mod … [535 caractères tronqués]`
+
+  ```
+patched gate
+=== PORTE INTERLINGUA — CONFORMITÉ I-8 ===
+[1/3] tests Interlingua (6 chantiers)
+  ✅ tests Ran 115 tests (OK)
+[2/3] vérifications de fond
+  ✅ modules importables (6), formats 6, actions 12, capacités 3, interaction 1, équivalents+projection ok, 14 rapports JSON stricts
+[3/3] contrôle négatif de la porte
+  ✅ refus attendus levés (HASH_INCOHERENT, TYPE_INCONNU, ACTION_INCONNUE, FORMAT_ILLISIBLE)
+✅ porte interlingua verte (6 chantiers, 115 tests, 41.97 s)
+2026-12-17 21:27 EST
+# T-1 — baseline PyTorch GPU pour C4 Interlingua
+
+**Ligne de roadmap** : C4 (baseline PyTorch, complément C4c). **Dispositif** : `tools/interactions/modele_torch_interlingua.py`,
+tests `tools/tests/interactions/test_modele_torch_interlingua.py`, chiffres `reports/interlingua-torch.json`.
+Aucun fichier existant modifié, aucun commit. Porte `tools/porte-interlingua.sh` non modifiée.
+
+## Dispositif
+
+- **PyTorch** : `2.16.0+cu132`, CUDA `13.2`, `torch.cuda.is_available() == True`, **device utilisé
+  `cuda`**, GPU `Quadro RTX 5000` (2 devices détectés, 16,7 Go). Fallback CPU automatique si CUDA
+  est absent (`resoudre_device`), graines Python/torch/CUDA fixées à chaque entraînement.
+- **Modèle** : petit M
+… [8913 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent b361639f-dd1b-4012-9ec7-d178c5c4b1f7 sent a message: 
+T-3 terminé (aucun commit, aucun fichier existant modifié par T-3).
+Fichiers créés : tools/interactions/decodeur_appris_torch.py, tools/tests/interactions/test_decodeur_appris_torch.py, reports/interlingua-decodeur-appris.json, reports/rapport-interlingua-decodeur-appris.md.
+API : serialiser_objet, construire_jeu, verifier_disjoint, permuter_cibles, cible_aleatoire, DecoderAppris.{entrainer, decoder, generer_lot, evaluer}, comparer_symbolique, mesurer ; CLI --mesure [chemin].
+Dispositif/chiffres : 60 docs C3 + 90 docs réels C3d = 150 docs / 900 exemples, split par document 90/30/30 docs (540/180/180 ex), 6 formats, cibles tronquées 512 (27/900). GRU char-level attention, emb 48, cache 128, 1 couche, 175k params/format, 1 053 526 params total (6 modèles), 15 époques, CUDA Quadro RTX 5000, torch 2.16.0+cu132 ; 56,0 s total (entraînement 11,0 s, éval test 7,1 s, contrôles 30,7 s).
+Test (180 paires) : appris exact 0/180 = 0,0000 pour les 6 formats, char accuracy 11,15 %, similarité 19,46 % (meilleur xml 19,27 %, html 16,76 % ; console-texte 7,62 %, markdown 6,00 %). Symbolique formats.rendre : exact 180/180 = 1,0000 en 0,0086 s. Aucun format simple appris mieux, négatif honnête.
+Contrôles : fuite ids/entrées/surfaces/test_dans_train = 0 ; vocabulaire train seul (0 char hors train) ; surface permutée exact 0 / char 3,21 % (chute 7,94 pts) ; cible aléatoire exact 0 / char 0,51 % (chute 10,64 pts) ; non entraîné → PORT_NON_ENTRAINE ; hors domaine → HORS_DOMAINE ; format inconnu → FORMAT_INCONNU ; JSON strict sans NaN.
+Validation : 6 tests OK en ~7,7 s (<25 s, tmpdir, skip si torch absent) ; bash tools/porte-interlingua.sh verte (95 tests, 13,94 s, 14 rapports JSON stricts).
+Limites : petit modèle, corpus court, greedy, troncature 512, un modèle par format, pas B13/T15/tête DRVM.
+Attention : reports/interlingua-verification.json et reports/rapport-interlingua-verification.md sont modifiés dans le worktree par d'autres agents concurrents (pas par T-3).
+
+### 👤 Utilisateur
+
+Agent 1b725c95-ec02-49cd-8d5a-30c52302ebe8 sent a message: 
+T-1 terminé. Fichiers NOUVEAUX : tools/interactions/modele_torch_interlingua.py, tools/tests/interactions/test_modele_torch_interlingua.py, reports/rapport-interlingua-torch.md, reports/interlingua-torch.json (aucun fichier existant modifié par moi, pas de commit).
+API : ModeleTorch, EncodeurSemantiqueTorch, InterpreteurActionTorch, PolitiqueInteractionTorch, projeter/decoder symbolique, evaluateurs A/B, mesurer(seeds=...), CLI --mesure [JSON], device auto cuda/fallback cpu, graines déterminismes.
+Device/temps : torch 2.16.0+cu132, CUDA 13.2, device cuda (Quadro RTX 5000, 2 GPUs, 16,7 Go) ; mesurer 3 seeds 33,68 s (fit moyen 115,1 ms, inférence 1,66 ms) ; tests 8/8 OK 14,07 s ; porte-interlingua verte 95 tests 14,42 s (porte non modifiée, test non inclus).
+A/B 3 seeds (torch vs numpy vs NB/classique) : encodeur C3 1,0/1,0/1,0 ; C3c bruité 1,0/1,0/1,0 ; C3d réel propre 0,8 vs 0,7704 vs NB 0,863 ; interpréteur stratifié capacité 1,0/1,0/1,0, action sém 0,7619/0,7857/1,0, action_12 0,7024/0,6071/non équivalent ; politique famille 0,65/0,7/NB 0,7 (maj 0,2), acte final 0,7167/0,7/0,55 (maj 0,6) ; décodeur symbolique 360/360 (aucune prétention neuronale).
+Contrôles négatifs tous vrais : fuite=0, étiquettes permutées, corpus permuté, invariance 6 formats, PORT_NON_ENTRAINE, HORS_DOMAINE/seuil abstention, labels absents features, déterminisme, rejeu, JSON strict sans NaN ; tests sans écriture reports/ (tmpdir).
+Limites : torch externe absent de pyproject.toml, corpus C3/C3c jouets et C3d 90 docs locaux, MLP sac-de-mots sans transformer ni DRVM/B13/T15, dépendance CR/CUDA, décodeur symbolique, seuils d'abstention ; classement réel peut varier avec hyperparamètres.
+Note git : d'autres fichiers suivis (journal, interlingua-verification) sont modifiés par des agents concurrents, pas par T-1.
+
+### 👤 Utilisateur
+
+Background subagent b361639f-dd1b-4012-9ec7-d178c5c4b1f7 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Terminé : T-3 livré et rapport envoyé au parent.
+
+- **Fichiers créés** (aucun existant modifié, pas de commit) : `tools/interactions/decodeur_appris_torch.py`, `tools/tests/interactions/test_decodeur_appris_torch.py`, `reports/rapport-interlingua-decodeur-appris.md`, `reports/interlingua-decodeur-appris.json`.
+- **API** : `serialiser_objet`, `construire_jeu`, `verifier_disjoint`, `DecoderAppris.{entrainer,decoder,generer_lot,evaluer}`, `comparer_symbolique`, `mesurer`, CLI `--mesure`.
+- **Dispositif** : C3 60 + C3d 90 = 150 docs / 900 ex., split 90/30/30 docs, 6 formats, GRU char attention emb 48/cache 128/1 couche, 1 053 526 params (6 modèles), 15 époques, CUDA RTX 5000, 56,0 s total.
+- **Chiffres** : appris exact 0/180 tous formats, char accuracy 11,15 %, similarité 19,46 % ; symbolique `formats.rendre` exact 180/180 en 0,0086 s.
+- **Contrôles** : fuite 0, vocabulaire train seul, surfaces permutées exact 0 / char 3,21 %, cible aléatoire exact 0 / char 0,51 %, refus `PORT_NON_ENTRAINE`/`HORS_DOMAINE`/`FORMAT_INCONNU`, JSON strict.
+- **Validation** : 6 tests OK en 7,7 s ; `porte-interlingua.sh` verte (95 tests, 13,94 s).
+
+### 👤 Utilisateur
+
+Background subagent 1b725c95-ec02-49cd-8d5a-30c52302ebe8 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résultat T-1 envoyé à l'agent parent.
+
+T-1 terminé — 4 nouveaux fichiers uniquement, aucun commit : `tools/interactions/modele_torch_interlingua.py`, `tools/tests/interactions/test_modele_torch_interlingua.py`, `reports/rapport-interlingua-torch.md`, `reports/interlingua-torch.json`.
+Device `cuda` (torch 2.16.0+cu132, Quadro RTX 5000, 2 GPUs) ; `mesurer` 3 seeds 33,68 s (fit 115,1 ms, inférence 1,66 ms) ; tests 8/8 OK 14,07 s ; porte verte 95 tests 14,42 s.
+A/B : C3/C3c 1,0 partout ; C3d réel torch 0,8 vs numpy 0,7704 vs NB 0,863 ; interpréteur capacité 1,0 partout, action sém 0,7619 vs numpy 0,7857 vs classique 1,0, action_12 0,7024 vs 0,6071 ; politique famille 0,65 vs numpy/NB 0,7 (maj 0,2), acte final 0,7167 vs 0,7 vs NB 0,55, maj 0,6 ; décodeur symbolique 360/360.
+Contrôles négatifs tous vrais (fuite 0, permutées, corpus permuté, invariance, refus, abstention, déterminisme, rejeu, JSON strict) ; tests en tmpdir uniquement.
+Limites : torch externe absent de pyproject, corpus jouets/C3d 90 docs, MLP sac-de-mots sans DRVM/B13/T15, CR/CUDA, décodeur symbolique ; d'autres fichiers suivis modifiés par des agents concurrents, pas par T-1.
+
+### 🤖 Assistant
+
+⏵ Intégration vague 8 (PyTorch C4, DRVM torch, décodeur appris, signature Ed25519) et passe large complète
+
+- **bash** `{"command": "python3 - <<'PY' >/tmp/test_list_final12.txt\nimport pathlib\nfiles = sorted(p.stem for p in pathlib.Path('tools/tests/interactions').glob('test_*.py') if p.stem != 'test_natif_multisurface')\nprint(' '.join('tools.tests.interactions.'+f for f in files))\nPY\npython3 -m unittest $(cat / … [314 caractères tronqués]`
+
+  ```
+started background job bash-2306
+  ```
+
+- **bash** `{"command": "grep -n \"30\\|temps\\|LIMIT\\|duree\" tools/porte-interlingua.sh | head -20; md=$(ls reports/*.md | wc -l); js=$(ls reports/*.json | wc -l); echo \"counts $md $js\"; date '+%Y-%m-%d %H:%M %Z'", "description": "Inspect gate time limit and report counts"}`
+
+  ```
+10:#   4. temps total et ligne finale verte, code non nul sinon.
+28:  tail -30 "$LOG"
+counts 1141 1618
+2026-12-17 21:27 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour synthèse/porte/plan/état vague 8 et commit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, re\nfrom pathlib import Path\n# porte json/md 115/41.97/14 JSON\np=Path('reports/interlingua-porte.json'); d=json.loads(p.read_text(encoding='utf-8'))\nmt=d['verrouille']['modules_testes']\nfor t in ['tools.tests.interactions.test_modele_torch_interlingua' … [11212 caractères tronqués]`

@@ -17,6 +17,7 @@ Usage :
 from __future__ import annotations
 
 import argparse
+import base64
 import copy
 import fcntl
 import hashlib
@@ -34,6 +35,12 @@ from typing import Any
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 if str(RACINE) not in sys.path:
     sys.path.insert(0, str(RACINE))
+
+from cryptography.exceptions import InvalidSignature  # noqa: E402
+from cryptography.hazmat.primitives import serialization  # noqa: E402
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (  # noqa: E402
+    Ed25519PrivateKey, Ed25519PublicKey,
+)
 
 from tools.cas_usage import morpion as MO  # noqa: E402
 from tools.interactions import actions as A  # noqa: E402
@@ -69,6 +76,8 @@ _CLES_SECRETES = frozenset({
     "jeton", "token", "secret", "secrets", "password", "mot_de_passe",
     "api_key", "cle_api", "authorization", "auth", "cookie", "session_token",
     "audit_key", "hmac_key", "cle_audit", "cle_hmac",
+    "cle_privee", "private_key", "signature_cle_privee",
+    "signature_private_key",
 })
 
 
@@ -101,7 +110,7 @@ def _contient_secret(obj: Any) -> bool:
 
 def _payload_chaine(record: dict) -> dict:
     return {k: v for k, v in record.items()
-            if k not in ("prev_hash", "hash", "hmac")}
+            if k not in ("prev_hash", "hash", "hmac", "signature", "key_id")}
 
 
 def _hash_chaine(prev_hash: str, payload: dict) -> str:
@@ -113,6 +122,199 @@ def _hmac_chaine(cle: bytes, prev_hash: str, record_sans_hmac: dict) -> str:
     """HMAC-SHA256(cle, prev_hash + "|" + canon(record sans hmac))."""
     msg = (prev_hash + "|" + _canon_ann(record_sans_hmac)).encode("utf-8")
     return hmac.new(cle, msg, hashlib.sha256).hexdigest()
+
+
+def _empreinte_publique(pub: Ed25519PublicKey) -> str:
+    raw = pub.public_bytes(serialization.Encoding.Raw,
+                           serialization.PublicFormat.Raw)
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
+def _message_signature(prev_hash: str, hash_: str) -> bytes:
+    return (str(prev_hash) + "|" + str(hash_)).encode("utf-8")
+
+
+def _signer_ed25519(cle_privee: Ed25519PrivateKey, prev_hash: str,
+                    hash_: str) -> str:
+    sig = cle_privee.sign(_message_signature(prev_hash, hash_))
+    return base64.b64encode(sig).decode("ascii")
+
+
+def _verifier_signature_ed25519(pub: Ed25519PublicKey, prev_hash: str,
+                                hash_: str, signature: Any) -> bool:
+    if not isinstance(signature, str) or not signature:
+        return False
+    try:
+        sig = base64.b64decode(signature.encode("ascii"), validate=True)
+    except Exception:  # noqa: BLE001
+        return False
+    if len(sig) != 64:
+        return False
+    try:
+        pub.verify(sig, _message_signature(prev_hash, hash_))
+        return True
+    except (InvalidSignature, ValueError, TypeError):
+        return False
+
+
+def _charger_cle_privee(source: Any) -> Ed25519PrivateKey:
+    """Charge une clé privée Ed25519 (objet cryptography ou fichier/texte PEM)."""
+    if isinstance(source, Ed25519PrivateKey):
+        return source
+    if isinstance(source, Ed25519PublicKey):
+        raise Refus("AUDIT_CLE_INVALIDE",
+                    "clé privée attendue, clé publique fournie")
+    if not isinstance(source, (str, bytes, bytearray, pathlib.Path)):
+        raise Refus("AUDIT_CLE_INVALIDE",
+                    "clé privée Ed25519 : objet, PEM ou chemin PEM attendu")
+    if isinstance(source, pathlib.Path):
+        raw = source
+    elif isinstance(source, (bytes, bytearray)):
+        raw = bytes(source)
+    else:
+        raw = source
+    if isinstance(raw, (bytes, bytearray)) and bytes(raw).lstrip().startswith(
+            b"-----BEGIN"):
+        data = bytes(raw)
+    elif isinstance(raw, str) and raw.lstrip().startswith("-----BEGIN"):
+        data = raw.encode("utf-8")
+    else:
+        p = pathlib.Path(raw)
+        try:
+            data = p.read_bytes()
+        except OSError as exc:
+            raise Refus("AUDIT_CLE_INVALIDE",
+                        f"fichier de clé privée illisible : {p}") from exc
+    try:
+        cle = serialization.load_pem_private_key(data, password=None)
+    except Exception as exc:  # noqa: BLE001
+        raise Refus("AUDIT_CLE_INVALIDE",
+                    f"clé privée PEM Ed25519 invalide : {exc}") from exc
+    if not isinstance(cle, Ed25519PrivateKey):
+        raise Refus("AUDIT_CLE_INVALIDE",
+                    "clé privée Ed25519 attendue")
+    return cle
+
+
+def _charger_cle_publique(source: Any) -> Ed25519PublicKey:
+    """Charge une clé publique Ed25519 (objet cryptography ou PEM/chemin PEM)."""
+    if isinstance(source, Ed25519PublicKey):
+        return source
+    if not isinstance(source, (str, bytes, bytearray, pathlib.Path)):
+        raise Refus("AUDIT_CLE_INVALIDE",
+                    "clé publique Ed25519 : objet, PEM ou chemin PEM attendu")
+    if isinstance(source, pathlib.Path):
+        raw = source
+    elif isinstance(source, (bytes, bytearray)):
+        raw = bytes(source)
+    else:
+        raw = source
+    if isinstance(raw, (bytes, bytearray)) and bytes(raw).lstrip().startswith(
+            b"-----BEGIN"):
+        data = bytes(raw)
+    elif isinstance(raw, str) and raw.lstrip().startswith("-----BEGIN"):
+        data = raw.encode("utf-8")
+    else:
+        p = pathlib.Path(raw)
+        try:
+            data = p.read_bytes()
+        except OSError as exc:
+            raise Refus("AUDIT_CLE_INVALIDE",
+                        f"fichier de clé publique illisible : {p}") from exc
+    try:
+        cle = serialization.load_pem_public_key(data)
+    except Exception as exc:  # noqa: BLE001
+        raise Refus("AUDIT_CLE_INVALIDE",
+                    f"clé publique PEM Ed25519 invalide : {exc}") from exc
+    if not isinstance(cle, Ed25519PublicKey):
+        raise Refus("AUDIT_CLE_INVALIDE", "clé publique Ed25519 attendue")
+    return cle
+
+
+def _resoudre_cles_publiques(singuliere: Any = None,
+                             multiples: Any = None) -> dict[str, Ed25519PublicKey]:
+    """Résout une ou plusieurs clés publiques Ed25519 en mapping key_id -> clé."""
+    cles: dict[str, Ed25519PublicKey] = {}
+
+    def ajouter(kid: str | None, source: Any) -> None:
+        pub = _charger_cle_publique(source)
+        ident = kid if isinstance(kid, str) and kid else _empreinte_publique(pub)
+        if ident in cles:
+            if (cles[ident].public_bytes(serialization.Encoding.Raw,
+                                         serialization.PublicFormat.Raw)
+                    != pub.public_bytes(serialization.Encoding.Raw,
+                                        serialization.PublicFormat.Raw)):
+                raise Refus("AUDIT_CLE_INVALIDE",
+                            f"clés publiques divergentes pour key_id {ident!r}")
+            return
+        cles[ident] = pub
+
+    def depuis_objet(obj: Any, kid: str | None = None) -> None:
+        if isinstance(obj, dict):
+            if "cles" in obj and isinstance(obj["cles"], (dict, list)):
+                depuis_objet(obj["cles"])
+                return
+            if any(k in obj for k in ("cle", "pem", "cle_publique",
+                                      "public_key", "key")):
+                ident = obj.get("key_id", obj.get("id", obj.get("kid", kid)))
+                val = next(obj[k] for k in ("cle", "pem", "cle_publique",
+                                            "public_key", "key")
+                           if k in obj)
+                ajouter(ident if isinstance(ident, str) else None, val)
+                return
+            for k, v in obj.items():
+                depuis_objet(v, str(k))
+            return
+        if isinstance(obj, (list, tuple)):
+            for v in obj:
+                depuis_objet(v, kid)
+            return
+        ajouter(kid, obj)
+
+    def depuis_texte(texte: str) -> None:
+        t = texte.lstrip()
+        if t.startswith("{") or t.startswith("["):
+            try:
+                obj = json.loads(texte)
+            except Exception as exc:  # noqa: BLE001
+                raise Refus("AUDIT_CLE_INVALIDE",
+                            f"JSON de clés publiques invalide : {exc}") from exc
+            depuis_objet(obj)
+        else:
+            depuis_objet(texte)
+
+    if singuliere is not None:
+        if isinstance(singuliere, (dict, list, tuple)):
+            depuis_objet(singuliere)
+        else:
+            ajouter(None, singuliere)
+    if multiples is not None:
+        if isinstance(multiples, pathlib.Path):
+            try:
+                depuis_texte(multiples.read_text(encoding="utf-8"))
+            except Refus:
+                raise
+            except Exception as exc:  # noqa: BLE001
+                raise Refus("AUDIT_CLE_INVALIDE",
+                            f"fichier de clés publiques illisible : {exc}") from exc
+        elif isinstance(multiples, str) and not multiples.lstrip().startswith(
+                ("-----BEGIN", "{", "[")):
+            p = pathlib.Path(multiples)
+            if p.exists() or multiples.lower().endswith((".json", ".pem")):
+                try:
+                    depuis_texte(p.read_text(encoding="utf-8"))
+                except Refus:
+                    raise
+                except Exception as exc:  # noqa: BLE001
+                    raise Refus("AUDIT_CLE_INVALIDE",
+                                f"fichier de clés publiques illisible : {exc}") from exc
+            else:
+                depuis_texte(multiples)
+        elif isinstance(multiples, str):
+            depuis_texte(multiples)
+        else:
+            depuis_objet(multiples)
+    return cles
 
 
 def _resoudre_cle(audit_key: Any = None, hmac_key: Any = None,
@@ -234,8 +436,10 @@ def _refus_journal(code: str, message: str, cause: str) -> dict:
 def _lire_journal_chaine(chemin: Any,
                          empreinte_attendue: str | None = None,
                          cle: bytes | None = None,
-                         ancre_path: Any = None) -> dict:
-    """Relit et vérifie la chaîne de hash (et HMAC/ancre optionnels) d'un journal."""
+                         ancre_path: Any = None,
+                         cles_publiques: dict[str, Ed25519PublicKey] | None = None
+                         ) -> dict:
+    """Relit et vérifie chaîne de hash, HMAC, signature Ed25519 et ancre optionnels."""
     p = pathlib.Path(chemin)
     base = {"schema": "drave.boucle.audit.journal", "version": 1,
             "operation": "lire_journal", "chemin": str(p)}
@@ -350,6 +554,43 @@ def _lire_journal_chaine(chemin: Any,
                          f"ligne {i} : HMAC absent alors qu'une clé est fournie",
                          "HMAC_ABSENT", evenements=evenements,
                          octets=len(data), tete=tete, lignes=len(lignes))
+        a_signature = "signature" in rec
+        a_key_id = "key_id" in rec
+        if a_signature or a_key_id:
+            if not cles_publiques:
+                return refus("AUDIT_CLE_INVALIDE",
+                             f"ligne {i} : clé publique requise pour vérifier "
+                             "les signatures du journal", "CLE_PUBLIQUE_ABSENTE",
+                             evenements=evenements, octets=len(data),
+                             tete=tete, lignes=len(lignes))
+            if (not a_signature or not a_key_id
+                    or not isinstance(rec.get("key_id"), str)
+                    or not rec.get("key_id")
+                    or not isinstance(rec.get("signature"), str)):
+                return refus("AUDIT_SIGNATURE_INVALIDE",
+                             f"ligne {i} : signature ou key_id invalide",
+                             "CHAMPS_SIGNATURE_INVALIDES",
+                             evenements=evenements, octets=len(data),
+                             tete=tete, lignes=len(lignes))
+            pub = cles_publiques.get(rec["key_id"])
+            if pub is None:
+                return refus("AUDIT_CLE_ROTATION",
+                             f"ligne {i} : clé publique inconnue "
+                             f"(key_id={rec['key_id']!r})", "CLE_INCONNUE",
+                             evenements=evenements, octets=len(data),
+                             tete=tete, lignes=len(lignes))
+            if not _verifier_signature_ed25519(
+                    pub, rec["prev_hash"], rec["hash"], rec["signature"]):
+                return refus("AUDIT_SIGNATURE_INVALIDE",
+                             f"ligne {i} : signature Ed25519 invalide",
+                             "SIGNATURE_INVALIDE", evenements=evenements,
+                             octets=len(data), tete=tete, lignes=len(lignes))
+        elif cles_publiques:
+            return refus("AUDIT_SIGNATURE_INVALIDE",
+                         f"ligne {i} : signature absente alors qu'une clé "
+                         "publique est fournie", "SIGNATURE_ABSENTE",
+                         evenements=evenements, octets=len(data),
+                         tete=tete, lignes=len(lignes))
         evenements.append(copy.deepcopy(payload))
         prev = rec["hash"]
         tete = rec["hash"]
@@ -397,20 +638,26 @@ def verifier_journal(chemin: Any, empreinte_attendue: str | None = None,
                      evenements_attendus: list[dict] | None = None,
                      cle: Any = None, audit_key: Any = None,
                      hmac_key: Any = None, audit_key_path: Any = None,
-                     ancre_path: Any = None) -> dict:
-    """Vérifie un journal JSONL chaîné (HMAC SHA-256 et ancre externe optionnels)."""
+                     ancre_path: Any = None,
+                     signature_cle_publique: Any = None,
+                     signature_cles_publiques: Any = None) -> dict:
+    """Vérifie un journal JSONL chaîné (HMAC, ancre externe et signature Ed25519)."""
     try:
         cle_b = _resoudre_cle(audit_key=audit_key, hmac_key=hmac_key,
                               audit_key_path=audit_key_path, cle=cle)
+        pubs_b = _resoudre_cles_publiques(signature_cle_publique,
+                                          signature_cles_publiques)
     except Refus as exc:
+        cause = "CLE_PUBLIQUE_INVALIDE" if "publique" in exc.message else "CLE_INVALIDE"
         return {"schema": "drave.boucle.audit.verification", "version": 1,
                 "operation": "verifier_journal", "chemin": str(chemin),
                 "ok": False,
-                "refus": _refus_journal(exc.code, exc.message, "CLE_INVALIDE"),
+                "refus": _refus_journal(exc.code, exc.message, cause),
                 "evenements": 0, "octets": 0, "tete": None,
                 "coherent_memoire": None}
     lu = _lire_journal_chaine(chemin, empreinte_attendue=empreinte_attendue,
-                              cle=cle_b, ancre_path=ancre_path)
+                              cle=cle_b, ancre_path=ancre_path,
+                              cles_publiques=pubs_b or None)
     out = {"schema": "drave.boucle.audit.verification", "version": 1,
            "operation": "verifier_journal", "chemin": lu.get("chemin"),
            "ok": bool(lu["ok"]), "refus": lu["refus"],
@@ -582,7 +829,10 @@ class BoucleVerification:
                  audit_key: str | bytes | None = None,
                  hmac_key: str | bytes | None = None,
                  audit_key_path: str | pathlib.Path | None = None,
-                 ancre_path: str | pathlib.Path | None = None) -> None:
+                 ancre_path: str | pathlib.Path | None = None,
+                 signature_cle_privee: Any = None,
+                 signature_cle_publique: Any = None,
+                 signature_cles_publiques: Any = None) -> None:
         if domaines_autorises is None:
             self._domaines = {c["domaine"] for c in A.charger_capacites()}
         else:
@@ -598,6 +848,28 @@ class BoucleVerification:
                             if ancre_path is not None else None)
         self._audit_key = _resoudre_cle(audit_key=audit_key, hmac_key=hmac_key,
                                         audit_key_path=audit_key_path)
+        self._signature_cle_privee = (
+            _charger_cle_privee(signature_cle_privee)
+            if signature_cle_privee is not None else None)
+        self._cles_publiques: dict[str, Ed25519PublicKey] = (
+            _resoudre_cles_publiques(signature_cle_publique,
+                                     signature_cles_publiques))
+        self._signature_key_id: str | None = None
+        if self._signature_cle_privee is not None:
+            pub = self._signature_cle_privee.public_key()
+            brut = pub.public_bytes(serialization.Encoding.Raw,
+                                    serialization.PublicFormat.Raw)
+            if self._cles_publiques:
+                correspond = any(
+                    p.public_bytes(serialization.Encoding.Raw,
+                                   serialization.PublicFormat.Raw) == brut
+                    for p in self._cles_publiques.values())
+                if not correspond:
+                    raise Refus("AUDIT_CLE_INVALIDE",
+                                "clé publique fournie incompatible avec la "
+                                "clé privée de signature")
+            self._signature_key_id = _empreinte_publique(pub)
+            self._cles_publiques.setdefault(self._signature_key_id, pub)
         self._mode = "hmac" if self._audit_key is not None else "chaine"
         self._last_hash = GENESIS
         self._journal_invalide: dict | None = None
@@ -634,8 +906,9 @@ class BoucleVerification:
                         "evenements": 0, "octets": 0, "tete": None}
                     return
             return
-        lu = _lire_journal_chaine(chemin, cle=self._audit_key,
-                                  ancre_path=self._ancre_path)
+        lu = _lire_journal_chaine(
+            chemin, cle=self._audit_key, ancre_path=self._ancre_path,
+            cles_publiques=self._cles_publiques or None)
         if not lu["ok"]:
             self._journal_invalide = lu
             return
@@ -660,15 +933,52 @@ class BoucleVerification:
         self._qualifications = copy.deepcopy(neuve._qualifications)
         self._last_hash = lu["tete"]
 
+    def rotation_cle(self, nouvelle_cle_privee: Any,
+                     nouveau_key_id: str | None = None) -> dict:
+        """Fait tourner la clé de signature : les nouveaux événements signent
+        avec la nouvelle clé ; les clés publiques connues restent acceptées."""
+        cle = _charger_cle_privee(nouvelle_cle_privee)
+        pub = cle.public_key()
+        if nouveau_key_id is not None and (
+                not isinstance(nouveau_key_id, str) or not nouveau_key_id):
+            raise Refus("AUDIT_CLE_INVALIDE",
+                        "nouveau_key_id : chaîne non vide attendue")
+        ident = (nouveau_key_id if nouveau_key_id is not None
+                 else _empreinte_publique(pub))
+        brut = pub.public_bytes(serialization.Encoding.Raw,
+                                serialization.PublicFormat.Raw)
+        existante = self._cles_publiques.get(ident)
+        if existante is not None:
+            if existante.public_bytes(
+                    serialization.Encoding.Raw,
+                    serialization.PublicFormat.Raw) != brut:
+                raise Refus("AUDIT_CLE_ROTATION",
+                            f"key_id {ident!r} déjà associé à une autre clé")
+        ancien = self._signature_key_id
+        self._cles_publiques[ident] = pub
+        self._signature_cle_privee = cle
+        self._signature_key_id = ident
+        return {"schema": "drave.boucle.audit.rotation_cle", "version": 1,
+                "operation": "rotation_cle", "ok": True,
+                "key_id": ident, "ancien_key_id": ancien,
+                "cles_publiques": sorted(self._cles_publiques)}
+
     def _persister_evenement(self, evt: dict) -> None:
         chemin = pathlib.Path(self._journal_path)
         chemin.parent.mkdir(parents=True, exist_ok=True)
+        if self._cles_publiques and self._signature_cle_privee is None:
+            raise Refus("AUDIT_CLE_INVALIDE",
+                        "clé privée absente pour signer le journal")
         payload = _sans_secrets(copy.deepcopy(evt))
         prev = self._last_hash
         h = _hash_chaine(prev, payload)
         record = dict(payload)
         record["prev_hash"] = prev
         record["hash"] = h
+        if self._signature_cle_privee is not None:
+            record["key_id"] = self._signature_key_id
+            record["signature"] = _signer_ed25519(
+                self._signature_cle_privee, prev, h)
         if self._audit_key is not None:
             record["hmac"] = _hmac_chaine(self._audit_key, prev, record)
         ligne = json.dumps(record, ensure_ascii=False, sort_keys=True,
@@ -725,7 +1035,9 @@ class BoucleVerification:
                          evenements_attendus: list[dict] | None = None,
                          cle: Any = None, audit_key: Any = None,
                          hmac_key: Any = None, audit_key_path: Any = None,
-                         ancre_path: Any = None) -> dict:
+                         ancre_path: Any = None,
+                         signature_cle_publique: Any = None,
+                         signature_cles_publiques: Any = None) -> dict:
         """Vérifie le journal JSONL chaîné sur disque et sa cohérence mémoire."""
         cible = self._journal_path if chemin is None else str(chemin)
         if cible is None:
@@ -745,17 +1057,26 @@ class BoucleVerification:
             else:
                 cle_b = _resoudre_cle(audit_key=audit_key, hmac_key=hmac_key,
                                       audit_key_path=audit_key_path, cle=cle)
+            if (all(x is None for x in (signature_cle_publique,
+                                        signature_cles_publiques))
+                    and self._cles_publiques):
+                pubs_b = dict(self._cles_publiques)
+            else:
+                pubs_b = _resoudre_cles_publiques(signature_cle_publique,
+                                                  signature_cles_publiques)
         except Refus as exc:
+            cause = ("CLE_PUBLIQUE_INVALIDE" if "publique" in exc.message
+                     else "CLE_INVALIDE")
             return {"schema": "drave.boucle.audit.verification", "version": 1,
                     "operation": "verifier_journal", "chemin": str(cible),
                     "ok": False,
-                    "refus": _refus_journal(exc.code, exc.message,
-                                            "CLE_INVALIDE"),
+                    "refus": _refus_journal(exc.code, exc.message, cause),
                     "evenements": 0, "octets": 0, "tete": None,
                     "coherent_memoire": None}
         ancre_cible = self._ancre_path if ancre_path is None else ancre_path
         lu = _lire_journal_chaine(cible, empreinte_attendue=empreinte_attendue,
-                                  cle=cle_b, ancre_path=ancre_cible)
+                                  cle=cle_b, ancre_path=ancre_cible,
+                                  cles_publiques=pubs_b or None)
         out = {"schema": "drave.boucle.audit.verification", "version": 1,
                "operation": "verifier_journal", "chemin": str(cible),
                "ok": bool(lu["ok"]), "refus": lu["refus"],
@@ -1548,12 +1869,15 @@ def _mesure_audit_persistant() -> dict:
             "chainage": "hash = sha256(prev_hash + canon(evt)); "
                         "premiere ligne ancree prev_hash='genesis'",
             "hmac": "hmac = HMAC-SHA256(cle, prev_hash + '|' + canon(record sans hmac)) ; optionnel",
+            "signature": "signature = Ed25519(cle_privee, prev_hash + '|' + hash) ; key_id = empreinte publique tronquee ; optionnel",
+            "rotation": "rotation_cle(nouvelle_cle_privee, nouveau_key_id) ; plusieurs cles publiques acceptees en verification",
             "ancre": "JSON 0600 ecrit atomiquement (temp+fsync+os.replace) : schema, version, tete, evenements, mode",
-            "secrets": "champs jeton/token/secret* et cle HMAC jamais ecrits"},
+            "secrets": "champs jeton/token/secret* et cles HMAC/privees jamais ecrits"},
         "chiffres": {}, "controles_negatifs": {}, "hmac_ancre": {},
+        "signature_rotation": {},
         "limites": [
-            "pas de signature asymetrique ; HMAC-SHA256 et ancre externe sont optionnels",
-            "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
+            "signature asymetrique Ed25519 et rotation de cle disponibles ; la cle privee doit etre protegee hors ligne/HSM",
+            "la cle HMAC doit etre protegee hors depot et hors du journal ; revocation/CRL de cles non geree",
             "securite locale par permissions 0600 et verrou flock uniquement",
             "l'ancre externe doit etre conservee hors du journal ; sans ancre_path, mode chaine simple documente",
             "les jetons retires sont re-derivables du journal pour le rejeu "
@@ -1803,6 +2127,180 @@ def _mesure_audit_persistant() -> dict:
             and verif_h2.get("evenements") == evenements_h + 1
             and ancre_h2.get("tete") == verif_h2.get("tete")
             and ancre_h2.get("evenements") == verif_h2.get("evenements"))
+        # --- scenario signature Ed25519 + rotation de cle ---
+        sous_s = tmp_p / "signature"
+        sous_s.mkdir()
+        chemin_s = sous_s / "audit.jsonl"
+        ancre_s = sous_s / "ancre.json"
+        cle1 = Ed25519PrivateKey.generate()
+        pub1 = cle1.public_key()
+        id1 = _empreinte_publique(pub1)
+        cle2 = Ed25519PrivateKey.generate()
+        pub2 = cle2.public_key()
+        id2 = _empreinte_publique(pub2)
+        cle3 = Ed25519PrivateKey.generate()
+        pub3 = cle3.public_key()
+        cle_hmac_s = os.urandom(16).hex()
+        t_s0 = time.perf_counter()
+        bs = BoucleVerification(journal_path=chemin_s, audit_key=cle_hmac_s,
+                                ancre_path=ancre_s,
+                                signature_cle_privee=cle1)
+        for spec in specs:
+            surf = A._surfaces(spec)["commande-console"]
+            ps = bs.proposer(surf, "commande-console")
+            vs = bs.qualifier(ps, _requires(spec))
+            rs = bs.executer(vs, _etat_pour(spec), _contexte_pour(spec))
+        old_texte_s = chemin_s.read_text(encoding="utf-8")
+        old_ancre_s = ancre_s.read_text(encoding="utf-8")
+        p_old_s = ecrire("signature_avant_rotation.jsonl", old_texte_s)
+        p_old_ancre_s = ecrire("ancre_avant_rotation.json",
+                               old_ancre_s)
+        verif_s_av = verifier_journal(p_old_s, cle=cle_hmac_s,
+                                      ancre_path=p_old_ancre_s,
+                                      signature_cle_publique=pub1)
+        n_avant_s = len(old_texte_s.splitlines())
+        rot_s = bs.rotation_cle(cle2, id2)
+        bs.proposer("jouer case:1", "commande-console")
+        n_total_s = len(chemin_s.read_text(encoding="utf-8").splitlines())
+        verif_s = verifier_journal(
+            chemin_s, cle=cle_hmac_s, ancre_path=ancre_s,
+            signature_cles_publiques={id1: pub1, id2: pub2})
+        t_sig_total = time.perf_counter() - t_s0
+        lignes_s = chemin_s.read_text(encoding="utf-8").splitlines()
+        recs_s = [json.loads(l) for l in lignes_s]
+        sig_ok = True
+        for rec in recs_s:
+            try:
+                sig_bytes = base64.b64decode(
+                    rec.get("signature", "").encode("ascii"), validate=True)
+            except Exception:  # noqa: BLE001
+                sig_ok = False
+                break
+            if len(sig_bytes) != 64 or not rec.get("key_id"):
+                sig_ok = False
+                break
+        ct_s: dict[str, bool] = {}
+        ct_s["SIG_ECRIT"] = bool(sig_ok and recs_s
+                                 and recs_s[0].get("key_id") == id1
+                                 and recs_s[-1].get("key_id") == id2
+                                 and all(r.get("key_id") in (id1, id2)
+                                         for r in recs_s))
+        ct_s["SIG_VERIFIE"] = bool(verif_s.get("ok")
+                                   and verif_s.get("tete") == recs_s[-1]["hash"])
+        ct_s["ANCIENNE_CLE_VERIFIABLE"] = bool(
+            verif_s_av.get("ok") and n_avant_s == len(lignes_old := old_texte_s.splitlines())
+            and [r.get("key_id") for r in
+                 (json.loads(l) for l in lignes_old)] == [id1] * n_avant_s)
+        ct_s["ROTATION_NOUVELLE_CLE"] = bool(
+            rot_s.get("ok") and rot_s.get("key_id") == id2
+            and rot_s.get("ancien_key_id") == id1
+            and recs_s[-1].get("key_id") == id2
+            and _verifier_signature_ed25519(pub2, recs_s[-1]["prev_hash"],
+                                            recs_s[-1]["hash"],
+                                            recs_s[-1]["signature"]))
+        r_s_inconnue = verifier_journal(
+            chemin_s, cle=cle_hmac_s, ancre_path=ancre_s,
+            signature_cles_publiques={id1: pub1})
+        ct_s["ROTATION_CLE_INCONNUE"] = bool(
+            not r_s_inconnue["ok"]
+            and (r_s_inconnue.get("refus") or {}).get("code")
+            == "AUDIT_CLE_ROTATION"
+            and (r_s_inconnue.get("refus") or {}).get("cause")
+            == "CLE_INCONNUE")
+        env_s2 = os.environ.pop(ENV_AUDIT_KEY, None)
+        try:
+            r_s_abs = verifier_journal(chemin_s, cle=cle_hmac_s,
+                                       ancre_path=ancre_s)
+        finally:
+            if env_s2 is not None:
+                os.environ[ENV_AUDIT_KEY] = env_s2
+        ct_s["CLE_PUBLIQUE_ABSENTE"] = bool(
+            not r_s_abs["ok"]
+            and (r_s_abs.get("refus") or {}).get("code")
+            == "AUDIT_CLE_INVALIDE"
+            and (r_s_abs.get("refus") or {}).get("cause")
+            == "CLE_PUBLIQUE_ABSENTE")
+        r_s_mauvaise = verifier_journal(
+            chemin_s, cle=cle_hmac_s, ancre_path=ancre_s,
+            signature_cle_publique=pub3)
+        ct_s["SIG_MAUVAISE_CLE_PUBLIQUE"] = bool(
+            not r_s_mauvaise["ok"]
+            and (r_s_mauvaise.get("refus") or {}).get("code")
+            == "AUDIT_CLE_ROTATION")
+        r_s_sig_inv = verifier_journal(
+            chemin_s, cle=cle_hmac_s, ancre_path=ancre_s,
+            signature_cles_publiques={id1: pub1, id2: pub3})
+        ct_s["SIG_INVALIDE_MAUVAISE_CLE"] = bool(
+            not r_s_sig_inv["ok"]
+            and (r_s_sig_inv.get("refus") or {}).get("code")
+            == "AUDIT_SIGNATURE_INVALIDE"
+            and (r_s_sig_inv.get("refus") or {}).get("cause")
+            == "SIGNATURE_INVALIDE")
+        recs_s_mod = copy.deepcopy(recs_s)
+        r0s = dict(recs_s_mod[0].get("resultat") or {})
+        r0s["ok"] = not bool(r0s.get("ok"))
+        recs_s_mod[0]["resultat"] = r0s
+        recs_s_mod[0]["hash"] = _hash_chaine(
+            recs_s_mod[0]["prev_hash"], _payload_chaine(recs_s_mod[0]))
+        recs_s_mod[0]["hmac"] = _hmac_chaine(
+            cle_hmac_s.encode("utf-8"), recs_s_mod[0]["prev_hash"],
+            {k: v for k, v in recs_s_mod[0].items() if k != "hmac"})
+        p_s_mod = ecrire("signature_alteree.jsonl",
+                         "\n".join(_canon_ann(r) for r in recs_s_mod) + "\n")
+        r_s_alt = verifier_journal(
+            p_s_mod, cle=cle_hmac_s,
+            signature_cles_publiques={id1: pub1, id2: pub2})
+        ct_s["SIG_ALTERATION"] = bool(
+            not r_s_alt["ok"]
+            and (r_s_alt.get("refus") or {}).get("code")
+            == "AUDIT_SIGNATURE_INVALIDE"
+            and (r_s_alt.get("refus") or {}).get("cause")
+            == "SIGNATURE_INVALIDE")
+        ct_s["HMAC_ANCRE_COMPATIBLES"] = bool(
+            verif_s.get("ok")
+            and json.loads(ancre_s.read_text(encoding="utf-8")).get("tete")
+            == verif_s.get("tete"))
+        priv1_pem = cle1.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption()).decode("utf-8")
+        priv2_pem = cle2.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption()).decode("utf-8")
+        texte_s = chemin_s.read_text(encoding="utf-8")
+        ct_s["CLE_PRIVEE_HORS_JOURNAL_RAPPORT"] = bool(
+            priv1_pem not in texte_s and priv2_pem not in texte_s
+            and "PRIVATE KEY" not in texte_s
+            and "PRIVATE KEY" not in old_ancre_s
+            and priv1_pem not in json.dumps(verif_s, ensure_ascii=False)
+            and priv2_pem not in json.dumps(verif_s, ensure_ascii=False)
+            and priv1_pem not in json.dumps(rot_s, ensure_ascii=False)
+            and priv2_pem not in json.dumps(rot_s, ensure_ascii=False)
+            and priv1_pem not in json.dumps(bs.auditer(), ensure_ascii=False)
+            and priv2_pem not in json.dumps(bs.auditer(), ensure_ascii=False))
+        res["signature_rotation"] = {
+            "schema": "drave.boucle.audit.signature_rotation", "version": 1,
+            "format": {
+                "algorithme": "Ed25519 (cryptography) sur prev_hash + '|' + hash",
+                "champs": "signature (base64, 64 octets) + key_id (empreinte publique SHA-256 tronquee 16 hex)",
+                "cles": "signature_cle_privee / signature_cle_publique (objet cryptography ou chemin PEM) ; signature_cles_publiques liste/dict/fichier JSON",
+                "rotation": "rotation_cle(nouvelle_cle_privee, nouveau_key_id) ; anciens evenements verifiables avec l'ancienne cle publique",
+                "secrets": "cle privee jamais ecrite dans journal, evenements, ancre ou rapport"},
+            "chiffres": {
+                "evenements_signes": n_total_s,
+                "evenements_avant_rotation": n_avant_s,
+                "evenements_apres_rotation": n_total_s - n_avant_s,
+                "rotations": 1 if rot_s.get("ok") else 0,
+                "cles_publiques_connues": len({id1, id2}),
+                "verifications_signature": 7,
+                "permissions_journal_octales":
+                    oct(stat.S_IMODE(chemin_s.stat().st_mode)),
+                "controles_justes": sum(1 for v in ct_s.values() if v),
+                "controles_total": len(ct_s),
+                "temps_total_s": round(t_sig_total, 4)},
+            "controles_negatifs": ct_s,
+            "ok": all(ct_s.values())}
         res["hmac_ancre"] = {
             "schema": "drave.boucle.audit.hmac_ancre", "version": 1,
             "format": {
@@ -1836,7 +2334,8 @@ def _mesure_audit_persistant() -> dict:
             "controles_negatifs": ct_h,
             "ok": all(ct_h.values())}
         ok = bool(mode == 0o600 and verif["ok"] and redemarrage_ok
-                  and all(controles.values()) and res["hmac_ancre"]["ok"])
+                  and all(controles.values()) and res["hmac_ancre"]["ok"]
+                  and res["signature_rotation"]["ok"])
         res["ok"] = ok
         res["controles_negatifs"] = controles
         res["chiffres"] = {
@@ -1930,6 +2429,29 @@ def mesurer() -> dict:
                 audit_persistant["hmac_ancre"]["chiffres"]["controles_total"],
             "temps_hmac_ancre_s":
                 audit_persistant["hmac_ancre"]["chiffres"]["temps_total_s"],
+            "evenements_journal_signe":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["evenements_signes"],
+            "evenements_signes_avant_rotation":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["evenements_avant_rotation"],
+            "evenements_signes_apres_rotation":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["evenements_apres_rotation"],
+            "rotations_cle":
+                audit_persistant["signature_rotation"]["chiffres"]["rotations"],
+            "verifications_signature":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["verifications_signature"],
+            "signature_rotation_controles_justes":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["controles_justes"],
+            "signature_rotation_controles_total":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["controles_total"],
+            "temps_signature_rotation_s":
+                audit_persistant["signature_rotation"]["chiffres"]
+                ["temps_total_s"],
             "temps_audit_persistant_s":
                 audit_persistant["chiffres"]["temps_total_s"],
             "temps_s": total, "temps_par_surface_s": stats["temps_par_surface"]},
@@ -1940,8 +2462,8 @@ def mesurer() -> dict:
         "limites": [
             "qualification symbolique (registre capacites + schema), pas une preuve formelle",
             "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
-            "HMAC-SHA256 et ancre externe optionnels disponibles ; pas de signature asymetrique",
-            "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
+            "signature asymetrique Ed25519 et rotation de cle disponibles ; la cle privee doit etre protegee hors ligne/HSM",
+            "la cle HMAC doit etre protegee hors depot et hors du journal ; revocation/CRL de cles non geree",
             "securite locale 0600/flock uniquement ; sans ancre_path, mode chaine simple",
             "remplacement complet du journal detectable seulement si l'ancre externe est conservee hors journal",
             "client de traduction factice injecte, aucun appel reseau",
@@ -1951,8 +2473,9 @@ def mesurer() -> dict:
             "si un handler produit un effet non verifie independamment du handler lui-meme",
             "si l'empreinte de proposition omettait un champ modifiable apres qualification",
             "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise",
-            "si la cle HMAC ou l'ancre externe sont stockees avec un acces ecriture partage",
-            "si un attaquant reecrit toute la chaine et l'ancre sans que l'ancre soit conservee hors du fichier"]}
+            "si la cle HMAC, la cle privee Ed25519 ou l'ancre externe sont stockees avec un acces ecriture partage",
+            "si un attaquant reecrit toute la chaine et l'ancre sans que l'ancre soit conservee hors du fichier",
+            "si une cle privee est compromise et non revoquee (pas de CRL/revocation)"]}
 
 
 def porte() -> int:
@@ -1977,7 +2500,9 @@ def porte() -> int:
           f"{c['executions_ok']}/36 exécutées, {c['refus_negatifs_justes']}/"
           f"{c['refus_negatifs_total']} refus justes, rejeu identique, altéré détecté, "
           f"HMAC/ancre {c['hmac_ancre_controles_justes']}/"
-          f"{c['hmac_ancre_controles_total']}")
+          f"{c['hmac_ancre_controles_total']}, signature/rotation "
+          f"{c['signature_rotation_controles_justes']}/"
+          f"{c['signature_rotation_controles_total']}")
     return 0
 
 

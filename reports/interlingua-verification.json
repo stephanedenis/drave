@@ -57,13 +57,21 @@
   "ancre_active": true,
   "hmac_ancre_controles_justes": 12,
   "hmac_ancre_controles_total": 12,
-  "temps_hmac_ancre_s": 0.0999,
-  "temps_audit_persistant_s": 0.2315,
-  "temps_s": 0.6155,
+  "temps_hmac_ancre_s": 0.2247,
+  "evenements_journal_signe": 13,
+  "evenements_signes_avant_rotation": 12,
+  "evenements_signes_apres_rotation": 1,
+  "rotations_cle": 1,
+  "verifications_signature": 7,
+  "signature_rotation_controles_justes": 11,
+  "signature_rotation_controles_total": 11,
+  "temps_signature_rotation_s": 0.034,
+  "temps_audit_persistant_s": 0.3535,
+  "temps_s": 0.731,
   "temps_par_surface_s": {
-   "console": 0.1605,
-   "api_http": 0.1088,
-   "ui": 0.1071
+   "console": 0.1571,
+   "api_http": 0.1063,
+   "ui": 0.1062
   }
  },
  "controles_negatifs": {
@@ -99,8 +107,10 @@
    "verrou": "flock exclusif en écriture, partagé en lecture",
    "chainage": "hash = sha256(prev_hash + canon(evt)); premiere ligne ancree prev_hash='genesis'",
    "hmac": "hmac = HMAC-SHA256(cle, prev_hash + '|' + canon(record sans hmac)) ; optionnel",
+   "signature": "signature = Ed25519(cle_privee, prev_hash + '|' + hash) ; key_id = empreinte publique tronquee ; optionnel",
+   "rotation": "rotation_cle(nouvelle_cle_privee, nouveau_key_id) ; plusieurs cles publiques acceptees en verification",
    "ancre": "JSON 0600 ecrit atomiquement (temp+fsync+os.replace) : schema, version, tete, evenements, mode",
-   "secrets": "champs jeton/token/secret* et cle HMAC jamais ecrits"
+   "secrets": "champs jeton/token/secret* et cles HMAC/privees jamais ecrits"
   },
   "chiffres": {
    "evenements": 13,
@@ -111,10 +121,10 @@
    "rejeu_identique_avant_apres": true,
    "tempering_detectes": 8,
    "tempering_total": 8,
-   "temps_ecriture_s": 0.0181,
+   "temps_ecriture_s": 0.0178,
    "temps_verification_s": 0.005,
-   "temps_redemarrage_s": 0.0199,
-   "temps_total_s": 0.2315
+   "temps_redemarrage_s": 0.0193,
+   "temps_total_s": 0.3535
   },
   "controles_negatifs": {
    "MODIFICATION": true,
@@ -151,10 +161,10 @@
     "rejeu_identique_avant_apres": true,
     "controles_justes": 12,
     "controles_total": 12,
-    "temps_ecriture_s": 0.0207,
-    "temps_verification_s": 0.0034,
-    "temps_redemarrage_s": 0.0208,
-    "temps_total_s": 0.0999
+    "temps_ecriture_s": 0.0202,
+    "temps_verification_s": 0.0036,
+    "temps_redemarrage_s": 0.0207,
+    "temps_total_s": 0.2247
    },
    "controles_negatifs": {
     "HMAC_ECRIT": true,
@@ -172,9 +182,46 @@
    },
    "ok": true
   },
+  "signature_rotation": {
+   "schema": "drave.boucle.audit.signature_rotation",
+   "version": 1,
+   "format": {
+    "algorithme": "Ed25519 (cryptography) sur prev_hash + '|' + hash",
+    "champs": "signature (base64, 64 octets) + key_id (empreinte publique SHA-256 tronquee 16 hex)",
+    "cles": "signature_cle_privee / signature_cle_publique (objet cryptography ou chemin PEM) ; signature_cles_publiques liste/dict/fichier JSON",
+    "rotation": "rotation_cle(nouvelle_cle_privee, nouveau_key_id) ; anciens evenements verifiables avec l'ancienne cle publique",
+    "secrets": "cle privee jamais ecrite dans journal, evenements, ancre ou rapport"
+   },
+   "chiffres": {
+    "evenements_signes": 13,
+    "evenements_avant_rotation": 12,
+    "evenements_apres_rotation": 1,
+    "rotations": 1,
+    "cles_publiques_connues": 2,
+    "verifications_signature": 7,
+    "permissions_journal_octales": "0o600",
+    "controles_justes": 11,
+    "controles_total": 11,
+    "temps_total_s": 0.034
+   },
+   "controles_negatifs": {
+    "SIG_ECRIT": true,
+    "SIG_VERIFIE": true,
+    "ANCIENNE_CLE_VERIFIABLE": true,
+    "ROTATION_NOUVELLE_CLE": true,
+    "ROTATION_CLE_INCONNUE": true,
+    "CLE_PUBLIQUE_ABSENTE": true,
+    "SIG_MAUVAISE_CLE_PUBLIQUE": true,
+    "SIG_INVALIDE_MAUVAISE_CLE": true,
+    "SIG_ALTERATION": true,
+    "HMAC_ANCRE_COMPATIBLES": true,
+    "CLE_PRIVEE_HORS_JOURNAL_RAPPORT": true
+   },
+   "ok": true
+  },
   "limites": [
-   "pas de signature asymetrique ; HMAC-SHA256 et ancre externe sont optionnels",
-   "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
+   "signature asymetrique Ed25519 et rotation de cle disponibles ; la cle privee doit etre protegee hors ligne/HSM",
+   "la cle HMAC doit etre protegee hors depot et hors du journal ; revocation/CRL de cles non geree",
    "securite locale par permissions 0600 et verrou flock uniquement",
    "l'ancre externe doit etre conservee hors du journal ; sans ancre_path, mode chaine simple documente",
    "les jetons retires sont re-derivables du journal pour le rejeu deterministe, donc non cryptographiquement absents",
@@ -185,8 +232,8 @@
  "limites": [
   "qualification symbolique (registre capacites + schema), pas une preuve formelle",
   "aucun modele natif reel n'est branche ici : proposeur neural factice deterministe",
-  "HMAC-SHA256 et ancre externe optionnels disponibles ; pas de signature asymetrique",
-  "la cle HMAC doit etre protegee hors depot et hors du journal ; pas de rotation de cle automatique",
+  "signature asymetrique Ed25519 et rotation de cle disponibles ; la cle privee doit etre protegee hors ligne/HSM",
+  "la cle HMAC doit etre protegee hors depot et hors du journal ; revocation/CRL de cles non geree",
   "securite locale 0600/flock uniquement ; sans ancre_path, mode chaine simple",
   "remplacement complet du journal detectable seulement si l'ancre externe est conservee hors journal",
   "client de traduction factice injecte, aucun appel reseau",
@@ -197,7 +244,8 @@
   "si un handler produit un effet non verifie independamment du handler lui-meme",
   "si l'empreinte de proposition omettait un champ modifiable apres qualification",
   "si le rejeu dependait d'un etat externe (horloge, alea, reseau) non journalise",
-  "si la cle HMAC ou l'ancre externe sont stockees avec un acces ecriture partage",
-  "si un attaquant reecrit toute la chaine et l'ancre sans que l'ancre soit conservee hors du fichier"
+  "si la cle HMAC, la cle privee Ed25519 ou l'ancre externe sont stockees avec un acces ecriture partage",
+  "si un attaquant reecrit toute la chaine et l'ancre sans que l'ancre soit conservee hors du fichier",
+  "si une cle privee est compromise et non revoquee (pas de CRL/revocation)"
  ]
 }

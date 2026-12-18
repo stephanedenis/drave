@@ -7,6 +7,7 @@ le rejeu identique/altéré et le proposeur « neural » factice à confiance fa
 """
 from __future__ import annotations
 
+import base64
 import copy
 import json
 import os
@@ -24,6 +25,11 @@ if str(RACINE) not in sys.path:
 from tools.interactions import actions as A  # noqa: E402
 from tools.interactions import boucle_verification as BV  # noqa: E402
 from tools.interactions import executeur as E  # noqa: E402
+
+from cryptography.hazmat.primitives import serialization  # noqa: E402
+from cryptography.hazmat.primitives.asymmetric.ed25519 import (  # noqa: E402
+    Ed25519PrivateKey,
+)
 
 SURFACES = ("commande-console", "requete-http", "evenement-ui")
 CAPACITES = {"morpion.jouer", "maths.calculer", "traduction.traduire"}
@@ -656,6 +662,347 @@ class TestBoucleVerification(unittest.TestCase):
                              ["ancre.json", "audit.jsonl"])
         self.assertEqual(sorted(p.name for p in RACINE.iterdir()),
                          avant_racine)
+
+
+    # ----------------------------------------------------------- signature Ed25519
+    def _ecrire_cle_privee(self, chemin, cle):
+        pem = cle.private_bytes(
+            serialization.Encoding.PEM,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption())
+        chemin.write_bytes(pem)
+        os.chmod(chemin, 0o600)
+        return pem.decode("utf-8")
+
+    def _ecrire_cle_publique(self, chemin, cle):
+        pem = cle.public_key().public_bytes(
+            serialization.Encoding.PEM,
+            serialization.PublicFormat.SubjectPublicKeyInfo)
+        chemin.write_bytes(pem)
+        os.chmod(chemin, 0o600)
+        return pem.decode("utf-8")
+
+    def test_signature_ed25519_valide_invalide_et_cle_privee_absente(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {BV.ENV_AUDIT_KEY: ""}):
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            cle1 = Ed25519PrivateKey.generate()
+            cle2 = Ed25519PrivateKey.generate()
+            pub1 = cle1.public_key()
+            pub2 = cle2.public_key()
+            id1 = BV._empreinte_publique(pub1)
+            priv1_path = tmp_p / "cle1.pem"
+            pub1_path = tmp_p / "pub1.pem"
+            priv_pem = self._ecrire_cle_privee(priv1_path, cle1)
+            self._ecrire_cle_publique(pub1_path, cle1)
+
+            b = BV.BoucleVerification(
+                journal_path=chemin, signature_cle_privee=priv1_path,
+                signature_cle_publique=pub1_path)
+            self._scenario_persistant(b)
+            lignes = chemin.read_text(encoding="utf-8").splitlines()
+            prev = BV.GENESIS
+            for i, ligne in enumerate(lignes, 1):
+                rec = json.loads(ligne)
+                self.assertEqual(rec["seq"], i)
+                self.assertEqual(rec["key_id"], id1)
+                self.assertEqual(len(rec["key_id"]), 16)
+                sig = base64.b64decode(rec["signature"].encode("ascii"),
+                                       validate=True)
+                self.assertEqual(len(sig), 64)
+                self.assertTrue(BV._verifier_signature_ed25519(
+                    pub1, rec["prev_hash"], rec["hash"], rec["signature"]))
+                self.assertEqual(rec["hash"], BV._hash_chaine(
+                    prev, BV._payload_chaine(rec)))
+                prev = rec["hash"]
+            verif = b.verifier_journal()
+            self.assertIs(verif["ok"], True, verif)
+            self.assertIs(BV.verifier_journal(
+                chemin, signature_cle_publique=pub1)["ok"], True)
+            self.assertIs(BV.verifier_journal(
+                chemin, signature_cle_publique=pub1_path)["ok"], True)
+            # clé privée absente du journal, de l'audit et des rapports de vérif
+            texte = chemin.read_text(encoding="utf-8")
+            self.assertNotIn(priv_pem, texte)
+            self.assertNotIn("PRIVATE KEY", texte)
+            self.assertNotIn(priv_pem, json.dumps(b.auditer(),
+                                                  ensure_ascii=False))
+            self.assertNotIn(priv_pem, json.dumps(verif, ensure_ascii=False))
+            self.assertNotIn('"signature_cle_privee"', texte)
+            self.assertNotIn('"cle_privee"', texte)
+
+            # mauvaise clé publique → key_id inconnu
+            r_mauvaise = BV.verifier_journal(
+                chemin, signature_cle_publique=pub2)
+            self.assertIs(r_mauvaise["ok"], False, r_mauvaise)
+            self.assertEqual(r_mauvaise["refus"]["code"],
+                             "AUDIT_CLE_ROTATION")
+            self.assertEqual(r_mauvaise["refus"]["cause"], "CLE_INCONNUE")
+            # clé publique absente
+            r_abs = BV.verifier_journal(chemin)
+            self.assertIs(r_abs["ok"], False, r_abs)
+            self.assertEqual(r_abs["refus"]["code"], "AUDIT_CLE_INVALIDE")
+            self.assertEqual(r_abs["refus"]["cause"],
+                             "CLE_PUBLIQUE_ABSENTE")
+
+            # signature invalide (base64 64 octets de zéros)
+            recs = [json.loads(l) for l in lignes]
+            recs_sig = copy.deepcopy(recs)
+            recs_sig[0]["signature"] = base64.b64encode(
+                b"\x00" * 64).decode("ascii")
+            p_sig = tmp_p / "sig_invalide.jsonl"
+            p_sig.write_text(
+                "\n".join(BV._canon_ann(r) for r in recs_sig) + "\n",
+                encoding="utf-8")
+            r_sig = BV.verifier_journal(
+                p_sig, signature_cle_publique=pub1)
+            self.assertIs(r_sig["ok"], False, r_sig)
+            self.assertEqual(r_sig["refus"]["code"],
+                             "AUDIT_SIGNATURE_INVALIDE")
+            self.assertEqual(r_sig["refus"]["cause"], "SIGNATURE_INVALIDE")
+
+            # événement altéré avec hash recalculé, signature non refaite
+            recs_alt = copy.deepcopy(recs)
+            recs_alt[0]["resultat"]["ok"] = not recs_alt[0]["resultat"]["ok"]
+            recs_alt[0]["hash"] = BV._hash_chaine(
+                recs_alt[0]["prev_hash"], BV._payload_chaine(recs_alt[0]))
+            p_alt = tmp_p / "alt_sig.jsonl"
+            p_alt.write_text(
+                "\n".join(BV._canon_ann(r) for r in recs_alt) + "\n",
+                encoding="utf-8")
+            r_alt = BV.verifier_journal(
+                p_alt, signature_cle_publique=pub1)
+            self.assertIs(r_alt["ok"], False, r_alt)
+            self.assertEqual(r_alt["refus"]["code"],
+                             "AUDIT_SIGNATURE_INVALIDE")
+            self.assertEqual(r_alt["refus"]["cause"], "SIGNATURE_INVALIDE")
+
+            # journal non signé avec clé publique fournie → refus nommé
+            chemin_nu = tmp_p / "nu.jsonl"
+            bn = BV.BoucleVerification(journal_path=chemin_nu)
+            bn.proposer("jouer case:0", "commande-console")
+            r_nu = BV.verifier_journal(chemin_nu,
+                                       signature_cle_publique=pub1)
+            self.assertIs(r_nu["ok"], False, r_nu)
+            self.assertEqual(r_nu["refus"]["code"],
+                             "AUDIT_SIGNATURE_INVALIDE")
+            self.assertEqual(r_nu["refus"]["cause"], "SIGNATURE_ABSENTE")
+
+            # instance sans clés sur journal signé → refus, écriture refusée
+            b_sans = BV.BoucleVerification(journal_path=chemin)
+            self.assertEqual(b_sans.verifier_journal()["refus"]["code"],
+                             "AUDIT_CLE_INVALIDE")
+            with self.assertRaises(BV.Refus) as ctx:
+                b_sans.proposer("jouer case:0", "commande-console")
+            self.assertEqual(ctx.exception.code, "AUDIT_CLE_INVALIDE")
+
+            # clé invalide (fichier non PEM)
+            mauvaise = tmp_p / "pas_une_cle.pem"
+            mauvaise.write_text("pas une cle", encoding="utf-8")
+            with self.assertRaises(BV.Refus) as ctx:
+                BV.BoucleVerification(signature_cle_privee=mauvaise)
+            self.assertEqual(ctx.exception.code, "AUDIT_CLE_INVALIDE")
+            r_pub_bad = BV.verifier_journal(
+                chemin, signature_cle_publique=mauvaise)
+            self.assertIs(r_pub_bad["ok"], False, r_pub_bad)
+            self.assertEqual(r_pub_bad["refus"]["code"],
+                             "AUDIT_CLE_INVALIDE")
+
+            # JSON strict du résultat de vérification
+            def rejette(c):
+                raise ValueError(f"constante non stricte : {c}")
+
+            json.loads(json.dumps(verif, allow_nan=False),
+                       parse_constant=rejette)
+            self.assertEqual(
+                sorted(x.name for x in tmp_p.iterdir()),
+                ["alt_sig.jsonl", "audit.jsonl", "cle1.pem", "nu.jsonl",
+                 "pas_une_cle.pem", "pub1.pem", "sig_invalide.jsonl"])
+
+    def test_rotation_cle_ancien_nouveau_cle_privee_retiree(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {BV.ENV_AUDIT_KEY: ""}):
+            tmp_p = pathlib.Path(tmp)
+            chemin = tmp_p / "audit.jsonl"
+            ancre = tmp_p / "ancre.json"
+            cle = "cle-hmac-rotation-0123456789abcdef"
+            cle1 = Ed25519PrivateKey.generate()
+            cle2 = Ed25519PrivateKey.generate()
+            cle3 = Ed25519PrivateKey.generate()
+            pub1, pub2 = cle1.public_key(), cle2.public_key()
+            id1 = BV._empreinte_publique(pub1)
+            id2 = BV._empreinte_publique(pub2)
+            priv1_path = tmp_p / "cle1.pem"
+            priv2_path = tmp_p / "cle2.pem"
+            pub1_path = tmp_p / "pub1.pem"
+            pub2_path = tmp_p / "pub2.pem"
+            priv1_pem = self._ecrire_cle_privee(priv1_path, cle1)
+            priv2_pem = self._ecrire_cle_privee(priv2_path, cle2)
+            pub1_pem = self._ecrire_cle_publique(pub1_path, cle1)
+            pub2_pem = self._ecrire_cle_publique(pub2_path, cle2)
+
+            b = BV.BoucleVerification(
+                journal_path=chemin, audit_key=cle, ancre_path=ancre,
+                signature_cle_privee=priv1_path)
+            self._scenario_persistant(b)
+            old_texte = chemin.read_text(encoding="utf-8")
+            old_ancre = ancre.read_text(encoding="utf-8")
+            n_avant = len(old_texte.splitlines())
+            p_old = tmp_p / "avant.jsonl"
+            p_old.write_text(old_texte, encoding="utf-8")
+            p_old_ancre = tmp_p / "ancre_avant.json"
+            p_old_ancre.write_text(old_ancre, encoding="utf-8")
+            # l'ancien journal reste vérifiable avec l'ancienne clé publique
+            self.assertIs(BV.verifier_journal(
+                p_old, cle=cle, ancre_path=p_old_ancre,
+                signature_cle_publique=pub1)["ok"], True)
+            self.assertIs(BV.verifier_journal(
+                p_old, cle=cle, signature_cle_publique=pub1_path)["ok"], True)
+
+            rotation = b.rotation_cle(priv2_path, id2)
+            self.assertIs(rotation["ok"], True, rotation)
+            self.assertEqual(rotation["key_id"], id2)
+            self.assertEqual(rotation["ancien_key_id"], id1)
+            self.assertEqual(rotation["cles_publiques"], sorted([id1, id2]))
+            b.proposer("jouer case:1", "commande-console")
+            b.proposer("jouer case:2", "commande-console")
+            total = n_avant + 2
+            lignes = chemin.read_text(encoding="utf-8").splitlines()
+            self.assertEqual(len(lignes), total)
+            recs = [json.loads(l) for l in lignes]
+            self.assertTrue(all(r["key_id"] == id1
+                                for r in recs[:n_avant]))
+            self.assertTrue(all(r["key_id"] == id2
+                                for r in recs[n_avant:]))
+            for rec in recs[n_avant:]:
+                self.assertTrue(BV._verifier_signature_ed25519(
+                    pub2, rec["prev_hash"], rec["hash"],
+                    rec["signature"]))
+
+            verif = BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques={id1: pub1, id2: pub2_path})
+            self.assertIs(verif["ok"], True, verif)
+            self.assertEqual(verif["evenements"], total)
+            self.assertIs(b.verifier_journal()["ok"], True)
+            # liste de chemins PEM
+            self.assertIs(BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques=[pub1_path, pub2_path])["ok"], True)
+            # dict key_id -> PEM
+            self.assertIs(BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques={id1: pub1_pem,
+                                          id2: pub2_pem})["ok"], True)
+            # fichier JSON de clés publiques
+            json_cles = tmp_p / "cles_publiques.json"
+            json_cles.write_text(json.dumps({id1: pub1_pem, id2: pub2_pem}),
+                                 encoding="utf-8")
+            self.assertIs(BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques=json_cles)["ok"], True)
+            # liste dans fichier JSON
+            json_liste = tmp_p / "cles_liste.json"
+            json_liste.write_text(json.dumps([pub1_pem, pub2_pem]),
+                                  encoding="utf-8")
+            self.assertIs(BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques=json_liste)["ok"], True)
+
+            # clés privées absentes du journal, de l'ancre et des résultats
+            texte = chemin.read_text(encoding="utf-8")
+            for pem in (priv1_pem, priv2_pem):
+                self.assertNotIn(pem, texte)
+                self.assertNotIn(pem, ancre.read_text(encoding="utf-8"))
+                self.assertNotIn(pem, json.dumps(verif, ensure_ascii=False))
+                self.assertNotIn(pem, json.dumps(rotation,
+                                                 ensure_ascii=False))
+                self.assertNotIn(pem, json.dumps(b.auditer(),
+                                                 ensure_ascii=False))
+            self.assertNotIn("PRIVATE KEY", texte)
+            self.assertNotIn("PRIVATE KEY",
+                             ancre.read_text(encoding="utf-8"))
+
+            # clés privées retirées du disque : vérification publique seule OK
+            priv1_path.unlink()
+            priv2_path.unlink()
+            self.assertIs(BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques=[pub1_path, pub2_path])["ok"], True)
+            self.assertIs(BV.verifier_journal(
+                p_old, cle=cle, signature_cle_publique=pub1_path)["ok"], True)
+
+            # clé inconnue sur événements anciens ou nouveaux → refusé
+            r_seule1 = BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques={id1: pub1})
+            self.assertIs(r_seule1["ok"], False, r_seule1)
+            self.assertEqual(r_seule1["refus"]["code"],
+                             "AUDIT_CLE_ROTATION")
+            self.assertEqual(r_seule1["refus"]["cause"], "CLE_INCONNUE")
+            r_seule2 = BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques={id2: pub2})
+            self.assertIs(r_seule2["ok"], False, r_seule2)
+            self.assertEqual(r_seule2["refus"]["code"],
+                             "AUDIT_CLE_ROTATION")
+            # mauvaise clé sur un key_id connu → signature invalide
+            pub3 = cle3.public_key()
+            r_mauvaise = BV.verifier_journal(
+                chemin, cle=cle, ancre_path=ancre,
+                signature_cles_publiques={id1: pub1, id2: pub3})
+            self.assertIs(r_mauvaise["ok"], False, r_mauvaise)
+            self.assertEqual(r_mauvaise["refus"]["code"],
+                             "AUDIT_SIGNATURE_INVALIDE")
+            r_pub3 = BV.verifier_journal(
+                chemin, cle=cle, signature_cle_publique=pub3)
+            self.assertIs(r_pub3["ok"], False, r_pub3)
+            self.assertEqual(r_pub3["refus"]["code"], "AUDIT_CLE_ROTATION")
+
+            # lecture seule (clés publiques, pas de clé privée)
+            b_read = BV.BoucleVerification(
+                journal_path=chemin, audit_key=cle, ancre_path=ancre,
+                signature_cles_publiques={id1: pub1, id2: pub2})
+            self.assertIs(b_read.verifier_journal()["ok"], True)
+            with self.assertRaises(BV.Refus) as ctx:
+                b_read.proposer("jouer case:0", "commande-console")
+            self.assertEqual(ctx.exception.code, "AUDIT_CLE_INVALIDE")
+
+            # rotation invalide : clé illisible ou collision de key_id
+            with self.assertRaises(BV.Refus) as ctx:
+                b.rotation_cle(tmp_p / "absente.pem")
+            self.assertEqual(ctx.exception.code, "AUDIT_CLE_INVALIDE")
+            with self.assertRaises(BV.Refus) as ctx:
+                b.rotation_cle(cle3, id1)
+            self.assertEqual(ctx.exception.code, "AUDIT_CLE_ROTATION")
+
+            # altération d'un événement : hash+HMAC recalculés, signature non
+            recs_mod = copy.deepcopy(recs)
+            recs_mod[-1]["resultat"]["ok"] = \
+                not recs_mod[-1]["resultat"]["ok"]
+            recs_mod[-1]["hash"] = BV._hash_chaine(
+                recs_mod[-1]["prev_hash"], BV._payload_chaine(recs_mod[-1]))
+            recs_mod[-1]["hmac"] = BV._hmac_chaine(
+                cle.encode("utf-8"), recs_mod[-1]["prev_hash"],
+                {k: v for k, v in recs_mod[-1].items() if k != "hmac"})
+            p_mod = tmp_p / "rot_altere.jsonl"
+            p_mod.write_text(
+                "\n".join(BV._canon_ann(r) for r in recs_mod) + "\n",
+                encoding="utf-8")
+            r_alt = BV.verifier_journal(
+                p_mod, cle=cle,
+                signature_cles_publiques={id1: pub1, id2: pub2})
+            self.assertIs(r_alt["ok"], False, r_alt)
+            self.assertEqual(r_alt["refus"]["code"],
+                             "AUDIT_SIGNATURE_INVALIDE")
+            self.assertEqual(r_alt["refus"]["cause"], "SIGNATURE_INVALIDE")
+
+            # ancre et HMAC toujours compatibles après rotation
+            ancre_obj = json.loads(ancre.read_text(encoding="utf-8"))
+            self.assertEqual(ancre_obj["tete"], verif["tete"])
+            self.assertEqual(ancre_obj["evenements"], total)
+            self.assertEqual(ancre_obj["mode"], "hmac")
 
 
 if __name__ == "__main__":

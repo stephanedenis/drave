@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 35.2 h |
-| Tours | 17 |
-| Messages | 1263 |
-| Appels d'outils | 1384 |
+| Durée | 37.8 h |
+| Tours | 19 |
+| Messages | 1318 |
+| Appels d'outils | 1439 |
 | Fichiers touchés | 108 |
-| Commandes | 925 |
-| Sous-agents | 112 |
-| Commits | 101 |
+| Commandes | 965 |
+| Sous-agents | 117 |
+| Commits | 102 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -45,6 +45,10 @@
 … [441 caractères tronqués]
 - **create** — Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction 
 … [1003 caractères tronqués]
+- **complete** — Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction 
+… [1003 caractères tronqués]
+- **create** — Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/B honnête, cont
+… [762 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -81,6 +85,10 @@
 **Tour 16** — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, r … [1473 caractères tronqués]
 
 **Tour 17** — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis le 17/12 : (1) formaliser l'interlingua neutre typé (Panini-FS/RSN unifiés, canonicalisation, dictionnaire, annotations multiples, provenance/versions) ; (2) contrats de modules surface/action/interaction sur cet interlingua (encode/décode, pré/postconditions, domaine, version, r … [1473 caractères tronqués]
+
+**Tour 18** — installe torch
+
+**Tour 19** — continue avec ce qui était bloqué et débloque au besoin les derniers obstacles
 
 ## 2. Déroulé, étape par étape
 
@@ -748,7 +756,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ### Tour 17 — <goal_round> Objective: "Faire avancer en autonomie les 6 chantiers de l'interlingua sémantique Drave/Panini-FS définis  … [1753 caractères tronqués]
 
-*38 appels d'outils.* Actions notables :
+*41 appels d'outils.* Actions notables :
 
 - bash — Inspect state, data corpus and sessions
 - bash — Inspect audit and contract code points for wave 7
@@ -764,11 +772,100 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - send_message
 - bash — Wait and check wave-7 edits after nudge
 - bash — Commit I13 backlog documentation
-- … et 16 autres
+- … et 19 autres
 
 **Synthèse produite :**
 
-⏵ Attente commit final, push et clôture du goal
+⏵ Objectif Interlingua terminé : 6 chantiers, 7 vagues, 670 tests, 93 tests de porte, poussé sur `s/v7`
+
+\## Résultat
+
+Le goal autonome **`goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7`** est **complete**. Les 6 chantiers de l’interlingua sémantique Drave/Panini-FS sont dotés de modules, tests, mesures, contrôles négatifs, rapports/JSON, documentation et commits. Le travail a été mené par vagues avec 2–4 sous-agents par vague, sans toucher aux fichiers de `5bfd42e1`.
+
+\## Ce qui a été livré
+
+| chantier | module | résultat clé |
+|---|---|---|
+| **C1 interlingua** | `tools/interactions/interlingua.py` | schéma `drave.interlingua.objet` v1 : 6 types, 9 rôles, annotations multiples, canonicalisation/équivalence, projection RSN↔socle **300/300** — 12 tests |
+| **C2 contrats** | `tools/interactions/contrats_modules.py` | registre **6 surfaces + 12 actions/3 capacités + 1 interaction** ; 148 contrôles déclaratifs + **211 contrôles exécutés** (12/12 actions, 12/12 effets, 52/52 refus, 3/3 falsifications détectées) — 10 tests |
+| **C3 corpus/gold** | `tools/interactions/corpus_interlingua.py`, `corpus_reel_interlingua.py` | 60 docs × 6 formats × 3 seeds (1 080 surfaces), 84 exemples stratifiés 28/28/28, 60 traces/96 événements ; **corpus réel 90 docs / 540 surfaces / vocabulaire 1 519 vs 133**, sonde 0,8512, chutes 0,763/0,783, fuite=0 — 11 + 7 tests |
+| **C4 modèle natif** | `tools/interactions/modele_interlingua.py` | encodeur propre/bruité **1,0 = NB 1,0**, décodeur symbolique 360/360, interpréteur stratifié capacité 1,0 / action 0,7857 / 12 classes 0,6071, politique 60 traces famille 0,65 vs 0,70, acte final 0,70 vs 0,55 — **négatifs écrits**, 12 tests |
+| **C5 Panini hub** | `tools/interactions/panini_hub.py` | index/requêtes/transformations, 24 projections fidèles, export **non compressé**, FUSE réel **102,1 ms / 4/4 objets**, `flock` 0600 2 processus × 3 annotations sans perte — 9 tests |
+| **C6 vérification** | `tools/interactions/boucle_verification.py` | 36/36 actions×surfaces, 17/17 refus, barrière qualification, audit JSONL 0600 chaîné, **8/8 tampering**, **HMAC + ancre externe** (13 tests, 8/8 + 12/12), rejeu déterministe — 13 tests |
+
+- **Parcours intégral** : `parcours_interlingua.py` — 6 étapes C1→C6, 13/13 refus, 3 tests.
+- **Audit de propriétés** : `test_interlingua_proprietes.py` — 16 tests, 856 cas / 541 refus ; anomalies A1–A3 **corrigées** (features sans label/gold, qualification scellée par empreinte, rôle blanc refusé).
+- **Porte `porte-interlingu
+… [2663 caractères tronqués]
+
+### Tour 18 — installe torch
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Inspect Python, pip, torch, GPU and disk before install
+- bash — Check GPU model, numpy, pip target permissions and config
+- bash — Install PyTorch via pip into user site-packages
+- bash — Check pip installation progress
+- bash — Install PyTorch into user site with PEP 668 override
+- bash — Monitor torch pip install progress
+- job_output
+- bash — Test torch import, CUDA availability and GPU matmul
+
+**Synthèse produite :**
+
+⏵ PyTorch installé et vérifié : 2.16.0+cu132, CUDA opérationnel sur 2 GPU
+
+\## Installation effectuée
+
+- **Commande** : `python3 -m pip install --user --break-system-packages torch` (site utilisateur, PEP 668 respecté par override local ; aucune modification système ni du dépôt).
+- **Version installée** : `torch 2.16.0+cu132`, build CUDA `13.2`.
+- **Emplacement** : `/home/stephane/.local/lib/python3.13/site-packages` (avec dépendances `nvidia-*`, `triton 3.9.0`, `cuda-bindings 13.5.1`).
+
+\## Vérification
+
+```
+torch 2.16.0+cu132
+cuda build 13.2
+cuda_available True
+device_count 2
+device Quadro RTX 5000 cap (7, 5)
+gpu_matmul_ok (256, 256) 12.821727752685547
+cpu_matmul_ok (64, 64)
+```
+
+- **CUDA disponible** sur les **2 GPU Quadro RTX 5000 (16 Go, compute capability 7.5)**.
+- Matmul GPU et CPU testés avec succès ; import `torch` OK.
+- Aucun fichier du dépôt modifié ; `pyproject.toml` garde `dependencies = []` (torch reste une dépendance externe optionnelle).
+
+\## Ce que cela débloque
+
+- Entraînement/test d’une **tête native dans DRVM** et de briques PyTorch pour l’interlingua (C4 : encodeur/décodeur/interpréteur/politique) ;
+- Les limites « `torch` absent » des rapports Interlingua/I09 peuvent maintenant être levées **si les gold B13/T15 ou corpus/gold nécessaires sont définis** — sinon on peut déjà faire des baselines PyTorch honnêtes sur les corpus interlingua existants (avec A/B contre numpy/classique et contrôles négatifs).
+- Prochaine étape possible : brancher une **baseline PyTorch GPU** pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces) et/ou une **tête DRVM** dans un nouveau lot, avec `torch.cuda` optionnel et fallback CPU.
+
+### Tour 19 — continue avec ce qui était bloqué et débloque au besoin les derniers obstacles
+
+*44 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Inspect state, torch, DRVM assets and crypto tools
+- bash — Inspect DRVM CLI/tools/reports for native head feasibility
+- bash — Locate DRVM models and inspect i09 DRVM results/tool API
+- bash — Inspect drave CLI help and B13/T15 gold definitions
+- bash — Inspect local DRVM base-propre availability and configuration
+- sous-agent — T-1 C4 PyTorch GPU
+- sous-agent — T-2 tête DRVM torch
+- sous-agent — T-3 décodeur sémantique appris
+- sous-agent — T-4 signature audit asymétrique
+- bash — Update session plan for wave 8 and check progress
+- bash — Wait and check wave-8 progress
+- bash — Wait and check wave-8 files
+- bash — Wait and check wave-8 output files
+- … et 20 autres
+
+**Synthèse produite :**
+
+⏵ Collecte passe large post-torch et commit vague 8
 
 ## 3. Travail accompli
 
@@ -999,6 +1096,11 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - tour 17 — C6d audit HMAC et ancre
 - tour 17 — C3d corpus réel interlingua
 - tour 17 — C2d contrats exécutables
+- tour 19 — T-1 C4 PyTorch GPU
+- tour 19 — T-2 tête DRVM torch
+- tour 19 — T-3 décodeur sémantique appris
+- tour 19 — T-4 signature audit asymétrique
+- tour 19 — T-5 gold référence T15/B13
 
 ### Commandes exécutées (échantillon)
 
@@ -1042,7 +1144,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 885 autres
+- … et 925 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1170,7 +1272,7 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 
 ## 5. Erreurs rencontrées
 
-16 sorties en erreur ou divergentes. Les premières :
+17 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -1291,4 +1393,5 @@ Le socle actuel sait stocker un corps neutre (RSN), des annotations, un dictionn
 - Interlingua — fiche backlog I13 (6 chantiers, vagues 1–6, 656 tests, porte 79) + phase I5 dans Programme I, index 13 fiches, état" 2>&1 | tail -5
 - Interlingua vague 7 — C6d HMAC+ancre audit (13 tests), C2d contrats exécutables 211 contrôles (10 tests), C3d corpus réel 90 docs/540 surfaces (7 tests) ; fiche
 - Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00" 2>&1 | tail -5
+- Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 s
 

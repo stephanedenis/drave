@@ -1,0 +1,1021 @@
+{
+ "schema": "drave.interlingua.tete_drvm_torch",
+ "version": 1,
+ "dispositif": {
+  "modele": "work/n2h/base-propre.drvm",
+  "fichier_octets": 47278428,
+  "parametres": 11814792,
+  "blocs": [
+   "input",
+   "b0",
+   "local0",
+   "b1",
+   "local1",
+   "b2",
+   "local2",
+   "b3",
+   "local3",
+   "b4",
+   "local4",
+   "b5",
+   "local5",
+   "early0",
+   "early1",
+   "early2",
+   "bridge",
+   "thought",
+   "output"
+  ],
+  "tenseurs": 126,
+  "payload_octets": 47259168,
+  "architecture": {
+   "d_model": 224,
+   "early_blocks": [
+    1,
+    3,
+    5
+   ],
+   "expert_hidden": 288,
+   "kind": "drave-n0",
+   "kwta": 0.25,
+   "n_blocks": 6,
+   "n_experts": 8,
+   "n_heads": 4,
+   "thought_steps": 2,
+   "top_k": 2,
+   "vocab": 256,
+   "window": 256
+  },
+  "device": "cuda",
+  "torch": "2.16.0+cu132",
+  "cuda": true,
+  "gpu": "Quadro RTX 5000",
+  "tf32_desactive": true,
+  "fenetre_octets": 256,
+  "stages": [
+   "pont",
+   "blocs",
+   "pensee"
+  ],
+  "poolings": [
+   "last",
+   "mean",
+   "max"
+  ],
+  "dim_features_profond": 2016,
+  "tete": "hors DRVM, attachée en aval (MLP 32 cachés / linéaire, torch)",
+  "corpus": [
+   "C3d_reel"
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "n": 90,
+  "n_train_total": 405,
+  "n_dev_total": 135,
+  "n_test_total": 270,
+  "refus_structures": "aucune route, aucun B13/T15"
+ },
+ "parite": {
+  "prompts": [
+   "La France est un pays",
+   "Bonjour le monde, ceci est un petit texte de test pour la classe.",
+   "l'interlingua projette un corps canonique sans flottant dans six formats de surface"
+  ],
+  "detail": [
+   {
+    "prompt": "La France est un pays",
+    "n_octets": 21,
+    "ecart_max": 1.5259e-05,
+    "argmax_dernier_identique": true,
+    "argmax_dernier_torch": 32,
+    "argmax_dernier_numpy": 32
+   },
+   {
+    "prompt": "Bonjour le monde, ceci est un petit texte de test pour la classe.",
+    "n_octets": 65,
+    "ecart_max": 1.3351e-05,
+    "argmax_dernier_identique": true,
+    "argmax_dernier_torch": 10,
+    "argmax_dernier_numpy": 10
+   },
+   {
+    "prompt": "l'interlingua projette un corps canonique sans flottant dans six formats de surface",
+    "n_octets": 83,
+    "ecart_max": 1.7166e-05,
+    "argmax_dernier_identique": true,
+    "argmax_dernier_torch": 114,
+    "argmax_dernier_numpy": 114
+   }
+  ],
+  "ecart_max_logits": 1.7166e-05,
+  "tolerance_f32": 0.001,
+  "parite_ok": true,
+  "device": "cuda"
+ },
+ "features": {
+  "dimension": 2016,
+  "stages": [
+   "pont",
+   "blocs",
+   "pensee"
+  ],
+  "poolings": [
+   "last",
+   "mean",
+   "max"
+  ],
+  "fenetre_octets": 256,
+  "appels_forward_features": 182,
+  "hits_cache": 898,
+  "temps_extraction_s": 2.2518,
+  "temps_chargement_s": 0.4573
+ },
+ "ab": {
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "methodes": {
+   "classique_naive_bayes": {
+    "train_moyen": 1.0,
+    "dev_moyen": 0.8,
+    "test_moyen": 0.8,
+    "test_min": 0.7778,
+    "test_max": 0.8333
+   },
+   "top5_tete_numpy": {
+    "train_moyen": 0.5062,
+    "dev_moyen": 0.2741,
+    "test_moyen": 0.3296,
+    "test_min": 0.2778,
+    "test_max": 0.4111
+   },
+   "drvm_profond_tete_torch_mlp": {
+    "train_moyen": 0.9383,
+    "dev_moyen": 0.5704,
+    "test_moyen": 0.5852,
+    "test_min": 0.5444,
+    "test_max": 0.6556
+   },
+   "drvm_profond_tete_torch_lineaire": {
+    "train_moyen": 0.9408,
+    "dev_moyen": 0.5111,
+    "test_moyen": 0.5741,
+    "test_min": 0.5222,
+    "test_max": 0.6333
+   },
+   "controle_etiquettes_permutees": {
+    "train_moyen": 0.8988,
+    "dev_moyen": 0.3111,
+    "test_moyen": 0.2889,
+    "test_min": 0.2778,
+    "test_max": 0.3
+   },
+   "controle_features_permutees": {
+    "train_moyen": 0.8716,
+    "dev_moyen": 0.3555,
+    "test_moyen": 0.3222,
+    "test_min": 0.2111,
+    "test_max": 0.4111
+   },
+   "controle_bruit_features": {
+    "train_moyen": 0.9975,
+    "dev_moyen": 0.3778,
+    "test_moyen": 0.3593,
+    "test_min": 0.3444,
+    "test_max": 0.3778
+   },
+   "controle_features_aleatoires": {
+    "train_moyen": 0.9951,
+    "dev_moyen": 0.3111,
+    "test_moyen": 0.337,
+    "test_min": 0.2889,
+    "test_max": 0.3889
+   }
+  },
+  "gagnant_classique_vs_tete_torch": "classique",
+  "verdict": "négatif écrit : le classique reste",
+  "ecart_profond_moins_classique": -0.2148,
+  "ecart_profond_moins_top5_numpy": 0.2556,
+  "par_seed": [
+   {
+    "seed": 0,
+    "type_corpus": "C3d_reel",
+    "n_docs": 90,
+    "folds": 3,
+    "classes": [
+     "litterature",
+     "technique-implantation",
+     "theorie-methode"
+    ],
+    "par_fold": [
+     {
+      "fold": 0,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.8667,
+        "test": 0.8333,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.5333,
+        "dev": 0.2667,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0043
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 1.0,
+        "dev": 0.6667,
+        "test": 0.5,
+        "epochs": 36,
+        "temps_entrainement_s": 1.6421
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 1.0,
+        "dev": 0.6,
+        "test": 0.4667,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0338
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.9778,
+        "dev": 0.4667,
+        "test": 0.2,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0602
+       },
+       "controle_features_permutees": {
+        "train": 0.9778,
+        "dev": 0.4667,
+        "test": 0.3,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0567
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.5333,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0859
+       },
+       "controle_features_aleatoires": {
+        "train": 0.9778,
+        "dev": 0.2667,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0737
+       }
+      }
+     },
+     {
+      "fold": 1,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.8,
+        "test": 0.8,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.4444,
+        "dev": 0.2667,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0043
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.6,
+        "test": 0.6333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0737
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.9556,
+        "dev": 0.4667,
+        "test": 0.6,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0303
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.9333,
+        "dev": 0.3333,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0588
+       },
+       "controle_features_permutees": {
+        "train": 0.8222,
+        "dev": 0.4,
+        "test": 0.0667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0555
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.2667,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0769
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.4667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0797
+       }
+      }
+     },
+     {
+      "fold": 2,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.6667,
+        "test": 0.7333,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.6444,
+        "dev": 0.4667,
+        "test": 0.4,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0044
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 1.0,
+        "dev": 0.4667,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0688
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.9778,
+        "dev": 0.4667,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0325
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.8444,
+        "dev": 0.1333,
+        "test": 0.3,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0702
+       },
+       "controle_features_permutees": {
+        "train": 0.7778,
+        "dev": 0.4,
+        "test": 0.2667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0566
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.4667,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.061
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.4,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0697
+       }
+      }
+     }
+    ],
+    "agrege": {
+     "classique_naive_bayes": {
+      "train_moyen": 1.0,
+      "dev_moyen": 0.7778,
+      "test_moyen": 0.7889,
+      "test_min": 0.7333
+     },
+     "top5_tete_numpy": {
+      "train_moyen": 0.5407,
+      "dev_moyen": 0.3334,
+      "test_moyen": 0.4111,
+      "test_min": 0.3333
+     },
+     "drvm_profond_tete_torch_mlp": {
+      "train_moyen": 0.9556,
+      "dev_moyen": 0.5778,
+      "test_moyen": 0.5444,
+      "test_min": 0.5
+     },
+     "drvm_profond_tete_torch_lineaire": {
+      "train_moyen": 0.9778,
+      "dev_moyen": 0.5111,
+      "test_moyen": 0.5222,
+      "test_min": 0.4667
+     },
+     "controle_etiquettes_permutees": {
+      "train_moyen": 0.9185,
+      "dev_moyen": 0.3111,
+      "test_moyen": 0.2889,
+      "test_min": 0.2
+     },
+     "controle_features_permutees": {
+      "train_moyen": 0.8593,
+      "dev_moyen": 0.4222,
+      "test_moyen": 0.2111,
+      "test_min": 0.0667
+     },
+     "controle_bruit_features": {
+      "train_moyen": 1.0,
+      "dev_moyen": 0.4222,
+      "test_moyen": 0.3556,
+      "test_min": 0.3333
+     },
+     "controle_features_aleatoires": {
+      "train_moyen": 0.9926,
+      "dev_moyen": 0.3333,
+      "test_moyen": 0.3889,
+      "test_min": 0.3333
+     }
+    }
+   },
+   {
+    "seed": 1,
+    "type_corpus": "C3d_reel",
+    "n_docs": 90,
+    "folds": 3,
+    "classes": [
+     "litterature",
+     "technique-implantation",
+     "theorie-methode"
+    ],
+    "par_fold": [
+     {
+      "fold": 0,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.8,
+        "test": 0.8,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.4889,
+        "dev": 0.2,
+        "test": 0.2,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0043
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.9333,
+        "dev": 0.6667,
+        "test": 0.6,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0688
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.9333,
+        "dev": 0.6,
+        "test": 0.6,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0304
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.8889,
+        "dev": 0.2667,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0596
+       },
+       "controle_features_permutees": {
+        "train": 0.9111,
+        "dev": 0.2667,
+        "test": 0.4333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0656
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.4,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0791
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.2667,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0684
+       }
+      }
+     },
+     {
+      "fold": 1,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.9333,
+        "test": 0.7667,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.6,
+        "dev": 0.2,
+        "test": 0.3,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0041
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.5333,
+        "test": 0.5667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0661
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.8667,
+        "dev": 0.5333,
+        "test": 0.5667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0336
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.8667,
+        "dev": 0.2667,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0669
+       },
+       "controle_features_permutees": {
+        "train": 0.9556,
+        "dev": 0.2,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0579
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.069
+       },
+       "controle_features_aleatoires": {
+        "train": 0.9778,
+        "dev": 0.4,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0636
+       }
+      }
+     },
+     {
+      "fold": 2,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.8667,
+        "test": 0.9333,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.4444,
+        "dev": 0.3333,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0041
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.9333,
+        "dev": 0.4,
+        "test": 0.8,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0672
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.8889,
+        "dev": 0.4,
+        "test": 0.7333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0322
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.8667,
+        "dev": 0.6,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0561
+       },
+       "controle_features_permutees": {
+        "train": 0.8667,
+        "dev": 0.2,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0592
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.4,
+        "epochs": 31,
+        "temps_entrainement_s": 0.068
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.4,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0707
+       }
+      }
+     }
+    ],
+    "agrege": {
+     "classique_naive_bayes": {
+      "train_moyen": 1.0,
+      "dev_moyen": 0.8667,
+      "test_moyen": 0.8333,
+      "test_min": 0.7667
+     },
+     "top5_tete_numpy": {
+      "train_moyen": 0.5111,
+      "dev_moyen": 0.2444,
+      "test_moyen": 0.2778,
+      "test_min": 0.2
+     },
+     "drvm_profond_tete_torch_mlp": {
+      "train_moyen": 0.9111,
+      "dev_moyen": 0.5333,
+      "test_moyen": 0.6556,
+      "test_min": 0.5667
+     },
+     "drvm_profond_tete_torch_lineaire": {
+      "train_moyen": 0.8963,
+      "dev_moyen": 0.5111,
+      "test_moyen": 0.6333,
+      "test_min": 0.5667
+     },
+     "controle_etiquettes_permutees": {
+      "train_moyen": 0.8741,
+      "dev_moyen": 0.3778,
+      "test_moyen": 0.2778,
+      "test_min": 0.2333
+     },
+     "controle_features_permutees": {
+      "train_moyen": 0.9111,
+      "dev_moyen": 0.2222,
+      "test_moyen": 0.3444,
+      "test_min": 0.2333
+     },
+     "controle_bruit_features": {
+      "train_moyen": 1.0,
+      "dev_moyen": 0.3333,
+      "test_moyen": 0.3778,
+      "test_min": 0.3333
+     },
+     "controle_features_aleatoires": {
+      "train_moyen": 0.9926,
+      "dev_moyen": 0.3333,
+      "test_moyen": 0.3333,
+      "test_min": 0.2333
+     }
+    }
+   },
+   {
+    "seed": 2,
+    "type_corpus": "C3d_reel",
+    "n_docs": 90,
+    "folds": 3,
+    "classes": [
+     "litterature",
+     "technique-implantation",
+     "theorie-methode"
+    ],
+    "par_fold": [
+     {
+      "fold": 0,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.7333,
+        "test": 0.7667,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.4889,
+        "dev": 0.2,
+        "test": 0.2667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0041
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.9556,
+        "dev": 0.6667,
+        "test": 0.6333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0663
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.9111,
+        "dev": 0.4667,
+        "test": 0.5667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0294
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.9778,
+        "dev": 0.2,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0628
+       },
+       "controle_features_permutees": {
+        "train": 0.7778,
+        "dev": 0.5333,
+        "test": 0.4333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0572
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.3,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0665
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.2667,
+        "test": 0.4,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0778
+       }
+      }
+     },
+     {
+      "fold": 1,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.8,
+        "test": 0.8667,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.4222,
+        "dev": 0.2,
+        "test": 0.2667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0041
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.9333,
+        "dev": 0.6,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0637
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.9778,
+        "dev": 0.6,
+        "test": 0.6,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0317
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.7556,
+        "dev": 0.3333,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0549
+       },
+       "controle_features_permutees": {
+        "train": 0.8444,
+        "dev": 0.4667,
+        "test": 0.4667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0538
+       },
+       "controle_bruit_features": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.4333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.065
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.2,
+        "test": 0.2667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0707
+       }
+      }
+     },
+     {
+      "fold": 2,
+      "n_train": 45,
+      "n_dev": 15,
+      "n_test": 30,
+      "methodes": {
+       "classique_naive_bayes": {
+        "train": 1.0,
+        "dev": 0.7333,
+        "test": 0.7,
+        "epochs": 0,
+        "temps_entrainement_s": 0.0
+       },
+       "top5_tete_numpy": {
+        "train": 0.4889,
+        "dev": 0.3333,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.004
+       },
+       "drvm_profond_tete_torch_mlp": {
+        "train": 0.9556,
+        "dev": 0.5333,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0801
+       },
+       "drvm_profond_tete_torch_lineaire": {
+        "train": 0.9556,
+        "dev": 0.4667,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.031
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.9778,
+        "dev": 0.2,
+        "test": 0.4333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.072
+       },
+       "controle_features_permutees": {
+        "train": 0.9111,
+        "dev": 0.2667,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0574
+       },
+       "controle_bruit_features": {
+        "train": 0.9778,
+        "dev": 0.4667,
+        "test": 0.3,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0592
+       },
+       "controle_features_aleatoires": {
+        "train": 1.0,
+        "dev": 0.3333,
+        "test": 0.2,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0763
+       }
+      }
+     }
+    ],
+    "agrege": {
+     "classique_naive_bayes": {
+      "train_moyen": 1.0,
+      "dev_moyen": 0.7555,
+      "test_moyen": 0.7778,
+      "test_min": 0.7
+     },
+     "top5_tete_numpy": {
+      "train_moyen": 0.4667,
+      "dev_moyen": 0.2444,
+      "test_moyen": 0.3,
+      "test_min": 0.2667
+     },
+     "drvm_profond_tete_torch_mlp": {
+      "train_moyen": 0.9482,
+      "dev_moyen": 0.6,
+      "test_moyen": 0.5555,
+      "test_min": 0.5
+     },
+     "drvm_profond_tete_torch_lineaire": {
+      "train_moyen": 0.9482,
+      "dev_moyen": 0.5111,
+      "test_moyen": 0.5667,
+      "test_min": 0.5333
+     },
+     "controle_etiquettes_permutees": {
+      "train_moyen": 0.9037,
+      "dev_moyen": 0.2444,
+      "test_moyen": 0.3,
+      "test_min": 0.2333
+     },
+     "controle_features_permutees": {
+      "train_moyen": 0.8444,
+      "dev_moyen": 0.4222,
+      "test_moyen": 0.4111,
+      "test_min": 0.3333
+     },
+     "controle_bruit_features": {
+      "train_moyen": 0.9926,
+      "dev_moyen": 0.3778,
+      "test_moyen": 0.3444,
+      "test_min": 0.3
+     },
+     "controle_features_aleatoires": {
+      "train_moyen": 1.0,
+      "dev_moyen": 0.2667,
+      "test_moyen": 0.2889,
+      "test_min": 0.2
+     }
+    }
+   }
+  ]
+ },
+ "controles": {
+  "fuite_ids": 0,
+  "fuite_textes": 0,
+  "fuite_zero": true,
+  "etiquettes_permutees_test_moyen": 0.2889,
+  "etiquettes_permutees_test_max": 0.3,
+  "chute_etiquettes_permutees": 0.2963,
+  "etiquettes_permutees_chutent": true,
+  "features_permutees_test_moyen": 0.3222,
+  "features_permutees_chutent": true,
+  "bruit_features_test_moyen": 0.3593,
+  "bruit_features_chutent": true,
+  "features_aleatoires_test_moyen": 0.337,
+  "features_aleatoires_chutent": true,
+  "refus": {
+   "port_non_entraine": true,
+   "hors_domaine": true
+  }
+ },
+ "cout": {
+  "appels_forward_total": 182,
+  "appels_forward_features": 182,
+  "appels_forward_parite": 3,
+  "hits_cache": 898,
+  "temps_chargement_s": 0.4573,
+  "temps_extraction_s": 2.2518,
+  "temps_entrainement_s": 4.882,
+  "temps_total_s": 10.6882,
+  "device": "cuda",
+  "taille_fichier_octets": 47278428,
+  "parametres": 11814792
+ },
+ "limites": [
+  "modèle natif réel work/n2h/base-propre.drvm (11,8 M params, 6 blocs, bytes, fenêtre 256) ; corps 142M/bytes non testé, pas de tokenizer sous-mot",
+  "features poolées sur 3 étages (pont, blocs, pensée) : last/moyenne/max, dimension 2016 ; toute l'information par position est résumée en 3 pools",
+  "textes tronqués à 256 octets (début) : la fin du document est ignorée",
+  "tête hors structure DRVM, attachée en aval ; pas de B13/T15, pas de tête écrite dans le conteneur natif",
+  "corpus C3d réel borné (90 documents, 3 classes, sources locales) ou jouet C3c ; splits petits (45 train / 15 dev / 30 test par fold en C3d)",
+  "Naïve Bayes classique sur les mêmes textes ; aucune autre sonde classique testée",
+  "négatifs « poids aléatoires DRVM » simulés par bruit/permutation des features, pas par réinitialisation des poids du DRVM"
+ ],
+ "ce_qui_pourrait_etre_faux": [
+  "parité torch/numpy f32 : écart mesuré seulement sur 3 prompts courts ; les chemins longs (>256 octets) glissent la fenêtre et ne sont pas comparés",
+  "dimensions 2016 >> n_train : la tête MLP peut surapprendre ; arrêt anticipé sur un dev de 15 documents, estimation optimiste possible",
+  "accuracy test moyenne sur 3 seeds/folds mais corpus réel = mêmes sources bornées (30 documents par classe), les classes sont lexicalement très séparées",
+  "contrôle « bruit features » n'équivaut pas à des poids DRVM aléatoires : il mesure la sensibilité de la tête à la destruction des features, pas une récupération réelle avec un modèle non entraîné",
+  "refus HORS_DOMAINE testé sur le domaine déclaré, pas sur un texte hors sujet",
+  "si CUDA est indisponible, le nombre de séquences/config ne change pas mais le temps dépasse potentiellement 60 s (cache inter-seeds atténue)"
+ ]
+}

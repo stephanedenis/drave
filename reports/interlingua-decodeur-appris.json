@@ -1,0 +1,506 @@
+{
+  "ce_qui_pourrait_etre_faux": [
+    "surfaces courtes/répétitives du corpus C3 : le modèle peut mémoriser des motifs de gabarit",
+    "exact match sur cibles tronquées : les surfaces longues sont comparées à leur préfixe de 512 chars",
+    "char accuracy positionnelle sensible aux décalages d'un caractère (sous-estime une sortie décalée)",
+    "une seule seed et un seul split 60/20/20 : variance non estimée",
+    "sélection du meilleur état sur dev loss, pas sur l'exact match dev",
+    "torch/cuDNN peut introduire de légères non-déterminismes GPU malgré les seeds"
+  ],
+  "comparaison_symbolique": {
+    "exact_match_complet": 1.0,
+    "exact_match_tronque": 1.0,
+    "n_documents": 30,
+    "n_exemples": 180,
+    "par_format": {
+      "console-texte": {
+        "exact_complet": 30,
+        "exact_tronque": 30,
+        "n": 30
+      },
+      "csv": {
+        "exact_complet": 30,
+        "exact_tronque": 30,
+        "n": 30
+      },
+      "html": {
+        "exact_complet": 30,
+        "exact_tronque": 30,
+        "n": 30
+      },
+      "json-rsn": {
+        "exact_complet": 30,
+        "exact_tronque": 30,
+        "n": 30
+      },
+      "markdown": {
+        "exact_complet": 30,
+        "exact_tronque": 30,
+        "n": 30
+      },
+      "xml": {
+        "exact_complet": 30,
+        "exact_tronque": 30,
+        "n": 30
+      }
+    },
+    "rendus_ok": 180,
+    "split": "test",
+    "temps_s": 0.0085
+  },
+  "controles_negatifs": {
+    "chars_vocab_sortie_hors_train": 0,
+    "cible_aleatoire": {
+      "char_accuracy": 0.0051,
+      "chute_char_accuracy": 0.1064,
+      "chute_exact": 0.0,
+      "description": "cibles du train remplacées par des chaînes pseudo-aléatoires ; test inchangé",
+      "exact_match": 0.0,
+      "n_train_modifies": 540,
+      "par_format": {
+        "console-texte": {
+          "char_accuracy": 0.009,
+          "exact_match": 0.0
+        },
+        "csv": {
+          "char_accuracy": 0.0102,
+          "exact_match": 0.0
+        },
+        "html": {
+          "char_accuracy": 0.002,
+          "exact_match": 0.0
+        },
+        "json-rsn": {
+          "char_accuracy": 0.0021,
+          "exact_match": 0.0
+        },
+        "markdown": {
+          "char_accuracy": 0.0045,
+          "exact_match": 0.0
+        },
+        "xml": {
+          "char_accuracy": 0.003,
+          "exact_match": 0.0
+        }
+      },
+      "similarite": 0.0182
+    },
+    "disjoint": {
+      "docs_test_dans_train": 0,
+      "fuite_entrees_train_test": 0,
+      "fuite_ids_dev_test": 0,
+      "fuite_ids_train_dev": 0,
+      "fuite_ids_train_test": 0,
+      "fuite_surfaces_train_dev": 0,
+      "fuite_surfaces_train_test": 0,
+      "ok": true,
+      "test_dans_train": 0
+    },
+    "exemples_test_utilises_entrainement": 0,
+    "format_inconnu": {
+      "attendu": "FORMAT_INCONNU",
+      "code": "FORMAT_INCONNU",
+      "refus": true,
+      "refuse": true
+    },
+    "modele_non_entraine": {
+      "attendu": "PORT_NON_ENTRAINE",
+      "code": "PORT_NON_ENTRAINE",
+      "refus": true,
+      "refuse": true
+    },
+    "objet_hors_domaine": {
+      "attendu": "HORS_DOMAINE",
+      "code": "HORS_DOMAINE",
+      "refus": true,
+      "refuse": true
+    },
+    "surface_permutee": {
+      "char_accuracy": 0.0321,
+      "chute_char_accuracy": 0.0794,
+      "chute_exact": 0.0,
+      "description": "cibles du train permutées (dérangement) par format ; test inchangé",
+      "exact_match": 0.0,
+      "n_train_modifies": 540,
+      "par_format": {
+        "console-texte": {
+          "char_accuracy": 0.0453,
+          "exact_match": 0.0
+        },
+        "csv": {
+          "char_accuracy": 0.0314,
+          "exact_match": 0.0
+        },
+        "html": {
+          "char_accuracy": 0.0393,
+          "exact_match": 0.0
+        },
+        "json-rsn": {
+          "char_accuracy": 0.0279,
+          "exact_match": 0.0
+        },
+        "markdown": {
+          "char_accuracy": 0.0251,
+          "exact_match": 0.0
+        },
+        "xml": {
+          "char_accuracy": 0.0237,
+          "exact_match": 0.0
+        }
+      },
+      "similarite": 0.0658
+    },
+    "vocabulaire_source": "train_seulement"
+  },
+  "dispositif": {
+    "architecture": "GRU encodeur/decodeur char-level + attention produit scalaire, 1 modele par format, teacher forcing, generation greedy",
+    "batch_size": 16,
+    "cache": 128,
+    "couches": 1,
+    "cuda_disponible": true,
+    "device": "cuda",
+    "dropout": 0.0,
+    "embedding": 48,
+    "epochs": 15,
+    "formats": [
+      "console-texte",
+      "html",
+      "json-rsn",
+      "markdown",
+      "xml",
+      "csv"
+    ],
+    "gpu_nom": "Quadro RTX 5000",
+    "longueur_max": 512,
+    "lr": 0.003,
+    "n_c3": 60,
+    "n_reels": 90,
+    "seed": 0,
+    "torch": "2.16.0+cu132"
+  },
+  "limites": [
+    "petit modèle char-level (embedding 48, cache 128, 1 couche GRU, ~0.2 M paramètres/format)",
+    "corpus court (60 documents C3 + 90 documents réels C3d, 900 paires objet→surface)",
+    "génération greedy sans beam search ni post-traitement",
+    "cibles tronquées à 512 caractères pour les surfaces longues (html/xml/json-rsn/csv)",
+    "pas de tête DRVM, pas de B13/T15, pas de sémantique profonde : simple copie formatée apprise",
+    "un modèle distinct par format (le format n'est pas encodé dans l'entrée neutre)",
+    "le décodeur symbolique `formats.rendre` reste la référence fidèle 100 % (négatif structurel écrit)"
+  ],
+  "metriques": {
+    "dev": {
+      "formats": [
+        "console-texte",
+        "html",
+        "json-rsn",
+        "markdown",
+        "xml",
+        "csv"
+      ],
+      "global": {
+        "char_accuracy": 0.1134,
+        "exact_match": 0.0,
+        "exact_match_n": 0,
+        "similarite": 0.1943
+      },
+      "n_documents": 30,
+      "n_exemples": 180,
+      "par_doc": {
+        "char_accuracy_moyenne_par_doc": 0.1134,
+        "documents": 30,
+        "exact_moyen_par_doc": 0.0,
+        "exact_tous_formats": 0.0,
+        "exact_tous_formats_n": 0
+      },
+      "par_format": {
+        "console-texte": {
+          "char_accuracy": 0.0779,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 238.8,
+          "n": 30,
+          "similarite": 0.1208,
+          "tronquees": 0
+        },
+        "csv": {
+          "char_accuracy": 0.1009,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 249.77,
+          "n": 30,
+          "similarite": 0.1462,
+          "tronquees": 0
+        },
+        "html": {
+          "char_accuracy": 0.172,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 355.9,
+          "n": 30,
+          "similarite": 0.2898,
+          "tronquees": 1
+        },
+        "json-rsn": {
+          "char_accuracy": 0.0775,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 273.9,
+          "n": 30,
+          "similarite": 0.1233,
+          "tronquees": 0
+        },
+        "markdown": {
+          "char_accuracy": 0.0613,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 220.4,
+          "n": 30,
+          "similarite": 0.0893,
+          "tronquees": 0
+        },
+        "xml": {
+          "char_accuracy": 0.1908,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 341.8,
+          "n": 30,
+          "similarite": 0.3963,
+          "tronquees": 1
+        }
+      },
+      "split": "dev"
+    },
+    "test": {
+      "formats": [
+        "console-texte",
+        "html",
+        "json-rsn",
+        "markdown",
+        "xml",
+        "csv"
+      ],
+      "global": {
+        "char_accuracy": 0.1115,
+        "exact_match": 0.0,
+        "exact_match_n": 0,
+        "similarite": 0.1946
+      },
+      "n_documents": 30,
+      "n_exemples": 180,
+      "par_doc": {
+        "char_accuracy_moyenne_par_doc": 0.1115,
+        "documents": 30,
+        "exact_moyen_par_doc": 0.0,
+        "exact_tous_formats": 0.0,
+        "exact_tous_formats_n": 0
+      },
+      "par_format": {
+        "console-texte": {
+          "char_accuracy": 0.0762,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 240.5,
+          "n": 30,
+          "similarite": 0.1137,
+          "tronquees": 0
+        },
+        "csv": {
+          "char_accuracy": 0.1021,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 251.97,
+          "n": 30,
+          "similarite": 0.1443,
+          "tronquees": 0
+        },
+        "html": {
+          "char_accuracy": 0.1676,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 348.2,
+          "n": 30,
+          "similarite": 0.2933,
+          "tronquees": 3
+        },
+        "json-rsn": {
+          "char_accuracy": 0.0701,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 274.7,
+          "n": 30,
+          "similarite": 0.1121,
+          "tronquees": 2
+        },
+        "markdown": {
+          "char_accuracy": 0.06,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 222.4,
+          "n": 30,
+          "similarite": 0.0942,
+          "tronquees": 0
+        },
+        "xml": {
+          "char_accuracy": 0.1927,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 335.4,
+          "n": 30,
+          "similarite": 0.4099,
+          "tronquees": 3
+        }
+      },
+      "split": "test"
+    }
+  },
+  "modele": {
+    "historique_entrainement": {
+      "console-texte": {
+        "epochs": 15,
+        "n_dev": 30,
+        "n_train": 90,
+        "parametres": 175181,
+        "perte_dev_finale": 1.9265,
+        "perte_dev_meilleure": 1.9265,
+        "perte_train_finale": 1.8718,
+        "perte_train_initiale": 4.1571,
+        "vocab_entree": 109,
+        "vocab_sortie": 109
+      },
+      "csv": {
+        "epochs": 15,
+        "n_dev": 30,
+        "n_train": 90,
+        "parametres": 175181,
+        "perte_dev_finale": 1.8814,
+        "perte_dev_meilleure": 1.8814,
+        "perte_train_finale": 1.8381,
+        "perte_train_initiale": 4.1107,
+        "vocab_entree": 109,
+        "vocab_sortie": 109
+      },
+      "html": {
+        "epochs": 15,
+        "n_dev": 30,
+        "n_train": 90,
+        "parametres": 175791,
+        "perte_dev_finale": 1.4147,
+        "perte_dev_meilleure": 1.4147,
+        "perte_train_finale": 1.3755,
+        "perte_train_initiale": 4.1703,
+        "vocab_entree": 109,
+        "vocab_sortie": 111
+      },
+      "json-rsn": {
+        "epochs": 15,
+        "n_dev": 30,
+        "n_train": 90,
+        "parametres": 175791,
+        "perte_dev_finale": 1.7016,
+        "perte_dev_meilleure": 1.7016,
+        "perte_train_finale": 1.6689,
+        "perte_train_initiale": 4.1575,
+        "vocab_entree": 109,
+        "vocab_sortie": 111
+      },
+      "markdown": {
+        "epochs": 15,
+        "n_dev": 30,
+        "n_train": 90,
+        "parametres": 175791,
+        "perte_dev_finale": 2.0358,
+        "perte_dev_meilleure": 2.0358,
+        "perte_train_finale": 1.9693,
+        "perte_train_initiale": 4.1475,
+        "vocab_entree": 109,
+        "vocab_sortie": 111
+      },
+      "xml": {
+        "epochs": 15,
+        "n_dev": 30,
+        "n_train": 90,
+        "parametres": 175791,
+        "perte_dev_finale": 1.4108,
+        "perte_dev_meilleure": 1.4108,
+        "perte_train_finale": 1.3788,
+        "perte_train_initiale": 4.2357,
+        "vocab_entree": 109,
+        "vocab_sortie": 111
+      }
+    },
+    "parametres_par_format": {
+      "console-texte": 175181,
+      "csv": 175181,
+      "html": 175791,
+      "json-rsn": 175791,
+      "markdown": 175791,
+      "xml": 175791
+    },
+    "parametres_total": 1053526,
+    "vocabulaire_entree": {
+      "console-texte": 109,
+      "csv": 109,
+      "html": 109,
+      "json-rsn": 109,
+      "markdown": 109,
+      "xml": 109
+    },
+    "vocabulaire_sortie": {
+      "console-texte": 109,
+      "csv": 109,
+      "html": 111,
+      "json-rsn": 111,
+      "markdown": 111,
+      "xml": 111
+    }
+  },
+  "schema": "drave.interlingua.decodeur_appris",
+  "sources": {
+    "c3_demandes": 60,
+    "reels_demandes": 90,
+    "reels_disponibles": true,
+    "reels_effectifs": 90
+  },
+  "tache": "T-3",
+  "tailles": {
+    "documents": 150,
+    "exemples": 900,
+    "formats": 6,
+    "longueur_cible_moyenne": 271.2,
+    "longueur_entree_max_observee": 496,
+    "longueur_max": 512,
+    "par_source": {
+      "C3": 60,
+      "C3d": 90
+    },
+    "par_split_documents": {
+      "dev": 30,
+      "test": 30,
+      "train": 90
+    },
+    "par_split_exemples": {
+      "dev": 180,
+      "test": 180,
+      "train": 540
+    },
+    "troncatures_par_format": {
+      "console-texte": 0,
+      "csv": 1,
+      "html": 11,
+      "json-rsn": 4,
+      "markdown": 0,
+      "xml": 11
+    },
+    "troncatures_total": 27
+  },
+  "temps_s": {
+    "construction_jeu": 0.1729,
+    "controles": 30.7219,
+    "entrainement": 10.9961,
+    "evaluation_dev": 7.0492,
+    "evaluation_test": 7.0537,
+    "symbolique": 0.0086,
+    "total": 56.0083
+  },
+  "version": 1
+}

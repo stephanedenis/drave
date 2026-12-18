@@ -53,3 +53,16 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 
 - C6d audit HMAC/ancre externe (13 tests, 8/8 tampering + 12/12 HMAC/ancre), C2d contrats exécutables (211 contrôles, 12/12 actions, 52/52 refus, 10 tests), C3d corpus réel 90 docs/540 surfaces/1519 vocab (7 tests).
 - Fiche backlog I13 + phase I5 ; porte 93 tests, 14,33 s. Reste optionnel : décodeur appris/gold humain/tête DRVM si torch/B13-T15.
+
+## Vague 8 — post-torch (17/12 21 h 05)
+
+- torch 2.16.0+cu132 installé (CUDA OK, 2× RTX 5000 16 Go).
+- Sous-agents : T-1 baseline PyTorch GPU C4 (`modele_torch_interlingua.py`), T-2 tête DRVM torch (`tete_drvm_torch.py`, DRVM 46 Mo work/n2h/base-propre.drvm), T-3 décodeur sémantique appris (`decodeur_appris_torch.py`), T-4 signature asymétrique + rotation clé audit (`boucle_verification.py`).
+- Suite : intégrer, documenter, passer porte/tests complets, push ; gold de référence T15/B13 et limites nommées.
+
+## Vague 8 livrée — post-torch (17/12 21 h 30)
+
+- T-1 PyTorch C4 CUDA (8 tests) : C3d torch 0,80 vs NB 0,863 ; action 0,7619 vs 1,0 ; politique 0,65 vs 0,70 ; décodeur symbolique 360/360.
+- T-2 DRVM torch (6 tests) : parité 1,7e-5 ; NB 0,80 > tête DRVM 0,5852 > top-5 0,3296 (négatif).
+- T-3 décodeur appris (6 tests) : exact 0/180 vs symbolique 180/180 ; char 11,15 %. T-4 signature Ed25519+rotation (15 tests).
+- Porte 115 tests, 41,97 s. Prochaine : gold de référence T15/B13 non humain, clôture I13/limites.

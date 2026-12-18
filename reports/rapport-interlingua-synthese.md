@@ -98,6 +98,34 @@
 - **Backlog I13** : fiche [`I13-interlingua-semantique.md`](../docs/pilotage/backlog/I13-interlingua-semantique.md),
   phase I5 dans Programme I, index 13 fiches, frontière A6.2/I13/N2/N4.
 
+## Vague 8 livrée — post-torch (17/12 21 h 30)
+
+**torch 2.16.0+cu132 installé** (CUDA 13.2, 2× Quadro RTX 5000 16 Go, 2 devices ; site utilisateur).
+- **T-1 PyTorch C4** (`modele_torch_interlingua.py`, 8 tests, 14,1 s) : device `cuda` ; encodeur
+  C3/C3c 1,0 partout ; **C3d réel torch 0,80 vs numpy 0,7704 vs NB 0,863** (négatif vs NB) ;
+  interpréteur capacité 1,0 partout, action sémantique torch 0,7619 vs numpy 0,7857 vs
+  classique 1,0, action 12 classes torch 0,7024 > numpy 0,6071 ; politique famille torch 0,65
+  vs numpy/NB 0,70, acte final 0,7167 > numpy 0,70 > NB 0,55 ; décodeur symbolique 360/360 ;
+  fit moyen 115 ms, mesure 3 seeds 33,7 s ; contrôles négatifs tous vrais.
+- **T-2 tête DRVM torch** (`tete_drvm_torch.py`, 6 tests, 2,7 s) : DRVM `work/n2h/base-propre.drvm`
+  (46 Mo, 11,8 M params, 6 blocs, d_model 224, bytes) chargé en torch CUDA ; **parité torch/numpy
+  écart max 1,7e-05** sur 3 prompts (argmax identiques) ; features profondes 2 016 dims
+  (pont/blocs/pensée × last/mean/max), 182 forwards, 10,7 s ; **A/B C3d réel : NB 0,80 >
+  tête DRVM torch 0,5852 > linéaire 0,5741 > top-5 numpy 0,3296** → **négatif écrit**,
+  classique reste (+0,2556 vs top-5, −0,2148 vs NB) ; contrôles fuite 0/0, permutées 0,2889
+  (chute 0,2963), features permutées 0,3222, bruit σ=4 0,3593, features aléatoires 0,3370.
+- **T-3 décodeur sémantique appris** (`decodeur_appris_torch.py`, 6 tests, 7,7 s) : 150 docs
+  (60 C3 + 90 réels) / 900 exemples, split par doc 90/30/30, GRU char+attention 1,05 M params
+  (6 formats), CUDA, 15 époques, 56 s ; **exact test 0/180 = 0,0** (char accuracy 11,15 %,
+  similarité 19,46 %) contre **symbolique `formats.rendre` 180/180 = 1,0 en 8,6 ms** → négatif
+  honnête, aucun format simple appris mieux ; contrôles fuite 0, vocabulaire train seul,
+  surfaces permutées char 3,21 %, cible aléatoire 0,51 %, refus nommés.
+- **T-4 signature asymétrique + rotation** (`boucle_verification.py`, 15 tests, 0,62 s) :
+  Ed25519 sur `prev_hash|hash` (clé privée jamais écrite), `key_id`, refus
+  `AUDIT_SIGNATURE_INVALIDE`/`AUDIT_CLE_INVALIDE`/`AUDIT_CLE_ROTATION` ; rotation 12 avant/1
+  après, ancien+nouveaux événements vérifiés, mauvaise clé refusée, HMAC/ancre compatibles.
+- Porte Interlingua : **115 tests verts**, 41,97 s ; 11 modules de tests ; 14 JSON stricts.
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6
