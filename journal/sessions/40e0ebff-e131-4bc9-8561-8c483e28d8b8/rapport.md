@@ -7,26 +7,32 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 6.7 h |
-| Tours | 2 |
-| Messages | 671 |
-| Appels d'outils | 731 |
-| Fichiers touchés | 10 |
-| Commandes | 619 |
-| Sous-agents | 27 |
-| Commits | 11 |
+| Durée | 9.6 h |
+| Tours | 3 |
+| Messages | 699 |
+| Appels d'outils | 785 |
+| Fichiers touchés | 15 |
+| Commandes | 655 |
+| Sous-agents | 29 |
+| Commits | 12 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
 
 - **create** — Mettre à jour et simplifier/découper la documentation de pilotage de Drave pour qu'elle soit cohérente avec l'état mesuré (backlog, I13/vague 10, JTAG, portes, ordre du jour, schémas, manques), exécuter une passe de vérification complète, puis poursuivre en autonomie totale jusqu'à 17h des tâches me
 … [116 caractères tronqués]
+- **complete** — Mettre à jour et simplifier/découper la documentation de pilotage de Drave pour qu'elle soit cohérente avec l'état mesuré (backlog, I13/vague 10, JTAG, portes, ordre du jour, schémas, manques), exécuter une passe de vérification complète, puis poursuivre en autonomie totale jusqu'à 17h des tâches me
+… [116 caractères tronqués]
+- **create** — Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push jusqu'au réveil à
+… [7 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — vérifie l'état du projet vs vision et roadmap
 
 **Tour 2** — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale
+
+**Tour 3** — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. Fais ça toute la nuit, en utilisant les tâches qui dépendfent le plus des ressources locales et le moins de rélexions profondes dsh. je serai de retour demain 8h. D'ici là soit autonome et rappelle-toi du mode carpe-diem qu'on a défini.
 
 ## 2. Déroulé, étape par étape
 
@@ -77,7 +83,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*679 appels d'outils.* Actions notables :
+*684 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +99,59 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 554 autres
+- … et 559 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit final de clôture
+⏵ Bilan final : documentation remise à plat, 9 vagues de tâches livrées, 113 portes passées et poussé.
+
+\## Documentation remise à plat
+
+- **Roadmap découpée** : `roadmap.md` (index + ordre du jour, ~2 350 mots) et pages A/B/N/R dédiées (`roadmap-a-moteur.md`, `roadmap-b-intelligence.md`, `roadmap-n-natif.md`, `roadmap-r-lecteur.md`).
+- **État compact** : `en-cours.md` (~1 810 mots, 10 puces max, T0 à 3 937/4 000 mots), `manques.md`, `references-non-regression.md`, backlog 50 fiches / 68 arêtes / 3 à la frontière, `reports/README.md` à 2 794/2 800 mots.
+- **Audit complet** : liens/ancres, budgets, tableaux, schémas, backlog, compteurs et renvois corrigés ; **1 165 fiches / 1 643 JSON / 162 docs / 113 portes**.
+
+\## Tâches mesurées livrées (vagues 1–9)
+
+- **A6.2 — int4 groupé G=32** : porte **÷10 vs top-2 atteinte sur le corpus de référence** (PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 / ÷51,2 dense), **3/3 graines réelles** en init aléatoire. **Robustesse négative hors corpus** : FR +1,64 %, wikitext2 +1,58 %, corpus_en +1,75 % ; 30B non relancé.
+- **N4** : 73/80 → 78/80 (diacritiques) ; robuste 34 M 66/80 et 1 200 pas 70/80 ; seed 2 73/80 ; **5 seeds : 75,00/80 ± 2,55** ; N4.16 avec `î` 76/80 (négatif vs 78/80) ; zéro-shot 0/98.
+- **N1** : naturel 10× 13/61 F1 0,474 ; décodages rôles 8/61, sous-chaînes 8/61, beam l4 8/61 (F1 0,3733) contre standard 9/61 F1 0,4308 — **tous négatifs nommés**.
+- **v14** : pièces 1–4 mesurées (checkpoint sérialisé/rechargé, adaptateur, calibration couverture 0,8053, proxy 3 articles/53 paires : corr. centrée 0,0745, MRR 0,1262) ; **chef sous le lexique, non intégré**.
+- **N6.7 — clos** : campagne OCR brute **75/76** (1 refus `OCR_VIDE` diagnostiqué PDF vectoriel sans texte, 3 689 p., 0 police/texte), 1 230 pages, 2,65 M car. ; pont sur les 75 textes bruts **0,4753 vs 0,1520** (p 0,0001).
+- **Correctifs** : seuil relatif A6.2 ; `porte-codec-listes` adaptée à torch utilisateur ; banc pilote de lecture pointé sur les pages N/R.
+
+\## Validation finale
+
+- **Passe complète 18/12 (13 h 59 → 16 h 00)** : **113 portes, 110 vertes, 3 rouges** — `indice` (863 s) et `melange` (109 s) **tolérées** ; `lecteur` rouge de circonstance **corrigée et rejouée verte** ; `interlingua` et `vision` vertes.
+- Tous les validateurs documentaires, tests des nouveaux outils et schémas passent.
+- **Git** : 10 commits depuis `ce89e8c64`, arbre propre, branche `s/v7` **poussée** sur `origin` jusqu’à `0cc0a6ab8`.
+
+Les décisions restantes (run 30B
+… [51 caractères tronqués]
+
+### Tour 3 — Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. … [237 caractères tronqués]
+
+*49 appels d'outils.* Actions notables :
+
+- bash — Check current time and repo state
+- grep
+- read
+- bash — Read REPRISE and current state
+- bash — Read roadmap order, queue and backlog frontier
+- bash — Check API night budget, resources and sessions
+- create_goal
+- bash — Check night API budget and backlog overview
+- bash — List candidate local tools and reports
+- bash — Read frontier backlog fiches
+- bash — Inspect N1 neural report and training tooling
+- bash — Locate 30B models and A6.2 30B references
+- bash — Inspect R21 gist results and R31/R22 tasks
+- bash — Read session plan, R21 next action and CLI options
+- … et 31 autres
+
+**Synthèse produite :**
+
+⏵ Je vérifie le commit d'état et la progression des jobs locaux
 
 ## 3. Travail accompli
 
@@ -115,6 +169,11 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-48k.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seeds23.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_40k_48k.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -145,6 +204,8 @@
 - tour 2 — A6.2 vraie graine initialisation
 - tour 2 — N4.16 diacritiques inclure î
 - tour 2 — N1 décodage beam contraint
+- tour 3 — N4.17 multi-seed N4.16
+- tour 3 — A6.2 latence réelle
 
 ### Commandes exécutées (échantillon)
 
@@ -188,7 +249,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 579 autres
+- … et 615 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -347,4 +408,5 @@
 - Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)" | tail -4; echo "RC:${PIPESTATUS[0]}"
 - Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165
+- Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés" | tail -4; echo "RC:${PIPESTATUS[0]}"
 

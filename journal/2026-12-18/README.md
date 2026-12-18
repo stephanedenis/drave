@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **33 session(s)** · **6 thème(s)**
+**14 commits** · **35 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
 | docs | 4 | [docs.md](docs.md) |
+| memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
@@ -28,10 +29,11 @@
 | `21c78ae0-fc27-47ac-90e8-72987dbdc92f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:12 | 0.2 h | [rapport](../sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/rapport.md) · [digest](../sessions/21c78ae0-fc27-47ac-90e8-72987dbdc92f/digest.md) |
 | `28a700c4-7d6d-447d-8127-67fa45404823` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:19 | 0.1 h | [rapport](../sessions/28a700c4-7d6d-447d-8127-67fa45404823/rapport.md) · [digest](../sessions/28a700c4-7d6d-447d-8127-67fa45404823/digest.md) |
 | `29c6617f-51ff-48d6-88d5-bd48e15cad17` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:12 | 0.2 h | [rapport](../sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/rapport.md) · [digest](../sessions/29c6617f-51ff-48d6-88d5-bd48e15cad17/digest.md) |
+| `29e7ccdd-8f25-4ccd-8dde-663579064504` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 18:57 | 0.0 h | [rapport](../sessions/29e7ccdd-8f25-4ccd-8dde-663579064504/rapport.md) · [digest](../sessions/29e7ccdd-8f25-4ccd-8dde-663579064504/digest.md) |
 | `2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:14 | 0.4 h | [rapport](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/rapport.md) · [digest](../sessions/2de6ff1a-c145-4ed4-9ea5-58cb7b4ec26f/digest.md) |
 | `2f085528-fc64-48ed-9622-da9ee605dfad` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:52 | 0.1 h | [rapport](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/rapport.md) · [digest](../sessions/2f085528-fc64-48ed-9622-da9ee605dfad/digest.md) |
 | `3c7676a7-7e44-4f6e-a8e1-d1b667700b6d` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:28 | 0.2 h | [rapport](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/rapport.md) · [digest](../sessions/3c7676a7-7e44-4f6e-a8e1-d1b667700b6d/digest.md) |
-| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 6.7 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
+| `40e0ebff-e131-4bc9-8561-8c483e28d8b8` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 9.6 h | [rapport](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) · [digest](../sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md) |
 | `412fbc00-0c63-45a4-80a8-224bc199174a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | [rapport](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) · [digest](../sessions/412fbc00-0c63-45a4-80a8-224bc199174a/digest.md) |
 | `425aee4a-285a-40d5-b8f4-5cf6bdc334a7` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:24 | 0.2 h | [rapport](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) · [digest](../sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/digest.md) |
 | `43dfce04-2a40-42f9-a4d6-febe5840ee03` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:01 | 0.1 h | [rapport](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) · [digest](../sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/digest.md) |
@@ -50,6 +52,7 @@
 | `aed44b73-d356-401f-9360-1e682d58433f` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:45 | 0.3 h | [rapport](../sessions/aed44b73-d356-401f-9360-1e682d58433f/rapport.md) · [digest](../sessions/aed44b73-d356-401f-9360-1e682d58433f/digest.md) |
 | `c0ba5e11-7a78-494e-8a6d-53c85a3414f0` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:25 | 0.2 h | [rapport](../sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/rapport.md) · [digest](../sessions/c0ba5e11-7a78-494e-8a6d-53c85a3414f0/digest.md) |
 | `cccb0923-cac0-4717-9f4c-3e76b60b3c0a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:27 | 0.1 h | [rapport](../sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/rapport.md) · [digest](../sessions/cccb0923-cac0-4717-9f4c-3e76b60b3c0a/digest.md) |
+| `d330a428-21cc-4b69-90f9-c4c9ee34e9fd` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 18:57 | 0.0 h | [rapport](../sessions/d330a428-21cc-4b69-90f9-c4c9ee34e9fd/rapport.md) · [digest](../sessions/d330a428-21cc-4b69-90f9-c4c9ee34e9fd/digest.md) |
 | `e17851a3-aa3e-4b2d-ba57-a61aa8c506ac` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:20 | 0.1 h | [rapport](../sessions/e17851a3-aa3e-4b2d-ba57-a61aa8c506ac/rapport.md) · [digest](../sessions/e17851a3-aa3e-4b2d-ba57-a61aa8c506ac/digest.md) |
 | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` | Comment le Cerveau de Drave allie logique symbolique et rése … [15 caractères tronqués] | 2026-12-16 07:42 | 49.5 h | [rapport](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md) · [digest](../sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/digest.md) |
 | `f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 12:11 | 0.1 h | [rapport](../sessions/f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69/rapport.md) · [digest](../sessions/f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69/digest.md) |
@@ -73,6 +76,7 @@
 | 13:10 | `eace85a99` | Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON |
 | 13:38 | `e003cfdb4` | Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON |
 | 13:55 | `a70e10202` | Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12) |
+| 16:03 | `0cc0a6ab8` | Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165 fiches / 1 643 JSON |
 
 ## Le récit de la journée (écrit à la main)
 

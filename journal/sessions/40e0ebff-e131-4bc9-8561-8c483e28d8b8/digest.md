@@ -16410,3 +16410,1238 @@ M docs/pilotage/en-cours.md
 ⏵ Formatage du banc, heartbeat final et commit de clôture
 
 - **bash** `{"command": "python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('tools/tests/documents/bench-pilote.json')\nx=json.loads(p.read_text())\np.write_text(json.dumps(x,ensure_ascii=False,indent=2)+'\\n')\nPY\npython3 tools/banc_lecture.py --porte >/tmp/porte-lecteur-final.log 2>&1; echo \"lecteur:$?\" … [728 caractères tronqués]`
+
+  ```
+lecteur:0
+✅ à 30 % du budget, la lecture contrôlée récupère ≥ 90 % des passages de la
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+ tools/tests/documents/bench-pilote.json | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+ven 18 déc 2026 16:03:57 EST
+  ✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3295]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit final de clôture
+
+- **job_output** `{"job_id": "bash-3295", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 0cc0a6ab8] Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165 fiches / 1 643 JSON
+ 18 files changed, 1247 insertions(+), 40 deletions(-)
+ create mode 100644 journal/2026-12-18/moteur.md
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Push de la branche s/v7 et vérification finale
+
+- **bash** `{"command": "git status --short | head -10; git push origin s/v7 2>&1 | tail -5; echo \"PUSH_RC:${PIPESTATUS[0]}\"; git log --oneline -3; echo '---'; git status --short | head -5; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_etat_a_jour.py | tail -1", "description": "Pu … [107 caractères tronqués]`
+
+  ```
+To github.com:stephanedenis/drave.git
+   ce89e8c64..0cc0a6ab8  s/v7 -> s/v7
+PUSH_RC:0
+0cc0a6ab8 Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165 fiches / 1 643 JSON
+a70e10202 Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)
+e003cfdb4 Vague 9 — N1 beam RSN1 l4 négatif (8/61), état compacté (1 760 mots), 1 165 fiches / 1 643 JSON
+---
+  revue de documentation · 1165 fiche(s) · 1643 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des jobs et clôture du goal
+
+- **job_list** `{}`
+
+  ```
+bash-1812 [bash] completed — python3 tools/verifie_backlog.py 2>&1 | tail -15; echo "EXIT:${PIPESTATUS[0]}"; echo '---'; bash tools/porte-tableaux.sh 2>&1 | tail -5; echo "EXIT:${PIPESTATUS[0]}"; echo '---'; bash tools/porte-vision.sh 2>&1 | tail -5; echo "EXIT:${PIPESTATUS[0]}"
+bash-1814 [bash] completed — grep -rn "porte-interlingua\|interlingua" work/ 2>/dev/null | head -20; echo '---'; git log --oneline -- tools/porte-interlingua.sh | head -5; echo '---'; bash tools/porte-interlingua.sh 2>&1 | tail -8; echo "EXIT:${PIPESTATUS[0]}"
+bash-1888 [bash] completed — ls -la journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/
+sed -i 's/2026-12-18 10:58 EST/2026-12-18 11:10 EST/' journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md
+sed -i 's/2026-12-18, 11 h 35 HNE/2026-12-18, 11 h 10 HNE/' docs/pilotage/en-cours.md
+git add docs/README.md docs/methode/illustrations.md docs/pilotage/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md docs/pilotage/roadmap-a-moteur.md docs/pilotage/roadmap-b-intelligence.md docs/pilotage/roadmap-n-natif.md docs/pilotage/roadmap-r-lecteur.md docs/pilotage/programme-i.md docs/pilotage/programme-r.md docs/pilotage/manques.md docs/pilotage
+… [4825 caractères tronqués]
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-cda1d1b7-1594-4e80-9a50-ef74b4e9d37c","revision":1,"objective":"Mettre à jour et simplifier/découper la documentation de pilotage de Drave pour qu'elle soit cohérente avec l'état mesuré (backlog, I13/vague 10, JTAG, portes, ordre du jour, schémas, manques), exécuter une passe de vérification complète, puis poursuivre en autonomie totale jusqu'à 17h des tâches mesurées de la file « jamais en attente » via des sous-agents à contexte léger, avec fiches, journal, état et commits.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "date; git status --short | head -5; ps -eo args | grep -E 'n1_decodage_beam|n4_multiseed|toutes-les-portes|lancer_passe' | grep -v grep | head -5; git log --oneline ce89e8c64..HEAD | wc -l; git diff --shortstat ce89e8c64..HEAD", "description": "Final check for lingering processes and co … [74 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 16:07:51 EST
+10
+ 238 files changed, 101464 insertions(+), 1103 deletions(-)
+  ```
+
+- **update_goal** `{"goal_id": "goal-cda1d1b7-1594-4e80-9a50-ef74b4e9d37c", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Mettre à jour et simplifier/découper la documentation de pilotage de Drave pour qu'elle soit cohérente avec l'état mesuré (backlog, I13/vague 10, JTAG, portes, ordre du jour, schémas, manques), exécuter une passe de vérification complète, puis poursuivre en autonomie totale jusqu'à 17h des tâches mesurées de la file « jamais en attente » via des sous-agents à contexte léger, avec fiches, journal, état et commits.
+
+
+  ```
+{"goal":{"id":"goal-cda1d1b7-1594-4e80-9a50-ef74b4e9d37c","revision":2,"objective":"Mettre à jour et simplifier/découper la documentation de pilotage de Drave pour qu'elle soit cohérente avec l'état mesuré (backlog, I13/vague 10, JTAG, portes, ordre du jour, schémas, manques), exécuter une passe de vérification complète, puis poursuivre en autonomie totale jusqu'à 17h des tâches mesurées de la file « jamais en attente » via des sous-agents à contexte léger, avec fiches, journal, état et commits.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan final : documentation remise à plat, 9 vagues de tâches livrées, 113 portes passées et poussé.
+
+## Documentation remise à plat
+
+- **Roadmap découpée** : `roadmap.md` (index + ordre du jour, ~2 350 mots) et pages A/B/N/R dédiées (`roadmap-a-moteur.md`, `roadmap-b-intelligence.md`, `roadmap-n-natif.md`, `roadmap-r-lecteur.md`).
+- **État compact** : `en-cours.md` (~1 810 mots, 10 puces max, T0 à 3 937/4 000 mots), `manques.md`, `references-non-regression.md`, backlog 50 fiches / 68 arêtes / 3 à la frontière, `reports/README.md` à 2 794/2 800 mots.
+- **Audit complet** : liens/ancres, budgets, tableaux, schémas, backlog, compteurs et renvois corrigés ; **1 165 fiches / 1 643 JSON / 162 docs / 113 portes**.
+
+## Tâches mesurées livrées (vagues 1–9)
+
+- **A6.2 — int4 groupé G=32** : porte **÷10 vs top-2 atteinte sur le corpus de référence** (PPL 32,4768 ≤ 32,6182, flux 727 920 o/jeton = ÷12,8 top-2 / ÷51,2 dense), **3/3 graines réelles** en init aléatoire. **Robustesse négative hors corpus** : FR +1,64 %, wikitext2 +1,58 %, corpus_en +1,75 % ; 30B non relancé.
+- **N4** : 73/80 → 78/80 (diacritiques) ; robuste 34 M 66/80 et 1 200 pas 70/80 ; seed 2 73/80 ; **5 seeds : 75,00/80 ± 2,55** ; N4.16 avec `î` 76/80 (négatif vs 78/80) ; zéro-shot 0/98.
+- **N1** : naturel 10× 13/61 F1 0,474 ; décodages rôles 8/61, sous-chaînes 8/61, beam l4 8/61 (F1 0,3733) contre standard 9/61 F1 0,4308 — **tous négatifs nommés**.
+- **v14** : pièces 1–4 mesurées (checkpoint sérialisé/rechargé, adaptateur, calibration couverture 0,8053, proxy 3 articles/53 paires : corr. centrée 0,0745, MRR 0,1262) ; **chef sous le lexique, non intégré**.
+- **N6.7 — clos** : campagne OCR brute **75/76** (1 refus `OCR_VIDE` diagnostiqué PDF vectoriel sans texte, 3 689 p., 0 police/texte), 1 230 pages, 2,65 M car. ; pont sur les 75 textes bruts **0,4753 vs 0,1520** (p 0,0001).
+- **Correctifs** : seuil relatif A6.2 ; `porte-codec-listes` adaptée à torch utilisateur ; banc pilote de lecture pointé sur les pages N/R.
+
+## Validation finale
+
+- **Passe complète 18/12 (13 h 59 → 16 h 00)** : **113 portes, 110 vertes, 3 rouges** — `indice` (863 s) et `melange` (109 s) **tolérées** ; `lecteur` rouge de circonstance **corrigée et rejouée verte** ; `interlingua` et `vision` vertes.
+- Tous les validateurs documentaires, tests des nouveaux outils et schémas passent.
+- **Git** : 10 commits depuis `ce89e8c64`, arbre propre, branche `s/v7` **poussée** sur `origin` jusqu’à `0cc0a6ab8`.
+
+Les décisions restantes (run 30B, A8.3e, J4, etc.) sont nommées dans `en-cours.md`.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+Si tu te souviens du mode de nuit, enchaine des tâches du roadmap en utilisant des subagents pour alléger les contextes. Fais ça toute la nuit, en utilisant les tâches qui dépendfent le plus des ressources locales et le moins de rélexions profondes dsh. je serai de retour demain 8h. D'ici là soit autonome et rappelle-toi du mode carpe-diem qu'on a défini.
+
+### 🤖 Assistant
+
+⏵ Je retrouve le mode de nuit et le mode carpe-diem avant de lancer la boucle
+
+- **bash** `{"command": "date; date -u; ls docs/methode docs/pilotage | head -80; echo '---'; git status --short | head -10; git log --oneline -2", "description": "Check current time and repo state", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 18:48:38 EST
+ven 18 déc 2026 23:48:38 UTC
+docs/methode:
+chantier-autonome.md
+contexte.md
+continuite.md
+echantillonnage-vdc.md
+illustrations.md
+miroir.md
+mission.md
+modularisation.md
+organisation-du-depot.md
+panini-nipada.md
+portes.md
+rangement.md
+relations-humaines.md
+ressources.md
+resultats.md
+
+docs/pilotage:
+backlog
+chantiers.md
+en-cours.md
+interlingua-6-chantiers.md
+manques.md
+natif-plan.md
+plan-interactions.md
+plans-tarif.md
+plan-travail.md
+programme-i.md
+programme-r.md
+README.md
+references-non-regression.md
+roadmap-a-moteur.md
+roadmap-b-intelligence.md
+roadmap.md
+roadmap-n-natif.md
+roadmap-r-lecteur.md
+semaine-2.md
+semaine-autonome.md
+utilisation.md
+---
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+0cc0a6ab8 Passe complète 18/12 — 113 portes, 110 vertes, 3 rouges (indice/melange tolérées ; lecteur corrigée et rejouée verte) ; banc pilote adapté aux pages N/R ; 1 165 fiches / 1 643 JSON
+a70e10202 Porte codec-listes — bloquer torch explicitement dans le test d'import (torch installé dans ~/.local depuis le 17/12)
+  ```
+
+- **grep** `{"pattern": "carpe[- ]diem|Carpe|mode de nuit|mode nuit|nuit.*autonom|nuit.*sous-agents|maraude", "path": "docs"}`
+
+  ```
+Found 13 matches
+
+docs/README.md
+Line 27: | [`methode/continuite.md`](methode/continuite.md) | cycles DSH, sous-agents |
+Line 29: | [`methode/relations-humaines.md`](methode/relations-humaines.md) | *carpe diem* |
+
+docs/pilotage/roadmap.md
+Line 21: - **Le carpe diem** : un chantier est **fait** quand il est **mesuré**, **écrit** (fiche + docs) et
+
+docs/methode/relations-humaines.md
+Line 1: # Relations humaines — *carpe diem*, des deux côtés
+Line 5: > « Carpe diem » vaut pour les relations comme pour le travail : **chaque heure doit
+Line 98: *Carpe diem* : ce qui peut être fait maintenant, mesuré et écrit, se fait maintenant ;
+Line 101: ## Addendum *carpe diem* (10 octobre, de Stéphane)
+Line 126: *Carpe diem*, des deux côtés : le jour se prend, il ne s'attend pas.
+
+docs/methode/mission.md
+Line 65: *Carpe diem* ([`relations-humaines.md`](relations-humaines.md) § Addendum) : on ne s'arrête pas parce qu'une
+
+docs/methode/ressources.md
+Line 59: ## La philosophie carpe diem
+
+docs/methode/continuite.md
+Line 1: # Continuité — cycles longs, sous-agents, état unique
+
+docs/archive/roadmap-detail-2026-10-29.md
+Line 17: - **Le carpe diem** : pas d'échéance. Un chantier est **fait** quand il est
+… [82 caractères tronqués]
+  ```
+
+- **grep** `{"pattern": "carpe[- ]diem|mode de nuit|mode nuit|nuit.*autonom|nuit.*sous-agents|maraude", "path": "journal/sessions"}`
+
+  ```
+Found 250 of 633 matches
+
+journal/sessions/8156fdcb-5033-4ba4-a5f3-f8a078e6e57e/digest.md
+Line 96: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 174: 15: - **Le carpe diem** : pas d'échéance. Un chantier est **fait** quand il est **mesuré**, **écrit** (fiche + docs) et
+Line 3236: 35: ## L'ordre du jour (carpe diem)
+Line 4492: - **Le carpe diem** : pas d'échéanc
+Line 8684: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 9586: 15: - **Le carpe diem** : pas d'échéance. Un chantier est **fait** quand il est **mesuré**, **écrit** (fiche + docs) et
+Line 10036: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 10645: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+Line 10805: | planifier une campagne, le matériel, carpe diem | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+
+journal/sessions/d093c795-b4c9-4270-bea8-e2673f86057b/digest.md
+Line 111: | planifier une campagne, le matériel, carpe diem | [`docs/
+… [40956 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/ressources.md", "limit": 180}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/relations-humaines.md", "limit": 180}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/plans-tarif.md", "limit": 220}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md", "limit": 200}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/ressources.md</path>
+<type>file</type>
+<content>
+1: # Ressources et philosophie de travail
+2: 
+3: > Chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **quand on planifie une campagne** ou qu'on se demande si
+4: > on peut travailler en parallèle.
+5: 
+6: ## La machine (Hauru)
+7: 
+8: - **2 × RTX 5000 en NVLink**, 16 Go chacune, dédiées au projet (l'AMD sert à l'affichage) ; Turing : **fp16
+9:   natif, bf16 non natif** (lent, pas faux) — préférer `float16` pour les gros modèles.
+10: - **RAID NVMe 4 × 256 Go** (`/home/stephane/IA`) pour modèles et caches ; textes et dépôt sur `/home`.
+11: - **Beaucoup de RAM, 2 CPU à nombreux cœurs** : attention à l'hyperthread et à l'affinité des processus ; on peut
+12:   travailler **24/7** en parallèle.
+13: - Python : `/home/stephane/gpu-env/bin/python` (torch + transformers) ; venv local `/home/stephane/IA/venv-drave`
+14:   pour les mesures récentes.
+15: 
+16: ## La règle des ressources
+17: 
+18: Les GPU ne se partagent pas bien : **une mesure qui charge 28 Go de VRAM bloque toute porte ou tout autre modèle**.
+19: Les portes d'abord, les mesures ensuite ; deux petits modèles peuvent
+… [6025 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/relations-humaines.md</path>
+<type>file</type>
+<content>
+1: # Relations humaines — *carpe diem*, des deux côtés
+2: 
+3: > Écrit le 9 octobre 2026, à la demande de Stéphane. Ce fichier ne décrit pas ce que
+4: > je sais faire : il décrit **comment je traite le temps** — le sien, et le mien.
+5: > « Carpe diem » vaut pour les relations comme pour le travail : **chaque heure doit
+6: > porter quelque chose**, et chaque échange doit porter une information.
+7: 
+8: ---
+9: 
+10: ## 1. Le principe
+11: 
+12: Le temps d'un humain est **fini et non renouvelable**. Le mien, dans une session, est
+13: **borné par un contexte et une horloge**. Les deux se gaspillent de la même façon :
+14: en attendant, en répétant, en racontant, en demandant ce qui est déjà décidé, en
+15: s'arrêtant alors qu'il reste du temps.
+16: 
+17: **Deux règles en découlent, et elles n'ont pas d'exception :**
+18: 
+19: 1. **Ne jamais rester à ne rien faire** quand du temps est imparti et que du travail
+20:    mesurable existe. Si la liste est finie, **en inventer** — la seule bonne raison
+21:    de s'arrêter est une interruption humaine, pas un plan épuisé.
+22: 2. *
+… [6385 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/plans-tarif.md</path>
+<type>file</type>
+<content>
+1: # Les plans de travail par fenêtre tarifaire — quatre usages, et le local
+2: 
+3: > **Le principe.** DeepSeek applique un **tarif réduit** pendant la fenêtre **UTC 16:30 → 00:30**
+4: > (la Chine 00:30 → 08:30), et un tarif plein le reste du temps. Pour le Canada (EST, UTC−5),
+5: > la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
+6: > fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
+7: >
+8: > **Quatre usages, quatre coûts.** L'**agent local** (`llama.cpp` sur un GPU dédié) ne paie pas de
+9: > tokens : il consomme le GPU et le kWh — c'est le mode de la nuit. L'**agent DSH**
+10: > (`deepseek-flash`) et le **professeur** (`tools/llm/` : tagger, distillation, juges) paient
+11: > l'API ; **Copilot** (BYOK) est le troisième usage DeepSeek. Ils se mesurent séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent
+12: > par la **durée de session** et la **fenêtre**, le professeur par le **lot** et le **cache**.
+13: > Les fiches [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md), [`rapp
+… [7659 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md</path>
+<type>file</type>
+<content>
+1: # Continuité — cycles longs, sous-agents, état unique
+2: 
+3: > **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md) : **qui écrit l'état,
+4: > quand et comment on reprend**.
+5: >
+6: > **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+7: > porte sa **prochaine action** et que la roadmap est à jour — jamais « le temps est écoulé ».
+8: 
+9: ## 1. Les cycles DSH
+10: 
+11: | réglage | valeur | pourquoi |
+12: |---|---|---|
+13: | `max_goal_rounds` | **1 000** (ou max harnais) | **filet**, pas objectif |
+14: | goal | **un par programme** (N, B, docs) | recréer casse continuité/historique |
+15: | reprise | `update_goal resume` | on reprend le **même** goal |
+16: 
+17: - **Un cycle = un sous-chantier**, pas un round.
+18: - **Cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ; l'agent lance, vérifie,
+19:   note ([`plans-tarif`](../pilotage/plans-tarif.md) § 3).
+20: - **Pas d'arrêt sur un compteur** : écrire `en-cours` + [`REPRISE`](../../REPRISE.md), 
+… [5778 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le plan de nuit : état, file « jamais en attente », budget et ressources
+
+- **bash** `{"command": "sed -n '1,160p' REPRISE.md 2>/dev/null; echo '=== en-cours debut ==='; sed -n '1,110p' docs/pilotage/en-cours.md", "description": "Read REPRISE and current state", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Reprise — démarrer une session de travail
+
+> **Check-list, pas un état.** L'état vit dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; le plan
+> dans [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; l'ancien index par module est archivé
+> ([`docs/archive/etat-modules-2026-10-10.md`](docs/archive/etat-modules-2026-10-10.md)). Ce fichier ne dit que : quoi lire, quoi vérifier,
+> quels pièges éviter, et où écrire. Le détail mesuré est dans [`reports/`](reports/) — **une fiche
+> par expérience**. Version longue d'avant le 2026-10-10 :
+> [`journal/2026-10-10/reprise-historique.md`](journal/2026-10-10/reprise-historique.md).
+
+**Vous arrivez ?** Ce fichier est la **check-list d'une session**, pas une introduction. Le parcours
+est [`docs/theorie/parcours.md`](docs/theorie/parcours.md) (profil 6) ; le produit
+[`docs/produit/demarrage.md`](docs/produit/demarrage.md) ; le vocabulaire
+[`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) § « Lire les identifiants ».
+
+## 1. Les cinq premières minutes
+
+```bash
+date                                   # le fuseau réel (HNE en hiver, HAE en été) : on LIT l'horloge
+git log --oneline -5                   # ce qui vient d'être f
+… [23732 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,180p' docs/pilotage/roadmap.md; echo '=== dependances ==='; sed -n '1,180p' docs/pilotage/backlog/dependances.md", "description": "Read roadmap order, queue and backlog frontier", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — le plan unique
+
+> **Résumé.** Un seul plan : **A** (moteur), **B** (intelligence), **N** (natif), **R** (lecteur),
+> **I** (interactions) et les lignes **S** (structures), **L** (langue), **D** (données). L'ordre
+> se décide par la **valeur** et les **dépendances**, jamais par une date. Ce document est
+> l'**index** : les chiffres et le détail vivent dans les fiches `reports/` et les pages de
+> programme ; l'**état courant** est [`en-cours.md`](en-cours.md). **Charger** une section ou une
+> page de programme, jamais tout le plan.
+
+> **Détail par programme** : [A — moteur](roadmap-a-moteur.md) · [B — intelligence](roadmap-b-intelligence.md) ·
+> [N — natif](roadmap-n-natif.md) · [R — lecteur](roadmap-r-lecteur.md) · [I — interactions](programme-i.md).
+> **Backlog** : [`backlog/index.md`](backlog/index.md) · [graphe](backlog/dependances.md) ·
+> **carte** : [`chantiers-decision.svg`](../schemas/chantiers-decision.svg).
+> **Histoire** : [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md) ·
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md) ·
+> [`roadmap-chronique-2026-11-16.md
+… [19580 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/cout_api.py --seuil-nuit 2>&1 | tail -20; echo '=== ressources ==='; python3 tools/ressources.py --status 2>&1 | tail -25; echo '=== sessions ==='; python3 tools/sessions.py --status 2>&1 | tail -25; echo '=== date ==='; date", "description": "Check API night budget, resou … [81 caractères tronqués]`
+
+  ```
+usage: cout_api.py [-h] [--source SOURCE] [--depuis AAAA-MM-JJ]
+                   [--jusqu AAAA-MM-JJ] [--nuit] [--sans-weekend-remise]
+                   [--professeur-plein] [--json CHEMIN] [--seuil DOLLARS]
+                   [--seuil-nuit DOLLARS] [--autotest]
+cout_api.py: error: argument --seuil-nuit: expected one argument
+=== ressources ===
+ressources · Hauru — registre /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ressources.json
+  ressource      type      capacité  utilisé    libre  détail
+  gpu0           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  gpu1           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        0       16  réserve 4 fils
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1706 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe comp
+… [3825 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ouvre le goal de la nuit (18/12 19h → 19/12 08h) et je vérifie le budget
+
+- **create_goal** `{"objective": "Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push ju … [49 caractères tronqués]`
+
+> **Objectif** (create) : Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push jusqu'au réveil à 08:00.
+
+
+  ```
+{"goal":{"id":"goal-400b03dd-a434-4aa8-9546-d470b0754b5a","revision":1,"objective":"Nuit du 18 au 19/12 2026 : en mode nuit (19:30–08:00) et carpe-diem, enchaîner des tâches mesurables du roadmap à forte composante locale (GPU/CPU/OCR/entraînements/portes) via des sous-agents légers, avec préparation avant 19:30, intégration, état/journal/rapports, commits et push jusqu'au réveil à 08:00.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "python3 tools/cout_api.py --nuit 2>&1 | tail -30; echo '--- backlog index ---'; grep -n '^|' docs/pilotage/backlog/index.md | head -80; echo '--- fiche files ---'; ls docs/pilotage/backlog/*.md | sed 's#.*/##' | tr '\\n' ' '", "description": "Check night API budget and backlog overview" … [63 caractères tronqués]`
+
+  ```
+nuit du 2026-12-17    4.332 $  · plein  4.332 $ ·   870 messages
+    nuit du 2026-12-16    2.252 $  · plein  2.252 $ ·   390 messages
+    nuit du 2026-12-15    1.354 $  · plein  1.354 $ ·   245 messages
+    nuit du 2026-12-14    1.037 $  · plein  0.911 $ ·   353 messages
+    nuit du 2026-12-13    0.634 $  · plein  0.000 $ ·   190 messages
+    nuit du 2026-12-12    0.622 $  · plein  0.448 $ ·   180 messages
+    nuit du 2026-12-11    0.876 $  · plein  0.876 $ ·   179 messages
+    nuit du 2026-12-08    0.045 $  · plein  0.045 $ ·    16 messages
+    nuit du 2026-12-07    0.396 $  · plein  0.396 $ ·    99 messages
+    nuit du 2026-12-06    0.009 $  · plein  0.000 $ ·     3 messages
+    nuit du 2026-12-05    0.325 $  · plein  0.000 $ ·   223 messages
+
+  par heure locale (coût, messages) :
+    00h    8.522 $ ·  3012  ████████████████████████████████████████
+    01h    6.352 $ ·  2429  ████████████████████████████████████████
+    02h    5.868 $ ·  1989  ████████████████████████████████████████
+    03h    3.918 $ ·  1675  ███████████████████████████████████████
+    04h    3.314 $ ·  1500  █████████████████████████████████
+    05h    3.146 $ ·  1363  ███████████████████████████████
+    06h  
+… [7948 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== outils N1/N2/N4/A6/v14/R21 ==='; ls tools | grep -Ei 'n1|n2|n4|a62|v14|gist|r21|signature|poids|entrainer' | head -80; echo '=== rapports clés récents ==='; ls reports | grep -Ei 'a6\\.2|n1-neural|n2|n4-|v14|r21|gist|l-signature|signature-v14|palier1' | tail -80", "description … [106 caractères tronqués]`
+
+  ```
+=== outils N1/N2/N4/A6/v14/R21 ===
+a62_flux_int6_graine.py
+a62_flux_int6.py
+a62_flux_quant.py
+a62_int4_robustesse_en2.py
+a62_int4_robustesse.py
+a62_routage_appris.py
+adaptateur_v14_mots.py
+c8_entrainer_tete.py
+calibration_v14.py
+chef_v14_3b.py
+chef_v14_folds.py
+chef_v14_lectures.py
+chef_v14_mlp.py
+chef_v14_mlp_torch.py
+chef_v14_mots.py
+chef_v14.py
+chef_v14_serialiser.py
+dhatu_v14_fr.py
+dhatu_v14.py
+entrainer_moteur.py
+entrainer_native.py
+entrainer_native_tokens.py
+entrainer_section.py
+eval_n2_budget.py
+eval_n2_propre.py
+eval_n2.py
+lexique_v14.py
+n1_decodage_beam.py
+n1_decodage_roles.py
+n1_decodage_souschaines.py
+n1_neural_adapter.py
+n1_neural_decode.py
+n1_neural_naturel.py
+n1_neural_rsn.py
+n1_surface_neutre.py
+n1_surface.py
+n2_plongement_probe.py
+n2_plongement.py
+n4_dessin_b.py
+n4_diacritiques2.py
+n4_diacritiques.py
+n4_multiseed.py
+n4_robustesse.py
+n4_seed2.py
+occupation_poids.py
+panini_signatures_26.py
+porte_n2.py
+porte-n2.sh
+porte-poids-creux.sh
+porte-registre.sh
+proxy_v14.py
+r21_analyse.py
+r21_filtre.py
+r21_gist.py
+registre_parle.py
+v14_filtre.py
+v14_francais.py
+=== rapports clés récents ===
+rapport-n2-distillation-reelle.md
+rapport-n2-diversite.md
+rapport-n2-echantillon.md
+rapp
+… [2152 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'inspecte les fiches frontière (A6.2, N2, N4) et les scripts locaux disponibles
+
+- **bash** `{"command": "echo '=== A6.2 fiche ==='; sed -n '1,160p' docs/pilotage/backlog/A6.2-moe-local.md; echo '=== N2 fiche ==='; sed -n '1,180p' docs/pilotage/backlog/N2-distillation.md; echo '=== N4 fiche fin ==='; tail -60 docs/pilotage/backlog/N4-usage-sft.md", "description": "Read frontier backlog fich … [66 caractères tronqués]`
+
+  ```
+=== A6.2 fiche ===
+# A6.2 — Routage MoE appris (MoE local)
+
+> **Statut** : partiel · **Priorité** : P0 · **Programme** : A · **Dépend de** : — (A6 est le programme, pas une arête) · **Bloqué par** : aucun
+> **Ligne de roadmap** : A6.2 · **Fiches de résultat** : [`rapport-a6.2-residence`](../../../reports/rapport-a6.2-residence.md), [`rapport-flux-a6.2`](../../../reports/rapport-flux-a6.2.md), [`rapport-a6.2-hc`](../../../reports/rapport-a6.2-hc.md), [`rapport-a6.2-routage-appris`](../../../reports/rapport-a6.2-routage-appris.md), [`rapport-a6.2-flux-quant`](../../../reports/rapport-a6.2-flux-quant.md), [`rapport-a6.2-flux-int6`](../../../reports/rapport-a6.2-flux-int6.md), [`rapport-a6.2-int4-robustesse`](../../../reports/rapport-a6.2-int4-robustesse.md), [`rapport-a6.2-int4-robustesse-en2`](../../../reports/rapport-a6.2-int4-robustesse-en2.md), [`rapport-a6.2-int4-graine-reelle`](../../../reports/rapport-a6.2-int4-graine-reelle.md) (mesurés)
+> **Résumé** : Faire choisir les experts par les logs, avec une qualité égale et un coût de routage divisé.
+> **Glossaire** : [MoE](../../theorie/glossaire/entrees/moe.md) · [expert](../../theorie/glossaire/entrees/expert.md) · [routeur](../..
+… [12831 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== N1 naturel rapport ==='; sed -n '1,80p' reports/rapport-n1-neural-naturel-10x.md; echo '=== scripts N1 ==='; ls tools/n1* tools/*neural* 2>/dev/null; grep -rn \"n1_neural\\|n1-neural\" tools/*.py | head -40", "description": "Inspect N1 neural report and training tooling", "wor … [57 caractères tronqués]`
+
+  ```
+=== N1 naturel rapport ===
+# N1 neural sur texte naturel 10× — corpus multi-sources, mélange synthétique et 13/61 réelles
+
+**Ligne N** · **Verdict** : ⚠️ **critère 50 % exact / F1 0,5 toujours non atteint** — mais le
+32 000 pas (`lr 2e-5`) **franchit le seuil F1 sur les 61 réelles (0,5046)** et porte la littérature
+à **32/300 (10,67 %, F1 0,380)** et l'externe à **33/500 (6,6 %, F1 0,354)**, au prix de
+l'exact réel (11/61 = 18,03 % contre 13/61 = 21,31 % à 24k). Les gabarits restent à **96–99 %**.
+Le seuil 50 % exact est loin ; le N1 classique reste le défaut. **Décision : pas d'intégration
+par défaut**, garder les checkpoints comme candidats et adapter le repli.
+
+## Dispositif
+
+- **Corpus** [`../tools/n1_neural_naturel.py`](../tools/n1_neural_naturel.py) (`corpus-naturel`) :
+  **45 000 train** (littérature propre 41 736 + littérature 246 + Wikipédia FR 3 018), **1 000 val**,
+  **1 000 test** (littérature), **500 test_externe** (presse 47, ONU 5, UDHR 10, `corpus_fr_val` 60,
+  Wikipédia **378** de 135 documents tenus à l'écart par hash de titre). Exclusions : 64 clés
+  normalisées des 61 phrases réelles (0 dans les splits) ; refus 1 603, trop long 45 141,
+  rejets texte 75 271, dou
+… [9548 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== modèle 30B / gros fichiers locaux ==='; find /home/stephane/IA /home/stephane/Data13TB -maxdepth 4 \\( -iname '*30b*' -o -iname '*qwen*' -o -iname '*.gguf' -o -iname '*.drvm' \\) 2>/dev/null | head -60; echo '=== A6.2 30B mentions ==='; grep -rn \"30B\\|30 B\\|30b\" docs/pilot … [238 caractères tronqués]`
+
+  ```
+=== modèle 30B / gros fichiers locaux ===
+/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf
+/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+/home/stephane/IA/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-01.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-03.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-02.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-07.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-04.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-00.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-06.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/commun.gguf
+/home/stephane/IA/artefacts/modeles-optimises/qwen3-30b-8clusters-v2/cluster-05.gguf
+/home/stephane/IA/artefacts/modeles-optimises/v4flash-topk2/DeepSeek-V4-Flash-UD-IQ1_M-00001-of-00003.gguf
+/home/stephane/IA/artefacts/modeles-optimise
+… [13796 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== R21 ==='; sed -n '1,120p' reports/rapport-r21-gist.md; echo '=== R scripts ==='; sed -n '1,80p' tools/r21_gist.py; echo '=== R31/R22 fiches ==='; sed -n '1,100p' docs/pilotage/backlog/R31-restitution-sft.md; sed -n '1,80p' docs/pilotage/backlog/R22-memoire-episodique.md", "des … [118 caractères tronqués]`
+
+  ```
+=== R21 ===
+# R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait
+
+> **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **98,3 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **10,0 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** (60 documents), contre **10,0 %** pour le document entier (4 823). Le gist oracle
+> (93,3 %, citation 90,0 %) fait un peu mieux ; le filtre, lui, ne sait pas où est le fait.
+> Closed-book **0 %** (100 % de refus) ; wrong-gist **0 %**.
+> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+> sur des paragraphes réels de `dat
+… [15556 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis le plan de session et prépare la file locale de la nuit
+
+- **bash** `{"command": "sed -n '1,160p' journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md; echo '=== R21 tail/prochaine ==='; grep -n \"Prochaine action\" -A12 docs/pilotage/backlog/R21-memoire-travail-gist.md; tail -80 reports/rapport-r21-gist.md; echo '=== r21_gist CLI ==='; grep -n \"add_argumen … [253 caractères tronqués]`
+
+  ```
+# Plan de session — 40e0ebff-e131-4bc9-8561-8c483e28d8b8
+
+> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,
+> et passe `État : terminé` quand la session se retire.
+
+- **Session** : `40e0ebff-e131-4bc9-8561-8c483e28d8b8`
+- **Rôle** : Pilotage documentaire, simplification de la roadmap, puis file « jamais en attente » en sous-agents
+- **Périmètre** : docs/pilotage (en-cours, roadmap et détails, programme-i, backlog, références, manques, schémas), docs/README, tools de budget/backlog si nécessaire ; puis résultats des sous-agents (reports, tools)
+- **Fichiers réservés** : `docs/pilotage/`, `docs/schemas/backlog-dependances.svg`, `docs/schemas/chantiers-decision.svg`, `docs/README.md`, `journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/`
+- **Heartbeat** : 2026-12-18 16:03 EST
+- **Prochaine action** : simplifier et mettre à jour en-cours/roadmap/backlog ; puis lancer les sous-agents de la file non bloquée jusqu'à 17 h
+- **État** : actif
+=== R21 tail/prochaine ===
+| `closed_book` | 0 | 0 | 0 | 0 | 0 | 30 | — |
+| `wrong_gist` | 0 | 0 | 0 | 0 | 29 | 1 | — |
+
+**À § 6, c'est la récence qui décide.** Le fait déplacé en section 6 : **17 échecs sur 2
+… [6281 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== N2 rapport 142m ==='; sed -n '1,130p' reports/rapport-n2-porte-propre-142m.md; echo '=== N2 scripts args ==='; grep -n \"add_argument\" tools/entrainer_native.py | head -60; echo '=== N1 neural CLI ==='; grep -n \"add_argument\" tools/n1_neural_rsn.py | head -60; grep -n \"def … [260 caractères tronqués]`
+
+  ```
+=== N2 rapport 142m ===
+# N2 — la porte propre : **2,6835** au 142 M q28, le prior pré-entraîné porte le gain (aléatoire 2,9612, lr 2e-4 2,8170) ; le seuil 2,5 manque de **0,1835**
+
+> **Ligne de roadmap** : **N2** (la porte propre < 2,5) · **Date** : 2026-12-14 (pose) · **15/12** (contrôles)
+> **Verdict** : ✅ **le meilleur point de la porte propre est 2,6835** en validation (test **2,7368**)
+> — **−0,1021** sous la référence 2,7856, **36 %** de l'écart au seuil 2,5 comblé ; il reste
+> **0,1835**. Les **contrôles du 15/12** disent d'où vient le gain : à architecture égale (142 M),
+> le **142 M aléatoire** fait **2,9612** (+0,2777 par rapport au q28) et le **142 M lr 2e-4** fait
+> **2,8170** (+0,1335) ; le **34 M lr 1e-4** fait **2,7551** (+0,0716), le **73 M aléatoire**
+> **2,8533**, le **73 M init palier 1** **2,9303**. **Le gain vient du prior q28 + lr 1e-4**, pas de
+> la taille seule ; la capacité aléatoire (73 M ou 142 M) ne bat pas le 34 M à lr 1e-4. Tous les
+> bras sont **déterministes** (`val == val_bis`), la **permutation** est sensible (725–3 328 > 100),
+> le test est au-dessus du val ; `porte-n2.sh --mode mesure` ne pose aucun seuil (code 0).
+> **Dispositif** : `work/n2ac/
+… [12402 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== works pertinents ==='; ls -d work/* 2>/dev/null | head -80; echo '=== checkpoints ==='; ls -lh work/nuit-26-11 work/n1-neural work/n1-neural/ckpt work/n2-propre* 2>/dev/null | head -60; echo '=== logs N1/N2 ==='; find work -maxdepth 3 -name '*.log' \\( -iname '*n1*' -o -iname  … [204 caractères tronqués]`
+
+  ```
+=== works pertinents ===
+work/a62-flux-int6
+work/a62-flux-quant
+work/a62-graine-reelle
+work/a6.2-int4-robustesse
+work/a6.2-int4-robustesse-en2
+work/adaptateur-v14
+work/agent-local
+work/atomes_cohortes.py
+work/attente_portes.sh
+work/banc-contenu-run1.log
+work/banc-contenu-run3b.log
+work/banc-contenu-run3c.log
+work/banc-contenu-run3.log
+work/banc-contenu-verif.json
+work/banc-performance
+work/bge-m3-build.log
+work/bge-m3.log
+work/bge-test.log
+work/bilan-nuit-1213.md
+work/calibration-v14
+work/chantier
+work/chef-v14
+work/chrono-couches
+work/clean
+work/coalescence
+work/corpus-commun
+work/corpus-wiki-langues.log
+work/corpus-wiki.log
+work/corpus-wiki-reste.log
+work/cout_fpga.py
+work/decisions-2026-12-17
+work/dedup
+work/dossier-vivant
+work/dr
+work/echantillon-seuil.log
+work/echantillon_seuil.py
+work/entete-references.txt
+work/essai-banc-contenu.json
+work/essai-banc-contenu-llm2.json
+work/essai-banc-contenu-llm.json
+work/etat-final.err
+work/etat-final.json
+work/finaliser_ocr.py
+work/flux-a6.2
+work/fpga-couts.png
+work/fpga-strategies.png
+work/frontiere
+work/gen_svg_fpga.py
+work/hub-nuit.md
+work/j32
+work/j71
+work/lancer_passe_18_12.sh
+work/lexique-de-build.log
+work/lexique-de-serveur.log
+work/
+… [5606 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je repère les scripts locaux réutilisables (N1, N2, R21) et les durées mesurées
+
+- **bash** `{"command": "echo '=== chaine nat10 32k ==='; cat work/n1-neural/chaine-nat10-32k.sh; echo '=== nat10 logs ==='; tail -20 work/n1-neural/logs/nat10_32k*.log 2>/dev/null | tail -30; echo '=== chaines done ==='; ls work/n1-neural/logs | tail -30", "description": "Read N1 neural existing chain and timi … [71 caractères tronqués]`
+
+  ```
+=== chaine nat10 32k ===
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=.
+PY=~/gpu-env/bin/python; R=work/n1-neural; N=work/n1-naturel-10x; G=$R/corpus_grand; CK=$R/ckpt; EV=$R/evals; LG=$R/logs
+log() { echo "[$(date '+%F %T')] $*" | tee -a "$R/nuit.log"; }
+ev() { local modele="$1" data="$2" nom="$3"; shift 3
+  CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py eval --modele "$modele" --data "$data" \
+    --json "$EV/$nom.json" --max-octets 320 --device cuda "$@" > "$LG/$nom.log" 2>&1
+  log "eval $nom rc=$? $(tail -1 "$LG/$nom.log" 2>/dev/null | head -c 140)"; }
+log "nat10_32k : début"
+CUDA_VISIBLE_DEVICES=0 $PY tools/n1_neural_rsn.py sft --init $CK/q28_nat10_continue_mix_24000.pt --train $N/train_mix10.jsonl \
+  --sortie $CK/q28_nat10_continue_mix_32000.pt --pas 8000 --lr 2e-5 --seed 1 --device cuda --maxlen 300 \
+  > $LG/sft_q28_nat10_continue_mix_32000.log 2>&1 && log "sft q28_nat10_continue_mix_32000 ok" || log "sft q28_nat10_continue_mix_32000 KO"
+M=$CK/q28_nat10_continue_mix_32000.pt
+ev $M $R/test_reel_64.jsonl q28_nat10_32k_reel64
+ev $M $R/corpus_naturel/test.jsonl q28_nat10_32k_naturel
+ev $M $N/test_externe.jsonl q28_nat10_3
+… [1056 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== n2ac scripts ==='; ls -lh work/n2ac | head -50; echo '=== entrainer_rope args ==='; grep -n \"add_argument\" work/n2ac/entrainer_rope.py 2>/dev/null | head -80; echo '=== logs 142m ==='; ls -lh work/n2-ac* work/n2ac/*142* 2>/dev/null; find work -maxdepth 2 -iname '*142m*' -o - … [157 caractères tronqués]`
+
+  ```
+=== n2ac scripts ===
+total 11G
+-rw-r--r--. 1 stephane stephane 131M  2 nov 17:31 absolu-pos1152.drvm
+-rw-r--r--. 1 stephane stephane  22K  2 nov 17:31 absolu-pos1152.log
+-rw-r--r--. 1 stephane stephane 131M  2 nov 17:30 absolu-pos1152.pt
+-rw-r--r--. 1 stephane stephane  561  2 nov 17:31 absolu-pos1152.pt.json
+-rw-------. 1 stephane stephane 2,7K  2 nov 21:05 agrege_fenetre.py
+-rw-r--r--. 1 stephane stephane 1,7K  2 nov 23:31 agrege_production.py
+-rw-------. 1 stephane stephane 3,1K  2 nov 18:50 agrege_r11.py
+-rw-r--r--. 1 stephane stephane  46M  3 nov 04:04 cap-1147m-128.drvm
+-rw-r--r--. 1 stephane stephane  35K  3 nov 04:04 cap-1147m-128.log
+-rw-r--r--. 1 stephane stephane  46M  3 nov 04:04 cap-1147m-128.pt
+-rw-r--r--. 1 stephane stephane  505  3 nov 04:04 cap-1147m-128.pt.json
+-rw-r--r--. 1 stephane stephane  46M  3 nov 03:33 cap-1147m-512.drvm
+-rw-r--r--. 1 stephane stephane 9,3K  3 nov 03:33 cap-1147m-512.log
+-rw-r--r--. 1 stephane stephane  46M  3 nov 03:33 cap-1147m-512.pt
+-rw-r--r--. 1 stephane stephane  505  3 nov 03:33 cap-1147m-512.pt.json
+-rw-r--r--. 1 stephane stephane   56  3 nov 04:04 cap1147.out
+-rw-r--r--. 1 stephane stephane  83M  3 nov 03:55 cap-2165m-128.drvm
+-rw
+… [4029 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json, pathlib\nfor f in ['reports/r21-gist.json','reports/r21-filtre.json','reports/r21-analyse.json']:\n p=pathlib.Path(f)\n if not p.exists(): continue\n d=json.loads(p.read_text())\n print(f, 'keys', list(d.keys())[:15])\n for k in ('duree_s','durees','meta', … [371 caractères tronqués]`
+
+  ```
+reports/r21-gist.json keys ['schema', 'version', 'date', 'dispositif', 'resume', 'details']
+  dispositif {'modele': '/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1', 'corpus': '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt', 'documents': 30, 'sections': 12, 'conditions': ['full2', 'full6', 'fu
+reports/r21-filtre.json keys ['schema', 'version', 'date', 'dispositif', 'resume', 'details']
+  dispositif {'modele': '/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1', 'documents': 30, 'sections': 12, 'entite': 'sceau de la maison', 'pre': ['ancien', 'ancienne', 'autre', 'grand', 'grande', 'même', 'nouveau', 'nouvelle', 'petit'
+reports/r21-analyse.json keys ['schema', 'version', 'date', 'resultat', 'bras']
+=== r21 logs ===
+work/n2k/base-fr21.log
+work/n2k/base-fr21.pt
+work/n2k/base-fr21.drvm
+work/n2k/base-fr21.pt.json
+work/n2k/eval-fr21.json
+work/portes-n3-cloture/registre.txt
+work/portes-1106-01h03/registre.txt
+work/portes-1106-01h28/registre.txt
+work/portes-1106-01h28/porte-registre.log
+work/portes-1107-01
+… [1456 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== N2 142m checkpoint paths ==='; find work -name '*142m*' -o -name '*propre512*' 2>/dev/null | head -40; echo '=== n2ac logs tail ==='; ls -lt work/n2ac | head -20; echo '=== n2ac eval args ==='; grep -n \"add_argument\" work/n2ac/eval_longueurs.py | head -60; echo '=== porte-n2 … [208 caractères tronqués]`
+
+  ```
+=== N2 142m checkpoint paths ===
+work/n2ac/propre512-8k.log
+work/n2ac/propre512-8k.pt
+work/n2ac/propre512-8k.drvm
+work/n2ac/propre512-8k.pt.json
+work/n2ac/eval-propre512-val.json
+work/n2ac/eval-propre512-test.json
+work/n2-clean-nuit/142m.log
+work/n2-clean-nuit/142m_rope_8k.pt
+work/n2-clean-nuit/142m_rope_8k.drvm
+work/n2-clean-nuit/142m_rope_8k.pt.json
+work/n2-clean-nuit/mesure-142m.log
+work/n2-clean-nuit/mesure-142m.json
+work/n2-clean-nuit/courbe-142m.log
+work/n2-clean-nuit/courbe-142m.json
+work/n2-clean-nuit/142m_lr2.log
+work/n2-clean-nuit/142m_random.log
+work/n2-clean-nuit/142m_lr2_rope_8k.pt
+work/n2-clean-nuit/142m_lr2_rope_8k.drvm
+work/n2-clean-nuit/142m_lr2_rope_8k.pt.json
+work/n2-clean-nuit/mesure-142m_lr2.log
+work/n2-clean-nuit/mesure-142m_lr2.json
+work/n2-clean-nuit/courbe-142m_lr2.log
+work/n2-clean-nuit/courbe-142m_lr2.json
+work/n2-clean-nuit/142m_random_rope_8k.pt
+work/n2-clean-nuit/142m_random_rope_8k.drvm
+work/n2-clean-nuit/142m_random_rope_8k.pt.json
+work/n2-clean-nuit/mesure-142m_random.log
+work/n2-clean-nuit/mesure-142m_random.json
+work/n2-clean-nuit/courbe-142m_random.log
+work/n2-clean-nuit/courbe-142m_random.json
+work/n4-sft-142m
+work/n2-repin/avant-142m.log
+work/n
+… [2389 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je récupère les commandes exactes et durées des runs N1/N2 et l'exemple de plan de nuit
+
+- **bash** `{"command": "echo '=== N2 142m command/log ==='; head -40 work/n2-clean-nuit/142m.log; tail -5 work/n2-clean-nuit/142m.log; echo '=== N2 eval log ==='; head -30 work/n2-clean-nuit/mesure-142m.log; echo '=== N1 sft log head/tail ==='; head -8 work/n1-neural/logs/sft_q28_nat10_continue_mix_32000.log;  … [321 caractères tronqués]`
+
+  ```
+=== N2 142m command/log ===
+=== 142m · dim 896 · --init work/nuit-26-11/q28.pt · 2026-12-14 17:56:24 ===
+  init : work/nuit-26-11/q28.pt
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2ac/entrainer_rope.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  pertes.append(float(perte))
+pas      1 · perte 7.1882 · PPL val 31.587 · 1 s
+pas     50 · perte 2.2874 · PPL val 8.223 · 37 s
+pas    100 · perte 1.9931 · PPL val 6.242 · 73 s
+pas    150 · perte 1.9242 · PPL val 5.335 · 108 s
+pas    200 · perte 1.7051 · PPL val 4.895 · 145 s
+pas    250 · perte 1.6791 · PPL val 4.577 · 181 s
+pas    300 · perte 1.5750 · PPL val 4.443 · 217 s
+pas    350 · perte 1.5578 · PPL val 4.303 · 254 s
+pas    400 · perte 1.4744 · PPL val 4.175 · 290 s
+pas    450 · perte 1.5041 · PPL val 4.046 · 326 s
+pas    500 · perte 1.4216 · PPL val 4.001 · 362 s
+pas    550 · perte 1.5470 · PPL val 3.948 · 398 s
+pas    600 · perte 1.3471 · PPL val 3.869 · 434 s
+pas    650 · perte 1.3507 · PPL val 3.863 · 470 s
+pas    700 · perte
+… [3337 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== plan nuit 1213 ==='; sed -n '1,220p' work/nuit-1213-plan.md 2>/dev/null; echo '=== bilan nuit 1213 ==='; sed -n '1,120p' work/bilan-nuit-1213.md 2>/dev/null", "description": "Read previous night plan and wrap-up", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+=== plan nuit 1213 ===
+# Nuit 13 → 14/12 — plan local (A6.2)
+
+**Objectif.** Répondre au manque n° 1 de `reports/rapport-flux-a6.2.md` § 7 : « aucun
+chronomètre par couche — la couche 0 ne se distingue pas de la 23 ». Ajouter un
+chronomètre PAR COUCHE (4 postes + total), l'exposer par `--chrono-couches`, mesurer sur
+Qwen2.5-0.5B-Q8_0 (24 couches), et écrire la fiche + le JSON.
+
+**Dispositif.**
+- modèle : `models/Qwen2.5-0.5B-Q8_0.gguf` (531 068 480 o, 24 couches, hidden 896)
+- corpus : 128 premiers jetons d'un fichier fixe (`data/corpus_fr.txt`), sha256 noté
+- passe : `--ppl <ids> --limit 128 --ctx 256 --threads 20` (défaut, lot 1)
+- trois répétitions ; chaud (pas d'éviction) ; le froid n'apporte rien au chrono
+- contrôle négatif : la même passe SANS `--chrono-couches` doit rendre la MÊME PPL ;
+  deux passes avec le drapeau doivent rendre la même PPL ; la somme des couches doit
+  être ≤ le temps mur de la passe et en être une fraction interprétable.
+
+**Résultat attendu (chiffré).** Un tableau 24 lignes (ms/jeton par poste et total), le
+rapport couche 0 / couche 23, et la part des postes. Si les couches sont plates, c'est un
+résultat aussi (le temps ne suit pas la profondeur sur ce m
+… [4675 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== N1 chain listing / ckpt ==='; ls -lh work/n1-neural/ckpt | tail -25; echo '=== N1 test files ==='; ls work/n1-neural/corpus_naturel work/n1-naturel-10x 2>/dev/null; echo '=== N2 porte eval command? ==='; sed -n '1,80p' tools/porte-n2.sh; echo '=== corpus propre ==='; ls -lh da … [195 caractères tronqués]`
+
+  ```
+=== N1 chain listing / ckpt ===
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 11:14 q28_nat_continue_lr5e5_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 12:19 q28_nat_grand_continue_24000.pt
+-rw-r--r--. 1 stephane stephane  15K 16 déc 12:19 q28_nat_grand_continue_24000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 14:08 q28_nat_grand_continue_mix_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 14:08 q28_nat_grand_continue_mix_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 12:20 q28_nat_grand_mix_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 12:20 q28_nat_grand_mix_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 14:16 q28_nat_grand_mix_lr1e4_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 14:16 q28_nat_grand_mix_lr1e4_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 16 déc 11:04 q28_nat_mix_lr5e5_16000.pt
+-rw-r--r--. 1 stephane stephane 9,7K 16 déc 11:04 q28_nat_mix_lr5e5_16000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 19:55 q28_qa_grand_l1_8000.pt
+-rw-r--r--. 1 stephane stephane 4,9K 15 déc 19:55 q28_qa_grand_l1_8000.pt.json
+-rw-r--r--. 1 stephane stephane 542M 15 déc 19:43 q28_qa_l1_4000.pt
+-rw-r--r--. 1 stephane st
+… [7847 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les options multi-seed N4, le sidecar N2 et la suite N1
+
+- **bash** `{"command": "echo '=== n4_multiseed args ==='; grep -n \"add_argument\\|seeds\\|graines\" tools/n4_multiseed.py | head -50; echo '=== n4_seed2 args ==='; grep -n \"add_argument\" tools/n4_seed2.py | head -30; echo '=== n4 diacritiques2 args ==='; grep -n \"add_argument\" tools/n4_diacritiques2.py |  … [290 caractères tronqués]`
+
+  ```
+=== n4_multiseed args ===
+2:"""n4_multiseed.py — N4.15 : stabilité multi-seed (seeds 1..5) de N4.13/N4.14.
+6:mesurées des seeds 1 (N4.13) et 2 (N4.14), entraîne et évalue les seeds 3, 4, 5
+40:# Évaluations existantes réutilisées (seeds 1 et 2, et base q28).
+113:def preregistrer(sortie_dir: pathlib.Path, seeds: list[int] | None = None) -> dict:
+114:    """Écrit le pré-enregistrement N4.15 une seule fois (avant les seeds 3-5)."""
+115:    if seeds is None:
+116:        seeds = list(SEEDS_TOUS)
+121:            "# N4.15 — Pré-enregistrement : stabilité multi-seed (5 seeds) de N4.13/N4.14\n\n"
+122:            f"**Horodatage d'écriture (UTC)** : {utc()} — rédigé avant l'entraînement des seeds 3, 4, 5.\n\n"
+124:            f"- Seeds 1..5 : seeds 1 (N4.13) et 2 (N4.14) réutilisés depuis leurs évaluations existantes ; "
+125:            "seeds 3, 4, 5 entraînés ici par `tools/n4_multiseed.py`, boucle copiée de "
+139:            "- **Primaire** : rapporter l'effectif exact(E80) des 5 seeds, leur moyenne, écart-type "
+152:            "- 5 seeds seulement ; un seul corpus (1264 paires), un seul jeu d'hyperparamètres, 800 pas.\n"
+341:def collecter_seeds(sortie_dir: pathlib.Path, seeds: list[int]) 
+… [4511 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo '=== N1 report tail ==='; tail -70 reports/rapport-n1-neural-naturel-10x.md; echo '=== n1 neural naturel eval keys ==='; python3 - <<'PY'\nimport json,glob\nfor f in sorted(glob.glob('work/n1-neural/evals/q28_nat10*32k*.json'))[:6]:\n d=json.load(open(f)); print(f, {k:d.get(k) for  … [285 caractères tronqués]`
+
+  ```
+=== N1 report tail ===
+  - `nat10_base_mix_16000` : init q28 de base, 16 000 pas ;
+  - `nat10_continue_mix_24000` : init N1 gabarits (`q28_grand_lr5e5_16000`), 24 000 pas ;
+  - variante normalisée `nat10_norm_mix_8000` (init gabarits, 8 000 pas) : résultats en § variante.
+- **Jeux** : 61 phrases réelles (`test_reel_64`), littérature tenue `corpus_naturel/test` (300),
+  externe 500, gabarits `test_random`/`test_lexical` (200 chacun). Exact / parse / F1 des faits.
+- **Contrôles négatifs** : q28 sans SFT 0/100 naturel et 0/61 réel (24/12) ; sans mélange
+  synthétique, les gabarits s'oublient (10–13,5 %, nuit 16/12) ; cibles permutées/négatives des
+  autres bancs ; le test externe est tenu par document (hash de titre).
+
+## Résultats (0-shot, sans réglage sur les tests)
+
+| modèle | 61 réelles exact / parse / F1 | littérature 300 exact / parse / F1 | externe 500 exact / parse / F1 | gabarits random / lexical |
+|---|---:|---:|---:|---:|
+| q28 sans SFT | 0/61 · 0 % · 0 % · 0 | 0/100 · — · — | — | — |
+| **nat10_base_mix_16000** | **12/61 · 19,67 % · 100 % · 0,474** | 23/300 · 7,67 % · 100 % · 0,312 | 27/500 · 5,4 % · 98,8 % · 0,273 | **98,0 % / 97,0 %** |
+| **nat10_continue_mix_24000** | **
+… [5480 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je relève la commande exacte du run N2 142 M pour préparer la graine 2
+
+- **bash** `{"command": "sed -n '1,160p' work/n2-clean-nuit/chaine.sh; echo '=== head 142m log args? ==='; grep -n \"commande\\|python\\|entrainer_rope\\|dim\\|expert\" work/n2-clean-nuit/chaine.sh | head -40; echo '=== 142m json exact config ==='; cat work/n2-clean-nuit/142m_rope_8k.pt.json", "description": "R … [98 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# chaine.sh — la porte propre de N2 : un modèle RoPE plus grand, initialisé sur le palier 1 / q28.
+#   bash work/n2-clean-nuit/chaine.sh <gpu> <73m|73m_random|142m|142m_random|142m_lr2|34m_lr1e4>
+# 73m        : 73 366 568 params, init work/n2ac/mix1024-100m-palier1.pt (PPL 3,021)
+# 73m_random : même architecture, init aléatoire (contrôle capacité)
+# 142m       : 141 935 400 params, init work/nuit-26-11/q28.pt (PPL 2,760), lr 1e-4
+# 142m_random: même architecture, init aléatoire (contrôle taille/prior)
+# 142m_lr2   : init q28, lr 2e-4 (contrôle lr)
+# 34m_lr1e4  : le témoin 34 M, même init base-wiki-45m que propre512-8k, mais lr 1e-4
+# Recette : RoPE, seq 512, window 512, lot 8, graine 1, 8 000 pas = 33 Mo vus
+# (le budget de propre512-8k.pt, la référence 2,7856 à lr 3e-4), corpus data/corpus_propre.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+export PYTHONPATH=. CUDA_VISIBLE_DEVICES=${1:?gpu}
+CAS=${2:?cas}
+INIT_ARGS=""
+LR=1e-4
+case "$CAS" in
+  73m)         DIM=640; EH=640; INIT_ARGS="--init work/n2ac/mix1024-100m-palier1.pt" ;;
+  73m_random)  DIM=640; EH=640 ;;
+  142m)        DIM=896; EH=896; INIT_ARGS="--init work/nuit-26-11/q28.pt" ;;
+  142m_ran
+… [2164 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je rédige le plan de nuit, les pré-enregistrements et les lanceurs locaux N1/N2
+
+- **bash** `{"command": "mkdir -p work/nuit-1218 && date '+%F %T %Z' && python3 tools/ressources.py --help 2>&1 | tail -20", "description": "Create night work dir and check resource claim CLI", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+2026-12-18 18:54:56 EST
+  python3 tools/ressources.py --actual
+  python3 tools/ressources.py --autotest
+
+options:
+  -h, --help         show this help message and exit
+  --ledger LEDGER
+  --status
+  --claim
+  --release
+  --check
+  --strict
+  --suggest
+  --actual
+  --autotest
+  --session SESSION
+  --job JOB
+  --res RES
+  --prio PRIO        1 = prioritaire, 5 = fond de file
+  --eta ETA          durée estimée en minutes
+  --note NOTE
+  ```
+
+### 🤖 Assistant
+
+⏵ Je crée le plan de nuit, les pré-enregistrements N1/N2 et les deux lanceurs GPU
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md", "content": "# Nuit 18 → 19/12/2026 — plan local (mode nuit + carpe diem)\n\n> Fenêtre : 18/12 19:30 → 19/12 08:00 HNE. Travail local GPU/CPU en priorité, sous-agents légers\n> pour les tâches de 10–45 min, DSH au … [3547 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218-plan.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md", "content": "# Pré-enregistrement — N2 142 M, graines 2 et 3 (variabilité inter-graines)\n\n- **Horodatage** : 2026-12-18 18:55 EST (écrit avant lancement).\n- **Question** : le meilleur point de la por … [1228 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n2-seeds.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-48k.md", "content": "# Pré-enregistrement — N1 neural nat10 : continuation 40k puis 48k\n\n- **Horodatage** : 2026-12-18 18:55 EST (écrit avant lancement).\n- **Question** : la continuation du meilleur modèle … [1363 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/prereg-n1-40k-48k.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris et je vérifie les lanceurs locaux N2 (seeds 2/3) et N1 (40k/48k)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seeds23.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — N2 142 M, graines 2 puis 3 (GPU0). Pré-enregistré : prereg-n2-seeds.md\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1\nexport PYTHONP … [1389 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n2_seeds23.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_40k_48k.sh", "content": "#!/bin/bash\n# Nuit 18→19/12 — N1 neural nat10 : continuation 40k puis 48k (GPU1). Pré-enregistré : prereg-n1-40k-48k.md\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exi … [1952 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-1218/lancer_n1_40k_48k.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la syntaxe des lanceurs et réserve les deux GPU au registre
+
+- **bash** `{"command": "bash -n work/nuit-1218/lancer_n2_seeds23.sh && bash -n work/nuit-1218/lancer_n1_40k_48k.sh && chmod +x work/nuit-1218/lancer_n2_seeds23.sh work/nuit-1218/lancer_n1_40k_48k.sh && echo SYNTAX_OK\npython3 tools/ressources.py --claim --res gpu0 --job N2-seeds23 --eta 190 --prio 1 --note \"N … [358 caractères tronqués]`
+
+  ```
+SYNTAX_OK
+  ❌ --claim exige --session, --job et --res
+  ❌ --claim exige --session, --job et --res
+ressources · Hauru — registre /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ressources.json
+  ressource      type      capacité  utilisé    libre  détail
+  gpu0           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  gpu1           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        0       16  réserve 4 fils
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1706 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Aucune réservation active.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lance les jobs locaux N2 (GPU0, seeds 2–3) et N1 (GPU1, 40k/48k)
+
+- **bash** `{"command": "python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-seeds23 --res gpu0 --eta 190 --prio 1 --note \"Nuit 18/12 N2 142M seeds 2-3\" 2>&1 | tail -3\npython3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N1-40k-48k - … [244 caractères tronqués]`
+
+  ```
+❌ réservation invalide : 'gpu0' (attendu ressource=valeur)
+  ❌ réservation invalide : 'gpu1' (attendu ressource=valeur)
+  ressource      type      capacité  utilisé    libre  détail
+  gpu0           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  gpu1           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        0       16  réserve 4 fils
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1706 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Aucune réservation active.
+  ```
+
+### 🤖 Assistant
+
+⏵ Réservation des GPU au format du registre (ressource=valeur)
+
+- **bash** `{"command": "python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-seeds23 --res gpu0=1 --eta 190 --prio 1 --note \"Nuit 18/12 N2 142M seeds 2-3\" 2>&1 | tail -4\npython3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N1-40k-48k … [255 caractères tronqués]`
+
+  ```
+❌ gpu0 : valeur '1' (attendu exclusive|shared)
+  ❌ gpu1 : valeur '1' (attendu exclusive|shared)
+  ressource      type      capacité  utilisé    libre  détail
+  gpu0           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  gpu1           gpu              1        0        1  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        0       16  réserve 4 fils
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1706 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Aucune réservation active.
+  ```
+
+### 🤖 Assistant
+
+⏵ Réservation exclusive des GPU et lancement des deux chaînes locales
+
+- **bash** `{"command": "python3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N2-seeds23 --res gpu0=exclusive --eta 190 --prio 1 --note \"Nuit 18/12 N2 142M seeds 2-3\" 2>&1 | tail -3\npython3 tools/ressources.py --claim --session 40e0ebff-e131-4bc9-8561-8c483e28d8b8 --job N1 … [278 caractères tronqués]`
+
+  ```
+✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-seeds23
+  ✅ accordé : 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-40k-48k
+  gpu1           gpu              1        1        0  16 Gio VRAM · NUMA 0
+  cpu0           cpu             16        0       16  réserve 4 fils
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  584 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  251 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1706 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Réservations actives :
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N2-seeds23 : gpu0=exclusive (prio 1, 190 min)
+    · 40e0ebff-e131-4bc9-8561-8c483e28d8b8 / N1-40k-48k : gpu1=exclusive (prio 1, 70 min)
+  ```
+
+### 🤖 Assistant
+
+⏵ Démarrage effectif des jobs locaux N2 seeds 2–3 et N1 40k/48k
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n2_seeds23.sh", "description": "Run N2 142M seeds 2 and 3 on GPU0", "run_in_background": true}`
+
+  ```
+started background job bash-3326
+  ```
+
+- **bash** `{"command": "bash work/nuit-1218/lancer_n1_40k_48k.sh", "description": "Run N1 40k/48k continuation on GPU1", "run_in_background": true}`
+
+  ```
+started background job bash-3327
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie que les jobs locaux tournent et je remets l'état en mode nuit
+
+- **bash** `{"command": "sleep 3; date; tail -3 work/nuit-1218/n1/sft_40000.log 2>/dev/null; tail -4 work/nuit-1218/n2/142m_seed2.log 2>/dev/null; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader 2>/dev/null | head -2; ps -eo pid,etime,pcpu,cmd | grep -E 'entrainer_rope|n1_neural_r … [164 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 18:56:06 EST
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  pertes.append({"pas": pas_, "perte": round(float(perte), 4),
+pas 100 · perte 0.0249 · 15s
+/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n2ac/entrainer_rope.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  pertes.append(float(perte))
+pas      1 · perte 7.1882 · PPL val 31.587 · 1 s
+0, 7779 MiB, 100 %
+1, 4211 MiB, 99 %
+2699631       00:22  113 /home/stephane/gpu-env/bin/python work/n2ac/entrainer_rope.py --corpus data/corpus_propre/train
+2699643       00:22  113 /home/stephane/gpu-env/bin/python tools/n1_neural_rsn.py sft --init work/n1-neural/ckpt/q28_nat
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état et du plan de session pour la nuit
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); lines=p.read_text().splitlines()\nfor i,l in enumerate(lines):\n    if l.startswith('**Mis à jour : '):\n        lines[i]='**Mis à jour : 2026-12-18, 19 h 00 HNE (mode nuit 19:30→08:00 : N2 142M graines 2– … [3718 caractères tronqués]`
+
+  ```
+en-cours · 1700 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ plans cohérents
+  revue de documentation · 1165 fiche(s) · 1643 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je committe l'état de nuit et je lance la vague 1 : N4 multi-seed et A6.2 latence
+
+- **bash** `{"command": "git add docs/pilotage/en-cours.md && git commit -m \"Nuit 18/12 — état et plan de session en mode nuit ; N2 142M seeds 2–3 et N1 nat10 40k/48k lancés\" | tail -4; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit night state and session plan", "workdir": "/home/stephane/Data13TB/ste … [22 caractères tronqués]`
