@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 2.7 h |
+| Durée | 3.0 h |
 | Tours | 2 |
-| Messages | 362 |
-| Appels d'outils | 443 |
+| Messages | 416 |
+| Appels d'outils | 493 |
 | Fichiers touchés | 9 |
-| Commandes | 356 |
-| Sous-agents | 18 |
-| Commits | 3 |
+| Commandes | 400 |
+| Sous-agents | 21 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*391 appels d'outils.* Actions notables :
+*441 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 332 autres
+- … et 371 autres
 
 **Synthèse produite :**
 
-⏵ Attente de la fin du commit (hook journal arc)
+⏵ Attente de la fin du commit de la vague 5
 
 ## 3. Travail accompli
 
@@ -135,6 +135,9 @@
 - tour 2 — N6.7 campagne OCR brute parallèle
 - tour 2 — A6.2 int4 robustesse seed/corpus
 - tour 2 — N4.14 second seed N4.13
+- tour 2 — N4.15 multi-seed 3-5 seeds
+- tour 2 — N6.7c diagnostic OCR_VIDE
+- tour 2 — N6.7 pont sur OCR brut campagne
 
 ### Commandes exécutées (échantillon)
 
@@ -178,7 +181,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 316 autres
+- … et 360 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -306,7 +309,7 @@
 
 ## 5. Erreurs rencontrées
 
-9 sorties en erreur ou divergentes. Les premières :
+12 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -317,10 +320,14 @@
 - **T2** : ven 18 déc 2026 11:35:37 EST --- work/adaptateur-v14: total 512 -rw-r--r--. 1 stephane stephane  37292 18 déc 11:34 mesure-copie.json -rw-r--r--. 1 stephane stephane 482028 18 déc 11:34 etats-fins-mot
 - **T2** : ven 18 déc 2026 11:44:59 EST --- work/n4-diacritiques: total 0 --- -rw-r--r--. 1 stephane stephane 49017 18 déc 11:44 tools/a62_flux_int6.py -rw-------. 1 stephane stephane 27636 18 déc 11:44 tools/n4
 - **T2** : ven 18 déc 2026 12:04:39 EST [exit code: 2]
+- **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+- **T2** : ven 18 déc 2026 12:11:16 EST --- [exit code: 2]
+- **T2** : ven 18 déc 2026 12:17:19 EST work/n4-multiseed: total 8 -rw-r--r--. 1 stephane stephane  334 18 déc 12:17 run-tout.log drwxr-xr-x. 1 stephane stephane   18 18 déc 12:16 seed3 -rw-r--r--. 1 stephane st
 
 ## 6. Commits
 
 - Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour" | tail -5 git log --onel
 - ps -eo pid,etime,cmd | grep -E 'git commit|pre-commit|revue|porte|python' | grep -v grep | head -20; echo '---'; git status -sb | head -10
 - Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fi
+- Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160
 

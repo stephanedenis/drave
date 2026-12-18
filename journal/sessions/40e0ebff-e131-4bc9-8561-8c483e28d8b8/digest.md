@@ -9490,3 +9490,2013 @@ revue:0
 ⏵ Commit des résultats de la journée (N4, A6.2, N1, v14, OCR, audit docs)
 
 - **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON\" | tail -8; ec … [171 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-2731]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit (hook journal arc)
+
+- **job_output** `{"job_id": "bash-2731", "wait": true, "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du commit (archivage des journaux)
+
+- **job_output** `{"job_id": "bash-2731", "wait": true, "timeout_ms": 180000}`
+
+  ```
+create mode 100644 tools/tests/test_consignes_couverture.py
+ create mode 100644 tools/tests/test_n1_decodage_roles.py
+ create mode 100644 tools/tests/test_n4_diacritiques.py
+ create mode 100644 tools/tests/test_n4_robustesse.py
+ create mode 100644 tools/tests/test_n4_seed2.py
+ create mode 100644 tools/tests/test_ocr_brut.py
+ create mode 100644 tools/tests/test_ocr_brut_campagne.py
+ create mode 100644 tools/tests/test_proxy_v14.py
+COMMIT_RC:0
+418eeb944 Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON
+db5a68d4f Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour
+[status: completed, exit code: 0]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-18, 09 h 10 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non validé ; **N6.6f preuve** Python+Rust 42/42 ; **D** 3/3 DE intégrées ; N6.7 OCR FR 0,477 ; **1 143 f. / 1 620 JSON**)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: > **Comment lire** : identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+7: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire.
+8: 
+9: ## Sessions en cours
+10: 
+11: ### Session `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — Travaux non-FPGA *(clôturée 18/12)*
+12: 
+13: - **Id** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` — [`plan.md`](../../journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md).
+14: - **Rôle** : **N6.6f + natif non-FPGA** — blocs RSN, N1 neural, N2/N4, D.
+15: - **Plan** : N6.6f (preuve Python+Rust fait) ; journée 17/12 : N1 natu
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+1: # La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, cinq programmes et trois lignes
+2: 
+3: > **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R), les
+4: > **interactions** (I) — et les lignes **S** (structures), **L** (bloc langue), **D** (données).
+5: > L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+6: > contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+7: >
+8: > **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+9: > [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+10: > [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+11: > dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+12: > [`backlog/dependances.md`](backlog/dependances.md). La **
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/vision.md</path>
+<type>file</type>
+<content>
+1: # [Drave](../theorie/glossaire/entrees/drave.md) — la vision
+2: 
+3: > *« Stream of logs »* : le flux des listes. Et, en français d'ici, **la drave** — ces billots qu'on confiait à la
+4: > rivière au printemps, qu'on guidait de l'estacade jusqu'à la scierie. Le nom dit ce que [fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md) ce moteur : il ne lit
+5: > pas des matrices, il conduit un flux.
+6: 
+7: Ce document dit **ce que le projet cherche**, et ce qu'il refuse. Les chiffres, les protocoles et les comptes rendus
+8: vivent dans [`reports/`](../../reports/) ; l'[état](../theorie/glossaire/entrees/etat.md) courant dans [`en-cours.md`](../pilotage/en-cours.md) ; le plan dans
+9: [`roadmap.md`](../pilotage/roadmap.md). Ici : ce qui reste vrai quand les chiffres changent.
+10: 
+11: ## La raison d'être
+12: 
+13: **Drave est un bus d'événements pour l'IA.** Les activations d'un réseau sont des **faits** — « le [neurone](../theorie/glossaire/entrees/neurone.md) 2 539 de
+14: la [couche](../theorie/glossaire/entrees/couche.md) 23 a valu 27,8 » —, regroupés en **listes 
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+0
+---summary---
+porte-n2 0 60
+porte-n3-cache 0 6
+porte-n3-composition 0 6
+porte-n3-court 0 6
+porte-n3-deux-processus 0 5
+porte-n3-deux-regions 0 4
+porte-n3-generation 0 9
+porte-n3-inventaire 0 0
+porte-n3-moteurs 0 4
+porte-n3-placement 0 4
+porte-n3-pont 0 5
+porte-n3-positions 0 5
+porte-n3-profondeur 0 5
+porte-n3-refus 0 7
+porte-n3-reseau 0 4
+porte-n3-route 0 5
+porte-n3-routes 0 4
+porte-n3-service-briques 0 6
+porte-n3-service 0 5
+porte-n3-seuil 0 5
+porte-n3-sparsite-compte 0 5
+porte-n3-sparsite 0 4
+porte-n3-variante 0 6
+porte-rsn 0 17
+--- 24 vertes, 0 rouges ---
+---jour---
+work/portes/final-1217/:
+total 100
+drwxr-xr-x. 1 stephane stephane 1018 17 déc 15:54 .
+drwxr-xr-x. 1 stephane stephane 2190 17 déc 15:51 ..
+-rw-r--r--. 1 stephane stephane 1085 17 déc 15:52 porte-n2.log
+-rw-r--r--. 1 stephane stephane  418 17 déc 15:52 porte-n3-cache.log
+-rw-r--r--. 1 stephane stephane  755 17 déc 15:52 porte-n3-composition.log
+-rw-r--r--. 1 stephane stephane  907 17 déc 15:52 porte-n3-court.log
+-rw-r--r--. 1 stephane stephane  369 17 déc 15:52 porte-n3-deux-processus.log
+-rw-r--r--. 1 stephane stephane  481 17 déc 15:52 porte-n3-deux-regions.log
+-rw-r--r--. 1 stephane stephane  353 17 déc 15:52 po
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md</path>
+<type>file</type>
+<content>
+1: # Références de non-régression
+2: 
+3: > **Ce que ce fichier porte.** Les **rouges tolérées** d'une passe complète, les **repères stables** qui ne
+4: > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
+5: > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
+6: 
+7: > **Sous-ensemble final du 17/12 (15 h 51 → 15 h 54, après les commits concurrents A6.2/I12) :**
+8: > `PORTES="rsn n2 n3"` — **24/24 vertes, 0 rouge** (`porte-rsn` 12 cas, `porte-n2` 2,6835,
+9: > `porte-trois-niveaux` ; journal `work/portes/final-1217/registre.txt`) ; docs, état, sessions,
+10: > tableaux, journal et schémas verts au même moment (`T0 4 000`, `en-cours` 1 875 mots).
+11: >
+12: > **Passe du 17/12 (jour, 11 h 36 → 13 h 36) :** **112 portes, 109 vertes, 3 rouges** —
+13: > `indice` (859 s) et `melange` (105 s) **tolérées** ; `porte-sessions` **rouge de circonstance**
+14: > (plan d'une session clôturée `e860c41f` dont la ligne d'état était du texte libre, parseur strict),
+15: > **corrigée** (`
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md</path>
+<type>file</type>
+<content>
+1: # Registre des manques
+2: 
+3: > **Dernière vérification : 2026-10-27.**
+4: 
+5: > **Résumé —** Le registre des manques mesurés (M1–M9, N1–N5, architecture) ; chaque ligne porte la
+6: > mesure qui l'établit et ce qu'elle bloque. **Chargement :** document daté ; **ne pas charger par
+7: > défaut**. Lire ce résumé, puis la section utile.
+8: 
+9: > **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+10: > **feuille de route courante** est [`roadmap.md`](roadmap.md) ; l'**état** est
+11: > [`en-cours.md`](en-cours.md).
+12: 
+13: > 9 octobre 2026 (**dernière vérification : 2026-10-27**). Ce que le dépôt **ne sait pas faire**,
+14: > consigné comme manque — pas comme résultat. Chaque ligne porte la mesure qui l'établit, ce
+15: > qu'elle bloque, et où c'est documenté. Rien ici n'est une feuille de route : la feuille de route
+16: > courante est [`roadmap.md`](roadmap.md) ; le plan d'origine est archivé
+17: > (`docs/archive/plan-cerveau-complet.md`).
+18: 
+19: ---
+20: 
+21: ## 1. Les manques du MOTEUR
+22: 
+23: | # | manque | ce qui l'établit
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+reports/INDEX.md:151:| [rapport-cablage-v2.md](rapport-cablage-v2.md) | Câblage v2 : 3/4 voies des deux côtés, même voie 1 éteinte ; 2 JTAG débranchés |
+reports/INDEX.md:1001:| [rapport-rig-acces-jtag.md](rapport-rig-acces-jtag.md) | Le rig est accessible — 4/4 cartes en JTAG après rebranchement du câble 2 |
+reports/INDEX.md:1109:| [rapport-usb-4-liens.md](rapport-usb-4-liens.md) | Retest des 4 USB et reprogrammation : 3/4 JTAG, 1-3.3 et 1-3.4 saines, lien toujours down |
+reports/rapport-nic-40g-hauru.md:21:  (`ssh rig`, clé dédiée ; **4/4** cartes en JTAG — [fiche d'accès](rapport-rig-acces-jtag.md)) ; les deux AOC sont branchés entre la NIC et les extrémités
+reports/rapport-rig-acces-jtag.md:1:# Le rig est accessible — 4/4 cartes en JTAG après rebranchement du câble 2
+reports/rapport-cablage-v2.md:1:# Câblage v2 : 3/4 voies des deux côtés, même voie 1 éteinte ; 2 JTAG débranchés
+reports/rapport-usb-4-liens.md:1:# Retest des 4 USB et reprogrammation : 3/4 JTAG, 1-3.3 et 1-3.4 saines, lien toujours down
+journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md:39838:⏵ **3 FT232H sur 4 sont maintenant vus** (ports 2-1.3.1/3/4, ttyUSB0/1/2) ; le 4ᵉ manque, et tous ont `SerialNu
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+reports/rapport-interlingua-synthese.md:136:  embargo/version, critères de remplacement) + `echantillon_annotation_humaine(n=30)` ; refus
+reports/rapport-interlingua-synthese.md:173:- Porte Interlingua : **128 tests verts**, 44,12 s ; 15 JSON stricts ; tests vague 10 :
+reports/rapport-interlingua-synthese.md:193:- C2 : format/action/params/version/acte inconnus, surface non UTF-8 → 11/11 refus ;
+docs/pilotage/interlingua-6-chantiers.md:7:> patches, versions). La compression est au mieux un effet secondaire, jamais le critère.
+docs/pilotage/interlingua-6-chantiers.md:24:versionné, provenance, patches/versions. Canonicalisation déterministe, équivalence
+docs/pilotage/interlingua-6-chantiers.md:31:  surface` ; fidélité, équivalence inter-formats, domaine, version, refus nommés ;
+docs/pilotage/interlingua-6-chantiers.md:36:Registre unique des modules (nom, type, version, domaine `D`, schéma, refus, tests/A/B).
+docs/pilotage/interlingua-6-chantiers.md:52:Registre/index sémantique (type, hash, rôle, annotation, provenance, version, capacité),
+docs/pilotage/interlingua-6-chantiers.md:53:requêtes neutres, transformations (annoter, patcher, promouvoir/versionner, projeter),
+docs/pilotage/in
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+work/n3/v2-1go.txt:141321:Ainsi, dans la catégorie des langues a posteriori, l'interlingua représente un cas extrême de naturalisme, comme la lingua franca nova (lfn, elefen) ; le novial, l'occidental ou l'ido présentant cette tendance à des degrés moindres.
+work/n3/v2-1go.txt:145945:Au contraire, on appelle langue construite, parfois improprement langue artificielle, une langue qui résulte d'une création normative consciente d'un ou de plusieurs individus. C'est notamment le cas de l'espéranto, seule langue construite comptant un nombre significatif de locuteurs, parlée dans plus de 120 pays du monde. Parmi les autres langues construites qui ont au mieux cent fois moins de locuteurs et qui ont dépassé le stade du simple projet on peut citer son dérivé ido, le volapük qu’elle a supplanté, l'interlingua, et plus récemment le lojban, le pandunia, le toki pona, ou des projets de langues imaginaires utilisées dans les œuvres de fiction : klingon (Star Trek), na'vi (Avatar), elfiques (Seigneur des Anneaux)
+work/n3/v2-1go.txt:146002:pour faciliter la communication internationale (espéranto, interlingua, pandunia…).
+work/n3/v2-1go.txt:156965:interlingua : construite par l’'
+work/n3/v2-1go
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+#!/bin/bash
+# porte-vision.sh — LA VISION : ce qui est VÉRIFIÉ est vérifié, ce qui ne l'est pas est DIT.
+#
+# POURQUOI CETTE PORTE, ET POURQUOI ELLE NE JUGE PAS LA TOUR. Depuis le 15/10 la faculté de vision
+# a un modèle (`models/vision/…`), un banc qui déroule **toute la tour**, et une **référence
+# indépendante** (`transformers`) qui dit que la tour **ne concorde pas encore** (55 à 79 % d'écart
+# pour une quantification de ~1 % ; `reports/rapport-vision-qwen2vl.md`). Une porte qui exigerait
+# l'accord de la tour serait **rouge** — et une porte rouge permanente ne dit plus rien. Cette porte
+# vérifie donc **ce qui est établi**, et **dit** ce qui ne l'est pas :
+#
+#   1. **le banc refuse un fichier sans tour de vision** (un modèle de texte : message clair, pas de
+#      panique) — c'est la première chose qu'un banc doit faire ;
+#   2. **l'embedding de patchs est EXACT** contre la référence numpy (`tools/vision_ref.py`), sur
+#      les **mêmes poids** lus dans le GGUF : l'écart doit rester dans le bruit de virgule
+#      flottante (publié le 10/10 : **5,4e-7**) ;
+#   3. **les formes sont celles du modèle** (256 patchs × 1280 canaux, 64 jetons × 1536 après
+#      fusion) — une tour qui
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/bin/bash
+# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+# (`--attn-window` en réparti) que le v7 avait **délibérément retiré** en faisant voyager les
+# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+# exactement le défaut que ce dépôt traque (un drapeau inerte, une mesure qui ne mesure rien) :
+# ici, appliqué aux instruments eux-mêmes.
+#
+# Ce que fait ce script, et ce qu'aucun autre ne faisait :
+#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+#   2. il ne s'arrête PAS à la première rouge — il veut le tableau, pas la première tuile ;
+#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+#      est une porte ROUGE, pas une porte qu'on attend ;
+#   4. il garde le journal de chacune (`JOURNAUX`) et n'affiche qu'une ligne par porte ;
+#   5. il sort en 1 s'il y a la moindre rouge, en
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""verifie_en_cours.py — l'état doit rester court, structuré, reprenable et multi-session.
+
+Le fichier `docs/pilotage/en-cours.md` est la seule source de l'état. Ce contrôle vérifie :
+  1. un budget de **2 000 mots** ;
+  2. les **sept sections** du template ;
+  3. « Sessions en cours » : une sous-section `### Session ...` par session active, avec
+     **Id**, **Rôle**, **Plan**, **Ambition**, **Stratégie**, **Objectif final**,
+     **Ce qu'elle fait**, **Ce que font les autres**, **Prochaine action**, **Bloquants** et
+     **Journal** ;
+  4. **10 puces au plus** dans « Ce qui est en cours », sans doublon et sans puce de plus de 80 mots ;
+  5. « Les chantiers et leurs bloquants » : une ligne **A**, **B**, **N**, **R** avec un bloquant
+     **non vide** (le mot « aucun » est une information, une cellule vide est un oubli) ;
+  6. **5 questions ouvertes au plus**, chacune avec ce qui la débloque (`→`) ;
+  7. une **prochaine action nommée** dans « Ce qui reste » (A/B/C/N/R) ;
+  8. aucune ligne de journal A7.x dans l'état (les mesures vont dans `reports/`).
+
+Usage : python3 tools/verifie_en_cours.py   (code 0 = l'état est reprenable)
+"""
+from __future__ import anno
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le dossier pilotage — carte et ordre de lecture
+
+> **Ce que ce dossier est.** Le **pilotage** du projet : l'état courant, l'ordre des chantiers,
+> le plan de travail multi-sessions, les relations entre chantiers, les contrats du backlog, les
+> manques et les références de non-régression. **Ce n'est pas** la documentation de conception
+> (celle-ci est dans `docs/theorie/`, `docs/implantation/`, `docs/methode/`) ni les résultats
+> (`reports/`) ni le récit (`journal/`).
+>
+> **Machine** : une seule ; plusieurs sessions travaillent en parallèle sur le même arbre de
+> travail. Les territoires et la surveillance sont dans [`plan-travail.md`](plan-travail.md) ; le
+> registre des ressources machine (GPU, CPU, RAM, IO) et son protocole sont au **§ 10** du même
+> plan, outillé par `tools/ressources.py`.
+
+## L'ordre de lecture
+
+| ordre | document | ce qu'il répond | quand le lire |
+|---|---|---|---|
+| 1 | [`en-cours.md`](en-cours.md) | que se passe-t-il **maintenant** ? | au début de chaque session |
+| 2 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? | pour choisir la tâche |
+| 3 | [`programme-r.md`](programme-r.md) · [`programme-i.md`](programme-i.md) · [`plan-intera
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le programme R — le lecteur, de la surface à la réponse
+
+> **Charte de programme.** Ce document dit ce qu'est **R**, pourquoi il existe, ses six phases, ses
+> lois, ce qui tient et ce qui ne tient pas, ses dépendances et sa prochaine action. **État au
+> 2026-11-01.** Les chiffres sont dans les fiches [`reports/`](../../reports/) ; l'ordre et les
+> états dans [`roadmap.md`](roadmap.md) ; la théorie de la lecture dans
+> [`lecture-rapide.md`](../theorie/lecture-rapide.md). Cette page ne remplace ni les unes ni les
+> autres : elle dit **ce qu'on peut affirmer** et **ce qui manque**.
+>
+> **Ce que R n'est pas.** Ni la ligne **N** (le natif), ni la ligne **B** (le sens), ni **A** (le
+> moteur). R n'est pas un modèle ni un benchmark : c'est le **lecteur** — la cible mesurable qui
+> donne un sens aux trois autres. Un modèle qui a une bonne perplexité mais qui ne sait pas
+> répondre à une question sur un document n'a pas encore de lecteur.
+
+## 1. Qu'est-ce que le programme R ?
+
+Drave a quatre lignes de travail : **A** (le moteur : bus, blocs, DRVM), **B** (l'intelligence :
+sémantique, codec, jeux), **N** (le natif : `drave-n0`, la RSN, la pensée) et **R** (le lecteur).
+Les trois premières 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Les deux entropies — pourquoi l'ordre des neurones n'a jamais été appris
+
+> **En une ligne** : dans un modèle entraîné, l'entropie mesurée sur les **axes** (le support, les blocs, les
+> adresses, les listes) est un **artefact** — de la symétrie de permutation, de l'initialisation, et de la base choisie
+> par l'encodeur. L'entropie **sans coordonnées** (le spectre, le rang) est, elle, une **propriété de la fonction**,
+> forcée par la donnée. Drave doit donc cesser de *chercher* la première, l'**imposer** quand elle en a besoin, et
+> s'appuyer sur la seconde.
+
+Ce document est la **théorie** : les chiffres qui la portent vivent dans les fiches, liées au § 9.
+
+## 1. La question
+
+Sept mesures indépendantes ont trouvé la même chose sur un modèle entraîné : support quasi i.i.d., lignes gaussiennes,
+aucune localité d'ordre, modularité faible, pas de groupes partagés, adresses presque équiprobables, ordonnancement
+sans gain. Faut-il en conclure que la donnée est ainsi — ou que le **mode d'apprentissage** ne peut pas produire autre
+chose ?
+
+La réponse est : **les deux, mais pas sur le même objet**, et c'est la distinction qui commande la stratégie.
+
+## 2. La symétrie de permutation : l'ord
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""carte_decisions.py — la carte de décision des chantiers (SVG).
+
+POURQUOI CETTE CARTE EXISTE. Trois vues ont échoué à aider la décision rapide : le WBS d'états
+(il ne montre ni les dépendances ni les sources de blocage, et il dérive), le Gantt (il étale le
+travail en jours alors qu'on décide par périodes courtes), et le graphe d'items (37 nœuds, juste
+pour la lecture d'ensemble mais dense). Ce qui manque est une vue **par chantier**, où la
+position verticale n'est pas le temps mais la **profondeur de dépendance** : en haut, ce qui
+peut démarrer maintenant ; en dessous, ce que ça débloque ; en rouge, ce qu'une ressource
+externe bloque, avec la ressource nommée.
+
+La carte se lit donc de haut en bas comme un ordre de travail, jamais comme un calendrier.
+
+Usage :
+  python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import verifie_backlog as vb  # noqa: E402
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+LARGEUR, HAUTEUR = 1560, 760
+COULOIRS = (("A", "le moteur"), ("B", "l'intelligen
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Le backlog des fonctionnalités — index
+
+> **Ce que ce dossier est.** Une **fiche par fonctionnalité** à documenter et à implémenter : le programme
+> **R (le lecteur)**, les lignes ouvertes des programmes A, B et N, et le **programme I** (formats, actions,
+> interactions, socle sémantique). Une fiche n'est **pas** un résultat :
+> elle porte le besoin, le contrat, la porte, les contrôles négatifs et ce qui pourrait la rendre fausse. Le
+> résultat, quand il existe, vit dans `reports/`.
+>
+> **La roadmap** est [`../roadmap.md`](../roadmap.md) ; l'**analyse** qui a ouvert le programme R est
+> [`../../theorie/lecture-rapide.md`](../../theorie/lecture-rapide.md) ; l'**état courant** est
+> [`../en-cours.md`](../en-cours.md). **Chargement** : une fiche à la fois, jamais le dossier entier. **49 fiches** : 20 pour R, 17 pour les lignes
+> ouvertes A/B/N, 12 pour le **programme I** ; le **graphe** des dépendances est dans [`dependances.md`](dependances.md).
+
+## Comment utiliser une fiche
+
+1. **Lire le besoin et le contrat** — c'est ce qui dit si la fonctionnalité est prête à être codée.
+2. **Vérifier la porte et les contrôles négatifs** — sans eux, la fonctionnalité n'est pas mesurable.
+3. **É
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# Plan de session — travaux non-FPGA (N6.6f, puis la nuit N2/N4)
+
+> **Mandat demandé par l'humain le 2026-12-14** : « avance sur les travaux ne nécessitant pas de FPGA ».
+> On prend la file non bloquée hors matériel : **N6.6f** (le moteur DRVM exécute les blocs
+> `identite`/`flou`), puis on prépare la nuit (N2/N4) sans toucher A5.4.
+
+- **Session** : `5bfd42e1-b6cf-4c12-bd4c-3945f824f741`
+- **Rôle** : **N6.6f + nuit non-FPGA** — l'exécution des blocs RSN par le moteur, puis la file N non matérielle.
+- **Périmètre** : `tools/rsn_blocs.py`, `tools/drvm_infere.py`, `tools/compose_sens.py`, `tools/porte-rsn.sh`, `docs/implantation/format-rsn.md`, `reports/rapport-rsn-blocs.md`, `reports/rsn-blocs.json`, `reports/README.md`, `docs/pilotage/en-cours.md`, `docs/pilotage/roadmap.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre écrivain.
+- **Heartbeat** : 2026-12-17 16:44 EST
+- **Prochaine action** : clôturée le 2026-12-18 — aucune ; limites et suite dans [`cloture.md`](cloture.md).
+- **État** : terminé
+
+- **Fait — N6.6f** (`4b6242b09`) : le moteur exécute les blocs `identite`/`flou` ; document RSN valide, identique au codec (`4cfe5c19…`), **11/11** contrôles, `RSN_BLOC`/`RSN_HASH` (co
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+===== OVERVIEW (47-68) =====
+[47] ## En un coup d'œil
+[48] 
+[49] | chantier | ce qu'il couvre | état | prochaine action |
+[50] |---|---|---|---|
+[51] | **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien  ... <2719 chars>
+[52] | **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est l ... <650 chars>
+[53] | **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | **N6.1** corps deux identités (sac 8/8, ordre 8/8, inconnu WER ρ 1,0) ; **N2** fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre ... <1430 chars>
+[54] | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5  ... <917 chars>
+[55] 
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+--- L51 ---
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1), optique **OK** (4/4 voies reçues par la NIC, ch1 -4,7 dBm) mais **la NIC ne verrouille pas** (modules sans CDR) ; **ring 2 ports impossible** (canaux QSFP0/QSFP1 dans le même triplet, refclk QSFP0 non HSSI) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; le **chronomètre par couche** (23/24 à ±2 %, MLP **84,6 %** ; MoE : **le cache d'abord**, puis le routage à 32 jetons, r 0,84), le **compteur d'octets** (1,097 Go/jeton, 0,773 au lot 4) la **coupe** (12+12 à +0,4 %), la **trace v3** (2,12 % pour +0,12 %) et le **lot 32** (×1,64 de temps, ÷4,4 de flux, −0,03 % de PPL) ([chrono](../../reports/rapport-chrono-couches.md) · [experts](../../reports/rapport-compteur-experts.md) · [coupe](../../rep
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+## 2. Le graphe
+
+**La vue de décision** est la [carte des chantiers](../../schemas/chantiers-decision.svg) :
+cinq couloirs (A, B, N, R, I), la **profondeur de dépendance** comme axe vertical — pas une date —
+la frontière encadrée en vert et les **sources de blocage** nommées en bas. Elle se régénère par
+`python3 tools/carte_decisions.py --svg docs/schemas/chantiers-decision.svg`. Le graphe d'items
+qui suit reste la vue de détail.
+
+![Le graphe des dépendances du backlog : cinq chantiers, arêtes dures et plafonds](../../schemas/backlog-dependances.svg)
+
+*Lecture de haut en bas ; trait plein = arête dure, pointillé = plafond, bord interrompu = bloquée
+ou sans fiche. La marge de gauche est un rail : les arêtes longues y descendent pour ne traverser
+aucune boîte.*
+
+Quatre chiffres se lisent sur le graphe.
+
+- **La profondeur est 5** : `R01 → R02 → R03 → R31 → R32 → R51`. C'est le chemin le plus long du
+  backlog ; tout le reste est plus court.
+- **La frontière fait 5 items** : `A6.2`, `I09`, `I12`, `N2`, `N4` — le « jamais en attente » n'est pas une file d'un seul élément.
+- **Le chemin critique passe par le banc** (`R03`) : `R04`, `R05`, `R06`, `R31`, `R51` en dépendent.
+  Le banc n'est
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+choisit bien ses lecteurs. La suite n'est plus dans R0.
+
+### 4.2 R1 — la fenêtre native : 🟡
+
+R1 est la phase du **contexte** : R11 (état de section), R12 (curriculum), R13 (tokenisation).
+R13 est **close** : à budget d'octets égal, le BPE perd partout — **+0,39 %** (512, deux graines),
+**+3,92 à +4,09 %** (1024), **+4,22 % / +6,59 %** en anglais. Le natif reste en **octets** ; le
+« gain de 11 % » du pilote était un artefact de budget, corrigé par la mesure.
+
+La question R1 est : **1 000 octets sans refaire 130–256 ?** La hiérarchie de N2 a été écartée
+(elle ne répond pas) ; R1.1 (état de section) et R1.2 (curriculum) sont les routes spécifiées.
+R1 dépend de N1/N2 : sans un contexte natif qui tient, R1 ne peut pas se mesurer. C'est le
+**verrou** du programme, avec l'encodeur (voir § 7).
+
+### 4.3 R2 — la mémoire : ⛔
+
+R2 doit garder un **gist**, des **entités**, des **faits**, un **store épisodique**, et savoir
+**relire**. R21 (mémoire de travail et gist) et R22 (mémoire épisodique) sont spécifiées ; N5 est
+**gelé** et le négatif de mémoire est acquis. R2 dépend de R1 et du verdict de N5 : sans un
+contexte qui porte, il n'y a rien à mémoriser ; sans un gist, il n'y a rien à relire.
+
+#
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+## 7. Ce que chaque chantier peut en tirer
+
+**A — le moteur (les flux, les formats, le placement).**
+Le levier n'est ni l'ordre des poids ni la compaction : c'est le **choix de représentation** et la **géométrie réelle**.
+À retenir : les hubs forment le seul préfixe dense légitime (un bloc partagé, lu par presque toutes les destinations) ;
+le profil de colonnes est la seule structure alignée qui vaut d'être préservée, et il coûte un vecteur par matrice ;
+les **plans de bits** donnent une précision progressive et emboîtée — un bouton qualité-coût par couche, pas par
+événement (la géométrie est uniforme) ; l'ordonnancement ne paie que group-aware, et faiblement ; et le vrai levier
+d'activité est la **parcimonie d'activation**, pas la troncature des listes. Placement : la partition par **lignes** est
+gratuite (aucun all-reduce), la partition par colonnes en exige un.
+
+**N — le natif (le modèle, la distillation, l'entraînement).**
+C'est le programme qui hérite du plus gros changement : **la structure doit être imposée dès l'init**, pas compressée
+après coup. Un modèle natif entraîné avec une pénalité de localité ou une quantification structurée dès le départ
+n'aura pas à payer la décou
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+37:| **R4 — les blocs structurels** | tables, code, maths, scans : peut-on les lire sans modèle ? | ✅ R4.1–R4.3 ; **R4.4 mesurée sur scans simulés, ouverte sur les scans réels** (vérité humaine) |
+169:### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 mesurée sur les scans simulés
+179:- **R4.4 — scans** : 100 scans simulés, 5 familles ; **4/5** familles ≥ **90 %** de parité
+184:R4.4 est **mesurée sur les scans simulés** ; les **scans réels** restent ouverts (vérité humaine manquante). Le fax 1 bit (l'information n'est plus là),
+208:| **les scans** (R4.4) | 4/5 ≥ 90 %, réel **7,10 %** | [`r44`](../../reports/rapport-r44-scans.md) |
+216:| **le fax** (R4.4) | parité **56,7 %** | 120 dpi, 1 bit : l'information n'est plus là |
+236:  (R4.4).
+250:| R4 | R0 | ✅ trois blocs ; R4.4 mesurée sur scans simulés, ouverte sur les réels |
+278:- **R4.4** : la parité réelle sans questions humaines ? Le fax 1 bit ? L'exposant fusionné ? Ce
+288:**R0 est close ; R4.4 est mesurée sur les scans simulés, ouverte sur les réels ; R13 est close.** La prochaine action du
+---
+docs/schemas/README.md:23:| [backlog-dependances.svg](backlog-dependances.svg) | le graphe des dépendances du backlog A/B/N/R/I, pa
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# I09 — Ports natifs multi-surfaces et A/B classique contre neuronal
+
+> **Statut** : mesurée · **Priorité** : P2 · **Programme** : I · **Dépend de** : I07, I08, N1
+> **Ligne de roadmap** : I3.1 · **Résultats** : [`rapport-i09-natifs-multisurfaces.md`](../../../reports/rapport-i09-natifs-multisurfaces.md) — ports N1/N2/N3 et A/B négatif (classique 1,0 vs 1,0/1,0/0,4), φ 12/12, refus 4/4 ; **A2** [`rapport-i09b-drvm.md`](../../../reports/rapport-i09b-drvm.md) — DRVM réel (19 blocs, 126 tenseurs) en extraction top-5 logits : classique 1,0 vs DRVM 0,3333/0,5/0,5, négatif écrit, φ 2/2 ; tête hors DRVM, `torch` absent ; **A18** trois modèles DRVM comparés (n2h/n2k/n2j) : aucun ne bat le classique (N1 0,3333/0,1667/0,3333 ; N2 0,5/1,0/0,5 ; N3 0,5/0,5/1,0) ; **A301b** [`rapport-i09-drave-n0.md`](../../../reports/rapport-i09-drave-n0.md) : `drave-n0` MLP numpy entraîné (split disjoint 8/2/2), A/B N1 1,0=1,0, N2 1,0=1,0, N3 1,0 vs 0,1667 → négatif écrit, classique conservé ; déterminisme, φ 12/12, contrôles négatifs
+> **Résumé** : Étendre le modèle natif à plusieurs surfaces et actions par des ports typés (N1 par format, N2 plongement RSN, N3 politique d'action) et ne le garder que s'il bat
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+2277  8-11:58:49 /usr/bin/python3.13 /usr/sbin/firewalld --nofork --nopid
+   2478  8-11:58:49 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf start
+   3352  8-11:58:42 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py
+ 208625  8-00:03:03 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+ 235097  7-22:19:18 /opt/google/chrome/chrome --type=zygote --no-zygote-sandbox --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-92063bf04a7d, --change-stack-guard-on-fork=enable
+ 235098  7-22:19:18 /opt/google/chrome/chrome --type=zygote --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-92063bf04a7d, --change-stack-guard-on-fork=enable
+ 235100  7-22:19:17 /opt/google/chrome/chrome --type=zygote --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-92063bf04a7d, --change-stack-guard-on-fork=enable
+ 235130  7-22:19:17 /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --ozone-platform=x11 --crashpad-handler-pid=235089 --enable-crash-reporter=8755d71b-0329-48b0-8a01-9206
+… [3955 caractères tronqués]
+  ```
+
+
+  ```
+# N4 — Usage : SFT, service, sûreté
+
+> **Statut** : partiel · **Priorité** : P1 · **Programme** : N · **Dépend de** : — · **Plafonné par** : N2 (la qualité du student)
+> **Ligne de roadmap** : N4 · **Fiche de résultat attendue** : rapport-n4-usage.md (à créer dans `reports/`)
+> **Résumé** : Rendre le natif utilisable : répondre, s'arrêter, suivre une consigne, servir sur une API.
+> **Glossaire** : [SFT](../../theorie/glossaire/entrees/sft.md) · [perplexité](../../theorie/glossaire/entrees/perplexite.md) · [jeton](../../theorie/glossaire/entrees/jeton.md).
+
+## Le besoin
+
+Le service tourne (69 octets, 611 ms) mais le SFT mémorise : 24/24 vus, 0/4 tenus. Sans tenue à l'écart, il n'y a pas d'assistant.
+
+**Périmètre arrêté le 2026-10-29** : la **consigne courte, sans document** (format, arrêt, refus). La restitution depuis un document lu est **R31** ; les deux partagent le même protocole de partage par document, écrit une fois.
+
+## L'état
+
+Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/200, pas d'alignement SFT.
+
+**N4.9 (14/12)** : les consignes courtes généralisent aux **mots tenus** — **142 M q28 : 35/40** en préfixe ; **34 M pré-entraîné (`mix1024-60k`) :
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+tW0HrJgscsDmepkhJ+1/LU6jaLWWxgLHl0NgnyekD2aF4aDvttygITLhWc7JADKVnKLEb3hoi2lfvXX3g5ZMv6HYAQ1HLjsbsLe3BhWyP/Dy4HbqxaQdKbzNYepUeNN/0OPB4wKqALnvmUlz8rdeQJFB7SjXqtgnQ3q/Jtz8w1+qPxeDJe2of+0mp5sgXkViRc5v7MBU9MN1NHvgDbBcrO8fDwJfL/FZ7b74f3BqGIfxxO/R+647Nd3ni8O7t3LkjIXE8miY7YIB7U3Q5HuNdQHgwnIYzokJyV6FhbLQ4rGwYJPYTqYW1lWWYJDw9iPCSqfVPKt8YgCZa41py1S4A6ZrdD+jSTp2CKN5Ko+ZiBH6+MJOTdupsNfjpTbetC+Qa9m9n91vndFFlq1saLt86b908c7CZ4uB/rKVPvcaEb1gvMgffIP5/E+bYtXP1YSc5tmZWp45sTw63E5X9CmZiygLymqXlLp272fSqS25cL/0xjgp8Pj2oFma5SvaCYTbtbaJjfNwpv+hcqkijenM8h/WH7UU1BlnK5d3CnCV/saGt37ftMhuR1HinnkZN7iMdf3ZIRqWp+L8aeug28Ir9YtfOMWVZz74yJcJNQGcZrq3+TzfuHT/Q/3mMddpveZK4dPjYbLysvGGrfRaFd2Y8s/V8YgmjvRuG8pyCd3J076jf6NPQ0D35So5E/ZKz6/ERplzLKLxrvyXaB8hDmwJaYrCfausRigvY8KfVGSFYyp9EGwomHbuDDMaxjpX0u497f+3wTkIrpNg7r3SscfUNmq7GINwUWhf3Tt0NEPAH4+PqHi5LbHywT3rj9BcKd+ARJB4YsIG/b1LzDUw+TszWAEluqFGPvO/Z1VzSO07qdmjIUECwjlcYde2m4hdzjxWE2cVZcrWZOKuu3W2PvfeqtfotVlpO/gvaqaKYHffytw0OUVyz24nOabmHgCFguIqd6Z8LCrUbnZvk4d+lrOoCRuSVb5Wv+ibsbgmHiGxsJpKbslCqwsZmmh/WU+mERQuHxl3eko7+XRnw7oorp7IZ4B+rPUZw3ni9tqn9TY4Q9xCy5jmX556x/9ge/eB3ImHeot3j5xiMVn9rJ24fwSd0gpej6OkW9SH/yw1Zu04gcrsZn51Z6iHum+MjfwnY4FEgXbIszKsuHJxQjRsfH5SUqnB1nQOeaosmAqVpJyyAIo3hES1
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""analyse_v4.py — vérifie le critère palier 1 v4 sur les données v3 existantes (sans entraînement)."""
+import json, math, pathlib, sys
+RACINE = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RACINE))
+import tools.banc_palier1_critere as bc
+
+bc.VOCAB_V14 = bc.charger_vocab_v14()
+bc.VOCAB_50K = set()
+analyseur = bc.bl.Heuristique()
+d = json.loads((RACINE / "reports/palier1-critere-v3.json").read_text(encoding="utf-8"))
+p142 = json.loads((RACINE / "reports/n2-porte-propre-142m.json").read_text(encoding="utf-8"))
+
+def recomp(lignes):
+    """Re-mesure les lignes strictes UTF-8 depuis le texte sauvé (pas de GPU)."""
+    out = []
+    for l in lignes:
+        b = l["texte"].encode("utf-8")
+        try:
+            strict = b.decode("utf-8").encode("utf-8") == b and l["texte"].encode("utf-8") is not None
+        except UnicodeDecodeError:
+            strict = False
+        if "\ufffd" in l["texte"]:
+            out.append({"strict": False, "skip": True, "boucle_v3_sauvee": l["boucle_v3"]})
+            continue
+        m = bc.mesurer_gen(b, analyseur)
+        out.append({
+            "strict": m["utf8"]["strict"], "v14": m["mots_valides_v14_generat
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# N — confirmation du critère palier 1 v4 : q28 et 142 M RoPE **refusés en A**, B échoue (2,6835 > 2,5), palier 1 **NON validé**
+
+> **Ligne de roadmap** : **N** (le palier 1) · **Date** : 2026-12-17 · **Statut** : confirmation exécutée
+> sur les 5 graines pré-enregistrées (2 026, 2 718, 31 415, 1 618, 4 242), sans entraînement.
+> **Verdict** : ❌ **le palier 1 reste NON validé**.
+> **A (génération) v4** : aucun candidat ne passe les 25 sorties. **q28 base refusé** (R1 UTF-8
+> **24/25** — une troncature à 200 o au milieu d'un caractère, 0 octet de remplacement — et R3
+> **trigrammes max 4 > 3** ; boucles 2/25 = 8 % ≤ 10 %, V14 0,6786 et GV min 4/5 conformes).
+> **`142m_rope_8k` refusé** (R1 25/25 et R4 min 4/5 conformes, mais R2 V14 **0,1139** et R3
+> **13/25 = 52 % de boucles, trigrammes max 60** : générations dégradées, chiffres/zéros en boucle).
+> **Noté 73 M refusé** (R1, R3, R4), **34 M refusé** (R2 ; 0,0586 avec le chargeur absolu v3,
+> **0,0920 avec le chargeur RoPE correct** — les deux échouent), **aléatoire et unigramme refusés**
+> (R1/R2). **La falsification n° 3 de v4 est déclenchée** : q28 échoue A sur les nouvelles graines,
+> et pas seulement par l'artefact de troncature
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# S — L'arbre a une profondeur et les référents sont proposés : 99 candidats à ≥3, 294/371 formes
+
+> **Ligne de roadmap** : S · **Date** : 2026-11-03 · **Verdict** : la validation humaine s'était
+> arrêtée sur deux manques — « il manque trop souvent de profondeur » et « les référents ne
+> semblent pas résolus avant que je tranche ». Le cycle les traite : l'arbre a maintenant un
+> **père** et une **profondeur** réelle (**99 candidats sur 359** atteignent la profondeur 3 ou
+> plus, contre **277 sur 369** bloqués à 1 avant), et `referents()` propose un antécédent pour
+> **294 des 371 formes** pronominales/possessives des 207 phrases ; les **77** qui restent sont
+> ceux qui demandent le **contexte d'un paragraphe**. L'exemple complet, en SVG, est
+> [`docs/schemas/arbre-referents.svg`](../docs/schemas/arbre-referents.svg).
+
+## Le problème, tel que l'humain l'a posé
+
+La banque de 200 phrases réelles s'est arrêtée après 142 verdicts : les candidats s'affichent
+comme une liste de segments plats, et rien ne dit à quoi renvoient « elle », « son » ou « lui »
+avant que le valideur tranche. Le chiffre donnait raison à l'humain : 277 candidats sur 369
+avaient une profondeur maximale de 1, et l'o
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""lexique_v14.py — l'artefact du lexique V14 français : compact, empreinté, refusable.
+
+POURQUOI. Le lexique de 30 000 paires pesait 6 Mo de JSON (22 999 mots × 14 flottants) et vivait
+dans `work/`, non versionné. Un lexique qui n'est ni **compact**, ni **empreinté**, ni **refusable**
+n'est pas un instrument : c'est un fichier. Ce module le range :
+
+  FORMAT  un `.npz` (la matrice `poids` en **float16**, les `mots`) + un `.meta.json`
+          (format, version, sha256 du npz, provenance, évaluation).
+  REFUS   format inconnu, version inconnue, sha256 faux, forme incohérente (mots × 14).
+  CHARGE  `charger()` vérifie l'empreinte, puis rend `{mot: {atome: float}}`.
+
+SORTIE de `--construire` : `reports/lexique-v14-30k.npz` + `.meta.json`.
+
+USAGE.
+  python3 tools/lexique_v14.py --construire --source work/nuit-27-11/v14-lexique-fr-30k.json
+  python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json
+  python3 tools/lexique_v14.py --autotest
+"""
+from __future__ import annotations
+
+import argparse, base64, hashlib, json, pathlib, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+ATOMES = ["∃", "∆", "∼", "↗", "⊙", "⧖", "◇
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+ven 18 déc 2026 11:12:21 EST
+#!/usr/bin/env python3
+"""dhatu_v14.py — le pont entre les 7 dhātu (Panini-FS) et les 14 atomes V14 (Panini).
+
+POURQUOI. Drave sait signer un texte en atomes V14 (le décomposeur de Panini) et, séparément,
+compter les 7 opérateurs informationnels de Panini-FS (COMM, ITER, TRANS, DECIDE, LOCATE, GROUP,
+SEQ) sur des listes de mots. Les deux vocabulaires prétendent décrire la même matière —
+l'information d'un texte — sans qu'aucun pont n'ait été mesuré. Ce script mesure le pont :
+chaque atome V14 est affecté A PRIORI à un dhātu (une table déclarée, 14 → 7), puis on vérifie
+mot par mot si le dhātu prédit par l'atome est bien celui que le mot déclenche dans les listes.
+
+LE DISPOSITIF. Pour chaque mot de contenu du texte :
+  - le décomposeur donne son atome dominant et sa confiance (source « lexicon » seulement —
+    un atome deviné par le repli morphologique n'est pas une certitude) ;
+  - les listes de dhātu donnent l'ensemble des dhātu que ce mot déclenche ;
+  - le mot est un SUCCÈS si le dhātu prédit par la table appartient à cet ensemble.
+La statistique est le taux de succès sur tous les mots observables. Le hasard est simulé par
+permutation de la table (l
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+# A8.3 — le défaut place+perte n'est pas neutre : les portes épinglées bougent de −5,9 % à +19,5 %
+
+> **Ligne de roadmap** : A8.3 (et A8.0) · **Date** : 2026-10-29 · **Verdict** : ❌ **le
+> passage par défaut est refusé, chiffres en main** — la règle place+perte déplace la PPL
+> des portes épinglées de **−5,9 %** (flux mode 0, budget 1 %) à **+19,5 %** (flux mode 3,
+> budget 10 %). Elle **reste opt-in** ; ce qui manque n'est pas une porte, c'est un
+> **régime** de référence.
+>
+> **Dispositif** : `DRAVE_PERTE_MAX` (budget en %) sur les portes déjà épinglées par A8.0 ;
+> trois budgets — **0,001 %** (aucune couche ne passe en int8), **1 %** (le défaut prévu),
+> **10 %** (toutes les couches) ; CPU/GPU comme les portes ; JSON
+> [`a83-defaut.json`](a83-defaut.json) ; porte
+> [`porte-flux.sh`](../tools/porte-flux.sh) et [`porte-pont.sh`](../tools/porte-pont.sh).
+
+## La question
+
+A8.0 a épinglé deux portes qui mesurent une PPL (flux **61,9920 / 60,8135**, pont
+**113,0068**). A8.3 demandait : la règle **place et perte** peut-elle devenir le **défaut** ?
+La réponse devait être oui si les portes épinglées ne bougeaient pas. Elles bougent.
+
+## Ce qui est mesuré
+
+| budget `DRAVE_PERTE_MAX` | flu
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""retro_traduction.py — la rétro-traduction : le français → l'anglais, et les référents qui reviennent.
+
+POURQUOI. Le 03/11, les trois premiers paragraphes ont montré que la **traduction** est un lecteur
+indépendant qui résout les référents pour traduire (a001-a003 : 14/14 confirmés). L'état de S du
+06/11 a mesuré ce qui manquait : **0/9** paragraphe, **0 script**, **0 mesure**. Ce fichier est le
+script, et la mesure est le **retour** : pour chaque anaphore du français, la forme anglaise que
+rend la traduction, comparée à la forme de la **source** (l'original de Carroll) — même **classe**
+(personne / objet / réflexif), ou pas.
+
+Usage :
+  source ~/.bashrc && python3 tools/structures/retro_traduction.py --json reports/retro-traduction.json
+  python3 tools/structures/retro_traduction.py --sans-api   # le témoin : aucune traduction
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+
+RACINE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(RACINE))
+import generateur  # noqa: E402
+
+PARAGRAPHES = RACINE / "donnees" / "paragraphes.json"
+MODELE = "deepseek-flash"
+URL =
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+reports/rapport-banc-trois-mondes.md
+reports/rapport-bilan-chantier.md
+reports/rapport-bilan-exploitable.md
+reports/rapport-chef-v14-3b.md
+reports/rapport-chef-v14-lectures.md
+reports/rapport-chef-v14.md
+reports/rapport-chef-v14-mlp.md
+reports/rapport-chef-v14-mots.md
+reports/rapport-composition-sens.md
+reports/rapport-corpus-palier1.md
+reports/rapport-corpus-wikipedia.md
+reports/rapport-corpus-wiki-texte.md
+reports/rapport-dossier-vivant.md
+reports/rapport-flou-calibration.md
+reports/rapport-genealogie-deux-faces.md
+reports/rapport-inventaire-panini.md
+reports/rapport-journee-17-12-autonomie.md
+reports/rapport-lexique-consolide.md
+reports/rapport-lexique-de.md
+reports/rapport-livres-paralleles.md
+reports/rapport-n2-anglais.md
+reports/rapport-n6-7-ocr-fr.md
+reports/rapport-nuit-palier1-110k.md
+reports/rapport-palier1-resumes.md
+reports/rapport-panini-manifeste.md
+---
+docs/pilotage/roadmap-n-natif.md:7:> v4 non validé), **N4** (N4.9 9/20, N4.10 0/20), **N6.6f** v14 audit et **N6.7** texte brut ;
+docs/pilotage/roadmap-n-natif.md:18:| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 **Classique = défaut** : 3 niveaux 22/22, porte 99, miroir réel **28
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/usr/bin/env python3
+"""n1_neural_decode.py — décodage structuré du N1 neural (grammaire RSN1).
+
+La sortie attendue est `RSN1|role=forme>cible;...\\n` (voir tools/n1_neural_rsn.py).
+Ici :
+  - un automate d'états valide les préfixes et fournit le masque des octets autorisés ;
+  - `greedy_contraint` force la grammaire à chaque pas ;
+  - `beam` explore plusieurs sorties valides et choisit la meilleure score log-prob ;
+  - `evaluer` compare greedy standard / contraint / beam (exact, parse, F1 des faits).
+La grammaire impose la SYNTAXE, pas le contenu sémantique : elle garantit une sortie
+parsable et évite les sorties tronquées/malformées ; l'exact ne peut progresser que si
+le modèle préfère une meilleure suite valide.
+
+CLI :
+  ~/gpu-env/bin/python tools/n1_neural_decode.py --modele M.pt --data D.jsonl \\
+      --mode contraint --limite 61 --json out.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+if str(RACINE) not in sys.path:
+    sys.path.insert(0, str(RACINE))
+
+PREFIXE = b"RSN1|"
+# états : ("prefixe", i) | ("role", n) | ("forme", n) | ("cible", n) | ("fin", None)
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+## 5. Ce qui reste pour le chef `v14` (audit N6.3b3 / chef-v14*)
+
+**Ce qui existe** : le lexique français consolidé (`reports/lexique-v14-30k.npz`, 0,86 Mo,
+`meta.json`), la cible V14 française (`tools/v14_francais.py`, `reports/v14-lexique-fr.json`),
+les corpus d'états du natif (`work/nuit-27-11/etats-mots.npz` : `X` mots×384, `offsets`, `Y` ;
+`etats-2k.npz`, `paire-30k.json`) et du 3B (`work/sonde-3b/z_*`, `Y14_atomes.npy`), et les
+scripts de banc (`tools/chef_v14.py`, `chef_v14_lectures.py`, `chef_v14_mlp.py`,
+`chef_v14_mlp_torch.py`, `chef_v14_mots.py`, `chef_v14_3b.py`, `etats_mots.py`).
+
+**Ce que les mesures disent (ne pas intégrer aujourd'hui)** :
+
+| banc | résultat | conséquence |
+|---|---|---|
+| N6.3b3 (MLP numpy, lecture `mots`, 5 folds) | MRR 0,0193 ± 0,0037, corr **−0,006** ; nul 0,0175 | négatif, artefact de réglage |
+| N6.3b3bis (MLP torch, dropout + arrêt précoce) | MRR 0,0209 ± 0,0029, corr **+0,088** ; nul 0,0168 | signal réel mais **sous le lexique** (0,0262, corr +0,162) |
+| N6.3b4 (chef par mot + attention) | corr +0,078 / +0,068 ; nul MRR 0,0285 | la localité n'ajoute pas ; le MRR seul ment |
+| N6.3 (chef 3B, FR→EN, 30 articles) | R² +0,390 / +0,293 (p 0,005) ;
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+work/dossier-vivant/rsn/8bba914f5fa6fc09.rsn.json
+work/dossier-vivant/rsn/24cda6ceeadaccc4.rsn.json
+work/dossier-vivant/rsn/9a8bd3c1d5481d2a.rsn.json
+work/dossier-vivant/rsn/6720b2fa050a27dc.rsn.json
+work/dossier-vivant/rsn/baddfcd79b900e92.rsn.json
+work/dossier-vivant/rsn/2e93e6402e957b2b.rsn.json
+work/dossier-vivant/rsn/8077e46d2ba15dd2.rsn.json
+work/dossier-vivant/rsn/be694e60ee62ca42.rsn.json
+work/dossier-vivant/rsn/5e02988ca3e2455f.rsn.json
+work/dossier-vivant/rsn/4931174984a77f54.rsn.json
+work/dossier-vivant/rsn/19a1bb9b575b94b6.rsn.json
+work/dossier-vivant/rsn/a12e5f0e41fabbb9.rsn.json
+work/dossier-vivant/rsn/1dbc03ea59e140ba.rsn.json
+work/dossier-vivant/rsn/4209713cbcb8f373.rsn.json
+work/dossier-vivant/rsn/8d5a72999aff58c5.rsn.json
+work/dossier-vivant/rsn/af3562c6b43f12a2.rsn.json
+work/dossier-vivant/rsn/37477eb5e2843aa1.rsn.json
+work/dossier-vivant/rsn/607a0098ccb3f823.rsn.json
+work/dossier-vivant/rsn/68804fe416a49c70.rsn.json
+work/dossier-vivant/rsn/8bd67a8792632282.rsn.json
+work/dossier-vivant/rsn/793d8005ae4d5e7a.rsn.json
+work/dossier-vivant/rsn/1f832805d09951c8.rsn.json
+work/dossier-vivant/rsn/b00d735d5e233c7d.rsn.json
+work/dossier-vivant/rsn/0fef6ded390672d3.rsn.json
+
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+#!/bin/bash
+# porte-trois-niveaux.sh — le modèle natif à trois niveaux fonctionnels (N1 surface, N2 RSN, N3 pensée).
+#
+# Ce qu'elle verrouille :
+#   N1 : surface → RSN (prédications neutres, variantes de surface, questions naturelles
+#        24/24 + 72/72 variantes + 6/6 refus), RSN → surface canonique, miroir exact sur la
+#        notation canonique (10/10 + 20/20 synthétiques), refus (vide, malformé), et N1 sur texte
+#        réel (banc 64 phrases : déterminisme, refus, limites nommées) ;
+#   N2 : RSN à trois niveaux — noyau formel (tri-état, égalité/ordre/implication, preuves
+#        vérifiées, degré None), faits flous (min/max Zadeh jamais promus), affirmations
+#        (contexte source validé, falsificateur), conformité des 5 adaptateurs ;
+#   N3 : pensée sur la RSN seule (vue sans surface) — or 29/29 (dont 24 questions naturelles et 4 chaînes
+#        bout en bout), déterminisme, table vide → inconnu, permutation des rôles → 1/12,
+#        retrait des prédicats → 7/12, boucle qui termine.
+set -u
+cd "$(dirname "$0")/.."
+T=$(mktemp -d "${TMPDIR:-/tmp}/porte-trois-niveaux-XXXXXX")
+trap 'rm -rf "$T"' EXIT
+
+echo "=== N2 : interface RSN (5 adaptateurs) ==="
+python3 tools/rsn_inte
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+80:class RefusRouteur(Exception):
+83:    def __init__(self, code: str, message: str = "") -> None:
+91:def octets_experts_par_bloc(manifest: dict[str, Any], cfg: dict[str, Any]) -> list[int]:
+126:def octets_partages_par_bloc(manifest: dict[str, Any], cfg: dict[str, Any]) -> list[int]:
+141:def flux_par_jeton(octets_bloc: list[int], k: int) -> int:
+148:def verifier_budget(k: int, budget: int) -> dict[str, Any]:
+159:def _verifie_fini(v: Any, chemin: str = "racine") -> None:
+171:def json_strict(donnees: dict[str, Any]) -> str:
+177:def ecrire_json_strict(chemin: pathlib.Path, donnees: dict[str, Any]) -> None:
+184:class ModeleDRVM:
+187:    def __init__(self, manifest: dict[str, Any], tenseurs: dict[str, np.ndarray],
+287:    def forward(self, ids: list[int],
+333:def collecter(modele: ModeleDRVM, region: bytes, seq: int) -> dict[str, np.ndarray]:
+356:def decouper_slices(corpus: bytes, n_train: int, n_dev: int, n_test: int,
+388:def features_etat(h: torch.Tensor, pos_norm: torch.Tensor) -> torch.Tensor:
+392:def features_surface(ids: torch.Tensor, pos_norm: torch.Tensor,
+398:def entrainer_lineaire(X: torch.Tensor, cibles: torch.Tensor, l2: float,
+417:def _positions(seq: int, device: torch.devi
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+diff --git a/docs/implantation/plan-4-fpga-40g.md b/docs/implantation/plan-4-fpga-40g.md
+index 8fa2610ab..b1b7b3356 100644
+--- a/docs/implantation/plan-4-fpga-40g.md
++++ b/docs/implantation/plan-4-fpga-40g.md
+@@ -1,17 +1,19 @@
+ # Plan — les quatre FPGA, le ring 40G et Hauru
+ 
+-> **Résumé —** Les quatre Storey Peak du rig sont **programmables** (JTAG 4/4) mais **aucune n'est
++> **Résumé —** Les quatre Storey Peak du rig sont **programmables** (**3/4 JTAG au 14/12** : `1-3.2` HS ; 4/4 le 10/12) mais **aucune n'est
+ > énumérée en PCIe** : le rig n'expose que le PEG0, occupé par sa NIC. Le **ring 40G est donc le seul
+ > chemin de données** vers les quatre cartes, et la **NIC 2 ports de Hauru** en est la porte. **La NIC
+ > est installée (10/12)** : Mellanox ConnectX-3 Pro **MCX314A-BCCT**, **x8 Gen3** (la carte est x8 par
+-> construction), **NUMA 1**, deux ports 40GBASE-CR4/SR4 — mais **aucun lien up** : la PHY 40G des
+-> cartes n'émet pas encore. Le câblage **B** (anneau à 5 nœuds, 3 DAC + 2 AOC, 2 × 40G) est **câblé**.
++> construction), **NUMA 1**, deux ports 40GBASE-CR4/SR4 — mais **aucun lien up** : la **PHY 40G
++> émet depuis le 11/12** sans que le carrier monte (0/2 liens, refclk/
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+diff --git a/docs/theorie/interactions-modules.md b/docs/theorie/interactions-modules.md
+index 7b7469bdf..ed6936f5f 100644
+--- a/docs/theorie/interactions-modules.md
++++ b/docs/theorie/interactions-modules.md
+@@ -155,6 +155,10 @@ donc par sept obligations falsifiables :
+ > à `rapport-i11`) ; I09 est partiel (ports et A/B négatif ; DRVM réel en features top-5
+ > testé, A/B négatif ; tête hors DRVM, `torch` absent) ; I12 est partiel
+ > (réseau/jeton/quota/sessions/persistance mesurés ; FUSE/OntoWave différés).
++>
++> **Mise à jour 18/12** : **I01–I13 sont mesurés/clos** — I09 clos (17/12, négatif), I12 clos
++> (17/12), I13 Interlingua mesuré (6 chantiers, vagues 1–10, 713 tests, porte `porte-interlingua`
++> 128 tests ; voir [`rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md)).
+ 
+ ## 7. Ce qui pourrait rendre cette théorie fausse
+ 
+diff --git a/docs/theorie/lecture-rapide.md b/docs/theorie/lecture-rapide.md
+index 56c1de53a..26695d433 100644
+--- a/docs/theorie/lecture-rapide.md
++++ b/docs/theorie/lecture-rapide.md
+@@ -3,7 +3,7 @@
+ > **Ce que ce document est.** L'analyse des **techniques de lecture rapide** humaines et de ce qui manque à Drave
+ > pour les r
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+| [`rapport-sonde-atomes.md`](rapport-sonde-atomes.md) | **N6.2** — sonde des atomes **négative** (p 0,067/0,334) : `z` ne décode pas les atomes ; cible V14 française requise |
+| [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — format RSN v0 : 12/12 refus, 8/8 documents, corps 2,5× texte, encodeur 0,036 ms ; sidecar, pas encore la porte |
+| [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — degré = confiance de **présence** (τ_haut **0,01**, 0/2 922 > 0,02) ; absence non certifiable ; l'`inconnu` n'est pas la stabilité (ρ 0,19) |
+| [`rapport-v14-francais.md`](rapport-v14-francais.md) | **N6.3a** — cible V14 **française** : 2 265 mots par projection, corr. 0,21, MRR 0,044 vs 0,029, p 0,013 ; ⧖ a appris le temps |
+| [`rapport-v14-francais-30k.md`](rapport-v14-francais-30k.md) | **N6.3c** — lexique élargi : 22 999 mots, couverture 90,4 % (vs 57,4 %), corr. 0,346 (vs 0,209), MRR 2,3× hasard, p 0,010 ; ridge MRR 0,0288 (3×) ; noms dominent |
+| [`rapport-chef-v14.md`](rapport-chef-v14.md) | **N6.3b** — chef `v14` négatif : `z(FR)→v14(EN)` MRR 0,0169 vs 0,0219 lexique et 0,0164 hasard, p 0,317 ; `z` est pauvre |
+| [`rapport-chef-v14-lectures.md`](rapp
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+72:SCHEMAS_QUANT: dict[str, dict[str, Any]] = {
+125:def octets_bruts_par_parametre(schema: str) -> int:
+126:    if schema not in SCHEMAS_QUANT:
+127:        raise RefusQuant("SCHEME_INCONNU", str(schema))
+128:    return 32 if schema not in SCHEMAS_QUANT else int(SCHEMAS_QUANT[schema]["bits"])
+131:def octets_tenseur_quantifie(n_params: int, schema: str, n_echelles: int = 0) -> int:
+133:    spec = _spec_schema(schema)
+145:def _spec_schema(schema: str) -> dict[str, Any]:
+146:    if schema not in SCHEMAS_QUANT:
+147:        raise RefusQuant("SCHEME_INCONNU", str(schema))
+148:    return SCHEMAS_QUANT[schema]
+151:def flux_quantifie(modele: a62.ModeleDRVM, schema: str, k: int,
+162:    spec = _spec_schema(schema)
+183:            octets_exp += octets_tenseur_quantifie(n // ne, schema, 0)
+201:        "schema": schema,
+268:def quantifier_tenseur(t: torch.Tensor, schema: str, nom: str = "",
+271:    spec = _spec_schema(schema)
+274:    if schema == "f32":
+276:    if schema == "f16":
+281:    if schema == "int8_par_tenseur":
+284:    if schema == "int2_par_tenseur":
+287:    if schema == "int8_par_expert":
+300:    raise RefusQuant("SCHEME_INCONNU", schema)
+320:def quantifier_modele(modele: a62.ModeleD
+… [3958 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-2731 (bash: git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m "Résultats 18/12 — N4.11–14 (78/80, robuste, seed2), A6.2 int4 porte ÷10 EN / FR négatif, N1 rôles négatif, v14 pièces 1–4, OCR brut 75/76, audit docs ; 1 157 fiches / 1 635 JSON" | tail -8; echo "COMMIT_RC:${PIPESTATUS[0]}"; git log --oneline -2) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lancement de la vague 5 : N4 multi-seed et diagnostic OCR_VIDE
+
+- **subagent** `{"description": "N4.15 multi-seed 3-5 seeds", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 50 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`). GPU 1 uniquement … [2173 caractères tronqués]`
+- **subagent** `{"description": "N6.7c diagnostic OCR_VIDE", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n`, `sed -n`) ; CPU uniquement, pas de  … [2368 caractères tronqués]`
+
+  ```
+started subagent a1627dff-05ac-4792-9bb8-06ede2e6c098
+  ```
+
+
+  ```
+started subagent 201e7664-6c13-43ee-a2d1-664215684df7
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du seuil codé en dur A6.2 (incohérence FR signalée)
+
+- **bash** `{"command": "grep -n \"SEUIL\\|32.618\\|seuil_qualite\\|porte_div10\\|qualite_egale\" tools/a62_flux_int6.py | head -80", "description": "Locate hardcoded quality threshold in A6.2 int6 tool", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+69:SEUIL_QUALITE_REL = 0.01
+70:SEUIL_PPL = round(PPL_REF_ATTENDUE * (1.0 + SEUIL_QUALITE_REL), 6)
+73:FLUX_SEUIL_DIV10_TOP2 = FLUX_TOP2_F32_ATTENDU / 10.0
+493:    seuil_ppl_mesure = round(ref_ppl * (1.0 + SEUIL_QUALITE_REL), 6)
+512:        qualite = bool(ppl_val is not None and float(ppl_val) <= SEUIL_PPL + 1e-9)
+516:        porte_flux_top2 = bool(flux <= FLUX_SEUIL_DIV10_TOP2)
+536:            "qualite_egale_vs_reference": qualite,
+540:            "porte_div10_vs_top2_f32": bool(qualite and porte_flux_top2),
+541:            "porte_div10_vs_dense_f32": bool(qualite and porte_flux_dense),
+563:    gate_dense = any(bool(resultats[n]["porte_div10_vs_dense_f32"]) for n in candidats)
+571:            + f" : PPL {rb['perplexite_test']} <= {SEUIL_PPL} et flux "
+572:            + f"{rb['octets_experts_par_jeton']} <= {FLUX_SEUIL_DIV10_TOP2} "
+582:                f"<= {SEUIL_PPL} mais flux {rq['octets_experts_par_jeton']} > "
+583:                f"{FLUX_SEUIL_DIV10_TOP2} (÷{rq['reduction_flux_vs_top2_f32']} vs top-2)"
+586:            parts.append(f"aucun candidat avec PPL <= {SEUIL_PPL}")
+591:                f"{rf['octets_experts_par_jeton']} <= {FLUX_SEUIL_DIV10_TOP2} "
+593:                f"{
+… [1110 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur la vague 5 (N4.15 multi-seed, N6.7c diagnostic OCR_VIDE)
+
+- **bash** `{"command": "date; git status --short | head -30; echo '---'; ls -lt work/n4-multiseed work/n6-7-ocr-vide 2>/dev/null | head -25; ls -l reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null", "description": "Check post-commit status and wave5 progress", "workdir" … [52 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:11:16 EST
+---
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de l'outil pont OCR pour une mesure sur les textes bruts de campagne
+
+- **bash** `{"command": "grep -n \"add_argument\\|def mesurer_ocr_brut\\|ocr-brut\\|work/ocr/cegep\\|argument\" tools/mesurer_pont_ocr_fr.py | head -80; echo '---'; sed -n '1,80p' tools/mesurer_pont_ocr_fr.py", "description": "Inspect OCR bridge tool for raw-text campaign input", "workdir": "/home/stephane/Data … [30 caractères tronqués]`
+
+  ```
+22:     `work/ocr/cegep64/par-doc/`, les 40 000 premiers caractères du train CEGEP propre
+23:     (`work/ocr/cegep64/propre/train.txt`), le val CEGEP (`.../val.txt`), et le test CEGEP
+75:PAR_DOC = RACINE / "work/ocr/cegep64/par-doc"
+76:CEGEP_TRAIN = RACINE / "work/ocr/cegep64/propre/train.txt"
+77:CEGEP_VAL = RACINE / "work/ocr/cegep64/propre/val.txt"
+357:def mesurer_ocr_brut(lex: dict, lex_y: tuple, n_perm: int, graine: int) -> dict:
+359:    # 1) les documents uniques de work/ocr/cegep64/par-doc (dédup par sha256)
+431:        "source": "work/ocr/cegep64/par-doc (dédup sha256), work/ocr/cegep64/propre/{train,val}, data/corpus_ocr_cegep/test",
+480:    a.add_argument("--json", default=None, metavar="CHEMIN", help="écrit le JSON complet")
+481:    a.add_argument("--n-perm", type=int, default=N_PERM)
+482:    a.add_argument("--graine", type=int, default=GRAINE)
+483:    a.add_argument("--essai", action="store_true", help="n'écrit pas de JSON, résumé court")
+484:    a.add_argument("--sans-par-doc", action="store_true",
+---
+#!/usr/bin/env python3
+"""mesurer_pont_ocr_fr.py — le pont dhātu × V14 sur les textes OCR FRANÇAIS (N6.7).
+
+POURQUOI. Le pont français natif ([`rapport-pont-dhatu-v14-fr.
+… [4154 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def .*ocr\\|cegep\\|par-doc\\|raw\\|brut\" tools/pont_dhatu_v14_fr.py 2>/dev/null | head -40; ls tools/ | grep -Ei 'pont.*v14|ocr.*bridge|dhatu'", "description": "Find bridge scripts usable on raw campaign texts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+dhatu_v14_fr.py
+dhatu_v14.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement d'un sous-agent « pont V14 sur les textes bruts de la campagne »
+
+- **subagent** `{"description": "N6.7 pont sur OCR brut campagne", "prompt": "Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet (Drave). Échéance 45 min. **RÈGLE ANTI-DÉBORDEMENT** : écris par blocs ≤ 80 lignes, exécute tôt ; ne lis aucun fichier > 80 lignes d'un coup (`grep -n 'def '`, `sed -n`), pas de gros … [2315 caractères tronqués]`
+
+  ```
+started subagent f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la vague 5 (multi-seed, diagnostic OCR_VIDE, pont brut)
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; echo '---'; ls -lt work/n4-multiseed work/n6-7-ocr-vide work/n6-7-pont-brut 2>/dev/null | head -30", "description": "C … [92 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:11:57 EST
+---
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du seuil relatif A6.2 dans le CLI int6 (cohérence FR)
+
+- **bash** `{"command": "sed -n '485,545p' tools/a62_flux_int6.py; echo '---'; sed -n '595,635p' tools/a62_flux_int6.py; echo '---'; sed -n '720,745p' tools/a62_flux_int6.py", "description": "Read A6.2 int6 quality checks for patch", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+pol: Callable = a62.politique_oracle(int(k)) if mode_pol == "oracle" else pol_fn
+        ppls[nom] = a62.eval_perplexite(mv, region_test, seq, pol)
+
+    # --- résultats par régime ---
+    ref_nom = "controle_f32_appris_top1"
+    ref_nll = ppls[ref_nom]["nll"]
+    ref_ppl = float(ppls[ref_nom]["perplexite"])
+    o2_nll = ppls["controle_f32_oracle_top2"]["nll"]
+    seuil_ppl_mesure = round(ref_ppl * (1.0 + SEUIL_QUALITE_REL), 6)
+    resultats: dict[str, Any] = {}
+    for nom, cle, bits_r, G_r, k, mode_pol, desc, kind in regimes_spec:
+        r = ppls[nom]
+        if kind == "groupe":
+            schema_quant = f"int{bits_r}_g{G_r}"
+            fx = flux_groupe(modele, int(bits_r), int(G_r), int(k),
+                             flux_top2_f32, flux_dense_f32)
+        else:
+            schema_quant = "f32"
+            fx = _flux_f32(int(k))
+            if kind == "f32_controle":
+                fx["note"] = ("poids aléatoires : le coût affiché est celui du schéma f32 "
+                              "pour la politique k (contrôle négatif de qualité, pas un format)")
+        delta_ref = _ic_delta(r["nll"], ref_nll, nom + "_ref", n_boot, seed)
+        delta_o2 = _ic_delta(r["nll"], o2_nll,
+… [5206 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des messages de verdict A6.2 int6 à corriger (seuil relatif)
+
+- **bash** `{"command": "sed -n '548,600p' tools/a62_flux_int6.py", "description": "Read verdict message construction in A6.2 tool", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+qualifiants = [n for n in candidats
+                   if resultats[n]["porte_atteinte_qualite_et_flux_vs_top2_f32"]]
+    qualite_ok = [n for n in candidats
+                  if resultats[n]["porte_qualite_ppl_le_1_01_fois_32_2952"]]
+    flux_ok = [n for n in candidats if resultats[n]["porte_flux_div10_vs_top2_f32"]]
+
+    def _plus_bas_flux(noms: list[str]) -> str | None:
+        return min(noms, key=lambda n: resultats[n]["octets_experts_par_jeton"]) if noms else None
+
+    meilleur_porte = _plus_bas_flux(qualifiants)
+    meilleur_qualite = _plus_bas_flux(qualite_ok)
+    meilleur_flux = (min(flux_ok, key=lambda n: (resultats[n]["perplexite_test"]
+                                                 if resultats[n]["perplexite_test"] is not None
+                                                 else 1e9)) if flux_ok else None)
+    gate_top2 = bool(qualifiants)
+    gate_dense = any(bool(resultats[n]["porte_div10_vs_dense_f32"]) for n in candidats)
+    params_expert_total = int(sum(parametres_experts_par_bloc(modele)))
+    bits_max_div10_top2_k1 = round(
+        8.0 * ((float(flux_top2_f32) / 10.0) / float(params_expert_total)), 4)
+    if gate_top2:
+        rb = resultats[meilleur_porte]
+ 
+… [1525 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du seuil qualité relatif dans a62_flux_int6.py et tests
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/a62_flux_int6.py'); t=p.read_text(); o=t\nreps=[\n(\"qualite = bool(ppl_val is not None and float(ppl_val) <= SEUIL_PPL + 1e-9)\",\n \"qualite = bool(ppl_val is not None and float(ppl_val) <= seuil_ppl_mesure + 1e-9)\"),\n(\"+ f\\\ … [1833 caractères tronqués]`
+
+  ```
+patched True
+..........
+----------------------------------------------------------------------
+Ran 10 tests in 6.676s
+
+OK
+EXIT:0
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N4.15, N6.7c et le pont OCR brut
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; echo '---'; ls -lt work/n4-multiseed work/n6-7-ocr-vide work/n6-7-pont-brut 2>/dev/null | head -30", "description": "C … [92 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:13:04 EST
+---
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la note de correctif du seuil A6.2 dans les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:60])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('reports/rapport-a6.2-int4-robustesse.md',[\n(\"En B le CLI déclare à t … [1172 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 5
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; echo '---'; ls -lt work/n4-multiseed work/n6-7-ocr-vide work/n6-7-pont-brut 2>/dev/null | head -30", "descri … [102 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:13:42 EST
+---
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des processus de la vague 5
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'sft_natif|eval_split|n4_seed|n4_multi|ocr_brut_diag|tesseract|pdftoppm|mesurer_pont' | grep -v grep | head -20", "description": "Check active wave5 processes", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+(no output)
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration d'une dernière piste B13 (T132/T133) pendant la vague 5
+
+- **bash** `{"command": "sed -n '280,330p' docs/implantation/moteur-de-pensee.md; echo '---'; grep -n \"T132\\|T133\\|anaphore\\|lien_auto\" tools/pensee/autotest.py | head -30; echo '---'; grep -rn \"T132\\|T133\" tools/pensee/*.py | head -30", "description": "Inspect B13 T132/T133 tests and next action", "wor … [57 caractères tronqués]`
+
+  ```
+| **T108** | la coréférence à 68 liens tient-elle ? | rôle 52/68, dernier nom 51/68 | le rôle passe devant |
+| **T109** | la coréférence à 103 liens tient-elle ? | 86/103 pour les deux règles | la cible 100 est atteinte |
+| **T110** | quel segmenteur est le meilleur ? | F1 : S 0,1722, chunker 0,1425 ; tête inversée | les deux sont complémentaires |
+| **T111** | l'hybride frontières/têtes tient-il ? | tête F1 0,3732 (S 0,3552, chunker 0,4707) | le chunker garde les têtes |
+| **T112** | l'union des segmenteurs paie-t-elle ? | segments F1 0,2005 (S 0,1722) | le rappel paie |
+| **T113** | l'union par défaut tient-elle ? | F1 0,2005, tête 0,4662 (+0,11) | la tête gagne le plus |
+| **T114** | la cascade gagne-t-elle avec l'union ? | F1 0,2170 (heur 0,2005), tête 0,4410 | F1 oui, tête non ; 587 appels |
+| **T115** | la tête de la cascade se corrige-t-elle ? | 0,419 < 0,441 < 0,466 (union) | la correction dégrade |
+| **T116** | le miroir entrée/sortie tient-il ? | surface 1,0 ; mots 0,2095 ; fluidité 1,0 | la fluidité n'est pas la fidélité |
+| **T117** | la sortie POS restitue-t-elle ? | fidélité 0,201 (mots 0,2095) | la restitution sémantique ne restitue pas |
+| **T118** | et avec les int
+… [6620 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des tâches de la vague 5
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; echo '---'; ls -lt work/n4-multiseed work/n6-7-ocr-vide work/n6-7-pont-brut 2>/dev/null | head -30", "descri … [102 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:14:28 EST
+---
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des processus et artefacts de la vague 5
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E 'n4_|sft_natif|ocr_brut|tesseract|pdftoppm|pont' | grep -v grep | head -20; echo '---'; ls -lt tools/n4_multiseed.py tools/ocr_brut_diagnostic.py tools/mesurer_pont_ocr_campagne_brut.py 2>/dev/null; date", "description": "Check active processes and sc … [79 caractères tronqués]`
+
+  ```
+---
+-rw-------. 1 stephane stephane  5129 18 déc 12:14 tools/mesurer_pont_ocr_campagne_brut.py
+-rw-------. 1 stephane stephane 24029 18 déc 12:14 tools/n4_multiseed.py
+ven 18 déc 2026 12:14:36 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'avancement N4.15, diagnostic OCR_VIDE et pont brut
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; echo '---'; ls -lt work/n4-multiseed work/n6-7-ocr-vide work/n6-7-pont-brut 2>/dev/null | head -30", "descri … [101 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:15:11 EST
+---
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de l'exécution des trois sous-agents de la vague 5
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/n4-multiseed work/n6-7-ocr-vide work/n6-7-pont-brut 2>/dev/null | head -35; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_multi|sft_natif|eval_split|ocr_brut|tesseract|mesurer_pont' | grep -v grep | head -15", "description": "Wait and check wave5 execution", "workd … [55 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:15:40 EST
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+1948539       00:12  0.8 bash -c python3 - <<'PY' from PIL import Image import subprocess, os, time, tempfile, pathlib, hashlib P='/home/stephane/Data13TB/stephane/GitHub/Biblio/collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf' T='work/ocr/root/usr/bin/tesseract' env=dict(os.environ, TESSDATA_PREFIX=os.path.abspath('work/ocr/root/usr/share/tessdata')) def run(dpi, binar, psm, rot=0):     td=tempfile.mkdtemp()     t0=time.perf_counter()     subprocess.run(['pdftoppm','-f','1','-l','40','-r',str(dpi),'-png',P,td+'/p'],check=True,capture_output=True)     imgs=sorted(pathlib.Path(td).glob('p-*.png'), key=lambda x:int(x.stem.split('-')[-1]))     out=[]     for f in imgs:         im=Image.open(f)         if binar or rot:             im=im.convert('L')         if rot:             im=im.transpose({90:Image.Transpose.ROTATE_270,180:Image.Transpose.ROTATE_180,270:Image.Transpose.ROTATE_90}[rot])         if binar:             px=list(im.getdata()); bg=sorted(px)[len(px)//2]             bw=Image.new('L',im.size); bw.putdata([255 if abs(p-bg)<40 
+… [727 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 5
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/n4-multiseed work/n6-7-pont-brut 2>/dev/null | head -25; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | … [209 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:16:06 EST
+---
+1948539       00:39  0.2 bash -c python3 - <<'PY' from PIL import Image import subprocess, os, time, tempfile, pathlib, hashlib P='/home/stephane/Data13TB/stephane/GitHub/Biblio/collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf' T='work/ocr/root/usr/bin/tesseract' env=dict(os.environ, TESSDATA_PREFIX=os.path.abspath('work/ocr/root/usr/share/tessdata')) def run(dpi, binar, psm, rot=0):     td=tempfile.mkdtemp()     t0=time.perf_counter()     subprocess.run(['pdftoppm','-f','1','-l','40','-r',str(dpi),'-png',P,td+'/p'],check=True,capture_output=True)     imgs=sorted(pathlib.Path(td).glob('p-*.png'), key=lambda x:int(x.stem.split('-')[-1]))     out=[]     for f in imgs:         im=Image.open(f)         if binar or rot:             im=im.convert('L')         if rot:             im=im.transpose({90:Image.Transpose.ROTATE_270,180:Image.Transpose.ROTATE_180,270:Image.Transpose.ROTATE_90}[rot])         if binar:             px=list(im.getdata()); bg=sorted(px)[len(px)//2]             bw=Image.new('L',im.size); bw.putdata([255 if abs(p-bg)<40 else 0 for p in px])             im=bw         q=str(f)+'.x.png'; im.save(q)   
+… [773 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats de la vague 5 (N4.15, pont, diagnostic)
+
+- **bash** `{"command": "sleep 25; date; ls -lt work/n4-multiseed work/n6-7-pont-brut 2>/dev/null | head -20; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | … [209 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:16:43 EST
+work/n4-multiseed:
+total 4
+drwxr-xr-x. 1 stephane stephane   18 18 déc 12:16 seed3
+-rw-r--r--. 1 stephane stephane    0 18 déc 12:16 run-tout.log
+-rw-r--r--. 1 stephane stephane 2780 18 déc 12:16 preregistrement.md
+---
+1949141       00:43 99.9 python3 tools/mesurer_pont_ocr_campagne_brut.py --json reports/n6-7-pont-campagne-brut.json
+1949723       00:06  1.5 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       00:06  149 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats N4.15 et pont OCR brut
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n4-multiseed work/n6-7-pont-brut work/n6-7-ocr-vide 2>/dev/null | head -30; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md reports/rapport-n6-7-pont-campagne-brut.md 2>/dev/null", "descri … [102 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:17:19 EST
+work/n4-multiseed:
+total 8
+-rw-r--r--. 1 stephane stephane  334 18 déc 12:17 run-tout.log
+drwxr-xr-x. 1 stephane stephane   18 18 déc 12:16 seed3
+-rw-r--r--. 1 stephane stephane 2780 18 déc 12:16 preregistrement.md
+
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+---
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la progression multi-seed et du pont
+
+- **bash** `{"command": "sleep 30; date; tail -5 work/n4-multiseed/run-tout.log 2>/dev/null; echo '---'; ls -lt work/n4-multiseed | head -15; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-pont-campagne-brut.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/n … [248 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:17:55 EST
+[seed 3] pas 700 · perte 0.0098
+[seed 3] pas 800 · perte 0.0011
+{"seed": 3, "sortie": "work/n4-multiseed/seed3/q28-seed3.pt", "sha256": "f8794bc288cf4c48cd4a8379fd237e1268509e1358a51d5f34c6ba1de51a4b02"}
+[seed 4] pas 100 · perte 0.0368
+[seed 4] pas 200 · perte 0.0466
+---
+total 8
+-rw-r--r--. 1 stephane stephane  639 18 déc 12:17 run-tout.log
+drwxr-xr-x. 1 stephane stephane   18 18 déc 12:17 seed4
+drwxr-xr-x. 1 stephane stephane   72 18 déc 12:17 seed3
+-rw-r--r--. 1 stephane stephane 2780 18 déc 12:16 preregistrement.md
+---
+1949723       01:17  0.1 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       01:17  103 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des rapports N4.15 et pont OCR brut
+
+- **bash** `{"command": "sleep 30; date; tail -4 work/n4-multiseed/run-tout.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-pont-campagne-brut.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; ls -lt work/n6-7-pont-brut work/n6-7-ocr-vid … [141 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:18:30 EST
+[seed 4] pas 500 · perte 0.0040
+[seed 4] pas 600 · perte 0.0011
+[seed 4] pas 700 · perte 0.0098
+[seed 4] pas 800 · perte 0.0010
+---
+-rw-------. 1 stephane stephane 9407 2026-12-18 12:18 reports/rapport-n6-7-pont-campagne-brut.md
+work/n6-7-ocr-vide:
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict du pont V14 sur les textes bruts de campagne
+
+- **bash** `{"command": "sed -n '1,20p' reports/rapport-n6-7-pont-campagne-brut.md", "description": "Read OCR raw campaign bridge verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Pont dhātu × V14 sur les 75 textes OCR bruts de la campagne — 0,4753 contre 0,1520 (N6.7)
+
+> **Statut** : ✅ **mesuré le 2026-12-18** — mesure inédite sur les **75 textes OCR bruts** de la campagne (`work/n6-7-ocr-brut-campagne/*.txt`), roadmap **N6.7** ; aucun fichier existant modifié, aucun commit.
+> **Chiffre** : pool des **75 textes** = **4 355 observables, 2 070 succès, taux 0,4753** ; nul table **0,1520**, **p 0,0001** (10 000 tirages, graine 20261203) ; comparaison : **−0,17 pt** vs termes top-600 (0,4770 / 0,1529), **−0,95 pt** vs 76 contenus uniques (0,4848 / 0,1512), **−7,28 pts** vs pool CEGEP brut (0,5481 / 0,1649) ; **59/75** textes ont ≥ 1 observable, **16/75** aucun.
+> **Mesure** : `python3 tools/mesurer_pont_ocr_campagne_brut.py --json reports/n6-7-pont-campagne-brut.json` → `[pool 75] 4355 observables, 2070 succes, taux 0.4753` ; `[controle table_permutee] nul 0.152 p 0.0001 tirages 10000` ; `[duree] 53.04 s` ; JSON strict 100 117 o (`allow_nan=False`) ; `python3 tools/tests/test_pont_ocr_campagne_brut.py` → **3 tests, 0,15 s, OK**.
+> **Dispositif** : imports de `tools/dhatu_v14_fr.py` (`ATOMES`, `GRAINE`, `LIMITE`, `N_PERM`, `controle_constante`, empreintes) et `
+… [3822 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration du pont V14 sur les 75 textes bruts (N6.7)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"([campagne](../../reports/rapp … [1731 caractères tronqués]`
+
+  ```
+en-cours · 1811 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+49 - **I — interactions (17–18/12).** I01–I12 clos/mesurés ; **
+80 - **A6.2 — flux, routage et quantification (17–18/12).** Flu
+51 - **N1 neural — naturel 10× (17/12).** 45 000 paires, 1 000 
+53 - **N1 surface, adaptateur, décodages (17–18/12).** Projecti
+55 - **N2 — porte re-pinnée, palier 1 v4 (17/12).** Porte sur `
+68 - **N4 / N6 / N6.7 (15–17/12).** N4.9 inédites 9/20 exact, N
+60 - **N4.11–N4.14 — consignes courtes (18/12).** 8 règles couv
+74 - **N6.6f v14 — pièces 1–3 (18/12).** Checkpoint MLP torch s
+45 - **R / D / décisions (17/12).** J4 41/46 désaccords, Panini
+35 - **Pilotage (18/12).** Roadmap découpée en pages A/B/N/R ;
+  ```
+
+### 👤 Utilisateur
+
+Agent f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69 sent a message: 
+N6.7 — pont dhātu×V14 mesuré sur les 75 textes OCR bruts de la campagne (work/n6-7-ocr-brut-campagne/*.txt) avec le protocole exact du pont FR, par import de tools/dhatu_v14_fr.py et tools/mesurer_pont_ocr_fr.py, sans modifier aucun fichier existant.
+Chiffre : pool 75 textes = 4 355 observables, 2 070 succès, taux 0,4753 ; nul table 0,1520, p 0,0001 (10 000 tirages, graine 20261203). Comparaisons : −0,17 pt vs termes top-600 (0,4770/0,1529), −0,95 pt vs 76 uniques (0,4848/0,1512), −7,28 pts vs CEGEP brut (0,5481/0,1649). Population : 75 .txt non vides (0 vide/exclu), 25 tronqués à 40 000 car. (1 247 458 / 2 650 025 car.), 59/75 avec ≥1 observable, 16/75 sans ; refus nommé OCR_VIDE id 4167db004ad76d13 (001.0 f1556658616.pdf, 40 p.) sans .txt.
+Contrôles pool (10 000 tirages) : table 0,1520 p 0,0001 ; atomes mélangés 0,1676 p 0,0001 ; listes mélangées 0,1553 p 0,0001 ; listes échangées 0,1543 p 0,0005 ; constante ∃→LOCATE 0,1871 ; meilleur dhātu constant COMM 0,2512. Par document : table 10 000 tirages + constante pour les 59 observables (31/59 p≤0,05 non corrigé).
+Mesure : `python3 tools/mesurer_pont_ocr_campagne_brut.py --json reports/n6-7-pont-campagne-brut.json` → taux 0,4753, durée 53,04 s, JSON strict 100 117 o (allow_nan=False). Test : `python3 tools/tests/test_pont_ocr_campagne_brut.py` → 3 tests, 0,15 s, OK.
+Fichiers créés : tools/mesurer_pont_ocr_campagne_brut.py ; tools/tests/test_pont_ocr_campagne_brut.py ; reports/rapport-n6-7-pont-campagne-brut.md ; reports/n6-7-pont-campagne-brut.json. Aucun commit, aucun git add, work/n6-7-pont-brut/ non créé (cache inutile).
+Limites : le pont ne valide pas le sens (sac de mots), projection apprise, listes FRANCAIS petites (128 mots uniques/132 entrées), ré-OCR ≠ original, troncature 40k, langue fra non revérifiée, p conditionnel à la table déclarée, sensibilité clés normalisées non recalculée ici. Prochaine action : intégrer 0,4753 comme référence brute N6.7, statuer sur 4167db004ad76d13 (OCR_VIDE) et clore N6.7. Blocage : aucun (refus nommé).
+Ligne en-cours (≤60 mots) : « N6.7 — Pont dhātu×V14 sur les 75 textes OCR bruts de campagne (tools/mesurer_pont_ocr_campagne_brut.py) : 4 355 observables, taux 0,4753 vs nul table 0,1520 (p 0,0001, 10 000 tirages) ; comparé à 0,4770 termes top-600 et 0,5481 CEGEP ; refus OCR_VIDE 4167db004ad76d13 nommé ; test 3/3 OK. »
+
+### 🤖 Assistant
+
+⏵ Point sur N4.15 et le diagnostic OCR_VIDE
+
+- **bash** `{"command": "date; tail -6 work/n4-multiseed/run-tout.log 2>/dev/null; ls -lt work/n4-multiseed | head -12; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; ls -lt work/n6-7-ocr-vide 2>/dev/null | head -12; ps -eo pid … [229 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:18:51 EST
+[seed 4] pas 600 · perte 0.0011
+[seed 4] pas 700 · perte 0.0098
+[seed 4] pas 800 · perte 0.0010
+{"seed": 4, "sortie": "work/n4-multiseed/seed4/q28-seed4.pt", "sha256": "7b561cb7f094a56e27eebe92e2d46f726cbed9da63a765f3f78ab2688285f71a"}
+[seed 5] pas 100 · perte 0.0118
+[seed 5] pas 200 · perte 0.0541
+total 8
+-rw-r--r--. 1 stephane stephane 1043 18 déc 12:18 run-tout.log
+drwxr-xr-x. 1 stephane stephane   18 18 déc 12:18 seed5
+drwxr-xr-x. 1 stephane stephane   72 18 déc 12:18 seed4
+drwxr-xr-x. 1 stephane stephane   72 18 déc 12:17 seed3
+-rw-r--r--. 1 stephane stephane 2780 18 déc 12:16 preregistrement.md
+---
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+1949723       02:13  0.0 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       02:13  102 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats N4.15 et diagnostic OCR
+
+- **bash** `{"command": "sleep 30; date; tail -4 work/n4-multiseed/run-tout.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; ls -lt work/n6-7-ocr-vide 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E ' … [175 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:19:27 EST
+[seed 5] pas 500 · perte 0.2859
+[seed 5] pas 600 · perte 0.0147
+[seed 5] pas 700 · perte 0.0391
+[seed 5] pas 800 · perte 0.0189
+---
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+1949723       02:49  0.0 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       02:49  101 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+  ```
+
+### 👤 Utilisateur
+
+Background subagent f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 75 textes OCR bruts de campagne : 4 355 observables, 2 070 succès, taux 0,4753 (pool) ; 59/75 textes avec ≥1 observable, 16 sans, 25 tronqués à 40 000 car. ; comparaisons : −0,17 pt vs termes top-600 (0,4770), −0,95 pt vs 76 uniques (0,4848), −7,28 pts vs CEGEP brut (0,5481).
+2. fichiers — tools/mesurer_pont_ocr_campagne_brut.py ; tools/tests/test_pont_ocr_campagne_brut.py ; reports/rapport-n6-7-pont-campagne-brut.md ; reports/n6-7-pont-campagne-brut.json (100 117 o) ; aucun fichier existant modifié.
+3. mesure — `python3 tools/mesurer_pont_ocr_campagne_brut.py --json reports/n6-7-pont-campagne-brut.json` → 4 355 obs, 2 070 succès, taux 0,4753, couverture 0,0364, 53,04 s ; `python3 tools/tests/test_pont_ocr_campagne_brut.py` → 3 tests, 0,15 s, OK.
+4. contrôle négatif — 10 000 tirages, graine 20261203 : table permutée 0,1520 (p 0,0001), atomes mélangés 0,1676 (p 0,0001), listes mélangées 0,1553 (p 0,0001), listes échangées 0,1543 (p 0,0005), atome constant 0,1871, meilleur dhātu constant 0,2512 : tous échouent sous 0,4753.
+5. ce qui pourrait le rendre faux — projection apprise (ridge), listes FRANÇAIS petites (128 mots uniques), sac de mots (le pont ne valide pas le sens), ré-OCR ≠ original sans WER, troncature 25/75 docs (47 % des caractères), 16/75 sans observable et langue `fra` héritée non revérifiée, p par document non corrigées, p conditionnel à la table déclarée.
+6. limites — non testés : cosinus/vecteur global 7 dims, direction inverse, ordre/syntaxe/sens, fidélité OCR/WER, sensibilité clés normalisées sur ces 75 textes, comparaison anglaise recalculée ; refus `OCR_VIDE` id 4167db004ad76d13 (`001.0 f1556658616.pdf`, 40 p.) sans `.txt`.
+7. prochaine action — intégrer 0,4753 comme référence brute N6.7, statuer sur le refus `OCR_VIDE` 4167db004ad76d13 puis clore N6.7.
+8. diff d'état — en-cours : « N6.7 — Pont dhātu×V14 sur les 75 textes OCR bruts de campagne (tools/mesurer_pont_ocr_campagne_brut.py) : 4 355 observables, taux 0,4753 vs nul table 0,1520 (p 0,0001, 10 000 tirages) ; comparé à 0,4770 termes top-600 et 0,5481 CEGEP ; refus OCR_VIDE 4167db004ad76d13 nommé ; test 3/3 OK. »
+9. commit — aucun (aucun git add).
+10. blocage — aucun (refus nommé `OCR_VIDE`, id 4167db004ad76d13).
+
+### 🤖 Assistant
+
+⏵ Vérification du statut du sous-agent diagnostic OCR_VIDE
+
+- **list_agents** `{}`
+
+  ```
+29c6617f-51ff-48d6-88d5-bd48e15cad17 [inactive] — Audit cohérence docs vivants
+0eeb6148-b5c7-4dcb-b086-9a823a153109 [inactive] — A6.2 porte ÷10 quantification flux
+21c78ae0-fc27-47ac-90e8-72987dbdc92f [inactive] — N4 couverture règles couverture
+412fbc00-0c63-45a4-80a8-224bc199174a [inactive] — N6.6f série checkpoint chef v14
+28a700c4-7d6d-447d-8127-67fa45404823 [inactive] — N1 décodage contraint par rôles
+e17851a3-aa3e-4b2d-ba57-a61aa8c506ac [inactive] — A6.2 quantification flux (brief léger)
+721fddf8-5b28-4d01-bb12-3cea7d856a8e [inactive] — N6.6f v14 série checkpoint (léger)
+425aee4a-285a-40d5-b8f4-5cf6bdc334a7 [inactive] — N6.6f adaptateur mots v14
+c0ba5e11-7a78-494e-8a6d-53c85a3414f0 [inactive] — N4.12 robustesse N4.11
+3c7676a7-7e44-4f6e-a8e1-d1b667700b6d [inactive] — N6.6f calibration v14
+7dde7bc7-f4fe-4f24-a241-76cf21dcc90d [inactive] — A6.2 flux int6/int4 groupés
+1675720e-7cd5-4e00-be86-ecf52ac8c8cf [inactive] — N6.7 OCR brut échantillon
+778e3881-ad18-4228-9a49-dc9ad5c4a5c9 [inactive] — A6.2 flux int6/int4 (incrémental)
+a619f656-2491-44a5-ac0a-d1fb07c00e6a [inactive] — N4.13 diacritiques augmentation
+4d47d0b0-17d9-41f5-a045-508e97833420 [inactive] — N6.6f proxy v14 complet
+a
+… [472 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date; ls -lt work/n6-7-ocr-vide 2>/dev/null | head -15; ls -l tools/ocr_brut_diagnostic.py 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'ocr_brut_diag|tesseract|pdftoppm|python3 -' | grep -v grep | head -10", "description": "Check OCR diagnostic agent status", "workdir": "/home/step … [39 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:19:31 EST
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+-rw-------. 1 stephane stephane 21629 18 déc 12:19 tools/ocr_brut_diagnostic.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats N4.15 et du diagnostic OCR_VIDE
+
+- **bash** `{"command": "sleep 30; date; tail -4 work/n4-multiseed/run-tout.log 2>/dev/null; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-vide 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E ' … [211 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:20:05 EST
+[seed 5] pas 700 · perte 0.0391
+[seed 5] pas 800 · perte 0.0189
+{"seed": 5, "sortie": "work/n4-multiseed/seed5/q28-seed5.pt", "sha256": "a4186a8f051874d42286fab847422abab0af0db07b93e684ec9d291191e972a8"}
+{"seed": 3, "e80": "72/80", "e160": "144/160"}
+---
+total 0
+drwxr-xr-x. 1 stephane stephane 390 18 déc 12:11 rendu
+1949723       03:28  0.0 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       03:28 84.3 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+1954073       00:11  137 /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-multiseed/seed4/q28-seed4.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --jeu tenus_deux_casses=work/n4-couverture/eval_tenus_deux_casses.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-multiseed/seed4/eval_seed4.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'évaluation N4.15 et du diagnostic OCR
+
+- **bash** `{"command": "sleep 30; date; tail -5 work/n4-multiseed/run-tout.log 2>/dev/null; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; ls -lt work/n6-7-ocr-vide 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E ' … [191 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:20:39 EST
+[seed 5] pas 700 · perte 0.0391
+[seed 5] pas 800 · perte 0.0189
+{"seed": 5, "sortie": "work/n4-multiseed/seed5/q28-seed5.pt", "sha256": "a4186a8f051874d42286fab847422abab0af0db07b93e684ec9d291191e972a8"}
+{"seed": 3, "e80": "72/80", "e160": "144/160"}
+{"seed": 4, "e80": "77/80", "e160": "148/160"}
+---
+total 0
+drwxr-xr-x. 1 stephane stephane 2520 18 déc 12:20 essais
+drwxr-xr-x. 1 stephane stephane  112 18 déc 12:20 rendu
+1949723       04:02  0.0 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       04:02 72.4 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+1954326       00:26  5.5 python3 tools/ocr_brut_diagnostic.py --id 4167db004ad76d13 --pages 5 --pages-verification 40 --sortie work/n6-7-ocr-vide --json reports/n6-7-ocr-vide-diagnostic.json
+1954368       00:22  113 /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-multiseed/seed5/q28-seed5.pt --device cuda --jeu tenus_canonique=work/n4-couvert
+… [375 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des résultats finaux N4.15 et diagnostic OCR
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; tail -4 work/n4-multiseed/run-tout.log 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-vide | head -10", "description": "Wait and check final two reports … [64 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:21:02 EST
+{"seed": 5, "e80": "75/80", "e160": "142/160"}
+[seed 3] pas 100 · perte 0.0268
+[seed 3] pas 200 · perte 0.0268
+[seed 3] pas 300 · perte 0.0091
+---
+total 0
+drwxr-xr-x. 1 stephane stephane 3670 18 déc 12:20 essais
+drwxr-xr-x. 1 stephane stephane  112 18 déc 12:20 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la finalisation des deux sous-agents
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; tail -5 work/n4-multiseed/run-tout.log 2>/dev/null; echo '---'; ls -lt work/n6-7-ocr-vide | head -8; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_multi|eval … [169 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:21:30 EST
+[seed 3] pas 300 · perte 0.0091
+[seed 3] pas 400 · perte 0.0077
+[seed 3] pas 500 · perte 0.0021
+[seed 3] pas 600 · perte 0.0080
+[seed 3] pas 700 · perte 0.0098
+---
+total 0
+drwxr-xr-x. 1 stephane stephane 3670 18 déc 12:20 essais
+drwxr-xr-x. 1 stephane stephane  112 18 déc 12:20 rendu
+1949723       04:53  0.0 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       04:53 76.6 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N4.15 et le diagnostic OCR_VIDE
+
+- **bash** `{"command": "sleep 30; date; tail -5 work/n4-multiseed/run-tout.log 2>/dev/null; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md reports/rapport-n6-7-ocr-vide-diagnostic.md 2>/dev/null; echo '---'; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_multi|eval_split|ocr_brut_diag|tesseract' | gre … [167 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:22:06 EST
+[seed 3] pas 400 · perte 0.0077
+[seed 3] pas 500 · perte 0.0021
+[seed 3] pas 600 · perte 0.0080
+[seed 3] pas 700 · perte 0.0098
+[seed 3] pas 800 · perte 0.0011
+-rw-------. 1 stephane stephane 8389 2026-12-18 12:21 reports/rapport-n6-7-ocr-vide-diagnostic.md
+---
+1949723       05:29  0.0 bash -c PYTHONDONTWRITEBYTECODE=1 CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout 2>&1 | tee work/n4-multiseed/run-tout.log
+1949730       05:29 72.3 /home/stephane/gpu-env/bin/python tools/n4_multiseed.py --etape tout
+total 0
+drwxr-xr-x. 1 stephane stephane 3670 18 déc 12:20 essais
+drwxr-xr-x. 1 stephane stephane  112 18 déc 12:20 rendu
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict diagnostic OCR_VIDE
+
+- **bash** `{"command": "sed -n '1,22p' reports/rapport-n6-7-ocr-vide-diagnostic.md", "description": "Read OCR_VIDE diagnostic verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# Diagnostic N6.7 du refus `OCR_VIDE` — id `4167db004ad76d13` : PDF vectoriel sans texte, refus confirmé
+
+> **Statut** : ✅ **diagnostic mesuré le 2026-12-18** — verdict `OCR_VIDE_confirme_pdf_vectoriel_sans_texte` ; `tools/ocr_brut.py`, `tools/ocr_brut_campagne.py` et `work/n6-7-ocr-brut-campagne/` intacts ; aucun commit.
+> **Chiffre** : **0 prétraitement réussi / 10 essais** sur pages 1–5 ; meilleur `gris_300_psm6` = **30 caractères utiles** (**6,0 /page**) contre seuil **50 /page** (250 pour 5 pages) ; vérification sur les 40 pages de la campagne : `brut_150` reproduit **53 caractères bruts / 20 utiles** (sha campagne `fb7d8618fe3123eb`), meilleur **243 utiles / 40 pages = 6,075 /page** (seuil 2 000) ; PDF : **3 689 pages** (pas 40), 27×27 pt, **0 police, 0 image, 0 opérateur texte, 0 texte embarqué** ; rejeu **identique 1/1** (`232915b1ddd3ef51`), durée totale **32,388 s**.
+> **Mesure** : `python3 tools/ocr_brut_diagnostic.py --id 4167db004ad76d13 --pages 5 --pages-verification 40 --sortie work/n6-7-ocr-vide --json reports/n6-7-ocr-vide-diagnostic.json` → `OK id=4167db004ad76d13 pages_pdf=3689 essais=10 meilleur=gris_300_psm6 utiles_par_page=6.0 reussi=false rejeu_identique=true
+… [3957 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 201e7664-6c13-43ee-a2d1-664215684df7 sent a message: 
+Diagnostic N6.7 du refus OCR_VIDE (id 4167db004ad76d13) terminé. Verdict : refus confirmé et diagnostiqué — le PDF est vectoriel sans texte (3689 pages 27×27 pt, 0 police, 0 image, 0 opérateur texte Tj/TJ/BT, 0 texte embarqué), pas un scan ; le champ pages=40 du JSONL est le plafond de campagne. 10 prétraitements testés sur pages 1–5 (150/200/300/600 dpi, gris, binarisation médiane, rotations 90/180/270, psm 6/10) : meilleur gris_300_psm6 = 30 caractères utiles = 6,0/page contre seuil 50/page (250/5p). Vérification bornée sur les 40 pages de campagne : brut_150 reproduit 53 caractères bruts / 20 utiles (sha campagne fb7d8618fe3123eb), meilleur 243 utiles / 40 pages = 6,075/page (seuil 2000, 12,2 %), surtout du bruit OCR + libellés d'icônes (COOL, FREE, NEW, SOS, UP!, OK, VS). Rejeu identique 1/1 (sha 232915b1ddd3ef51…), durée totale 32,388 s. Contrôle négatif PDF vide 1 page → refus nommé OCR_VIDE, 0 .txt écrit ; id absent → DOCUMENT_INTROUVABLE. 9 tests, 0,605 s, OK. Fichiers créés uniquement : tools/ocr_brut_diagnostic.py, tools/tests/test_ocr_brut_diagnostic.py, reports/rapport-n6-7-ocr-vide-diagnostic.md, reports/n6-7-ocr-vide-diagnostic.json, work/n6-7-ocr-vide/. Aucun fichier interdit modifié, aucun commit/git add. Prochaine action : classer ce PDF comme non textuel hors OCR et clore N6.7 ; ne pas OCRiser les 3689 pages.
+
+### 🤖 Assistant
+
+⏵ Intégration du diagnostic OCR_VIDE et clôture N6.7 dans les documents
+
+- **bash** `{"command": "grep -rn \"N6.7.*texte brut\\|texte brut OCR\\|N6.7\" docs/pilotage/roadmap.md docs/pilotage/roadmap-n-natif.md docs/pilotage/manques.md docs/pilotage/en-cours.md | head -30; echo '---'; wc -w reports/README.md", "description": "Locate N6.7 mentions for closure updates", "workdir": "/ho … [46 caractères tronqués]`
+
+  ```
+docs/pilotage/roadmap.md:55:| **[N — le natif](roadmap-n-natif.md)** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | N6.1/N6.2/N6.3/N6.6f mesurés (preuve Python+Rust **42/42**, `porte-rsn` 12 cas, cargo 174) ; **N2** : fenêtre 1 024 2,4759/2,4373, porte propre **2,6835** (manque 0,1835), palier 1 v4 **non validé** ; **N4.9** 9/20, **N4.10** 0/20 ; **N4.11** **73/80 exact (91,25 %)** sur mots tenus (8 règles), **N4.12 robuste** (34 M 66/80, 1 200 pas 70/80), règle inédite zéro-shot 0/98 ; **N1 neural naturel 10× 13/61 (21,31 %) F1 0,474** (seuil non atteint, N1 classique reste défaut) ; **N1 rôles** négatif (8/61 vs 9/61) ; N6.7 OCR FR 0,477 ; **N5 gelé** | **N1 neural** : corpus + objectif contrastif ; **N2** : reste 0,1835 ; **N6.6f** v14 pièces (checkpoint sérialisé, sous lexique) ; **N6.7** texte brut OCR ; **N4.12** robustesse en cours |
+docs/pilotage/roadmap.md:82:   Python+Rust 42/42, v14 checkpoint sérialisé ; N6.7 OCR FR 0,477 ; N5 gelé jusqu'au verdict de R11.
+docs/pilotage/roadmap-n-natif.md:5:> conçus pour Drave. **N6.6f** preuve Python+Rust **42/42** et **N6.7** OCR FR 0,477 sont mesurés ;
+docs/pilotage/roadmap-n-natif.md:7:> v4 non validé)
+… [5032 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 201e7664-6c13-43ee-a2d1-664215684df7 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 0/10 prétraitements réussis ; meilleur `gris_300_psm6` = 6,0 car. utiles/page (seuil 50) sur 1–5, 6,075 sur 40 pages ; PDF vectoriel 3 689 p. (27×27 pt, 0 police/image/opérateur texte), refus `OCR_VIDE` confirmé.
+2. fichiers — `tools/ocr_brut_diagnostic.py` ; `tools/tests/test_ocr_brut_diagnostic.py` ; `reports/rapport-n6-7-ocr-vide-diagnostic.md` ; `reports/n6-7-ocr-vide-diagnostic.json` ; `work/n6-7-ocr-vide/`.
+3. mesure — `python3 tools/ocr_brut_diagnostic.py --id 4167db004ad76d13 --pages 5 --pages-verification 40 --sortie work/n6-7-ocr-vide --json reports/n6-7-ocr-vide-diagnostic.json` → `essais=10 meilleur=gris_300_psm6 utiles_par_page=6.0 reussi=false rejeu_identique=true negatif_ok=true duree_s=32.388` ; 9 tests, 0,605 s, OK.
+4. contrôle négatif — PDF vide 1 page → refus nommé `OCR_VIDE`, 0 caractère, 0 `.txt` écrit (`fichier_txt_ecrit=false`) ; id absent `0000000000000000` → `DOCUMENT_INTROUVABLE` ; aucun succès silencieux.
+5. ce qui pourrait le rendre faux — échantillon borné 1–40/3 689 pages ; autres psm/seuils non testés ; seuil 50 car./page conventionnel ; bruit OCR et sensibilité au rééchantillonnage/version ; `pages: 40` du JSONL = plafond de campagne, pas 3 689.
+6. limites — pas d'OCR des 3 689 pages (extrapolation ≈ 861 s ≈ 14 min) ; pas de test exhaustif psm/binarisation ; pas de vérification visuelle par le modèle ; pas de rejeu inter-version tesseract/poppler.
+7. prochaine action — classer ce PDF comme non textuel (icônes/emoji vectoriels) hors OCR et clore N6.7 ; ne pas OCRiser les 3 689 pages.
+8. diff d'état — N6.7 : refus `OCR_VIDE` de `4167db004ad76d13` confirmé — PDF vectoriel sans texte (3 689 p., 27×27 pt, 0 police/image/texte) ; 10 prétraitements ≤ 6,075 car. utiles/page (seuil 50) ; fiche `reports/rapport-n6-7-ocr-vide-diagnostic.md` ; prochaine action : classer non textuel et clore N6.7.
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Intégration de la clôture N6.7 (diagnostic PDF vectoriel) dans tous les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n\nrep('docs/pilotage/roadmap-n-natif.md',[\n(\"**N6.6f** preuve Python+Rust … [4115 caractères tronqués]`
+
+  ```
+en-cours · 1810 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2785 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N4.15 (multi-seed) et préparation de la clôture
+
+- **bash** `{"command": "date; tail -8 work/n4-multiseed/run-tout.log 2>/dev/null; ls -l --time-style=long-iso reports/rapport-n4-15-multiseed.md 2>/dev/null; echo '---'; ls -lt work/n4-multiseed | head -15; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_multi|sft_natif|eval_split' | grep -v grep | head -6", "descript … [102 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:22:40 EST
+[seed 3] pas 300 · perte 0.0091
+[seed 3] pas 400 · perte 0.0077
+[seed 3] pas 500 · perte 0.0021
+[seed 3] pas 600 · perte 0.0080
+[seed 3] pas 700 · perte 0.0098
+[seed 3] pas 800 · perte 0.0011
+{"determinisme_ok": true, "etats_identiques": true, "eval_identique": true}
+{"verdict": {"code": "POSITIF_N4_15_MULTISEED_5SEEDS", "positif": true, "negatif_nomme": null, "libelle": "POSITIF_N4_15_MULTISEED_5SEEDS : 5 seeds >= 64/80, moyenne E80 75.00/80 (ecart-type 2.55)", "critere": "rapporter moyenne/ecart-type/min/max de l'exact E80 et E160 sur 5 seeds, sans seuil sur la moyenne ; negatif nomme NEGATIF_N4_15_SEED_SOUS_64 si un seed < 64/80 ; base q28 0/80, fuite 0, determinisme et JSON strict", "exact_n_e80_par_seed": {"1": 78, "2": 73, "3": 72, "4": 77, "5": 75}, "moyenne_e80": 75.0, "ecart_type_e80": 2.54951, "seuil_exact_n": 64, "n_e80": 80, "seeds_sous_seuil": [], "base_exact_n": 0, "base_n": 80, "fuite_occurrences": 0, "determinisme_ok": true, "json_strict_ok": true}, "ligne_en_cours": "N4.15 multi-seed (5 seeds) : POSITIF_N4_15_MULTISEED_5SEEDS — E80 moyenne 75.00/80 (ecart-type 2.55, min 72, max 78), E160 moyenne 146.60/160 (ecart-type 4.22) ; base 0/80,
+… [554 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict N4.15 multi-seed
+
+- **bash** `{"command": "sed -n '1,18p' reports/rapport-n4-15-multiseed.md", "description": "Read N4.15 multi-seed verdict", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+# N4.15 — Stabilité multi-seed (5 seeds) de N4.13/N4.14
+
+**Fiche verdict**
+- **Chiffre** : exact(E80) moyenne = **75.00/80** (93.75 %), écart-type (échantillon) 2.55, min 72/80, max 78/80 ; exact(E160) moyenne = 146.60/160 (91.62 %), écart-type 4.22, min 142/160, max 153/160 ; verdict `POSITIF_N4_15_MULTISEED_5SEEDS`.
+- **Mesure** : seeds 1 (N4.13) et 2 (N4.14) réutilisés ; seeds 3, 4, 5 entraînés et évalués ici ; `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout` ; GPU 1.
+- **Dispositif** : `work/n4-diacritiques/corpus_train_augmente.jsonl` (1264 paires), init `work/nuit-26-11/q28.pt`, 800 pas, lot 4, lr 1e-4, terminateur `\n`, E80 80 paires / E160 160 paires via `work/n4-sft-142m/eval_split.py` (greedy 32 octets).
+- **Contrôle négatif** : base q28 = 0/80 sur E80 (0/160 sur E160) ; fuite mots tenus = 0 ; rejeu déterministe seed 3 : poids identiques=True, sorties identiques=True ; JSON strict ok=True.
+- **Ce qui pourrait le rendre faux** : 5 seeds seulement, seeds 1/2 réutilisés avec couples RNG différents (1/0 et 2/2), variance résiduelle d'optimisation, E80 = 80 paires (±1 exemple = ±1,25 point), un seul corpus et un seul jeu d'hyperparamètres.
+
+## 1
+… [630 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de N4.15 (multi-seed 5 seeds) dans les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\nrep('docs/pilotage/backlog/N4-usage-sft.md',[\n(\"([fiche](../../../reports … [2735 caractères tronqués]`
+
+  ```
+MISS docs/pilotage/backlog/N4-usage-sft.md ou **multi-seed** ; la robustesse 34 M/1 200 pas (N4.12 : 66/80, 70/80
+  en-cours · 1826 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2792 reports/README.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la prochaine action N4 à corriger
+
+- **bash** `{"command": "grep -n \"Prochaine action\" -A3 docs/pilotage/backlog/N4-usage-sft.md", "description": "Read N4 fiche next action line", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+31:## Prochaine action
+32-
+33:**N4.11 (18/12)** : la couverture des 8 règles + split par données (mots tenus) passe la porte **73/80 exact (91,25 %)** ; les contrôles négatifs échouent comme pré-enregistré ; le zéro-shot de règle inédite reste **0/20 / 0/98** (N4.10) ([fiche](../../../reports/rapport-n4-11-couverture-regles.md)). **N4.12 (18/12) — robustesse** : contrôle capacité **34 M** 800 pas **66/80 exact (82,50 %)** ; stabilité **142 M à 1 200 pas** **70/80 exact (87,50 %)** ; base q28 et base 34 M **0/80** ; les deux bras tiennent la porte ≥80 % ([fiche](../../../reports/rapport-n4-12-robustesse.md)). **N4.13 (18/12) — diacritiques** : ajout de 30 mots accentués (hors vus/tenus, fuite 0) au corpus N4.11 : **78/80 exact (97,50 %)** sur E80 (vs 73/80), E160 153/160 ; base 0/80 ; restent 2 échecs sur `île` (`î` absent des 30 mots) ([fiche](../../../reports/rapport-n4-13-diacritiques.md)). **N4.14 (18/12) — second seed** : seed=2 sur le corpus N4.13 : **73/80 exact (91,25 %)** sur E80, E160 146/160 ; porte ≥80 % tenue (écart 5 items vs seed 1 : 78/80) ([fiche](../../../reports/rapport-n4-14-seed2.md)). **N4.15 (18/12) — multi-seed 5 seeds** : E80 moyenne **75,00/80 (93,75 %)** ±
+… [446 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la prochaine action N4 (N4.15 inclus)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/backlog/N4-usage-sft.md'); t=p.read_text()\nold=\"Prochaine action : **R31** (restitution) ou multi-seed ; la robustesse 34 M/1 200 pas (N4.12 : 66/80, 70/80), l'augmentation diacritique (N4.13 : 78/80, `î` en échec) et le  … [681 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 12:23:07 EST
+ M docs/pilotage/backlog/A6.2-moe-local.md
+ M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/pilotage/roadmap.md
+ M journal/README.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/digest.md
+ M journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/README.md
+ M reports/rapport-a6.2-int4-robustesse.md
+ M tools/a62_flux_int6.py
+?? journal/sessions/201e7664-6c13-43ee-a2d1-664215684df7/
+?? journal/sessions/a1627dff-05ac-4792-9bb8-06ede2e6c098/
+?? journal/sessions/f1d0f1e3-3762-4cbb-8e6f-f6be6f1c6d69/
+?? reports/n6-7-ocr-vide-diagnostic.json
+?? reports/n6-7-pont-campagne-brut.json
+?? reports/rapport-n4-15-multiseed.md
+?? reports/rapport-n6-7-ocr-vide-diagnostic.md
+?? reports/rapport-n6-7-pont-campagne-brut.md
+?? reports/resultats-n4-15-multiseed.json
+?? tools/mesurer_pont_ocr_campagne_brut.py
+?? tools/n4_multiseed.py
+?? tools/ocr_brut_diagnostic.py
+?? tools/tests/test_n4_multiseed.py
+?? tools/tests/test_ocr_brut_diagnostic.py
+?? tools/tests/test_pont_ocr_campagne_brut.py
+  ```
+
+### 👤 Utilisateur
+
+Agent a1627dff-05ac-4792-9bb8-06ede2e6c098 sent a message: 
+N4.15 multi-seed terminé (GPU 1, aucun fichier existant modifié, aucun commit/git add).
+
+RÉSULTAT — 5 seeds (1/2 réutilisés N4.13/N4.14 ; 3/4/5 entraînés+évalués par tools/n4_multiseed.py) :
+- E80 exact par seed : 1=78/80, 2=73/80, 3=72/80, 4=77/80, 5=75/80 -> moyenne 75.00/80 (93.75 %), écart-type échantillon 2.55 (population 2.28), min 72/80, max 78/80.
+- E160 exact par seed : 1=153/160, 2=146/160, 3=144/160, 4=148/160, 5=142/160 -> moyenne 146.60/160 (91.62 %), écart-type 4.22 (population 3.77), min 142/160, max 153/160.
+- Par règle E80 (moyenne/10, min–max) : repete 9.80 (9–10), maj 9.00 (9–9), min 8.60 (8–9), deux 9.40 (9–10), parentheses 9.80 (9–10), guillemets 9.60 (9–10), crochets 9.40 (9–10), trois_fois 9.40 (9–10). E160 règle : repete 19.0, maj 17.8, min 17.6, deux 17.8, parentheses 19.4, guillemets 19.0, crochets 18.6, trois_fois 17.4 (sur 20).
+- Verdict pré-enregistré : POSITIF_N4_15_MULTISEED_5SEEDS — aucun seed sous 64/80 (seeds_sous_seuil=[]) ; critère descriptif sans nouveau seuil sur la moyenne.
+- Contrôles : base q28 0/80 et 0/160 (réutilisée), fuite mots tenus 0 occurrence / 1264 paires, rejeu déterministe seed 3 : poids identiques=True, sha256 checkpoint identiques=True, sorties E80/E160 identiques=True, JSON strict ok=True (allow_nan=False, refus NaN/Infinity).
+- Tests : `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider tools/tests/test_n4_multiseed.py` -> 9 passed.
+- Commande mesure : `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout`.
+- Fichiers créés : tools/n4_multiseed.py, tools/tests/test_n4_multiseed.py, reports/rapport-n4-15-multiseed.md, reports/resultats-n4-15-multiseed.json, work/n4-multiseed/ (prereg, checkpoints seeds 3-5, logs, evals, determinisme/rejeu.json). Aucun fichier existant modifié, commit aucun, blocage aucun.
+- Ligne en-cours (38 mots) : N4.15 multi-seed (5 seeds) : POSITIF_N4_15_MULTISEED_5SEEDS — E80 moyenne 75.00/80 (ecart-type 2.55, min 72, max 78), E160 moyenne 146.60/160 (ecart-type 4.22) ; base 0/80, fuite 0, determinisme ok ; limites : 5 seeds, un corpus/hyperparametres, E80 80 paires.
+
+### 👤 Utilisateur
+
+Background subagent a1627dff-05ac-4792-9bb8-06ede2e6c098 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — 5 seeds E80 exact 78,73,72,77,75/80 → moyenne 75,00/80 (93,75 %), écart-type 2,55, min 72, max 78 ; E160 153,146,144,148,142/160 → moyenne 146,60/160 (91,62 %), écart-type 4,22, min 142, max 153 ; par règle E80 8,60/10 (min) à 9,80/10 (repete, parentheses) ; verdict POSITIF_N4_15_MULTISEED_5SEEDS, aucun seed < 64/80.
+2. fichiers — tools/n4_multiseed.py, tools/tests/test_n4_multiseed.py, reports/rapport-n4-15-multiseed.md, reports/resultats-n4-15-multiseed.json, work/n4-multiseed/ (prereg, checkpoints/logs/evals seeds 3-5, determinisme/rejeu.json).
+3. mesure — `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/n4_multiseed.py --etape tout` ; seeds 3-5 entraînés/évalués, rejeu seed 3 identique ; tests `python3 -m pytest -q -p no:cacheprovider tools/tests/test_n4_multiseed.py` → 9 passed.
+4. contrôle négatif — base q28 0/80 (0/160), fuite 0 occurrence / 1264 paires, déterminisme seed 3 poids+sha256+sorties identiques, JSON strict ok ; échouent : aucun contrôle (tous valides, aucun seuil caché).
+5. ce qui pourrait le rendre faux — 5 seeds seulement, seeds 1 (torch 1/random 0) et 2 (2/2) réutilisés d'évaluations antérieures, variance résiduelle d'optimisation, E80 80 paires (±1 exemple = ±1,25 pt), un seul corpus/hyperparamètres.
+6. limites — non testé : autres seeds, autres couples pas/lot/lr, autres corpus, E80/E160 élargis, généralisation zéro-shot, oubli catastrophique, calibration, latence.
+7. prochaine action — étendre la mesure à d'autres couples d'hyperparamètres et corpus élargi, consigner la variance inter-seed comme borne empirique (5 seeds, un corpus, E80 80 paires), sans nouveau seuil.
+8. diff d'état — N4.15 multi-seed (5 seeds) : POSITIF_N4_15_MULTISEED_5SEEDS — E80 moyenne 75.00/80 (ecart-type 2.55, min 72, max 78), E160 moyenne 146.60/160 (ecart-type 4.22) ; base 0/80, fuite 0, determinisme ok ; limites : 5 seeds, un corpus/hyperparametres, E80 80 paires.
+9. commit — aucun (pas de git add).
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Mise à jour des compteurs finaux après la vague 5
+
+- **bash** `{"command": "python3 tools/index_reports.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -6", "description": "Regenerate index and get final counts", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+1157 fiches → reports/INDEX.md
+  revue de documentation · 1160 fiche(s) · 1638 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1157 fichiers, le disque en a 1160
+     · compteurs : en-cours.md dit 1635 JSON, le disque en a 1638
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour finale de l'état courant (compteurs, session, vague 5)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=re.sub(r'\\*\\*Mis à jour : 2026-12-18, [^*]+\\*\\*', '**Mis à jour : 2026-12-18, 12 h 25 HNE (**A6.2** int4 G=32 porte ÷10 EN, FR échoue ; **N4.13–15** 78/80 et 5 seeds 75,00 ± 2,55 ; * … [1386 caractères tronqués]`
+
+  ```
+en-cours · 1870 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1160 fiche(s) · 1638 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation finale de la vague 5 et commit
+
+- **bash** `{"command": "set +e\npython3 tools/tests/test_pont_ocr_campagne_brut.py 2>&1 | tail -3; echo \"pont:$?\"\npython3 tools/tests/test_ocr_brut_diagnostic.py 2>&1 | tail -3; echo \"diag:$?\"\npython3 -m pytest tools/tests/test_n4_multiseed.py -q 2>&1 | tail -4; echo \"multi:$?\"\nbash tools/porte-tablea … [408 caractères tronqués]`
+
+  ```
+Ran 3 tests in 0.147s
+
+OK
+pont:0
+Ran 9 tests in 0.664s
+
+OK
+diag:0
+.........                                                                [100%]
+9 passed in 1.79s
+multi:0
+  ✅ 2456 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6750 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+tab:0
+  journal · 76 jour(s) · 464 session(s) · 4799 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ plans cohérents
+  revue de documentation · 1160 fiche(s) · 1638 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la vague 5 (N4.15, pont brut, diagnostic OCR, correctif A6.2)
+
+- **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 5 — N4.15 multi-seed 75,00/80 ±2,55, pont OCR brut 0,4753 vs 0,1520, OCR_VIDE diagnostiqué PDF vectoriel (N6.7 clos), correctif seuil relatif A6.2 ; 1 160 fiches / 1 638 JSON\" | tail -6; … [142 caractères tronqués]`

@@ -23,7 +23,7 @@
   ÷51,2 vs dense → porte ÷10 vs top-2 atteinte localement sur l'anglais** (marge qualité 0,43 %, IC95 ΔNLL
   inclut 0 ; int6 G=64 946 320 manque la cible de 6,50 bits/param). **Négatif robustesse** : le
   corpus français échoue la qualité (+1,64 %, PPL 3,9899 > 3,9647) et le seed 7 reproduit
-  l'identique (graine inopérante). Restent : calibration/QAT, latence, seuil relatif du CLI et
+  l'identique (graine inopérante). Restent : calibration/QAT, latence, seuil relatif du CLI corrigé le 18/12 et
   transposition au 30B. Mesures :
   [`routage`](../../reports/rapport-a6.2-routage-appris.md) · [`quant`](../../reports/rapport-a6.2-flux-quant.md) · [`int6/int4`](../../reports/rapport-a6.2-flux-int6.md).
 - **A3.4 — Colab bloqué** par l'absence de compte/runtime ; **A8.3** reste opt-in (défaut non
@@ -41,13 +41,13 @@
   passe A, B échoue ; 34 M RoPE rechargé en confirmation : refusé R2 0,0920, verdict inchangé) ([repin](../../reports/rapport-porte-n2-repin.md) ·
   [v4](../../reports/palier1-critere-v4.md)).
 - **N4** : split par donnée à 8 règles couvertes **73/80 exact (91,25 %)** (N4.11 ; robuste :
-  34 M 66/80, 1 200 pas 70/80, N4.12) ; mais **règle inédite zéro-shot 0/20 / 0/98** (N4.10) et
+  34 M 66/80, 1 200 pas 70/80, N4.12 ; 5 seeds moyenne **75,00/80 ± 2,55**, N4.15) ; mais **règle inédite zéro-shot 0/20 / 0/98** (N4.10) et
   fragilité aux diacritiques (7/7 échecs accentués) ; **N4.6** 0/4 tenus hors échantillon.
 - **N6.6f** : preuve Python+Rust 42/42 faite ; v14 **non intégré** — pièces 1–2 mesurées
   (checkpoint MLP torch sérialisé/rejoué, sous le lexique 0,0209 vs 0,0262 ; adaptateur
   fins-de-mots 150 vs 146 tokens, 4 en trop, 1,351 %), pièces 1–3 livrées + proxy pièce 4 (3 articles, 53 paires, corr. centrée 0,0745, MRR 0,1262,
   chef sous le lexique, non intégré) ; restent rôles/tokenisation, kind `v14`, golden/parité et
-  intégration ; **N6.7** OCR FR 0,477 mesuré, texte brut **campagne 75/76** stocké (1 refus `OCR_VIDE`, 1 230 pages, 2,65 M car.) ; reste à statuer sur `4167db004ad76d13` (40 p., OCR quasi vide) ; **N6.3** signature V14 multilingue à faire.
+  intégration ; **N6.7 clos** : OCR FR 0,477, pont sur 75 textes bruts 0,4753 vs 0,1520, campagne brute 75/76 stockée ; refus `OCR_VIDE` `4167db004ad76d13` diagnostiqué PDF vectoriel sans texte (3 689 p., 27×27 pt, 0 police/texte) et classé non textuel. **N6.3** signature V14 multilingue à faire.
 - **N5 gelé** (échelle 50–100 M) jusqu'au verdict de R11 ; négatif de mémoire à 8 pas acquis.
 
 ## 3. Intelligence et lecteur (B, R)

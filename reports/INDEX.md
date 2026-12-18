@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1154 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1157 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -576,6 +576,7 @@
 | [rapport-n4-12-robustesse.md](rapport-n4-12-robustesse.md) | N4.12 — Robustesse de N4.11 : capacité 34 M et stabilité 142 M à 1 200 pas |
 | [rapport-n4-13-diacritiques.md](rapport-n4-13-diacritiques.md) | N4.13 — 30 mots accentués ajoutés au train N4.11 : 78/80 exact (97,50 %) sur E80 |
 | [rapport-n4-14-seed2.md](rapport-n4-14-seed2.md) | N4.14 — Stabilité au second seed (seed=2) du train N4.13 |
+| [rapport-n4-15-multiseed.md](rapport-n4-15-multiseed.md) | N4.15 — Stabilité multi-seed (5 seeds) de N4.13/N4.14 |
 | [rapport-n4-9-regles-analogues.md](rapport-n4-9-regles-analogues.md) | N4.9 — règles analogues : **9/20 exact sur règles inédites** (0/10 crochets, 9/10 trois_fois) contre 0/20 avant ; N4.10 analogie de casse : **0/20** (négatif) |
 | [rapport-n4-9-terminateur.md](rapport-n4-9-terminateur.md) | N4.9 — l'arrêt s'apprend : jeton de fin `\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20 |
 | [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
@@ -584,6 +585,8 @@
 | [rapport-n6-7-ocr-brut-campagne.md](rapport-n6-7-ocr-brut-campagne.md) | Campagne OCR brut N6.7 — 76 contenus uniques `fra` : 75/76 ok, 1 refus nommé `OCR_VIDE` |
 | [rapport-n6-7-ocr-brut.md](rapport-n6-7-ocr-brut.md) | OCR brut de l'échantillon N6.7 — 3 documents fra, 9 pages (limite « texte brut non stocké ») |
 | [rapport-n6-7-ocr-fr.md](rapport-n6-7-ocr-fr.md) | Le pont dhātu × V14 sur les textes OCR français — mesuré sur les termes de la campagne et sur les OCR bruts CEGEP (N6.7) |
+| [rapport-n6-7-ocr-vide-diagnostic.md](rapport-n6-7-ocr-vide-diagnostic.md) | Diagnostic N6.7 du refus `OCR_VIDE` — id `4167db004ad76d13` : PDF vectoriel sans texte, refus confirmé |
+| [rapport-n6-7-pont-campagne-brut.md](rapport-n6-7-pont-campagne-brut.md) | Pont dhātu × V14 sur les 75 textes OCR bruts de la campagne — 0,4753 contre 0,1520 (N6.7) |
 | [rapport-natif-exploitable.md](rapport-natif-exploitable.md) | Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11) |
 | [rapport-natif-listes-12m.md](rapport-natif-listes-12m.md) | Natif — le préfixe imposé gagne à l'échelle (2,3409 contre 2,3576 après coup et 2,3963 au hasard), mais 10 % de FFN coûte +10,8 % de bpb ; le format ne paie qu'en dessous de ~11 Mo |
 | [rapport-natif-numpy.md](rapport-natif-numpy.md) | L'inférence numpy du natif — 4/4 de parité, sans torch |

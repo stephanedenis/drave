@@ -509,7 +509,7 @@ def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
         ppl_val = r["perplexite"]
         ecart_rel = (round((float(ppl_val) - ref_ppl) / ref_ppl, 6)
                      if ppl_val is not None and ref_ppl > 0 else None)
-        qualite = bool(ppl_val is not None and float(ppl_val) <= SEUIL_PPL + 1e-9)
+        qualite = bool(ppl_val is not None and float(ppl_val) <= seuil_ppl_mesure + 1e-9)
         flux = int(fx["octets_experts_par_jeton"])
         ratio_top2 = round(float(flux_top2_f32) / float(flux), 4)
         ratio_dense = round(float(flux_dense_f32) / float(flux), 4)
@@ -568,7 +568,7 @@ def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
         rb = resultats[meilleur_porte]
         note = (
             "÷10 vs top-2 f32 ATTEINTE par " + str(meilleur_porte)
-            + f" : PPL {rb['perplexite_test']} <= {SEUIL_PPL} et flux "
+            + f" : PPL {rb['perplexite_test']} <= {seuil_ppl_mesure} et flux "
             + f"{rb['octets_experts_par_jeton']} <= {FLUX_SEUIL_DIV10_TOP2} "
             + f"(÷{rb['reduction_flux_vs_top2_f32']} vs top-2, "
             + f"÷{rb['reduction_flux_vs_dense_f32']} vs dense)."
@@ -579,18 +579,18 @@ def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
             rq = resultats[meilleur_qualite]
             parts.append(
                 f"meilleur candidat qualité ({meilleur_qualite}) : PPL {rq['perplexite_test']} "
-                f"<= {SEUIL_PPL} mais flux {rq['octets_experts_par_jeton']} > "
+                f"<= {seuil_ppl_mesure} mais flux {rq['octets_experts_par_jeton']} > "
                 f"{FLUX_SEUIL_DIV10_TOP2} (÷{rq['reduction_flux_vs_top2_f32']} vs top-2)"
             )
         else:
-            parts.append(f"aucun candidat avec PPL <= {SEUIL_PPL}")
+            parts.append(f"aucun candidat avec PPL <= {seuil_ppl_mesure}")
         if meilleur_flux:
             rf = resultats[meilleur_flux]
             parts.append(
                 f"candidat sous le seuil de flux ({meilleur_flux}) : flux "
                 f"{rf['octets_experts_par_jeton']} <= {FLUX_SEUIL_DIV10_TOP2} "
                 f"(÷{rf['reduction_flux_vs_top2_f32']} vs top-2) mais PPL "
-                f"{rf['perplexite_test']} > {SEUIL_PPL}"
+                f"{rf['perplexite_test']} > {seuil_ppl_mesure}"
             )
         else:
             parts.append(f"aucun candidat avec flux <= {FLUX_SEUIL_DIV10_TOP2}")
@@ -598,8 +598,8 @@ def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
     verdict = {
         "reference_qualite": ref_nom,
         "perplexite_reference_f32": ref_ppl,
-        "seuil_qualite_ppl": SEUIL_PPL,
-        "seuil_qualite_formule": "PPL_test <= 1.01 * 32.2952 = 32.618152",
+        "seuil_qualite_ppl": seuil_ppl_mesure,
+        "seuil_qualite_formule": f"PPL_test <= 1.01 * {ref_ppl} = {seuil_ppl_mesure}",
         "seuil_qualite_ppl_mesure": seuil_ppl_mesure,
         "seuil_reduction_div10": 10.0,
         "reference_cout_top2_f32_par_jeton": flux_top2_f32,
@@ -621,8 +621,8 @@ def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
     # --- contrôles négatifs et refus ---
     ppl_int2 = resultats["int2_g32_appris_top1"]["perplexite_test"]
     ppl_rand = resultats["poids_aleatoires_appris_top1"]["perplexite_test"]
-    chute_int2 = bool(ppl_int2 is not None and float(ppl_int2) > SEUIL_PPL)
-    chute_rand = bool(ppl_rand is not None and float(ppl_rand) > SEUIL_PPL)
+    chute_int2 = bool(ppl_int2 is not None and float(ppl_int2) > seuil_ppl_mesure)
+    chute_rand = bool(ppl_rand is not None and float(ppl_rand) > seuil_ppl_mesure)
     refus: dict[str, Any] = {}
 
     def _tenter_refus(nom_refus: str, fn: Callable[[], Any]) -> None:
@@ -726,14 +726,14 @@ def mesurer(modele_chemin: pathlib.Path = MODELE_DEFAUT,
             "delta_nll_vs_controle_f32_appris_top1":
                 resultats["int2_g32_appris_top1"]["delta_nll_vs_controle_f32_appris_top1"],
             "chute_confirmee": chute_int2,
-            "critere": f"PPL_int2 > {SEUIL_PPL} (1,01 × 32,2952)",
+            "critere": f"PPL_int2 > {seuil_ppl_mesure} (1,01 × {ref_ppl})",
         },
         "poids_aleatoires": {
             "perplexite_test": ppl_rand,
             "delta_nll_vs_controle_f32_appris_top1":
                 resultats["poids_aleatoires_appris_top1"]["delta_nll_vs_controle_f32_appris_top1"],
             "chute_confirmee": chute_rand,
-            "critere": f"PPL_poids_aleatoires > {SEUIL_PPL} (1,01 × 32,2952)",
+            "critere": f"PPL_poids_aleatoires > {seuil_ppl_mesure} (1,01 × {ref_ppl})",
         },
         "refus": refus,
         "refus_tous_nommes": bool(

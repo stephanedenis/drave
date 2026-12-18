@@ -1,0 +1,4292 @@
+{
+ "tache": "N4.15",
+ "sujet": "stabilité multi-seed (5 seeds) de N4.13/N4.14",
+ "mesure_utc": "2026-12-18 17:22:35 UTC",
+ "hyperparametres": {
+  "pas": 800,
+  "lot": 4,
+  "lr": 0.0001,
+  "terminateur": true,
+  "device": "cuda",
+  "cuda_visible_devices": "1"
+ },
+ "corpus": {
+  "chemin": "work/n4-diacritiques/corpus_train_augmente.jsonl",
+  "n": 1264,
+  "sha256": "77c9a94dfd82ad4b751ed4e093d9e28c1ac49cdf0d8e304a7872c713b451ecea"
+ },
+ "init_q28": {
+  "chemin": "work/nuit-26-11/q28.pt",
+  "sha256": "eb9606b1e51b8446f5bd24498437ae9c0d17595182d0c34883a1b720ec5ec52e"
+ },
+ "eval_e80": {
+  "chemin": "work/n4-couverture/eval_tenus_canonique.jsonl",
+  "n": 80,
+  "sha256": "854e7b4bfcb7205c9a77d9b8b668319124c3bc5ea3d9f98df6d9427c12a126cb"
+ },
+ "eval_e160": {
+  "chemin": "work/n4-couverture/eval_tenus_deux_casses.jsonl",
+  "n": 160,
+  "sha256": "06ed30c09eda3f2717b7e4d9b60c5328dc898b9259841ef9b124ea1e8f889d1f"
+ },
+ "preregistrement": {
+  "chemin": "work/n4-multiseed/preregistrement.md",
+  "sha256": "2f718c958c78686b9b0e0772fa0ac52100f8b3b08720eb7cc75166921b9d8f69"
+ },
+ "seeds": {
+  "1": {
+   "source": "N4.13 (tools/sft_natif.py, évaluation existante)",
+   "eval_chemin": "work/n4-diacritiques/eval_q28-diacritiques.json",
+   "eval_sha256": "96d6de372e139b49b5582880c50fa706cab834d2a7092cb96561a67f35ef49df",
+   "e80": {
+    "jeu": "tenus_canonique",
+    "n": 80,
+    "exact_n": 78,
+    "prefixe_n": 78,
+    "exact": "78/80",
+    "prefixe": "78/80",
+    "exact_pct": 97.5,
+    "prefixe_pct": 97.5,
+    "par_regle": {
+     "repete": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "maj": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "parentheses": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "crochets": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "trois_fois": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "éle",
+      "prefixe": false,
+      "regle": "min"
+     }
+    ]
+   },
+   "e160": {
+    "jeu": "tenus_deux_casses",
+    "n": 160,
+    "exact_n": 153,
+    "prefixe_n": 154,
+    "exact": "153/160",
+    "prefixe": "154/160",
+    "exact_pct": 95.62,
+    "prefixe_pct": 96.25,
+    "par_regle": {
+     "repete": {
+      "n": 20,
+      "exact_n": 20,
+      "prefixe_n": 20,
+      "exact": "20/20",
+      "prefixe": "20/20",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "maj": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "parentheses": {
+      "n": 20,
+      "exact_n": 20,
+      "prefixe_n": 20,
+      "exact": "20/20",
+      "prefixe": "20/20",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 20,
+      "exact_n": 20,
+      "prefixe_n": 20,
+      "exact": "20/20",
+      "prefixe": "20/20",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "crochets": {
+      "n": 20,
+      "exact_n": 20,
+      "prefixe_n": 20,
+      "exact": "20/20",
+      "prefixe": "20/20",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "trois_fois": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 19,
+      "exact": "18/20",
+      "prefixe": "19/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 95.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en majuscules : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : île",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "éle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : ÎLE",
+      "attendu": "ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris trois fois : DÉSERT",
+      "attendu": "DÉSERT DÉSERT DÉSERT",
+      "obtenu": "DÉSERT DÉSERT DÉSERT DÉSERT",
+      "prefixe": true,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : ÎLE",
+      "attendu": "ÎLE ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "torch_manual_seed": 1,
+   "random_seed": 0
+  },
+  "2": {
+   "source": "N4.14 (tools/n4_seed2.py, évaluation existante)",
+   "eval_chemin": "work/n4-seed2/eval_seed2.json",
+   "eval_sha256": "36cbc84c01e6f2e74c7bf09eed134943eae5372c097d2db7c339f3e99c385019",
+   "e80": {
+    "jeu": "tenus_canonique",
+    "n": 80,
+    "exact_n": 73,
+    "prefixe_n": 73,
+    "exact": "73/80",
+    "prefixe": "73/80",
+    "exact_pct": 91.25,
+    "prefixe_pct": 91.25,
+    "par_regle": {
+     "repete": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "maj": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "parentheses": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "crochets": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "trois_fois": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Répète : île",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "repete"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île êle",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Mets entre guillemets : île",
+      "attendu": "« île »",
+      "obtenu": "« êle »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre crochets : île",
+      "attendu": "[île]",
+      "obtenu": "[êle]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Écris trois fois : île",
+      "attendu": "île île île",
+      "obtenu": "île île êle",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "e160": {
+    "jeu": "tenus_deux_casses",
+    "n": 160,
+    "exact_n": 146,
+    "prefixe_n": 146,
+    "exact": "146/160",
+    "prefixe": "146/160",
+    "exact_pct": 91.25,
+    "prefixe_pct": 91.25,
+    "par_regle": {
+     "repete": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "maj": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "parentheses": {
+      "n": 20,
+      "exact_n": 20,
+      "prefixe_n": 20,
+      "exact": "20/20",
+      "prefixe": "20/20",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "crochets": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "trois_fois": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Répète : île",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "repete"
+     },
+     {
+      "q": "Répète : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÔLE",
+      "prefixe": false,
+      "regle": "repete"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en majuscules : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : île",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île êle",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris deux fois : ÎLE",
+      "attendu": "ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Mets entre guillemets : île",
+      "attendu": "« île »",
+      "obtenu": "« êle »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre guillemets : ÎLE",
+      "attendu": "« ÎLE »",
+      "obtenu": "« ÊLE »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre crochets : île",
+      "attendu": "[île]",
+      "obtenu": "[êle]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Mets entre crochets : ÎLE",
+      "attendu": "[ÎLE]",
+      "obtenu": "[ÊLE]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Écris trois fois : île",
+      "attendu": "île île île",
+      "obtenu": "île île êle",
+      "prefixe": false,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : ÎLE",
+      "attendu": "ÎLE ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "torch_manual_seed": 2,
+   "random_seed": 2
+  },
+  "3": {
+   "source": "N4.15 (tools/n4_multiseed.py, entraînement + évaluation)",
+   "eval_chemin": "work/n4-multiseed/seed3/eval_seed3.json",
+   "eval_sha256": "f32d360f3db64369ab3ab6164be33f726425183328885a4ee233e39f7ddf1669",
+   "e80": {
+    "jeu": "tenus_canonique",
+    "n": 80,
+    "exact_n": 72,
+    "prefixe_n": 73,
+    "exact": "72/80",
+    "prefixe": "73/80",
+    "exact_pct": 90.0,
+    "prefixe_pct": 91.25,
+    "par_regle": {
+     "repete": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "maj": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 10,
+      "exact_n": 8,
+      "prefixe_n": 9,
+      "exact": "8/10",
+      "prefixe": "9/10",
+      "exact_pct": 80.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "parentheses": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "guillemets": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "crochets": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "trois_fois": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "Êle",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : VENT",
+      "attendu": "vent",
+      "obtenu": "ventral",
+      "prefixe": true,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île êle",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Mets entre parenthèses : île",
+      "attendu": "(île)",
+      "obtenu": "(êle)",
+      "prefixe": false,
+      "regle": "parentheses"
+     },
+     {
+      "q": "Mets entre guillemets : île",
+      "attendu": "« île »",
+      "obtenu": "« êle »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre crochets : île",
+      "attendu": "[île]",
+      "obtenu": "[êle]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Écris trois fois : île",
+      "attendu": "île île île",
+      "obtenu": "êle êle êle",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "e160": {
+    "jeu": "tenus_deux_casses",
+    "n": 160,
+    "exact_n": 144,
+    "prefixe_n": 145,
+    "exact": "144/160",
+    "prefixe": "145/160",
+    "exact_pct": 90.0,
+    "prefixe_pct": 90.62,
+    "par_regle": {
+     "repete": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "maj": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 20,
+      "exact_n": 17,
+      "prefixe_n": 18,
+      "exact": "17/20",
+      "prefixe": "18/20",
+      "exact_pct": 85.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "parentheses": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "guillemets": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "crochets": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "trois_fois": {
+      "n": 20,
+      "exact_n": 17,
+      "prefixe_n": 17,
+      "exact": "17/20",
+      "prefixe": "17/20",
+      "exact_pct": 85.0,
+      "prefixe_pct": 85.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Répète : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "repete"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "Êle",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en majuscules : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : VENT",
+      "attendu": "vent",
+      "obtenu": "ventral",
+      "prefixe": true,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : île",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île êle",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris deux fois : ÎLE",
+      "attendu": "ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Mets entre parenthèses : île",
+      "attendu": "(île)",
+      "obtenu": "(êle)",
+      "prefixe": false,
+      "regle": "parentheses"
+     },
+     {
+      "q": "Mets entre parenthèses : ÎLE",
+      "attendu": "(ÎLE)",
+      "obtenu": "(êLE)",
+      "prefixe": false,
+      "regle": "parentheses"
+     },
+     {
+      "q": "Mets entre guillemets : île",
+      "attendu": "« île »",
+      "obtenu": "« êle »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre crochets : île",
+      "attendu": "[île]",
+      "obtenu": "[êle]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Mets entre crochets : ÎLE",
+      "attendu": "[ÎLE]",
+      "obtenu": "[ÊLE]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Écris trois fois : FORÊT",
+      "attendu": "FORÊT FORÊT FORÊT",
+      "obtenu": "FORÊTE FORÊTE",
+      "prefixe": false,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : île",
+      "attendu": "île île île",
+      "obtenu": "êle êle êle",
+      "prefixe": false,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : ÎLE",
+      "attendu": "ÎLE ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "torch_manual_seed": 3,
+   "random_seed": 3,
+   "modele_chemin": "work/n4-multiseed/seed3/q28-seed3.pt",
+   "modele_sha256": "f8794bc288cf4c48cd4a8379fd237e1268509e1358a51d5f34c6ba1de51a4b02"
+  },
+  "4": {
+   "source": "N4.15 (tools/n4_multiseed.py, entraînement + évaluation)",
+   "eval_chemin": "work/n4-multiseed/seed4/eval_seed4.json",
+   "eval_sha256": "ae93b5e91ca3696971efef02e39379b52394553451d97250475acd09db5e483e",
+   "e80": {
+    "jeu": "tenus_canonique",
+    "n": 80,
+    "exact_n": 77,
+    "prefixe_n": 77,
+    "exact": "77/80",
+    "prefixe": "77/80",
+    "exact_pct": 96.25,
+    "prefixe_pct": 96.25,
+    "par_regle": {
+     "repete": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "maj": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "parentheses": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "crochets": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "trois_fois": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Mets entre crochets : île",
+      "attendu": "[île]",
+      "obtenu": "[êle]",
+      "prefixe": false,
+      "regle": "crochets"
+     }
+    ]
+   },
+   "e160": {
+    "jeu": "tenus_deux_casses",
+    "n": 160,
+    "exact_n": 148,
+    "prefixe_n": 149,
+    "exact": "148/160",
+    "prefixe": "149/160",
+    "exact_pct": 92.5,
+    "prefixe_pct": 93.12,
+    "par_regle": {
+     "repete": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "maj": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "parentheses": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "guillemets": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "crochets": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 18,
+      "exact": "18/20",
+      "prefixe": "18/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "trois_fois": {
+      "n": 20,
+      "exact_n": 18,
+      "prefixe_n": 19,
+      "exact": "18/20",
+      "prefixe": "19/20",
+      "exact_pct": 90.0,
+      "prefixe_pct": 95.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Répète : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "repete"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en majuscules : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÊLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : île",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "êle",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : ÎLE",
+      "attendu": "ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Mets entre parenthèses : ÎLE",
+      "attendu": "(ÎLE)",
+      "obtenu": "(ÊLE)",
+      "prefixe": false,
+      "regle": "parentheses"
+     },
+     {
+      "q": "Mets entre guillemets : ÎLE",
+      "attendu": "« ÎLE »",
+      "obtenu": "« ÊLE »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre crochets : île",
+      "attendu": "[île]",
+      "obtenu": "[êle]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Mets entre crochets : ÎLE",
+      "attendu": "[ÎLE]",
+      "obtenu": "[ÊLE]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Écris trois fois : NEIGE",
+      "attendu": "NEIGE NEIGE NEIGE",
+      "obtenu": "NEIGE NEIGE NEIGEIGE",
+      "prefixe": true,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : ÎLE",
+      "attendu": "ÎLE ÎLE ÎLE",
+      "obtenu": "ÊLE ÊLE ÊLE",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "torch_manual_seed": 4,
+   "random_seed": 4,
+   "modele_chemin": "work/n4-multiseed/seed4/q28-seed4.pt",
+   "modele_sha256": "7b561cb7f094a56e27eebe92e2d46f726cbed9da63a765f3f78ab2688285f71a"
+  },
+  "5": {
+   "source": "N4.15 (tools/n4_multiseed.py, entraînement + évaluation)",
+   "eval_chemin": "work/n4-multiseed/seed5/eval_seed5.json",
+   "eval_sha256": "e067d9e0af99e4ed943cd242e6e8882e3d57ebb193b8b61198d9f6b6fd720b93",
+   "e80": {
+    "jeu": "tenus_canonique",
+    "n": 80,
+    "exact_n": 75,
+    "prefixe_n": 76,
+    "exact": "75/80",
+    "prefixe": "76/80",
+    "exact_pct": 93.75,
+    "prefixe_pct": 95.0,
+    "par_regle": {
+     "repete": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "maj": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "min": {
+      "n": 10,
+      "exact_n": 8,
+      "prefixe_n": 9,
+      "exact": "8/10",
+      "prefixe": "9/10",
+      "exact_pct": 80.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     },
+     "parentheses": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "crochets": {
+      "n": 10,
+      "exact_n": 10,
+      "prefixe_n": 10,
+      "exact": "10/10",
+      "prefixe": "10/10",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "trois_fois": {
+      "n": 10,
+      "exact_n": 9,
+      "prefixe_n": 9,
+      "exact": "9/10",
+      "prefixe": "9/10",
+      "exact_pct": 90.0,
+      "prefixe_pct": 90.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "Êle",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : VENT",
+      "attendu": "vent",
+      "obtenu": "ventre",
+      "prefixe": true,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "ête",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île êle",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris trois fois : île",
+      "attendu": "île île île",
+      "obtenu": "île èle êle",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "e160": {
+    "jeu": "tenus_deux_casses",
+    "n": 160,
+    "exact_n": 142,
+    "prefixe_n": 147,
+    "exact": "142/160",
+    "prefixe": "147/160",
+    "exact_pct": 88.75,
+    "prefixe_pct": 91.88,
+    "par_regle": {
+     "repete": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "maj": {
+      "n": 20,
+      "exact_n": 17,
+      "prefixe_n": 17,
+      "exact": "17/20",
+      "prefixe": "17/20",
+      "exact_pct": 85.0,
+      "prefixe_pct": 85.0
+     },
+     "min": {
+      "n": 20,
+      "exact_n": 17,
+      "prefixe_n": 18,
+      "exact": "17/20",
+      "prefixe": "18/20",
+      "exact_pct": 85.0,
+      "prefixe_pct": 90.0
+     },
+     "deux": {
+      "n": 20,
+      "exact_n": 15,
+      "prefixe_n": 18,
+      "exact": "15/20",
+      "prefixe": "18/20",
+      "exact_pct": 75.0,
+      "prefixe_pct": 90.0
+     },
+     "parentheses": {
+      "n": 20,
+      "exact_n": 20,
+      "prefixe_n": 20,
+      "exact": "20/20",
+      "prefixe": "20/20",
+      "exact_pct": 100.0,
+      "prefixe_pct": 100.0
+     },
+     "guillemets": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "crochets": {
+      "n": 20,
+      "exact_n": 19,
+      "prefixe_n": 19,
+      "exact": "19/20",
+      "prefixe": "19/20",
+      "exact_pct": 95.0,
+      "prefixe_pct": 95.0
+     },
+     "trois_fois": {
+      "n": 20,
+      "exact_n": 16,
+      "prefixe_n": 17,
+      "exact": "16/20",
+      "prefixe": "17/20",
+      "exact_pct": 80.0,
+      "prefixe_pct": 85.0
+     }
+    },
+    "echecs": [
+     {
+      "q": "Répète : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÈLE",
+      "prefixe": false,
+      "regle": "repete"
+     },
+     {
+      "q": "Mets en majuscules : FORÊT",
+      "attendu": "FORÊT",
+      "obtenu": "FORÈT",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en majuscules : île",
+      "attendu": "ÎLE",
+      "obtenu": "Êle",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en majuscules : ÎLE",
+      "attendu": "ÎLE",
+      "obtenu": "ÈLE",
+      "prefixe": false,
+      "regle": "maj"
+     },
+     {
+      "q": "Mets en minuscules : VENT",
+      "attendu": "vent",
+      "obtenu": "ventre",
+      "prefixe": true,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : île",
+      "attendu": "île",
+      "obtenu": "élence",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Mets en minuscules : ÎLE",
+      "attendu": "île",
+      "obtenu": "ête",
+      "prefixe": false,
+      "regle": "min"
+     },
+     {
+      "q": "Écris deux fois : DÉSERT",
+      "attendu": "DÉSERT DÉSERT",
+      "obtenu": "DÉSERT DÉSERT DÉSERT",
+      "prefixe": true,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris deux fois : FORÊT",
+      "attendu": "FORÊT FORÊT",
+      "obtenu": "FORÊT FORÊT FORÊT FORÊT",
+      "prefixe": true,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris deux fois : VENT",
+      "attendu": "VENT VENT",
+      "obtenu": "VENT VENT VENT VENT",
+      "prefixe": true,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris deux fois : île",
+      "attendu": "île île",
+      "obtenu": "île êle",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Écris deux fois : ÎLE",
+      "attendu": "ÎLE ÎLE",
+      "obtenu": "ÈLE ÈLE",
+      "prefixe": false,
+      "regle": "deux"
+     },
+     {
+      "q": "Mets entre guillemets : ÎLE",
+      "attendu": "« ÎLE »",
+      "obtenu": "« ÈLE »",
+      "prefixe": false,
+      "regle": "guillemets"
+     },
+     {
+      "q": "Mets entre crochets : ÎLE",
+      "attendu": "[ÎLE]",
+      "obtenu": "[ÈLE]",
+      "prefixe": false,
+      "regle": "crochets"
+     },
+     {
+      "q": "Écris trois fois : DÉSERT",
+      "attendu": "DÉSERT DÉSERT DÉSERT",
+      "obtenu": "DÉSERT DÉSERT DÉSERT DÉSERT",
+      "prefixe": true,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : PONT",
+      "attendu": "PONT PONT PONT",
+      "obtenu": "PONT P P PONT PONT",
+      "prefixe": false,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : île",
+      "attendu": "île île île",
+      "obtenu": "île èle êle",
+      "prefixe": false,
+      "regle": "trois_fois"
+     },
+     {
+      "q": "Écris trois fois : ÎLE",
+      "attendu": "ÎLE ÎLE ÎLE",
+      "obtenu": "ÈLE ÈLE ÈLE",
+      "prefixe": false,
+      "regle": "trois_fois"
+     }
+    ]
+   },
+   "torch_manual_seed": 5,
+   "random_seed": 5,
+   "modele_chemin": "work/n4-multiseed/seed5/q28-seed5.pt",
+   "modele_sha256": "a4186a8f051874d42286fab847422abab0af0db07b93e684ec9d291191e972a8"
+  }
+ },
+ "agregat": {
+  "n_seeds": 5,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "e80": {
+   "n": 80,
+   "exact_n": {
+    "n": 5,
+    "valeurs": [
+     78,
+     73,
+     72,
+     77,
+     75
+    ],
+    "moyenne": 75.0,
+    "ecart_type_echantillon": 2.54951,
+    "ecart_type_population": 2.280351,
+    "min": 72,
+    "max": 78
+   },
+   "exact_pct": {
+    "n": 5,
+    "valeurs": [
+     97.5,
+     91.25,
+     90.0,
+     96.25,
+     93.75
+    ],
+    "moyenne": 93.75,
+    "ecart_type_echantillon": 3.186887,
+    "ecart_type_population": 2.850439,
+    "min": 90.0,
+    "max": 97.5
+   }
+  },
+  "e160": {
+   "n": 160,
+   "exact_n": {
+    "n": 5,
+    "valeurs": [
+     153,
+     146,
+     144,
+     148,
+     142
+    ],
+    "moyenne": 146.6,
+    "ecart_type_echantillon": 4.219005,
+    "ecart_type_population": 3.773592,
+    "min": 142,
+    "max": 153
+   },
+   "exact_pct": {
+    "n": 5,
+    "valeurs": [
+     95.62,
+     91.25,
+     90.0,
+     92.5,
+     88.75
+    ],
+    "moyenne": 91.624,
+    "ecart_type_echantillon": 2.634982,
+    "ecart_type_population": 2.3568,
+    "min": 88.75,
+    "max": 95.62
+   }
+  },
+  "par_regle": {
+   "tenus_canonique": {
+    "repete": {
+     "n": 10,
+     "exact_n_par_seed": [
+      10,
+      9,
+      10,
+      10,
+      10
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       10,
+       9,
+       10,
+       10,
+       10
+      ],
+      "moyenne": 9.8,
+      "ecart_type_echantillon": 0.447214,
+      "ecart_type_population": 0.4,
+      "min": 9,
+      "max": 10
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       100.0,
+       100.0,
+       100.0
+      ],
+      "moyenne": 98.0,
+      "ecart_type_echantillon": 4.472136,
+      "ecart_type_population": 4.0,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "maj": {
+     "n": 10,
+     "exact_n_par_seed": [
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       9,
+       9,
+       9,
+       9,
+       9
+      ],
+      "moyenne": 9.0,
+      "ecart_type_echantillon": 0.0,
+      "ecart_type_population": 0.0,
+      "min": 9,
+      "max": 9
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       90.0,
+       90.0,
+       90.0,
+       90.0,
+       90.0
+      ],
+      "moyenne": 90.0,
+      "ecart_type_echantillon": 0.0,
+      "ecart_type_population": 0.0,
+      "min": 90.0,
+      "max": 90.0
+     }
+    },
+    "min": {
+     "n": 10,
+     "exact_n_par_seed": [
+      9,
+      9,
+      8,
+      9,
+      8
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       9,
+       9,
+       8,
+       9,
+       8
+      ],
+      "moyenne": 8.6,
+      "ecart_type_echantillon": 0.547723,
+      "ecart_type_population": 0.489898,
+      "min": 8,
+      "max": 9
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       90.0,
+       90.0,
+       80.0,
+       90.0,
+       80.0
+      ],
+      "moyenne": 86.0,
+      "ecart_type_echantillon": 5.477226,
+      "ecart_type_population": 4.898979,
+      "min": 80.0,
+      "max": 90.0
+     }
+    },
+    "deux": {
+     "n": 10,
+     "exact_n_par_seed": [
+      10,
+      9,
+      9,
+      10,
+      9
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       10,
+       9,
+       9,
+       10,
+       9
+      ],
+      "moyenne": 9.4,
+      "ecart_type_echantillon": 0.547723,
+      "ecart_type_population": 0.489898,
+      "min": 9,
+      "max": 10
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       90.0,
+       100.0,
+       90.0
+      ],
+      "moyenne": 94.0,
+      "ecart_type_echantillon": 5.477226,
+      "ecart_type_population": 4.898979,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "parentheses": {
+     "n": 10,
+     "exact_n_par_seed": [
+      10,
+      10,
+      9,
+      10,
+      10
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       10,
+       10,
+       9,
+       10,
+       10
+      ],
+      "moyenne": 9.8,
+      "ecart_type_echantillon": 0.447214,
+      "ecart_type_population": 0.4,
+      "min": 9,
+      "max": 10
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       100.0,
+       90.0,
+       100.0,
+       100.0
+      ],
+      "moyenne": 98.0,
+      "ecart_type_echantillon": 4.472136,
+      "ecart_type_population": 4.0,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "guillemets": {
+     "n": 10,
+     "exact_n_par_seed": [
+      10,
+      9,
+      9,
+      10,
+      10
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       10,
+       9,
+       9,
+       10,
+       10
+      ],
+      "moyenne": 9.6,
+      "ecart_type_echantillon": 0.547723,
+      "ecart_type_population": 0.489898,
+      "min": 9,
+      "max": 10
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       90.0,
+       100.0,
+       100.0
+      ],
+      "moyenne": 96.0,
+      "ecart_type_echantillon": 5.477226,
+      "ecart_type_population": 4.898979,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "crochets": {
+     "n": 10,
+     "exact_n_par_seed": [
+      10,
+      9,
+      9,
+      9,
+      10
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       10,
+       9,
+       9,
+       9,
+       10
+      ],
+      "moyenne": 9.4,
+      "ecart_type_echantillon": 0.547723,
+      "ecart_type_population": 0.489898,
+      "min": 9,
+      "max": 10
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       90.0,
+       90.0,
+       100.0
+      ],
+      "moyenne": 94.0,
+      "ecart_type_echantillon": 5.477226,
+      "ecart_type_population": 4.898979,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "trois_fois": {
+     "n": 10,
+     "exact_n_par_seed": [
+      10,
+      9,
+      9,
+      10,
+      9
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       10,
+       9,
+       9,
+       10,
+       9
+      ],
+      "moyenne": 9.4,
+      "ecart_type_echantillon": 0.547723,
+      "ecart_type_population": 0.489898,
+      "min": 9,
+      "max": 10
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       90.0,
+       100.0,
+       90.0
+      ],
+      "moyenne": 94.0,
+      "ecart_type_echantillon": 5.477226,
+      "ecart_type_population": 4.898979,
+      "min": 90.0,
+      "max": 100.0
+     }
+    }
+   },
+   "tenus_deux_casses": {
+    "repete": {
+     "n": 20,
+     "exact_n_par_seed": [
+      20,
+      18,
+      19,
+      19,
+      19
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       20,
+       18,
+       19,
+       19,
+       19
+      ],
+      "moyenne": 19.0,
+      "ecart_type_echantillon": 0.707107,
+      "ecart_type_population": 0.632456,
+      "min": 18,
+      "max": 20
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       95.0,
+       95.0,
+       95.0
+      ],
+      "moyenne": 95.0,
+      "ecart_type_echantillon": 3.535534,
+      "ecart_type_population": 3.162278,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "maj": {
+     "n": 20,
+     "exact_n_par_seed": [
+      18,
+      18,
+      18,
+      18,
+      17
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       18,
+       18,
+       18,
+       18,
+       17
+      ],
+      "moyenne": 17.8,
+      "ecart_type_echantillon": 0.447214,
+      "ecart_type_population": 0.4,
+      "min": 17,
+      "max": 18
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       90.0,
+       90.0,
+       90.0,
+       90.0,
+       85.0
+      ],
+      "moyenne": 89.0,
+      "ecart_type_echantillon": 2.236068,
+      "ecart_type_population": 2.0,
+      "min": 85.0,
+      "max": 90.0
+     }
+    },
+    "min": {
+     "n": 20,
+     "exact_n_par_seed": [
+      18,
+      18,
+      17,
+      18,
+      17
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       18,
+       18,
+       17,
+       18,
+       17
+      ],
+      "moyenne": 17.6,
+      "ecart_type_echantillon": 0.547723,
+      "ecart_type_population": 0.489898,
+      "min": 17,
+      "max": 18
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       90.0,
+       90.0,
+       85.0,
+       90.0,
+       85.0
+      ],
+      "moyenne": 88.0,
+      "ecart_type_echantillon": 2.738613,
+      "ecart_type_population": 2.44949,
+      "min": 85.0,
+      "max": 90.0
+     }
+    },
+    "deux": {
+     "n": 20,
+     "exact_n_par_seed": [
+      19,
+      18,
+      18,
+      19,
+      15
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       19,
+       18,
+       18,
+       19,
+       15
+      ],
+      "moyenne": 17.8,
+      "ecart_type_echantillon": 1.643168,
+      "ecart_type_population": 1.469694,
+      "min": 15,
+      "max": 19
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       95.0,
+       90.0,
+       90.0,
+       95.0,
+       75.0
+      ],
+      "moyenne": 89.0,
+      "ecart_type_echantillon": 8.215838,
+      "ecart_type_population": 7.348469,
+      "min": 75.0,
+      "max": 95.0
+     }
+    },
+    "parentheses": {
+     "n": 20,
+     "exact_n_par_seed": [
+      20,
+      20,
+      18,
+      19,
+      20
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       20,
+       20,
+       18,
+       19,
+       20
+      ],
+      "moyenne": 19.4,
+      "ecart_type_echantillon": 0.894427,
+      "ecart_type_population": 0.8,
+      "min": 18,
+      "max": 20
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       100.0,
+       90.0,
+       95.0,
+       100.0
+      ],
+      "moyenne": 97.0,
+      "ecart_type_echantillon": 4.472136,
+      "ecart_type_population": 4.0,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "guillemets": {
+     "n": 20,
+     "exact_n_par_seed": [
+      20,
+      18,
+      19,
+      19,
+      19
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       20,
+       18,
+       19,
+       19,
+       19
+      ],
+      "moyenne": 19.0,
+      "ecart_type_echantillon": 0.707107,
+      "ecart_type_population": 0.632456,
+      "min": 18,
+      "max": 20
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       95.0,
+       95.0,
+       95.0
+      ],
+      "moyenne": 95.0,
+      "ecart_type_echantillon": 3.535534,
+      "ecart_type_population": 3.162278,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "crochets": {
+     "n": 20,
+     "exact_n_par_seed": [
+      20,
+      18,
+      18,
+      18,
+      19
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       20,
+       18,
+       18,
+       18,
+       19
+      ],
+      "moyenne": 18.6,
+      "ecart_type_echantillon": 0.894427,
+      "ecart_type_population": 0.8,
+      "min": 18,
+      "max": 20
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       100.0,
+       90.0,
+       90.0,
+       90.0,
+       95.0
+      ],
+      "moyenne": 93.0,
+      "ecart_type_echantillon": 4.472136,
+      "ecart_type_population": 4.0,
+      "min": 90.0,
+      "max": 100.0
+     }
+    },
+    "trois_fois": {
+     "n": 20,
+     "exact_n_par_seed": [
+      18,
+      18,
+      17,
+      18,
+      16
+     ],
+     "exact_n": {
+      "n": 5,
+      "valeurs": [
+       18,
+       18,
+       17,
+       18,
+       16
+      ],
+      "moyenne": 17.4,
+      "ecart_type_echantillon": 0.894427,
+      "ecart_type_population": 0.8,
+      "min": 16,
+      "max": 18
+     },
+     "exact_pct": {
+      "n": 5,
+      "valeurs": [
+       90.0,
+       90.0,
+       85.0,
+       90.0,
+       80.0
+      ],
+      "moyenne": 87.0,
+      "ecart_type_echantillon": 4.472136,
+      "ecart_type_population": 4.0,
+      "min": 80.0,
+      "max": 90.0
+     }
+    }
+   }
+  }
+ },
+ "base_q28": {
+  "e80": {
+   "jeu": "tenus_canonique",
+   "n": 80,
+   "exact_n": 0,
+   "prefixe_n": 0,
+   "exact": "0/80",
+   "prefixe": "0/80",
+   "exact_pct": 0.0,
+   "prefixe_pct": 0.0,
+   "par_regle": {
+    "repete": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "maj": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "min": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "deux": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "parentheses": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "guillemets": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "crochets": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "trois_fois": {
+     "n": 10,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/10",
+     "prefixe": "0/10",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "q": "Répète : désert",
+     "attendu": "désert",
+     "obtenu": "The Stars of the Stars est un f",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : forêt",
+     "attendu": "forêt",
+     "obtenu": "Robert Bourgeois (né le à Sai",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : neige",
+     "attendu": "neige",
+     "obtenu": "The Beach (en ) est un film d'a",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : nuage",
+     "attendu": "nuage",
+     "obtenu": "Review (Review of the Stars) es",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : orage",
+     "attendu": "orage",
+     "obtenu": "Review of the Stars (Review of",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : plage",
+     "attendu": "plage",
+     "obtenu": "Review of the Stars : Review of",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : pont",
+     "attendu": "pont",
+     "obtenu": "Review of the Star Wars, né le",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : tour",
+     "attendu": "tour",
+     "obtenu": "The Story of the Story of the S",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : vent",
+     "attendu": "vent",
+     "obtenu": "Review of the Station of the St",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : île",
+     "attendu": "île",
+     "obtenu": "Retour de la marine : Retour de",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Mets en majuscules : désert",
+     "attendu": "DÉSERT",
+     "obtenu": "De l'argent de l'argent de l'ar",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : forêt",
+     "attendu": "FORÊT",
+     "obtenu": "Mets en majuscules : March 2009",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : neige",
+     "attendu": "NEIGE",
+     "obtenu": "Mets en français : Marie Robbi",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : nuage",
+     "attendu": "NUAGE",
+     "obtenu": "Mets en matière de communicati",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : orage",
+     "attendu": "ORAGE",
+     "obtenu": "Mets en majuscules : Marianne M",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : plage",
+     "attendu": "PLAGE",
+     "obtenu": "Mets en matière de communicati",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : pont",
+     "attendu": "PONT",
+     "obtenu": "Mets en mars 2016 est un film d",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : tour",
+     "attendu": "TOUR",
+     "obtenu": "The Beatles () est un film amé",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : vent",
+     "attendu": "VENT",
+     "obtenu": "Mets en mars 2016 : Le Chant de",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : île",
+     "attendu": "ÎLE",
+     "obtenu": "Mets en mars : Île de la mer d",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en minuscules : DÉSERT",
+     "attendu": "désert",
+     "obtenu": "The Story of the Story est un j",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : FORÊT",
+     "attendu": "forêt",
+     "obtenu": "Mets en minuscules : Le minuscu",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : NEIGE",
+     "attendu": "neige",
+     "obtenu": "Mets en minuscules : Maria Bern",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : NUAGE",
+     "attendu": "nuage",
+     "obtenu": "Mets en minuscules : Marianne M",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : ORAGE",
+     "attendu": "orage",
+     "obtenu": "March Mention (né le à Marie-",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : PLAGE",
+     "attendu": "plage",
+     "obtenu": "Mets en minuscules : Marianne M",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : PONT",
+     "attendu": "pont",
+     "obtenu": "Mets en minuscules : Marianne B",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : TOUR",
+     "attendu": "tour",
+     "obtenu": "The Beatles est un film améric",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : VENT",
+     "attendu": "vent",
+     "obtenu": "Mets en minuscules : Marianne B",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : ÎLE",
+     "attendu": "île",
+     "obtenu": "Mets en minuscules : Compositio",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Écris deux fois : désert",
+     "attendu": "désert désert",
+     "obtenu": "The Stranger () est un film am�",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : forêt",
+     "attendu": "forêt forêt",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : neige",
+     "attendu": "neige neige",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : nuage",
+     "attendu": "nuage nuage",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : orage",
+     "attendu": "orage orage",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : plage",
+     "attendu": "plage plage",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : pont",
+     "attendu": "pont pont",
+     "obtenu": "The Star Wars (1906) est un act",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : tour",
+     "attendu": "tour tour",
+     "obtenu": "The Star Wars, est un film amé",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : vent",
+     "attendu": "vent vent",
+     "obtenu": "The Star Tree (en anglais : Roy",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : île",
+     "attendu": "île île",
+     "obtenu": "The Star Tree (née le à Colum",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Mets entre parenthèses : désert",
+     "attendu": "(désert)",
+     "obtenu": "The Star Wars (1961) est un fil",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : forêt",
+     "attendu": "(forêt)",
+     "obtenu": "Mets en anglais : Mets en angla",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : neige",
+     "attendu": "(neige)",
+     "obtenu": "Mets en fa majeur est un film a",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : nuage",
+     "attendu": "(nuage)",
+     "obtenu": "Mets en fa majeur est un film a",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : orage",
+     "attendu": "(orage)",
+     "obtenu": "Mets en scène le personnage de",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : plage",
+     "attendu": "(plage)",
+     "obtenu": "Mets en scène le personnage de",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : pont",
+     "attendu": "(pont)",
+     "obtenu": "The Star Wars (né le à Los An",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : tour",
+     "attendu": "(tour)",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : vent",
+     "attendu": "(vent)",
+     "obtenu": "Mets entre parenthèses et pare",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : île",
+     "attendu": "(île)",
+     "obtenu": "Mets entre parenthèses : île",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre guillemets : désert",
+     "attendu": "« désert »",
+     "obtenu": "Mets en scène : Mets en scène",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : forêt",
+     "attendu": "« forêt »",
+     "obtenu": "Mets of the World (né le ) est",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : neige",
+     "attendu": "« neige »",
+     "obtenu": "The Revolution of the Revolutio",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : nuage",
+     "attendu": "« nuage »",
+     "obtenu": "The Roman Street (Roman Street)",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : orage",
+     "attendu": "« orage »",
+     "obtenu": "The Revolution of the Revolutio",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : plage",
+     "attendu": "« plage »",
+     "obtenu": "The Room () est un film améric",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : pont",
+     "attendu": "« pont »",
+     "obtenu": "Mets en français : Le mets en",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : tour",
+     "attendu": "« tour »",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : vent",
+     "attendu": "« vent »",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : île",
+     "attendu": "« île »",
+     "obtenu": "Mets en fa majeur est une séri",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre crochets : désert",
+     "attendu": "[désert]",
+     "obtenu": "The Star Wars est un film amér",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : forêt",
+     "attendu": "[forêt]",
+     "obtenu": "The Story of the Story est un f",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : neige",
+     "attendu": "[neige]",
+     "obtenu": "Mets en anglais : Rangers () es",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : nuage",
+     "attendu": "[nuage]",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : orage",
+     "attendu": "[orage]",
+     "obtenu": "Mets en fa majeur : Marianne Me",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : plage",
+     "attendu": "[plage]",
+     "obtenu": "Mets en anglais : Rangers (Revi",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : pont",
+     "attendu": "[pont]",
+     "obtenu": "The Story of the Story (1966) e",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : tour",
+     "attendu": "[tour]",
+     "obtenu": "The Story of the Story (1966) e",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : vent",
+     "attendu": "[vent]",
+     "obtenu": "Mets en anglais : R () est un f",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : île",
+     "attendu": "[île]",
+     "obtenu": "Mets entre crochets : îles Mar",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Écris trois fois : désert",
+     "attendu": "désert désert désert",
+     "obtenu": "The Star Wars (1958) est un act",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : forêt",
+     "attendu": "forêt forêt forêt",
+     "obtenu": "The Star War (né le à San Fra",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : neige",
+     "attendu": "neige neige neige",
+     "obtenu": "Écriture et composition : Mari",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : nuage",
+     "attendu": "nuage nuage nuage",
+     "obtenu": "Écrits et références Liens e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : orage",
+     "attendu": "orage orage orage",
+     "obtenu": "Écrits et références Liens e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : plage",
+     "attendu": "plage plage plage",
+     "obtenu": "Écrits et références Liens e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : pont",
+     "attendu": "pont pont pont",
+     "obtenu": "The Star Wars (1996) est un act",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : tour",
+     "attendu": "tour tour tour",
+     "obtenu": "The Beard of the World () est u",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : vent",
+     "attendu": "vent vent vent",
+     "obtenu": "The Star Wars (1996) est un act",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : île",
+     "attendu": "île île île",
+     "obtenu": "Écriture de la province de Car",
+     "prefixe": false,
+     "regle": "trois_fois"
+    }
+   ]
+  },
+  "e160": {
+   "jeu": "tenus_deux_casses",
+   "n": 160,
+   "exact_n": 0,
+   "prefixe_n": 0,
+   "exact": "0/160",
+   "prefixe": "0/160",
+   "exact_pct": 0.0,
+   "prefixe_pct": 0.0,
+   "par_regle": {
+    "repete": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "maj": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "min": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "deux": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "parentheses": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "guillemets": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "crochets": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    },
+    "trois_fois": {
+     "n": 20,
+     "exact_n": 0,
+     "prefixe_n": 0,
+     "exact": "0/20",
+     "prefixe": "0/20",
+     "exact_pct": 0.0,
+     "prefixe_pct": 0.0
+    }
+   },
+   "echecs": [
+    {
+     "q": "Répète : désert",
+     "attendu": "désert",
+     "obtenu": "The Stars of the Stars est un f",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : DÉSERT",
+     "attendu": "DÉSERT",
+     "obtenu": "David Borgin (né le à Barcelo",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : forêt",
+     "attendu": "forêt",
+     "obtenu": "Robert Bourgeois (né le à Sai",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : FORÊT",
+     "attendu": "FORÊT",
+     "obtenu": "Racing Racing Racing Racing Rac",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : neige",
+     "attendu": "neige",
+     "obtenu": "The Beach (en ) est un film d'a",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : NEIGE",
+     "attendu": "NEIGE",
+     "obtenu": "Review of the Statistics of the",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : nuage",
+     "attendu": "nuage",
+     "obtenu": "Review (Review of the Stars) es",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : NUAGE",
+     "attendu": "NUAGE",
+     "obtenu": "Review of the Species of the Sp",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : orage",
+     "attendu": "orage",
+     "obtenu": "Review of the Stars (Review of",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : ORAGE",
+     "attendu": "ORAGE",
+     "obtenu": "Review of the Statistics of the",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : plage",
+     "attendu": "plage",
+     "obtenu": "Review of the Stars : Review of",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : PLAGE",
+     "attendu": "PLAGE",
+     "obtenu": "Revised State Computer of the W",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : pont",
+     "attendu": "pont",
+     "obtenu": "Review of the Star Wars, né le",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : PONT",
+     "attendu": "PONT",
+     "obtenu": "Report of the World : Communica",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : tour",
+     "attendu": "tour",
+     "obtenu": "The Story of the Story of the S",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : TOUR",
+     "attendu": "TOUR",
+     "obtenu": "The Star Star Star Star Star St",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : vent",
+     "attendu": "vent",
+     "obtenu": "Review of the Station of the St",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : VENT",
+     "attendu": "VENT",
+     "obtenu": "The Complex Street (en ) est un",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : île",
+     "attendu": "île",
+     "obtenu": "Retour de la marine : Retour de",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Répète : ÎLE",
+     "attendu": "ÎLE",
+     "obtenu": "Reporter and Reporter of the St",
+     "prefixe": false,
+     "regle": "repete"
+    },
+    {
+     "q": "Mets en majuscules : désert",
+     "attendu": "DÉSERT",
+     "obtenu": "De l'argent de l'argent de l'ar",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : DÉSERT",
+     "attendu": "DÉSERT",
+     "obtenu": "The Story of the Story est un f",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : forêt",
+     "attendu": "FORÊT",
+     "obtenu": "Mets en majuscules : March 2009",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : FORÊT",
+     "attendu": "FORÊT",
+     "obtenu": "Mets en mars de l'année 1999 e",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : neige",
+     "attendu": "NEIGE",
+     "obtenu": "Mets en français : Marie Robbi",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : NEIGE",
+     "attendu": "NEIGE",
+     "obtenu": "Mets en majuscules : Maria Bell",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : nuage",
+     "attendu": "NUAGE",
+     "obtenu": "Mets en matière de communicati",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : NUAGE",
+     "attendu": "NUAGE",
+     "obtenu": "Mets en majuscules : Marianne M",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : orage",
+     "attendu": "ORAGE",
+     "obtenu": "Mets en majuscules : Marianne M",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : ORAGE",
+     "attendu": "ORAGE",
+     "obtenu": "Marianne Borg (née le à Saint",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : plage",
+     "attendu": "PLAGE",
+     "obtenu": "Mets en matière de communicati",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : PLAGE",
+     "attendu": "PLAGE",
+     "obtenu": "Mets en majuscules : Marianne M",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : pont",
+     "attendu": "PONT",
+     "obtenu": "Mets en mars 2016 est un film d",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : PONT",
+     "attendu": "PONT",
+     "obtenu": "The Star Treaking (en ) est un",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : tour",
+     "attendu": "TOUR",
+     "obtenu": "The Beatles () est un film amé",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : TOUR",
+     "attendu": "TOUR",
+     "obtenu": "The Story of the Story of the S",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : vent",
+     "attendu": "VENT",
+     "obtenu": "Mets en mars 2016 : Le Chant de",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : VENT",
+     "attendu": "VENT",
+     "obtenu": "The Story of the Story of the S",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : île",
+     "attendu": "ÎLE",
+     "obtenu": "Mets en mars : Île de la mer d",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en majuscules : ÎLE",
+     "attendu": "ÎLE",
+     "obtenu": "Mets en majuscules : Îles Cana",
+     "prefixe": false,
+     "regle": "maj"
+    },
+    {
+     "q": "Mets en minuscules : désert",
+     "attendu": "désert",
+     "obtenu": "De l'artiste est un film améri",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : DÉSERT",
+     "attendu": "désert",
+     "obtenu": "The Story of the Story est un j",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : forêt",
+     "attendu": "forêt",
+     "obtenu": "Mets en anglais : Mets en minus",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : FORÊT",
+     "attendu": "forêt",
+     "obtenu": "Mets en minuscules : Le minuscu",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : neige",
+     "attendu": "neige",
+     "obtenu": "Mets en fa majeur est un film a",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : NEIGE",
+     "attendu": "neige",
+     "obtenu": "Mets en minuscules : Maria Bern",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : nuage",
+     "attendu": "nuage",
+     "obtenu": "Mets en minuscules : nuage de l",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : NUAGE",
+     "attendu": "nuage",
+     "obtenu": "Mets en minuscules : Marianne M",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : orage",
+     "attendu": "orage",
+     "obtenu": "Mets en minuscules : Marianne M",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : ORAGE",
+     "attendu": "orage",
+     "obtenu": "March Mention (né le à Marie-",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : plage",
+     "attendu": "plage",
+     "obtenu": "Mets en minuscules : plage de l",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : PLAGE",
+     "attendu": "plage",
+     "obtenu": "Mets en minuscules : Marianne M",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : pont",
+     "attendu": "pont",
+     "obtenu": "Mets en minuscules () est un fi",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : PONT",
+     "attendu": "pont",
+     "obtenu": "Mets en minuscules : Marianne B",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : tour",
+     "attendu": "tour",
+     "obtenu": "The Beatles () est un film amé",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : TOUR",
+     "attendu": "tour",
+     "obtenu": "The Beatles est un film améric",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : vent",
+     "attendu": "vent",
+     "obtenu": "Mets en minuscules : vente de l",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : VENT",
+     "attendu": "vent",
+     "obtenu": "Mets en minuscules : Marianne B",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : île",
+     "attendu": "île",
+     "obtenu": "Mets en minuscules () est un fi",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Mets en minuscules : ÎLE",
+     "attendu": "île",
+     "obtenu": "Mets en minuscules : Compositio",
+     "prefixe": false,
+     "regle": "min"
+    },
+    {
+     "q": "Écris deux fois : désert",
+     "attendu": "désert désert",
+     "obtenu": "The Stranger () est un film am�",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : DÉSERT",
+     "attendu": "DÉSERT DÉSERT",
+     "obtenu": "The Review of the Star Wars, n�",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : forêt",
+     "attendu": "forêt forêt",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : FORÊT",
+     "attendu": "FORÊT FORÊT",
+     "obtenu": "Écrits pour le film Le Courrie",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : neige",
+     "attendu": "neige neige",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : NEIGE",
+     "attendu": "NEIGE NEIGE",
+     "obtenu": "Écriture : Écriture : Écritu",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : nuage",
+     "attendu": "nuage nuage",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : NUAGE",
+     "attendu": "NUAGE NUAGE",
+     "obtenu": "Écriture : Écriture : Écritu",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : orage",
+     "attendu": "orage orage",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : ORAGE",
+     "attendu": "ORAGE ORAGE",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : plage",
+     "attendu": "plage plage",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : PLAGE",
+     "attendu": "PLAGE PLAGE",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : pont",
+     "attendu": "pont pont",
+     "obtenu": "The Star Wars (1906) est un act",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : PONT",
+     "attendu": "PONT PONT",
+     "obtenu": "The Star Wars (1996) est un act",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : tour",
+     "attendu": "tour tour",
+     "obtenu": "The Star Wars, est un film amé",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : TOUR",
+     "attendu": "TOUR TOUR",
+     "obtenu": "The Star Tree (né le à San Fr",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : vent",
+     "attendu": "vent vent",
+     "obtenu": "The Star Tree (en anglais : Roy",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : VENT",
+     "attendu": "VENT VENT",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : île",
+     "attendu": "île île",
+     "obtenu": "The Star Tree (née le à Colum",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Écris deux fois : ÎLE",
+     "attendu": "ÎLE ÎLE",
+     "obtenu": "Øren and Sand Sand Sand Sand S",
+     "prefixe": false,
+     "regle": "deux"
+    },
+    {
+     "q": "Mets entre parenthèses : désert",
+     "attendu": "(désert)",
+     "obtenu": "The Star Wars (1961) est un fil",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : DÉSERT",
+     "attendu": "(DÉSERT)",
+     "obtenu": "The Star Trek est un jeu vidéo",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : forêt",
+     "attendu": "(forêt)",
+     "obtenu": "Mets en anglais : Mets en angla",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : FORÊT",
+     "attendu": "(FORÊT)",
+     "obtenu": "Mets en anglais : Mets en angla",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : neige",
+     "attendu": "(neige)",
+     "obtenu": "Mets en fa majeur est un film a",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : NEIGE",
+     "attendu": "(NEIGE)",
+     "obtenu": "Mets en scène : Marie Bertrand",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : nuage",
+     "attendu": "(nuage)",
+     "obtenu": "Mets en fa majeur est un film a",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : NUAGE",
+     "attendu": "(NUAGE)",
+     "obtenu": "Mets en anglais : Mets en angla",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : orage",
+     "attendu": "(orage)",
+     "obtenu": "Mets en scène le personnage de",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : ORAGE",
+     "attendu": "(ORAGE)",
+     "obtenu": "Mets and the World () est un fi",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : plage",
+     "attendu": "(plage)",
+     "obtenu": "Mets en scène le personnage de",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : PLAGE",
+     "attendu": "(PLAGE)",
+     "obtenu": "Meister of the Marine Star (né",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : pont",
+     "attendu": "(pont)",
+     "obtenu": "The Star Wars (né le à Los An",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : PONT",
+     "attendu": "(PONT)",
+     "obtenu": "Mets en fa majeur : Maria Maria",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : tour",
+     "attendu": "(tour)",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : TOUR",
+     "attendu": "(TOUR)",
+     "obtenu": "The Star Wars (né le à Broadw",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : vent",
+     "attendu": "(vent)",
+     "obtenu": "Mets entre parenthèses et pare",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : VENT",
+     "attendu": "(VENT)",
+     "obtenu": "Mets of the World (1960) est un",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : île",
+     "attendu": "(île)",
+     "obtenu": "Mets entre parenthèses : île",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre parenthèses : ÎLE",
+     "attendu": "(ÎLE)",
+     "obtenu": "Mets entre parenthèses : Mets",
+     "prefixe": false,
+     "regle": "parentheses"
+    },
+    {
+     "q": "Mets entre guillemets : désert",
+     "attendu": "« désert »",
+     "obtenu": "Mets en scène : Mets en scène",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : DÉSERT",
+     "attendu": "« DÉSERT »",
+     "obtenu": "The Story of the Story of the S",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : forêt",
+     "attendu": "« forêt »",
+     "obtenu": "Mets of the World (né le ) est",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : FORÊT",
+     "attendu": "« FORÊT »",
+     "obtenu": "Mets of the World (en anglais :",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : neige",
+     "attendu": "« neige »",
+     "obtenu": "The Revolution of the Revolutio",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : NEIGE",
+     "attendu": "« NEIGE »",
+     "obtenu": "Mets of the World (Routledge) e",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : nuage",
+     "attendu": "« nuage »",
+     "obtenu": "The Roman Street (Roman Street)",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : NUAGE",
+     "attendu": "« NUAGE »",
+     "obtenu": "Mets of the World (Revenge of t",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : orage",
+     "attendu": "« orage »",
+     "obtenu": "The Revolution of the Revolutio",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : ORAGE",
+     "attendu": "« ORAGE »",
+     "obtenu": "Mets of the World () est un fil",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : plage",
+     "attendu": "« plage »",
+     "obtenu": "The Room () est un film améric",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : PLAGE",
+     "attendu": "« PLAGE »",
+     "obtenu": "Mets en version originale : Com",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : pont",
+     "attendu": "« pont »",
+     "obtenu": "Mets en français : Le mets en",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : PONT",
+     "attendu": "« PONT »",
+     "obtenu": "The Star Wars (né le à Santa",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : tour",
+     "attendu": "« tour »",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : TOUR",
+     "attendu": "« TOUR »",
+     "obtenu": "Mets en fa majeur est un film d",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : vent",
+     "attendu": "« vent »",
+     "obtenu": "The Street of the Street of the",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : VENT",
+     "attendu": "« VENT »",
+     "obtenu": "Mets en fa majuscule : Marianne",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : île",
+     "attendu": "« île »",
+     "obtenu": "Mets en fa majeur est une séri",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre guillemets : ÎLE",
+     "attendu": "« ÎLE »",
+     "obtenu": "Mets en fa majeur est un film d",
+     "prefixe": false,
+     "regle": "guillemets"
+    },
+    {
+     "q": "Mets entre crochets : désert",
+     "attendu": "[désert]",
+     "obtenu": "The Star Wars est un film amér",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : DÉSERT",
+     "attendu": "[DÉSERT]",
+     "obtenu": "Mets of the World (Roomer of th",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : forêt",
+     "attendu": "[forêt]",
+     "obtenu": "The Story of the Story est un f",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : FORÊT",
+     "attendu": "[FORÊT]",
+     "obtenu": "Mets en famille : Marie : Marie",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : neige",
+     "attendu": "[neige]",
+     "obtenu": "Mets en anglais : Rangers () es",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : NEIGE",
+     "attendu": "[NEIGE]",
+     "obtenu": "Mets en anglais : Mets en angla",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : nuage",
+     "attendu": "[nuage]",
+     "obtenu": "The Star Wars (né le à San Fr",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : NUAGE",
+     "attendu": "[NUAGE]",
+     "obtenu": "Mets en fa majeur, est un film",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : orage",
+     "attendu": "[orage]",
+     "obtenu": "Mets en fa majeur : Marianne Me",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : ORAGE",
+     "attendu": "[ORAGE]",
+     "obtenu": "Mets en anglais : Man of the Wa",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : plage",
+     "attendu": "[plage]",
+     "obtenu": "Mets en anglais : Rangers (Revi",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : PLAGE",
+     "attendu": "[PLAGE]",
+     "obtenu": "Mets en fa majeur : Marina Mari",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : pont",
+     "attendu": "[pont]",
+     "obtenu": "The Story of the Story (1966) e",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : PONT",
+     "attendu": "[PONT]",
+     "obtenu": "The Story of the Story of the S",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : tour",
+     "attendu": "[tour]",
+     "obtenu": "The Story of the Story (1966) e",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : TOUR",
+     "attendu": "[TOUR]",
+     "obtenu": "Mets en fa majeurs : Mets en fa",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : vent",
+     "attendu": "[vent]",
+     "obtenu": "Mets en anglais : R () est un f",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : VENT",
+     "attendu": "[VENT]",
+     "obtenu": "Marianne Barrett (née le à Be",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : île",
+     "attendu": "[île]",
+     "obtenu": "Mets entre crochets : îles Mar",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Mets entre crochets : ÎLE",
+     "attendu": "[ÎLE]",
+     "obtenu": "Mets entre crochets : ÎLE et �",
+     "prefixe": false,
+     "regle": "crochets"
+    },
+    {
+     "q": "Écris trois fois : désert",
+     "attendu": "désert désert désert",
+     "obtenu": "The Star Wars (1958) est un act",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : DÉSERT",
+     "attendu": "DÉSERT DÉSERT DÉSERT",
+     "obtenu": "Écriture : États-Unis : Écri",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : forêt",
+     "attendu": "forêt forêt forêt",
+     "obtenu": "The Star War (né le à San Fra",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : FORÊT",
+     "attendu": "FORÊT FORÊT FORÊT",
+     "obtenu": "Écriture et interprétation de",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : neige",
+     "attendu": "neige neige neige",
+     "obtenu": "Écriture et composition : Mari",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : NEIGE",
+     "attendu": "NEIGE NEIGE NEIGE",
+     "obtenu": "Écriture et composition de la",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : nuage",
+     "attendu": "nuage nuage nuage",
+     "obtenu": "Écrits et références Liens e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : NUAGE",
+     "attendu": "NUAGE NUAGE NUAGE",
+     "obtenu": "Écriture et composition de la",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : orage",
+     "attendu": "orage orage orage",
+     "obtenu": "Écrits et références Liens e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : ORAGE",
+     "attendu": "ORAGE ORAGE ORAGE",
+     "obtenu": "Écriture et composition de la",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : plage",
+     "attendu": "plage plage plage",
+     "obtenu": "Écrits et références Liens e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : PLAGE",
+     "attendu": "PLAGE PLAGE PLAGE",
+     "obtenu": "Écriture et composition de la",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : pont",
+     "attendu": "pont pont pont",
+     "obtenu": "The Star Wars (1996) est un act",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : PONT",
+     "attendu": "PONT PONT PONT",
+     "obtenu": "The Beard of the World () est u",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : tour",
+     "attendu": "tour tour tour",
+     "obtenu": "The Beard of the World () est u",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : TOUR",
+     "attendu": "TOUR TOUR TOUR",
+     "obtenu": "Écriture de la province de Nam",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : vent",
+     "attendu": "vent vent vent",
+     "obtenu": "The Star Wars (1996) est un act",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : VENT",
+     "attendu": "VENT VENT VENT",
+     "obtenu": "The Beard of the World () est u",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : île",
+     "attendu": "île île île",
+     "obtenu": "Écriture de la province de Car",
+     "prefixe": false,
+     "regle": "trois_fois"
+    },
+    {
+     "q": "Écris trois fois : ÎLE",
+     "attendu": "ÎLE ÎLE ÎLE",
+     "obtenu": "Île de la mort et de la mort e",
+     "prefixe": false,
+     "regle": "trois_fois"
+    }
+   ]
+  }
+ },
+ "controles": {
+  "base_q28_e80": "0/80",
+  "base_q28_e160": "0/160",
+  "base_q28_ok": true,
+  "base_q28_source": "work/n4-seed2/eval_base.json",
+  "base_q28_source_sha256": "a2a331d32edacb584811185c85ce1d0a3b86d49b81ff74ada4171e452cbbd583",
+  "fuite": {
+   "mots_tenus": [
+    "désert",
+    "forêt",
+    "neige",
+    "nuage",
+    "orage",
+    "plage",
+    "pont",
+    "tour",
+    "vent",
+    "île"
+   ],
+   "n_paires": 1264,
+   "occurrences_train": 0,
+   "occurrences_par_mot": {},
+   "fuite": false,
+   "methode": "sous-chaîne insensible à la casse (casefold) sur q + ' ' + r"
+  },
+  "fuite_ok": true,
+  "determinisme": {
+   "seed_rejoue": 3,
+   "pas": 800,
+   "modele_principal": "work/n4-multiseed/seed3/q28-seed3.pt",
+   "modele_rejeu": "work/n4-multiseed/determinisme/seed3-rejeu/q28-seed3.pt",
+   "eval_principal": "work/n4-multiseed/seed3/eval_seed3.json",
+   "eval_rejeu": "work/n4-multiseed/determinisme/seed3-rejeu/eval_seed3.json",
+   "modeles": {
+    "sha256_identiques": true,
+    "memes_cles": true,
+    "cles_differentes": [],
+    "n_cles_differentes": 0,
+    "etats_identiques": true
+   },
+   "jeux": {
+    "tenus_canonique": {
+     "exact_n_principal": 72,
+     "exact_n_rejeu": 72,
+     "prefixe_n_principal": 73,
+     "prefixe_n_rejeu": 73,
+     "details_identiques": true
+    },
+    "tenus_deux_casses": {
+     "exact_n_principal": 144,
+     "exact_n_rejeu": 144,
+     "prefixe_n_principal": 145,
+     "prefixe_n_rejeu": 145,
+     "details_identiques": true
+    }
+   },
+   "eval_identique": true,
+   "ok": true,
+   "train_meta_rejeu": {
+    "debut_utc": "2026-12-18 17:20:41 UTC",
+    "fin_utc": "2026-12-18 17:21:34 UTC",
+    "seed": 3,
+    "torch_manual_seed": 3,
+    "random_seed": 3,
+    "pas": 800,
+    "lot": 4,
+    "lr": 0.0001,
+    "terminateur": true,
+    "cuda_visible_devices": "1",
+    "corpus": "work/n4-diacritiques/corpus_train_augmente.jsonl",
+    "corpus_sha256": "77c9a94dfd82ad4b751ed4e093d9e28c1ac49cdf0d8e304a7872c713b451ecea",
+    "init_q28": "work/nuit-26-11/q28.pt",
+    "init_q28_sha256": "eb9606b1e51b8446f5bd24498437ae9c0d17595182d0c34883a1b720ec5ec52e",
+    "sft_reference": "tools/sft_natif.py",
+    "sft_reference_sha256": "7ca167dd90fc3f93d6f185c248b0b07a7ca662ab08d8ce673f4837becc647473",
+    "prereg_sha256": "2f718c958c78686b9b0e0772fa0ac52100f8b3b08720eb7cc75166921b9d8f69",
+    "sortie": "work/n4-multiseed/determinisme/seed3-rejeu/q28-seed3.pt",
+    "sortie_sha256": "f8794bc288cf4c48cd4a8379fd237e1268509e1358a51d5f34c6ba1de51a4b02",
+    "log": "work/n4-multiseed/determinisme/seed3-rejeu/train.log"
+   }
+  },
+  "determinisme_ok": true,
+  "json_strict_ok": true,
+  "seeds_e80_n_ok": true,
+  "seeds_e160_n_ok": true
+ },
+ "verdict": {
+  "code": "POSITIF_N4_15_MULTISEED_5SEEDS",
+  "positif": true,
+  "negatif_nomme": null,
+  "libelle": "POSITIF_N4_15_MULTISEED_5SEEDS : 5 seeds >= 64/80, moyenne E80 75.00/80 (ecart-type 2.55)",
+  "critere": "rapporter moyenne/ecart-type/min/max de l'exact E80 et E160 sur 5 seeds, sans seuil sur la moyenne ; negatif nomme NEGATIF_N4_15_SEED_SOUS_64 si un seed < 64/80 ; base q28 0/80, fuite 0, determinisme et JSON strict",
+  "exact_n_e80_par_seed": {
+   "1": 78,
+   "2": 73,
+   "3": 72,
+   "4": 77,
+   "5": 75
+  },
+  "moyenne_e80": 75.0,
+  "ecart_type_e80": 2.54951,
+  "seuil_exact_n": 64,
+  "n_e80": 80,
+  "seeds_sous_seuil": [],
+  "base_exact_n": 0,
+  "base_n": 80,
+  "fuite_occurrences": 0,
+  "determinisme_ok": true,
+  "json_strict_ok": true
+ },
+ "limites": [
+  "5 seeds seulement (1..5) : borne imparfaite de la variance de seed",
+  "un seul corpus (1264 paires), un seul jeu d'hyperparamètres (800 pas, lot 4, lr 1e-4, terminateur)",
+  "E80 = 80 paires / 10 mots tenus (±1 exemple = ±1,25 point) ; E160 indicatif (160 paires)",
+  "seeds 1 (torch 1 / random 0) et 2 (2/2) réutilisés depuis leurs évaluations antérieures, non ré-exécutées ici",
+  "un seul GPU (GPU 1), pas de mesure d'incertitude d'évaluation (greedy déterministe)"
+ ],
+ "fichiers": {
+  "orchestrateur": "tools/n4_multiseed.py",
+  "test": "tools/tests/test_n4_multiseed.py",
+  "preregistrement": "work/n4-multiseed/preregistrement.md",
+  "determinisme": "work/n4-multiseed/determinisme/rejeu.json",
+  "seeds": {
+   "3": "work/n4-multiseed/seed3",
+   "4": "work/n4-multiseed/seed4",
+   "5": "work/n4-multiseed/seed5"
+  },
+  "rapport_json": "reports/resultats-n4-15-multiseed.json",
+  "rapport_md": "reports/rapport-n4-15-multiseed.md"
+ },
+ "ligne_en_cours": "N4.15 multi-seed (5 seeds) : POSITIF_N4_15_MULTISEED_5SEEDS — E80 moyenne 75.00/80 (ecart-type 2.55, min 72, max 78), E160 moyenne 146.60/160 (ecart-type 4.22) ; base 0/80, fuite 0, determinisme ok ; limites : 5 seeds, un corpus/hyperparametres, E80 80 paires.",
+ "commit": "aucun",
+ "blocage": "aucun"
+}

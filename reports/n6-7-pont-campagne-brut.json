@@ -1,0 +1,3415 @@
+{
+  "outil": "tools/mesurer_pont_ocr_campagne_brut.py",
+  "date": "2026-12-18",
+  "objet": "le pont dhātu × V14 sur les 75 textes OCR bruts de la campagne (N6.7)",
+  "graine": 20261203,
+  "n_perm": 10000,
+  "n_perm_doc": 10000,
+  "formule_p": "p = (1 + #{nul >= observe}) / (1 + tirages)",
+  "protocole": {
+    "source": "import de tools/dhatu_v14_fr.py et tools/mesurer_pont_ocr_fr.py (non modifies)",
+    "tokenisation": "tokeniser de dhatu_v14_fr.py : [^\\W\\d_]+, NFC, minuscule, elisions coupees",
+    "mots_contenu": "est_contenu de dhatu_v14_fr.py : longueur >= 2 hors 71 stopwords FR",
+    "lexique": "reports/lexique-v14-30k.npz (22 999 mots), atome dominant = argmax 14 dims",
+    "listes": "FRANCAIS de tools/dhatu_v14.py (128 mots) ; observable si >= 1 dhatu declenche",
+    "plafond_caracteres": 40000,
+    "succes": "MAPPING[atome dominant] appartient aux dhatu declares par le mot",
+    "par_document": "table permutee (10000 tirages, graine 20261203) + atome constant",
+    "pool": "table, atomes melanges, listes melangees, listes echangees (10000 tirages, graine 20261203) + constante"
+  },
+  "population": {
+    "dossier": "work/n6-7-ocr-brut-campagne",
+    "fichiers_txt": 75,
+    "non_vides": 75,
+    "vides_exclus": [],
+    "exclusions": [],
+    "refus_sans_txt": [
+      {
+        "id": "4167db004ad76d13",
+        "code": "OCR_VIDE",
+        "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf",
+        "pages_declarees": 40,
+        "sans_txt": true
+      }
+    ],
+    "manifeste_present": true,
+    "manifeste_sha256": "c55d0a61bc38d4851af3f21b9d9a64651a30685aea1914bc1d451fa1eacd7bbf",
+    "manifeste_documents": 76,
+    "manifeste_ok": 75,
+    "manifeste_refus": 1,
+    "documents_mesures": 75,
+    "documents_avec_observables": 59,
+    "documents_sans_observables": 16,
+    "sans_observables_noms": [
+      "00ef43742237f5ce.txt",
+      "059f5a65f460e372.txt",
+      "121a73e298ec947a.txt",
+      "1c3e6ec58ae332c5.txt",
+      "37c5164f1f454af4.txt",
+      "4023af686a2331f8.txt",
+      "4b29bcf8ab6b94b1.txt",
+      "4d39e951f210e470.txt",
+      "5d464305ecf61f8c.txt",
+      "7743c6c93bc30284.txt",
+      "7bbc5f6d909221d1.txt",
+      "8ef50095bb005c25.txt",
+      "b21be3bd6dfa4535.txt",
+      "b3b8c11248dfb2b9.txt",
+      "c7aaf6bd4f2c6614.txt",
+      "d3fbb7489aed9813.txt"
+    ],
+    "textes_tronques": 25,
+    "textes_tronques_noms": [
+      "02aa29c0d3a47a26.txt",
+      "0776657a70f275eb.txt",
+      "0a4f14f93e8d03a8.txt",
+      "0df16d2ead2f5b34.txt",
+      "141c49d0bcecfdbe.txt",
+      "190d11dc3b6d0c8d.txt",
+      "29d924a43cfe718d.txt",
+      "461650ee6fd59e8e.txt",
+      "4d1c7902e8ee5a8e.txt",
+      "4eee280b38ecd7c3.txt",
+      "5d1fb08e6584896d.txt",
+      "652d776145214da9.txt",
+      "68cb800c9f00d39d.txt",
+      "715c16c291760223.txt",
+      "73a97aefd86ce845.txt",
+      "7b905367e5355a18.txt",
+      "85bd5c4d6e7942d6.txt",
+      "86bd3f1f7eca4d90.txt",
+      "8b1454a4f49b76f8.txt",
+      "9e140ab91c994010.txt",
+      "b2084b26efdcf02d.txt",
+      "b21e396430a652df.txt",
+      "b69def7c6ef68c9f.txt",
+      "c7fbabc5cdef3ccc.txt",
+      "f0ad6f4befae6c0c.txt"
+    ],
+    "population_principale": "les 75 .txt non vides de work/n6-7-ocr-brut-campagne/ ; aucun .txt vide, aucun exclu ; le refus OCR_VIDE n'a pas de .txt"
+  },
+  "entrees": {
+    "artefact": {
+      "meta": "reports/lexique-v14-30k.meta.json",
+      "npz": "reports/lexique-v14-30k.npz",
+      "mots": 22999,
+      "sha256_npz": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+      "sha256_meta": "3416c8010a12173a70153c142dbaf62414ddb64b89784e8534dd7fbb19ffc53e"
+    },
+    "table": {
+      "MAPPING": {
+        "∃": "LOCATE",
+        "∆": "DECIDE",
+        "∼": "GROUP",
+        "↗": "COMM",
+        "⊙": "COMM",
+        "⧖": "SEQ",
+        "◇": "DECIDE",
+        "№": "ITER",
+        "⊕": "LOCATE",
+        "⊗": "TRANS",
+        "λ": "DECIDE",
+        "⊞": "GROUP",
+        "≍": "GROUP",
+        "≡": "GROUP"
+      },
+      "sha256_gelee": "737a72d66ecb6f9b7aeaeb25af58b56352d066b7117ca9a0e755b96ed8ed699c",
+      "egale_a_MAPPING": true,
+      "tailles_groupes": {
+        "COMM": 2,
+        "ITER": 1,
+        "TRANS": 1,
+        "DECIDE": 3,
+        "LOCATE": 2,
+        "GROUP": 4,
+        "SEQ": 1
+      }
+    },
+    "listes_fr": {
+      "dhatus": 7,
+      "mots_total": 132
+    }
+  },
+  "pool_75": {
+    "observables": 4355,
+    "succes": 2070,
+    "taux": 0.4753,
+    "controles": {
+      "table_permutee": {
+        "nul": 0.152,
+        "p": 0.0001,
+        "min": 0.0037,
+        "max": 0.4312,
+        "ecart_type": 0.0687,
+        "tirages": 10000
+      },
+      "atomes_melanges": {
+        "nul": 0.1676,
+        "p": 0.0001,
+        "min": 0.1476,
+        "max": 0.1871,
+        "ecart_type": 0.0053,
+        "tirages": 10000
+      },
+      "listes_melangees": {
+        "nul": 0.1553,
+        "p": 0.0001,
+        "min": 0.0133,
+        "max": 0.3662,
+        "ecart_type": 0.0483,
+        "tirages": 10000
+      },
+      "listes_echangees": {
+        "nul": 0.1543,
+        "p": 0.0005,
+        "min": 0.0037,
+        "max": 0.4753,
+        "ecart_type": 0.0771,
+        "tirages": 10000
+      }
+    },
+    "par_dhatu_predit": {
+      "COMM": {
+        "observables": 464,
+        "succes": 275,
+        "taux": 0.5927
+      },
+      "ITER": {
+        "observables": 243,
+        "succes": 164,
+        "taux": 0.6749
+      },
+      "TRANS": {
+        "observables": 623,
+        "succes": 219,
+        "taux": 0.3515
+      },
+      "DECIDE": {
+        "observables": 226,
+        "succes": 14,
+        "taux": 0.0619
+      },
+      "LOCATE": {
+        "observables": 1537,
+        "succes": 739,
+        "taux": 0.4808
+      },
+      "GROUP": {
+        "observables": 659,
+        "succes": 359,
+        "taux": 0.5448
+      },
+      "SEQ": {
+        "observables": 603,
+        "succes": 300,
+        "taux": 0.4975
+      }
+    },
+    "par_atome": {
+      "∃": {
+        "observables": 1537,
+        "succes": 739,
+        "taux": 0.4808
+      },
+      "∆": {
+        "observables": 43,
+        "succes": 0,
+        "taux": 0.0
+      },
+      "∼": {
+        "observables": 271,
+        "succes": 122,
+        "taux": 0.4502
+      },
+      "↗": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+      },
+      "⊙": {
+        "observables": 464,
+        "succes": 275,
+        "taux": 0.5927
+      },
+      "⧖": {
+        "observables": 603,
+        "succes": 300,
+        "taux": 0.4975
+      },
+      "◇": {
+        "observables": 14,
+        "succes": 14,
+        "taux": 1.0
+      },
+      "№": {
+        "observables": 243,
+        "succes": 164,
+        "taux": 0.6749
+      },
+      "⊕": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+      },
+      "⊗": {
+        "observables": 623,
+        "succes": 219,
+        "taux": 0.3515
+      },
+      "λ": {
+        "observables": 169,
+        "succes": 0,
+        "taux": 0.0
+      },
+      "⊞": {
+        "observables": 388,
+        "succes": 237,
+        "taux": 0.6108
+      },
+      "≍": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+      },
+      "≡": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+      }
+    },
+    "documents": 75,
+    "textes": [
+      "00ef43742237f5ce.txt",
+      "01ddd1cb88a1ef00.txt",
+      "02aa29c0d3a47a26.txt",
+      "045fff6a8cfbf10d.txt",
+      "059f5a65f460e372.txt",
+      "0776657a70f275eb.txt",
+      "0a4f14f93e8d03a8.txt",
+      "0afdc6466cc7351e.txt",
+      "0c76358e7f7eef93.txt",
+      "0df16d2ead2f5b34.txt",
+      "121a73e298ec947a.txt",
+      "141c49d0bcecfdbe.txt",
+      "14a1cfc3f157bbeb.txt",
+      "190d11dc3b6d0c8d.txt",
+      "1aa9aab0588a988b.txt",
+      "1ae6651d49e4aa09.txt",
+      "1c3e6ec58ae332c5.txt",
+      "1e89ea8086e647e7.txt",
+      "1ffbce54546f6512.txt",
+      "2313609f03566918.txt",
+      "25e7492a43c7fb3d.txt",
+      "29d924a43cfe718d.txt",
+      "2b675ad04694e54f.txt",
+      "328e3e71e511766d.txt",
+      "33495c678dd2b811.txt",
+      "37c5164f1f454af4.txt",
+      "38e2dcf921fdec24.txt",
+      "4023af686a2331f8.txt",
+      "461650ee6fd59e8e.txt",
+      "4730476bebc476c4.txt",
+      "4b29bcf8ab6b94b1.txt",
+      "4d1c7902e8ee5a8e.txt",
+      "4d39e951f210e470.txt",
+      "4eee280b38ecd7c3.txt",
+      "51fe33151e3d1617.txt",
+      "59163a5fd4791b8e.txt",
+      "5d1fb08e6584896d.txt",
+      "5d464305ecf61f8c.txt",
+      "652d776145214da9.txt",
+      "66032e55a2b3c004.txt",
+      "68cb800c9f00d39d.txt",
+      "715c16c291760223.txt",
+      "73a97aefd86ce845.txt",
+      "73e9270d011ad09e.txt",
+      "75513dc5b9da920e.txt",
+      "7743c6c93bc30284.txt",
+      "787b8a694abfe165.txt",
+      "7b905367e5355a18.txt",
+      "7bbc5f6d909221d1.txt",
+      "7bfa4da618cdab3a.txt",
+      "7d650ac61d911abc.txt",
+      "813c1aa38da8f884.txt",
+      "85bd5c4d6e7942d6.txt",
+      "86bd3f1f7eca4d90.txt",
+      "8b1454a4f49b76f8.txt",
+      "8cf4b93aba7e1f42.txt",
+      "8ef50095bb005c25.txt",
+      "99bb4acab4d90b55.txt",
+      "9e140ab91c994010.txt",
+      "a86ebe0a83361119.txt",
+      "b2084b26efdcf02d.txt",
+      "b21be3bd6dfa4535.txt",
+      "b21e396430a652df.txt",
+      "b3b8c11248dfb2b9.txt",
+      "b69def7c6ef68c9f.txt",
+      "b7c60ac5ba25544a.txt",
+      "c3a4e4656e0082f4.txt",
+      "c7aaf6bd4f2c6614.txt",
+      "c7fbabc5cdef3ccc.txt",
+      "c8334fa1595ceba6.txt",
+      "d008add0b18fadd8.txt",
+      "d3fbb7489aed9813.txt",
+      "d8f901cddd64fe01.txt",
+      "e00c6f36bcb922b4.txt",
+      "f0ad6f4befae6c0c.txt"
+    ],
+    "caracteres": 1247458,
+    "mots_contenu": 119588,
+    "couverture": 0.0364,
+    "controle_constante": {
+      "atome": "∃",
+      "dhatu": "LOCATE",
+      "choix": "atome dominant le plus fréquent des observables réunies",
+      "taux": 0.1871,
+      "frequence_atome_pool": 1537,
+      "meilleur_dhatu_constant": {
+        "dhatu": "COMM",
+        "taux": 0.2512,
+        "note": "borne haute d'un prédicteur constant : toujours en dessous du taux observé"
+      }
+    }
+  },
+  "documents": {
+    "00ef43742237f5ce.txt": {
+      "nom": "00ef43742237f5ce.txt",
+      "id": "00ef43742237f5ce",
+      "chemin": "work/n6-7-ocr-brut-campagne/00ef43742237f5ce.txt",
+      "sha256_fichier": "98250e358c862fb38d6df9660940bce453877523d5bccf1629a993669545b630",
+      "sha256_texte": "98250e358c862fb38d6df9660940bce453877523d5bccf1629a993669545b630",
+      "caracteres_fichier": 352,
+      "caracteres_utilises": 352,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 352,
+        "jetons": 53,
+        "mots_contenu": 37,
+        "types_contenu": 31,
+        "couverts_artefact": 21,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.5676
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "01ddd1cb88a1ef00.txt": {
+      "nom": "01ddd1cb88a1ef00.txt",
+      "id": "01ddd1cb88a1ef00",
+      "chemin": "work/n6-7-ocr-brut-campagne/01ddd1cb88a1ef00.txt",
+      "sha256_fichier": "742032a752e53f9e4b53bf184cc4b5f4356b87f4f410a7edb7fbe276d1247c7c",
+      "sha256_texte": "742032a752e53f9e4b53bf184cc4b5f4356b87f4f410a7edb7fbe276d1247c7c",
+      "caracteres_fichier": 3403,
+      "caracteres_utilises": 3403,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3403,
+        "jetons": 603,
+        "mots_contenu": 430,
+        "types_contenu": 317,
+        "couverts_artefact": 104,
+        "types_observables": 3,
+        "observables": 3,
+        "couverture": 0.007,
+        "couverture_artefact": 0.2419
+      },
+      "mesure": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1427,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.1976,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∆",
+        "dhatu": "DECIDE",
+        "taux": 0.0
+      }
+    },
+    "02aa29c0d3a47a26.txt": {
+      "nom": "02aa29c0d3a47a26.txt",
+      "id": "02aa29c0d3a47a26",
+      "chemin": "work/n6-7-ocr-brut-campagne/02aa29c0d3a47a26.txt",
+      "sha256_fichier": "97a9802277b96b19d8908a48b10574f49086eea16d91a1435aac37f607a2a8ea",
+      "sha256_texte": "ae3e386bda1fa3f02fc782599b838fcf8feb8c1c20d2aee9fdf9cc0e92e66ce8",
+      "caracteres_fichier": 61313,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6235,
+        "mots_contenu": 3426,
+        "types_contenu": 1303,
+        "couverts_artefact": 1886,
+        "types_observables": 32,
+        "observables": 96,
+        "couverture": 0.028,
+        "couverture_artefact": 0.5505
+      },
+      "mesure": {
+        "observables": 96,
+        "succes": 45,
+        "taux": 0.4688,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1477,
+            "p": 0.0003,
+            "min": 0.0104,
+            "max": 0.4688,
+            "ecart_type": 0.0771,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0938
+      }
+    },
+    "045fff6a8cfbf10d.txt": {
+      "nom": "045fff6a8cfbf10d.txt",
+      "id": "045fff6a8cfbf10d",
+      "chemin": "work/n6-7-ocr-brut-campagne/045fff6a8cfbf10d.txt",
+      "sha256_fichier": "14a11ba39aa953511fd600c938b83165587aa842af29a31dfaaa5c7bf3968529",
+      "sha256_texte": "14a11ba39aa953511fd600c938b83165587aa842af29a31dfaaa5c7bf3968529",
+      "caracteres_fichier": 9255,
+      "caracteres_utilises": 9255,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 9255,
+        "jetons": 1510,
+        "mots_contenu": 868,
+        "types_contenu": 558,
+        "couverts_artefact": 490,
+        "types_observables": 17,
+        "observables": 32,
+        "couverture": 0.0369,
+        "couverture_artefact": 0.5645
+      },
+      "mesure": {
+        "observables": 32,
+        "succes": 18,
+        "taux": 0.5625,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.112,
+            "p": 0.003,
+            "min": 0.0,
+            "max": 0.625,
+            "ecart_type": 0.1167,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⧖",
+        "dhatu": "SEQ",
+        "taux": 0.4375
+      }
+    },
+    "059f5a65f460e372.txt": {
+      "nom": "059f5a65f460e372.txt",
+      "id": "059f5a65f460e372",
+      "chemin": "work/n6-7-ocr-brut-campagne/059f5a65f460e372.txt",
+      "sha256_fichier": "9144ec4bba573af21719702bc586fdceaf212c2dc857ec1c614f9605849d293f",
+      "sha256_texte": "9144ec4bba573af21719702bc586fdceaf212c2dc857ec1c614f9605849d293f",
+      "caracteres_fichier": 69,
+      "caracteres_utilises": 69,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 69,
+        "jetons": 19,
+        "mots_contenu": 10,
+        "types_contenu": 9,
+        "couverts_artefact": 0,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.0
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "0776657a70f275eb.txt": {
+      "nom": "0776657a70f275eb.txt",
+      "id": "0776657a70f275eb",
+      "chemin": "work/n6-7-ocr-brut-campagne/0776657a70f275eb.txt",
+      "sha256_fichier": "b97ac89e28d319063911cb1ce824fef06739642b3ade75b956736985bc587c2b",
+      "sha256_texte": "cc9c69ddf51397786fc25efd3d236998d484e5da5a1b33c08b444275bb22d808",
+      "caracteres_fichier": 145044,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 5782,
+        "mots_contenu": 3272,
+        "types_contenu": 1572,
+        "couverts_artefact": 2084,
+        "types_observables": 48,
+        "observables": 171,
+        "couverture": 0.0523,
+        "couverture_artefact": 0.6369
+      },
+      "mesure": {
+        "observables": 171,
+        "succes": 67,
+        "taux": 0.3918,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1572,
+            "p": 0.0028,
+            "min": 0.0058,
+            "max": 0.462,
+            "ecart_type": 0.0737,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1345
+      }
+    },
+    "0a4f14f93e8d03a8.txt": {
+      "nom": "0a4f14f93e8d03a8.txt",
+      "id": "0a4f14f93e8d03a8",
+      "chemin": "work/n6-7-ocr-brut-campagne/0a4f14f93e8d03a8.txt",
+      "sha256_fichier": "bb407a513e1996b57ff2ff799d0bab610a5a91dfc430bd5b90860dc729c97ef8",
+      "sha256_texte": "a7c2cf5933ad17523f5719dba6e0b9245ad185249d7e96852430c6692d942e3b",
+      "caracteres_fichier": 61822,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6730,
+        "mots_contenu": 3447,
+        "types_contenu": 1167,
+        "couverts_artefact": 2000,
+        "types_observables": 34,
+        "observables": 92,
+        "couverture": 0.0267,
+        "couverture_artefact": 0.5802
+      },
+      "mesure": {
+        "observables": 92,
+        "succes": 35,
+        "taux": 0.3804,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1537,
+            "p": 0.029197,
+            "min": 0.0,
+            "max": 0.5435,
+            "ecart_type": 0.112,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.4239
+      }
+    },
+    "0afdc6466cc7351e.txt": {
+      "nom": "0afdc6466cc7351e.txt",
+      "id": "0afdc6466cc7351e",
+      "chemin": "work/n6-7-ocr-brut-campagne/0afdc6466cc7351e.txt",
+      "sha256_fichier": "0c99c4bfcf55749a6ed6d2f18e2db3f99cd2f357f3093a9bb14d6f0ae36962a6",
+      "sha256_texte": "0c99c4bfcf55749a6ed6d2f18e2db3f99cd2f357f3093a9bb14d6f0ae36962a6",
+      "caracteres_fichier": 9236,
+      "caracteres_utilises": 9236,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 9236,
+        "jetons": 1511,
+        "mots_contenu": 892,
+        "types_contenu": 490,
+        "couverts_artefact": 510,
+        "types_observables": 6,
+        "observables": 11,
+        "couverture": 0.0123,
+        "couverture_artefact": 0.5717
+      },
+      "mesure": {
+        "observables": 11,
+        "succes": 7,
+        "taux": 0.6364,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1739,
+            "p": 0.051495,
+            "min": 0.0,
+            "max": 0.7273,
+            "ecart_type": 0.1772,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.6364
+      }
+    },
+    "0c76358e7f7eef93.txt": {
+      "nom": "0c76358e7f7eef93.txt",
+      "id": "0c76358e7f7eef93",
+      "chemin": "work/n6-7-ocr-brut-campagne/0c76358e7f7eef93.txt",
+      "sha256_fichier": "6290af9c5123dc54e34fe810a5028e678d80bc4e5e47813153b635fbd6da5bc6",
+      "sha256_texte": "6290af9c5123dc54e34fe810a5028e678d80bc4e5e47813153b635fbd6da5bc6",
+      "caracteres_fichier": 36471,
+      "caracteres_utilises": 36471,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 36471,
+        "jetons": 6058,
+        "mots_contenu": 3224,
+        "types_contenu": 1288,
+        "couverts_artefact": 1380,
+        "types_observables": 36,
+        "observables": 96,
+        "couverture": 0.0298,
+        "couverture_artefact": 0.428
+      },
+      "mesure": {
+        "observables": 96,
+        "succes": 37,
+        "taux": 0.3854,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1813,
+            "p": 0.054395,
+            "min": 0.0,
+            "max": 0.5729,
+            "ecart_type": 0.1119,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.3542
+      }
+    },
+    "0df16d2ead2f5b34.txt": {
+      "nom": "0df16d2ead2f5b34.txt",
+      "id": "0df16d2ead2f5b34",
+      "chemin": "work/n6-7-ocr-brut-campagne/0df16d2ead2f5b34.txt",
+      "sha256_fichier": "e8d484fc5f47f2ff51a363bdc5d47212a24b3b05ad63a81bc12dfb129cc0af2b",
+      "sha256_texte": "6b4f65ebfd2d9f4f4d84e5e8f2707acbf9598905d455d2b9616501ebe97f1ed4",
+      "caracteres_fichier": 46454,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6070,
+        "mots_contenu": 3554,
+        "types_contenu": 1670,
+        "couverts_artefact": 2004,
+        "types_observables": 40,
+        "observables": 164,
+        "couverture": 0.0461,
+        "couverture_artefact": 0.5639
+      },
+      "mesure": {
+        "observables": 164,
+        "succes": 83,
+        "taux": 0.5061,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2074,
+            "p": 0.0005,
+            "min": 0.0,
+            "max": 0.5183,
+            "ecart_type": 0.1088,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1524
+      }
+    },
+    "121a73e298ec947a.txt": {
+      "nom": "121a73e298ec947a.txt",
+      "id": "121a73e298ec947a",
+      "chemin": "work/n6-7-ocr-brut-campagne/121a73e298ec947a.txt",
+      "sha256_fichier": "dee45a1fa29129ff05e83d4a089b7700fbb84bfe304e7f6f5ed808bb33d405e6",
+      "sha256_texte": "dee45a1fa29129ff05e83d4a089b7700fbb84bfe304e7f6f5ed808bb33d405e6",
+      "caracteres_fichier": 248,
+      "caracteres_utilises": 248,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 248,
+        "jetons": 34,
+        "mots_contenu": 28,
+        "types_contenu": 28,
+        "couverts_artefact": 3,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.1071
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "141c49d0bcecfdbe.txt": {
+      "nom": "141c49d0bcecfdbe.txt",
+      "id": "141c49d0bcecfdbe",
+      "chemin": "work/n6-7-ocr-brut-campagne/141c49d0bcecfdbe.txt",
+      "sha256_fichier": "5e20c3383628ec8ce717d37963eca6286bcff04ad1c70d544ec2c0c2e789f4ce",
+      "sha256_texte": "ac525c818e759ea76d4889d4275a0d0d0d48261619712e2f47d28e4c4b0a61c8",
+      "caracteres_fichier": 75691,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6925,
+        "mots_contenu": 3771,
+        "types_contenu": 2052,
+        "couverts_artefact": 2055,
+        "types_observables": 40,
+        "observables": 129,
+        "couverture": 0.0342,
+        "couverture_artefact": 0.5449
+      },
+      "mesure": {
+        "observables": 129,
+        "succes": 52,
+        "taux": 0.4031,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1466,
+            "p": 0.0028,
+            "min": 0.0078,
+            "max": 0.4574,
+            "ecart_type": 0.0744,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.186
+      }
+    },
+    "14a1cfc3f157bbeb.txt": {
+      "nom": "14a1cfc3f157bbeb.txt",
+      "id": "14a1cfc3f157bbeb",
+      "chemin": "work/n6-7-ocr-brut-campagne/14a1cfc3f157bbeb.txt",
+      "sha256_fichier": "9e34f041d9f18a298bff08fa08eae3d32e4d3e289db1aab7df52b95ec8a96450",
+      "sha256_texte": "9e34f041d9f18a298bff08fa08eae3d32e4d3e289db1aab7df52b95ec8a96450",
+      "caracteres_fichier": 1094,
+      "caracteres_utilises": 1094,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1094,
+        "jetons": 154,
+        "mots_contenu": 132,
+        "types_contenu": 88,
+        "couverts_artefact": 49,
+        "types_observables": 1,
+        "observables": 2,
+        "couverture": 0.0152,
+        "couverture_artefact": 0.3712
+      },
+      "mesure": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2906,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.454,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊙",
+        "dhatu": "COMM",
+        "taux": 0.0
+      }
+    },
+    "190d11dc3b6d0c8d.txt": {
+      "nom": "190d11dc3b6d0c8d.txt",
+      "id": "190d11dc3b6d0c8d",
+      "chemin": "work/n6-7-ocr-brut-campagne/190d11dc3b6d0c8d.txt",
+      "sha256_fichier": "80b8653b83c67ce3ac100d96330fa83f7d06aa8c70f95ffa78ef90f5610c43d8",
+      "sha256_texte": "913f56683b6c2b70a53efdbe2feb94a1e0442a8eb6766d1a721239d7170fc45a",
+      "caracteres_fichier": 65643,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 5708,
+        "mots_contenu": 3223,
+        "types_contenu": 1531,
+        "couverts_artefact": 2070,
+        "types_observables": 48,
+        "observables": 167,
+        "couverture": 0.0518,
+        "couverture_artefact": 0.6423
+      },
+      "mesure": {
+        "observables": 167,
+        "succes": 67,
+        "taux": 0.4012,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.158,
+            "p": 0.0024,
+            "min": 0.006,
+            "max": 0.4671,
+            "ecart_type": 0.0744,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1377
+      }
+    },
+    "1aa9aab0588a988b.txt": {
+      "nom": "1aa9aab0588a988b.txt",
+      "id": "1aa9aab0588a988b",
+      "chemin": "work/n6-7-ocr-brut-campagne/1aa9aab0588a988b.txt",
+      "sha256_fichier": "57b6e8be441a120c95b13a1ad9d479ce42cd7eb3a486d15899481ad80a8d18cd",
+      "sha256_texte": "57b6e8be441a120c95b13a1ad9d479ce42cd7eb3a486d15899481ad80a8d18cd",
+      "caracteres_fichier": 3502,
+      "caracteres_utilises": 3502,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3502,
+        "jetons": 482,
+        "mots_contenu": 385,
+        "types_contenu": 309,
+        "couverts_artefact": 144,
+        "types_observables": 6,
+        "observables": 12,
+        "couverture": 0.0312,
+        "couverture_artefact": 0.374
+      },
+      "mesure": {
+        "observables": 12,
+        "succes": 7,
+        "taux": 0.5833,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1872,
+            "p": 0.064194,
+            "min": 0.0,
+            "max": 0.9167,
+            "ecart_type": 0.192,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0833
+      }
+    },
+    "1ae6651d49e4aa09.txt": {
+      "nom": "1ae6651d49e4aa09.txt",
+      "id": "1ae6651d49e4aa09",
+      "chemin": "work/n6-7-ocr-brut-campagne/1ae6651d49e4aa09.txt",
+      "sha256_fichier": "dd6ecc98525b423ace7dc8af9e1288c80a2f0086bf7ea64a7301fa9dc37974b8",
+      "sha256_texte": "dd6ecc98525b423ace7dc8af9e1288c80a2f0086bf7ea64a7301fa9dc37974b8",
+      "caracteres_fichier": 1717,
+      "caracteres_utilises": 1717,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1717,
+        "jetons": 241,
+        "mots_contenu": 149,
+        "types_contenu": 111,
+        "couverts_artefact": 103,
+        "types_observables": 5,
+        "observables": 7,
+        "couverture": 0.047,
+        "couverture_artefact": 0.6913
+      },
+      "mesure": {
+        "observables": 7,
+        "succes": 5,
+        "taux": 0.7143,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.0921,
+            "p": 0.0008,
+            "min": 0.0,
+            "max": 0.7143,
+            "ecart_type": 0.1416,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⧖",
+        "dhatu": "SEQ",
+        "taux": 0.8571
+      }
+    },
+    "1c3e6ec58ae332c5.txt": {
+      "nom": "1c3e6ec58ae332c5.txt",
+      "id": "1c3e6ec58ae332c5",
+      "chemin": "work/n6-7-ocr-brut-campagne/1c3e6ec58ae332c5.txt",
+      "sha256_fichier": "ea549dfe3aa201508b5bfaec0d1a88e0dc627d346f79d451e5823ceabf0e8489",
+      "sha256_texte": "ea549dfe3aa201508b5bfaec0d1a88e0dc627d346f79d451e5823ceabf0e8489",
+      "caracteres_fichier": 369,
+      "caracteres_utilises": 369,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 369,
+        "jetons": 56,
+        "mots_contenu": 34,
+        "types_contenu": 32,
+        "couverts_artefact": 14,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.4118
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "1e89ea8086e647e7.txt": {
+      "nom": "1e89ea8086e647e7.txt",
+      "id": "1e89ea8086e647e7",
+      "chemin": "work/n6-7-ocr-brut-campagne/1e89ea8086e647e7.txt",
+      "sha256_fichier": "3e4faf27d8bc72281465be3ec017391e590c4a0850ee940f4282b93d482afa7a",
+      "sha256_texte": "3e4faf27d8bc72281465be3ec017391e590c4a0850ee940f4282b93d482afa7a",
+      "caracteres_fichier": 1711,
+      "caracteres_utilises": 1711,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1711,
+        "jetons": 250,
+        "mots_contenu": 150,
+        "types_contenu": 122,
+        "couverts_artefact": 76,
+        "types_observables": 3,
+        "observables": 4,
+        "couverture": 0.0267,
+        "couverture_artefact": 0.5067
+      },
+      "mesure": {
+        "observables": 4,
+        "succes": 1,
+        "taux": 0.25,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1946,
+            "p": 0.50415,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2362,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.25
+      }
+    },
+    "1ffbce54546f6512.txt": {
+      "nom": "1ffbce54546f6512.txt",
+      "id": "1ffbce54546f6512",
+      "chemin": "work/n6-7-ocr-brut-campagne/1ffbce54546f6512.txt",
+      "sha256_fichier": "5068a6de89d38f9263377cf6dd4de94d9b470a1eb671b2f4b3e385797b52477d",
+      "sha256_texte": "5068a6de89d38f9263377cf6dd4de94d9b470a1eb671b2f4b3e385797b52477d",
+      "caracteres_fichier": 6929,
+      "caracteres_utilises": 6929,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 6929,
+        "jetons": 1147,
+        "mots_contenu": 649,
+        "types_contenu": 316,
+        "couverts_artefact": 286,
+        "types_observables": 12,
+        "observables": 43,
+        "couverture": 0.0663,
+        "couverture_artefact": 0.4407
+      },
+      "mesure": {
+        "observables": 43,
+        "succes": 39,
+        "taux": 0.907,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.0908,
+            "p": 0.0002,
+            "min": 0.0,
+            "max": 0.907,
+            "ecart_type": 0.1425,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⧖",
+        "dhatu": "SEQ",
+        "taux": 0.5116
+      }
+    },
+    "2313609f03566918.txt": {
+      "nom": "2313609f03566918.txt",
+      "id": "2313609f03566918",
+      "chemin": "work/n6-7-ocr-brut-campagne/2313609f03566918.txt",
+      "sha256_fichier": "a7628549b397fc29df0ad42e2013cb2fb3d514f429c4706efe216b60ef2c383d",
+      "sha256_texte": "a7628549b397fc29df0ad42e2013cb2fb3d514f429c4706efe216b60ef2c383d",
+      "caracteres_fichier": 1903,
+      "caracteres_utilises": 1903,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1903,
+        "jetons": 278,
+        "mots_contenu": 168,
+        "types_contenu": 136,
+        "couverts_artefact": 79,
+        "types_observables": 3,
+        "observables": 4,
+        "couverture": 0.0238,
+        "couverture_artefact": 0.4702
+      },
+      "mesure": {
+        "observables": 4,
+        "succes": 1,
+        "taux": 0.25,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1946,
+            "p": 0.50415,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2362,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.25
+      }
+    },
+    "25e7492a43c7fb3d.txt": {
+      "nom": "25e7492a43c7fb3d.txt",
+      "id": "25e7492a43c7fb3d",
+      "chemin": "work/n6-7-ocr-brut-campagne/25e7492a43c7fb3d.txt",
+      "sha256_fichier": "d21e120564f779206f7e84aba3a3f136b2ebb843e554768e47b9ec559a8be5a6",
+      "sha256_texte": "d21e120564f779206f7e84aba3a3f136b2ebb843e554768e47b9ec559a8be5a6",
+      "caracteres_fichier": 959,
+      "caracteres_utilises": 959,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 959,
+        "jetons": 132,
+        "mots_contenu": 86,
+        "types_contenu": 72,
+        "couverts_artefact": 41,
+        "types_observables": 3,
+        "observables": 3,
+        "couverture": 0.0349,
+        "couverture_artefact": 0.4767
+      },
+      "mesure": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1658,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2067,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0
+      }
+    },
+    "29d924a43cfe718d.txt": {
+      "nom": "29d924a43cfe718d.txt",
+      "id": "29d924a43cfe718d",
+      "chemin": "work/n6-7-ocr-brut-campagne/29d924a43cfe718d.txt",
+      "sha256_fichier": "048645d8543e27d7c62ccaf72cd3a1e91572683db89ec39ae1d24013a209a5d1",
+      "sha256_texte": "b0d2ce62c54c47d792e86f55a451014a6df17511f00b14117c55bff563a2226a",
+      "caracteres_fichier": 68723,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6681,
+        "mots_contenu": 3346,
+        "types_contenu": 1544,
+        "couverts_artefact": 2015,
+        "types_observables": 48,
+        "observables": 141,
+        "couverture": 0.0421,
+        "couverture_artefact": 0.6022
+      },
+      "mesure": {
+        "observables": 141,
+        "succes": 62,
+        "taux": 0.4397,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1456,
+            "p": 0.0002,
+            "min": 0.0142,
+            "max": 0.4468,
+            "ecart_type": 0.0662,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1135
+      }
+    },
+    "2b675ad04694e54f.txt": {
+      "nom": "2b675ad04694e54f.txt",
+      "id": "2b675ad04694e54f",
+      "chemin": "work/n6-7-ocr-brut-campagne/2b675ad04694e54f.txt",
+      "sha256_fichier": "8c685ed1411c5e8e8ee860a894ce02f942c3e25fc5d7c5055b7b2480e4ddf1c2",
+      "sha256_texte": "8c685ed1411c5e8e8ee860a894ce02f942c3e25fc5d7c5055b7b2480e4ddf1c2",
+      "caracteres_fichier": 1784,
+      "caracteres_utilises": 1784,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1784,
+        "jetons": 265,
+        "mots_contenu": 179,
+        "types_contenu": 158,
+        "couverts_artefact": 81,
+        "types_observables": 3,
+        "observables": 3,
+        "couverture": 0.0168,
+        "couverture_artefact": 0.4525
+      },
+      "mesure": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.19,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 0.3333,
+            "ecart_type": 0.165,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0
+      }
+    },
+    "328e3e71e511766d.txt": {
+      "nom": "328e3e71e511766d.txt",
+      "id": "328e3e71e511766d",
+      "chemin": "work/n6-7-ocr-brut-campagne/328e3e71e511766d.txt",
+      "sha256_fichier": "3372f738ac4f78029ae8c2fb372eef7ea2fbdcda76b0ea8cfdf3a9b22da486a1",
+      "sha256_texte": "3372f738ac4f78029ae8c2fb372eef7ea2fbdcda76b0ea8cfdf3a9b22da486a1",
+      "caracteres_fichier": 3024,
+      "caracteres_utilises": 3024,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3024,
+        "jetons": 480,
+        "mots_contenu": 307,
+        "types_contenu": 194,
+        "couverts_artefact": 182,
+        "types_observables": 3,
+        "observables": 11,
+        "couverture": 0.0358,
+        "couverture_artefact": 0.5928
+      },
+      "mesure": {
+        "observables": 11,
+        "succes": 4,
+        "taux": 0.3636,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.0968,
+            "p": 0.20328,
+            "min": 0.0,
+            "max": 0.7273,
+            "ecart_type": 0.1662,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0
+      }
+    },
+    "33495c678dd2b811.txt": {
+      "nom": "33495c678dd2b811.txt",
+      "id": "33495c678dd2b811",
+      "chemin": "work/n6-7-ocr-brut-campagne/33495c678dd2b811.txt",
+      "sha256_fichier": "86c8371495f75f5a4e710c5b432248b3ebb88dcfa918eb136eb1d199802bd180",
+      "sha256_texte": "86c8371495f75f5a4e710c5b432248b3ebb88dcfa918eb136eb1d199802bd180",
+      "caracteres_fichier": 2513,
+      "caracteres_utilises": 2513,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 2513,
+        "jetons": 360,
+        "mots_contenu": 203,
+        "types_contenu": 162,
+        "couverts_artefact": 99,
+        "types_observables": 5,
+        "observables": 6,
+        "couverture": 0.0296,
+        "couverture_artefact": 0.4877
+      },
+      "mesure": {
+        "observables": 6,
+        "succes": 1,
+        "taux": 0.1667,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1888,
+            "p": 0.664934,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.1819,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.1667
+      }
+    },
+    "37c5164f1f454af4.txt": {
+      "nom": "37c5164f1f454af4.txt",
+      "id": "37c5164f1f454af4",
+      "chemin": "work/n6-7-ocr-brut-campagne/37c5164f1f454af4.txt",
+      "sha256_fichier": "66fa82643ef35bcfe5628c61ce483552321cb2eee58aa7098f477c08001de0bc",
+      "sha256_texte": "66fa82643ef35bcfe5628c61ce483552321cb2eee58aa7098f477c08001de0bc",
+      "caracteres_fichier": 56,
+      "caracteres_utilises": 56,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 56,
+        "jetons": 7,
+        "mots_contenu": 7,
+        "types_contenu": 7,
+        "couverts_artefact": 0,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.0
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "38e2dcf921fdec24.txt": {
+      "nom": "38e2dcf921fdec24.txt",
+      "id": "38e2dcf921fdec24",
+      "chemin": "work/n6-7-ocr-brut-campagne/38e2dcf921fdec24.txt",
+      "sha256_fichier": "351ae3b52503f55db7c68b46b85058dc294a03cbbe800b09e3e3d1619243de7c",
+      "sha256_texte": "351ae3b52503f55db7c68b46b85058dc294a03cbbe800b09e3e3d1619243de7c",
+      "caracteres_fichier": 21590,
+      "caracteres_utilises": 21590,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 21590,
+        "jetons": 3587,
+        "mots_contenu": 1972,
+        "types_contenu": 1237,
+        "couverts_artefact": 1135,
+        "types_observables": 44,
+        "observables": 88,
+        "couverture": 0.0446,
+        "couverture_artefact": 0.5756
+      },
+      "mesure": {
+        "observables": 88,
+        "succes": 46,
+        "taux": 0.5227,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.155,
+            "p": 0.0004,
+            "min": 0.0114,
+            "max": 0.5341,
+            "ecart_type": 0.0791,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊗",
+        "dhatu": "TRANS",
+        "taux": 0.2273
+      }
+    },
+    "4023af686a2331f8.txt": {
+      "nom": "4023af686a2331f8.txt",
+      "id": "4023af686a2331f8",
+      "chemin": "work/n6-7-ocr-brut-campagne/4023af686a2331f8.txt",
+      "sha256_fichier": "a17606d3a228e97cadd89132687c00abdb0c3fe414d9659958f5dac336af4876",
+      "sha256_texte": "a17606d3a228e97cadd89132687c00abdb0c3fe414d9659958f5dac336af4876",
+      "caracteres_fichier": 148,
+      "caracteres_utilises": 148,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 148,
+        "jetons": 23,
+        "mots_contenu": 20,
+        "types_contenu": 20,
+        "couverts_artefact": 2,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.1
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "461650ee6fd59e8e.txt": {
+      "nom": "461650ee6fd59e8e.txt",
+      "id": "461650ee6fd59e8e",
+      "chemin": "work/n6-7-ocr-brut-campagne/461650ee6fd59e8e.txt",
+      "sha256_fichier": "bbd149ee0f47714babdb19598965f805e0f1e14eae98f80d0985a14c359b67e3",
+      "sha256_texte": "1f384116b0d5ad20705ad7585e76eb8ab786c9f014084d693b217cfc96f287d8",
+      "caracteres_fichier": 75745,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6392,
+        "mots_contenu": 3698,
+        "types_contenu": 1536,
+        "couverts_artefact": 2090,
+        "types_observables": 29,
+        "observables": 89,
+        "couverture": 0.0241,
+        "couverture_artefact": 0.5652
+      },
+      "mesure": {
+        "observables": 89,
+        "succes": 50,
+        "taux": 0.5618,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1736,
+            "p": 0.0036,
+            "min": 0.0,
+            "max": 0.6517,
+            "ecart_type": 0.1223,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.3034
+      }
+    },
+    "4730476bebc476c4.txt": {
+      "nom": "4730476bebc476c4.txt",
+      "id": "4730476bebc476c4",
+      "chemin": "work/n6-7-ocr-brut-campagne/4730476bebc476c4.txt",
+      "sha256_fichier": "ee7475e50b03cfdde28b30523e23d63f90f05828beab744fd3931e1d1d64ce63",
+      "sha256_texte": "ee7475e50b03cfdde28b30523e23d63f90f05828beab744fd3931e1d1d64ce63",
+      "caracteres_fichier": 1834,
+      "caracteres_utilises": 1834,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1834,
+        "jetons": 265,
+        "mots_contenu": 161,
+        "types_contenu": 133,
+        "couverts_artefact": 78,
+        "types_observables": 3,
+        "observables": 4,
+        "couverture": 0.0248,
+        "couverture_artefact": 0.4845
+      },
+      "mesure": {
+        "observables": 4,
+        "succes": 1,
+        "taux": 0.25,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1946,
+            "p": 0.50415,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2362,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.25
+      }
+    },
+    "4b29bcf8ab6b94b1.txt": {
+      "nom": "4b29bcf8ab6b94b1.txt",
+      "id": "4b29bcf8ab6b94b1",
+      "chemin": "work/n6-7-ocr-brut-campagne/4b29bcf8ab6b94b1.txt",
+      "sha256_fichier": "7cac80e6fe6343b20df87cb4aa087e8d18721e67a031ca52d487fad4775f8d29",
+      "sha256_texte": "7cac80e6fe6343b20df87cb4aa087e8d18721e67a031ca52d487fad4775f8d29",
+      "caracteres_fichier": 3342,
+      "caracteres_utilises": 3342,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3342,
+        "jetons": 437,
+        "mots_contenu": 309,
+        "types_contenu": 192,
+        "couverts_artefact": 111,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.3592
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "4d1c7902e8ee5a8e.txt": {
+      "nom": "4d1c7902e8ee5a8e.txt",
+      "id": "4d1c7902e8ee5a8e",
+      "chemin": "work/n6-7-ocr-brut-campagne/4d1c7902e8ee5a8e.txt",
+      "sha256_fichier": "3654747641b07865017c1b702f34b4ec113db457f99b82291af2ffcc8bd82f51",
+      "sha256_texte": "49e95ac175e8305a18136510c966fd3256d04a1ef5f42e1bb41c4806a0b59779",
+      "caracteres_fichier": 53443,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6543,
+        "mots_contenu": 3782,
+        "types_contenu": 1706,
+        "couverts_artefact": 2271,
+        "types_observables": 47,
+        "observables": 143,
+        "couverture": 0.0378,
+        "couverture_artefact": 0.6005
+      },
+      "mesure": {
+        "observables": 143,
+        "succes": 61,
+        "taux": 0.4266,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1671,
+            "p": 0.002,
+            "min": 0.007,
+            "max": 0.5035,
+            "ecart_type": 0.0708,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1259
+      }
+    },
+    "4d39e951f210e470.txt": {
+      "nom": "4d39e951f210e470.txt",
+      "id": "4d39e951f210e470",
+      "chemin": "work/n6-7-ocr-brut-campagne/4d39e951f210e470.txt",
+      "sha256_fichier": "3b330806c12fc33eba0b88817265e4c0b40ee9c248f71e101617d7f257c3a3d3",
+      "sha256_texte": "3b330806c12fc33eba0b88817265e4c0b40ee9c248f71e101617d7f257c3a3d3",
+      "caracteres_fichier": 101,
+      "caracteres_utilises": 101,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 101,
+        "jetons": 25,
+        "mots_contenu": 19,
+        "types_contenu": 19,
+        "couverts_artefact": 2,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.1053
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "4eee280b38ecd7c3.txt": {
+      "nom": "4eee280b38ecd7c3.txt",
+      "id": "4eee280b38ecd7c3",
+      "chemin": "work/n6-7-ocr-brut-campagne/4eee280b38ecd7c3.txt",
+      "sha256_fichier": "0cf58109ef8a4b94ac273a44eafcf752391404540459cadfcbd4b98d1c27d83c",
+      "sha256_texte": "f40271e30a14839da4b71424e35d794788bf5e9ce97503b6b4281cd8fbdef6bd",
+      "caracteres_fichier": 75067,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6972,
+        "mots_contenu": 4419,
+        "types_contenu": 1613,
+        "couverts_artefact": 1803,
+        "types_observables": 42,
+        "observables": 212,
+        "couverture": 0.048,
+        "couverture_artefact": 0.408
+      },
+      "mesure": {
+        "observables": 212,
+        "succes": 114,
+        "taux": 0.5377,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1468,
+            "p": 0.001,
+            "min": 0.0,
+            "max": 0.6321,
+            "ecart_type": 0.1036,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1462
+      }
+    },
+    "51fe33151e3d1617.txt": {
+      "nom": "51fe33151e3d1617.txt",
+      "id": "51fe33151e3d1617",
+      "chemin": "work/n6-7-ocr-brut-campagne/51fe33151e3d1617.txt",
+      "sha256_fichier": "af820923b46e6379c188410d2db16e1df38194c1504f08ee1583f2c6562d12ff",
+      "sha256_texte": "af820923b46e6379c188410d2db16e1df38194c1504f08ee1583f2c6562d12ff",
+      "caracteres_fichier": 1305,
+      "caracteres_utilises": 1305,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1305,
+        "jetons": 175,
+        "mots_contenu": 109,
+        "types_contenu": 91,
+        "couverts_artefact": 62,
+        "types_observables": 3,
+        "observables": 4,
+        "couverture": 0.0367,
+        "couverture_artefact": 0.5688
+      },
+      "mesure": {
+        "observables": 4,
+        "succes": 1,
+        "taux": 0.25,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1946,
+            "p": 0.50415,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2362,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.25
+      }
+    },
+    "59163a5fd4791b8e.txt": {
+      "nom": "59163a5fd4791b8e.txt",
+      "id": "59163a5fd4791b8e",
+      "chemin": "work/n6-7-ocr-brut-campagne/59163a5fd4791b8e.txt",
+      "sha256_fichier": "9d995c2bc8b3a354bc0645a6fdcf0348dff1081670a980da46d663230069d279",
+      "sha256_texte": "9d995c2bc8b3a354bc0645a6fdcf0348dff1081670a980da46d663230069d279",
+      "caracteres_fichier": 4491,
+      "caracteres_utilises": 4491,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 4491,
+        "jetons": 494,
+        "mots_contenu": 375,
+        "types_contenu": 130,
+        "couverts_artefact": 235,
+        "types_observables": 3,
+        "observables": 9,
+        "couverture": 0.024,
+        "couverture_artefact": 0.6267
+      },
+      "mesure": {
+        "observables": 9,
+        "succes": 4,
+        "taux": 0.4444,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.184,
+            "p": 0.338366,
+            "min": 0.0,
+            "max": 0.8889,
+            "ecart_type": 0.2251,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊙",
+        "dhatu": "COMM",
+        "taux": 0.0
+      }
+    },
+    "5d1fb08e6584896d.txt": {
+      "nom": "5d1fb08e6584896d.txt",
+      "id": "5d1fb08e6584896d",
+      "chemin": "work/n6-7-ocr-brut-campagne/5d1fb08e6584896d.txt",
+      "sha256_fichier": "dfd3773f763564aac8b2cd90a4c76f1a7caf7081e2af20ad3b0fb4fcbe0bc448",
+      "sha256_texte": "e0c33da88ddc040c4abe23db42a77faa3373dff387b74f83f2716006bb309ae4",
+      "caracteres_fichier": 45488,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6431,
+        "mots_contenu": 3828,
+        "types_contenu": 1657,
+        "couverts_artefact": 2184,
+        "types_observables": 55,
+        "observables": 233,
+        "couverture": 0.0609,
+        "couverture_artefact": 0.5705
+      },
+      "mesure": {
+        "observables": 233,
+        "succes": 101,
+        "taux": 0.4335,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1412,
+            "p": 0.0001,
+            "min": 0.0043,
+            "max": 0.4292,
+            "ecart_type": 0.0745,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊗",
+        "dhatu": "TRANS",
+        "taux": 0.1631
+      }
+    },
+    "5d464305ecf61f8c.txt": {
+      "nom": "5d464305ecf61f8c.txt",
+      "id": "5d464305ecf61f8c",
+      "chemin": "work/n6-7-ocr-brut-campagne/5d464305ecf61f8c.txt",
+      "sha256_fichier": "8b03588552ee83ed240aa925f02dbc1e75210c21cb07ae575ffb87509e917fe8",
+      "sha256_texte": "8b03588552ee83ed240aa925f02dbc1e75210c21cb07ae575ffb87509e917fe8",
+      "caracteres_fichier": 131,
+      "caracteres_utilises": 131,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 131,
+        "jetons": 29,
+        "mots_contenu": 23,
+        "types_contenu": 23,
+        "couverts_artefact": 3,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.1304
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "652d776145214da9.txt": {
+      "nom": "652d776145214da9.txt",
+      "id": "652d776145214da9",
+      "chemin": "work/n6-7-ocr-brut-campagne/652d776145214da9.txt",
+      "sha256_fichier": "ab7c63017e8afcf37e862c0e7c9287b2b532dcd8c0d4626b7f7282677974237d",
+      "sha256_texte": "2a3e7a818876599ca75678ddb00793612092ead5aecf8a1c1eea60ced5793158",
+      "caracteres_fichier": 103717,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6746,
+        "mots_contenu": 3778,
+        "types_contenu": 1799,
+        "couverts_artefact": 2127,
+        "types_observables": 41,
+        "observables": 103,
+        "couverture": 0.0273,
+        "couverture_artefact": 0.563
+      },
+      "mesure": {
+        "observables": 103,
+        "succes": 37,
+        "taux": 0.3592,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1327,
+            "p": 0.0032,
+            "min": 0.0,
+            "max": 0.4272,
+            "ecart_type": 0.0695,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.2233
+      }
+    },
+    "66032e55a2b3c004.txt": {
+      "nom": "66032e55a2b3c004.txt",
+      "id": "66032e55a2b3c004",
+      "chemin": "work/n6-7-ocr-brut-campagne/66032e55a2b3c004.txt",
+      "sha256_fichier": "a49ecab0d0728d2d4b77485483e361f78e2e5ffbb82bc7d5492d00f2d12c6473",
+      "sha256_texte": "a49ecab0d0728d2d4b77485483e361f78e2e5ffbb82bc7d5492d00f2d12c6473",
+      "caracteres_fichier": 3431,
+      "caracteres_utilises": 3431,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3431,
+        "jetons": 609,
+        "mots_contenu": 441,
+        "types_contenu": 308,
+        "couverts_artefact": 112,
+        "types_observables": 3,
+        "observables": 3,
+        "couverture": 0.0068,
+        "couverture_artefact": 0.254
+      },
+      "mesure": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1427,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.1976,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∆",
+        "dhatu": "DECIDE",
+        "taux": 0.0
+      }
+    },
+    "68cb800c9f00d39d.txt": {
+      "nom": "68cb800c9f00d39d.txt",
+      "id": "68cb800c9f00d39d",
+      "chemin": "work/n6-7-ocr-brut-campagne/68cb800c9f00d39d.txt",
+      "sha256_fichier": "e69a9dea793535fa397a7d4eb93e52f18ffba63a90377f8915081f67a52e8a82",
+      "sha256_texte": "c9104a4b435173cf43c71808ee7ff4f78c741e9e2e58fe0c491dcd7b922f49b4",
+      "caracteres_fichier": 82764,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6942,
+        "mots_contenu": 4416,
+        "types_contenu": 1425,
+        "couverts_artefact": 1815,
+        "types_observables": 44,
+        "observables": 251,
+        "couverture": 0.0568,
+        "couverture_artefact": 0.411
+      },
+      "mesure": {
+        "observables": 251,
+        "succes": 147,
+        "taux": 0.5857,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1371,
+            "p": 0.0031,
+            "min": 0.0,
+            "max": 0.6813,
+            "ecart_type": 0.1268,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.3028
+      }
+    },
+    "715c16c291760223.txt": {
+      "nom": "715c16c291760223.txt",
+      "id": "715c16c291760223",
+      "chemin": "work/n6-7-ocr-brut-campagne/715c16c291760223.txt",
+      "sha256_fichier": "205bd6922010e20ebc390b5fa10aae91069598dc424d2c703b25abd1da0ebad9",
+      "sha256_texte": "ab8615863397cd11e70f02eea5ef7bf92430b18a1c104499f24fc2837a10d049",
+      "caracteres_fichier": 50838,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6967,
+        "mots_contenu": 4105,
+        "types_contenu": 1251,
+        "couverts_artefact": 2400,
+        "types_observables": 59,
+        "observables": 332,
+        "couverture": 0.0809,
+        "couverture_artefact": 0.5847
+      },
+      "mesure": {
+        "observables": 332,
+        "succes": 206,
+        "taux": 0.6205,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1499,
+            "p": 0.0016,
+            "min": 0.0,
+            "max": 0.6536,
+            "ecart_type": 0.1535,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.4639
+      }
+    },
+    "73a97aefd86ce845.txt": {
+      "nom": "73a97aefd86ce845.txt",
+      "id": "73a97aefd86ce845",
+      "chemin": "work/n6-7-ocr-brut-campagne/73a97aefd86ce845.txt",
+      "sha256_fichier": "7e8c3f12f09d9ba82cd439aa9dc56d16ad4209a73193eb3af02a7a67a93a9fc1",
+      "sha256_texte": "44a0302fb361fefa646c244c23a74d8fde92c46d66f16710bca1c5c7b8797da1",
+      "caracteres_fichier": 153873,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6854,
+        "mots_contenu": 5796,
+        "types_contenu": 3391,
+        "couverts_artefact": 333,
+        "types_observables": 1,
+        "observables": 1,
+        "couverture": 0.0002,
+        "couverture_artefact": 0.0575
+      },
+      "mesure": {
+        "observables": 1,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.0718,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2582,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊗",
+        "dhatu": "TRANS",
+        "taux": 0.0
+      }
+    },
+    "73e9270d011ad09e.txt": {
+      "nom": "73e9270d011ad09e.txt",
+      "id": "73e9270d011ad09e",
+      "chemin": "work/n6-7-ocr-brut-campagne/73e9270d011ad09e.txt",
+      "sha256_fichier": "ff2e2250ab6e154e322e825cf9c6760f86abac6146ca7c7deaa9c7443c42f740",
+      "sha256_texte": "ff2e2250ab6e154e322e825cf9c6760f86abac6146ca7c7deaa9c7443c42f740",
+      "caracteres_fichier": 1959,
+      "caracteres_utilises": 1959,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1959,
+        "jetons": 260,
+        "mots_contenu": 165,
+        "types_contenu": 132,
+        "couverts_artefact": 94,
+        "types_observables": 4,
+        "observables": 6,
+        "couverture": 0.0364,
+        "couverture_artefact": 0.5697
+      },
+      "mesure": {
+        "observables": 6,
+        "succes": 1,
+        "taux": 0.1667,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2007,
+            "p": 0.60464,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2111,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊗",
+        "dhatu": "TRANS",
+        "taux": 0.0
+      }
+    },
+    "75513dc5b9da920e.txt": {
+      "nom": "75513dc5b9da920e.txt",
+      "id": "75513dc5b9da920e",
+      "chemin": "work/n6-7-ocr-brut-campagne/75513dc5b9da920e.txt",
+      "sha256_fichier": "e7e22bffd02aa51e9292ac22252c1193a7ce3c0b70ddcc481f8f334ec32a99ee",
+      "sha256_texte": "e7e22bffd02aa51e9292ac22252c1193a7ce3c0b70ddcc481f8f334ec32a99ee",
+      "caracteres_fichier": 1808,
+      "caracteres_utilises": 1808,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1808,
+        "jetons": 238,
+        "mots_contenu": 141,
+        "types_contenu": 118,
+        "couverts_artefact": 69,
+        "types_observables": 3,
+        "observables": 4,
+        "couverture": 0.0284,
+        "couverture_artefact": 0.4894
+      },
+      "mesure": {
+        "observables": 4,
+        "succes": 1,
+        "taux": 0.25,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1946,
+            "p": 0.50415,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2362,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.25
+      }
+    },
+    "7743c6c93bc30284.txt": {
+      "nom": "7743c6c93bc30284.txt",
+      "id": "7743c6c93bc30284",
+      "chemin": "work/n6-7-ocr-brut-campagne/7743c6c93bc30284.txt",
+      "sha256_fichier": "004e8b9fb364201ef1a155bcbc05702a8037c702fcce3d4d331f25ca0f475f57",
+      "sha256_texte": "004e8b9fb364201ef1a155bcbc05702a8037c702fcce3d4d331f25ca0f475f57",
+      "caracteres_fichier": 88,
+      "caracteres_utilises": 88,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 88,
+        "jetons": 15,
+        "mots_contenu": 11,
+        "types_contenu": 11,
+        "couverts_artefact": 5,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.4545
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "787b8a694abfe165.txt": {
+      "nom": "787b8a694abfe165.txt",
+      "id": "787b8a694abfe165",
+      "chemin": "work/n6-7-ocr-brut-campagne/787b8a694abfe165.txt",
+      "sha256_fichier": "fef98d60ed122d094a4102b46f8f9deca419836572369fff8d3d71e3230cfed5",
+      "sha256_texte": "fef98d60ed122d094a4102b46f8f9deca419836572369fff8d3d71e3230cfed5",
+      "caracteres_fichier": 4824,
+      "caracteres_utilises": 4824,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 4824,
+        "jetons": 652,
+        "mots_contenu": 429,
+        "types_contenu": 225,
+        "couverts_artefact": 214,
+        "types_observables": 2,
+        "observables": 2,
+        "couverture": 0.0047,
+        "couverture_artefact": 0.4988
+      },
+      "mesure": {
+        "observables": 2,
+        "succes": 2,
+        "taux": 1.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1431,
+            "p": 0.010499,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2372,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.5
+      }
+    },
+    "7b905367e5355a18.txt": {
+      "nom": "7b905367e5355a18.txt",
+      "id": "7b905367e5355a18",
+      "chemin": "work/n6-7-ocr-brut-campagne/7b905367e5355a18.txt",
+      "sha256_fichier": "8d195e04a71e73272ca65ecd1d77b527cc504236b8bc1661c256d4b35cc9c45c",
+      "sha256_texte": "005bf7d1c8420a40ffc2657dbb176704ff85859dd7d5f365ecd63915b1d81175",
+      "caracteres_fichier": 79730,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6261,
+        "mots_contenu": 3752,
+        "types_contenu": 1815,
+        "couverts_artefact": 2119,
+        "types_observables": 38,
+        "observables": 129,
+        "couverture": 0.0344,
+        "couverture_artefact": 0.5648
+      },
+      "mesure": {
+        "observables": 129,
+        "succes": 59,
+        "taux": 0.4574,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1434,
+            "p": 0.0019,
+            "min": 0.0,
+            "max": 0.5581,
+            "ecart_type": 0.0856,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.062
+      }
+    },
+    "7bbc5f6d909221d1.txt": {
+      "nom": "7bbc5f6d909221d1.txt",
+      "id": "7bbc5f6d909221d1",
+      "chemin": "work/n6-7-ocr-brut-campagne/7bbc5f6d909221d1.txt",
+      "sha256_fichier": "d7e2a3914579de67829cb9c5bb7486080dc14b66aa5d40e527e21992b696c8c6",
+      "sha256_texte": "d7e2a3914579de67829cb9c5bb7486080dc14b66aa5d40e527e21992b696c8c6",
+      "caracteres_fichier": 51,
+      "caracteres_utilises": 51,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 51,
+        "jetons": 8,
+        "mots_contenu": 6,
+        "types_contenu": 6,
+        "couverts_artefact": 1,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.1667
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "7bfa4da618cdab3a.txt": {
+      "nom": "7bfa4da618cdab3a.txt",
+      "id": "7bfa4da618cdab3a",
+      "chemin": "work/n6-7-ocr-brut-campagne/7bfa4da618cdab3a.txt",
+      "sha256_fichier": "5b586b7ee9eb7e7902fce3d19924787d657f4f890225b7290f504905f1836bc0",
+      "sha256_texte": "5b586b7ee9eb7e7902fce3d19924787d657f4f890225b7290f504905f1836bc0",
+      "caracteres_fichier": 1962,
+      "caracteres_utilises": 1962,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1962,
+        "jetons": 238,
+        "mots_contenu": 210,
+        "types_contenu": 150,
+        "couverts_artefact": 22,
+        "types_observables": 1,
+        "observables": 1,
+        "couverture": 0.0048,
+        "couverture_artefact": 0.1048
+      },
+      "mesure": {
+        "observables": 1,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2781,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.4481,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "№",
+        "dhatu": "ITER",
+        "taux": 0.0
+      }
+    },
+    "7d650ac61d911abc.txt": {
+      "nom": "7d650ac61d911abc.txt",
+      "id": "7d650ac61d911abc",
+      "chemin": "work/n6-7-ocr-brut-campagne/7d650ac61d911abc.txt",
+      "sha256_fichier": "f794c7cee55dae1c835cecbb883d331d78e51f2dadc4c8b004ff305249b492bd",
+      "sha256_texte": "f794c7cee55dae1c835cecbb883d331d78e51f2dadc4c8b004ff305249b492bd",
+      "caracteres_fichier": 34944,
+      "caracteres_utilises": 34944,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 34944,
+        "jetons": 5556,
+        "mots_contenu": 3211,
+        "types_contenu": 1644,
+        "couverts_artefact": 1817,
+        "types_observables": 49,
+        "observables": 156,
+        "couverture": 0.0486,
+        "couverture_artefact": 0.5659
+      },
+      "mesure": {
+        "observables": 156,
+        "succes": 57,
+        "taux": 0.3654,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.148,
+            "p": 0.0036,
+            "min": 0.0128,
+            "max": 0.4359,
+            "ecart_type": 0.07,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1538
+      }
+    },
+    "813c1aa38da8f884.txt": {
+      "nom": "813c1aa38da8f884.txt",
+      "id": "813c1aa38da8f884",
+      "chemin": "work/n6-7-ocr-brut-campagne/813c1aa38da8f884.txt",
+      "sha256_fichier": "e1aad6616cfcec27102371eaa0d7aedaca3509f99f0371de1668d006f6cfe551",
+      "sha256_texte": "e1aad6616cfcec27102371eaa0d7aedaca3509f99f0371de1668d006f6cfe551",
+      "caracteres_fichier": 2342,
+      "caracteres_utilises": 2342,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 2342,
+        "jetons": 332,
+        "mots_contenu": 184,
+        "types_contenu": 150,
+        "couverts_artefact": 98,
+        "types_observables": 5,
+        "observables": 6,
+        "couverture": 0.0326,
+        "couverture_artefact": 0.5326
+      },
+      "mesure": {
+        "observables": 6,
+        "succes": 1,
+        "taux": 0.1667,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1888,
+            "p": 0.664934,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.1819,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.1667
+      }
+    },
+    "85bd5c4d6e7942d6.txt": {
+      "nom": "85bd5c4d6e7942d6.txt",
+      "id": "85bd5c4d6e7942d6",
+      "chemin": "work/n6-7-ocr-brut-campagne/85bd5c4d6e7942d6.txt",
+      "sha256_fichier": "dd0b8875579fa82e77b9047798b5f63f382e0ac948a5f1cb65585f3b6bc1bce5",
+      "sha256_texte": "24549ca2ab8cad4f493ef1fdab6e77cf84b6356b5961d0a664c80ce3488f29ea",
+      "caracteres_fichier": 56789,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6671,
+        "mots_contenu": 3675,
+        "types_contenu": 1757,
+        "couverts_artefact": 2293,
+        "types_observables": 54,
+        "observables": 219,
+        "couverture": 0.0596,
+        "couverture_artefact": 0.6239
+      },
+      "mesure": {
+        "observables": 219,
+        "succes": 122,
+        "taux": 0.5571,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1334,
+            "p": 0.0004,
+            "min": 0.0046,
+            "max": 0.5982,
+            "ecart_type": 0.0868,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "№",
+        "dhatu": "ITER",
+        "taux": 0.2785
+      }
+    },
+    "86bd3f1f7eca4d90.txt": {
+      "nom": "86bd3f1f7eca4d90.txt",
+      "id": "86bd3f1f7eca4d90",
+      "chemin": "work/n6-7-ocr-brut-campagne/86bd3f1f7eca4d90.txt",
+      "sha256_fichier": "bb1dafd15a3e2aaca4bb52a8b81df74ce48894da8555be4c0ea980e6256e3ad0",
+      "sha256_texte": "e343fed5e6f52e000f2ebfc026cfe63e1c4aa5e437c17a9ee9b64dd0671074a4",
+      "caracteres_fichier": 43557,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6235,
+        "mots_contenu": 3760,
+        "types_contenu": 1578,
+        "couverts_artefact": 2062,
+        "types_observables": 54,
+        "observables": 239,
+        "couverture": 0.0636,
+        "couverture_artefact": 0.5484
+      },
+      "mesure": {
+        "observables": 239,
+        "succes": 133,
+        "taux": 0.5565,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.164,
+            "p": 0.0001,
+            "min": 0.0,
+            "max": 0.5397,
+            "ecart_type": 0.0977,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1423
+      }
+    },
+    "8b1454a4f49b76f8.txt": {
+      "nom": "8b1454a4f49b76f8.txt",
+      "id": "8b1454a4f49b76f8",
+      "chemin": "work/n6-7-ocr-brut-campagne/8b1454a4f49b76f8.txt",
+      "sha256_fichier": "278e1ebfca50d8e553b3421214c0d78eb8a62b822af4bbcbee332d546a5f6535",
+      "sha256_texte": "3e2197ffb87509d54f4ced93f8201d53e889879f9a33953b1774323ff2d51c11",
+      "caracteres_fichier": 179563,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6497,
+        "mots_contenu": 4104,
+        "types_contenu": 2548,
+        "couverts_artefact": 1795,
+        "types_observables": 38,
+        "observables": 123,
+        "couverture": 0.03,
+        "couverture_artefact": 0.4374
+      },
+      "mesure": {
+        "observables": 123,
+        "succes": 40,
+        "taux": 0.3252,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1418,
+            "p": 0.015598,
+            "min": 0.0,
+            "max": 0.4634,
+            "ecart_type": 0.0762,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1789
+      }
+    },
+    "8cf4b93aba7e1f42.txt": {
+      "nom": "8cf4b93aba7e1f42.txt",
+      "id": "8cf4b93aba7e1f42",
+      "chemin": "work/n6-7-ocr-brut-campagne/8cf4b93aba7e1f42.txt",
+      "sha256_fichier": "3453b727ae6a32ab32c0cb9032b5d9effc98baaa3f3a906e8faaab26f71074b1",
+      "sha256_texte": "3453b727ae6a32ab32c0cb9032b5d9effc98baaa3f3a906e8faaab26f71074b1",
+      "caracteres_fichier": 38219,
+      "caracteres_utilises": 38219,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 38219,
+        "jetons": 4350,
+        "mots_contenu": 2809,
+        "types_contenu": 1029,
+        "couverts_artefact": 1533,
+        "types_observables": 14,
+        "observables": 67,
+        "couverture": 0.0239,
+        "couverture_artefact": 0.5457
+      },
+      "mesure": {
+        "observables": 67,
+        "succes": 23,
+        "taux": 0.3433,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1221,
+            "p": 0.056294,
+            "min": 0.0,
+            "max": 0.5522,
+            "ecart_type": 0.1186,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0746
+      }
+    },
+    "8ef50095bb005c25.txt": {
+      "nom": "8ef50095bb005c25.txt",
+      "id": "8ef50095bb005c25",
+      "chemin": "work/n6-7-ocr-brut-campagne/8ef50095bb005c25.txt",
+      "sha256_fichier": "60be18eb6bc7c6d8afc5b80bc06afda65ed3a9c00304e3b3471c340a79b7946c",
+      "sha256_texte": "60be18eb6bc7c6d8afc5b80bc06afda65ed3a9c00304e3b3471c340a79b7946c",
+      "caracteres_fichier": 71,
+      "caracteres_utilises": 71,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 71,
+        "jetons": 12,
+        "mots_contenu": 12,
+        "types_contenu": 7,
+        "couverts_artefact": 0,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.0
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "99bb4acab4d90b55.txt": {
+      "nom": "99bb4acab4d90b55.txt",
+      "id": "99bb4acab4d90b55",
+      "chemin": "work/n6-7-ocr-brut-campagne/99bb4acab4d90b55.txt",
+      "sha256_fichier": "5f7b2639be44bf00fb47c8460ede691a6ee1a7ec71cd3c125f1856b9f72fd885",
+      "sha256_texte": "5f7b2639be44bf00fb47c8460ede691a6ee1a7ec71cd3c125f1856b9f72fd885",
+      "caracteres_fichier": 1614,
+      "caracteres_utilises": 1614,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1614,
+        "jetons": 192,
+        "mots_contenu": 114,
+        "types_contenu": 92,
+        "couverts_artefact": 58,
+        "types_observables": 3,
+        "observables": 4,
+        "couverture": 0.0351,
+        "couverture_artefact": 0.5088
+      },
+      "mesure": {
+        "observables": 4,
+        "succes": 1,
+        "taux": 0.25,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1946,
+            "p": 0.50415,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2362,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.25
+      }
+    },
+    "9e140ab91c994010.txt": {
+      "nom": "9e140ab91c994010.txt",
+      "id": "9e140ab91c994010",
+      "chemin": "work/n6-7-ocr-brut-campagne/9e140ab91c994010.txt",
+      "sha256_fichier": "d661bcb866a930d36adc5000968b1a3a7bd4c69c806e73e30c562ed66b84d8c0",
+      "sha256_texte": "855dcb92497fc7a9b7f7aad15e5c59aaa0f187518a6989968c64e570a7b9051b",
+      "caracteres_fichier": 95501,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 3600,
+        "mots_contenu": 2298,
+        "types_contenu": 1292,
+        "couverts_artefact": 1146,
+        "types_observables": 29,
+        "observables": 51,
+        "couverture": 0.0222,
+        "couverture_artefact": 0.4987
+      },
+      "mesure": {
+        "observables": 51,
+        "succes": 26,
+        "taux": 0.5098,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1808,
+            "p": 0.0016,
+            "min": 0.0,
+            "max": 0.5882,
+            "ecart_type": 0.1055,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1176
+      }
+    },
+    "a86ebe0a83361119.txt": {
+      "nom": "a86ebe0a83361119.txt",
+      "id": "a86ebe0a83361119",
+      "chemin": "work/n6-7-ocr-brut-campagne/a86ebe0a83361119.txt",
+      "sha256_fichier": "235ddc83a4a0ed3ef7b8ec14ca37dc6a9372e196b6d8713681a1804d1600bc99",
+      "sha256_texte": "235ddc83a4a0ed3ef7b8ec14ca37dc6a9372e196b6d8713681a1804d1600bc99",
+      "caracteres_fichier": 1805,
+      "caracteres_utilises": 1805,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1805,
+        "jetons": 265,
+        "mots_contenu": 167,
+        "types_contenu": 136,
+        "couverts_artefact": 85,
+        "types_observables": 7,
+        "observables": 9,
+        "couverture": 0.0539,
+        "couverture_artefact": 0.509
+      },
+      "mesure": {
+        "observables": 9,
+        "succes": 5,
+        "taux": 0.5556,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1977,
+            "p": 0.017898,
+            "min": 0.0,
+            "max": 0.6667,
+            "ecart_type": 0.1346,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1111
+      }
+    },
+    "b2084b26efdcf02d.txt": {
+      "nom": "b2084b26efdcf02d.txt",
+      "id": "b2084b26efdcf02d",
+      "chemin": "work/n6-7-ocr-brut-campagne/b2084b26efdcf02d.txt",
+      "sha256_fichier": "85232a2d6c7d3eefd83ff6e3ba9097d66c87f3585f7cd829b3b3bc6ef750f862",
+      "sha256_texte": "e2ad2a8cfd57ee2e2e24121ac27c5b614efd152b928ded2d78f76b0aec1473b4",
+      "caracteres_fichier": 86518,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6929,
+        "mots_contenu": 4676,
+        "types_contenu": 1966,
+        "couverts_artefact": 1747,
+        "types_observables": 39,
+        "observables": 162,
+        "couverture": 0.0346,
+        "couverture_artefact": 0.3736
+      },
+      "mesure": {
+        "observables": 162,
+        "succes": 76,
+        "taux": 0.4691,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1521,
+            "p": 0.007999,
+            "min": 0.0,
+            "max": 0.5926,
+            "ecart_type": 0.1096,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.2346
+      }
+    },
+    "b21be3bd6dfa4535.txt": {
+      "nom": "b21be3bd6dfa4535.txt",
+      "id": "b21be3bd6dfa4535",
+      "chemin": "work/n6-7-ocr-brut-campagne/b21be3bd6dfa4535.txt",
+      "sha256_fichier": "9bdbced6b9ea857b196b1fa22a80b74431208b22350e3fd7b48a21fd5fdac473",
+      "sha256_texte": "9bdbced6b9ea857b196b1fa22a80b74431208b22350e3fd7b48a21fd5fdac473",
+      "caracteres_fichier": 3625,
+      "caracteres_utilises": 3625,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3625,
+        "jetons": 492,
+        "mots_contenu": 347,
+        "types_contenu": 172,
+        "couverts_artefact": 160,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.4611
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "b21e396430a652df.txt": {
+      "nom": "b21e396430a652df.txt",
+      "id": "b21e396430a652df",
+      "chemin": "work/n6-7-ocr-brut-campagne/b21e396430a652df.txt",
+      "sha256_fichier": "fdfcd4cb0c90348c8c2cce83d95a1dba3caf1814531fd00f09444003c073b4d6",
+      "sha256_texte": "26fbcc9ab4f595bff402c0ca4817518c66a59ae43e224a5bde0f7e03e3f02e18",
+      "caracteres_fichier": 80274,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6833,
+        "mots_contenu": 3876,
+        "types_contenu": 1828,
+        "couverts_artefact": 2038,
+        "types_observables": 54,
+        "observables": 180,
+        "couverture": 0.0464,
+        "couverture_artefact": 0.5258
+      },
+      "mesure": {
+        "observables": 180,
+        "succes": 76,
+        "taux": 0.4222,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1352,
+            "p": 0.005,
+            "min": 0.0056,
+            "max": 0.5167,
+            "ecart_type": 0.0926,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.2611
+      }
+    },
+    "b3b8c11248dfb2b9.txt": {
+      "nom": "b3b8c11248dfb2b9.txt",
+      "id": "b3b8c11248dfb2b9",
+      "chemin": "work/n6-7-ocr-brut-campagne/b3b8c11248dfb2b9.txt",
+      "sha256_fichier": "e271f2994a519a78868c239cf9fe9591e138f07f10fc806b9515b64fd2308088",
+      "sha256_texte": "e271f2994a519a78868c239cf9fe9591e138f07f10fc806b9515b64fd2308088",
+      "caracteres_fichier": 4421,
+      "caracteres_utilises": 4421,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 4421,
+        "jetons": 596,
+        "mots_contenu": 393,
+        "types_contenu": 187,
+        "couverts_artefact": 175,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.4453
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "b69def7c6ef68c9f.txt": {
+      "nom": "b69def7c6ef68c9f.txt",
+      "id": "b69def7c6ef68c9f",
+      "chemin": "work/n6-7-ocr-brut-campagne/b69def7c6ef68c9f.txt",
+      "sha256_fichier": "7fbfaef7375e37460c2e812a74227baef1d8ca53acd1a396f30e45f778a3c66f",
+      "sha256_texte": "0cb2ec2f3a5a3bfb72d3179e97868e1c8007b4f125e46db8c25d3d7c57e0051e",
+      "caracteres_fichier": 63569,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6546,
+        "mots_contenu": 3744,
+        "types_contenu": 1699,
+        "couverts_artefact": 2165,
+        "types_observables": 47,
+        "observables": 126,
+        "couverture": 0.0337,
+        "couverture_artefact": 0.5783
+      },
+      "mesure": {
+        "observables": 126,
+        "succes": 47,
+        "taux": 0.373,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1541,
+            "p": 0.013899,
+            "min": 0.0,
+            "max": 0.5317,
+            "ecart_type": 0.0797,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.1111
+      }
+    },
+    "b7c60ac5ba25544a.txt": {
+      "nom": "b7c60ac5ba25544a.txt",
+      "id": "b7c60ac5ba25544a",
+      "chemin": "work/n6-7-ocr-brut-campagne/b7c60ac5ba25544a.txt",
+      "sha256_fichier": "d13bf66a55d7033f2ea9427e6b471707229e61e1a969e56ca30db6cea8020941",
+      "sha256_texte": "d13bf66a55d7033f2ea9427e6b471707229e61e1a969e56ca30db6cea8020941",
+      "caracteres_fichier": 1976,
+      "caracteres_utilises": 1976,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1976,
+        "jetons": 338,
+        "mots_contenu": 245,
+        "types_contenu": 173,
+        "couverts_artefact": 18,
+        "types_observables": 1,
+        "observables": 1,
+        "couverture": 0.0041,
+        "couverture_artefact": 0.0735
+      },
+      "mesure": {
+        "observables": 1,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2124,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.409,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.0
+      }
+    },
+    "c3a4e4656e0082f4.txt": {
+      "nom": "c3a4e4656e0082f4.txt",
+      "id": "c3a4e4656e0082f4",
+      "chemin": "work/n6-7-ocr-brut-campagne/c3a4e4656e0082f4.txt",
+      "sha256_fichier": "f2506a71c09c8c15e0d8190d6d689651b797c7a5762df21caa01859cb84515db",
+      "sha256_texte": "f2506a71c09c8c15e0d8190d6d689651b797c7a5762df21caa01859cb84515db",
+      "caracteres_fichier": 7936,
+      "caracteres_utilises": 7936,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 7936,
+        "jetons": 823,
+        "mots_contenu": 618,
+        "types_contenu": 131,
+        "couverts_artefact": 412,
+        "types_observables": 3,
+        "observables": 9,
+        "couverture": 0.0146,
+        "couverture_artefact": 0.6667
+      },
+      "mesure": {
+        "observables": 9,
+        "succes": 4,
+        "taux": 0.4444,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.184,
+            "p": 0.338366,
+            "min": 0.0,
+            "max": 0.8889,
+            "ecart_type": 0.2251,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊙",
+        "dhatu": "COMM",
+        "taux": 0.0
+      }
+    },
+    "c7aaf6bd4f2c6614.txt": {
+      "nom": "c7aaf6bd4f2c6614.txt",
+      "id": "c7aaf6bd4f2c6614",
+      "chemin": "work/n6-7-ocr-brut-campagne/c7aaf6bd4f2c6614.txt",
+      "sha256_fichier": "af653d7772c6eb7fd365362c80e70bd2e6acbfb14735ea05eccbe90a1d7ef7cc",
+      "sha256_texte": "af653d7772c6eb7fd365362c80e70bd2e6acbfb14735ea05eccbe90a1d7ef7cc",
+      "caracteres_fichier": 669,
+      "caracteres_utilises": 669,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 669,
+        "jetons": 118,
+        "mots_contenu": 101,
+        "types_contenu": 93,
+        "couverts_artefact": 10,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.099
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "c7fbabc5cdef3ccc.txt": {
+      "nom": "c7fbabc5cdef3ccc.txt",
+      "id": "c7fbabc5cdef3ccc",
+      "chemin": "work/n6-7-ocr-brut-campagne/c7fbabc5cdef3ccc.txt",
+      "sha256_fichier": "3814ec97a2bde98983d97ecaad841195dae769e4b445c21015d1d12db7db4ced",
+      "sha256_texte": "1a61bca7eb1c25716e425b9a4e69e72055e77cb8afb3323c86706a03a95affe8",
+      "caracteres_fichier": 425405,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6152,
+        "mots_contenu": 3829,
+        "types_contenu": 2019,
+        "couverts_artefact": 1682,
+        "types_observables": 41,
+        "observables": 153,
+        "couverture": 0.04,
+        "couverture_artefact": 0.4393
+      },
+      "mesure": {
+        "observables": 153,
+        "succes": 85,
+        "taux": 0.5556,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1638,
+            "p": 0.0006,
+            "min": 0.0,
+            "max": 0.6209,
+            "ecart_type": 0.1094,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊙",
+        "dhatu": "COMM",
+        "taux": 0.4314
+      }
+    },
+    "c8334fa1595ceba6.txt": {
+      "nom": "c8334fa1595ceba6.txt",
+      "id": "c8334fa1595ceba6",
+      "chemin": "work/n6-7-ocr-brut-campagne/c8334fa1595ceba6.txt",
+      "sha256_fichier": "78c8289756837c12edb970ac2ef5c6cd06e0055471f2235c29c28b444a154bc9",
+      "sha256_texte": "78c8289756837c12edb970ac2ef5c6cd06e0055471f2235c29c28b444a154bc9",
+      "caracteres_fichier": 2582,
+      "caracteres_utilises": 2582,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 2582,
+        "jetons": 374,
+        "mots_contenu": 219,
+        "types_contenu": 172,
+        "couverts_artefact": 91,
+        "types_observables": 5,
+        "observables": 6,
+        "couverture": 0.0274,
+        "couverture_artefact": 0.4155
+      },
+      "mesure": {
+        "observables": 6,
+        "succes": 1,
+        "taux": 0.1667,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2136,
+            "p": 0.723028,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.189,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊞",
+        "dhatu": "GROUP",
+        "taux": 0.3333
+      }
+    },
+    "d008add0b18fadd8.txt": {
+      "nom": "d008add0b18fadd8.txt",
+      "id": "d008add0b18fadd8",
+      "chemin": "work/n6-7-ocr-brut-campagne/d008add0b18fadd8.txt",
+      "sha256_fichier": "0b650efde4c0370f2dde9a400b821d2eca26b140a99a241ef1fcb5ff2dbe2317",
+      "sha256_texte": "0b650efde4c0370f2dde9a400b821d2eca26b140a99a241ef1fcb5ff2dbe2317",
+      "caracteres_fichier": 8042,
+      "caracteres_utilises": 8042,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 8042,
+        "jetons": 1338,
+        "mots_contenu": 802,
+        "types_contenu": 414,
+        "couverts_artefact": 521,
+        "types_observables": 8,
+        "observables": 20,
+        "couverture": 0.0249,
+        "couverture_artefact": 0.6496
+      },
+      "mesure": {
+        "observables": 20,
+        "succes": 10,
+        "taux": 0.5,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1279,
+            "p": 0.025997,
+            "min": 0.0,
+            "max": 0.65,
+            "ecart_type": 0.1318,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∃",
+        "dhatu": "LOCATE",
+        "taux": 0.15
+      }
+    },
+    "d3fbb7489aed9813.txt": {
+      "nom": "d3fbb7489aed9813.txt",
+      "id": "d3fbb7489aed9813",
+      "chemin": "work/n6-7-ocr-brut-campagne/d3fbb7489aed9813.txt",
+      "sha256_fichier": "f5b96c52e526329e3a40d688627b1eaf448333757bd30de388cd662c4ae34d34",
+      "sha256_texte": "f5b96c52e526329e3a40d688627b1eaf448333757bd30de388cd662c4ae34d34",
+      "caracteres_fichier": 3500,
+      "caracteres_utilises": 3500,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 3500,
+        "jetons": 489,
+        "mots_contenu": 325,
+        "types_contenu": 189,
+        "couverts_artefact": 110,
+        "types_observables": 0,
+        "observables": 0,
+        "couverture": 0.0,
+        "couverture_artefact": 0.3385
+      },
+      "mesure": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null,
+        "controles": {},
+        "par_dhatu_predit": {},
+        "par_atome": {}
+      },
+      "controle_constante": null
+    },
+    "d8f901cddd64fe01.txt": {
+      "nom": "d8f901cddd64fe01.txt",
+      "id": "d8f901cddd64fe01",
+      "chemin": "work/n6-7-ocr-brut-campagne/d8f901cddd64fe01.txt",
+      "sha256_fichier": "b716404497b49b9e422565a6ffa1c6ab27160dda5e0c73df565ed4ddcfac79dc",
+      "sha256_texte": "b716404497b49b9e422565a6ffa1c6ab27160dda5e0c73df565ed4ddcfac79dc",
+      "caracteres_fichier": 1713,
+      "caracteres_utilises": 1713,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 1713,
+        "jetons": 242,
+        "mots_contenu": 174,
+        "types_contenu": 136,
+        "couverts_artefact": 76,
+        "types_observables": 1,
+        "observables": 3,
+        "couverture": 0.0172,
+        "couverture_artefact": 0.4368
+      },
+      "mesure": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.2781,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.4481,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "№",
+        "dhatu": "ITER",
+        "taux": 0.0
+      }
+    },
+    "e00c6f36bcb922b4.txt": {
+      "nom": "e00c6f36bcb922b4.txt",
+      "id": "e00c6f36bcb922b4",
+      "chemin": "work/n6-7-ocr-brut-campagne/e00c6f36bcb922b4.txt",
+      "sha256_fichier": "125fdc4a73859f87aebd027d35769e27e94fcac0dcab5005b89340b4a877d51e",
+      "sha256_texte": "125fdc4a73859f87aebd027d35769e27e94fcac0dcab5005b89340b4a877d51e",
+      "caracteres_fichier": 2339,
+      "caracteres_utilises": 2339,
+      "tronque": false,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 2339,
+        "jetons": 348,
+        "mots_contenu": 209,
+        "types_contenu": 150,
+        "couverts_artefact": 123,
+        "types_observables": 5,
+        "observables": 8,
+        "couverture": 0.0383,
+        "couverture_artefact": 0.5885
+      },
+      "mesure": {
+        "observables": 8,
+        "succes": 1,
+        "taux": 0.125,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1948,
+            "p": 0.664934,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.2006,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "⊗",
+        "dhatu": "TRANS",
+        "taux": 0.0
+      }
+    },
+    "f0ad6f4befae6c0c.txt": {
+      "nom": "f0ad6f4befae6c0c.txt",
+      "id": "f0ad6f4befae6c0c",
+      "chemin": "work/n6-7-ocr-brut-campagne/f0ad6f4befae6c0c.txt",
+      "sha256_fichier": "e2b3f68168879231e746a5415822de55b6731ec63ad21a331224215266825b0c",
+      "sha256_texte": "237bce02586bf04d9ef830173108905b76c8aa723f589e82100c45f86e32f176",
+      "caracteres_fichier": 126036,
+      "caracteres_utilises": 40000,
+      "tronque": true,
+      "limite": 40000,
+      "meta_bridge": {
+        "caracteres": 40000,
+        "jetons": 6599,
+        "mots_contenu": 5754,
+        "types_contenu": 3676,
+        "couverts_artefact": 389,
+        "types_observables": 1,
+        "observables": 2,
+        "couverture": 0.0003,
+        "couverture_artefact": 0.0676
+      },
+      "mesure": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0,
+        "controles": {
+          "table_permutee": {
+            "nul": 0.1436,
+            "p": 1.0,
+            "min": 0.0,
+            "max": 1.0,
+            "ecart_type": 0.3507,
+            "tirages": 10000
+          }
+        }
+      },
+      "controle_constante": {
+        "atome": "∼",
+        "dhatu": "GROUP",
+        "taux": 0.0
+      }
+    }
+  },
+  "comparaisons": {
+    "references": {
+      "source": "reports/n6-7-ocr-fr.json",
+      "disponible": true,
+      "sha256": "5aabd239322ea5a5f3d62677d9b594040947874e99019b85f69d8d7eaecd96e9",
+      "termes_campagne_186": {
+        "observables": 11690,
+        "succes": 5576,
+        "taux": 0.477,
+        "nul_table": 0.1529,
+        "p_table": 0.0001,
+        "tirages": 10000,
+        "documents": 186
+      },
+      "termes_campagne_76_uniques": {
+        "observables": 3894,
+        "succes": 1888,
+        "taux": 0.4848,
+        "nul_table": 0.1512,
+        "p_table": 0.0001,
+        "tirages": 10000,
+        "documents": 76
+      },
+      "cegep_ocr_brut_francais": {
+        "observables": 374,
+        "succes": 205,
+        "taux": 0.5481,
+        "nul_table": 0.1649,
+        "p_table": 0.0001,
+        "tirages": 10000,
+        "documents": 6
+      }
+    },
+    "ecarts": {
+      "termes_campagne_186": {
+        "taux_reference": 0.477,
+        "taux_campagne_brut": 0.4753,
+        "ecart_points": -0.17,
+        "ecart_relatif": -0.0036
+      },
+      "termes_campagne_76_uniques": {
+        "taux_reference": 0.4848,
+        "taux_campagne_brut": 0.4753,
+        "ecart_points": -0.95,
+        "ecart_relatif": -0.0196
+      },
+      "cegep_ocr_brut_francais": {
+        "taux_reference": 0.5481,
+        "taux_campagne_brut": 0.4753,
+        "ecart_points": -7.28,
+        "ecart_relatif": -0.1328
+      }
+    }
+  },
+  "limites": [
+    "l'artefact V14 francais est une projection apprise (ridge, corr. ~0,34) : le pont herite de son bruit",
+    "les listes FRANCAIS sont petites (128 mots, 35 absents de l'artefact) et ecrites par l'auteur de la table",
+    "sac de mots : ordre, syntaxe et negations ignores ; un taux > hasard ne valide pas le sens",
+    "re-OCRisation de la campagne, pas le texte original ; pas de mesure WER/fidelite ici",
+    "plafond 40 000 caracteres par document : les textes plus longs sont tronques",
+    "couverture faible des observables (mots hors des petites listes FRANCAIS) ; p-values par document non corrigees pour tests multiples",
+    "le p de permutation est conditionnel a la table declaree"
+  ],
+  "blocages": [],
+  "duree_s": 53.04
+}
