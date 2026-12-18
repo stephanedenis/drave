@@ -1,99 +1,116 @@
-# Rapport — T-3, décodeur/générateur sémantique appris (baseline PyTorch)
+# Rapport — T-3, décodeur sémantique appris v2 (hybride gabarit appris + COPY)
 
-**Ligne** : C4 (limite actuelle : pas de générateur/décodeur neuronal) — mission T-3.
-**Dispositif** : `tools/interactions/decodeur_appris_torch.py`, tests
+**Ligne** : C4 (limite : pas de générateur/décodeur neuronal) — mission T-3.
+**Dispositif** : `tools/interactions/decodeur_appris_torch.py` (v2, schéma
+`drave.interlingua.decodeur_appris`, version 2), tests
 `tools/tests/interactions/test_decodeur_appris_torch.py`, chiffres
-`reports/interlingua-decodeur-appris.json`. Aucun fichier existant modifié, aucun commit.
+`reports/interlingua-decodeur-appris.json`. Aucun autre module modifié, aucun commit.
 
-## API et dispositif
+## Architecture hybride (copie/pointeur + gabarit appris)
 
-- **API** : `serialiser_objet(corps)`, `valider_objet`, `valider_format`,
-  `construire_jeu(n_c3, n_reels, seed, formats, longueur_max)`, `verifier_disjoint(jeu)`,
-  `permuter_cibles`, `cible_aleatoire`, `DecoderAppris.entrainer(jeu, epochs, batch_size, lr,
-  formats, exemples_entrainement, exemples_dev)`, `generer_lot`, `generer_entree`,
-  `decoder(corps, format_id)`, `evaluer(jeu, split)`, `comparer_symbolique(jeu, split)`,
-  `mesurer(...)` ; CLI `python3 -m tools.interactions.decodeur_appris_torch --mesure [chemin]`.
-- **Entrée** : sérialisation canonique courte de l'objet neutre
-  `type|titre|paragraphes|liste` (`¶` entre items, échappement `\`, `|`, `¶`).
-- **Sortie** : surface cible du format, tronquée à 512 caractères ; un **modèle par format**
-  (le format n'est pas dans l'entrée neutre).
-- **Modèle** : GRU encodeur/décodeur char-level avec attention par produit scalaire,
-  embedding 48, cache 128, 1 couche, dropout 0, teacher forcing, génération greedy ;
-  175 181–175 791 paramètres/format, **1 053 526 paramètres au total**.
-- **Entraînement** : Adam lr 0,003, batch 16, 15 époques, sélection du meilleur état sur dev
-  loss, seed 0, device **CUDA** (`Quadro RTX 5000`, torch `2.16.0+cu132`).
-- **Jeu** : 60 documents C3 (`corpus_semantique`) + 90 documents réels C3d
-  (`corpus_reel_interlingua.corpus_reel`, sources disponibles) = **150 documents / 900 exemples**
-  (6 formats). Split **par document**, stratifié par (source, classe), 60/20/20 :
-  **train 90 docs / 540 ex** (10 docs C3 + 18 docs C3d par classe), **dev 30 docs / 180 ex**,
-  **test 30 docs / 180 ex**. Cibles tronquées à 512 chars : **27/900** surfaces
-  (html 11, xml 11, json-rsn 4, csv 1 ; console-texte 0, markdown 0). Entrée max observée 496 chars.
+- **Part apprise** : un petit réseau MLP (7 traits de structure lus dans la sérialisation
+  neutre : nombre de paragraphes/liste, présence de liste) apprend, par format, à prédire le
+  **gabarit** = suite d'opérations `L(littéral)` (marqueurs/balises/séparateurs) et
+  `C(champ, codec)` (opérations COPY). 3 gabarits appris par format (1 paragraphe, 2
+  paragraphes, 2 paragraphes + 1 item), 1 411 paramètres/format, **8 466 au total**.
+  Le codec d'échappement/citation est choisi sur le train seul parmi
+  `console`, `html`, `xml`, `csv`, `json`, `raw` (console/markdown → console, html/xml → html,
+  json-rsn → json, csv → csv).
+- **Part symbolique** : le **contenu** (titre, paragraphes, items) est recopié depuis l'objet
+  neutre par COPY/pointeur (jamais généré caractère par caractère) ; sérialisation/désérialisation
+  canonique, application du codec d'échappement/citation.
+- **Ce n'est pas « full neural »** : le réseau apprend la structure/le gabarit et le choix du
+  codec ; la copie du contenu et le transport des échappements sont explicites.
+  **Ablation sans copie** : mêmes gabarits prédits, opérations COPY vidées → exact **0,0000**,
+  char **0,1080** (marqueurs seuls) ; avec copie → exact **1,0000**.
+- **API** : `serialiser_objet`, `deserialiser_objet`, `extraire_programme`,
+  `DecoderApprisHybride.entrainer/generer_lot/generer_entree/decoder/evaluer`,
+  `mesurer`, CLI `python3 -m tools.interactions.decodeur_appris_torch --mesure [chemin]`
+  (`--sans-controles`, `--sans-baseline-libre`) ; l'ancien modèle GRU libre reste `DecoderAppris`.
 
-## Chiffres mesurés (test, n = 30 documents, 180 paires)
+## Résultats (test, même jeu : 60 C3 + 90 C3d, split par doc 90/30/30, 6 formats, 30 docs / 180 paires)
 
-| Format | Exact (n/30) | Exact match | Char accuracy | Similarité | Tronquées |
-|---|---:|---:|---:|---:|---:|
-| console-texte | 0/30 | 0,0000 | 0,0762 | 0,1137 | 0 |
-| markdown | 0/30 | 0,0000 | 0,0600 | 0,0942 | 0 |
-| csv | 0/30 | 0,0000 | 0,1021 | 0,1443 | 0 |
-| html | 0/30 | 0,0000 | 0,1676 | 0,2933 | 3 |
-| json-rsn | 0/30 | 0,0000 | 0,0701 | 0,1121 | 2 |
-| xml | 0/30 | 0,0000 | 0,1927 | 0,4099 | 3 |
-| **Global** | **0/180** | **0,0000** | **0,1115** | **0,1946** | **9** |
+| Format | Hybride exact | Hybride char | Hybride sim. | T-3 libre exact | T-3 libre char | Symbolique exact |
+|---|---:|---:|---:|---:|---:|---:|
+| console-texte | 30/30 = 1,0000 | 1,0000 | 1,0000 | 0/30 = 0,0000 | 0,0727 | 30/30 = 1,0000 |
+| markdown | 30/30 = 1,0000 | 1,0000 | 1,0000 | 0/30 = 0,0000 | 0,0577 | 30/30 = 1,0000 |
+| csv | 30/30 = 1,0000 | 1,0000 | 1,0000 | 0/30 = 0,0000 | 0,0960 | 30/30 = 1,0000 |
+| html | 30/30 = 1,0000 | 1,0000 | 1,0000 | 0/30 = 0,0000 | 0,1629 | 30/30 = 1,0000 |
+| json-rsn | 30/30 = 1,0000 | 1,0000 | 1,0000 | 0/30 = 0,0000 | 0,0667 | 30/30 = 1,0000 |
+| xml | 30/30 = 1,0000 | 1,0000 | 1,0000 | 0/30 = 0,0000 | 0,2003 | 30/30 = 1,0000 |
+| **Global** | **180/180 = 1,0000** | **1,0000** | **1,0000** | **0/180 = 0,0000** | **0,1094** | **180/180 = 1,0000** |
 
-- **Par document** : exact tous formats 0/30 (0,0000), exact moyen par doc 0,0000,
-  char accuracy moyenne par doc 0,1115.
-- **Dev** (30 docs, 180 paires) : exact 0,0000, char accuracy 0,1134, similarité 0,1943.
-- **Référence symbolique `formats.rendre`** (même test, 180 paires) :
-  exact match tronqué **180/180 = 1,0000**, exact complet **1,0000**, **0,0086 s**.
-- **Écart** : le symbolique gagne (100 % vs 0 % exact, ~15 000× plus rapide pour le rendu).
-  Aucun format simple (console-texte, markdown) n'est appris mieux : exact **0/30** pour chacun,
-  char accuracy 7,62 % et 6,00 %. Les meilleurs char accuracy apprises sont xml (19,27 %) et
-  html (16,76 %), portées par les motifs de balises/attributs, pas par une fidélité au contenu.
-- **Temps** (total 56,0083 s, CUDA) : construction jeu 0,1729 s, entraînement 10,9961 s,
-  évaluation test 7,0537 s, évaluation dev 7,0492 s, symbolique 0,0086 s, contrôles 30,7219 s.
-- **Coût** : ~1,05 M paramètres et ~56 s GPU pour 0 exact ; symbolique : 0 paramètre, 8,6 ms.
+- **Dev** (30 docs, 180 paires) : hybride exact 1,0000, char 1,0000, similarité 1,0000.
+- **Par document** : hybride exact tous formats 30/30 = 1,0000 ; T-3 libre 0/30.
+- **Référence symbolique `formats.rendre`** (même test) : exact tronqué **180/180 = 1,0000**,
+  exact complet 1,0000, **0,0094 s**, 0 paramètre.
+- **T-3 libre remesuré** (GRU char+attention, sans copie, même jeu/hyperparamètres/seed) :
+  exact **0/180**, char **0,1094**, similarité 0,2233, **1 053 526 paramètres**, 15,50 s.
+  L'ancien rapport T-3 donnait exact 0/180, char 11,15 % (même ordre ; écart léger GPU/seed).
+  L'hybride passe donc de 0 à 180/180 exact tout en apprenant la structure, et ne fait que
+  **recopier** le contenu via pointeur ; le symbolique reste 100 % fidèle et ~27× plus rapide
+  que l'entraînement hybride (0,0094 s vs 6,35 s).
 
-## Contrôles négatifs
+## Coût / temps (CUDA Quadro RTX 5000, torch 2.16.0+cu132)
 
-- **Split disjoint / fuite = 0** : `verifier_disjoint` ok ; fuite ids train/test 0,
-  train/dev 0, dev/test 0 ; entrées/surfaces train∩test = 0/0 ; `test_dans_train` = 0 ;
-  `docs_test_dans_train` = 0.
-- **Aucune donnée test dans train** : vocabulaire construit sur le train seul
-  (`chars_vocab_sortie_hors_train` = 0, vérifié aussi par test unitaire avec caractère unique
-  dans une cible test) ; exemples test utilisés à l'entraînement = 0.
-- **Surfaces cibles permutées** (dérangement global des 540 cibles train, test inchangé) :
-  exact **0,0000**, char accuracy **0,0321** (chute 0,0794), similarité 0,0658.
-- **Cible aléatoire** (540 cibles train remplacées par du pseudo-aléatoire, test inchangé) :
-  exact **0,0000**, char accuracy **0,0051** (chute 0,1064), similarité 0,0182.
+- Hybride : **8 466 paramètres**, entraînement **6,35 s** (extraction des gabarits + MLP),
+  évaluation test 0,25 s, dev 0,25 s, ablation sans copie 0,10 s.
+- T-3 libre : 1 053 526 paramètres, 15,50 s (entraînement + évaluation test).
+- Symbolique : 0 paramètre, 0,0094 s. Contrôles : 9,38 s. **Total mesure : 32,04 s**.
+- Jeu : 150 documents / 900 exemples ; train 90 docs / 540 ex, dev 30/180, test 30/180 ;
+  cibles tronquées à 512 : 27/900 (html 11, xml 11, json-rsn 4, csv 1).
+
+## Contrôles négatifs et ablations
+
+- **Disjoint / fuite = 0** : `verifier_disjoint` ok ; ids train/test, train/dev, dev/test = 0 ;
+  entrées train∩test = 0 ; surfaces train∩test = 0 ; `test_dans_train` = 0 ; aucun exemple test
+  utilisé à l'entraînement.
+- **Vocabulaire train seul** : vocabulaire des marqueurs littéraux/gabarits construit sur le
+  train seul (`chars_vocab_sortie_hors_train` = 0 ; test unitaire avec caractère `Ω` unique
+  dans une cible test → absent du vocabulaire). Les contenus sont copiés depuis l'entrée neutre
+  par COPY/pointeur (un caractère d'entrée test peut donc être recopié sans être dans le
+  vocabulaire appris ; c'est le principe du pointeur, pas une fuite de cible).
+- **Cibles/structures permutées** (dérangement des 540 cibles train, test inchangé) :
+  exact **0,0000**, char 0,0470, similarité 0,1955 (chute exact 1,0).
+- **Cible aléatoire** (540 cibles train pseudo-aléatoires, test inchangé) :
+  exact **0,0000**, char 0,0082, similarité 0,0604 (chute exact 1,0).
+- **Ablation sans copie** : exact **0,0000**, char 0,1080, similarité 0,3596 (chute exact 1,0).
 - **Modèle non entraîné** : `decoder` → `Refus PORT_NON_ENTRAINE` ; `evaluer` → idem.
-- **Objet hors domaine** : type `tableau` → `Refus HORS_DOMAINE` ; **format inconnu** `pdf` →
+- **Objet hors domaine** (type `tableau`) → `Refus HORS_DOMAINE` ; **format inconnu** `pdf` →
   `Refus FORMAT_INCONNU`.
-- **JSON strict** : `allow_nan=False` + relecture `parse_constant` ; aucun `NaN`/`Infinity`
-  (le rapport `reports/interlingua-decodeur-appris.json` est vérifié par `porte-interlingua.sh`).
+- **JSON strict** : `allow_nan=False` + relecture `parse_constant` ; aucun `NaN`/`Infinity` ;
+  écriture des tests uniquement en tmpdir (aucune écriture `reports/`).
 
 ## Limites
 
-Petit modèle char-level (embedding 48, cache 128, 1 couche GRU, ~0,2 M params/format), corpus
-court (150 documents, 900 paires), génération greedy sans beam search ni post-traitement,
-cibles tronquées à 512 chars (27/900 surfaces longues), un modèle distinct par format,
-aucune tête B13/T15 ni DRVM, aucune sémantique profonde : c'est une simple copie formatée
-apprise. Le décodeur symbolique `formats.rendre` reste la référence fidèle 100 %.
+Tâche conditionnée par l'objet neutre ; hybride et non full neural (gabarit appris + copie
+pointeur + codec symbolique ; le contenu n'est pas généré). Le classifieur apprend un ensemble
+discret de gabarits par format : une structure (nombre de paragraphes/items) jamais vue au
+train ne peut pas être inventée. Corpus court (150 documents, 900 paires), 3 structures
+seulement, présentes dans chaque split. Cibles tronquées à 512 caractères (27/900). Pas de tête
+DRVM, pas de B13/T15, pas de sémantique profonde ; un modèle distinct par format (le format
+n'est pas encodé dans l'entrée neutre). Le décodeur symbolique `formats.rendre` reste la
+référence fidèle 100 %.
 
 ## Ce qui pourrait être faux
 
-- Les gabarits répétitifs du corpus C3 peuvent être mémorisés sans compréhension.
-- L'exact match sur cibles tronquées compare aux préfixes de 512 chars des surfaces longues.
-- La char accuracy positionnelle est sensible à un décalage d'un caractère (sous-estime une
-  sortie décalée) et la similarité `SequenceMatcher` est heuristique.
-- Une seule seed et un seul split 60/20/20 : variance non estimée.
-- Sélection du meilleur état sur dev loss, pas sur l'exact match dev.
-- GPU/cuDNN peut introduire de légers non-déterminismes malgré les seeds.
+- Le classifieur de gabarits réussit surtout parce que le corpus n'a que 3 structures
+  (1 para, 2 paras, 2 paras+1 item), toutes présentes dans chaque split : la généralisation à
+  des structures nouvelles n'est pas testée.
+- La copie par pointeur garantit le contenu : l'exact match mesure surtout le choix de
+  gabarit et le codec, pas une génération libre du texte.
+- Surfaces courtes/répétitives du corpus C3 : mémorisation possible de marqueurs.
+- Exact match sur cibles tronquées : comparaison au préfixe de 512 caractères des surfaces
+  longues.
+- Char accuracy positionnelle sensible aux décalages d'un caractère ; similarité
+  `SequenceMatcher` heuristique.
+- Une seule seed et un seul split 60/20/20 : variance non estimée ; sélection du meilleur état
+  sur dev loss, pas sur l'exact match dev ; légers non-déterminismes GPU/cuDNN.
 
 ## Tests et porte
 
 - `python3 -m unittest tools.tests.interactions.test_decodeur_appris_torch -v` :
-  **6 tests OK en ~7,7 s** (< 25 s), skip nommé si torch absent ; modèles/époques réduits en
-  test ; écriture uniquement en tmpdir (aucune écriture `reports/`).
-- `bash tools/porte-interlingua.sh` : voir le compte rendu de session ; la porte n'est pas
-  modifiée et vérifie la JSON strict de `reports/interlingua-*.json`.
+  **7 tests OK en ~7 s** (< 25 s), skip nommé si torch absent, modèles/époques réduits en test,
+  écritures en tmpdir uniquement.
+- `bash tools/porte-interlingua.sh` : voir compte rendu de session ; la porte vérifie aussi la
+  JSON stricte de `reports/interlingua-*.json`.

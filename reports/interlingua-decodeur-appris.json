@@ -1,11 +1,48 @@
 {
+  "ablation_sans_copie": {
+    "char_accuracy": 0.108,
+    "chute_char_accuracy": 0.892,
+    "chute_exact": 1.0,
+    "copie": false,
+    "description": "même modèle/gabarits prédits, opérations COPY vidées (marqueurs seuls)",
+    "exact_match": 0.0,
+    "par_format": {
+      "console-texte": {
+        "char_accuracy": 0.0413,
+        "exact_match": 0.0
+      },
+      "csv": {
+        "char_accuracy": 0.0921,
+        "exact_match": 0.0
+      },
+      "html": {
+        "char_accuracy": 0.2269,
+        "exact_match": 0.0
+      },
+      "json-rsn": {
+        "char_accuracy": 0.1099,
+        "exact_match": 0.0
+      },
+      "markdown": {
+        "char_accuracy": 0.013,
+        "exact_match": 0.0
+      },
+      "xml": {
+        "char_accuracy": 0.165,
+        "exact_match": 0.0
+      }
+    },
+    "similarite": 0.3596
+  },
   "ce_qui_pourrait_etre_faux": [
-    "surfaces courtes/répétitives du corpus C3 : le modèle peut mémoriser des motifs de gabarit",
+    "le classifier de gabarits peut réussir surtout parce que le corpus n'a que 3 structures (1 para, 2 paras, 2 paras+1 item) présentes dans chaque split",
+    "la copie par pointeur garantit le contenu : l'exact match mesure surtout le choix de gabarit, pas une génération libre du texte",
+    "surfaces courtes/répétitives du corpus C3 : mémorisation de marqueurs",
     "exact match sur cibles tronquées : les surfaces longues sont comparées à leur préfixe de 512 chars",
-    "char accuracy positionnelle sensible aux décalages d'un caractère (sous-estime une sortie décalée)",
+    "char accuracy positionnelle sensible aux décalages d'un caractère",
     "une seule seed et un seul split 60/20/20 : variance non estimée",
     "sélection du meilleur état sur dev loss, pas sur l'exact match dev",
-    "torch/cuDNN peut introduire de légères non-déterminismes GPU malgré les seeds"
+    "torch/cuDNN peut introduire de légers non-déterminismes GPU malgré les seeds"
   ],
   "comparaison_symbolique": {
     "exact_match_complet": 1.0,
@@ -46,45 +83,135 @@
     },
     "rendus_ok": 180,
     "split": "test",
-    "temps_s": 0.0085
+    "temps_s": 0.0094
+  },
+  "comparaison_t3_libre": {
+    "architecture": "GRU char-level encodeur/decodeur + attention, generation libre (T-3 baseline, sans copie/pointeur)",
+    "effectue": true,
+    "metriques_test": {
+      "formats": [
+        "console-texte",
+        "html",
+        "json-rsn",
+        "markdown",
+        "xml",
+        "csv"
+      ],
+      "global": {
+        "char_accuracy": 0.1094,
+        "exact_match": 0.0,
+        "exact_match_n": 0,
+        "similarite": 0.2233
+      },
+      "n_documents": 30,
+      "n_exemples": 180,
+      "par_doc": {
+        "char_accuracy_moyenne_par_doc": 0.1094,
+        "documents": 30,
+        "exact_moyen_par_doc": 0.0,
+        "exact_tous_formats": 0.0,
+        "exact_tous_formats_n": 0
+      },
+      "par_format": {
+        "console-texte": {
+          "char_accuracy": 0.0727,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 240.5,
+          "n": 30,
+          "similarite": 0.1147,
+          "tronquees": 0
+        },
+        "csv": {
+          "char_accuracy": 0.096,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 251.97,
+          "n": 30,
+          "similarite": 0.1488,
+          "tronquees": 0
+        },
+        "html": {
+          "char_accuracy": 0.1629,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 348.2,
+          "n": 30,
+          "similarite": 0.3032,
+          "tronquees": 3
+        },
+        "json-rsn": {
+          "char_accuracy": 0.0667,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 274.7,
+          "n": 30,
+          "similarite": 0.1976,
+          "tronquees": 2
+        },
+        "markdown": {
+          "char_accuracy": 0.0577,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 222.4,
+          "n": 30,
+          "similarite": 0.0892,
+          "tronquees": 0
+        },
+        "xml": {
+          "char_accuracy": 0.2003,
+          "exact_match": 0.0,
+          "exact_match_n": 0,
+          "longueur_cible_moyenne": 335.4,
+          "n": 30,
+          "similarite": 0.4865,
+          "tronquees": 3
+        }
+      },
+      "split": "test"
+    },
+    "parametres_total": 1053526,
+    "temps_s": 15.4992
   },
   "controles_negatifs": {
+    "chars_vocab_litteraux_hors_train": 0,
     "chars_vocab_sortie_hors_train": 0,
     "cible_aleatoire": {
-      "char_accuracy": 0.0051,
-      "chute_char_accuracy": 0.1064,
-      "chute_exact": 0.0,
+      "char_accuracy": 0.0082,
+      "chute_char_accuracy": 0.9918,
+      "chute_exact": 1.0,
       "description": "cibles du train remplacées par des chaînes pseudo-aléatoires ; test inchangé",
       "exact_match": 0.0,
       "n_train_modifies": 540,
       "par_format": {
         "console-texte": {
-          "char_accuracy": 0.009,
+          "char_accuracy": 0.0089,
           "exact_match": 0.0
         },
         "csv": {
-          "char_accuracy": 0.0102,
+          "char_accuracy": 0.006,
           "exact_match": 0.0
         },
         "html": {
-          "char_accuracy": 0.002,
+          "char_accuracy": 0.0083,
           "exact_match": 0.0
         },
         "json-rsn": {
-          "char_accuracy": 0.0021,
+          "char_accuracy": 0.0073,
           "exact_match": 0.0
         },
         "markdown": {
-          "char_accuracy": 0.0045,
+          "char_accuracy": 0.0085,
           "exact_match": 0.0
         },
         "xml": {
-          "char_accuracy": 0.003,
+          "char_accuracy": 0.01,
           "exact_match": 0.0
         }
       },
-      "similarite": 0.0182
+      "similarite": 0.0604
     },
+    "copie_contenu_depuis_entree": true,
     "disjoint": {
       "docs_test_dans_train": 0,
       "fuite_entrees_train_test": 0,
@@ -109,6 +236,7 @@
       "refus": true,
       "refuse": true
     },
+    "note_vocabulaire_copie": "le vocabulaire appris (marqueurs/gabarits) est construit sur le train seul ; les CONTENUS sont copiés depuis l'entrée neutre par COPY/pointeur (des caractères d'entrée test peuvent donc être recopiés sans être dans le vocabulaire)",
     "objet_hors_domaine": {
       "attendu": "HORS_DOMAINE",
       "code": "HORS_DOMAINE",
@@ -116,44 +244,44 @@
       "refuse": true
     },
     "surface_permutee": {
-      "char_accuracy": 0.0321,
-      "chute_char_accuracy": 0.0794,
-      "chute_exact": 0.0,
-      "description": "cibles du train permutées (dérangement) par format ; test inchangé",
+      "char_accuracy": 0.047,
+      "chute_char_accuracy": 0.953,
+      "chute_exact": 1.0,
+      "description": "cibles/structures du train permutées (dérangement) ; test inchangé",
       "exact_match": 0.0,
       "n_train_modifies": 540,
       "par_format": {
         "console-texte": {
-          "char_accuracy": 0.0453,
+          "char_accuracy": 0.0325,
           "exact_match": 0.0
         },
         "csv": {
-          "char_accuracy": 0.0314,
+          "char_accuracy": 0.134,
           "exact_match": 0.0
         },
         "html": {
-          "char_accuracy": 0.0393,
+          "char_accuracy": 0.0185,
           "exact_match": 0.0
         },
         "json-rsn": {
-          "char_accuracy": 0.0279,
+          "char_accuracy": 0.0219,
           "exact_match": 0.0
         },
         "markdown": {
-          "char_accuracy": 0.0251,
+          "char_accuracy": 0.0521,
           "exact_match": 0.0
         },
         "xml": {
-          "char_accuracy": 0.0237,
+          "char_accuracy": 0.0233,
           "exact_match": 0.0
         }
       },
-      "similarite": 0.0658
+      "similarite": 0.1955
     },
-    "vocabulaire_source": "train_seulement"
+    "vocabulaire_source": "train_seulement (marqueurs littéraux/gabarits)"
   },
   "dispositif": {
-    "architecture": "GRU encodeur/decodeur char-level + attention produit scalaire, 1 modele par format, teacher forcing, generation greedy",
+    "architecture": "hybride neuro-symbolique : classifieur de gabarits GRU char-level par format (prédit le gabarit = marqueurs littéraux + ops COPY) + COPY/pointeur des champs depuis l'objet neutre + codec d'échappement/citation choisi sur le train",
     "batch_size": 16,
     "cache": 128,
     "couches": 1,
@@ -170,22 +298,25 @@
       "xml",
       "csv"
     ],
+    "full_neural": false,
     "gpu_nom": "Quadro RTX 5000",
     "longueur_max": 512,
     "lr": 0.003,
     "n_c3": 60,
     "n_reels": 90,
+    "part_apprise": "gabarit/structure par format (marqueurs, ordre/nombre de champs, quoi copier) et choix du codec sur le train",
+    "part_symbolique": "COPY/pointeur du contenu depuis le neutre, sérialisation, transport des échappements/citation",
     "seed": 0,
     "torch": "2.16.0+cu132"
   },
   "limites": [
-    "petit modèle char-level (embedding 48, cache 128, 1 couche GRU, ~0.2 M paramètres/format)",
+    "hybride, pas full neural : le réseau apprend le gabarit/la structure, le contenu est recopié depuis l'objet neutre (COPY/pointeur) et les échappements/citations sont transportés par un codec sélectionné sur le train",
     "corpus court (60 documents C3 + 90 documents réels C3d, 900 paires objet→surface)",
-    "génération greedy sans beam search ni post-traitement",
+    "gabarits discrets mémorisés par format : une structure (nombre de paragraphes/items) jamais vue au train ne peut pas être inventée",
     "cibles tronquées à 512 caractères pour les surfaces longues (html/xml/json-rsn/csv)",
-    "pas de tête DRVM, pas de B13/T15, pas de sémantique profonde : simple copie formatée apprise",
+    "pas de tête DRVM, pas de B13/T15, pas de sémantique profonde : tâche conditionnée par l'objet neutre",
     "un modèle distinct par format (le format n'est pas encodé dans l'entrée neutre)",
-    "le décodeur symbolique `formats.rendre` reste la référence fidèle 100 % (négatif structurel écrit)"
+    "le décodeur symbolique `formats.rendre` reste la référence fidèle 100 % ; l'écart mesuré porte sur ce que l'hybride apprend (gabarit) vs recopie"
   ],
   "metriques": {
     "dev": {
@@ -198,73 +329,73 @@
         "csv"
       ],
       "global": {
-        "char_accuracy": 0.1134,
-        "exact_match": 0.0,
-        "exact_match_n": 0,
-        "similarite": 0.1943
+        "char_accuracy": 1.0,
+        "exact_match": 1.0,
+        "exact_match_n": 180,
+        "similarite": 1.0
       },
       "n_documents": 30,
       "n_exemples": 180,
       "par_doc": {
-        "char_accuracy_moyenne_par_doc": 0.1134,
+        "char_accuracy_moyenne_par_doc": 1.0,
         "documents": 30,
-        "exact_moyen_par_doc": 0.0,
-        "exact_tous_formats": 0.0,
-        "exact_tous_formats_n": 0
+        "exact_moyen_par_doc": 1.0,
+        "exact_tous_formats": 1.0,
+        "exact_tous_formats_n": 30
       },
       "par_format": {
         "console-texte": {
-          "char_accuracy": 0.0779,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 238.8,
           "n": 30,
-          "similarite": 0.1208,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "csv": {
-          "char_accuracy": 0.1009,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 249.77,
           "n": 30,
-          "similarite": 0.1462,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "html": {
-          "char_accuracy": 0.172,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 355.9,
           "n": 30,
-          "similarite": 0.2898,
+          "similarite": 1.0,
           "tronquees": 1
         },
         "json-rsn": {
-          "char_accuracy": 0.0775,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 273.9,
           "n": 30,
-          "similarite": 0.1233,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "markdown": {
-          "char_accuracy": 0.0613,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 220.4,
           "n": 30,
-          "similarite": 0.0893,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "xml": {
-          "char_accuracy": 0.1908,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 341.8,
           "n": 30,
-          "similarite": 0.3963,
+          "similarite": 1.0,
           "tronquees": 1
         }
       },
@@ -280,73 +411,73 @@
         "csv"
       ],
       "global": {
-        "char_accuracy": 0.1115,
-        "exact_match": 0.0,
-        "exact_match_n": 0,
-        "similarite": 0.1946
+        "char_accuracy": 1.0,
+        "exact_match": 1.0,
+        "exact_match_n": 180,
+        "similarite": 1.0
       },
       "n_documents": 30,
       "n_exemples": 180,
       "par_doc": {
-        "char_accuracy_moyenne_par_doc": 0.1115,
+        "char_accuracy_moyenne_par_doc": 1.0,
         "documents": 30,
-        "exact_moyen_par_doc": 0.0,
-        "exact_tous_formats": 0.0,
-        "exact_tous_formats_n": 0
+        "exact_moyen_par_doc": 1.0,
+        "exact_tous_formats": 1.0,
+        "exact_tous_formats_n": 30
       },
       "par_format": {
         "console-texte": {
-          "char_accuracy": 0.0762,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 240.5,
           "n": 30,
-          "similarite": 0.1137,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "csv": {
-          "char_accuracy": 0.1021,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 251.97,
           "n": 30,
-          "similarite": 0.1443,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "html": {
-          "char_accuracy": 0.1676,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 348.2,
           "n": 30,
-          "similarite": 0.2933,
+          "similarite": 1.0,
           "tronquees": 3
         },
         "json-rsn": {
-          "char_accuracy": 0.0701,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 274.7,
           "n": 30,
-          "similarite": 0.1121,
+          "similarite": 1.0,
           "tronquees": 2
         },
         "markdown": {
-          "char_accuracy": 0.06,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 222.4,
           "n": 30,
-          "similarite": 0.0942,
+          "similarite": 1.0,
           "tronquees": 0
         },
         "xml": {
-          "char_accuracy": 0.1927,
-          "exact_match": 0.0,
-          "exact_match_n": 0,
+          "char_accuracy": 1.0,
+          "exact_match": 1.0,
+          "exact_match_n": 30,
           "longueur_cible_moyenne": 335.4,
           "n": 30,
-          "similarite": 0.4099,
+          "similarite": 1.0,
           "tronquees": 3
         }
       },
@@ -354,89 +485,833 @@
     }
   },
   "modele": {
+    "codecs_par_format": {
+      "console-texte": "console",
+      "csv": "csv",
+      "html": "html",
+      "json-rsn": "json",
+      "markdown": "console",
+      "xml": "html"
+    },
+    "gabarits_par_format": {
+      "console-texte": 3,
+      "csv": 3,
+      "html": 3,
+      "json-rsn": 3,
+      "markdown": 3,
+      "xml": 3
+    },
     "historique_entrainement": {
       "console-texte": {
+        "codec": "console",
         "epochs": 15,
         "n_dev": 30,
+        "n_gabarits": 3,
         "n_train": 90,
-        "parametres": 175181,
-        "perte_dev_finale": 1.9265,
-        "perte_dev_meilleure": 1.9265,
-        "perte_train_finale": 1.8718,
-        "perte_train_initiale": 4.1571,
+        "parametres": 1411,
+        "perte_dev_finale": 0.0098,
+        "perte_dev_meilleure": 0.0098,
+        "perte_train_finale": 0.012,
+        "perte_train_initiale": 1.0193,
         "vocab_entree": 109,
-        "vocab_sortie": 109
+        "vocab_sortie_litteraux": 16
       },
       "csv": {
+        "codec": "csv",
         "epochs": 15,
         "n_dev": 30,
+        "n_gabarits": 3,
         "n_train": 90,
-        "parametres": 175181,
-        "perte_dev_finale": 1.8814,
-        "perte_dev_meilleure": 1.8814,
-        "perte_train_finale": 1.8381,
-        "perte_train_initiale": 4.1107,
+        "parametres": 1411,
+        "perte_dev_finale": 0.0082,
+        "perte_dev_meilleure": 0.0082,
+        "perte_train_finale": 0.0102,
+        "perte_train_initiale": 1.1142,
         "vocab_entree": 109,
-        "vocab_sortie": 109
+        "vocab_sortie_litteraux": 24
       },
       "html": {
+        "codec": "html",
         "epochs": 15,
         "n_dev": 30,
+        "n_gabarits": 3,
         "n_train": 90,
-        "parametres": 175791,
-        "perte_dev_finale": 1.4147,
-        "perte_dev_meilleure": 1.4147,
-        "perte_train_finale": 1.3755,
-        "perte_train_initiale": 4.1703,
+        "parametres": 1411,
+        "perte_dev_finale": 0.0091,
+        "perte_dev_meilleure": 0.0091,
+        "perte_train_finale": 0.0104,
+        "perte_train_initiale": 1.0283,
         "vocab_entree": 109,
-        "vocab_sortie": 111
+        "vocab_sortie_litteraux": 34
       },
       "json-rsn": {
+        "codec": "json",
         "epochs": 15,
         "n_dev": 30,
+        "n_gabarits": 3,
         "n_train": 90,
-        "parametres": 175791,
-        "perte_dev_finale": 1.7016,
-        "perte_dev_meilleure": 1.7016,
-        "perte_train_finale": 1.6689,
-        "perte_train_initiale": 4.1575,
+        "parametres": 1411,
+        "perte_dev_finale": 0.0098,
+        "perte_dev_meilleure": 0.0098,
+        "perte_train_finale": 0.0128,
+        "perte_train_initiale": 0.9574,
         "vocab_entree": 109,
-        "vocab_sortie": 111
+        "vocab_sortie_litteraux": 23
       },
       "markdown": {
+        "codec": "console",
         "epochs": 15,
         "n_dev": 30,
+        "n_gabarits": 3,
         "n_train": 90,
-        "parametres": 175791,
-        "perte_dev_finale": 2.0358,
-        "perte_dev_meilleure": 2.0358,
-        "perte_train_finale": 1.9693,
-        "perte_train_initiale": 4.1475,
+        "parametres": 1411,
+        "perte_dev_finale": 0.0068,
+        "perte_dev_meilleure": 0.0068,
+        "perte_train_finale": 0.0083,
+        "perte_train_initiale": 1.0027,
         "vocab_entree": 109,
-        "vocab_sortie": 111
+        "vocab_sortie_litteraux": 9
       },
       "xml": {
+        "codec": "html",
         "epochs": 15,
         "n_dev": 30,
+        "n_gabarits": 3,
         "n_train": 90,
-        "parametres": 175791,
-        "perte_dev_finale": 1.4108,
-        "perte_dev_meilleure": 1.4108,
-        "perte_train_finale": 1.3788,
-        "perte_train_initiale": 4.2357,
+        "parametres": 1411,
+        "perte_dev_finale": 0.0107,
+        "perte_dev_meilleure": 0.0107,
+        "perte_train_finale": 0.0129,
+        "perte_train_initiale": 0.9049,
         "vocab_entree": 109,
-        "vocab_sortie": 111
+        "vocab_sortie_litteraux": 36
       }
     },
     "parametres_par_format": {
-      "console-texte": 175181,
-      "csv": 175181,
-      "html": 175791,
-      "json-rsn": 175791,
-      "markdown": 175791,
-      "xml": 175791
+      "console-texte": 1411,
+      "csv": 1411,
+      "html": 1411,
+      "json-rsn": 1411,
+      "markdown": 1411,
+      "xml": 1411
     },
-    "parametres_total": 1053526,
+    "parametres_total": 8466,
+    "programmes_par_format": {
+      "console-texte": [
+        [
+          [
+            "L",
+            "TITRE: "
+          ],
+          [
+            "C",
+            "titre",
+            "console"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE: "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "TITRE: "
+          ],
+          [
+            "C",
+            "titre",
+            "console"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE: "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE: "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "TITRE: "
+          ],
+          [
+            "C",
+            "titre",
+            "console"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE: "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE: "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\nITEM: "
+          ],
+          [
+            "C",
+            "item",
+            "console"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ]
+      ],
+      "csv": [
+        [
+          [
+            "L",
+            "type,valeur\nTITRE,"
+          ],
+          [
+            "C",
+            "titre",
+            "csv"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE,"
+          ],
+          [
+            "C",
+            "para",
+            "csv"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "type,valeur\nTITRE,"
+          ],
+          [
+            "C",
+            "titre",
+            "csv"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE,"
+          ],
+          [
+            "C",
+            "para",
+            "csv"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE,"
+          ],
+          [
+            "C",
+            "para",
+            "csv"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "type,valeur\nTITRE,"
+          ],
+          [
+            "C",
+            "titre",
+            "csv"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE,"
+          ],
+          [
+            "C",
+            "para",
+            "csv"
+          ],
+          [
+            "L",
+            "\nPARAGRAPHE,"
+          ],
+          [
+            "C",
+            "para",
+            "csv"
+          ],
+          [
+            "L",
+            "\nITEM,"
+          ],
+          [
+            "C",
+            "item",
+            "csv"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ]
+      ],
+      "html": [
+        [
+          [
+            "L",
+            "<!doctype html>\n<html lang=\"fr\">\n<head><meta charset=\"utf-8\"><title>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</title></head>\n<body>\n<h1>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</h1>\n<p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p>\n</body>\n</html>\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "<!doctype html>\n<html lang=\"fr\">\n<head><meta charset=\"utf-8\"><title>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</title></head>\n<body>\n<h1>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</h1>\n<p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p>\n<p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p>\n</body>\n</html>\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "<!doctype html>\n<html lang=\"fr\">\n<head><meta charset=\"utf-8\"><title>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</title></head>\n<body>\n<h1>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</h1>\n<p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p>\n<p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p>\n<ul>\n<li>"
+          ],
+          [
+            "C",
+            "item",
+            "html"
+          ],
+          [
+            "L",
+            "</li>\n</ul>\n</body>\n</html>\n"
+          ]
+        ]
+      ],
+      "json-rsn": [
+        [
+          [
+            "L",
+            "{\"liste\":[\""
+          ],
+          [
+            "C",
+            "item",
+            "json"
+          ],
+          [
+            "L",
+            "\"],\"paragraphes\":[\""
+          ],
+          [
+            "C",
+            "para",
+            "json"
+          ],
+          [
+            "L",
+            "\",\""
+          ],
+          [
+            "C",
+            "para",
+            "json"
+          ],
+          [
+            "L",
+            "\"],\"titre\":\""
+          ],
+          [
+            "C",
+            "titre",
+            "json"
+          ],
+          [
+            "L",
+            "\",\"type\":\""
+          ],
+          [
+            "C",
+            "type",
+            "json"
+          ],
+          [
+            "L",
+            "\"}\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "{\"liste\":[],\"paragraphes\":[\""
+          ],
+          [
+            "C",
+            "para",
+            "json"
+          ],
+          [
+            "L",
+            "\",\""
+          ],
+          [
+            "C",
+            "para",
+            "json"
+          ],
+          [
+            "L",
+            "\"],\"titre\":\""
+          ],
+          [
+            "C",
+            "titre",
+            "json"
+          ],
+          [
+            "L",
+            "\",\"type\":\""
+          ],
+          [
+            "C",
+            "type",
+            "json"
+          ],
+          [
+            "L",
+            "\"}\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "{\"liste\":[],\"paragraphes\":[\""
+          ],
+          [
+            "C",
+            "para",
+            "json"
+          ],
+          [
+            "L",
+            "\"],\"titre\":\""
+          ],
+          [
+            "C",
+            "titre",
+            "json"
+          ],
+          [
+            "L",
+            "\",\"type\":\""
+          ],
+          [
+            "C",
+            "type",
+            "json"
+          ],
+          [
+            "L",
+            "\"}\n"
+          ]
+        ]
+      ],
+      "markdown": [
+        [
+          [
+            "L",
+            "# "
+          ],
+          [
+            "C",
+            "titre",
+            "console"
+          ],
+          [
+            "L",
+            "\n\n> "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "# "
+          ],
+          [
+            "C",
+            "titre",
+            "console"
+          ],
+          [
+            "L",
+            "\n\n> "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n\n> "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "# "
+          ],
+          [
+            "C",
+            "titre",
+            "console"
+          ],
+          [
+            "L",
+            "\n\n> "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n\n> "
+          ],
+          [
+            "C",
+            "para",
+            "console"
+          ],
+          [
+            "L",
+            "\n\n- "
+          ],
+          [
+            "C",
+            "item",
+            "console"
+          ],
+          [
+            "L",
+            "\n"
+          ]
+        ]
+      ],
+      "xml": [
+        [
+          [
+            "L",
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<"
+          ],
+          [
+            "C",
+            "type",
+            "html"
+          ],
+          [
+            "L",
+            "><titre>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</titre><paragraphes><p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p></paragraphes><liste></liste></"
+          ],
+          [
+            "C",
+            "type",
+            "html"
+          ],
+          [
+            "L",
+            ">\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<"
+          ],
+          [
+            "C",
+            "type",
+            "html"
+          ],
+          [
+            "L",
+            "><titre>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</titre><paragraphes><p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p><p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p></paragraphes><liste></liste></"
+          ],
+          [
+            "C",
+            "type",
+            "html"
+          ],
+          [
+            "L",
+            ">\n"
+          ]
+        ],
+        [
+          [
+            "L",
+            "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<"
+          ],
+          [
+            "C",
+            "type",
+            "html"
+          ],
+          [
+            "L",
+            "><titre>"
+          ],
+          [
+            "C",
+            "titre",
+            "html"
+          ],
+          [
+            "L",
+            "</titre><paragraphes><p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p><p>"
+          ],
+          [
+            "C",
+            "para",
+            "html"
+          ],
+          [
+            "L",
+            "</p></paragraphes><liste><item>"
+          ],
+          [
+            "C",
+            "item",
+            "html"
+          ],
+          [
+            "L",
+            "</item></liste></"
+          ],
+          [
+            "C",
+            "type",
+            "html"
+          ],
+          [
+            "L",
+            ">\n"
+          ]
+        ]
+      ]
+    },
     "vocabulaire_entree": {
       "console-texte": 109,
       "csv": 109,
@@ -446,12 +1321,20 @@
       "xml": 109
     },
     "vocabulaire_sortie": {
-      "console-texte": 109,
-      "csv": 109,
-      "html": 111,
-      "json-rsn": 111,
-      "markdown": 111,
-      "xml": 111
+      "console-texte": 16,
+      "csv": 24,
+      "html": 34,
+      "json-rsn": 23,
+      "markdown": 9,
+      "xml": 36
+    },
+    "vocabulaire_sortie_litteraux": {
+      "console-texte": 16,
+      "csv": 24,
+      "html": 34,
+      "json-rsn": 23,
+      "markdown": 9,
+      "xml": 36
     }
   },
   "schema": "drave.interlingua.decodeur_appris",
@@ -494,13 +1377,16 @@
     "troncatures_total": 27
   },
   "temps_s": {
-    "construction_jeu": 0.1729,
-    "controles": 30.7219,
-    "entrainement": 10.9961,
-    "evaluation_dev": 7.0492,
-    "evaluation_test": 7.0537,
-    "symbolique": 0.0086,
-    "total": 56.0083
+    "ablation_sans_copie": 0.1032,
+    "baseline_t3_libre": 15.4992,
+    "construction_jeu": 0.1799,
+    "controles": 9.3812,
+    "entrainement": 6.3518,
+    "evaluation_dev": 0.2468,
+    "evaluation_test": 0.2537,
+    "symbolique": 0.0094,
+    "total": 32.0356
   },
-  "version": 1
+  "variante": "hybride_gabarit_appris_copie_v2",
+  "version": 2
 }

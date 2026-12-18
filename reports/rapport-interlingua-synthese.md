@@ -142,6 +142,37 @@
 - **Porte Interlingua** : **124 tests verts**, 40,17 s ; 12 modules de tests ; 15 JSON stricts ;
   suite interaction complète **701 tests**.
 
+## Vague 10 livrée — A6.2, décodeur hybride, DRVM renforcé (18/12 08 h 50)
+
+- **A6.2 routage appris avec le flux** (`tools/a62_routage_appris.py`, 8 tests, 8,9 s) : sur
+  `work/n2h/base-propre.drvm` (47,3 Mo, 6 blocs, 8 experts, top-2) + `data/corpus_en_val.txt`
+  (fenêtres 128 o, splits disjoints 2048/512/1024, fuite=0) ; politique softmax linéaire par
+  bloc distillée (état routeur 224 + position → 225 dims) : **fidélité top-1 0,993 /
+  recouvrement top-2 0,996** ; au budget **k=1**, flux experts **4 658 688 o/jeton** = **÷2 vs
+  top-2** (9 317 376) et **÷8 vs dense** (37 269 504), **PPL test 32,30** vs oracle top-2 35,99
+  / oracle top-1 32,39 / dense 51,09 ; surface seule 0,381 → état nécessaire ; **porte
+  « qualité égale, coût ÷10 » non atteinte** (÷2), **aucun run 30B relancé** (30B seulement
+  dérivé des fiches) ; contrôles permuté 0,1815, random 0,117, majorité 0,226, fixe 0,183,
+  OOD état 0,9896, budgets, déterminisme 0,0, refus nommés.
+- **Décodeur sémantique hybride v2** (`decodeur_appris_torch.py`, 7 tests, 7,6 s) : MLP
+  (1 411 params/format, 8 466 total) apprend le **gabarit** (marqueurs + ops COPY, 3 gabarits/
+  format) + codec sur train ; contenu recopié par pointeur COPY depuis le neutre ; **exact test
+  180/180 = 1,0000** (6 formats, 30/30 chacun) vs **GRU libre T-3 remesuré 0/180** (char 0,1094)
+  et vs symbolique **180/180 en 0,0094 s** ; **ablation sans copie exact 0,0** (char 0,1080) ;
+  cibles permutées 0,0 / aléatoires 0,0 ; **hybride, pas full neural** (`full_neural=false`) ;
+  entraînement 6,35 s CUDA, total mesure 32,0 s ; 3 structures seulement, structure inédite non
+  inventable.
+- **DRVM natif renforcé** (`tete_drvm_torch.py`, 9 tests, 5,3 s) : variantes features poolées
+  672, stats logits/têtes précoces, probas précoces, hybride octets, fine-tuning dernière
+  couche pensée+tête (101 475 params, blocs gelés) ; parité torch/numpy 1,72e-05 ; **A/B C3d
+  réel : NB 0,8000 > hybride 0,6407 > moyen MLP 0,6296** (+0,0444 vs 0,5852, +0,300 vs top-5
+  0,3296, −0,1704 vs NB) > linéaire/profond 0,5852 > fine-tuning 0,5778 > early heads 0,5481
+  > logits stats 0,4889 → **négatif écrit, le classique reste** ; coût 14,24 s CUDA ; contrôles
+  fuite 0/0, permutées 0,2630, features permutées 0,2926, bruit σ=4 0,4667, features aléatoires
+  0,3185.
+- Porte Interlingua : **128 tests verts**, 44,12 s ; 15 JSON stricts ; tests vague 10 :
+  A6.2 8 + décodeur 7 + DRVM 9.
+
 ## Ce que cela prouve
 
 - **Un sens, N projections** : l'objet neutre typé (C1) se projette fidèlement dans les 6

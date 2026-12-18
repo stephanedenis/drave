@@ -89,7 +89,13 @@
   "9": {
    "T5_gold_reference": "1014 items, split 444/285/285, humain=false, protocole T15/B13, 9 tests, 3,0 s",
    "I13": "mesuree, limites humaines/ACME/HSM/DRVM binaire"
-  }
+  },
+  "10": {
+   "A6.2": "etat+position top1 0,993/top2 0,996 ; k=1 flux divise par 2 vs top2 et 8 vs dense ; PPL 32,30 vs 35,99 ; ÷10 non atteint, 30B non relance ; 8 tests",
+   "decodeur_v2": "hybride gabarit+COPY exact 180/180 vs libre 0/180 vs symbolique 180/180 (0,0094 s) ; ablation sans copie 0,0 ; 8 466 params, 6,35 s ; 7 tests",
+   "DRVM_natif": "NB 0,8000 > hybride 0,6407 > moyen MLP 0,6296 > profond 0,5852 > ft 0,5778 > top5 0,3296 ; negatif ; 9 tests, 14,24 s"
+  },
+  "11": "a planifier : run 30B si decide, gold humain T15/B13, full neural decodeur, tete DRVM binaire"
  },
  "limites": [
   "torch absent",
@@ -117,8 +123,8 @@
   "anomalies_corrigees": 3
  },
  "porte_interlingua": {
-  "tests": 124,
-  "temps_s": 40.17,
+  "tests": 128,
+  "temps_s": 44.12,
   "modules_tests": 12
  },
  "backlog_I13": "fiche en cours, phase I5, index 13 fiches",
@@ -128,12 +134,25 @@
   "gpu": "2x Quadro RTX 5000 16 Go",
   "device": "cuda"
  },
- "tests_interaction_complets": 701,
+ "tests_interaction_complets": 705,
  "limites_restantes": [
   "gold humain T15/B13 absent",
   "ACME/certificats publics",
   "HSM/revocation cle audit",
   "tete native dans le binaire DRVM",
   "decodeur appris qualite negative"
- ]
+ ],
+ "a62_routage_appris": {
+  "dispositif": "base-propre.drvm + corpus_en_val, splits disjoints",
+  "appris_etat_top1": 0.993,
+  "appris_etat_top2": 0.996,
+  "flux_k1": 4658688,
+  "flux_top2": 9317376,
+  "flux_dense": 37269504,
+  "ppl_k1": 32.3,
+  "ppl_top2": 35.99,
+  "ppl_dense": 51.09,
+  "porte_div10_atteinte": false,
+  "run_30b": false
+ }
 }

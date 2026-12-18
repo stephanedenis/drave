@@ -1,0 +1,722 @@
+{
+ "schema": "drave.a6.2-routage-appris",
+ "version": 1,
+ "date": "2026-12-18",
+ "ligne": "A6.2",
+ "titre": "routage appris avec le coût de flux sur un petit MoE local (base-propre.drvm)",
+ "dispositif": {
+  "modele": {
+   "chemin": "work/n2h/base-propre.drvm",
+   "octets_fichier": 47278428,
+   "n_blocks": 6,
+   "n_experts": 8,
+   "top_k_oracle": 2,
+   "d_model": 224,
+   "expert_hidden": 288,
+   "n_heads": 4,
+   "kwta": 0.25,
+   "fenetre": 256
+  },
+  "corpus": {
+   "chemin": "data/corpus_en_val.txt",
+   "octets_fichier": 2032162,
+   "seq": 128,
+   "n_train_jetons": 2048,
+   "n_dev_jetons": 512,
+   "n_test_jetons": 1024,
+   "offsets_octets": {
+    "train": [
+     0,
+     2048
+    ],
+    "dev": [
+     10000,
+     10512
+    ],
+    "test": [
+     20000,
+     21024
+    ]
+   },
+   "tailles_octets": {
+    "train": 2048,
+    "dev": 512,
+    "test": 1024
+   },
+   "fuite_octets": 0,
+   "sha256_tranches": {
+    "train": "9082ddb265ced407a3e45b5b70fb6620c8b094357b3b5849c60523831ce4907c",
+    "dev": "d6c0fd38f2c60e7af44fe1927bad0f33c09d826a472cb1e2bdcf5a21b8c1e8ed",
+    "test": "469d8a37b37614428c67bf5418ac4ead7bc7a82400dceae813efcde6937456dc"
+   }
+  },
+  "features": {
+   "etat": {
+    "dimension": 225,
+    "contenu": "état d'entrée du routeur (LayerNorm avant FFN, 224 dims) + position normalisée"
+   },
+   "surface": {
+    "dimension": 257,
+    "contenu": "octet courant one-hot (256) + position normalisée"
+   }
+  },
+  "politique": {
+   "type": "régression softmax linéaire par bloc (8 classes), distillation des logits du routeur oracle",
+   "entrainement": {
+    "epochs": 250,
+    "lr": 0.05,
+    "l2_candidats": [
+     0.0001,
+     0.01
+    ],
+    "selection_l2_sur_dev": true,
+    "l2_retenu_etat": 0.0001,
+    "l2_retenu_surface": 0.0001,
+    "score_dev_etat": 0.9954,
+    "score_dev_surface": 0.3838,
+    "seed": 20261218,
+    "device": "cpu"
+   },
+   "budget_flux": {
+    "1": "RESPECTE",
+    "2": "RESPECTE",
+    "8": "RESPECTE"
+   }
+  },
+  "flux": {
+   "formule": "flux(k) = k * somme_blocs( octets_propres_expert(bloc) ) ; octets_propres_expert(bloc) = (gate.weight + gate.bias + up.weight + up.bias + down.weight) / n_experts (dérivé du manifeste DRVM)",
+   "octets_experts_par_bloc": [
+    776448,
+    776448,
+    776448,
+    776448,
+    776448,
+    776448
+   ],
+   "octets_propres_expert_total": 4658688,
+   "octets_partages_par_jeton": 48576,
+   "flux_dense_par_jeton": 37269504,
+   "flux_top2_par_jeton": 9317376,
+   "flux_top1_par_jeton": 4658688,
+   "note": "octets experts routés uniquement ; routeur, down.bias et activations sont hors flux routé"
+  }
+ },
+ "resultats": {
+  "oracle_top2": {
+   "description": "routeur existant top-2",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 1.0,
+    "recouvrement_top2": 1.0,
+    "exactitude_ensemble_top2": 1.0
+   },
+   "perplexite_test": 35.987,
+   "nll_moyen_test": 3.58316,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": 0.0,
+    "ic95_bas": 0.0,
+    "ic95_haut": 0.0
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  },
+  "oracle_top1": {
+   "description": "routeur existant top-1",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "octets_experts_par_jeton": 4658688,
+   "octets_experts_par_passe_128": 596312064,
+   "reduction_flux_vs_dense": 8.0,
+   "reduction_flux_vs_oracle_top2": 2.0,
+   "ratio_passe_128_sur_fichier": 12.6128,
+   "fidelite_routage_test": {
+    "exactitude_top1": 1.0,
+    "recouvrement_top2": 0.5,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 32.3924,
+   "nll_moyen_test": 3.47792,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.10523,
+    "ic95_bas": -0.18167,
+    "ic95_haut": -0.03154
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 1,
+    "statut": "RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 1,
+    "statut": "RESPECTE"
+   }
+  },
+  "appris_etat_top2": {
+   "description": "appris état+position top-2",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.9958,
+    "exactitude_ensemble_top2": 0.9915
+   },
+   "perplexite_test": 35.4399,
+   "nll_moyen_test": 3.56784,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.01532,
+    "ic95_bas": -0.03489,
+    "ic95_haut": 0.00348
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  },
+  "appris_etat_top1": {
+   "description": "appris état+position top-1",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "octets_experts_par_jeton": 4658688,
+   "octets_experts_par_passe_128": 596312064,
+   "reduction_flux_vs_dense": 8.0,
+   "reduction_flux_vs_oracle_top2": 2.0,
+   "ratio_passe_128_sur_fichier": 12.6128,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.4998,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 32.2952,
+   "nll_moyen_test": 3.47492,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.10824,
+    "ic95_bas": -0.18084,
+    "ic95_haut": -0.03623
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 1,
+    "statut": "RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 1,
+    "statut": "RESPECTE"
+   }
+  },
+  "appris_surface_top2": {
+   "description": "appris octet+position top-2",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.381,
+    "recouvrement_top2": 0.5175,
+    "exactitude_ensemble_top2": 0.2183
+   },
+   "perplexite_test": 33.8895,
+   "nll_moyen_test": 3.52311,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.06005,
+    "ic95_bas": -0.13592,
+    "ic95_haut": 0.01
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  },
+  "appris_surface_top1": {
+   "description": "appris octet+position top-1",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "octets_experts_par_jeton": 4658688,
+   "octets_experts_par_passe_128": 596312064,
+   "reduction_flux_vs_dense": 8.0,
+   "reduction_flux_vs_oracle_top2": 2.0,
+   "ratio_passe_128_sur_fichier": 12.6128,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.381,
+    "recouvrement_top2": 0.2987,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 32.7781,
+   "nll_moyen_test": 3.48976,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.0934,
+    "ic95_bas": -0.17424,
+    "ic95_haut": -0.0061
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 1,
+    "statut": "RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 1,
+    "statut": "RESPECTE"
+   }
+  },
+  "random_top2": {
+   "description": "aléatoire top-2",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.1175,
+    "recouvrement_top2": 0.2424,
+    "exactitude_ensemble_top2": 0.0361
+   },
+   "perplexite_test": 35.2882,
+   "nll_moyen_test": 3.56355,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.01961,
+    "ic95_bas": -0.12248,
+    "ic95_haut": 0.07906
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  },
+  "random_top1": {
+   "description": "aléatoire top-1",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "octets_experts_par_jeton": 4658688,
+   "octets_experts_par_passe_128": 596312064,
+   "reduction_flux_vs_dense": 8.0,
+   "reduction_flux_vs_oracle_top2": 2.0,
+   "ratio_passe_128_sur_fichier": 12.6128,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.1175,
+    "recouvrement_top2": 0.1213,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 38.234,
+   "nll_moyen_test": 3.64373,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": 0.06057,
+    "ic95_bas": -0.04697,
+    "ic95_haut": 0.16391
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 1,
+    "statut": "RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 1,
+    "statut": "RESPECTE"
+   }
+  },
+  "majorite_top2": {
+   "description": "majorité train top-2",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.2261,
+    "recouvrement_top2": 0.3747,
+    "exactitude_ensemble_top2": 0.092
+   },
+   "perplexite_test": 33.1142,
+   "nll_moyen_test": 3.49996,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.0832,
+    "ic95_bas": -0.17792,
+    "ic95_haut": 0.00947
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  },
+  "majorite_top1": {
+   "description": "majorité train top-1",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "octets_experts_par_jeton": 4658688,
+   "octets_experts_par_passe_128": 596312064,
+   "reduction_flux_vs_dense": 8.0,
+   "reduction_flux_vs_oracle_top2": 2.0,
+   "ratio_passe_128_sur_fichier": 12.6128,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.2261,
+    "recouvrement_top2": 0.1934,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 34.9988,
+   "nll_moyen_test": 3.55531,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.02784,
+    "ic95_bas": -0.13818,
+    "ic95_haut": 0.08356
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 1,
+    "statut": "RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 1,
+    "statut": "RESPECTE"
+   }
+  },
+  "fixe_top2": {
+   "description": "top-2 fixe [0,1]",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.1825,
+    "recouvrement_top2": 0.3034,
+    "exactitude_ensemble_top2": 0.0718
+   },
+   "perplexite_test": 30.8119,
+   "nll_moyen_test": 3.4279,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.15526,
+    "ic95_bas": -0.26218,
+    "ic95_haut": -0.06083
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  },
+  "fixe_top1": {
+   "description": "top-1 fixe [0]",
+   "k_experts_par_jeton_par_bloc": 1,
+   "experts_par_jeton_total": 6,
+   "octets_experts_par_jeton": 4658688,
+   "octets_experts_par_passe_128": 596312064,
+   "reduction_flux_vs_dense": 8.0,
+   "reduction_flux_vs_oracle_top2": 2.0,
+   "ratio_passe_128_sur_fichier": 12.6128,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.1825,
+    "recouvrement_top2": 0.1729,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 36.1069,
+   "nll_moyen_test": 3.58649,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": 0.00333,
+    "ic95_bas": -0.1041,
+    "ic95_haut": 0.10097
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 1,
+    "statut": "RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 1,
+    "statut": "RESPECTE"
+   }
+  },
+  "dense": {
+   "description": "tous les experts (dense)",
+   "k_experts_par_jeton_par_bloc": 8,
+   "experts_par_jeton_total": 48,
+   "octets_experts_par_jeton": 37269504,
+   "octets_experts_par_passe_128": 4770496512,
+   "reduction_flux_vs_dense": 1.0,
+   "reduction_flux_vs_oracle_top2": 0.25,
+   "ratio_passe_128_sur_fichier": 100.9022,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.1825,
+    "recouvrement_top2": 1.0,
+    "exactitude_ensemble_top2": null
+   },
+   "perplexite_test": 51.0936,
+   "nll_moyen_test": 3.93366,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": 0.3505,
+    "ic95_bas": 0.23674,
+    "ic95_haut": 0.45501
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 8,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 8,
+    "statut": "NON_RESPECTE"
+   }
+  },
+  "appris_etat_permute_top2": {
+   "description": "étiquettes permutées (contrôle négatif)",
+   "k_experts_par_jeton_par_bloc": 2,
+   "experts_par_jeton_total": 12,
+   "octets_experts_par_jeton": 9317376,
+   "octets_experts_par_passe_128": 1192624128,
+   "reduction_flux_vs_dense": 4.0,
+   "reduction_flux_vs_oracle_top2": 1.0,
+   "ratio_passe_128_sur_fichier": 25.2255,
+   "fidelite_routage_test": {
+    "exactitude_top1": 0.1815,
+    "recouvrement_top2": 0.3225,
+    "exactitude_ensemble_top2": 0.069
+   },
+   "perplexite_test": 32.6129,
+   "nll_moyen_test": 3.48471,
+   "tokens_test": 1016,
+   "delta_nll_vs_oracle_top2": {
+    "delta_moyen": -0.09845,
+    "ic95_bas": -0.19465,
+    "ic95_haut": -0.01194
+   },
+   "budget_1": {
+    "budget_experts_par_jeton_par_bloc": 1,
+    "k": 2,
+    "statut": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "budget_experts_par_jeton_par_bloc": 2,
+    "k": 2,
+    "statut": "RESPECTE"
+   }
+  }
+ },
+ "controles": {
+  "split": {
+   "fuite_octets": 0,
+   "statut": "OK"
+  },
+  "etiquettes_permutees": {
+   "statut": "OK",
+   "fidelite_test": {
+    "exactitude_top1": 0.1815,
+    "recouvrement_top2": 0.3225,
+    "exactitude_ensemble_top2": 0.069
+   },
+   "reference_appris_etat_top2": {
+    "exactitude_top1": 0.993,
+    "recouvrement_top2": 0.9958,
+    "exactitude_ensemble_top2": 0.9915
+   },
+   "perplexite_test": 32.6129
+  },
+  "budgets": {
+   "budget_1": {
+    "oracle_top2": "NON_RESPECTE",
+    "oracle_top1": "RESPECTE",
+    "appris_etat_top2": "NON_RESPECTE",
+    "appris_etat_top1": "RESPECTE",
+    "appris_surface_top2": "NON_RESPECTE",
+    "appris_surface_top1": "RESPECTE",
+    "random_top2": "NON_RESPECTE",
+    "random_top1": "RESPECTE",
+    "majorite_top2": "NON_RESPECTE",
+    "majorite_top1": "RESPECTE",
+    "fixe_top2": "NON_RESPECTE",
+    "fixe_top1": "RESPECTE",
+    "dense": "NON_RESPECTE",
+    "appris_etat_permute_top2": "NON_RESPECTE"
+   },
+   "budget_2": {
+    "oracle_top2": "RESPECTE",
+    "oracle_top1": "RESPECTE",
+    "appris_etat_top2": "RESPECTE",
+    "appris_etat_top1": "RESPECTE",
+    "appris_surface_top2": "RESPECTE",
+    "appris_surface_top1": "RESPECTE",
+    "random_top2": "RESPECTE",
+    "random_top1": "RESPECTE",
+    "majorite_top2": "RESPECTE",
+    "majorite_top1": "RESPECTE",
+    "fixe_top2": "RESPECTE",
+    "fixe_top1": "RESPECTE",
+    "dense": "NON_RESPECTE",
+    "appris_etat_permute_top2": "RESPECTE"
+   },
+   "budget_dense": {
+    "oracle_top2": "RESPECTE",
+    "oracle_top1": "RESPECTE",
+    "appris_etat_top2": "RESPECTE",
+    "appris_etat_top1": "RESPECTE",
+    "appris_surface_top2": "RESPECTE",
+    "appris_surface_top1": "RESPECTE",
+    "random_top2": "RESPECTE",
+    "random_top1": "RESPECTE",
+    "majorite_top2": "RESPECTE",
+    "majorite_top1": "RESPECTE",
+    "fixe_top2": "RESPECTE",
+    "fixe_top1": "RESPECTE",
+    "dense": "RESPECTE",
+    "appris_etat_permute_top2": "RESPECTE"
+   }
+  },
+  "refus": {
+   "etat_test_accepte": {
+    "statut": "ACCEPTE"
+   },
+   "nan": {
+    "statut": "REFUS_NAN"
+   },
+   "dimension": {
+    "statut": "REFUS_DIMENSION"
+   },
+   "etat_norme_hors_domaine": {
+    "statut": "HORS_DOMAINE_NORME",
+    "seuil_norme": 50.589,
+    "norme_max_train": 16.863
+   },
+   "surface_octet_inconnu": {
+    "statut": "HORS_DOMAINE_BYTE_INCONNU",
+    "octet": 0
+   }
+  },
+  "hors_domaine_fr": {
+   "statut": "MESURE",
+   "corpus": "data/corpus_fr_val.txt",
+   "octets": 256,
+   "sequences": 2,
+   "etat": {
+    "statut": "ACCEPTE",
+    "fidelite_top2": {
+     "exactitude_top1": 0.9896,
+     "recouvrement_top2": 0.9954,
+     "exactitude_ensemble_top2": 0.9909
+    },
+    "perplexite": 3.5056
+   },
+   "surface": {
+    "statut": "HORS_DOMAINE_BYTE_INCONNU"
+   },
+   "oracle_top2_perplexite": 3.4833
+  },
+  "trace_30b": {
+   "statut": "COMPTEE",
+   "source": "work/flux-a6.2/routage30.txt",
+   "jetons": 8,
+   "choix": 64,
+   "experts_distincts": 43,
+   "expert_plus_frequent": 14,
+   "frequence_max": 7,
+   "part_max": 0.1094,
+   "note": "8 jetons × 8 experts, couche 0 du 30B ; trop petit pour entraîner, aucune feature d'état disponible ici : non utilisé comme banc"
+  },
+  "determinisme": {
+   "ecart_max_reentrainement_bloc0": 0.0,
+   "deterministe": true,
+   "seed": 20261218
+  },
+  "json_strict": {
+   "statut": "VERIFIE",
+   "nan_interdit": true
+  },
+  "aucune_constante_inventee": {
+   "statut": "OK",
+   "formule_parametree": true,
+   "annexe_30b_non_relancee": true
+  }
+ },
+ "limites": [
+  "petit modèle local (base-propre.drvm, 11,8 M paramètres, 8 experts, top-2) : les chiffres de flux ne sont PAS ceux du 30B (128 experts, top-8, 1,097 Go/jeton) ;",
+  "aucun run 30B n'a été relancé ici ; la trace routage30.txt (8 jetons, couche 0) est minuscule et sans features d'état, elle n'entre ni dans l'entraînement ni dans l'A/B ;",
+  "qualité mesurée par fidélité au routage oracle (teacher-forced) et par perplexité en boucle fermée sur 1 024 jetons de test (un seul corpus, une seule graine) ; les IC bootstrap portent sur les jetons, pas sur les corpus ;",
+  "les états de features sont ceux de la trajectoire oracle ; en boucle fermée la politique peut dériver les états, ce qui est mesuré dans la perplexité ;",
+  "le flux est DÉRIVÉ du manifeste DRVM (octets des tranches d'experts) et non compté par un compteur moteur de lectures ; les activations et le routeur partagé sont exclus du flux routé ;",
+  "l'architecture drave-n0 utilise des matrices gate/up/down partagées découpées par expert : le coût « expert » est un découpage de lignes/colonnes, pas un fichier d'expert séparé comme dans le 30B ;",
+  "A/B : comparer des perplexités sur un petit modèle ne prouve pas un gain 30B ; un résultat négatif ou non significatif est rapporté comme tel."
+ ],
+ "prochaine_action": [
+  "Rejouer le même banc sur un MoE local plus grand (work/nuit-26-11/q28.drvm ou Qwen3-30B-A3B si un run dédié est décidé), avec un compteur d'octets par expert côté moteur plutôt qu'une dérivation du manifeste.",
+  "Tester un routeur appris sur des features bon marché réelles (sortie du bloc précédent, position, identifiant) contre le routeur existant à budget k=1 et k=2, avec plusieurs corpus et plusieurs graines."
+ ],
+ "duree_mesure_s": 22.459,
+ "fichiers": {
+  "outil": "tools/a62_routage_appris.py",
+  "test": "tools/tests/test_a62_routage_appris.py",
+  "rapport": "reports/rapport-a6.2-routage-appris.md",
+  "json": "reports/a6.2-routage-appris.json"
+ }
+}

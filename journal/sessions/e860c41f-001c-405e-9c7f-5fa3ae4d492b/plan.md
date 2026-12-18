@@ -360,3 +360,8 @@ Plan : [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md) · d
 ## 17/12 21 h 05 — mandat post-torch
 
 Torch installé (`2.16.0+cu132`, CUDA 2 GPU) ; goal `goal-5119513d-adbd-46e0-80c2-4d5704ec8817` ; vague 8 : T-1 C4 PyTorch, T-2 tête DRVM torch, T-3 décodeur appris, T-4 signature audit. Voir [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md).
+
+
+## 18/12 08 h 20 — mandat 3 sous-agents
+
+Goal `goal-7fc04c27-1ac2-49cc-9ba9-974e0c56b0d9` : A6.2 routage appris avec flux, décodeur copie/hybride, DRVM natif renforcé. Voir [`plan-interlingua-6-chantiers.md`](plan-interlingua-6-chantiers.md).

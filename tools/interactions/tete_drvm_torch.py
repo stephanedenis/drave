@@ -8,6 +8,11 @@ On vérifie la parité des logits sur des prompts réels, puis on extrait des **
 profondes** (pooling last/moyenne/max des états cachés après le pont, les blocs et la
 pensée ; dimension 3 × 3 × d_model = 2016) sur des textes tronqués à 256 octets.
 
+Des **features étendues** sont aussi évaluées : pooling moyen seul (3 × d_model = 672),
+statistiques par position des logits finaux et des **têtes précoces natives**
+(`early_heads.0..2` aux blocs 1, 3, 5 : entropie, probabilité max), probabilités moyennes
+des têtes précoces, histogramme d'octets d'entrée (hybride), et **fine-tuning de la
+dernière couche native** (`pensée` + tête jointe, blocs gelés, arrêt anticipé dev).
 Une **tête torch** (MLP ou linéaire) est entraînée sur ces features pour les 3 classes
 du corpus réel C3d (`corpus_reel_interlingua.corpus_reel`, repli C3c si sources absentes),
 avec split disjoint train/dev/test par folds, 3 seeds, et comparée à :
@@ -51,7 +56,7 @@ from tools.interactions.commun import Refus  # noqa: E402
 from tools.interactions.sondes import features_texte, naive_bayes  # noqa: E402
 
 SCHEMA = "drave.interlingua.tete_drvm_torch"
-VERSION = 1
+VERSION = 2
 DRVM_DEFAUT = "work/n2h/base-propre.drvm"
 FENETRE = 256
 STAGES = ("pont", "blocs", "pensee")
@@ -180,6 +185,8 @@ class ModeleDRVMTorch:
         nb = int(cfg["n_blocks"])
         for i in range(nb):
             x = self._bloc(x, i)
+            if collecter:
+                etats[f"b{i}"] = x
             if i == nb // 2 - 1:
                 x = x + self._linear(x, t["bridge.weight"], t["bridge.bias"])
                 if collecter:
@@ -202,9 +209,91 @@ class ModeleDRVMTorch:
         self.appels_forward += 1
         return lg.detach().cpu().to(torch.float32).numpy()
 
+    def features_etendues(self, texte: str, fenetre: int = FENETRE) -> dict[str, Any]:
+        """Toutes les features natives par texte (un seul forward, fenêtre bornée).
+
+        Renvoie un dict : `profond` (2016 = 3 étages × last/mean/max), `moyen`
+        (3 × d_model), `logits_stats` (7 stats positionnelles finales + 6 par tête
+        précoce native), `early_prob` (probabilités moyennes des têtes précoces),
+        `byte_hist` (histogramme d'octets d'entrée), `h0` (états après les blocs,
+        pour le fine-tuning de la pensée), `longueur`, `top5`, `n_early`.
+        """
+        brut = str(texte).encode("utf-8")[:int(fenetre)]
+        ids = list(brut) or [32]
+        n = len(ids)
+        with torch.no_grad():
+            lg, etats = self.logits_et_etats(ids, 0, collecter=True)
+        self.appels_forward += 1
+        morceaux: list[np.ndarray] = []
+        moyens: list[np.ndarray] = []
+        for s in STAGES:
+            h = etats[s]
+            hl = h[-1].detach().cpu().to(torch.float32).numpy().astype(np.float32)
+            hm = h.mean(0).detach().cpu().to(torch.float32).numpy().astype(np.float32)
+            hx = h.amax(0).detach().cpu().to(torch.float32).numpy().astype(np.float32)
+            morceaux.extend([hl, hm, hx])
+            moyens.append(hm)
+        prof = np.concatenate(morceaux).astype(np.float32)
+        moyen = np.concatenate(moyens).astype(np.float32)
+        dernier = lg[-1].detach().cpu().to(torch.float32).numpy()
+        idx = np.argsort(-dernier)[:5].astype(np.int64)
+        top5 = np.concatenate([[float(n)],
+                               idx.astype(np.float32),
+                               dernier[idx].astype(np.float32)]).astype(np.float32)
+        # statistiques par position des logits finaux
+        pr = torch.softmax(lg, dim=-1)
+        ent = -(pr * (pr.clamp_min(1e-12).log())).sum(-1)
+        mx = pr.max(-1).values
+        stats_final = np.array([
+            ent.mean().item(), ent.std().item(), ent.max().item(),
+            mx.mean().item(), mx.std().item(), mx.max().item(),
+            float(n) / 256.0,
+        ], dtype=np.float32)
+        prob_final = pr.mean(0).detach().cpu().to(torch.float32).numpy().astype(np.float32)
+        # têtes précoces natives (early_heads.j) sur les blocs early_blocks
+        stats_early: list[np.ndarray] = []
+        prob_early: list[np.ndarray] = []
+        early_blocks = list(self.cfg.get("early_blocks") or [])
+        nb = int(self.cfg["n_blocks"])
+        j = 0
+        while f"early_heads.{j}.weight" in self.t:
+            ei = int(early_blocks[j]) if j < len(early_blocks) else min(nb - 1, j)
+            ei = max(0, min(nb - 1, ei))
+            h = etats.get(f"b{ei}", etats["blocs"])
+            le = self._linear(h, self.t[f"early_heads.{j}.weight"],
+                              self.t[f"early_heads.{j}.bias"])
+            pe = torch.softmax(le, dim=-1)
+            ee = -(pe * (pe.clamp_min(1e-12).log())).sum(-1)
+            mm = pe.max(-1).values
+            stats_early.append(np.array([
+                ee.mean().item(), ee.std().item(), ee.max().item(),
+                mm.mean().item(), mm.std().item(), mm.max().item(),
+            ], dtype=np.float32))
+            prob_early.append(
+                pe.mean(0).detach().cpu().to(torch.float32).numpy().astype(np.float32))
+            j += 1
+        stats_early_arr = (np.concatenate(stats_early).astype(np.float32)
+                           if stats_early else np.zeros((0,), dtype=np.float32))
+        prob_early_arr = (np.concatenate(prob_early).astype(np.float32)
+                          if prob_early else np.zeros((0,), dtype=np.float32))
+        stats_arr = np.concatenate([stats_final, stats_early_arr]).astype(np.float32)
+        byte_hist = (np.bincount(np.asarray(ids, dtype=np.int64), minlength=256)
+                     .astype(np.float32) / float(n))
+        h0 = etats["blocs"].detach().cpu().to(torch.float32).numpy().astype(np.float32)
+        return {
+            "profond": prof, "moyen": moyen, "top5": top5,
+            "final_prob": prob_final, "logits_stats": stats_arr,
+            "early_stats": stats_early_arr, "early_prob": prob_early_arr,
+            "byte_hist": byte_hist.astype(np.float32),
+            "h0": h0, "longueur": int(n), "n_early": int(j),
+        }
+
     def features_et_top5(self, texte: str, fenetre: int = FENETRE,
                          stages=STAGES, poolings=POOLINGS) -> tuple[np.ndarray, np.ndarray]:
-        """Features profondes poolées + features top-5 des logits du dernier octet."""
+        """Features profondes poolées + features top-5 (API historique conservée)."""
+        if tuple(stages) == tuple(STAGES) and tuple(poolings) == tuple(POOLINGS):
+            d = self.features_etendues(texte, fenetre)
+            return d["profond"], d["top5"]
         brut = str(texte).encode("utf-8")[:int(fenetre)]
         ids = list(brut) or [32]
         with torch.no_grad():
@@ -267,27 +356,31 @@ def parite(modele: ModeleDRVMTorch, tenseurs_np: dict[str, np.ndarray], cfg: dic
 # --------------------------------------------------------------------------- feature extractor
 
 class ExtracteurCache:
-    """Cache mémoire texte→(features profondes, top-5) ; tronque à la fenêtre."""
+    """Cache mémoire texte→features étendues ; tronque à la fenêtre."""
 
     def __init__(self, modele: ModeleDRVMTorch, fenetre: int = FENETRE) -> None:
         self.modele = modele
         self.fenetre = int(fenetre)
-        self.cache: dict[str, tuple[np.ndarray, np.ndarray]] = {}
+        self.cache: dict[str, dict[str, Any]] = {}
         self.appels = 0
         self.hits = 0
         self.temps_s = 0.0
 
-    def obtenir(self, texte: str) -> tuple[np.ndarray, np.ndarray]:
+    def obtenir_etendu(self, texte: str) -> dict[str, Any]:
         cle = str(texte).encode("utf-8")[:self.fenetre].decode("utf-8", "ignore")
         if cle in self.cache:
             self.hits += 1
             return self.cache[cle]
         t0 = time.perf_counter()
-        prof, top5 = self.modele.features_et_top5(texte, self.fenetre)
+        d = self.modele.features_etendues(texte, self.fenetre)
         self.temps_s += time.perf_counter() - t0
         self.appels += 1
-        self.cache[cle] = (prof, top5)
-        return prof, top5
+        self.cache[cle] = d
+        return d
+
+    def obtenir(self, texte: str) -> tuple[np.ndarray, np.ndarray]:
+        d = self.obtenir_etendu(texte)
+        return d["profond"], d["top5"]
 
 
 # --------------------------------------------------------------------------- têtes
@@ -452,6 +545,122 @@ class TeteTorch:
             return torch.softmax(lg, dim=1).numpy()
 
 
+class TetePenseeFineTune:
+    """Fine-tuning de la dernière couche native (`pensée`) + tête jointe.
+
+    Les blocs, le pont et `head_byte` restent **gelés** : seuls `thought.weight/bias`,
+    `thought_in.weight/bias` et une tête linéaire `d_model → n_classes` sont ajustés
+    sur les états `h0` (sortie des blocs) avec pooling moyen masqué, AdamW, arrêt
+    anticipé sur dev. Les tenseurs du modèle de base ne sont jamais modifiés.
+    """
+
+    def __init__(self, modele: ModeleDRVMTorch, n_classes: int, seed: int = 0,
+                 lr: float = 0.02, weight_decay: float = 0.1,
+                 epochs: int = 80, patience: int = 12) -> None:
+        _exige_torch()
+        self.modele = modele
+        self.n_classes = int(n_classes)
+        self.seed = int(seed)
+        self.lr = float(lr)
+        self.weight_decay = float(weight_decay)
+        self.epochs = int(epochs)
+        self.patience = int(patience)
+        self.epochs_effectifs = 0
+        self.n_params_entraines = 0
+        self._params: list[Any] = []
+        self.head = None
+
+    @staticmethod
+    def _pad(H, L, device):
+        maxlen = max(max([int(x) for x in L], default=1), 1)
+        d = int(np.asarray(H[0]).shape[1])
+        X = torch.zeros((len(H), maxlen, d), dtype=torch.float32, device=device)
+        for i, (h, l) in enumerate(zip(H, L)):
+            l = int(l)
+            if l > 0:
+                X[i, :l] = torch.as_tensor(np.asarray(h[:l], dtype=np.float32),
+                                           dtype=torch.float32, device=device)
+        Lt = torch.tensor([max(1, int(x)) for x in L], dtype=torch.float32, device=device)
+        return X, Lt
+
+    @staticmethod
+    def _pool(x, L):
+        pos = torch.arange(x.shape[1], device=x.device)[None, :].to(torch.float32)
+        masque = (pos < L[:, None]).to(torch.float32)
+        return (x * masque[:, :, None]).sum(1) / L[:, None]
+
+    def fit(self, Htr, Ltr, ytr, Hdev=None, Ldev=None, ydev=None):
+        torch.manual_seed(self.seed)
+        t = self.modele.t
+        device = t["thought.weight"].device
+        w = nn.Parameter(t["thought.weight"].detach().clone())
+        b = nn.Parameter(t["thought.bias"].detach().clone())
+        wi = nn.Parameter(t["thought_in.weight"].detach().clone())
+        bi = nn.Parameter(t["thought_in.bias"].detach().clone())
+        self.head = nn.Linear(int(self.modele.cfg["d_model"]), self.n_classes).to(device)
+        params = [w, b, wi, bi] + list(self.head.parameters())
+        self._params = params
+        self.n_params_entraines = int(sum(p.numel() for p in params))
+        opt = torch.optim.AdamW(params, lr=self.lr, weight_decay=self.weight_decay)
+        perte = nn.CrossEntropyLoss()
+        Xtr, Lt = self._pad(Htr, Ltr, device)
+        Ytr = torch.tensor(np.asarray(ytr, dtype=np.int64), dtype=torch.long, device=device)
+        Xd = Ld = Yd = None
+        if Hdev is not None:
+            Xd, Ld = self._pad(Hdev, Ldev, device)
+            Yd = torch.tensor(np.asarray(ydev, dtype=np.int64), dtype=torch.long,
+                              device=device)
+        steps = int(self.modele.cfg["thought_steps"])
+        best = None
+        best_loss = float("inf")
+        sans = 0
+        for ep in range(1, self.epochs + 1):
+            opt.zero_grad()
+            x = Xtr
+            h0 = Xtr
+            for _ in range(steps):
+                x = torch.tanh(x @ w.T + b + h0 @ wi.T + bi)
+            loss = perte(self.head(self._pool(x, Lt)), Ytr)
+            loss.backward()
+            opt.step()
+            self.epochs_effectifs = ep
+            if Xd is not None:
+                with torch.no_grad():
+                    x = Xd
+                    h0 = Xd
+                    for _ in range(steps):
+                        x = torch.tanh(x @ w.T + b + h0 @ wi.T + bi)
+                    ldev = float(perte(self.head(self._pool(x, Ld)), Yd).item())
+                if ldev < best_loss - 1e-6:
+                    best_loss = ldev
+                    sans = 0
+                    best = [p.detach().clone() for p in params]
+                else:
+                    sans += 1
+                    if sans >= self.patience:
+                        break
+        if best is not None:
+            with torch.no_grad():
+                for p, v in zip(params, best):
+                    p.copy_(v)
+        return self
+
+    def predict(self, H, L):
+        if not self._params or self.head is None:
+            raise Refus("PORT_NON_ENTRAINE", "tête pensée non entraînée")
+        device = self._params[0].device
+        X, Lt = self._pad(H, L, device)
+        w, b, wi, bi = self._params[:4]
+        steps = int(self.modele.cfg["thought_steps"])
+        with torch.no_grad():
+            x = X
+            h0 = X
+            for _ in range(steps):
+                x = torch.tanh(x @ w.T + b + h0 @ wi.T + bi)
+            lg = self.head(self._pool(x, Lt))
+        return [int(i) for i in torch.argmax(lg, dim=1).tolist()]
+
+
 # --------------------------------------------------------------------------- port typé + refus
 
 class PortTeteDRVM:
@@ -584,10 +793,30 @@ def _entrainer_evaluer(methode: str, Xtr, ytr, Xdev, ydev, Xte, yte,
     }
 
 
+def _entrainer_evaluer_finetune(modele: ModeleDRVMTorch, Htr, Ltr, ytr,
+                                Hdev, Ldev, ydev, Hte, Lte, yte,
+                                seed: int, n_classes: int) -> dict:
+    t0 = time.perf_counter()
+    tete = TetePenseeFineTune(modele, n_classes, seed=seed).fit(
+        Htr, Ltr, ytr, Hdev, Ldev, ydev)
+    p_tr = tete.predict(Htr, Ltr)
+    p_dev = tete.predict(Hdev, Ldev)
+    p_te = tete.predict(Hte, Lte)
+    return {
+        "train": round(_exactitude(p_tr, ytr), 4),
+        "dev": round(_exactitude(p_dev, ydev), 4),
+        "test": round(_exactitude(p_te, yte), 4),
+        "epochs": int(tete.epochs_effectifs),
+        "temps_entrainement_s": round(time.perf_counter() - t0, 4),
+        "parametres_entraines": int(tete.n_params_entraines),
+    }
+
+
 def _evaluer_fold(Xp_tr, Xp_dev, Xp_te, Xt_tr, Xt_dev, Xt_te,
                   ytr, ydev, yte, textes_tr, textes_dev, textes_te,
                   classes: list[str], seed: int, fold: int,
-                  perm: list[int]) -> dict:
+                  perm: list[int], nouvelles: dict[str, tuple] | None = None,
+                  pensee: dict | None = None) -> dict:
     n_classes = len(classes)
     res: dict[str, Any] = {}
     # 1) classique Naïve Bayes sur comptages de mots
@@ -604,23 +833,37 @@ def _evaluer_fold(Xp_tr, Xp_dev, Xp_te, Xt_tr, Xt_dev, Xt_te,
     # 2) top-5 logits + tête numpy linéaire (comme i09)
     res["top5_tete_numpy"] = _entrainer_evaluer(
         "top5_numpy", Xt_tr, ytr, Xt_dev, ydev, Xt_te, yte, seed, n_classes)
-    # 3) features profondes + tête torch MLP / linéaire
+    # 3) features profondes + tête torch MLP / linéaire (référence T-2)
     res["drvm_profond_tete_torch_mlp"] = _entrainer_evaluer(
         "drvm_mlp", Xp_tr, ytr, Xp_dev, ydev, Xp_te, yte, seed, n_classes)
     res["drvm_profond_tete_torch_lineaire"] = _entrainer_evaluer(
         "drvm_lineaire", Xp_tr, ytr, Xp_dev, ydev, Xp_te, yte, seed, n_classes)
-    # contrôles négatifs sur la tête profonde MLP
+    # 4) nouvelles variantes natives (moyen, logits stats, têtes précoces, hybride)
+    nouvelles = dict(nouvelles or {})
+    for nom, (Atr, Ad, At) in nouvelles.items():
+        meth = "drvm_lineaire" if nom.endswith("_lineaire") else "drvm_mlp"
+        res[nom] = _entrainer_evaluer(meth, Atr, ytr, Ad, ydev, At, yte,
+                                      seed, n_classes)
+    # 5) fine-tuning de la pensée (dernière couche native) + tête jointe
+    if pensee is not None:
+        res["drvm_finetune_pensee"] = _entrainer_evaluer_finetune(
+            pensee["modele"], pensee["Htr"], pensee["Ltr"], ytr,
+            pensee["Hdev"], pensee["Ldev"], ydev,
+            pensee["Hte"], pensee["Lte"], yte, seed, n_classes)
+    # contrôles négatifs sur la variante primaire nouvelle (moyen) sinon profond
+    primaire = nouvelles.get("drvm_moyen_tete_torch_mlp", (Xp_tr, Xp_dev, Xp_te))
+    Cp_tr, Cp_dev, Cp_te = primaire
     ytr_perm = [ytr[i] for i in perm]
     res["controle_etiquettes_permutees"] = _entrainer_evaluer(
-        "drvm_mlp", Xp_tr, ytr_perm, Xp_dev, ydev, Xp_te, yte, seed, n_classes)
+        "drvm_mlp", Cp_tr, ytr_perm, Cp_dev, ydev, Cp_te, yte, seed, n_classes)
     rng = np.random.default_rng(int(seed) * 1009 + fold * 37 + 5)
     # features permutées entre documents (alignement détruit)
-    perm_docs = rng.permutation(len(Xp_tr))
-    Xp_tr_perm = Xp_tr[perm_docs]
+    perm_docs = rng.permutation(len(Cp_tr))
+    Cp_tr_perm = Cp_tr[perm_docs]
     res["controle_features_permutees"] = _entrainer_evaluer(
-        "drvm_mlp", Xp_tr_perm, ytr, Xp_dev, ydev, Xp_te, yte, seed, n_classes)
+        "drvm_mlp", Cp_tr_perm, ytr, Cp_dev, ydev, Cp_te, yte, seed, n_classes)
     # bruit gaussien fort sur features standardisées (poids DRVM « aléatoires » simulés)
-    Ztr, Zdev, Zte = _standardiser(Xp_tr, Xp_dev, Xp_te)
+    Ztr, Zdev, Zte = _standardiser(Cp_tr, Cp_dev, Cp_te)
     g = np.random.default_rng(int(seed) * 2003 + fold * 53 + 9)
     Xb_tr = Ztr + g.normal(0, 4.0, size=Ztr.shape).astype(np.float32)
     Xb_dev = Zdev + g.normal(0, 4.0, size=Zdev.shape).astype(np.float32)
@@ -628,11 +871,16 @@ def _evaluer_fold(Xp_tr, Xp_dev, Xp_te, Xt_tr, Xt_dev, Xt_te,
     res["controle_bruit_features"] = _entrainer_evaluer(
         "drvm_mlp", Xb_tr, ytr, Xb_dev, ydev, Xb_te, yte, seed, n_classes)
     # features aléatoires sans information (features sans label)
-    Xr_tr = g.normal(0, 1.0, size=Xp_tr.shape).astype(np.float32)
-    Xr_dev = g.normal(0, 1.0, size=Xp_dev.shape).astype(np.float32)
-    Xr_te = g.normal(0, 1.0, size=Xp_te.shape).astype(np.float32)
+    Xr_tr = g.normal(0, 1.0, size=Cp_tr.shape).astype(np.float32)
+    Xr_dev = g.normal(0, 1.0, size=Cp_dev.shape).astype(np.float32)
+    Xr_te = g.normal(0, 1.0, size=Cp_te.shape).astype(np.float32)
     res["controle_features_aleatoires"] = _entrainer_evaluer(
         "drvm_mlp", Xr_tr, ytr, Xr_dev, ydev, Xr_te, yte, seed, n_classes)
+    if pensee is not None:
+        res["controle_finetune_etiquettes_permutees"] = _entrainer_evaluer_finetune(
+            pensee["modele"], pensee["Htr"], pensee["Ltr"], ytr_perm,
+            pensee["Hdev"], pensee["Ldev"], ydev,
+            pensee["Hte"], pensee["Lte"], yte, seed, n_classes)
     return res
 
 
@@ -657,7 +905,9 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
     par_seed: list[dict] = []
     corpus_types: set[str] = set()
     dims_vues: set[int] = set()
+    dims_groupes: dict[str, int] = {}
     temps_entrainement_s = 0.0
+    temps_finetune_s = 0.0
     fuite_ids_total = 0
     fuite_textes_total = 0
     n_train_total = n_dev_total = n_test_total = 0
@@ -684,16 +934,61 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
             n_train_total += len(tr)
             n_dev_total += len(dv)
             n_test_total += len(te)
-            Xp_tr, Xt_tr = zip(*[extracteur.obtenir(_texte_doc(d)) for d in tr])
-            Xp_dev, Xt_dev = zip(*[extracteur.obtenir(_texte_doc(d)) for d in dv])
-            Xp_te, Xt_te = zip(*[extracteur.obtenir(_texte_doc(d)) for d in te])
-            Xp_tr = np.stack(Xp_tr)
-            Xp_dev = np.stack(Xp_dev)
-            Xp_te = np.stack(Xp_te)
-            Xt_tr = np.stack(Xt_tr)
-            Xt_dev = np.stack(Xt_dev)
-            Xt_te = np.stack(Xt_te)
+            ext_tr = [extracteur.obtenir_etendu(_texte_doc(d)) for d in tr]
+            ext_dev = [extracteur.obtenir_etendu(_texte_doc(d)) for d in dv]
+            ext_te = [extracteur.obtenir_etendu(_texte_doc(d)) for d in te]
+
+            def _pile(exts, cle: str) -> np.ndarray:
+                return np.stack([e[cle] for e in exts]).astype(np.float32)
+
+            Xp_tr, Xp_dev, Xp_te = (_pile(ext_tr, "profond"),
+                                    _pile(ext_dev, "profond"),
+                                    _pile(ext_te, "profond"))
+            Xt_tr, Xt_dev, Xt_te = (_pile(ext_tr, "top5"),
+                                    _pile(ext_dev, "top5"),
+                                    _pile(ext_te, "top5"))
+            Xm_tr, Xm_dev, Xm_te = (_pile(ext_tr, "moyen"),
+                                    _pile(ext_dev, "moyen"),
+                                    _pile(ext_te, "moyen"))
+            Xls_tr, Xls_dev, Xls_te = (_pile(ext_tr, "logits_stats"),
+                                       _pile(ext_dev, "logits_stats"),
+                                       _pile(ext_te, "logits_stats"))
+            Xbh_tr, Xbh_dev, Xbh_te = (_pile(ext_tr, "byte_hist"),
+                                       _pile(ext_dev, "byte_hist"),
+                                       _pile(ext_te, "byte_hist"))
+            Xmo_tr = np.concatenate([Xm_tr, Xbh_tr], axis=1).astype(np.float32)
+            Xmo_dev = np.concatenate([Xm_dev, Xbh_dev], axis=1).astype(np.float32)
+            Xmo_te = np.concatenate([Xm_te, Xbh_te], axis=1).astype(np.float32)
             dims_vues.add(int(Xp_tr.shape[1]))
+            dims_groupes.update({
+                "profond": int(Xp_tr.shape[1]), "moyen": int(Xm_tr.shape[1]),
+                "logits_stats": int(Xls_tr.shape[1]),
+                "moyen_octets": int(Xmo_tr.shape[1]),
+                "top5": int(Xt_tr.shape[1]),
+            })
+            nouvelles = {
+                "drvm_moyen_tete_torch_mlp": (Xm_tr, Xm_dev, Xm_te),
+                "drvm_moyen_tete_torch_lineaire": (Xm_tr, Xm_dev, Xm_te),
+                "drvm_logits_stats_tete_torch_mlp": (Xls_tr, Xls_dev, Xls_te),
+                "drvm_moyen_octets_tete_torch_mlp": (Xmo_tr, Xmo_dev, Xmo_te),
+            }
+            early_tr = ext_tr[0]["early_prob"]
+            if early_tr.size > 0:
+                Xe_tr, Xe_dev, Xe_te = (_pile(ext_tr, "early_prob"),
+                                        _pile(ext_dev, "early_prob"),
+                                        _pile(ext_te, "early_prob"))
+                dims_groupes["early_prob"] = int(Xe_tr.shape[1])
+                nouvelles["drvm_early_heads_tete_torch_mlp"] = (Xe_tr, Xe_dev, Xe_te)
+            dims_groupes["early_stats"] = int(np.asarray(ext_tr[0]["early_stats"]).shape[0])
+            pensee = {
+                "modele": modele,
+                "Htr": [e["h0"] for e in ext_tr],
+                "Ltr": [e["longueur"] for e in ext_tr],
+                "Hdev": [e["h0"] for e in ext_dev],
+                "Ldev": [e["longueur"] for e in ext_dev],
+                "Hte": [e["h0"] for e in ext_te],
+                "Lte": [e["longueur"] for e in ext_te],
+            }
             ytr = [classes.index(d["classe"]) for d in tr]
             ydev = [classes.index(d["classe"]) for d in dv]
             yte = [classes.index(d["classe"]) for d in te]
@@ -701,13 +996,11 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
             rng = np.random.default_rng(seed * 3571 + fold * 19 + 3)
             perm = [int(i) for i in rng.permutation(len(ytr))]
             ev = _evaluer_fold(
-                Xp_tr.astype(np.float32), Xp_dev.astype(np.float32),
-                Xp_te.astype(np.float32), Xt_tr.astype(np.float32),
-                Xt_dev.astype(np.float32), Xt_te.astype(np.float32),
+                Xp_tr, Xp_dev, Xp_te, Xt_tr, Xt_dev, Xt_te,
                 ytr, ydev, yte,
                 [_texte_doc(d) for d in tr], [_texte_doc(d) for d in dv],
                 [_texte_doc(d) for d in te],
-                classes, seed, fold, perm)
+                classes, seed, fold, perm, nouvelles=nouvelles, pensee=pensee)
             par_fold.append({"fold": fold, "n_train": len(tr), "n_dev": len(dv),
                              "n_test": len(te), "methodes": ev})
             temps_entrainement_s += sum(
@@ -748,10 +1041,26 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
     classique = aggrege["classique_naive_bayes"]["test_moyen"]
     profond = aggrege["drvm_profond_tete_torch_mlp"]["test_moyen"]
     top5 = aggrege["top5_tete_numpy"]["test_moyen"]
-    gagnant = ("neuronal" if profond > classique + 1e-9 else "classique")
+    variantes_pures = [m for m in aggrege if (
+        m.startswith("drvm_") and m != "drvm_moyen_octets_tete_torch_mlp")]
+    meilleure_nouvelle = max(
+        [m for m in variantes_pures if not m.startswith("drvm_profond")],
+        key=lambda m: aggrege[m]["test_moyen"])
+    meilleure_drvm = max(variantes_pures, key=lambda m: aggrege[m]["test_moyen"])
+    meilleure_toutes = max(
+        [m for m in aggrege if m not in ("classique_naive_bayes",)],
+        key=lambda m: aggrege[m]["test_moyen"])
+    score_nouvelle = aggrege[meilleure_nouvelle]["test_moyen"]
+    score_meilleure_drvm = aggrege[meilleure_drvm]["test_moyen"]
+    score_hybride = aggrege["drvm_moyen_octets_tete_torch_mlp"]["test_moyen"]
+    score_meilleure_toutes = aggrege[meilleure_toutes]["test_moyen"]
+    gagnant = ("neuronal" if score_meilleure_drvm > classique + 1e-9 else "classique")
     verdict = ("la tête torch DRVM bat le classique" if gagnant == "neuronal"
                else "négatif écrit : le classique reste")
-    # contrôles agrégés (sur la tête profonde MLP)
+    primaire = aggrege.get("drvm_moyen_tete_torch_mlp",
+                           aggrege["drvm_profond_tete_torch_mlp"])
+    score_primaire = primaire["test_moyen"]
+    # contrôles agrégés (variante primaire nouvelle : features moyennes)
     def _moy(cle: str) -> float:
         return round(float(np.mean([s["agrege"][cle]["test_moyen"] for s in par_seed])), 4)
     def _max(cle: str) -> float:
@@ -760,6 +1069,24 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
     brut_moy = _moy("controle_features_permutees")
     bruit_moy = _moy("controle_bruit_features")
     alea_moy = _moy("controle_features_aleatoires")
+    ft_perm_moy = (_moy("controle_finetune_etiquettes_permutees")
+                   if "controle_finetune_etiquettes_permutees" in aggrege else None)
+    ft_score = (aggrege["drvm_finetune_pensee"]["test_moyen"]
+                if "drvm_finetune_pensee" in aggrege else None)
+    temps_finetune_s = sum(
+        f["methodes"].get("drvm_finetune_pensee", {}).get("temps_entrainement_s", 0.0)
+        + f["methodes"].get("controle_finetune_etiquettes_permutees", {}).get(
+            "temps_entrainement_s", 0.0)
+        for s in par_seed for f in s["par_fold"])
+    params_finetune = None
+    for s in par_seed:
+        for f in s["par_fold"]:
+            if "drvm_finetune_pensee" in f["methodes"]:
+                params_finetune = f["methodes"]["drvm_finetune_pensee"].get(
+                    "parametres_entraines")
+                break
+        if params_finetune is not None:
+            break
     # refus nommés
     port = PortTeteDRVM(["classe-a", "classe-b"], extracteur)
     refus_non_entraine = False
@@ -809,7 +1136,26 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
             "stages": list(STAGES),
             "poolings": list(POOLINGS),
             "dim_features_profond": dim_profonde,
-            "tete": "hors DRVM, attachée en aval (MLP 32 cachés / linéaire, torch)",
+            "dimensions_features": dict(dims_groupes),
+            "variantes": [
+                "classique_naive_bayes (comptages de mots)",
+                "top5_tete_numpy (top-5 logits dernier octet)",
+                "drvm_profond_tete_torch_mlp/lineaire (T-2: 2016 dims)",
+                "drvm_moyen_tete_torch_mlp/lineaire (pooling moyen 3 étages: 672 dims)",
+                "drvm_logits_stats_tete_torch_mlp (stats positionnelles finales + têtes précoces)",
+                "drvm_early_heads_tete_torch_mlp (probabilités moyennes têtes précoces)",
+                "drvm_moyen_octets_tete_torch_mlp (hybride DRVM moyen + histogramme octets)",
+                "drvm_finetune_pensee (fine-tuning pensée + tête jointe, blocs gelés)",
+            ],
+            "tete": "hors DRVM, attachée en aval (MLP 32 cachés / linéaire, torch) ; "
+                    "fine-tuning pensée = dernière couche native entraînable",
+            "fine_tuning": {
+                "couche": "pensée (thought.weight/bias, thought_in.weight/bias) + tête linéaire",
+                "gele": "embed, blocs 0..5, pont, head_byte",
+                "optimiseur": "AdamW lr=0.02 wd=0.1, arrêt anticipé dev (patience 12, max 80)",
+                "parametres_entraines": params_finetune,
+                "device": dev,
+            },
             "corpus": sorted(corpus_types),
             "seeds": list(seeds),
             "n": n,
@@ -821,6 +1167,7 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
         "parite": par,
         "features": {
             "dimension": dim_profonde,
+            "dimensions_groupes": dict(dims_groupes),
             "stages": list(STAGES),
             "poolings": list(POOLINGS),
             "fenetre_octets": fenetre,
@@ -834,24 +1181,40 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
             "methodes": aggrege,
             "gagnant_classique_vs_tete_torch": gagnant,
             "verdict": verdict,
+            "meilleure_nouvelle_pure": meilleure_nouvelle,
+            "meilleure_variante_drvm": meilleure_drvm,
+            "meilleure_variante_toutes": meilleure_toutes,
             "ecart_profond_moins_classique": round(profond - classique, 4),
             "ecart_profond_moins_top5_numpy": round(profond - top5, 4),
+            "ecart_meilleure_nouvelle_moins_classique": round(score_nouvelle - classique, 4),
+            "ecart_meilleure_nouvelle_moins_profond": round(score_nouvelle - profond, 4),
+            "ecart_meilleure_nouvelle_moins_top5_numpy": round(score_nouvelle - top5, 4),
+            "ecart_hybride_octets_moins_classique": round(score_hybride - classique, 4),
+            "ecart_meilleure_drvm_moins_classique": round(score_meilleure_drvm - classique, 4),
+            "ecart_meilleure_toutes_moins_classique": round(score_meilleure_toutes - classique, 4),
             "par_seed": par_seed,
         },
         "controles": {
             "fuite_ids": fuite_ids_total,
             "fuite_textes": fuite_textes_total,
             "fuite_zero": bool(fuite_ids_total == 0 and fuite_textes_total == 0),
+            "variante_controlee": "drvm_moyen_tete_torch_mlp",
+            "score_variante_controlee": score_primaire,
             "etiquettes_permutees_test_moyen": perm_moy,
             "etiquettes_permutees_test_max": perm_max,
-            "chute_etiquettes_permutees": round(profond - perm_moy, 4),
-            "etiquettes_permutees_chutent": bool(perm_moy < profond - 0.1),
+            "chute_etiquettes_permutees": round(score_primaire - perm_moy, 4),
+            "etiquettes_permutees_chutent": bool(perm_moy < score_primaire - 0.1),
             "features_permutees_test_moyen": brut_moy,
-            "features_permutees_chutent": bool(brut_moy < profond - 0.1),
+            "features_permutees_chutent": bool(brut_moy < score_primaire - 0.1),
             "bruit_features_test_moyen": bruit_moy,
-            "bruit_features_chutent": bool(bruit_moy < profond - 0.1),
+            "bruit_features_chutent": bool(bruit_moy < score_primaire - 0.1),
             "features_aleatoires_test_moyen": alea_moy,
-            "features_aleatoires_chutent": bool(alea_moy < profond - 0.1),
+            "features_aleatoires_chutent": bool(alea_moy < score_primaire - 0.1),
+            "finetune_score_test": ft_score,
+            "finetune_etiquettes_permutees_test_moyen": ft_perm_moy,
+            "finetune_etiquettes_permutees_chutent": (
+                bool(ft_perm_moy is not None and ft_score is not None
+                     and ft_perm_moy < ft_score - 0.1)),
             "refus": {
                 "port_non_entraine": refus_non_entraine,
                 "hors_domaine": refus_hors_domaine,
@@ -865,6 +1228,7 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
             "temps_chargement_s": getattr(modele, "temps_chargement_s", None),
             "temps_extraction_s": round(extracteur.temps_s, 4),
             "temps_entrainement_s": round(temps_entrainement_s, 4),
+            "dont_finetune_pensee_s": round(temps_finetune_s, 4),
             "temps_total_s": round(time.perf_counter() - t_total, 4),
             "device": dev,
             "taille_fichier_octets": fichier_octets,
@@ -873,24 +1237,36 @@ def mesurer(drvm: str | pathlib.Path = DRVM_DEFAUT, device: str | None = "auto",
         "limites": [
             "modèle natif réel work/n2h/base-propre.drvm (11,8 M params, 6 blocs, bytes, "
             "fenêtre 256) ; corps 142M/bytes non testé, pas de tokenizer sous-mot",
-            "features poolées sur 3 étages (pont, blocs, pensée) : last/moyenne/max, "
-            "dimension 2016 ; toute l'information par position est résumée en 3 pools",
-            "textes tronqués à 256 octets (début) : la fin du document est ignorée",
-            "tête hors structure DRVM, attachée en aval ; pas de B13/T15, pas de tête "
-            "écrite dans le conteneur natif",
+            "features poolées sur 3 étages (pont, blocs, pensée) : last/moyenne/max "
+            "(2016 dims), pooling moyen seul (672), stats positionnelles de logits/têtes "
+            "précoces, probabilités moyennes des têtes précoces ; pas de pooling "
+            "attentionnel appris ni de convolution séquentielle",
+            "textes tronqués à 256 octets (début) : la fin du document (jusqu'à 487 o) "
+            "est ignorée, ce qui pénalise le DRVM face à NB qui lit tout le texte",
+            "tête hors structure DRVM, attachée en aval ; fine-tuning limité à la dernière "
+            "couche native (pensée) + tête jointe, blocs/pont/head_byte gelés ; pas de LoRA "
+            "sur les blocs ni de B13/T15, pas de poids écrits dans le conteneur natif",
             "corpus C3d réel borné (90 documents, 3 classes, sources locales) ou jouet C3c ; "
-            "splits petits (45 train / 15 dev / 30 test par fold en C3d)",
+            "splits petits (45 train / 15 dev / 30 test par fold en C3d) → significativité "
+            "statistique faible (N=90, 3 folds, 3 seeds)",
             "Naïve Bayes classique sur les mêmes textes ; aucune autre sonde classique testée",
             "négatifs « poids aléatoires DRVM » simulés par bruit/permutation des features, "
             "pas par réinitialisation des poids du DRVM",
+            "l'hybride drvm_moyen_octets utilise l'histogramme d'octets d'entrée (pas une "
+            "sortie cachée du DRVM) : c'est une référence hybride, pas une variante DRVM pure",
         ],
         "ce_qui_pourrait_etre_faux": [
             "parité torch/numpy f32 : écart mesuré seulement sur 3 prompts courts ; "
             "les chemins longs (>256 octets) glissent la fenêtre et ne sont pas comparés",
-            "dimensions 2016 >> n_train : la tête MLP peut surapprendre ; arrêt anticipé "
-            "sur un dev de 15 documents, estimation optimiste possible",
+            "sélection de la meilleure variante regardée sur test (3 seeds × 3 folds) : "
+            "biais de sélection optimiste ; les contrôles portent sur la variante primaire "
+            "moyenne choisie par dev",
+            "arrêt anticipé sur un dev de 15 documents : estimation bruitée, peut varier "
+            "fortement d'un seed à l'autre (N=90)",
             "accuracy test moyenne sur 3 seeds/folds mais corpus réel = mêmes sources "
             "bornées (30 documents par classe), les classes sont lexicalement très séparées",
+            "l'association early_heads.j au bloc early_blocks[j] est supposée (indices "
+            "0-based 1,3,5) faute de sémantique documentée dans le moteur numpy",
             "contrôle « bruit features » n'équivaut pas à des poids DRVM aléatoires : "
             "il mesure la sensibilité de la tête à la destruction des features, pas une "
             "récupération réelle avec un modèle non entraîné",
@@ -949,6 +1325,7 @@ def main(argv: list[str] | None = None) -> int:
         "ecart_max_logits": res["parite"]["ecart_max_logits"],
         "device": res["dispositif"]["device"],
         "dim_features": res["dispositif"]["dim_features_profond"],
+        "dimensions_features": res["dispositif"]["dimensions_features"],
         "ab": {k: v["test_moyen"] for k, v in res["ab"]["methodes"].items()},
         "gagnant": res["ab"]["gagnant_classique_vs_tete_torch"],
         "verdict": res["ab"]["verdict"],

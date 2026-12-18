@@ -7,14 +7,14 @@
 | Identifiant | `e860c41f-001c-405e-9c7f-5fa3ae4d492b` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-16 07:42 |
-| Durée | 38.0 h |
-| Tours | 19 |
-| Messages | 1334 |
-| Appels d'outils | 1456 |
+| Durée | 49.2 h |
+| Tours | 21 |
+| Messages | 1380 |
+| Appels d'outils | 1504 |
 | Fichiers touchés | 108 |
-| Commandes | 979 |
-| Sous-agents | 117 |
-| Commits | 103 |
+| Commandes | 1014 |
+| Sous-agents | 120 |
+| Commits | 104 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -49,6 +49,10 @@
 … [1003 caractères tronqués]
 - **create** — Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/B honnête, cont
 … [762 caractères tronqués]
+- **complete** — Continuer en autonomie après l'installation de torch 2.16.0+cu132 : débloquer les derniers obstacles du système Interlingua/Drave — (a) baseline PyTorch GPU pour C4 (encodeur sémantique bruité, interpréteur stratifié, politique 60 traces, décodeur/générateur sémantique appris) avec A/B honnête, cont
+… [762 caractères tronqués]
+- **create** — Faire avancer en autonomie trois chantiers en parallèle via des sous-agents (rounds généreux) : (1) A6.2 routage appris avec le flux — mesurer une politique de routage apprise vs baseline/flux sur les données/modèles locaux, avec code/tests/rapport/JSON et limites nommées ; (2) décodeur sémantique a
+… [577 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -89,6 +93,10 @@
 **Tour 18** — installe torch
 
 **Tour 19** — continue avec ce qui était bloqué et débloque au besoin les derniers obstacles
+
+**Tour 20** — ensuite?
+
+**Tour 21** — met un subagent sur A6.2, un sur décodeur et un autre sur DVRM natif
 
 ## 2. Déroulé, étape par étape
 
@@ -845,7 +853,7 @@ cpu_matmul_ok (64, 64)
 
 ### Tour 19 — continue avec ce qui était bloqué et débloque au besoin les derniers obstacles
 
-*61 appels d'outils.* Actions notables :
+*64 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Inspect state, torch, DRVM assets and crypto tools
@@ -861,11 +869,91 @@ cpu_matmul_ok (64, 64)
 - bash — Wait and check wave-8 progress
 - bash — Wait and check wave-8 files
 - bash — Wait and check wave-8 output files
-- … et 31 autres
+- … et 34 autres
 
 **Synthèse produite :**
 
-⏵ Collecte passe large 701 tests et commit vague 9, puis push et clôture
+⏵ Goal post-torch terminé : vagues 8–9 livrées, 701 tests, porte 124, poussé sur `s/v7`
+
+\## Verrous débloqués
+
+- **torch 2.16.0+cu132** installé dans le site utilisateur Python 3.13 (CUDA 13.2, 2× Quadro RTX 5000 16 Go).
+- **C4 PyTorch GPU** : encodeur, interpréteur, politique et décodeur symbolique mesurés sur CUDA avec A/B honnêtes contre numpy/Naïve Bayes.
+- **DRVM natif + torch** : forward torch du DRVM réel (`work/n2h/base-propre.drvm`) avec parité numpy et tête entraînée.
+- **Décodeur sémantique appris** : générateur GRU char+attention entraîné sur 150 docs / 900 exemples / 6 formats, comparé au décodeur symbolique.
+- **Audit** : signature asymétrique Ed25519 + rotation de clé, en plus de HMAC/ancre/chaîne.
+- **Gold de référence T15/B13 non humain** : 1 014 items traçables + protocole complet de gold humain.
+
+\## Résultats mesurés (négatifs écrits honnêtement)
+
+| brique | résultat |
+|---|---|
+| **T-1 PyTorch C4** (`modele_torch_interlingua.py`, 8 tests) | device `cuda` ; C3/C3c 1,0 partout ; **C3d réel torch 0,80 vs numpy 0,7704 vs NB 0,863** ; interpréteur capacité 1,0, action sémantique torch 0,7619 vs numpy 0,7857 vs classique 1,0, action 12 classes torch 0,7024 > numpy 0,6071 ; politique famille torch 0,65 vs numpy/NB 0,70, acte final 0,7167 vs 0,70 vs NB 0,55 ; mesure 3 seeds 33,7 s |
+| **T-2 DRVM torch** (`tete_drvm_torch.py`, 6 tests) | DRVM 46 Mo / 11,8 M params / 6 blocs / d_model 224 ; **parité torch/numpy : écart max 1,7e-5** ; features 2 016 dims, 10,7 s ; **A/B C3d réel : NB 0,80 > tête DRVM torch 0,5852 > linéaire 0,5741 > top-5 numpy 0,3296** → négatif écrit ; fuite 0, permutées 0,2889, features aléatoires 0,3370 |
+| **T-3 décodeur appris** (`decodeur_appris_torch.py`, 6 tests) | 150 docs / 900 exemples, split 90/30/30, GRU char+attention 1,05 M params, CUDA, 56 s ; **exact 0/180 = 0,0** (char 11,15 %, similarité 19,46 %) contre **symbolique `formats.rendre` 180/180 en 8,6 ms** → négatif honnête ; contrôles fuite 0, labels permutés, refus nommés |
+| **T-4 signature audit** (`boucle_verification.py`, 15 tests) | Ed25519 sur `prev_hash|hash`, clé privée jamais écrite, `key_id`, refus `AUDIT_SIGNATURE_INVALIDE`/`AUDIT_CLE_INVALIDE`/`AUDIT_CLE_ROTATION` ; rotation 12 avant/1 après, ancien+nouveaux événements vérifiés, HMAC/ancre compatibles |
+| **T-5 gold de référence** (`gold_reference.py`, 9 tests) | **1 014 items** (classe_document 900, action_stratifiée 84, dialogue 30), split 444/285/285, provenance C3/C3d complète, `humain=false`, `re
+… [2468 caractères tronqués]
+
+### Tour 20 — ensuite?
+
+**Synthèse produite :**
+
+⏵ Suite après I13 : gold humain T15/B13, tête DRVM native, décodeur avec copie, puis A6.2
+
+\## Ce qui est terminé
+
+I13 est **mesurée** et poussée (`76a1f3abd`), tous les verrous techniques ont été traités : torch CUDA, baseline PyTorch C4, tête DRVM torch (parité 1,7e-5), décodeur appris (négatif 0/180), signature Ed25519 + rotation, gold de référence non humain 1 014 items + protocole, 701 tests, porte 124 tests. Les fichiers de `5bfd42e1` n’ont pas été touchés.
+
+\## Ce qui reste vraiment bloquant
+
+1. **Gold humain T15/B13** — c’est le verrou n°1. Sans gold humain, les A/B natifs (DRVM, décodeur) restent plafonnés et négatifs. Le kit existe déjà : `echantillon_annotation_humaine(n=30)` (30 items JSON/JSONL) + protocole double codage / kappa / adjudication dans `gold_reference.py` et son rapport.
+2. **Tête native réellement dans DRVM** — la tête torch est en aval du DRVM ; il faudrait entraîner/fine-tuner avec GPU et/ou intégrer la tête au binaire Rust.
+3. **Décodeur appris** — 0/180 en exact ; il faut un mécanisme de **copie/pointeur** ou un hybride neuro-symbolique pour espérer dépasser le décodeur symbolique.
+4. **Infrastructure externe** — ACME/certificats publics (réseau/compte), HSM et révocation/CRL des clés d’audit (partiel), N5 gelé.
+
+\## Ma recommandation
+
+**Étape 1 — débloquer le gold humain (humain requis, mais je prépare tout)**
+- Générer le kit d’annotation : `work/gold-humain/echantillon-30.jsonl` + `guide-annotation.md` + gabarit de retour.
+- Tu annotes (ou fais annoter) 30 items en double, puis adjudication ; je calcule accord brut/kappa, je gèle la version et je ré-entraîne DRVM/décodeur sur ce gold.
+
+**Étape 2 — en parallèle, je peux avancer seul**
+- **DRVM natif** : fine-tuning/tête plus profonde sur GPU, logits/probabilities séquentielles, éventuelle intégration Rust ; A/B contre NB.
+- **Décodeur** : modèle copy/pointer ou hybride « modèle choisit la structure, symbolique rend le contenu » ; objectif >0 exact sur test.
+- **Audit** : révocation/rotation de clés (CRL locale), clé privée hors dépôt.
+- **Interface d’annotation** : petite CLI/HTML locale pour saisir les 30 items sans éditer du JSON à la main.
+
+**Étape 3 — frontière suivante de la roadmap**
+- **A6.2 — routage appris avec le flux** (prochain chantier non bloqué côté moteur A), ou **A5.4/G3** si le matériel/réseau est disponible.
+- **N2/N4** restent le territoire de `5bfd42e1`.
+
+Si tu veux, je crée un nouveau goal autonome avec la reco : **kit gold humain + vague DRVM/décodeur/au
+… [100 caractères tronqués]
+
+### Tour 21 — met un subagent sur A6.2, un sur décodeur et un autre sur DVRM natif
+
+*45 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Inspect state and existing A6.2 routing assets
+- bash — Inspect decoder/DRVM APIs and torch availability
+- sous-agent — A6.2 routage appris flux
+- sous-agent — Décodeur copie/hybride
+- sous-agent — DRVM natif renforcé
+- bash — Update session plan for 3-subagent wave 10
+- bash — Wait and check wave-10 progress
+- bash — Wait and check wave-10 files
+- send_message
+- bash — Wait and check wave-10 edits after nudge
+- bash — Check temporary artifacts from wave-10 agents
+- bash — Wait and check wave-10 edits
+- bash — Wait and check wave-10 after nudge
+- … et 16 autres
+
+**Synthèse produite :**
+
+⏵ Collecte passe large (705+A6.2) et commit vague 10, puis push et clôture
 
 ## 3. Travail accompli
 
@@ -1101,6 +1189,9 @@ cpu_matmul_ok (64, 64)
 - tour 19 — T-3 décodeur sémantique appris
 - tour 19 — T-4 signature audit asymétrique
 - tour 19 — T-5 gold référence T15/B13
+- tour 21 — A6.2 routage appris flux
+- tour 21 — Décodeur copie/hybride
+- tour 21 — DRVM natif renforcé
 
 ### Commandes exécutées (échantillon)
 
@@ -1144,7 +1235,7 @@ cpu_matmul_ok (64, 64)
 - **T6** Inspect backlog fiche format and dependency graph
 - **T6** Check session conflicts, moving files, environment session id
 - **T6** Inspect sessions.py implementation and format
-- … et 939 autres
+- … et 974 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1272,7 +1363,7 @@ cpu_matmul_ok (64, 64)
 
 ## 5. Erreurs rencontrées
 
-17 sorties en erreur ou divergentes. Les premières :
+18 sorties en erreur ou divergentes. Les premières :
 
 - **T6** : - **T1** ``1,90 %` · `0,01 %`` - **T1** `| 02:25 | `d26cfbf56` | A6.2 — le chrono sur un second modèle dense : 27/28 à ±2 % ; la part du MLP suit la FFN (84,6 % → 61,4 %) | `en-cours.md`, `README.md`,
 - **T6** : 8:  journal/README.md                  l'index des sessions 71:def sans_titres(s: str) -> str: 72:    """Neutralise les titres markdown d'un texte inséré : sans cela les messages 78:def tronque(s: str
@@ -1395,4 +1486,5 @@ cpu_matmul_ok (64, 64)
 - Interlingua — compteur final 670 tests (vague 7 comprise), état 19 h 00" 2>&1 | tail -5
 - Interlingua vague 8 post-torch — T-1 PyTorch C4 CUDA, T-2 tête DRVM torch (parité 1,7e-5, A/B négatif), T-3 décodeur appris (0/180 vs symbolique 180/180), T-4 s
 - Interlingua vague 9 — T-5 gold de référence non humain (1014 items, humain=false, protocole T15/B13, 9 tests), I13 mesurée, porte 124 tests (40,17 s), 701 tests
+- Vague 10 — A6.2 routage appris ÷2 (PPL 32,30 vs 35,99 ; ÷10 non atteint), décodeur hybride COPY 180/180 (libre 0/180, ablation 0,0), DRVM renforcé 0,6296 vs NB 
 

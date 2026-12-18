@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tests T-2 — forward DRVM torch, parité numpy, features, tête et refus (mini DRVM)."""
+"""Tests T-2 — forward DRVM torch, parité numpy, features étendues, fine-tuning et refus."""
 from __future__ import annotations
 
 import pathlib
@@ -127,6 +127,74 @@ class TestTeteDrvmTorch(unittest.TestCase):
         np.testing.assert_array_equal(a, b)
         self.assertEqual(ex.appels, 1)
         self.assertEqual(ex.hits, 1)
+
+    def test_features_etendues_formes_determinisme(self):
+        d = self.modele.features_etendues("un texte de test", fenetre=32)
+        n = len("un texte de test")
+        self.assertEqual(d["profond"].shape, (len(T.STAGES) * len(T.POOLINGS) * 16,))
+        self.assertEqual(d["moyen"].shape, (len(T.STAGES) * 16,))
+        self.assertEqual(d["top5"].shape, (11,))
+        self.assertEqual(d["logits_stats"].shape, (7,))  # mini sans têtes précoces
+        self.assertEqual(d["early_prob"].size, 0)
+        self.assertEqual(d["byte_hist"].shape, (256,))
+        self.assertEqual(d["h0"].shape, (n, 16))
+        self.assertEqual(d["n_early"], 0)
+        self.assertAlmostEqual(float(d["byte_hist"].sum()), 1.0, places=5)
+        d2 = self.modele.features_etendues("un texte de test", fenetre=32)
+        for cle in ("profond", "moyen", "top5", "logits_stats", "early_prob",
+                    "byte_hist", "h0"):
+            np.testing.assert_array_equal(d[cle], d2[cle])
+        # l'historique features_et_top5 reste identique à features_etendues
+        prof, top5 = self.modele.features_et_top5("un texte de test", fenetre=32)
+        np.testing.assert_array_equal(prof, d["profond"])
+        np.testing.assert_array_equal(top5, d["top5"])
+
+    def test_finetune_pensee_apprend_et_refus(self):
+        rng = np.random.default_rng(11)
+        n_classes, dim = 3, 16
+        centres = rng.normal(0, 1.5, size=(n_classes, dim)).astype(np.float32)
+        labels = np.array([i % n_classes for i in range(60)])
+        H = []
+        L = []
+        for i in range(60):
+            l = 8 + (i % 5)
+            h = centres[labels[i]][None, :] + rng.normal(0, 0.3, size=(l, dim))
+            H.append(h.astype(np.float32))
+            L.append(l)
+        tr, dv, te = slice(0, 36), slice(36, 48), slice(48, 60)
+        # non entraînée -> refus nommé
+        vierge = T.TetePenseeFineTune(self.modele, n_classes, seed=0)
+        with self.assertRaises(Refus) as ctx:
+            vierge.predict(H[te], L[te])
+        self.assertEqual(ctx.exception.code, "PORT_NON_ENTRAINE")
+        tete = T.TetePenseeFineTune(
+            self.modele, n_classes, seed=0, lr=0.05, weight_decay=0.01,
+            epochs=120, patience=20).fit(
+                H[tr], L[tr], labels[tr], H[dv], L[dv], labels[dv])
+        acc_te = T._exactitude(tete.predict(H[te], L[te]), list(labels[te]))
+        self.assertGreaterEqual(acc_te, 0.7)
+        self.assertGreater(tete.n_params_entraines, 0)
+        # déterminisme du fine-tuning (même seed)
+        tete2 = T.TetePenseeFineTune(
+            self.modele, n_classes, seed=0, lr=0.05, weight_decay=0.01,
+            epochs=120, patience=20).fit(
+                H[tr], L[tr], labels[tr], H[dv], L[dv], labels[dv])
+        self.assertEqual(tete.predict(H[te], L[te]), tete2.predict(H[te], L[te]))
+        # étiquettes permutées -> chute
+        perm = rng.permutation(len(labels[tr]))
+        tete_p = T.TetePenseeFineTune(
+            self.modele, n_classes, seed=0, lr=0.05, weight_decay=0.01,
+            epochs=120, patience=20).fit(
+                H[tr], L[tr], labels[tr][perm], H[dv], L[dv], labels[dv])
+        acc_p = T._exactitude(tete_p.predict(H[te], L[te]), list(labels[te]))
+        self.assertLess(acc_p, 0.7)
+
+    def test_ecrire_json_strict_rejette_nan_et_inf(self):
+        for mauvais in (float("nan"), float("inf"), -float("inf")):
+            chemin = pathlib.Path(self.tmp.name) / "mauvais.json"
+            with self.assertRaises(ValueError):
+                T._ecrire_json_strict(chemin, {"x": mauvais})
+            self.assertFalse(chemin.exists())
 
     def test_tete_torch_apprend_et_negatif(self):
         rng = np.random.default_rng(7)

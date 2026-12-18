@@ -804,3 +804,15 @@ sys	0m1,472s
 message delivered to agent e860c41f-001c-405e-9c7f-5fa3ae4d492b
   ```
 
+### 🤖 Assistant
+
+⏵ T-5 terminé et transmis à l'agent parent
+
+- 4 nouveaux fichiers livrés : `tools/interactions/gold_reference.py`, `tools/tests/interactions/test_gold_reference.py`, `reports/rapport-interlingua-gold-reference.md`, `reports/interlingua-gold-reference.json` (aucun commit).
+- API : `gold_reference()` (1 014 items non humains, 3 tâches, splits 444/285/285, provenance C3/C3d, `humain=false`), `echantillon_annotation_humaine(n=30)` (30 items JSON/JSONL), `valider_gold(g)`, `mesurer()` / CLI `--mesure`.
+- Protocole T15/B13 complet (double codage, kappa/accord, adjudication, désaccords conservés, test gelé, provenance, embargo/version, remplacement) ; aucun gold humain revendiqué.
+- Contrôles tous verts : refus nommés (`GOLD_HUMAIN_NON_FOURNI`, `GOLD_VIDE`, `GOLD_PROVENANCE_MANQUANTE`, `GOLD_FUITE`…), fuite=0, chutes labels permutés 0,7222/1,0/0,8, déterminisme, JSON/JSONL stricts.
+- Tests : 9 OK en 3,01 s ; porte `porte-interlingua.sh` verte (124 tests, 42,23 s, 15 rapports stricts).
+- Limites documentées : non humain, corpus synthétique/réel borné, circularité actions possible, dérive, pas de validation humaine.
+- Aucun autre rapport suivi modifié ; seuls `docs/pilotage/en-cours.md` et `tools/porte-interlingua.sh` sont modifiés hors périmètre (par le parent).
+

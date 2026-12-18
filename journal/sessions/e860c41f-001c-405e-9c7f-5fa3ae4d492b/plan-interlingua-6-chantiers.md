@@ -71,3 +71,15 @@ Goal : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000). Plan public :
 
 - T-5 gold de référence non humain (1 014 items, split 444/285/285, humain=false, protocole T15/B13, 9 tests).
 - I13 mesurée ; porte 124 tests ; 701 tests interaction ; limites restantes : gold humain T15/B13, ACME, HSM/CRL, tête native dans binaire DRVM, qualité décodeur appris.
+
+## Vague 10 — 18/12 08 h 20 (goal-7fc04c27-1ac2-49cc-9ba9-974e0c56b0d9)
+
+- 3 sous-agents : A6.2 routage appris avec flux (`tools/a62_routage_appris.py`), décodeur appris copie/hybride (`decodeur_appris_torch.py`), DRVM natif renforcé (`tete_drvm_torch.py`).
+- Intégration : docs/rapports/JSON, tests/porte/budgets, commits, push.
+
+## Vague 10 livrée (18/12 08 h 50)
+
+- A6.2 : routage appris état+position top-1 0,993/top-2 0,996 ; k=1 flux ÷2 vs top-2, ÷8 vs dense, PPL 32,30 vs 35,99 ; ÷10 non atteint, 30B non relancé ; 8 tests.
+- Décodeur hybride gabarit+COPY : exact 180/180 vs libre 0/180 vs symbolique 180/180 ; ablation sans copie 0,0 ; 8 466 params, 6,35 s ; 7 tests.
+- DRVM natif : NB 0,80 > hybride 0,6407 > moyen MLP 0,6296 > profond 0,5852 > ft 0,5778 > top-5 0,3296 ; négatif ; 9 tests, 14,24 s.
+- Porte 128 tests ; suite complète 705 + 8 A6.2 ; docs/roadmap/fiche A6.2/I13 mises à jour.

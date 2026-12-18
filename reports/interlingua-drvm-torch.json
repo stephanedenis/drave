@@ -1,6 +1,6 @@
 {
  "schema": "drave.interlingua.tete_drvm_torch",
- "version": 1,
+ "version": 2,
  "dispositif": {
   "modele": "work/n2h/base-propre.drvm",
   "fichier_octets": 47278428,
@@ -63,7 +63,33 @@
    "max"
   ],
   "dim_features_profond": 2016,
-  "tete": "hors DRVM, attachée en aval (MLP 32 cachés / linéaire, torch)",
+  "dimensions_features": {
+   "profond": 2016,
+   "moyen": 672,
+   "logits_stats": 25,
+   "moyen_octets": 928,
+   "top5": 11,
+   "early_prob": 768,
+   "early_stats": 18
+  },
+  "variantes": [
+   "classique_naive_bayes (comptages de mots)",
+   "top5_tete_numpy (top-5 logits dernier octet)",
+   "drvm_profond_tete_torch_mlp/lineaire (T-2: 2016 dims)",
+   "drvm_moyen_tete_torch_mlp/lineaire (pooling moyen 3 étages: 672 dims)",
+   "drvm_logits_stats_tete_torch_mlp (stats positionnelles finales + têtes précoces)",
+   "drvm_early_heads_tete_torch_mlp (probabilités moyennes têtes précoces)",
+   "drvm_moyen_octets_tete_torch_mlp (hybride DRVM moyen + histogramme octets)",
+   "drvm_finetune_pensee (fine-tuning pensée + tête jointe, blocs gelés)"
+  ],
+  "tete": "hors DRVM, attachée en aval (MLP 32 cachés / linéaire, torch) ; fine-tuning pensée = dernière couche native entraînable",
+  "fine_tuning": {
+   "couche": "pensée (thought.weight/bias, thought_in.weight/bias) + tête linéaire",
+   "gele": "embed, blocs 0..5, pont, head_byte",
+   "optimiseur": "AdamW lr=0.02 wd=0.1, arrêt anticipé dev (patience 12, max 80)",
+   "parametres_entraines": 101475,
+   "device": "cuda"
+  },
   "corpus": [
    "C3d_reel"
   ],
@@ -117,6 +143,15 @@
  },
  "features": {
   "dimension": 2016,
+  "dimensions_groupes": {
+   "profond": 2016,
+   "moyen": 672,
+   "logits_stats": 25,
+   "moyen_octets": 928,
+   "top5": 11,
+   "early_prob": 768,
+   "early_stats": 18
+  },
   "stages": [
    "pont",
    "blocs",
@@ -130,8 +165,8 @@
   "fenetre_octets": 256,
   "appels_forward_features": 182,
   "hits_cache": 898,
-  "temps_extraction_s": 2.2518,
-  "temps_chargement_s": 0.4573
+  "temps_extraction_s": 2.6121,
+  "temps_chargement_s": 0.423
  },
  "ab": {
   "seeds": [
@@ -168,39 +203,97 @@
     "test_min": 0.5222,
     "test_max": 0.6333
    },
+   "drvm_moyen_tete_torch_mlp": {
+    "train_moyen": 0.8815,
+    "dev_moyen": 0.5926,
+    "test_moyen": 0.6296,
+    "test_min": 0.5889,
+    "test_max": 0.6778
+   },
+   "drvm_moyen_tete_torch_lineaire": {
+    "train_moyen": 0.8518,
+    "dev_moyen": 0.6,
+    "test_moyen": 0.5852,
+    "test_min": 0.5111,
+    "test_max": 0.6889
+   },
+   "drvm_logits_stats_tete_torch_mlp": {
+    "train_moyen": 0.6765,
+    "dev_moyen": 0.4593,
+    "test_moyen": 0.4889,
+    "test_min": 0.4445,
+    "test_max": 0.5334
+   },
+   "drvm_moyen_octets_tete_torch_mlp": {
+    "train_moyen": 0.8889,
+    "dev_moyen": 0.6444,
+    "test_moyen": 0.6407,
+    "test_min": 0.6,
+    "test_max": 0.6667
+   },
+   "drvm_early_heads_tete_torch_mlp": {
+    "train_moyen": 0.8543,
+    "dev_moyen": 0.5259,
+    "test_moyen": 0.5481,
+    "test_min": 0.5222,
+    "test_max": 0.5889
+   },
+   "drvm_finetune_pensee": {
+    "train_moyen": 0.8222,
+    "dev_moyen": 0.6148,
+    "test_moyen": 0.5778,
+    "test_min": 0.5333,
+    "test_max": 0.6444
+   },
    "controle_etiquettes_permutees": {
-    "train_moyen": 0.8988,
-    "dev_moyen": 0.3111,
-    "test_moyen": 0.2889,
-    "test_min": 0.2778,
+    "train_moyen": 0.7679,
+    "dev_moyen": 0.3481,
+    "test_moyen": 0.263,
+    "test_min": 0.2111,
     "test_max": 0.3
    },
    "controle_features_permutees": {
-    "train_moyen": 0.8716,
-    "dev_moyen": 0.3555,
-    "test_moyen": 0.3222,
+    "train_moyen": 0.8543,
+    "dev_moyen": 0.3037,
+    "test_moyen": 0.2926,
     "test_min": 0.2111,
-    "test_max": 0.4111
+    "test_max": 0.3444
    },
    "controle_bruit_features": {
     "train_moyen": 0.9975,
-    "dev_moyen": 0.3778,
-    "test_moyen": 0.3593,
-    "test_min": 0.3444,
-    "test_max": 0.3778
+    "dev_moyen": 0.437,
+    "test_moyen": 0.4667,
+    "test_min": 0.4333,
+    "test_max": 0.4889
    },
    "controle_features_aleatoires": {
     "train_moyen": 0.9951,
-    "dev_moyen": 0.3111,
-    "test_moyen": 0.337,
-    "test_min": 0.2889,
+    "dev_moyen": 0.3703,
+    "test_moyen": 0.3185,
+    "test_min": 0.2778,
     "test_max": 0.3889
+   },
+   "controle_finetune_etiquettes_permutees": {
+    "train_moyen": 0.6321,
+    "dev_moyen": 0.3556,
+    "test_moyen": 0.3333,
+    "test_min": 0.3222,
+    "test_max": 0.3556
    }
   },
   "gagnant_classique_vs_tete_torch": "classique",
   "verdict": "négatif écrit : le classique reste",
+  "meilleure_nouvelle_pure": "drvm_moyen_tete_torch_mlp",
+  "meilleure_variante_drvm": "drvm_moyen_tete_torch_mlp",
+  "meilleure_variante_toutes": "drvm_moyen_octets_tete_torch_mlp",
   "ecart_profond_moins_classique": -0.2148,
   "ecart_profond_moins_top5_numpy": 0.2556,
+  "ecart_meilleure_nouvelle_moins_classique": -0.1704,
+  "ecart_meilleure_nouvelle_moins_profond": 0.0444,
+  "ecart_meilleure_nouvelle_moins_top5_numpy": 0.3,
+  "ecart_hybride_octets_moins_classique": -0.1593,
+  "ecart_meilleure_drvm_moins_classique": -0.1704,
+  "ecart_meilleure_toutes_moins_classique": -0.1593,
   "par_seed": [
    {
     "seed": 0,
@@ -231,49 +324,100 @@
         "dev": 0.2667,
         "test": 0.5,
         "epochs": 31,
-        "temps_entrainement_s": 0.0043
+        "temps_entrainement_s": 0.004
        },
        "drvm_profond_tete_torch_mlp": {
         "train": 1.0,
         "dev": 0.6667,
         "test": 0.5,
         "epochs": 36,
-        "temps_entrainement_s": 1.6421
+        "temps_entrainement_s": 1.4945
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 1.0,
         "dev": 0.6,
         "test": 0.4667,
         "epochs": 33,
-        "temps_entrainement_s": 0.0338
+        "temps_entrainement_s": 0.0332
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.6667,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0367
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8,
+        "dev": 0.7333,
+        "test": 0.4333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0227
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.6,
+        "dev": 0.2667,
+        "test": 0.4,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0312
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.8444,
+        "dev": 0.7333,
+        "test": 0.6,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0403
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.9778,
+        "dev": 0.7333,
+        "test": 0.5,
+        "epochs": 35,
+        "temps_entrainement_s": 0.0428
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.9111,
+        "dev": 0.8,
+        "test": 0.4,
+        "epochs": 34,
+        "temps_entrainement_s": 0.2976,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.9778,
-        "dev": 0.4667,
-        "test": 0.2,
-        "epochs": 32,
-        "temps_entrainement_s": 0.0602
+        "train": 0.6444,
+        "dev": 0.4,
+        "test": 0.2333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0382
        },
        "controle_features_permutees": {
-        "train": 0.9778,
-        "dev": 0.4667,
-        "test": 0.3,
+        "train": 0.9333,
+        "dev": 0.2,
+        "test": 0.1,
         "epochs": 32,
-        "temps_entrainement_s": 0.0567
+        "temps_entrainement_s": 0.037
        },
        "controle_bruit_features": {
         "train": 1.0,
-        "dev": 0.5333,
-        "test": 0.3667,
+        "dev": 0.4,
+        "test": 0.6333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0859
+        "temps_entrainement_s": 0.0359
        },
        "controle_features_aleatoires": {
-        "train": 0.9778,
-        "dev": 0.2667,
-        "test": 0.3333,
+        "train": 1.0,
+        "dev": 0.2,
+        "test": 0.4,
         "epochs": 31,
-        "temps_entrainement_s": 0.0737
+        "temps_entrainement_s": 0.0361
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.6444,
+        "dev": 0.3333,
+        "test": 0.2667,
+        "epochs": 24,
+        "temps_entrainement_s": 0.1415,
+        "parametres_entraines": 101475
        }
       }
      },
@@ -295,49 +439,100 @@
         "dev": 0.2667,
         "test": 0.3333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0043
+        "temps_entrainement_s": 0.0041
        },
        "drvm_profond_tete_torch_mlp": {
         "train": 0.8667,
         "dev": 0.6,
         "test": 0.6333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0737
+        "temps_entrainement_s": 0.0763
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.9556,
         "dev": 0.4667,
         "test": 0.6,
         "epochs": 31,
-        "temps_entrainement_s": 0.0303
+        "temps_entrainement_s": 0.0286
        },
-       "controle_etiquettes_permutees": {
-        "train": 0.9333,
-        "dev": 0.3333,
-        "test": 0.3667,
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.7778,
+        "dev": 0.6,
+        "test": 0.7,
         "epochs": 31,
-        "temps_entrainement_s": 0.0588
+        "temps_entrainement_s": 0.0359
        },
-       "controle_features_permutees": {
-        "train": 0.8222,
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8444,
+        "dev": 0.6,
+        "test": 0.5667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0229
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.5333,
         "dev": 0.4,
-        "test": 0.0667,
-        "epochs": 31,
-        "temps_entrainement_s": 0.0555
-       },
-       "controle_bruit_features": {
-        "train": 1.0,
-        "dev": 0.2667,
-        "test": 0.3333,
-        "epochs": 31,
-        "temps_entrainement_s": 0.0769
-       },
-       "controle_features_aleatoires": {
-        "train": 1.0,
-        "dev": 0.3333,
         "test": 0.4667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0797
+        "temps_entrainement_s": 0.0314
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.8222,
+        "dev": 0.5333,
+        "test": 0.6,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0399
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.8,
+        "dev": 0.5333,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0373
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.8667,
+        "dev": 0.5333,
+        "test": 0.5667,
+        "epochs": 32,
+        "temps_entrainement_s": 0.1853,
+        "parametres_entraines": 101475
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.6889,
+        "dev": 0.6,
+        "test": 0.3333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0395
+       },
+       "controle_features_permutees": {
+        "train": 0.9556,
+        "dev": 0.4667,
+        "test": 0.2333,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0379
+       },
+       "controle_bruit_features": {
+        "train": 0.9778,
+        "dev": 0.2,
+        "test": 0.3667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0361
+       },
+       "controle_features_aleatoires": {
+        "train": 0.9556,
+        "dev": 0.4667,
+        "test": 0.1667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0358
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.9111,
+        "dev": 0.5333,
+        "test": 0.3667,
+        "epochs": 40,
+        "temps_entrainement_s": 0.2394,
+        "parametres_entraines": 101475
        }
       }
      },
@@ -359,49 +554,100 @@
         "dev": 0.4667,
         "test": 0.4,
         "epochs": 33,
-        "temps_entrainement_s": 0.0044
+        "temps_entrainement_s": 0.0049
        },
        "drvm_profond_tete_torch_mlp": {
         "train": 1.0,
         "dev": 0.4667,
         "test": 0.5,
         "epochs": 31,
-        "temps_entrainement_s": 0.0688
+        "temps_entrainement_s": 0.0706
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.9778,
         "dev": 0.4667,
         "test": 0.5,
         "epochs": 31,
-        "temps_entrainement_s": 0.0325
+        "temps_entrainement_s": 0.0304
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.4,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0377
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8889,
+        "dev": 0.4667,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0227
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.6,
+        "dev": 0.4,
+        "test": 0.4667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0313
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.9778,
+        "dev": 0.5333,
+        "test": 0.6,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0426
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.9556,
+        "dev": 0.2,
+        "test": 0.5667,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0396
+       },
+       "drvm_finetune_pensee": {
+        "train": 1.0,
+        "dev": 0.6,
+        "test": 0.6333,
+        "epochs": 36,
+        "temps_entrainement_s": 0.2084,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.8444,
-        "dev": 0.1333,
-        "test": 0.3,
+        "train": 0.8,
+        "dev": 0.3333,
+        "test": 0.3333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0702
+        "temps_entrainement_s": 0.0407
        },
        "controle_features_permutees": {
-        "train": 0.7778,
-        "dev": 0.4,
-        "test": 0.2667,
+        "train": 0.8444,
+        "dev": 0.5333,
+        "test": 0.3,
         "epochs": 31,
-        "temps_entrainement_s": 0.0566
+        "temps_entrainement_s": 0.0372
        },
        "controle_bruit_features": {
         "train": 1.0,
-        "dev": 0.4667,
-        "test": 0.3667,
+        "dev": 0.5333,
+        "test": 0.4333,
         "epochs": 31,
-        "temps_entrainement_s": 0.061
+        "temps_entrainement_s": 0.037
        },
        "controle_features_aleatoires": {
         "train": 1.0,
-        "dev": 0.4,
-        "test": 0.3667,
-        "epochs": 31,
-        "temps_entrainement_s": 0.0697
+        "dev": 0.5333,
+        "test": 0.3,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0385
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.4222,
+        "dev": 0.3333,
+        "test": 0.3333,
+        "epochs": 24,
+        "temps_entrainement_s": 0.1403,
+        "parametres_entraines": 101475
        }
       }
      }
@@ -431,29 +677,71 @@
       "test_moyen": 0.5222,
       "test_min": 0.4667
      },
+     "drvm_moyen_tete_torch_mlp": {
+      "train_moyen": 0.8371,
+      "dev_moyen": 0.5556,
+      "test_moyen": 0.5889,
+      "test_min": 0.5333
+     },
+     "drvm_moyen_tete_torch_lineaire": {
+      "train_moyen": 0.8444,
+      "dev_moyen": 0.6,
+      "test_moyen": 0.5111,
+      "test_min": 0.4333
+     },
+     "drvm_logits_stats_tete_torch_mlp": {
+      "train_moyen": 0.5778,
+      "dev_moyen": 0.3556,
+      "test_moyen": 0.4445,
+      "test_min": 0.4
+     },
+     "drvm_moyen_octets_tete_torch_mlp": {
+      "train_moyen": 0.8815,
+      "dev_moyen": 0.6,
+      "test_moyen": 0.6,
+      "test_min": 0.6
+     },
+     "drvm_early_heads_tete_torch_mlp": {
+      "train_moyen": 0.9111,
+      "dev_moyen": 0.4889,
+      "test_moyen": 0.5222,
+      "test_min": 0.5
+     },
+     "drvm_finetune_pensee": {
+      "train_moyen": 0.9259,
+      "dev_moyen": 0.6444,
+      "test_moyen": 0.5333,
+      "test_min": 0.4
+     },
      "controle_etiquettes_permutees": {
-      "train_moyen": 0.9185,
-      "dev_moyen": 0.3111,
-      "test_moyen": 0.2889,
-      "test_min": 0.2
+      "train_moyen": 0.7111,
+      "dev_moyen": 0.4444,
+      "test_moyen": 0.3,
+      "test_min": 0.2333
      },
      "controle_features_permutees": {
-      "train_moyen": 0.8593,
-      "dev_moyen": 0.4222,
+      "train_moyen": 0.9111,
+      "dev_moyen": 0.4,
       "test_moyen": 0.2111,
-      "test_min": 0.0667
+      "test_min": 0.1
      },
      "controle_bruit_features": {
-      "train_moyen": 1.0,
-      "dev_moyen": 0.4222,
-      "test_moyen": 0.3556,
-      "test_min": 0.3333
+      "train_moyen": 0.9926,
+      "dev_moyen": 0.3778,
+      "test_moyen": 0.4778,
+      "test_min": 0.3667
      },
      "controle_features_aleatoires": {
-      "train_moyen": 0.9926,
-      "dev_moyen": 0.3333,
-      "test_moyen": 0.3889,
-      "test_min": 0.3333
+      "train_moyen": 0.9852,
+      "dev_moyen": 0.4,
+      "test_moyen": 0.2889,
+      "test_min": 0.1667
+     },
+     "controle_finetune_etiquettes_permutees": {
+      "train_moyen": 0.6592,
+      "dev_moyen": 0.4,
+      "test_moyen": 0.3222,
+      "test_min": 0.2667
      }
     }
    },
@@ -486,49 +774,100 @@
         "dev": 0.2,
         "test": 0.2,
         "epochs": 31,
-        "temps_entrainement_s": 0.0043
+        "temps_entrainement_s": 0.0039
        },
        "drvm_profond_tete_torch_mlp": {
         "train": 0.9333,
         "dev": 0.6667,
         "test": 0.6,
         "epochs": 31,
-        "temps_entrainement_s": 0.0688
+        "temps_entrainement_s": 0.0673
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.9333,
         "dev": 0.6,
         "test": 0.6,
         "epochs": 31,
-        "temps_entrainement_s": 0.0304
+        "temps_entrainement_s": 0.0294
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.6,
+        "test": 0.6333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0382
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8,
+        "dev": 0.6667,
+        "test": 0.6667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0231
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.8222,
+        "dev": 0.6,
+        "test": 0.5667,
+        "epochs": 37,
+        "temps_entrainement_s": 0.038
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.8444,
+        "dev": 0.6667,
+        "test": 0.6667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0422
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.8,
+        "dev": 0.4,
+        "test": 0.4667,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0409
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.6,
+        "dev": 0.4667,
+        "test": 0.5667,
+        "epochs": 18,
+        "temps_entrainement_s": 0.1076,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.8889,
-        "dev": 0.2667,
-        "test": 0.3667,
+        "train": 0.7556,
+        "dev": 0.4667,
+        "test": 0.2667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0596
+        "temps_entrainement_s": 0.0373
        },
        "controle_features_permutees": {
-        "train": 0.9111,
-        "dev": 0.2667,
+        "train": 0.8444,
+        "dev": 0.4,
         "test": 0.4333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0656
+        "temps_entrainement_s": 0.0366
        },
        "controle_bruit_features": {
         "train": 1.0,
-        "dev": 0.3333,
-        "test": 0.4,
+        "dev": 0.4667,
+        "test": 0.3333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0791
+        "temps_entrainement_s": 0.0371
        },
        "controle_features_aleatoires": {
         "train": 1.0,
-        "dev": 0.2667,
-        "test": 0.3667,
+        "dev": 0.3333,
+        "test": 0.2667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0684
+        "temps_entrainement_s": 0.0371
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.5778,
+        "dev": 0.5333,
+        "test": 0.3,
+        "epochs": 23,
+        "temps_entrainement_s": 0.1391,
+        "parametres_entraines": 101475
        }
       }
      },
@@ -557,42 +896,93 @@
         "dev": 0.5333,
         "test": 0.5667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0661
+        "temps_entrainement_s": 0.0641
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.8667,
         "dev": 0.5333,
         "test": 0.5667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0336
+        "temps_entrainement_s": 0.0306
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.9111,
+        "dev": 0.6,
+        "test": 0.6333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0393
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8889,
+        "dev": 0.7333,
+        "test": 0.6,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0232
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.6222,
+        "dev": 0.4,
+        "test": 0.4667,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0326
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.8444,
+        "dev": 0.7333,
+        "test": 0.6667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.044
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.9778,
+        "dev": 0.4667,
+        "test": 0.6,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0391
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.8,
+        "dev": 0.6,
+        "test": 0.5,
+        "epochs": 23,
+        "temps_entrainement_s": 0.1368,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.8667,
-        "dev": 0.2667,
-        "test": 0.2333,
+        "train": 0.7556,
+        "dev": 0.2,
+        "test": 0.2667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0669
+        "temps_entrainement_s": 0.0378
        },
        "controle_features_permutees": {
-        "train": 0.9556,
-        "dev": 0.2,
-        "test": 0.2333,
+        "train": 0.7556,
+        "dev": 0.2667,
+        "test": 0.2,
         "epochs": 31,
-        "temps_entrainement_s": 0.0579
+        "temps_entrainement_s": 0.036
        },
        "controle_bruit_features": {
         "train": 1.0,
         "dev": 0.3333,
-        "test": 0.3333,
+        "test": 0.4,
         "epochs": 31,
-        "temps_entrainement_s": 0.069
+        "temps_entrainement_s": 0.0367
        },
        "controle_features_aleatoires": {
-        "train": 0.9778,
+        "train": 1.0,
         "dev": 0.4,
-        "test": 0.2333,
+        "test": 0.3,
         "epochs": 31,
-        "temps_entrainement_s": 0.0636
+        "temps_entrainement_s": 0.0369
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.5111,
+        "dev": 0.4,
+        "test": 0.3667,
+        "epochs": 23,
+        "temps_entrainement_s": 0.133,
+        "parametres_entraines": 101475
        }
       }
      },
@@ -621,42 +1011,93 @@
         "dev": 0.4,
         "test": 0.8,
         "epochs": 31,
-        "temps_entrainement_s": 0.0672
+        "temps_entrainement_s": 0.0636
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.8889,
         "dev": 0.4,
         "test": 0.7333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0322
+        "temps_entrainement_s": 0.0302
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.9111,
+        "dev": 0.6,
+        "test": 0.7667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0378
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8444,
+        "dev": 0.5333,
+        "test": 0.8,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0232
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.8,
+        "dev": 0.5333,
+        "test": 0.5667,
+        "epochs": 37,
+        "temps_entrainement_s": 0.0378
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 1.0,
+        "dev": 0.6667,
+        "test": 0.6667,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0493
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.6667,
+        "dev": 0.5333,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0383
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.6222,
+        "dev": 0.5333,
+        "test": 0.6,
+        "epochs": 18,
+        "temps_entrainement_s": 0.11,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.8667,
-        "dev": 0.6,
-        "test": 0.2333,
-        "epochs": 31,
-        "temps_entrainement_s": 0.0561
+        "train": 0.9111,
+        "dev": 0.5333,
+        "test": 0.3,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0386
        },
        "controle_features_permutees": {
-        "train": 0.8667,
-        "dev": 0.2,
-        "test": 0.3667,
+        "train": 0.7556,
+        "dev": 0.0667,
+        "test": 0.4,
         "epochs": 31,
-        "temps_entrainement_s": 0.0592
+        "temps_entrainement_s": 0.0359
        },
        "controle_bruit_features": {
         "train": 1.0,
-        "dev": 0.3333,
-        "test": 0.4,
+        "dev": 0.4667,
+        "test": 0.5667,
         "epochs": 31,
-        "temps_entrainement_s": 0.068
+        "temps_entrainement_s": 0.0366
        },
        "controle_features_aleatoires": {
         "train": 1.0,
         "dev": 0.3333,
-        "test": 0.4,
+        "test": 0.2667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0707
+        "temps_entrainement_s": 0.0366
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.6,
+        "dev": 0.5333,
+        "test": 0.4,
+        "epochs": 27,
+        "temps_entrainement_s": 0.1567,
+        "parametres_entraines": 101475
        }
       }
      }
@@ -686,29 +1127,71 @@
       "test_moyen": 0.6333,
       "test_min": 0.5667
      },
+     "drvm_moyen_tete_torch_mlp": {
+      "train_moyen": 0.8963,
+      "dev_moyen": 0.6,
+      "test_moyen": 0.6778,
+      "test_min": 0.6333
+     },
+     "drvm_moyen_tete_torch_lineaire": {
+      "train_moyen": 0.8444,
+      "dev_moyen": 0.6444,
+      "test_moyen": 0.6889,
+      "test_min": 0.6
+     },
+     "drvm_logits_stats_tete_torch_mlp": {
+      "train_moyen": 0.7481,
+      "dev_moyen": 0.5111,
+      "test_moyen": 0.5334,
+      "test_min": 0.4667
+     },
+     "drvm_moyen_octets_tete_torch_mlp": {
+      "train_moyen": 0.8963,
+      "dev_moyen": 0.6889,
+      "test_moyen": 0.6667,
+      "test_min": 0.6667
+     },
+     "drvm_early_heads_tete_torch_mlp": {
+      "train_moyen": 0.8148,
+      "dev_moyen": 0.4667,
+      "test_moyen": 0.5333,
+      "test_min": 0.4667
+     },
+     "drvm_finetune_pensee": {
+      "train_moyen": 0.6741,
+      "dev_moyen": 0.5333,
+      "test_moyen": 0.5556,
+      "test_min": 0.5
+     },
      "controle_etiquettes_permutees": {
-      "train_moyen": 0.8741,
-      "dev_moyen": 0.3778,
+      "train_moyen": 0.8074,
+      "dev_moyen": 0.4,
       "test_moyen": 0.2778,
-      "test_min": 0.2333
+      "test_min": 0.2667
      },
      "controle_features_permutees": {
-      "train_moyen": 0.9111,
-      "dev_moyen": 0.2222,
+      "train_moyen": 0.7852,
+      "dev_moyen": 0.2445,
       "test_moyen": 0.3444,
-      "test_min": 0.2333
+      "test_min": 0.2
      },
      "controle_bruit_features": {
       "train_moyen": 1.0,
-      "dev_moyen": 0.3333,
-      "test_moyen": 0.3778,
+      "dev_moyen": 0.4222,
+      "test_moyen": 0.4333,
       "test_min": 0.3333
      },
      "controle_features_aleatoires": {
-      "train_moyen": 0.9926,
-      "dev_moyen": 0.3333,
-      "test_moyen": 0.3333,
-      "test_min": 0.2333
+      "train_moyen": 1.0,
+      "dev_moyen": 0.3555,
+      "test_moyen": 0.2778,
+      "test_min": 0.2667
+     },
+     "controle_finetune_etiquettes_permutees": {
+      "train_moyen": 0.563,
+      "dev_moyen": 0.4889,
+      "test_moyen": 0.3556,
+      "test_min": 0.3
      }
     }
    },
@@ -741,14 +1224,14 @@
         "dev": 0.2,
         "test": 0.2667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0041
+        "temps_entrainement_s": 0.0042
        },
        "drvm_profond_tete_torch_mlp": {
         "train": 0.9556,
         "dev": 0.6667,
         "test": 0.6333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0663
+        "temps_entrainement_s": 0.0668
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.9111,
@@ -757,33 +1240,84 @@
         "epochs": 31,
         "temps_entrainement_s": 0.0294
        },
-       "controle_etiquettes_permutees": {
-        "train": 0.9778,
-        "dev": 0.2,
-        "test": 0.2333,
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 1.0,
+        "dev": 0.6667,
+        "test": 0.6667,
+        "epochs": 35,
+        "temps_entrainement_s": 0.0406
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8667,
+        "dev": 0.6,
+        "test": 0.5,
         "epochs": 31,
-        "temps_entrainement_s": 0.0628
+        "temps_entrainement_s": 0.0233
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.6,
+        "dev": 0.4667,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0316
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.8,
+        "dev": 0.7333,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0386
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.6,
+        "test": 0.5,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0399
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.8889,
+        "dev": 0.7333,
+        "test": 0.6,
+        "epochs": 37,
+        "temps_entrainement_s": 0.2127,
+        "parametres_entraines": 101475
+       },
+       "controle_etiquettes_permutees": {
+        "train": 0.7778,
+        "dev": 0.3333,
+        "test": 0.1667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0402
        },
        "controle_features_permutees": {
-        "train": 0.7778,
-        "dev": 0.5333,
-        "test": 0.4333,
-        "epochs": 31,
-        "temps_entrainement_s": 0.0572
+        "train": 0.8444,
+        "dev": 0.1333,
+        "test": 0.3,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0371
        },
        "controle_bruit_features": {
         "train": 1.0,
-        "dev": 0.3333,
-        "test": 0.3,
+        "dev": 0.4667,
+        "test": 0.5333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0665
+        "temps_entrainement_s": 0.0368
        },
        "controle_features_aleatoires": {
         "train": 1.0,
-        "dev": 0.2667,
-        "test": 0.4,
+        "dev": 0.3333,
+        "test": 0.3667,
         "epochs": 31,
-        "temps_entrainement_s": 0.0778
+        "temps_entrainement_s": 0.0364
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.7333,
+        "dev": 0.1333,
+        "test": 0.3333,
+        "epochs": 15,
+        "temps_entrainement_s": 0.0929,
+        "parametres_entraines": 101475
        }
       }
      },
@@ -812,42 +1346,93 @@
         "dev": 0.6,
         "test": 0.5333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0637
+        "temps_entrainement_s": 0.0634
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.9778,
         "dev": 0.6,
         "test": 0.6,
         "epochs": 32,
-        "temps_entrainement_s": 0.0317
+        "temps_entrainement_s": 0.0315
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.8444,
+        "dev": 0.6,
+        "test": 0.5333,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0384
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.8222,
+        "dev": 0.6667,
+        "test": 0.5,
+        "epochs": 31,
+        "temps_entrainement_s": 0.023
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.6222,
+        "dev": 0.4667,
+        "test": 0.5667,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0328
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 1.0,
+        "dev": 0.6667,
+        "test": 0.6,
+        "epochs": 33,
+        "temps_entrainement_s": 0.0424
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.8889,
+        "dev": 0.7333,
+        "test": 0.6,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0392
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.9333,
+        "dev": 0.6667,
+        "test": 0.6333,
+        "epochs": 36,
+        "temps_entrainement_s": 0.2076,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.7556,
-        "dev": 0.3333,
+        "train": 0.7778,
+        "dev": 0.1333,
         "test": 0.2333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0549
+        "temps_entrainement_s": 0.0402
        },
        "controle_features_permutees": {
-        "train": 0.8444,
-        "dev": 0.4667,
-        "test": 0.4667,
+        "train": 0.8667,
+        "dev": 0.2667,
+        "test": 0.3333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0538
+        "temps_entrainement_s": 0.0369
        },
        "controle_bruit_features": {
         "train": 1.0,
-        "dev": 0.3333,
-        "test": 0.4333,
+        "dev": 0.5333,
+        "test": 0.5,
         "epochs": 31,
-        "temps_entrainement_s": 0.065
+        "temps_entrainement_s": 0.0363
        },
        "controle_features_aleatoires": {
         "train": 1.0,
-        "dev": 0.2,
-        "test": 0.2667,
+        "dev": 0.5333,
+        "test": 0.4,
         "epochs": 31,
-        "temps_entrainement_s": 0.0707
+        "temps_entrainement_s": 0.037
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.6,
+        "dev": 0.2,
+        "test": 0.3333,
+        "epochs": 22,
+        "temps_entrainement_s": 0.1369,
+        "parametres_entraines": 101475
        }
       }
      },
@@ -869,49 +1454,100 @@
         "dev": 0.3333,
         "test": 0.3667,
         "epochs": 31,
-        "temps_entrainement_s": 0.004
+        "temps_entrainement_s": 0.0042
        },
        "drvm_profond_tete_torch_mlp": {
         "train": 0.9556,
         "dev": 0.5333,
         "test": 0.5,
         "epochs": 31,
-        "temps_entrainement_s": 0.0801
+        "temps_entrainement_s": 0.0778
        },
        "drvm_profond_tete_torch_lineaire": {
         "train": 0.9556,
         "dev": 0.4667,
         "test": 0.5333,
         "epochs": 31,
-        "temps_entrainement_s": 0.031
+        "temps_entrainement_s": 0.0302
+       },
+       "drvm_moyen_tete_torch_mlp": {
+        "train": 0.8889,
+        "dev": 0.6,
+        "test": 0.6667,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0413
+       },
+       "drvm_moyen_tete_torch_lineaire": {
+        "train": 0.9111,
+        "dev": 0.4,
+        "test": 0.6667,
+        "epochs": 31,
+        "temps_entrainement_s": 0.0231
+       },
+       "drvm_logits_stats_tete_torch_mlp": {
+        "train": 0.8889,
+        "dev": 0.6,
+        "test": 0.4,
+        "epochs": 40,
+        "temps_entrainement_s": 0.0404
+       },
+       "drvm_moyen_octets_tete_torch_mlp": {
+        "train": 0.8667,
+        "dev": 0.5333,
+        "test": 0.8333,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0431
+       },
+       "drvm_early_heads_tete_torch_mlp": {
+        "train": 0.7556,
+        "dev": 0.5333,
+        "test": 0.6667,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0389
+       },
+       "drvm_finetune_pensee": {
+        "train": 0.7778,
+        "dev": 0.6,
+        "test": 0.7,
+        "epochs": 26,
+        "temps_entrainement_s": 0.152,
+        "parametres_entraines": 101475
        },
        "controle_etiquettes_permutees": {
-        "train": 0.9778,
-        "dev": 0.2,
-        "test": 0.4333,
+        "train": 0.8,
+        "dev": 0.1333,
+        "test": 0.2333,
         "epochs": 31,
-        "temps_entrainement_s": 0.072
+        "temps_entrainement_s": 0.0384
        },
        "controle_features_permutees": {
-        "train": 0.9111,
-        "dev": 0.2667,
+        "train": 0.8889,
+        "dev": 0.4,
         "test": 0.3333,
         "epochs": 31,
-        "temps_entrainement_s": 0.0574
+        "temps_entrainement_s": 0.0388
        },
        "controle_bruit_features": {
-        "train": 0.9778,
-        "dev": 0.4667,
-        "test": 0.3,
-        "epochs": 31,
-        "temps_entrainement_s": 0.0592
+        "train": 1.0,
+        "dev": 0.5333,
+        "test": 0.4333,
+        "epochs": 32,
+        "temps_entrainement_s": 0.0373
        },
        "controle_features_aleatoires": {
         "train": 1.0,
-        "dev": 0.3333,
-        "test": 0.2,
+        "dev": 0.2,
+        "test": 0.4,
         "epochs": 31,
-        "temps_entrainement_s": 0.0763
+        "temps_entrainement_s": 0.0373
+       },
+       "controle_finetune_etiquettes_permutees": {
+        "train": 0.6889,
+        "dev": 0.2,
+        "test": 0.3,
+        "epochs": 22,
+        "temps_entrainement_s": 0.1297,
+        "parametres_entraines": 101475
        }
       }
      }
@@ -941,29 +1577,71 @@
       "test_moyen": 0.5667,
       "test_min": 0.5333
      },
+     "drvm_moyen_tete_torch_mlp": {
+      "train_moyen": 0.9111,
+      "dev_moyen": 0.6222,
+      "test_moyen": 0.6222,
+      "test_min": 0.5333
+     },
+     "drvm_moyen_tete_torch_lineaire": {
+      "train_moyen": 0.8667,
+      "dev_moyen": 0.5556,
+      "test_moyen": 0.5556,
+      "test_min": 0.5
+     },
+     "drvm_logits_stats_tete_torch_mlp": {
+      "train_moyen": 0.7037,
+      "dev_moyen": 0.5111,
+      "test_moyen": 0.4889,
+      "test_min": 0.4
+     },
+     "drvm_moyen_octets_tete_torch_mlp": {
+      "train_moyen": 0.8889,
+      "dev_moyen": 0.6444,
+      "test_moyen": 0.6555,
+      "test_min": 0.5333
+     },
+     "drvm_early_heads_tete_torch_mlp": {
+      "train_moyen": 0.8371,
+      "dev_moyen": 0.6222,
+      "test_moyen": 0.5889,
+      "test_min": 0.5
+     },
+     "drvm_finetune_pensee": {
+      "train_moyen": 0.8667,
+      "dev_moyen": 0.6667,
+      "test_moyen": 0.6444,
+      "test_min": 0.6
+     },
      "controle_etiquettes_permutees": {
-      "train_moyen": 0.9037,
-      "dev_moyen": 0.2444,
-      "test_moyen": 0.3,
-      "test_min": 0.2333
+      "train_moyen": 0.7852,
+      "dev_moyen": 0.2,
+      "test_moyen": 0.2111,
+      "test_min": 0.1667
      },
      "controle_features_permutees": {
-      "train_moyen": 0.8444,
-      "dev_moyen": 0.4222,
-      "test_moyen": 0.4111,
-      "test_min": 0.3333
+      "train_moyen": 0.8667,
+      "dev_moyen": 0.2667,
+      "test_moyen": 0.3222,
+      "test_min": 0.3
      },
      "controle_bruit_features": {
-      "train_moyen": 0.9926,
-      "dev_moyen": 0.3778,
-      "test_moyen": 0.3444,
-      "test_min": 0.3
+      "train_moyen": 1.0,
+      "dev_moyen": 0.5111,
+      "test_moyen": 0.4889,
+      "test_min": 0.4333
      },
      "controle_features_aleatoires": {
       "train_moyen": 1.0,
-      "dev_moyen": 0.2667,
-      "test_moyen": 0.2889,
-      "test_min": 0.2
+      "dev_moyen": 0.3555,
+      "test_moyen": 0.3889,
+      "test_min": 0.3667
+     },
+     "controle_finetune_etiquettes_permutees": {
+      "train_moyen": 0.6741,
+      "dev_moyen": 0.1778,
+      "test_moyen": 0.3222,
+      "test_min": 0.3
      }
     }
    }
@@ -973,16 +1651,21 @@
   "fuite_ids": 0,
   "fuite_textes": 0,
   "fuite_zero": true,
-  "etiquettes_permutees_test_moyen": 0.2889,
+  "variante_controlee": "drvm_moyen_tete_torch_mlp",
+  "score_variante_controlee": 0.6296,
+  "etiquettes_permutees_test_moyen": 0.263,
   "etiquettes_permutees_test_max": 0.3,
-  "chute_etiquettes_permutees": 0.2963,
+  "chute_etiquettes_permutees": 0.3666,
   "etiquettes_permutees_chutent": true,
-  "features_permutees_test_moyen": 0.3222,
+  "features_permutees_test_moyen": 0.2926,
   "features_permutees_chutent": true,
-  "bruit_features_test_moyen": 0.3593,
+  "bruit_features_test_moyen": 0.4667,
   "bruit_features_chutent": true,
-  "features_aleatoires_test_moyen": 0.337,
+  "features_aleatoires_test_moyen": 0.3185,
   "features_aleatoires_chutent": true,
+  "finetune_score_test": 0.5778,
+  "finetune_etiquettes_permutees_test_moyen": 0.3333,
+  "finetune_etiquettes_permutees_chutent": true,
   "refus": {
    "port_non_entraine": true,
    "hors_domaine": true
@@ -993,27 +1676,31 @@
   "appels_forward_features": 182,
   "appels_forward_parite": 3,
   "hits_cache": 898,
-  "temps_chargement_s": 0.4573,
-  "temps_extraction_s": 2.2518,
-  "temps_entrainement_s": 4.882,
-  "temps_total_s": 10.6882,
+  "temps_chargement_s": 0.423,
+  "temps_extraction_s": 2.6121,
+  "temps_entrainement_s": 8.2274,
+  "dont_finetune_pensee_s": 2.9275,
+  "temps_total_s": 14.2449,
   "device": "cuda",
   "taille_fichier_octets": 47278428,
   "parametres": 11814792
  },
  "limites": [
   "modèle natif réel work/n2h/base-propre.drvm (11,8 M params, 6 blocs, bytes, fenêtre 256) ; corps 142M/bytes non testé, pas de tokenizer sous-mot",
-  "features poolées sur 3 étages (pont, blocs, pensée) : last/moyenne/max, dimension 2016 ; toute l'information par position est résumée en 3 pools",
-  "textes tronqués à 256 octets (début) : la fin du document est ignorée",
-  "tête hors structure DRVM, attachée en aval ; pas de B13/T15, pas de tête écrite dans le conteneur natif",
-  "corpus C3d réel borné (90 documents, 3 classes, sources locales) ou jouet C3c ; splits petits (45 train / 15 dev / 30 test par fold en C3d)",
+  "features poolées sur 3 étages (pont, blocs, pensée) : last/moyenne/max (2016 dims), pooling moyen seul (672), stats positionnelles de logits/têtes précoces, probabilités moyennes des têtes précoces ; pas de pooling attentionnel appris ni de convolution séquentielle",
+  "textes tronqués à 256 octets (début) : la fin du document (jusqu'à 487 o) est ignorée, ce qui pénalise le DRVM face à NB qui lit tout le texte",
+  "tête hors structure DRVM, attachée en aval ; fine-tuning limité à la dernière couche native (pensée) + tête jointe, blocs/pont/head_byte gelés ; pas de LoRA sur les blocs ni de B13/T15, pas de poids écrits dans le conteneur natif",
+  "corpus C3d réel borné (90 documents, 3 classes, sources locales) ou jouet C3c ; splits petits (45 train / 15 dev / 30 test par fold en C3d) → significativité statistique faible (N=90, 3 folds, 3 seeds)",
   "Naïve Bayes classique sur les mêmes textes ; aucune autre sonde classique testée",
-  "négatifs « poids aléatoires DRVM » simulés par bruit/permutation des features, pas par réinitialisation des poids du DRVM"
+  "négatifs « poids aléatoires DRVM » simulés par bruit/permutation des features, pas par réinitialisation des poids du DRVM",
+  "l'hybride drvm_moyen_octets utilise l'histogramme d'octets d'entrée (pas une sortie cachée du DRVM) : c'est une référence hybride, pas une variante DRVM pure"
  ],
  "ce_qui_pourrait_etre_faux": [
   "parité torch/numpy f32 : écart mesuré seulement sur 3 prompts courts ; les chemins longs (>256 octets) glissent la fenêtre et ne sont pas comparés",
-  "dimensions 2016 >> n_train : la tête MLP peut surapprendre ; arrêt anticipé sur un dev de 15 documents, estimation optimiste possible",
+  "sélection de la meilleure variante regardée sur test (3 seeds × 3 folds) : biais de sélection optimiste ; les contrôles portent sur la variante primaire moyenne choisie par dev",
+  "arrêt anticipé sur un dev de 15 documents : estimation bruitée, peut varier fortement d'un seed à l'autre (N=90)",
   "accuracy test moyenne sur 3 seeds/folds mais corpus réel = mêmes sources bornées (30 documents par classe), les classes sont lexicalement très séparées",
+  "l'association early_heads.j au bloc early_blocks[j] est supposée (indices 0-based 1,3,5) faute de sémantique documentée dans le moteur numpy",
   "contrôle « bruit features » n'équivaut pas à des poids DRVM aléatoires : il mesure la sensibilité de la tête à la destruction des features, pas une récupération réelle avec un modèle non entraîné",
   "refus HORS_DOMAINE testé sur le domaine déclaré, pas sur un texte hors sujet",
   "si CUDA est indisponible, le nombre de séquences/config ne change pas mais le temps dépasse potentiellement 60 s (cache inter-seeds atténue)"

@@ -30,9 +30,9 @@ class TestDecodeurApprisTorch(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.formats = list(F.formats_ids())
         cls.jeu = D.construire_jeu(n_c3=15, n_reels=0, seed=0, longueur_max=96)
-        cls.modele = D.DecoderAppris(seed=7, embedding=16, cache=32, couches=1,
-                                     longueur_max=96, device="cpu")
-        cls.modele.entrainer(cls.jeu, epochs=3, batch_size=16, lr=0.01)
+        cls.modele = D.DecoderApprisHybride(seed=7, embedding=16, cache=32, couches=1,
+                                            longueur_max=96, device="cpu")
+        cls.modele.entrainer(cls.jeu, epochs=10, batch_size=16, lr=0.01)
         cls.doc_test = next(d for d in cls.jeu["documents"] if d["split"] == "test")
         cls.doc_train = next(d for d in cls.jeu["documents"] if d["split"] == "train")
 
@@ -112,8 +112,8 @@ class TestDecodeurApprisTorch(unittest.TestCase):
         self.assertEqual(lot[0], r1["surface"])
         self.assertEqual(lot[1], m.generer_entree(self.doc_train["entree"], "markdown"))
         # Refus nommés.
-        non_entraine = D.DecoderAppris(seed=0, embedding=16, cache=32,
-                                       longueur_max=96, device="cpu")
+        non_entraine = D.DecoderApprisHybride(seed=0, embedding=16, cache=32,
+                                              longueur_max=96, device="cpu")
         with self.assertRaises(Refus) as ctx:
             non_entraine.decoder(self.doc_test["corps"], "markdown")
         self.assertEqual(ctx.exception.code, "PORT_NON_ENTRAINE")
@@ -171,21 +171,57 @@ class TestDecodeurApprisTorch(unittest.TestCase):
         jeu = copy.deepcopy(self.jeu)
         ex_test = next(e for e in jeu["exemples"] if e["split"] == "test")
         ex_test["cible"] = ex_test["cible"] + "Ω"
-        mini = D.DecoderAppris(seed=1, embedding=16, cache=32, longueur_max=96,
-                               device="cpu")
+        mini = D.DecoderApprisHybride(seed=1, embedding=16, cache=32, longueur_max=96,
+                                      device="cpu")
         mini.entrainer(jeu, epochs=1, batch_size=16, lr=0.01)
         self.assertNotIn("Ω", mini.vocab_sortie[ex_test["format"]].caracteres)
 
+    def test_hybride_exact_copie_et_ablation(self) -> None:
+        # La version hybride (gabarit appris + COPY) atteint l'exact sur le test réduit.
+        ev = self.modele.evaluer(self.jeu, split="test")
+        self.assertEqual(ev["global"]["exact_match"], 1.0, ev["global"])
+        for fid in self.formats:
+            self.assertEqual(ev["par_format"][fid]["exact_match"], 1.0, fid)
+        # Ablation sans copie : les marqueurs seuls retombent à exact 0.
+        abl = self.modele.evaluer(self.jeu, split="test", copie=False)
+        self.assertEqual(abl["global"]["exact_match"], 0.0)
+        self.assertLess(abl["global"]["char_accuracy"], ev["global"]["char_accuracy"])
+        # Ce qui est appris = gabarits + codec ; ce qui est copié = contenu du neutre.
+        for fid in self.formats:
+            self.assertTrue(self.modele.gabarits[fid])
+            self.assertIn(self.modele.codecs[fid], D.CODECS)
+        self.assertIsInstance(self.modele.codecs["console-texte"], str)
+        # Aller-retour de sérialisation et décodage hybride déterministe.
+        corps = self.doc_test["corps"]
+        self.assertEqual(D.deserialiser_objet(D.serialiser_objet(corps)), corps)
+        r = self.modele.decoder(corps, "markdown")
+        self.assertEqual(r["mode"], "hybride_gabarit_copie")
+        self.assertTrue(r["copie"])
+        self.assertEqual(r["surface"], D.F.rendre(corps, "markdown", langue="fr")["surface"][:96])
+        # Le contenu est recopié même avec un caractère d'entrée absent du vocabulaire littéral.
+        corps_neuf = {"type": "document", "titre": "Ω", "paragraphes": [], "liste": []}
+        r_neuf = self.modele.decoder(corps_neuf, "console-texte")
+        self.assertIn("Ω", r_neuf["surface"])
+        self.assertNotIn("Ω", self.modele.vocab_sortie["console-texte"].caracteres)
+
     def test_mesure_controles_et_cli_json_strict(self) -> None:
-        rap = D.mesurer(n_c3=15, n_reels=0, seed=0, epochs=1, batch_size=16,
+        rap = D.mesurer(n_c3=15, n_reels=0, seed=0, epochs=10, batch_size=16,
                         lr=0.01, embedding=16, cache=32, couches=1,
-                        longueur_max=96, device="cpu", controles=True)
+                        longueur_max=96, device="cpu", controles=True,
+                        baseline_libre=True)
         self.assertEqual(rap["schema"], D.SCHEMA)
+        self.assertEqual(rap["version"], 2)
+        self.assertFalse(rap["dispositif"]["full_neural"])
         self.assertTrue(rap["controles_negatifs"]["disjoint"]["ok"])
         self.assertEqual(rap["controles_negatifs"]["chars_vocab_sortie_hors_train"], 0)
         for cle in ("modele_non_entraine", "objet_hors_domaine", "format_inconnu"):
             self.assertTrue(rap["controles_negatifs"][cle]["refuse"], cle)
         base = rap["metriques"]["test"]["global"]
+        self.assertEqual(base["exact_match"], 1.0, base)
+        self.assertTrue(rap["ablation_sans_copie"]["exact_match"] == 0.0)
+        self.assertLess(rap["ablation_sans_copie"]["char_accuracy"], base["char_accuracy"])
+        self.assertTrue(rap["comparaison_t3_libre"]["effectue"])
+        self.assertIn("metriques_test", rap["comparaison_t3_libre"])
         perm = rap["controles_negatifs"]["surface_permutee"]
         alea = rap["controles_negatifs"]["cible_aleatoire"]
         for ctrl in (perm, alea):
@@ -195,15 +231,16 @@ class TestDecodeurApprisTorch(unittest.TestCase):
             self.assertGreaterEqual(ctrl["chute_exact"], 0.0)
         self.assertEqual(rap["comparaison_symbolique"]["exact_match_tronque"], 1.0)
         self.assertGreater(rap["modele"]["parametres_total"], 0)
-        self.assertEqual(rap["temps_s"]["total"] >= 0, True)
+        self.assertEqual(rap["modele"]["gabarits_par_format"]["markdown"], 2)
+        self.assertTrue(rap["temps_s"]["total"] >= 0)
         # CLI --mesure écrit hors reports/ (tmpdir), JSON strict sans NaN.
         with tempfile.TemporaryDirectory() as tmp:
             chemin = pathlib.Path(tmp) / "rapport.json"
             code = D.main([
                 "--mesure", str(chemin), "--n-c3", "15", "--n-reels", "0",
-                "--epochs", "1", "--batch-size", "16", "--embedding", "16",
+                "--epochs", "2", "--batch-size", "16", "--embedding", "16",
                 "--cache", "32", "--longueur-max", "96", "--device", "cpu",
-                "--sans-controles",
+                "--sans-controles", "--sans-baseline-libre",
             ])
             self.assertEqual(code, 0)
             self.assertTrue(chemin.is_file())
