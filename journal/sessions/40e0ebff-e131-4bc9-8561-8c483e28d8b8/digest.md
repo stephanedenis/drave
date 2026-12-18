@@ -13588,3 +13588,458 @@ started subagent 43dfce04-2a40-42f9-a4d6-febe5840ee03
 ⏵ Commit des corrections résiduelles d'audit avant N4.16
 
 - **bash** `{"command": "git status --short | head -20; git add docs && git commit -m \"Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références)\" | tail -5; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit residual documentation corrections", "work … [56 caractères tronqués]`
+
+  ```
+M docs/pilotage/backlog/N4-usage-sft.md
+ M docs/pilotage/backlog/R21-memoire-travail-gist.md
+ M docs/pilotage/backlog/index.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/manques.md
+ M docs/pilotage/natif-plan.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap-a-moteur.md
+ M docs/pilotage/roadmap-b-intelligence.md
+ M docs/pilotage/roadmap-n-natif.md
+ M docs/pilotage/roadmap.md
+ M reports/rapport-n6-7-ocr-brut.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-3107]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit des corrections résiduelles
+
+- **job_output** `{"job_id": "bash-3107", "wait": true, "timeout_ms": 180000}`
+
+  ```
+[s/v7 59ec5f966] Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références)
+ 24 files changed, 1219 insertions(+), 56 deletions(-)
+ create mode 100644 journal/sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/digest.md
+ create mode 100644 journal/sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md
+RC:0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur N4.16 et préparation de la passe complète
+
+- **bash** `{"command": "date; git status --short | head -20; echo '---'; ls -l --time-style=long-iso reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null; ls -lt work/n4-diacritiques2 2>/dev/null | head -12; tail -4 work/n4-diacritiques2/*.log 2>/dev/null | tail -10; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_di … [174 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:05:05 EST
+ M reports/rapport-n6-7-ocr-brut.md
+?? tools/n4_diacritiques2.py
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'exécution N4.16
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/n4-diacritiques2 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|sft_natif|eval_split' | grep -v grep | head -5; ls -l reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description": "Wait and check N4.16 execution", "work … [56 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:05:30 EST
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du démarrage de l'entraînement N4.16
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n4-diacritiques2 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|sft_natif|eval_split' | grep -v grep | head -5; git status --short | head -10", "description": "Wait and check N4.16 execution", "workdir": "/home/stephane/Data13TB … [26 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:06:04 EST
+ M reports/rapport-n6-7-ocr-brut.md
+?? tools/n4_diacritiques2.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi du sous-agent N4.16
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/n4-diacritiques2 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|sft_natif|eval_split|python3' | grep -vE 'grep|docwatch|fail2ban|ebook|calibre|firewalld|pipewire' | head -6; ls -l reports/rapport-n4-16-diacritiques-ile.md 2>/dev … [117 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:06:30 EST
+total 136
+-rw-r--r--. 1 stephane stephane 38666 18 déc 13:06 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane 96180 18 déc 13:06 corpus_train_augmente.jsonl
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du script de passe complète et du heartbeat
+
+- **bash** `{"command": "ls -l work/lancer_passe_18_12.sh /tmp/refresh_hb_40e0ebff.py 2>/dev/null; sed -n '1,80p' work/lancer_passe_18_12.sh 2>/dev/null; echo '---'; cat /tmp/refresh_hb_40e0ebff.py 2>/dev/null | head -40", "description": "Inspect prepared full-pass launcher and heartbeat script", "workdir": "/h … [47 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 325 18 déc 11:14 /tmp/refresh_hb_40e0ebff.py
+-rwxr-xr-x. 1 stephane stephane 541 18 déc 11:14 work/lancer_passe_18_12.sh
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet || exit 1
+mkdir -p work/portes/18-12-autonomie
+( while true; do python3 /tmp/refresh_hb_40e0ebff.py >/dev/null 2>&1 || true; sleep 300; done ) &
+HB=$!
+JOURNAUX=work/portes/18-12-autonomie bash tools/toutes-les-portes.sh > work/portes/18-12-autonomie.log 2>&1
+RC=$?
+kill $HB 2>/dev/null || true
+python3 /tmp/refresh_hb_40e0ebff.py >/dev/null 2>&1 || true
+echo "rc=$RC fin=$(date '+%F %T')" > work/portes/18-12-autonomie.done
+echo "passe terminée rc=$RC $(date '+%F %T')"
+---
+from pathlib import Path
+import re, datetime
+p=Path('/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/plan.md')
+t=p.read_text()
+now=datetime.datetime.now().strftime('%Y-%m-%d %H:%M EST')
+t=re.sub(r"- \*\*Heartbeat\*\* : .*", f"- **Heartbeat** : {now}", t)
+p.write_text(t)
+  ```
+
+### 🤖 Assistant
+
+⏵ Examen rapide de la piste A8.3 pendant l'entraînement N4.16
+
+- **bash** `{"command": "sed -n '1,35p' docs/pilotage/backlog/A8.3-defaut.md; echo '---'; grep -n \"Prochaine action\" -A3 docs/pilotage/backlog/A8.3-defaut.md; ls reports/rapport-a83* 2>/dev/null", "description": "Inspect A8.3 decision state and next action", "workdir": "/home/stephane/Data13TB/stephane/GitHub … [10 caractères tronqués]`
+
+  ```
+# A8.3 — Passer la règle place+perte par défaut
+
+> **Statut** : mesurée · **Priorité** : P3 · **Programme** : A · **Dépend de** : A8.0
+> **Ligne de roadmap** : A8.3 · **Fiches de résultat** :
+> [`a83-defaut`](../../../reports/rapport-a83-defaut.md) et
+> [`a83b-regimes`](../../../reports/rapport-a83b-regimes.md).
+> **Résumé** : décider si `DRAVE_PERTE_MAX` devient le défaut ; la mesure dit **non**, pas
+> encore.
+
+## Le besoin
+
+La règle choisit la précision du KV par couche selon la perte mesurée. Elle payait (+0,03 %
+sur les dernières couches) et rendait le choix de la main. La passer par défaut ferait
+bénéficier tout le monde de l'int8 tardif — à condition de ne pas déplacer les chiffres.
+
+## L'état
+
+**Mesurée négative** — le défaut déplace les portes épinglées de **−5,9 % à +19,5 %** ; trois
+régimes sont reproductibles (f32, mélange tardif 1 %, int8 partout), et le **mélange** est un
+troisième point : il **améliore deux mesures sur trois** et dégrade le mode de lot. **A8.3e
+(15/12)** : la non-équivalence du lot est **corrigée** (deux causes de chemin : produit scalaire
+d'attention `dot8` vs `dot8_avx` ; parenthèse f32 `Source8::Propre`) — lots 1/2/4/8 = **61,9920**
+(Q8_0), **47,37
+… [796 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de N4.16 (entraînement diacritiques)
+
+- **bash** `{"command": "date; ls -lt work/n4-diacritiques2 | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|sft_natif|eval_split' | grep -v grep | head -5; ls -l reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description": "Check N4.16 training progress", "workdir": "/home/stephane/D … [33 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:06:44 EST
+total 136
+-rw-r--r--. 1 stephane stephane 38666 18 déc 13:06 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane 96180 18 déc 13:06 corpus_train_augmente.jsonl
+1994309       00:00 98.5 /home/stephane/gpu-env/bin/python tools/n4_diacritiques2.py --etape preparer --sortie-dir work/n4-diacritiques2
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des budgets T0/T1 des documents de contexte
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | head -25", "description": "Inspect document word budgets and largest docs", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4372    250 DATÉ      0  docs/pilotage/chantiers.md
+    4085    431 DATÉ      0  docs/implantation/numa-segregation.md
+    3635    293 DATÉ      0  docs/pilotage/semaine-autonome.md
+    3592    354   T1   4000  docs/pilotage/programme-r.md
+    3498    334   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2799    162   T1   2800  reports/README.md
+    2500    219   T1   2500  docs/pilotage/utilisation.md
+    2499    260   T1   2500  docs/implantation/format-rsn.md
+    2354    153   T1   3200  docs/pilotage/roadmap.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T
+… [348 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'exécution N4.16
+
+- **bash** `{"command": "sleep 20; date; ls -lt work/n4-diacritiques2 2>/dev/null | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|sft_natif|eval_split' | grep -v grep | head -5; ls -l reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description": "Wait and check N4.16 training/eval", " … [60 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:07:38 EST
+total 160
+-rw-r--r--. 1 stephane stephane  1000 18 déc 13:07 train.log
+-rw-r--r--. 1 stephane stephane 10039 18 déc 13:06 manifeste.json
+-rw-r--r--. 1 stephane stephane  5595 18 déc 13:06 preregistrement.md
+-rw-r--r--. 1 stephane stephane 38666 18 déc 13:06 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane 96180 18 déc 13:06 corpus_train_augmente.jsonl
+1994371       00:45  0.3 /home/stephane/gpu-env/bin/python tools/n4_diacritiques2.py --etape entrainer --sortie-dir work/n4-diacritiques2
+1994380       00:45  107 /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sft_natif.py --init /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/q28.pt --data /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques2/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 0.0001 --device cuda --terminateur --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques2/q28-diacritiques-ile.pt
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de l'évaluation N4.16
+
+- **bash** `{"command": "sleep 30; date; tail -4 work/n4-diacritiques2/train.log 2>/dev/null; ls -lt work/n4-diacritiques2 | head -12; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|sft_natif|eval_split' | grep -v grep | head -5; ls -l reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description" … [99 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:08:16 EST
+ "paires": 1264,
+ "terminateur": true
+}
+end 2026-12-18 18:07:50 UTC
+total 554648
+-rw-r--r--. 1 stephane stephane       417 18 déc 13:07 eval_base_q28_e80.log
+-rw-r--r--. 1 stephane stephane       980 18 déc 13:07 train_meta.json
+-rw-r--r--. 1 stephane stephane      1239 18 déc 13:07 train.log
+-rw-r--r--. 1 stephane stephane 567786306 18 déc 13:07 q28-diacritiques-ile.pt
+-rw-r--r--. 1 stephane stephane     10039 18 déc 13:06 manifeste.json
+-rw-r--r--. 1 stephane stephane      5595 18 déc 13:06 preregistrement.md
+-rw-r--r--. 1 stephane stephane     38666 18 déc 13:06 corpus_train_accentue_ajoute.jsonl
+-rw-r--r--. 1 stephane stephane     96180 18 déc 13:06 corpus_train_augmente.jsonl
+1994834       00:21  0.8 /home/stephane/gpu-env/bin/python tools/n4_diacritiques2.py --etape evaluer --sortie-dir work/n4-diacritiques2
+1994841       00:21  121 /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/q28.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --sortie /home/stephane/Data13TB/stephane/Git
+… [71 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du verdict N4.16
+
+- **bash** `{"command": "sleep 30; date; ls -lt work/n4-diacritiques2 | head -12; ls -l reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep -E 'n4_diacritiques2|eval_split' | grep -v grep | head -4", "description": "Wait for N4.16 evaluation result", "workdir": "/home/stephan … [36 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:08:49 EST
+total 554728
+-rw-r--r--. 1 stephane stephane     20971 18 déc 13:08 synthese.json
+-rw-r--r--. 1 stephane stephane       650 18 déc 13:08 eval_q28-diacritiques-ile.log
+-rw-r--r--. 1 stephane stephane     36257 18 déc 13:08 eval_q28-diacritiques-ile.json
+-rw-r--r--. 1 stephane stephane       491 18 déc 13:08 eval_base_q28_e80.log
+-rw-r--r--. 1 stephane stephane     14166 18 déc 13:08 eval_base_q28_e80.json
+-rw-r--r--. 1 stephane stephane       980 18 déc 13:07 train_meta.json
+-rw-r--r--. 1 stephane stephane      1239 18 déc 13:07 train.log
+-rw-r--r--. 1 stephane stephane 567786306 18 déc 13:07 q28-diacritiques-ile.pt
+-rw-r--r--. 1 stephane stephane     10039 18 déc 13:06 manifeste.json
+-rw-r--r--. 1 stephane stephane      5595 18 déc 13:06 preregistrement.md
+-rw-r--r--. 1 stephane stephane     38666 18 déc 13:06 corpus_train_accentue_ajoute.jsonl
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du résultat N4.16
+
+- **bash** `{"command": "cat work/n4-diacritiques2/eval_q28-diacritiques-ile.log 2>/dev/null; echo '---'; cat work/n4-diacritiques2/eval_base_q28_e80.log 2>/dev/null", "description": "Read N4.16 evaluation logs", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+start 2026-12-18 18:08:25 UTC
+commande: /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques2/q28-diacritiques-ile.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --jeu tenus_deux_casses=work/n4-couverture/eval_tenus_deux_casses.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques2/eval_q28-diacritiques-ile.json
+[tenus_canonique] préfixe 76/80 · exact 76/80
+[tenus_deux_casses] préfixe 154/160 · exact 154/160
+end 2026-12-18 18:08:49 UTC
+---
+start 2026-12-18 18:07:55 UTC
+commande: /home/stephane/gpu-env/bin/python /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-sft-142m/eval_split.py --modele /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/q28.pt --device cuda --jeu tenus_canonique=work/n4-couverture/eval_tenus_canonique.jsonl --sortie /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/n4-diacritiques2/eval_base_q28_e80.json
+[tenus_canonique] préfixe 0/80 · exact 0/80
+end 2026-12-18 18:08:25 UTC
+  ```
+
+### 🤖 Assistant
+
+⏵ Exploration rapide d'une dernière piste B13 en attendant N4.16
+
+- **bash** `{"command": "ls reports/ | grep -i 'lien\\|anaphore\\|T132\\|b13' | head -20; echo '---'; grep -rn \"T132\\|T133\\|2/5\" reports/rapport-*b13* reports/rapport-pensee*.md 2>/dev/null | head -20; echo '---'; grep -n \"t132_lien_auto\\|t133_lien_auto_fixe\" -A25 tools/pensee/autotest.py | head -60", "d … [126 caractères tronqués]`
+
+  ```
+b13-porte-134.json
+b13-porte-138.json
+b13-porte-140.json
+lien-coupe.json
+mac-client-vide.json
+pensee-anaphore-103.json
+pensee-anaphore-68.json
+pensee-anaphore-bilan.json
+pensee-anaphore-chaines.json
+pensee-anaphore-corrige.json
+pensee-anaphore-cv-graines.json
+pensee-anaphore-cv.json
+pensee-anaphore-hybride.json
+pensee-anaphore.json
+pensee-anaphore-kappa.json
+pensee-anaphore-limite.json
+pensee-anaphore-meta.json
+pensee-anaphore-objets.json
+pensee-anaphore-pieges.json
+pensee-anaphore-pondere.json
+---
+reports/rapport-b13-porte-134.md:5:> (T111, T113–T115 ; l'ancien `3b68143` les passe, **138/140**) et **2** (T132/T133) d'un
+reports/rapport-b13-porte-134.md:6:> **test périmé** : `fidelite_lien_auto` rend **2/5** sur l'arbre exact du commit `702b368c`
+reports/rapport-b13-porte-134.md:18:(segmentation/hybride) et T132, T133 (lien anaphorique). L'hypothèse initiale — « six rouges
+reports/rapport-b13-porte-134.md:31:  `data/`) rend le même 2/5 — `data/` n'est pas la variable.
+reports/rapport-b13-porte-134.md:35:| arbre | sous-module | anaphora T132/T133 | 4 tests S | porte |
+reports/rapport-b13-porte-134.md:37:| `702b368c` | `3b68143` | **2/5** | passent | **138/140** (inféré) |
+reports/ra
+… [4950 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du rapport N4.16
+
+- **bash** `{"command": "date; ls -l --time-style=long-iso reports/rapport-n4-16-diacritiques-ile.md reports/resultats-n4-16-diacritiques-ile.json 2>/dev/null; sed -n '1,16p' reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description": "Wait and read N4.16 report", "workdir": "/home/stephane/Data13TB/ … [25 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:09:05 EST
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la finalisation N4.16
+
+- **bash** `{"command": "sleep 20; date; ls -l --time-style=long-iso reports/rapport-n4-16-diacritiques-ile.md reports/resultats-n4-16-diacritiques-ile.json 2>/dev/null; ls -lt work/n4-diacritiques2 | head -8", "description": "Wait for N4.16 report/JSON", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtri … [5 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:09:29 EST
+-rw-r--r--. 1 stephane stephane 20388 2026-12-18 13:09 reports/resultats-n4-16-diacritiques-ile.json
+total 554732
+-rw-r--r--. 1 stephane stephane        98 18 déc 13:09 tests.log
+-rw-r--r--. 1 stephane stephane     20971 18 déc 13:08 synthese.json
+-rw-r--r--. 1 stephane stephane       650 18 déc 13:08 eval_q28-diacritiques-ile.log
+-rw-r--r--. 1 stephane stephane     36257 18 déc 13:08 eval_q28-diacritiques-ile.json
+-rw-r--r--. 1 stephane stephane       491 18 déc 13:08 eval_base_q28_e80.log
+-rw-r--r--. 1 stephane stephane     14166 18 déc 13:08 eval_base_q28_e80.json
+-rw-r--r--. 1 stephane stephane       980 18 déc 13:07 train_meta.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N4.16
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null; cat work/n4-diacritiques2/tests.log 2>/dev/null; sed -n '1,12p' reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description": "Wait and read N4.16 report", "workdir": "/home/steph … [38 caractères tronqués]`
+
+  ```
+ven 18 déc 2026 13:09:48 EST
+.......                                                                  [100%]
+7 passed in 3.48s
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du rapport N4.16 et clôture du sous-agent
+
+- **bash** `{"command": "sleep 15; date; ls -l --time-style=long-iso reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null; head -12 reports/rapport-n4-16-diacritiques-ile.md 2>/dev/null", "description": "Wait for N4.16 report", "workdir": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet"}`
+
+  ```
+ven 18 déc 2026 13:10:09 EST
+-rw-------. 1 stephane stephane 7957 2026-12-18 13:09 reports/rapport-n4-16-diacritiques-ile.md
+# N4.16 — 30 mots accentués variés dont `î` ajoutés au train N4.11 : 76/80 exact (95,00 %), négatif nommé vs N4.13
+> **Chiffre** : 76/80 exact (95,00 %) et préfixe 76/80 sur E80 ; E160 154/160 exact (96,25 %) préfixe 154/160 ; porte ≥ 80 % atteinte mais **baisse de 2 items vs N4.13 (78/80)** ; N4.11 73/80.
+> **Mesure** : `CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques2/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques2/q28-diacritiques-ile.pt` puis `work/n4-sft-142m/eval_split.py --device cuda` (greedy 32 octets, arrêt sur `\n`) sur E80 et E160.
+> **Dispositif** : 30 mots accentués pré-enregistrés couvrant é/è/ê/à/â/ç/ù/ô/î (dont exactement 3 avec `î` : entraînement, chaîne, entraîné ; exception documentée `où` len 2, seul mot à `ù`), hors 49 vus N4.11 + 30 mots N4.13 + 10 tenus et hors sous-chaînes ; 784 paires N4.11 + 8 règles × 30 × 2 casses = 480 paires = **1264 paires** (volume N4.13 identique ; variante +3 formes par 
+… [1530 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration de N4.16 (négatif vs N4.13) dans les documents
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib\ndef rep(path,pairs):\n p=pathlib.Path(path); t=p.read_text(); o=t\n for a,b in pairs:\n  if a not in t: print('MISS',path,a[:70])\n  t=t.replace(a,b)\n if t!=o: p.write_text(t)\n# N4 fiche\np=pathlib.Path('docs/pilotage/backlog/N4-usage-sft.md'); t=p.re … [3766 caractères tronqués]`
+
+  ```
+en-cours · 1792 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+2798 reports/README.md
+  ```
+
+### 👤 Utilisateur
+
+Agent 43dfce04-2a40-42f9-a4d6-febe5840ee03 sent a message: 
+N4.16 terminé (sous-agent, aucun commit, aucun fichier existant modifié). Verdict pré-enregistré : NEGATIF_N4_16_BAISSE — E80 76/80 exact (95,00 %), porte ≥80 % atteinte mais baisse de 2 items vs N4.13 78/80 ; E160 154/160 (96,25 %) vs N4.13 153/160 ; base q28 0/80 ; fuite 0 (tenus absents train/base ; 30 mots sélectionnés absents base/E80/E160). Dispositif : 30 mots accentués couvrant é/è/ê/à/â/ç/ù/ô/î avec 3 mots à î (entraînement, chaîne, entraîné), exception pré-enregistrée « où » len 2 seul mot à ù, hors vus N4.11 + 30 mots N4.13 + tenus et sous-chaînes ; 784 + 480 = 1264 paires (volume N4.13 ; variante +90=1354 documentée non exécutée), même protocole exact que N4.13 (800 pas, lot 4, lr 1e-4, terminateur, seed torch 1 / random 0, GPU 1). Pré-enregistrement 18:06:43 UTC sha256 2f411cdc..., entraînement 18:06:52→18:07:50 UTC, sha vérifié avant train. Échecs E80 : maj île→ÊLE, min FORÊT→forrêT, min ÎLE→ÎLE, crochets île→[Île]. Fichiers créés : tools/n4_diacritiques2.py, tools/tests/test_n4_diacritiques2.py (7 tests verts), reports/rapport-n4-16-diacritiques-ile.md, reports/resultats-n4-16-diacritiques-ile.json (strict OK), work/n4-diacritiques2/. Limites : 1 seed, E80 80 paires, sélection orientée î = sur-ajustement. Ligne en-cours suggérée (≤60 mots) : « N4.16 diacritiques île : NEGATIF_N4_16_BAISSE, E80 76/80 (95 %) vs N4.13 78/80, E160 154/160, base 0/80, fuite 0 ; 3 mots î, 1264 paires, 1 seed ; prochaine : variante 1354 ou multi-seed dédiée. » NB : git diff montre reports/rapport-n6-7-ocr-brut.md modifié par un autre acteur, pas par moi.
+
+### 👤 Utilisateur
+
+Background subagent 43dfce04-2a40-42f9-a4d6-febe5840ee03 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ 1. fait — N4.16 76/80 exact E80 (95,00 %), E160 154/160 (96,25 %), base 0/80, fuite 0 ; verdict pré-enregistré NEGATIF_N4_16_BAISSE (porte ≥80 % atteinte mais baisse de 2 items vs N4.13 78/80).
+2. fichiers — tools/n4_diacritiques2.py, tools/tests/test_n4_diacritiques2.py, reports/rapport-n4-16-diacritiques-ile.md, reports/resultats-n4-16-diacritiques-ile.json, work/n4-diacritiques2/ (aucun existant modifié).
+3. mesure — CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/sft_natif.py --init work/nuit-26-11/q28.pt --data work/n4-diacritiques2/corpus_train_augmente.jsonl --pas 800 --lot 4 --lr 1e-4 --device cuda --terminateur --sortie work/n4-diacritiques2/q28-diacritiques-ile.pt puis work/n4-sft-142m/eval_split.py --device cuda → E80 76/80, E160 154/160, 7 tests pytest verts, JSON strict OK.
+4. contrôle négatif — base q28 non entraînée 0/80 exact ; fuite 0 : tenus absents train augmenté/base N4.11, 30 mots sélectionnés absents base/E80/E160.
+5. ce qui pourrait le rendre faux — un seul seed (torch 1/random 0), un seul couple lot/lr, un seul run, E80 = 80 paires (1 item = 1,25 point), sélection orientée î et accents requis = risque de sur-ajustement ; 4 échecs E80 dont maj/min/crochets île et min FORÊT.
+6. limites — non testé : multi-seed, autres hyperparamètres, variante +90 paires = 1354 documentée non exécutée, généralisation zéro-shot, autres jeux.
+7. prochaine action — ne pas requalifier ; tester séparément la variante 1354 paires ou un multi-seed dédié pré-enregistré.
+8. diff d'état — en-cours (suggéré, non édité) : « N4.16 diacritiques île : NEGATIF_N4_16_BAISSE, E80 76/80 (95 %) vs N4.13 78/80, E160 154/160, base 0/80, fuite 0 ; 3 mots î, 1264 paires, 1 seed ; prochaine : variante 1354 ou multi-seed dédiée. »
+9. commit — aucun.
+10. blocage — aucun.
+
+### 🤖 Assistant
+
+⏵ Validation et commit de N4.16 avant la passe complète
+
+- **bash** `{"command": "set +e\npython3 -m pytest tools/tests/test_n4_diacritiques2.py -q 2>&1 | tail -4; echo \"n416:${PIPESTATUS[0]}\"\npython3 tools/index_reports.py 2>&1 | tail -2\npython3 tools/revue_documentation.py 2>&1 | tail -5", "description": "Test N4.16, regenerate index and check counts", "workdir … [53 caractères tronqués]`
+
+  ```
+.......                                                                  [100%]
+7 passed in 3.50s
+n416:0
+  1161 fiches → reports/INDEX.md
+  revue de documentation · 1164 fiche(s) · 1642 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 1163 fichiers, le disque en a 1164
+     · compteurs : en-cours.md dit 1641 JSON, le disque en a 1642
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour des compteurs et commit de la vague 8 (N4.16)
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"| fichiers / JSON de résultats | **1163** / **1641** | `reports/*.md` / `reports/*.json` |\",\n            \"| fichiers / JSON de résultats | **1164** / **1642** | `reports/* … [1527 caractères tronqués]`
+
+  ```
+en-cours · 1838 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 1164 fiche(s) · 1642 JSON · 162 doc(s) · 113 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 2462 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 6761 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 64 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-18)
+     · 73 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  journal · 76 jour(s) · 469 session(s) · 4841 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sourc
+… [110 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la vague 8 (N4.16 + état à 1 164 fiches)
+
+- **bash** `{"command": "git add docs reports tools && python3 tools/verifie_etat_a_jour.py --index && git commit -m \"Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON\" | tail -5; echo \"RC:${PIPESTATUS[0]}\"", "description": "Commit wave8  … [71 caractères tronqués]`

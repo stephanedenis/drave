@@ -208,12 +208,12 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | 2 | 33 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
-| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 3.6 h | 2 | 584 | 9 | 7 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
+| `40e0ebff` | Vérification état projet vision roadmap | 2026-12-18 09:23 | 3.8 h | 2 | 606 | 9 | 8 | [rapport](sessions/40e0ebff-e131-4bc9-8561-8c483e28d8b8/rapport.md) |
 | `412fbc00` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:13 | 0.1 h | 1 | 11 | 0 | 0 | [rapport](sessions/412fbc00-0c63-45a4-80a8-224bc199174a/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
 | `4236535e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | 1 | 25 | 0 | 0 | [rapport](sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) |
 | `425aee4a` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 11:24 | 0.2 h | 1 | 59 | 3 | 0 | [rapport](sessions/425aee4a-285a-40d5-b8f4-5cf6bdc334a7/rapport.md) |
-| `43dfce04` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:01 | 0.0 h | 1 | 20 | 0 | 0 | [rapport](sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) |
+| `43dfce04` | Dépôt : /home/stephane/Data13TB/stepha | 2026-12-18 13:01 | 0.1 h | 1 | 53 | 3 | 0 | [rapport](sessions/43dfce04-2a40-42f9-a4d6-febe5840ee03/rapport.md) |
 | `4558394f` | Dépôt /home/stephane/Data13TB/stephane | 2026-12-16 14:14 | 0.1 h | 1 | 13 | 1 | 0 | [rapport](sessions/4558394f-6c97-48e9-97cc-4f4b80fbfd92/rapport.md) |
 | `4586c3b7` | Stratégies DRave natif sur FPGA | 2026-11-24 19:12 | 0.7 h | 1 | 138 | 1 | 2 | [rapport](sessions/4586c3b7-b963-4483-8177-54150a075c38/rapport.md) |
 | `466fc2ad` | Dépôt /home/stephane/Data13TB/stephane | 2026-11-26 18:07 | 0.3 h | 1 | 60 | 2 | 0 | [rapport](sessions/466fc2ad-b8da-4c43-9f38-97f2602b1f72/rapport.md) |

@@ -1,5 +1,7 @@
 # OCR brut de l'échantillon N6.7 — 3 documents fra, 9 pages (limite « texte brut non stocké »)
 
+> **Mise à jour 18/12** : la campagne des 76 contenus uniques a été lancée ensuite — **75/76** `.txt` stockés, 1 refus `OCR_VIDE` diagnostiqué PDF vectoriel sans texte ; voir [campagne](rapport-n6-7-ocr-brut-campagne.md), [pont brut](rapport-n6-7-pont-campagne-brut.md) et [diagnostic](rapport-n6-7-ocr-vide-diagnostic.md).
+
 > **Statut** : ✅ **mesuré le 2026-12-18** — **échantillon** de 3 documents `fra` ≤ 5 pages (9 pages OCRisées) sur les 186 documents / 76 contenus uniques de la campagne ; campagne **non lancée**.
 > **Chiffre** : 3/3 succès, 0 refus, **13 010 caractères**, **13 458 octets**, **9 pages**, **87,865 s** au total (1,214 s ; 11,099 s ; 75,550 s) ; rejeu `00ef43742237f5ce` : sha256 identique `98250e35…` (1,209 s).
 > **Mesure** : `python3 tools/ocr_brut.py --echantillon 3` → `termine: 3 ok, 0 refus, duree_totale_s=87.865` ; sélection : 92 documents fra uniques 1..5 pages, tri par id croissant, 3 premiers = `00ef43742237f5ce` (1 p., f202028024_Radar_de_positionnement_facilitation_visuelle.png.pdf), `01ddd1cb88a1ef00` (4 p., 001.0 Plans annotes - Inconnu(e).pdf), `045fff6a8cfbf10d` (4 p., 004.0 Inconnu(e) 2022, DiagSamCD Douglas - Inconnu(e).pdf) ; chemins complets dans le manifeste.

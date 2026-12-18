@@ -7,14 +7,14 @@
 | Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-18 09:23 |
-| Durée | 3.6 h |
+| Durée | 3.8 h |
 | Tours | 2 |
-| Messages | 515 |
-| Appels d'outils | 584 |
+| Messages | 539 |
+| Appels d'outils | 606 |
 | Fichiers touchés | 9 |
-| Commandes | 481 |
+| Commandes | 502 |
 | Sous-agents | 26 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -77,7 +77,7 @@
 
 ### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
 
-*532 appels d'outils.* Actions notables :
+*554 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check current time and session status
@@ -93,11 +93,11 @@
 - bash — Inspect SVG generators for decision and backlog diagrams
 - bash — Read documentation review navigation checks
 - bash — List backlog graph tables and frontier items
-- … et 443 autres
+- … et 462 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit des corrections résiduelles
+⏵ Attente de la fin du commit vague 8
 
 ## 3. Travail accompli
 
@@ -186,7 +186,7 @@
 - **T1** Inspect vision gate contents and duration
 - **T1** Check running vision gate process
 - **T1** Run quick state, sessions and document gates
-- … et 441 autres
+- … et 462 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -314,7 +314,7 @@
 
 ## 5. Erreurs rencontrées
 
-18 sorties en erreur ou divergentes. Les premières :
+25 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : M docs/pilotage/backlog/dependances.md  M docs/pilotage/en-cours.md  M docs/pilotage/manques.md  M docs/pilotage/roadmap-n-natif.md  M journal/README.md  M journal/sessions/40e0ebff-e131-4bc9-8561-8c4
@@ -341,4 +341,5 @@
 - Vague 6 — N1 sous-chaînes négatif (8/61), A6.2 int4 robustesse EN2 négative (0/2), état 1 771 mots, 1 162 fiches / 1 640 JSON" | tail -6; echo "RC:${PIPESTATUS[
 - Vague 7 — audit final docs (AGENTS/backlog/README), A6.2 int4 graine réelle 3/3 ; 1 163 fiches / 1 641 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 - Audit docs 18/12 — corrections résiduelles (renvois en-cours, roadmap A/B/N, manques, natif-plan, R21, références)" | tail -5; echo "RC:${PIPESTATUS[0]}"
+- Vague 8 — N4.16 diacritiques île 76/80 négatif vs N4.13, note campagne OCR, état 1 838 mots ; 1 164 fiches / 1 642 JSON" | tail -5; echo "RC:${PIPESTATUS[0]}"
 

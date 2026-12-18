@@ -43,7 +43,7 @@
   [v4](../../reports/palier1-critere-v4.md)).
 - **N4** : split par donnée à 8 règles couvertes **73/80 exact (91,25 %)** (N4.11 ; robuste :
   34 M 66/80, 1 200 pas 70/80, N4.12 ; 5 seeds moyenne **75,00/80 ± 2,55**, N4.15) ; mais **règle inédite zéro-shot 0/20 / 0/98** (N4.10) et
-  N4.13 a corrigé 5/7 échecs accentués (reste 2 sur `île`) ; **N4.6** 0/4 tenus hors échantillon.
+  N4.13 a corrigé 5/7 échecs accentués (reste 2 sur `île`) ; N4.16 (sélection avec `î`) 76/80 < 78/80 (négatif) ; **N4.6** 0/4 tenus hors échantillon.
 - **N6.6f** : preuve Python+Rust 42/42 faite ; v14 **non intégré** — pièces 1–4 mesurées
   (checkpoint MLP torch sérialisé/rejoué, sous le lexique 0,0209 vs 0,0262 ; adaptateur fins-de-mots
   150 vs 146 tokens, 4 en trop, 1,351 % ; calibration couverture 0,8053, inconnu 0,1947 ;

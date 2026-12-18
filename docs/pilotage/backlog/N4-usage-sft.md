@@ -30,7 +30,7 @@ Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/2
 
 ## Prochaine action
 
-Prochaine action : **R31** (restitution) ou autre corpus ; N4.11–15 ont mesuré la couverture par donnée (**73/80**), la robustesse (34 M 66/80, 1 200 pas 70/80, 5 seeds 75,00 ± 2,55) et les diacritiques (**78/80**, `î` en échec) ; ne pas lire comme un transfert de règle inédite (zéro-shot 0/98).
+Prochaine action : **R31** (restitution) ou autre corpus ; N4.11–15 ont mesuré la couverture par donnée (**73/80**), la robustesse (34 M 66/80, 1 200 pas 70/80, 5 seeds 75,00 ± 2,55) et les diacritiques (**78/80**, `î` en échec) ; **N4.16** (30 mots accentués incluant `î`) : **76/80** (E160 154/160), **négatif nommé** vs 78/80 (baisse de 2, pré-enregistré) ; ne pas lire comme un transfert de règle inédite (zéro-shot 0/98).
 
 ## Voir aussi
 

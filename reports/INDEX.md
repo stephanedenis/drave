@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1160 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1161 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -580,6 +580,7 @@
 | [rapport-n4-13-diacritiques.md](rapport-n4-13-diacritiques.md) | N4.13 — 30 mots accentués ajoutés au train N4.11 : 78/80 exact (97,50 %) sur E80 |
 | [rapport-n4-14-seed2.md](rapport-n4-14-seed2.md) | N4.14 — Stabilité au second seed (seed=2) du train N4.13 |
 | [rapport-n4-15-multiseed.md](rapport-n4-15-multiseed.md) | N4.15 — Stabilité multi-seed (5 seeds) de N4.13/N4.14 |
+| [rapport-n4-16-diacritiques-ile.md](rapport-n4-16-diacritiques-ile.md) | N4.16 — 30 mots accentués variés dont `î` ajoutés au train N4.11 : 76/80 exact (95,00 %), négatif nommé vs N4.13 |
 | [rapport-n4-9-regles-analogues.md](rapport-n4-9-regles-analogues.md) | N4.9 — règles analogues : **9/20 exact sur règles inédites** (0/10 crochets, 9/10 trois_fois) contre 0/20 avant ; N4.10 analogie de casse : **0/20** (négatif) |
 | [rapport-n4-9-terminateur.md](rapport-n4-9-terminateur.md) | N4.9 — l'arrêt s'apprend : jeton de fin `\n` → **exact 35/40** au 142 M q28 (0/40 sans), 28/40 au 34 M ; les règles inédites restent 0/20 |
 | [rapport-n4-consignes-142m.md](rapport-n4-consignes-142m.md) | N4.9 — consignes courtes : 35/40 sur mots tenus au 142 M q28, mais un 34 M pré-entraîné en fait 27–31/40 — le 0/40 de N4.8 venait de l'init (absente) |
