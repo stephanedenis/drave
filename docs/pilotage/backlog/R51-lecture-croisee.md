@@ -54,5 +54,5 @@ La lecture réelle compare des sources. Il faut un index, un retrieval, une prov
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r5--la-lecture-croisée-et-le-multilingue)
+- [Programme R](../roadmap-r-lecteur.md#r5--la-lecture-croisée-et-le-multilingue)
 - [Analyse, § 4](../../theorie/lecture-rapide.md#4-les-14-techniques-et-leur-état)

@@ -54,5 +54,5 @@ Sans gist, le modèle ne comprend pas un document en plusieurs sections. N5 est 
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r2--la-mémoire)
+- [Programme R](../roadmap-r-lecteur.md#r2--la-mémoire)
 - [Analyse, § 5.4](../../theorie/lecture-rapide.md#54-la-mémoire-de-travail-et-épisodique-l4)

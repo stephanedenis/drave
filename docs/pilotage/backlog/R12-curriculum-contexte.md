@@ -54,5 +54,5 @@ Les essais 130, 136, 160 et 256 sont tous négatifs ; le point 129 est isolé. A
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r1--la-fenêtre-native)
-- [N, leçon 1](../roadmap.md#programme-n--le-natif-drvm-drave-n0-distillation)
+- [Programme R](../roadmap-r-lecteur.md#r1--la-fenêtre-native)
+- [N, leçon 1](../roadmap-n-natif.md#programme-n--le-natif-drvm-drave-n0-distillation)

@@ -40,7 +40,8 @@ de fichier séparé.
   doublon.
 
 > **L'échelle et la largeur.** Un Gantt (jours/semaines) va dans la
-> [roadmap](../pilotage/roadmap.md#le-gantt-indicatif) ; [en-cours](../pilotage/en-cours.md) se pilote à
+> [roadmap](../pilotage/roadmap.md) (le Gantt historique 25/11 est dans
+> [`l'archive`](../archive/roadmap-gantt-2026-11-25.md)) ; [en-cours](../pilotage/en-cours.md) se pilote à
 > l'heure et n'a pas d'axe de temps : un diagramme d'états ou un WBS sans date y est plus juste. Un
 > diagramme large (1 500–2 000 px) est normal — les écrans sont en 4K.
 

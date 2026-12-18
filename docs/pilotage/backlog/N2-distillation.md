@@ -50,5 +50,5 @@ pas déclenché de run 12 k pas), puis **R1.2 à 1 024** entraînée et **N4**.
 
 ## Voir aussi
 
-- [Programme N](../roadmap.md#programme-n--le-natif-drvm-drave-n0-distillation)
-- [Programme R, R1](../roadmap.md#r1--la-fenêtre-native)
+- [Programme N](../roadmap-n-natif.md#programme-n--le-natif-drvm-drave-n0-distillation)
+- [Programme R, R1](../roadmap-r-lecteur.md#r1--la-fenêtre-native)

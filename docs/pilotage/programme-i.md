@@ -1,9 +1,10 @@
 # Le programme I — les interactions, les formats et les actions
 
 > **Charte de programme.** Ce document dit ce qu'est **I**, pourquoi il existe, ses phases I0–I5,
-> ses lois, ses dépendances et sa prochaine action. **État au 2026-12-17 : I01–I12 clos ou
-> mesurés — I09 clos par le négatif (`drave-n0` MLP numpy entraîné ; `torch` absent pour une
-> tête DRVM) ; I12 clos (FUSE noyau, OntoWave-vue, comptes, mTLS/CRL, file, verrou).**
+> ses lois, ses dépendances et sa prochaine action. **État au 2026-12-18 : I01–I13 mesurés/clos —
+> I09 clos par le négatif (le classique reste) ; I12 clos (FUSE noyau, OntoWave-vue, comptes,
+> mTLS/CRL, file, verrou) ; I13 Interlingua mesuré (6 chantiers, vagues 1–10, 713 tests, porte
+> 128 tests).**
 > La théorie est [`interactions-modules.md`](../theorie/interactions-modules.md), le plan détaillé
 > [`plan-interactions.md`](plan-interactions.md), les contrats
 > [`backlog/index.md`](backlog/index.md) § programme I, l'ordre dans
@@ -64,7 +65,7 @@ Les bloquants détaillés et ce qui les lève sont dans
 | **I2 — le socle Panini-FS** | un registre d'objets neutres, un dictionnaire versionné et la boucle patch → candidat → module fonctionnent-ils, avec fidélité, déterminisme et traçabilité ? | I06 socle neutre · I08 promotion/versions | ✅ **clos (16/12)** : I06 et I08 mesurés |
 | **I3 — le natif multi-surfaces** | le modèle natif bat-il le classique **sur son domaine**, sur la même RSN, pour un format et une action donnés ? | I09 ports natifs et A/B | ✅ **clos (17/12, négatif écrit)** : `drave-n0` MLP numpy entraîné ; N1/N2 égalité 1,0, N3 0,1667 vs minimax 1,0 ; A/B DRVM réel négatif ; tête hors DRVM, `torch` absent |
 | **I4 — les adaptateurs lourds** | FUSE, OntoWave, exposition réseau et multi-utilisateur — seulement si un usage mesuré les réclame | I12 adaptateurs lourds | ✅ **clos (17/12)** : FUSE noyau réel, OntoWave-vue, adaptateurs fichiers, comptes/admin, verrou sessions, file durable, mTLS/CRL, parcours intégral |
-| **I5 — l'interlingua sémantique** | un sens neutre Panini-FS/RSN typé, N surfaces, N modules contractuels, vérification et corpus — sans compression comme finalité | I13 interlingua sémantique | ✅ **mesurée (17/12)** : 6 chantiers, vagues 1–9 livrées, 701 tests, porte `porte-interlingua` 124 tests ; limites nommées (gold humain T15/B13, ACME, HSM) |
+| **I5 — l'interlingua sémantique** | un sens neutre Panini-FS/RSN typé, N surfaces, N modules contractuels, vérification et corpus — sans compression comme finalité | I13 interlingua sémantique | ✅ **mesurée (17–18/12)** : 6 chantiers, vagues 1–10 livrées, 713 tests, porte `porte-interlingua` 128 tests ; limites nommées (gold humain T15/B13, ACME/HSM, A6.2 ÷10/30B, décodeur hybride non full neural, tête DRVM hors Rust) |
 
 **Ordre arrêté** : I01 et I02 d'abord (parallèles, sans dépendance), puis I03 et I10 ; I05, I06,
 I07 ensuite ; I08 ; I09 ; I12 en dernier.
@@ -106,22 +107,22 @@ I07 ensuite ; I08 ; I09 ; I12 en dernier.
 
 ## 7. Prochaine action
 
-**I09 et I12 sont clos au 17/12** : `drave-n0` (MLP numpy entraîné) a été mesuré et le négatif
-est écrit (le classique reste) ; les adaptateurs lourds (fichiers, FUSE noyau, OntoWave-vue,
-file durable, comptes, mTLS/CRL, verrou sessions) sont livrés. Restent optionnels et nommés :
-une tête native **dans** DRVM quand `torch` + B13/T15 existeront, et ACME/certificats publics
-pour TLS. Le guide d'usage de la console, de l'API et de l'UI est
-[`docs/produit/interactions.md`](../produit/interactions.md).
+**I01–I13 sont clos/mesurés au 18/12** : I09 (négatif écrit, le classique reste), I12
+(adaptateurs lourds : fichiers, FUSE noyau, OntoWave-vue, file durable, comptes, mTLS/CRL,
+verrou sessions) et I13 Interlingua (vagues 1–10, 713 tests, porte 128 tests, gold de référence
+non humain 1 014 items). Restent **optionnels et nommés** : une tête native **dans** DRVM
+(B13/T15), ACME/certificats publics pour TLS, décodeur full neural. Le guide d'usage de la
+console, de l'API et de l'UI est [`docs/produit/interactions.md`](../produit/interactions.md).
 
 ## Où lire la suite
 
 - **La théorie** : [`interactions-modules.md`](../theorie/interactions-modules.md).
 - **Le plan détaillé** : [`plan-interactions.md`](plan-interactions.md).
 - **Les contrats** : [`backlog/index.md`](backlog/index.md) § programme I.
-- **L'ordre** : [`roadmap.md`](roadmap.md) § Programme I.
+- **L'ordre** : [`roadmap.md`](roadmap.md) (index) et [`programme-i.md`](programme-i.md).
 - **L'écosystème** : [`ECOSYSTEME.md`](../../../Panini/ECOSYSTEME.md).
 
 
 ## Suite — Interlingua sémantique et modules natifs (17/12)
 
-Les 6 chantiers qui prolongent le Programme I (interlingua typé, contrats de modules, corpus/gold, modèle natif, Panini-FS hub, boucle de vérification) sont planifiés dans [`interlingua-6-chantiers.md`](interlingua-6-chantiers.md).
+Les 6 chantiers qui prolongent le Programme I (interlingua typé, contrats de modules, corpus/gold, modèle natif, Panini-FS hub, boucle de vérification) sont **mesurés** (vagues 1–10, 17–18/12) : plan [`interlingua-6-chantiers.md`](interlingua-6-chantiers.md), fiche [`backlog/I13-interlingua-semantique.md`](backlog/I13-interlingua-semantique.md), synthèse [`reports/rapport-interlingua-synthese.md`](../../reports/rapport-interlingua-synthese.md).

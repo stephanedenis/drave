@@ -77,7 +77,7 @@ suffit. S'il est bas, la question parle d'autre chose : il faut le modèle.
 
 ## Voir aussi
 
-- [Le programme R](../roadmap.md#programme-r--le-lecteur-la-nouvelle-cible)
+- [Le programme R](../roadmap-r-lecteur.md#programme-r--le-lecteur-la-nouvelle-cible)
 - [Le banc complet](../../../reports/rapport-r03-banc-complet.md) — le régime lexical.
 - [Le banc durci](../../../reports/rapport-r03-banc-durci.md) — le régime paraphrase.
 - [Le contrôleur](R02-controleur-lecture.md) — ce qui sélectionne les passages.

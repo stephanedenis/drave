@@ -32,5 +32,5 @@ Génération greedy 160 octets (12 cohérents), service Python/Rust, jeton 401/2
 
 ## Voir aussi
 
-- [Programme N](../roadmap.md#programme-n--le-natif-drvm-drave-n0-distillation)
-- [Programme R, R3](../roadmap.md#r3--la-restitution)
+- [Programme N](../roadmap-n-natif.md#programme-n--le-natif-drvm-drave-n0-distillation)
+- [Programme R, R3](../roadmap-r-lecteur.md#r3--la-restitution)

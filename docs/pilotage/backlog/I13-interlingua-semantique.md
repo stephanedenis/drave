@@ -4,7 +4,7 @@
 > **Ligne de roadmap** : I5.1 · **Fiches de résultat** : [`rapport-interlingua-synthese`](../../../reports/rapport-interlingua-synthese.md), [`entrée interlingua`](../../../reports/rapport-interlingua-modele.md), [`corpus`](../../../reports/rapport-interlingua-corpus.md), [`contrats`](../../../reports/rapport-interlingua-contrats.md), [`modèle natif`](../../../reports/rapport-interlingua-modele-natif.md), [`Panini hub`](../../../reports/rapport-interlingua-panini-hub.md), [`vérification`](../../../reports/rapport-interlingua-verification.md), [`parcours`](../../../reports/rapport-interlingua-parcours.md)
 > **Résumé** : Un sens neutre (Panini-FS/RSN typé), N surfaces, N modules contractuels vérifiés — formats, actions et interactions opérés sur l'interlingua sans compression comme finalité.
 > **Glossaire** : [RSN](../../theorie/glossaire/entrees/rsn-jeu.md) · [contrat](../../theorie/glossaire/entrees/contrat.md) · [rejeu](../../theorie/glossaire/entrees/rejeu.md)
-> **Plan** : [`../interlingua-6-chantiers.md`](../interlingua-6-chantiers.md) — 6 chantiers, 6 vagues livrées.
+> **Plan** : [`../interlingua-6-chantiers.md`](../interlingua-6-chantiers.md) — 6 chantiers, 10 vagues livrées (17–18/12).
 
 ## Le besoin
 
@@ -21,7 +21,7 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 |---|---|
 | **entrée** | objets neutres typés (type, corps, annotations multiples, dictionnaire, provenance), surfaces 6 formats, actions 12/3 capacités, traces d'interaction, requêtes neutres |
 | **sortie** | objets/annotations/versions, projections fidèles, verdicts qualifiés, journaux d'audit chaînés, rapports/JSON mesurés |
-| **coût** | CPU seul, numpy optionnel ; porte `porte-interlingua` ≈ 10 s ; 8 modules de tests ; pas de réseau/GPU |
+| **coût** | CPU seul, numpy/PyTorch optionnel ; porte `porte-interlingua` ≈ 44 s (128 tests) ; pas de réseau/GPU |
 | **trace** | preuves, refus nommés, empreintes, journal d'audit JSONL 0600 chaîné, rejeu déterministe |
 
 ## Ce qui est mesuré (vagues 1–6, 17/12)
@@ -64,8 +64,9 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 
 ## Ce qui pourrait le rendre faux
 
-- `torch`/B13-T15 absents : C4 est une régression softmax numpy sur corpus synthétique ; pas de
-  tête DRVM ni de gold humain ; le décodeur est symbolique (pas de générateur appris) ;
+- B13-T15/gold humain absents : C4 est entraîné sur corpus synthétique/jouet ; la tête DRVM
+  torch (parité 1,7e-5) n'est pas dans le binaire Rust ; le décodeur reste hybride gabarit+COPY
+  (non full neural) ; pas de générateur libre ;
 - corpus jouet : 3 classes, 3 sources, variantes dérivées du registre fermé ; 12 actions = 9
   labels sémantiques ; 5 familles ≠ 6 actes ; résultats 1,0 fragiles ;
 - pré/postconditions C2/C6 déclaratives (C2d exécutable en cours, pas de preuve formelle) ;
@@ -78,7 +79,8 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 1. ✅ vagues 1–6 : C1, C2, C3, C4, C5, C6 + parcours + porte + audit propriétés + corrections A1–A3 ;
 2. ✅ vague 7 : C6d HMAC/ancre externe (13 tests), C3d corpus réel 90 docs/540 surfaces (7 tests), C2d contrats exécutables 211 contrôles (10 tests) ; porte 93 tests ; backlog I13 créé ;
 3. ✅ vague 8 post-torch : PyTorch C4 CUDA (8 tests), tête DRVM torch (6 tests, parité 1,7e-5), décodeur appris (6 tests, négatif), signature Ed25519+rotation (15 tests) ; porte 115 tests ;
-4. ✅ vague 9 : gold de référence T15/B13 non humain (1 014 items, humain=false, protocole) + I13 mesurée ; porte 124 tests ; 701 tests interaction ; limites nommées : gold humain T15/B13, ACME, HSM/révocation, tête native dans le binaire DRVM, qualité du décodeur appris.
+4. ✅ vague 9 : gold de référence T15/B13 non humain (1 014 items, humain=false, protocole) + I13 mesurée ; porte 124 tests ; 701 tests interaction ; limites nommées : gold humain T15/B13, ACME, HSM/révocation, tête native dans le binaire DRVM, qualité du décodeur appris ;
+5. ✅ vague 10 (18/12) : A6.2 routage appris **÷2** vs top-2 / **÷8** vs dense (PPL 32,30 vs 35,99 ; **÷10 non atteint**, 30B non relancé) ; décodeur hybride gabarit+COPY **180/180** exact (libre 0/180, ablation 0,0 ; non full neural) ; DRVM renforcé **0,6296** vs NB 0,80 (négatif) ; **porte 128 tests**, 713 tests interaction ; limites : gold humain T15/B13, ACME/HSM, A6.2 ÷10/30B, décodeur hybride, tête DRVM hors Rust.
 
 ## Documents à écrire
 
@@ -88,6 +90,6 @@ compression et une **boucle de vérification** proposer→qualifier→exécuter�
 
 ## Voir aussi
 
-- [Programme I](../programme-i.md) · [Roadmap](../roadmap.md) · [Backlog](index.md)
+- [Programme I](../programme-i.md) · [Roadmap](../roadmap.md) · [Programme I dans la roadmap](../roadmap.md) · [Backlog](index.md)
 - [Contrat adaptateurs I12](../../implantation/adaptateurs-i12.md) · [Socle I06](I06-socle-semantique.md)
 - [Synthèse du 17/12](../../../reports/rapport-journee-17-12.md) · [Rapport A6.2 HC](../../../reports/rapport-a6.2-hc.md)

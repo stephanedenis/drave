@@ -66,5 +66,5 @@ et nom libre vérifiés (`x` module/fonction, `sous_total` signalé) ; le contr�
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r4--les-blocs-structurels)
+- [Programme R](../roadmap-r-lecteur.md#r4--les-blocs-structurels)
 - [Analyse, § 6](../../theorie/lecture-rapide.md#6-par-type-de-document)

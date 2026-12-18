@@ -79,5 +79,5 @@ Reste : les **scans réels de bout en bout** (un seul livre, référence = un au
 
 - [La fiche des scans](../../../reports/rapport-r44-scans.md) · [le pilote](../../../reports/rapport-r44-ocr-pilote.md) · [l'installeur](../../../tools/installer_ocr.sh) · [la porte](../../../tools/porte-ocr.sh) · [la porte des scans](../../../tools/porte-ocr-scans.sh)
 - [La spécification du bloc](../../implantation/encodeur-visuel.md)
-- [Programme R](../roadmap.md#r4--les-blocs-structurels)
+- [Programme R](../roadmap-r-lecteur.md#r4--les-blocs-structurels)
 - [Analyse, § 6](../../theorie/lecture-rapide.md#6-par-type-de-document)

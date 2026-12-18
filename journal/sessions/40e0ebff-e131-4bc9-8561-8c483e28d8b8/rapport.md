@@ -1,0 +1,295 @@
+# Session 40e0ebff — Vérification état projet vision roadmap
+
+> **Journaux :** [le jour](../../2026-12-18/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `40e0ebff-e131-4bc9-8561-8c483e28d8b8` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-18 09:23 |
+| Durée | 1.7 h |
+| Tours | 2 |
+| Messages | 53 |
+| Appels d'outils | 125 |
+| Fichiers touchés | 9 |
+| Commandes | 90 |
+| Sous-agents | 0 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Mettre à jour et simplifier/découper la documentation de pilotage de Drave pour qu'elle soit cohérente avec l'état mesuré (backlog, I13/vague 10, JTAG, portes, ordre du jour, schémas, manques), exécuter une passe de vérification complète, puis poursuivre en autonomie totale jusqu'à 17h des tâches me
+… [116 caractères tronqués]
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — vérifie l'état du projet vs vision et roadmap
+
+**Tour 2** — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au contexte avec un maximum d'efficacité. Asure-toi que tout est cohérent et à jour, puis enchaine avec des tâches en subagent (contextes légers) jusqu'à 17h en autonomie totale
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — vérifie l'état du projet vs vision et roadmap
+
+*52 appels d'outils.* Actions notables :
+
+- read
+- bash — Show working tree status and recent commits
+- bash — List tools and recent gate registries
+- bash — Check state freshness validator
+- bash — Check en-cours document validator
+- bash — Check journal validator
+- bash — Run documentation review
+- bash — Check document size budgets
+- bash — Validate SVG schemas
+- bash — Inspect latest gate registry results
+- bash — Count gate scripts and check sessions status
+- bash — Check key document word counts
+- bash — Parse gate registry format and outcomes
+- bash — Check dates and recent journal directories
+- … et 30 autres
+
+**Synthèse produite :**
+
+⏵ Vérification terminée : état, vision et roadmap confrontés
+
+**Verdict.** Le fond est cohérent avec la vision : le moteur tient ses cinq propriétés, les programmes sont mesurés avec leurs négatifs nommés, et les validateurs passent. En revanche, la documentation de pilotage a dérivé depuis les commits du 18/12 (I13/vague 10, backlog, JTAG, comptage des portes) : rien de bloquant pour la vision, mais plusieurs chiffres de `en-cours`/`roadmap` sont faux ou en retard.
+
+\## Ce qui est vérifié vert
+
+- Arbre propre, branche `s/v7` synchronisée avec `origin/s/v7` (`ce89e8c64`).
+- Validateurs verts : `verifie_etat_a_jour`, `verifie_en_cours` (1 851 mots), `verifie_journal`, `revue_documentation`, `taille_documents` (T0 3 976/4 000), `verifier_schemas`, `verifie_backlog`, `porte-tableaux` (2 434 fichiers, 6 663 liens), `porte-etat`, `porte-sessions`, `porte-document`, `verifie_exemples` (27/27).
+- Compteurs confirmés : **1 143 fiches / 1 620 JSON / 158 docs / 113 portes / 8 chapitres**.
+- Portes lancées à la demande : `porte-interlingua` **128 tests verts** (43,8 s) ; `porte-vision` verte, avec ce qu'elle dit ne pas vérifier (embedding non comparé, couches isolées non vérifiées, projecteur juste à 0,7139 %).
+- Dernière passe complète : **112 portes, 109 vertes, 3 rouges** — `indice` et `melange` tolérées, `sessions` rouge de circonstance corrigée puis rejouée verte. La **113ᵉ porte** (`porte-interlingua`, ajoutée après) est verte isolément mais n'a pas encore été incluse dans une passe complète.
+
+\## État vs vision
+
+| critère de la vision | état réel |
+|---|---|
+| Un bloc neuf se branche sans modifier le bus | **Tenu** : I01–I13 (formats, actions, interactions, socle Panini-FS, adaptateurs), blocs classiques R4.1–R4.3, preuve N6.6f Python+Rust 42/42 |
+| Bloc classique + neuronal coopèrent, l'A/B départage | **Tenu, avec négatifs écrits** : I09/I13 A/B négatifs, R0.4/R0.5 négatifs, pipeline R0.6 extractif par défaut, B13 hybride |
+| Substitution mesurée sur la même trace et les mêmes portes | **Tenu** : I05 substitution 18/18, N1/N2/N3, parité DRVM↔GGUF, listes/`dp4a` |
+| Rejeu identique + diff qui dit où ça diverge | **Tenu** : rejeu exact 0,00e0, trace v3, diff par couche, rejeu de preuve 42/42 |
+| Le coût suit l'activité, pas seulement la taille | **Partiel** : A6.2 flux 16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, 1,097 Go/jeton experts en RAM ; routage appris 18/12 **÷2 vs top-2** (÷8 vs dense), PPL 32,30 vs 35,99, mais **porte ÷10 non atteinte** et **30B no
+… [3815 caractères tronqués]
+
+### Tour 2 — met à jour les documents. n'hésites pas à simplifier et découper afin que ces documents soient facilement intégrables au … [175 caractères tronqués]
+
+*73 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check current time and session status
+- read
+- bash — Inspect DSH env and session plan model
+- bash — Read gate runner and gate method
+- bash — Read state validator and document budget tool
+- bash — List pilotage docs and word counts
+- bash — Inspect budget and navigation checks
+- bash — Read docs and pilotage navigation READMEs
+- bash — Inspect programme R chart structure
+- bash — Check two-entropy doc and links to roadmap/manques
+- bash — Inspect SVG generators for decision and backlog diagrams
+- bash — Read documentation review navigation checks
+- bash — List backlog graph tables and frontier items
+- … et 48 autres
+
+**Synthèse produite :**
+
+⏵ Attente de la fin du commit (hook pre-commit)
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-a-moteur.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-b-intelligence.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-n-natif.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap-r-lecteur.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/dependances.md` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/manques.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 1 | 0 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** Show working tree status and recent commits
+- **T1** List tools and recent gate registries
+- **T1** Check state freshness validator
+- **T1** Check en-cours document validator
+- **T1** Check journal validator
+- **T1** Run documentation review
+- **T1** Check document size budgets
+- **T1** Validate SVG schemas
+- **T1** Inspect latest gate registry results
+- **T1** Count gate scripts and check sessions status
+- **T1** Check key document word counts
+- **T1** Parse gate registry format and outcomes
+- **T1** Check dates and recent journal directories
+- **T1** Run backlog, tables and vision gates
+- **T1** Check gate count references across pilotage docs
+- **T1** Check interlingua gate history and run it
+- **T1** Read session closure for Programme I session
+- **T1** Read session closure for native/non-FPGA session
+- **T1** Cross-check I-phase and JTAG statements in docs
+- **T1** Check branch sync with origin
+- **T1** Find current JTAG status in reports
+- **T1** Check I13 status across plan documents
+- **T1** Check backlog counts and latest journal entries
+- **T1** Read latest journal entries
+- **T1** Search JTAG card counts across repo
+- **T1** Inspect backlog counts and dependency summary
+- **T1** Check gate pass references for new gate
+- **T1** Read A6.2 latest report and backlog fiche
+- **T1** Check dates and latest JTAG report
+- **T1** Read programme I chart and gate count mentions
+- **T1** Check report index coverage of latest sessions
+- **T1** Check I13 wave and test counts consistency
+- **T1** Confirm stale backlog and Panini counts
+- **T1** Inspect backlog verifier definition of frontier
+- **T1** Inspect closure commit stats and Interlingua mentions
+- **T1** Read Interlingua synthesis current numbers
+- **T1** Check freshness headers of key documents
+- **T1** Inspect vision gate contents and duration
+- **T1** Check running vision gate process
+- **T1** Run quick state, sessions and document gates
+- … et 50 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `[still running after 60000ms; moved to background job bash-1812]`
+- **T1** `[still running after 60000ms; moved to background job bash-1814]`
+- **T1** `- **A6.2 HC** : flux hyper-connexions V4.1 compté (1 638 400 val/jeton, 838,86 Mo/passe de 128,`
+- **T1** `- **N1 neural — gabarits** : q28 SFT surface → `RSN1`, 100 % aléatoire (1000/1000), 99,28 % lexical`
+- **T1** `(1382/1392), 5ᵉ gabarit 99,4 %, bout en bout 400/400, QA neural ~15 % vs N3 100 % (N2/N3`
+- **T1** `externes ; base 16k réel 12/61 (19,67 %) F1 0,474 ; **24k** réel 13/61 (21,31 %) F1 0,474 ;`
+- **T1** `**32k** réel 11/61 (18,03 %) **F1 0,5046** (seuil F1 franchi seul), littérature 32/300 (10,67 %)`
+- **T1** `F1 0,380, externe 33/500 (6,6 %) F1 0,354, gabarits 96–99 % ; littérature 1 000 : 62/1000`
+- **T1** `(6,2 %) F1 0,307. **Critère 50 % exact / F1 0,5 non atteint ; N1 classique reste défaut.**`
+- **T1** `N1 seuil 50 %/F1 0,5 ; N2 < 2,5 (manque 0,1835) ; palier 1 v4 ; N6.6f v14 ; N4.10 0/20 ; N6.7`
+- **T1** `docs/pilotage/roadmap.md:55:| **I — les interactions** | formats, actions, interaction, socle neutre (Panini-FS), interfaces console/API/UI | ✅ **I01–I12 mesurés/clos (17/12)** : formats 144/144 miroi`
+- **T1** `docs/pilotage/roadmap.md:79:   M0/M1 faits, **NIC installée (10/12, x8, 2 × 40G)** ; **G3 (PHY 40G)** puis le ring. **Listes** : clos — le pas décide, le format vit par le bus.`
+- **T1** `docs/pilotage/roadmap.md:402:| A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2`
+- **T1** `reports/rapport-ring-40g-phy.md:174:(Avalon-MM, 125 MHz), et un **VJTAG à IR 3 bits** dont la valeur sélectionne le registre à lire.`
+- **T1** `- **C3 corpus/gold** : 60 docs × 6 formats × 3 seeds = 1 080 surfaces, 5 folds disjoints,`
+- **T1** `**FUSE réel 102,1 ms / 4/4 objets**, `flock` `<socle>.panini.lock` 0600 (9 tests).`
+- **T1** `journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:3033:- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "| JTAG FT232H | **3/4** (port USB 2 HS) | OpenOCD `
+- **T1** `journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:3064:- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "| JTAG FT232H | **3/4** (port USB 2 HS) | OpenOCD `
+- **T1** `journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:3159:- **edit** `{"file_path": "docs/pilotage/backlog/A5.4-fpga.md", "new_string": "> **Statut** : en cours (licence 07/12 ; **NIC 2×40G`
+- **T1** `journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:3191:- **edit** `{"file_path": "docs/pilotage/en-cours.md", "new_string": "**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pr`
+- **T1** `journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md:3233:- **edit** `{"file_path": "docs/pilotage/en-cours.md", "new_string": "**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pr`
+- **T1** `**A6.2 mesuré** (25/11) : les 17,3 Go lus sont le **chargement** (257 Mio par couche + 1 480 Mio de base), pas les experts ([fiche](../../../reports/rapport-a6.2-residence.md)). A6.1 et A6.3 ont rendu`
+- **T1** `> 47,28 Mo), une politique linéaire apprise par bloc à partir de l'**état d'entrée`
+- **T1** `> du routeur + position** retrouve le routage oracle à **99,3 % (top-1)** et`
+- **T1** `> **99,6 % (recouvrement top-2)** ; au budget **k = 1 expert/jeton/bloc**, elle`
+- **T1** `| **1-3.2** | ❌ | `usb 1-3-port2: Cannot enable. Maybe the USB cable is bad?` (×4) ; `attempt power cycle` ; `unable to enumerate USB device` |`
+- **T1** `docs/pilotage/roadmap.md:54:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (`
+- **T1** `| **C3 corpus/gold** | [`corpus_interlingua.py`](../tools/interactions/corpus_interlingua.py) | 60 docs × 6 formats × 3 seeds = **1 080 surfaces**, 5 folds disjoints, fuite=0 ; chutes négatives 1,0 / `
+- **T1** `| **C5 Panini hub** | [`panini_hub.py`](../tools/interactions/panini_hub.py) | index 3 303 o reconstruit/vérifié, 6 requêtes [4,2,1,1,2,0], 24 projections 100 % fidèles, export 4 046→4 233 o (**non co`
+- **T1** `- **C5c Panini hub** : **FUSE réel** (montage 102,1 ms, 4/4 objets, 18 fichiers/4 142 o, fidélité`
+- **T1** `100 %, démontage rc=0 sans résidu, refus nommé `FUSE_INDISPONIBLE`) ; **persistance verrouillée**`
+- **T1** `processus × 3 annotations → 6/6 sans perte) ; tests 9 (0,58 s).`
+- **T1** `docs/pilotage/en-cours.md:3:**Mis à jour : 2026-12-18, 09 h 10 HNE (**N1 neural naturel 10×** 13/61 exact 21,31 %, F1 0,474 ; **N4.9** inédites 9/20 ; **N2** porte 2,6835 re-pinnée, palier 1 v4 non va`
+- **T1** `# indépendante** (`transformers`) qui dit que la tour **ne concorde pas encore** (55 à 79 % d'écart`
+- **T1** `# pour une quantification de ~1 % ; `reports/rapport-vision-qwen2vl.md`). Une porte qui exigerait`
+- **T1** `#   3. **les formes sont celles du modèle** (256 patchs × 1280 canaux, 64 jetons × 1536 après`
+- **T1** `# référence n'accepte que l'image **28 × 28** (celle sur laquelle elle a été validée, 5,4e-7) et ses`
+- **T1** `grep -q "v.patch_embd.weight : sortie 1280 · entrée 3 · noyau 14×14" "$T/banc.log" \`
+- **T1** `NORMES=$(grep -oE "tour : [0-9]+ couches × 256 patchs × [0-9]+ · \|sortie\| = [0-9.]+" "$T/banc.log" | tail -1)`
+- **T1** `✅ note dev f1 — F1 79.02 %`
+- **T1** `✅ note dev attachement — ATTACHEMENT exact 99.58 %`
+- **T2** `phrases, BM25/regex). Récupération **1,00** à **30 %** du budget sur les 5 types.`
+- **T2** `| **R0.2 contrôleur** | 20 questions main, 5 types | récupération **1,000** à 30 % | [`r02`](../../reports/rapport-r02-controleur.md) |`
+- **T2** `docs/archive/strata-pour-drave.md:106:`docs/pilotage/manques.md` § 1 : « la lecture mmap atteint **8,6 Mo/s sur disque dur contre 243 Mo/s en`
+- **T2** `reports/rapport-prelire-grappe.md:4:> Question : `docs/pilotage/manques.md` § 1 nomme le manque — « la lecture disque en mmap atteint **8,6 Mo/s**`
+- **T2** `| **P2** | **A8.3c/d — non-équivalence du lot** | isoler le mécanisme du lot (A8.3c : 1,90 % seul) : lot 1/2/4 × chemin lot/dense sur les modèles épinglés ; réduire ou expliquer par chemin | fiche + J`
+- **T2** `[58] | **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art`
+- **T2** `[78] 1. **A — A6.2 : clos pour le matériel actuel** — le flux (**16,6 Mo**), le **chronomètre par couche**, le **compteur d'octets** (**1,097 Go/jeton**), les **frontières** (**3 584 o/jeton**) et la `
+- **T2** `[79]    M0/M1 faits, **NIC installée (10/12, x8, 2 × 40G)** ; **G3 (PHY 40G)** puis le ring. **Listes** : clos — le pas décide, le format vit par le bus.`
+- **T2** `[153] | **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4** : M0/M1 hors rig, puis rig+ring ; **`dp4a`** : `.s32.s32` **fonctionne** (×1,2–1,3, exact ; `.s8.s8` était le faux`
+- **T2** `[156] | **A8** | l'ordonnanceur place **et** perte : `choisir_avec_perte` | ✅ **opt-in** ; 6 portes épinglées ; **A8.3e** : le lot est aligné sur le jeton (**0,00 %**, 61,9920 unique, 47,3769 Q4_0) | `
+- **T2** `[175] | **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 items, **100 %** au niveau 4 |`
+- **T2** `[176] | **B6** | la logique dans la pensée : règles, recherche, cartes, invariance | ✅ | aucune — perft, **3/3** mats, dames **20/20**, cartes **79,7 %** |`
+- **T2** `[178] | **B8** | les maîtres : 17 principes, 9 sources, livre, parties | ✅ | aucune — livre **10/10**, go 9×9 **10/10** contre 3/10, cartes **44,7 %** |`
+- **T2** `[181] | **B11** | la base d'universaux typés : schéma, [parseur](../theorie/glossaire/entrees/parseur.md), codec, contexte | ✅ | **B11.10 close** (cartes, ambiguïtés refusées) ; le codec lit **100 %**`
+- **T2** `[184] | **C3.2** | les modules par famille de langues | ✅ | aucune — **7/9 > 30 %**, moyenne **69,5 %**, contrôle **≤ 0,5 %** |`
+- **T2** `[186] **Ce qui compte pour R** : le **codec classique** lit **100 %** des surfaces ; c'est la preuve qu'un bloc`
+- **T2** `[201] | **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ | aucune — PPL **3,465** avec [pont](../theorie/glossaire/entrees/pont.md) (**4,080** sans) ; têtes **57,6 / 61,`
+- **T2** `[211]    jeu **contaminé à 32,8 %** — voir [N2.d](../../reports/rapport-n2-budget.md)) ; **N2.h3** montre que le`
+- **T2** `[217] 2. **Le saut de calcul existe, le saut de contenu n'existe pas.** La sortie précoce gagne **24,05 %** de temps en`
+- **T2** `[259] | **R0.7** | **la couche linguistique** : neuf niveaux (graphème → pragmatique), heuristique CPU + neuronal, substitution/parallèle/cascade, activation sémantique 51–76 % | ✅ **398 langues** à *`
+- **T2** `[275] | **R1.3** | **tokenisation** : octets ou BPE ; la décision est **mesurée**, pas doctrinale | ✅ **décidée : octets** (R13 close) | à octets égaux, français 2 graines BPE512 **+0,39 %** (bruit), `
+- **T2** `[287] | **R2.1** | **mémoire de travail / gist** : état de résumé par section, table d'entités et de faits, tampon en entrée | 🔬 **mesuré (04/12)** : le gist retrouve le fait en section 2 à **93,3 %**`
+- **T2** `[297] | **R3.1** | **SFT de lecture** : réponse, résumé, extraction, refus ; jeux tenus à l'écart | ⏳ | **≥ 80 %** des instructions tenues à l'écart ; le contrôle 24/24 vus ne compte pas |`
+- **T2** `[310] | **R4.4** | **vision/OCR** : scans, figures, layout | 🔬 **mesuré sur scans simulés ; ouvert sur les scans réels** : 5 familles (photo **55,9 → 6,7 %** de WER, test **5,7 %**), **préservation 90`
+- **T2** `[327]   pour 11,47 M ; la capacité à budget égal donne **−8,1 %**, mais le prior domine. La structure d'abord.`
+- **T2** `[402] | A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, *`
+- **T2** `[408] - **R0** : un contrôleur **classique** + un modèle externe atteint-il **90 %** de la compréhension à **30 %** du`
+- **T2** `| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 7/7 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, ma`
+- **T2** `| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | **N6.1** corps deux identités (sac 8/8, ordre 8/8, inconnu WER ρ 1,0) ; **N2** fenêtre **1 024** à **2,`
+- **T2** `| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** `
+- **T2** `| **I — les interactions** | formats, actions, interaction, socle neutre (Panini-FS), interfaces console/API/UI | ✅ **I01–I12 mesurés/clos (17/12)** : formats 144/144 miroir, 24/24 invariance, sonde 0`
+- **T2** `| **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309`
+- **T2** `| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81`
+- **T2** `1. **A — A6.2 : clos pour le matériel actuel** — le flux (**16,6 Mo**), le **chronomètre par couche**, le **compteur d'octets** (**1,097 Go/jeton**), les **frontières** (**3 584 o/jeton**) et la **tra`
+- **T2** `| **N6** | **les trois mondes** : le corps RSN à deux identités, les ports `v14`/`niveaux`/`langue`, le bloc `preuve`, le banc à trois colonnes ([théorie](../theorie/trois-mondes.md)) | 🔬 **N6.1 mesur`
+- **T2** `| A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, **2/2 l`
+- **T2** `R13 est **close** : à budget d'octets égal, le BPE perd partout — **+0,39 %** (512, deux graines),`
+- **T2** `**+3,92 à +4,09 %** (1024), **+4,22 % / +6,59 %** en anglais. Le natif reste en **octets** ; le`
+- **T2** `« gain de 11 % » du pilote était un artefact de budget, corrigé par la mesure.`
+- **T2** `- **R4.4 — scans** : 100 scans simulés, 5 familles ; **4/5** familles ≥ **90 %** de parité`
+- **T2** `(propre **96,7 %**, photocopie **93,3 %**, photo **90,0 %**, papier **90,0 %**), **fax 56,7 %**`
+- **T2** `(limite 1 bit) ; colonnes **89,4 % → 0,5 %** ; tableaux **92,6 %** (propre) / **69,1 %**`
+- **T2** `(photocopie) ; **vrai scan** Verne : **7,10 %** de WER, ordre des colonnes prouvé.`
+- **T2** `des **71 langues / 449/449** existe, mais le décodeur est **négatif** et le `z` ne lit que ~7 %`
+- **T2** `| **le contrôleur** (R0.2) | récupération **1,000** à 30 % | [`r02`](../../reports/rapport-r02-controleur.md) |`
+- **T2** `| **le balayage** (R05) | rappel@10 **0,984**, **0,1 ms** | [`r05`](../../reports/rapport-r05-balayage.md) |`
+- **T2** `| **les scans** (R4.4) | 4/5 ≥ 90 %, réel **7,10 %** | [`r44`](../../reports/rapport-r44-scans.md) |`
+- **T2** `| **la tokenisation** (R13) | octets ; BPE +0,39/+4,09 % | [`r13`](../../reports/rapport-r13-decision.md) |`
+- **T2** `| **le fax** (R4.4) | parité **56,7 %** | 120 dpi, 1 bit : l'information n'est plus là |`
+- **T2** `- **la parité juge, pas le WER** : un WER de 6 % qui casse la réponse à une question n'est pas`
+- **T2** `| R5 | R3, B10.3 | le `z` lit ~7 % du sens |`
+- **T2** `BM25, R0.5 (routeur) ne transfère pas, B10.3 ne lit que ~7 % du sens, et la typoglycémie montre`
+- **T2** `que le modèle lit les **lettres**, pas les **formes** (×17,8 au mélange intérieur, ×62,7 tout`
+- **T2** `179:- **R4.4 — scans** : 100 scans simulés, 5 familles ; **4/5** familles ≥ **90 %** de parité`
+- **T2** `208:| **les scans** (R4.4) | 4/5 ≥ 90 %, réel **7,10 %** | [`r44`](../../reports/rapport-r44-scans.md) |`
+- **T2** `216:| **le fax** (R4.4) | parité **56,7 %** | 120 dpi, 1 bit : l'information n'est plus là |`
+- **T2** `gabarits (N1 neural q28 : 100 % aléatoire, 99,28 % lexical, 1–3/61 hors gabarits ; miroir réel`
+- **T2** `28/64) ; N2/N3 restent symboliques (N3 neural direct ~15 % contre 100 % symbolique). Pour opérer`
+- **T2** `**φ invariant format 12/12** (6 formats × 12 docs = 72 comparaisons), refus`
+- **T2** `fidèles, montage 97,6 ms, démontage 23,9 ms, EROFS/ENOENT, 5 tests) ; **file d'exécution`
+- **T2** `**Finitions 17/12** : bail d'expiration worker 300 s (`liberer_expires`, 8 tests), PBKDF2 50 000 itérations (×5, 27,2 ms, mise à niveau rotation/auth, 21 tests), FUSE portabilité (`DRAVE_LIBFUSE3`/`DR`
+- **T2** `La règle choisit la précision du KV par couche selon la perte mesurée. Elle payait (+0,03 %`
+- **T2** `**Mesurée négative** — le défaut déplace les portes épinglées de **−5,9 % à +19,5 %** ; trois`
+- **T2** `régimes sont reproductibles (f32, mélange tardif 1 %, int8 partout), et le **mélange** est un`
+- **T2** `(Q8_0), **47,3769** (Q4_0), écart **0,00 %** ; `porte-flux` unifié à 61,9920 (58,3200 en perte`
+- **T2** `1 %) ([fiche](../../../reports/rapport-a83e-lot.md)). **A8.3 reste opt-in.**`
+- **T2** `3. le signe de l'effet est **expliqué** (A8.3e : chemins alignés, 0,00 %).`
+- **T2** `- budget 10 % → identique à `DRAVE_KV_BITS=8` (le chemin explicite) ;`
+- **T2** `- mode de lot contre mode dense : l'effet doit être attribuable (A8.3e : 0,00 % une fois les chemins alignés).`
+- **T2** `- le mode de lot n'est pas isolé (A8.3e : chemin aligné, 0,00 % ; dépend d'AVX2+FMA).`
+- **T2** `**A8.3c — fait** : le lot n'est pas neutre (**1,90 %** à lui seul) et l'effet du KV est`
+- **T2** `**cohérent par chemin** (−5,9 % jeton par jeton, +3,2 % par lots). **A8.3e — fait** : le lot est`
+- **T2** `aligné sur le jeton (**0,00 %**), références `porte-flux` unifiées à **61,9920** (58,3200 en`
+- **T2** `perte 1 %). Prochain : **décider** — passer la règle place+perte par défaut avec les références`
+- **T2** `| [fpga-ring-4-cartes.svg](fpga-ring-4-cartes.svg) | l'anneau fermé, l'anneau à cinq nœuds et l'étoile 4×10G, et les quatre rôles par étage (passerelle PCIe conditionnelle, riser) | [le plan des 4 FPG`
+- **T2** `| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ / 🔬 | **Classique = défaut** : 3 niveaux 22/22, porte 99, miroir réel **28/64**, surface neutre fuite **0/171** (2 438`
+- **T2** `| `3ed98d2f` | 2026-11-25 15:56 | 0.3 Mo | 65 Ko | 2 | 25 | 33 | 0 | 0 |`
+- **T2** `| `3f8f2bb8` | 2026-11-05 14:22 | 1.0 Mo | 142 Ko | 1 | 98 | 108 | 0 | 0 |`
+- **T2** `| `3fb87dc7` | 2026-11-05 23:24 | 1.0 Mo | 131 Ko | 1 | 92 | 99 | 1 | 0 |`
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T2** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+
+## 6. Commits
+
+- Pilotage 18/12 — roadmap découpée A/B/N/R, en-cours 1512 mots, backlog 50/68/3, I13/vague 10 et JTAG 3/4, manques et références à jour" | tail -5 git log --onel
+

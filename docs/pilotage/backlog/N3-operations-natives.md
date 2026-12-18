@@ -99,6 +99,6 @@ fiche → JSON → porte complète, inventaire exécutable ([fiche](../../../rep
 
 ## Voir aussi
 
-- [Programme N](../roadmap.md#programme-n--le-natif-drvm-drave-n0-distillation)
+- [Programme N](../roadmap-n-natif.md#programme-n--le-natif-drvm-drave-n0-distillation)
 - [N4 — l'usage](N4-usage-sft.md)
 - [Le modèle natif](../../theorie/architecture-native.md)

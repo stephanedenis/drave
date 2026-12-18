@@ -92,9 +92,9 @@
 | [fpga-ring-4-cartes.svg](fpga-ring-4-cartes.svg) | l'anneau fermé, l'anneau à cinq nœuds et l'étoile 4×10G, et les quatre rôles par étage (passerelle PCIe conditionnelle, riser) | [le plan des 4 FPGA](../implantation/plan-4-fpga-40g.md) |
 
 Le **schéma des chantiers** n'est plus un fichier : c'est un bloc **PlantUML inline** dans
-[`en-cours.md`](../pilotage/en-cours.md) (structure et états, sans axe de temps) et un **Gantt
-indicatif** inline dans la [`roadmap.md`](../pilotage/roadmap.md#le-gantt-indicatif) ; docwatch les
-rend en SVG, la source reste dans la page.
+[`en-cours.md`](../pilotage/en-cours.md) (structure et états, sans axe de temps) ; le **Gantt
+indicatif** (25/11) a été déplacé dans l'archive
+[`roadmap-gantt-2026-11-25.md`](../archive/roadmap-gantt-2026-11-25.md).
 
 ## Les sources générées par docwatch
 

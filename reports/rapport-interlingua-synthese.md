@@ -1,10 +1,11 @@
-# Interlingua sémantique Drave/Panini-FS — synthèse des 6 chantiers (vagues 1–2)
+# Interlingua sémantique Drave/Panini-FS — synthèse des 6 chantiers (vagues 1–10)
 
 > **En une ligne** : les 6 chantiers du plan [`interlingua-6-chantiers.md`](../docs/pilotage/interlingua-6-chantiers.md)
 > ont leurs premières briques mesurées et testées — interlingua typé (C1), contrats de modules
 > (C2), corpus/gold (C3), baseline native numpy (C4), Panini-FS hub (C5), boucle de vérification
-> (C6) — avec **négatifs écrits** là où le classique gagne et **limites nommées** ; vague 3
-> (parcours intégral, porte, audit de propriétés) en cours.
+> (C6) — avec **négatifs écrits** là où le classique gagne et **limites nommées** ; vagues 3–10
+> livrées (porte `porte-interlingua` 128 tests, 713 tests interaction, gold non humain 1 014 items ;
+> limites : gold humain T15/B13, ACME/HSM, A6.2 ÷10/30B, décodeur hybride, tête DRVM hors Rust).
 >
 > **Date** : 2026-12-17 · **Goal** : `goal-74fb00cd-589e-4282-a4b9-9f6bcbc8dac7` (rounds 1 000)
 > · **Données** : [`interlingua-synthese.json`](interlingua-synthese.json) · **Aucun commit

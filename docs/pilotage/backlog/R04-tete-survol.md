@@ -55,5 +55,5 @@ Le contrôleur classique décide avec des mots-clés et des titres. Une petite t
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r0--le-lecteur-v0-système-sans-entraînement)
+- [Programme R](../roadmap-r-lecteur.md#r0--le-lecteur-v0-système-sans-entraînement)
 - [Analyse, § 5.3](../../theorie/lecture-rapide.md#53-la-politique-de-lecture-l3--le-cœur-du-sujet)

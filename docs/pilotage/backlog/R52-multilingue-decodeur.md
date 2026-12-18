@@ -54,5 +54,5 @@ Lire toutes les langues est dans la mission, mais le décodeur sémantique est s
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r5--la-lecture-croisée-et-le-multilingue)
+- [Programme R](../roadmap-r-lecteur.md#r5--la-lecture-croisée-et-le-multilingue)
 - [Protocole sémantique](../../theorie/protocole-semantique.md)

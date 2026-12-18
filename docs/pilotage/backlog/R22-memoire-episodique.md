@@ -54,5 +54,5 @@ La relecture humaine n'est possible que si le texte et son état sont encore là
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r2--la-mémoire)
+- [Programme R](../roadmap-r-lecteur.md#r2--la-mémoire)
 - [Analyse, § 5.4](../../theorie/lecture-rapide.md#54-la-mémoire-de-travail-et-épisodique-l4)

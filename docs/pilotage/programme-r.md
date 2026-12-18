@@ -2,9 +2,12 @@
 
 > **Charte de programme.** Ce document dit ce qu'est **R**, pourquoi il existe, ses six phases, ses
 > lois, ce qui tient et ce qui ne tient pas, ses dépendances et sa prochaine action. **État au
-> 2026-11-01.** Les chiffres sont dans les fiches [`reports/`](../../reports/) ; l'ordre et les
-> états dans [`roadmap.md`](roadmap.md) ; la théorie de la lecture dans
-> [`lecture-rapide.md`](../theorie/lecture-rapide.md). Cette page ne remplace ni les unes ni les
+> 2026-12-18** : R0 close (R0.1–R0.3, R0.6, R0.7 ; R0.4/R0.5 négatifs), R4.1–R4.3 mesurés,
+> R4.4 mesurée sur scans simulés (réels ouverts), R1.2-1024 2,6256, R2.1 gist mesuré 04/12,
+> décisions humaines 17/12 (J4 41/46, Panini 26 signatures/21 langues, R4.4 30 pages/10 prêtes).
+> Les chiffres sont dans les fiches [`reports/`](../../reports/) ; l'ordre et les états dans
+> [`roadmap.md`](roadmap.md) et [`roadmap-r-lecteur.md`](roadmap-r-lecteur.md) ; la théorie de la
+> lecture dans [`lecture-rapide.md`](../theorie/lecture-rapide.md). Cette page ne remplace ni les unes ni les
 > autres : elle dit **ce qu'on peut affirmer** et **ce qui manque**.
 >
 > **Ce que R n'est pas.** Ni la ligne **N** (le natif), ni la ligne **B** (le sens), ni **A** (le
@@ -151,12 +154,15 @@ La question R1 est : **1 000 octets sans refaire 130–256 ?** La hiérarchie de
 R1 dépend de N1/N2 : sans un contexte natif qui tient, R1 ne peut pas se mesurer. C'est le
 **verrou** du programme, avec l'encodeur (voir § 7).
 
-### 4.3 R2 — la mémoire : ⛔
+### 4.3 R2 — la mémoire : 🔬
 
 R2 doit garder un **gist**, des **entités**, des **faits**, un **store épisodique**, et savoir
-**relire**. R21 (mémoire de travail et gist) et R22 (mémoire épisodique) sont spécifiées ; N5 est
-**gelé** et le négatif de mémoire est acquis. R2 dépend de R1 et du verdict de N5 : sans un
-contexte qui porte, il n'y a rien à mémoriser ; sans un gist, il n'y a rien à relire.
+**relire**. **R2.1 est mesuré (04/12)** : le gist extractif retrouve le fait en section 2 à
+**93,3 %** (citation 90,0 %) avec 587 jetons, contre 13,3 % pour le document entier ; closed-book
+0 %, wrong-gist 0 % ; le filtre d'entités classique fait 88,3 % à 118 jetons ; le 3B ne fait pas
+mieux que le 0,5B à gain calibré. Restent le **gist appris**, la table d'entités et 32 sections ;
+R22 (store épisodique) est spécifiée. R2 dépend de R1 pour la suite et du négatif de mémoire
+(acquis) : commencer par le **tampon en entrée** (+0,879), pas par entraîner la mémoire.
 
 ### 4.4 R3 — la restitution : ⛔
 
@@ -285,10 +291,12 @@ R0.6 plus dur. Mais on ne **rouvre** pas un négatif (R0.4, R0.5) sans une hypot
 
 ## 9. La prochaine action
 
-**R0 est close ; R4.4 est mesurée sur les scans simulés, ouverte sur les réels ; R13 est close.** La prochaine action du
-programme n'est pas un nouveau bloc R0 : c'est **R1.1/R1.2** si le contexte natif le permet, ou
-un **bloc de surface** (document/politique) si R1 est bloqué. La règle est celle de la roadmap :
-**une action, un état, un commit** ; on ne rouvre pas R0.4/R0.5 sans hypothèse.
+**R0 est close ; R4.4 est mesurée sur les scans simulés, ouverte sur les réels ; R13 est close ;
+R2.1 gist est mesuré (04/12).** Les prochaines actions sont des **décisions humaines** consolidées
+le 17/12 (J4 41 désaccords à arbitrer, Panini 26 signatures/21 langues, R4.4 10 pages scannées à
+transcrire), puis **R1.1/R1.2** si le contexte natif le permet, ou un **bloc de surface** si R1
+est bloqué. La règle est celle de la roadmap : **une action, un état, un commit** ; on ne rouvre
+pas R0.4/R0.5 sans hypothèse.
 
 Le lecteur a une **cible** claire : répondre avec provenance sur un document, tenir un budget,
 refuser le hors sujet, et le prouver sur le natif **et** sur le scan. Tant que la parité et la

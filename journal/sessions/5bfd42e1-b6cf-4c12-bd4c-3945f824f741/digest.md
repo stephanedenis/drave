@@ -29115,3 +29115,40 @@ journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/rapport.md
 ⏵ Nettoyage final : commit des journaux auto de clôture concurrente
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; git add journal/2026-12-18/README.md journal/2026-12-18/modele.md journal/README.md journal/sessions/e860c41f-001c-405e-9c7f-5fa3ae4d492b/rapport.md; git commit -m \"18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre\"  … [463 caractères tronqués]`
+
+  ```
+commit=0
+  ✅ index : aucun fait stagé sans état
+[s/v7 ce89e8c64] 18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre
+ 8 files changed, 173 insertions(+), 21 deletions(-)
+To github.com:stephanedenis/drave.git
+   7e0dfafc9..ce89e8c64  s/v7 -> s/v7
+push=0
+HEAD=ce89e8c64 remote=ce89e8c64 status=0
+ce89e8c64 18/12 — journaux auto de clôture (e860c41f archive) ; arbre propre
+7e0dfafc9 Clôture session e860c41f — rapport de session final (archive)
+2026-12-18 09:20:49 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture vérifiée : session prête et formalisée
+
+Oui — **la session est prête à être close, et la clôture est déjà formalisée et poussée**.
+
+### Ce qui a été fait pour clore
+- `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md` : **`État : terminé`**, prochaine action « clôturée 18/12 — aucune » + section de clôture.
+- `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md` créé (bilan complet, commits, limites, vérifications).
+- `docs/pilotage/en-cours.md` : session marquée **« clôturée 18/12 »**, 1 851 mots.
+- Journaux auto synchronisés et arbre nettoyé.
+
+### État final vérifié
+- `sessions.py --check` et `porte-sessions` : **✅ plans cohérents**, plus aucun mandat périmé.
+- `verifie_en_cours` : ✅ — `revue_documentation` : ✅ (**1 143 fiches, 1 620 JSON, 158 docs, 113 portes**).
+- Budgets : **T0 3 976 / 4 000 mots** ✅ ; `porte-tableaux`, `porte-document`, `verifie_journal`, `verifier_schemas`, `verifie_etat_a_jour` : ✅.
+- Git : **arbre propre**, `HEAD = origin/s/v7 = ce89e8c64` ; commits de clôture `519d48f6e` et `ce89e8c64`.
+- Bilan de la session : [`reports/rapport-journee-17-12-autonomie.md`](../../../reports/rapport-journee-17-12-autonomie.md) (toutes les cibles du 17/12 mesurées, fiches/JSON, synthèse et limites).
+
+### Ce qui reste ouvert — hors session, déjà tracé
+N1 seuil 50 % exact / F1 0,5, N2 < 2,5 (manque 0,1835), palier 1 v4, v14, N4.10 0/20, texte brut OCR, Dracula FR, décisions humaines (J4, B13, Panini, R4.4, Windows) et validation/commit du diff Panini par son propriétaire. Tout figure dans `en-cours`, la roadmap et les fiches : **rien ne bloque la clôture de cette session**.
+

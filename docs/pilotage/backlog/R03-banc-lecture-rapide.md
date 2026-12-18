@@ -56,5 +56,5 @@ La PPL mesure la fluidité, pas la lecture. Sans un banc qui mesure la restituti
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#programme-r--le-lecteur-la-nouvelle-cible)
+- [Programme R](../roadmap-r-lecteur.md#programme-r--le-lecteur-la-nouvelle-cible)
 - [Analyse, § 7](../../theorie/lecture-rapide.md#7-le-banc-qui-manque-et-qui-peut-démarrer-sans-entraîner)

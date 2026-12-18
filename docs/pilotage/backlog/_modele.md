@@ -58,7 +58,7 @@ Pourquoi elle existe, pour qui, et ce qui est impossible aujourd'hui sans elle. 
 
 ## Voir aussi
 
-- [Le programme R](../roadmap.md#programme-r--le-lecteur-la-nouvelle-cible)
+- [Le programme R](../roadmap-r-lecteur.md#programme-r--le-lecteur-la-nouvelle-cible)
 - [L'analyse de la lecture rapide](../../theorie/lecture-rapide.md)
 - [Le backlog](index.md)
 

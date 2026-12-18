@@ -7,9 +7,9 @@
 | Identifiant | `5bfd42e1-b6cf-4c12-bd4c-3945f824f741` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-14 17:27 |
-| Durée | 87.8 h |
+| Durée | 87.9 h |
 | Tours | 11 |
-| Messages | 1163 |
+| Messages | 1164 |
 | Appels d'outils | 1273 |
 | Fichiers touchés | 21 |
 | Commandes | 1038 |
@@ -506,7 +506,25 @@ Toutes les cibles restantes ont été exécutées avec **15 sous-agents** en vag
 
 **Synthèse produite :**
 
-⏵ Nettoyage final : commit des journaux auto de clôture concurrente
+⏵ Clôture vérifiée : session prête et formalisée
+
+Oui — **la session est prête à être close, et la clôture est déjà formalisée et poussée**.
+
+\### Ce qui a été fait pour clore
+- `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/plan.md` : **`État : terminé`**, prochaine action « clôturée 18/12 — aucune » + section de clôture.
+- `journal/sessions/5bfd42e1-b6cf-4c12-bd4c-3945f824f741/cloture.md` créé (bilan complet, commits, limites, vérifications).
+- `docs/pilotage/en-cours.md` : session marquée **« clôturée 18/12 »**, 1 851 mots.
+- Journaux auto synchronisés et arbre nettoyé.
+
+\### État final vérifié
+- `sessions.py --check` et `porte-sessions` : **✅ plans cohérents**, plus aucun mandat périmé.
+- `verifie_en_cours` : ✅ — `revue_documentation` : ✅ (**1 143 fiches, 1 620 JSON, 158 docs, 113 portes**).
+- Budgets : **T0 3 976 / 4 000 mots** ✅ ; `porte-tableaux`, `porte-document`, `verifie_journal`, `verifier_schemas`, `verifie_etat_a_jour` : ✅.
+- Git : **arbre propre**, `HEAD = origin/s/v7 = ce89e8c64` ; commits de clôture `519d48f6e` et `ce89e8c64`.
+- Bilan de la session : [`reports/rapport-journee-17-12-autonomie.md`](../../../reports/rapport-journee-17-12-autonomie.md) (toutes les cibles du 17/12 mesurées, fiches/JSON, synthèse et limites).
+
+\### Ce qui reste ouvert — hors session, déjà tracé
+N1 seuil 50 % exact / F1 0,5, N2 < 2,5 (manque 0,1835), palier 1 v4, v14, N4.10 0/20, texte brut OCR, Dracula FR, décisions humaines (J4, B13, Panini, R4.4, Windows) et validation/commit du diff Panini par son propriétaire. Tout figure dans `en-cours`, la roadmap et les fiches : **rien ne bloque la clôture de cette session**.
 
 ## 3. Travail accompli
 

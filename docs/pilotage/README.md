@@ -16,8 +16,8 @@
 | ordre | document | ce qu'il répond | quand le lire |
 |---|---|---|---|
 | 1 | [`en-cours.md`](en-cours.md) | que se passe-t-il **maintenant** ? | au début de chaque session |
-| 2 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? | pour choisir la tâche |
-| 3 | [`programme-r.md`](programme-r.md) · [`programme-i.md`](programme-i.md) · [`plan-interactions.md`](plan-interactions.md) | le **lecteur** (R0–R5) · le **programme I** (formats, actions, interactions) et son plan | pour une tâche R ou I |
+| 2 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? (index du plan) | pour choisir la tâche |
+| 3 | [`roadmap-a-moteur.md`](roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](roadmap-r-lecteur.md) · [`programme-r.md`](programme-r.md) · [`programme-i.md`](programme-i.md) · [`plan-interactions.md`](plan-interactions.md) | le **détail par programme** (A, B, N, R, I) et les chartes | pour une tâche A, B, N, R ou I |
 | 4 | [`backlog/index.md`](backlog/index.md) | les **contrats** par fonctionnalité | pour coder une fonctionnalité |
 | 5 | [`backlog/dependances.md`](backlog/dependances.md) | le **graphe** des dépendances du backlog | avant de déclarer une dépendance |
 
@@ -25,7 +25,7 @@
 [`plan-travail.md`](plan-travail.md) (territoires, cadence) — utiles pour l'histoire des mandats, pas pour
 l'état du jour.
 
-**Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (27/10),
+**Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (18/12),
 [`utilisation.md`](utilisation.md) (27/10), [`chantiers.md`](chantiers.md) (02/11),
 [`plan-travail.md`](plan-travail.md) (02/11).
 
@@ -38,7 +38,7 @@ qu'une porte est rouge** (les rouges tolérées).
 |---|---|---|
 | `en-cours.md` | le **hub** (une session à la fois) | l'état court : synthèse, chantiers, sessions actives (douze champs), questions |
 | `plan-travail.md` | le **hub** | les quatre sessions, les territoires, la cadence, la surveillance |
-| `roadmap.md` | le **hub** | l'ordre des chantiers, les états, la prochaine action |
+| `roadmap.md` · `roadmap-a-moteur.md` · `roadmap-b-intelligence.md` · `roadmap-n-natif.md` · `roadmap-r-lecteur.md` | le **hub** | l'index du plan et le détail par programme (A, B, N, R) |
 | `chantiers.md` | le **hub** | les relations, la vision à jour, la capacité |
 | `programme-r.md` · `programme-i.md` · `plan-interactions.md` | le **hub** | la charte du lecteur · la charte et le plan du programme I |
 | `manques.md`, `utilisation.md` | le **hub** | les documents datés |

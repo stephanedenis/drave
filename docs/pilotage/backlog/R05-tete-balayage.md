@@ -54,5 +54,5 @@ Le balayage humain trouve un nom, un chiffre, une date sans lire tout le documen
 
 ## Voir aussi
 
-- [Programme R](../roadmap.md#r0--le-lecteur-v0-système-sans-entraînement)
+- [Programme R](../roadmap-r-lecteur.md#r0--le-lecteur-v0-système-sans-entraînement)
 - [Analyse, § 4](../../theorie/lecture-rapide.md#4-les-14-techniques-et-leur-état)

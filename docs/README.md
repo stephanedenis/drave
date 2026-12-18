@@ -34,7 +34,8 @@
 |---|---|
 | [`pilotage/README.md`](pilotage/README.md) | la **carte du pilotage** : [lecture](theorie/glossaire/entrees/lecture.md), qui écrit quoi, outils |
 | [`pilotage/en-cours.md`](pilotage/en-cours.md) | l'**état courant** : synthèse, chantiers, sessions |
-| [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : A/B/N/R/I · S/L/D, prochaine action |
+| [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : index du plan (A/B/N/R/I · S/L/D), prochaine action |
+| [`pilotage/roadmap-a-moteur.md`](pilotage/roadmap-a-moteur.md) · [`roadmap-b-intelligence.md`](pilotage/roadmap-b-intelligence.md) · [`roadmap-n-natif.md`](pilotage/roadmap-n-natif.md) · [`roadmap-r-lecteur.md`](pilotage/roadmap-r-lecteur.md) | le **détail par programme** A · B · N · R |
 | [`pilotage/chantiers.md`](pilotage/chantiers.md) | relations, capacité *(daté 02/11)* |
 | [`pilotage/plan-travail.md`](pilotage/plan-travail.md) | territoires, cadence *(daté 02/11)* |
 | [`pilotage/programme-r.md`](pilotage/programme-r.md) · [`pilotage/programme-i.md`](pilotage/programme-i.md) · [`pilotage/plan-interactions.md`](pilotage/plan-interactions.md) | charte R · charte et plan I (interactions) |
@@ -42,7 +43,7 @@
 | [`pilotage/backlog/index.md`](pilotage/backlog/index.md) | le **backlog** : une fiche par fonctionnalité |
 | [`pilotage/references-non-regression.md`](pilotage/references-non-regression.md) | **rouges tolérées**, repères d'une passe |
 | [`pilotage/utilisation.md`](pilotage/utilisation.md) | ce qui marche aujourd'hui *(daté 27/10)* |
-| [`pilotage/manques.md`](pilotage/manques.md) | les manques mesurés *(daté 27/10)* |
+| [`pilotage/manques.md`](pilotage/manques.md) | les manques mesurés *(daté 18/12)* |
 | [`pilotage/semaine-autonome.md`](pilotage/semaine-autonome.md) | chantier 7–14/11, Panini *(clos, daté)* |
 
 ## Théorie — ce qui reste vrai
